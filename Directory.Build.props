@@ -12,6 +12,8 @@
     <LangVersion>latest</LangVersion>
     <DisableImplicitNamespaceImports>true</DisableImplicitNamespaceImports>
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <!-- PH2140 and EPS07 analyzers crash (AD0001) on current Roslyn; suppressing at compilation level skips them -->
+    <NoWarn>$(NoWarn);PH2140;EPS07</NoWarn>
     <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
