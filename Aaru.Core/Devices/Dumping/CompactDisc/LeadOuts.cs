@@ -73,6 +73,8 @@ partial class Dump
     /// <param name="mcn">Disc media catalogue number</param>
     /// <param name="subchannelExtents">List of subchannels not yet dumped correctly</param>
     /// <param name="smallestPregapLbaPerTrack">List of smallest pregap relative address per track</param>
+    /// <param name="offsetBytes">Read offset in bytes</param>
+    /// <param name="sectorsForOffset">Extra sectors needed to cover the read offset</param>
     void DumpCdLeadOuts(uint blockSize, DumpHardware currentTry, ExtentsULong extents, ref double imageWriteDuration,
                         ExtentsULong leadOutExtents, bool read6, bool read10, bool read12, bool read16,
                         bool readcd, MmcSubchannel supportedSubchannel, uint subSize, ref double totalDuration,

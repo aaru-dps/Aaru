@@ -55,6 +55,7 @@ partial class Dump
     /// <param name="totalDuration">Total time spent in commands</param>
     /// <param name="scsiReader">SCSI reader</param>
     /// <param name="blankExtents">Blank extents</param>
+    /// <param name="discKey">Disc key used to decrypt sectors, if any</param>
     /// <param name="mhddLog">MHDD log</param>
     void RetrySbcData(Reader       scsiReader, DumpHardware currentTry, ExtentsULong extents, ref double totalDuration,
                       ExtentsULong blankExtents, byte[] discKey, MhddLog mhddLog)

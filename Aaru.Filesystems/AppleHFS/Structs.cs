@@ -346,11 +346,11 @@ public sealed partial class AppleHFS
         public ushort xdrNumABlks;
 
         // If not (use the previous fields, just the names here)
-        /// <summary>0x07C, Size in blocks of volume cache</summary>
+        // 0x07C, Size in blocks of volume cache
         //public ushort drVCSize;
-        /// <summary>0x07E, Size in blocks of volume bitmap cache</summary>
+        // 0x07E, Size in blocks of volume bitmap cache
         //public ushort drVBMCSize;
-        /// <summary>0x080, Size in blocks of volume common cache</summary>
+        // 0x080, Size in blocks of volume common cache
         //public ushort drCtlCSize;
 
         // End of variable variables :D

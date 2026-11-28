@@ -56,7 +56,7 @@ public sealed partial class EFS
         internal Inode Inode { get; init; }
 
         /// <summary>
-        ///     Cached extents for reading. For files with <= 12 extents, these are the direct extents from the inode. For
+        ///     Cached extents for reading. For files with &lt;= 12 extents, these are the direct extents from the inode. For
         ///     larger files, these are the indirect extents read from disk.
         /// </summary>
         internal Extent[] Extents { get; set; }

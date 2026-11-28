@@ -47,6 +47,8 @@ public delegate void DebugDelegate(string module, string format, params object[]
 ///     Writes the exception to the debug output console.
 /// </summary>
 /// <param name="ex">Exception.</param>
+/// <param name="message">Message format.</param>
+/// <param name="arg">Message arguments.</param>
 public delegate void ExceptionDelegate(Exception ex, string message, params object[] arg);
 
 /// <summary>

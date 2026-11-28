@@ -40,14 +40,12 @@ using Aaru.CommonTypes.Structs;
 
 namespace Aaru.Images;
 
+[SuppressMessage("ReSharper", "UnusedType.Global")]
 public sealed partial class HxCStream
 {
-    [SuppressMessage("ReSharper", "UnusedType.Global")]
-
 #region IFluxImage Members
 
     /// <inheritdoc />
-
     // ReSharper disable once ConvertToAutoProperty
     public ImageInfo Info => _imageInfo;
 

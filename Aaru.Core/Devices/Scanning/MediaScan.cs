@@ -55,6 +55,7 @@ public sealed partial class MediaScan
     ulong                     _scannedBytes;
     volatile        bool      _aborted;
 
+    /// <summary>Initializes a media scan</summary>
     /// <param name="mhddLogPath">Path to a MHDD log file</param>
     /// <param name="ibgLogPath">Path to a IMGBurn log file</param>
     /// <param name="devicePath">Device path</param>

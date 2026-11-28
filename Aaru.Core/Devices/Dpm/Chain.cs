@@ -35,7 +35,8 @@ using System.Collections.Generic;
 using Aaru.Logging;
 
 namespace Aaru.Core.Devices.Dpm;
-
+/// <summary>Chained-read DPM measurement: times back-to-back reads to place each control point in rotation</summary>
+/// <summary>Rotation chaining: measures the fractional rotation between block pairs</summary>
 /// <remarks>
 ///     Reading block B and then, back to back, block B' takes (k + frac(dtheta)) * T, with k a whole number, where
 ///     dtheta is the rotation from B to B': the command overhead only decides how many whole rotations the drive waits,

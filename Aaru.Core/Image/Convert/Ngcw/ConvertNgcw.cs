@@ -833,7 +833,7 @@ public partial class Convert
         return result;
     }
 
-    /// GameCube sector conversion pipeline for long sectors.
+    /// <summary>GameCube sector conversion pipeline for long sectors.</summary>
     ErrorNumber ConvertGameCubeSectorsLong(ulong     discSize,    ulong     totalLogicalSectors, JunkCollector jc,
                                            ref ulong dataSectors, ref ulong junkSectors)
     {

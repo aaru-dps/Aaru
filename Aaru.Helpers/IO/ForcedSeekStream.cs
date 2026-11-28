@@ -60,6 +60,7 @@ public sealed class ForcedSeekStream<T> : Stream where T : Stream
     }
 
     /// <summary>Initializes a new instance of the <see cref="T:Aaru.Helpers.IO.ForcedSeekStream`1" /> class.</summary>
+    /// <param name="length">Length of the stream.</param>
     /// <param name="stream">A pre-created stream instance.</param>
     /// <inheritdoc />
     public ForcedSeekStream(long length, T stream)

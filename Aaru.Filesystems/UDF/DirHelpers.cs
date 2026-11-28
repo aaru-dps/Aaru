@@ -147,6 +147,7 @@ public sealed partial class UDF
     /// <param name="feBuffer">The buffer containing the FileEntry sector</param>
     /// <param name="adType">Allocation descriptor type (0-3)</param>
     /// <param name="data">The file data</param>
+    /// <param name="partitionReferenceNumber">Partition reference number for the allocation descriptors</param>
     /// <returns>Error number</returns>
     ErrorNumber ReadFileData(in FileEntry  fileEntry, byte[] feBuffer, byte adType, ushort partitionReferenceNumber,
                              out byte[] data)
@@ -195,6 +196,7 @@ public sealed partial class UDF
     /// <param name="adLength">Total length of allocation descriptors in bytes</param>
     /// <param name="dataLength">Expected file data length</param>
     /// <param name="data">The file data read from the extents</param>
+    /// <param name="partitionReferenceNumber">Partition reference number for the allocation descriptors</param>
     /// <returns>Error number</returns>
     ErrorNumber ReadDataFromShortAd(byte[] feBuffer,                 int        adOffset, int adLength, long dataLength,
                                     ushort partitionReferenceNumber, out byte[] data)
@@ -409,6 +411,7 @@ public sealed partial class UDF
     /// <param name="feBuffer">The buffer containing the file entry sector</param>
     /// <param name="adType">Allocation descriptor type (0-3)</param>
     /// <param name="data">The file data</param>
+    /// <param name="partitionReferenceNumber">Partition reference number for the allocation descriptors</param>
     /// <returns>Error number</returns>
     ErrorNumber ReadFileDataFromInfo(UdfFileEntryInfo info,                     byte[]     feBuffer, byte adType,
                                      ushort           partitionReferenceNumber, out byte[] data)
@@ -463,6 +466,7 @@ public sealed partial class UDF
     /// <param name="readLength">Number of bytes to read</param>
     /// <param name="buffer">Buffer to read into</param>
     /// <param name="bytesRead">Number of bytes actually read</param>
+    /// <param name="partitionReferenceNumber">Partition reference number for the allocation descriptors</param>
     /// <returns>Error number</returns>
     ErrorNumber ReadDataFromShortAdRange(byte[] feBuffer, int adOffset, int adLength, long fileOffset, long readLength,
                                          byte[] buffer,   ushort partitionReferenceNumber, out long bytesRead)

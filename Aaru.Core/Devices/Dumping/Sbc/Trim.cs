@@ -45,6 +45,7 @@ partial class Dump
     /// <param name="extents">Correctly dump extents</param>
     /// <param name="currentTry">Resume information</param>
     /// <param name="blankExtents">Blank extents</param>
+    /// <param name="discKey">Disc key used to decrypt sectors, if any</param>
     /// <param name="mhddLog">MHDD log</param>
     void TrimSbcData(Reader scsiReader, ExtentsULong extents, DumpHardware currentTry, ExtentsULong blankExtents,
                      byte[] discKey, MhddLog mhddLog)

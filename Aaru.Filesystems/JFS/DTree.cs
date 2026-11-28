@@ -37,14 +37,10 @@ namespace Aaru.Filesystems;
 /// <summary>Implements detection of IBM's Journaled File System</summary>
 public sealed partial class JFS
 {
-    /// <summary>Parses the dtree root in a directory inode's extension area to extract directory entries</summary>
-    /// <param name="extensionData">The inode extension area (di_u, 384 bytes)</param>
-    /// <param name="entries">Output dictionary of filename to inode number</param>
-    /// <returns>Error code indicating success or failure</returns>
     /// <summary>Gets the contents of a directory, caching them as the filesystem is read-only</summary>
     /// <param name="inodeNumber">Inode number of the directory</param>
     /// <param name="extensionData">The directory inode's di_u extension data</param>
-    /// <param name="entries">Dictionary of filename -> inode number</param>
+    /// <param name="entries">Dictionary of filename -&gt; inode number</param>
     /// <returns>Error number indicating success or failure</returns>
     ErrorNumber GetDirectoryEntries(uint inodeNumber, byte[] extensionData, out Dictionary<string, uint> entries)
     {

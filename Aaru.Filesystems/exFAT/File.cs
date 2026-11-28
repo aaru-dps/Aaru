@@ -209,7 +209,7 @@ public sealed partial class exFAT
         return ErrorNumber.NoError;
     }
 
-    // ...existing code...
+    /// <summary>Gets the directory entry for the given path.</summary>
     /// <param name="path">Path to the file or directory.</param>
     /// <param name="entry">The directory entry if found.</param>
     /// <returns>Error number.</returns>

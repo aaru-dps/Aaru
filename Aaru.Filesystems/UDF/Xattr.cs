@@ -834,6 +834,7 @@ public sealed partial class UDF
     /// </summary>
     /// <param name="path">Path to the file or directory</param>
     /// <param name="feBuffer">The raw sector buffer if found</param>
+    /// <param name="partitionReferenceNumber">Partition reference number the FileEntry belongs to</param>
     /// <returns>Error number</returns>
     ErrorNumber GetFileEntryBuffer(string path, out byte[] feBuffer, out ushort partitionReferenceNumber)
     {

@@ -378,7 +378,9 @@ internal static class AacsBdOpticalPipeline
     /// <param name="b">Second sector data.</param>
     /// <param name="c">Third sector data.</param>
     /// <param name="firstLba">First LBA of the sectors.</param>
-    /// <param name="threeStatuses">Statuses of the sectors.</param>
+    /// <param name="sa">Status of the first sector.</param>
+    /// <param name="sb">Status of the second sector.</param>
+    /// <param name="sc">Status of the third sector.</param>
     /// <param name="force">Force flag.</param>
     /// <param name="ui">UI.</param>
     /// <returns>Error number.</returns>

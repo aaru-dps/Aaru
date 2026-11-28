@@ -59,7 +59,6 @@ public static class CompactDisc
     /// <param name="debug">Debug</param>
     /// <param name="dev">Opened device</param>
     /// <param name="dskType">Detected disk type</param>
-    /// <param name="dumpLog">Dump log if applicable</param>
     /// <param name="tracks">Disc track list</param>
     /// <param name="updateStatus">UpdateStatus event</param>
     /// <param name="driveOffset">Drive offset</param>

@@ -47,7 +47,7 @@ public partial class Device
     /// <param name="direction">SCSI command transfer direction</param>
     /// <param name="duration">Time it took to execute the command in milliseconds</param>
     /// <param name="sense">
-    ///     <c>True</c> if SCSI command returned non-OK status and <paramref name="senseBuffer" /> contains
+    ///     <c>True</c> if SCSI command returned non-OK status and <paramref name="buffer" /> contains
     ///     SCSI sense
     /// </param>
     public virtual int SendScsiCommand(Span<byte> cdb,      ref byte[] buffer, uint timeout, ScsiDirection direction,

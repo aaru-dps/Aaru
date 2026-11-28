@@ -49,7 +49,6 @@ partial class Dump
 {
     /// <summary>Check if the drive can read RW raw subchannel</summary>
     /// <param name="dev">Device</param>
-    /// <param name="dumpLog">Dumping log</param>
     /// <param name="updateStatus">Progress update callback</param>
     /// <param name="lba">LBA to try</param>
     /// <returns><c>true</c> if read correctly, <c>false</c> otherwise</returns>
@@ -77,7 +76,6 @@ partial class Dump
 
     /// <summary>Check if the drive can read RW raw subchannel</summary>
     /// <param name="dev">Device</param>
-    /// <param name="dumpLog">Dumping log</param>
     /// <param name="updateStatus">Progress update callback</param>
     /// <param name="lba">LBA to try</param>
     /// <returns><c>true</c> if read correctly, <c>false</c> otherwise</returns>

@@ -360,7 +360,6 @@ partial class Dump
 
     /// <summary>Calculate track pregaps</summary>
     /// <param name="dev">Device</param>
-    /// <param name="dumpLog">Dumping log</param>
     /// <param name="updateStatus">Progress update callback</param>
     /// <param name="tracks">List of tracks</param>
     /// <param name="supportsPqSubchannel">Set if drive supports reading PQ subchannel</param>

@@ -41,6 +41,8 @@ public static class ArchiveInfo
 {
     /// <summary>Prints archive information to console</summary>
     /// <param name="imageFormat">Archive</param>
+    /// <param name="filter">Filter</param>
+    /// <param name="encoding">Encoding for filenames</param>
     public static void PrintArchiveInfo(IArchive imageFormat, IFilter filter, Encoding encoding)
     {
         AaruLogging.WriteLine(Localization.Core.Archive_Information_With_Markup);

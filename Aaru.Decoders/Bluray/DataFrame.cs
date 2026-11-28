@@ -44,7 +44,7 @@ public static class DataFrame
         Process(frame, seed);
     }
 
-    /// <summary>Copies <paramref name="scrambled" />, descrambles the copy, returns whether EDC matches.</summary>
+    /// <summary>Copies <paramref name="scrambled2052" />, descrambles the copy, returns whether EDC matches.</summary>
     public static bool IsValid(ReadOnlySpan<byte> scrambled2052, int lba, bool nintendo)
     {
         if(scrambled2052.Length != Size) return false;

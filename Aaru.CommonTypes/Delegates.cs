@@ -81,6 +81,7 @@ public delegate void ErrorMessageHandler(string text);
 public delegate void InitBlockMapHandler(ulong blocks, ulong blockSize, ulong blocksToRead, ushort currentProfile);
 
 /// <summary>Updates lists of time taken on scanning from the specified sector</summary>
+/// <param name="sector">Sector</param>
 /// <param name="duration">Time in milliseconds</param>
 public delegate void ScanTimeHandler(ulong sector, double duration);
 

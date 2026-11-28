@@ -49,7 +49,6 @@ partial class Dump
 {
     /// <summary>Reads the TOC, processes it, returns the track list and last sector</summary>
     /// <param name="dev">Device</param>
-    /// <param name="dumpLog">Dump log</param>
     /// <param name="force">Force dump enabled</param>
     /// <param name="lastSector">Last sector number</param>
     /// <param name="leadOutStarts">Lead-out starts</param>

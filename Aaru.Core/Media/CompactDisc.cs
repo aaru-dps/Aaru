@@ -297,7 +297,6 @@ public static class CompactDisc
     /// <param name="currentTrackNumber">Current track number</param>
     /// <param name="mcn">Disc's MCN</param>
     /// <param name="tracks">List of tracks</param>
-    /// <param name="dumpLog">Dumping log</param>
     /// <param name="updateStatus">Status update callback</param>
     /// <param name="smallestPregapLbaPerTrack">List of smallest known pregap per track</param>
     /// <param name="dumping">Set if we are dumping, otherwise converting</param>

@@ -286,7 +286,7 @@ static partial class Usb
         internal int Index => ControllerIndex;
 
         /// <summary>
-        ///     Return the Device Path, such as "\\?\pci#ven_10de&amp;dev_005a&amp;subsys_815a1043&amp;rev_a2#3&267a616a&0&
+        ///     Return the Device Path, such as "\\?\pci#ven_10de&amp;dev_005a&amp;subsys_815a1043&amp;rev_a2#3&amp;267a616a&amp;0&amp;
         ///     58#{3abf6f2d-71c4-462a-8a92-1e6861e6af27}"
         /// </summary>
         internal string DevicePath => ControllerDevicePath;
@@ -468,7 +468,7 @@ static partial class Usb
         internal int PortCount => HubPortCount;
 
         /// <summary>
-        ///     return the Device Path, such as "\\?\pci#ven_10de&amp;dev_005a&amp;subsys_815a1043&amp;rev_a2#3&267a616a&0&
+        ///     return the Device Path, such as "\\?\pci#ven_10de&amp;dev_005a&amp;subsys_815a1043&amp;rev_a2#3&amp;267a616a&amp;0&amp;
         ///     58#{3abf6f2d-71c4-462a-8a92-1e6861e6af27}"
         /// </summary>
         internal string DevicePath => HubDevicePath;
