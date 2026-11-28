@@ -1496,9 +1496,6 @@
     <data name="Kreon_Can_skip_read_errors" xml:space="preserve">
         <value>[slateblue1]Puede omitir los errores de lectura[/]</value>
     </data>
-    <data name="KREON_EXTRACT_SS_0" xml:space="preserve">
-    <value>KREON EXTRACT SS: {0}</value>
-  </data>
     <data name="Last_modified_on_0" xml:space="preserve">
         <value>[slateblue1]Modificado por última vez el[/] [yellow3]{0}[/]</value>
     </data>
@@ -1798,9 +1795,6 @@
   </data>
     <data name="Please_write_media_model" xml:space="preserve">
     <value>Por favor escriba el modelo del disco y pulse intro:</value>
-  </data>
-    <data name="Plextor_READ_CD_DA" xml:space="preserve">
-    <value>Probando Plextor READ CD-DA...</value>
   </data>
     <data name="Plextor_SilentMode_is_enabled" xml:space="preserve">
         <value>[slateblue1]Plextor SilentMode está activado:[/]</value>
