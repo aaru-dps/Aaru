@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -79,7 +80,7 @@ sealed class ListEncodingsCommand : Command<ListEncodingsCommand.Settings>
         table.Border(TableBorder.Rounded);
         table.BorderColor(Color.Yellow);
 
-        foreach(CommonEncodingInfo info in encodings.OrderBy(static t => t.DisplayName))
+        foreach(CommonEncodingInfo info in encodings.OrderBy(static t => t.DisplayName, StringComparer.CurrentCulture))
         {
             table.AddRow($"[italic][darkgreen]{Markup.Escape(info.Name)}[/][/]",
                          $"[italic][slateblue1]{Markup.Escape(info.DisplayName)}[/][/]");

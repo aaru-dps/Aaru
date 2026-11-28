@@ -168,7 +168,7 @@ public sealed partial class BeFS
                     int keyLength = keyEndOffset - keyOffset;
 
                     // Validate key length - must be positive and reasonable
-                    if(keyLength <= 0 || keyLength > 256)
+                    if(keyLength is <= 0 or > 256)
                     {
                         AaruLogging.Debug(MODULE_NAME,
                                           "Invalid key length at index {0}: keyOffset={1}, keyEndOffset={2}, calculated length={3}",

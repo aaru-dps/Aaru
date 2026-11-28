@@ -56,7 +56,7 @@ public sealed partial class NILFS2
         //   bmap[4..6] = ptrs   (max 3)
         const int rootNcmax = 3; // (56 - 8) / 16
 
-        if(rootNchildren == 0 || rootNchildren > rootNcmax)
+        if(rootNchildren is 0 or > rootNcmax)
         {
             AaruLogging.Debug(MODULE_NAME, "Invalid root B-tree nchildren: {0}", rootNchildren);
 

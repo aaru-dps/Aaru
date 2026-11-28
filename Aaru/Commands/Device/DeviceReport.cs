@@ -613,7 +613,7 @@ sealed class DeviceReportCommand : AsyncCommand<DeviceReportCommand.Settings>
                         }
 
                         mediaTypes = mediaTypes.Distinct().ToList();
-                        mediaTypes.Sort();
+                        mediaTypes.Sort(StringComparer.Ordinal);
 
                         bool tryPlextor      = false,
                              tryHldtst       = false,
@@ -1009,7 +1009,7 @@ sealed class DeviceReportCommand : AsyncCommand<DeviceReportCommand.Settings>
                             Localization.Core.Media_Type_Name_MiniDisc
                         ];
 
-                        mediaTypes.Sort();
+                        mediaTypes.Sort(StringComparer.Ordinal);
 
                         List<TestedMedia> mediaTests = [];
 

@@ -128,7 +128,7 @@ public sealed partial class ODS
         return ErrorNumber.NoError;
     }
 
-    ErrorNumber AddOverlappingFile(string path, CachedFile cachedFile, FileHeader fileHeader,
+    ErrorNumber AddOverlappingFile(string path, CachedFile cachedFile, in FileHeader fileHeader,
                                    IReadOnlyList<(ulong Start, ulong End)> sectorExtents, List<FileSectorInfo> files)
     {
         uint efblk       = fileHeader.recattr.efblk.Value;
@@ -155,7 +155,7 @@ public sealed partial class ODS
         return ErrorNumber.NoError;
     }
 
-    ErrorNumber FindOverlappingExtents(FileHeader                              fileHeader, ulong logicalSize,
+    ErrorNumber FindOverlappingExtents(in FileHeader                              fileHeader, ulong logicalSize,
                                        IReadOnlyList<(ulong Start, ulong End)> sectorExtents,
                                        out List<(ulong Start, ulong End)>      overlaps)
     {

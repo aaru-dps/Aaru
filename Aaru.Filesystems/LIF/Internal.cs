@@ -54,7 +54,7 @@ public sealed partial class LIF
 
         if(bytesToRead % imageSectorSize > 0) sectorsNeeded++;
 
-        if(sectorsNeeded == 0 || sectorsNeeded > uint.MaxValue) return ErrorNumber.InvalidArgument;
+        if(sectorsNeeded is 0 or > uint.MaxValue) return ErrorNumber.InvalidArgument;
 
         ErrorNumber errno = imagePlugin.ReadSectors(partition.Start + sectorOffset,
                                                     false,

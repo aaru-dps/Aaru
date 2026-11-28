@@ -1126,7 +1126,7 @@ partial class Dump
             {
                 if(dcrtEntry.ChallengeId != crt.ChallengeId) continue;
 
-                if(dcrtEntry.ChallengeType == 0xE0 || dcrtEntry.ChallengeType == 0x01) break;
+                if(dcrtEntry.ChallengeType is 0xE0 or 0x01) break;
 
                 if(dcrtEntry.ChallengeType is 0x24 or 0x25)
                 {

@@ -201,7 +201,7 @@ public sealed partial class F2FS
                     return false;
                 }
 
-                if(logClusterSize < MIN_COMPRESS_LOG_SIZE || logClusterSize > MAX_COMPRESS_LOG_SIZE)
+                if(logClusterSize is < MIN_COMPRESS_LOG_SIZE or > MAX_COMPRESS_LOG_SIZE)
                 {
                     AaruLogging.Debug(MODULE_NAME,
                                       "SanityCheckInode: nid={0} has invalid log_cluster_size={1}",
@@ -266,7 +266,7 @@ public sealed partial class F2FS
         {
             int inlineXattrSize = GetInlineXattrAddrs(inode);
 
-            if(inlineXattrSize < MIN_INLINE_XATTR_SIZE || inlineXattrSize > MAX_INLINE_XATTR_SIZE)
+            if(inlineXattrSize is < MIN_INLINE_XATTR_SIZE or > MAX_INLINE_XATTR_SIZE)
             {
                 AaruLogging.Debug(MODULE_NAME,
                                   "SanityCheckInode: nid={0} has invalid i_inline_xattr_size={1} (min={2}, max={3})",
@@ -353,7 +353,7 @@ public sealed partial class F2FS
     int GetAddrsPerInode(in Inode inode) => DEF_ADDRS_PER_INODE - GetExtraIsize(inode) - GetInlineXattrAddrs(inode);
 
     /// <summary>Resolves a file-page index to a data block address for a given inode</summary>
-    ErrorNumber ResolveDataBlock(Inode inode, uint pageIndex, int addrsPerInode, out uint blockAddr)
+    ErrorNumber ResolveDataBlock(in Inode inode, uint pageIndex, int addrsPerInode, out uint blockAddr)
     {
         blockAddr = 0;
 

@@ -733,7 +733,7 @@ sealed class AnalyzeCommand : Command<AnalyzeCommand.Settings>
             });
         }
 
-        foreach(FileSectorInfo file in files.OrderBy(static file => file.Path).ThenBy(static file => file.Stream))
+        foreach(FileSectorInfo file in files.OrderBy(static file => file.Path, StringComparer.Ordinal).ThenBy(static file => file.Stream, StringComparer.Ordinal))
         {
             var extents = string.Join(", ",
                                       file.AffectedSectors.OrderBy(static extent => extent.Start)

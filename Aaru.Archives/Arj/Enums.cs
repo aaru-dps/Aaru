@@ -1,5 +1,7 @@
 using System;
 
+// ReSharper disable UnusedMember.Local
+
 namespace Aaru.Archives;
 
 public sealed partial class Arj

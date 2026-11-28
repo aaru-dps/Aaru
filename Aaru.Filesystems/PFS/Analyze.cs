@@ -117,7 +117,7 @@ public sealed partial class PFS
 
                 if(errno != ErrorNumber.NoError) return errno;
 
-                if(entry.Type == EntryType.Directory || entry.Type == EntryType.HardLinkDir)
+                if(entry.Type is EntryType.Directory or EntryType.HardLinkDir)
                 {
                     errno = TraverseDirectoryForAffectedSectors(entryPath,
                                                                 sectorExtents,

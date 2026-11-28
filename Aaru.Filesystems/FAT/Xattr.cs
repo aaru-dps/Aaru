@@ -40,7 +40,7 @@ public sealed partial class FAT
 {
     Dictionary<string, Dictionary<string, byte[]>> _eaCache;
 
-    Dictionary<string, byte[]> GetEas(DirectoryEntry entryFat32Ea)
+    Dictionary<string, byte[]> GetEas(in DirectoryEntry entryFat32Ea)
     {
         var    eaMs                  = new MemoryStream();
         uint[] rootDirectoryClusters = GetClusters(entryFat32Ea.start_cluster);

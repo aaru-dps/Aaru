@@ -534,7 +534,7 @@ public sealed partial class MagicIso
             uint chunkSize = BinaryPrimitives.ReadUInt32BigEndian(trailer.AsSpan(pos + 4, 4));
             pos += 8;
 
-            if(chunkId == NRG_CHUNK_END || chunkId == NRG_ANCHOR_NER5 || chunkId == NRG_ANCHOR_NERO) break;
+            if(chunkId is NRG_CHUNK_END or NRG_ANCHOR_NER5 or NRG_ANCHOR_NERO) break;
 
             if(pos + chunkSize > trailer.Length) break;
 

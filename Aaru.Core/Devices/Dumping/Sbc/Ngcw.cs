@@ -189,7 +189,7 @@ partial class Dump
 
             _ngcwPartSysEnd[p] = fstOffset + fstSize;
 
-            if(fstSize == 0 || fstSize >= 64 * 1024 * 1024) continue;
+            if(fstSize is 0 or >= 64 * 1024 * 1024) continue;
 
             byte[] fstBuffer = new byte[fstSize];
             uint   fstRead   = 0;
@@ -436,7 +436,7 @@ partial class Dump
         {
             ulong absoluteSector = startSector + i;
             int   groupIndex     = (int)(absoluteSector - groupStartOffset / NGCW_SECTOR_SIZE);
-            if(groupIndex < 0 || groupIndex >= NGCW_SECTORS_PER_GROUP) continue;
+            if(groupIndex is < 0 or >= NGCW_SECTORS_PER_GROUP) continue;
 
             Array.Copy(decryptedGroup,
                        groupIndex * NGCW_SECTOR_SIZE,

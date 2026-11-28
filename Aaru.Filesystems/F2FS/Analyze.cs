@@ -146,7 +146,7 @@ public sealed partial class F2FS
         }
     }
 
-    ErrorNumber AddOverlappingFile(string                                  path,          uint nid, Inode inode,
+    ErrorNumber AddOverlappingFile(string                                  path,          uint nid, in Inode inode,
                                    IReadOnlyList<(ulong Start, ulong End)> sectorExtents, List<FileSectorInfo> files)
     {
         ulong logicalSize = inode.i_size;
@@ -169,7 +169,7 @@ public sealed partial class F2FS
         return ErrorNumber.NoError;
     }
 
-    ErrorNumber FindOverlappingExtents(uint nid, Inode inode, IReadOnlyList<(ulong Start, ulong End)> sectorExtents,
+    ErrorNumber FindOverlappingExtents(uint nid, in Inode inode, IReadOnlyList<(ulong Start, ulong End)> sectorExtents,
                                        out List<(ulong Start, ulong End)> overlaps)
     {
         overlaps = [];

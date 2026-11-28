@@ -165,14 +165,14 @@ public sealed partial class ODS
         {
             // noversions namespace - show only entries without version suffix (latest version)
             return cache.Where(static kvp => !kvp.Key.Contains(';'))
-                        .OrderBy(static k => k.Key)
+                        .OrderBy(static k => k.Key, StringComparer.Ordinal)
                         .Select(static kvp => (kvp.Key, kvp.Value))
                         .ToArray();
         }
 
         // default namespace - show all entries WITH version suffix (FILE;1, FILE;2, etc)
         return cache.Where(static kvp => kvp.Key.Contains(';'))
-                    .OrderBy(static k => k.Key)
+                    .OrderBy(static k => k.Key, StringComparer.Ordinal)
                     .Select(static kvp => (kvp.Key, kvp.Value))
                     .ToArray();
     }

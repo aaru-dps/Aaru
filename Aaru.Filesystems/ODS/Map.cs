@@ -40,7 +40,7 @@ public sealed partial class ODS
     /// <summary>Gets the mapping data from a file header.</summary>
     /// <param name="header">File header.</param>
     /// <returns>Mapping data bytes.</returns>
-    static byte[] GetMapData(FileHeader header)
+    static byte[] GetMapData(in FileHeader header)
     {
         // Map area starts at mpoffset words from start of header
         // Map area size in use is map_inuse words

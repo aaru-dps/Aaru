@@ -436,7 +436,7 @@ public sealed partial class UDF
     /// <param name="eaOffset">Offset to the extended attribute within the buffer</param>
     /// <param name="eaHeader">The generic EA header</param>
     /// <returns>The xattr name, or null if the EA should be ignored</returns>
-    string GetXAttrNameForEa(byte[] feBuffer, int eaOffset, GenericExtendedAttributeHeader eaHeader)
+    string GetXAttrNameForEa(byte[] feBuffer, int eaOffset, in GenericExtendedAttributeHeader eaHeader)
     {
         switch(eaHeader.attributeType)
         {
@@ -531,7 +531,7 @@ public sealed partial class UDF
     /// <param name="eaOffset">Offset to the Implementation Use EA within the buffer</param>
     /// <param name="iuea">The Implementation Use EA header</param>
     /// <returns>List of xattr names for all FEA entries</returns>
-    List<string> GetOs2EaNames(byte[] feBuffer, int eaOffset, ImplementationUseExtendedAttribute iuea)
+    List<string> GetOs2EaNames(byte[] feBuffer, int eaOffset, in ImplementationUseExtendedAttribute iuea)
     {
         var names = new List<string>();
 
@@ -578,7 +578,7 @@ public sealed partial class UDF
     /// <param name="iuea">The Implementation Use EA header</param>
     /// <param name="eaName">The OS/2 EA name to search for (without the "com.ibm.os2." prefix)</param>
     /// <returns>The EA value data, or null if not found</returns>
-    byte[] GetOs2EaData(byte[] feBuffer, int eaOffset, ImplementationUseExtendedAttribute iuea, string eaName)
+    byte[] GetOs2EaData(byte[] feBuffer, int eaOffset, in ImplementationUseExtendedAttribute iuea, string eaName)
     {
         // OS/2 EA data follows the Implementation Use EA header
         // Format: 2-byte header checksum followed by FEA entries
@@ -660,7 +660,7 @@ public sealed partial class UDF
     /// <param name="eaOffset">Offset to the extended attribute within the buffer</param>
     /// <param name="eaHeader">The generic EA header</param>
     /// <returns>The EA data, or null if extraction fails</returns>
-    byte[] GetXAttrData(byte[] feBuffer, int eaOffset, GenericExtendedAttributeHeader eaHeader)
+    byte[] GetXAttrData(byte[] feBuffer, int eaOffset, in GenericExtendedAttributeHeader eaHeader)
     {
         switch(eaHeader.attributeType)
         {
@@ -713,7 +713,7 @@ public sealed partial class UDF
     /// <param name="eaOffset">Offset to the extended attribute within the buffer</param>
     /// <param name="eaHeader">The generic EA header</param>
     /// <returns>The EA data with UDF-specific headers stripped, or null if extraction fails</returns>
-    byte[] GetImplementationUseEaData(byte[] feBuffer, int eaOffset, GenericExtendedAttributeHeader eaHeader)
+    byte[] GetImplementationUseEaData(byte[] feBuffer, int eaOffset, in GenericExtendedAttributeHeader eaHeader)
     {
         int headerSize = System.Runtime.InteropServices.Marshal.SizeOf<ImplementationUseExtendedAttribute>();
 
@@ -807,7 +807,7 @@ public sealed partial class UDF
     /// <param name="eaOffset">Offset to the extended attribute within the buffer</param>
     /// <param name="eaHeader">The generic EA header</param>
     /// <returns>The application use data, or null if extraction fails</returns>
-    byte[] GetApplicationUseEaData(byte[] feBuffer, int eaOffset, GenericExtendedAttributeHeader eaHeader)
+    byte[] GetApplicationUseEaData(byte[] feBuffer, int eaOffset, in GenericExtendedAttributeHeader eaHeader)
     {
         int headerSize = System.Runtime.InteropServices.Marshal.SizeOf<ApplicationUseExtendedAttribute>();
 

@@ -599,7 +599,7 @@ public sealed partial class F2FS
 
                 if(errno != ErrorNumber.NoError) return errno;
 
-                if(blkAddr == NULL_ADDR || blkAddr == NEW_ADDR || blkAddr == COMPRESS_ADDR) break;
+                if(blkAddr is NULL_ADDR or NEW_ADDR or COMPRESS_ADDR) break;
 
                 errno = ReadBlock(blkAddr, out byte[] blkData);
 
@@ -680,7 +680,7 @@ public sealed partial class F2FS
                 if(errno != ErrorNumber.NoError) return errno;
             }
 
-            if(blkAddr == NULL_ADDR || blkAddr == NEW_ADDR || blkAddr == COMPRESS_ADDR) continue; // sparse
+            if(blkAddr is NULL_ADDR or NEW_ADDR or COMPRESS_ADDR) continue; // sparse
 
             errno = ReadBlock(blkAddr, out byte[] blkData);
 

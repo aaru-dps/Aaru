@@ -89,7 +89,7 @@ public sealed partial class AppleMFS
         if(_debug && _device.Info.ReadableSectorTags.Contains(SectorTagType.AppleSonyTag) && entry.flLgLen > 0)
             xattrs.Add("com.apple.macintosh.tags");
 
-        xattrs.Sort();
+        xattrs.Sort(StringComparer.Ordinal);
 
         return ErrorNumber.NoError;
     }

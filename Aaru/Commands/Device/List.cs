@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading;
@@ -95,7 +96,7 @@ sealed class ListDevicesCommand : Command<ListDevicesCommand.Settings>
             table.Border(TableBorder.Rounded);
             table.BorderColor(Color.Yellow);
 
-            foreach(DeviceInfo dev in devices.OrderBy(static d => d.Path))
+            foreach(DeviceInfo dev in devices.OrderBy(static d => d.Path, StringComparer.Ordinal))
             {
                 table.AddRow($"[italic][olive]{Markup.Escape(dev.Path        ?? "")}[/][/]",
                              $"[italic][slateblue1]{Markup.Escape(dev.Vendor ?? "")}[/][/]",

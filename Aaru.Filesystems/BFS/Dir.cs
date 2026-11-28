@@ -57,8 +57,8 @@ public sealed partial class BeFS
         if(!_mounted) return ErrorNumber.AccessDenied;
 
         // Normalize the path
-        string normalizedPath                                            = path ?? "/";
-        if(normalizedPath == "" || normalizedPath == ".") normalizedPath = "/";
+        string normalizedPath                          = path ?? "/";
+        if(normalizedPath is "" or ".") normalizedPath = "/";
 
         // Root directory - return cached entries
         if(normalizedPath == "/" || string.Equals(normalizedPath, "/", StringComparison.OrdinalIgnoreCase))

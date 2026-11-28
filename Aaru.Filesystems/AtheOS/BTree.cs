@@ -41,7 +41,7 @@ public sealed partial class AtheOS
     /// <param name="dataStream">The data stream of the directory inode</param>
     /// <param name="entries">Output dictionary of filename to inode number mappings</param>
     /// <returns>Error code indicating success or failure</returns>
-    ErrorNumber ParseDirectoryBTree(DataStream dataStream, out Dictionary<string, long> entries)
+    ErrorNumber ParseDirectoryBTree(in DataStream dataStream, out Dictionary<string, long> entries)
     {
         entries = new Dictionary<string, long>();
 
@@ -181,7 +181,7 @@ public sealed partial class AtheOS
                 int keyStart  = headerSize   + keyOffset;
                 int keyLength = keyEndOffset - keyOffset;
 
-                if(keyLength <= 0 || keyLength > B_MAX_KEY_SIZE)
+                if(keyLength is <= 0 or > B_MAX_KEY_SIZE)
                 {
                     AaruLogging.Debug(MODULE_NAME, "Invalid key length at index {0}: {1}", i, keyLength);
 

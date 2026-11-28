@@ -44,7 +44,7 @@ public sealed partial class Ace
 
         var headerSize = BitConverter.ToUInt16(prefix, 2);
 
-        if(headerSize < 27 || headerSize > 32768) return;
+        if(headerSize is < 27 or > 32768) return;
 
         var headerData = new byte[headerSize];
 

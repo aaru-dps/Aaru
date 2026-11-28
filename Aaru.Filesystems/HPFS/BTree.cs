@@ -114,7 +114,7 @@ public sealed partial class HPFS
     /// <param name="header">B+ tree header.</param>
     /// <param name="data">B+ tree data bytes.</param>
     /// <returns>Array of leaf nodes.</returns>
-    static BPlusLeafNode[] GetBPlusLeafNodes(BPlusHeader header, byte[] data)
+    static BPlusLeafNode[] GetBPlusLeafNodes(in BPlusHeader header, byte[] data)
     {
         if(header.IsInternal || data == null || header.n_used_nodes == 0) return [];
 
@@ -136,7 +136,7 @@ public sealed partial class HPFS
     /// <param name="dnode">The dnode to process.</param>
     /// <param name="cache">Dictionary to cache entries into (filename to fnode mapping).</param>
     /// <returns>Error number indicating success or failure.</returns>
-    ErrorNumber CacheDNodeEntries(DNode dnode, Dictionary<string, uint> cache) =>
+    ErrorNumber CacheDNodeEntries(in DNode dnode, Dictionary<string, uint> cache) =>
         CacheDNodeEntries(dnode, cache, [dnode.self]);
 
     /// <summary>Recursively caches directory entries from a dnode and its children.</summary>
@@ -144,7 +144,7 @@ public sealed partial class HPFS
     /// <param name="cache">Dictionary to cache entries into (filename to fnode mapping).</param>
     /// <param name="visited">Dnode sectors already visited, to break pointer loops.</param>
     /// <returns>Error number indicating success or failure.</returns>
-    ErrorNumber CacheDNodeEntries(DNode dnode, Dictionary<string, uint> cache, HashSet<uint> visited)
+    ErrorNumber CacheDNodeEntries(in DNode dnode, Dictionary<string, uint> cache, HashSet<uint> visited)
     {
         // Parse directory entries from the dnode
         var offset    = 0;
@@ -380,7 +380,7 @@ public sealed partial class HPFS
     /// <param name="diskSector">Output: corresponding disk sector number.</param>
     /// <param name="runLength">Output: number of consecutive sectors in this extent.</param>
     /// <returns>Error number indicating success or failure.</returns>
-    ErrorNumber BPlusLookup(BPlusHeader btreeHeader, byte[] btreeData, uint fileSector, out uint diskSector,
+    ErrorNumber BPlusLookup(in BPlusHeader btreeHeader, byte[] btreeData, uint fileSector, out uint diskSector,
                             out uint    runLength)
     {
         diskSector = 0;

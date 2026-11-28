@@ -48,7 +48,7 @@ public sealed partial class AtheOS
         // Normalize the path
         string normalizedPath = path ?? "/";
 
-        if(normalizedPath == "" || normalizedPath == ".") normalizedPath = "/";
+        if(normalizedPath is "" or ".") normalizedPath = "/";
 
         // Root directory - return cached entries
         if(normalizedPath == "/" || string.Equals(normalizedPath, "/", StringComparison.OrdinalIgnoreCase))
@@ -195,7 +195,7 @@ public sealed partial class AtheOS
     /// <summary>Checks if an i-node represents a directory</summary>
     /// <param name="inode">The inode to check</param>
     /// <returns>True if the inode is a directory, false otherwise</returns>
-    static bool IsDirectory(Inode inode) =>
+    static bool IsDirectory(in Inode inode) =>
 
         // In AtheOS, the mode field contains Unix-style permission bits
         // S_IFDIR = 0x4000 (octal 040000)

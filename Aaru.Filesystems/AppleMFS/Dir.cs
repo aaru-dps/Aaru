@@ -142,7 +142,7 @@ public sealed partial class AppleMFS
             if(_bootBlocks != null) contents.Add("$Boot");
         }
 
-        contents.Sort();
+        contents.Sort(StringComparer.Ordinal);
 
         node = new AppleMfsDirNode
         {

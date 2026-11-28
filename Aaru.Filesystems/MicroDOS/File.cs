@@ -227,7 +227,7 @@ public sealed partial class MicroDOS
     /// <summary>Converts a MicroDOS directory entry to a FileEntryInfo structure</summary>
     /// <param name="entry">The MicroDOS directory entry</param>
     /// <returns>The FileEntryInfo structure</returns>
-    static FileEntryInfo EntryToFileEntryInfo(DirectoryEntry entry)
+    static FileEntryInfo EntryToFileEntryInfo(in DirectoryEntry entry)
     {
         var info = new FileEntryInfo
         {

@@ -51,7 +51,7 @@ public sealed partial class SFS
         // Normalize the path
         string normalizedPath = path ?? "";
 
-        if(normalizedPath == "" || normalizedPath == "." || normalizedPath == "/") return ErrorNumber.InvalidArgument;
+        if(normalizedPath is "" or "." or "/") return ErrorNumber.InvalidArgument;
 
         // Get file stat to validate it's a symlink
         ErrorNumber errno = Stat(normalizedPath, out FileEntryInfo stat);
@@ -122,7 +122,7 @@ public sealed partial class SFS
         // Normalize the path
         string normalizedPath = path ?? "";
 
-        if(normalizedPath == "" || normalizedPath == "." || normalizedPath == "/") return ErrorNumber.IsDirectory;
+        if(normalizedPath is "" or "." or "/") return ErrorNumber.IsDirectory;
 
         // Get file stat to validate it's a file and get its size
         ErrorNumber errno = Stat(normalizedPath, out FileEntryInfo stat);
@@ -271,7 +271,7 @@ public sealed partial class SFS
         // Normalize the path
         string normalizedPath = path ?? "/";
 
-        if(normalizedPath == "" || normalizedPath == ".") normalizedPath = "/";
+        if(normalizedPath is "" or ".") normalizedPath = "/";
 
         // Root directory handling
         if(normalizedPath == "/" || string.Equals(normalizedPath, "/", StringComparison.OrdinalIgnoreCase))

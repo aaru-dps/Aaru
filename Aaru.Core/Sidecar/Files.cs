@@ -96,10 +96,10 @@ public sealed partial class Sidecar
 
         filesystem.CloseDir(node);
 
-        if(files.Count > 0) contents.Files = files.Where(static f => f != null).OrderBy(static f => f.Name).ToList();
+        if(files.Count > 0) contents.Files = files.Where(static f => f != null).OrderBy(static f => f.Name, StringComparer.Ordinal).ToList();
 
         if(directories.Count > 0)
-            contents.Directories = directories.Where(static d => d != null).OrderBy(static d => d.Name).ToList();
+            contents.Directories = directories.Where(static d => d != null).OrderBy(static d => d.Name, StringComparer.Ordinal).ToList();
 
         return contents;
     }
@@ -165,10 +165,10 @@ public sealed partial class Sidecar
             }
         }
 
-        if(files.Count > 0) directory.Files = files.Where(static f => f != null).OrderBy(static f => f.Name).ToList();
+        if(files.Count > 0) directory.Files = files.Where(static f => f != null).OrderBy(static f => f.Name, StringComparer.Ordinal).ToList();
 
         if(directories.Count > 0)
-            directory.Directories = directories.Where(static d => d != null).OrderBy(static d => d.Name).ToList();
+            directory.Directories = directories.Where(static d => d != null).OrderBy(static d => d.Name, StringComparer.Ordinal).ToList();
 
         return directory;
     }
@@ -272,7 +272,7 @@ public sealed partial class Sidecar
             });
         }
 
-        if(xattrTypes.Count > 0) file.ExtendedAttributes = xattrTypes.OrderBy(static x => x.Name).ToList();
+        if(xattrTypes.Count > 0) file.ExtendedAttributes = xattrTypes.OrderBy(static x => x.Name, StringComparer.Ordinal).ToList();
 
         return file;
     }

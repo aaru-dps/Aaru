@@ -290,7 +290,7 @@ public sealed partial class NILFS2
 
         _blockSize = (uint)(1 << (int)(_superblock.log_block_size + 10));
 
-        if(_blockSize < NILFS2_MIN_BLOCK_SIZE || _blockSize > NILFS2_MAX_BLOCK_SIZE)
+        if(_blockSize is < NILFS2_MIN_BLOCK_SIZE or > NILFS2_MAX_BLOCK_SIZE)
         {
             AaruLogging.Debug(MODULE_NAME, "Invalid block size: {0}", _blockSize);
 

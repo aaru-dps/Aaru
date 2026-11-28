@@ -209,7 +209,7 @@ public sealed partial class VxFS
                           : Marshal.ByteArrayToStructureLittleEndian<SuperBlock>(sb);
 
         // Validate superblock
-        if(_superblock.vs_version < 2 || _superblock.vs_version > 4)
+        if(_superblock.vs_version is < 2 or > 4)
         {
             AaruLogging.Debug(MODULE_NAME, "Unsupported VxFS version: {0}", _superblock.vs_version);
 

@@ -40,7 +40,7 @@ public sealed partial class F2FS
     /// </summary>
     bool IsValidDataBlockAddress(uint blkAddr)
     {
-        if(blkAddr == NULL_ADDR || blkAddr == NEW_ADDR || blkAddr == COMPRESS_ADDR) return false;
+        if(blkAddr is NULL_ADDR or NEW_ADDR or COMPRESS_ADDR) return false;
 
         return blkAddr >= _superblock.main_blkaddr && blkAddr < _maxBlockAddr;
     }

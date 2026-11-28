@@ -247,7 +247,7 @@ public sealed partial class UDF
     /// <summary>
     ///     Gets backup time from the *UDF Backup named stream
     /// </summary>
-    DateTime? GetBackupTimeFromStreams(LongAllocationDescriptor streamDirIcb)
+    DateTime? GetBackupTimeFromStreams(in LongAllocationDescriptor streamDirIcb)
     {
         ErrorNumber errno = ReadNamedStreams(streamDirIcb, out List<UdfNamedStream> streams);
 

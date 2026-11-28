@@ -61,7 +61,7 @@ public sealed partial class PascalPlugin
             contents.Add("$Boot");
         }
 
-        contents.Sort();
+        contents.Sort(StringComparer.Ordinal);
 
         node = new PascalDirNode
         {

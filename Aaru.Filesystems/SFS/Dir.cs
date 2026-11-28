@@ -50,7 +50,7 @@ public sealed partial class SFS
         // Normalize the path
         string normalizedPath = path ?? "/";
 
-        if(normalizedPath == "" || normalizedPath == ".") normalizedPath = "/";
+        if(normalizedPath is "" or ".") normalizedPath = "/";
 
         // Root directory - return cached entries
         if(normalizedPath == "/" || string.Equals(normalizedPath, "/", StringComparison.OrdinalIgnoreCase))

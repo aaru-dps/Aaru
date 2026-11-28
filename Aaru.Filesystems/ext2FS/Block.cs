@@ -44,7 +44,7 @@ public sealed partial class ext2FS
     /// <param name="inode">The inode with traditional block pointers</param>
     /// <param name="blockList">List to add blocks to</param>
     /// <returns>Error number indicating success or failure</returns>
-    ErrorNumber GetIndirectBlocks(Inode inode, List<(ulong physicalBlock, uint length, bool unwritten)> blockList)
+    ErrorNumber GetIndirectBlocks(in Inode inode, List<(ulong physicalBlock, uint length, bool unwritten)> blockList)
     {
         ulong fileSize   = (ulong)inode.size_high << 32 | inode.size_lo;
         var   blocksUsed = (uint)((fileSize + _blockSize - 1) / _blockSize);
@@ -553,7 +553,7 @@ public sealed partial class ext2FS
     /// <param name="fileSize">The file size in bytes</param>
     /// <param name="inlineData">The assembled inline data</param>
     /// <returns>Error number indicating success or failure</returns>
-    ErrorNumber GetInlineData(uint inodeNumber, Inode inode, ulong fileSize, out byte[] inlineData)
+    ErrorNumber GetInlineData(uint inodeNumber, in Inode inode, ulong fileSize, out byte[] inlineData)
     {
         inlineData = null;
 

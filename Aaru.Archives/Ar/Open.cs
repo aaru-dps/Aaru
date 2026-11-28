@@ -49,7 +49,7 @@ public sealed partial class Ar
         {
             byte b = buffer[i];
 
-            if(b < (byte)'0' || b > (byte)'9')
+            if(b is < (byte)'0' or > (byte)'9')
             {
                 if(hasDigit) break;
 
@@ -73,7 +73,7 @@ public sealed partial class Ar
         {
             byte b = buffer[i];
 
-            if(b < (byte)'0' || b > (byte)'7')
+            if(b is < (byte)'0' or > (byte)'7')
             {
                 if(hasDigit) break;
 

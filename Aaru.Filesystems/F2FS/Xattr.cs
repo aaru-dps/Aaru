@@ -203,7 +203,7 @@ public sealed partial class F2FS
     ///     Reads all extended attribute data for an inode, combining inline xattr and xattr block
     ///     into a single buffer matching the kernel's read_all_xattrs() logic.
     /// </summary>
-    ErrorNumber ReadAllXattrs(Inode inode, byte[] nodeBlock, out byte[] xattrData, out int xattrSize)
+    ErrorNumber ReadAllXattrs(in Inode inode, byte[] nodeBlock, out byte[] xattrData, out int xattrSize)
     {
         xattrData = null;
         xattrSize = 0;

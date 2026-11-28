@@ -91,7 +91,7 @@ public sealed partial class BeFS
 
         // Read the symlink target from the data stream
         // The target is stored as a null-terminated string
-        if(inode.data.size <= 0 || inode.data.size > 4096)
+        if(inode.data.size is <= 0 or > 4096)
         {
             AaruLogging.Debug(MODULE_NAME, "Invalid symlink data size: {0}", inode.data.size);
 
@@ -134,8 +134,8 @@ public sealed partial class BeFS
         AaruLogging.Debug(MODULE_NAME, "Stat: path='{0}'", path);
 
         // Normalize and parse the path
-        string normalizedPath                                            = path ?? "/";
-        if(normalizedPath == "" || normalizedPath == ".") normalizedPath = "/";
+        string normalizedPath                          = path ?? "/";
+        if(normalizedPath is "" or ".") normalizedPath = "/";
 
         // Root directory handling
         if(normalizedPath == "/" || string.Equals(normalizedPath, "/", StringComparison.OrdinalIgnoreCase))

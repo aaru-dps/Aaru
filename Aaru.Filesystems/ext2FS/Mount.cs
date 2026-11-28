@@ -256,7 +256,7 @@ public sealed partial class ext2FS
 
         _blockSize = EXT4_MIN_BLOCK_SIZE << (int)_superblock.block_size;
 
-        if(_blockSize < EXT4_MIN_BLOCK_SIZE || _blockSize > EXT4_MAX_BLOCK_SIZE)
+        if(_blockSize is < EXT4_MIN_BLOCK_SIZE or > EXT4_MAX_BLOCK_SIZE)
         {
             AaruLogging.Debug(MODULE_NAME, "Invalid block size: {0}", _blockSize);
 

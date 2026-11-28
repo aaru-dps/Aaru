@@ -72,7 +72,7 @@ static class IrdParser
 
         byte version = data[4];
 
-        if(version < 6 || version > 9) return false;
+        if(version is < 6 or > 9) return false;
 
         ird.Version = version;
         var pos = 5;

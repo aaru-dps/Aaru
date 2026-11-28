@@ -115,7 +115,7 @@ public sealed partial class PFS
         if(errno != ErrorNumber.NoError) return errno;
 
         // Check if it's a file
-        if(entry.Type == EntryType.Directory || entry.Type == EntryType.HardLinkDir)
+        if(entry.Type is EntryType.Directory or EntryType.HardLinkDir)
         {
             AaruLogging.Debug(MODULE_NAME, "OpenFile: '{0}' is a directory", path);
 
@@ -292,7 +292,7 @@ public sealed partial class PFS
         // Normalize the path
         string normalizedPath = path ?? "/";
 
-        if(normalizedPath == "" || normalizedPath == ".") normalizedPath = "/";
+        if(normalizedPath is "" or ".") normalizedPath = "/";
 
         // Root directory
         if(normalizedPath == "/" || string.Equals(normalizedPath, "/", StringComparison.OrdinalIgnoreCase))

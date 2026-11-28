@@ -109,7 +109,7 @@ public sealed partial class Qrst
 
         long payloadLen = stream.Length - headerSize;
 
-        if(payloadLen <= 0 || payloadLen > int.MaxValue) return ErrorNumber.InvalidArgument;
+        if(payloadLen is <= 0 or > int.MaxValue) return ErrorNumber.InvalidArgument;
 
         var compressed = new byte[payloadLen];
         stream.Seek(headerSize, SeekOrigin.Begin);

@@ -52,7 +52,7 @@ static partial class MainClass
             return;
         }
 
-        devices = devices.OrderBy(static d => d.Path).ToArray();
+        devices = devices.OrderBy(static d => d.Path, StringComparer.Ordinal).ToArray();
 
         while(true)
         {

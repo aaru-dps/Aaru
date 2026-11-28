@@ -210,7 +210,7 @@ public sealed partial class UFSPlugin
         {
             var eaLength = BitConverter.ToUInt32(eaData, pos);
 
-            if(eaLength < 7 || eaLength == 0) break;
+            if(eaLength is < 7 or 0) break;
 
             if(pos + (int)eaLength > eaData.Length) break;
 
@@ -262,7 +262,7 @@ public sealed partial class UFSPlugin
         {
             var eaLength = BitConverter.ToUInt32(eaData, pos);
 
-            if(eaLength < 7 || eaLength == 0) break;
+            if(eaLength is < 7 or 0) break;
 
             if(pos + (int)eaLength > eaData.Length) break;
 

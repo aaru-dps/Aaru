@@ -664,7 +664,7 @@ public sealed partial class NTFS
         {
             int len = lengths[sym];
 
-            if(len == 0 || len > 16) continue;
+            if(len is 0 or > 16) continue;
 
             int huffCode = nextCode[len]++;
 

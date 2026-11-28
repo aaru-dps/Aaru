@@ -298,7 +298,7 @@ public sealed partial class AmigaDOSPlugin
         // Normalize the path
         string normalizedPath = path ?? "/";
 
-        if(normalizedPath == "" || normalizedPath == ".") normalizedPath = "/";
+        if(normalizedPath is "" or ".") normalizedPath = "/";
 
         // Root directory
         if(normalizedPath == "/" || string.Equals(normalizedPath, "/", StringComparison.OrdinalIgnoreCase))

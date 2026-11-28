@@ -483,7 +483,7 @@ public sealed partial class ext2FS
     /// <param name="inode">The inode structure</param>
     /// <param name="inodeNumber">The inode number</param>
     /// <returns>The file entry info</returns>
-    FileEntryInfo InodeToFileEntryInfo(Inode inode, uint inodeNumber)
+    FileEntryInfo InodeToFileEntryInfo(in Inode inode, uint inodeNumber)
     {
         ulong fileSize = (ulong)inode.size_high << 32 | inode.size_lo;
 

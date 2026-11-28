@@ -94,7 +94,7 @@ public sealed partial class JFS
         {
             int slotIdx = (sbyte)extensionData[stblOffset + i];
 
-            if(slotIdx < 0 || slotIdx >= DTROOTMAXSLOT) continue;
+            if(slotIdx is < 0 or >= DTROOTMAXSLOT) continue;
 
             int slotOffset = dtOffset + slotIdx * DTSLOTSIZE;
 
@@ -146,7 +146,7 @@ public sealed partial class JFS
         {
             int slotIdx = (sbyte)extensionData[stblOffset + i];
 
-            if(slotIdx < 0 || slotIdx >= DTROOTMAXSLOT) continue;
+            if(slotIdx is < 0 or >= DTROOTMAXSLOT) continue;
 
             int slotOffset = dtOffset + slotIdx * DTSLOTSIZE;
 

@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Aaru.CommonTypes;
@@ -197,7 +198,7 @@ public static class Partitions
 
         Partition[] childArray = childPartitions.OrderBy(static part => part.Start)
                                                 .ThenBy(static part => part.Length)
-                                                .ThenBy(static part => part.Scheme)
+                                                .ThenBy(static part => part.Scheme, StringComparer.Ordinal)
                                                 .ToArray();
 
         for(long i = 0; i < childArray.LongLength; i++) childArray[i].Sequence = (ulong)i;

@@ -65,7 +65,7 @@ public sealed partial class TheDuplicator
 
         long cylLen = (long)hdr.numSec * hdr.numHeads * SECTOR_SIZE;
 
-        if(cylLen <= 0 || cylLen > int.MaxValue) return false;
+        if(cylLen is <= 0 or > int.MaxValue) return false;
 
         // Read the cylinder map.
         int cylMapLen = hdr.numCyls * CYLINFO_SIZE;

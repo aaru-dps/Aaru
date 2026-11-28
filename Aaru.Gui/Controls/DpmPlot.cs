@@ -1576,7 +1576,7 @@ public sealed class DpmPlot : Control
     /// <summary>Format with enough decimals to tell apart ticks a step apart</summary>
     static string TickFormat(double step)
     {
-        if(step <= 0 || double.IsNaN(step)) return "G4";
+        if(step is <= 0 or double.NaN) return "G4";
 
         int decimals = Math.Clamp((int)Math.Ceiling(-Math.Log10(step)), 0, 9);
 

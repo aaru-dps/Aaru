@@ -283,7 +283,7 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
                                                                    DisplayName = info.DisplayName
                                                                }))
                                                .AsParallel()
-                                               .OrderBy(static m => m.DisplayName))
+                                               .OrderBy(static m => m.DisplayName, StringComparer.CurrentCulture))
             Encodings.Add(model);
 
         Track1PregapVisible = mediaType switch

@@ -60,7 +60,7 @@ public sealed partial class MDFS
 
         if(!entry.IsDirectory && entry.ResourceLength > 0) xattrs.Add(Xattrs.XATTR_APPLE_RESOURCE_FORK);
 
-        xattrs.Sort();
+        xattrs.Sort(StringComparer.Ordinal);
 
         return ErrorNumber.NoError;
     }

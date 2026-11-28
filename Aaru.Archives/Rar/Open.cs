@@ -533,7 +533,7 @@ public sealed partial class Rar
         var filetime = BitConverter.ToInt64(buf8, 0);
 
         // Reject out of range values instead of throwing
-        if(filetime < 0 || filetime > MAX_FILETIME) return false;
+        if(filetime is < 0 or > MAX_FILETIME) return false;
 
         time = DateTime.FromFileTimeUtc(filetime);
 

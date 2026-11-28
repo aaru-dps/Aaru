@@ -249,7 +249,7 @@ public sealed partial class Ace
         // First 15 bits = decompressed length
         var commentLen = (int)ReadBits(15);
 
-        if(commentLen <= 0 || commentLen > 32768) return null;
+        if(commentLen is <= 0 or > 32768) return null;
 
         if(!ReadWidths(mainWidths, mainSymbols, COMMENT_MAX_CODE_WIDTH, COMMENT_MAX_MAIN_CODE)) return null;
 

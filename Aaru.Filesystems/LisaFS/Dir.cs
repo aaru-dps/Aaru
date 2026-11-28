@@ -353,7 +353,7 @@ public sealed partial class LisaFS
             contents.Add("$");
         }
 
-        contents.Sort();
+        contents.Sort(StringComparer.Ordinal);
 
         node = new LisaDirNode
         {

@@ -186,7 +186,7 @@ public sealed partial class exFAT
 
             uint nextCluster = _fatEntries[currentCluster];
 
-            if(nextCluster >= 0xFFFFFFF8 || nextCluster == 0xFFFFFFF7) yield break;
+            if(nextCluster is >= 0xFFFFFFF8 or 0xFFFFFFF7) yield break;
 
             currentCluster = nextCluster;
         }

@@ -255,7 +255,7 @@ public sealed partial class PascalPlugin
             }
 
             // Validate LastBytes field (should be 1-512)
-            if(entry.LastBytes <= 0 || entry.LastBytes > 512)
+            if(entry.LastBytes is <= 0 or > 512)
             {
                 AaruLogging.Error("File '{0}' has invalid LastBytes value: {1} (expected 1-512)",
                                   fileName,
@@ -265,7 +265,7 @@ public sealed partial class PascalPlugin
             }
 
             // Validate file type
-            if(entry.EntryType < PascalFileKind.Bad || entry.EntryType > PascalFileKind.Secure)
+            if(entry.EntryType is < PascalFileKind.Bad or > PascalFileKind.Secure)
             {
                 AaruLogging.Error("File '{0}' has invalid file type: {1}", fileName, (int)entry.EntryType);
 

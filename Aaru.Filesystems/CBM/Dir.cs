@@ -51,7 +51,7 @@ public sealed partial class CBM
 
         var contents = _cache.Keys.ToList();
 
-        contents.Sort();
+        contents.Sort(StringComparer.Ordinal);
 
         node = new CbmDirNode
         {

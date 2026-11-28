@@ -41,7 +41,7 @@ public sealed partial class ext2FS
     /// <param name="inode">The inode with extent data in block[]</param>
     /// <param name="blockList">List to add blocks to</param>
     /// <returns>Error number indicating success or failure</returns>
-    ErrorNumber GetExtentBlocks(Inode inode, List<(ulong physicalBlock, uint length, bool unwritten)> blockList)
+    ErrorNumber GetExtentBlocks(in Inode inode, List<(ulong physicalBlock, uint length, bool unwritten)> blockList)
     {
         // The extent tree header and first extents/indexes are stored in inode.block[15]
         // which is 60 bytes. Reinterpret as a byte array.

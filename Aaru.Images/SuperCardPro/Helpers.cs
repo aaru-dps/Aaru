@@ -282,7 +282,7 @@ public sealed partial class SuperCardPro
 
         // Per SCP spec: Valid ASCII timestamp characters are 0x30-0x5F
         // But we should allow wider range for actual timestamp strings (printable ASCII)
-        if(firstByte < 0x20 || firstByte > 0x7E)
+        if(firstByte is < 0x20 or > 0x7E)
         {
             stream.Position = savedPosition;
 
@@ -306,7 +306,7 @@ public sealed partial class SuperCardPro
             if(b == 0) break; // Null terminator
 
             // Per SCP spec: ASCII characters - allow printable range
-            if(b < 0x20 || b > 0x7E) // Outside printable ASCII
+            if(b is < 0x20 or > 0x7E) // Outside printable ASCII
             {
                 stream.Position--; // Unread this byte
 

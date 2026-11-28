@@ -35,6 +35,7 @@
 // Copyright © 2026 Rebecca Wallander
 // ****************************************************************************/
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Aaru.CommonTypes;
@@ -178,7 +179,7 @@ public sealed partial class ZZZRawImage
 
         Partition[] childArray = childPartitions.OrderBy(static part => part.Start)
                                                 .ThenBy(static part => part.Length)
-                                                .ThenBy(static part => part.Scheme)
+                                                .ThenBy(static part => part.Scheme, StringComparer.Ordinal)
                                                 .ToArray();
 
         for(long i = 0; i < childArray.LongLength; i++)

@@ -302,7 +302,7 @@ public sealed partial class ODS
     /// <summary>Caches the root directory (MFD) contents.</summary>
     /// <param name="mfdHeader">File header of the MFD.</param>
     /// <returns>Error number indicating success or failure.</returns>
-    ErrorNumber CacheRootDirectory(FileHeader mfdHeader)
+    ErrorNumber CacheRootDirectory(in FileHeader mfdHeader)
     {
         _rootDirectoryCache = new Dictionary<string, CachedFile>();
 

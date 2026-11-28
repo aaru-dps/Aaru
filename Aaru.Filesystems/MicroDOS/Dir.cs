@@ -93,7 +93,7 @@ public sealed partial class MicroDOS
     /// <summary>Processes a single directory entry and adds it to cache if valid</summary>
     /// <param name="entry">The directory entry to process</param>
     /// <param name="entriesRead">Counter for entries read (incremented for valid entries)</param>
-    void ProcessDirectoryEntry(DirectoryEntry entry, ref int entriesRead)
+    void ProcessDirectoryEntry(in DirectoryEntry entry, ref int entriesRead)
     {
         // Skip deleted entries
         if(entry.status == (byte)FileStatus.Deleted) return;

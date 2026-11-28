@@ -681,7 +681,7 @@ public partial class Convert
 
             _ngcwPartSysEnd[p] = fstOffsetP + fstSizeP;
 
-            if(fstSizeP == 0 || fstSizeP >= 64 * 1024 * 1024) continue;
+            if(fstSizeP is 0 or >= 64 * 1024 * 1024) continue;
 
             // Read FST from the partition (decrypting groups as needed)
             var  fstP    = new byte[fstSizeP];

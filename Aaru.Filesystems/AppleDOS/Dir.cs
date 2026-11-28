@@ -125,7 +125,7 @@ public sealed partial class AppleDOS
             contents.Add("$Vtoc");
         }
 
-        contents.Sort();
+        contents.Sort(StringComparer.Ordinal);
 
         node = new AppleDosDirNode
         {

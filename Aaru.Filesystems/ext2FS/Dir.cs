@@ -152,7 +152,7 @@ public sealed partial class ext2FS
     /// <param name="inodeNumber">The inode number</param>
     /// <param name="entries">Dictionary of filename to inode number, without "." and ".."</param>
     /// <returns>Error number indicating success or failure</returns>
-    ErrorNumber GetCachedDirectoryEntries(Inode inode, uint inodeNumber, out Dictionary<string, uint> entries)
+    ErrorNumber GetCachedDirectoryEntries(in Inode inode, uint inodeNumber, out Dictionary<string, uint> entries)
     {
         if(_directoryCache.TryGetValue(inodeNumber, out entries)) return ErrorNumber.NoError;
 
@@ -181,7 +181,7 @@ public sealed partial class ext2FS
     /// <param name="size">The directory size in bytes</param>
     /// <param name="entries">Dictionary of filename to inode number</param>
     /// <returns>Error number indicating success or failure</returns>
-    ErrorNumber ReadDirectoryEntries(Inode inode, uint inodeNumber, ulong size, out Dictionary<string, uint> entries)
+    ErrorNumber ReadDirectoryEntries(in Inode inode, uint inodeNumber, ulong size, out Dictionary<string, uint> entries)
     {
         entries = new Dictionary<string, uint>(StringComparer.Ordinal);
 
@@ -290,7 +290,7 @@ public sealed partial class ext2FS
             // If recLen == 0xFFFF or recLen == 0, it means "rest of block"
             uint actualRecLen = recLen;
 
-            if(recLen == 0xFFFF || recLen == 0)
+            if(recLen is 0xFFFF or 0)
                 actualRecLen = _blockSize - offset % _blockSize;
             else if(_blockSize > 65536)
             {

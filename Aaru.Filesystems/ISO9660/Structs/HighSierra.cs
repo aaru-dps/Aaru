@@ -37,7 +37,7 @@ namespace Aaru.Filesystems;
 
 public sealed partial class ISO9660
 {
-    static DecodedVolumeDescriptor DecodeVolumeDescriptor(HighSierraPrimaryVolumeDescriptor pvd)
+    static DecodedVolumeDescriptor DecodeVolumeDescriptor(in HighSierraPrimaryVolumeDescriptor pvd)
     {
         var decodedVd = new DecodedVolumeDescriptor
         {

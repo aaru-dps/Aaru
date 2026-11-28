@@ -90,7 +90,7 @@ public sealed partial class LisaFS
         // On debug mode allow sector tags to be accessed as an xattr
         if(_debug) xattrs.Add(Xattrs.XATTR_APPLE_LISA_TAGS);
 
-        xattrs.Sort();
+        xattrs.Sort(StringComparer.Ordinal);
 
         return ErrorNumber.NoError;
     }

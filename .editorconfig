@@ -1450,6 +1450,8 @@ indent_size  = 4
 tab_width    = 4
 
 [*.{cs,vb}]
+# Conflicts with RCS1242/EPS02: passing non-readonly structs by 'in' forces defensive copies
+dotnet_diagnostic.eps05.severity  = none
 # Many identifiers use names that cannot have real meanings
 dotnet_diagnostic.ca1704.severity = none
 # Only flags copies of BCL/third-party structs (ReadOnlySpan, ByteSize, IncrementalValuesProvider) that are cheap and by design

@@ -39,7 +39,7 @@ namespace Aaru.Filesystems;
 
 public sealed partial class ISO9660
 {
-    static DecodedVolumeDescriptor DecodeVolumeDescriptor(PrimaryVolumeDescriptor pvd, Encoding encoding = null)
+    static DecodedVolumeDescriptor DecodeVolumeDescriptor(in PrimaryVolumeDescriptor pvd, Encoding encoding = null)
     {
         encoding ??= Encoding.ASCII;
 

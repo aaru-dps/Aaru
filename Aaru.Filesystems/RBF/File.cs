@@ -49,7 +49,7 @@ public sealed partial class RBF
         // Normalize the path
         string normalizedPath = path ?? "/";
 
-        if(normalizedPath == "" || normalizedPath == ".") normalizedPath = "/";
+        if(normalizedPath is "" or ".") normalizedPath = "/";
 
         // Root directory handling
         if(normalizedPath == "/")
@@ -88,7 +88,7 @@ public sealed partial class RBF
             string component = pathComponents[i];
 
             // Skip . and ..
-            if(component == "." || component == "..") continue;
+            if(component is "." or "..") continue;
 
             // Find the component in current directory
             if(!currentDirectory.TryGetValue(component, out CachedDirectoryEntry entry)) return ErrorNumber.NoSuchFile;
@@ -154,7 +154,7 @@ public sealed partial class RBF
         // Normalize the path
         string normalizedPath = path ?? "";
 
-        if(normalizedPath == "" || normalizedPath == "." || normalizedPath == "/") return ErrorNumber.IsDirectory;
+        if(normalizedPath is "" or "." or "/") return ErrorNumber.IsDirectory;
 
         // Remove leading slash and split path
         string pathWithoutLeadingSlash = normalizedPath.StartsWith("/", StringComparison.Ordinal)
@@ -175,7 +175,7 @@ public sealed partial class RBF
             string component = pathComponents[i];
 
             // Skip . and ..
-            if(component == "." || component == "..") continue;
+            if(component is "." or "..") continue;
 
             // Find the component in current directory
             if(!currentDirectory.TryGetValue(component, out CachedDirectoryEntry entry)) return ErrorNumber.NoSuchFile;

@@ -134,7 +134,7 @@ public sealed partial class Zip
             _stream.Position = entry.DataOffset; // locheaderoffset stored temporarily in DataOffset
             uint localSig = reader.ReadUInt32();
 
-            if(localSig == LOCAL_HEADER_SIG || localSig == EOCD_SIG)
+            if(localSig is LOCAL_HEADER_SIG or EOCD_SIG)
             {
                 reader.ReadUInt16(); // version needed
                 reader.ReadUInt16(); // flags
@@ -620,7 +620,7 @@ public sealed partial class Zip
                             entry.SymlinkTarget = Encoding.UTF8.GetString(linkTarget);
                             entry.IsSymlink     = true;
                         }
-                        else if((fileType == S_IFBLK || fileType == S_IFCHR) && remaining >= 8)
+                        else if(fileType is S_IFBLK or S_IFCHR && remaining >= 8)
                         {
                             uint major = reader.ReadUInt32();
                             uint minor = reader.ReadUInt32();
@@ -656,7 +656,7 @@ public sealed partial class Zip
 
                         entry.IsSymlink = true;
                     }
-                    else if(fileType == S_IFBLK || fileType == S_IFCHR) entry.DeviceNo = sizDev;
+                    else if(fileType is S_IFBLK or S_IFCHR) entry.DeviceNo = sizDev;
 
                     break;
                 }

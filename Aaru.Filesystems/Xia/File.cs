@@ -89,7 +89,7 @@ public sealed partial class Xia
         }
 
         // Validate symlink size
-        if(inode.i_size <= 0 || inode.i_size > XIAFS_NAME_LEN)
+        if(inode.i_size is <= 0 or > XIAFS_NAME_LEN)
         {
             AaruLogging.Debug(MODULE_NAME, "ReadLink: invalid symlink size {0}", inode.i_size);
 
@@ -318,7 +318,7 @@ public sealed partial class Xia
         // Normalize path
         string normalizedPath = path ?? "/";
 
-        if(normalizedPath == "" || normalizedPath == ".") normalizedPath = "/";
+        if(normalizedPath is "" or ".") normalizedPath = "/";
 
         // Root directory handling
         if(normalizedPath == "/" || string.Equals(normalizedPath, "/", StringComparison.OrdinalIgnoreCase))

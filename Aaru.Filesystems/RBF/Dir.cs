@@ -47,7 +47,7 @@ public sealed partial class RBF
         // Normalize the path
         string normalizedPath = path ?? "/";
 
-        if(normalizedPath == "" || normalizedPath == ".") normalizedPath = "/";
+        if(normalizedPath is "" or ".") normalizedPath = "/";
 
         // Root directory
         if(normalizedPath == "/")
@@ -82,7 +82,7 @@ public sealed partial class RBF
             string component = pathComponents[i];
 
             // Skip . and ..
-            if(component == "." || component == "..") continue;
+            if(component is "." or "..") continue;
 
             // Find the component in current directory
             if(!currentDirectory.TryGetValue(component, out CachedDirectoryEntry entry)) return ErrorNumber.NoSuchFile;

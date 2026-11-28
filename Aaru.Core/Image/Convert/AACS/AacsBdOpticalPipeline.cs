@@ -35,7 +35,7 @@ internal static class AacsBdOpticalPipeline
     /// <returns>Error number.</returns>
     internal static ErrorNumber Run(IOpticalMediaImage inputOptical, IWritableOpticalImage outputOptical, uint batchCount,
                                     bool force, ref bool aborted, byte[][] decryptedCpsUnitKeys,
-                                    Func<ulong, bool> allowDecryptLba, Ui ui)
+                                    Func<ulong, bool> allowDecryptLba, in Ui ui)
     {
         ui.OnInitProgress?.Invoke();
         ui.OnInitProgress2?.Invoke();
@@ -176,7 +176,7 @@ internal static class AacsBdOpticalPipeline
     /// <returns>Error number.</returns>
     static ErrorNumber FlushPendingOnReadSkip(IWritableOpticalImage outputOptical, ref List<byte[]> pending,
                                               ref List<ulong> pendingLba, ref List<SectorStatus> pendingSt, bool force,
-                                              Ui ui)
+                                              in Ui ui)
     {
         if(pending.Count == 0) return ErrorNumber.NoError;
 
@@ -215,7 +215,7 @@ internal static class AacsBdOpticalPipeline
                                             byte[] sector, ulong lba, bool allowDecrypt, SectorStatus readStatus,
                                             ref List<byte[]> pending,
                                             ref List<ulong> pendingLba, ref List<SectorStatus> pendingSt, bool force,
-                                            Ui ui)
+                                            in Ui ui)
     {
         if(!allowDecrypt)
         {
@@ -264,7 +264,7 @@ internal static class AacsBdOpticalPipeline
     /// <returns>Error number.</returns>
     static ErrorNumber FlushCompleteUnit(IWritableOpticalImage outputOptical, byte[][] decryptedCpsUnitKeys,
                                          ref List<byte[]> pending, ref List<ulong> pendingLba,
-                                         ref List<SectorStatus> pendingSt, bool force, Ui ui)
+                                         ref List<SectorStatus> pendingSt, bool force, in Ui ui)
     {
         byte[] unit = new byte[AacsStreamDecrypt.AlignedUnitLen];
         Buffer.BlockCopy(pending[0], 0, unit, 0, AacsStreamDecrypt.SectorLen);
@@ -321,7 +321,7 @@ internal static class AacsBdOpticalPipeline
     /// <param name="ui">UI.</param>
     /// <returns>Error number.</returns>
     static ErrorNumber WriteSectorsFromBuffer(IWritableOpticalImage outputOptical, byte[] unit, ulong firstLba,
-                                              SectorStatus[] threeStatuses, bool force, Ui ui)
+                                              SectorStatus[] threeStatuses, bool force, in Ui ui)
     {
         bool result = outputOptical.WriteSectors(unit, firstLba, false, 3, threeStatuses);
 
@@ -356,7 +356,7 @@ internal static class AacsBdOpticalPipeline
     /// <returns>Error number.</returns>
     static ErrorNumber FlushPendingAsDumped(IWritableOpticalImage outputOptical, ref List<byte[]> pending,
                                             ref List<ulong> pendingLba, ref List<SectorStatus> pendingSt, bool force,
-                                            Ui ui)
+                                            in Ui ui)
     {
         for(int i = 0; i < pending.Count; i++)
         {
@@ -383,7 +383,7 @@ internal static class AacsBdOpticalPipeline
     /// <param name="ui">UI.</param>
     /// <returns>Error number.</returns>
     static ErrorNumber WriteThree(IWritableOpticalImage outputOptical, byte[] a, byte[] b, byte[] c, ulong firstLba,
-                                  SectorStatus sa, SectorStatus sb, SectorStatus sc, bool force, Ui ui)
+                                  SectorStatus sa, SectorStatus sb, SectorStatus sc, bool force, in Ui ui)
     {
         byte[] buf = new byte[AacsStreamDecrypt.AlignedUnitLen];
         Buffer.BlockCopy(a, 0, buf, 0, AacsStreamDecrypt.SectorLen);
@@ -404,7 +404,7 @@ internal static class AacsBdOpticalPipeline
     /// <param name="ui">UI.</param>
     /// <returns>Error number.</returns>
     static ErrorNumber WriteOne(IWritableOpticalImage outputOptical, ulong lba, byte[] sector, SectorStatus status,
-                                bool force, Ui ui)
+                                bool force, in Ui ui)
     {
         bool result = outputOptical.WriteSector(sector, lba, false, status);
 
@@ -439,7 +439,7 @@ internal static class AacsBdOpticalPipeline
     /// <returns>Error number.</returns>
     static ErrorNumber FlushPendingAtTrackEnd(IWritableOpticalImage outputOptical, ref List<byte[]> pending,
                                               ref List<ulong> pendingLba, ref List<SectorStatus> pendingSt, bool force,
-                                              Ui ui)
+                                              in Ui ui)
     {
         if(pending.Count == 0) return ErrorNumber.NoError;
 

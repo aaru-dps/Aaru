@@ -121,7 +121,7 @@ public sealed partial class BOFS
             {
                 if(!_rootDirectoryCache.TryGetValue(fileName, out FileEntry entry)) return ErrorNumber.NoSuchFile;
 
-                if(entry.FileType == 0 || entry.FileType == -1) return ErrorNumber.NoSuchExtendedAttribute;
+                if(entry.FileType is 0 or -1) return ErrorNumber.NoSuchExtendedAttribute;
 
                 byte[] fileTypeBytes = BitConverter.GetBytes(entry.FileType);
 
@@ -146,7 +146,7 @@ public sealed partial class BOFS
 
             if(lookupErr != ErrorNumber.NoError) return ErrorNumber.NoSuchFile;
 
-            if(entry.FileType == 0 || entry.FileType == -1) return ErrorNumber.NoSuchExtendedAttribute;
+            if(entry.FileType is 0 or -1) return ErrorNumber.NoSuchExtendedAttribute;
 
             byte[] fileTypeBytes = BitConverter.GetBytes(entry.FileType);
 

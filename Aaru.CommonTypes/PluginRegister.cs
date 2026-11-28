@@ -55,7 +55,7 @@ public class PluginRegister
     {
         get
         {
-            SortedDictionary<string, IByteAddressableImage> byteAddressableImages = new();
+            SortedDictionary<string, IByteAddressableImage> byteAddressableImages = new(StringComparer.Ordinal);
 
             foreach(IByteAddressableImage plugin in _serviceProvider.GetServices<IByteAddressableImage>())
                 byteAddressableImages[plugin.Name.ToLower()] = plugin;
@@ -69,7 +69,7 @@ public class PluginRegister
     {
         get
         {
-            SortedDictionary<string, IBaseWritableImage> mediaImages = new();
+            SortedDictionary<string, IBaseWritableImage> mediaImages = new(StringComparer.Ordinal);
 
             foreach(IBaseWritableImage plugin in _serviceProvider.GetServices<IBaseWritableImage>())
                 mediaImages[plugin.Name.ToLower()] = plugin;
@@ -83,7 +83,7 @@ public class PluginRegister
     {
         get
         {
-            SortedDictionary<string, IWritableFloppyImage> floppyImages = new();
+            SortedDictionary<string, IWritableFloppyImage> floppyImages = new(StringComparer.Ordinal);
 
             foreach(IWritableFloppyImage plugin in _serviceProvider.GetServices<IWritableFloppyImage>())
                 floppyImages[plugin.Name.ToLower()] = plugin;
@@ -97,7 +97,7 @@ public class PluginRegister
     {
         get
         {
-            SortedDictionary<string, IFloppyImage> floppyImages = new();
+            SortedDictionary<string, IFloppyImage> floppyImages = new(StringComparer.Ordinal);
 
             foreach(IFloppyImage plugin in _serviceProvider.GetServices<IFloppyImage>())
                 floppyImages[plugin.Name.ToLower()] = plugin;
@@ -111,7 +111,7 @@ public class PluginRegister
     {
         get
         {
-            SortedDictionary<string, IMediaImage> mediaImages = new();
+            SortedDictionary<string, IMediaImage> mediaImages = new(StringComparer.Ordinal);
 
             foreach(IMediaImage plugin in _serviceProvider.GetServices<IMediaImage>())
                 mediaImages[plugin.Name.ToLower()] = plugin;
@@ -125,7 +125,7 @@ public class PluginRegister
     {
         get
         {
-            SortedDictionary<string, IReadOnlyFilesystem> readOnlyFilesystems = new();
+            SortedDictionary<string, IReadOnlyFilesystem> readOnlyFilesystems = new(StringComparer.Ordinal);
 
             foreach(IReadOnlyFilesystem plugin in _serviceProvider.GetServices<IReadOnlyFilesystem>())
                 readOnlyFilesystems[plugin.Name.ToLower()] = plugin;
@@ -139,7 +139,7 @@ public class PluginRegister
     {
         get
         {
-            SortedDictionary<string, IFilesystem> filesystems = new();
+            SortedDictionary<string, IFilesystem> filesystems = new(StringComparer.Ordinal);
 
             foreach(IFilesystem plugin in _serviceProvider.GetServices<IFilesystem>())
                 filesystems[plugin.Name.ToLower()] = plugin;
@@ -153,7 +153,7 @@ public class PluginRegister
     {
         get
         {
-            SortedDictionary<string, IArchive> archives = new();
+            SortedDictionary<string, IArchive> archives = new(StringComparer.Ordinal);
 
             foreach(IArchive plugin in _serviceProvider.GetServices<IArchive>())
                 archives[plugin.Name.ToLower()] = plugin;
@@ -167,7 +167,7 @@ public class PluginRegister
     {
         get
         {
-            SortedDictionary<string, IPartition> partitions = new();
+            SortedDictionary<string, IPartition> partitions = new(StringComparer.Ordinal);
 
             foreach(IPartition plugin in _serviceProvider.GetServices<IPartition>())
                 partitions[plugin.Name.ToLower()] = plugin;
@@ -181,7 +181,7 @@ public class PluginRegister
     {
         get
         {
-            SortedDictionary<string, IFilter> filters = new();
+            SortedDictionary<string, IFilter> filters = new(StringComparer.Ordinal);
 
             foreach(IFilter plugin in _serviceProvider.GetServices<IFilter>()) filters[plugin.Name.ToLower()] = plugin;
 
@@ -194,7 +194,7 @@ public class PluginRegister
     {
         get
         {
-            SortedDictionary<string, IChecksum> checksums = new();
+            SortedDictionary<string, IChecksum> checksums = new(StringComparer.Ordinal);
 
             foreach(IChecksum plugin in _serviceProvider.GetServices<IChecksum>())
                 checksums[plugin.Name.ToLower()] = plugin;

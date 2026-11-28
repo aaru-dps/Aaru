@@ -62,7 +62,7 @@ public sealed partial class EFS
         // The first extent's offset field contains the number of indirect extents
         var numIndirectExtents = (int)inode.di_extents[0].Offset;
 
-        if(numIndirectExtents <= 0 || numIndirectExtents > EFS_DIRECTEXTENTS)
+        if(numIndirectExtents is <= 0 or > EFS_DIRECTEXTENTS)
             numIndirectExtents = 1; // Fix up for old kernels
 
         extents = new Extent[inode.di_numextents];

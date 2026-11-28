@@ -302,7 +302,7 @@ public sealed partial class XFS
 
         if(errno != ErrorNumber.NoError) return errno;
 
-        if(inode.di_size <= 0 || inode.di_size > 1024)
+        if(inode.di_size is <= 0 or > 1024)
         {
             AaruLogging.Debug(MODULE_NAME, "ReadLink: invalid symlink size {0}", inode.di_size);
 

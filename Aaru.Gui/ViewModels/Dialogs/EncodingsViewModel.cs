@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
@@ -71,7 +72,7 @@ public sealed class EncodingsViewModel : ViewModelBase
 
             Dispatcher.UIThread.Invoke(() =>
             {
-                foreach(EncodingModel encoding in encodings.OrderBy(static t => t.DisplayName)) Encodings.Add(encoding);
+                foreach(EncodingModel encoding in encodings.OrderBy(static t => t.DisplayName, StringComparer.CurrentCulture)) Encodings.Add(encoding);
             });
         });
     }

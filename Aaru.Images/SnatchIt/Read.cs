@@ -75,7 +75,7 @@ public sealed partial class SnatchIt
 
             var blkSz = (ushort)(blkSzBuf[0] | blkSzBuf[1] << 8);
 
-            if(blkSz == 0 || blkSz >= 0x8000) return ErrorNumber.InvalidArgument;
+            if(blkSz is 0 or >= 0x8000) return ErrorNumber.InvalidArgument;
 
             if((blkSz - 1) % CP2_TRACK_HEADER_SIZE != 0) return ErrorNumber.InvalidArgument;
 

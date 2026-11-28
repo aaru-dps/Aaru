@@ -640,13 +640,11 @@ public sealed partial class ZZZRawImage
 
         // Check for HD DVD video discs: .iso extension, size divisible by 2048, contains HVDVD_TS folder
         // Needed for identifying the correct AACS path, so we don't misidentify it as a BD video disc
-        if(_extension                  == ".iso" &&
-           _imageInfo.SectorSize       == 2048   &&
-           _imageInfo.ImageSize % 2048 == 0      &&
-           _imageInfo.Sectors          > 0       &&
-           (_imageInfo.MediaType == MediaType.BDR   ||
-            _imageInfo.MediaType == MediaType.BDRXL ||
-            _imageInfo.MediaType == MediaType.DVDPR) &&
+        if(_extension                  == ".iso"                                       &&
+           _imageInfo.SectorSize       == 2048                                         &&
+           _imageInfo.ImageSize % 2048 == 0                                            &&
+           _imageInfo.Sectors          > 0                                             &&
+           _imageInfo.MediaType is MediaType.BDR or MediaType.BDRXL or MediaType.DVDPR &&
            TryDetectHdDvdVideoIso())
             _imageInfo.MediaType = MediaType.HDDVDROM;
 

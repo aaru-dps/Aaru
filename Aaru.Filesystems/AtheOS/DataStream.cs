@@ -41,7 +41,7 @@ public sealed partial class AtheOS
     /// <param name="length">The number of bytes to read</param>
     /// <param name="buffer">Output buffer containing the read data</param>
     /// <returns>Error code indicating success or failure</returns>
-    ErrorNumber ReadFromDataStream(DataStream dataStream, long position, int length, out byte[] buffer)
+    ErrorNumber ReadFromDataStream(in DataStream dataStream, long position, int length, out byte[] buffer)
     {
         buffer = null;
 
@@ -75,7 +75,7 @@ public sealed partial class AtheOS
     }
 
     /// <summary>Reads from direct blocks in the data stream</summary>
-    ErrorNumber ReadDataStreamDirect(DataStream dataStream, long position, int length, out byte[] buffer)
+    ErrorNumber ReadDataStreamDirect(in DataStream dataStream, long position, int length, out byte[] buffer)
     {
         buffer = null;
         uint sectorSize = _imagePlugin.Info.SectorSize;
@@ -165,7 +165,7 @@ public sealed partial class AtheOS
     }
 
     /// <summary>Reads from indirect blocks in the data stream</summary>
-    ErrorNumber ReadDataStreamIndirect(DataStream dataStream, long position, int length, out byte[] buffer)
+    ErrorNumber ReadDataStreamIndirect(in DataStream dataStream, long position, int length, out byte[] buffer)
     {
         buffer = null;
         uint sectorSize = _imagePlugin.Info.SectorSize;
@@ -272,7 +272,7 @@ public sealed partial class AtheOS
     }
 
     /// <summary>Reads from double-indirect blocks in the data stream</summary>
-    ErrorNumber ReadDataStreamDoubleIndirect(DataStream dataStream, long position, int length, out byte[] buffer)
+    ErrorNumber ReadDataStreamDoubleIndirect(in DataStream dataStream, long position, int length, out byte[] buffer)
     {
         buffer = null;
         uint sectorSize = _imagePlugin.Info.SectorSize;

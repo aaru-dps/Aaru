@@ -354,7 +354,7 @@ public sealed partial class NTFS
         {
             var attrType = (AttributeType)BitConverter.ToUInt32(recordData, offset);
 
-            if(attrType == AttributeType.End || attrType == AttributeType.Unused) break;
+            if(attrType is AttributeType.End or AttributeType.Unused) break;
 
             var attrLength = BitConverter.ToUInt32(recordData, offset + 4);
 

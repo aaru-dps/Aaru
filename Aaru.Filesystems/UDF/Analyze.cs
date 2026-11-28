@@ -115,7 +115,7 @@ public sealed partial class UDF
         return ErrorNumber.NoError;
     }
 
-    ErrorNumber AddOverlappingFile(string path, string stream, LongAllocationDescriptor icb,
+    ErrorNumber AddOverlappingFile(string path, string stream, in LongAllocationDescriptor icb,
                                    IReadOnlyList<(ulong Start, ulong End)> sectorExtents, List<FileSectorInfo> files)
     {
         ErrorNumber errno = ReadSectorFromPartition(icb.extentLocation.logicalBlockNumber,
@@ -156,7 +156,7 @@ public sealed partial class UDF
         return AddNamedStreams(path, fileEntryInfo.StreamDirectoryICB, sectorExtents, files);
     }
 
-    ErrorNumber AddNamedStreams(string path, LongAllocationDescriptor streamDirectoryIcb,
+    ErrorNumber AddNamedStreams(string path, in LongAllocationDescriptor streamDirectoryIcb,
                                 IReadOnlyList<(ulong Start, ulong End)> sectorExtents, List<FileSectorInfo> files)
     {
         ErrorNumber errno = ReadNamedStreams(streamDirectoryIcb, out List<UdfNamedStream> streams);
@@ -178,7 +178,7 @@ public sealed partial class UDF
     }
 
     List<(ulong Start, ulong End)> FindOverlappingExtents(UdfFileEntryInfo info, byte[] feBuffer,
-                                                          ushort partitionReferenceNumber, LongAllocationDescriptor icb,
+                                                          ushort partitionReferenceNumber, in LongAllocationDescriptor icb,
                                                           IReadOnlyList<(ulong Start, ulong End)> sectorExtents)
     {
         List<(ulong Start, ulong End)> overlaps = [];

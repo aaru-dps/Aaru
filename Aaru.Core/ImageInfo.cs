@@ -217,7 +217,7 @@ public static class ImageInfo
             AaruLogging.WriteLine(Localization.Core.Contains_0_readable_media_tags_WithMarkup,
                                   imageFormat.Info.ReadableMediaTags.Count);
 
-            foreach(MediaTagType tag in imageFormat.Info.ReadableMediaTags.OrderBy(static t => t.Humanize()))
+            foreach(MediaTagType tag in imageFormat.Info.ReadableMediaTags.OrderBy(static t => t.Humanize(), StringComparer.Ordinal))
                 AaruLogging.WriteLine("[italic][rosybrown]{0}[/][/]", Markup.Escape(tag.Humanize()));
         }
 
@@ -226,7 +226,7 @@ public static class ImageInfo
             AaruLogging.WriteLine(Localization.Core.Contains_0_readable_sector_tags_WithMarkup,
                                   imageFormat.Info.ReadableSectorTags.Count);
 
-            foreach(SectorTagType tag in imageFormat.Info.ReadableSectorTags.OrderBy(static t => t.Humanize()))
+            foreach(SectorTagType tag in imageFormat.Info.ReadableSectorTags.OrderBy(static t => t.Humanize(), StringComparer.Ordinal))
                 AaruLogging.WriteLine("[italic][rosybrown]{0}[/][/]", Markup.Escape(tag.Humanize()));
         }
 

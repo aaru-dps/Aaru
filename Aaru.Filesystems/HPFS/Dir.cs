@@ -60,7 +60,7 @@ public sealed partial class HPFS
             {
                 Path     = "/",
                 Position = 0,
-                Entries = _rootDirectoryCache.OrderBy(static k => k.Key)
+                Entries = _rootDirectoryCache.OrderBy(static k => k.Key, StringComparer.Ordinal)
                                              .Select(static kvp => (kvp.Key, kvp.Value))
                                              .ToArray()
             };
@@ -105,9 +105,9 @@ public sealed partial class HPFS
 
                 node = new HpfsDirNode
                 {
-                    Path = normalizedPath,
+                    Path     = normalizedPath,
                     Position = 0,
-                    Entries = dirEntries.OrderBy(static k => k.Key).Select(static kvp => (kvp.Key, kvp.Value)).ToArray()
+                    Entries  = dirEntries.OrderBy(static k => k.Key, StringComparer.Ordinal).Select(static kvp => (kvp.Key, kvp.Value)).ToArray()
                 };
 
                 return ErrorNumber.NoError;

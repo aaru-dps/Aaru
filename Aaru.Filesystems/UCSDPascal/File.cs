@@ -82,7 +82,7 @@ public sealed partial class PascalPlugin
         // LastBytes should be 1-512; 0 is invalid but treated as 512 (full block used)
         int lastBytes = entry.LastBytes;
 
-        if(lastBytes <= 0 || lastBytes > 512) lastBytes = 512;
+        if(lastBytes is <= 0 or > 512) lastBytes = 512;
 
         return (entry.LastBlock - entry.FirstBlock - 1) * blockSize + lastBytes;
     }

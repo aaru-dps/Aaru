@@ -161,8 +161,8 @@ public sealed partial class BeFS
         inode = default(bfs_inode);
 
         // Normalize and parse the path
-        string normalizedPath                                            = path ?? "/";
-        if(normalizedPath == "" || normalizedPath == ".") normalizedPath = "/";
+        string normalizedPath                          = path ?? "/";
+        if(normalizedPath is "" or ".") normalizedPath = "/";
 
         // Root directory
         if(normalizedPath == "/" || string.Equals(normalizedPath, "/", StringComparison.OrdinalIgnoreCase))

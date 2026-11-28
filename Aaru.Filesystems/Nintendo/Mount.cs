@@ -381,7 +381,7 @@ public sealed partial class NintendoPlugin
 
         var totalEntries = BigEndianBitConverter.ToUInt32(rootEntryData, 8);
 
-        if(totalEntries == 0 || totalEntries > 100000) return null;
+        if(totalEntries is 0 or > 100000) return null;
 
         ulong nameTableOffset = entriesOffset + (ulong)totalEntries * 0x10;
 

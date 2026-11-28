@@ -208,7 +208,7 @@ public sealed partial class QNX4
     /// <param name="inode">The directory inode entry</param>
     /// <param name="entries">Dictionary of filename to inode entry</param>
     /// <returns>Error code indicating success or failure</returns>
-    ErrorNumber ReadDirectoryEntries(qnx4_inode_entry inode, out Dictionary<string, qnx4_inode_entry> entries)
+    ErrorNumber ReadDirectoryEntries(in qnx4_inode_entry inode, out Dictionary<string, qnx4_inode_entry> entries)
     {
         entries = new Dictionary<string, qnx4_inode_entry>();
 

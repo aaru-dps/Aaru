@@ -71,7 +71,7 @@ public sealed partial class QNX4
     /// <summary>Converts a QNX4 inode entry to a FileEntryInfo structure</summary>
     /// <param name="inode">The QNX4 inode entry</param>
     /// <returns>The FileEntryInfo structure</returns>
-    static FileEntryInfo InodeToFileEntryInfo(qnx4_inode_entry inode)
+    static FileEntryInfo InodeToFileEntryInfo(in qnx4_inode_entry inode)
     {
         var info = new FileEntryInfo
         {

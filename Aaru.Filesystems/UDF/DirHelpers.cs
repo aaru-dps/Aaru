@@ -43,7 +43,7 @@ public sealed partial class UDF
     /// <param name="icb">ICB of the directory</param>
     /// <param name="entries">Dictionary of directory entries keyed by filename</param>
     /// <returns>Error number</returns>
-    ErrorNumber ReadDirectoryContents(LongAllocationDescriptor icb, out Dictionary<string, UdfDirectoryEntry> entries)
+    ErrorNumber ReadDirectoryContents(in LongAllocationDescriptor icb, out Dictionary<string, UdfDirectoryEntry> entries)
     {
         // Case-sensitive: UDF volumes can contain sibling names differing only in case
         entries = [];
@@ -148,7 +148,7 @@ public sealed partial class UDF
     /// <param name="adType">Allocation descriptor type (0-3)</param>
     /// <param name="data">The file data</param>
     /// <returns>Error number</returns>
-    ErrorNumber ReadFileData(FileEntry  fileEntry, byte[] feBuffer, byte adType, ushort partitionReferenceNumber,
+    ErrorNumber ReadFileData(in FileEntry  fileEntry, byte[] feBuffer, byte adType, ushort partitionReferenceNumber,
                              out byte[] data)
     {
         data = null;
@@ -886,7 +886,7 @@ public sealed partial class UDF
     /// <param name="streamDirIcb">The stream directory ICB</param>
     /// <param name="streams">List of named streams</param>
     /// <returns>Error number</returns>
-    ErrorNumber ReadNamedStreams(LongAllocationDescriptor streamDirIcb, out List<UdfNamedStream> streams)
+    ErrorNumber ReadNamedStreams(in LongAllocationDescriptor streamDirIcb, out List<UdfNamedStream> streams)
     {
         streams = [];
 

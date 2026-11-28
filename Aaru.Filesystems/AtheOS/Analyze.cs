@@ -83,7 +83,7 @@ public sealed partial class AtheOS
 
 #endregion
 
-    ErrorNumber TraverseDirectoryForAffectedSectors(string path, long directoryInodeAddress, Inode directoryInode,
+    ErrorNumber TraverseDirectoryForAffectedSectors(string path, long directoryInodeAddress, in Inode directoryInode,
                                                     IReadOnlyList<(ulong Start, ulong End)> sectorExtents,
                                                     List<FileSectorInfo> files, UpdateProgressHandler updateProgress,
                                                     PulseProgressHandler pulseProgress)
@@ -140,7 +140,7 @@ public sealed partial class AtheOS
         return ErrorNumber.NoError;
     }
 
-    ErrorNumber GetDirectoryEntries(long                         directoryInodeAddress, Inode directoryInode,
+    ErrorNumber GetDirectoryEntries(long                         directoryInodeAddress, in Inode directoryInode,
                                     out Dictionary<string, long> entries)
     {
         long rootBlockAddress = (long)_superblock.root_dir_ag * _superblock.blocks_per_ag + _superblock.root_dir_start;
@@ -155,7 +155,7 @@ public sealed partial class AtheOS
         return ParseDirectoryBTree(directoryInode.data, out entries);
     }
 
-    ErrorNumber AddOverlappingFile(string                                  path, long inodeAddress, Inode inode,
+    ErrorNumber AddOverlappingFile(string                                  path, long inodeAddress, in Inode inode,
                                    IReadOnlyList<(ulong Start, ulong End)> sectorExtents, List<FileSectorInfo> files)
     {
         if(inode.data.size <= 0) return ErrorNumber.NoError;
@@ -177,7 +177,7 @@ public sealed partial class AtheOS
         return ErrorNumber.NoError;
     }
 
-    ErrorNumber FindOverlappingExtents(DataStream dataStream, IReadOnlyList<(ulong Start, ulong End)> sectorExtents,
+    ErrorNumber FindOverlappingExtents(in DataStream dataStream, IReadOnlyList<(ulong Start, ulong End)> sectorExtents,
                                        out List<(ulong Start, ulong End)> overlaps)
     {
         overlaps = [];

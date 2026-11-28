@@ -96,7 +96,7 @@ public sealed partial class F2FS
     }
 
     /// <summary>Parses inline dentry from the inode's node block</summary>
-    void ParseInlineDentry(Inode inode, byte[] nodeBlock, Dictionary<string, uint> entries)
+    void ParseInlineDentry(in Inode inode, byte[] nodeBlock, Dictionary<string, uint> entries)
     {
         // For inline dentry, the data is stored in the inode's i_addr area
         // The inline data starts after the extra attribute area (if present) + reserved word
@@ -148,7 +148,7 @@ public sealed partial class F2FS
     }
 
     /// <summary>Parses regular (non-inline) dentry blocks from the inode's data blocks</summary>
-    ErrorNumber ParseRegularDentry(Inode inode, Dictionary<string, uint> entries)
+    ErrorNumber ParseRegularDentry(in Inode inode, Dictionary<string, uint> entries)
     {
         // Number of data blocks = ceil(i_size / blockSize)
         ulong nPages = (inode.i_size + _blockSize - 1) / _blockSize;
@@ -216,7 +216,7 @@ public sealed partial class F2FS
             var ino     = BitConverter.ToUInt32(data, deOffset + 4);
             var nameLen = BitConverter.ToUInt16(data, deOffset + 8);
 
-            if(nameLen == 0 || nameLen > F2FS_NAME_LEN)
+            if(nameLen is 0 or > F2FS_NAME_LEN)
             {
                 bitPos++;
 

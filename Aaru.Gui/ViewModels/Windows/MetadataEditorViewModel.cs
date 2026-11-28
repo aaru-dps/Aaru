@@ -175,18 +175,18 @@ public sealed partial class MetadataEditorViewModel : ViewModelBase
     [NotNull]
     public IEnumerable<LocalizedEnumValue<ReleaseType>> AvailableReleaseTypes => LocalizedEnumHelper
        .GetLocalizedValues<ReleaseType>()
-       .OrderBy(static x => x.Description);
+       .OrderBy(static x => x.Description, StringComparer.CurrentCulture);
     [NotNull]
     public IEnumerable<LocalizedEnumValue<Language>> AvailableLanguages =>
-        LocalizedEnumHelper.GetLocalizedValues<Language>().OrderBy(static x => x.Description);
+        LocalizedEnumHelper.GetLocalizedValues<Language>().OrderBy(static x => x.Description, StringComparer.CurrentCulture);
     [NotNull]
     public IEnumerable<LocalizedEnumValue<Architecture>> AvailableArchitectures => LocalizedEnumHelper
        .GetLocalizedValues<Architecture>()
-       .OrderBy(static x => x.Description);
+       .OrderBy(static x => x.Description, StringComparer.CurrentCulture);
     [NotNull]
     public IEnumerable<LocalizedEnumValue<BarcodeType>> AvailableBarcodeTypes => LocalizedEnumHelper
        .GetLocalizedValues<BarcodeType>()
-       .OrderBy(static x => x.Description);
+       .OrderBy(static x => x.Description, StringComparer.CurrentCulture);
 
     void LoadMetadata([NotNull] string path)
     {

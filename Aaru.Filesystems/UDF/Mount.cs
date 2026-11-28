@@ -408,7 +408,7 @@ public sealed partial class UDF
     ///     Parses partition maps from the Logical Volume Descriptor to identify
     ///     Type 1, Virtual, and Sparable partitions.
     /// </summary>
-    ErrorNumber ParsePartitionMaps(LogicalVolumeDescriptor                 lvd,
+    ErrorNumber ParsePartitionMaps(in LogicalVolumeDescriptor                 lvd,
                                    Dictionary<ushort, PartitionDescriptor> partitionDescriptors)
     {
         _partitionMap         = [];

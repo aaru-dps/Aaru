@@ -386,7 +386,7 @@ public static class AacsKeyResolver
 
         try
         {
-            if(node.Length <= 0 || node.Length > 10 * 1024 * 1024)
+            if(node.Length is <= 0 or > 10 * 1024 * 1024)
                 return false;
 
             byte[] buf = new byte[node.Length];
@@ -438,7 +438,7 @@ public static class AacsKeyResolver
 
                         try
                         {
-                            if(node.Length <= 0 || node.Length > 10 * 1024 * 1024)
+                            if(node.Length is <= 0 or > 10 * 1024 * 1024)
                                 continue;
 
                             byte[] buf = new byte[node.Length];

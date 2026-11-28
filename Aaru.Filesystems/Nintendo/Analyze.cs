@@ -188,11 +188,11 @@ public sealed partial class NintendoPlugin
                                    BI2_BIN_VIRTUAL_INDEX  => BI2_BIN_OFFSET,
 
                                    // Wii FST entries store file offsets divided by 4
-                                   _ when entryIndex >= 0 => _isWii
-                                                                 ? (ulong)partition.FstEntries[entryIndex]
-                                                                      .OffsetOrParent <<
-                                                                   2
-                                                                 : partition.FstEntries[entryIndex].OffsetOrParent,
+                                   >= 0 => _isWii
+                                               ? (ulong)partition.FstEntries[entryIndex]
+                                                                 .OffsetOrParent <<
+                                                 2
+                                               : partition.FstEntries[entryIndex].OffsetOrParent,
                                    _ => 0UL
                                };
 
@@ -201,7 +201,7 @@ public sealed partial class NintendoPlugin
                            DOL_VIRTUAL_INDEX      => partition.DolSize,
                            BOOT_BIN_VIRTUAL_INDEX => BOOT_BIN_SIZE,
                            BI2_BIN_VIRTUAL_INDEX  => BI2_BIN_SIZE,
-                           _ when entryIndex >= 0 => partition.FstEntries[entryIndex].SizeOrNext,
+                           >= 0                   => partition.FstEntries[entryIndex].SizeOrNext,
                            _                      => 0UL
                        };
 

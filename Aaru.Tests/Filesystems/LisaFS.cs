@@ -26,6 +26,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -288,6 +289,6 @@ public class LisaFs() : ReadOnlyFilesystemTest("lisafs")
 
         fs.CloseDir(node).Should().Be(ErrorNumber.NoError, imagePath);
 
-        return entries.OrderBy(static entry => entry).ToList();
+        return entries.OrderBy(static entry => entry, StringComparer.Ordinal).ToList();
     }
 }
