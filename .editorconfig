@@ -1495,3 +1495,8 @@ resharper_normalize_tag_names = false
 [Aaru.Database/Migrations/**.cs]
 generated_code = true
 dotnet_diagnostic.IL2026.severity = none
+
+# Ports of reference C decompressors: assignments in conditions and empty loop bodies are the original idiom
+[{Aaru.Compression/TeleDiskLzh.cs,Aaru.Images/Dxp/Lh1.cs,Aaru.Images/SXD/Lzh.cs}]
+dotnet_diagnostic.ph2089.severity = none
+dotnet_diagnostic.ph2097.severity = none
