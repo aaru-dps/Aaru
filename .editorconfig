@@ -1490,3 +1490,8 @@ dotnet_diagnostic.ph2031.severity = none
 
 [*.{razor}]
 resharper_normalize_tag_names = false
+
+# EF Core generated migrations: string-based HasOne() is how the tooling emits them (IL2026)
+[Aaru.Database/Migrations/**.cs]
+generated_code = true
+dotnet_diagnostic.IL2026.severity = none
