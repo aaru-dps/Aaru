@@ -61,7 +61,7 @@ public sealed partial class ZFS
 #region Nested type: DVA
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct DVA
+    readonly struct DVA
     {
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 2)]
         public readonly ulong[] word;
@@ -94,7 +94,7 @@ public sealed partial class ZFS
 
     /// <summary>This structure indicates which encoding method and endianness is used to encode the nvlist</summary>
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct NVS_Method
+    readonly struct NVS_Method
     {
         public readonly byte encoding;
         public readonly byte endian;
@@ -108,7 +108,7 @@ public sealed partial class ZFS
 
     /// <summary>This structure gives information about the encoded nvlist</summary>
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct NVS_XDR_Header
+    readonly struct NVS_XDR_Header
     {
         public readonly NVS_Method encodingAndEndian;
         public readonly uint       version;
@@ -120,7 +120,7 @@ public sealed partial class ZFS
 #region Nested type: SPA_BlockPointer
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct SPA_BlockPointer
+    readonly struct SPA_BlockPointer
     {
         /// <summary>Data virtual address</summary>
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 3)]
@@ -143,7 +143,7 @@ public sealed partial class ZFS
 #region Nested type: ZFS_Uberblock
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct ZFS_Uberblock
+    readonly struct ZFS_Uberblock
     {
         public readonly ulong            magic;
         public readonly ulong            spaVersion;
@@ -175,7 +175,7 @@ public sealed partial class ZFS
     ///     suppose.
     /// </summary>
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct ZIO_Empty
+    readonly struct ZIO_Empty
     {
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 472)]
         public readonly byte[] empty;

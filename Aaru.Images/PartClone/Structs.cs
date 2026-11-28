@@ -40,7 +40,7 @@ public sealed partial class PartClone
 
     /// <summary>PartClone v0001 disk image header, little-endian</summary>
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct Header
+    readonly struct Header
     {
         /// <summary>Magic, <see cref="PartClone._partCloneMagic" /></summary>
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 15)]
@@ -72,7 +72,7 @@ public sealed partial class PartClone
 
     /// <summary>PartClone v0002 image descriptor, little-endian. 110 bytes including trailing CRC-32.</summary>
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct HeaderV2
+    readonly struct HeaderV2
     {
         /// <summary>Magic, NUL terminated. The first 15 bytes match <see cref="PartClone._partCloneMagic" />.</summary>
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 16)]

@@ -341,7 +341,7 @@ public sealed class GuidPartitionTable : IPartition
 #region Nested type: Entry
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
-    struct Entry
+    readonly struct Entry
     {
         public readonly Guid  partitionType;
         public readonly Guid  partitionId;
@@ -357,7 +357,7 @@ public sealed class GuidPartitionTable : IPartition
 #region Nested type: Header
 
     [StructLayout(LayoutKind.Sequential)]
-    struct Header
+    readonly struct Header
     {
         public readonly ulong signature;
         public readonly uint  revision;

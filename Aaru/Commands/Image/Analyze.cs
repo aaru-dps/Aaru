@@ -921,7 +921,7 @@ sealed class AnalyzeCommand : Command<AnalyzeCommand.Settings>
 
 #region Nested type: AffectedExtent
 
-    struct AffectedExtent
+    readonly struct AffectedExtent
     {
         public AffectedExtent(AffectedSectorKind kind, ulong start, ulong end)
         {

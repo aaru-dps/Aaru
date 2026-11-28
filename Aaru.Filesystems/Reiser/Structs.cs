@@ -66,7 +66,7 @@ public sealed partial class Reiser
     ///     Located at offset 64 KiB from the start of the partition.
     /// </summary>
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct Superblock
+    readonly struct Superblock
     {
         /// <summary>Total number of blocks in the filesystem.</summary>
         public readonly uint block_count;

@@ -43,7 +43,7 @@ public sealed partial class Partimage
 #region Nested type: CCheck
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct CCheck
+    readonly struct CCheck
     {
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 4)]
         readonly byte[] cMagic;      // must be 'C','H','K'
@@ -56,7 +56,7 @@ public sealed partial class Partimage
 #region Nested type: CLocalHeader
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct CLocalHeader // size must be 16384 (adjust the reserved data)
+    readonly struct CLocalHeader // size must be 16384 (adjust the reserved data)
     {
         public readonly ulong qwBlockSize;
         public readonly ulong qwUsedBlocks;
@@ -77,7 +77,7 @@ public sealed partial class Partimage
 #region Nested type: CMainTail
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct CMainTail // size must be 16384 (adjust the reserved data)
+    readonly struct CMainTail // size must be 16384 (adjust the reserved data)
     {
         public readonly ulong qwCRC;
         public readonly uint  dwVolumeNumber;
@@ -91,7 +91,7 @@ public sealed partial class Partimage
 #region Nested type: CMbr
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct CMbr // must be 1024
+    readonly struct CMbr // must be 1024
     {
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = MBR_SIZE_WHOLE)]
         public readonly byte[] cData;
@@ -117,7 +117,7 @@ public sealed partial class Partimage
 
     /// <summary>Partimage disk image header, little-endian</summary>
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct Header
+    readonly struct Header
     {
         /// <summary>Magic, <see cref="Partimage._partimageMagic" /></summary>
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 32)]
@@ -140,7 +140,7 @@ public sealed partial class Partimage
 
     /// <summary>Partimage CMainHeader</summary>
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct MainHeader
+    readonly struct MainHeader
     {
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 512)]
         public readonly byte[] szFileSystem; // ext2fs, ntfs, reiserfs, ...

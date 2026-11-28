@@ -415,7 +415,7 @@ public static partial class DetectOS
 
     /// <summary>POSIX uname structure, size from OSX, big enough to handle extra fields</summary>
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
-    struct UtsName
+    readonly struct UtsName
     {
         /// <summary>System name</summary>
         [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]

@@ -40,7 +40,7 @@ public sealed partial class VMware
 #region Nested type: CowHeader
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct CowHeader
+    readonly struct CowHeader
     {
         public readonly uint magic;
         public readonly uint version;
@@ -91,7 +91,7 @@ public sealed partial class VMware
 #region Nested type: ExtentHeader
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    struct ExtentHeader
+    readonly struct ExtentHeader
     {
         public readonly uint  magic;
         public readonly uint  version;
