@@ -3,12 +3,12 @@
     <RootNamespace>Aaru.Gui</RootNamespace>
     <AssemblyName>Aaru.Gui</AssemblyName>
     <Title>Aaru Data Preservation Suite</Title>
-    <NoWarn>CS0649,CS0169</NoWarn>
+    <NoWarn>$(NoWarn);CS0649;CS0169</NoWarn>
     <Authors>Natalia Portillo &lt;claunia@claunia.com&gt;</Authors>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
-    <NoWarn>CS1591;CS1574</NoWarn>
+    <NoWarn>$(NoWarn);CS1591;CS1574</NoWarn>
   </PropertyGroup>
   <ItemGroup Condition=" '$(Configuration)' == 'Debug' ">
     <InternalsVisibleTo Include="Aaru.Tests"/>
