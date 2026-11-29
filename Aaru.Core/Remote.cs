@@ -39,6 +39,7 @@ using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using Aaru.CommonTypes.Metadata;
 using Aaru.Database;
@@ -195,7 +196,9 @@ public static class Remote
 
             Stream  data   = await response.Content.ReadAsStreamAsync();
             var     reader = new StreamReader(data);
-            SyncDto sync   = JsonSerializer.Deserialize<SyncDto>(await reader.ReadToEndAsync()) ?? new SyncDto();
+            SyncDto sync   = JsonSerializer.Deserialize(await reader.ReadToEndAsync(),
+                                                        SyncDtoJsonContext.Default.SyncDto) ??
+                             new SyncDto();
 
             if(create)
             {
@@ -597,3 +600,8 @@ public static class Remote
         }
     }
 }
+
+[JsonSerializable(typeof(SyncDto))]
+
+// ReSharper disable once PartialTypeWithSinglePart
+partial class SyncDtoJsonContext : JsonSerializerContext;

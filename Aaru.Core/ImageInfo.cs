@@ -318,16 +318,7 @@ public static class ImageInfo
 
         if(errno != ErrorNumber.NoError) return;
 
-        string jsonString = JsonSerializer.Serialize(mappings,
-                                                     new JsonSerializerOptions
-                                                     {
-                                                         WriteIndented          = true,
-                                                         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-                                                         Converters =
-                                                         {
-                                                             new JsonStringEnumConverter()
-                                                         }
-                                                     });
+        string jsonString = JsonSerializer.Serialize(mappings, LinearMemoryMapJsonContext.Default.LinearMemoryMap);
 
         AaruLogging.Information(Localization.Core.Mapping_WithMarkup);
         AaruLogging.Information(jsonString);
@@ -1033,3 +1024,11 @@ public static class ImageInfo
         }
     }
 }
+
+[JsonSourceGenerationOptions(WriteIndented = true,
+                             DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+                             UseStringEnumConverter = true)]
+[JsonSerializable(typeof(LinearMemoryMap))]
+
+// ReSharper disable once PartialTypeWithSinglePart
+partial class LinearMemoryMapJsonContext : JsonSerializerContext;

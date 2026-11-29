@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 
 namespace Aaru.Helpers.IO;
@@ -40,7 +41,8 @@ namespace Aaru.Helpers.IO;
 ///     slow and known trick of rewinding and forward reading until arriving the desired position.
 /// </summary>
 /// <inheritdoc />
-public sealed class ForcedSeekStream<T> : Stream where T : Stream
+public sealed class ForcedSeekStream<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] T>
+    : Stream where T : Stream
 {
     const    int        BUFFER_LEN = 1048576;
     readonly string     _backFile;

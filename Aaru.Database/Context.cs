@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System.Diagnostics.CodeAnalysis;
 using Aaru.Database.Models;
 using Microsoft.EntityFrameworkCore;
 using OperatingSystem = Aaru.Database.Models.OperatingSystem;
@@ -44,6 +45,9 @@ public sealed class AaruContext : DbContext
     /// <inheritdoc />
     /// <summary>Creates a database context with the specified options</summary>
     /// <param name="options">Options</param>
+    [UnconditionalSuppressMessage("Trimming",
+                                  "IL2026",
+                                  Justification = "EF Core uses reflection; Aaru is not trimmed")]
     public AaruContext(DbContextOptions options) : base(options) {}
 
     /// <summary>Statistics for archives</summary>

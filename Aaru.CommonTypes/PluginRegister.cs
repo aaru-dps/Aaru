@@ -32,6 +32,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
@@ -255,6 +256,9 @@ public class PluginRegister
     /// <summary>Gets the filter that allows to read the specified path</summary>
     /// <param name="path">Path</param>
     /// <returns>The filter that allows reading the specified path</returns>
+    [UnconditionalSuppressMessage("Trimming",
+                                  "IL2075",
+                                  Justification = "DI-registered filters keep their constructors")]
     public IFilter GetFilter(string path)
     {
         ITransactionTracer transaction = SentrySdk.StartTransaction("GetPlugin", "DetectFilter");
