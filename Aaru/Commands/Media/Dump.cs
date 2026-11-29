@@ -427,14 +427,14 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                         var sr = new StreamReader(settings.CicmXml);
 
                         // Bypassed by JSON source generator used above
-#pragma warning disable IL2026
+#pragma warning disable IL2026, CS0618
                         var sidecarXs = new XmlSerializer(typeof(CICMMetadataType));
-#pragma warning restore IL2026
+#pragma warning restore IL2026, CS0618
 
                         // Bypassed by JSON source generator used above
-#pragma warning disable IL2026
+#pragma warning disable IL2026, CS0618
                         sidecar = (CICMMetadataType)sidecarXs.Deserialize(sr);
-#pragma warning restore IL2026
+#pragma warning restore IL2026, CS0618
 
                         sr.Close();
                     }

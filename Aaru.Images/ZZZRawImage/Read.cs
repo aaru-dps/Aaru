@@ -1298,16 +1298,16 @@ public sealed partial class ZZZRawImage
             else if(File.Exists(basename + ".cicm.xml"))
             {
                 // The converter to AaruMetadata basically overcomes this (should?)
-#pragma warning disable IL2026
+#pragma warning disable IL2026, CS0618
                 var sidecarXs = new XmlSerializer(typeof(CICMMetadataType));
-#pragma warning restore IL2026
+#pragma warning restore IL2026, CS0618
 
                 var sr = new StreamReader(basename + ".cicm.xml");
 
                 // The converter to AaruMetadata basically overcomes this (should?)
-#pragma warning disable IL2026
+#pragma warning disable IL2026, CS0618
                 AaruMetadata = (CICMMetadataType)sidecarXs.Deserialize(sr);
-#pragma warning restore IL2026
+#pragma warning restore IL2026, CS0618
 
                 sr.Close();
             }

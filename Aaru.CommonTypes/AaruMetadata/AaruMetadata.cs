@@ -88,7 +88,9 @@ public class Metadata
     public List<AudioMedia>              AudioMedias              { get; set; }
 
     [Obsolete("Will be removed in Aaru 7")]
+#pragma warning disable CS0618 // Legacy CICM conversion, removed together in Aaru 7
     public static implicit operator Metadata(CICMMetadataType cicm)
+#pragma warning restore CS0618
     {
         if(cicm is null) return null;
 
