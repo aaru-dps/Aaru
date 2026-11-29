@@ -1504,3 +1504,7 @@ dotnet_diagnostic.ph2097.severity = none
 # Overridable device commands: implementations (e.g. remote devices) may replace the buffer, so it stays by reference
 [Aaru.Devices/Device/Commands.cs]
 dotnet_diagnostic.ph2083.severity = none
+
+# Tests assert the result of "as" casts with FluentAssertions before using it
+[Aaru.Tests/**.cs]
+dotnet_diagnostic.ph2101.severity = none
