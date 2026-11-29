@@ -254,7 +254,7 @@ public sealed partial class MediaScanViewModel : ViewModelBase
 
         Statistics.AddCommand("media-scan");
 
-        await WorkFinished();
+        await WorkFinishedAsync();
     }
 
     async void ScanSpeed(ulong sector, double currentSpeed) => await Dispatcher.UIThread.InvokeAsync(() =>
@@ -329,7 +329,7 @@ public sealed partial class MediaScanViewModel : ViewModelBase
             }
         });
 
-    async Task WorkFinished() => await Dispatcher.UIThread.InvokeAsync(() =>
+    async Task WorkFinishedAsync() => await Dispatcher.UIThread.InvokeAsync(() =>
     {
         StopVisible     = false;
         StartVisible    = true;
@@ -364,7 +364,7 @@ public sealed partial class MediaScanViewModel : ViewModelBase
         await MessageBoxManager.GetMessageBoxStandard(UI.Title_Error, text, ButtonEnum.Ok, Icon.Error)
                                .ShowWindowDialogAsync(_view);
 
-        await WorkFinished();
+        await WorkFinishedAsync();
     });
 #pragma warning restore AsyncFixer01
 

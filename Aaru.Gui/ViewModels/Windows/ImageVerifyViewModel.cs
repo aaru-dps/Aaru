@@ -171,10 +171,10 @@ public sealed partial class ImageVerifyViewModel : ViewModelBase
         Progress2Visible     = false;
 
         // TODO: Do not offer the option to use this form if the image does not support any kind of verification
-        _ = Task.Run(DoWork);
+        _ = Task.Run(DoWorkAsync);
     }
 
-    async Task DoWork()
+    async Task DoWorkAsync()
     {
         bool formatHasTracks;
         var  inputOptical           = _inputFormat as IOpticalMediaImage;

@@ -67,7 +67,7 @@ public sealed class SubdirectoryViewModel
     {
         Entries             = [];
         SelectedEntries     = [];
-        ExtractFilesCommand = new AsyncRelayCommand(ExtractFiles);
+        ExtractFilesCommand = new AsyncRelayCommand(ExtractFilesAsync);
         _model              = model;
         _view               = view;
 
@@ -132,7 +132,7 @@ public sealed class SubdirectoryViewModel
     public List<FileModel>                 SelectedEntries     { get; }
     public ICommand                        ExtractFilesCommand { get; }
 
-    async Task ExtractFiles()
+    async Task ExtractFilesAsync()
     {
         if(SelectedEntries.Count == 0) return;
 
