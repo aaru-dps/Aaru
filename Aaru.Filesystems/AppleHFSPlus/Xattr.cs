@@ -534,7 +534,7 @@ public sealed partial class AppleHFSPlus
         // Keyed range scan: descend to the file's first attribute record and walk forward until
         // the file CNID changes
         return SearchBTreeRange((uint n, out byte[] d) => ReadAttributeNode(n, attrBTreeHeader.nodeSize, out d),
-                                in attrBTreeHeader,
+                                attrBTreeHeader,
                                 MakeAttributeKeyComparer(fileID, "", 0),
                                 (nodeData, recordOffset) =>
                                 {
@@ -592,7 +592,7 @@ public sealed partial class AppleHFSPlus
         if(attrBTreeHeader.treeDepth == 0 || attrBTreeHeader.rootNode == 0) return ErrorNumber.NoSuchExtendedAttribute;
 
         ErrorNumber errno = SearchBTree((uint n, out byte[] d) => ReadAttributeNode(n, attrBTreeHeader.nodeSize, out d),
-                                        in attrBTreeHeader,
+                                        attrBTreeHeader,
                                         MakeAttributeKeyComparer(fileID, attrName, 0),
                                         out uint _,
                                         out byte[] leafNodeData,

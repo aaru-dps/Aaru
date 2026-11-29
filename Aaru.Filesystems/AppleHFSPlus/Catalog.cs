@@ -85,7 +85,7 @@ public sealed partial class AppleHFSPlus
     ///     not less than (parentID, name), then visits records forward until the visitor stops the walk.
     /// </summary>
     ErrorNumber SearchCatalogRange(uint parentID, string name, RecordVisitor visitor) =>
-        SearchBTreeRange(ReadCatalogNode, in _catalogBTreeHeader, MakeCatalogKeyComparer(parentID, name), visitor);
+        SearchBTreeRange(ReadCatalogNode, _catalogBTreeHeader, MakeCatalogKeyComparer(parentID, name), visitor);
 
     /// <summary>
     ///     Scans all catalog records of a directory (all keys with the given parent CNID) and adds folder and

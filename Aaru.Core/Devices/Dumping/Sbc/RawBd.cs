@@ -63,7 +63,7 @@ partial class Dump
     /// <param name="newTrim">Set if we need to start a trim</param>
     /// <param name="nominalNegativeSectors">Lead-in sectors to read when drive and format supports negative sectors</param>
     /// <param name="overflowSectors">Leadout sectors to read when drive and format supports overflow sectors</param>
-    void ReadRawBdData(in ulong     blocks, in uint maxBlocksToRead, in uint blockSize, DumpHardware currentTry,
+    void ReadRawBdData(ulong     blocks, uint maxBlocksToRead, uint blockSize, DumpHardware currentTry,
                        ExtentsULong extents, ref double currentSpeed, ref double minSpeed, ref double maxSpeed,
                        ref double   totalDuration, Reader scsiReader, MhddLog mhddLog, IbgLog ibgLog,
                        ref double   imageWriteDuration, ref bool newTrim, uint nominalNegativeSectors,

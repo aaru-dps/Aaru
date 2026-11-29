@@ -96,7 +96,7 @@ public sealed partial class AppleHFSPlus
         int extentRecordSize = Marshal.SizeOf(typeof(HFSPlusExtentRecord));
 
         return SearchBTreeRange(ReadExtentsFileNode,
-                                in _extentsFileHeader,
+                                _extentsFileHeader,
                                 MakeExtentKeyComparer(cnid, forkType, 0),
                                 (nodeData, recordOffset) =>
                                 {

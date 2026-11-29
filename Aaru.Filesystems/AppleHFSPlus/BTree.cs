@@ -122,7 +122,7 @@ public sealed partial class AppleHFSPlus
     ///     position is provided along with the record index (the insertion point when no exact match exists;
     ///     it may equal the leaf's record count, meaning the position is at the start of the next leaf).
     /// </summary>
-    ErrorNumber SearchBTree(NodeReader readNode, in BTHeaderRec header, KeyComparer compare, out uint leafNodeNumber,
+    ErrorNumber SearchBTree(NodeReader readNode, BTHeaderRec header, KeyComparer compare, out uint leafNodeNumber,
                             out byte[] leafNodeData, out int recordIndex, out bool exactMatch)
     {
         leafNodeNumber = 0;
@@ -205,7 +205,7 @@ public sealed partial class AppleHFSPlus
     ///     the visitor for each record. The walk stops when the visitor returns true, the leaf chain ends, or
     ///     more nodes than the tree contains have been visited (fLink cycle protection).
     /// </summary>
-    ErrorNumber EnumerateLeafRecords(NodeReader readNode,         in BTHeaderRec header, uint startLeafNode,
+    ErrorNumber EnumerateLeafRecords(NodeReader readNode,         BTHeaderRec header, uint startLeafNode,
                                      int        startRecordIndex, RecordVisitor  visitor)
     {
         uint currentNode  = startLeafNode;
@@ -246,10 +246,10 @@ public sealed partial class AppleHFSPlus
     ///     Performs a keyed range scan: descends the tree to the first record not less than the search key, then
     ///     enumerates records forward from that position until the visitor stops the walk.
     /// </summary>
-    ErrorNumber SearchBTreeRange(NodeReader readNode, in BTHeaderRec header, KeyComparer compare, RecordVisitor visitor)
+    ErrorNumber SearchBTreeRange(NodeReader readNode, BTHeaderRec header, KeyComparer compare, RecordVisitor visitor)
     {
         ErrorNumber errno = SearchBTree(readNode,
-                                        in header,
+                                        header,
                                         compare,
                                         out uint leafNodeNumber,
                                         out byte[] _,
@@ -260,7 +260,7 @@ public sealed partial class AppleHFSPlus
 
         if(errno != ErrorNumber.NoError) return errno;
 
-        return EnumerateLeafRecords(readNode, in header, leafNodeNumber, recordIndex, visitor);
+        return EnumerateLeafRecords(readNode, header, leafNodeNumber, recordIndex, visitor);
     }
 
     /// <summary>
