@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -139,7 +140,8 @@ public sealed partial class CisCopy
         byte tracks = diskType switch
                       {
                           DiskType.MD1DD8 or DiskType.MD1DD or DiskType.MD2DD8 or DiskType.MD2DD => 80,
-                          DiskType.MF2DD or DiskType.MD2HD or DiskType.MF2HD                     => 160
+                          DiskType.MF2DD or DiskType.MD2HD or DiskType.MF2HD                     => 160,
+                          _                                                                      => throw new ArgumentOutOfRangeException(nameof(diskType))
                       };
 
         var headStep = 1;

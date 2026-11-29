@@ -91,7 +91,8 @@ public sealed partial class CisCopy
                             DiskType.MD1DD8 or DiskType.MD2DD8                 => 8  * 512,
                             DiskType.MD1DD or DiskType.MD2DD or DiskType.MF2DD => 9  * 512,
                             DiskType.MD2HD                                     => 15 * 512,
-                            DiskType.MF2HD                                     => 18 * 512
+                            DiskType.MF2HD                                     => 18 * 512,
+                            _                                                  => throw new ArgumentOutOfRangeException(nameof(type))
                         };
 
         var headStep = 1;
