@@ -82,16 +82,16 @@ public sealed partial class Tar
 
         var sb = new StringBuilder();
         sb.AppendLine("[bold][blue]TAR archive:[/][/]");
-        sb.AppendFormat("[slateblue1]Format:[/] [teal]{0}[/]", formatName).AppendLine();
+        sb.Append($"[slateblue1]Format:[/] [teal]{formatName}[/]").AppendLine();
 
         if(Opened)
         {
-            sb.AppendFormat("[slateblue1]Number of entries:[/] [teal]{0}[/]", _entries.Count).AppendLine();
+            sb.Append($"[slateblue1]Number of entries:[/] [teal]{_entries.Count}[/]").AppendLine();
 
             long totalSize = _entries.Where(e => e.Type is TypeFlag.File or TypeFlag.AltFile or TypeFlag.Contiguous)
                                      .Sum(e => e.Size);
 
-            sb.AppendFormat("[slateblue1]Total data size:[/] [teal]{0} bytes[/]", totalSize).AppendLine();
+            sb.Append($"[slateblue1]Total data size:[/] [teal]{totalSize} bytes[/]").AppendLine();
         }
 
         information = sb.ToString();

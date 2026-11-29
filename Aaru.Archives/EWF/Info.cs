@@ -68,8 +68,8 @@ public sealed partial class EwfArchive
 
         var sb = new StringBuilder();
         sb.AppendLine("[bold][blue]EWF Logical Evidence File:[/][/]");
-        sb.AppendFormat("[slateblue1]Format:[/] [green]{0}[/]", _isV2 ? "EWF2 (Lx01)" : "EWF (L01)").AppendLine();
-        sb.AppendFormat("[slateblue1]Files:[/] [teal]{0}[/]",   _entries?.Count ?? 0).AppendLine();
+        sb.Append($"[slateblue1]Format:[/] [green]{(_isV2 ? "EWF2 (Lx01)" : "EWF (L01)")}[/]").AppendLine();
+        sb.Append($"[slateblue1]Files:[/] [teal]{_entries?.Count ?? 0}[/]").AppendLine();
 
         information = sb.ToString();
     }
