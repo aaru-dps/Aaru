@@ -196,13 +196,15 @@ public sealed class Spiral : IMediaGraph
                                   center.X + width  / 2f,
                                   center.Y + height / 2f);
 
-        var halfClip = new SKPath();
-        halfClip.AddRect(halfRect);
+        using SKPathBuilder halfClipBuilder = new();
+        halfClipBuilder.AddRect(halfRect);
+        using SKPath halfClip = halfClipBuilder.Detach();
         _canvas.ClipPath(halfClip);
 
         // Ensure the disc hole is not painted over
-        var clipPath = new SKPath();
-        clipPath.AddCircle(center.X, center.Y, centerHoleDiameter / 2);
+        using SKPathBuilder clipPathBuilder = new();
+        clipPathBuilder.AddCircle(center.X, center.Y, centerHoleDiameter / 2);
+        using SKPath clipPath = clipPathBuilder.Detach();
         _canvas.ClipPath(clipPath, SKClipOperation.Difference);
 
         // Paint disc body
@@ -259,12 +261,13 @@ public sealed class Spiral : IMediaGraph
                                                leadInEndDiameter            / 2,
                                                _gdrom ? a * 1.5f : a);
 
-            var leadInPath = new SKPath();
-            leadInPath.MoveTo(_leadInPoints[0][0]);
+            using SKPathBuilder leadInPathBuilder = new();
+            leadInPathBuilder.MoveTo(_leadInPoints[0][0]);
 
-            foreach(SKPoint point in _leadInPoints[0]) leadInPath.LineTo(point);
+            foreach(SKPoint point in _leadInPoints[0]) leadInPathBuilder.LineTo(point);
             _leadInPoints[0].Reverse();
 
+            using SKPath leadInPath = leadInPathBuilder.Detach();
             _canvas.DrawPath(leadInPath,
                              new SKPaint
                              {
@@ -311,11 +314,12 @@ public sealed class Spiral : IMediaGraph
         // Draw GD-ROM low-density undumped spiral (layer 0 only, single-layer mode)
         if(_gdrom && layerIdx == 0 && _pointsLowDensity is not null)
         {
-            var ldPath = new SKPath();
-            ldPath.MoveTo(_pointsLowDensity[0]);
+            using SKPathBuilder ldPathBuilder = new();
+            ldPathBuilder.MoveTo(_pointsLowDensity[0]);
 
-            foreach(SKPoint point in _pointsLowDensity) ldPath.LineTo(point);
+            foreach(SKPoint point in _pointsLowDensity) ldPathBuilder.LineTo(point);
 
+            using SKPath ldPath = ldPathBuilder.Detach();
             _canvas.DrawPath(ldPath,
                              new SKPaint
                              {
@@ -346,15 +350,16 @@ public sealed class Spiral : IMediaGraph
 
             if(lastPoint > _points[layerIdx].Count) lastPoint = _points[layerIdx].Count;
 
-            var dataPath = new SKPath();
-            dataPath.MoveTo(_points[layerIdx][0]);
+            using SKPathBuilder dataPathBuilder = new();
+            dataPathBuilder.MoveTo(_points[layerIdx][0]);
 
             for(var index = 0; index < lastPoint; index++)
             {
                 SKPoint point = _points[layerIdx][index];
-                dataPath.LineTo(point);
+                dataPathBuilder.LineTo(point);
             }
 
+            using SKPath dataPath = dataPathBuilder.Detach();
             _canvas.DrawPath(dataPath,
                              new SKPaint
                              {
@@ -625,12 +630,13 @@ public sealed class Spiral : IMediaGraph
             StrokeWidth = 1
         };
 
-        var path = new SKPath();
+        using SKPathBuilder pathBuilder = new();
 
-        path.MoveTo(points[(int)firstPoint]);
+        pathBuilder.MoveTo(points[(int)firstPoint]);
 
-        for(long i = firstPoint + 1; i <= endPoint; i++) path.LineTo(points[(int)i]);
+        for(long i = firstPoint + 1; i <= endPoint; i++) pathBuilder.LineTo(points[(int)i]);
 
+        using SKPath path = pathBuilder.Detach();
         _canvas.DrawPath(path, paint);
     }
 
@@ -660,7 +666,7 @@ public sealed class Spiral : IMediaGraph
             StrokeWidth = 1
         };
 
-        var path = new SKPath();
+        using SKPathBuilder pathBuilder = new();
 
         if(pointsPerSector > 0)
         {
@@ -669,11 +675,12 @@ public sealed class Spiral : IMediaGraph
 
             if(firstPoint >= leadIn.Count) return;
 
-            path.MoveTo(leadIn[(int)firstPoint]);
+            pathBuilder.MoveTo(leadIn[(int)firstPoint]);
 
-            for(var i = (int)firstPoint; i < lastPoint; i++) path.LineTo(leadIn[i]);
+            for(var i = (int)firstPoint; i < lastPoint; i++) pathBuilder.LineTo(leadIn[i]);
 
-            _canvas.DrawPath(path, paint);
+            using SKPath sectorPath = pathBuilder.Detach();
+            _canvas.DrawPath(sectorPath, paint);
 
             return;
         }
@@ -682,20 +689,21 @@ public sealed class Spiral : IMediaGraph
 
         if(point == 0)
         {
-            path.MoveTo(leadIn[0]);
-            path.LineTo(leadIn[1]);
+            pathBuilder.MoveTo(leadIn[0]);
+            pathBuilder.LineTo(leadIn[1]);
         }
         else if(point >= leadIn.Count - 1)
         {
-            path.MoveTo(leadIn[^2]);
-            path.LineTo(leadIn[^1]);
+            pathBuilder.MoveTo(leadIn[^2]);
+            pathBuilder.LineTo(leadIn[^1]);
         }
         else
         {
-            path.MoveTo(leadIn[(int)point]);
-            path.LineTo(leadIn[(int)point + 1]);
+            pathBuilder.MoveTo(leadIn[(int)point]);
+            pathBuilder.LineTo(leadIn[(int)point + 1]);
         }
 
+        using SKPath path = pathBuilder.Detach();
         _canvas.DrawPath(path, paint);
     }
 
@@ -872,12 +880,13 @@ public sealed class Spiral : IMediaGraph
 
         if(recordable is null) return;
 
-        var path = new SKPath();
+        using SKPathBuilder pathBuilder = new();
 
-        path.MoveTo(recordable[0]);
+        pathBuilder.MoveTo(recordable[0]);
 
-        foreach(SKPoint point in recordable) path.LineTo(point);
+        foreach(SKPoint point in recordable) pathBuilder.LineTo(point);
 
+        using SKPath path = pathBuilder.Detach();
         _canvas.DrawPath(path,
                          new SKPaint
                          {
@@ -896,7 +905,7 @@ public sealed class Spiral : IMediaGraph
 
         if(existing is null || existing.Width != Bitmap.Width || existing.Height != Bitmap.Height) return false;
 
-        _canvas.DrawBitmap(existing, 0, 0);
+        _canvas.DrawBitmap(existing, 0, 0, SKSamplingOptions.Default, null);
 
         return true;
     }

@@ -206,7 +206,7 @@ public static class DpmGraph
         line.Style       = SKPaintStyle.Stroke;
         line.StrokeJoin  = SKStrokeJoin.Round;
 
-        using(var densityPath = new SKPath())
+        using(SKPathBuilder densityPathBuilder = new())
         {
             for(int j = 0; j < nb; j++)
             {
@@ -216,11 +216,12 @@ public static class DpmGraph
                 if(j == 0 ||
                    dpm.LayerEnds is { Length: > 0 } &&
                    Dpm.LayerOf(dpm, entries[j].Lba) != Dpm.LayerOf(dpm, entries[j - 1].Lba))
-                    densityPath.MoveTo(x, y);
+                    densityPathBuilder.MoveTo(x, y);
                 else
-                    densityPath.LineTo(x, y);
+                    densityPathBuilder.LineTo(x, y);
             }
 
+            using SKPath densityPath = densityPathBuilder.Detach();
             canvas.DrawPath(densityPath, line);
         }
 
@@ -432,7 +433,7 @@ public static class DpmGraph
         void DrawSeries(Func<DpmComparisonBin, double> value, double low, double high, float top, float bottom,
                         SKColor                        color)
         {
-            using var series = new SKPath();
+            using SKPathBuilder seriesBuilder = new();
             bool      broken = true;
 
             for(int j = 0; j < bins.Length; j++)
@@ -449,14 +450,15 @@ public static class DpmGraph
                 float y = Y(value(bins[j]), low, high, top, bottom);
 
                 if(broken)
-                    series.MoveTo(x, y);
+                    seriesBuilder.MoveTo(x, y);
                 else
-                    series.LineTo(x, y);
+                    seriesBuilder.LineTo(x, y);
 
                 broken = false;
             }
 
             line.Color = color;
+            using SKPath series = seriesBuilder.Detach();
             canvas.DrawPath(series, line);
         }
 

@@ -310,7 +310,7 @@ public class BlockMap : IMediaGraph
 
         if(existing is null || existing.Width != _bitmap.Width || existing.Height != _bitmap.Height) return false;
 
-        _canvas.DrawBitmap(existing, 0, 0);
+        _canvas.DrawBitmap(existing, 0, 0, SKSamplingOptions.Default, null);
 
         return true;
     }
