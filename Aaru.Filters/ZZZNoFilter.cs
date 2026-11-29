@@ -34,6 +34,7 @@ using System;
 using System.IO;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.Logging;
 
 namespace Aaru.Filters;
 
@@ -41,7 +42,9 @@ namespace Aaru.Filters;
 /// <summary>No filter for reading files not recognized by any filter</summary>
 public sealed class ZZZNoFilter : IFilter
 {
-    Stream _dataStream;
+    const string MODULE_NAME = "No filter";
+    Stream       _dataStream;
+    string       _rsrcPath;
 
 #region IFilter Members
 
@@ -58,8 +61,10 @@ public sealed class ZZZNoFilter : IFilter
     public void Close()
     {
         _dataStream?.Close();
-        _dataStream = null;
-        BasePath    = null;
+        _dataStream        = null;
+        _rsrcPath          = null;
+        ResourceForkLength = 0;
+        BasePath           = null;
     }
 
     /// <inheritdoc />
@@ -72,10 +77,15 @@ public sealed class ZZZNoFilter : IFilter
     public string Path => BasePath;
 
     /// <inheritdoc />
-    public Stream GetResourceForkStream() => null;
+    public Stream GetResourceForkStream()
+    {
+        if(_rsrcPath is null) return null;
+
+        return new FileStream(_rsrcPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+    }
 
     /// <inheritdoc />
-    public bool HasResourceFork => false;
+    public bool HasResourceFork => ResourceForkLength > 0;
 
     /// <inheritdoc />
     public bool Identify(byte[] buffer) => buffer is { Length: > 0 };
@@ -89,10 +99,12 @@ public sealed class ZZZNoFilter : IFilter
     /// <inheritdoc />
     public ErrorNumber Open(byte[] buffer)
     {
-        _dataStream   = new MemoryStream(buffer);
-        BasePath      = null;
-        CreationTime  = DateTime.UtcNow;
-        LastWriteTime = CreationTime;
+        _dataStream        = new MemoryStream(buffer);
+        _rsrcPath          = null;
+        ResourceForkLength = 0;
+        BasePath           = null;
+        CreationTime       = DateTime.UtcNow;
+        LastWriteTime      = CreationTime;
 
         return ErrorNumber.NoError;
     }
@@ -100,10 +112,12 @@ public sealed class ZZZNoFilter : IFilter
     /// <inheritdoc />
     public ErrorNumber Open(Stream stream)
     {
-        _dataStream   = stream;
-        BasePath      = null;
-        CreationTime  = DateTime.UtcNow;
-        LastWriteTime = CreationTime;
+        _dataStream        = stream;
+        _rsrcPath          = null;
+        ResourceForkLength = 0;
+        BasePath           = null;
+        CreationTime       = DateTime.UtcNow;
+        LastWriteTime      = CreationTime;
 
         return ErrorNumber.NoError;
     }
@@ -116,6 +130,29 @@ public sealed class ZZZNoFilter : IFilter
         var fi = new FileInfo(path);
         CreationTime  = fi.CreationTimeUtc;
         LastWriteTime = fi.LastWriteTimeUtc;
+
+        _rsrcPath          = null;
+        ResourceForkLength = 0;
+
+        if(!OperatingSystem.IsMacOS()) return ErrorNumber.NoError;
+
+        // macOS exposes the native resource fork as a named fork pseudo-path
+        string rsrcPath = System.IO.Path.Combine(BasePath, "..namedfork", "rsrc");
+
+        try
+        {
+            var rsrcInfo = new FileInfo(rsrcPath);
+
+            if(!rsrcInfo.Exists || rsrcInfo.Length <= 0) return ErrorNumber.NoError;
+
+            _rsrcPath          = rsrcPath;
+            ResourceForkLength = rsrcInfo.Length;
+        }
+        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException)
+        {
+            // Volume does not support named forks or fork is not readable, treat as having no resource fork
+            AaruLogging.Debug(MODULE_NAME, "Could not access resource fork: {0}", ex.Message);
+        }
 
         return ErrorNumber.NoError;
     }
@@ -130,10 +167,11 @@ public sealed class ZZZNoFilter : IFilter
     public DateTime LastWriteTime { get; private set; }
 
     /// <inheritdoc />
+    /// <remarks>Data fork only, as raw images (e.g. CUE/BIN) compute their size from it</remarks>
     public long Length => _dataStream.Length;
 
     /// <inheritdoc />
-    public long ResourceForkLength => 0;
+    public long ResourceForkLength { get; private set; }
 
     /// <inheritdoc />
     public string Filename => System.IO.Path.GetFileName(BasePath);
