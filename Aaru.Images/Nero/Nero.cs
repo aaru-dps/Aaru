@@ -52,6 +52,7 @@ public sealed partial class Nero : IOpticalMediaImage
     readonly Dictionary<ushort, uint>    _neroSessions;
     readonly Dictionary<uint, NeroTrack> _neroTracks;
     readonly Dictionary<uint, ulong>     _offsetmap;
+    byte[]                               _cdText;
     CdText                               _cdtxt;
     CuesheetV1                           _cuesheetV1;
     CuesheetV2                           _cuesheetV2;

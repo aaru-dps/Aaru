@@ -512,20 +512,32 @@ public sealed partial class Nero
                             Packs     = []
                         };
 
-                        var tmpBuffer = new byte[18];
+                        // Read the whole chunk so the stream stays aligned even if its size is not a multiple of 18
+                        byte[] chunkBuffer = new byte[chunkLength];
+                        _imageStream.EnsureRead(chunkBuffer, 0, chunkBuffer.Length);
 
-                        for(var i = 0; i < _cdtxt.ChunkSize; i += 18)
+                        // CD-Text packs as found in the lead-in, without the READ TOC/PMA/ATIP header
+                        int packBytes = chunkBuffer.Length / 18 * 18;
+
+                        if(packBytes > 0)
                         {
-                            var entry = new CdTextPack();
-                            _imageStream.EnsureRead(tmpBuffer, 0, 18);
+                            _cdText = new byte[packBytes];
+                            Array.Copy(chunkBuffer, 0, _cdText, 0, packBytes);
+                        }
 
-                            entry.PackType    = tmpBuffer[0];
-                            entry.TrackNumber = tmpBuffer[1];
-                            entry.PackNumber  = tmpBuffer[2];
-                            entry.BlockNumber = tmpBuffer[3];
-                            entry.Text        = new byte[12];
-                            Array.Copy(tmpBuffer, 4, entry.Text, 0, 12);
-                            entry.Crc = BigEndianBitConverter.ToUInt16(tmpBuffer, 16);
+                        for(int i = 0; i < packBytes; i += 18)
+                        {
+                            CdTextPack entry = new()
+                            {
+                                PackType    = chunkBuffer[i],
+                                TrackNumber = chunkBuffer[i + 1],
+                                PackNumber  = chunkBuffer[i + 2],
+                                BlockNumber = chunkBuffer[i + 3],
+                                Text        = new byte[12],
+                                Crc         = BigEndianBitConverter.ToUInt16(chunkBuffer, i + 16)
+                            };
+
+                            Array.Copy(chunkBuffer, i + 4, entry.Text, 0, 12);
 
                             AaruLogging.Debug(MODULE_NAME, Localization.CD_TEXT_entry_0, i / 18 + 1);
 
@@ -1557,7 +1569,12 @@ public sealed partial class Nero
                                          or CommonTypes.MediaType.VideoNowXp
                                          or CommonTypes.MediaType.CVD;
 
-            if(_isCd) return ErrorNumber.NoError;
+            if(_isCd)
+            {
+                if(_cdText is { Length: > 0 }) _imageInfo.ReadableMediaTags.Add(MediaTagType.CD_TEXT);
+
+                return ErrorNumber.NoError;
+            }
 
             foreach(Track track in Tracks)
             {
@@ -1594,7 +1611,9 @@ public sealed partial class Nero
                 return buffer != null ? ErrorNumber.NoError : ErrorNumber.NoData;
 
             case MediaTagType.CD_TEXT:
-                return ErrorNumber.NotImplemented;
+                buffer = _cdText?.Clone() as byte[];
+
+                return buffer != null ? ErrorNumber.NoError : ErrorNumber.NoData;
             default:
                 return ErrorNumber.NotSupported;
         }
