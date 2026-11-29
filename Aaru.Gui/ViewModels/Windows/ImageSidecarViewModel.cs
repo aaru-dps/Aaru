@@ -32,7 +32,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Text;
 using System.Text.Json;
@@ -199,11 +198,9 @@ public sealed partial class ImageSidecarViewModel : ViewModelBase
         Statistics.AddCommand("create-sidecar");
     }
 
-    [SuppressMessage("ReSharper", "AsyncVoidMethod")]
-    async void EndProgress2() => await Dispatcher.UIThread.InvokeAsync(() => { Progress2Visible = false; });
+    void EndProgress2() => Dispatcher.UIThread.Post(() => { Progress2Visible = false; });
 
-    [SuppressMessage("ReSharper", "AsyncVoidMethod")]
-    async void UpdateProgress2(string text, long current, long maximum) => await Dispatcher.UIThread.InvokeAsync(() =>
+    void UpdateProgress2(string text, long current, long maximum) => Dispatcher.UIThread.Post(() =>
     {
         Progress2Text          = text;
         Progress2Indeterminate = false;
@@ -212,14 +209,11 @@ public sealed partial class ImageSidecarViewModel : ViewModelBase
         Progress2Value    = current;
     });
 
-    [SuppressMessage("ReSharper", "AsyncVoidMethod")]
-    async void InitProgress2() => await Dispatcher.UIThread.InvokeAsync(() => { Progress2Visible = true; });
+    void InitProgress2() => Dispatcher.UIThread.Post(() => { Progress2Visible = true; });
 
-    [SuppressMessage("ReSharper", "AsyncVoidMethod")]
-    async void EndProgress() => await Dispatcher.UIThread.InvokeAsync(() => { Progress1Visible = false; });
+    void EndProgress() => Dispatcher.UIThread.Post(() => { Progress1Visible = false; });
 
-    [SuppressMessage("ReSharper", "AsyncVoidMethod")]
-    async void UpdateProgress(string text, long current, long maximum) => await Dispatcher.UIThread.InvokeAsync(() =>
+    void UpdateProgress(string text, long current, long maximum) => Dispatcher.UIThread.Post(() =>
     {
         ProgressText          = text;
         ProgressIndeterminate = false;
@@ -228,11 +222,9 @@ public sealed partial class ImageSidecarViewModel : ViewModelBase
         ProgressValue    = current;
     });
 
-    [SuppressMessage("ReSharper", "AsyncVoidMethod")]
-    async void InitProgress() => await Dispatcher.UIThread.InvokeAsync(() => { Progress1Visible = true; });
+    void InitProgress() => Dispatcher.UIThread.Post(() => { Progress1Visible = true; });
 
-    [SuppressMessage("ReSharper", "AsyncVoidMethod")]
-    async void UpdateStatus(string text) => await Dispatcher.UIThread.InvokeAsync(() => { StatusText = text; });
+    void UpdateStatus(string text) => Dispatcher.UIThread.Post(() => { StatusText = text; });
 
     void Close() => _view.Close();
 
