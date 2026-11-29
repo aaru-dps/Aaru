@@ -266,9 +266,57 @@ public partial class Dump
 
         if(blocksToRead > _maximumReadable) blocksToRead = (ushort)_maximumReadable;
 
+        // Find a readable block to probe the device with, block 0 may be damaged
+        uint        probeBlock        = 0;
+        var         probeReadable     = false;
+        List<ulong> failedProbeBlocks = [];
+
+        foreach(ulong block in Reader.GetProbeBlocks(0, blocks))
+        {
+            error = _dev.ReadSingleBlock(out cmdBuf, out _, (uint)block, blockSize, byteAddressed, timeout, out _);
+
+            if(error && _useBufferedReads)
+                error = _dev.BufferedOsRead(out cmdBuf, (long)(block * blockSize), blockSize, out _);
+
+            if(!error)
+            {
+                probeBlock    = (uint)block;
+                probeReadable = true;
+
+                break;
+            }
+
+            failedProbeBlocks.Add(block);
+
+            // Device is in timeout, reopen to reset
+            if(_dev.LastError == 110) _dev.ReOpen();
+        }
+
+        if(!probeReadable)
+        {
+            StoppingErrorMessage?.Invoke(string.Format(Localization.Core.Device_error_0_trying_to_read_from_device,
+                                                       _dev.LastError));
+
+            return;
+        }
+
+        if(failedProbeBlocks.Count > 0)
+        {
+            UpdateStatus?.Invoke(string.Format(Localization.Core.Block_0_is_unreadable_probing_with_block_1,
+                                               failedProbeBlocks[0],
+                                               probeBlock));
+        }
+
         if(supportsCmd23 && blocksToRead > 1)
         {
-            sense = _dev.ReadWithBlockCount(out cmdBuf, out _, 0, blockSize, 1, byteAddressed, timeout, out _);
+            sense = _dev.ReadWithBlockCount(out cmdBuf,
+                                            out _,
+                                            probeBlock,
+                                            blockSize,
+                                            1,
+                                            byteAddressed,
+                                            timeout,
+                                            out _);
 
             if(sense || _dev.Error) supportsCmd23 = false;
 
@@ -289,7 +337,7 @@ public partial class Dump
             {
                 error = _dev.ReadWithBlockCount(out cmdBuf,
                                                 out _,
-                                                0,
+                                                probeBlock,
                                                 blockSize,
                                                 blocksToRead,
                                                 byteAddressed,
@@ -315,7 +363,7 @@ public partial class Dump
         {
             while(true)
             {
-                error = _dev.BufferedOsRead(out cmdBuf, 0, blockSize * blocksToRead, out _);
+                error = _dev.BufferedOsRead(out cmdBuf, (long)probeBlock * blockSize, blockSize * blocksToRead, out _);
 
                 if(error) blocksToRead /= 2;
 
@@ -339,7 +387,7 @@ public partial class Dump
             {
                 error = _dev.ReadMultipleUsingSingle(out cmdBuf,
                                                      out _,
-                                                     0,
+                                                     probeBlock,
                                                      blockSize,
                                                      blocksToRead,
                                                      byteAddressed,
@@ -366,7 +414,7 @@ public partial class Dump
 
         if(blocksToRead == 1)
         {
-            error = _dev.ReadSingleBlock(out cmdBuf, out _, 0, blockSize, byteAddressed, timeout, out _);
+            error = _dev.ReadSingleBlock(out cmdBuf, out _, probeBlock, blockSize, byteAddressed, timeout, out _);
 
             if(error)
             {
@@ -719,6 +767,8 @@ public partial class Dump
             ibgLog.Write(i, currentSpeed * 1024);
             _speedStopwatch.Reset();
         }
+
+        if(AddFailedProbeBlocks(failedProbeBlocks, extents)) newTrim = true;
 
         _resume.BadBlocks = _resume.BadBlocks.Distinct().ToList();
 
