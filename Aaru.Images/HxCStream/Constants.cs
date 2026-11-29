@@ -45,7 +45,7 @@ public sealed partial class HxCStream
         0x43, 0x48, 0x4b, 0x48 // CHKH
     ];
 
-    readonly uint _metadataId = 0x0;
-    readonly uint _ioStreamId = 0x1;
-    readonly uint _streamId   = 0x2;
+    const uint METADATA_ID  = 0x0;
+    const uint IO_STREAM_ID = 0x1;
+    const uint STREAM_ID    = 0x2;
 }

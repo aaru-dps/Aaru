@@ -92,7 +92,6 @@ public sealed partial class BeFS
         // Start from root directory cache
         Dictionary<string, long> currentEntries = _rootDirectoryCache;
         bfs_inode                currentInode   = default;
-        var                      useRootInode   = true;
 
         // Traverse each path component
         foreach(string component in pathComponents)
@@ -161,7 +160,6 @@ public sealed partial class BeFS
 
             currentEntries = childEntries;
             currentInode   = childInode;
-            useRootInode   = false;
         }
 
         // Create directory node with the entries we found

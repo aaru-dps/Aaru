@@ -178,7 +178,7 @@ public class Mpeg
         public byte[] SCRBlock;
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 3)]
         public byte[] ProgramMuxRateBlock;
-        byte _packStuffingLengthBlock;
+        public byte PackStuffingLengthBlock;
     }
 
 #endregion

@@ -49,8 +49,7 @@ namespace Aaru.Commands.Database;
 
 sealed class UpdateCommand : AsyncCommand<UpdateCommand.Settings>
 {
-    const    string MODULE_NAME = "Update command";
-    readonly bool   _mainDbUpdate;
+    const string MODULE_NAME = "Update command";
 
     protected override async Task<int> ExecuteAsync(CommandContext    context, Settings settings,
                                                     CancellationToken cancellationToken)

@@ -451,7 +451,6 @@ public sealed partial class PowerISO
 
                     break;
                 case DaaDescriptorType.Encryption:
-                    _encrypted = true;
                     AaruLogging.Error("Encrypted DAA images are not supported");
 
                     return ErrorNumber.NotSupported;

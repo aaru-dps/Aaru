@@ -72,7 +72,6 @@ public sealed partial class CBM
         encoding = new PETSCII();
         byte[] sector;
         ulong  rootLba;
-        string volumeName = null;
 
         Metadata = new FileSystem
         {

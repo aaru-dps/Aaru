@@ -549,7 +549,6 @@ public sealed partial class Rar
         _stream.Position = 0;
         _encoding        = encoding ?? Encoding.GetEncoding(850);
         _entries         = [];
-        _archiveComment  = null;
         _isRar5          = false;
         _solidArchive    = false;
 
@@ -614,7 +613,6 @@ public sealed partial class Rar
         _entries?.Clear();
 
         _stream         = null;
-        _archiveComment = null;
         Opened          = false;
     }
 

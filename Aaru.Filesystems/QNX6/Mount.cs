@@ -110,7 +110,6 @@ public sealed partial class QNX6
         _superblock   = default(qnx6_super_block);
         _encoding     = null;
         Metadata      = null;
-        _isAudiMmi    = false;
         _littleEndian = true;
         _blockSize    = 0;
         _blockOffset  = 0;
@@ -132,7 +131,6 @@ public sealed partial class QNX6
         if(errno == ErrorNumber.NoError)
         {
             AaruLogging.Debug(MODULE_NAME, "Audi MMI superblock found");
-            _isAudiMmi = true;
 
             return ErrorNumber.NoError;
         }

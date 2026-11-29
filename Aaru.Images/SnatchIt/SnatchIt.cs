@@ -43,7 +43,6 @@ namespace Aaru.Images;
 /// <summary>Implements reading Software Pirates SNATCH-IT / Central Point COPY II-PC disk images</summary>
 public sealed partial class SnatchIt : IMediaImage
 {
-    Cp2Header   _header;
     ImageInfo   _imageInfo;
     SectorLoc[] _sectorMap;
     Stream      _stream;

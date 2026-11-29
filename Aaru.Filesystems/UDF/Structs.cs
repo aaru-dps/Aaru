@@ -136,9 +136,9 @@ public sealed partial class UDF
     /* ISO 13346 4/14.15 */
     readonly struct LogicalVolumeHeaderDesc
     {
-        readonly ulong uniqueID;
+        public readonly ulong uniqueID;
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 24)]
-        readonly byte[] reserved;
+        public readonly byte[] reserved;
     }
 
 #region Nested type: LogicalVolumeIntegrityDescriptor

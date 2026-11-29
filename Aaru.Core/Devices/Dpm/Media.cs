@@ -45,7 +45,6 @@ public sealed partial class DpmMeasurement
     const ushort BD_1X  = 4496;
 
     /// <summary>Whether the medium is not a CD, so it is timed in blocks</summary>
-    bool          _blocked;
     /// <summary>Nominal channel bit length, m</summary>
     double        _channelBit;
     /// <summary>Requested SET CD SPEED rate</summary>
@@ -86,7 +85,6 @@ public sealed partial class DpmMeasurement
         switch(medium.Kind)
         {
             case DpmMediumKind.Dvd:
-                _blocked    = true;
                 _unit       = 16;
                 _window     = 256;
                 _recalEvery = 160000;
@@ -97,7 +95,6 @@ public sealed partial class DpmMeasurement
 
                 break;
             case DpmMediumKind.Bd:
-                _blocked    = true;
                 _unit       = 32;
                 _window     = 512;
                 _recalEvery = 320000;
@@ -106,7 +103,6 @@ public sealed partial class DpmMeasurement
 
                 break;
             default:
-                _blocked    = false;
                 _unit       = 1;
                 _window     = 50;
                 _recalEvery = 100000;

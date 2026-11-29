@@ -46,8 +46,6 @@ public abstract class OpticalImageReadIssueTest
 
         var ctx = new Crc32Context();
 
-        ulong previousTrackEnd = 0;
-
         List<Track> inputTracks = opticalInput.Tracks;
 
         foreach(Track currentTrack in inputTracks)

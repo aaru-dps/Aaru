@@ -56,9 +56,6 @@ public sealed partial class QNX6 : IReadOnlyFilesystem
     /// <summary>Image plugin being accessed</summary>
     IMediaImage _imagePlugin;
 
-    /// <summary>Whether this is an Audi MMI filesystem</summary>
-    bool _isAudiMmi;
-
     /// <summary>Whether the filesystem is little-endian (false = big-endian)</summary>
     bool _littleEndian;
 

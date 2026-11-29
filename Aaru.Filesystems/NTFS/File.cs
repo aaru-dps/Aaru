@@ -99,7 +99,6 @@ public sealed partial class NTFS
         if(findErrno != ErrorNumber.NoError) return findErrno;
 
         FileAttributeFlags ntfsAttributes    = 0;
-        var                foundStdInfo      = false;
         var                foundFileName     = false;
         long               dataSize          = 0;
         long               dataAllocatedSize = 0;
@@ -169,7 +168,6 @@ public sealed partial class NTFS
                                           stdInfo.last_access_time);
                         }
 
-                        foundStdInfo = true;
                     }
 
                     break;

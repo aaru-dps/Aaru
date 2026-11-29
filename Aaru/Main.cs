@@ -260,13 +260,7 @@ class MainClass
 
             await ctx.SaveChangesAsync();
 
-            var mainDbUpdate = false;
-
-            if(!File.Exists(Settings.Settings.MainDbPath))
-            {
-                mainDbUpdate = true;
-                await UpdateCommand.DoUpdateAsync(true);
-            }
+            if(!File.Exists(Settings.Settings.MainDbPath)) await UpdateCommand.DoUpdateAsync(true);
 
             var mainContext = AaruContext.Create(Settings.Settings.MainDbPath, false);
 

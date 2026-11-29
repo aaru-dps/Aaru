@@ -119,7 +119,6 @@ public static partial class LZVN
         int srcEnd    = source.Length;
         var dstPos    = 0;
         int dstEnd    = destination.Length;
-        var dstBegin  = 0;
         var matchDist = 0; // Previous match distance (d_prev)
 
         while(srcPos < srcEnd && dstPos < dstEnd)

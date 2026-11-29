@@ -118,8 +118,6 @@ public sealed partial class BOFS
 
         if(toRead > buffer.Length) toRead = buffer.Length;
 
-        const int bofsLogicalSectorSize = 512;
-
         // Read data using logical_to_physical logic
         long bytesRead     = 0;
         long currentOffset = fileNode.Offset;

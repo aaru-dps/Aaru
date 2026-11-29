@@ -8,7 +8,6 @@ namespace Aaru.Archives;
 public sealed partial class Rar : IArchive
 {
     const string            MODULE_NAME = "RAR Archive Plugin";
-    string                  _archiveComment;
     Encoding                _encoding;
     ArchiveSupportedFeature _features;
     bool                    _isRar5;

@@ -44,7 +44,6 @@ public sealed partial class PowerISO : IOpticalMediaImage
     int                       _bitsizeLength;
     int                       _bitsizeType;
     int                       _bitSwapType;
-    int                       _cachedChunk;
     Dictionary<int, byte[]>   _chunkCache;
     int                       _chunkDataOffset;
     uint                      _chunkSize;
@@ -52,7 +51,6 @@ public sealed partial class PowerISO : IOpticalMediaImage
     int                       _chunkTableOffset;
     bool                      _compressedChunkTable;
     uint                      _currentChunkCacheSize;
-    bool                      _encrypted;
     DaaMainHeader             _header;
     IFilter                   _imageFilter;
     ImageInfo                 _imageInfo;

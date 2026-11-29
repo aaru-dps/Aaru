@@ -1173,9 +1173,9 @@ partial class Dump
         {
             var        pass              = 1;
             var        forward           = false;
-            const bool runningPersistent = false;
+            bool       runningPersistent = false; // TODO: Set when persistent error recovery is implemented
 
-            Modes.ModePage? currentModePage;
+            Modes.ModePage? currentModePage = null;
 
             if(_persistent)
             {
