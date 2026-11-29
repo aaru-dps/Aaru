@@ -1687,7 +1687,7 @@ public sealed partial class UFSPlugin
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     [SwapEndian]
-    partial struct mirinfo
+    partial struct mir_info
     {
         public uint mirstate; /* mirror states for root and swap */
         public int  mirtime;  /* mirror time stamp */
@@ -1772,7 +1772,7 @@ public sealed partial class UFSPlugin
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 2)]
         public int[] fs_id;
         /// <summary>0x088 mirror states of root/swap</summary>
-        public mirinfo fs_mirror;
+        public mir_info fs_mirror;
         /// <summary>0x090 feature bit flags</summary>
         public int fs_featurebits;
         /// <summary>0x094 optimization preference - see below</summary>
