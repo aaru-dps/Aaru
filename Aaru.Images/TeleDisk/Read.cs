@@ -128,7 +128,9 @@ public sealed partial class TeleDisk
 
             do
             {
-                if((rd = lzh.Decode(out byte[] obuf, BUFSZ)) > 0) stream.Write(obuf, 0, rd);
+                rd = lzh.Decode(out byte[] obuf, BUFSZ);
+
+                if(rd > 0) stream.Write(obuf, 0, rd);
             } while(rd == BUFSZ);
         }
         else
@@ -194,7 +196,9 @@ public sealed partial class TeleDisk
             _imageInfo.Comments = Encoding.ASCII.GetString(_commentBlock);
 
             AaruLogging.Debug(MODULE_NAME, Localization.Comment);
+#pragma warning disable PH2069 // Text may contain braces, so it must not be the format string
             AaruLogging.Debug(MODULE_NAME, "{0}", _imageInfo.Comments);
+#pragma warning restore PH2069
 
             _imageInfo.CreationTime = new DateTime(_commentHeader.Year  + 1900,
                                                    _commentHeader.Month + 1,
