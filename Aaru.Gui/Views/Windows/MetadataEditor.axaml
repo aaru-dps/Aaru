@@ -188,12 +188,12 @@
                                 <TextBlock Classes="label"
                                            Text="{x:Static gui:GUI.Label_Name}" />
                                 <TextBox Text="{Binding Name, Mode=TwoWay}"
-                                         Watermark="{x:Static gui:GUI.Watermark_Enter_name}" />
+                                         PlaceholderText="{x:Static gui:GUI.Watermark_Enter_name}" />
 
                                 <TextBlock Classes="label"
                                            Text="{x:Static gui:GUI.Label_Version}" />
                                 <TextBox Text="{Binding Version, Mode=TwoWay}"
-                                         Watermark="{x:Static gui:GUI.Watermark_Enter_version}" />
+                                         PlaceholderText="{x:Static gui:GUI.Watermark_Enter_version}" />
 
                                 <TextBlock Classes="label"
                                            Text="{x:Static gui:GUI.Label_Release_type}" />
@@ -208,12 +208,12 @@
                                 <TextBlock Classes="label"
                                            Text="{x:Static gui:GUI.Label_Part_Number}" />
                                 <TextBox Text="{Binding PartNumber, Mode=TwoWay}"
-                                         Watermark="{x:Static gui:GUI.Watermark_Enter_part_number}" />
+                                         PlaceholderText="{x:Static gui:GUI.Watermark_Enter_part_number}" />
 
                                 <TextBlock Classes="label"
                                            Text="{x:Static gui:GUI.Label_Serial_Number}" />
                                 <TextBox Text="{Binding SerialNumber, Mode=TwoWay}"
-                                         Watermark="{x:Static gui:GUI.Watermark_Enter_serial_number}" />
+                                         PlaceholderText="{x:Static gui:GUI.Watermark_Enter_serial_number}" />
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -245,7 +245,7 @@
                                                         Command="{Binding $parent[Window].DataContext.RemoveDeveloperCommand, Mode=OneWay}"
                                                         CommandParameter="{Binding Mode=OneWay}" />
                                                 <TextBox Text="{Binding Value, Mode=TwoWay}"
-                                                         Watermark="{x:Static gui:GUI.Watermark_Enter_developer_name}" />
+                                                         PlaceholderText="{x:Static gui:GUI.Watermark_Enter_developer_name}" />
                                             </DockPanel>
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
@@ -274,7 +274,7 @@
                                                         Command="{Binding $parent[Window].DataContext.RemovePublisherCommand, Mode=OneWay}"
                                                         CommandParameter="{Binding Mode=OneWay}" />
                                                 <TextBox Text="{Binding Value, Mode=TwoWay}"
-                                                         Watermark="{x:Static gui:GUI.Watermark_Enter_publisher_name}" />
+                                                         PlaceholderText="{x:Static gui:GUI.Watermark_Enter_publisher_name}" />
                                             </DockPanel>
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
@@ -303,7 +303,7 @@
                                                         Command="{Binding $parent[Window].DataContext.RemoveAuthorCommand, Mode=OneWay}"
                                                         CommandParameter="{Binding Mode=OneWay}" />
                                                 <TextBox Text="{Binding Value, Mode=TwoWay}"
-                                                         Watermark="{x:Static gui:GUI.Watermark_Enter_author_name}" />
+                                                         PlaceholderText="{x:Static gui:GUI.Watermark_Enter_author_name}" />
                                             </DockPanel>
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
@@ -332,7 +332,7 @@
                                                         Command="{Binding $parent[Window].DataContext.RemovePerformerCommand, Mode=OneWay}"
                                                         CommandParameter="{Binding Mode=OneWay}" />
                                                 <TextBox Text="{Binding Value, Mode=TwoWay}"
-                                                         Watermark="{x:Static gui:GUI.Watermark_Enter_performer_name}" />
+                                                         PlaceholderText="{x:Static gui:GUI.Watermark_Enter_performer_name}" />
                                             </DockPanel>
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
@@ -368,7 +368,7 @@
                                                         Command="{Binding $parent[Window].DataContext.RemoveKeywordCommand, Mode=OneWay}"
                                                         CommandParameter="{Binding Mode=OneWay}" />
                                                 <TextBox Text="{Binding Value, Mode=TwoWay}"
-                                                         Watermark="{x:Static gui:GUI.Watermark_Enter_keyword}" />
+                                                         PlaceholderText="{x:Static gui:GUI.Watermark_Enter_keyword}" />
                                             </DockPanel>
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
@@ -397,7 +397,7 @@
                                                         Command="{Binding $parent[Window].DataContext.RemoveCategoryCommand, Mode=OneWay}"
                                                         CommandParameter="{Binding Mode=OneWay}" />
                                                 <TextBox Text="{Binding Value, Mode=TwoWay}"
-                                                         Watermark="{x:Static gui:GUI.Watermark_Enter_category}" />
+                                                         PlaceholderText="{x:Static gui:GUI.Watermark_Enter_category}" />
                                             </DockPanel>
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
@@ -426,7 +426,7 @@
                                                         Command="{Binding $parent[Window].DataContext.RemoveSubcategoryCommand, Mode=OneWay}"
                                                         CommandParameter="{Binding Mode=OneWay}" />
                                                 <TextBox Text="{Binding Value, Mode=TwoWay}"
-                                                         Watermark="{x:Static gui:GUI.Watermark_Enter_subcategory}" />
+                                                         PlaceholderText="{x:Static gui:GUI.Watermark_Enter_subcategory}" />
                                             </DockPanel>
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
@@ -455,7 +455,7 @@
                                                         Command="{Binding $parent[Window].DataContext.RemoveSystemCommand, Mode=OneWay}"
                                                         CommandParameter="{Binding Mode=OneWay}" />
                                                 <TextBox Text="{Binding Value, Mode=TwoWay}"
-                                                         Watermark="{x:Static gui:GUI.Watermark_Enter_system}" />
+                                                         PlaceholderText="{x:Static gui:GUI.Watermark_Enter_system}" />
                                             </DockPanel>
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
@@ -566,7 +566,7 @@
                                                                    Text="{x:Static gui:GUI.Label_OS_Name}" />
                                                     </DockPanel>
                                                     <TextBox Text="{Binding Name, Mode=TwoWay}"
-                                                             Watermark="{x:Static gui:GUI.Watermark_Enter_OS_name}" />
+                                                             PlaceholderText="{x:Static gui:GUI.Watermark_Enter_OS_name}" />
                                                     <DockPanel Margin="0,8,0,0">
                                                         <Button DockPanel.Dock="Right"
                                                                 Content="{x:Static gui:GUI.Button_Add_Version}"
@@ -585,7 +585,7 @@
                                                                             Command="{Binding $parent[ItemsControl].DataContext.RemoveVersionCommand, Mode=OneWay}"
                                                                             CommandParameter="{Binding Mode=OneWay}" />
                                                                     <TextBox Text="{Binding Value, Mode=TwoWay}"
-                                                                             Watermark="{x:Static gui:GUI.Watermark_Enter_OS_version}" />
+                                                                             PlaceholderText="{x:Static gui:GUI.Watermark_Enter_OS_version}" />
                                                                 </DockPanel>
                                                             </DataTemplate>
                                                         </ItemsControl.ItemTemplate>
@@ -630,7 +630,7 @@
                                             <TextBlock Classes="label"
                                                        Text="{x:Static gui:GUI.Label_Value}" />
                                             <TextBox Text="{Binding Value, Mode=TwoWay}"
-                                                     Watermark="{x:Static gui:GUI.Watermark_Enter_barcode_value}" />
+                                                     PlaceholderText="{x:Static gui:GUI.Watermark_Enter_barcode_value}" />
                                         </StackPanel>
                                     </Border>
                                 </DataTemplate>

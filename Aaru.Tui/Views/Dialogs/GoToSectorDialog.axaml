@@ -30,7 +30,7 @@
                      Foreground="{DynamicResource CyberNeonCyanBrush}"
                      BorderBrush="{DynamicResource CyberNeonCyanBrush}"
                      BorderThickness="1"
-                     Watermark="{x:Static localization:Resources.SectorNumber_Watermark}" />
+                     PlaceholderText="{x:Static localization:Resources.SectorNumber_Watermark}" />
             <TextBlock Text="{Binding ErrorMessage, Mode=OneWay}"
                        Foreground="{DynamicResource CyberNeonPinkBrush}"
                        IsVisible="{Binding HasError, Mode=OneWay}" />

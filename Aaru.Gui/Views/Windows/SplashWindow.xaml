@@ -43,7 +43,7 @@
         Icon="/Assets/aaru.png"
         Title="Aaru"
         x:DataType="windows:SplashWindowViewModel"
-        SystemDecorations="BorderOnly">
+        WindowDecorations="BorderOnly">
     <Design.DataContext>
         <windows:SplashWindowViewModel />
     </Design.DataContext>

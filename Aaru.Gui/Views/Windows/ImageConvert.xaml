@@ -95,7 +95,7 @@
                      Text="{Binding DestinationText, Mode=OneWay}"
                      HorizontalAlignment="Stretch"
                      VerticalAlignment="Stretch"
-                     Watermark="Destination image file path"
+                     PlaceholderText="Destination image file path"
                      IsReadOnly="True" />
         </Grid>
         <ScrollViewer Grid.Row="3"
