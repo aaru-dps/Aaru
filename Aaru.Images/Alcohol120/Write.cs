@@ -654,16 +654,13 @@ public sealed partial class Alcohol120
             for(var i = 1; i < tmpTracks.Length; i++)
             {
                 CommonTypes.Structs.Track firstTrackInSession =
-                    tracks.FirstOrDefault(t => t.Session == tmpTracks[i].Session);
+                    tmpTracks.FirstOrDefault(t => t.Session == tmpTracks[i].Session);
 
                 if(firstTrackInSession is null) continue;
 
-                if(tmpTracks[i].Sequence == firstTrackInSession.Sequence)
-                {
-                    if(tmpTracks[i].Sequence > 1) tmpTracks[i].StartSector += 150;
-
-                    continue;
-                }
+                // The pregap of the first track in a session is kept in the track, so it is stored just before the
+                // track data, where it is read from
+                if(tmpTracks[i].Sequence == firstTrackInSession.Sequence) continue;
 
                 tmpTracks[i - 1].EndSector += tmpTracks[i].Pregap;
                 tmpTracks[i].Pregap        =  0;
@@ -836,11 +833,14 @@ public sealed partial class Alcohol120
                 CommonTypes.Structs.Track firstTrack = _writingTracks.First(t => t.Session == i);
                 CommonTypes.Structs.Track lastTrack  = _writingTracks.Last(t => t.Session  == i);
 
+                // Sessions start at index 0 of their first track, 150 sectors before index 1
+                ulong firstTrackIndex1 = TrackIndex1(firstTrack, i == 1);
+
                 _alcSessions.Add(i,
                                  new Session
                                  {
-                                     sessionStart    = (int)firstTrack.StartSector - 150,
-                                     sessionEnd      = (int)lastTrack.EndSector    + 1,
+                                     sessionStart    = (int)firstTrackIndex1    - 150,
+                                     sessionEnd      = (int)lastTrack.EndSector + 1,
                                      sessionSequence = (ushort)i,
                                      allBlocks =
                                          (byte)(decodedToc?.TrackDescriptors.Count(t => t.SessionNumber == i) ??
@@ -995,17 +995,15 @@ public sealed partial class Alcohol120
                     alcTrk.sectorSize = (ushort)(track.RawBytesPerSector +
                                                  (track.SubchannelType != TrackSubchannelType.None ? 96 : 0));
 
-                    alcTrk.startLba     = (uint)(track.StartSector + track.Pregap);
-                    alcTrk.startOffset  = track.FileOffset + alcTrk.sectorSize * track.Pregap;
+                    // The track starts at index 1, whatever is before it in the track (the pregap of the first track
+                    // in a session) is stored just before it. The pregap of the first track in the disc is not stored.
+                    ulong trackIndex1 = TrackIndex1(track, i == 1 && track.Sequence == firstTrack.Sequence);
+
+                    alcTrk.startLba     = (uint)trackIndex1;
+                    alcTrk.startOffset  = track.FileOffset + alcTrk.sectorSize * (trackIndex1 - track.StartSector);
                     alcTrk.files        = 1;
                     alcTrk.extraOffset  = (uint)currentExtraOffset;
                     alcTrk.footerOffset = (uint)footerOffset;
-
-                    if(track.Sequence == firstTrack.Sequence)
-                    {
-                        alcTrk.startLba    -= (uint)track.Pregap;
-                        alcTrk.startOffset -= alcTrk.sectorSize * track.Pregap;
-                    }
 
                     // Alcohol seems to set that for all CD tracks
                     // Daemon Tools expect it to be like this
@@ -1024,7 +1022,7 @@ public sealed partial class Alcohol120
 
                     var trkExtra = new TrackExtra
                     {
-                        sectors = (uint)(track.EndSector - track.StartSector + 1)
+                        sectors = (uint)(track.EndSector - trackIndex1 + 1)
                     };
 
                     if(track.Sequence == firstTrack.Sequence)

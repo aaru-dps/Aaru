@@ -136,4 +136,21 @@ public sealed partial class Alcohol120
 
     static (byte minute, byte second, byte frame) LbaToMsf(ulong sector) =>
         ((byte)((sector + 150) / 75 / 60), (byte)((sector + 150) / 75 % 60), (byte)((sector + 150) % 75));
+
+    /// <summary>
+    ///     Gets the sector where index 1 of a track starts, that is where Alcohol considers the track starts
+    /// </summary>
+    /// <param name="track">Track</param>
+    /// <param name="firstTrackInDisc">If this is the first track of the disc, whose pregap is not stored</param>
+    /// <returns>Sector where index 1 starts</returns>
+    static ulong TrackIndex1(CommonTypes.Structs.Track track, bool firstTrackInDisc)
+    {
+        if(firstTrackInDisc) return track.StartSector;
+
+        if(track.Indexes?.TryGetValue(1, out int index1) == true && index1 >= 0 &&
+           (ulong)index1 >= track.StartSector && (ulong)index1 <= track.EndSector)
+            return (ulong)index1;
+
+        return track.StartSector + track.Pregap;
+    }
 }
