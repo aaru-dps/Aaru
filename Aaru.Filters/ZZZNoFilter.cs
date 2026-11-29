@@ -134,21 +134,27 @@ public sealed class ZZZNoFilter : IFilter
         _rsrcPath          = null;
         ResourceForkLength = 0;
 
-        if(!OperatingSystem.IsMacOS()) return ErrorNumber.NoError;
+        string rsrcPath;
 
-        // macOS exposes the native resource fork as a named fork pseudo-path
-        string rsrcPath = System.IO.Path.Combine(BasePath, "..namedfork", "rsrc");
+        // macOS exposes the native resource fork as a named fork pseudo-path, while on Windows
+        // Services for Macintosh (and SMB servers serving Mac clients) store it in an alternate data stream
+        if(OperatingSystem.IsMacOS())
+            rsrcPath = System.IO.Path.Combine(BasePath, "..namedfork", "rsrc");
+        else if(OperatingSystem.IsWindows())
+            rsrcPath = BasePath + ":AFP_Resource";
+        else
+            return ErrorNumber.NoError;
 
         try
         {
-            var rsrcInfo = new FileInfo(rsrcPath);
+            using var rsrcStream = new FileStream(rsrcPath, FileMode.Open, FileAccess.Read, FileShare.Read);
 
-            if(!rsrcInfo.Exists || rsrcInfo.Length <= 0) return ErrorNumber.NoError;
+            if(rsrcStream.Length <= 0) return ErrorNumber.NoError;
 
             _rsrcPath          = rsrcPath;
-            ResourceForkLength = rsrcInfo.Length;
+            ResourceForkLength = rsrcStream.Length;
         }
-        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException)
+        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or NotSupportedException)
         {
             // Volume does not support named forks or fork is not readable, treat as having no resource fork
             AaruLogging.Debug(MODULE_NAME, "Could not access resource fork: {0}", ex.Message);
