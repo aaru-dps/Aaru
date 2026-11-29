@@ -109,14 +109,38 @@ partial class Dump
 
         mediaTags.Add(MediaTagType.Xbox_SecuritySector, ssBuf);
 
-        bool readable =
-            !_dev.OmniDriveReadRawDvd(out readBuffer, out ReadOnlySpan<byte> senseBuf, 0, 1, _dev.Timeout, out _);
+        // The first sector may be unreadable on damaged discs, so try several ones before giving up
+        var                readable          = false;
+        uint               probeLba          = 0;
+        List<ulong>        failedProbeBlocks = [];
+        ReadOnlySpan<byte> senseBuf          = default;
+
+        foreach(ulong lba in Reader.GetProbeBlocks(0, blocks))
+        {
+            readable = !_dev.OmniDriveReadRawDvd(out readBuffer, out senseBuf, (uint)lba, 1, _dev.Timeout, out _);
+
+            if(readable)
+            {
+                probeLba = (uint)lba;
+
+                break;
+            }
+
+            failedProbeBlocks.Add(lba);
+        }
 
         if(!readable)
         {
             StoppingErrorMessage?.Invoke(Localization.Core.Cannot_read_medium_aborting_scan);
 
             return;
+        }
+
+        if(failedProbeBlocks.Count > 0)
+        {
+            UpdateStatus?.Invoke(string.Format(Localization.Core.Block_0_is_unreadable_probing_with_block_1,
+                                               failedProbeBlocks[0],
+                                               probeLba));
         }
 
         var speedSectorCounter = 0;
@@ -135,7 +159,12 @@ partial class Dump
 
         while(true)
         {
-            _dev.OmniDriveReadRawDvd(out readBuffer, out senseBuf, 0, blocksToRead, _dev.Timeout, out _);
+            sense = _dev.OmniDriveReadRawDvd(out readBuffer,
+                                             out senseBuf,
+                                             probeLba,
+                                             blocksToRead,
+                                             _dev.Timeout,
+                                             out _);
 
             if(sense || _dev.Error) blocksToRead /= 2;
 
@@ -542,6 +571,8 @@ partial class Dump
         ReportAverageSpeed(Localization.Core.Average_write_speed_0, imageWriteDuration.Seconds());
 
 #region Trimming
+
+        if(AddFailedProbeBlocks(failedProbeBlocks, extents)) newTrim = true;
 
         if(_resume.BadBlocks.Count > 0 && !_aborted && _trim && newTrim)
         {
