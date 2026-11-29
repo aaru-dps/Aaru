@@ -2197,6 +2197,12 @@ Do you want to proceed? (Y/N): </value>
     <data name="Trying_to_read_CD_Lead_Out" xml:space="preserve">
     <value>Trying to read CD Lead-Out...</value>
   </data>
+    <data name="Using_TOC_lead_out_0_as_media_size" xml:space="preserve">
+    <value>READ CAPACITY did not return the media size, using lead-out from TOC at LBA {0}.</value>
+  </data>
+    <data name="Cannot_test_lead_out_without_media_size" xml:space="preserve">
+    <value>Media size is unknown, not testing lead-out.</value>
+  </data>
     <data name="Trying_to_read_C2_Pointers" xml:space="preserve">
     <value>Trying to read C2 Pointers...</value>
   </data>

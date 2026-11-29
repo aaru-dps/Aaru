@@ -3035,6 +3035,12 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Trying_to_read_CD_Lead_Out" xml:space="preserve">
     <value>Intentando leer Lead-Out del CD...</value>
   </data>
+    <data name="Using_TOC_lead_out_0_as_media_size" xml:space="preserve">
+    <value>READ CAPACITY no devolvió el tamaño del medio, usando el lead-out de la TOC en el LBA {0}.</value>
+  </data>
+    <data name="Cannot_test_lead_out_without_media_size" xml:space="preserve">
+    <value>Se desconoce el tamaño del medio, no se probará el lead-out.</value>
+  </data>
     <data name="Trying_to_read_C2_Pointers" xml:space="preserve">
     <value>Intentando leer punteros C2...</value>
   </data>

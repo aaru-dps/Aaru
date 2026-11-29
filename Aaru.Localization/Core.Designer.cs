@@ -4352,6 +4352,18 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Using_TOC_lead_out_0_as_media_size {
+            get {
+                return ResourceManager.GetString("Using_TOC_lead_out_0_as_media_size", resourceCulture);
+            }
+        }
+        
+        public static string Cannot_test_lead_out_without_media_size {
+            get {
+                return ResourceManager.GetString("Cannot_test_lead_out_without_media_size", resourceCulture);
+            }
+        }
+        
         public static string Trying_to_read_C2_Pointers {
             get {
                 return ResourceManager.GetString("Trying_to_read_C2_Pointers", resourceCulture);

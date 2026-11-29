@@ -700,6 +700,28 @@ public sealed partial class DeviceReport
 
             AaruLogging.Debug(SCSI_MODULE_NAME, Localization.Core.Sense_equals_0, !mediaTest.CanReadFullTOC);
             mediaTest.FullTocData = buffer;
+
+            // Some drives fail READ CAPACITY with some discs, get the media size from the lead-out in the TOC
+            if(mediaTest.Blocks is null && mediaTest.CanReadTOC == true)
+            {
+                TOC.CDTOC? toc = TOC.Decode(mediaTest.TocData);
+
+                if(toc?.TrackDescriptors != null)
+                {
+                    foreach(TOC.CDTOCTrackDataDescriptor descriptor in toc.Value.TrackDescriptors)
+                    {
+                        if(descriptor.TrackNumber != 0xAA || descriptor.TrackStartAddress == 0) continue;
+
+                        mediaTest.Blocks = descriptor.TrackStartAddress;
+
+                        AaruLogging.Debug(SCSI_MODULE_NAME,
+                                          Localization.Core.Using_TOC_lead_out_0_as_media_size,
+                                          mediaTest.Blocks);
+
+                        break;
+                    }
+                }
+            }
         }
 
         if(mediaType.StartsWith("CD-R",   StringComparison.Ordinal) ||
@@ -1687,53 +1709,58 @@ public sealed partial class DeviceReport
 
                 mediaTest.CanReadLeadIn ??= false;
 
-                Spectre.ProgressSingleSpinner(ctx =>
+                if(mediaTest.Blocks is null)
+                    AaruLogging.Debug(SCSI_MODULE_NAME, Localization.Core.Cannot_test_lead_out_without_media_size);
+                else
                 {
-                    ctx.AddTask(Localization.Core.Trying_to_read_CD_Lead_Out).IsIndeterminate();
-
-                    if(mediaType == "Audio CD")
+                    Spectre.ProgressSingleSpinner(ctx =>
                     {
-                        mediaTest.CanReadLeadOut = !_dev.ReadCd(out buffer,
-                                                                out _,
-                                                                (uint)((mediaTest.Blocks ?? 0) + 1),
-                                                                2352,
-                                                                1,
-                                                                MmcSectorTypes.Cdda,
-                                                                false,
-                                                                false,
-                                                                false,
-                                                                MmcHeaderCodes.None,
-                                                                true,
-                                                                false,
-                                                                MmcErrorField.None,
-                                                                MmcSubchannel.None,
-                                                                _dev.Timeout,
-                                                                out _);
-                    }
-                    else
-                    {
-                        mediaTest.CanReadLeadOut = !_dev.ReadCd(out buffer,
-                                                                out _,
-                                                                (uint)((mediaTest.Blocks ?? 0) + 1),
-                                                                2352,
-                                                                1,
-                                                                MmcSectorTypes.AllTypes,
-                                                                false,
-                                                                false,
-                                                                true,
-                                                                MmcHeaderCodes.AllHeaders,
-                                                                true,
-                                                                true,
-                                                                MmcErrorField.None,
-                                                                MmcSubchannel.None,
-                                                                _dev.Timeout,
-                                                                out _);
-                    }
-                });
+                        ctx.AddTask(Localization.Core.Trying_to_read_CD_Lead_Out).IsIndeterminate();
 
-                AaruLogging.Debug(SCSI_MODULE_NAME, Localization.Core.Sense_equals_0, !mediaTest.CanReadLeadOut);
+                        if(mediaType == "Audio CD")
+                        {
+                            mediaTest.CanReadLeadOut = !_dev.ReadCd(out buffer,
+                                                                    out _,
+                                                                    (uint)(mediaTest.Blocks + 1),
+                                                                    2352,
+                                                                    1,
+                                                                    MmcSectorTypes.Cdda,
+                                                                    false,
+                                                                    false,
+                                                                    false,
+                                                                    MmcHeaderCodes.None,
+                                                                    true,
+                                                                    false,
+                                                                    MmcErrorField.None,
+                                                                    MmcSubchannel.None,
+                                                                    _dev.Timeout,
+                                                                    out _);
+                        }
+                        else
+                        {
+                            mediaTest.CanReadLeadOut = !_dev.ReadCd(out buffer,
+                                                                    out _,
+                                                                    (uint)(mediaTest.Blocks + 1),
+                                                                    2352,
+                                                                    1,
+                                                                    MmcSectorTypes.AllTypes,
+                                                                    false,
+                                                                    false,
+                                                                    true,
+                                                                    MmcHeaderCodes.AllHeaders,
+                                                                    true,
+                                                                    true,
+                                                                    MmcErrorField.None,
+                                                                    MmcSubchannel.None,
+                                                                    _dev.Timeout,
+                                                                    out _);
+                        }
+                    });
 
-                mediaTest.LeadOutData = buffer;
+                    AaruLogging.Debug(SCSI_MODULE_NAME, Localization.Core.Sense_equals_0, !mediaTest.CanReadLeadOut);
+
+                    mediaTest.LeadOutData = buffer;
+                }
             }
 
             if(mediaType == "Audio CD")
