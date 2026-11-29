@@ -27,20 +27,17 @@ public sealed partial class Arc
         // Not a valid marker
         if(header.marker != MARKER) return false;
 
-        switch((int)header.method)
-        {
-            // Not a valid compression method
-            case > 12 and < 20:
-            // Not a valid informational item
-            case > 22 and < 30:
-            // Not a valid control item
-            case > 31:
-                return false;
-        }
+        return (int)header.method switch
+               {
+                   // Not a valid compression method
+                   // Not a valid informational item
+                   // Not a valid control item
+                   > 12 and < 20 or > 22 and < 30 or > 31 => false,
 
-        // Compressed size is larger than file size
-        // Hope for the best
-        return header.compressed < stream.Length;
+                   // Compressed size is larger than file size
+                   // Hope for the best
+                   _ => header.compressed < stream.Length
+               };
     }
 
     /// <inheritdoc />

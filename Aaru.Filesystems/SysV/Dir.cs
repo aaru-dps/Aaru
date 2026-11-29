@@ -217,19 +217,12 @@ public sealed partial class SysVfs
 
             while(blockOffset + entrySize <= blockData.Length && bytesRead < dirSize)
             {
-                ushort dIno;
-
-                switch(_bytesex)
-                {
-                    case Bytesex.BigEndian:
-                        dIno = (ushort)(blockData[blockOffset] << 8 | blockData[blockOffset + 1]);
-
-                        break;
-                    default:
-                        dIno = (ushort)(blockData[blockOffset] | blockData[blockOffset + 1] << 8);
-
-                        break;
-                }
+                ushort dIno = _bytesex switch
+                              {
+                                  Bytesex.BigEndian =>
+                                      (ushort)(blockData[blockOffset] << 8 | blockData[blockOffset + 1]),
+                                  _ => (ushort)(blockData[blockOffset] | blockData[blockOffset + 1] << 8)
+                              };
 
                 if(dIno == EAFS_LONG_NAME_INO && _variant == SysVVariant.Eafs)
                 {

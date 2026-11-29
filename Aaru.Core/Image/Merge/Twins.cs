@@ -66,25 +66,23 @@ public sealed partial class Merger
     /// <returns><c>false</c> for tags inline in the long sector and for track tags shared by all twins.</returns>
     static bool IsTwinTag(SectorTagType tag)
     {
-        switch(tag)
-        {
-            case SectorTagType.AppleSonyTag:
-            case SectorTagType.AppleProfileTag:
-            case SectorTagType.PriamDataTowerTag:
-            case SectorTagType.CdSectorSync:
-            case SectorTagType.CdSectorHeader:
-            case SectorTagType.CdSectorSubHeader:
-            case SectorTagType.CdSectorEdc:
-            case SectorTagType.CdSectorEccP:
-            case SectorTagType.CdSectorEccQ:
-            case SectorTagType.CdSectorEcc:
-            case SectorTagType.CdTrackFlags:
-            case SectorTagType.CdTrackIsrc:
-            case SectorTagType.CdTrackText:
-                return false;
-            default:
-                return true;
-        }
+        return tag switch
+               {
+                   SectorTagType.AppleSonyTag
+                    or SectorTagType.AppleProfileTag
+                    or SectorTagType.PriamDataTowerTag
+                    or SectorTagType.CdSectorSync
+                    or SectorTagType.CdSectorHeader
+                    or SectorTagType.CdSectorSubHeader
+                    or SectorTagType.CdSectorEdc
+                    or SectorTagType.CdSectorEccP
+                    or SectorTagType.CdSectorEccQ
+                    or SectorTagType.CdSectorEcc
+                    or SectorTagType.CdTrackFlags
+                    or SectorTagType.CdTrackIsrc
+                    or SectorTagType.CdTrackText => false,
+                   _ => true
+               };
     }
 
     /// <summary>

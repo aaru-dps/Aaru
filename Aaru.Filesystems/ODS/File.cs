@@ -594,30 +594,15 @@ public sealed partial class ODS
                 // Check rattrib for special file type
                 var specialType = (SpecialFileType)((byte)header.recattr.rattrib & 0x0F);
 
-                switch(specialType)
-                {
-                    case SpecialFileType.Fifo:
-                        info.Attributes |= CommonTypes.Structs.FileAttributes.FIFO;
-
-                        break;
-                    case SpecialFileType.CharSpecial:
-                        info.Attributes |= CommonTypes.Structs.FileAttributes.CharDevice;
-
-                        break;
-                    case SpecialFileType.BlockSpecial:
-                        info.Attributes |= CommonTypes.Structs.FileAttributes.BlockDevice;
-
-                        break;
-                    case SpecialFileType.SymLink:
-                    case SpecialFileType.SymbolicLink:
-                        info.Attributes |= CommonTypes.Structs.FileAttributes.Symlink;
-
-                        break;
-                    default:
-                        info.Attributes |= CommonTypes.Structs.FileAttributes.File;
-
-                        break;
-                }
+                info.Attributes |= specialType switch
+                                   {
+                                       SpecialFileType.Fifo         => CommonTypes.Structs.FileAttributes.FIFO,
+                                       SpecialFileType.CharSpecial  => CommonTypes.Structs.FileAttributes.CharDevice,
+                                       SpecialFileType.BlockSpecial => CommonTypes.Structs.FileAttributes.BlockDevice,
+                                       SpecialFileType.SymLink or SpecialFileType.SymbolicLink => CommonTypes.Structs
+                                          .FileAttributes.Symlink,
+                                       _ => CommonTypes.Structs.FileAttributes.File
+                                   };
             }
             else
                 info.Attributes |= CommonTypes.Structs.FileAttributes.File;

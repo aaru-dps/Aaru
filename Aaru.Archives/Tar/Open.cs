@@ -406,41 +406,17 @@ public sealed partial class Tar
 
     static void SetEntryType(ref Entry entry, TypeFlag typeFlag)
     {
-        switch(typeFlag)
-        {
-            case TypeFlag.Directory:
-                entry.Type = TypeFlag.Directory;
-
-                break;
-            case TypeFlag.SymLink:
-                entry.Type = TypeFlag.SymLink;
-
-                break;
-            case TypeFlag.HardLink:
-                entry.Type = TypeFlag.HardLink;
-
-                break;
-            case TypeFlag.CharDevice:
-                entry.Type = TypeFlag.CharDevice;
-
-                break;
-            case TypeFlag.BlockDevice:
-                entry.Type = TypeFlag.BlockDevice;
-
-                break;
-            case TypeFlag.Fifo:
-                entry.Type = TypeFlag.Fifo;
-
-                break;
-            case TypeFlag.GnuSparse:
-                entry.Type = TypeFlag.GnuSparse;
-
-                break;
-            default:
-                entry.Type = TypeFlag.File;
-
-                break;
-        }
+        entry.Type = typeFlag switch
+                     {
+                         TypeFlag.Directory   => TypeFlag.Directory,
+                         TypeFlag.SymLink     => TypeFlag.SymLink,
+                         TypeFlag.HardLink    => TypeFlag.HardLink,
+                         TypeFlag.CharDevice  => TypeFlag.CharDevice,
+                         TypeFlag.BlockDevice => TypeFlag.BlockDevice,
+                         TypeFlag.Fifo        => TypeFlag.Fifo,
+                         TypeFlag.GnuSparse   => TypeFlag.GnuSparse,
+                         _                    => TypeFlag.File
+                     };
     }
 
     void FinalizeEntry(ref Entry entry)

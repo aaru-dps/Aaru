@@ -36,21 +36,13 @@ public partial class HaStream : Stream
         var outLen = (nuint)decompressedLength;
 
         // Call native decompressor
-        int err;
 
-        switch(method)
-        {
-            case HaMethod.ASC:
-                err = ha_asc_decompress(inBuf, (nuint)inBuf.Length, _decoded, ref outLen);
-
-                break;
-            case HaMethod.HSC:
-                err = ha_hsc_decompress(inBuf, (nuint)inBuf.Length, _decoded, ref outLen);
-
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(method), "Unknown HA compression method");
-        }
+        int err = method switch
+                  {
+                      HaMethod.ASC => ha_asc_decompress(inBuf, (nuint)inBuf.Length, _decoded, ref outLen),
+                      HaMethod.HSC => ha_hsc_decompress(inBuf, (nuint)inBuf.Length, _decoded, ref outLen),
+                      _ => throw new ArgumentOutOfRangeException(nameof(method), "Unknown HA compression method")
+                  };
 
         if(err != 0) throw new InvalidOperationException("Ha decompression failed");
 

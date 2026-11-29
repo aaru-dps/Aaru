@@ -799,28 +799,22 @@ sealed class AnalyzeCommand : Command<AnalyzeCommand.Settings>
 
     static string GetAffectedSectorColor(AffectedSectorKind kind)
     {
-        switch(kind)
-        {
-            case AffectedSectorKind.Error:
-                return "red";
-            case AffectedSectorKind.Subchannel:
-                return "yellow3";
-            default:
-                return "slateblue1";
-        }
+        return kind switch
+               {
+                   AffectedSectorKind.Error      => "red",
+                   AffectedSectorKind.Subchannel => "yellow3",
+                   _                             => "slateblue1"
+               };
     }
 
     static string GetAffectedExtentType(AffectedSectorKind kind)
     {
-        switch(kind)
-        {
-            case AffectedSectorKind.Error:
-                return UI.Errored_sectors;
-            case AffectedSectorKind.Subchannel:
-                return UI.Damaged_subchannel_sectors;
-            default:
-                return UI.Undumped_sectors;
-        }
+        return kind switch
+               {
+                   AffectedSectorKind.Error      => UI.Errored_sectors,
+                   AffectedSectorKind.Subchannel => UI.Damaged_subchannel_sectors,
+                   _                             => UI.Undumped_sectors
+               };
     }
 
     static string GetAffectedExtentDescription(AffectedExtent affectedExtent, IOpticalMediaImage opticalImage)

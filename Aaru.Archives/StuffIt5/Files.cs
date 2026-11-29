@@ -14,29 +14,19 @@ public sealed partial class StuffIt5
 {
     Stream DecompressStream(Stream compressedStream, CompressionMethod method, long uncompressedSize)
     {
-        switch(method)
-        {
-            case CompressionMethod.None:
-                return compressedStream;
-            case CompressionMethod.Rle:
-                return new Rle90Stream(compressedStream, uncompressedSize);
-            case CompressionMethod.Compress:
-                return new CompressStream(compressedStream, uncompressedSize);
-            case CompressionMethod.Huffman:
-                return new HuffmanStream(compressedStream, uncompressedSize);
-            case CompressionMethod.Lzah:
-                return new LzahStream(compressedStream, uncompressedSize);
-            case CompressionMethod.Mw:
-                return new MWStream(compressedStream, uncompressedSize);
-            case CompressionMethod.LzHuffman:
-                return new Method13Stream(compressedStream, uncompressedSize);
-            case CompressionMethod.Installer:
-                return new Method14Stream(compressedStream, uncompressedSize);
-            case CompressionMethod.Arsenic:
-                return new ArsenicStream(compressedStream, uncompressedSize);
-            default:
-                return null;
-        }
+        return method switch
+               {
+                   CompressionMethod.None      => compressedStream,
+                   CompressionMethod.Rle       => new Rle90Stream(compressedStream, uncompressedSize),
+                   CompressionMethod.Compress  => new CompressStream(compressedStream, uncompressedSize),
+                   CompressionMethod.Huffman   => new HuffmanStream(compressedStream, uncompressedSize),
+                   CompressionMethod.Lzah      => new LzahStream(compressedStream, uncompressedSize),
+                   CompressionMethod.Mw        => new MWStream(compressedStream, uncompressedSize),
+                   CompressionMethod.LzHuffman => new Method13Stream(compressedStream, uncompressedSize),
+                   CompressionMethod.Installer => new Method14Stream(compressedStream, uncompressedSize),
+                   CompressionMethod.Arsenic   => new ArsenicStream(compressedStream, uncompressedSize),
+                   _                           => null
+               };
     }
 
 #region IArchive Members

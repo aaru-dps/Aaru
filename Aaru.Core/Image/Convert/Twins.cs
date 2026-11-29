@@ -72,32 +72,30 @@ public partial class Convert
     /// <returns><c>false</c> for tags inline in the long sector and for track tags shared by all twins.</returns>
     static bool IsTwinTag(SectorTagType tag)
     {
-        switch(tag)
-        {
-            case SectorTagType.AppleSonyTag:
-            case SectorTagType.AppleProfileTag:
-            case SectorTagType.PriamDataTowerTag:
-            case SectorTagType.CdSectorSync:
-            case SectorTagType.CdSectorHeader:
-            case SectorTagType.CdSectorSubHeader:
-            case SectorTagType.CdSectorEdc:
-            case SectorTagType.CdSectorEccP:
-            case SectorTagType.CdSectorEccQ:
-            case SectorTagType.CdSectorEcc:
-            case SectorTagType.DvdSectorCmi:
-            case SectorTagType.DvdSectorTitleKey:
-            case SectorTagType.DvdSectorEdc:
-            case SectorTagType.DvdSectorIed:
-            case SectorTagType.DvdSectorInformation:
-            case SectorTagType.DvdSectorNumber:
-            case SectorTagType.BluRaySectorEdc:
-            case SectorTagType.CdTrackFlags:
-            case SectorTagType.CdTrackIsrc:
-            case SectorTagType.CdTrackText:
-                return false;
-            default:
-                return true;
-        }
+        return tag switch
+               {
+                   SectorTagType.AppleSonyTag
+                    or SectorTagType.AppleProfileTag
+                    or SectorTagType.PriamDataTowerTag
+                    or SectorTagType.CdSectorSync
+                    or SectorTagType.CdSectorHeader
+                    or SectorTagType.CdSectorSubHeader
+                    or SectorTagType.CdSectorEdc
+                    or SectorTagType.CdSectorEccP
+                    or SectorTagType.CdSectorEccQ
+                    or SectorTagType.CdSectorEcc
+                    or SectorTagType.DvdSectorCmi
+                    or SectorTagType.DvdSectorTitleKey
+                    or SectorTagType.DvdSectorEdc
+                    or SectorTagType.DvdSectorIed
+                    or SectorTagType.DvdSectorInformation
+                    or SectorTagType.DvdSectorNumber
+                    or SectorTagType.BluRaySectorEdc
+                    or SectorTagType.CdTrackFlags
+                    or SectorTagType.CdTrackIsrc
+                    or SectorTagType.CdTrackText => false,
+                   _ => true
+               };
     }
 
     /// <summary>

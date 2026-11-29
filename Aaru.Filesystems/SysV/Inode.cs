@@ -73,21 +73,12 @@ public sealed partial class SysVfs
         var inodeData = new byte[INODE_SIZE];
         Array.Copy(blockData, offsetInBlock, inodeData, 0, INODE_SIZE);
 
-        switch(_bytesex)
-        {
-            case Bytesex.Pdp:
-                inode = Marshal.ByteArrayToStructurePdpEndian<Inode>(inodeData);
-
-                break;
-            case Bytesex.BigEndian:
-                inode = Marshal.ByteArrayToStructureBigEndian<Inode>(inodeData);
-
-                break;
-            default:
-                inode = Marshal.ByteArrayToStructureLittleEndian<Inode>(inodeData);
-
-                break;
-        }
+        inode = _bytesex switch
+                {
+                    Bytesex.Pdp       => Marshal.ByteArrayToStructurePdpEndian<Inode>(inodeData),
+                    Bytesex.BigEndian => Marshal.ByteArrayToStructureBigEndian<Inode>(inodeData),
+                    _                 => Marshal.ByteArrayToStructureLittleEndian<Inode>(inodeData)
+                };
 
         return ErrorNumber.NoError;
     }

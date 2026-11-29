@@ -438,32 +438,17 @@ public sealed partial class UDF
     /// <returns>The xattr name, or null if the EA should be ignored</returns>
     string GetXAttrNameForEa(byte[] feBuffer, int eaOffset, in GenericExtendedAttributeHeader eaHeader)
     {
-        switch(eaHeader.attributeType)
-        {
-            case EA_TYPE_CHARSET_INFO:
-                return Xattrs.XATTR_ECMA_CHARSET_INFO;
-
-            case EA_TYPE_ALTERNATE_PERMS:
-                return Xattrs.XATTR_ECMA_ALTERNATE_PERMISSIONS;
-
-            case EA_TYPE_FILE_TIMES:
-                return Xattrs.XATTR_ECMA_FILE_TIMES;
-
-            case EA_TYPE_INFO_TIMES:
-                return Xattrs.XATTR_ECMA_INFO_TIMES;
-
-            case EA_TYPE_DEVICE_SPEC:
-                return Xattrs.XATTR_ECMA_DEVICE_SPECIFICATION;
-
-            case EA_TYPE_IMPLEMENTATION:
-                return GetImplementationUseEaName(feBuffer, eaOffset);
-
-            case EA_TYPE_APPLICATION:
-                return GetApplicationUseEaName(feBuffer, eaOffset);
-
-            default:
-                return $"org.osta.udf.ea_type_{eaHeader.attributeType}";
-        }
+        return eaHeader.attributeType switch
+               {
+                   EA_TYPE_CHARSET_INFO    => Xattrs.XATTR_ECMA_CHARSET_INFO,
+                   EA_TYPE_ALTERNATE_PERMS => Xattrs.XATTR_ECMA_ALTERNATE_PERMISSIONS,
+                   EA_TYPE_FILE_TIMES      => Xattrs.XATTR_ECMA_FILE_TIMES,
+                   EA_TYPE_INFO_TIMES      => Xattrs.XATTR_ECMA_INFO_TIMES,
+                   EA_TYPE_DEVICE_SPEC     => Xattrs.XATTR_ECMA_DEVICE_SPECIFICATION,
+                   EA_TYPE_IMPLEMENTATION  => GetImplementationUseEaName(feBuffer, eaOffset),
+                   EA_TYPE_APPLICATION     => GetApplicationUseEaName(feBuffer, eaOffset),
+                   _                       => $"org.osta.udf.ea_type_{eaHeader.attributeType}"
+               };
     }
 
     /// <summary>

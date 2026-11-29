@@ -1243,38 +1243,34 @@ public sealed partial class MagicIso
 
         if(errno != ErrorNumber.NoError) return errno;
 
-        switch(tag)
-        {
-            case SectorTagType.CdSectorSync:
-                return CopyTagSlice(raw, length, 0, 12, out buffer);
-            case SectorTagType.CdSectorHeader:
-                return CopyTagSlice(raw, length, 12, 4, out buffer);
-            case SectorTagType.CdSectorSubHeader:
-                return nrgMode == NRG_MODE_MODE2_FORM1
-                           ? CopyTagSlice(raw, length, 16, 8, out buffer)
-                           : ErrorNumber.NoData;
-            case SectorTagType.CdSectorEdc:
-                return nrgMode switch
-                       {
-                           NRG_MODE_MODE1       => CopyTagSlice(raw, length, 2064, 4, out buffer),
-                           NRG_MODE_MODE2_FORM1 => CopyTagSlice(raw, length, 2072, 4, out buffer),
-                           _                    => ErrorNumber.NoData
-                       };
-            case SectorTagType.CdSectorEccP:
-                return nrgMode is NRG_MODE_MODE1 or NRG_MODE_MODE2_FORM1
-                           ? CopyTagSlice(raw, length, 2076, 172, out buffer)
-                           : ErrorNumber.NoData;
-            case SectorTagType.CdSectorEccQ:
-                return nrgMode is NRG_MODE_MODE1 or NRG_MODE_MODE2_FORM1
-                           ? CopyTagSlice(raw, length, 2248, 104, out buffer)
-                           : ErrorNumber.NoData;
-            case SectorTagType.CdSectorEcc:
-                return nrgMode is NRG_MODE_MODE1 or NRG_MODE_MODE2_FORM1
-                           ? CopyTagSlice(raw, length, 2076, 276, out buffer)
-                           : ErrorNumber.NoData;
-            default:
-                return ErrorNumber.NotSupported;
-        }
+        return tag switch
+               {
+                   SectorTagType.CdSectorSync   => CopyTagSlice(raw, length, 0,  12, out buffer),
+                   SectorTagType.CdSectorHeader => CopyTagSlice(raw, length, 12, 4,  out buffer),
+                   SectorTagType.CdSectorSubHeader => nrgMode == NRG_MODE_MODE2_FORM1
+                                                          ? CopyTagSlice(raw, length, 16, 8, out buffer)
+                                                          : ErrorNumber.NoData,
+                   SectorTagType.CdSectorEdc => nrgMode switch
+                                                {
+                                                    NRG_MODE_MODE1 => CopyTagSlice(raw, length, 2064, 4, out buffer),
+                                                    NRG_MODE_MODE2_FORM1 => CopyTagSlice(raw,
+                                                        length,
+                                                        2072,
+                                                        4,
+                                                        out buffer),
+                                                    _ => ErrorNumber.NoData
+                                                },
+                   SectorTagType.CdSectorEccP => nrgMode is NRG_MODE_MODE1 or NRG_MODE_MODE2_FORM1
+                                                     ? CopyTagSlice(raw, length, 2076, 172, out buffer)
+                                                     : ErrorNumber.NoData,
+                   SectorTagType.CdSectorEccQ => nrgMode is NRG_MODE_MODE1 or NRG_MODE_MODE2_FORM1
+                                                     ? CopyTagSlice(raw, length, 2248, 104, out buffer)
+                                                     : ErrorNumber.NoData,
+                   SectorTagType.CdSectorEcc => nrgMode is NRG_MODE_MODE1 or NRG_MODE_MODE2_FORM1
+                                                    ? CopyTagSlice(raw, length, 2076, 276, out buffer)
+                                                    : ErrorNumber.NoData,
+                   _ => ErrorNumber.NotSupported
+               };
     }
 
     /// <inheritdoc />

@@ -679,19 +679,11 @@ public sealed partial class SysVfs
                 var entryData = new byte[entrySize];
                 Array.Copy(blockData, blockOffset, entryData, 0, entrySize);
 
-                ushort dIno;
-
-                switch(_bytesex)
-                {
-                    case Bytesex.BigEndian:
-                        dIno = (ushort)(entryData[0] << 8 | entryData[1]);
-
-                        break;
-                    default:
-                        dIno = (ushort)(entryData[0] | entryData[1] << 8);
-
-                        break;
-                }
+                ushort dIno = _bytesex switch
+                              {
+                                  Bytesex.BigEndian => (ushort)(entryData[0] << 8 | entryData[1]),
+                                  _                 => (ushort)(entryData[0]      | entryData[1] << 8)
+                              };
 
                 if(dIno == EAFS_LONG_NAME_INO && _variant == SysVVariant.Eafs)
                 {

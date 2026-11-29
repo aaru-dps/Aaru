@@ -238,21 +238,12 @@ public sealed partial class MicroDOS
         };
 
         // Determine attributes based on status
-        switch(entry.status)
-        {
-            case (byte)FileStatus.Protected:
-                info.Attributes = FileAttributes.File | FileAttributes.ReadOnly;
-
-                break;
-            case (byte)FileStatus.LogicalDisk:
-                info.Attributes = FileAttributes.File | FileAttributes.System;
-
-                break;
-            default:
-                info.Attributes = FileAttributes.File;
-
-                break;
-        }
+        info.Attributes = entry.status switch
+                          {
+                              (byte)FileStatus.Protected   => FileAttributes.File | FileAttributes.ReadOnly,
+                              (byte)FileStatus.LogicalDisk => FileAttributes.File | FileAttributes.System,
+                              _                            => FileAttributes.File
+                          };
 
         return info;
     }
