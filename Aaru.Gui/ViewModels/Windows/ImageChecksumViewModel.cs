@@ -32,8 +32,7 @@
 
 using System;
 using System.Collections.ObjectModel;
-using System.Diagnostics.CodeAnalysis;
-using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Input;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
@@ -186,10 +185,7 @@ public sealed partial class ImageChecksumViewModel : ViewModelBase
         Progress1Visible    = true;
         Progress2Visible    = false;
 
-        new Thread(DoWork)
-        {
-            Priority = ThreadPriority.BelowNormal
-        }.Start();
+        _ = Task.Run(DoWorkAsync);
     }
 
     void Close() => _view.Close();
@@ -200,8 +196,7 @@ public sealed partial class ImageChecksumViewModel : ViewModelBase
         StopCommandEnabled = false;
     }
 
-    [SuppressMessage("ReSharper", "AsyncVoidMethod")]
-    async void DoWork()
+    async Task DoWorkAsync()
     {
         var opticalMediaImage = _inputFormat as IOpticalMediaImage;
         var formatHasTracks   = false;
