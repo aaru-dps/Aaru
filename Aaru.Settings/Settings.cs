@@ -240,9 +240,7 @@ public static class Settings
                 // Otherwise, statistics and reports will be saved in ~/.claunia.com/Aaru
                 default:
                 {
-                    string xdgDataPath = Path.Combine(homePath,
-                                                      Environment.GetEnvironmentVariable(XDG_DATA_HOME) ??
-                                                      XDG_DATA_HOME_RESOLVED);
+                    string xdgDataPath = GetXdgPath(homePath, XDG_DATA_HOME, XDG_DATA_HOME_RESOLVED);
 
                     string oldDicPath = Path.Combine(homePath,    ".claunia.com", "DiscImageChef");
                     string dicPath    = Path.Combine(xdgDataPath, "DiscImageChef");
@@ -486,9 +484,7 @@ public static class Settings
 
                     string oldSettingsPath = Path.Combine(oldConfigPath, "DiscImageChef.xml");
 
-                    string xdgConfigPath = Path.Combine(homePath,
-                                                        Environment.GetEnvironmentVariable(XDG_CONFIG_HOME) ??
-                                                        XDG_CONFIG_HOME_RESOLVED);
+                    string xdgConfigPath = GetXdgPath(homePath, XDG_CONFIG_HOME, XDG_CONFIG_HOME_RESOLVED);
 
                     string dicSettingsPath = Path.Combine(xdgConfigPath, "DiscImageChef.xml");
                     string xmlSettingsPath = Path.Combine(xdgConfigPath, "Aaru.xml");
@@ -811,9 +807,7 @@ public static class Settings
                 {
                     string homePath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 
-                    string xdgConfigPath = Path.Combine(homePath,
-                                                        Environment.GetEnvironmentVariable(XDG_CONFIG_HOME) ??
-                                                        XDG_CONFIG_HOME_RESOLVED);
+                    string xdgConfigPath = GetXdgPath(homePath, XDG_CONFIG_HOME, XDG_CONFIG_HOME_RESOLVED);
 
                     string settingsPath = Path.Combine(xdgConfigPath, "Aaru.json");
 
@@ -831,6 +825,21 @@ public static class Settings
         {
             SentrySdk.CaptureException(ex);
         }
+    }
+
+    /// <summary>
+    ///     Resolves an XDG base directory. Following the XDG Base Directory specification, an unset, empty or relative
+    ///     value is ignored and the default under the home directory is used instead.
+    /// </summary>
+    /// <param name="homePath">User home directory</param>
+    /// <param name="variable">Name of the XDG environment variable</param>
+    /// <param name="fallback">Default path, relative to the home directory</param>
+    /// <returns>Resolved directory path</returns>
+    internal static string GetXdgPath(string homePath, string variable, string fallback)
+    {
+        string value = Environment.GetEnvironmentVariable(variable);
+
+        return string.IsNullOrWhiteSpace(value) || !Path.IsPathRooted(value) ? Path.Combine(homePath, fallback) : value;
     }
 
     /// <summary>Sets default settings as all statistics, share everything</summary>
