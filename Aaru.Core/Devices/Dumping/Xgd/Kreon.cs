@@ -404,26 +404,50 @@ partial class Dump
         UpdateStatus?.Invoke(string.Format(Localization.Core.Real_layer_break_0,           layerBreak));
         UpdateStatus?.Invoke("");
 
-        bool read12 = !_dev.Read12(out readBuffer,
-                                   out senseBuf,
-                                   0,
-                                   false,
-                                   true,
-                                   false,
-                                   false,
-                                   0,
-                                   blockSize,
-                                   0,
-                                   1,
-                                   false,
-                                   _dev.Timeout,
-                                   out _);
+        // The first sector may be unreadable on damaged discs, so try several ones before giving up
+        var         read12            = false;
+        uint        probeLba          = 0;
+        List<ulong> failedProbeBlocks = [];
+
+        foreach(ulong lba in Reader.GetProbeBlocks(0, totalSize))
+        {
+            read12 = !_dev.Read12(out readBuffer,
+                                  out senseBuf,
+                                  0,
+                                  false,
+                                  true,
+                                  false,
+                                  false,
+                                  (uint)lba,
+                                  blockSize,
+                                  0,
+                                  1,
+                                  false,
+                                  _dev.Timeout,
+                                  out _);
+
+            if(read12)
+            {
+                probeLba = (uint)lba;
+
+                break;
+            }
+
+            failedProbeBlocks.Add(lba);
+        }
 
         if(!read12)
         {
             StoppingErrorMessage?.Invoke(Localization.Core.Cannot_read_medium_aborting_scan);
 
             return;
+        }
+
+        if(failedProbeBlocks.Count > 0)
+        {
+            UpdateStatus?.Invoke(string.Format(Localization.Core.Block_0_is_unreadable_probing_with_block_1,
+                                               failedProbeBlocks[0],
+                                               probeLba));
         }
 
         UpdateStatus?.Invoke(Localization.Core.Using_SCSI_READ_12_command);
@@ -449,7 +473,7 @@ partial class Dump
                                 false,
                                 false,
                                 false,
-                                0,
+                                probeLba,
                                 blockSize,
                                 0,
                                 blocksToRead,
@@ -1159,6 +1183,8 @@ partial class Dump
         ReportAverageSpeed(Localization.Core.Average_write_speed_0, imageWriteDuration.Seconds());
 
 #region Trimming
+
+        if(AddFailedProbeBlocks(failedProbeBlocks, extents)) newTrim = true;
 
         if(_resume.BadBlocks.Count > 0 && !_aborted && _trim && newTrim)
         {
