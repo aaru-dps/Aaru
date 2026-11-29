@@ -73,6 +73,13 @@ partial class Dump
         double        minSpeed      = double.MaxValue;
         var           outputTape    = _outputPlugin as IWritableTapeImage;
 
+        if(outputTape is null)
+        {
+            ErrorMessage?.Invoke(Localization.Core.Output_format_not_initialized);
+
+            return;
+        }
+
         _dev.RequestSense(out byte[] buffer, _dev.Timeout, out double duration);
         decSense = Sense.Decode(buffer);
 
@@ -1401,7 +1408,7 @@ partial class Dump
             UpdateStatus?.Invoke(Localization.Core.Creating_sidecar);
             IFilter     filter      = PluginRegister.Singleton.GetFilter(_outputPath);
             var         inputPlugin = ImageFormat.Detect(filter) as IMediaImage;
-            ErrorNumber opened      = inputPlugin.Open(filter);
+            ErrorNumber opened      = inputPlugin?.Open(filter) ?? ErrorNumber.UnrecognizedFormat;
 
             if(opened != ErrorNumber.NoError)
             {

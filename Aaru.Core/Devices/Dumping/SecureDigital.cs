@@ -92,6 +92,13 @@ public partial class Dump
 
         Dictionary<MediaTagType, byte[]> mediaTags = new();
 
+        if(outputFormat is null)
+        {
+            ErrorMessage?.Invoke(Localization.Core.Output_format_not_initialized);
+
+            return;
+        }
+
         switch(_dev.Type)
         {
             case DeviceType.MMC:
@@ -928,7 +935,7 @@ public partial class Dump
             UpdateStatus?.Invoke(Localization.Core.Creating_sidecar);
             IFilter     filter      = PluginRegister.Singleton.GetFilter(_outputPath);
             var         inputPlugin = ImageFormat.Detect(filter) as IMediaImage;
-            ErrorNumber opened      = inputPlugin.Open(filter);
+            ErrorNumber opened      = inputPlugin?.Open(filter) ?? ErrorNumber.UnrecognizedFormat;
 
             if(opened != ErrorNumber.NoError)
                 StoppingErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_opening_created_image, opened));

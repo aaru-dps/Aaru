@@ -1265,7 +1265,7 @@ partial class Dump
                 UpdateStatus?.Invoke(Localization.Core.Creating_sidecar);
                 IFilter     filter      = PluginRegister.Singleton.GetFilter(_outputPath);
                 var         inputPlugin = ImageFormat.Detect(filter) as IMediaImage;
-                ErrorNumber opened      = inputPlugin.Open(filter);
+                ErrorNumber opened      = inputPlugin?.Open(filter) ?? ErrorNumber.UnrecognizedFormat;
 
                 if(opened != ErrorNumber.NoError)
                 {
