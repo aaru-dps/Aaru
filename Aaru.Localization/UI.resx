@@ -245,6 +245,12 @@
     <data name="Please_remove_any_media" xml:space="preserve">
     <value>Please remove any media from the device and press any key when it is out.</value>
   </data>
+    <data name="Please_remove_media_before_ATA_PASS_THROUGH_12" xml:space="preserve">
+    <value>The device will now be probed with ATA PASS-THROUGH (12), which some devices may interpret as a BLANK command. Please remove any media from the device and press any key when it is out.</value>
+  </data>
+    <data name="Device_answered_ATAPI_IDENTIFY_through_ATA_PASS_THROUGH" xml:space="preserve">
+    <value>Device answered ATAPI IDENTIFY through ATA PASS-THROUGH, treating it as an ATAPI device.</value>
+  </data>
     <data name="Do_you_have_media_you_can_insert" xml:space="preserve">
     <value>Do you have media that you can insert in the drive?</value>
   </data>

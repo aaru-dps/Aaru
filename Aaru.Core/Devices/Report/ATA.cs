@@ -1012,4 +1012,40 @@ public sealed partial class DeviceReport
 
         return buffer;
     }
+
+    /// <summary>Checks if a buffer contains a valid IDENTIFY PACKET DEVICE response from an ATAPI device</summary>
+    /// <param name="buffer">IDENTIFY PACKET DEVICE response</param>
+    /// <returns><c>true</c> if the buffer contains a valid ATAPI IDENTIFY response</returns>
+    public static bool IsValidAtapiIdentify(byte[] buffer)
+    {
+        if(buffer is not { Length: 512 }) return false;
+
+        bool allZero = true;
+        bool allOne  = true;
+
+        foreach(byte b in buffer)
+        {
+            if(b != 0x00) allZero = false;
+            if(b != 0xFF) allOne  = false;
+        }
+
+        if(allZero || allOne) return false;
+
+        // Word 0 bits 15:14 must be 10b for ATAPI devices
+        if((buffer[1] & 0xC0) != 0x80) return false;
+
+        // Integrity word, only valid when signature is A5h
+        if(buffer[510] == 0xA5)
+        {
+            byte checksum = 0;
+
+            foreach(byte b in buffer) checksum += b;
+
+            if(checksum != 0) return false;
+        }
+
+        Identify.IdentifyDevice? identify = Identify.Decode(buffer);
+
+        return !string.IsNullOrWhiteSpace(identify?.Model);
+    }
 }

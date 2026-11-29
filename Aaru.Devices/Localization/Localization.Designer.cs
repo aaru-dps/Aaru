@@ -159,6 +159,12 @@ namespace Aaru.Devices {
             }
         }
         
+        internal static string IDENTIFY_PACKET_DEVICE_through_ATA_PASS_THROUGH_1_took_0_ms {
+            get {
+                return ResourceManager.GetString("IDENTIFY_PACKET_DEVICE_through_ATA_PASS_THROUGH_1_took_0_ms", resourceCulture);
+            }
+        }
+        
         internal static string IDENTIFY_PACKET_DEVICE_took_0_ms {
             get {
                 return ResourceManager.GetString("IDENTIFY_PACKET_DEVICE_took_0_ms", resourceCulture);

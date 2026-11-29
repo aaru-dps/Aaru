@@ -1898,6 +1898,12 @@
     <data name="Please_remove_any_media" xml:space="preserve">
     <value>Por favor extraiga cualquier medio del dispositivo y pulse cualquier tecla después.</value>
   </data>
+    <data name="Please_remove_media_before_ATA_PASS_THROUGH_12" xml:space="preserve">
+    <value>Ahora se probará el dispositivo con ATA PASS-THROUGH (12), que algunos dispositivos pueden interpretar como un comando BLANK. Por favor extraiga cualquier medio del dispositivo y pulse cualquier tecla después.</value>
+  </data>
+    <data name="Device_answered_ATAPI_IDENTIFY_through_ATA_PASS_THROUGH" xml:space="preserve">
+    <value>El dispositivo respondió a ATAPI IDENTIFY mediante ATA PASS-THROUGH, se tratará como un dispositivo ATAPI.</value>
+  </data>
     <data name="Please_use_device_info_command_for_ATA_devices" xml:space="preserve">
     <value>Por favor use la orden 'device-info' para los dispositivos ATA.</value>
   </data>

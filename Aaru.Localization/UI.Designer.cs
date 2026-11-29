@@ -483,6 +483,18 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Please_remove_media_before_ATA_PASS_THROUGH_12 {
+            get {
+                return ResourceManager.GetString("Please_remove_media_before_ATA_PASS_THROUGH_12", resourceCulture);
+            }
+        }
+        
+        public static string Device_answered_ATAPI_IDENTIFY_through_ATA_PASS_THROUGH {
+            get {
+                return ResourceManager.GetString("Device_answered_ATAPI_IDENTIFY_through_ATA_PASS_THROUGH", resourceCulture);
+            }
+        }
+        
         public static string Please_remove_any_media {
             get {
                 return ResourceManager.GetString("Please_remove_any_media", resourceCulture);

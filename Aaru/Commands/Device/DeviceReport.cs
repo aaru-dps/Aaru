@@ -347,6 +347,50 @@ sealed class DeviceReportCommand : AsyncCommand<DeviceReportCommand.Settings>
                     Console.ReadKey(true);
                 }
 
+                // USB bridges usually hide ATAPI drives as SCSI, try to get the ATAPI IDENTIFY through SAT
+                if(dev.Type == DeviceType.SCSI && dev.IsUsb && dev.ScsiType == PeripheralDeviceTypes.MultiMediaDevice)
+                {
+                    Core.Spectre.ProgressSingleSpinner(ctx =>
+                    {
+                        ctx.AddTask(Localization.Core.Querying_ATAPI_IDENTIFY).IsIndeterminate();
+                        dev.SatAtapiIdentify(false, out buffer, out _, dev.Timeout, out _);
+                    });
+
+                    bool validIdentify = Core.Devices.Report.DeviceReport.IsValidAtapiIdentify(buffer);
+
+                    if(!validIdentify)
+                    {
+                        // ATA PASS-THROUGH (12) shares opcode with MMC BLANK, so media must be out
+                        if(!removable)
+                        {
+                            dev.AllowMediumRemoval(out _, dev.Timeout, out _);
+                            dev.EjectTray(out _, dev.Timeout, out _);
+                        }
+
+                        AaruLogging.WriteLine(UI.Please_remove_media_before_ATA_PASS_THROUGH_12);
+
+                        Console.ReadKey(true);
+
+                        Core.Spectre.ProgressSingleSpinner(ctx =>
+                        {
+                            ctx.AddTask(Localization.Core.Querying_ATAPI_IDENTIFY).IsIndeterminate();
+                            dev.SatAtapiIdentify(true, out buffer, out _, dev.Timeout, out _);
+                        });
+
+                        validIdentify = Core.Devices.Report.DeviceReport.IsValidAtapiIdentify(buffer);
+                    }
+
+                    if(validIdentify)
+                    {
+                        AaruLogging.WriteLine(UI.Device_answered_ATAPI_IDENTIFY_through_ATA_PASS_THROUGH);
+
+                        report.ATAPI = new Ata
+                        {
+                            Identify = Core.Devices.Report.DeviceReport.ClearIdentify(buffer)
+                        };
+                    }
+                }
+
                 report.SCSI = reporter.ReportScsiInquiry();
 
                 if(report.SCSI == null) break;

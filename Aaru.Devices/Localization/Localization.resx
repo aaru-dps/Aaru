@@ -83,6 +83,9 @@
     <data name="IDENTIFY_PACKET_DEVICE_took_0_ms" xml:space="preserve">
     <value>IDENTIFY PACKET DEVICE took {0} ms.</value>
   </data>
+    <data name="IDENTIFY_PACKET_DEVICE_through_ATA_PASS_THROUGH_1_took_0_ms" xml:space="preserve">
+    <value>IDENTIFY PACKET DEVICE through ATA PASS-THROUGH ({1}) took {0} ms.</value>
+  </data>
     <data name="CFA_TRANSLATE_SECTOR_took_0_ms" xml:space="preserve">
     <value>CFA TRANSLATE SECTOR took {0} ms.</value>
   </data>
