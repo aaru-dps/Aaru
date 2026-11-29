@@ -31,7 +31,6 @@
 // ****************************************************************************/
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -221,11 +220,10 @@ public sealed partial class SplashWindowViewModel(SplashWindow view) : ViewModel
 
                 // TODO: Update database
             }
-        }, CheckGdprCompliance);
+        }, () => _ = CheckGdprComplianceAsync());
     }
 
-    [SuppressMessage("ReSharper", "AsyncVoidMethod")]
-    async void CheckGdprCompliance()
+    async Task CheckGdprComplianceAsync()
     {
         CurrentProgress++;
         Message = UI.Checking_GDPR_compliance;
@@ -233,10 +231,18 @@ public sealed partial class SplashWindowViewModel(SplashWindow view) : ViewModel
 
         if(Settings.Settings.Current.GdprCompliance < DicSettings.GDPR_LEVEL)
         {
-            var settingsDialog          = new SettingsDialog();
-            var settingsDialogViewModel = new SettingsViewModel(settingsDialog, true);
-            settingsDialog.DataContext = settingsDialogViewModel;
-            await settingsDialog.ShowDialog(view);
+            try
+            {
+                var settingsDialog          = new SettingsDialog();
+                var settingsDialogViewModel = new SettingsViewModel(settingsDialog, true);
+                settingsDialog.DataContext = settingsDialogViewModel;
+                await settingsDialog.ShowDialog(view);
+            }
+            catch(Exception ex)
+            {
+                AaruLogging.Exception(ex, UI.Title_Error);
+                SentrySdk.CaptureException(ex);
+            }
         }
 
         LoadStatistics();
