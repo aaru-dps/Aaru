@@ -622,6 +622,31 @@ public sealed partial class Alcohol120
 
         _writingTracks = [];
 
+        // Work on copies, the caller's tracks (that can be the input image's cached ones) must not be modified, and
+        // calling this more than once with the same tracks must give the same layout
+        tracks = tracks.Select(static t => new CommonTypes.Structs.Track
+                        {
+                            BytesPerSector    = t.BytesPerSector,
+                            Description       = t.Description,
+                            EndSector         = t.EndSector,
+                            File              = t.File,
+                            FileOffset        = t.FileOffset,
+                            FileType          = t.FileType,
+                            Filter            = t.Filter,
+                            Indexes           = t.Indexes is null ? [] : new Dictionary<ushort, int>(t.Indexes),
+                            Pregap            = t.Pregap,
+                            RawBytesPerSector = t.RawBytesPerSector,
+                            Sequence          = t.Sequence,
+                            Session           = t.Session,
+                            StartSector       = t.StartSector,
+                            SubchannelFile    = t.SubchannelFile,
+                            SubchannelFilter  = t.SubchannelFilter,
+                            SubchannelOffset  = t.SubchannelOffset,
+                            SubchannelType    = t.SubchannelType,
+                            Type              = t.Type
+                        })
+                       .ToList();
+
         if(!_isDvd)
         {
             CommonTypes.Structs.Track[] tmpTracks = tracks.OrderBy(static t => t.Sequence).ToArray();
