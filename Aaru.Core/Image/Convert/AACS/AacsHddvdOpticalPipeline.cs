@@ -23,7 +23,7 @@ internal static class AacsHddvdOpticalPipeline
     }
 
     internal static ErrorNumber Run(IOpticalMediaImage inputOptical, IWritableOpticalImage outputOptical, uint batchCount,
-                                    bool force, ref bool aborted, byte[][] decryptedTitleKeys,
+                                    bool force, Func<bool> isAborted, byte[][] decryptedTitleKeys,
                                     Func<ulong, bool> allowDecryptLba, in Ui ui)
     {
         ui.OnInitProgress?.Invoke();
@@ -35,7 +35,7 @@ internal static class AacsHddvdOpticalPipeline
 
         foreach(Track track in inputOptical.Tracks)
         {
-            if(aborted)
+            if(isAborted())
                 break;
 
             ui.OnTrackProgress?.Invoke(currentTrack, inputOptical.Tracks.Count);
@@ -45,7 +45,7 @@ internal static class AacsHddvdOpticalPipeline
 
             while(doneSectors < trackSectors)
             {
-                if(aborted)
+                if(isAborted())
                     break;
 
                 uint sectorsToDo = trackSectors - doneSectors >= batchCount

@@ -33,7 +33,7 @@ public sealed partial class Merger
                                          outputOptical,
                                          (uint)count,
                                          false,
-                                         ref _aborted,
+                                         () => _aborted,
                                          _aacsDecryptedCpsUnitKeys,
                                          allowDecryptLba,
                                          new AacsBdOpticalPipeline.Ui

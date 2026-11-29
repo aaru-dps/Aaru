@@ -28,13 +28,13 @@ internal static class AacsBdOpticalPipeline
     /// <param name="outputOptical">Output optical media image.</param>
     /// <param name="batchCount">Batch count.</param>
     /// <param name="force">Force flag.</param>
-    /// <param name="aborted">Aborted flag.</param>
+    /// <param name="isAborted">Callback returning whether the operation was cancelled.</param>
     /// <param name="decryptedCpsUnitKeys">Decrypted CPS unit keys.</param>
     /// <param name="allowDecryptLba">Allow decrypt LBA function.</param>
     /// <param name="ui">UI.</param>
     /// <returns>Error number.</returns>
     internal static ErrorNumber Run(IOpticalMediaImage inputOptical, IWritableOpticalImage outputOptical, uint batchCount,
-                                    bool force, ref bool aborted, byte[][] decryptedCpsUnitKeys,
+                                    bool force, Func<bool> isAborted, byte[][] decryptedCpsUnitKeys,
                                     Func<ulong, bool> allowDecryptLba, in Ui ui)
     {
         ui.OnInitProgress?.Invoke();
@@ -44,7 +44,7 @@ internal static class AacsBdOpticalPipeline
 
         foreach(Track track in inputOptical.Tracks)
         {
-            if(aborted) break;
+            if(isAborted()) break;
 
             ui.OnTrackProgress?.Invoke(currentTrack, inputOptical.Tracks.Count);
 
@@ -57,7 +57,7 @@ internal static class AacsBdOpticalPipeline
 
             while(doneSectors < trackSectors)
             {
-                if(aborted) break;
+                if(isAborted()) break;
 
                 uint sectorsToDo = trackSectors - doneSectors >= batchCount
                                        ? batchCount
