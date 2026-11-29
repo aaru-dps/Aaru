@@ -855,7 +855,7 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
     {
         ErrorMessage(text);
 
-        await MessageBoxManager.GetMessageBoxStandard(UI.Title_Error, $"{text}", ButtonEnum.Ok, Icon.Error)
+        await MessageBoxManager.GetMessageBoxStandard(UI.Title_Error, text, ButtonEnum.Ok, Icon.Error)
                                .ShowWindowDialogAsync(_view);
 
         await WorkFinishedAsync();

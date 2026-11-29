@@ -361,7 +361,7 @@ public sealed partial class MediaScanViewModel : ViewModelBase
     {
         ProgressText = text;
 
-        await MessageBoxManager.GetMessageBoxStandard(UI.Title_Error, $"{text}", ButtonEnum.Ok, Icon.Error)
+        await MessageBoxManager.GetMessageBoxStandard(UI.Title_Error, text, ButtonEnum.Ok, Icon.Error)
                                .ShowWindowDialogAsync(_view);
 
         await WorkFinished();

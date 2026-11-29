@@ -211,7 +211,9 @@ public sealed class ScsiInfo
                         if(dev.ScsiType != PeripheralDeviceTypes.MultiMediaDevice)
                         {
                             AaruLogging.Error(Localization.Core.Unable_to_get_media_capacity);
+#pragma warning disable PH2069 // Text may contain braces, so it must not be the format string
                             AaruLogging.Error("{0}", Sense.PrettifySense(senseBuf.ToArray()));
+#pragma warning restore PH2069
                         }
                     }
 

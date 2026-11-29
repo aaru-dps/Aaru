@@ -287,7 +287,9 @@ sealed class FilesystemInfoCommand : Command<FilesystemInfoCommand.Settings>
                                                       out information,
                                                       out FileSystem fsMetadata);
 
+#pragma warning disable PH2069 // Text may contain braces, so it must not be the format string
                                     AaruLogging.Write("{0}", information);
+#pragma warning restore PH2069
                                     Statistics.AddFilesystem(fsMetadata.Type);
                                 }
 
@@ -307,7 +309,9 @@ sealed class FilesystemInfoCommand : Command<FilesystemInfoCommand.Settings>
                                                   out information,
                                                   out FileSystem fsMetadata);
 
+#pragma warning disable PH2069 // Text may contain braces, so it must not be the format string
                                 AaruLogging.Write("{0}", information);
+#pragma warning restore PH2069
                                 Statistics.AddFilesystem(fsMetadata.Type);
 
                                 break;
@@ -358,7 +362,9 @@ sealed class FilesystemInfoCommand : Command<FilesystemInfoCommand.Settings>
                                               out information,
                                               out FileSystem fsMetadata);
 
+#pragma warning disable PH2069 // Text may contain braces, so it must not be the format string
                             AaruLogging.Write("{0}", information);
+#pragma warning restore PH2069
                             Statistics.AddFilesystem(fsMetadata.Type);
                         }
 
@@ -378,7 +384,9 @@ sealed class FilesystemInfoCommand : Command<FilesystemInfoCommand.Settings>
                                           out information,
                                           out FileSystem fsMetadata);
 
+#pragma warning disable PH2069 // Text may contain braces, so it must not be the format string
                         AaruLogging.Write("{0}", information);
+#pragma warning restore PH2069
                         Statistics.AddFilesystem(fsMetadata.Type);
 
                         break;
