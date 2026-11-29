@@ -832,6 +832,9 @@
     <data name="Device_error_0_trying_to_guess_ideal_transfer_length" xml:space="preserve">
     <value>Device error {0} trying to guess ideal transfer length.</value>
   </data>
+    <data name="Block_0_is_unreadable_probing_with_block_1" xml:space="preserve">
+    <value>Block {0} is unreadable, probing the medium using block {1} instead.</value>
+  </data>
     <data name="Reading_0_sectors_at_a_time" xml:space="preserve">
     <value>[slateblue1]Reading [violet]{0}[/] sectors at a time.[/]</value>
   </data>

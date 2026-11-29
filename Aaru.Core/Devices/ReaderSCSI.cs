@@ -105,9 +105,13 @@ sealed partial class Reader
             if(mediumScan) lba = foundLba;
         }
 
-        var rnd = new Random();
+        var     rnd         = new Random();
+        ulong[] probeBlocks = [..GetProbeBlocks(0, Blocks)];
+        int     probes      = probeBlocks.Length + 10;
 
-        while(tries < 10)
+        FailedProbeBlocks.Clear();
+
+        while(tries < probes)
         {
             _read6 = !_dev.Read6(out _, out senseBuf, lba, LogicalBlockSize, _timeout, out _);
 
@@ -156,7 +160,11 @@ sealed partial class Reader
 
             if(_read6 || _read10 || _read12 || _read16) break;
 
-            lba = (uint)rnd.Next(1, (int)Blocks);
+            FailedProbeBlocks.Add(lba);
+            tries++;
+
+            // Try the probe blocks first, then random ones
+            lba = tries < probeBlocks.Length ? (uint)probeBlocks[tries] : (uint)rnd.Next(1, (int)Blocks);
 
             if(mediumScan)
             {
@@ -176,8 +184,22 @@ sealed partial class Reader
 
                 if(mediumScan) lba = foundLba;
             }
+        }
 
-            tries++;
+        if(_read6 || _read10 || _read12 || _read16)
+        {
+            ProbeBlock = lba;
+
+            if(lba != 0 && FailedProbeBlocks.Count > 0)
+                AaruLogging.WriteLine(string.Format(Localization.Core.Block_0_is_unreadable_probing_with_block_1,
+                                                    FailedProbeBlocks[0],
+                                                    lba));
+        }
+        else
+        {
+            lba        = 0;
+            ProbeBlock = 0;
+            FailedProbeBlocks.Clear();
         }
 
         switch(_read6)
@@ -257,7 +279,7 @@ sealed partial class Reader
                     }
                 }*/
 
-                testSense = _dev.ReadLong10(out _, out senseBuf, false, false, 0, 0xFFFF, _timeout, out _);
+                testSense = _dev.ReadLong10(out _, out senseBuf, false, false, lba, 0xFFFF, _timeout, out _);
                 DecodedSense? decSense;
 
                 if(testSense && !_dev.Error)
@@ -291,7 +313,7 @@ sealed partial class Reader
                                                            out senseBuf,
                                                            false,
                                                            false,
-                                                           0,
+                                                           lba,
                                                            (ushort)LongBlockSize,
                                                            _timeout,
                                                            out _);
@@ -317,7 +339,7 @@ sealed partial class Reader
                                         600, 610, 630
                                     })
                             {
-                                testSense = _dev.ReadLong16(out _, out senseBuf, false, 0, testSize, _timeout, out _);
+                                testSense = _dev.ReadLong16(out _, out senseBuf, false, lba, testSize, _timeout, out _);
 
                                 if(!testSense && !_dev.Error)
                                 {
@@ -332,7 +354,7 @@ sealed partial class Reader
                                                             out senseBuf,
                                                             false,
                                                             false,
-                                                            0,
+                                                            lba,
                                                             testSize,
                                                             _timeout,
                                                             out _);
@@ -359,7 +381,7 @@ sealed partial class Reader
                                         1200
                                     })
                             {
-                                testSense = _dev.ReadLong16(out _, out senseBuf, false, 0, testSize, _timeout, out _);
+                                testSense = _dev.ReadLong16(out _, out senseBuf, false, lba, testSize, _timeout, out _);
 
                                 if(!testSense && !_dev.Error)
                                 {
@@ -374,7 +396,7 @@ sealed partial class Reader
                                                             out senseBuf,
                                                             false,
                                                             false,
-                                                            0,
+                                                            lba,
                                                             testSize,
                                                             _timeout,
                                                             out _);
@@ -392,7 +414,7 @@ sealed partial class Reader
                         }
                         case 2048:
                         {
-                            testSense = _dev.ReadLong16(out _, out senseBuf, false, 0, 2380, _timeout, out _);
+                            testSense = _dev.ReadLong16(out _, out senseBuf, false, lba, 2380, _timeout, out _);
 
                             if(!testSense && !_dev.Error)
                             {
@@ -406,7 +428,7 @@ sealed partial class Reader
                                                             out senseBuf,
                                                             false,
                                                             false,
-                                                            0,
+                                                            lba,
                                                             2380,
                                                             _timeout,
                                                             out _);
@@ -423,7 +445,7 @@ sealed partial class Reader
                         }
                         case 4096:
                         {
-                            testSense = _dev.ReadLong16(out _, out senseBuf, false, 0, 4760, _timeout, out _);
+                            testSense = _dev.ReadLong16(out _, out senseBuf, false, lba, 4760, _timeout, out _);
 
                             if(!testSense && !_dev.Error)
                             {
@@ -437,7 +459,7 @@ sealed partial class Reader
                                                             out senseBuf,
                                                             false,
                                                             false,
-                                                            0,
+                                                            lba,
                                                             4760,
                                                             _timeout,
                                                             out _);
@@ -454,7 +476,7 @@ sealed partial class Reader
                         }
                         case 8192:
                         {
-                            testSense = _dev.ReadLong16(out _, out senseBuf, false, 0, 9424, _timeout, out _);
+                            testSense = _dev.ReadLong16(out _, out senseBuf, false, lba, 9424, _timeout, out _);
 
                             if(!testSense && !_dev.Error)
                             {
@@ -468,7 +490,7 @@ sealed partial class Reader
                                                             out senseBuf,
                                                             false,
                                                             false,
-                                                            0,
+                                                            lba,
                                                             9424,
                                                             _timeout,
                                                             out _);
@@ -488,7 +510,7 @@ sealed partial class Reader
 
                 if(!CanReadRaw && _dev.Manufacturer == "SYQUEST")
                 {
-                    testSense = _dev.SyQuestReadLong10(out _, out senseBuf, 0, 0xFFFF, _timeout, out _);
+                    testSense = _dev.SyQuestReadLong10(out _, out senseBuf, lba, 0xFFFF, _timeout, out _);
 
                     if(testSense)
                     {
@@ -519,13 +541,17 @@ sealed partial class Reader
                                 {
                                     LongBlockSize = 0xFFFF - (information & 0xFFFF);
 
-                                    _syqReadLong10 =
-                                        !_dev.SyQuestReadLong10(out _, out senseBuf, 0, LongBlockSize, _timeout, out _);
+                                    _syqReadLong10 = !_dev.SyQuestReadLong10(out _,
+                                                                             out senseBuf,
+                                                                             lba,
+                                                                             LongBlockSize,
+                                                                             _timeout,
+                                                                             out _);
                                 }
                             }
                             else
                             {
-                                testSense = _dev.SyQuestReadLong6(out _, out senseBuf, 0, 0xFFFF, _timeout, out _);
+                                testSense = _dev.SyQuestReadLong6(out _, out senseBuf, lba, 0xFFFF, _timeout, out _);
 
                                 if(testSense)
                                 {
@@ -559,7 +585,7 @@ sealed partial class Reader
                                             _syqReadLong6 =
                                                 !_dev.SyQuestReadLong6(out _,
                                                                        out senseBuf,
-                                                                       0,
+                                                                       lba,
                                                                        LongBlockSize,
                                                                        _timeout,
                                                                        out _);
@@ -572,7 +598,7 @@ sealed partial class Reader
 
                     if(!CanReadRaw && LogicalBlockSize == 256)
                     {
-                        testSense = _dev.SyQuestReadLong6(out _, out senseBuf, 0, 262, _timeout, out _);
+                        testSense = _dev.SyQuestReadLong6(out _, out senseBuf, lba, 262, _timeout, out _);
 
                         if(!testSense && !_dev.Error)
                         {
@@ -589,18 +615,18 @@ sealed partial class Reader
                 {
                     case "HL-DT-ST":
                         HldtstReadRaw =
-                            !_dev.HlDtStReadRawDvd(out _, out senseBuf, 0, 1, _timeout, out _, layerbreak, otp);
+                            !_dev.HlDtStReadRawDvd(out _, out senseBuf, lba, 1, _timeout, out _, layerbreak, otp);
 
                         break;
                     case "PLEXTOR":
-                        _plextorReadRaw = !_dev.PlextorReadRawDvd(out _, out senseBuf, 0, 1, _timeout, out _);
+                        _plextorReadRaw = !_dev.PlextorReadRawDvd(out _, out senseBuf, lba, 1, _timeout, out _);
 
                         break;
                 }
 
                 // Try ReadBuffer 3C on all devices
                 ReadBuffer3CReadRaw =
-                    !_dev.ReadBuffer3CRawDvd(out _, out senseBuf, 0, 1, _timeout, out _, layerbreak, otp);
+                    !_dev.ReadBuffer3CRawDvd(out _, out senseBuf, lba, 1, _timeout, out _, layerbreak, otp);
 
                 // Try OmniDrive on drives with OmniDrive firmware (standard descramble=1 and Nintendo descramble=0)
                 if(_omnidrive)
@@ -611,7 +637,7 @@ sealed partial class Reader
                     {
                         OmniDriveReadRawBluray = !_dev.OmniDriveReadRawBd(out _,
                                                                            out senseBuf,
-                                                                           0,
+                                                                           lba,
                                                                            1,
                                                                            _timeout,
                                                                            out _,
@@ -621,8 +647,9 @@ sealed partial class Reader
                     }
                     else
                     {
-                    bool omniStandardOk = !_dev.OmniDriveReadRawDvd(out _, out senseBuf, 0, 1, _timeout, out _, true);
+                    bool omniStandardOk = !_dev.OmniDriveReadRawDvd(out _, out senseBuf, lba, 1, _timeout, out _, true);
 
+                    // Nintendo discs need LBA 0 to derive the disc key, so the Nintendo read is probed there
                     OmniDriveReadRaw = omniStandardOk
                                            ? true
                                            : !_dev.OmniDriveReadNintendoDvd(out _,
@@ -648,7 +675,7 @@ sealed partial class Reader
                 // READ LONG (10) for some DVD drives
                 if(!CanReadRaw && _dev.Manufacturer == "MATSHITA")
                 {
-                    testSense = _dev.ReadLong10(out _, out senseBuf, false, false, 0, 37856, _timeout, out _);
+                    testSense = _dev.ReadLong10(out _, out senseBuf, false, false, lba, 37856, _timeout, out _);
 
                     if(!testSense && !_dev.Error)
                     {
@@ -749,7 +776,7 @@ sealed partial class Reader
             }
             else if(_read6)
             {
-                _dev.Read6(out _, out _, 0, LogicalBlockSize, (byte)BlocksToRead, _timeout, out _);
+                _dev.Read6(out _, out _, (uint)ProbeBlock, LogicalBlockSize, (byte)BlocksToRead, _timeout, out _);
 
                 if(_dev.Error) BlocksToRead /= 2;
             }
@@ -762,7 +789,7 @@ sealed partial class Reader
                             true,
                             false,
                             false,
-                            0,
+                            (uint)ProbeBlock,
                             LogicalBlockSize,
                             0,
                             (ushort)BlocksToRead,
@@ -780,7 +807,7 @@ sealed partial class Reader
                             false,
                             false,
                             false,
-                            0,
+                            (uint)ProbeBlock,
                             LogicalBlockSize,
                             0,
                             BlocksToRead,
@@ -798,7 +825,7 @@ sealed partial class Reader
                             false,
                             true,
                             false,
-                            0,
+                            ProbeBlock,
                             LogicalBlockSize,
                             0,
                             BlocksToRead,
@@ -814,7 +841,7 @@ sealed partial class Reader
 
         if(!_dev.Error) return false;
 
-        // Magneto-opticals may have LBA 0 empty, we can hard code the value to a safe one
+        // Magneto-opticals may have the probed block empty, we can hard code the value to a safe one
         if(_dev.ScsiType == PeripheralDeviceTypes.OpticalDevice)
         {
             BlocksToRead = 16;

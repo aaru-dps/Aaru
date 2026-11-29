@@ -611,6 +611,9 @@
     <data name="Device_error_0_trying_to_guess_ideal_transfer_length" xml:space="preserve">
     <value>Error {0} del dispositivo intentando averiguar la longitud de transferencia ideal.</value>
   </data>
+    <data name="Block_0_is_unreadable_probing_with_block_1" xml:space="preserve">
+    <value>El bloque {0} no se puede leer, sondeando el medio usando el bloque {1} en su lugar.</value>
+  </data>
     <data name="Device_error_0_trying_to_read_from_device" xml:space="preserve">
     <value>Error {0} del dispositivo intentando leer del mismo.</value>
   </data>

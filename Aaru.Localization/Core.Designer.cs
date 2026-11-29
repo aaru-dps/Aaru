@@ -1641,6 +1641,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Block_0_is_unreadable_probing_with_block_1 {
+            get {
+                return ResourceManager.GetString("Block_0_is_unreadable_probing_with_block_1", resourceCulture);
+            }
+        }
+        
         public static string Reading_0_sectors_at_a_time {
             get {
                 return ResourceManager.GetString("Reading_0_sectors_at_a_time", resourceCulture);

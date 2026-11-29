@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs.Devices.ATA;
@@ -89,8 +90,34 @@ sealed partial class Reader
     ///     OmniDrive Nintendo reads at LBAs ≥ 16; null until derived.
     /// </summary>
     internal byte? NintendoDerivedDiscKey { get; set; }
+    /// <summary>
+    ///     First block that was successfully read while probing the medium. Subsequent capability probes use it so an
+    ///     unreadable LBA 0 does not prevent dumping.
+    /// </summary>
+    internal ulong ProbeBlock { get; private set; }
+
+    /// <summary>Blocks that failed to read while probing the medium, to be treated as bad blocks by dumpers.</summary>
+    internal List<ulong> FailedProbeBlocks { get; } = [];
+
     internal bool CanSeek    => _ataSeek    || _seek6 || _seek10;
     internal bool CanSeekLba => _ataSeekLba || _seek6 || _seek10;
+
+    /// <summary>Offsets, from the start of the medium, of the blocks tried when probing a medium.</summary>
+    internal static readonly ulong[] ProbeOffsets = [0, 1, 2, 4, 8, 16, 32, 64];
+
+    /// <summary>Gets the blocks to try, in order, when probing a medium</summary>
+    /// <param name="start">First block of the medium</param>
+    /// <param name="blocks">Number of blocks in the medium</param>
+    /// <returns>Blocks to probe, all of them inside the medium</returns>
+    internal static IEnumerable<ulong> GetProbeBlocks(ulong start, ulong blocks)
+    {
+        foreach(ulong offset in ProbeOffsets)
+        {
+            if(blocks > 0 && offset >= blocks) yield break;
+
+            yield return start + offset;
+        }
+    }
 
     internal ulong GetDeviceBlocks()
     {

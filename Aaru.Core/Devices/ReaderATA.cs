@@ -101,6 +101,9 @@ sealed partial class Reader
         return Blocks;
     }
 
+    ulong ChsToLba(ushort cylinder, byte head, byte sector) =>
+        ((ulong)cylinder * Heads + head) * Sectors + sector - 1;
+
     bool AtaFindReadCommand()
     {
         if(Blocks == 0) GetDeviceBlocks();
@@ -113,9 +116,13 @@ sealed partial class Reader
         byte                   sector = 1;
         AtaErrorRegistersChs   errorChs;
         AtaErrorRegistersLba28 errorLba;
-        var                    rnd = new Random();
+        var                    rnd         = new Random();
+        ulong[]                probeBlocks = [..GetProbeBlocks(0, Blocks)];
+        int                    probes      = probeBlocks.Length + 10;
 
-        while(tries < 10)
+        FailedProbeBlocks.Clear();
+
+        while(tries < probes)
         {
             sense            = _dev.Read(out byte[] cmdBuf, out errorChs, false, cyl, head, sector, 1, _timeout, out _);
             _ataRead         = !sense && (errorChs.Status & 0x27) == 0 && errorChs.Error == 0 && cmdBuf.Length > 0;
@@ -154,12 +161,51 @@ sealed partial class Reader
                _ataReadDmaLba48)
                 break;
 
+            if(IsLba)
+                FailedProbeBlocks.Add(lba);
+            else if(Heads > 0 && Sectors > 0) FailedProbeBlocks.Add(ChsToLba(cyl, head, sector));
+
+            tries++;
+
+            // Try the probe blocks first, then random ones
+            if(tries < probeBlocks.Length)
+            {
+                lba = (uint)probeBlocks[tries];
+
+                if(Heads == 0 || Sectors == 0) continue;
+
+                cyl    = (ushort)(lba / (uint)(Heads * Sectors));
+                head   = (byte)(lba / Sectors % Heads);
+                sector = (byte)(lba % Sectors + 1);
+
+                continue;
+            }
+
             lba    = (uint)rnd.Next(1,   (int)Blocks);
             cyl    = (ushort)rnd.Next(0, Cylinders);
             head   = (byte)rnd.Next(0,   Heads);
             sector = (byte)rnd.Next(1,   Sectors);
-            tries++;
         }
+
+        if(_ataReadLba         ||
+           _ataReadRetryLba    ||
+           _ataReadDmaLba      ||
+           _ataReadDmaRetryLba ||
+           _ataReadLba48       ||
+           _ataReadDmaLba48)
+            ProbeBlock = lba;
+        else if(_ataRead || _ataReadRetry || _ataReadDma || _ataReadDmaRetry)
+            ProbeBlock = Heads > 0 && Sectors > 0 ? ChsToLba(cyl, head, sector) : 0;
+        else
+        {
+            ProbeBlock = 0;
+            FailedProbeBlocks.Clear();
+        }
+
+        if(ProbeBlock != 0 && FailedProbeBlocks.Count > 0)
+            AaruLogging.WriteLine(string.Format(Localization.Core.Block_0_is_unreadable_probing_with_block_1,
+                                                FailedProbeBlocks[0],
+                                                ProbeBlock));
 
         sense       = _dev.Seek(out errorChs, 0, 0, 1, _timeout, out _);
         _ataSeek    = !sense && (errorChs.Status & 0x27) == 0 && errorChs.Error == 0;
@@ -264,7 +310,8 @@ sealed partial class Reader
             return false;
         }
 
-        var error = true;
+        var  error = true;
+        uint lba28 = (uint)ProbeBlock;
 
         while(IsLba)
         {
@@ -274,12 +321,12 @@ sealed partial class Reader
 
             if(_ataReadDmaLba48)
             {
-                sense = _dev.ReadDma(out cmdBuf, out errorLba48, 0, (byte)BlocksToRead, _timeout, out _);
+                sense = _dev.ReadDma(out cmdBuf, out errorLba48, ProbeBlock, (byte)BlocksToRead, _timeout, out _);
                 error = !(!sense && (errorLba48.Status & 0x27) == 0 && errorLba48.Error == 0 && cmdBuf.Length > 0);
             }
             else if(_ataReadLba48)
             {
-                sense = _dev.Read(out cmdBuf, out errorLba48, 0, (byte)BlocksToRead, _timeout, out _);
+                sense = _dev.Read(out cmdBuf, out errorLba48, ProbeBlock, (byte)BlocksToRead, _timeout, out _);
                 error = !(!sense && (errorLba48.Status & 0x27) == 0 && errorLba48.Error == 0 && cmdBuf.Length > 0);
             }
             else
@@ -288,22 +335,22 @@ sealed partial class Reader
 
                 if(_ataReadDmaRetryLba)
                 {
-                    sense = _dev.ReadDma(out cmdBuf, out errorLba, true, 0, (byte)BlocksToRead, _timeout, out _);
+                    sense = _dev.ReadDma(out cmdBuf, out errorLba, true, lba28, (byte)BlocksToRead, _timeout, out _);
                     error = !(!sense && (errorLba.Status & 0x27) == 0 && errorLba.Error == 0 && cmdBuf.Length > 0);
                 }
                 else if(_ataReadDmaLba)
                 {
-                    sense = _dev.ReadDma(out cmdBuf, out errorLba, false, 0, (byte)BlocksToRead, _timeout, out _);
+                    sense = _dev.ReadDma(out cmdBuf, out errorLba, false, lba28, (byte)BlocksToRead, _timeout, out _);
                     error = !(!sense && (errorLba.Status & 0x27) == 0 && errorLba.Error == 0 && cmdBuf.Length > 0);
                 }
                 else if(_ataReadRetryLba)
                 {
-                    sense = _dev.Read(out cmdBuf, out errorLba, true, 0, (byte)BlocksToRead, _timeout, out _);
+                    sense = _dev.Read(out cmdBuf, out errorLba, true, lba28, (byte)BlocksToRead, _timeout, out _);
                     error = !(!sense && (errorLba.Status & 0x27) == 0 && errorLba.Error == 0 && cmdBuf.Length > 0);
                 }
                 else if(_ataReadLba)
                 {
-                    sense = _dev.Read(out cmdBuf, out errorLba, false, 0, (byte)BlocksToRead, _timeout, out _);
+                    sense = _dev.Read(out cmdBuf, out errorLba, false, lba28, (byte)BlocksToRead, _timeout, out _);
                     error = !(!sense && (errorLba.Status & 0x27) == 0 && errorLba.Error == 0 && cmdBuf.Length > 0);
                 }
             }

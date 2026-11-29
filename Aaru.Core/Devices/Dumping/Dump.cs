@@ -41,6 +41,7 @@ using System.Text.Json;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
 using Aaru.CommonTypes.Enums;
+using Aaru.CommonTypes.Extents;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Metadata;
 using Aaru.Core.Logging;
@@ -82,6 +83,30 @@ public partial class Dump
         return Enumerable.Repeat(SectorStatus.Errored, (int)attempted)
                          .Concat(Enumerable.Repeat(SectorStatus.NotDumped, (int)(total - attempted)))
                          .ToArray();
+    }
+
+    /// <summary>
+    ///     Adds the blocks that could not be read while probing the medium to the bad blocks list, so they are trimmed,
+    ///     retried or reported as errors, unless the dump already got them or has not reached them yet.
+    /// </summary>
+    /// <param name="failedBlocks">Blocks that failed while probing the medium</param>
+    /// <param name="extents">Extents of dumped blocks</param>
+    /// <returns><c>true</c> if any block was added to the bad blocks list</returns>
+    bool AddFailedProbeBlocks(IEnumerable<ulong> failedBlocks, ExtentsULong extents)
+    {
+        if(failedBlocks is null || extents is null || _resume is null) return false;
+
+        var added = false;
+
+        foreach(ulong block in failedBlocks)
+        {
+            if(block >= _resume.NextBlock || extents.Contains(block) || _resume.BadBlocks.Contains(block)) continue;
+
+            _resume.BadBlocks.Add(block);
+            added = true;
+        }
+
+        return added;
     }
 
     const           string                     PREGAP_MODULE_NAME = "Pregap calculator";
