@@ -210,7 +210,7 @@ public partial class DiscSpeedGraph : UserControl
         e.Handled = true;
     }
 
-    void OnKeyDown(object? sender, KeyEventArgs e)
+    void OnKeyDown(object sender, KeyEventArgs e)
     {
         switch(e.Key)
         {

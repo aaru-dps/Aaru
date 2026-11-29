@@ -420,19 +420,19 @@ public partial class SpectreTextBlock : TextBlock
 
                 Match   match      = _colorMarkupRegex.Match(colorCandidate);
                 string  foreground = match.Groups["fg"].Value;
-                string? background = match.Groups["bg"].Success ? match.Groups["bg"].Value : null;
+                string background = match.Groups["bg"].Success ? match.Groups["bg"].Value : null;
 
                 // Apply foreground color (inner tags will override outer tags)
                 if(!string.IsNullOrEmpty(foreground))
                 {
-                    IBrush? fgBrush                    = ParseColor(foreground);
+                    IBrush fgBrush                     = ParseColor(foreground);
                     if(fgBrush != null) run.Foreground = fgBrush;
                 }
 
                 // Apply background color (inner tags will override outer tags)
                 if(string.IsNullOrEmpty(background)) continue;
 
-                IBrush? bgBrush = ParseColor(background);
+                IBrush bgBrush = ParseColor(background);
 
                 if(bgBrush != null) run.Background = bgBrush;
             }
@@ -447,7 +447,7 @@ public partial class SpectreTextBlock : TextBlock
     {
         try
         {
-            string? hexValue;
+            string hexValue;
 
             // Handle hex colors like #ff0000
             if(color.StartsWith("#")) return new SolidColorBrush(Color.Parse(color));

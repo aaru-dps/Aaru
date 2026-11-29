@@ -14,7 +14,7 @@ namespace Aaru.Core.Image;
 
 public partial class Convert
 {
-    byte[][]? _aacsDecryptedCpsUnitKeys;
+    byte[][]  _aacsDecryptedCpsUnitKeys;
     ErrorNumber ConvertOptical(IOpticalMediaImage inputOptical, IWritableOpticalImage outputOptical, bool useLong)
     {
         if(!outputOptical.SetTracks(inputOptical.Tracks))

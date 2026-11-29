@@ -1,3 +1,4 @@
+#nullable enable
 using System;
 using System.Text;
 using Aaru.CommonTypes;

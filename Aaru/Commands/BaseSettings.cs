@@ -26,7 +26,7 @@ public class BaseSettings : CommandSettings
 
     [CommandOption("--logfile <PATH>")]
     [LocalizedDescription(nameof(UI.Path_to_log_file))]
-    public string? LogFile { get; set; }
+    public string LogFile { get; set; }
 
     [CommandOption("--pause")]
     [LocalizedDescription(nameof(UI.Pauses_before_exiting))]

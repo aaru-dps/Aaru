@@ -62,7 +62,7 @@ public sealed partial class Merger
     const string            MODULE_NAME = "Image merger";
     volatile bool           _aborted;
     readonly PluginRegister _plugins = PluginRegister.Singleton;
-    byte[][]?               _aacsDecryptedCpsUnitKeys;
+    byte[][]                _aacsDecryptedCpsUnitKeys;
     /// <summary>
     ///     Sectors chosen from the secondary image that could not be read from it, so the output kept the primary's.
     /// </summary>
