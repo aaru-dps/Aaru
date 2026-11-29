@@ -413,11 +413,14 @@ public sealed partial class Alcohol120
 
             if(!_alcTracks.TryGetValue(alcSes.lastTrack, out Track endingTrack)) break;
 
-            if(!_alcTrackExtras.TryGetValue(alcSes.firstTrack, out _)) break;
+            if(!_alcTrackExtras.TryGetValue(alcSes.firstTrack, out TrackExtra startingTrackExtra)) break;
 
             if(!_alcTrackExtras.TryGetValue(alcSes.lastTrack, out TrackExtra endingTrackExtra)) break;
 
-            session.StartSector = startingTrack.startLba;
+            // Sessions start at index 0 of their first track, except the first one that starts at 0
+            session.StartSector = startingTrack.startLba >= startingTrackExtra.pregap
+                                      ? startingTrack.startLba - startingTrackExtra.pregap
+                                      : startingTrack.startLba;
             session.StartTrack  = alcSes.firstTrack;
             session.Sequence    = alcSes.sessionSequence;
             session.EndSector   = endingTrack.startLba + endingTrackExtra.sectors - 1;
