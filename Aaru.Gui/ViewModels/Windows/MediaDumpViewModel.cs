@@ -509,41 +509,43 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
                 return;
             }
 
-            IReadOnlyList<IStorageFile> result = _view.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-                                                       {
-                                                           Title          = UI.Dialog_Choose_existing_metadata_sidecar,
-                                                           AllowMultiple  = false,
-                                                           FileTypeFilter = [FilePickerFileTypes.AaruMetadata]
-                                                       })
-                                                      .Result;
+            _ = LoadExistingMetadataAsync();
+        }
+    }
 
-            if(result.Count != 1)
-            {
-                ExistingMetadata = false;
+    /// <summary>Asks for an existing metadata sidecar and loads it</summary>
+    async Task LoadExistingMetadataAsync()
+    {
+        IReadOnlyList<IStorageFile> result = await _view.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title          = UI.Dialog_Choose_existing_metadata_sidecar,
+            AllowMultiple  = false,
+            FileTypeFilter = [FilePickerFileTypes.AaruMetadata]
+        });
 
-                return;
-            }
+        if(result.Count != 1)
+        {
+            ExistingMetadata = false;
 
-            try
-            {
-                var fs = new FileStream(result[0].Path.LocalPath, FileMode.Open);
+            return;
+        }
 
-                Sidecar =
-                    (JsonSerializer.Deserialize(fs, typeof(MetadataJson), MetadataJsonContext.Default) as MetadataJson)
-                  ?.AaruMetadata;
+        try
+        {
+            await using FileStream fs = new(result[0].Path.LocalPath, FileMode.Open);
 
-                fs.Close();
-            }
-            catch(Exception ex)
-            {
-                SentrySdk.CaptureException(ex);
+            Sidecar = (await JsonSerializer.DeserializeAsync(fs, typeof(MetadataJson), MetadataJsonContext.Default) as
+                           MetadataJson)?.AaruMetadata;
+        }
+        catch(Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
 
-                _ = MessageBoxManager
-                   .GetMessageBoxStandard(UI.Title_Error, UI.Incorrect_metadata_sidecar_file, ButtonEnum.Ok, Icon.Error)
-                   .ShowWindowDialogAsync(_view);
+            _ = MessageBoxManager
+               .GetMessageBoxStandard(UI.Title_Error, UI.Incorrect_metadata_sidecar_file, ButtonEnum.Ok, Icon.Error)
+               .ShowWindowDialogAsync(_view);
 
-                ExistingMetadata = false;
-            }
+            ExistingMetadata = false;
         }
     }
 
@@ -790,10 +792,10 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
                            MeasureDpm,
                            DumpCdText);
 
-        _ = Task.Run(DoWork);
+        _ = Task.Run(DoWorkAsync);
     }
 
-    async Task DoWork()
+    async Task DoWorkAsync()
     {
         _dumper.UpdateStatus         += UpdateStatus;
         _dumper.ErrorMessage         += ErrorMessage;
