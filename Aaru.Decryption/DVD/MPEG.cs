@@ -46,7 +46,7 @@ using System.Runtime.InteropServices;
 namespace Aaru.Decryption.DVD;
 
 [SuppressMessage("ReSharper", "UnusedType.Global")]
-public class Mpeg
+public static class Mpeg
 {
 #region Mpeg2StreamId enum
 

@@ -33,7 +33,7 @@
 namespace Aaru.Devices.Remote;
 
 /// <summary>AaruRemote protocol constants</summary>
-public class Consts
+public static class Consts
 {
     /// <summary>Primary unique packet identifier</summary>
     public const uint REMOTE_ID = 0x52434944; // "DICR"

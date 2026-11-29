@@ -55,7 +55,7 @@ using FileAttributes = Aaru.CommonTypes.Structs.FileAttributes;
 
 namespace Aaru.Decryption.DVD;
 
-public class CSS
+public static class CSS
 {
     static readonly byte[,] _playerKeys =
     {
