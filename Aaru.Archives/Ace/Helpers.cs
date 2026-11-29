@@ -10,15 +10,15 @@ public sealed partial class Ace
     // =====================================================================
 
     /// <summary>Maximum Huffman code width for main symbol table.</summary>
-    const int COMMENT_MAX_CODE_WIDTH = 11;
+    const           int    COMMENT_MAX_CODE_WIDTH    = 11;
     /// <summary>Maximum Huffman code width for the precode (width-of-widths) table.</summary>
-    const int COMMENT_MAX_PRECODE_WIDTH = 7;
+    const           int    COMMENT_MAX_PRECODE_WIDTH = 7;
     /// <summary>Maximum number of main symbols: 260 + MAX_DIC_BITS(22) + 2 = 284.</summary>
-    const int COMMENT_MAX_MAIN_CODE = 284;
+    const           int    COMMENT_MAX_MAIN_CODE     = 284;
     /// <summary>Maximum precode symbol count.</summary>
-    const int COMMENT_MAX_PRECODE = 15;
+    const           int    COMMENT_MAX_PRECODE       = 15;
     /// <summary>Precomputed CRC32 lookup table.</summary>
-    static readonly uint[] _crcTable = BuildCrcTable();
+    static readonly uint[] _crcTable                 = BuildCrcTable();
 
     static uint[] BuildCrcTable()
     {
@@ -93,9 +93,8 @@ public sealed partial class Ace
             if(remaining >= 4)
                 w = BitConverter.ToUInt32(compressedData, i);
             else
-            {
-                for(var j = 0; j < remaining; j++) w |= (uint)compressedData[i + j] << j * 8;
-            }
+                for(var j = 0; j < remaining; j++)
+                    w |= (uint)compressedData[i + j] << j * 8;
 
             words[i / 4] = w;
         }
@@ -229,15 +228,13 @@ public sealed partial class Ace
 
             // Delta-decode widths
             if(upperWidth > 0)
-            {
-                for(uint i = 1; i <= numWidths; i++) widths[i] = (ushort)((widths[i] + widths[i - 1]) % upperWidth);
-            }
+                for(uint i = 1; i <= numWidths; i++)
+                    widths[i] = (ushort)((widths[i] + widths[i - 1]) % upperWidth);
 
             // Add lower width offset to non-zero entries
             for(uint i = 0; i <= numWidths; i++)
-            {
-                if(widths[i] > 0) widths[i] += (ushort)lowerWidth;
-            }
+                if(widths[i] > 0)
+                    widths[i] += (ushort)lowerWidth;
 
             return BuildTable(widths, (int)numWidths, maxWidth, symbols);
         }

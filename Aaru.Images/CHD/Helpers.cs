@@ -58,8 +58,8 @@ public sealed partial class Chd
     /// <param name="postgap">Postgap length, never stored in the CHD</param>
     /// <param name="currentSector">Next logical sector, updated</param>
     /// <param name="currentFrame">Next CHD frame, updated</param>
-    void AddCdTrack(Track    aaruTrack,     uint      frames, uint extraFrames, uint pregap, bool pregapStored,
-                    uint     postgap, ref ulong currentSector, ref ulong currentFrame)
+    void AddCdTrack(Track     aaruTrack, uint frames, uint extraFrames, uint pregap, bool pregapStored, uint postgap,
+                    ref ulong currentSector, ref ulong currentFrame)
     {
         ulong chdFrame = currentFrame;
         ulong stored   = frames;
@@ -121,7 +121,8 @@ public sealed partial class Chd
     }
 
     /// <summary>Frames chdman adds after a track so it fills a multiple of CD_TRACK_PADDING frames</summary>
-    static uint PadFrames(uint frames) => (frames + CD_TRACK_PADDING - 1) / CD_TRACK_PADDING * CD_TRACK_PADDING - frames;
+    static uint PadFrames(uint frames) =>
+        (frames + CD_TRACK_PADDING - 1) / CD_TRACK_PADDING * CD_TRACK_PADDING - frames;
 
     /// <summary>Gets the data and subchannel of a CD sector, as stored in its CHD frame</summary>
     /// <param name="sectorAddress">Sector</param>
@@ -130,13 +131,12 @@ public sealed partial class Chd
     /// <param name="stored">Whether the sector is stored in the CHD</param>
     ErrorNumber GetCdSector(ulong sectorAddress, Track track, out byte[] sector, out bool stored)
     {
-        uint sectorSize = (uint)track.RawBytesPerSector +
-                          (track.SubchannelType != TrackSubchannelType.None ? 96u : 0u);
+        uint sectorSize = (uint)track.RawBytesPerSector + (track.SubchannelType != TrackSubchannelType.None ? 96u : 0u);
 
         stored = false;
 
         if(!_trackMappings.TryGetValue(track.Sequence, out TrackMapping mapping) ||
-           sectorAddress < mapping.StoredStart                                    ||
+           sectorAddress < mapping.StoredStart                                   ||
            sectorAddress >= mapping.StoredStart + mapping.StoredFrames)
         {
             sector = new byte[sectorSize];
@@ -150,7 +150,7 @@ public sealed partial class Chd
 
         // Every CD frame takes CD_FRAME_SIZE bytes in a hunk, whatever the track stores
         ulong frame  = mapping.ChdFrame + (sectorAddress - mapping.StoredStart);
-        ulong hunkNo = frame / _sectorsPerHunk;
+        ulong hunkNo = frame                   / _sectorsPerHunk;
         ulong secOff = frame % _sectorsPerHunk * CD_FRAME_SIZE;
 
         ErrorNumber errno = GetHunk(hunkNo, out byte[] hunk);
@@ -533,9 +533,8 @@ public sealed partial class Chd
                 }
 
                 if(swapEndian)
-                {
-                    for(var i = 0; i < destLen; i += 2) (dest[i], dest[i + 1]) = (dest[i + 1], dest[i]);
-                }
+                    for(var i = 0; i < destLen; i += 2)
+                        (dest[i], dest[i + 1]) = (dest[i + 1], dest[i]);
 
                 break;
             }
@@ -1168,9 +1167,8 @@ public sealed partial class Chd
         var codes = new uint[numCodes];
 
         for(var i = 0; i < numCodes; i++)
-        {
-            if(codeLengths[i] > 0) codes[i] = (uint)bitHisto[codeLengths[i]]++;
-        }
+            if(codeLengths[i] > 0)
+                codes[i] = (uint)bitHisto[codeLengths[i]]++;
 
         // Build lookup table
         var lookup = new int[1 << maxBits];

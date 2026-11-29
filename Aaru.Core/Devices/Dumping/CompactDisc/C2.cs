@@ -183,9 +183,8 @@ partial class Dump
         var dirtyC2Bytes = 0;
 
         for(var b = 0; b < C2_POINTERS; b++)
-        {
-            if(cmdBuf[c2Offset + b] != 0) dirtyC2Bytes++;
-        }
+            if(cmdBuf[c2Offset + b] != 0)
+                dirtyC2Bytes++;
 
         UpdateStatus?.Invoke(string.Format(Localization.Core.C2_secure_audio_enabled_layout_0, layout));
 
@@ -215,7 +214,7 @@ partial class Dump
     ///     Audio extents; only sectors inside them are flagged, since C2 is meaningless for data sectors. Pass
     ///     <c>null</c> when the whole buffer is known to be audio.
     /// </param>
-    void RepackAudioC2(byte[]   cmdBuf, uint blocksToRead, uint blockSize, uint subSize, uint firstSectorToRead,
+    void RepackAudioC2(byte[]       cmdBuf, uint blocksToRead, uint blockSize, uint subSize, uint firstSectorToRead,
                        ExtentsULong audioExtents = null)
     {
         if(!_c2Supported || cmdBuf is null || cmdBuf.Length < blocksToRead * _c2BlockSize) return;
@@ -599,9 +598,8 @@ partial class Dump
         if(block.Length < baseOffset + (int)C2_POINTERS) return false;
 
         for(var b = 0; b < C2_POINTERS; b++)
-        {
-            if(block[baseOffset + b] != 0) return true;
-        }
+            if(block[baseOffset + b] != 0)
+                return true;
 
         return false;
     }

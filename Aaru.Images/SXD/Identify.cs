@@ -142,9 +142,8 @@ public sealed partial class SXD
         if(data.Length < expected.Length) return false;
 
         for(var i = 0; i < expected.Length; i++)
-        {
-            if(data[i] != expected[i]) return false;
-        }
+            if(data[i] != expected[i])
+                return false;
 
         return true;
     }

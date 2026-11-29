@@ -214,9 +214,7 @@ public sealed partial class PartClone
         AaruLogging.Debug(MODULE_NAME, "v2.bitmapMode          = 0x{0:X2}", hdr.bitmapMode);
 
         if(hdr.cpuBits != 32 && hdr.cpuBits != 64)
-        {
             AaruLogging.Debug(MODULE_NAME, Localization.PartClone_v2_unexpected_cpu_bits_0, hdr.cpuBits);
-        }
 
         if(hdr.blockSize == 0)
         {

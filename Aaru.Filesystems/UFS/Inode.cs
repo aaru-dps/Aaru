@@ -266,9 +266,8 @@ public sealed partial class UFSPlugin
             if(errno != ErrorNumber.NoError) return errno;
         }
         else
-        {
-            while(blockList.Count < totalBlocks) blockList.Add(0);
-        }
+            while(blockList.Count < totalBlocks)
+                blockList.Add(0);
 
         return ErrorNumber.NoError;
     }

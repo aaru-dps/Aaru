@@ -101,9 +101,8 @@ public sealed partial class Ewf
     SectorStatus GetSectorStatus(ulong sectorAddress)
     {
         foreach((ulong start, uint count) in _badSectors)
-        {
-            if(sectorAddress >= start && sectorAddress < start + count) return SectorStatus.Errored;
-        }
+            if(sectorAddress >= start && sectorAddress < start + count)
+                return SectorStatus.Errored;
 
         return SectorStatus.Dumped;
     }

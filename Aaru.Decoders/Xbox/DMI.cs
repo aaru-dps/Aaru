@@ -52,14 +52,12 @@ public static class DMI
 
         // Catalogue number is two letters, five numbers, one letter
         for(var i = 12; i < 14; i++)
-        {
-            if(dmi[i] < 0x41 || dmi[i] > 0x5A) return false;
-        }
+            if(dmi[i] < 0x41 || dmi[i] > 0x5A)
+                return false;
 
         for(var i = 14; i < 19; i++)
-        {
-            if(dmi[i] < 0x30 || dmi[i] > 0x39) return false;
-        }
+            if(dmi[i] < 0x30 || dmi[i] > 0x39)
+                return false;
 
         if(dmi[19] < 0x41 || dmi[19] > 0x5A) return false;
 
@@ -227,9 +225,9 @@ public static class DMI
         /// <summary>Bytes 0 to 1 Data length</summary>
         public ushort DataLength;
         /// <summary>Byte 2 Reserved</summary>
-        public byte Reserved1;
+        public byte   Reserved1;
         /// <summary>Byte 3 Reserved</summary>
-        public byte Reserved2;
+        public byte   Reserved2;
 
         /// <summary>Bytes 4 to 7 0x02 in XGD2 and XGD3</summary>
         public uint Version;
@@ -253,9 +251,9 @@ public static class DMI
         /// <summary>Bytes 0 to 1 Data length</summary>
         public ushort DataLength;
         /// <summary>Byte 2 Reserved</summary>
-        public byte Reserved1;
+        public byte   Reserved1;
         /// <summary>Byte 3 Reserved</summary>
-        public byte Reserved2;
+        public byte   Reserved2;
 
         /// <summary>Bytes 4 to 7 0x01 in XGD</summary>
         public uint Version;

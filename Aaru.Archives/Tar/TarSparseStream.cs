@@ -109,9 +109,8 @@ sealed class TarSparseStream : Stream
                 long nextRegionStart = Length;
 
                 foreach(Tar.SparseRegion region in _regions)
-                {
-                    if(region.Offset > Position && region.Offset < nextRegionStart) nextRegionStart = region.Offset;
-                }
+                    if(region.Offset > Position && region.Offset < nextRegionStart)
+                        nextRegionStart = region.Offset;
 
                 var toZero = (int)Math.Min(count, nextRegionStart - Position);
                 Array.Clear(buffer, offset, toZero);

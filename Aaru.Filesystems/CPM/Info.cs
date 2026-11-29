@@ -987,9 +987,8 @@ public sealed partial class CPM
 
                         // Complement of the directory bytes if needed
                         if(def.complement)
-                        {
-                            for(var b = 0; b < directory.Length; b++) directory[b] = (byte)(~directory[b] & 0xFF);
-                        }
+                            for(var b = 0; b < directory.Length; b++)
+                                directory[b] = (byte)(~directory[b] & 0xFF);
 
                         // Check the directory, and that its files fit in the volume the definition describes
                         if(CheckDir(directory) && CheckAllocations(directory, def.dsm, def.al0, def.al1))

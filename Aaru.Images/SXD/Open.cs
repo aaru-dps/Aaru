@@ -152,9 +152,8 @@ public sealed partial class SXD
             {
                 // Replace embedded nulls with newlines, mirroring fdimg.
                 for(var i = 0; i < commentBytes.Length; i++)
-                {
-                    if(commentBytes[i] == 0) commentBytes[i] = (byte)'\n';
-                }
+                    if(commentBytes[i] == 0)
+                        commentBytes[i] = (byte)'\n';
 
                 _imageInfo.Comments = Encoding.GetEncoding("ibm437").GetString(commentBytes);
             }

@@ -12,31 +12,30 @@ internal static class AacsHddvdOpticalPipeline
 {
     internal readonly struct Ui
     {
-        public Action OnInitProgress { get; init; }
-        public Action OnInitProgress2 { get; init; }
-        public Action OnEndProgress { get; init; }
-        public Action OnEndProgress2 { get; init; }
-        public Action<int, int> OnTrackProgress { get; init; }
+        public Action                                 OnInitProgress        { get; init; }
+        public Action                                 OnInitProgress2       { get; init; }
+        public Action                                 OnEndProgress         { get; init; }
+        public Action                                 OnEndProgress2        { get; init; }
+        public Action<int, int>                       OnTrackProgress       { get; init; }
         public Action<ulong, ulong, uint, long, long> OnSectorRangeProgress { get; init; }
-        public Action<string> ErrorMessage { get; init; }
-        public Action<string> StoppingErrorMessage { get; init; }
+        public Action<string>                         ErrorMessage          { get; init; }
+        public Action<string>                         StoppingErrorMessage  { get; init; }
     }
 
-    internal static ErrorNumber Run(IOpticalMediaImage inputOptical, IWritableOpticalImage outputOptical, uint batchCount,
-                                    bool force, Func<bool> isAborted, byte[][] decryptedTitleKeys,
+    internal static ErrorNumber Run(IOpticalMediaImage inputOptical, IWritableOpticalImage outputOptical,
+                                    uint batchCount, bool force, Func<bool> isAborted, byte[][] decryptedTitleKeys,
                                     Func<ulong, bool> allowDecryptLba, in Ui ui)
     {
         ui.OnInitProgress?.Invoke();
         ui.OnInitProgress2?.Invoke();
 
-        int    currentTrack    = 0;
-        byte[] currentCpi      = null;
-        int    currentKeyPtr   = 0;
+        int    currentTrack  = 0;
+        byte[] currentCpi    = null;
+        int    currentKeyPtr = 0;
 
         foreach(Track track in inputOptical.Tracks)
         {
-            if(isAborted())
-                break;
+            if(isAborted()) break;
 
             ui.OnTrackProgress?.Invoke(currentTrack, inputOptical.Tracks.Count);
 
@@ -45,8 +44,7 @@ internal static class AacsHddvdOpticalPipeline
 
             while(doneSectors < trackSectors)
             {
-                if(isAborted())
-                    break;
+                if(isAborted()) break;
 
                 uint sectorsToDo = trackSectors - doneSectors >= batchCount
                                        ? batchCount
@@ -90,8 +88,9 @@ internal static class AacsHddvdOpticalPipeline
 
                 if(bps != AacsStreamDecrypt.SectorLen || sectorData.Length % sectorsToDo != 0)
                 {
-                    ui.StoppingErrorMessage?.Invoke(
-                        string.Format(Aaru.Localization.Core.Aacs_hddvd_decrypt_requires_2048_byte_sectors, bps));
+                    ui.StoppingErrorMessage?.Invoke(string.Format(Aaru.Localization.Core
+                                                                      .Aacs_hddvd_decrypt_requires_2048_byte_sectors,
+                                                                  bps));
 
                     return ErrorNumber.InOutError;
                 }
@@ -114,9 +113,7 @@ internal static class AacsHddvdOpticalPipeline
                     if(allowDecrypt)
                     {
                         if(AacsStreamDecrypt.IsHddvdNavPack(sector))
-                        {
                             AacsStreamDecrypt.ParseHddvdNavPack(sector, out currentCpi, out currentKeyPtr);
-                        }
                         else if(AacsStreamDecrypt.IsHddvdPackEncrypted(sector))
                         {
                             ErrorNumber dec = TryDecryptSector(sector,
@@ -128,11 +125,9 @@ internal static class AacsHddvdOpticalPipeline
                                                                ui,
                                                                out bool decrypted);
 
-                            if(dec != ErrorNumber.NoError)
-                                return dec;
+                            if(dec != ErrorNumber.NoError) return dec;
 
-                            if(decrypted)
-                                outStatus = SectorStatus.Unencrypted;
+                            if(decrypted) outStatus = SectorStatus.Unencrypted;
                         }
                     }
 
@@ -169,8 +164,8 @@ internal static class AacsHddvdOpticalPipeline
         return ErrorNumber.NoError;
     }
 
-    static ErrorNumber TryDecryptSector(byte[] sector, byte[][] decryptedTitleKeys, byte[] currentCpi,
-                                        int currentKeyPtr, ulong lba, bool force, in Ui ui, out bool decrypted)
+    static ErrorNumber TryDecryptSector(byte[] sector,        byte[][] decryptedTitleKeys, byte[] currentCpi,
+                                        int    currentKeyPtr, ulong    lba, bool force, in Ui ui, out bool decrypted)
     {
         decrypted = false;
 
@@ -178,19 +173,21 @@ internal static class AacsHddvdOpticalPipeline
         {
             if(!force)
             {
-                ui.StoppingErrorMessage?.Invoke(
-                    string.Format(Aaru.Localization.Core.Aacs_hddvd_no_cpi_for_encrypted_pack_at_lba_0, lba));
+                ui.StoppingErrorMessage?.Invoke(string.Format(Aaru.Localization.Core
+                                                                  .Aacs_hddvd_no_cpi_for_encrypted_pack_at_lba_0,
+                                                              lba));
 
                 return ErrorNumber.NoData;
             }
 
-            ui.ErrorMessage?.Invoke(
-                string.Format(Aaru.Localization.Core.Aacs_hddvd_no_cpi_for_encrypted_pack_at_lba_0_continuing, lba));
+            ui.ErrorMessage?.Invoke(string.Format(Aaru.Localization.Core
+                                                      .Aacs_hddvd_no_cpi_for_encrypted_pack_at_lba_0_continuing,
+                                                  lba));
 
             return ErrorNumber.NoError;
         }
 
-        if(currentKeyPtr >= 1 &&
+        if(currentKeyPtr >= 1                         &&
            currentKeyPtr <= decryptedTitleKeys.Length &&
            !AacsKeyResolver.IsAllZero(decryptedTitleKeys[currentKeyPtr - 1]))
         {
@@ -202,8 +199,7 @@ internal static class AacsHddvdOpticalPipeline
 
         for(int k = 0; k < decryptedTitleKeys.Length; k++)
         {
-            if(AacsKeyResolver.IsAllZero(decryptedTitleKeys[k]))
-                continue;
+            if(AacsKeyResolver.IsAllZero(decryptedTitleKeys[k])) continue;
 
             AacsStreamDecrypt.DecryptHddvdPack(sector, decryptedTitleKeys[k], currentCpi);
             decrypted = true;
@@ -213,14 +209,16 @@ internal static class AacsHddvdOpticalPipeline
 
         if(!force)
         {
-            ui.StoppingErrorMessage?.Invoke(
-                string.Format(Aaru.Localization.Core.Aacs_hddvd_no_title_key_for_pack_at_lba_0, lba));
+            ui.StoppingErrorMessage?.Invoke(string.Format(Aaru.Localization.Core
+                                                              .Aacs_hddvd_no_title_key_for_pack_at_lba_0,
+                                                          lba));
 
             return ErrorNumber.NoData;
         }
 
-        ui.ErrorMessage?.Invoke(
-            string.Format(Aaru.Localization.Core.Aacs_hddvd_no_title_key_for_pack_at_lba_0_continuing, lba));
+        ui.ErrorMessage?.Invoke(string.Format(Aaru.Localization.Core
+                                                  .Aacs_hddvd_no_title_key_for_pack_at_lba_0_continuing,
+                                              lba));
 
         return ErrorNumber.NoError;
     }

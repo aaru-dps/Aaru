@@ -183,9 +183,8 @@ public sealed partial class ODS
 
         // Check if all FAT bytes are null
         for(var i = 0x14; i < 0x14 + 32; i++)
-        {
-            if(rawHeader[i] != 0) return true;
-        }
+            if(rawHeader[i] != 0)
+                return true;
 
         return false;
     }
@@ -214,9 +213,8 @@ public sealed partial class ODS
 
         // Check if all ACL bytes are null
         for(var i = 0; i < aclSize; i++)
-        {
-            if(rawHeader[aclOffset + i] != 0) return true;
-        }
+            if(rawHeader[aclOffset + i] != 0)
+                return true;
 
         return false;
     }

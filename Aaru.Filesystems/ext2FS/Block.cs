@@ -54,9 +54,8 @@ public sealed partial class ext2FS
 
         // Direct blocks (0-11)
         for(uint i = 0; i < 12 && blockIndex < blocksUsed; i++, blockIndex++)
-        {
-            if(inode.block[i] != 0) blockList.Add((inode.block[i], 1, false));
-        }
+            if(inode.block[i] != 0)
+                blockList.Add((inode.block[i], 1, false));
 
         // Single indirect (block[12])
         if(blockIndex < blocksUsed && inode.block[12] != 0)

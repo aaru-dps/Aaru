@@ -79,9 +79,8 @@ public sealed partial class CBM
                 Array.Copy(dirEntry.name, nameBytes, dirEntry.name.Length);
 
                 for(var i = 0; i < nameBytes.Length; i++)
-                {
-                    if(nameBytes[i] == 0xA0) nameBytes[i] = 0;
-                }
+                    if(nameBytes[i] == 0xA0)
+                        nameBytes[i] = 0;
 
                 string name = StringHandlers.CToString(nameBytes, petscii);
 

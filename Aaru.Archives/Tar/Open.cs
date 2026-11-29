@@ -487,9 +487,8 @@ public sealed partial class Tar
     static bool IsZeroBlock(byte[] block)
     {
         for(var i = 0; i < BLOCK_SIZE; i++)
-        {
-            if(block[i] != 0) return false;
-        }
+            if(block[i] != 0)
+                return false;
 
         return true;
     }

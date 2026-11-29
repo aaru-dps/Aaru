@@ -33,8 +33,8 @@ static class WiiuTitleKeys
                                 0x10000;
 
             // Read FST header (first physical sector of partition)
-            byte[] fstHdr = WiiuToc.ReadVolumeDecrypted(inputImage, discKey, partDiscOff, 0,
-                                                        (uint)WiiuCrypto.SECTOR_SIZE);
+            byte[] fstHdr =
+                WiiuToc.ReadVolumeDecrypted(inputImage, discKey, partDiscOff, 0, (uint)WiiuCrypto.SECTOR_SIZE);
 
             if(fstHdr == null) continue;
 
@@ -51,9 +51,7 @@ static class WiiuTitleKeys
                 uint  raw   = BigEndianBitConverter.ToUInt32(fstHdr, (int)(0x20 + c * 0x20));
                 ulong start = (ulong)raw * (uint)WiiuCrypto.SECTOR_SIZE;
 
-                clusterOffsets[c] = start > (uint)WiiuCrypto.SECTOR_SIZE
-                                        ? start - (uint)WiiuCrypto.SECTOR_SIZE
-                                        : 0;
+                clusterOffsets[c] = start > (uint)WiiuCrypto.SECTOR_SIZE ? start - (uint)WiiuCrypto.SECTOR_SIZE : 0;
             }
 
             ulong entriesOffset = (ulong)offsetFactor * clusterCount + 0x20;
@@ -97,8 +95,8 @@ static class WiiuTitleKeys
                 if(nameOff >= fstDataSize - nameTableBase) continue;
 
                 // Get filename from name table
-                int    nameStart = (int)(nameTableBase + nameOff);
-                int    nameEnd   = nameStart;
+                int nameStart = (int)(nameTableBase + nameOff);
+                int nameEnd   = nameStart;
 
                 while(nameEnd < fstData.Length && fstData[nameEnd] != 0) nameEnd++;
 
@@ -111,15 +109,19 @@ static class WiiuTitleKeys
                 // Read ticket: encrypted title key at TIK+0x1BF, title ID at TIK+0x1DC
                 ulong tikVolumeOff = clusterOffsets[clusterId] + fileOff;
 
-                byte[] tikBuf = WiiuToc.ReadVolumeDecrypted(inputImage, discKey, partDiscOff,
-                                                            tikVolumeOff + 0x1BF, 0x10 + 0x1D + 8);
+                byte[] tikBuf =
+                    WiiuToc.ReadVolumeDecrypted(inputImage,
+                                                discKey,
+                                                partDiscOff,
+                                                tikVolumeOff + 0x1BF,
+                                                0x10         + 0x1D + 8);
 
                 if(tikBuf == null) continue;
 
                 var encTitleKey = new byte[16];
-                var titleId    = new byte[8];
+                var titleId     = new byte[8];
                 Array.Copy(tikBuf, 0,    encTitleKey, 0, 16);
-                Array.Copy(tikBuf, 0x1D, titleId,    0, 8);
+                Array.Copy(tikBuf, 0x1D, titleId,     0, 8);
 
                 // Decrypt title key
                 byte[] decTitleKey = WiiuCrypto.DecryptTitleKey(encTitleKey, titleId);
@@ -146,9 +148,8 @@ static class WiiuTitleKeys
 
         // Set disc key as fallback for partitions without title key
         for(int i = 0; i < partitions.Length; i++)
-        {
-            if(!partitions[i].HasTitleKey) Array.Copy(discKey, partitions[i].Key, 16);
-        }
+            if(!partitions[i].HasTitleKey)
+                Array.Copy(discKey, partitions[i].Key, 16);
 
         return keysFound;
     }

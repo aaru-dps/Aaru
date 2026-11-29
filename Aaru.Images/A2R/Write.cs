@@ -87,7 +87,10 @@ public sealed partial class A2R
             rawCumulative.RemoveAt(0);
 
             ErrorNumber scaleError =
-                ScaleCumulativeIndexTicksToDataResolution(rawCumulative, indexResolution, dataResolution, out a2RIndices);
+                ScaleCumulativeIndexTicksToDataResolution(rawCumulative,
+                                                          indexResolution,
+                                                          dataResolution,
+                                                          out a2RIndices);
 
             if(scaleError != ErrorNumber.NoError)
             {
@@ -108,10 +111,13 @@ public sealed partial class A2R
         }
         else
         {
-            AaruLogging.Debug(MODULE_NAME, "Capture does not start at index, scaling index signals to data resolution. Some data will be lost.");
+            AaruLogging.Debug(MODULE_NAME,
+                              "Capture does not start at index, scaling index signals to data resolution. Some data will be lost.");
 
             ErrorNumber scaleError =
-                ScaleCumulativeIndexTicksToDataResolution(rawCumulative, indexResolution, dataResolution,
+                ScaleCumulativeIndexTicksToDataResolution(rawCumulative,
+                                                          indexResolution,
+                                                          dataResolution,
                                                           out List<uint> scaled);
 
             if(scaleError != ErrorNumber.NoError)
@@ -147,8 +153,7 @@ public sealed partial class A2R
                 a2RIndices.Add(t - t0);
             }
 
-            while(a2RIndices.Count > 0 && a2RIndices[0] == 0)
-                a2RIndices.RemoveAt(0);
+            while(a2RIndices.Count > 0 && a2RIndices[0] == 0) a2RIndices.RemoveAt(0);
 
             synchronizedFlag = 1;
         }
@@ -189,19 +194,18 @@ public sealed partial class A2R
         // Per A2R 3.x spec: Location uses formula ((cylinder << 1) + side) for most drive types
         // For quarter-step drives (SS 5.25 @ 0.25 step), location is in halfphases
         _writingStream.Write(BitConverter.GetBytes((ushort)HeadTrackSubToA2RLocation(head,
-                                                                                     track,
-                                                                                     subTrack,
-                                                                                     _infoChunkV3.driveType)),
-                                                                                     0,
-                                                                                     2);
+                                                       track,
+                                                       subTrack,
+                                                       _infoChunkV3.driveType)),
+                             0,
+                             2);
 
         _writingStream.WriteByte((byte)a2RIndices.Count);
 
-        foreach(uint cumulativeTicks in a2RIndices)
-            _writingStream.Write(BitConverter.GetBytes(cumulativeTicks), 0, 4);
+        foreach(uint cumulativeTicks in a2RIndices) _writingStream.Write(BitConverter.GetBytes(cumulativeTicks), 0, 4);
 
         _writingStream.Write(BitConverter.GetBytes(alignedData.Length), 0, 4);
-        _writingStream.Write(alignedData,                         0, alignedData.Length);
+        _writingStream.Write(alignedData,                               0, alignedData.Length);
 
         _currentCaptureOffset += (uint)(9 + a2RIndices.Count * 4 + alignedData.Length);
 
@@ -317,12 +321,11 @@ public sealed partial class A2R
         if(_mediaTags.TryGetValue(MediaTagType.Floppy_WriteProtection, out byte[] writeProtectionTag))
         {
             // Boolean value: non-zero byte = true (write protected), 0 = false (not write protected)
-            _infoChunkV3.writeProtected = writeProtectionTag is { Length: > 0 } && writeProtectionTag[0] != 0 ? (byte)1 : (byte)0;
+            _infoChunkV3.writeProtected =
+                writeProtectionTag is { Length: > 0 } && writeProtectionTag[0] != 0 ? (byte)1 : (byte)0;
         }
         else
-        {
             _infoChunkV3.writeProtected = 1; // Default to write protected
-        }
 
         // Per A2R 3.x spec: synchronized indicates if cross-track sync/index was used during imaging (1 = synchronized)
         // Will be set based on first capture's index signals in WriteFluxCapture
@@ -338,17 +341,13 @@ public sealed partial class A2R
         // requires_platform, requires_machine, requires_ram, notes, side, side_name, contributor, image_date
         _meta.Add("image_date", DateTime.Now.ToString("O"));
 
-        if(!string.IsNullOrEmpty(imageInfo.MediaTitle))
-            _meta.Add("title", imageInfo.MediaTitle);
+        if(!string.IsNullOrEmpty(imageInfo.MediaTitle)) _meta.Add("title", imageInfo.MediaTitle);
 
-        if(!string.IsNullOrEmpty(imageInfo.Version))
-            _meta.Add("version", imageInfo.Version);
+        if(!string.IsNullOrEmpty(imageInfo.Version)) _meta.Add("version", imageInfo.Version);
 
-        if(!string.IsNullOrEmpty(imageInfo.Comments))
-            _meta.Add("notes", imageInfo.Comments);
+        if(!string.IsNullOrEmpty(imageInfo.Comments)) _meta.Add("notes", imageInfo.Comments);
 
-        if(!string.IsNullOrEmpty(imageInfo.Creator))
-            _meta.Add("contributor", imageInfo.Creator);
+        if(!string.IsNullOrEmpty(imageInfo.Creator)) _meta.Add("contributor", imageInfo.Creator);
 
         return true;
     }

@@ -684,11 +684,12 @@ public sealed partial class Alcohol120
             sessions         = sessions,
             structuresOffset = (uint)(_pfi == null ? 0 : 96),
             sessionOffset    = (uint)(_pfi == null ? 96 : 4196),
-            discMetadataOffset = 0, // The disc metadata offset, should there be one, is directly after the end of the footer, the address of which isn't determined until later.
-            unknown1         = new ushort[2],
-            unknown2         = new uint[2],
-            unknown3         = new uint[6],
-            unknown4         = new uint[3]
+            discMetadataOffset =
+                0, // The disc metadata offset, should there be one, is directly after the end of the footer, the address of which isn't determined until later.
+            unknown1 = new ushort[2],
+            unknown2 = new uint[2],
+            unknown3 = new uint[6],
+            unknown4 = new uint[3]
         };
 
         // Alcohol sets this always, Daemon Tool expects this
@@ -1084,9 +1085,10 @@ public sealed partial class Alcohol120
         byte[] filename = Encoding.Unicode.GetBytes("*.mdf"); // Yup, Alcohol stores no filename but a wildcard.
 
         if(_dpm.HasValue || _writtenReadErrors.Count > 0)
-        {
-            header.discMetadataOffset = _alcFooter.filenameOffset + (uint)filename.Length + 2; // 2 added because of the eventually written null termination.
-        }
+            header.discMetadataOffset =
+                _alcFooter.filenameOffset +
+                (uint)filename.Length     +
+                2; // 2 added because of the eventually written null termination.
 
         // Write header
         _descriptorStream.Seek(0, SeekOrigin.Begin);

@@ -57,9 +57,8 @@ public sealed partial class PartClone
 
         // First 15 bytes of the magic are identical in both versions.
         for(var i = 0; i < _partCloneMagic.Length; i++)
-        {
-            if(head[i] != _partCloneMagic[i]) return false;
-        }
+            if(head[i] != _partCloneMagic[i])
+                return false;
 
         string version = Encoding.ASCII.GetString(head, 30, 4);
 

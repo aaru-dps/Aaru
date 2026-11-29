@@ -99,9 +99,8 @@ public sealed class JunkCollector
         if(a == null || b == null) return false;
 
         for(var i = 0; i < Lfg.SEED_SIZE; i++)
-        {
-            if(a[i] != b[i]) return false;
-        }
+            if(a[i] != b[i])
+                return false;
 
         return true;
     }

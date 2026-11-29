@@ -78,13 +78,12 @@ public sealed partial class JXFS
             // Small files use the payload of their data blocks, other files whole extent units
             if(IsSmallFile(node))
             {
-                long payload = _blockSize - DATA_HEADER_SIZE;
+                long payload = _blockSize            - DATA_HEADER_SIZE;
                 stat.Blocks = (stat.Length + payload - 1) / payload;
             }
             else if(GetExtents(node, out List<Extent> extents) == ErrorNumber.NoError)
-            {
-                foreach(Extent extent in extents) stat.Blocks += (long)extent.Blocks;
-            }
+                foreach(Extent extent in extents)
+                    stat.Blocks += (long)extent.Blocks;
         }
 
         // FIBB_ARCHIVE
@@ -325,13 +324,13 @@ public sealed partial class JXFS
                 case ATTRIBUTE_COMMENT when entryLength > ATTRIBUTE_COMMENT_OFFSET:
                     int commentEnd = Array.IndexOf(data,
                                                    (byte)0,
-                                                   offset + ATTRIBUTE_COMMENT_OFFSET,
+                                                   offset      + ATTRIBUTE_COMMENT_OFFSET,
                                                    entryLength - ATTRIBUTE_COMMENT_OFFSET);
 
                     if(commentEnd < 0) commentEnd = offset + entryLength;
 
                     comment = _encoding.GetString(data,
-                                                  offset + ATTRIBUTE_COMMENT_OFFSET,
+                                                  offset     + ATTRIBUTE_COMMENT_OFFSET,
                                                   commentEnd - offset - ATTRIBUTE_COMMENT_OFFSET);
 
                     break;

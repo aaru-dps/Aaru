@@ -391,9 +391,8 @@ public sealed partial class BeFS
 
         // Add all attribute names from the directory (skip if already in list from small data)
         foreach(string attrName in attrEntries.Keys)
-        {
-            if(!xattrs.Contains(attrName)) xattrs.Add(attrName);
-        }
+            if(!xattrs.Contains(attrName))
+                xattrs.Add(attrName);
 
         AaruLogging.Debug(MODULE_NAME, "ListAttributeDirectoryAttributes: found {0} attributes", attrEntries.Count);
 

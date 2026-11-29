@@ -52,9 +52,8 @@ public sealed partial class CPM
         if(!_fileCache.ContainsKey(filename)) return ErrorNumber.NoSuchFile;
 
         if(string.Equals(xattr, "com.caldera.cpm.password", StringComparison.InvariantCulture))
-        {
-            if(!_passwordCache.TryGetValue(filename, out buf)) return ErrorNumber.NoError;
-        }
+            if(!_passwordCache.TryGetValue(filename, out buf))
+                return ErrorNumber.NoError;
 
         if(!string.Equals(xattr, "com.caldera.cpm.password.text", StringComparison.InvariantCulture))
             return ErrorNumber.NoSuchExtendedAttribute;
@@ -81,8 +80,7 @@ public sealed partial class CPM
 
         if(_passwordCache.ContainsKey(filename)) xattrs.Add("com.caldera.cpm.password");
 
-        if(_decodedPasswordCache.ContainsKey(filename))
-            xattrs.Add("com.caldera.cpm.password.text");
+        if(_decodedPasswordCache.ContainsKey(filename)) xattrs.Add("com.caldera.cpm.password.text");
 
         return ErrorNumber.NoError;
     }

@@ -52,17 +52,15 @@ public sealed partial class Zip
 
         // Individual OS/2 EAs
         if(entry.Os2Eas is not null)
-        {
-            foreach(string key in entry.Os2Eas.Keys) xattrs.Add(key);
-        }
+            foreach(string key in entry.Os2Eas.Keys)
+                xattrs.Add(key);
 
         if(entry.Os2Acl is not null) xattrs.Add(XATTR_IBM_OS2_ACL);
 
         // Individual BeOS attributes
         if(entry.BeOsAttributes is not null)
-        {
-            foreach(string key in entry.BeOsAttributes.Keys) xattrs.Add(key);
-        }
+            foreach(string key in entry.BeOsAttributes.Keys)
+                xattrs.Add(key);
 
         if(entry.AcornLoadAddr is not null) xattrs.Add(XATTR_ACORN_LOAD_ADDR);
         if(entry.AcornExecAddr is not null) xattrs.Add(XATTR_ACORN_EXEC_ADDR);

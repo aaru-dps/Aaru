@@ -106,9 +106,7 @@ public sealed partial class HPFS
         if(entryToUse == null) return ErrorNumber.NoError;
 
         if(matchingEntry != null)
-        {
             AaruLogging.Debug(MODULE_NAME, "Using matching code page {0}", entryToUse.Value.code_page_number);
-        }
         else
         {
             AaruLogging.Debug(MODULE_NAME,

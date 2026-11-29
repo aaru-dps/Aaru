@@ -166,9 +166,8 @@ public sealed partial class ext2FS
         entries = new Dictionary<string, uint>(subEntries.Count, StringComparer.Ordinal);
 
         foreach(KeyValuePair<string, uint> e in subEntries)
-        {
-            if(e.Key is not ("." or "..")) entries[e.Key] = e.Value;
-        }
+            if(e.Key is not ("." or ".."))
+                entries[e.Key] = e.Value;
 
         _directoryCache[inodeNumber] = entries;
 

@@ -126,9 +126,8 @@ public sealed partial class AtheOS
 
             // Add attribute names from the directory
             foreach(string attrName in attrEntries.Keys)
-            {
-                if(!xattrs.Contains(attrName)) xattrs.Add(attrName);
-            }
+                if(!xattrs.Contains(attrName))
+                    xattrs.Add(attrName);
         }
 
         AaruLogging.Debug(MODULE_NAME, "ListXAttr: found {0} attributes", xattrs.Count);

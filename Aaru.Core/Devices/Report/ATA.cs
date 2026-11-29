@@ -569,9 +569,7 @@ public sealed partial class DeviceReport
             };
 
             if(capabilities.Blocks == 0)
-            {
                 capabilities.Blocks = (ulong)ataId.CurrentCylinders * ataId.CurrentHeads * ataId.CurrentSectorsPerTrack;
-            }
         }
 
         if(ataId.Capabilities.HasFlag(Identify.CapabilitiesBit.LBASupport))

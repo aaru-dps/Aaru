@@ -65,7 +65,7 @@ partial class Dump
     /// <param name="discKey">The DVD disc key</param>
     /// <param name="nominalNegativeSectors">Lead-in sectors to read when drive and format supports negative sectors</param>
     /// <param name="overflowSectors">Leadout sectors to read when drive and format supports overflow sectors</param>
-    void ReadRawDvdData(ulong     blocks, uint maxBlocksToRead, uint blockSize, DumpHardware currentTry,
+    void ReadRawDvdData(ulong        blocks, uint maxBlocksToRead, uint blockSize, DumpHardware currentTry,
                         ExtentsULong extents, ref double currentSpeed, ref double minSpeed, ref double maxSpeed,
                         ref double   totalDuration, Reader scsiReader, MhddLog mhddLog, IbgLog ibgLog,
                         ref double   imageWriteDuration, ref bool newTrim, byte[] discKey, uint nominalNegativeSectors,
@@ -252,9 +252,7 @@ partial class Dump
                         newTrim =  true;
                     }
                     else
-                    {
                         outputFormat.WriteSectorsLong(buffer, i, false, blocksToRead, statuses);
-                    }
                 }
                 else
                 {

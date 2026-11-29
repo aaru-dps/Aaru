@@ -168,9 +168,7 @@ public sealed partial class JFS
             errno = ParseDtreePage(childPage, entries, visited);
 
             if(errno != ErrorNumber.NoError)
-            {
                 AaruLogging.Debug(MODULE_NAME, "Error parsing child dtree page at block {0}: {1}", childAddr, errno);
-            }
         }
 
         return ErrorNumber.NoError;

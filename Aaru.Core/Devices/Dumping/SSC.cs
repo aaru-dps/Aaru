@@ -291,9 +291,8 @@ partial class Dump
         Modes.DecodedMode? decMode = null;
 
         if(!sense && !_dev.Error)
-        {
-            if(Modes.DecodeMode10(cmdBuf, _dev.ScsiType).HasValue) decMode = Modes.DecodeMode10(cmdBuf, _dev.ScsiType);
-        }
+            if(Modes.DecodeMode10(cmdBuf, _dev.ScsiType).HasValue)
+                decMode = Modes.DecodeMode10(cmdBuf, _dev.ScsiType);
 
         UpdateStatus?.Invoke(Localization.Core.Requesting_MODE_SENSE_6);
 
@@ -321,9 +320,8 @@ partial class Dump
         if(sense || _dev.Error) sense = _dev.ModeSense(out cmdBuf, out senseBuf, 5, out duration);
 
         if(!sense && !_dev.Error)
-        {
-            if(Modes.DecodeMode6(cmdBuf, _dev.ScsiType).HasValue) decMode = Modes.DecodeMode6(cmdBuf, _dev.ScsiType);
-        }
+            if(Modes.DecodeMode6(cmdBuf, _dev.ScsiType).HasValue)
+                decMode = Modes.DecodeMode6(cmdBuf, _dev.ScsiType);
 
         // TODO: Check partitions page
         if(decMode.HasValue)
@@ -854,6 +852,7 @@ partial class Dump
         if(outputTape is AaruFormat aif && _errorRecovery > 0) aif.SetErasureCodingAuto((byte)_errorRecovery);
 
         _dumpStopwatch.Restart();
+
         var mhddLog = new MhddLog(_outputPrefix + ".mhddlog.bin",
                                   _dev,
                                   blocks,
@@ -862,7 +861,7 @@ partial class Dump
                                   _private,
                                   resume: ResumingLogs);
 
-        var ibgLog  = new IbgLog(_outputPrefix  + ".ibg", 0x0008, ResumingLogs);
+        var ibgLog = new IbgLog(_outputPrefix + ".ibg", 0x0008, ResumingLogs);
 
         var currentTapeFile = new TapeFile
         {
@@ -1162,11 +1161,13 @@ partial class Dump
                      blocks,
                      blockSize,
                      _dumpStopwatch.Elapsed.TotalSeconds,
-                     currentSpeed                     * 1024,
+                     currentSpeed * 1024,
                      _dumpedBytes / 1024d / _dumpStopwatch.Elapsed.TotalSeconds,
                      _devicePath);
 
-        UpdateStatus?.Invoke(string.Format(_aborted ? Localization.Core.Dump_aborted_after_0 : Localization.Core.Dump_finished_in_0,
+        UpdateStatus?.Invoke(string.Format(_aborted
+                                               ? Localization.Core.Dump_aborted_after_0
+                                               : Localization.Core.Dump_finished_in_0,
                                            _dumpStopwatch.Elapsed.Humanize(minUnit: TimeUnit.Second)));
 
         ReportAverageSpeed(Localization.Core.Average_dump_speed_0, _dumpStopwatch.Elapsed);
@@ -1178,9 +1179,9 @@ partial class Dump
 
         if(_resume.BadBlocks.Count > 0 && !_aborted && _retryPasses > 0 && (canLocate || canLocateLong))
         {
-            var        pass              = 1;
-            var        forward           = false;
-            bool       runningPersistent = false; // TODO: Set when persistent error recovery is implemented
+            var  pass              = 1;
+            var  forward           = false;
+            bool runningPersistent = false; // TODO: Set when persistent error recovery is implemented
 
             Modes.ModePage? currentModePage = null;
 

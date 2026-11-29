@@ -177,8 +177,10 @@ public sealed partial class MetadataEditorViewModel : ViewModelBase
        .GetLocalizedValues<ReleaseType>()
        .OrderBy(static x => x.Description, StringComparer.CurrentCulture);
     [NotNull]
-    public IEnumerable<LocalizedEnumValue<Language>> AvailableLanguages =>
-        LocalizedEnumHelper.GetLocalizedValues<Language>().OrderBy(static x => x.Description, StringComparer.CurrentCulture);
+    public IEnumerable<LocalizedEnumValue<Language>> AvailableLanguages => LocalizedEnumHelper
+                                                                          .GetLocalizedValues<Language>()
+                                                                          .OrderBy(static x => x.Description,
+                                                                               StringComparer.CurrentCulture);
     [NotNull]
     public IEnumerable<LocalizedEnumValue<Architecture>> AvailableArchitectures => LocalizedEnumHelper
        .GetLocalizedValues<Architecture>()
@@ -223,9 +225,8 @@ public sealed partial class MetadataEditorViewModel : ViewModelBase
 
             // Enum lists
             if(metadata.Languages != null)
-            {
-                foreach(Language lang in metadata.Languages) Languages.Add(new LocalizedEnumValue<Language>(lang));
-            }
+                foreach(Language lang in metadata.Languages)
+                    Languages.Add(new LocalizedEnumValue<Language>(lang));
 
             if(metadata.Architectures != null)
             {
@@ -235,19 +236,16 @@ public sealed partial class MetadataEditorViewModel : ViewModelBase
 
             // Complex objects
             if(metadata.Barcodes != null)
-            {
-                foreach(Barcode barcode in metadata.Barcodes) Barcodes.Add(new BarcodeViewModel(barcode));
-            }
+                foreach(Barcode barcode in metadata.Barcodes)
+                    Barcodes.Add(new BarcodeViewModel(barcode));
 
             if(metadata.Magazines != null)
-            {
-                foreach(Magazine magazine in metadata.Magazines) Magazines.Add(new MagazineViewModel(magazine));
-            }
+                foreach(Magazine magazine in metadata.Magazines)
+                    Magazines.Add(new MagazineViewModel(magazine));
 
             if(metadata.Books != null)
-            {
-                foreach(Book book in metadata.Books) Books.Add(new BookViewModel(book));
-            }
+                foreach(Book book in metadata.Books)
+                    Books.Add(new BookViewModel(book));
 
             if(metadata.RequiredOperatingSystems != null)
             {
@@ -256,39 +254,32 @@ public sealed partial class MetadataEditorViewModel : ViewModelBase
             }
 
             if(metadata.UserManuals != null)
-            {
-                foreach(UserManual manual in metadata.UserManuals) UserManuals.Add(new UserManualViewModel(manual));
-            }
+                foreach(UserManual manual in metadata.UserManuals)
+                    UserManuals.Add(new UserManualViewModel(manual));
 
             if(metadata.OpticalDiscs != null)
-            {
-                foreach(OpticalDisc disc in metadata.OpticalDiscs) OpticalDiscs.Add(new OpticalDiscViewModel(disc));
-            }
+                foreach(OpticalDisc disc in metadata.OpticalDiscs)
+                    OpticalDiscs.Add(new OpticalDiscViewModel(disc));
 
             if(metadata.Advertisements != null)
-            {
-                foreach(Advertisement ad in metadata.Advertisements) Advertisements.Add(new AdvertisementViewModel(ad));
-            }
+                foreach(Advertisement ad in metadata.Advertisements)
+                    Advertisements.Add(new AdvertisementViewModel(ad));
 
             if(metadata.LinearMedias != null)
-            {
-                foreach(LinearMedia media in metadata.LinearMedias) LinearMedias.Add(new LinearMediaViewModel(media));
-            }
+                foreach(LinearMedia media in metadata.LinearMedias)
+                    LinearMedias.Add(new LinearMediaViewModel(media));
 
             if(metadata.PciCards != null)
-            {
-                foreach(Pci pci in metadata.PciCards) PciCards.Add(new PciViewModel(pci));
-            }
+                foreach(Pci pci in metadata.PciCards)
+                    PciCards.Add(new PciViewModel(pci));
 
             if(metadata.BlockMedias != null)
-            {
-                foreach(BlockMedia media in metadata.BlockMedias) BlockMedias.Add(new BlockMediaViewModel(media));
-            }
+                foreach(BlockMedia media in metadata.BlockMedias)
+                    BlockMedias.Add(new BlockMediaViewModel(media));
 
             if(metadata.AudioMedias != null)
-            {
-                foreach(AudioMedia media in metadata.AudioMedias) AudioMedias.Add(new AudioMediaViewModel(media));
-            }
+                foreach(AudioMedia media in metadata.AudioMedias)
+                    AudioMedias.Add(new AudioMediaViewModel(media));
         }
         catch(Exception ex)
         {
@@ -331,30 +322,30 @@ public sealed partial class MetadataEditorViewModel : ViewModelBase
                 ReleaseDate   = ReleaseDate?.DateTime,
                 PartNumber    = PartNumber,
                 SerialNumber  = SerialNumber,
-                Developers    = Developers.Any() ? [..Developers.Select(d => d.Value)] : null,
-                Publishers    = Publishers.Any() ? [..Publishers.Select(p => p.Value)] : null,
-                Authors       = Authors.Any() ? [..Authors.Select(a => a.Value)] : null,
-                Performers    = Performers.Any() ? [..Performers.Select(p => p.Value)] : null,
-                Keywords      = Keywords.Any() ? [..Keywords.Select(k => k.Value)] : null,
-                Categories    = Categories.Any() ? [..Categories.Select(c => c.Value)] : null,
-                Subcategories = Subcategories.Any() ? [..Subcategories.Select(s => s.Value)] : null,
-                Systems       = Systems.Any() ? [..Systems.Select(s => s.Value)] : null,
-                Languages     = Languages.Any() ? [..Languages.Select(l => l.Value)] : null,
-                Architectures = Architectures.Any() ? [..Architectures.Select(a => a.Value)] : null,
-                Barcodes      = Barcodes.Any() ? [..Barcodes.Select(static b => b.ToModel())] : null,
-                Magazines     = Magazines.Any() ? [..Magazines.Select(static m => m.ToModel())] : null,
-                Books         = Books.Any() ? [..Books.Select(static b => b.ToModel())] : null,
+                Developers    = Developers.Any() ? [.. Developers.Select(d => d.Value)] : null,
+                Publishers    = Publishers.Any() ? [.. Publishers.Select(p => p.Value)] : null,
+                Authors       = Authors.Any() ? [.. Authors.Select(a => a.Value)] : null,
+                Performers    = Performers.Any() ? [.. Performers.Select(p => p.Value)] : null,
+                Keywords      = Keywords.Any() ? [.. Keywords.Select(k => k.Value)] : null,
+                Categories    = Categories.Any() ? [.. Categories.Select(c => c.Value)] : null,
+                Subcategories = Subcategories.Any() ? [.. Subcategories.Select(s => s.Value)] : null,
+                Systems       = Systems.Any() ? [.. Systems.Select(s => s.Value)] : null,
+                Languages     = Languages.Any() ? [.. Languages.Select(l => l.Value)] : null,
+                Architectures = Architectures.Any() ? [.. Architectures.Select(a => a.Value)] : null,
+                Barcodes      = Barcodes.Any() ? [.. Barcodes.Select(static b => b.ToModel())] : null,
+                Magazines     = Magazines.Any() ? [.. Magazines.Select(static m => m.ToModel())] : null,
+                Books         = Books.Any() ? [.. Books.Select(static b => b.ToModel())] : null,
                 RequiredOperatingSystems =
                     RequiredOperatingSystems.Any()
-                        ? [..RequiredOperatingSystems.Select(static os => os.ToModel())]
+                        ? [.. RequiredOperatingSystems.Select(static os => os.ToModel())]
                         : null,
-                UserManuals    = UserManuals.Any() ? [..UserManuals.Select(static um => um.ToModel())] : null,
-                OpticalDiscs   = OpticalDiscs.Any() ? [..OpticalDiscs.Select(static od => od.ToModel())] : null,
-                Advertisements = Advertisements.Any() ? [..Advertisements.Select(static a => a.ToModel())] : null,
-                LinearMedias   = LinearMedias.Any() ? [..LinearMedias.Select(static lm => lm.ToModel())] : null,
-                PciCards       = PciCards.Any() ? [..PciCards.Select(static p => p.ToModel())] : null,
-                BlockMedias    = BlockMedias.Any() ? [..BlockMedias.Select(static bm => bm.ToModel())] : null,
-                AudioMedias    = AudioMedias.Any() ? [..AudioMedias.Select(static am => am.ToModel())] : null
+                UserManuals    = UserManuals.Any() ? [.. UserManuals.Select(static um => um.ToModel())] : null,
+                OpticalDiscs   = OpticalDiscs.Any() ? [.. OpticalDiscs.Select(static od => od.ToModel())] : null,
+                Advertisements = Advertisements.Any() ? [.. Advertisements.Select(static a => a.ToModel())] : null,
+                LinearMedias   = LinearMedias.Any() ? [.. LinearMedias.Select(static lm => lm.ToModel())] : null,
+                PciCards       = PciCards.Any() ? [.. PciCards.Select(static p => p.ToModel())] : null,
+                BlockMedias    = BlockMedias.Any() ? [.. BlockMedias.Select(static bm => bm.ToModel())] : null,
+                AudioMedias    = AudioMedias.Any() ? [.. AudioMedias.Select(static am => am.ToModel())] : null
             };
 
             var metadataJson = new MetadataJson
@@ -473,9 +464,8 @@ public sealed partial class MetadataEditorViewModel : ViewModelBase
     void AddLanguage(object parameter)
     {
         if(parameter is LocalizedEnumValue<Language> langValue)
-        {
-            if(!Languages.Any(l => l.Value == langValue.Value)) Languages.Add(langValue);
-        }
+            if(!Languages.Any(l => l.Value == langValue.Value))
+                Languages.Add(langValue);
     }
 
     [RelayCommand]
@@ -485,9 +475,8 @@ public sealed partial class MetadataEditorViewModel : ViewModelBase
     void AddArchitecture(object parameter)
     {
         if(parameter is LocalizedEnumValue<Architecture> archValue)
-        {
-            if(!Architectures.Any(a => a.Value == archValue.Value)) Architectures.Add(archValue);
-        }
+            if(!Architectures.Any(a => a.Value == archValue.Value))
+                Architectures.Add(archValue);
     }
 
     [RelayCommand]

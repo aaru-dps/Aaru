@@ -84,27 +84,30 @@ public sealed partial class BlindWrite4
 
         stream.EnsureRead(tmpUInt, 0, 4);
         _header.VolumeIdLength = BitConverter.ToUInt32(tmpUInt, 0);
+
         if(_header.VolumeIdLength > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-        tmpArray               = new byte[_header.VolumeIdLength];
+        tmpArray = new byte[_header.VolumeIdLength];
         stream.EnsureRead(tmpArray, 0, tmpArray.Length);
         _header.VolumeIdBytes    = tmpArray;
         _header.VolumeIdentifier = StringHandlers.CToString(_header.VolumeIdBytes, Encoding.Default);
 
         stream.EnsureRead(tmpUInt, 0, 4);
         _header.SysIdLength = BitConverter.ToUInt32(tmpUInt, 0);
+
         if(_header.SysIdLength > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-        tmpArray            = new byte[_header.SysIdLength];
+        tmpArray = new byte[_header.SysIdLength];
         stream.EnsureRead(tmpArray, 0, tmpArray.Length);
         _header.SysIdBytes       = tmpArray;
         _header.SystemIdentifier = StringHandlers.CToString(_header.SysIdBytes, Encoding.Default);
 
         stream.EnsureRead(tmpUInt, 0, 4);
         _header.CommentsLength = BitConverter.ToUInt32(tmpUInt, 0);
+
         if(_header.CommentsLength > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-        tmpArray               = new byte[_header.CommentsLength];
+        tmpArray = new byte[_header.CommentsLength];
         stream.EnsureRead(tmpArray, 0, tmpArray.Length);
         _header.CommentsBytes = tmpArray;
         _header.Comments      = StringHandlers.CToString(_header.CommentsBytes, Encoding.Default);
@@ -114,18 +117,20 @@ public sealed partial class BlindWrite4
 
         stream.EnsureRead(tmpUInt, 0, 4);
         _header.DataFileLength = BitConverter.ToUInt32(tmpUInt, 0);
+
         if(_header.DataFileLength > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-        tmpArray               = new byte[_header.DataFileLength];
+        tmpArray = new byte[_header.DataFileLength];
         stream.EnsureRead(tmpArray, 0, tmpArray.Length);
         _header.DataFileBytes = tmpArray;
         _header.DataFile      = StringHandlers.CToString(_header.DataFileBytes, Encoding.Default);
 
         stream.EnsureRead(tmpUInt, 0, 4);
         _header.SubchannelFileLength = BitConverter.ToUInt32(tmpUInt, 0);
+
         if(_header.SubchannelFileLength > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-        tmpArray                     = new byte[_header.SubchannelFileLength];
+        tmpArray = new byte[_header.SubchannelFileLength];
         stream.EnsureRead(tmpArray, 0, tmpArray.Length);
         _header.SubchannelFileBytes = tmpArray;
         _header.SubchannelFile      = StringHandlers.CToString(_header.SubchannelFileBytes, Encoding.Default);
@@ -133,9 +138,10 @@ public sealed partial class BlindWrite4
         stream.EnsureRead(tmpUInt, 0, 4);
         _header.Unknown2 = BitConverter.ToUInt32(tmpUInt, 0);
         _header.Unknown3 = (byte)stream.ReadByte();
+
         if(_header.Unknown3 > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-        tmpArray         = new byte[_header.Unknown3];
+        tmpArray = new byte[_header.Unknown3];
         stream.EnsureRead(tmpArray, 0, _header.Unknown3);
         _header.Unknown4 = tmpArray;
 
@@ -172,9 +178,10 @@ public sealed partial class BlindWrite4
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.filenameLen = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.filenameLen > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray          = new byte[track.filenameLen];
+            tmpArray = new byte[track.filenameLen];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.filenameBytes = tmpArray;
             track.filename      = StringHandlers.CToString(track.filenameBytes, Encoding.Default);
@@ -231,135 +238,150 @@ public sealed partial class BlindWrite4
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.titleLen = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.titleLen > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray       = new byte[track.titleLen];
+            tmpArray = new byte[track.titleLen];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.titleBytes = tmpArray;
             track.title      = StringHandlers.CToString(track.titleBytes, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.performerLen = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.performerLen > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray           = new byte[track.performerLen];
+            tmpArray = new byte[track.performerLen];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.performerBytes = tmpArray;
             track.performer      = StringHandlers.CToString(track.performerBytes, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.unkStrLen1 = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.unkStrLen1 > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray         = new byte[track.unkStrLen1];
+            tmpArray = new byte[track.unkStrLen1];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.unkStrBytes1 = tmpArray;
             track.unkString1   = StringHandlers.CToString(track.unkStrBytes1, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.unkStrLen2 = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.unkStrLen2 > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray         = new byte[track.unkStrLen2];
+            tmpArray = new byte[track.unkStrLen2];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.unkStrBytes2 = tmpArray;
             track.unkString2   = StringHandlers.CToString(track.unkStrBytes2, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.unkStrLen3 = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.unkStrLen3 > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray         = new byte[track.unkStrLen3];
+            tmpArray = new byte[track.unkStrLen3];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.unkStrBytes3 = tmpArray;
             track.unkString3   = StringHandlers.CToString(track.unkStrBytes3, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.unkStrLen4 = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.unkStrLen4 > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray         = new byte[track.unkStrLen4];
+            tmpArray = new byte[track.unkStrLen4];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.unkStrBytes4 = tmpArray;
             track.unkString4   = StringHandlers.CToString(track.unkStrBytes4, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.discIdLen = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.discIdLen > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray        = new byte[track.discIdLen];
+            tmpArray = new byte[track.discIdLen];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.discIdBytes = tmpArray;
             track.discId      = StringHandlers.CToString(track.discIdBytes, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.unkStrLen5 = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.unkStrLen5 > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray         = new byte[track.unkStrLen5];
+            tmpArray = new byte[track.unkStrLen5];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.unkStrBytes5 = tmpArray;
             track.unkString5   = StringHandlers.CToString(track.unkStrBytes5, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.unkStrLen6 = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.unkStrLen6 > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray         = new byte[track.unkStrLen6];
+            tmpArray = new byte[track.unkStrLen6];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.unkStrBytes6 = tmpArray;
             track.unkString6   = StringHandlers.CToString(track.unkStrBytes6, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.unkStrLen7 = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.unkStrLen7 > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray         = new byte[track.unkStrLen7];
+            tmpArray = new byte[track.unkStrLen7];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.unkStrBytes7 = tmpArray;
             track.unkString7   = StringHandlers.CToString(track.unkStrBytes7, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.unkStrLen8 = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.unkStrLen8 > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray         = new byte[track.unkStrLen8];
+            tmpArray = new byte[track.unkStrLen8];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.unkStrBytes8 = tmpArray;
             track.unkString8   = StringHandlers.CToString(track.unkStrBytes8, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.unkStrLen9 = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.unkStrLen9 > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray         = new byte[track.unkStrLen9];
+            tmpArray = new byte[track.unkStrLen9];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.unkStrBytes9 = tmpArray;
             track.unkString9   = StringHandlers.CToString(track.unkStrBytes9, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.unkStrLen10 = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.unkStrLen10 > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray          = new byte[track.unkStrLen10];
+            tmpArray = new byte[track.unkStrLen10];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.unkStrBytes10 = tmpArray;
             track.unkString10   = StringHandlers.CToString(track.unkStrBytes10, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.unkStrLen11 = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.unkStrLen11 > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray          = new byte[track.unkStrLen11];
+            tmpArray = new byte[track.unkStrLen11];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.unkStrBytes11 = tmpArray;
             track.unkString11   = StringHandlers.CToString(track.unkStrBytes11, Encoding.Default);
 
             stream.EnsureRead(tmpUInt, 0, 4);
             track.isrcLen = BitConverter.ToUInt32(tmpUInt, 0);
+
             if(track.isrcLen > stream.Length - stream.Position) return ErrorNumber.InvalidArgument;
 
-            tmpArray      = new byte[track.isrcLen];
+            tmpArray = new byte[track.isrcLen];
             stream.EnsureRead(tmpArray, 0, tmpArray.Length);
             track.isrcBytes = tmpArray;
             track.isrcUpc   = StringHandlers.CToString(track.isrcBytes, Encoding.Default);
@@ -776,9 +798,8 @@ public sealed partial class BlindWrite4
 
         // As long as subchannel is written for any track, it is present for all tracks
         if(Tracks.Any(static t => t.SubchannelType == TrackSubchannelType.Packed))
-        {
-            foreach(Track track in Tracks) track.SubchannelType = TrackSubchannelType.Packed;
-        }
+            foreach(Track track in Tracks)
+                track.SubchannelType = TrackSubchannelType.Packed;
 
         _imageInfo.MediaType = MediaType.CD;
 

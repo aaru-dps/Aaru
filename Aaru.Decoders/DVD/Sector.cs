@@ -46,14 +46,14 @@ public sealed class Sector
     /// <summary>Offset of main user data in a standard ECMA-267 DVD sector (bytes 12-2059).</summary>
     const int DvdMainDataOffset = 12;
 
-    public const int Form1DataSize = 2048;
-    const int Ecma267TableSize = 16 * Form1DataSize; // 32768
+    public const int Form1DataSize    = 2048;
+    const        int Ecma267TableSize = 16 * Form1DataSize; // 32768
 
     static readonly byte[] _ecma267Table = BuildEcma267Table();
 
     static byte[] BuildEcma267Table()
     {
-        byte[] table = new byte[Ecma267TableSize];
+        byte[] table         = new byte[Ecma267TableSize];
         ushort shiftRegister = 0x0001;
 
         for(int t = 0; t < Ecma267TableSize; t++)
@@ -62,7 +62,7 @@ public sealed class Sector
 
             for(int b = 0; b < 8; b++)
             {
-                int lsb = (shiftRegister >> 14 & 1) ^ (shiftRegister >> 10 & 1);
+                int lsb = (shiftRegister                >> 14 & 1) ^ (shiftRegister >> 10 & 1);
                 shiftRegister = (ushort)((shiftRegister << 1 | (ushort)lsb) & 0x7FFF);
             }
         }
@@ -84,8 +84,7 @@ public sealed class Sector
         {
             int index = tableOffset + i;
 
-            if(index >= Ecma267TableSize)
-                index -= Ecma267TableSize - 1;
+            if(index >= Ecma267TableSize) index -= Ecma267TableSize - 1;
 
             sector[dataStart + i] ^= _ecma267Table[index];
         }
@@ -158,12 +157,12 @@ public sealed class Sector
     }
 
     static readonly byte[] DvdGfExp = CreateDvdGfExpTable();
-    static readonly int[] DvdGfLog = CreateDvdGfLogTable(DvdGfExp);
+    static readonly int[]  DvdGfLog = CreateDvdGfLogTable(DvdGfExp);
 
     static byte[] CreateDvdGfExpTable()
     {
         const ushort primitive = 0x11D;
-        byte[] exp = new byte[512];
+        byte[]       exp       = new byte[512];
         exp[0] = 1;
 
         for(int i = 1; i < 255; i++)
@@ -233,7 +232,8 @@ public sealed class Sector
     /// </summary>
     /// <param name="sectorLong">Buffer of the sector</param>
     /// <returns><c>True</c> if EDC is correct, <c>False</c> if not</returns>
-    public static bool CheckEdc(byte[] sectorLong) => ComputeEdc(0, sectorLong, 2060) == BigEndianBitConverter.ToUInt32(sectorLong, 2060);
+    public static bool CheckEdc(byte[] sectorLong) =>
+        ComputeEdc(0, sectorLong, 2060) == BigEndianBitConverter.ToUInt32(sectorLong, 2060);
 
     /// <summary>
     ///     Check if the EDC of sectors is correct
@@ -244,9 +244,9 @@ public sealed class Sector
     public static bool CheckEdc(byte[] sectorLong, uint transferLength)
     {
         for(uint i = 0; i < transferLength; i++)
-        {
-            if(!CheckEdc(sectorLong.Skip((int)(i * 2064)).Take(2064).ToArray())) return false;
-        }
+            if(!CheckEdc(sectorLong.Skip((int)(i * 2064)).Take(2064).ToArray()))
+                return false;
+
         return true;
     }
 
@@ -278,7 +278,7 @@ public sealed class Sector
 
             if(coef == 0) continue;
 
-            poly[i] = 0;
+            poly[i]     =  0;
             poly[i + 1] ^= DvdGfMul(coef, g1);
             poly[i + 2] ^= DvdGfMul(coef, g2);
         }
@@ -296,7 +296,7 @@ public sealed class Sector
         if(sectorLong == null || sectorLong.Length < 6) return false;
 
         ushort computed = ComputeIed(sectorLong);
-        ushort stored = (ushort)(sectorLong[4] | sectorLong[5] << 8);
+        ushort stored   = (ushort)(sectorLong[4] | sectorLong[5] << 8);
 
         return computed == stored;
     }
@@ -310,9 +310,9 @@ public sealed class Sector
     public static bool CheckIed(byte[] sectorLong, uint transferLength)
     {
         for(uint i = 0; i < transferLength; i++)
-        {
-            if(!CheckIed(sectorLong.Skip((int)(i * 2064)).Take(2064).ToArray())) return false;
-        }
+            if(!CheckIed(sectorLong.Skip((int)(i * 2064)).Take(2064).ToArray()))
+                return false;
+
         return true;
     }
 
@@ -408,8 +408,7 @@ public sealed class Sector
         Array.Copy(sector, 0, scrambled, 0, sector.Length);
         ApplyTableWithWrap(scrambled, DvdMainDataOffset, offset);
 
-        if(CheckEdc(scrambled))
-            return ErrorNumber.NoError;
+        if(CheckEdc(scrambled)) return ErrorNumber.NoError;
 
         // Fallback: seed search for non-standard
         byte[]? cipher = GetSeed(sector);

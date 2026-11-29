@@ -63,9 +63,8 @@ public static class FileAttributesExtensions
 
         // 4) Post-process extras: only overwrite slots still ‘.’
         foreach((FileAttributes flag, int slot, char symbol) in attrs)
-        {
-            if(slot >= 0 && slot < attr.Length && attr[slot] == '.' && flags.HasFlag(flag)) attr[slot] = symbol;
-        }
+            if(slot >= 0 && slot < attr.Length && attr[slot] == '.' && flags.HasFlag(flag))
+                attr[slot] = symbol;
 
         return new string(attr);
     }

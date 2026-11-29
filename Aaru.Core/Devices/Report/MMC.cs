@@ -2772,9 +2772,7 @@ public sealed partial class DeviceReport
                 mediaTest.SupportsReadBuffer3CRawDVD = !ArrayHelpers.ArrayIsNullOrEmpty(buffer);
 
             if(mediaTest.SupportsReadBuffer3CRawDVD == true)
-            {
                 mediaTest.ReadBuffer3CRawDVDData = buffer;
-            }
             else
             {
                 // Fallback: try multiple ReadBuffer 3C variants

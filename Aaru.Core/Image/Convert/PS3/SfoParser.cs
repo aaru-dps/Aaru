@@ -12,7 +12,7 @@ struct SfoEntry
     /// <summary>UTF-8 string value (for string-type entries).</summary>
     public string Value;
     /// <summary>Integer value (for integer-type entries).</summary>
-    public int IntValue;
+    public int    IntValue;
     /// <summary>Data format: 0x0004 = UTF-8, 0x0204 = UTF-8 (special), 0x0404 = int32.</summary>
     public ushort Format;
 }
@@ -113,9 +113,7 @@ static class SfoParser
                 sfo.Entries[i].Value = Encoding.UTF8.GetString(data, (int)absData, strLen);
             }
             else if(dataFormat == SFO_FORMAT_INT32 && dataLen >= 4)
-            {
                 sfo.Entries[i].IntValue = BinaryPrimitives.ReadInt32LittleEndian(data.AsSpan((int)absData, 4));
-            }
         }
 
         return true;
@@ -130,9 +128,8 @@ static class SfoParser
         if(sfo.Entries is null || key is null) return null;
 
         for(var i = 0; i < sfo.Entries.Length; i++)
-        {
-            if(sfo.Entries[i].Key != null && sfo.Entries[i].Key == key) return sfo.Entries[i].Value;
-        }
+            if(sfo.Entries[i].Key != null && sfo.Entries[i].Key == key)
+                return sfo.Entries[i].Value;
 
         return null;
     }
@@ -141,9 +138,8 @@ static class SfoParser
     static int FindNullTerminator(byte[] data, int start, int maxLen)
     {
         for(var i = 0; i < maxLen; i++)
-        {
-            if(data[start + i] == 0) return i;
-        }
+            if(data[start + i] == 0)
+                return i;
 
         return maxLen;
     }

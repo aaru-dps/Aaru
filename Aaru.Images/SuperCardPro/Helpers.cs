@@ -216,9 +216,7 @@ public sealed partial class SuperCardPro
                     if(!TryReadFluxCell(reader, out ushort nextValue)) return;
 
                     if(nextValue == 0)
-                    {
                         overflowCount++;
-                    }
                     else
                     {
                         // Found non-zero value - restore position so we can read it again

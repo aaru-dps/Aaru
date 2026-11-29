@@ -375,9 +375,7 @@ public partial class Convert
             if(logicalOffset + off < _ngcwPartSysEnd[inPart])
                 sectorIsData[udCount] = true;
             else if(_ngcwPartDataMaps[inPart] != null)
-            {
                 sectorIsData[udCount] = DataMap.IsDataRegion(_ngcwPartDataMaps[inPart], logicalOffset + off, chunk);
-            }
             else
                 sectorIsData[udCount] = true;
 

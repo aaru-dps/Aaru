@@ -45,25 +45,25 @@ namespace Aaru.Core.Devices.Dumping;
 
 partial class Dump
 {
-    const int NGCW_LONG_SECTOR_SIZE = 2064;
-    const int NGCW_PAYLOAD_OFFSET   = 6;
-    const int NGCW_SECTOR_SIZE      = 2048;
+    const int NGCW_LONG_SECTOR_SIZE  = 2064;
+    const int NGCW_PAYLOAD_OFFSET    = 6;
+    const int NGCW_SECTOR_SIZE       = 2048;
     const int NGCW_SECTORS_PER_GROUP = 16;
 
-    bool                _ngcwEnabled;
-    MediaType           _ngcwMediaType;
-    JunkCollector       _ngcwJunkCollector;
-    List<WiiPartition>  _ngcwPartitions;
-    DataRegion[][]      _ngcwPartDataMaps;
-    ulong[]             _ngcwPartSysEnd;
-    DataRegion[]        _ngcwGcDataMap;
-    ulong               _ngcwGcSysEnd;
-    byte?               _nintendoDerivedDiscKey;
+    bool               _ngcwEnabled;
+    MediaType          _ngcwMediaType;
+    JunkCollector      _ngcwJunkCollector;
+    List<WiiPartition> _ngcwPartitions;
+    DataRegion[][]     _ngcwPartDataMaps;
+    ulong[]            _ngcwPartSysEnd;
+    DataRegion[]       _ngcwGcDataMap;
+    ulong              _ngcwGcSysEnd;
+    byte?              _nintendoDerivedDiscKey;
 
     bool InitializeNgcwContext(MediaType dskType, Reader scsiReader, IWritableImage outputFormat)
     {
-        _ngcwEnabled     = dskType is MediaType.GOD or MediaType.WOD;
-        _ngcwMediaType   = dskType;
+        _ngcwEnabled       = dskType is MediaType.GOD or MediaType.WOD;
+        _ngcwMediaType     = dskType;
         _ngcwJunkCollector = new JunkCollector();
 
         if(!_ngcwEnabled) return true;
@@ -75,8 +75,7 @@ partial class Dump
             if(!EnsureNintendoDerivedKeyFromLba0(scsiReader)) return false;
         }
 
-        if(dskType == MediaType.GOD)
-            return InitializeGameCubeContext(scsiReader);
+        if(dskType == MediaType.GOD) return InitializeGameCubeContext(scsiReader);
 
         return InitializeWiiContext(scsiReader, outputFormat);
     }
@@ -87,12 +86,13 @@ partial class Dump
 
         byte[] junkMapData = Junk.Serialize(_ngcwJunkCollector.Entries);
         outputFormat.WriteMediaTag(junkMapData, MediaTagType.NgcwJunkMap);
+
         UpdateStatus?.Invoke(string.Format(UI.Ngcw_stored_junk_map_0_entries_1_bytes,
                                            _ngcwJunkCollector.Count,
                                            junkMapData.Length));
     }
 
-    bool TransformNgcwLongSectors(Reader scsiReader, byte[] longBuffer, ulong startSector, uint sectors,
+    bool TransformNgcwLongSectors(Reader             scsiReader, byte[] longBuffer, ulong startSector, uint sectors,
                                   out SectorStatus[] statuses)
     {
         statuses = new SectorStatus[sectors];
@@ -121,8 +121,8 @@ partial class Dump
             return false;
         }
 
-        uint  fstOffset = BigEndianBitConverter.ToUInt32(extHeader, 0x424);
-        uint  fstSize   = BigEndianBitConverter.ToUInt32(extHeader, 0x428);
+        uint fstOffset = BigEndianBitConverter.ToUInt32(extHeader, 0x424);
+        uint fstSize   = BigEndianBitConverter.ToUInt32(extHeader, 0x428);
         _ngcwGcSysEnd = fstOffset + fstSize;
 
         if(fstSize > 0 && fstSize < 64 * 1024 * 1024)
@@ -156,8 +156,8 @@ partial class Dump
             return true;
         }
 
-        WiiPartitionRegion[] regions = NgcwPartitions.BuildRegionMap(_ngcwPartitions);
-        byte[] keyMapData = NgcwPartitions.SerializeKeyMap(regions);
+        WiiPartitionRegion[] regions    = NgcwPartitions.BuildRegionMap(_ngcwPartitions);
+        byte[]               keyMapData = NgcwPartitions.SerializeKeyMap(regions);
 
         outputFormat.WriteMediaTag(keyMapData, MediaTagType.WiiPartitionKeyMap);
         UpdateStatus?.Invoke(UI.Ngcw_written_partition_key_map);
@@ -230,11 +230,15 @@ partial class Dump
         byte[] payload = new byte[sectors * NGCW_SECTOR_SIZE];
 
         for(uint i = 0; i < sectors; i++)
-            Array.Copy(longBuffer, i * NGCW_LONG_SECTOR_SIZE + NGCW_PAYLOAD_OFFSET, payload, i * NGCW_SECTOR_SIZE,
+            Array.Copy(longBuffer,
+                       i * NGCW_LONG_SECTOR_SIZE + NGCW_PAYLOAD_OFFSET,
+                       payload,
+                       i * NGCW_SECTOR_SIZE,
                        NGCW_SECTOR_SIZE);
 
         ulong dataSectors = 0;
         ulong junkSectors = 0;
+
         Junk.DetectJunkInBlock(payload,
                                payload.Length,
                                startSector * NGCW_SECTOR_SIZE,
@@ -249,7 +253,8 @@ partial class Dump
         return true;
     }
 
-    bool TransformWiiLongSectors(Reader scsiReader, byte[] longBuffer, ulong startSector, uint sectors, SectorStatus[] statuses)
+    bool TransformWiiLongSectors(Reader         scsiReader, byte[] longBuffer, ulong startSector, uint sectors,
+                                 SectorStatus[] statuses)
     {
         ulong discOffset = startSector * NGCW_SECTOR_SIZE;
         int   partIndex  = NgcwPartitions.FindPartitionAtOffset(_ngcwPartitions, discOffset);
@@ -266,11 +271,15 @@ partial class Dump
             byte[] payload = new byte[sectors * NGCW_SECTOR_SIZE];
 
             for(uint i = 0; i < sectors; i++)
-                Array.Copy(longBuffer, i * NGCW_LONG_SECTOR_SIZE + NGCW_PAYLOAD_OFFSET, payload, i * NGCW_SECTOR_SIZE,
+                Array.Copy(longBuffer,
+                           i * NGCW_LONG_SECTOR_SIZE + NGCW_PAYLOAD_OFFSET,
+                           payload,
+                           i * NGCW_SECTOR_SIZE,
                            NGCW_SECTOR_SIZE);
 
             ulong dataSectors = 0;
             ulong junkSectors = 0;
+
             Junk.DetectJunkInBlock(payload,
                                    payload.Length,
                                    discOffset,
@@ -286,7 +295,9 @@ partial class Dump
         }
 
         ulong groupStartOffset = _ngcwPartitions[partIndex].DataOffset +
-                                 (discOffset - _ngcwPartitions[partIndex].DataOffset) / Crypto.GROUP_SIZE * Crypto.GROUP_SIZE;
+                                 (discOffset - _ngcwPartitions[partIndex].DataOffset) /
+                                 Crypto.GROUP_SIZE *
+                                 Crypto.GROUP_SIZE;
 
         byte[] groupPayload;
 
@@ -295,12 +306,16 @@ partial class Dump
             groupPayload = new byte[Crypto.GROUP_SIZE];
 
             for(uint i = 0; i < sectors; i++)
-                Array.Copy(longBuffer, i * NGCW_LONG_SECTOR_SIZE + NGCW_PAYLOAD_OFFSET, groupPayload, i * NGCW_SECTOR_SIZE,
+                Array.Copy(longBuffer,
+                           i * NGCW_LONG_SECTOR_SIZE + NGCW_PAYLOAD_OFFSET,
+                           groupPayload,
+                           i * NGCW_SECTOR_SIZE,
                            NGCW_SECTOR_SIZE);
         }
         else
         {
-            groupPayload = ReadRawPayloadSectors(scsiReader, groupStartOffset / NGCW_SECTOR_SIZE, NGCW_SECTORS_PER_GROUP);
+            groupPayload =
+                ReadRawPayloadSectors(scsiReader, groupStartOffset / NGCW_SECTOR_SIZE, NGCW_SECTORS_PER_GROUP);
 
             if(groupPayload == null || groupPayload.Length < Crypto.GROUP_SIZE) return false;
         }
@@ -309,8 +324,8 @@ partial class Dump
         byte[] groupData = new byte[Crypto.GROUP_DATA_SIZE];
         Crypto.DecryptGroup(_ngcwPartitions[partIndex].TitleKey, groupPayload, hashBlock, groupData);
 
-        ulong groupNumber    = (groupStartOffset - _ngcwPartitions[partIndex].DataOffset) / Crypto.GROUP_SIZE;
-        ulong logicalOffset  = groupNumber * Crypto.GROUP_DATA_SIZE;
+        ulong  groupNumber   = (groupStartOffset - _ngcwPartitions[partIndex].DataOffset) / Crypto.GROUP_SIZE;
+        ulong  logicalOffset = groupNumber                                                * Crypto.GROUP_DATA_SIZE;
         bool[] sectorIsData  = new bool[NGCW_SECTORS_PER_GROUP];
         int    userDataCount = 0;
 
@@ -323,16 +338,15 @@ partial class Dump
             if(logicalOffset + off < _ngcwPartSysEnd[partIndex])
                 sectorIsData[userDataCount] = true;
             else if(_ngcwPartDataMaps[partIndex] != null)
-            {
-                sectorIsData[userDataCount] = DataMap.IsDataRegion(_ngcwPartDataMaps[partIndex], logicalOffset + off, chunk);
-            }
+                sectorIsData[userDataCount] =
+                    DataMap.IsDataRegion(_ngcwPartDataMaps[partIndex], logicalOffset + off, chunk);
             else
                 sectorIsData[userDataCount] = true;
 
             userDataCount++;
         }
 
-        ulong blockPhase  = logicalOffset % Crypto.GROUP_SIZE;
+        ulong blockPhase = logicalOffset % Crypto.GROUP_SIZE;
         ulong block2Start = blockPhase > 0 ? Crypto.GROUP_SIZE - blockPhase : Crypto.GROUP_DATA_SIZE;
         if(block2Start > Crypto.GROUP_DATA_SIZE) block2Start = Crypto.GROUP_DATA_SIZE;
 
@@ -348,10 +362,10 @@ partial class Dump
             ulong sectorOffset = (ulong)s * NGCW_SECTOR_SIZE;
             bool  inBlock2     = sectorOffset >= block2Start;
 
-            if(inBlock2 && haveSeed2) continue;
+            if(inBlock2  && haveSeed2) continue;
             if(!inBlock2 && haveSeed1) continue;
 
-            int available = Crypto.GROUP_DATA_SIZE - (int)sectorOffset;
+            int available  = Crypto.GROUP_DATA_SIZE - (int)sectorOffset;
             int dataOffset = (int)((logicalOffset + sectorOffset) % Crypto.GROUP_SIZE);
 
             if(available < Lfg.MIN_SEED_DATA_BYTES) continue;
@@ -375,9 +389,9 @@ partial class Dump
 
         for(int s = 0; s < userDataCount; s++)
         {
-            ulong off      = (ulong)s * NGCW_SECTOR_SIZE;
-            int   chunk    = Crypto.GROUP_DATA_SIZE - (int)off;
-            int   outOff   = Crypto.GROUP_HASH_SIZE + (int)off;
+            ulong off    = (ulong)s * NGCW_SECTOR_SIZE;
+            int   chunk  = Crypto.GROUP_DATA_SIZE - (int)off;
+            int   outOff = Crypto.GROUP_HASH_SIZE + (int)off;
 
             if(chunk > NGCW_SECTOR_SIZE) chunk = NGCW_SECTOR_SIZE;
 
@@ -426,7 +440,11 @@ partial class Dump
             if(groupData.AsSpan((int)off, chunk).SequenceEqual(expectedData.AsSpan(0, chunk)))
             {
                 Array.Clear(decryptedGroup, outOff, chunk);
-                _ngcwJunkCollector.Add(groupStartOffset + Crypto.GROUP_HASH_SIZE + off, (ulong)chunk, (ushort)partIndex, seed);
+
+                _ngcwJunkCollector.Add(groupStartOffset + Crypto.GROUP_HASH_SIZE + off,
+                                       (ulong)chunk,
+                                       (ushort)partIndex,
+                                       seed);
             }
             else
                 Array.Copy(groupData, (int)off, decryptedGroup, outOff, chunk);
@@ -436,6 +454,7 @@ partial class Dump
         {
             ulong absoluteSector = startSector + i;
             int   groupIndex     = (int)(absoluteSector - groupStartOffset / NGCW_SECTOR_SIZE);
+
             if(groupIndex is < 0 or >= NGCW_SECTORS_PER_GROUP) continue;
 
             Array.Copy(decryptedGroup,
@@ -443,6 +462,7 @@ partial class Dump
                        longBuffer,
                        i * NGCW_LONG_SECTOR_SIZE + NGCW_PAYLOAD_OFFSET,
                        NGCW_SECTOR_SIZE);
+
             statuses[i] = SectorStatus.Unencrypted;
         }
 
@@ -466,7 +486,7 @@ partial class Dump
 
         byte[] keyMaterial = new byte[8];
         Array.Copy(raw, Sector.NintendoMainDataOffset, keyMaterial, 0, 8);
-        _nintendoDerivedDiscKey = Sector.DeriveNintendoKey(keyMaterial);
+        _nintendoDerivedDiscKey           = Sector.DeriveNintendoKey(keyMaterial);
         scsiReader.NintendoDerivedDiscKey = _nintendoDerivedDiscKey;
         UpdateStatus?.Invoke(string.Format(UI.Ngcw_nintendo_derived_key_0, _nintendoDerivedDiscKey.Value));
 
@@ -480,8 +500,8 @@ partial class Dump
         if(partitionTable == null) return null;
 
         List<WiiPartition> partitions = new List<WiiPartition>();
-        uint[] counts  = new uint[4];
-        uint[] offsets = new uint[4];
+        uint[]             counts     = new uint[4];
+        uint[]             offsets    = new uint[4];
 
         for(int t = 0; t < 4; t++)
         {
@@ -493,17 +513,17 @@ partial class Dump
         {
             if(counts[t] == 0) continue;
 
-            ulong tableOffset = (ulong)offsets[t] << 2;
-            int   tableSize   = (int)counts[t] * 8;
-            byte[] tableData  = ReadDiscBytesFromDevice(scsiReader, tableOffset, tableSize);
+            ulong  tableOffset = (ulong)offsets[t] << 2;
+            int    tableSize   = (int)counts[t] * 8;
+            byte[] tableData   = ReadDiscBytesFromDevice(scsiReader, tableOffset, tableSize);
 
             if(tableData == null) return null;
 
             for(uint p = 0; p < counts[t]; p++)
             {
-                ulong partitionOffset = (ulong)BigEndianBitConverter.ToUInt32(tableData, (int)p * 8) << 2;
-                uint  partType        = BigEndianBitConverter.ToUInt32(tableData, (int)p * 8 + 4);
-                byte[] ticket         = ReadDiscBytesFromDevice(scsiReader, partitionOffset, 0x2A4);
+                ulong  partitionOffset = (ulong)BigEndianBitConverter.ToUInt32(tableData, (int)p * 8) << 2;
+                uint   partType        = BigEndianBitConverter.ToUInt32(tableData, (int)p * 8 + 4);
+                byte[] ticket          = ReadDiscBytesFromDevice(scsiReader, partitionOffset, 0x2A4);
 
                 if(ticket == null) return null;
 
@@ -536,9 +556,9 @@ partial class Dump
 
         while(read < length)
         {
-            ulong sector     = (byteOffset + (ulong)read) / NGCW_SECTOR_SIZE;
-            int   sectorOff  = (int)((byteOffset + (ulong)read) % NGCW_SECTOR_SIZE);
-            int   chunk      = NGCW_SECTOR_SIZE - sectorOff;
+            ulong sector    = (byteOffset + (ulong)read) / NGCW_SECTOR_SIZE;
+            int   sectorOff = (int)((byteOffset + (ulong)read) % NGCW_SECTOR_SIZE);
+            int   chunk     = NGCW_SECTOR_SIZE - sectorOff;
 
             if(chunk > length - read) chunk = length - read;
 
@@ -563,7 +583,10 @@ partial class Dump
         byte[] payload = new byte[count * NGCW_SECTOR_SIZE];
 
         for(uint i = 0; i < count; i++)
-            Array.Copy(rawBuffer, i * NGCW_LONG_SECTOR_SIZE + NGCW_PAYLOAD_OFFSET, payload, i * NGCW_SECTOR_SIZE,
+            Array.Copy(rawBuffer,
+                       i * NGCW_LONG_SECTOR_SIZE + NGCW_PAYLOAD_OFFSET,
+                       payload,
+                       i * NGCW_SECTOR_SIZE,
                        NGCW_SECTOR_SIZE);
 
         return payload;

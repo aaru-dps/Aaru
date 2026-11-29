@@ -479,9 +479,7 @@ public sealed partial class SuperCardPro
                                           _imageInfo.Version);
                     }
                     else
-                    {
                         _imageInfo.Version = $"{(footer.imageVersion & 0xF0) >> 4}.{footer.imageVersion & 0xF}";
-                    }
 
                     break;
                 }

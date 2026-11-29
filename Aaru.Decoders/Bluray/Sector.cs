@@ -72,9 +72,9 @@ public sealed class Sector
     public static bool CheckEdc(byte[] dataFrameDescrambled, uint transferLength)
     {
         for(uint i = 0; i < transferLength; i++)
-        {
-            if(!CheckEdc(dataFrameDescrambled.Skip((int)(i * 2052)).Take(2052).ToArray())) return false;
-        }
+            if(!CheckEdc(dataFrameDescrambled.Skip((int)(i * 2052)).Take(2052).ToArray()))
+                return false;
+
         return true;
     }
 

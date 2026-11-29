@@ -137,9 +137,8 @@ public sealed partial class EFS
             var filteredEntries = new Dictionary<string, uint>();
 
             foreach(KeyValuePair<string, uint> entry in dirEntries)
-            {
-                if(entry.Key is not ("." or "..")) filteredEntries[entry.Key] = entry.Value;
-            }
+                if(entry.Key is not ("." or ".."))
+                    filteredEntries[entry.Key] = entry.Value;
 
             // If this is the last component, we're opening this directory
             if(p == pathComponents.Length - 1)

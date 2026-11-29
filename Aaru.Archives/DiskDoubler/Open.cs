@@ -178,9 +178,7 @@ public sealed partial class DiskDoubler
             long start = _stream.Position;
 
             if(endDir != 0)
-            {
                 currentDir = dirStack.Count > 0 ? dirStack.Pop() : "";
-            }
             else if(isDir != 0)
             {
                 var dirEntry = new Entry

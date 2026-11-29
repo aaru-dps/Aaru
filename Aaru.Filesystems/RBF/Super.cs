@@ -111,9 +111,8 @@ public sealed partial class RBF
                 // Count zero bits (free clusters)
                 // Each bit represents one cluster of _sectorsPerCluster sectors
                 for(var bit = 0; bit < 8; bit++)
-                {
-                    if((b & 1 << 7 - bit) == 0) freeCount++;
-                }
+                    if((b & 1 << 7 - bit) == 0)
+                        freeCount++;
             }
 
             bytesRead += bytesToProcess;
