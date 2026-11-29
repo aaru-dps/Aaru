@@ -340,7 +340,7 @@ sealed class ChecksumCommand : Command<ChecksumCommand.Settings>
                 catch(Exception ex)
                 {
                     if(settings.Debug)
-                        AaruLogging.Debug(Localization.Core.Could_not_get_tracks_because_0, ex.Message);
+                        AaruLogging.Debug(MODULE_NAME, Localization.Core.Could_not_get_tracks_because_0, ex);
                     else
                         AaruLogging.WriteLine(UI.Unable_to_get_separate_tracks_not_checksumming_them);
                 }

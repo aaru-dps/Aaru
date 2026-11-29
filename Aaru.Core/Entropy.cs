@@ -168,10 +168,7 @@ public sealed class Entropy
         catch(Exception ex)
         {
             if(_debug)
-            {
-                AaruLogging.Debug(Localization.Core.Could_not_get_tracks_because_0, ex.Message);
                 AaruLogging.Exception(ex, Localization.Core.Could_not_get_tracks_because_0, ex.Message);
-            }
             else
                 AaruLogging.Error(Localization.Core.Unable_to_get_separate_tracks_not_calculating_their_entropy);
         }
