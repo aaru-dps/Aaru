@@ -555,8 +555,6 @@ public sealed partial class Alcohol120
             return false;
         }
 
-        TrackReadErrors(sectorAddress, length, sectorStatus);
-
         CommonTypes.Structs.Track track =
             _writingTracks.FirstOrDefault(trk => sectorAddress >= trk.StartSector && sectorAddress <= trk.EndSector);
 
@@ -567,12 +565,33 @@ public sealed partial class Alcohol120
             return false;
         }
 
+        // Pregaps are stored at the end of the previous track, so a write that is inside a single track for the
+        // caller can cross tracks here, split it
         if(sectorAddress + length > track.EndSector + 1)
         {
-            ErrorMessage = Localization.Cant_cross_tracks;
+            if(length == 0 || data.Length % length != 0)
+            {
+                ErrorMessage = Localization.Incorrect_data_size;
 
-            return false;
+                return false;
+            }
+
+            uint firstLength = (uint)(track.EndSector + 1 - sectorAddress);
+            int  firstBytes  = (int)(firstLength * (data.Length / length));
+
+            return WriteSectorsLong(data[..firstBytes],
+                                    sectorAddress,
+                                    false,
+                                    firstLength,
+                                    sectorStatus?[..Math.Min((int)firstLength, sectorStatus.Length)]) &&
+                   WriteSectorsLong(data[firstBytes..],
+                                    sectorAddress + firstLength,
+                                    false,
+                                    length - firstLength,
+                                    sectorStatus?[Math.Min((int)firstLength, sectorStatus.Length)..]);
         }
+
+        TrackReadErrors(sectorAddress, length, sectorStatus);
 
         if(data.Length % track.RawBytesPerSector != 0)
         {
