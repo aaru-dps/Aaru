@@ -49,9 +49,7 @@ public sealed partial class Alcohol120
     public OpticalImageCapabilities OpticalCapabilities => OpticalImageCapabilities.CanStoreAudioTracks    |
                                                            OpticalImageCapabilities.CanStoreDataTracks     |
                                                            OpticalImageCapabilities.CanStoreSubchannelRw   |
-
-                                                           // TODO: Disabled until 6.0
-                                                           //OpticalImageCapabilities.CanStoreSessions     |
+                                                           OpticalImageCapabilities.CanStoreSessions       |
                                                            OpticalImageCapabilities.CanStoreIsrc           |
                                                            OpticalImageCapabilities.CanStoreCdText         |
                                                            OpticalImageCapabilities.CanStoreMcn            |
