@@ -30,7 +30,7 @@ public sealed partial class FileViewViewModel : ViewModelBase
     [ObservableProperty]
     string _copyright;
     [ObservableProperty]
-    string _currentPath;
+    string _currentPath = string.Empty;
     [ObservableProperty]
     ObservableCollection<FileModel> _files = [];
     [ObservableProperty]
@@ -448,6 +448,8 @@ public sealed partial class FileViewViewModel : ViewModelBase
 
     void OpenSelectedFile()
     {
+        if(SelectedFile is null) return;
+
         if(SelectedFile.IsDirectory)
         {
             CurrentPath                  = SelectedFile.Path;

@@ -423,7 +423,7 @@ public partial class SpectreTextBlock : TextBlock
         Inlines = inlines;
     }
 
-    static IBrush ParseColor(string color)
+    static IBrush? ParseColor(string color)
     {
         try
         {

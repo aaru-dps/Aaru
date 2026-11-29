@@ -81,10 +81,10 @@ public static class Partitions
     /// </summary>
     /// <param name="inputImage">Source image (must support ReadSectors).</param>
     /// <returns>List of parsed partitions, or null on error.</returns>
-    public static List<WiiPartition> ParseWiiPartitions(IMediaImage inputImage)
+    public static List<WiiPartition>? ParseWiiPartitions(IMediaImage inputImage)
     {
         // Read partition table info at disc offset 0x40000 (32 bytes)
-        byte[] ptableRaw = ReadDiscBytes(inputImage, 0x40000, 32);
+        byte[]? ptableRaw = ReadDiscBytes(inputImage, 0x40000, 32);
 
         if(ptableRaw == null) return null;
 
@@ -109,7 +109,7 @@ public static class Partitions
             ulong tableOffset = (ulong)offsets[t] << 2;
             int   tableSize   = (int)counts[t] * 8;
 
-            byte[] tableData = ReadDiscBytes(inputImage, tableOffset, tableSize);
+            byte[]? tableData = ReadDiscBytes(inputImage, tableOffset, tableSize);
 
             if(tableData == null) return null;
 
@@ -119,7 +119,7 @@ public static class Partitions
                 var   partType   = BigEndianBitConverter.ToUInt32(tableData, (int)p * 8 + 4);
 
                 // Read ticket (0x2A4 bytes) at partition offset
-                byte[] ticket = ReadDiscBytes(inputImage, partOffset, 0x2A4);
+                byte[]? ticket = ReadDiscBytes(inputImage, partOffset, 0x2A4);
 
                 if(ticket == null) return null;
 
@@ -127,7 +127,7 @@ public static class Partitions
                 byte[] titleKey = Crypto.DecryptTitleKey(ticket);
 
                 // Read partition header for data offset/size (8 bytes at partOffset + 0x2B8)
-                byte[] phdr = ReadDiscBytes(inputImage, partOffset + 0x2B8, 8);
+                byte[]? phdr = ReadDiscBytes(inputImage, partOffset + 0x2B8, 8);
 
                 if(phdr == null) return null;
 
@@ -215,7 +215,7 @@ public static class Partitions
     ///     Read arbitrary bytes from a disc image at a given byte offset.
     ///     Handles the sector-based reading internally.
     /// </summary>
-    static byte[] ReadDiscBytes(IMediaImage image, ulong byteOffset, int length)
+    static byte[]? ReadDiscBytes(IMediaImage image, ulong byteOffset, int length)
     {
         var          result     = new byte[length];
         var          read       = 0;

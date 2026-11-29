@@ -49,10 +49,10 @@ public sealed partial class ImageWindowViewModel : ViewModelBase
 {
     readonly IRegionManager _regionManager;
     [ObservableProperty]
-    public string _filePath;
+    public string _filePath = string.Empty;
     [ObservableProperty]
-    string _filesystemInformation;
-    IMediaImage _imageFormat;
+    string _filesystemInformation = string.Empty;
+    IMediaImage _imageFormat = null!;
     [ObservableProperty]
     bool _isFilesystemInformationVisible;
     [ObservableProperty]
@@ -60,25 +60,25 @@ public sealed partial class ImageWindowViewModel : ViewModelBase
     [ObservableProperty]
     bool _isStatusVisible;
     [ObservableProperty]
-    ObservableCollection<FileSystemModelNode> _nodes;
+    ObservableCollection<FileSystemModelNode> _nodes = [];
     [ObservableProperty]
-    string _partitionDescription;
+    string _partitionDescription = string.Empty;
     [ObservableProperty]
-    string _partitionLength;
+    string _partitionLength = string.Empty;
     [ObservableProperty]
-    string _partitionName;
+    string _partitionName = string.Empty;
     [ObservableProperty]
-    string _partitionOffset;
+    string _partitionOffset = string.Empty;
     [ObservableProperty]
-    string _partitionScheme;
+    string _partitionScheme = string.Empty;
     [ObservableProperty]
-    string _partitionSequence;
+    string _partitionSequence = string.Empty;
     [ObservableProperty]
-    string _partitionSize;
+    string _partitionSize = string.Empty;
     [ObservableProperty]
-    string _partitionStart;
+    string _partitionStart = string.Empty;
     [ObservableProperty]
-    string _partitionType;
+    string _partitionType = string.Empty;
     [ObservableProperty]
     string? _status;
 

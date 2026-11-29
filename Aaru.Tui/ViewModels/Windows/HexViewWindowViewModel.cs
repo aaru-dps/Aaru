@@ -49,10 +49,10 @@ public sealed partial class HexViewWindowViewModel : ViewModelBase
     [ObservableProperty]
     ulong _currentSector;
     [ObservableProperty]
-    string _filePath;
+    string _filePath = string.Empty;
     [ObservableProperty]
     long _fileSize;
-    IMediaImage _imageFormat;
+    IMediaImage _imageFormat = null!;
     [ObservableProperty]
     ObservableCollection<HexViewLine> _lines = [];
     bool _longMode;
@@ -216,7 +216,7 @@ public sealed partial class HexViewWindowViewModel : ViewModelBase
 public sealed class HexViewLine
 {
     internal long   Offset { get; init; }
-    internal byte[] Bytes  { get; init; }
+    internal byte[] Bytes  { get; init; } = [];
 
     public string OffsetString => $"{Offset:X8}";
 

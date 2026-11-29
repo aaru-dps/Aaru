@@ -67,7 +67,7 @@ public static class DataMap
     ///     0 for GameCube, 2 for Wii.
     /// </param>
     /// <returns>Sorted array of data regions, or null on error.</returns>
-    public static DataRegion[] BuildFromFst(byte[] fst, ulong dataStart, int addressShift)
+    public static DataRegion[]? BuildFromFst(byte[] fst, ulong dataStart, int addressShift)
     {
         if(fst == null || fst.Length < 12) return null;
 
