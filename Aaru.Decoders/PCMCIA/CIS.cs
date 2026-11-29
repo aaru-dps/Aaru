@@ -214,7 +214,7 @@ public static class CIS
         List<byte>   buffer       = [];
         List<string> strings      = null;
         var          firstString  = false;
-        const bool   secondString = false;
+        var          secondString = false;
 
         var tuple = new Level1VersionTuple
         {
@@ -241,12 +241,11 @@ public static class CIS
                 continue;
             }
 
-            // TODO: Check this
             if(!secondString)
             {
                 tuple.Product = StringHandlers.CToString(buffer.ToArray());
                 buffer        = [];
-                firstString   = true;
+                secondString  = true;
 
                 continue;
             }
