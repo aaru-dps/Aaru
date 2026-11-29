@@ -1659,8 +1659,8 @@ public sealed partial class Chd
                 var fullSector = new byte[2352];
 
                 Array.Copy(buffer, 0, fullSector, 16, 2048);
-                _sectorBuilder.ReconstructPrefix(ref fullSector, TrackType.CdMode1, (long)sectorAddress);
-                _sectorBuilder.ReconstructEcc(ref fullSector, TrackType.CdMode1);
+                _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode1, (long)sectorAddress);
+                _sectorBuilder.ReconstructEcc(fullSector, TrackType.CdMode1);
 
                 buffer = fullSector;
 
@@ -1671,8 +1671,8 @@ public sealed partial class Chd
                 var fullSector = new byte[2352];
 
                 Array.Copy(buffer, 0, fullSector, 24, 2048);
-                _sectorBuilder.ReconstructPrefix(ref fullSector, TrackType.CdMode2Form1, (long)sectorAddress);
-                _sectorBuilder.ReconstructEcc(ref fullSector, TrackType.CdMode2Form1);
+                _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode2Form1, (long)sectorAddress);
+                _sectorBuilder.ReconstructEcc(fullSector, TrackType.CdMode2Form1);
 
                 buffer = fullSector;
 
@@ -1687,8 +1687,8 @@ public sealed partial class Chd
                 // Subheader is not stored, so at least mark the sector as form 2
                 fullSector[0x012] = 0x20;
                 fullSector[0x016] = 0x20;
-                _sectorBuilder.ReconstructPrefix(ref fullSector, TrackType.CdMode2Form2, (long)sectorAddress);
-                _sectorBuilder.ReconstructEcc(ref fullSector, TrackType.CdMode2Form2);
+                _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode2Form2, (long)sectorAddress);
+                _sectorBuilder.ReconstructEcc(fullSector, TrackType.CdMode2Form2);
 
                 buffer = fullSector;
 
@@ -1698,7 +1698,7 @@ public sealed partial class Chd
             {
                 var fullSector = new byte[2352];
 
-                _sectorBuilder.ReconstructPrefix(ref fullSector, TrackType.CdMode2Formless, (long)sectorAddress);
+                _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode2Formless, (long)sectorAddress);
                 Array.Copy(buffer, 0, fullSector, 16, 2336);
 
                 buffer = fullSector;

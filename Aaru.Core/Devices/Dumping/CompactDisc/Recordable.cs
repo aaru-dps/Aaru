@@ -97,8 +97,8 @@ partial class Dump
             if(track.Type != TrackType.Audio && track.Type != TrackType.Data)
             {
                 SectorBuilder sb = new();
-                sb.ReconstructPrefix(ref sector, track.Type, (long)s);
-                sb.ReconstructEcc(ref sector, track.Type);
+                sb.ReconstructPrefix(sector, track.Type, (long)s);
+                sb.ReconstructEcc(sector, track.Type);
             }
 
             if(supportsLongSectors)

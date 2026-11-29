@@ -215,7 +215,7 @@ partial class Dump
     ///     Audio extents; only sectors inside them are flagged, since C2 is meaningless for data sectors. Pass
     ///     <c>null</c> when the whole buffer is known to be audio.
     /// </param>
-    void RepackAudioC2(ref byte[]   cmdBuf, uint blocksToRead, uint blockSize, uint subSize, uint firstSectorToRead,
+    void RepackAudioC2(byte[]   cmdBuf, uint blocksToRead, uint blockSize, uint subSize, uint firstSectorToRead,
                        ExtentsULong audioExtents = null)
     {
         if(!_c2Supported || cmdBuf is null || cmdBuf.Length < blocksToRead * _c2BlockSize) return;

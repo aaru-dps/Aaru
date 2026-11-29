@@ -1500,3 +1500,7 @@ dotnet_diagnostic.IL2026.severity = none
 [{Aaru.Compression/TeleDiskLzh.cs,Aaru.Images/Dxp/Lh1.cs,Aaru.Images/SXD/Lzh.cs}]
 dotnet_diagnostic.ph2089.severity = none
 dotnet_diagnostic.ph2097.severity = none
+
+# Overridable device commands: implementations (e.g. remote devices) may replace the buffer, so it stays by reference
+[Aaru.Devices/Device/Commands.cs]
+dotnet_diagnostic.ph2083.severity = none

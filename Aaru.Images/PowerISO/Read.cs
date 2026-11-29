@@ -844,8 +844,8 @@ public sealed partial class PowerISO
 
         buffer = new byte[2352];
         Array.Copy(userData, 0, buffer, 16, 2048);
-        _sectorBuilder.ReconstructPrefix(ref buffer, TrackType.CdMode1, (long)sectorAddress);
-        _sectorBuilder.ReconstructEcc(ref buffer, TrackType.CdMode1);
+        _sectorBuilder.ReconstructPrefix(buffer, TrackType.CdMode1, (long)sectorAddress);
+        _sectorBuilder.ReconstructEcc(buffer, TrackType.CdMode1);
 
         return ErrorNumber.NoError;
     }

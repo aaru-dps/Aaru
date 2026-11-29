@@ -112,11 +112,11 @@ public sealed partial class Ewf
                                ref currentChunk,
                                ref volumeFound,
                                ref totalSectors,
-                               ref mediaType,
-                               ref mediaFlags,
-                               ref chsC,
-                               ref chsH,
-                               ref chsS,
+                               mediaType,
+                               mediaFlags,
+                               chsC,
+                               chsH,
+                               chsS,
                                sessionEntries);
             }
             else
@@ -627,8 +627,8 @@ public sealed partial class Ewf
 
     /// <summary>Parses an EWF v2 segment file.</summary>
     void ParseSegmentV2(Stream    segStream,    int segIdx, ref ulong currentChunk, ref bool volumeFound,
-                        ref ulong totalSectors, ref byte mediaType, ref byte mediaFlags, ref uint chsC, ref uint chsH,
-                        ref uint  chsS,         List<(ulong startSector, uint flags)> sessionEntries)
+                        ref ulong totalSectors, byte mediaType, byte mediaFlags, uint chsC, uint chsH,
+                        uint  chsS,         List<(ulong startSector, uint flags)> sessionEntries)
     {
         // Read v2 file header
         segStream.Seek(0, SeekOrigin.Begin);

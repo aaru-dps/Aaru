@@ -1020,7 +1020,7 @@ partial class Dump
     }
 
     // TODO: Move somewhere else
-    internal static void AddMediaTagToSidecar(string outputPath, MediaTagType tagType, byte[] tag, ref Metadata sidecar)
+    internal static void AddMediaTagToSidecar(string outputPath, MediaTagType tagType, byte[] tag, Metadata sidecar)
     {
         switch(tagType)
         {

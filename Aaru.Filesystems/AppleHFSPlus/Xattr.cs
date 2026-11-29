@@ -494,7 +494,7 @@ public sealed partial class AppleHFSPlus
 
                 case BTAttributeRecordType.kHFSPlusAttrForkData:
                     // Extent-based attribute - data is stored in allocation blocks
-                    return ReadAttributeForkData(fileID, attrName, ref attrRecord.forkData, out buf);
+                    return ReadAttributeForkData(fileID, attrName, attrRecord.forkData, out buf);
 
                 default:
                     AaruLogging.Debug(MODULE_NAME,
@@ -752,7 +752,7 @@ public sealed partial class AppleHFSPlus
     /// <param name="forkData">Fork data containing extents</param>
     /// <param name="buf">Output buffer</param>
     /// <returns>Error number</returns>
-    private ErrorNumber ReadAttributeForkData(uint       fileID, string attrName, ref HFSPlusAttrForkData forkData,
+    private ErrorNumber ReadAttributeForkData(uint       fileID, string attrName, HFSPlusAttrForkData forkData,
                                               out byte[] buf)
     {
         buf = null;

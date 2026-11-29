@@ -59,7 +59,7 @@ public class SectorBuilder
     static (byte minute, byte second, byte frame) LbaToMsf(long pos) =>
         ((byte)((pos + 150) / 75 / 60), (byte)((pos + 150) / 75 % 60), (byte)((pos + 150) % 75));
 
-    public void ReconstructPrefix(ref byte[] sector, // must point to a full 2352-byte sector
+    public void ReconstructPrefix(byte[] sector, // must point to a full 2352-byte sector
                                   TrackType  type,   long lba)
     {
         //
@@ -124,7 +124,7 @@ public class SectorBuilder
         return edc;
     }
 
-    public void ReconstructEcc(ref byte[] sector, // must point to a full 2352-byte sector
+    public void ReconstructEcc(byte[] sector, // must point to a full 2352-byte sector
                                TrackType  type)
     {
         byte[] computedEdc;
@@ -181,11 +181,11 @@ public class SectorBuilder
                 sector[0x819] = 0x00;
                 sector[0x81A] = 0x00;
                 sector[0x81B] = 0x00;
-                EccWriteSector(sector, sector, ref sector, 0xC, 0x10, 0x81C);
+                EccWriteSector(sector, sector, sector, 0xC, 0x10, 0x81C);
 
                 break;
             case TrackType.CdMode2Form1:
-                EccWriteSector(zeroaddress, sector, ref sector, 0, 0x10, 0x81C);
+                EccWriteSector(zeroaddress, sector, sector, 0, 0x10, 0x81C);
 
                 break;
             default:
@@ -202,22 +202,22 @@ public class SectorBuilder
     ///     mode 2 sectors the address is treated as zeroes, as the standard requires.
     /// </summary>
     /// <param name="sector">Full 2352-byte sector</param>
-    public void GenerateEcc(ref byte[] sector)
+    public void GenerateEcc(byte[] sector)
     {
         if(sector[0x00F] == 0x02)
-            EccWriteSector(new byte[4], sector, ref sector, 0, 0x10, 0x81C);
+            EccWriteSector(new byte[4], sector, sector, 0, 0x10, 0x81C);
         else
-            EccWriteSector(sector, sector, ref sector, 0xC, 0x10, 0x81C);
+            EccWriteSector(sector, sector, sector, 0xC, 0x10, 0x81C);
     }
 
-    void EccWriteSector(byte[] address, byte[] data, ref byte[] ecc, int addressOffset, int dataOffset, int eccOffset)
+    void EccWriteSector(byte[] address, byte[] data, byte[] ecc, int addressOffset, int dataOffset, int eccOffset)
     {
-        WriteEcc(address, data, 86, 24, 2,  86, ref ecc, addressOffset, dataOffset, eccOffset);        // P
-        WriteEcc(address, data, 52, 43, 86, 88, ref ecc, addressOffset, dataOffset, eccOffset + 0xAC); // Q
+        WriteEcc(address, data, 86, 24, 2,  86, ecc, addressOffset, dataOffset, eccOffset);        // P
+        WriteEcc(address, data, 52, 43, 86, 88, ecc, addressOffset, dataOffset, eccOffset + 0xAC); // Q
     }
 
     void WriteEcc(byte[]     address, byte[] data, uint majorCount, uint minorCount, uint majorMult, uint minorInc,
-                  ref byte[] ecc,     int    addressOffset, int dataOffset, int eccOffset)
+                  byte[] ecc,     int    addressOffset, int dataOffset, int eccOffset)
     {
         uint size = majorCount * minorCount;
         uint major;

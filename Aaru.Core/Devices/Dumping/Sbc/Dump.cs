@@ -969,7 +969,7 @@ partial class Dump
                             ibgLog,
                             ref imageWriteDuration,
                             ref newTrim,
-                            ref dvdDecrypt,
+                            dvdDecrypt,
                             discKey ?? null);
             }
         }

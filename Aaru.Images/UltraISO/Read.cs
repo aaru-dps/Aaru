@@ -301,8 +301,8 @@ public sealed partial class UltraISO
 
         var fullSector = new byte[2352];
         Array.Copy(userData, 0, fullSector, 16, 2048);
-        _sectorBuilder.ReconstructPrefix(ref fullSector, TrackType.CdMode1, (long)sectorAddress);
-        _sectorBuilder.ReconstructEcc(ref fullSector, TrackType.CdMode1);
+        _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode1, (long)sectorAddress);
+        _sectorBuilder.ReconstructEcc(fullSector, TrackType.CdMode1);
 
         buffer       = fullSector;
         sectorStatus = SectorStatus.Dumped;

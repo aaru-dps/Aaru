@@ -66,7 +66,7 @@ public sealed partial class Sidecar
     /// <param name="sidecar">Metadata sidecar</param>
     /// <param name="encoding">Encoding to be used for filesystem plugins</param>
     void BlockMedia(IMediaImage image, Guid filterId, string imagePath, FileInfo fi, PluginRegister plugins,
-                    List<CommonTypes.AaruMetadata.Checksum> imgChecksums, ref Metadata sidecar, Encoding encoding)
+                    List<CommonTypes.AaruMetadata.Checksum> imgChecksums, Metadata sidecar, Encoding encoding)
     {
         if(_aborted) return;
 

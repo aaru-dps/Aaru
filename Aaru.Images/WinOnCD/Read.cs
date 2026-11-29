@@ -208,8 +208,8 @@ public sealed partial class WinOnCD
 
                     buffer = new byte[2352];
                     Array.Copy(userData, 0, buffer, 16, trk.RawBytesPerSector);
-                    _sectorBuilder.ReconstructPrefix(ref buffer, TrackType.CdMode1, (long)sectorAddress);
-                    _sectorBuilder.ReconstructEcc(ref buffer, TrackType.CdMode1);
+                    _sectorBuilder.ReconstructPrefix(buffer, TrackType.CdMode1, (long)sectorAddress);
+                    _sectorBuilder.ReconstructEcc(buffer, TrackType.CdMode1);
                 }
 
                 break;
@@ -222,8 +222,8 @@ public sealed partial class WinOnCD
 
                 buffer = new byte[2352];
                 Array.Copy(userData, 0, buffer, 24, trk.RawBytesPerSector);
-                _sectorBuilder.ReconstructPrefix(ref buffer, TrackType.CdMode2Form1, (long)sectorAddress);
-                _sectorBuilder.ReconstructEcc(ref buffer, TrackType.CdMode2Form1);
+                _sectorBuilder.ReconstructPrefix(buffer, TrackType.CdMode2Form1, (long)sectorAddress);
+                _sectorBuilder.ReconstructEcc(buffer, TrackType.CdMode2Form1);
 
                 break;
             }
@@ -235,8 +235,8 @@ public sealed partial class WinOnCD
 
                 buffer = new byte[2352];
                 Array.Copy(userData, 0, buffer, 24, trk.RawBytesPerSector);
-                _sectorBuilder.ReconstructPrefix(ref buffer, TrackType.CdMode2Form2, (long)sectorAddress);
-                _sectorBuilder.ReconstructEcc(ref buffer, TrackType.CdMode2Form2);
+                _sectorBuilder.ReconstructPrefix(buffer, TrackType.CdMode2Form2, (long)sectorAddress);
+                _sectorBuilder.ReconstructEcc(buffer, TrackType.CdMode2Form2);
 
                 break;
             }
@@ -251,7 +251,7 @@ public sealed partial class WinOnCD
                 else
                 {
                     buffer = new byte[2352];
-                    _sectorBuilder.ReconstructPrefix(ref buffer, TrackType.CdMode2Formless, (long)sectorAddress);
+                    _sectorBuilder.ReconstructPrefix(buffer, TrackType.CdMode2Formless, (long)sectorAddress);
 
                     _imageStream.Seek(fileOffset, SeekOrigin.Begin);
                     _imageStream.EnsureRead(buffer, 16, trk.RawBytesPerSector);

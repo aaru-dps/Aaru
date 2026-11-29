@@ -250,7 +250,7 @@ partial class Dump
 
                 // Fall back to a plain read if the C2 read fails.
                 if(!sense && !_dev.Error)
-                    RepackAudioC2(ref cmdBuf, blocksToRead, blockSize, subSize, firstSectorToRead, audioExtents);
+                    RepackAudioC2(cmdBuf, blocksToRead, blockSize, subSize, firstSectorToRead, audioExtents);
                 else
                     sense = _dev.OmniDriveReadCd(out cmdBuf,
                                                  out senseBuf,

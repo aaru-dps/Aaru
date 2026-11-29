@@ -61,7 +61,7 @@ public sealed class AacsConvertBuffer
     /// <param name="sectorCount">Number of sectors to decrypt.</param>
     /// <param name="firstSectorLba">LBA of the first sector.</param>
     /// <param name="decryptedCpsUnitKeys">Decrypted CPS unit keys.</param>
-    public void DecryptChunk(ref byte[] sectorBuffer, uint sectorCount, ulong firstSectorLba,
+    public void DecryptChunk(byte[] sectorBuffer, uint sectorCount, ulong firstSectorLba,
                              byte[][] decryptedCpsUnitKeys)
     {
         if(sectorCount == 0)

@@ -139,21 +139,21 @@ public class ReedSolomon
 
     static int Min(int a, int b) => a < b ? a : b;
 
-    static void Clear(ref int[] a, int n)
+    static void Clear(int[] a, int n)
     {
         int ci;
 
         for(ci = n - 1; ci >= 0; ci--) a[ci] = 0;
     }
 
-    static void Copy(ref int[] a, ref int[] b, int n)
+    static void Copy(int[] a, int[] b, int n)
     {
         int ci;
 
         for(ci = n - 1; ci >= 0; ci--) a[ci] = b[ci];
     }
 
-    static void Copydown(ref int[] a, ref int[] b, int n)
+    static void Copydown(int[] a, int[] b, int n)
     {
         int ci;
 
@@ -294,7 +294,7 @@ public class ReedSolomon
         int i;
         bb = new int[_nn - _kk];
 
-        Clear(ref bb, _nn - _kk);
+        Clear(bb, _nn - _kk);
 
         for(i = _kk - 1; i >= 0; i--)
         {
@@ -350,7 +350,7 @@ public class ReedSolomon
     /// <param name="data">Data symbols.</param>
     /// <param name="erasPos">Position of erasures.</param>
     /// <param name="noEras">Number of erasures.</param>
-    public int eras_dec_rs(ref int[] data, out int[] erasPos, int noEras)
+    public int eras_dec_rs(int[] data, out int[] erasPos, int noEras)
     {
         if(!_initialized)
             throw new UnauthorizedAccessException(Localization.Trying_to_calculate_RS_without_initializing);
@@ -404,7 +404,7 @@ public class ReedSolomon
 
         if(synError == 0) return 0;
 
-        Clear(ref lambda, _nn - _kk);
+        Clear(lambda, _nn - _kk);
         lambda[0] = 1;
 
         if(noEras > 0)
@@ -492,7 +492,7 @@ public class ReedSolomon
             if(discrR == _a0)
             {
                 /* 2 lines below: B(x) <-- x*B(x) */
-                Copydown(ref b, ref b, _nn - _kk);
+                Copydown(b, b, _nn - _kk);
                 b[0] = _a0;
             }
             else
@@ -522,11 +522,11 @@ public class ReedSolomon
                 else
                 {
                     /* 2 lines below: B(x) <-- x*B(x) */
-                    Copydown(ref b, ref b, _nn - _kk);
+                    Copydown(b, b, _nn - _kk);
                     b[0] = _a0;
                 }
 
-                Copy(ref lambda, ref t, _nn - _kk + 1);
+                Copy(lambda, t, _nn - _kk + 1);
             }
         }
 
@@ -545,7 +545,7 @@ public class ReedSolomon
          * Search
          */
         int temp = reg[0];
-        Copy(ref reg, ref lambda, _nn - _kk);
+        Copy(reg, lambda, _nn - _kk);
         reg[0] = temp;
         count  = 0; /* Number of roots of lambda(x) */
 

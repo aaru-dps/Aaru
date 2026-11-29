@@ -151,7 +151,7 @@ partial class Dump
         {
             foreach(KeyValuePair<MediaTagType, byte[]> tag in
                     mediaTags.Where(tag => _outputPlugin.SupportedMediaTags.Contains(tag.Key)))
-                AddMediaTagToSidecar(_outputPath, tag.Key, tag.Value, ref sidecar);
+                AddMediaTagToSidecar(_outputPath, tag.Key, tag.Value, sidecar);
         }
 
         UpdateStatus?.Invoke(Localization.Core.Writing_metadata_sidecar);

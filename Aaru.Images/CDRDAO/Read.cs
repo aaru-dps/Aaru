@@ -1525,8 +1525,8 @@ public sealed partial class Cdrdao
                 for(uint i = 0; i < length; i++)
                 {
                     Array.Copy(buffer, i * 2048, fullSector, 16, 2048);
-                    _sectorBuilder.ReconstructPrefix(ref fullSector, TrackType.CdMode1, (long)(sectorAddress + i));
-                    _sectorBuilder.ReconstructEcc(ref fullSector, TrackType.CdMode1);
+                    _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode1, (long)(sectorAddress + i));
+                    _sectorBuilder.ReconstructEcc(fullSector, TrackType.CdMode1);
                     Array.Copy(fullSector, 0, fullBuffer, i * 2352, 2352);
                 }
 
@@ -1543,9 +1543,9 @@ public sealed partial class Cdrdao
                 {
                     Array.Copy(buffer, i * 2048, fullSector, 24, 2048);
 
-                    _sectorBuilder.ReconstructPrefix(ref fullSector, TrackType.CdMode2Form1, (long)(sectorAddress + i));
+                    _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode2Form1, (long)(sectorAddress + i));
 
-                    _sectorBuilder.ReconstructEcc(ref fullSector, TrackType.CdMode2Form1);
+                    _sectorBuilder.ReconstructEcc(fullSector, TrackType.CdMode2Form1);
                     Array.Copy(fullSector, 0, fullBuffer, i * 2352, 2352);
                 }
 
@@ -1562,9 +1562,9 @@ public sealed partial class Cdrdao
                 {
                     Array.Copy(buffer, i * 2324, fullSector, 24, 2324);
 
-                    _sectorBuilder.ReconstructPrefix(ref fullSector, TrackType.CdMode2Form2, (long)(sectorAddress + i));
+                    _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode2Form2, (long)(sectorAddress + i));
 
-                    _sectorBuilder.ReconstructEcc(ref fullSector, TrackType.CdMode2Form2);
+                    _sectorBuilder.ReconstructEcc(fullSector, TrackType.CdMode2Form2);
                     Array.Copy(fullSector, 0, fullBuffer, i * 2352, 2352);
                 }
 
@@ -1580,7 +1580,7 @@ public sealed partial class Cdrdao
 
                 for(uint i = 0; i < length; i++)
                 {
-                    _sectorBuilder.ReconstructPrefix(ref fullSector,
+                    _sectorBuilder.ReconstructPrefix(fullSector,
                                                      TrackType.CdMode2Formless,
                                                      (long)(sectorAddress + i));
 

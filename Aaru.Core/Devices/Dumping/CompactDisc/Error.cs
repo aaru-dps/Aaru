@@ -717,7 +717,7 @@ partial class Dump
                                                                    t.EndSector   >= badSector);
 
                             SectorBuilder sb = new();
-                            sb.ReconstructEcc(ref sector, track.Type);
+                            sb.ReconstructEcc(sector, track.Type);
                             Array.Copy(sector, 0, cmdBuf, 0, sectorSize);
 
                             _resume.BadBlocks.Remove(badSector);

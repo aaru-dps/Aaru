@@ -90,7 +90,7 @@ public class ReedSolomonTests
         int[] codeword = BuildCodeword(data, parity);
         var   expected = (int[])codeword.Clone();
 
-        int verifiedSymbols = reedSolomon.eras_dec_rs(ref codeword, out int[] verifiedErasures, 0);
+        int verifiedSymbols = reedSolomon.eras_dec_rs(codeword, out int[] verifiedErasures, 0);
 
         verifiedSymbols.Should().Be(0);
         codeword.Should().Equal(expected);
@@ -99,7 +99,7 @@ public class ReedSolomonTests
         var corruptedCodeword = (int[])expected.Clone();
         corruptedCodeword[errorIndex] ^= errorMask;
 
-        int correctedSymbols = reedSolomon.eras_dec_rs(ref corruptedCodeword, out int[] erasPos, 0);
+        int correctedSymbols = reedSolomon.eras_dec_rs(corruptedCodeword, out int[] erasPos, 0);
 
         correctedSymbols.Should().Be(1);
         corruptedCodeword.Should().Equal(expected);

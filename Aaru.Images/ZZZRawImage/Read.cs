@@ -1883,8 +1883,8 @@ public sealed partial class ZZZRawImage
             {
                 Array.Clear(fullSector, 0, fullSector.Length);
                 stream.EnsureRead(fullSector, 16, 2048);
-                _sectorBuilder.ReconstructPrefix(ref fullSector, TrackType.CdMode1, (long)(sectorAddress + i));
-                _sectorBuilder.ReconstructEcc(ref fullSector, TrackType.CdMode1);
+                _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode1, (long)(sectorAddress + i));
+                _sectorBuilder.ReconstructEcc(fullSector, TrackType.CdMode1);
                 Array.Copy(fullSector, 0, buffer, (int)i * 2352, 2352);
             }
         }
@@ -1900,8 +1900,8 @@ public sealed partial class ZZZRawImage
             {
                 Array.Clear(fullSector, 0, fullSector.Length);
                 stream.EnsureRead(fullSector, 16, (int)sectorSize);
-                _sectorBuilder.ReconstructPrefix(ref fullSector, TrackType.CdMode2Form1, (long)(sectorAddress + i));
-                _sectorBuilder.ReconstructEcc(ref fullSector, TrackType.CdMode2Form1);
+                _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode2Form1, (long)(sectorAddress + i));
+                _sectorBuilder.ReconstructEcc(fullSector, TrackType.CdMode2Form1);
                 Array.Copy(fullSector, 0, buffer, (int)i * 2352, 2352);
             }
         }

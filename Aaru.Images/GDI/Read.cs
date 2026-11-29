@@ -904,8 +904,8 @@ public sealed partial class Gdi
                 for(uint i = 0; i < length; i++)
                 {
                     Array.Copy(buffer, i * 2048, fullSector, 16, 2048);
-                    _sectorBuilder.ReconstructPrefix(ref fullSector, TrackType.CdMode1, (long)(sectorAddress + i));
-                    _sectorBuilder.ReconstructEcc(ref fullSector, TrackType.CdMode1);
+                    _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode1, (long)(sectorAddress + i));
+                    _sectorBuilder.ReconstructEcc(fullSector, TrackType.CdMode1);
                     Array.Copy(fullSector, 0, fullBuffer, i * 2352, 2352);
                 }
 

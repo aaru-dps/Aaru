@@ -55,7 +55,7 @@ public sealed partial class Sidecar
     /// <param name="sidecar">Metadata sidecar</param>
     /// <param name="encoding">Encoding to be used for filesystem plugins</param>
     static void AudioMedia(IBaseImage image, Guid filterId, string imagePath, FileInfo fi, PluginRegister plugins,
-                           List<CommonTypes.AaruMetadata.Checksum> imgChecksums, ref Metadata sidecar,
+                           List<CommonTypes.AaruMetadata.Checksum> imgChecksums, Metadata sidecar,
                            Encoding encoding)
     {
         sidecar.AudioMedias =

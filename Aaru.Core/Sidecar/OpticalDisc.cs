@@ -64,7 +64,7 @@ public sealed partial class Sidecar
     /// <param name="encoding">Encoding to be used for filesystem plugins</param>
     /// <param name="enableSpamsum">Whether to enable spamsum checksum calculation</param>
     void OpticalDisc(IOpticalMediaImage image, Guid filterId, string imagePath, FileInfo fi, PluginRegister plugins,
-                     List<CommonTypes.AaruMetadata.Checksum> imgChecksums, ref Metadata sidecar, Encoding encoding,
+                     List<CommonTypes.AaruMetadata.Checksum> imgChecksums, Metadata sidecar, Encoding encoding,
                      bool enableSpamsum)
     {
         if(_aborted) return;
@@ -112,7 +112,7 @@ public sealed partial class Sidecar
 
             if(errno != ErrorNumber.NoError) continue;
 
-            Dump.AddMediaTagToSidecar(imagePath, tagType, tag, ref sidecar);
+            Dump.AddMediaTagToSidecar(imagePath, tagType, tag, sidecar);
 
             switch(tagType)
             {

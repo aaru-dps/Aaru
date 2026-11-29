@@ -1167,8 +1167,8 @@ public sealed partial class MagicIso
         {
             var raw = new byte[2352];
             Array.Copy(userData, i * 2048, raw, 16, 2048);
-            _sectorBuilder.ReconstructPrefix(ref raw, TrackType.CdMode1, (long)(t.startSector + sectorAddress + i));
-            _sectorBuilder.ReconstructEcc(ref raw, TrackType.CdMode1);
+            _sectorBuilder.ReconstructPrefix(raw, TrackType.CdMode1, (long)(t.startSector + sectorAddress + i));
+            _sectorBuilder.ReconstructEcc(raw, TrackType.CdMode1);
             Array.Copy(raw, 0, buffer, i * 2352, 2352);
         }
 

@@ -56,7 +56,7 @@ public sealed partial class Sidecar
     /// <param name="encoding">Encoding to be used for filesystem plugins</param>
     static void LinearMedia(IByteAddressableImage image,   Guid filterId, string imagePath, FileInfo fi,
                             PluginRegister        plugins, List<CommonTypes.AaruMetadata.Checksum> imgChecksums,
-                            ref Metadata          sidecar, Encoding encoding) => sidecar.LinearMedias =
+                            Metadata          sidecar, Encoding encoding) => sidecar.LinearMedias =
     [
         new LinearMedia
         {

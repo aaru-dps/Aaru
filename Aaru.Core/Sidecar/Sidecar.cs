@@ -157,7 +157,7 @@ public sealed partial class Sidecar
                                 _fi,
                                 _plugins,
                                 imgChecksums,
-                                ref _sidecar,
+                                _sidecar,
                                 _encoding,
                                 _enableSpamsum);
                 }
@@ -172,7 +172,7 @@ public sealed partial class Sidecar
                 break;
             case MetadataMediaType.BlockMedia:
                 if(_image is IMediaImage blockImage)
-                    BlockMedia(blockImage, _filterId, _imagePath, _fi, _plugins, imgChecksums, ref _sidecar, _encoding);
+                    BlockMedia(blockImage, _filterId, _imagePath, _fi, _plugins, imgChecksums, _sidecar, _encoding);
                 else
                 {
                     AaruLogging.Error(Localization.Core
@@ -191,7 +191,7 @@ public sealed partial class Sidecar
                                 _fi,
                                 _plugins,
                                 imgChecksums,
-                                ref _sidecar,
+                                _sidecar,
                                 _encoding);
                 }
                 else
@@ -204,7 +204,7 @@ public sealed partial class Sidecar
 
                 break;
             case MetadataMediaType.AudioMedia:
-                AudioMedia(_image, _filterId, _imagePath, _fi, _plugins, imgChecksums, ref _sidecar, _encoding);
+                AudioMedia(_image, _filterId, _imagePath, _fi, _plugins, imgChecksums, _sidecar, _encoding);
 
                 break;
         }

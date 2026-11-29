@@ -79,8 +79,8 @@ internal static class AacsBdOpticalPipeline
                 {
                     if(force)
                     {
-                        ErrorNumber pend = FlushPendingOnReadSkip(outputOptical, ref pending, ref pendingLba,
-                            ref pendingSt, force, ui);
+                        ErrorNumber pend = FlushPendingOnReadSkip(outputOptical, pending, pendingLba,
+                            pendingSt, force, ui);
 
                         if(pend != ErrorNumber.NoError) return pend;
 
@@ -136,9 +136,9 @@ internal static class AacsBdOpticalPipeline
                                                             lba,
                                                             allowDecrypt,
                                                             st,
-                                                            ref pending,
-                                                            ref pendingLba,
-                                                            ref pendingSt,
+                                                            pending,
+                                                            pendingLba,
+                                                            pendingSt,
                                                             force,
                                                             ui);
 
@@ -149,9 +149,9 @@ internal static class AacsBdOpticalPipeline
             }
 
             ErrorNumber flushErr = FlushPendingAtTrackEnd(outputOptical,
-                                                          ref pending,
-                                                          ref pendingLba,
-                                                          ref pendingSt,
+                                                          pending,
+                                                          pendingLba,
+                                                          pendingSt,
                                                           force,
                                                           ui);
 
@@ -174,8 +174,8 @@ internal static class AacsBdOpticalPipeline
     /// <param name="force">Force flag.</param>
     /// <param name="ui">UI.</param>
     /// <returns>Error number.</returns>
-    static ErrorNumber FlushPendingOnReadSkip(IWritableOpticalImage outputOptical, ref List<byte[]> pending,
-                                              ref List<ulong> pendingLba, ref List<SectorStatus> pendingSt, bool force,
+    static ErrorNumber FlushPendingOnReadSkip(IWritableOpticalImage outputOptical, List<byte[]> pending,
+                                              List<ulong> pendingLba, List<SectorStatus> pendingSt, bool force,
                                               in Ui ui)
     {
         if(pending.Count == 0) return ErrorNumber.NoError;
@@ -213,13 +213,13 @@ internal static class AacsBdOpticalPipeline
     /// <returns>Error number.</returns>
     static ErrorNumber ProcessOneUserSector(IWritableOpticalImage outputOptical, byte[][] decryptedCpsUnitKeys,
                                             byte[] sector, ulong lba, bool allowDecrypt, SectorStatus readStatus,
-                                            ref List<byte[]> pending,
-                                            ref List<ulong> pendingLba, ref List<SectorStatus> pendingSt, bool force,
+                                            List<byte[]> pending,
+                                            List<ulong> pendingLba, List<SectorStatus> pendingSt, bool force,
                                             in Ui ui)
     {
         if(!allowDecrypt)
         {
-            ErrorNumber flush = FlushPendingAsDumped(outputOptical, ref pending, ref pendingLba, ref pendingSt, force, ui);
+            ErrorNumber flush = FlushPendingAsDumped(outputOptical, pending, pendingLba, pendingSt, force, ui);
 
             if(flush != ErrorNumber.NoError) return flush;
 
@@ -246,9 +246,9 @@ internal static class AacsBdOpticalPipeline
 
         return FlushCompleteUnit(outputOptical,
                                  decryptedCpsUnitKeys,
-                                 ref pending,
-                                 ref pendingLba,
-                                 ref pendingSt,
+                                 pending,
+                                 pendingLba,
+                                 pendingSt,
                                  force,
                                  ui);
     }
@@ -263,8 +263,8 @@ internal static class AacsBdOpticalPipeline
     /// <param name="ui">UI.</param>
     /// <returns>Error number.</returns>
     static ErrorNumber FlushCompleteUnit(IWritableOpticalImage outputOptical, byte[][] decryptedCpsUnitKeys,
-                                         ref List<byte[]> pending, ref List<ulong> pendingLba,
-                                         ref List<SectorStatus> pendingSt, bool force, in Ui ui)
+                                         List<byte[]> pending, List<ulong> pendingLba,
+                                         List<SectorStatus> pendingSt, bool force, in Ui ui)
     {
         byte[] unit = new byte[AacsStreamDecrypt.AlignedUnitLen];
         Buffer.BlockCopy(pending[0], 0, unit, 0, AacsStreamDecrypt.SectorLen);
@@ -354,8 +354,8 @@ internal static class AacsBdOpticalPipeline
     /// <param name="force">Force flag.</param>
     /// <param name="ui">UI.</param>
     /// <returns>Error number.</returns>
-    static ErrorNumber FlushPendingAsDumped(IWritableOpticalImage outputOptical, ref List<byte[]> pending,
-                                            ref List<ulong> pendingLba, ref List<SectorStatus> pendingSt, bool force,
+    static ErrorNumber FlushPendingAsDumped(IWritableOpticalImage outputOptical, List<byte[]> pending,
+                                            List<ulong> pendingLba, List<SectorStatus> pendingSt, bool force,
                                             in Ui ui)
     {
         for(int i = 0; i < pending.Count; i++)
@@ -439,8 +439,8 @@ internal static class AacsBdOpticalPipeline
     /// <param name="force">Force flag.</param>
     /// <param name="ui">UI.</param>
     /// <returns>Error number.</returns>
-    static ErrorNumber FlushPendingAtTrackEnd(IWritableOpticalImage outputOptical, ref List<byte[]> pending,
-                                              ref List<ulong> pendingLba, ref List<SectorStatus> pendingSt, bool force,
+    static ErrorNumber FlushPendingAtTrackEnd(IWritableOpticalImage outputOptical, List<byte[]> pending,
+                                              List<ulong> pendingLba, List<SectorStatus> pendingSt, bool force,
                                               in Ui ui)
     {
         if(pending.Count == 0) return ErrorNumber.NoError;

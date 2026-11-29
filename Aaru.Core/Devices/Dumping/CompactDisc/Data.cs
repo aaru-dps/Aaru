@@ -492,7 +492,7 @@ partial class Dump
 
                         if(_fixOffset && !inData && offsetBytes < 0) c2FirstSector += (uint)sectorsForOffset;
 
-                        RepackAudioC2(ref cmdBuf, blocksToRead, blockSize, subSize, c2FirstSector);
+                        RepackAudioC2(cmdBuf, blocksToRead, blockSize, subSize, c2FirstSector);
                     }
                 }
 

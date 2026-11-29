@@ -62,8 +62,8 @@ public class SectorBuilderTests
         var    builder = new SectorBuilder();
         byte[] sector  = MakeUserData(16, 2048, 0xCAFE);
 
-        builder.ReconstructPrefix(ref sector, TrackType.CdMode1, 0);
-        builder.ReconstructEcc(ref sector, TrackType.CdMode1);
+        builder.ReconstructPrefix(sector, TrackType.CdMode1, 0);
+        builder.ReconstructEcc(sector, TrackType.CdMode1);
 
         bool? valid = CdChecksums.CheckCdSector(sector, out bool? eccP, out bool? eccQ, out bool? edc);
 
@@ -80,7 +80,7 @@ public class SectorBuilderTests
         byte[] sector  = MakeUserData(16, 2048, 1);
 
         // LBA 166 -> +150 = 316 frames = 00:04:16
-        builder.ReconstructPrefix(ref sector, TrackType.CdMode1, 166);
+        builder.ReconstructPrefix(sector, TrackType.CdMode1, 166);
 
         sector[0x00C].Should().Be(0x00);
         sector[0x00D].Should().Be(0x04);
@@ -94,8 +94,8 @@ public class SectorBuilderTests
         var    builder = new SectorBuilder();
         byte[] sector  = MakeUserData(16, 2048, 0xCAFE);
 
-        builder.ReconstructPrefix(ref sector, TrackType.CdMode1, 0);
-        builder.ReconstructEcc(ref sector, TrackType.CdMode1);
+        builder.ReconstructPrefix(sector, TrackType.CdMode1, 0);
+        builder.ReconstructEcc(sector, TrackType.CdMode1);
 
         sector[100] ^= 0xFF;
 
@@ -114,8 +114,8 @@ public class SectorBuilderTests
         sector[0x12] = sector[0x16] = 0x08;
         sector[0x13] = sector[0x17] = 0x00;
 
-        builder.ReconstructPrefix(ref sector, TrackType.CdMode2Form1, 150);
-        builder.ReconstructEcc(ref sector, TrackType.CdMode2Form1);
+        builder.ReconstructPrefix(sector, TrackType.CdMode2Form1, 150);
+        builder.ReconstructEcc(sector, TrackType.CdMode2Form1);
 
         CdChecksums.CheckCdSector(sector).Should().BeTrue();
     }
@@ -132,8 +132,8 @@ public class SectorBuilderTests
         sector[0x12] = sector[0x16] = 0x28;
         sector[0x13] = sector[0x17] = 0x00;
 
-        builder.ReconstructPrefix(ref sector, TrackType.CdMode2Form2, 150);
-        builder.ReconstructEcc(ref sector, TrackType.CdMode2Form2);
+        builder.ReconstructPrefix(sector, TrackType.CdMode2Form2, 150);
+        builder.ReconstructEcc(sector, TrackType.CdMode2Form2);
 
         CdChecksums.CheckCdSector(sector).Should().BeTrue();
     }
