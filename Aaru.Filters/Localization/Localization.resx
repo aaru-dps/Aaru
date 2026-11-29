@@ -53,4 +53,7 @@
     <data name="ZZZNoFilter_Name" xml:space="preserve">
     <value>No filter</value>
   </data>
+  <data name="CSO_Name" xml:space="preserve">
+    <value>BOOSTER's Compressed ISO9660 (CSO)</value>
+  </data>
 </root>

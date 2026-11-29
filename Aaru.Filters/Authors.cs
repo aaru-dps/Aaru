@@ -34,4 +34,6 @@ namespace Aaru.Filters;
 static class Authors
 {
     internal const string NataliaPortillo = "Natalia Portillo";
+
+    internal const string RicardoEscobar = "Ricardo Escobar";
 }
