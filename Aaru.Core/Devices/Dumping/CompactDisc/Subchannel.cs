@@ -105,7 +105,7 @@ partial class Dump
                                 out TrackSubchannelType subType, out bool supportsPqSubchannel,
                                 out bool supportsRwSubchannel, out MmcSubchannel desiredSubchannel,
                                 out MmcSubchannel supportedSubchannel, out bool read6, out bool read10, out bool read12,
-                                out bool read16, out bool readcd, out bool bcdSubchannel)
+                                out bool read16, out bool readcd, out bool bcdSubchannel, out uint probeLba)
     {
         uint   blockSize;                          // Size of the read sector in bytes
         byte[] cmdBuf;                             // Data buffer
@@ -125,19 +125,31 @@ partial class Dump
         byte[] tmpBuf;                             // Temporary buffer
         bcdSubchannel = false;                     // Subchannel positioning is in BCD
 
-        // Check subchannels support
-        supportsPqSubchannel = SupportsPqSubchannel(_dev, UpdateStatus, firstLba) ||
-                               SupportsPqSubchannel(_dev, UpdateStatus, firstLba + 5);
+        // The first sector may be unreadable on damaged discs, so try several ones before giving up
+        uint[] probeLbas = Reader.ProbeOffsets.Select(o => firstLba + (uint)o).ToArray();
 
-        supportsRwSubchannel = SupportsRwSubchannel(_dev, UpdateStatus, firstLba) ||
-                               SupportsRwSubchannel(_dev, UpdateStatus, firstLba + 5);
+        // Check subchannels support
+        supportsPqSubchannel = ProbeAny(lba => SupportsPqSubchannel(_dev, lba == firstLba ? UpdateStatus : null, lba),
+                                        out uint pqLba);
+
+        supportsRwSubchannel = ProbeAny(lba => SupportsRwSubchannel(_dev, lba == firstLba ? UpdateStatus : null, lba),
+                                        out uint rwLba);
 
         if(supportsRwSubchannel)
+        {
             supportedSubchannel = MmcSubchannel.Raw;
+            probeLba            = rwLba;
+        }
         else if(supportsPqSubchannel)
+        {
             supportedSubchannel = MmcSubchannel.Q16;
+            probeLba            = pqLba;
+        }
         else
+        {
             supportedSubchannel = MmcSubchannel.None;
+            probeLba            = firstLba;
+        }
 
         switch(_subchannel)
         {
@@ -234,38 +246,25 @@ partial class Dump
             case MmcSubchannel.None:
                 UpdateStatus?.Invoke(Localization.Core.Checking_if_drive_supports_reading_without_subchannel);
 
-                readcd = !_dev.ReadCd(out cmdBuf,
-                                      out _,
-                                      firstLba,
-                                      sectorSize,
-                                      1,
-                                      MmcSectorTypes.AllTypes,
-                                      false,
-                                      false,
-                                      true,
-                                      MmcHeaderCodes.AllHeaders,
-                                      true,
-                                      true,
-                                      MmcErrorField.None,
-                                      supportedSubchannel,
-                                      _dev.Timeout,
-                                      out _) ||
-                         !_dev.ReadCd(out cmdBuf,
-                                      out _,
-                                      firstLba + 5,
-                                      sectorSize,
-                                      1,
-                                      MmcSectorTypes.AllTypes,
-                                      false,
-                                      false,
-                                      true,
-                                      MmcHeaderCodes.AllHeaders,
-                                      true,
-                                      true,
-                                      MmcErrorField.None,
-                                      supportedSubchannel,
-                                      _dev.Timeout,
-                                      out _);
+                readcd = ProbeAny(lba => !_dev.ReadCd(out _,
+                                                      out _,
+                                                      lba,
+                                                      sectorSize,
+                                                      1,
+                                                      MmcSectorTypes.AllTypes,
+                                                      false,
+                                                      false,
+                                                      true,
+                                                      MmcHeaderCodes.AllHeaders,
+                                                      true,
+                                                      true,
+                                                      MmcErrorField.None,
+                                                      MmcSubchannel.None,
+                                                      _dev.Timeout,
+                                                      out _),
+                                  out uint readCdLba);
+
+                if(readcd) probeLba = readCdLba;
 
                 if(!readcd)
                 {
@@ -274,100 +273,68 @@ partial class Dump
 
                     UpdateStatus?.Invoke(Localization.Core.Checking_if_drive_supports_READ_6);
 
-                    read6 = !_dev.Read6(out cmdBuf, out _, firstLba,     2048, 1, _dev.Timeout, out _) ||
-                            !_dev.Read6(out cmdBuf, out _, firstLba + 5, 2048, 1, _dev.Timeout, out _);
+                    read6 = ProbeAny(lba => !_dev.Read6(out _, out _, lba, 2048, 1, _dev.Timeout, out _),
+                                     out uint read6Lba);
 
                     UpdateStatus?.Invoke(Localization.Core.Checking_if_drive_supports_READ_10);
 
-                    read10 =
-                        !_dev.Read10(out cmdBuf,
-                                     out _,
-                                     0,
-                                     false,
-                                     true,
-                                     false,
-                                     false,
-                                     firstLba,
-                                     2048,
-                                     0,
-                                     1,
-                                     _dev.Timeout,
-                                     out _) ||
-                        !_dev.Read10(out cmdBuf,
-                                     out _,
-                                     0,
-                                     false,
-                                     true,
-                                     false,
-                                     false,
-                                     firstLba + 5,
-                                     2048,
-                                     0,
-                                     1,
-                                     _dev.Timeout,
-                                     out _);
+                    read10 = ProbeAny(lba => !_dev.Read10(out _,
+                                                          out _,
+                                                          0,
+                                                          false,
+                                                          true,
+                                                          false,
+                                                          false,
+                                                          lba,
+                                                          2048,
+                                                          0,
+                                                          1,
+                                                          _dev.Timeout,
+                                                          out _),
+                                      out uint read10Lba);
 
                     UpdateStatus?.Invoke(Localization.Core.Checking_if_drive_supports_READ_12);
 
-                    read12 =
-                        !_dev.Read12(out cmdBuf,
-                                     out _,
-                                     0,
-                                     false,
-                                     true,
-                                     false,
-                                     false,
-                                     firstLba,
-                                     2048,
-                                     0,
-                                     1,
-                                     false,
-                                     _dev.Timeout,
-                                     out _) ||
-                        !_dev.Read12(out cmdBuf,
-                                     out _,
-                                     0,
-                                     false,
-                                     true,
-                                     false,
-                                     false,
-                                     firstLba + 5,
-                                     2048,
-                                     0,
-                                     1,
-                                     false,
-                                     _dev.Timeout,
-                                     out _);
+                    read12 = ProbeAny(lba => !_dev.Read12(out _,
+                                                          out _,
+                                                          0,
+                                                          false,
+                                                          true,
+                                                          false,
+                                                          false,
+                                                          lba,
+                                                          2048,
+                                                          0,
+                                                          1,
+                                                          false,
+                                                          _dev.Timeout,
+                                                          out _),
+                                      out uint read12Lba);
 
                     UpdateStatus?.Invoke(Localization.Core.Checking_if_drive_supports_READ_16);
 
-                    read16 =
-                        !_dev.Read16(out cmdBuf,
-                                     out _,
-                                     0,
-                                     false,
-                                     true,
-                                     false,
-                                     firstLba,
-                                     2048,
-                                     0,
-                                     1,
-                                     false,
-                                     _dev.Timeout,
-                                     out _) ||
-                        !_dev.Read16(out cmdBuf,
-                                     out _,
-                                     0,
-                                     false,
-                                     true,
-                                     false,
-                                     firstLba + 5,
-                                     2048,
-                                     0,
-                                     1,
-                                     false,
-                                     _dev.Timeout,
-                                     out _);
+                    read16 = ProbeAny(lba => !_dev.Read16(out _,
+                                                          out _,
+                                                          0,
+                                                          false,
+                                                          true,
+                                                          false,
+                                                          lba,
+                                                          2048,
+                                                          0,
+                                                          1,
+                                                          false,
+                                                          _dev.Timeout,
+                                                          out _),
+                                      out uint read16Lba);
+
+                    if(read16)
+                        probeLba = read16Lba;
+                    else if(read12)
+                        probeLba = read12Lba;
+                    else if(read10)
+                        probeLba = read10Lba;
+                    else if(read6) probeLba = read6Lba;
 
                     switch(read6)
                     {
@@ -418,6 +385,17 @@ partial class Dump
 
         blockSize = sectorSize + subSize;
 
+        if(probeLba != firstLba)
+        {
+            AaruLogging.WriteLine(string.Format(Localization.Core.Block_0_is_unreadable_probing_with_block_1,
+                                                firstLba,
+                                                probeLba));
+
+            UpdateStatus?.Invoke(string.Format(Localization.Core.Block_0_is_unreadable_probing_with_block_1,
+                                               firstLba,
+                                               probeLba));
+        }
+
         // Check if subchannel is BCD
         if(supportedSubchannel == MmcSubchannel.None) return false;
 
@@ -458,5 +436,21 @@ partial class Dump
                                  : Localization.Core.Drive_does_not_returns_subchannel_in_BCD);
 
         return false;
+
+        bool ProbeAny(Func<uint, bool> read, out uint readableLba)
+        {
+            foreach(uint lba in probeLbas)
+            {
+                if(!read(lba)) continue;
+
+                readableLba = lba;
+
+                return true;
+            }
+
+            readableLba = firstLba;
+
+            return false;
+        }
     }
 }

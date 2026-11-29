@@ -165,7 +165,8 @@ sealed partial class Dump
                                              out read12,
                                              out read16,
                                              out readcd,
-                                             out bcdSubchannel);
+                                             out bcdSubchannel,
+                                             out uint probeLba);
 
         if(shallReturn) return;
 
@@ -456,7 +457,7 @@ sealed partial class Dump
             {
                 sense = _dev.ReadCd(out cmdBuf,
                                     out _,
-                                    firstLba,
+                                    probeLba,
                                     blockSize,
                                     _maximumReadable,
                                     MmcSectorTypes.AllTypes,
@@ -481,7 +482,7 @@ sealed partial class Dump
                                     false,
                                     true,
                                     false,
-                                    firstLba,
+                                    probeLba,
                                     blockSize,
                                     0,
                                     _maximumReadable,
@@ -500,7 +501,7 @@ sealed partial class Dump
                                     true,
                                     false,
                                     false,
-                                    firstLba,
+                                    probeLba,
                                     blockSize,
                                     0,
                                     _maximumReadable,
@@ -519,7 +520,7 @@ sealed partial class Dump
                                     true,
                                     false,
                                     false,
-                                    firstLba,
+                                    probeLba,
                                     blockSize,
                                     0,
                                     (ushort)_maximumReadable,
@@ -530,7 +531,7 @@ sealed partial class Dump
             }
             else if(read6)
             {
-                sense = _dev.Read6(out cmdBuf, out _, firstLba, blockSize, (byte)_maximumReadable, _dev.Timeout, out _);
+                sense = _dev.Read6(out cmdBuf, out _, probeLba, blockSize, (byte)_maximumReadable, _dev.Timeout, out _);
 
                 if(_dev.Error || sense) _maximumReadable /= 2;
             }
@@ -1127,6 +1128,12 @@ sealed partial class Dump
         }
 
         _dumpStopwatch.Stop();
+
+        // Sectors that could not be read while probing the disc
+        if(AddFailedProbeBlocks(Reader.ProbeOffsets.Select(o => (ulong)(firstLba + (uint)o))
+                                      .TakeWhile(l => l != probeLba),
+                                extents))
+            newTrim = true;
 
         if(_omnidrive                                                                                  &&
            outputOptical.OpticalCapabilities.HasFlag(OpticalImageCapabilities.CanStoreOverflowSectors) &&
