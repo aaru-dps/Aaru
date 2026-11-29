@@ -431,7 +431,7 @@ partial class Dump
 
         _speedStopwatch.Stop();
 
-        if(AddFailedProbeBlocks(scsiReader.FailedProbeBlocks, extents)) newTrim = true;
+        if(AddFailedProbeBlocks(scsiReader.FailedProbeBlocks, 0, scsiReader.ProbeBlock, extents)) newTrim = true;
 
         _resume.BadBlocks = _resume.BadBlocks.Distinct().ToList();
 

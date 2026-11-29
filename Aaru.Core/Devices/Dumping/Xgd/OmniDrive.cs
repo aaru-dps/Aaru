@@ -572,7 +572,7 @@ partial class Dump
 
 #region Trimming
 
-        if(AddFailedProbeBlocks(failedProbeBlocks, extents)) newTrim = true;
+        if(AddFailedProbeBlocks(failedProbeBlocks, 0, probeLba, extents)) newTrim = true;
 
         if(_resume.BadBlocks.Count > 0 && !_aborted && _trim && newTrim)
         {

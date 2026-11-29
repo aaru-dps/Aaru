@@ -397,7 +397,8 @@ public partial class Dump
 
                     _speedStopwatch.Stop();
 
-                    if(AddFailedProbeBlocks(ataReader.FailedProbeBlocks, extents)) newTrim = true;
+                    if(AddFailedProbeBlocks(ataReader.FailedProbeBlocks, 0, ataReader.ProbeBlock, extents))
+                        newTrim = true;
 
                     _resume.BadBlocks = _resume.BadBlocks.Distinct().ToList();
 
@@ -705,7 +706,7 @@ public partial class Dump
                     }
 
                     _speedStopwatch.Stop();
-                    AddFailedProbeBlocks(ataReader.FailedProbeBlocks, extents);
+                    AddFailedProbeBlocks(ataReader.FailedProbeBlocks, 0, ataReader.ProbeBlock, extents);
                     _resume.BadBlocks = _resume.BadBlocks.Distinct().ToList();
 
                     _dumpStopwatch.Stop();

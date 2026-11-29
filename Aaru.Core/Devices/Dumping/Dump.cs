@@ -87,26 +87,51 @@ public partial class Dump
 
     /// <summary>
     ///     Adds the blocks that could not be read while probing the medium to the bad blocks list, so they are trimmed,
-    ///     retried or reported as errors, unless the dump already got them or has not reached them yet.
+    ///     retried or reported as errors, unless the dump already got them or has not reached them yet. Every block
+    ///     from the start of the probed range up to the first readable one is added, not only the probed ones, so no
+    ///     holes are left between probes.
     /// </summary>
     /// <param name="failedBlocks">Blocks that failed while probing the medium</param>
+    /// <param name="start">First block of the probed range</param>
+    /// <param name="readableBlock">First block that was readable while probing the medium</param>
     /// <param name="extents">Extents of dumped blocks</param>
     /// <returns><c>true</c> if any block was added to the bad blocks list</returns>
-    bool AddFailedProbeBlocks(IEnumerable<ulong> failedBlocks, ExtentsULong extents)
+    bool AddFailedProbeBlocks(IEnumerable<ulong> failedBlocks, ulong start, ulong readableBlock, ExtentsULong extents)
     {
         if(failedBlocks is null || extents is null || _resume is null) return false;
 
-        var added = false;
+        List<ulong> failed    = failedBlocks.ToList();
+        ulong       ladderEnd = start + Reader.ProbeOffsets[^1];
 
-        foreach(ulong block in failedBlocks)
+        List<ulong> failedInLadder = failed.Where(b => b >= start && b <= ladderEnd).ToList();
+
+        // End of the range of blocks considered unreadable, exclusive
+        ulong end = start;
+
+        if(failedInLadder.Count > 0)
         {
-            if(block >= _resume.NextBlock || extents.Contains(block) || _resume.BadBlocks.Contains(block)) continue;
-
-            _resume.BadBlocks.Add(block);
-            added = true;
+            end = readableBlock > start && readableBlock <= ladderEnd && readableBlock > failedInLadder.Min()
+                      ? readableBlock
+                      : failedInLadder.Max() + 1;
         }
 
+        var added = false;
+
+        foreach(ulong block in failed.Where(b => b < start || b >= end))
+            added |= AddFailedProbeBlock(block, extents);
+
+        for(ulong block = start; block < end; block++) added |= AddFailedProbeBlock(block, extents);
+
         return added;
+    }
+
+    bool AddFailedProbeBlock(ulong block, ExtentsULong extents)
+    {
+        if(block >= _resume.NextBlock || extents.Contains(block) || _resume.BadBlocks.Contains(block)) return false;
+
+        _resume.BadBlocks.Add(block);
+
+        return true;
     }
 
     const           string                     PREGAP_MODULE_NAME = "Pregap calculator";

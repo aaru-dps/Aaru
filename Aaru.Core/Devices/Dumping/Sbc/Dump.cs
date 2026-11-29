@@ -995,7 +995,7 @@ partial class Dump
 
 #region Trimming
 
-        if(AddFailedProbeBlocks(scsiReader.FailedProbeBlocks, extents)) newTrim = true;
+        if(AddFailedProbeBlocks(scsiReader.FailedProbeBlocks, 0, scsiReader.ProbeBlock, extents)) newTrim = true;
 
         mediaTags.TryGetValue(MediaTagType.DVD_DiscKey_Decrypted, out byte[] mediaTag);
 

@@ -768,7 +768,7 @@ public partial class Dump
             _speedStopwatch.Reset();
         }
 
-        if(AddFailedProbeBlocks(failedProbeBlocks, extents)) newTrim = true;
+        if(AddFailedProbeBlocks(failedProbeBlocks, 0, probeBlock, extents)) newTrim = true;
 
         _resume.BadBlocks = _resume.BadBlocks.Distinct().ToList();
 

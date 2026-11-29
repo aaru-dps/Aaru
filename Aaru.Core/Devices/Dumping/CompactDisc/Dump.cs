@@ -1130,8 +1130,9 @@ sealed partial class Dump
         _dumpStopwatch.Stop();
 
         // Sectors that could not be read while probing the disc
-        if(AddFailedProbeBlocks(Reader.ProbeOffsets.Select(o => (ulong)(firstLba + (uint)o))
-                                      .TakeWhile(l => l != probeLba),
+        if(AddFailedProbeBlocks(Reader.ProbeOffsets.Select(o => (ulong)firstLba + o).TakeWhile(l => l != probeLba),
+                                firstLba,
+                                probeLba,
                                 extents))
             newTrim = true;
 
