@@ -1573,6 +1573,19 @@ public sealed partial class Nero
             {
                 if(_cdText is { Length: > 0 }) _imageInfo.ReadableMediaTags.Add(MediaTagType.CD_TEXT);
 
+                // DAO header holds the MCN as up to 13 ASCII digits, NUL padded, or all zeroes if there is none
+                string mcn = _upc is { Length: > 0 } && _upc[0] != 0
+                                 ? Encoding.ASCII.GetString(_upc, 0, Math.Min(_upc.Length, 13)).Split('\0')[0]
+                                 : null;
+
+                if(string.IsNullOrWhiteSpace(mcn))
+                    _upc = null;
+                else
+                {
+                    _upc = Encoding.ASCII.GetBytes(mcn);
+                    _imageInfo.ReadableMediaTags.Add(MediaTagType.CD_MCN);
+                }
+
                 return ErrorNumber.NoError;
             }
 
