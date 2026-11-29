@@ -1613,6 +1613,9 @@
     <data name="Loading_settings" xml:space="preserve">
     <value>Cargando preferencias...</value>
   </data>
+    <data name="Running_in_portable_mode_using_0" xml:space="preserve">
+    <value>Ejecutando en modo portable usando el archivo de preferencias {0}</value>
+  </data>
     <data name="Loading_statistics" xml:space="preserve">
     <value>Cargando estadísticas...</value>
   </data>

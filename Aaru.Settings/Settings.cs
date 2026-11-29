@@ -112,8 +112,21 @@ public static class Settings
     const string XDG_CONFIG_HOME          = "XDG_CONFIG_HOME";
     const string XDG_DATA_HOME_RESOLVED   = ".local/share";
     const string XDG_CONFIG_HOME_RESOLVED = ".config";
+    /// <summary>Name of the settings file that, next to the executable, enables portable mode</summary>
+    const string PORTABLE_SETTINGS_FILE = "aaru.json";
+    /// <summary>Alternative name of the settings file that, next to the executable, enables portable mode</summary>
+    const string PORTABLE_SETTINGS_FILE_ALT = "aaru.settings.json";
     /// <summary>Current statistics</summary>
     public static DicSettings Current;
+
+    /// <summary>
+    ///     <c>true</c> if Aaru is running as a portable application, keeping settings and databases next to the
+    ///     executable instead of in the system directories
+    /// </summary>
+    public static bool IsPortable { get; private set; }
+
+    /// <summary>Path of the settings file in use when running in portable mode, <c>null</c> otherwise</summary>
+    public static string PortableSettingsPath { get; private set; }
 
     /// <summary>Global path to save reports</summary>
     static string ReportsPath { get; set; }
@@ -131,6 +144,20 @@ public static class Settings
     public static void LoadSettings()
     {
         Current = new DicSettings();
+
+        IsPortable = TryLoadPortableSettings(AppContext.BaseDirectory,
+                                             out string portablePath,
+                                             out DicSettings portableSettings);
+
+        if(IsPortable)
+        {
+            LoadPortableSettings(portablePath, portableSettings);
+
+            return;
+        }
+
+        PortableSettingsPath = null;
+
         PlatformID ptId     = DetectOS.GetRealPlatformID();
         string     homePath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         LocalDbPath = "local.db";
@@ -525,11 +552,122 @@ public static class Settings
         }
     }
 
+    /// <summary>
+    ///     Looks for a portable settings file (<c>aaru.json</c> or <c>aaru.settings.json</c>) in the given directory. A
+    ///     file qualifies if it is empty or contains valid settings JSON.
+    /// </summary>
+    /// <param name="directory">Directory to search, normally the one holding the executable</param>
+    /// <param name="path">Full path of the qualifying file, <c>null</c> if none</param>
+    /// <param name="settings">Parsed settings, <c>null</c> if the file is empty or none qualified</param>
+    /// <returns><c>true</c> if a qualifying portable settings file was found</returns>
+    internal static bool TryLoadPortableSettings(string directory, out string path, out DicSettings settings)
+    {
+        path     = null;
+        settings = null;
+
+        if(string.IsNullOrEmpty(directory)) return false;
+
+        foreach(string name in new[]
+                {
+                    PORTABLE_SETTINGS_FILE, PORTABLE_SETTINGS_FILE_ALT
+                })
+        {
+            string candidate = Path.Combine(directory, name);
+
+            if(!File.Exists(candidate)) continue;
+
+            string text;
+
+            try
+            {
+                text = File.ReadAllText(candidate);
+            }
+            catch(Exception ex) when(ex is IOException or UnauthorizedAccessException)
+            {
+                continue;
+            }
+
+            if(string.IsNullOrWhiteSpace(text))
+            {
+                path = candidate;
+
+                return true;
+            }
+
+            DicSettings parsed;
+
+            try
+            {
+                parsed = JsonSerializer.Deserialize(text, SettingsContext.Default.DicSettings);
+            }
+            catch(JsonException)
+            {
+                continue;
+            }
+
+            if(parsed is null) continue;
+
+            path     = candidate;
+            settings = parsed;
+
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Sets up paths and settings to run as a portable application</summary>
+    /// <param name="settingsPath">Path of the portable settings file</param>
+    /// <param name="settings">Parsed settings, or <c>null</c> to use and save the defaults</param>
+    static void LoadPortableSettings(string settingsPath, DicSettings settings)
+    {
+        PortableSettingsPath = Path.GetFullPath(settingsPath);
+        string baseDir = Path.GetDirectoryName(PortableSettingsPath) ?? AppContext.BaseDirectory;
+
+        LocalDbPath = Path.Combine(baseDir, "local.db");
+        MainDbPath  = Path.Combine(baseDir, "main.db");
+
+        try
+        {
+            ReportsPath = Path.Combine(baseDir, "Reports");
+
+            if(!Directory.Exists(ReportsPath)) Directory.CreateDirectory(ReportsPath);
+
+            StatsPath = Path.Combine(baseDir, "Statistics");
+
+            if(!Directory.Exists(StatsPath)) Directory.CreateDirectory(StatsPath);
+        }
+        catch(Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
+
+            ReportsPath = null;
+        }
+
+        if(settings is null)
+        {
+            SetDefaultSettings();
+            SaveSettings();
+
+            return;
+        }
+
+        Current = settings;
+    }
+
     /// <summary>Saves current settings</summary>
     public static void SaveSettings()
     {
         try
         {
+            if(IsPortable && PortableSettingsPath != null)
+            {
+                using FileStream portableFs = new(PortableSettingsPath, FileMode.Create, FileAccess.ReadWrite);
+                JsonSerializer.Serialize(portableFs, Current, Current.GetType(), SettingsContext.Default);
+
+                return;
+            }
+
             PlatformID ptId = DetectOS.GetRealPlatformID();
 
             switch(ptId)

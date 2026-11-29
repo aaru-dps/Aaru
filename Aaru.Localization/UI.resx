@@ -3088,6 +3088,9 @@ Do you want to continue?</value>
     <data name="Loading_settings" xml:space="preserve">
     <value>Loading settings...</value>
   </data>
+    <data name="Running_in_portable_mode_using_0" xml:space="preserve">
+    <value>Running in portable mode using settings file {0}</value>
+  </data>
     <data name="Migrating_local_database" xml:space="preserve">
     <value>Migrating local database...</value>
   </data>

@@ -105,7 +105,17 @@ public sealed partial class SplashWindowViewModel(SplashWindow view) : ViewModel
         AaruLogging.WriteLine(UI.Loading_settings);
 
         // TODO: Detect there are no settings yet
-        RunStage(Settings.Settings.LoadSettings, MigrateLocalDatabase);
+        RunStage(static () =>
+                 {
+                     Settings.Settings.LoadSettings();
+
+                     if(Settings.Settings.IsPortable)
+                     {
+                         AaruLogging.WriteLine(UI.Running_in_portable_mode_using_0,
+                                               Settings.Settings.PortableSettingsPath);
+                     }
+                 },
+                 MigrateLocalDatabase);
     }
 
     void MigrateLocalDatabase()

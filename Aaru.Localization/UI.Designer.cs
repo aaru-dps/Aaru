@@ -6028,6 +6028,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Running_in_portable_mode_using_0 {
+            get {
+                return ResourceManager.GetString("Running_in_portable_mode_using_0", resourceCulture);
+            }
+        }
+        
         public static string Migrating_local_database {
             get {
                 return ResourceManager.GetString("Migrating_local_database", resourceCulture);

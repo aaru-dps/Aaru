@@ -146,6 +146,9 @@ class MainClass
 
             Settings.Settings.LoadSettings();
 
+            if(Settings.Settings.IsPortable)
+                AaruLogging.Information(UI.Running_in_portable_mode_using_0, Settings.Settings.PortableSettingsPath);
+
             // Ask an existing user for crash-report consent once, so an upgrade is not silently opted out. A new
             // user (GDPR level below the current one) is asked by the configuration wizard further down, and an
             // explicit `configure` run asks on its own, so skip both to avoid asking twice. Only prompt when stdin
