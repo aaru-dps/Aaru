@@ -67,9 +67,11 @@ public static class Remote
                                       {
                                           try
                                           {
+#pragma warning disable VSTHRD103 // Serializes to an in-memory string, no I/O to await
                                               string json = JsonSerializer.Serialize(report,
                                                   typeof(DeviceReport),
                                                   DeviceReportContext.Default);
+#pragma warning restore VSTHRD103
 
                                               var httpClient = new HttpClient();
 

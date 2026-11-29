@@ -316,7 +316,9 @@ public sealed class Checksum
             tasks.Add(Task.Run(() => UpdateHash(pkt)));
         }
 
+#pragma warning disable VSTHRD002 // Synchronous API: hashes run in parallel on worker threads, never on a UI thread
         Task.WaitAll(tasks.ToArray());
+#pragma warning restore VSTHRD002
     }
 
     /// <summary>Finishes the checksums</summary>
@@ -609,7 +611,9 @@ public sealed class Checksum
             tasks.Add(Task.Run(() => UpdateHash(f32PktData)));
         }
 
+#pragma warning disable VSTHRD002 // Synchronous API: hashes run in parallel on worker threads, never on a UI thread
         Task.WaitAll(tasks.ToArray());
+#pragma warning restore VSTHRD002
 
         List<CommonTypes.AaruMetadata.Checksum> dataChecksums = [];
 

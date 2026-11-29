@@ -217,10 +217,12 @@ public static class Statistics
 #else
             Aaru.Logging.AaruLogging.Debug(MODULE_NAME, Localization.Core.Uploading_statistics);
 #endif
+#pragma warning disable VSTHRD103 // Serializes to an in-memory string, no I/O to await
             using StringContent jsonContent =
                 new(JsonSerializer.Serialize(dto, typeof(StatsDto), StatsDtoContext.Default),
                     Encoding.UTF8,
                     "application/json");
+#pragma warning restore VSTHRD103
 
             var client = new HttpClient();
             client.BaseAddress = new Uri("https://www.aaru.app");
