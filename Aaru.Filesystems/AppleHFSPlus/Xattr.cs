@@ -449,7 +449,7 @@ public sealed partial class AppleHFSPlus
         }
         catch(Exception ex)
         {
-            AaruLogging.Debug(MODULE_NAME, "ListAttributesFromBTree: Exception - {0}", ex.Message);
+            AaruLogging.Debug(MODULE_NAME, "ListAttributesFromBTree: Exception - {0}", ex);
 
             return ErrorNumber.InOutError;
         }
@@ -506,7 +506,7 @@ public sealed partial class AppleHFSPlus
         }
         catch(Exception ex)
         {
-            AaruLogging.Debug(MODULE_NAME, "GetAttributeFromBTree: Exception - {0}", ex.Message);
+            AaruLogging.Debug(MODULE_NAME, "GetAttributeFromBTree: Exception - {0}", ex);
 
             return ErrorNumber.InOutError;
         }

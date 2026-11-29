@@ -332,7 +332,7 @@ public sealed partial class Ewf
                         }
                         catch(Exception ex)
                         {
-                            AaruLogging.Debug(MODULE_NAME, "Failed to decompress header: {0}", ex.Message);
+                            AaruLogging.Debug(MODULE_NAME, "Failed to decompress header: {0}", ex);
                         }
                     }
 
@@ -350,7 +350,7 @@ public sealed partial class Ewf
                         }
                         catch(Exception ex)
                         {
-                            AaruLogging.Debug(MODULE_NAME, "Failed to decompress header2: {0}", ex.Message);
+                            AaruLogging.Debug(MODULE_NAME, "Failed to decompress header2: {0}", ex);
                         }
                     }
 

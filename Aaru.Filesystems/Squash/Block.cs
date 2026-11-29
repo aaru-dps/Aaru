@@ -254,7 +254,7 @@ public sealed partial class Squash
         }
         catch(Exception ex)
         {
-            AaruLogging.Debug(MODULE_NAME, "Decompression error: {0}", ex.Message);
+            AaruLogging.Debug(MODULE_NAME, "Decompression error: {0}", ex);
 
             return -1;
         }

@@ -292,11 +292,13 @@ public sealed partial class MetadataEditorViewModel : ViewModelBase
         }
         catch(Exception ex)
         {
+#pragma warning disable EPC12 // Shown to the user, who needs the message, not the stack trace
             _ = MessageBoxManager.GetMessageBoxStandard(UI.Title_Error,
                                                         string.Format(GUI.Error_Loading_metadata, ex.Message),
                                                         ButtonEnum.Ok,
                                                         Icon.Error)
                                  .ShowAsync();
+#pragma warning restore EPC12
         }
     }
 

@@ -943,7 +943,7 @@ public sealed partial class MagicIso
                 }
                 catch(Exception ex)
                 {
-                    AaruLogging.Debug(MODULE_NAME, "BLMS inflate failed: {0}", ex.Message);
+                    AaruLogging.Debug(MODULE_NAME, "BLMS inflate failed: {0}", ex);
                 }
             }
 

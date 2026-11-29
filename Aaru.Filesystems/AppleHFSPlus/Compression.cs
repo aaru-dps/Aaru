@@ -185,7 +185,7 @@ public sealed partial class AppleHFSPlus
         }
         catch(Exception ex)
         {
-            AaruLogging.Debug(MODULE_NAME, "DecompressType3: Exception - {0}", ex.Message);
+            AaruLogging.Debug(MODULE_NAME, "DecompressType3: Exception - {0}", ex);
 
             return ErrorNumber.InvalidArgument;
         }
@@ -228,7 +228,7 @@ public sealed partial class AppleHFSPlus
         }
         catch(Exception ex)
         {
-            AaruLogging.Debug(MODULE_NAME, "DecompressType4: Exception - {0}", ex.Message);
+            AaruLogging.Debug(MODULE_NAME, "DecompressType4: Exception - {0}", ex);
 
             return ErrorNumber.InvalidArgument;
         }
@@ -355,7 +355,7 @@ public sealed partial class AppleHFSPlus
         }
         catch(Exception ex)
         {
-            AaruLogging.Debug(MODULE_NAME, "DecompressZlibResourceFork: Exception - {0}", ex.Message);
+            AaruLogging.Debug(MODULE_NAME, "DecompressZlibResourceFork: Exception - {0}", ex);
 
             return ErrorNumber.InvalidArgument;
         }
@@ -395,7 +395,7 @@ public sealed partial class AppleHFSPlus
         }
         catch(Exception ex)
         {
-            AaruLogging.Debug(MODULE_NAME, "DecompressLzfseResourceFork: Exception - {0}", ex.Message);
+            AaruLogging.Debug(MODULE_NAME, "DecompressLzfseResourceFork: Exception - {0}", ex);
 
             return ErrorNumber.InvalidArgument;
         }
@@ -435,7 +435,7 @@ public sealed partial class AppleHFSPlus
         }
         catch(Exception ex)
         {
-            AaruLogging.Debug(MODULE_NAME, "DecompressLzvnResourceFork: Exception - {0}", ex.Message);
+            AaruLogging.Debug(MODULE_NAME, "DecompressLzvnResourceFork: Exception - {0}", ex);
 
             return ErrorNumber.InvalidArgument;
         }

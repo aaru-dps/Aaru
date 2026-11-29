@@ -226,7 +226,7 @@ sealed class MediaDpmCommand : Command<MediaDpmCommand.Settings>
             }
             catch(Exception ex)
             {
-                AaruLogging.Debug(MODULE_NAME, "Could not read resume file {0}: {1}", resumePath, ex.Message);
+                AaruLogging.Debug(MODULE_NAME, "Could not read resume file {0}: {1}", resumePath, ex);
             }
         }
 
