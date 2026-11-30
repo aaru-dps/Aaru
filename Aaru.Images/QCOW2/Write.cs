@@ -272,15 +272,17 @@ public sealed partial class Qcow2
 
         _writingStream.Seek((long)(_l1Table[l1Off] + l2Off * 8), SeekOrigin.Begin);
 
-        var entry = new byte[8];
+        byte[] entry = new byte[8];
         _writingStream.EnsureRead(entry, 0, 8);
-        var offset = BigEndianBitConverter.ToUInt64(entry, 0);
+        ulong offset = BigEndianBitConverter.ToUInt64(entry, 0) & QCOW_OFFSET_MASK;
 
         if(offset == 0)
         {
             offset = (ulong)_writingStream.Length;
-            var cluster = new byte[_clusterSize];
-            entry = BigEndianBitConverter.GetBytes(offset);
+            byte[] cluster = new byte[_clusterSize];
+
+            // Clusters are never shared, so their refcount is always exactly one
+            entry = BigEndianBitConverter.GetBytes(offset | QCOW_COPIED);
             _writingStream.Seek((long)(_l1Table[l1Off] + l2Off * 8), SeekOrigin.Begin);
             _writingStream.Write(entry, 0, 8);
             _writingStream.Seek(0, SeekOrigin.End);
@@ -428,7 +430,13 @@ public sealed partial class Qcow2
 
         _writingStream.Seek((long)_qHdr.l1_table_offset, SeekOrigin.Begin);
 
-        for(long i = 0; i < _l1Table.LongLength; i++) _l1Table[i] = Swapping.Swap(_l1Table[i]);
+        // L2 tables are never shared, so their refcount is always exactly one
+        for(long i = 0; i < _l1Table.LongLength; i++)
+        {
+            if(_l1Table[i] != 0) _l1Table[i] |= QCOW_COPIED;
+
+            _l1Table[i] = Swapping.Swap(_l1Table[i]);
+        }
 
         byte[] l1TableB = MemoryMarshal.Cast<ulong, byte>(_l1Table).ToArray();
         _writingStream.Write(l1TableB, 0, l1TableB.Length);
