@@ -743,12 +743,9 @@ public sealed partial class Vhd
 
                 uint blockPosition = Swapping.Swap(_blockAllocationTable[blockNumber]);
 
+                // Blocks not allocated in the child image are read from the parent, as VirtualBox does
                 if(blockPosition == 0xFFFFFFFF)
-                {
-                    buffer = new byte[512];
-
-                    return ErrorNumber.NoError;
-                }
+                    return _parentImage.ReadSector(sectorAddress, false, out buffer, out sectorStatus);
 
                 var bitmap = new byte[_bitmapSize * 512];
 
