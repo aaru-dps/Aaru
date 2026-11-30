@@ -330,7 +330,7 @@ public sealed partial class Vhd
                 _imageInfo.Application = string.Format(Localization.Unknown_application_0,
                                                        Encoding.ASCII.GetString(BigEndianBitConverter
                                                                                    .GetBytes(_thisFooter
-                                                                                       .CreatorHostOs)));
+                                                                                       .CreatorApplication)));
 
                 _imageInfo.ApplicationVersion =
                     string.Format(Localization.Unknown_version_0_X8, _thisFooter.CreatorVersion);
