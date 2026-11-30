@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -10,6 +11,8 @@ namespace Aaru.Archives;
 
 public sealed partial class Arc
 {
+    /// <summary>Archive was created by SEA ARC 7, whose method 10 is not PAK's Crush</summary>
+    bool        _arc7;
     List<Entry> _entries;
 
 #region IArchive Members
@@ -50,6 +53,7 @@ public sealed partial class Arc
         _encoding        = encoding ?? Encoding.ASCII;
         _stream.Position = 0;
         _entries         = [];
+        _arc7            = false;
 
         _features = ArchiveSupportedFeature.SupportsCompression |
                     ArchiveSupportedFeature.SupportsFilenames   |
@@ -156,7 +160,32 @@ public sealed partial class Arc
             // Archive and other informational items are not entries, skip them
             if((int)header.method is >= 20 and < 30)
             {
-                _stream.Position += header.compressed;
+                long infoStart = _stream.Position;
+
+                if(header.method == Method.ArchiveInformation)
+                {
+                    var recordsRead = 0;
+
+                    while(recordsRead < header.compressed && _stream.Position + 3 <= infoStart + header.compressed)
+                    {
+                        ushort len       = br.ReadUInt16();
+                        var    ainfoType = (ArchiveInformationType)br.ReadByte();
+
+                        // A record cannot be smaller than its own length field and type byte
+                        if(len < 3 || recordsRead + len > header.compressed) break;
+
+                        byte[] info = br.ReadBytes(len - 3);
+
+                        recordsRead += len;
+
+                        // SEA ARC 7 reuses method 10 for its own compression, unrelated to PAK's Crush
+                        if(ainfoType == ArchiveInformationType.Creator &&
+                           StringHandlers.CToString(info, _encoding).StartsWith("ARC 7", StringComparison.Ordinal))
+                            _arc7 = true;
+                    }
+                }
+
+                _stream.Position = infoStart + header.compressed;
 
                 continue;
             }
