@@ -344,8 +344,9 @@ public sealed partial class Vhd
         _imageInfo.Sectors    = _thisFooter.CurrentSize / 512;
         _imageInfo.SectorSize = 512;
 
-        _imageInfo.CreationTime         = imageFilter.CreationTime;
-        _imageInfo.LastModificationTime = _thisDateTime;
+        // The footer timestamp is when the image was created
+        _imageInfo.CreationTime         = _thisDateTime;
+        _imageInfo.LastModificationTime = imageFilter.LastWriteTime;
         _imageInfo.MediaTitle           = Path.GetFileNameWithoutExtension(imageFilter.Filename);
 
         _imageInfo.Cylinders       = (_thisFooter.DiskGeometry & 0xFFFF0000) >> 16;
