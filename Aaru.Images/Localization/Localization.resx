@@ -2895,6 +2895,18 @@
     <data name="VHDX_header_not_found" xml:space="preserve">
     <value>VHDX header not found</value>
   </data>
+    <data name="VHDX_unsupported_version_0" xml:space="preserve">
+    <value>Unsupported VHDX version {0}.</value>
+  </data>
+    <data name="VHDX_invalid_block_size_0" xml:space="preserve">
+    <value>Invalid block size {0}, it must be a power of two from 1 MiB to 256 MiB.</value>
+  </data>
+    <data name="VHDX_invalid_sector_sizes_logical_0_physical_1" xml:space="preserve">
+    <value>Invalid sector sizes, logical {0} and physical {1}, they must be 512 or 4096.</value>
+  </data>
+    <data name="VHDX_invalid_virtual_disk_size_0" xml:space="preserve">
+    <value>Invalid virtual disk size {0}.</value>
+  </data>
     <data name="VHDX_block_0_has_reserved_bits_set_1" xml:space="preserve">
     <value>Block {0} has reserved bits set (0x{1:X16}).</value>
   </data>

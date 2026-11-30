@@ -33,6 +33,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Numerics;
 using System.Text;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
@@ -87,6 +88,13 @@ public sealed partial class Vhdx
             AaruLogging.Error(Localization.VHDX_header_not_found);
 
             return ErrorNumber.InvalidArgument;
+        }
+
+        if(_vHdr.Version != 1)
+        {
+            AaruLogging.Error(string.Format(Localization.VHDX_unsupported_version_0, _vHdr.Version));
+
+            return ErrorNumber.NotSupported;
         }
 
         // Everything but the headers and the log is read with the log replayed
@@ -264,6 +272,34 @@ public sealed partial class Vhdx
         else
         {
             AaruLogging.Error(Localization.Physical_sector_size_not_found);
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        // Same ranges as the specification and QEMU
+        if(_vFileParms.blockSize < 1048576     ||
+           _vFileParms.blockSize > 268435456   ||
+           !BitOperations.IsPow2(_vFileParms.blockSize))
+        {
+            AaruLogging.Error(string.Format(Localization.VHDX_invalid_block_size_0, _vFileParms.blockSize));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        if(_logicalSectorSize is not (512 or 4096) || _physicalSectorSize is not (512 or 4096))
+        {
+            AaruLogging.Error(string.Format(Localization.VHDX_invalid_sector_sizes_logical_0_physical_1,
+                                            _logicalSectorSize,
+                                            _physicalSectorSize));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        if(_virtualDiskSize                      == 0 ||
+           _virtualDiskSize % _logicalSectorSize != 0 ||
+           _virtualDiskSize > MAX_VIRTUAL_DISK_SIZE)
+        {
+            AaruLogging.Error(string.Format(Localization.VHDX_invalid_virtual_disk_size_0, _virtualDiskSize));
 
             return ErrorNumber.InvalidArgument;
         }

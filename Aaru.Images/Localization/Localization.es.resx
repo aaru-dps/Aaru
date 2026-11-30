@@ -2856,6 +2856,18 @@
     <data name="VHDX_header_not_found" xml:space="preserve">
     <value>La cabecera de VHDX no se pudo encontrar</value>
   </data>
+    <data name="VHDX_unsupported_version_0" xml:space="preserve">
+    <value>Versión de VHDX {0} no soportada.</value>
+  </data>
+    <data name="VHDX_invalid_block_size_0" xml:space="preserve">
+    <value>Tamaño de bloque {0} no válido, debe ser una potencia de dos entre 1 MiB y 256 MiB.</value>
+  </data>
+    <data name="VHDX_invalid_sector_sizes_logical_0_physical_1" xml:space="preserve">
+    <value>Tamaños de sector no válidos, lógico {0} y físico {1}, deben ser 512 o 4096.</value>
+  </data>
+    <data name="VHDX_invalid_virtual_disk_size_0" xml:space="preserve">
+    <value>Tamaño de disco virtual {0} no válido.</value>
+  </data>
     <data name="VHDX_block_0_has_reserved_bits_set_1" xml:space="preserve">
     <value>El bloque {0} tiene bits reservados activados (0x{1:X16}).</value>
   </data>

@@ -66,6 +66,9 @@ public sealed partial class Vhdx
     const int REGION_TABLE_SIZE = 65536;
     const int MAX_REGION_ENTRIES = 2047;
 
+    /// <summary>64 TiB</summary>
+    const ulong MAX_VIRTUAL_DISK_SIZE = 70368744177664;
+
     /// <summary>Headers are 4 KiB, including the checksum</summary>
     const int HEADER_SIZE = 4096;
 
