@@ -155,25 +155,37 @@ public sealed partial class Qcow2
 
         _l1Table = new ulong[_qHdr.l1_size];
 
-        ulong clusters       = _qHdr.size   / (ulong)_clusterSize;
-        ulong refCountBlocks = clusters * 2 / (ulong)_clusterSize;
-
-        if(clusters * 2 % (ulong)_clusterSize > 0) refCountBlocks++;
-
-        if(refCountBlocks == 0) refCountBlocks = 1;
-
-        _qHdr.refcount_table_offset   = (ulong)_clusterSize;
-        _qHdr.refcount_table_clusters = (uint)(refCountBlocks * 8 / (ulong)_clusterSize);
-
-        if(_qHdr.refcount_table_clusters == 0) _qHdr.refcount_table_clusters = 1;
-
-        _refCountTable        = new ulong[refCountBlocks];
-        _qHdr.l1_table_offset = _qHdr.refcount_table_offset + (ulong)(_qHdr.refcount_table_clusters * _clusterSize);
-        ulong l1TableClusters = _qHdr.l1_size * 8 / (ulong)_clusterSize;
+        ulong clusterSize     = (ulong)_clusterSize;
+        ulong l1TableClusters = (_qHdr.l1_size * 8UL + clusterSize - 1) / clusterSize;
 
         if(l1TableClusters == 0) l1TableClusters = 1;
 
-        var empty = new byte[_qHdr.l1_table_offset + l1TableClusters * (ulong)_clusterSize];
+        // Every cluster the image can ever hold must be covered by the refcount table: header, refcount table,
+        // L1 table, one L2 table per L1 entry, data clusters and the refcount blocks themselves.
+        ulong dataClusters          = (_qHdr.size + clusterSize - 1) / clusterSize;
+        ulong refCountEntries       = clusterSize * 8                / 16;
+        ulong refCountTableClusters = 1;
+
+        while(true)
+        {
+            ulong maxClusters = 1 + refCountTableClusters + l1TableClusters + _qHdr.l1_size + dataClusters;
+
+            // Refcount blocks also need refcounts, so n blocks must cover maxClusters + n clusters
+            ulong refCountBlocks      = (maxClusters        + refCountEntries - 2) / (refCountEntries - 1);
+            ulong neededTableClusters = (refCountBlocks * 8 + clusterSize     - 1) / clusterSize;
+
+            if(neededTableClusters <= refCountTableClusters) break;
+
+            refCountTableClusters = neededTableClusters;
+        }
+
+        _qHdr.refcount_table_offset   = clusterSize;
+        _qHdr.refcount_table_clusters = (uint)refCountTableClusters;
+
+        _refCountTable        = new ulong[refCountTableClusters * clusterSize       / 8];
+        _qHdr.l1_table_offset = _qHdr.refcount_table_offset + refCountTableClusters * clusterSize;
+
+        byte[] empty = new byte[_qHdr.l1_table_offset + l1TableClusters * clusterSize];
         _writingStream.Write(empty, 0, empty.Length);
 
         IsWriting    = true;
