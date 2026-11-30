@@ -200,6 +200,9 @@ public sealed partial class Vdi
             _ibm[index]             =  ibmOff;
             _currentWritingPosition += _vHdr.blockSize;
             _vHdr.allocatedBlocks++;
+
+            // VirtualBox refuses to read blocks that do not entirely fit in the file
+            _writingStream.SetLength((long)_currentWritingPosition);
         }
 
         ulong imageOff = _vHdr.offsetData + (ulong)ibmOff * _vHdr.blockSize;
