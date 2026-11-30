@@ -384,13 +384,18 @@ public partial class Dump
         // Open main database
         _ctx = AaruContext.Create(Settings.Settings.MainDbPath);
 
+        bool isRetrode = _dev.IsUsb && _dev.UsbVendorId == 0x0403 && _dev.UsbProductId == 0x97C1;
+
         // Search for device in main database
         _dbDev = _ctx.Devices.FirstOrDefault(d => d.Manufacturer == _dev.Manufacturer &&
                                                   d.Model        == _dev.Model        &&
                                                   d.Revision     == _dev.FirmwareRevision);
 
+        // The Retrode is not a storage device, it cannot have a device report, so do not ask for one
         if(_dbDev is null)
-            UpdateStatus?.Invoke(Localization.Core.Device_not_in_database);
+        {
+            if(!isRetrode) UpdateStatus?.Invoke(Localization.Core.Device_not_in_database);
+        }
         else
         {
             UpdateStatus?.Invoke(string.Format(Localization.Core.Device_in_database_since_0, _dbDev.LastSynchronized));
@@ -417,7 +422,7 @@ public partial class Dump
                     PlayStationPortable();
 
                     break;
-                case true when _dev.UsbVendorId == 0x0403 && _dev.UsbProductId == 0x97C1:
+                case true when isRetrode:
                     Retrode();
 
                     break;
