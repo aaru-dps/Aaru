@@ -120,7 +120,13 @@ public sealed partial class StuffItX
         {
             var len = (int)ReadSitxP2();
 
-            if(len <= 0) return [];
+            // Strings always end byte aligned, even when empty
+            if(len <= 0)
+            {
+                FlushBits();
+
+                return [];
+            }
 
             var data = new byte[len];
             BaseStream.ReadExactly(data, 0, len);
