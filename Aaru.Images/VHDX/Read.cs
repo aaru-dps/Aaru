@@ -345,7 +345,8 @@ public sealed partial class Vhdx
 
             foreach(ParentLocatorEntry parentEntry in _vPars)
             {
-                stream.Seek(parentEntry.keyOffset + _metadataOffset, SeekOrigin.Begin);
+                // Keys and values are at offsets from the start of the parent locator item
+                stream.Seek(parentEntry.keyOffset + parentOff + _metadataOffset, SeekOrigin.Begin);
                 var tmpKey = new byte[parentEntry.keyLength];
                 stream.EnsureRead(tmpKey, 0, tmpKey.Length);
                 string entryType = Encoding.Unicode.GetString(tmpKey);
@@ -354,7 +355,7 @@ public sealed partial class Vhdx
 
                 if(string.Equals(entryType, RELATIVE_PATH_KEY, StringComparison.OrdinalIgnoreCase))
                 {
-                    stream.Seek(parentEntry.valueOffset + _metadataOffset, SeekOrigin.Begin);
+                    stream.Seek(parentEntry.valueOffset + parentOff + _metadataOffset, SeekOrigin.Begin);
                     var tmpVal = new byte[parentEntry.valueLength];
                     stream.EnsureRead(tmpVal, 0, tmpVal.Length);
 
@@ -403,7 +404,7 @@ public sealed partial class Vhdx
                 else if(string.Equals(entryType, VOLUME_PATH_KEY,         StringComparison.OrdinalIgnoreCase) ||
                         string.Equals(entryType, ABSOLUTE_WIN32_PATH_KEY, StringComparison.OrdinalIgnoreCase))
                 {
-                    stream.Seek(parentEntry.valueOffset + _metadataOffset, SeekOrigin.Begin);
+                    stream.Seek(parentEntry.valueOffset + parentOff + _metadataOffset, SeekOrigin.Begin);
                     var tmpVal = new byte[parentEntry.valueLength];
                     stream.EnsureRead(tmpVal, 0, tmpVal.Length);
 
