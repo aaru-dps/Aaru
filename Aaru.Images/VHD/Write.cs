@@ -393,14 +393,14 @@ public sealed partial class Vhd
                 // If there's no data in sector, bail out happily writing nothing
                 if(ArrayHelpers.ArrayIsNullOrEmpty(data)) return true;
 
-                _blockAllocationTable[blockNumber] =  Swapping.Swap((uint)_currentFooterPosition / 512);
+                _blockAllocationTable[blockNumber] =  Swapping.Swap((uint)(_currentFooterPosition / 512));
                 _cachedBlockPosition               =  _currentFooterPosition;
                 _currentFooterPosition             += _thisDynamic.BlockSize + _bitmapSize * 512;
                 _writingStream.Position            =  _cachedBlockPosition;
             }
             else
             {
-                _cachedBlockPosition    = Swapping.Swap(_blockAllocationTable[blockNumber]) * 512;
+                _cachedBlockPosition    = Swapping.Swap(_blockAllocationTable[blockNumber]) * 512L;
                 _writingStream.Position = _cachedBlockPosition;
                 _writingStream.EnsureRead(_cachedBlock, 0, _cachedBlock.Length);
             }
@@ -470,7 +470,7 @@ public sealed partial class Vhd
                     {
                         Flush();
 
-                        _cachedBlockPosition    = Swapping.Swap(_blockAllocationTable[blockNumber]) * 512;
+                        _cachedBlockPosition    = Swapping.Swap(_blockAllocationTable[blockNumber]) * 512L;
                         _writingStream.Position = _cachedBlockPosition;
                         _writingStream.EnsureRead(_cachedBlock, 0, _cachedBlock.Length);
                         _blockInCache      = true;
