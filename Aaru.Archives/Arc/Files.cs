@@ -133,6 +133,8 @@ public sealed partial class Arc
 
         if(entryNumber < 0 || entryNumber >= _entries.Count) return ErrorNumber.OutOfRange;
 
+        if(_entries[entryNumber].Method == Method.Subdirectory) return ErrorNumber.IsDirectory;
+
         if((int)_entries[entryNumber].Method >= 20) return ErrorNumber.InvalidArgument;
 
         if(_entries[entryNumber].Method > Method.Distill) return ErrorNumber.NotSupported;
