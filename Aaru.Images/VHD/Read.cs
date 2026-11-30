@@ -785,7 +785,8 @@ public sealed partial class Vhd
                     */
 
                 buffer = new byte[512];
-                uint sectorOffset = blockPosition + _bitmapSize + sectorInBlock;
+                // 64-bit, blocks can be anywhere in a 2 TiB file
+                long sectorOffset = (long)blockPosition + _bitmapSize + sectorInBlock;
                 thisStream = _thisFilter.GetDataForkStream();
 
                 thisStream.Seek(sectorOffset * 512, SeekOrigin.Begin);
@@ -876,7 +877,8 @@ public sealed partial class Vhd
                 uint blockPosition = Swapping.Swap(_blockAllocationTable[blockNumber]);
 
                 // Offset of sector in file
-                uint sectorOffset = blockPosition + _bitmapSize + sectorInBlock;
+                // 64-bit, blocks can be anywhere in a 2 TiB file
+                long sectorOffset = (long)blockPosition + _bitmapSize + sectorInBlock;
 
                 // Data that can be read in this block
                 var prefix = new byte[sectorsToReadHere * 512];
