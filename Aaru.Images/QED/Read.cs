@@ -221,9 +221,12 @@ public sealed partial class Qed
             return ErrorNumber.NoError;
         }
 
+        // Low bits of table offsets are reserved for per-offset information
+        ulong offsetMask = ~((ulong)_qHdr.cluster_size - 1);
+
         if(!_l2TableCache.TryGetValue(l1Off, out ulong[] l2Table))
         {
-            _imageStream.Seek((long)_l1Table[l1Off], SeekOrigin.Begin);
+            _imageStream.Seek((long)(_l1Table[l1Off] & offsetMask), SeekOrigin.Begin);
             var l2TableB = new byte[_tableSize * 8];
             _imageStream.EnsureRead(l2TableB, 0, (int)_tableSize * 8);
             AaruLogging.Debug(MODULE_NAME, Localization.Reading_L2_table_0, l1Off);
@@ -240,8 +243,11 @@ public sealed partial class Qed
 
         buffer = new byte[512];
 
+        // 0 is unallocated and 1 is a zero cluster, both before masking
         if(offset != 0 && offset != 1)
         {
+            offset &= offsetMask;
+
             if(!_clusterCache.TryGetValue(offset, out byte[] cluster))
             {
                 cluster = new byte[_qHdr.cluster_size];
