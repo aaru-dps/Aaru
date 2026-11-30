@@ -81,8 +81,10 @@ public sealed partial class Qed
             return false;
         }
 
-        // TODO: Correct this calculation
-        if(sectors * sectorSize / DEFAULT_CLUSTER_SIZE > uint.MaxValue)
+        // Same limit as QEMU's qed_max_image_size: what one L1 table of L2 tables can address
+        const ulong TABLE_ENTRIES = (ulong)DEFAULT_CLUSTER_SIZE * DEFAULT_TABLE_SIZE / 8;
+
+        if(sectors > TABLE_ENTRIES * TABLE_ENTRIES * DEFAULT_CLUSTER_SIZE / sectorSize)
         {
             ErrorMessage = Localization.Too_many_sectors_for_selected_cluster_size;
 
