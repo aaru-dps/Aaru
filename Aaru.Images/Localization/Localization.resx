@@ -2979,6 +2979,12 @@
     <data name="Compressed_extents_are_not_yet_supported" xml:space="preserve">
     <value>Compressed extents are not yet supported.</value>
   </data>
+    <data name="Invalid_stream_optimized_footer" xml:space="preserve">
+    <value>Invalid stream optimized extent footer.</value>
+  </data>
+    <data name="Error_decompressing_grain_at_sector_0" xml:space="preserve">
+    <value>Error decompressing grain at sector {0}.</value>
+  </data>
     <data name="There_are_sparse_extents_but_there_is_no_header_to_find_the_grain_tables_cannot_proceed"
           xml:space="preserve">
     <value>There are sparse extents but there is no header to find the grain tables, cannot proceed.</value>

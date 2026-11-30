@@ -428,6 +428,12 @@
     <data name="Compressed_extents_are_not_yet_supported" xml:space="preserve">
     <value>Los extents comprimidos todavía no están soportados.</value>
   </data>
+    <data name="Invalid_stream_optimized_footer" xml:space="preserve">
+    <value>El pie del extent optimizado para flujo no es válido.</value>
+  </data>
+    <data name="Error_decompressing_grain_at_sector_0" xml:space="preserve">
+    <value>Error descomprimiendo el grano en el sector {0}.</value>
+  </data>
     <data name="Compressed_images_are_not_supported" xml:space="preserve">
     <value>Las imágenes comprimidas no están soportadas.</value>
   </data>

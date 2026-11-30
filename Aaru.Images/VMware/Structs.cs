@@ -88,6 +88,10 @@ public sealed partial class VMware
         public ulong GrainSize;
         /// <summary>Sector of each grain in the extent file, 0 when unallocated, for sparse extents</summary>
         public ulong[] GrainTable;
+        /// <summary>Grains are deflate compressed, for stream optimized extents</summary>
+        public bool Compressed;
+        /// <summary>Compressed grains are preceded by a marker with their LBA and size</summary>
+        public bool HasMarker;
     }
 
 #endregion

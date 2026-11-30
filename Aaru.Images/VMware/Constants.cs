@@ -78,6 +78,12 @@ public sealed partial class VMware
     const    uint   FLAGS_MARKERS = 0x20000;
     const    ushort COMPRESSION_NONE = 0;
     const    ushort COMPRESSION_DEFLATE = 1;
+    /// <summary>Grain directory offset meaning the real header is in the footer, for stream optimized extents</summary>
+    const ulong GD_AT_END = 0xFFFFFFFFFFFFFFFF;
+    const uint  MARKER_END_OF_STREAM = 0;
+    const uint  MARKER_FOOTER = 3;
+    /// <summary>Size of the grain marker before compressed data: LBA and compressed size</summary>
+    const int GRAIN_MARKER_SIZE = 12;
     const    uint   MAX_CACHE_SIZE = 16777216;
     /// <summary>Entries in each grain table of a COWD extent</summary>
     const uint COW_GT_ENTRIES = 4096;

@@ -5943,6 +5943,18 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string Invalid_stream_optimized_footer {
+            get {
+                return ResourceManager.GetString("Invalid_stream_optimized_footer", resourceCulture);
+            }
+        }
+
+        internal static string Error_decompressing_grain_at_sector_0 {
+            get {
+                return ResourceManager.GetString("Error_decompressing_grain_at_sector_0", resourceCulture);
+            }
+        }
+
         internal static string There_are_sparse_extents_but_there_is_no_header_to_find_the_grain_tables_cannot_proceed {
             get {
                 return ResourceManager.GetString("There_are_sparse_extents_but_there_is_no_header_to_find_the_grain_tables_cannot_p" +

@@ -41,6 +41,8 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.Helpers;
 using Aaru.Logging;
+using SharpCompress.Compressors;
+using SharpCompress.Compressors.Deflate;
 using Marshal = Aaru.Helpers.Marshal;
 
 namespace Aaru.Images;
@@ -507,9 +509,19 @@ public sealed partial class VMware
         {
             grain      = new byte[SECTOR_SIZE * currentExtent.GrainSize];
             dataStream = currentExtent.Filter.GetDataForkStream();
-            // The grain table entry is a sector offset inside the extent file itself
-            dataStream.Seek((long)grainOff * SECTOR_SIZE, SeekOrigin.Begin);
-            dataStream.EnsureRead(grain, 0, grain.Length);
+
+            if(currentExtent.Compressed)
+            {
+                ErrorNumber errno = ReadCompressedGrain(dataStream, grainOff, currentExtent.HasMarker, grain);
+
+                if(errno != ErrorNumber.NoError) return errno;
+            }
+            else
+            {
+                // The grain table entry is a sector offset inside the extent file itself
+                dataStream.Seek((long)grainOff * SECTOR_SIZE, SeekOrigin.Begin);
+                dataStream.EnsureRead(grain, 0, grain.Length);
+            }
 
             if(_grainCache.Count >= _maxCachedGrains) _grainCache.Clear();
 
@@ -597,6 +609,40 @@ public sealed partial class VMware
         AaruLogging.Debug(MODULE_NAME, "extentHdr.overhead = {0}",         extentHdr.overhead);
         AaruLogging.Debug(MODULE_NAME, "extentHdr.compression = 0x{0:X4}", extentHdr.compression);
 
+        // Same as QEMU, stream optimized extents keep the real header in a footer, three sectors before the end
+        if(extentHdr.gdOffset == GD_AT_END)
+        {
+            if(extentStream.Length < SECTOR_SIZE * 4)
+            {
+                AaruLogging.Error(string.Format(Localization.Extent_0_is_too_small, extent.Filename));
+
+                return ErrorNumber.InvalidArgument;
+            }
+
+            byte[] footer = new byte[SECTOR_SIZE * 3];
+            extentStream.Seek(extentStream.Length - SECTOR_SIZE * 3, SeekOrigin.Begin);
+            extentStream.EnsureRead(footer, 0, footer.Length);
+
+            ExtentHeader footerHdr =
+                Marshal.ByteArrayToStructureLittleEndian<ExtentHeader>(footer, (int)SECTOR_SIZE, (int)SECTOR_SIZE);
+
+            if(footerHdr.magic                                                   != VMWARE_EXTENT_MAGIC  ||
+               BitConverter.ToUInt32(footer, 8)                                  != 0                    ||
+               BitConverter.ToUInt32(footer, 12)                                 != MARKER_FOOTER        ||
+               BitConverter.ToUInt64(footer, (int)(SECTOR_SIZE * 2))             != 0                    ||
+               BitConverter.ToUInt32(footer, (int)(SECTOR_SIZE * 2) + 8)         != 0                    ||
+               BitConverter.ToUInt32(footer, (int)(SECTOR_SIZE * 2) + 12)        != MARKER_END_OF_STREAM)
+            {
+                AaruLogging.Error(Localization.Invalid_stream_optimized_footer);
+
+                return ErrorNumber.InvalidArgument;
+            }
+
+            extentHdr = footerHdr;
+
+            AaruLogging.Debug(MODULE_NAME, "footer.gdOffset = {0}", extentHdr.gdOffset);
+        }
+
         if(extentHdr.capacity < extent.Sectors)
         {
             AaruLogging.Error(string.Format(Localization.Extent_contains_incorrect_number_of_sectors_0_1_were_expected,
@@ -606,13 +652,16 @@ public sealed partial class VMware
             return ErrorNumber.InvalidArgument;
         }
 
-        // TODO: Support compressed extents
-        if(extentHdr.compression != COMPRESSION_NONE)
+        if(extentHdr.compression is not (COMPRESSION_NONE or COMPRESSION_DEFLATE))
         {
-            AaruLogging.Error(Localization.Compressed_extents_are_not_yet_supported);
+            AaruLogging.Error(string.Format(Localization.Found_unsupported_compression_algorithm_0,
+                                            extentHdr.compression));
 
-            return ErrorNumber.NotImplemented;
+            return ErrorNumber.NotSupported;
         }
+
+        extent.Compressed = extentHdr.compression == COMPRESSION_DEFLATE;
+        extent.HasMarker  = (extentHdr.flags & FLAGS_MARKERS) == FLAGS_MARKERS;
 
         if(extentHdr.grainSize == 0 || extentHdr.GTEsPerGT == 0)
         {
@@ -677,6 +726,55 @@ public sealed partial class VMware
 
         // Same as QEMU, COWD grain tables always have 4096 entries
         extent.GrainTable = ReadGrainTables(extentStream, cowHdr.gdOffset, cowHdr.numGDEntries, COW_GT_ENTRIES);
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>Reads and decompresses a grain of a stream optimized extent, the same way QEMU does</summary>
+    /// <param name="stream">Extent stream</param>
+    /// <param name="grainOff">Sector where the grain, or its marker, starts</param>
+    /// <param name="hasMarker">Compressed data is preceded by a grain marker</param>
+    /// <param name="grain">Buffer that receives the decompressed grain</param>
+    /// <returns>Error number indicating success or failure</returns>
+    static ErrorNumber ReadCompressedGrain(Stream stream, ulong grainOff, bool hasMarker, byte[] grain)
+    {
+        // Marker plus compressed data can be bigger than a grain
+        long   start      = (long)grainOff * SECTOR_SIZE;
+        byte[] compressed = new byte[Math.Max(0, Math.Min(grain.Length * 2L, stream.Length - start))];
+        stream.Seek(start, SeekOrigin.Begin);
+        stream.EnsureRead(compressed, 0, compressed.Length);
+
+        int dataStart  = 0;
+        int dataLength = Math.Min(grain.Length, compressed.Length);
+
+        if(hasMarker)
+        {
+            if(compressed.Length < GRAIN_MARKER_SIZE) return ErrorNumber.InvalidArgument;
+
+            dataStart  = GRAIN_MARKER_SIZE;
+            dataLength = (int)Math.Min(BitConverter.ToUInt32(compressed, 8), int.MaxValue);
+
+            if(dataLength == 0 || dataLength > compressed.Length - GRAIN_MARKER_SIZE)
+            {
+                AaruLogging.Error(string.Format(Localization.Error_decompressing_grain_at_sector_0, grainOff));
+
+                return ErrorNumber.InvalidArgument;
+            }
+        }
+
+        try
+        {
+            using ZlibStream zStream = new(new MemoryStream(compressed, dataStart, dataLength),
+                                           CompressionMode.Decompress);
+
+            zStream.ReadAtLeast(grain, grain.Length, false);
+        }
+        catch(Exception ex)
+        {
+            AaruLogging.Exception(ex, Localization.Error_decompressing_grain_at_sector_0, grainOff);
+
+            return ErrorNumber.InOutError;
+        }
 
         return ErrorNumber.NoError;
     }
