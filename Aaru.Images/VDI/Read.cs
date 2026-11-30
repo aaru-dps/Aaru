@@ -253,7 +253,10 @@ public sealed partial class Vdi
 
         if(_blockCache.TryGetValue(index, out block)) return ErrorNumber.NoError;
 
-        ulong imageOff = _vHdr.offsetData + (ulong)ibmOff * _vHdr.blockSize;
+        // Same as VirtualBox: each block is preceded by its extra data
+        ulong imageOff = _vHdr.offsetData                                          +
+                         (ulong)ibmOff * ((ulong)_vHdr.blockSize + _vHdr.blockExtraData) +
+                         _vHdr.blockExtraData;
 
         block = new byte[_vHdr.blockSize];
         _imageStream.Seek((long)imageOff, SeekOrigin.Begin);
