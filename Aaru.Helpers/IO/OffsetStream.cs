@@ -563,8 +563,11 @@ public sealed class OffsetStream : Stream
 
         set
         {
-            if(value + _streamStart > _streamEnd)
+            // End is the last readable position, so the position after it (the end of stream) is valid
+            if(value + _streamStart > _streamEnd + 1)
                 throw new IOException(Localization.Cannot_set_position_past_stream_end);
+
+            if(value < 0) throw new IOException(Localization.Cannot_seek_before_stream_start);
 
             _baseStream.Position = value + _streamStart;
         }
@@ -579,7 +582,8 @@ public sealed class OffsetStream : Stream
     /// <inheritdoc />
     public override IAsyncResult BeginRead(byte[] buffer, int offset, int count, AsyncCallback callback, object state)
     {
-        if(_baseStream.Position + count > _streamEnd) count = (int)(_streamEnd - _baseStream.Position);
+        if(_baseStream.Position + count > _streamEnd + 1)
+            count = (int)Math.Max(0, _streamEnd + 1 - _baseStream.Position);
 
         return _baseStream.BeginRead(buffer, offset, count, callback, state);
     }
@@ -587,7 +591,8 @@ public sealed class OffsetStream : Stream
     /// <inheritdoc />
     public override IAsyncResult BeginWrite(byte[] buffer, int offset, int count, AsyncCallback callback, object state)
     {
-        if(_baseStream.Position + count > _streamEnd) throw new IOException(Localization.Cannot_write_past_stream_end);
+        if(_baseStream.Position + count > _streamEnd + 1)
+            throw new IOException(Localization.Cannot_write_past_stream_end);
 
         return _baseStream.BeginWrite(buffer, offset, count, callback, state);
     }
@@ -607,7 +612,7 @@ public sealed class OffsetStream : Stream
     /// <inheritdoc />
     public override void WriteByte(byte value)
     {
-        if(_baseStream.Position + 1 > _streamEnd) throw new IOException(Localization.Cannot_write_past_stream_end);
+        if(_baseStream.Position > _streamEnd) throw new IOException(Localization.Cannot_write_past_stream_end);
 
         _baseStream.WriteByte(value);
     }
@@ -628,23 +633,19 @@ public sealed class OffsetStream : Stream
     /// <inheritdoc />
     public override long Seek(long offset, SeekOrigin origin)
     {
-        switch(origin)
-        {
-            case SeekOrigin.Begin:
-                if(offset + _streamStart > _streamEnd) throw new IOException(Localization.Cannot_seek_after_stream_end);
+        // Position inside the window, which goes from 0 to Length (the end of stream)
+        long target = origin switch
+                      {
+                          SeekOrigin.Begin => offset,
+                          SeekOrigin.End   => Length + offset,
+                          _                => Position + offset
+                      };
 
-                return _baseStream.Seek(offset + _streamStart, SeekOrigin.Begin) - _streamStart;
-            case SeekOrigin.End:
-                if(offset - (_baseStream.Length - _streamEnd) < _streamStart)
-                    throw new IOException(Localization.Cannot_seek_before_stream_start);
+        if(target < 0) throw new IOException(Localization.Cannot_seek_before_stream_start);
 
-                return _baseStream.Seek(offset - (_baseStream.Length - _streamEnd), SeekOrigin.End) - _streamStart;
-            default:
-                if(offset + _baseStream.Position > _streamEnd)
-                    throw new IOException(Localization.Cannot_seek_after_stream_end);
+        if(target > Length) throw new IOException(Localization.Cannot_seek_after_stream_end);
 
-                return _baseStream.Seek(offset, SeekOrigin.Current) - _streamStart;
-        }
+        return _baseStream.Seek(target + _streamStart, SeekOrigin.Begin) - _streamStart;
     }
 
     /// <inheritdoc />
@@ -654,7 +655,8 @@ public sealed class OffsetStream : Stream
     /// <inheritdoc />
     public override void Write(byte[] buffer, int offset, int count)
     {
-        if(_baseStream.Position + count > _streamEnd) throw new IOException(Localization.Cannot_write_past_stream_end);
+        if(_baseStream.Position + count > _streamEnd + 1)
+            throw new IOException(Localization.Cannot_write_past_stream_end);
 
         _baseStream.Write(buffer, offset, count);
     }
