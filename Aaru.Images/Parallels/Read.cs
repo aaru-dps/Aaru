@@ -72,6 +72,10 @@ public sealed partial class Parallels
         _extended = _extMagic.SequenceEqual(_pHdr.magic);
         AaruLogging.Debug(MODULE_NAME, "pHdr.extended = {0}", _extended);
 
+        // Only the low 32 bits of the sector count are valid in "WithoutFreeSpace" images, as the specification says
+        // and QEMU does
+        if(!_extended) _pHdr.sectors &= 0xFFFFFFFF;
+
         AaruLogging.Debug(MODULE_NAME, Localization.Reading_BAT);
         _bat = new uint[_pHdr.bat_entries];
         var batB = new byte[_pHdr.bat_entries * 4];
