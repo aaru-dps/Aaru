@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Text;
 using Aaru.CommonTypes.Interfaces;
@@ -26,6 +27,16 @@ public sealed partial class Arc
 
         // Not a valid marker
         if(header.marker != MARKER) return false;
+
+        // Filename must be NUL terminated and cannot contain control characters, this prevents LHA archives with a
+        // 26 byte header from being taken as ARC
+        int nul = Array.IndexOf(header.filename, (byte)0);
+
+        if(nul < 0) return false;
+
+        for(var i = 0; i < nul; i++)
+            if(header.filename[i] < 0x20)
+                return false;
 
         return (int)header.method switch
                {
