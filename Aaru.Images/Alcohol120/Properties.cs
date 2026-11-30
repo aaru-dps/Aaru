@@ -52,7 +52,6 @@ public sealed partial class Alcohol120
                                                            OpticalImageCapabilities.CanStoreSessions       |
                                                            OpticalImageCapabilities.CanStoreIsrc           |
                                                            OpticalImageCapabilities.CanStoreCdText         |
-                                                           OpticalImageCapabilities.CanStoreMcn            |
                                                            OpticalImageCapabilities.CanStoreRawData        |
                                                            OpticalImageCapabilities.CanStoreCookedData     |
                                                            OpticalImageCapabilities.CanStoreMultipleTracks |
