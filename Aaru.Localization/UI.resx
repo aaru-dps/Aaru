@@ -521,6 +521,9 @@ In you are unsure, please press N to not continue.</value>
     <data name="Cannot_write_file_0_output_exists" xml:space="preserve">
         <value>[red]Cannot write file [green]{0}[/], output exists[/]</value>
     </data>
+    <data name="Could_only_extract_0_of_1_bytes_of_file_2" xml:space="preserve">
+        <value>[red]Could only extract [lime]{0}[/] of [lime]{1}[/] bytes of file [green]{2}[/][/]</value>
+    </data>
     <data name="Searches_and_prints_information_about_filesystems" xml:space="preserve">
     <value>Searches and prints information about filesystems.</value>
   </data>

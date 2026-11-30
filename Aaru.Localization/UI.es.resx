@@ -340,6 +340,9 @@
     <data name="Cannot_write_file_0_output_exists" xml:space="preserve">
         <value>[red]No se pudo escribir el fichero [green]{0}[/], ya existe[/]</value>
     </data>
+    <data name="Could_only_extract_0_of_1_bytes_of_file_2" xml:space="preserve">
+        <value>[red]Solo se pudieron extraer [lime]{0}[/] de [lime]{1}[/] bytes del fichero [green]{2}[/][/]</value>
+    </data>
     <data name="Cannot_write_xattr_0_for_1_output_exists" xml:space="preserve">
         <value>[red]No se pudo escribir el atributo extendido [fuchsia]{0}[/] del fichero [green]{1}[/], ya existe[/]</value>
     </data>

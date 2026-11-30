@@ -1041,6 +1041,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Could_only_extract_0_of_1_bytes_of_file_2 {
+            get {
+                return ResourceManager.GetString("Could_only_extract_0_of_1_bytes_of_file_2", resourceCulture);
+            }
+        }
+        
         public static string Searches_and_prints_information_about_filesystems {
             get {
                 return ResourceManager.GetString("Searches_and_prints_information_about_filesystems", resourceCulture);

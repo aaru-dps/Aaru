@@ -226,6 +226,8 @@ sealed class ArchiveExtractCommand : AsyncCommand<ArchiveExtractCommand.Settings
 
                 if(!File.Exists(outputPath) && !Directory.Exists(outputPath))
                 {
+                    long written = 0;
+
                     await AnsiConsole.Progress()
                                      .AutoClear(true)
                                      .HideCompleted(true)
@@ -260,10 +262,14 @@ sealed class ArchiveExtractCommand : AsyncCommand<ArchiveExtractCommand.Settings
 
                                               int bytesRead = inputFile.EnsureRead(outBuf, 0, bytesToRead);
 
+                                              // Decompressor ran out of data before the expected size
+                                              if(bytesRead <= 0) break;
+
                                               await outputFile.WriteAsync(outBuf, 0, bytesRead);
 
-                                              position += bytesToRead;
-                                              task.Increment(bytesToRead);
+                                              position += bytesRead;
+                                              written  += bytesRead;
+                                              task.Increment(bytesRead);
                                           }
 
                                           inputFile.Close();
@@ -299,8 +305,16 @@ sealed class ArchiveExtractCommand : AsyncCommand<ArchiveExtractCommand.Settings
                         SentrySdk.CaptureException(ex);
                     }
 
+                    if(written < stat.Length)
+                    {
+                        AaruLogging.Error(UI.Could_only_extract_0_of_1_bytes_of_file_2,
+                                          written,
+                                          stat.Length,
+                                          Markup.Escape(fileName));
+                    }
+
                     AaruLogging.WriteLine(UI.Written_0_bytes_of_file_1_to_2,
-                                          uncompressedSize,
+                                          written,
                                           Markup.Escape(fileName),
                                           Markup.Escape(outputPath));
                 }
@@ -399,7 +413,7 @@ sealed class ArchiveExtractCommand : AsyncCommand<ArchiveExtractCommand.Settings
                             }
 
                             AaruLogging.WriteLine(UI.Written_0_bytes_of_file_1_to_2,
-                                                  uncompressedSize,
+                                                  xattrBuffer.Length,
                                                   Markup.Escape(fileName),
                                                   Markup.Escape(outputPath));
                         });
