@@ -139,7 +139,7 @@ public sealed partial class Arc
 
         Stream stream = new OffsetStream(new NonClosableStream(_stream),
                                          _entries[entryNumber].DataOffset,
-                                         _entries[entryNumber].DataOffset + _entries[entryNumber].Compressed);
+                                         _entries[entryNumber].DataOffset + _entries[entryNumber].Compressed - 1);
 
         if(_entries[entryNumber].Uncompressed == 0) stream = new MemoryStream([]);
 
