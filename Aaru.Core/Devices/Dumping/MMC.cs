@@ -741,7 +741,9 @@ partial class Dump
 #region DVD-R and DVD-RW
 
             case MediaType.DVDR:
+            case MediaType.DVDRDL:
             case MediaType.DVDRW:
+            case MediaType.DVDRWDL:
                 AaruLogging.WriteLine(Localization.Core.Reading_Pre_Recorded_Information);
 
                 sense = _dev.ReadDiscStructure(out cmdBuf,
@@ -771,7 +773,9 @@ partial class Dump
 #region DVD-R, DVD-RW and HD DVD-R
 
             case MediaType.DVDR:
+            case MediaType.DVDRDL:
             case MediaType.DVDRW:
+            case MediaType.DVDRWDL:
             case MediaType.HDDVDR:
                 AaruLogging.WriteLine(Localization.Core.Reading_Media_Identifier);
 
