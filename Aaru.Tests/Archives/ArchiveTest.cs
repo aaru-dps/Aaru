@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
@@ -17,6 +19,14 @@ namespace Aaru.Tests.Archives;
 
 public abstract class ArchiveTest
 {
+    const string BUILD_ENV = "AARU_TESTS_BUILD";
+
+    static readonly JsonSerializerOptions _buildSerializerOptions = new()
+    {
+        WriteIndented          = false,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+    };
+
     public abstract string                DataFolder { get; }
     public abstract IArchive              Plugin     { get; }
     public abstract ArchiveTestExpected[] Tests      { get; }
@@ -176,6 +186,99 @@ public abstract class ArchiveTest
                 archive.Close();
                 filter.Close();
             }
+        }
+    }
+
+    /// <summary>
+    ///     Regenerates {archive}.contents.json.gz beside each test archive from what the plugin currently reads.
+    ///     Not a test: run it manually per fixture with AARU_TESTS_BUILD=1, e.g.
+    ///     AARU_TESTS_BUILD=1 dotnet test --filter FullyQualifiedName~Archives.TarV7
+    /// </summary>
+    [Test]
+    public void Build()
+    {
+        if(Environment.GetEnvironmentVariable(BUILD_ENV) != "1")
+            Assert.Ignore($"Not a test. Set {BUILD_ENV}=1 to regenerate expectation files.");
+
+        List<string> failures = [];
+
+        foreach(ArchiveTestExpected test in Tests)
+        {
+            string testFile = Path.Combine(DataFolder, test.TestFile);
+
+            if(!File.Exists(testFile))
+            {
+                failures.Add($"{testFile}: not found");
+
+                continue;
+            }
+
+            IFilter filter = PluginRegister.Singleton.GetFilter(testFile);
+
+            if(filter is null || filter.Open(testFile) != ErrorNumber.NoError)
+            {
+                failures.Add($"{testFile}: cannot open filter");
+
+                continue;
+            }
+
+            if(Activator.CreateInstance(Plugin.GetType()) is not IArchive archive)
+            {
+                failures.Add($"{testFile}: cannot instantiate archive plugin");
+                filter.Close();
+
+                continue;
+            }
+
+            ErrorNumber errno = archive.Open(filter, Encoding.ASCII);
+
+            if(errno != ErrorNumber.NoError)
+            {
+                failures.Add($"{testFile}: cannot open archive ({errno})");
+                filter.Close();
+
+                continue;
+            }
+
+            List<ArchiveEntryData> entries    = [];
+            bool                   entryError = false;
+
+            for(int i = 0; i < archive.NumberOfEntries; i++)
+            {
+                ErrorNumber filenameErrno = archive.GetFilename(i, out string fileName);
+                ErrorNumber statErrno     = archive.Stat(i, out FileEntryInfo stat);
+
+                if(filenameErrno != ErrorNumber.NoError || statErrno != ErrorNumber.NoError)
+                {
+                    failures.Add($"{testFile}: cannot read entry {i} ({filenameErrno}, {statErrno})");
+                    entryError = true;
+
+                    break;
+                }
+
+                entries.Add(new ArchiveEntryData
+                {
+                    Path = fileName,
+                    Type = GetEntryType(stat.Attributes),
+                    Size = stat.Length
+                });
+            }
+
+            archive.Close();
+            filter.Close();
+
+            if(entryError) continue;
+
+            using var gz = new GZipStream(new FileStream($"{testFile}.contents.json.gz", FileMode.Create),
+                                          CompressionLevel.SmallestSize);
+
+            JsonSerializer.Serialize(gz, entries, _buildSerializerOptions);
+        }
+
+        if(failures.Count > 0)
+        {
+            Assert.Fail($"Building expectations failed for {failures.Count} archive(s):{Environment.NewLine}{
+                string.Join(Environment.NewLine, failures)}");
         }
     }
 
