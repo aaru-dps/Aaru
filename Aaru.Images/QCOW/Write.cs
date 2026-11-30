@@ -327,7 +327,7 @@ public sealed partial class Qcow
             return false;
         }
 
-        _qHdr.mtime = (uint)(DateTime.Now - new DateTime(1970, 1, 1, 0, 0, 0)).TotalSeconds;
+        _qHdr.mtime = (uint)DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
         _writingStream.Seek(0, SeekOrigin.Begin);
         _writingStream.Write(BigEndianBitConverter.GetBytes(_qHdr.magic),               0, 4);
