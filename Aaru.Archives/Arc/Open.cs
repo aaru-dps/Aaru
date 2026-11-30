@@ -199,6 +199,19 @@ public sealed partial class Arc
                 filename = StringHandlers.CToString(header.filename, _encoding);
                 if(longname is not null) filename = longname;
 
+                // An empty name is DOS' "." entry, which ARC stores when a drive lists it even in the root (as
+                // emulator host folders do). Its contents repeat the directory it is in, so skip them entirely.
+                if(string.IsNullOrEmpty(filename))
+                {
+                    _stream.Position += header.compressed;
+
+                    longname   = null;
+                    comment    = null;
+                    attributes = null;
+
+                    continue;
+                }
+
                 path = Path.Combine(path, filename);
 
                 entry = new Entry

@@ -180,7 +180,7 @@ public class Arc : ArchiveTest
         new()
         {
             TestFile   = Path.Combine("7.10", "FSSETTER.ARC"),
-            EntryCount = 2158
+            EntryCount = 1078
         },
         new()
         {
