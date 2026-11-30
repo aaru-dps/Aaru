@@ -105,7 +105,6 @@ Media image formats we can read
 * HxCStream
 * MagicISO (.UIF)
 * MAME Compressed Hunks of Data (CHD)
-* Microsoft VHDX
 * Nero Burning ROM (both image formats)
 * Partclone disk images
 * Partimage disk images
@@ -147,6 +146,7 @@ Media image formats we can write to
 * Aaru Format
 * IBM SaveDskF
 * MAXI Disk disk images (HDK)
+* Microsoft Hyper-V VHDX fixed and dynamic disk images (differencing images can be read)
 * Most known sector by sector copies of floppies with 128, 256, 319 and 1024 bytes/sector.
 * Most known sector by sector copies with different bytes/sector on track 0.
 * Parallels Hard Disk Image (HDD) version 2
