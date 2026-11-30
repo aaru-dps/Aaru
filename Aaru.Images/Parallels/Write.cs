@@ -110,9 +110,9 @@ public sealed partial class Parallels
 
         if(sectors * sectorSize % DEFAULT_CLUSTER_SIZE > 0) batEntries++;
 
-        uint headerSectors = (uint)Marshal.SizeOf<Header>() + batEntries * 4;
-
-        if((uint)Marshal.SizeOf<Header>() + batEntries % 4 > 0) headerSectors++;
+        // The data area starts in the first sector after the header and the BAT, data_off is in sectors
+        long headerBytes   = Marshal.SizeOf<Header>() + batEntries * 4L;
+        var  headerSectors = (uint)((headerBytes + 511) / 512);
 
         _pHdr = new Header
         {
@@ -126,7 +126,7 @@ public sealed partial class Parallels
         };
 
         _bat                    = new uint[batEntries];
-        _currentWritingPosition = headerSectors * 512;
+        _currentWritingPosition = headerSectors * 512L;
 
         IsWriting    = true;
         ErrorMessage = null;
