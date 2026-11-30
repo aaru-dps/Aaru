@@ -54,6 +54,7 @@ public sealed partial class Symbian
         if(filter.DataForkLength < Marshal.SizeOf<SymbianHeader>()) return false;
 
         Stream stream = filter.GetDataForkStream();
+        stream.Position = 0;
 
         var hdr = new byte[Marshal.SizeOf<SymbianHeader>()];
 
