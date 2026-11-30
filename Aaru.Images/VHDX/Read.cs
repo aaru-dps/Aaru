@@ -542,7 +542,18 @@ public sealed partial class Vhdx
 
         if((blkPtr & BAT_RESERVED_MASK) != 0)
         {
-            AaruLogging.Error($"Unknown flags (0x{blkPtr & BAT_RESERVED_MASK:X16}) set in block pointer");
+            AaruLogging.Error(string.Format(Localization.VHDX_block_0_has_reserved_bits_set_1,
+                                            index,
+                                            blkPtr & BAT_RESERVED_MASK));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        // States 4 and 5 are reserved
+        if(blkFlags is not (PAYLOAD_BLOCK_NOT_PRESENT or PAYLOAD_BLOCK_UNDEFINED or PAYLOAD_BLOCK_ZERO
+                         or PAYLOAD_BLOCK_UNMAPPER or PAYLOAD_BLOCK_FULLY_PRESENT or PAYLOAD_BLOCK_PARTIALLY_PRESENT))
+        {
+            AaruLogging.Error(string.Format(Localization.VHDX_block_0_has_reserved_state_1, index, blkFlags));
 
             return ErrorNumber.InvalidArgument;
         }

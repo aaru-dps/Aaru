@@ -2856,6 +2856,12 @@
     <data name="VHDX_header_not_found" xml:space="preserve">
     <value>La cabecera de VHDX no se pudo encontrar</value>
   </data>
+    <data name="VHDX_block_0_has_reserved_bits_set_1" xml:space="preserve">
+    <value>El bloque {0} tiene bits reservados activados (0x{1:X16}).</value>
+  </data>
+    <data name="VHDX_block_0_has_reserved_state_1" xml:space="preserve">
+    <value>El bloque {0} tiene el estado reservado {1}.</value>
+  </data>
     <data name="VHDX_log_is_invalid_offset_0_length_1_version_2" xml:space="preserve">
     <value>El registro de la imagen no es válido (desplazamiento {0}, longitud {1}, versión {2}), no se puede reproducir.</value>
   </data>

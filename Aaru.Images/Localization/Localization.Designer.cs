@@ -5775,6 +5775,18 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string VHDX_block_0_has_reserved_bits_set_1 {
+            get {
+                return ResourceManager.GetString("VHDX_block_0_has_reserved_bits_set_1", resourceCulture);
+            }
+        }
+
+        internal static string VHDX_block_0_has_reserved_state_1 {
+            get {
+                return ResourceManager.GetString("VHDX_block_0_has_reserved_state_1", resourceCulture);
+            }
+        }
+
         internal static string VHDX_log_is_invalid_offset_0_length_1_version_2 {
             get {
                 return ResourceManager.GetString("VHDX_log_is_invalid_offset_0_length_1_version_2", resourceCulture);

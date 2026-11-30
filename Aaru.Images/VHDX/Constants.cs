@@ -94,9 +94,10 @@ public sealed partial class Vhdx
     const ulong SECTOR_BITMAP_NOT_PRESENT = 0x00;
     const ulong SECTOR_BITMAP_PRESENT     = 0x06;
 
-    const ulong BAT_FILE_OFFSET_MASK = 0xFFFFFFFFFFFC0000;
+    /// <summary>State in bits 0 to 2, reserved bits 3 to 19, offset in MiB in bits 20 to 63</summary>
+    const ulong BAT_FILE_OFFSET_MASK = 0xFFFFFFFFFFF00000;
     const ulong BAT_FLAGS_MASK       = 0x7;
-    const ulong BAT_RESERVED_MASK    = 0x3FFF8;
+    const ulong BAT_RESERVED_MASK    = 0xFFFF8;
 
     const    int  MAX_CACHE_SIZE          = 16777216;
     readonly Guid _batGuid                = new("2DC27766-F623-4200-9D64-115E9BFD4A08");

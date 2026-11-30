@@ -2895,6 +2895,12 @@
     <data name="VHDX_header_not_found" xml:space="preserve">
     <value>VHDX header not found</value>
   </data>
+    <data name="VHDX_block_0_has_reserved_bits_set_1" xml:space="preserve">
+    <value>Block {0} has reserved bits set (0x{1:X16}).</value>
+  </data>
+    <data name="VHDX_block_0_has_reserved_state_1" xml:space="preserve">
+    <value>Block {0} has reserved state {1}.</value>
+  </data>
     <data name="VHDX_log_is_invalid_offset_0_length_1_version_2" xml:space="preserve">
     <value>Image log is invalid (offset {0}, length {1}, version {2}), cannot be replayed.</value>
   </data>
