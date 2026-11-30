@@ -99,7 +99,7 @@ public sealed partial class Zoo
 
             entry = Marshal.ByteArrayToStructureLittleEndian<Direntry>(buf);
 
-            var pos = 56; // dir_crc
+            var pos = 58; // after namlen and dirlen, that follow dir_crc
 
             // Variable fields plus the fixed tail cannot extend past the read buffer
             if(pos + entry.namlen + entry.dirlen + 10 > buf.Length) return ErrorNumber.InvalidArgument;
