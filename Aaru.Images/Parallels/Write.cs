@@ -179,13 +179,13 @@ public sealed partial class Parallels
             return false;
         }
 
-        // Ignore empty sectors
-        if(ArrayHelpers.ArrayIsNullOrEmpty(data)) return true;
-
         ulong index  = sectorAddress / _pHdr.cluster_size;
         ulong secOff = sectorAddress % _pHdr.cluster_size;
 
         uint batOff = _bat[index];
+
+        // Zeros in a cluster that was never written need nothing, but must replace data in one that was
+        if(batOff == 0 && ArrayHelpers.ArrayIsNullOrEmpty(data)) return true;
 
         ulong batUnit = _extended ? _pHdr.cluster_size * 512UL : 512UL;
 
@@ -238,9 +238,6 @@ public sealed partial class Parallels
 
             return false;
         }
-
-        // Ignore empty sectors
-        if(ArrayHelpers.ArrayIsNullOrEmpty(data)) return true;
 
         for(uint i = 0; i < length; i++)
         {
