@@ -49,6 +49,9 @@ public sealed partial class Vhdx
     const string VOLUME_PATH_KEY         = "volume_path";
     const string ABSOLUTE_WIN32_PATH_KEY = "absolute_win32_path";
 
+    /// <summary>Headers are 4 KiB, including the checksum</summary>
+    const int HEADER_SIZE = 4096;
+
     const uint REGION_FLAGS_REQUIRED = 0x01;
 
     const uint METADATA_FLAGS_USER     = 0x01;

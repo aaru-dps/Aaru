@@ -63,24 +63,30 @@ public sealed partial class Vhdx
 
         _imageInfo.Application = Encoding.Unicode.GetString(_id.creator);
 
-        stream.Seek(64 * 1024, SeekOrigin.Begin);
-        var vHdrB = new byte[Marshal.SizeOf<Header>()];
-        stream.EnsureRead(vHdrB, 0, Marshal.SizeOf<Header>());
-        _vHdr = Marshal.ByteArrayToStructureLittleEndian<Header>(vHdrB);
+        // A header is valid when its signature and CRC-32C are correct, and the current one is the valid one with the
+        // highest sequence number, as the specification says and QEMU and VirtualBox do
+        bool currentFound = false;
 
-        if(_vHdr.Signature != VHDX_HEADER_SIG)
+        foreach(long headerOffset in (long[])[64 * 1024, 128 * 1024])
         {
-            stream.Seek(128 * 1024, SeekOrigin.Begin);
-            vHdrB = new byte[Marshal.SizeOf<Header>()];
-            stream.EnsureRead(vHdrB, 0, Marshal.SizeOf<Header>());
-            _vHdr = Marshal.ByteArrayToStructureLittleEndian<Header>(vHdrB);
+            byte[] vHdrB = new byte[HEADER_SIZE];
+            stream.Seek(headerOffset, SeekOrigin.Begin);
+            stream.EnsureRead(vHdrB, 0, vHdrB.Length);
+            Header header = Marshal.ByteArrayToStructureLittleEndian<Header>(vHdrB);
 
-            if(_vHdr.Signature != VHDX_HEADER_SIG)
-            {
-                AaruLogging.Error(Localization.VHDX_header_not_found);
+            if(header.Signature != VHDX_HEADER_SIG || header.Checksum != Crc32C(vHdrB, 4)) continue;
 
-                return ErrorNumber.InvalidArgument;
-            }
+            if(currentFound && header.Sequence <= _vHdr.Sequence) continue;
+
+            _vHdr        = header;
+            currentFound = true;
+        }
+
+        if(!currentFound)
+        {
+            AaruLogging.Error(Localization.VHDX_header_not_found);
+
+            return ErrorNumber.InvalidArgument;
         }
 
         stream.Seek(192 * 1024, SeekOrigin.Begin);

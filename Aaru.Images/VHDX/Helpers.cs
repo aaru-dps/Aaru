@@ -30,10 +30,39 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
+using System.Buffers.Binary;
+using System.Numerics;
+
 namespace Aaru.Images;
 
 public sealed partial class Vhdx
 {
+    /// <summary>
+    ///     CRC-32C of a VHDX structure, computed with its 4 byte checksum field, at <paramref name="checksumOffset" />,
+    ///     taken as zero
+    /// </summary>
+    static uint Crc32C(ReadOnlySpan<byte> data, int checksumOffset)
+    {
+        uint crc = 0xFFFFFFFF;
+        int  i   = 0;
+
+        for(; i + 8 <= data.Length; i += 8)
+        {
+            ulong value = BinaryPrimitives.ReadUInt64LittleEndian(data[i..]);
+
+            if(checksumOffset >= i && checksumOffset < i + 8)
+                value &= ~(0xFFFFFFFFUL << ((checksumOffset - i) * 8));
+
+            crc = BitOperations.Crc32C(crc, value);
+        }
+
+        for(; i < data.Length; i++)
+            crc = BitOperations.Crc32C(crc, i >= checksumOffset && i < checksumOffset + 4 ? (byte)0 : data[i]);
+
+        return ~crc;
+    }
+
     bool CheckBitmap(ulong sectorAddress)
     {
         var index = (long)(sectorAddress / 8);
