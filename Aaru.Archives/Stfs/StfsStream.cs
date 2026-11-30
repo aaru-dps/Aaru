@@ -64,84 +64,29 @@ public sealed partial class Stfs
             if(buffer.Length - offset < count)
                 throw new ArgumentException("Buffer too small for the requested offset and count");
 
-            if(_position >= _length) return 0; // EOF
-
-            // Calculate block for current position
-            int currentBlock = ComputeBlockNumber((int)(_position / 0x1000) + _startingBlock,
-                                                  _headerSize,
-                                                  _blockSeparation,
-                                                  _isConsole);
-
-            // Calculate position within block
-            var blockOffset = (int)(_position % 0x1000);
-
-            // Calculate absolute position in the stream
-            long absolutePosition = BlockToPosition(currentBlock, _headerSize) + blockOffset;
-
-            // Seek to the absolute position
-            _baseStream.Position = absolutePosition;
-
-            // Calculate bytes left to read to fill a block
-            int leftInBlock = 0x1000 - blockOffset;
-
-            // Read bytes left in the block
-            _baseStream.ReadExactly(buffer, offset, leftInBlock);
-
-            // Update position and counters
-            _position += leftInBlock;
-            offset    += leftInBlock;
-            count     -= leftInBlock;
-            totalRead += leftInBlock;
-
-            // Read full blocks
-            while(count >= 0x1000 && _position < _length)
+            // Read block by block, a block of data is never split in the package but consecutive blocks may be
+            // separated by hash tables
+            while(count > 0 && _position < _length)
             {
-                // Calculate again block number for current position
-                currentBlock = ComputeBlockNumber((int)(_position / 0x1000) + _startingBlock,
-                                                  _headerSize,
-                                                  _blockSeparation,
-                                                  _isConsole);
+                // Physical block for the logical block of the current position
+                int currentBlock = ComputeBlockNumber((int)(_position / 0x1000) + _startingBlock,
+                                                      _headerSize,
+                                                      _blockSeparation,
+                                                      _isConsole);
 
-                // Calculate absolute position in the stream
-                absolutePosition = BlockToPosition(currentBlock, _headerSize);
+                var blockOffset = (int)(_position % 0x1000);
 
-                // Seek to the absolute position
-                _baseStream.Position = absolutePosition;
+                // Do not read past the block, the requested count or the end of the file
+                var toRead = (int)Math.Min(Math.Min(count, 0x1000 - blockOffset), _length - _position);
 
-                // Read the full block
-                _baseStream.ReadExactly(buffer, offset, 0x1000);
+                _baseStream.Position = BlockToPosition(currentBlock, _headerSize) + blockOffset;
+                _baseStream.ReadExactly(buffer, offset, toRead);
 
-                _position += 0x1000;
-                offset    += 0x1000;
-                count     -= 0x1000;
-                totalRead += 0x1000;
-
-                if(_position >= _length) break; // EOF
+                _position += toRead;
+                offset    += toRead;
+                count     -= toRead;
+                totalRead += toRead;
             }
-
-            // Read remaining bytes
-            if(count <= 0 || _position >= _length) return totalRead;
-
-            // Calculate again block number for current position
-            currentBlock = ComputeBlockNumber((int)(_position / 0x1000) + _startingBlock,
-                                              _headerSize,
-                                              _blockSeparation,
-                                              _isConsole);
-
-            // Calculate absolute position in the stream
-            absolutePosition = BlockToPosition(currentBlock, _headerSize);
-
-            // Calculate bytes left to read to fill a block
-            leftInBlock = (int)(_position % 0x1000);
-
-            // Seek to the absolute position
-            _baseStream.Position = absolutePosition + leftInBlock;
-
-            // Read remaining bytes
-            var toRead = (int)Math.Min(count, _length - _position);
-            _baseStream.ReadExactly(buffer, offset, toRead);
-            _position += toRead;
-            totalRead += toRead;
 
             return totalRead;
         }

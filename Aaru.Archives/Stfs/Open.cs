@@ -100,10 +100,6 @@ public sealed partial class Stfs
                                         entries[i].StartingBlock[1] << 8  |
                                         entries[i].StartingBlock[0];
 
-            _entries[i].StartingBlock = ComputeBlockNumber(_entries[i].StartingBlock,
-                                                           (int)header.Metadata.HeaderSize,
-                                                           vd.BlockSeparation,
-                                                           header.Magic == PackageMagic.Console);
 
             _entries[i].LastWrite   = DateHandlers.DosToDateTime(entries[i].LastWriteDate,  entries[i].LastWriteTime);
             _entries[i].LastAccess  = DateHandlers.DosToDateTime(entries[i].LastAccessDate, entries[i].LastAccessTime);
