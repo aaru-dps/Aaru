@@ -108,6 +108,42 @@ public class ArchiverTests
     }
 
     [Test]
+    public void ArcTrimmed()
+    {
+        byte[] source = Helpers.ReadFixture("arctrimmed.bin");
+
+        using Stream stream = new TrimmedStream(new MemoryStream(source), Helpers.ALICE29_SIZE);
+
+        Helpers.AssertStream(stream, Helpers.ALICE29_SIZE, Helpers.ALICE29_CRC);
+    }
+
+    [Test]
+    public void ArcTrimmedObj1()
+    {
+        const int  obj1Size = 21504;
+        const uint obj1Crc  = 0xC7B0CD26;
+
+        byte[] source = Helpers.ReadFixture("arctrimmed_obj1.bin");
+
+        using Stream stream = new TrimmedStream(new MemoryStream(source), obj1Size);
+
+        Helpers.AssertStream(stream, obj1Size, obj1Crc);
+    }
+
+    [Test]
+    public void ArcTrimmedPic()
+    {
+        const int  picSize = 513216;
+        const uint picCrc  = 0x4B17E59C;
+
+        byte[] source = Helpers.ReadFixture("arctrimmed_pic.bin");
+
+        using Stream stream = new TrimmedStream(new MemoryStream(source), picSize);
+
+        Helpers.AssertStream(stream, picSize, picCrc);
+    }
+
+    [Test]
     public void PakCrush()
     {
         byte[] source = Helpers.ReadFixture("pak_crush.bin");

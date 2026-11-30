@@ -47,6 +47,7 @@
     <Compile Include="Arc\LzwStream.cs"/>
     <Compile Include="Arc\PackStream.cs"/>
     <Compile Include="Arc\SqueezeStream.cs"/>
+    <Compile Include="Arc\TrimmedStream.cs"/>
     <Compile Include="ArjStream.cs"/>
     <Compile Include="ArjzStream.cs"/>
     <Compile Include="BZip2.cs"/>
