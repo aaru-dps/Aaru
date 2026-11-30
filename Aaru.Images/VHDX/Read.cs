@@ -62,7 +62,8 @@ public sealed partial class Vhdx
 
         if(_id.signature != VHDX_SIGNATURE) return ErrorNumber.InvalidArgument;
 
-        _imageInfo.Application = Encoding.Unicode.GetString(_id.creator);
+        // NUL padded to 512 bytes
+        _imageInfo.Application = Encoding.Unicode.GetString(_id.creator).TrimEnd('\0');
 
         // A header is valid when its signature and CRC-32C are correct, and the current one is the valid one with the
         // highest sequence number, as the specification says and QEMU and VirtualBox do
