@@ -103,7 +103,8 @@ public sealed partial class Stfs
 
             _entries[i].LastWrite   = DateHandlers.DosToDateTime(entries[i].LastWriteDate,  entries[i].LastWriteTime);
             _entries[i].LastAccess  = DateHandlers.DosToDateTime(entries[i].LastAccessDate, entries[i].LastAccessTime);
-            _entries[i].IsDirectory = (entries[i].FilenameLength & 0x80) > 0;
+            _entries[i].IsDirectory   = (entries[i].FilenameLength & 0x80) > 0;
+            _entries[i].IsConsecutive = (entries[i].FilenameLength & 0x40) > 0;
         }
 
         _headerSize      = (int)header.Metadata.HeaderSize;

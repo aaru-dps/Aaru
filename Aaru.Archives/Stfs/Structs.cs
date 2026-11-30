@@ -44,6 +44,7 @@ public sealed partial class Stfs
         public DateTime LastWrite;
         public DateTime LastAccess;
         public bool     IsDirectory;
+        public bool     IsConsecutive;
     }
 
 #endregion

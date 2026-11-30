@@ -116,6 +116,11 @@ public sealed partial class Stfs
 
         if(entryNumber < 0 || entryNumber >= _entries.Length) return ErrorNumber.OutOfRange;
 
+        if(_entries[entryNumber].IsDirectory) return ErrorNumber.IsDirectory;
+
+        // Blocks of non consecutive files must be followed through the hash tables, which is not implemented
+        if(!_entries[entryNumber].IsConsecutive && _entries[entryNumber].FileSize > 0) return ErrorNumber.NotSupported;
+
         var stream = new StfsStream(_stream,
                                     _entries[entryNumber].FileSize,
                                     _entries[entryNumber].StartingBlock,
