@@ -626,7 +626,9 @@ public sealed partial class VMware
         ulong gdEntries    = (extentHdr.capacity + sectorsPerGt - 1) / sectorsPerGt;
         ulong grains       = (extentHdr.capacity + extentHdr.grainSize - 1) / extentHdr.grainSize;
 
-        ulong gdOffset = (extentHdr.flags & FLAGS_USE_REDUNDANT_TABLE) == FLAGS_USE_REDUNDANT_TABLE
+        // Same as QEMU, the redundant grain directory is only a backup of the primary one
+        ulong gdOffset = extentHdr.gdOffset == 0 &&
+                         (extentHdr.flags & FLAGS_USE_REDUNDANT_TABLE) == FLAGS_USE_REDUNDANT_TABLE
                              ? extentHdr.rgdOffset
                              : extentHdr.gdOffset;
 
