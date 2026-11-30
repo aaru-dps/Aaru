@@ -114,7 +114,8 @@ public sealed partial class Vhd
         Array.Copy(BigEndianBitConverter.GetBytes(_thisFooter.CurrentSize),        0, footerBytes, 0x30, 8);
         Array.Copy(BigEndianBitConverter.GetBytes(_thisFooter.DiskGeometry),       0, footerBytes, 0x38, 4);
         Array.Copy(BigEndianBitConverter.GetBytes(_thisFooter.DiskType),           0, footerBytes, 0x3C, 4);
-        Array.Copy(_thisFooter.UniqueId.ToByteArray(),                             0, footerBytes, 0x44, 4);
+        // All 16 bytes, in the same big endian order the reader uses and QEMU writes
+        Array.Copy(_thisFooter.UniqueId.ToByteArray(true), 0, footerBytes, 0x44, 16);
 
         _thisFooter.Checksum = VhdChecksum(footerBytes);
         Array.Copy(BigEndianBitConverter.GetBytes(_thisFooter.Checksum), 0, footerBytes, 0x40, 4);
