@@ -3497,6 +3497,33 @@ Probadores:
     <data name="Images_have_identical_contents" xml:space="preserve">
         <value>[green]Las imágenes tienen idéntico contenido.[/]</value>
     </data>
+    <data name="_0_sectors_compared" xml:space="preserve">
+        <value>{0} sectores comparados.</value>
+    </data>
+    <data name="_0_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[red]{0} sectores difieren.[/]</value>
+    </data>
+    <data name="No_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[green]Ningún sector difiere.[/]</value>
+    </data>
+    <data name="_0_sectors_could_not_be_read_from_first_image" xml:space="preserve">
+        <value>No se pudieron leer {0} sectores de la primera imagen.</value>
+    </data>
+    <data name="_0_sectors_could_not_be_read_from_second_image" xml:space="preserve">
+        <value>No se pudieron leer {0} sectores de la segunda imagen.</value>
+    </data>
+    <data name="_0_sectors_beyond_smaller_image_not_compared" xml:space="preserve">
+        <value>{0} sectores presentes sólo en la imagen más grande no se compararon.</value>
+    </data>
+    <data name="Title_Sectors_compared" xml:space="preserve">
+        <value>Sectores comparados</value>
+    </data>
+    <data name="Title_Different_sectors" xml:space="preserve">
+        <value>Sectores diferentes</value>
+    </data>
+    <data name="Title_Unreadable_sectors" xml:space="preserve">
+        <value>Sectores ilegibles</value>
+    </data>
     <data name="Menu_Image" xml:space="preserve">
         <value>_Imagen</value>
     </data>

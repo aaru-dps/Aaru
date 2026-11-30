@@ -7011,6 +7011,60 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Images_have_identical_contents", resourceCulture);
             }
         }
+
+        public static string _0_sectors_compared {
+            get {
+                return ResourceManager.GetString("_0_sectors_compared", resourceCulture);
+            }
+        }
+
+        public static string _0_sectors_differ_WithMarkup {
+            get {
+                return ResourceManager.GetString("_0_sectors_differ_WithMarkup", resourceCulture);
+            }
+        }
+
+        public static string No_sectors_differ_WithMarkup {
+            get {
+                return ResourceManager.GetString("No_sectors_differ_WithMarkup", resourceCulture);
+            }
+        }
+
+        public static string _0_sectors_could_not_be_read_from_first_image {
+            get {
+                return ResourceManager.GetString("_0_sectors_could_not_be_read_from_first_image", resourceCulture);
+            }
+        }
+
+        public static string _0_sectors_could_not_be_read_from_second_image {
+            get {
+                return ResourceManager.GetString("_0_sectors_could_not_be_read_from_second_image", resourceCulture);
+            }
+        }
+
+        public static string _0_sectors_beyond_smaller_image_not_compared {
+            get {
+                return ResourceManager.GetString("_0_sectors_beyond_smaller_image_not_compared", resourceCulture);
+            }
+        }
+
+        public static string Title_Sectors_compared {
+            get {
+                return ResourceManager.GetString("Title_Sectors_compared", resourceCulture);
+            }
+        }
+
+        public static string Title_Different_sectors {
+            get {
+                return ResourceManager.GetString("Title_Different_sectors", resourceCulture);
+            }
+        }
+
+        public static string Title_Unreadable_sectors {
+            get {
+                return ResourceManager.GetString("Title_Unreadable_sectors", resourceCulture);
+            }
+        }
         
         public static string Menu_Image {
             get {

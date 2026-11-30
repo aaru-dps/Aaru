@@ -437,7 +437,10 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
 
         if(input1MediaImage is not null && input2MediaImage is null) imagesDiffer = true;
 
-        var differentContents = false;
+        var   differentContents = false;
+        ulong differentSectors  = 0;
+        ulong readErrors1       = 0;
+        ulong readErrors2       = 0;
 
         if(input1MediaImage is not null && input2MediaImage is not null)
         {
@@ -464,8 +467,12 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
                                                     out _)
                                                 : input1MediaImage.ReadSector(sector, false, out image1Sector, out _);
 
-                                    if(errno != ErrorNumber.NoError)
+                                    bool read1 = errno == ErrorNumber.NoError && image1Sector is not null;
+
+                                    if(!read1)
                                     {
+                                        readErrors1++;
+
                                         AaruLogging.Error(string.Format(UI.Error_0_reading_sector_1_from_first_image,
                                                                         errno,
                                                                         sector));
@@ -478,11 +485,31 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
                                                     out _)
                                                 : input2MediaImage.ReadSector(sector, false, out image2Sector, out _);
 
-                                    if(errno != ErrorNumber.NoError)
+                                    bool read2 = errno == ErrorNumber.NoError && image2Sector is not null;
+
+                                    if(!read2)
                                     {
+                                        readErrors2++;
+
                                         AaruLogging.Error(string.Format(UI.Error_0_reading_sector_1_from_second_image,
                                                                         errno,
                                                                         sector));
+                                    }
+
+                                    // Both images agree the sector is unreadable
+                                    if(!read1 && !read2) continue;
+
+                                    if(read1 != read2)
+                                    {
+                                        imagesDiffer      = true;
+                                        differentContents = true;
+                                        differentSectors++;
+
+                                        AaruLogging.Debug(MODULE_NAME,
+                                                          "Sector {0} is only readable in one image",
+                                                          sector);
+
+                                        continue;
                                     }
 
                                     ArrayHelpers.CompareBytes(out bool different,
@@ -494,12 +521,14 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
                                     {
                                         imagesDiffer      = true;
                                         differentContents = true;
+                                        differentSectors++;
                                         AaruLogging.Debug(MODULE_NAME, "Sector {0} is different", sector);
                                     }
                                     else if(!sameSize)
                                     {
                                         imagesDiffer      = true;
                                         differentContents = true;
+                                        differentSectors++;
 
                                         AaruLogging.Debug(MODULE_NAME,
                                                           "Sector {0} has different sizes ({1} bytes in image 1, {2} in image 2) but are otherwise identical",
@@ -563,6 +592,41 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
         sb.AppendLine(imagesDiffer ? UI.Images_differ : UI.Images_do_not_differ);
 
         sb.AppendLine(differentContents ? UI.Images_have_different_contents : UI.Images_have_identical_contents);
+
+        if(input1MediaImage is not null && input2MediaImage is not null)
+        {
+            ulong notCompared = Math.Max(image1Info.Sectors, image2Info.Sectors) - leastSectors;
+
+            if(settings.Verbose)
+            {
+                table.AddRow(UI.Title_Sectors_compared, $"[lime]{leastSectors}[/]", $"[lime]{leastSectors}[/]");
+
+                table.AddRow(UI.Title_Different_sectors,
+                             differentSectors > 0 ? $"[red]{differentSectors}[/]" : $"[green]{differentSectors}[/]",
+                             differentSectors > 0 ? $"[red]{differentSectors}[/]" : $"[green]{differentSectors}[/]");
+
+                table.AddRow(UI.Title_Unreadable_sectors,
+                             readErrors1 > 0 ? $"[red]{readErrors1}[/]" : $"[green]{readErrors1}[/]",
+                             readErrors2 > 0 ? $"[red]{readErrors2}[/]" : $"[green]{readErrors2}[/]");
+            }
+            else
+            {
+                sb.AppendLine(string.Format(UI._0_sectors_compared, leastSectors));
+
+                sb.AppendLine(differentSectors > 0
+                                  ? string.Format(UI._0_sectors_differ_WithMarkup, differentSectors)
+                                  : UI.No_sectors_differ_WithMarkup);
+
+                if(readErrors1 > 0)
+                    sb.AppendLine(string.Format(UI._0_sectors_could_not_be_read_from_first_image, readErrors1));
+
+                if(readErrors2 > 0)
+                    sb.AppendLine(string.Format(UI._0_sectors_could_not_be_read_from_second_image, readErrors2));
+
+                if(notCompared > 0)
+                    sb.AppendLine(string.Format(UI._0_sectors_beyond_smaller_image_not_compared, notCompared));
+            }
+        }
 
         if(settings.Verbose)
             AnsiConsole.Write(table);
