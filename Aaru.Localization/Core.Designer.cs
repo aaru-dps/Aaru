@@ -2951,6 +2951,30 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Reading_Layer_Capacity {
+            get {
+                return ResourceManager.GetString("Reading_Layer_Capacity", resourceCulture);
+            }
+        }
+        
+        public static string Reading_Middle_Zone_Start {
+            get {
+                return ResourceManager.GetString("Reading_Middle_Zone_Start", resourceCulture);
+            }
+        }
+        
+        public static string Reading_Jump_Interval_Size {
+            get {
+                return ResourceManager.GetString("Reading_Jump_Interval_Size", resourceCulture);
+            }
+        }
+        
+        public static string Reading_Manual_Layer_Jump_Start_LBA {
+            get {
+                return ResourceManager.GetString("Reading_Manual_Layer_Jump_Start_LBA", resourceCulture);
+            }
+        }
+        
         public static string Reading_ADdress_In_Pregroove {
             get {
                 return ResourceManager.GetString("Reading_ADdress_In_Pregroove", resourceCulture);

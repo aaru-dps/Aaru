@@ -2018,6 +2018,18 @@
     <data name="Reading_Recordable_Physical_Information" xml:space="preserve">
         <value>[slateblue1]Leyendo [italic]información física grabable[/].[/]</value>
     </data>
+    <data name="Reading_Layer_Capacity" xml:space="preserve">
+        <value>[slateblue1]Leyendo [italic]capacidad de capa[/].[/]</value>
+    </data>
+    <data name="Reading_Middle_Zone_Start" xml:space="preserve">
+        <value>[slateblue1]Leyendo [italic]inicio de zona intermedia[/].[/]</value>
+    </data>
+    <data name="Reading_Jump_Interval_Size" xml:space="preserve">
+        <value>[slateblue1]Leyendo [italic]tamaño de intervalo de salto[/].[/]</value>
+    </data>
+    <data name="Reading_Manual_Layer_Jump_Start_LBA" xml:space="preserve">
+        <value>[slateblue1]Leyendo [italic]LBA de inicio de salto manual de capa[/].[/]</value>
+    </data>
     <data name="Reading_ADdress_In_Pregroove" xml:space="preserve">
         <value>[slateblue1]Leyendo [italic]ADIP[/].[/]</value>
     </data>

@@ -1492,6 +1492,18 @@
     <data name="Reading_Recordable_Physical_Information" xml:space="preserve">
         <value>[slateblue1]Reading [italic]Recordable Physical Information[/].[/]</value>
     </data>
+    <data name="Reading_Layer_Capacity" xml:space="preserve">
+        <value>[slateblue1]Reading [italic]Layer Capacity[/].[/]</value>
+    </data>
+    <data name="Reading_Middle_Zone_Start" xml:space="preserve">
+        <value>[slateblue1]Reading [italic]Middle Zone Start[/].[/]</value>
+    </data>
+    <data name="Reading_Jump_Interval_Size" xml:space="preserve">
+        <value>[slateblue1]Reading [italic]Jump Interval Size[/].[/]</value>
+    </data>
+    <data name="Reading_Manual_Layer_Jump_Start_LBA" xml:space="preserve">
+        <value>[slateblue1]Reading [italic]Manual Layer Jump Start LBA[/].[/]</value>
+    </data>
     <data name="Reading_ADdress_In_Pregroove" xml:space="preserve">
         <value>[slateblue1]Reading [italic]ADdress In Pregroove[/].[/]</value>
     </data>

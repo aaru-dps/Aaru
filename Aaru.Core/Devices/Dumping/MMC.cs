@@ -1013,6 +1013,105 @@ partial class Dump
 #endregion Writable Blu-ray only
         }
 
+        switch(dskType)
+        {
+#region DVD-R DL, DVD-RW DL, DVD+R DL and DVD+RW DL
+
+            case MediaType.DVDPRDL:
+            case MediaType.DVDPRWDL:
+            case MediaType.DVDRDL:
+            case MediaType.DVDRWDL:
+                AaruLogging.WriteLine(Localization.Core.Reading_Layer_Capacity);
+
+                sense = _dev.ReadDiscStructure(out cmdBuf,
+                                               out _,
+                                               MmcDiscStructureMediaType.Dvd,
+                                               0,
+                                               0,
+                                               MmcDiscStructureFormat.DvdrLayerCapacity,
+                                               0,
+                                               _dev.Timeout,
+                                               out _);
+
+                if(!sense)
+                {
+                    tmpBuf = new byte[cmdBuf.Length - 4];
+                    Array.Copy(cmdBuf, 4, tmpBuf, 0, cmdBuf.Length - 4);
+                    mediaTags.Add(MediaTagType.DVDDL_LayerCapacity, tmpBuf);
+                }
+
+                break;
+
+#endregion DVD-R DL, DVD-RW DL, DVD+R DL and DVD+RW DL
+        }
+
+        switch(dskType)
+        {
+#region DVD-R DL
+
+            case MediaType.DVDRDL:
+                AaruLogging.WriteLine(Localization.Core.Reading_Middle_Zone_Start);
+
+                sense = _dev.ReadDiscStructure(out cmdBuf,
+                                               out _,
+                                               MmcDiscStructureMediaType.Dvd,
+                                               0,
+                                               0,
+                                               MmcDiscStructureFormat.MiddleZoneStart,
+                                               0,
+                                               _dev.Timeout,
+                                               out _);
+
+                if(!sense)
+                {
+                    tmpBuf = new byte[cmdBuf.Length - 4];
+                    Array.Copy(cmdBuf, 4, tmpBuf, 0, cmdBuf.Length - 4);
+                    mediaTags.Add(MediaTagType.DVDDL_MiddleZoneAddress, tmpBuf);
+                }
+
+                AaruLogging.WriteLine(Localization.Core.Reading_Jump_Interval_Size);
+
+                sense = _dev.ReadDiscStructure(out cmdBuf,
+                                               out _,
+                                               MmcDiscStructureMediaType.Dvd,
+                                               0,
+                                               0,
+                                               MmcDiscStructureFormat.JumpIntervalSize,
+                                               0,
+                                               _dev.Timeout,
+                                               out _);
+
+                if(!sense)
+                {
+                    tmpBuf = new byte[cmdBuf.Length - 4];
+                    Array.Copy(cmdBuf, 4, tmpBuf, 0, cmdBuf.Length - 4);
+                    mediaTags.Add(MediaTagType.DVDDL_JumpIntervalSize, tmpBuf);
+                }
+
+                AaruLogging.WriteLine(Localization.Core.Reading_Manual_Layer_Jump_Start_LBA);
+
+                sense = _dev.ReadDiscStructure(out cmdBuf,
+                                               out _,
+                                               MmcDiscStructureMediaType.Dvd,
+                                               0,
+                                               0,
+                                               MmcDiscStructureFormat.ManualLayerJumpStartLba,
+                                               0,
+                                               _dev.Timeout,
+                                               out _);
+
+                if(!sense)
+                {
+                    tmpBuf = new byte[cmdBuf.Length - 4];
+                    Array.Copy(cmdBuf, 4, tmpBuf, 0, cmdBuf.Length - 4);
+                    mediaTags.Add(MediaTagType.DVDDL_ManualLayerJumpLBA, tmpBuf);
+                }
+
+                break;
+
+#endregion DVD-R DL
+        }
+
         if(isXbox)
         {
             Xgd(mediaTags, dskType);
