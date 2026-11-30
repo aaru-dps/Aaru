@@ -454,49 +454,7 @@ public sealed partial class Vhd
 
         if(_dynamic)
         {
-            if(ArrayHelpers.ArrayIsNullOrEmpty(data))
-            {
-                for(var i = 0; i < length; i++)
-                {
-                    // Block number for BAT searching
-                    var blockNumber = (uint)Math.Floor(sectorAddress / (_thisDynamic.BlockSize / 512.0));
-
-                    // Block not allocated, bail out
-                    if(_blockAllocationTable[blockNumber] == 0xFFFFFFFF) continue;
-
-                    if(_blockInCache && _cachedBlockNumber != blockNumber)
-                    {
-                        Flush();
-
-                        _cachedBlockPosition    = Swapping.Swap(_blockAllocationTable[blockNumber]) * 512L;
-                        _writingStream.Position = _cachedBlockPosition;
-                        _writingStream.EnsureRead(_cachedBlock, 0, _cachedBlock.Length);
-                        _blockInCache      = true;
-                        _cachedBlockNumber = blockNumber;
-                    }
-
-                    // Sector number inside of block
-                    var  sectorInBlock = (uint)(sectorAddress % (_thisDynamic.BlockSize / 512));
-                    var  bitmapByte    = (int)Math.Floor((double)sectorInBlock          / 8);
-                    var  bitmapBit     = (int)(sectorInBlock % 8);
-                    var  mask          = (byte)(1 << 7 - bitmapBit);
-                    bool dirty         = (_cachedBlock[bitmapByte] & mask) == mask;
-
-                    if(!dirty) continue;
-
-                    //Clear bitmap
-                    _cachedBlock[bitmapByte] &= (byte)~mask;
-
-                    // A for loop allows the compiler to optimize to SIMD automatically
-                    for(long j = _bitmapSize * 512 + sectorInBlock * 512;
-                        j < _bitmapSize * 512 + sectorInBlock * 512 + 512;
-                        j++)
-                        _cachedBlock[j] = 0;
-                }
-
-                return true;
-            }
-
+            // WriteSector clears sectors written with zeros, loading their block when it is allocated
             for(var i = 0; i < length; i++)
             {
                 if(!WriteSector(data[(i * 512)..(i * 512 + 512)], sectorAddress + (ulong)i, false, sectorStatus[i]))
