@@ -237,22 +237,24 @@ public sealed partial class VMware
                 {
                     var newExtent = new Extent
                     {
-                        Access = matchExtent.Groups["access"].Value
+                        Access   = matchExtent.Groups["access"].Value,
+                        Filename = matchExtent.Groups["filename"].Value,
+                        Type     = matchExtent.Groups["type"].Value
                     };
 
-                    if(!embedded)
+                    // ZERO extents have no data, so like QEMU and VirtualBox no file is opened for them
+                    if(embedded)
+                        newExtent.Filter = imageFilter;
+                    else if(newExtent.Type != "ZERO")
                     {
                         newExtent.Filter =
                             PluginRegister.Singleton.GetFilter(Path.Combine(Path.GetDirectoryName(imageFilter.BasePath),
-                                                                            matchExtent.Groups["filename"].Value));
+                                                                            newExtent.Filename));
                     }
-                    else
-                        newExtent.Filter = imageFilter;
 
                     // Both are 64-bit in QEMU and VirtualBox, extents can be larger than 2 TiB
                     ulong.TryParse(matchExtent.Groups["offset"].Value,  out newExtent.Offset);
                     ulong.TryParse(matchExtent.Groups["sectors"].Value, out newExtent.Sectors);
-                    newExtent.Type = matchExtent.Groups["type"].Value;
 
                     AaruLogging.Debug(MODULE_NAME,
                                       "{0} {1} {2} \"{3}\" {4}",
@@ -332,6 +334,8 @@ public sealed partial class VMware
         {
             Extent extent = _extents[extentStart];
 
+            if(extent.Type == "ZERO") continue;
+
             if(extent.Filter == null)
             {
                 AaruLogging.Error(string.Format(Localization.Extent_file_0_not_found, extent.Filename));
@@ -346,7 +350,7 @@ public sealed partial class VMware
                 return ErrorNumber.InvalidArgument;
             }
 
-            if(extent.Type is "FLAT" or "ZERO" or "VMFS") continue;
+            if(extent.Type is "FLAT" or "VMFS") continue;
 
             // Each sparse extent has its own header, grain directory and grain tables. Same as QEMU, SPARSE and
             // VMFSSPARSE extents can be either COWD or hosted sparse extents, told apart by their magic

@@ -65,8 +65,9 @@ public sealed partial class VMware
     const string REGEX_CID_PARENT     = @"^\s*parentCID\s*=\s*(?<cid>[0123456789abcdef]{8})$";
     const string REGEX_TYPE =
         """^\s*createType\s*=\s*\"(?<type>custom|monolithicSparse|monolithicFlat|twoGbMaxExtentSparse|twoGbMaxExtentFlat|fullDevice|partitionedDevice|vmfs|vmfsPreallocated|vmfsEagerZeroedThick|vmfsThin|vmfsSparse|seSparse|vmfsRDM|vmfsRawDeviceMap|vmfsRDMP|vmfsPassthroughRawDeviceMap|vmfsRaw|streamOptimized)\"$""";
+    /// <summary>ZERO extents have no file name in VirtualBox, but older descriptors may still have one</summary>
     const string REGEX_EXTENT =
-        """^\s*(?<access>(RW|RDONLY|NOACCESS))\s+(?<sectors>\d+)\s+(?<type>(FLAT|SPARSE|ZERO|VMFS|VMFSSPARSE|SESPARSE|VMFSRDM|VMFSRAW))\s+\"(?<filename>.+)\"(\s*(?<offset>\d+))?$""";
+        """^\s*(?<access>(RW|RDONLY|NOACCESS))\s+(?<sectors>\d+)\s+((?<type>ZERO)(\s+\"(?<filename>.+)\"(\s*(?<offset>\d+))?)?\s*|(?<type>(FLAT|SPARSE|VMFS|VMFSSPARSE|SESPARSE|VMFSRDM|VMFSRAW))\s+\"(?<filename>.+)\"(\s*(?<offset>\d+))?)$""";
     const    string REGEX_DDB_TYPE = """^\s*ddb\.adapterType\s*=\s*\"(?<type>ide|buslogic|lsilogic|legacyESX)\"$""";
     const    string REGEX_DDB_SECTORS = """^\s*ddb\.geometry\.sectors\s*=\s*\"(?<sectors>\d+)\"$""";
     const    string REGEX_DDB_HEADS = """^\s*ddb\.geometry\.heads\s*=\s*\"(?<heads>\d+)\"$""";
