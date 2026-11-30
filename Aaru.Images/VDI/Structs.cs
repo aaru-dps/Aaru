@@ -79,4 +79,37 @@ public sealed partial class Vdi
     }
 
 #endregion
+
+#region Nested type: HeaderV0
+
+    /// <summary>VDI version 0 disk image header, little-endian, as VirtualBox's VDIPREHEADER plus VDIHEADER0</summary>
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    struct HeaderV0
+    {
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 64)]
+        public string creator;
+        /// <summary>Magic, <see cref="Vdi.VDI_MAGIC" /></summary>
+        public uint magic;
+        /// <summary>Minor version, low half of the little-endian version number</summary>
+        public ushort minorVersion;
+        /// <summary>Major version, high half of the little-endian version number</summary>
+        public ushort majorVersion;
+        public VdiImageType  imageType;
+        public VdiImageFlags imageFlags;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]
+        public string comments;
+        public uint  cylinders;
+        public uint  heads;
+        public uint  spt;
+        public uint  sectorSize;
+        public ulong size;
+        public uint  blockSize;
+        public uint  blocks;
+        public uint  allocatedBlocks;
+        public Guid  uuid;
+        public Guid  snapshotUuid;
+        public Guid  linkUuid;
+    }
+
+#endregion
 }

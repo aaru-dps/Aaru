@@ -37,7 +37,6 @@ using Aaru.CommonTypes.Structs;
 
 namespace Aaru.Images;
 
-// TODO: Support version 0
 /// <inheritdoc />
 /// <summary>Implements reading and writing VirtualBox disk images</summary>
 public sealed partial class Vdi : IWritableImage

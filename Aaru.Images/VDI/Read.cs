@@ -60,6 +60,22 @@ public sealed partial class Vdi
         stream.EnsureRead(vHdrB, 0, Marshal.SizeOf<Header>());
         _vHdr = Marshal.ByteArrayToStructureLittleEndian<Header>(vHdrB);
 
+        switch(_vHdr.majorVersion)
+        {
+            // Same versions VirtualBox accepts
+            case 0 when _vHdr.minorVersion == 2:
+                _vHdr = ConvertHeaderV0(Marshal.ByteArrayToStructureLittleEndian<HeaderV0>(vHdrB));
+
+                break;
+            case 1:
+                break;
+            default:
+                AaruLogging.Error(string.Format(Localization.Image_version_0_not_recognized,
+                                                $"{_vHdr.majorVersion}.{_vHdr.minorVersion}"));
+
+                return ErrorNumber.NotSupported;
+        }
+
         AaruLogging.Debug(MODULE_NAME, "vHdr.creator = {0}", _vHdr.creator);
         AaruLogging.Debug(MODULE_NAME, "vHdr.magic = {0}",   _vHdr.magic);
 
@@ -237,6 +253,38 @@ public sealed partial class Vdi
     }
 
 #endregion
+
+    /// <summary>Converts a version 0 header to the version 1 layout, the same way VirtualBox handles both.</summary>
+    /// <param name="v0">Version 0 header</param>
+    /// <returns>Equivalent version 1 header</returns>
+    static Header ConvertHeaderV0(HeaderV0 v0)
+    {
+        // The block map follows the header, and the data follows the block map
+        uint offsetBlocks = (uint)Marshal.SizeOf<HeaderV0>();
+
+        return new Header
+        {
+            creator         = v0.creator,
+            magic           = v0.magic,
+            minorVersion    = v0.minorVersion,
+            majorVersion    = v0.majorVersion,
+            headerSize      = (int)offsetBlocks - 72,
+            imageType       = v0.imageType,
+            comments        = v0.comments,
+            offsetBlocks    = offsetBlocks,
+            offsetData      = offsetBlocks + v0.blocks * 4,
+            cylinders       = v0.cylinders,
+            heads           = v0.heads,
+            spt             = v0.spt,
+            sectorSize      = v0.sectorSize,
+            size            = v0.size,
+            blockSize       = v0.blockSize,
+            blocks          = v0.blocks,
+            allocatedBlocks = v0.allocatedBlocks,
+            uuid            = v0.uuid,
+            snapshotUuid    = v0.snapshotUuid
+        };
+    }
 
     /// <summary>Reads a whole image block, from the cache when possible.</summary>
     /// <param name="index">Index of the block in the image block map.</param>
