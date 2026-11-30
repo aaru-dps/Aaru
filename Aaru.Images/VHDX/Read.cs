@@ -94,33 +94,43 @@ public sealed partial class Vhdx
 
         if(errno != ErrorNumber.NoError) return errno;
 
-        stream.Seek(192 * 1024, SeekOrigin.Begin);
-        var vRegTableB = new byte[Marshal.SizeOf<RegionTableHeader>()];
-        stream.EnsureRead(vRegTableB, 0, Marshal.SizeOf<RegionTableHeader>());
-        _vRegHdr = Marshal.ByteArrayToStructureLittleEndian<RegionTableHeader>(vRegTableB);
+        // Two copies, the first one with a correct signature, entry count and CRC-32C is used, as QEMU and VirtualBox
+        // check the checksum too
+        byte[] regionTable = null;
 
-        if(_vRegHdr.signature != VHDX_REGION_SIG)
+        foreach(long regionOffset in (long[])[192 * 1024, 256 * 1024])
         {
-            stream.Seek(256 * 1024, SeekOrigin.Begin);
-            vRegTableB = new byte[Marshal.SizeOf<RegionTableHeader>()];
-            stream.EnsureRead(vRegTableB, 0, Marshal.SizeOf<RegionTableHeader>());
-            _vRegHdr = Marshal.ByteArrayToStructureLittleEndian<RegionTableHeader>(vRegTableB);
+            byte[] table = new byte[REGION_TABLE_SIZE];
+            stream.Seek(regionOffset, SeekOrigin.Begin);
+            stream.EnsureRead(table, 0, table.Length);
+            RegionTableHeader tableHeader = Marshal.ByteArrayToStructureLittleEndian<RegionTableHeader>(table);
 
-            if(_vRegHdr.signature != VHDX_REGION_SIG)
-            {
-                AaruLogging.Error(Localization.VHDX_region_table_not_found);
+            if(tableHeader.signature != VHDX_REGION_SIG                    ||
+               tableHeader.entries   > MAX_REGION_ENTRIES                  ||
+               tableHeader.checksum  != Crc32C(table, 4))
+                continue;
 
-                return ErrorNumber.InvalidArgument;
-            }
+            regionTable = table;
+            _vRegHdr    = tableHeader;
+
+            break;
+        }
+
+        if(regionTable is null)
+        {
+            AaruLogging.Error(Localization.VHDX_region_table_not_found);
+
+            return ErrorNumber.InvalidArgument;
         }
 
         _vRegs = new RegionTableEntry[_vRegHdr.entries];
+        int regionEntrySize = Marshal.SizeOf<RegionTableEntry>();
 
         for(var i = 0; i < _vRegs.Length; i++)
         {
-            var vRegB = new byte[System.Runtime.InteropServices.Marshal.SizeOf(_vRegs[i])];
-            stream.EnsureRead(vRegB, 0, System.Runtime.InteropServices.Marshal.SizeOf(_vRegs[i]));
-            _vRegs[i] = Marshal.ByteArrayToStructureLittleEndian<RegionTableEntry>(vRegB);
+            _vRegs[i] = Marshal.ByteArrayToStructureLittleEndian<RegionTableEntry>(regionTable,
+                Marshal.SizeOf<RegionTableHeader>() + i * regionEntrySize,
+                regionEntrySize);
 
             if(_vRegs[i].guid == _batGuid)
                 _batOffset = (long)_vRegs[i].offset;

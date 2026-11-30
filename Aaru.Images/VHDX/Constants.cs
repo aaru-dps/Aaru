@@ -62,6 +62,10 @@ public sealed partial class Vhdx
     const int LOG_ENTRY_HEADER_SIZE = 64;
     const int LOG_DESCRIPTOR_SIZE   = 32;
 
+    /// <summary>Region tables are 64 KiB, including the checksum</summary>
+    const int REGION_TABLE_SIZE = 65536;
+    const int MAX_REGION_ENTRIES = 2047;
+
     /// <summary>Headers are 4 KiB, including the checksum</summary>
     const int HEADER_SIZE = 4096;
 
