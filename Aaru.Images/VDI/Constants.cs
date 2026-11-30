@@ -48,4 +48,6 @@ public sealed partial class Vdi
 
     const uint MAX_CACHE_SIZE     = 16777216;
     const uint DEFAULT_BLOCK_SIZE = 1048576;
+    /// <summary>Alignment of the block map and data, same as VirtualBox</summary>
+    const uint DATA_ALIGNMENT = 1048576;
 }

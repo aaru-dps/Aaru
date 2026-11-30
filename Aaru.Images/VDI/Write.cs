@@ -111,12 +111,19 @@ public sealed partial class Vdi
 
         if(sectors * sectorSize % DEFAULT_BLOCK_SIZE > 0) ibmEntries++;
 
-        uint headerSectors = 1 + ibmEntries * 4 / sectorSize;
+        // Same layout as VirtualBox: block map and data each start at the next 1 MiB boundary
+        uint  offsetBlocks = AlignUp((uint)Marshal.SizeOf<Header>(), DATA_ALIGNMENT);
+        ulong offsetData   = AlignUp(offsetBlocks + (ulong)ibmEntries * 4, DATA_ALIGNMENT);
 
-        if(ibmEntries * 4 % sectorSize != 0) headerSectors++;
+        if(offsetData > uint.MaxValue)
+        {
+            ErrorMessage = Localization.Too_many_sectors_for_selected_cluster_size;
+
+            return false;
+        }
 
         _ibm                    = new uint[ibmEntries];
-        _currentWritingPosition = headerSectors * sectorSize;
+        _currentWritingPosition = offsetData;
 
         _vHdr = new Header
         {
@@ -126,8 +133,8 @@ public sealed partial class Vdi
             minorVersion = 1,
             headerSize   = Marshal.SizeOf<Header>() - 72,
             imageType    = VdiImageType.Normal,
-            offsetBlocks = sectorSize,
-            offsetData   = (uint)_currentWritingPosition,
+            offsetBlocks = offsetBlocks,
+            offsetData   = (uint)offsetData,
             sectorSize   = sectorSize,
             size         = sectors * sectorSize,
 
@@ -335,6 +342,24 @@ public sealed partial class Vdi
         ErrorMessage = "";
 
         return true;
+    }
+
+    /// <summary>Rounds a value up to the next multiple of the alignment</summary>
+    /// <param name="value">Value to round</param>
+    /// <param name="alignment">Alignment, must be a power of two</param>
+    /// <returns>Aligned value</returns>
+    static uint AlignUp(uint value, uint alignment)
+    {
+        return (uint)AlignUp((ulong)value, alignment);
+    }
+
+    /// <summary>Rounds a value up to the next multiple of the alignment</summary>
+    /// <param name="value">Value to round</param>
+    /// <param name="alignment">Alignment, must be a power of two</param>
+    /// <returns>Aligned value</returns>
+    static ulong AlignUp(ulong value, uint alignment)
+    {
+        return value + alignment - 1 & ~((ulong)alignment - 1);
     }
 
     /// <inheritdoc />
