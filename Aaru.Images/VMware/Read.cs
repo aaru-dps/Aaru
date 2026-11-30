@@ -242,14 +242,13 @@ public sealed partial class VMware
                         Type     = matchExtent.Groups["type"].Value
                     };
 
-                    // ZERO extents have no data, so like QEMU and VirtualBox no file is opened for them
+                    // Files are opened once the image type is known, as raw device images may point to devices
                     if(embedded)
                         newExtent.Filter = imageFilter;
                     else if(newExtent.Type != "ZERO")
                     {
-                        newExtent.Filter =
-                            PluginRegister.Singleton.GetFilter(Path.Combine(Path.GetDirectoryName(imageFilter.BasePath),
-                                                                            newExtent.Filename));
+                        newExtent.Filename =
+                            Path.Combine(Path.GetDirectoryName(imageFilter.BasePath), newExtent.Filename);
                     }
 
                     // Both are 64-bit in QEMU and VirtualBox, extents can be larger than 2 TiB
@@ -298,6 +297,8 @@ public sealed partial class VMware
             return ErrorNumber.InvalidArgument;
         }
 
+        bool rawDevice = false;
+
         switch(_imageType)
         {
             case VM_TYPE_MONO_SPARSE:  //"monolithicSparse";
@@ -314,6 +315,9 @@ public sealed partial class VMware
                 break;
             case VM_TYPE_FULL_DEVICE: //"fullDevice";
             case VM_TYPE_PART_DEVICE: //"partitionedDevice";
+                rawDevice = true;
+
+                break;
             case VMFS_TYPE_RDM:       //"vmfsRDM";
             case VMFS_TYPE_RDM_OLD:   //"vmfsRawDeviceMap";
             case VMFS_TYPE_RDMP:      //"vmfsRDMP";
@@ -334,7 +338,26 @@ public sealed partial class VMware
         {
             Extent extent = _extents[extentStart];
 
+            // ZERO extents have no data, so like QEMU and VirtualBox no file is opened for them
             if(extent.Type == "ZERO") continue;
+
+            // VirtualBox's raw disk images can be read when their extents were copied to files. Devices have no length.
+            if(rawDevice && extent.Filter == null)
+            {
+                var extentFile = new FileInfo(extent.Filename);
+
+                if(extent.Type != "FLAT" ||
+                   !extentFile.Exists   ||
+                   extentFile.Length < (long)((extent.Offset + extent.Sectors) * SECTOR_SIZE))
+                {
+                    AaruLogging.Error(Localization.Raw_device_image_files_are_not_supported);
+
+                    return ErrorNumber.NotSupported;
+                }
+            }
+
+            extent.Filter         ??= PluginRegister.Singleton.GetFilter(extent.Filename);
+            _extents[extentStart] =   extent;
 
             if(extent.Filter == null)
             {
