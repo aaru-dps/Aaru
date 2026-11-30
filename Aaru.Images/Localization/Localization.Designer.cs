@@ -1458,6 +1458,12 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string BW5_track_0_user_data_only_file_unsupported_type_1 {
+            get {
+                return ResourceManager.GetString("BW5_track_0_user_data_only_file_unsupported_type_1", resourceCulture);
+            }
+        }
+
         internal static string BlindWrite5_found_unknown_subchannel_size_0 {
             get {
                 return ResourceManager.GetString("BlindWrite5_found_unknown_subchannel_size_0", resourceCulture);

@@ -733,6 +733,9 @@
     <data name="Cannot_find_data_file_0" xml:space="preserve">
     <value>Cannot find data file {0}</value>
   </data>
+    <data name="BW5_track_0_user_data_only_file_unsupported_type_1" xml:space="preserve">
+    <value>BlindWrite5 track {0} uses a data file with only user data, which is not supported for tracks of type {1}</value>
+  </data>
     <data name="BlindWrite5_found_unknown_subchannel_size_0" xml:space="preserve">
     <value>BlindWrite5 found unknown subchannel size: {0}</value>
   </data>

@@ -705,6 +705,7 @@ public sealed partial class BlindWrite5
 
         ulong offsetBytes = 0;
         _offsetMap = new Dictionary<uint, ulong>();
+        _sectorBuilder = new SectorBuilder();
         var  isDvd        = false;
         byte firstSession = byte.MaxValue;
         byte lastSession  = 0;
@@ -835,10 +836,24 @@ public sealed partial class BlindWrite5
                 track.StartSector = (ulong)(trk.startLba + trk.pregap);
                 track.EndSector   = (ulong)(trk.sectors + trk.startLba) - 1;
 
+                // Sector the track starts at once the pregap is applied below
+                long trackStart = track.StartSector >= trk.pregap
+                                      ? (long)(track.StartSector - trk.pregap)
+                                      : (long)track.StartSector;
+
                 var fileCharsForThisTrack = _filePaths
                                            .Where(chars => trk.startLba               >= chars.StartLba &&
                                                            trk.startLba + trk.sectors <= chars.StartLba + chars.Sectors)
                                            .ToList();
+
+                // Data files with only user data (e.g. ISO) do not contain the pregap of the first track
+                if(fileCharsForThisTrack.Count == 0)
+                {
+                    fileCharsForThisTrack = _filePaths.Where(chars => trk.startLba + trk.pregap >= chars.StartLba &&
+                                                                      trk.startLba   + trk.sectors <=
+                                                                      chars.StartLba + chars.Sectors)
+                                                      .ToList();
+                }
 
                 if(fileCharsForThisTrack.Count == 0 &&
                    _filePaths.Any(static f => string.Equals(Path.GetExtension(f.FilePath),
@@ -1067,13 +1082,17 @@ public sealed partial class BlindWrite5
                         track.Filter = chars.FileFilter;
                         track.File   = chars.FileFilter.Filename;
 
-                        if(trk.startLba >= 0)
+                        track.FileOffset = (ulong)((trackStart - chars.StartLba) * chars.SectorSize) + chars.Offset;
+
+                        if(chars.SectorSize == 2048 &&
+                           trk.type is not (TrackType.Mode1 or TrackType.Mode2F1 or TrackType.Dvd))
                         {
-                            track.FileOffset = (ulong)((trk.startLba - chars.StartLba) * chars.SectorSize) +
-                                               chars.Offset;
+                            AaruLogging.Error(Localization.BW5_track_0_user_data_only_file_unsupported_type_1,
+                                              trk.point,
+                                              trk.type);
+
+                            return ErrorNumber.NotSupported;
                         }
-                        else
-                            track.FileOffset = (ulong)(trk.startLba * -1 * chars.SectorSize);
 
                         track.FileType = "BINARY";
 
@@ -1578,6 +1597,15 @@ public sealed partial class BlindWrite5
                 return ErrorNumber.NotSupported;
         }
 
+        // Data file only contains user data
+        if(chars.SectorSize == 2048)
+        {
+            mode2        = false;
+            sectorOffset = 0;
+            sectorSize   = 2048;
+            sectorSkip   = 0;
+        }
+
         switch(chars.Subchannel)
         {
             case TrackSubchannelType.None:
@@ -2080,6 +2108,21 @@ public sealed partial class BlindWrite5
                 return ErrorNumber.NotSupported;
         }
 
+        // Data file only contains user data, so take the tag from the reconstructed sector
+        if(chars.SectorSize == 2048)
+        {
+            ErrorNumber errno = ReadSectorsLong(sectorAddress, length, track, out byte[] longBuffer, out _);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            buffer = new byte[sectorSize * length];
+
+            for(var i = 0; i < length; i++)
+                Array.Copy(longBuffer, i * 2352 + sectorOffset, buffer, i * sectorSize, sectorSize);
+
+            return ErrorNumber.NoError;
+        }
+
         if(tag != SectorTagType.CdSectorSubchannel)
         {
             switch(chars.Subchannel)
@@ -2227,6 +2270,9 @@ public sealed partial class BlindWrite5
                 return ErrorNumber.NotSupported;
         }
 
+        if(chars.SectorSize == 2048 && aaruTrack.Type != CommonTypes.Enums.TrackType.Data)
+            return ReadCookedSectorsLong(aaruTrack, sectorAddress, length, out buffer);
+
         switch(chars.Subchannel)
         {
             case TrackSubchannelType.None:
@@ -2264,6 +2310,64 @@ public sealed partial class BlindWrite5
                 br.BaseStream.Seek(sectorSkip, SeekOrigin.Current);
                 Array.Copy(sector, 0, buffer, i * sectorSize, sectorSize);
             }
+        }
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Reads sectors from a data file that only contains user data, generating sync, header, subheader, EDC and ECC
+    /// </summary>
+    /// <param name="aaruTrack">Track the sectors belong to</param>
+    /// <param name="sectorAddress">First sector, relative to the start of the track</param>
+    /// <param name="length">How many sectors to read</param>
+    /// <param name="buffer">Full 2352 bytes sectors</param>
+    /// <returns>Error number</returns>
+    ErrorNumber ReadCookedSectorsLong(Track aaruTrack, ulong sectorAddress, uint length, out byte[] buffer)
+    {
+        buffer = null;
+
+        int userDataOffset;
+
+        switch(aaruTrack.Type)
+        {
+            case CommonTypes.Enums.TrackType.CdMode1:
+                userDataOffset = 16;
+
+                break;
+            case CommonTypes.Enums.TrackType.CdMode2Form1:
+                userDataOffset = 24;
+
+                break;
+            default:
+                return ErrorNumber.NotSupported;
+        }
+
+        _imageStream = aaruTrack.Filter.GetDataForkStream();
+        _imageStream.Seek((long)aaruTrack.FileOffset + (long)(sectorAddress * 2048), SeekOrigin.Begin);
+
+        var userData = new byte[2048 * length];
+        _imageStream.EnsureRead(userData, 0, userData.Length);
+
+        buffer = new byte[2352 * length];
+        var fullSector = new byte[2352];
+
+        for(uint i = 0; i < length; i++)
+        {
+            Array.Clear(fullSector);
+            Array.Copy(userData, i * 2048, fullSector, userDataOffset, 2048);
+
+            if(aaruTrack.Type == CommonTypes.Enums.TrackType.CdMode2Form1)
+            {
+                fullSector[18] = 0x08;
+                fullSector[22] = 0x08;
+            }
+
+            var lba = (long)(sectorAddress + aaruTrack.StartSector + i);
+
+            _sectorBuilder.ReconstructPrefix(fullSector, aaruTrack.Type, lba);
+            _sectorBuilder.ReconstructEcc(fullSector, aaruTrack.Type);
+            Array.Copy(fullSector, 0, buffer, i * 2352, 2352);
         }
 
         return ErrorNumber.NoError;

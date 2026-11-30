@@ -34,6 +34,7 @@ using System.Collections.Generic;
 using System.IO;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
+using Aaru.Decoders.CD;
 
 namespace Aaru.Images;
 
@@ -62,6 +63,7 @@ public sealed partial class BlindWrite5 : IOpticalMediaImage
     Dictionary<uint, ulong>       _offsetMap;
     byte[]                        _pfi;
     byte[]                        _pma;
+    SectorBuilder                 _sectorBuilder;
     Dictionary<uint, byte>        _trackFlags;
     byte[]                        _unkBlock;
 

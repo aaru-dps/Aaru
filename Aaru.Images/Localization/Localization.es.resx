@@ -100,6 +100,9 @@
     <data name="BlindWrite4_Name" xml:space="preserve">
     <value>BlindWrite 4</value>
   </data>
+    <data name="BW5_track_0_user_data_only_file_unsupported_type_1" xml:space="preserve">
+    <value>La pista {0} de BlindWrite5 usa un fichero de datos con sólo datos de usuario, lo que no está soportado para pistas de tipo {1}</value>
+  </data>
     <data name="BlindWrite5_found_unknown_subchannel_size_0" xml:space="preserve">
     <value>BlindWrite 5 encontró un tamaño de subcanal desconocido: {0}</value>
   </data>
