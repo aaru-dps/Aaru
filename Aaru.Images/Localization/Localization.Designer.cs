@@ -5775,6 +5775,30 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string VHDX_log_is_invalid_offset_0_length_1_version_2 {
+            get {
+                return ResourceManager.GetString("VHDX_log_is_invalid_offset_0_length_1_version_2", resourceCulture);
+            }
+        }
+
+        internal static string VHDX_log_has_no_valid_entries_nothing_to_replay {
+            get {
+                return ResourceManager.GetString("VHDX_log_has_no_valid_entries_nothing_to_replay", resourceCulture);
+            }
+        }
+
+        internal static string VHDX_file_is_shorter_than_its_log_says_it_has_been_truncated {
+            get {
+                return ResourceManager.GetString("VHDX_file_is_shorter_than_its_log_says_it_has_been_truncated", resourceCulture);
+            }
+        }
+
+        internal static string Replayed_0_VHDX_log_entries_up_to_sequence_1 {
+            get {
+                return ResourceManager.GetString("Replayed_0_VHDX_log_entries_up_to_sequence_1", resourceCulture);
+            }
+        }
+
         internal static string VHDX_region_table_not_found {
             get {
                 return ResourceManager.GetString("VHDX_region_table_not_found", resourceCulture);

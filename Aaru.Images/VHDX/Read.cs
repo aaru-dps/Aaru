@@ -89,6 +89,11 @@ public sealed partial class Vhdx
             return ErrorNumber.InvalidArgument;
         }
 
+        // Everything but the headers and the log is read with the log replayed
+        ErrorNumber errno = ReplayLog(stream, out stream);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
         stream.Seek(192 * 1024, SeekOrigin.Begin);
         var vRegTableB = new byte[Marshal.SizeOf<RegionTableHeader>()];
         stream.EnsureRead(vRegTableB, 0, Marshal.SizeOf<RegionTableHeader>());

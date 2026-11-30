@@ -2895,6 +2895,18 @@
     <data name="VHDX_header_not_found" xml:space="preserve">
     <value>VHDX header not found</value>
   </data>
+    <data name="VHDX_log_is_invalid_offset_0_length_1_version_2" xml:space="preserve">
+    <value>Image log is invalid (offset {0}, length {1}, version {2}), cannot be replayed.</value>
+  </data>
+    <data name="VHDX_log_has_no_valid_entries_nothing_to_replay" xml:space="preserve">
+    <value>Image log has no valid entries, nothing to replay.</value>
+  </data>
+    <data name="VHDX_file_is_shorter_than_its_log_says_it_has_been_truncated" xml:space="preserve">
+    <value>Image file is shorter than its log says, it has been truncated.</value>
+  </data>
+    <data name="Replayed_0_VHDX_log_entries_up_to_sequence_1" xml:space="preserve">
+    <value>Replayed {0} log entries, up to sequence {1}.</value>
+  </data>
     <data name="VHDX_region_table_not_found" xml:space="preserve">
     <value>VHDX region table not found</value>
   </data>

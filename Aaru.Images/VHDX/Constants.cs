@@ -49,6 +49,19 @@ public sealed partial class Vhdx
     const string VOLUME_PATH_KEY         = "volume_path";
     const string ABSOLUTE_WIN32_PATH_KEY = "absolute_win32_path";
 
+    /// <summary>Log entry signature, "loge"</summary>
+    const uint LOG_ENTRY_SIG = 0x65676F6C;
+    /// <summary>Log zero descriptor signature, "zero"</summary>
+    const uint LOG_ZERO_SIG = 0x6F72657A;
+    /// <summary>Log data descriptor signature, "desc"</summary>
+    const uint LOG_DESCRIPTOR_SIG = 0x63736564;
+    /// <summary>Log data sector signature, "data"</summary>
+    const uint LOG_DATA_SIG = 0x61746164;
+    /// <summary>Log sectors, and every write the log replays, are 4 KiB</summary>
+    const int LOG_SECTOR_SIZE = 4096;
+    const int LOG_ENTRY_HEADER_SIZE = 64;
+    const int LOG_DESCRIPTOR_SIZE   = 32;
+
     /// <summary>Headers are 4 KiB, including the checksum</summary>
     const int HEADER_SIZE = 4096;
 

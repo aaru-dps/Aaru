@@ -2856,6 +2856,18 @@
     <data name="VHDX_header_not_found" xml:space="preserve">
     <value>La cabecera de VHDX no se pudo encontrar</value>
   </data>
+    <data name="VHDX_log_is_invalid_offset_0_length_1_version_2" xml:space="preserve">
+    <value>El registro de la imagen no es válido (desplazamiento {0}, longitud {1}, versión {2}), no se puede reproducir.</value>
+  </data>
+    <data name="VHDX_log_has_no_valid_entries_nothing_to_replay" xml:space="preserve">
+    <value>El registro de la imagen no tiene entradas válidas, no hay nada que reproducir.</value>
+  </data>
+    <data name="VHDX_file_is_shorter_than_its_log_says_it_has_been_truncated" xml:space="preserve">
+    <value>El fichero de imagen es más corto de lo que dice su registro, ha sido truncado.</value>
+  </data>
+    <data name="Replayed_0_VHDX_log_entries_up_to_sequence_1" xml:space="preserve">
+    <value>Reproducidas {0} entradas del registro, hasta la secuencia {1}.</value>
+  </data>
     <data name="Vhdx_Name" xml:space="preserve">
     <value>Microsoft VHDX</value>
   </data>
