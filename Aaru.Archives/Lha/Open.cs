@@ -454,7 +454,8 @@ public sealed partial class Lha
 
         if(lastSlash < 0) return;
 
-        entry.DirectoryPath = normalized[..lastSlash];
+        // Keep the root of absolute paths, an empty directory would drop it
+        entry.DirectoryPath = lastSlash == 0 ? "/" : normalized[..lastSlash];
         entry.Filename      = normalized[(lastSlash + 1)..];
     }
 
