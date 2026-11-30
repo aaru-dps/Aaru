@@ -62,7 +62,8 @@ public sealed partial class StuffIt
 
             if(nameLen > 31) nameLen = 31;
 
-            string name = _encoding.GetString(entryHeader, 3, nameLen);
+            // Mac names can contain '/' but not ':', swap it so it is not taken as a path separator
+            string name = _encoding.GetString(entryHeader, 3, nameLen).Replace('/', ':');
 
             var rsrcLength   = BigEndianBitConverter.ToUInt32(entryHeader, 84);
             var dataLength   = BigEndianBitConverter.ToUInt32(entryHeader, 88);
