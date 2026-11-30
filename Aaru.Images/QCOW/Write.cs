@@ -235,12 +235,13 @@ public sealed partial class Qcow
 
         if(offset == 0)
         {
-            offset = (ulong)_writingStream.Length;
-            var cluster = new byte[_clusterSize];
+            // Round to cluster size, as QEMU does
+            offset = (ulong)((_writingStream.Length + _clusterSize - 1) / _clusterSize * _clusterSize);
+            byte[] cluster = new byte[_clusterSize];
             entry = BigEndianBitConverter.GetBytes(offset);
             _writingStream.Seek((long)(_l1Table[l1Off] + l2Off * 8), SeekOrigin.Begin);
             _writingStream.Write(entry, 0, 8);
-            _writingStream.Seek(0, SeekOrigin.End);
+            _writingStream.Position = (long)offset;
             _writingStream.Write(cluster, 0, cluster.Length);
         }
 
