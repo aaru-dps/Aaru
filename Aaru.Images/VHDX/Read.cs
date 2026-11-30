@@ -340,97 +340,61 @@ public sealed partial class Vhdx
         if((_vFileParms.flags & FILE_FLAGS_HAS_PARENT) == FILE_FLAGS_HAS_PARENT &&
            _vParHdr.locatorType                        == _parentTypeVhdxGuid)
         {
-            _parentImage = new Vhdx();
-            var parentWorks = false;
+            // Keys and values are at offsets from the start of the parent locator item
+            Dictionary<string, string> locators = new(StringComparer.OrdinalIgnoreCase);
 
             foreach(ParentLocatorEntry parentEntry in _vPars)
             {
-                // Keys and values are at offsets from the start of the parent locator item
+                byte[] key   = new byte[parentEntry.keyLength];
+                byte[] value = new byte[parentEntry.valueLength];
                 stream.Seek(parentEntry.keyOffset + parentOff + _metadataOffset, SeekOrigin.Begin);
-                var tmpKey = new byte[parentEntry.keyLength];
-                stream.EnsureRead(tmpKey, 0, tmpKey.Length);
-                string entryType = Encoding.Unicode.GetString(tmpKey);
+                stream.EnsureRead(key, 0, key.Length);
+                stream.Seek(parentEntry.valueOffset + parentOff + _metadataOffset, SeekOrigin.Begin);
+                stream.EnsureRead(value, 0, value.Length);
 
-                IFilter parentFilter;
+                // Windows paths, possibly NUL terminated
+                locators[Encoding.Unicode.GetString(key).TrimEnd('\0')] =
+                    Encoding.Unicode.GetString(value).TrimEnd('\0');
+            }
 
-                if(string.Equals(entryType, RELATIVE_PATH_KEY, StringComparison.OrdinalIgnoreCase))
+            // Same order as the specification: relative path, volume path and then absolute path. Volume and absolute
+            // paths are useless as-is on another machine, so the file with that name next to the child image is tried.
+            List<string> candidates = [];
+
+            if(locators.TryGetValue(RELATIVE_PATH_KEY, out string relativePath))
+                candidates.Add(relativePath.Replace('\\', Path.DirectorySeparatorChar));
+
+            foreach(string key in (string[])[VOLUME_PATH_KEY, ABSOLUTE_WIN32_PATH_KEY])
+            {
+                if(!locators.TryGetValue(key, out string absolutePath)) continue;
+
+                string filename = absolutePath[(absolutePath.LastIndexOfAny(['/', '\\']) + 1)..];
+
+                if(filename.Length > 0) candidates.Add(filename);
+            }
+
+            bool parentWorks = false;
+
+            foreach(string candidate in candidates)
+            {
+                try
                 {
-                    stream.Seek(parentEntry.valueOffset + parentOff + _metadataOffset, SeekOrigin.Begin);
-                    var tmpVal = new byte[parentEntry.valueLength];
-                    stream.EnsureRead(tmpVal, 0, tmpVal.Length);
+                    IFilter parentFilter =
+                        PluginRegister.Singleton.GetFilter(Path.Combine(imageFilter.ParentFolder, candidate));
 
-                    // Locators are Windows paths, possibly NUL terminated
-                    string entryValue = Encoding.Unicode.GetString(tmpVal)
-                                                .TrimEnd('\0')
-                                                .Replace('\\', Path.DirectorySeparatorChar);
+                    if(parentFilter == null) continue;
 
-                    try
-                    {
-                        parentFilter =
-                            PluginRegister.Singleton.GetFilter(Path.Combine(imageFilter.ParentFolder, entryValue));
+                    _parentImage = new Vhdx();
 
-                        if(parentFilter != null && _parentImage.Open(parentFilter) == ErrorNumber.NoError)
-                        {
-                            parentWorks = true;
+                    if(_parentImage.Open(parentFilter) != ErrorNumber.NoError) continue;
 
-                            break;
-                        }
-                    }
-                    catch(Exception ex)
-                    {
-                        SentrySdk.CaptureException(ex);
-                        parentWorks = false;
-                    }
+                    parentWorks = true;
 
-                    string relEntry = Path.Combine(Path.GetDirectoryName(imageFilter.Path), entryValue);
-
-                    try
-                    {
-                        parentFilter =
-                            PluginRegister.Singleton.GetFilter(Path.Combine(imageFilter.ParentFolder, relEntry));
-
-                        if(parentFilter == null || _parentImage.Open(parentFilter) != ErrorNumber.NoError) continue;
-
-                        parentWorks = true;
-
-                        break;
-                    }
-                    catch(Exception ex)
-                    {
-                        // ignored
-                        SentrySdk.CaptureException(ex);
-                    }
+                    break;
                 }
-                else if(string.Equals(entryType, VOLUME_PATH_KEY,         StringComparison.OrdinalIgnoreCase) ||
-                        string.Equals(entryType, ABSOLUTE_WIN32_PATH_KEY, StringComparison.OrdinalIgnoreCase))
+                catch(Exception ex)
                 {
-                    stream.Seek(parentEntry.valueOffset + parentOff + _metadataOffset, SeekOrigin.Begin);
-                    var tmpVal = new byte[parentEntry.valueLength];
-                    stream.EnsureRead(tmpVal, 0, tmpVal.Length);
-
-                    // Absolute Windows path, useless as-is on another machine: try the file next to the child image
-                    string entryValue = Encoding.Unicode.GetString(tmpVal).TrimEnd('\0');
-
-                    string filename = entryValue[(entryValue.LastIndexOfAny(['/', '\\']) + 1)..];
-
-                    if(filename.Length == 0) continue;
-
-                    try
-                    {
-                        parentFilter =
-                            PluginRegister.Singleton.GetFilter(Path.Combine(imageFilter.ParentFolder, filename));
-
-                        if(parentFilter == null || _parentImage.Open(parentFilter) != ErrorNumber.NoError) continue;
-
-                        parentWorks = true;
-
-                        break;
-                    }
-                    catch(Exception ex)
-                    {
-                        // ignored
-                        SentrySdk.CaptureException(ex);
-                    }
+                    SentrySdk.CaptureException(ex);
                 }
             }
 
