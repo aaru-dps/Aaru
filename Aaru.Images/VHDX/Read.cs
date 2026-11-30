@@ -459,7 +459,9 @@ public sealed partial class Vhdx
 
             _sectorBitmapPointers = new ulong[sectorBitmapBlocks];
 
-            batEntries = (long)_dataBlocks + sectorBitmapBlocks;
+            // Each chunk has all its payload entries, even past the end of the disk, followed by its sector bitmap
+            // entry
+            batEntries = sectorBitmapBlocks * (_chunkRatio + 1);
         }
         else
             batEntries = (long)(_dataBlocks + (_dataBlocks - 1) / (ulong)_chunkRatio);
@@ -476,7 +478,7 @@ public sealed partial class Vhdx
         ulong block       = 0;
         long  bitmapIndex = 0;
 
-        for(long fileEntry = 0; block < _dataBlocks && fileEntry < batEntries; fileEntry++)
+        for(long fileEntry = 0; fileEntry < batEntries; fileEntry++)
         {
             if(readChunks == _chunkRatio)
             {
@@ -487,7 +489,10 @@ public sealed partial class Vhdx
             }
             else
             {
-                _blockAllocationTable[block++] = BitConverter.ToUInt64(batB, (int)(fileEntry * 8));
+                // Entries past the last block of the disk are padding
+                if(block < _dataBlocks)
+                    _blockAllocationTable[block++] = BitConverter.ToUInt64(batB, (int)(fileEntry * 8));
+
                 readChunks++;
             }
         }
