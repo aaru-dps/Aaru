@@ -285,7 +285,7 @@ public sealed partial class Qcow2
             _writingStream.Write(cluster, 0, cluster.Length);
         }
 
-        _writingStream.Seek((long)(refBlockOffset + refCountBlockIndex), SeekOrigin.Begin);
+        _writingStream.Seek((long)(refBlockOffset + refCountBlockIndex * 2), SeekOrigin.Begin);
 
         _writingStream.Write([0, 1], 0, 2);
 
