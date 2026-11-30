@@ -618,7 +618,9 @@ public sealed class OffsetStream : Stream
     /// <inheritdoc />
     public override int Read(byte[] buffer, int offset, int count)
     {
-        if(_baseStream.Position + count > _streamEnd + 1) count = (int)(_streamEnd - _baseStream.Position);
+        // End is the last readable position, so it is still readable
+        if(_baseStream.Position + count > _streamEnd + 1)
+            count = (int)Math.Max(0, _streamEnd + 1 - _baseStream.Position);
 
         return _baseStream.EnsureRead(buffer, offset, count);
     }
