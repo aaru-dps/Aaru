@@ -149,65 +149,9 @@ public sealed partial class Parallels
     }
 
     /// <inheritdoc />
-    public bool WriteSector(byte[] data, ulong sectorAddress, bool negative, SectorStatus sectorStatus)
-    {
-        if(!IsWriting)
-        {
-            ErrorMessage = Localization.Tried_to_write_on_a_non_writable_image;
+    public bool WriteSector(byte[] data, ulong sectorAddress, bool negative, SectorStatus sectorStatus) =>
+        WriteSectors(data, sectorAddress, negative, 1, [sectorStatus]);
 
-            return false;
-        }
-
-        if(negative)
-        {
-            ErrorMessage = Localization.Unsupported_feature;
-
-            return false;
-        }
-
-        if(data.Length != 512)
-        {
-            ErrorMessage = Localization.Incorrect_data_size;
-
-            return false;
-        }
-
-        if(sectorAddress >= _imageInfo.Sectors)
-        {
-            ErrorMessage = Localization.Tried_to_write_past_image_size;
-
-            return false;
-        }
-
-        ulong index  = sectorAddress / _pHdr.cluster_size;
-        ulong secOff = sectorAddress % _pHdr.cluster_size;
-
-        uint batOff = _bat[index];
-
-        // Zeros in a cluster that was never written need nothing, but must replace data in one that was
-        if(batOff == 0 && ArrayHelpers.ArrayIsNullOrEmpty(data)) return true;
-
-        ulong batUnit = _extended ? _pHdr.cluster_size * 512UL : 512UL;
-
-        if(batOff == 0)
-        {
-            batOff                  =  (uint)((ulong)_currentWritingPosition / batUnit);
-            _bat[index]             =  batOff;
-            _currentWritingPosition += _pHdr.cluster_size * 512L;
-        }
-
-        ulong imageOff = batOff * batUnit;
-
-        _writingStream.Seek((long)imageOff,     SeekOrigin.Begin);
-        _writingStream.Seek((long)secOff * 512, SeekOrigin.Current);
-        _writingStream.Write(data, 0, data.Length);
-
-        ErrorMessage = "";
-
-        return true;
-    }
-
-    // TODO: This can be optimized
     /// <inheritdoc />
     public bool WriteSectors(byte[] data, ulong sectorAddress, bool negative, uint length, SectorStatus[] sectorStatus)
     {
@@ -225,7 +169,7 @@ public sealed partial class Parallels
             return false;
         }
 
-        if(data.Length % 512 != 0)
+        if(data.LongLength != length * 512L)
         {
             ErrorMessage = Localization.Incorrect_data_size;
 
@@ -239,12 +183,40 @@ public sealed partial class Parallels
             return false;
         }
 
-        for(uint i = 0; i < length; i++)
-        {
-            var tmp = new byte[512];
-            Array.Copy(data, i * 512, tmp, 0, 512);
+        ulong clusterSectors = _pHdr.cluster_size;
+        ulong batUnit        = _extended ? clusterSectors * 512 : 512UL;
+        uint  done           = 0;
 
-            if(!WriteSector(tmp, sectorAddress + i, false, sectorStatus[i])) return false;
+        // Runs that stay inside one cluster
+        while(done < length)
+        {
+            ulong sector    = sectorAddress + done;
+            ulong index     = sector / clusterSectors;
+            ulong secOff    = sector % clusterSectors;
+            var   count     = (uint)Math.Min(length - done, clusterSectors - secOff);
+            int   byteOff   = (int)(done  * 512);
+            int   byteCount = (int)(count * 512);
+            uint  batOff    = _bat[index];
+
+            if(batOff == 0)
+            {
+                // Zeros in a cluster that was never written need nothing
+                if(data.AsSpan(byteOff, byteCount).IndexOfAnyExcept((byte)0) < 0)
+                {
+                    done += count;
+
+                    continue;
+                }
+
+                batOff                  =  (uint)((ulong)_currentWritingPosition / batUnit);
+                _bat[index]             =  batOff;
+                _currentWritingPosition += (long)(clusterSectors * 512);
+            }
+
+            _writingStream.Seek((long)(batOff * batUnit + secOff * 512), SeekOrigin.Begin);
+            _writingStream.Write(data, byteOff, byteCount);
+
+            done += count;
         }
 
         ErrorMessage = "";
