@@ -434,6 +434,15 @@
     <data name="Error_decompressing_grain_at_sector_0" xml:space="preserve">
     <value>Error descomprimiendo el grano en el sector {0}.</value>
   </data>
+    <data name="Unsupported_SESPARSE_extent_parameters" xml:space="preserve">
+    <value>Parámetros del extent SESPARSE no soportados.</value>
+  </data>
+    <data name="SESPARSE_extent_is_dirty_journal_replay_is_not_supported" xml:space="preserve">
+    <value>El extent SESPARSE está sucio, reproducir su diario no está soportado.</value>
+  </data>
+    <data name="Invalid_grain_table_entry_0" xml:space="preserve">
+    <value>Entrada de tabla de granos 0x{0:X16} no válida.</value>
+  </data>
     <data name="Compressed_images_are_not_supported" xml:space="preserve">
     <value>Las imágenes comprimidas no están soportadas.</value>
   </data>

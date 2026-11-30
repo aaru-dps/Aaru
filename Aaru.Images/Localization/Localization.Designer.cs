@@ -5955,6 +5955,24 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string Unsupported_SESPARSE_extent_parameters {
+            get {
+                return ResourceManager.GetString("Unsupported_SESPARSE_extent_parameters", resourceCulture);
+            }
+        }
+
+        internal static string SESPARSE_extent_is_dirty_journal_replay_is_not_supported {
+            get {
+                return ResourceManager.GetString("SESPARSE_extent_is_dirty_journal_replay_is_not_supported", resourceCulture);
+            }
+        }
+
+        internal static string Invalid_grain_table_entry_0 {
+            get {
+                return ResourceManager.GetString("Invalid_grain_table_entry_0", resourceCulture);
+            }
+        }
+
         internal static string There_are_sparse_extents_but_there_is_no_header_to_find_the_grain_tables_cannot_proceed {
             get {
                 return ResourceManager.GetString("There_are_sparse_extents_but_there_is_no_header_to_find_the_grain_tables_cannot_p" +

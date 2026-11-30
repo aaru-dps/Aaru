@@ -124,4 +124,58 @@ public sealed partial class VMware
     }
 
 #endregion
+
+#region Nested type: SeSparseConstHeader
+
+    /// <summary>ESXi SESPARSE extent constant header, little-endian, as QEMU's VMDKSESparseConstHeader</summary>
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    readonly struct SeSparseConstHeader
+    {
+        public readonly ulong magic;
+        public readonly ulong version;
+        public readonly ulong capacity;
+        public readonly ulong grainSize;
+        public readonly ulong grainTableSize;
+        public readonly ulong flags;
+        public readonly ulong reserved1;
+        public readonly ulong reserved2;
+        public readonly ulong reserved3;
+        public readonly ulong reserved4;
+        public readonly ulong volatileHeaderOffset;
+        public readonly ulong volatileHeaderSize;
+        public readonly ulong journalHeaderOffset;
+        public readonly ulong journalHeaderSize;
+        public readonly ulong journalOffset;
+        public readonly ulong journalSize;
+        public readonly ulong grainDirOffset;
+        public readonly ulong grainDirSize;
+        public readonly ulong grainTablesOffset;
+        public readonly ulong grainTablesSize;
+        public readonly ulong freeBitmapOffset;
+        public readonly ulong freeBitmapSize;
+        public readonly ulong backmapOffset;
+        public readonly ulong backmapSize;
+        public readonly ulong grainsOffset;
+        public readonly ulong grainsSize;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 304)]
+        public readonly byte[] padding;
+    }
+
+#endregion
+
+#region Nested type: SeSparseVolatileHeader
+
+    /// <summary>ESXi SESPARSE extent volatile header, little-endian, as QEMU's VMDKSESparseVolatileHeader</summary>
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    readonly struct SeSparseVolatileHeader
+    {
+        public readonly ulong magic;
+        public readonly ulong freeGtNumber;
+        public readonly ulong nextTxnSeqNumber;
+        public readonly ulong replayJournal;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 480)]
+        public readonly byte[] padding;
+    }
+
+#endregion
 }

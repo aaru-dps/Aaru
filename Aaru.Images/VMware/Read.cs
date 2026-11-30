@@ -306,6 +306,7 @@ public sealed partial class VMware
             case VMFS_TYPE_ZERO:       //"vmfsEagerZeroedThick";
             case VMFS_TYPE_THIN:       //"vmfsThin";
             case VMFS_TYPE_SPARSE:     //"vmfsSparse";
+            case VMFS_TYPE_SESPARSE:   //"seSparse";
             case VMFS_TYPE:            //"vmfs";
             case VM_TYPE_STREAM:       //"streamOptimized";
                 break;
@@ -347,8 +348,11 @@ public sealed partial class VMware
 
             if(extent.Type is "FLAT" or "ZERO" or "VMFS") continue;
 
-            // Each sparse extent has its own header, grain directory and grain tables
-            ErrorNumber errno = cowD ? OpenCowExtent(ref extent) : OpenSparseExtent(ref extent);
+            // Each sparse extent has its own header, grain directory and grain tables. Same as QEMU, SPARSE and
+            // VMFSSPARSE extents can be either COWD or hosted sparse extents, told apart by their magic
+            ErrorNumber errno = extent.Type == "SESPARSE"           ? OpenSeSparseExtent(ref extent) :
+                                cowD || ReadMagic(extent) == VMWARE_COW_MAGIC ? OpenCowExtent(ref extent) :
+                                                                                OpenSparseExtent(ref extent);
 
             if(errno != ErrorNumber.NoError) return errno;
 
@@ -726,6 +730,168 @@ public sealed partial class VMware
 
         // Same as QEMU, COWD grain tables always have 4096 entries
         extent.GrainTable = ReadGrainTables(extentStream, cowHdr.gdOffset, cowHdr.numGDEntries, COW_GT_ENTRIES);
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>Reads the magic at the start of an extent</summary>
+    /// <param name="extent">Extent</param>
+    /// <returns>Little-endian magic, 0 if the extent is too small</returns>
+    static uint ReadMagic(Extent extent)
+    {
+        Stream extentStream = extent.Filter.GetDataForkStream();
+
+        if(extentStream.Length < 4) return 0;
+
+        byte[] magic = new byte[4];
+        extentStream.Seek(0, SeekOrigin.Begin);
+        extentStream.EnsureRead(magic, 0, 4);
+
+        return BitConverter.ToUInt32(magic, 0);
+    }
+
+    /// <summary>Reads the headers and grain tables of an ESXi SESPARSE extent, the same way QEMU does</summary>
+    /// <param name="extent">Extent, gets its grain size and grain table set</param>
+    /// <returns>Error number indicating success or failure</returns>
+    ErrorNumber OpenSeSparseExtent(ref Extent extent)
+    {
+        Stream extentStream = extent.Filter.GetDataForkStream();
+
+        if(extentStream.Length < SECTOR_SIZE * 2)
+        {
+            AaruLogging.Error(string.Format(Localization.Extent_0_is_too_small, extent.Filename));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        byte[] hdrB = new byte[Marshal.SizeOf<SeSparseConstHeader>()];
+        extentStream.Seek(0, SeekOrigin.Begin);
+        extentStream.EnsureRead(hdrB, 0, hdrB.Length);
+        SeSparseConstHeader hdr = Marshal.ByteArrayToStructureLittleEndian<SeSparseConstHeader>(hdrB);
+
+        AaruLogging.Debug(MODULE_NAME, "seHdr.version = 0x{0:X16}",     hdr.version);
+        AaruLogging.Debug(MODULE_NAME, "seHdr.capacity = {0}",          hdr.capacity);
+        AaruLogging.Debug(MODULE_NAME, "seHdr.grainSize = {0}",         hdr.grainSize);
+        AaruLogging.Debug(MODULE_NAME, "seHdr.grainTableSize = {0}",    hdr.grainTableSize);
+        AaruLogging.Debug(MODULE_NAME, "seHdr.grainDirOffset = {0}",    hdr.grainDirOffset);
+        AaruLogging.Debug(MODULE_NAME, "seHdr.grainDirSize = {0}",      hdr.grainDirSize);
+        AaruLogging.Debug(MODULE_NAME, "seHdr.grainTablesOffset = {0}", hdr.grainTablesOffset);
+        AaruLogging.Debug(MODULE_NAME, "seHdr.grainsOffset = {0}",      hdr.grainsOffset);
+
+        if(hdr.magic != SESPARSE_CONST_MAGIC)
+        {
+            AaruLogging.Error(string.Format(Localization._0_is_not_an_VMware_extent, extent.Filter.Filename));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        // Same strict checks as QEMU, the format is not documented
+        if(hdr.version        != SESPARSE_VERSION ||
+           hdr.grainSize      != 8                ||
+           hdr.grainTableSize != 64               ||
+           hdr.flags          != 0                ||
+           hdr.reserved1      != 0                ||
+           hdr.reserved2      != 0                ||
+           hdr.reserved3      != 0                ||
+           hdr.reserved4      != 0)
+        {
+            AaruLogging.Error(Localization.Unsupported_SESPARSE_extent_parameters);
+
+            return ErrorNumber.NotSupported;
+        }
+
+        if(hdr.capacity < extent.Sectors)
+        {
+            AaruLogging.Error(string.Format(Localization.Extent_contains_incorrect_number_of_sectors_0_1_were_expected,
+                                            hdr.capacity,
+                                            extent.Sectors));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        byte[] volB = new byte[Marshal.SizeOf<SeSparseVolatileHeader>()];
+        extentStream.Seek((long)(hdr.volatileHeaderOffset * SECTOR_SIZE), SeekOrigin.Begin);
+        extentStream.EnsureRead(volB, 0, volB.Length);
+        SeSparseVolatileHeader vol = Marshal.ByteArrayToStructureLittleEndian<SeSparseVolatileHeader>(volB);
+
+        if(vol.magic != SESPARSE_VOLATILE_MAGIC)
+        {
+            AaruLogging.Error(string.Format(Localization._0_is_not_an_VMware_extent, extent.Filter.Filename));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        if(vol.replayJournal != 0)
+        {
+            AaruLogging.Error(Localization.SESPARSE_extent_is_dirty_journal_replay_is_not_supported);
+
+            return ErrorNumber.NotSupported;
+        }
+
+        ulong gdEntries = hdr.grainDirSize   * SECTOR_SIZE / 8;
+        ulong gtEntries = hdr.grainTableSize * SECTOR_SIZE / 8;
+
+        AaruLogging.Debug(MODULE_NAME, Localization.Reading_grain_directory);
+
+        byte[] gdBytes = new byte[gdEntries * 8];
+        extentStream.Seek((long)(hdr.grainDirOffset * SECTOR_SIZE), SeekOrigin.Begin);
+        extentStream.EnsureRead(gdBytes, 0, gdBytes.Length);
+        ulong[] gd = MemoryMarshal.Cast<byte, ulong>(gdBytes).ToArray();
+
+        AaruLogging.Debug(MODULE_NAME, Localization.Reading_grain_tables);
+
+        ulong[] table   = new ulong[gdEntries * gtEntries];
+        byte[]  gtBytes = new byte[gtEntries * 8];
+
+        for(ulong i = 0; i < gdEntries; i++)
+        {
+            if(gd[i] == 0) continue;
+
+            // Allocated grain tables have 0x10000000 in the top 32 bits and their index in the bottom 32 bits
+            if((gd[i] & 0xFFFFFFFF00000000) != 0x1000000000000000)
+            {
+                AaruLogging.Error(string.Format(Localization.Invalid_grain_table_entry_0, gd[i]));
+
+                return ErrorNumber.InvalidArgument;
+            }
+
+            ulong gtSector = hdr.grainTablesOffset + (gd[i] & 0xFFFFFFFF) * (ulong)gtBytes.Length / SECTOR_SIZE;
+
+            Array.Clear(gtBytes);
+            extentStream.Seek((long)(gtSector * SECTOR_SIZE), SeekOrigin.Begin);
+            extentStream.EnsureRead(gtBytes, 0, gtBytes.Length);
+
+            ReadOnlySpan<ulong> gt = MemoryMarshal.Cast<byte, ulong>(gtBytes);
+
+            for(ulong j = 0; j < gtEntries; j++)
+            {
+                ulong entry = gt[(int)j];
+
+                // The top nibble is the type of the grain
+                switch(entry & 0xF000000000000000)
+                {
+                    case 0x0000000000000000 when entry == 0:
+                        break;
+                    case 0x1000000000000000: // SCSI unmapped
+                    case 0x2000000000000000: // Zeroes
+                        table[i * gtEntries + j] = ZERO_GRAIN;
+
+                        break;
+                    case 0x3000000000000000:
+                        ulong grain = (entry & 0x0FFF000000000000) >> 48 | (entry & 0x0000FFFFFFFFFFFF) << 12;
+                        table[i * gtEntries + j] = hdr.grainsOffset + grain * hdr.grainSize;
+
+                        break;
+                    default:
+                        AaruLogging.Error(string.Format(Localization.Invalid_grain_table_entry_0, entry));
+
+                        return ErrorNumber.InvalidArgument;
+                }
+            }
+        }
+
+        extent.GrainSize  = hdr.grainSize;
+        extent.GrainTable = table;
 
         return ErrorNumber.NoError;
     }

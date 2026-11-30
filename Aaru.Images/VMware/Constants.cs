@@ -51,6 +51,7 @@ public sealed partial class VMware
     const string VMFS_TYPE_ZERO       = "vmfsEagerZeroedThick";
     const string VMFS_TYPE_THIN       = "vmfsThin";
     const string VMFS_TYPE_SPARSE     = "vmfsSparse";
+    const string VMFS_TYPE_SESPARSE   = "seSparse";
     const string VMFS_TYPE_RDM        = "vmfsRDM";
     const string VMFS_TYPE_RDM_OLD    = "vmfsRawDeviceMap";
     const string VMFS_TYPE_RDMP       = "vmfsRDMP";
@@ -63,9 +64,9 @@ public sealed partial class VMware
     const string REGEX_CID            = @"^\s*CID\s*=\s*(?<cid>[0123456789abcdef]{8})$";
     const string REGEX_CID_PARENT     = @"^\s*parentCID\s*=\s*(?<cid>[0123456789abcdef]{8})$";
     const string REGEX_TYPE =
-        """^\s*createType\s*=\s*\"(?<type>custom|monolithicSparse|monolithicFlat|twoGbMaxExtentSparse|twoGbMaxExtentFlat|fullDevice|partitionedDevice|vmfs|vmfsPreallocated|vmfsEagerZeroedThick|vmfsThin|vmfsSparse|vmfsRDM|vmfsRawDeviceMap|vmfsRDMP|vmfsPassthroughRawDeviceMap|vmfsRaw|streamOptimized)\"$""";
+        """^\s*createType\s*=\s*\"(?<type>custom|monolithicSparse|monolithicFlat|twoGbMaxExtentSparse|twoGbMaxExtentFlat|fullDevice|partitionedDevice|vmfs|vmfsPreallocated|vmfsEagerZeroedThick|vmfsThin|vmfsSparse|seSparse|vmfsRDM|vmfsRawDeviceMap|vmfsRDMP|vmfsPassthroughRawDeviceMap|vmfsRaw|streamOptimized)\"$""";
     const string REGEX_EXTENT =
-        """^\s*(?<access>(RW|RDONLY|NOACCESS))\s+(?<sectors>\d+)\s+(?<type>(FLAT|SPARSE|ZERO|VMFS|VMFSSPARSE|VMFSRDM|VMFSRAW))\s+\"(?<filename>.+)\"(\s*(?<offset>\d+))?$""";
+        """^\s*(?<access>(RW|RDONLY|NOACCESS))\s+(?<sectors>\d+)\s+(?<type>(FLAT|SPARSE|ZERO|VMFS|VMFSSPARSE|SESPARSE|VMFSRDM|VMFSRAW))\s+\"(?<filename>.+)\"(\s*(?<offset>\d+))?$""";
     const    string REGEX_DDB_TYPE = """^\s*ddb\.adapterType\s*=\s*\"(?<type>ide|buslogic|lsilogic|legacyESX)\"$""";
     const    string REGEX_DDB_SECTORS = """^\s*ddb\.geometry\.sectors\s*=\s*\"(?<sectors>\d+)\"$""";
     const    string REGEX_DDB_HEADS = """^\s*ddb\.geometry\.heads\s*=\s*\"(?<heads>\d+)\"$""";
@@ -80,6 +81,11 @@ public sealed partial class VMware
     const    ushort COMPRESSION_DEFLATE = 1;
     /// <summary>Grain directory offset meaning the real header is in the footer, for stream optimized extents</summary>
     const ulong GD_AT_END = 0xFFFFFFFFFFFFFFFF;
+    const ulong SESPARSE_CONST_MAGIC    = 0x00000000CAFEBABE;
+    const ulong SESPARSE_VOLATILE_MAGIC = 0x00000000CAFECAFE;
+    const ulong SESPARSE_VERSION        = 0x0000000200000001;
+    /// <summary>Grain table entry meaning the grain reads as zeros</summary>
+    const ulong ZERO_GRAIN = 1;
     const uint  MARKER_END_OF_STREAM = 0;
     const uint  MARKER_FOOTER = 3;
     /// <summary>Size of the grain marker before compressed data: LBA and compressed size</summary>
