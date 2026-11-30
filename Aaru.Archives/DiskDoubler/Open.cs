@@ -155,7 +155,8 @@ public sealed partial class DiskDoubler
             var nameBuf = new byte[63];
             _stream.ReadExactly(nameBuf, 0, 63);
 
-            string entryName = _encoding.GetString(nameBuf, 0, namelen);
+            // Mac names can contain '/' but not ':', swap it so it is not taken as a path separator
+            string entryName = _encoding.GetString(nameBuf, 0, namelen).Replace('/', ':');
 
             int isDir  = _stream.ReadByte();
             int endDir = _stream.ReadByte();
@@ -352,7 +353,8 @@ public sealed partial class DiskDoubler
             var nameBuf = new byte[31];
             _stream.ReadExactly(nameBuf, 0, 31);
 
-            string entryName = _encoding.GetString(nameBuf, 0, namelen);
+            // Mac names can contain '/' but not ':', swap it so it is not taken as a path separator
+            string entryName = _encoding.GetString(nameBuf, 0, namelen).Replace('/', ':');
 
             var levelBuf = new byte[8];
             _stream.ReadExactly(levelBuf, 0, 8);
