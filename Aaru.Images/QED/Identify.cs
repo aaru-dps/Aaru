@@ -48,8 +48,8 @@ public sealed partial class Qed
 
         if(stream.Length < 512) return false;
 
-        var qHdrB = new byte[68];
-        stream.EnsureRead(qHdrB, 0, 68);
+        byte[] qHdrB = new byte[Marshal.SizeOf<QedHeader>()];
+        stream.EnsureRead(qHdrB, 0, qHdrB.Length);
         _qHdr = Marshal.SpanToStructureLittleEndian<QedHeader>(qHdrB);
 
         return _qHdr.magic == QED_MAGIC;

@@ -55,8 +55,8 @@ public sealed partial class Qed
 
         if(stream.Length < 512) return ErrorNumber.InvalidArgument;
 
-        var qHdrB = new byte[68];
-        stream.EnsureRead(qHdrB, 0, 68);
+        byte[] qHdrB = new byte[Marshal.SizeOf<QedHeader>()];
+        stream.EnsureRead(qHdrB, 0, qHdrB.Length);
         _qHdr = Marshal.SpanToStructureLittleEndian<QedHeader>(qHdrB);
 
         AaruLogging.Debug(MODULE_NAME, "qHdr.magic = 0x{0:X8}",          _qHdr.magic);
@@ -68,8 +68,8 @@ public sealed partial class Qed
         AaruLogging.Debug(MODULE_NAME, "qHdr.autoclear_features = {0}",  _qHdr.autoclear_features);
         AaruLogging.Debug(MODULE_NAME, "qHdr.l1_table_offset = {0}",     _qHdr.l1_table_offset);
         AaruLogging.Debug(MODULE_NAME, "qHdr.image_size = {0}",          _qHdr.image_size);
-        AaruLogging.Debug(MODULE_NAME, "qHdr.backing_file_offset = {0}", _qHdr.backing_file_offset);
-        AaruLogging.Debug(MODULE_NAME, "qHdr.backing_file_size = {0}",   _qHdr.backing_file_size);
+        AaruLogging.Debug(MODULE_NAME, "qHdr.backing_filename_offset = {0}", _qHdr.backing_filename_offset);
+        AaruLogging.Debug(MODULE_NAME, "qHdr.backing_filename_size = {0}",   _qHdr.backing_filename_size);
 
         if(_qHdr.image_size <= 1)
         {

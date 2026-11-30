@@ -62,10 +62,10 @@ public sealed partial class Qed
         public ulong l1_table_offset;
         /// <summary>Image size</summary>
         public ulong image_size;
-        /// <summary>Offset inside file to string containing backing file</summary>
-        public readonly ulong backing_file_offset;
-        /// <summary>Size of <see cref="backing_file_offset" /></summary>
-        public readonly uint backing_file_size;
+        /// <summary>Offset from start of header to string containing backing file</summary>
+        public readonly uint backing_filename_offset;
+        /// <summary>Size of <see cref="backing_filename_offset" /></summary>
+        public readonly uint backing_filename_size;
     }
 
 #endregion
