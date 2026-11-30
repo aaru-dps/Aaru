@@ -76,6 +76,28 @@ public sealed partial class Parallels
         // and QEMU does
         if(!_extended) _pHdr.sectors &= 0xFFFFFFFF;
 
+        // Same checks as QEMU
+        if(_pHdr.version != PARALLELS_VERSION)
+        {
+            AaruLogging.Error(string.Format(Localization.Parallels_unsupported_version_0, _pHdr.version));
+
+            return ErrorNumber.NotSupported;
+        }
+
+        if(_pHdr.cluster_size == 0 || _pHdr.cluster_size > int.MaxValue / 513)
+        {
+            AaruLogging.Error(string.Format(Localization.Parallels_invalid_cluster_size_0, _pHdr.cluster_size));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        if((ulong)_pHdr.bat_entries * _pHdr.cluster_size < _pHdr.sectors)
+        {
+            AaruLogging.Error(Localization.Parallels_BAT_is_too_small_for_the_disk_size);
+
+            return ErrorNumber.InvalidArgument;
+        }
+
         AaruLogging.Debug(MODULE_NAME, Localization.Reading_BAT);
         _bat = new uint[_pHdr.bat_entries];
         var batB = new byte[_pHdr.bat_entries * 4];

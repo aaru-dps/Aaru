@@ -2856,6 +2856,15 @@
     <data name="VHDX_header_not_found" xml:space="preserve">
     <value>La cabecera de VHDX no se pudo encontrar</value>
   </data>
+    <data name="Parallels_unsupported_version_0" xml:space="preserve">
+    <value>Versión {0} de imagen de Parallels no soportada.</value>
+  </data>
+    <data name="Parallels_invalid_cluster_size_0" xml:space="preserve">
+    <value>Tamaño de cluster no válido de {0} sectores.</value>
+  </data>
+    <data name="Parallels_BAT_is_too_small_for_the_disk_size" xml:space="preserve">
+    <value>La tabla de asignación de bloques es demasiado pequeña para el tamaño del disco.</value>
+  </data>
     <data name="Vhdx_Block_size_option" xml:space="preserve">
     <value>Tamaño de bloque, una potencia de 2 entre 1 MiB y 256 MiB. 0 lo elige según el tamaño del disco, como hace QEMU.</value>
   </data>

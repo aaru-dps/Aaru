@@ -5775,6 +5775,24 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string Parallels_unsupported_version_0 {
+            get {
+                return ResourceManager.GetString("Parallels_unsupported_version_0", resourceCulture);
+            }
+        }
+
+        internal static string Parallels_invalid_cluster_size_0 {
+            get {
+                return ResourceManager.GetString("Parallels_invalid_cluster_size_0", resourceCulture);
+            }
+        }
+
+        internal static string Parallels_BAT_is_too_small_for_the_disk_size {
+            get {
+                return ResourceManager.GetString("Parallels_BAT_is_too_small_for_the_disk_size", resourceCulture);
+            }
+        }
+
         internal static string Vhdx_Block_size_option {
             get {
                 return ResourceManager.GetString("Vhdx_Block_size_option", resourceCulture);
