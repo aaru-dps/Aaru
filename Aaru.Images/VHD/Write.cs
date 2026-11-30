@@ -295,7 +295,7 @@ public sealed partial class Vhd
         _thisDynamic = new DynamicDiskHeader
         {
             Cookie          = DYNAMIC_COOKIE,
-            DataOffset      = 0xFFFFFFFF,
+            DataOffset      = 0xFFFFFFFFFFFFFFFF,
             TableOffset     = 512 + 1024,
             HeaderVersion   = VERSION1,
             MaxTableEntries = (uint)numberOfBlocks,
