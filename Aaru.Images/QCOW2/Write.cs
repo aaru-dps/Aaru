@@ -191,6 +191,10 @@ public sealed partial class Qcow2
         byte[] empty = new byte[_qHdr.l1_table_offset + l1TableClusters * clusterSize];
         _writingStream.Write(empty, 0, empty.Length);
 
+        // Header, refcount table and L1 table clusters
+        for(ulong clusterOffset = 0; clusterOffset < (ulong)empty.Length; clusterOffset += clusterSize)
+            SetClusterRefcount(clusterOffset);
+
         IsWriting    = true;
         ErrorMessage = null;
 
@@ -259,6 +263,7 @@ public sealed partial class Qcow2
             var l2TableB = new byte[_l2Size * 8];
             _writingStream.Seek(0, SeekOrigin.End);
             _writingStream.Write(l2TableB, 0, l2TableB.Length);
+            SetClusterRefcount(_l1Table[l1Off]);
         }
 
         _writingStream.Position = (long)_l1Table[l1Off];
@@ -280,14 +285,24 @@ public sealed partial class Qcow2
             _writingStream.Write(entry, 0, 8);
             _writingStream.Seek(0, SeekOrigin.End);
             _writingStream.Write(cluster, 0, cluster.Length);
+            SetClusterRefcount(offset);
         }
 
         _writingStream.Seek((long)(offset + (byteAddress & _sectorMask)), SeekOrigin.Begin);
         _writingStream.Write(data, 0, data.Length);
 
-        int   refCountBlockEntries = _clusterSize * 8 / 16;
-        ulong refCountBlockIndex   = offset       / (ulong)_clusterSize % (ulong)refCountBlockEntries;
-        ulong refCountTableIndex   = offset / (ulong)_clusterSize / (ulong)refCountBlockEntries;
+        ErrorMessage = "";
+
+        return true;
+    }
+
+    /// <summary>Sets the refcount of the cluster at the given offset to 1, allocating its refcount block if needed</summary>
+    /// <param name="offset">Offset of the cluster in the image file</param>
+    void SetClusterRefcount(ulong offset)
+    {
+        ulong refCountBlockEntries = (ulong)_clusterSize * 8 / 16;
+        ulong refCountBlockIndex   = offset / (ulong)_clusterSize % refCountBlockEntries;
+        ulong refCountTableIndex   = offset / (ulong)_clusterSize / refCountBlockEntries;
 
         ulong refBlockOffset = _refCountTable[refCountTableIndex];
 
@@ -295,18 +310,16 @@ public sealed partial class Qcow2
         {
             refBlockOffset                     = (ulong)_writingStream.Length;
             _refCountTable[refCountTableIndex] = refBlockOffset;
-            var cluster = new byte[_clusterSize];
+            byte[] cluster = new byte[_clusterSize];
             _writingStream.Seek(0, SeekOrigin.End);
             _writingStream.Write(cluster, 0, cluster.Length);
+
+            // Refcount blocks are clusters too
+            SetClusterRefcount(refBlockOffset);
         }
 
         _writingStream.Seek((long)(refBlockOffset + refCountBlockIndex * 2), SeekOrigin.Begin);
-
         _writingStream.Write([0, 1], 0, 2);
-
-        ErrorMessage = "";
-
-        return true;
     }
 
     // TODO: This can be optimized
