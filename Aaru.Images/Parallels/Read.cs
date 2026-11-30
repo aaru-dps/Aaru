@@ -98,10 +98,21 @@ public sealed partial class Parallels
         _imageInfo.MetadataMediaType    = MetadataMediaType.BlockMedia;
         _imageInfo.MediaType            = MediaType.GENERIC_HDD;
         _imageInfo.ImageSize            = _pHdr.sectors * 512;
-        _imageInfo.Cylinders            = _pHdr.cylinders;
-        _imageInfo.Heads                = _pHdr.heads;
-        _imageInfo.SectorsPerTrack      = (uint)(_imageInfo.Sectors / _imageInfo.Cylinders / _imageInfo.Heads);
         _imageStream                    = stream;
+
+        // There is no sectors per track field, and small disks have zero cylinders, as QEMU writes them
+        if(_pHdr.cylinders > 0 && _pHdr.heads > 0 && _imageInfo.Sectors / _pHdr.cylinders / _pHdr.heads > 0)
+        {
+            _imageInfo.Cylinders       = _pHdr.cylinders;
+            _imageInfo.Heads           = _pHdr.heads;
+            _imageInfo.SectorsPerTrack = (uint)(_imageInfo.Sectors / _pHdr.cylinders / _pHdr.heads);
+        }
+        else
+        {
+            _imageInfo.Cylinders       = (uint)(_imageInfo.Sectors / 16 / 63);
+            _imageInfo.Heads           = 16;
+            _imageInfo.SectorsPerTrack = 63;
+        }
 
         return ErrorNumber.NoError;
     }
