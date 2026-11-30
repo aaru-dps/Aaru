@@ -304,6 +304,10 @@ public sealed partial class VMware
             return false;
         }
 
+        // Sectors never written must still be inside the extent, VirtualBox refuses to read past its end
+        if(_writingStream.Length < (long)(_imageInfo.Sectors * 512))
+            _writingStream.SetLength((long)(_imageInfo.Sectors * 512));
+
         _writingStream.Flush();
         _writingStream.Close();
 
