@@ -277,12 +277,52 @@ public sealed partial class DiskDoubler
         }
     }
 
+    /// <summary>Parse a DDA2 file entry stored without compression, its forks follow its own header.</summary>
+    void ParseDda2StoredFile(long entryStart, uint totalSize, string parentPath, string name)
+    {
+        var hdr = new byte[DDA2_STORED_HEADER_SIZE];
+        _stream.Position = entryStart;
+        _stream.ReadExactly(hdr, 0, hdr.Length);
+
+        var creation     = BigEndianBitConverter.ToUInt32(hdr, 54);
+        var modification = BigEndianBitConverter.ToUInt32(hdr, 58);
+        var fileType     = BigEndianBitConverter.ToUInt32(hdr, 62);
+        var creator      = BigEndianBitConverter.ToUInt32(hdr, 66);
+        var dataSize     = BigEndianBitConverter.ToUInt32(hdr, 78);
+        var rsrcSize     = BigEndianBitConverter.ToUInt32(hdr, 82);
+
+        // Forks must fit inside the entry
+        if((ulong)DDA2_STORED_HEADER_SIZE + dataSize + rsrcSize > totalSize) return;
+
+        long dataOffset = entryStart + DDA2_STORED_HEADER_SIZE;
+
+        _entries.Add(new Entry
+        {
+            Filename                 = name,
+            DirectoryPath            = parentPath.Length > 0 ? parentPath : null,
+            IsDirectory              = false,
+            DataOffset               = dataSize > 0 ? dataOffset : 0,
+            DataCompressedSize       = dataSize,
+            DataUncompressedSize     = dataSize,
+            ResourceOffset           = dataOffset + dataSize,
+            ResourceCompressedSize   = rsrcSize,
+            ResourceUncompressedSize = rsrcSize,
+            FileType                 = fileType,
+            Creator                  = creator,
+            CreationTime             = DateHandlers.MacToDateTime(creation),
+            ModificationTime         = DateHandlers.MacToDateTime(modification)
+        });
+    }
+
     void ParseDda2()
     {
         // Skip the 58-byte preamble (magic already consumed)
         _stream.Position = 4 + DDA2_PREAMBLE_SIZE;
 
-        var dirParts = new List<string>();
+        // Entries point to their parent folder by id; folders get ids in the order they appear, starting at 2.
+        // The first folder (whose parent is below 2) is the archived folder itself and is not listed.
+        var  folderPaths  = new Dictionary<uint, string>();
+        uint nextFolderId = 2;
 
         while(_stream.Position < _stream.Length)
         {
@@ -317,37 +357,30 @@ public sealed partial class DiskDoubler
             var levelBuf = new byte[8];
             _stream.ReadExactly(levelBuf, 0, 8);
 
-            var dirLevel  = (int)(BigEndianBitConverter.ToUInt32(levelBuf, 0) - 2);
-            var totalSize = BigEndianBitConverter.ToUInt32(levelBuf, 4);
+            uint parentId  = BigEndianBitConverter.ToUInt32(levelBuf, 0);
+            uint totalSize = BigEndianBitConverter.ToUInt32(levelBuf, 4);
 
             // An entry cannot be smaller than its fixed header, and advancing by less would loop forever
-            if(totalSize < 46) break;
+            if(totalSize < DDA2_ENTRY_HEADER_SIZE) break;
 
-            if(dirLevel < 0)
-            {
-                _stream.Position = entryStart + totalSize;
-
-                continue;
-            }
-
-            // Pop directories to match current level
-            while(dirParts.Count > dirLevel) dirParts.RemoveAt(dirParts.Count - 1);
-
-            string currentDir = string.Join("/", dirParts);
+            bool   isRoot     = parentId < 2;
+            string currentDir = isRoot ? "" : folderPaths.GetValueOrDefault(parentId, "");
 
             if((entryType & 0x8000) != 0)
             {
-                // Directory entry
+                // Directory entry, skip 8 bytes
+                _stream.Position += 8;
+
+                var timeBuf = new byte[8];
+                _stream.ReadExactly(timeBuf, 0, 8);
+
+                var creation     = BigEndianBitConverter.ToUInt32(timeBuf, 0);
+                var modification = BigEndianBitConverter.ToUInt32(timeBuf, 4);
+
+                if(isRoot)
+                    folderPaths[nextFolderId++] = "";
+                else
                 {
-                    // Skip 8 bytes
-                    _stream.Position += 8;
-
-                    var timeBuf = new byte[8];
-                    _stream.ReadExactly(timeBuf, 0, 8);
-
-                    var creation     = BigEndianBitConverter.ToUInt32(timeBuf, 0);
-                    var modification = BigEndianBitConverter.ToUInt32(timeBuf, 4);
-
                     var dirEntry = new Entry
                     {
                         Filename         = entryName,
@@ -359,12 +392,12 @@ public sealed partial class DiskDoubler
 
                     _entries.Add(dirEntry);
 
-                    dirParts.Add(entryName);
+                    folderPaths[nextFolderId++] = currentDir.Length > 0 ? currentDir + "/" + entryName : entryName;
                 }
             }
-            else
+            else if(!isRoot)
             {
-                // File entry — skip 10 bytes, then expect 0xabcd0054
+                // File entry — skip 10 bytes, then expect 0xabcd0054 for compressed files
                 _stream.Position += 10;
 
                 var subMagic = new byte[4];
@@ -372,7 +405,10 @@ public sealed partial class DiskDoubler
 
                 var subMagicVal = BigEndianBitConverter.ToUInt32(subMagic, 0);
 
-                if(subMagicVal == MAGIC_SINGLE) ParseFileHeader(currentDir, entryName);
+                if(subMagicVal == MAGIC_SINGLE)
+                    ParseFileHeader(currentDir, entryName);
+                else if(totalSize >= DDA2_STORED_HEADER_SIZE)
+                    ParseDda2StoredFile(entryStart, totalSize, currentDir, entryName);
             }
 
             _stream.Position = entryStart + totalSize;

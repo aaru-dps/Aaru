@@ -23,6 +23,12 @@ public sealed partial class DiskDoubler
     /// <summary>Size of a DDA2 preamble after the 4-byte magic.</summary>
     const int DDA2_PREAMBLE_SIZE = 58;
 
+    /// <summary>Size of the fixed part of a DDA2 entry, including its magic.</summary>
+    const int DDA2_ENTRY_HEADER_SIZE = 46;
+
+    /// <summary>Size of the header of an uncompressed DDA2 file entry, its forks follow it.</summary>
+    const int DDA2_STORED_HEADER_SIZE = 90;
+
     /// <summary>XOR mask byte for methods 1, 2, 4, 5.</summary>
     const byte XOR_MASK = 0x5A;
 
