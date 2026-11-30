@@ -117,7 +117,10 @@ public sealed partial class Qcow2
             version       = version3 ? QCOW_VERSION3 : QCOW_VERSION2,
             size          = sectors * sectorSize,
             cluster_bits  = 16,
-            header_length = (uint)Marshal.SizeOf<Header>()
+            header_length = (uint)Marshal.SizeOf<Header>(),
+
+            // 16-bit refcounts, implied by version 2
+            refcount_order = 4
         };
 
         _clusterSize    = 1 << (int)_qHdr.cluster_bits;
