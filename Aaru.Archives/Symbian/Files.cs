@@ -138,7 +138,7 @@ public sealed partial class Symbian
 
         Stream stream = new OffsetStream(new NonClosableStream(_stream),
                                          _files[entryNumber].pointer,
-                                         _files[entryNumber].pointer + _files[entryNumber].length);
+                                         _files[entryNumber].pointer + _files[entryNumber].length - 1);
 
         ErrorNumber errno;
 
