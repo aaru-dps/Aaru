@@ -20,13 +20,15 @@ public sealed partial class Stfs
 
         int @return = @base + block;
 
-        if(block <= 0xAA) return @return;
+        // Blocks from 0xAA on are past the first level 1 hash table
+        if(block < 0xAA) return @return;
 
         @base = (block + 0x70E4) / 0x70E4;
         if(console) @base <<= blockShift;
         @return += @base;
 
-        if(block <= 0x70E4) return @return;
+        // Blocks from 0x70E4 on are past the first level 2 hash table
+        if(block < 0x70E4) return @return;
 
         @base = (block + 0x4AF768) / 0x4AF768;
         if(console) @base <<= 1;
