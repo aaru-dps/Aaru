@@ -621,8 +621,10 @@ public sealed partial class VMware
             return ErrorNumber.InvalidArgument;
         }
 
-        ulong grains    = extent.Sectors / extentHdr.grainSize + 1;
-        ulong gdEntries = (grains + extentHdr.GTEsPerGT - 1) / extentHdr.GTEsPerGT;
+        // Same as QEMU and VirtualBox
+        ulong sectorsPerGt = extentHdr.GTEsPerGT * extentHdr.grainSize;
+        ulong gdEntries    = (extentHdr.capacity + sectorsPerGt - 1) / sectorsPerGt;
+        ulong grains       = (extentHdr.capacity + extentHdr.grainSize - 1) / extentHdr.grainSize;
 
         ulong gdOffset = (extentHdr.flags & FLAGS_USE_REDUNDANT_TABLE) == FLAGS_USE_REDUNDANT_TABLE
                              ? extentHdr.rgdOffset
