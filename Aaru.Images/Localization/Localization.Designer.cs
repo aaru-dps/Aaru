@@ -5775,6 +5775,12 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string Vhdx_Block_size_option {
+            get {
+                return ResourceManager.GetString("Vhdx_Block_size_option", resourceCulture);
+            }
+        }
+
         internal static string Parent_candidate_0_is_not_the_parent {
             get {
                 return ResourceManager.GetString("Parent_candidate_0_is_not_the_parent", resourceCulture);

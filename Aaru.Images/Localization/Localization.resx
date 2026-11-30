@@ -2895,6 +2895,9 @@
     <data name="VHDX_header_not_found" xml:space="preserve">
     <value>VHDX header not found</value>
   </data>
+    <data name="Vhdx_Block_size_option" xml:space="preserve">
+    <value>Block size, a power of 2 from 1 MiB to 256 MiB. 0 chooses it from the disk size, as QEMU does.</value>
+  </data>
     <data name="Parent_candidate_0_is_not_the_parent" xml:space="preserve">
     <value>Parent candidate {0} is not the parent, its data write GUID does not match.</value>
   </data>

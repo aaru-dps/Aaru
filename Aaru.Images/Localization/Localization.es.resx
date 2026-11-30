@@ -2856,6 +2856,9 @@
     <data name="VHDX_header_not_found" xml:space="preserve">
     <value>La cabecera de VHDX no se pudo encontrar</value>
   </data>
+    <data name="Vhdx_Block_size_option" xml:space="preserve">
+    <value>Tamaño de bloque, una potencia de 2 entre 1 MiB y 256 MiB. 0 lo elige según el tamaño del disco, como hace QEMU.</value>
+  </data>
     <data name="Parent_candidate_0_is_not_the_parent" xml:space="preserve">
     <value>El candidato a padre {0} no es el padre, su GUID de escritura de datos no coincide.</value>
   </data>

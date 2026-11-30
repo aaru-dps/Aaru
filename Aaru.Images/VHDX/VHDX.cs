@@ -41,8 +41,8 @@ using Aaru.CommonTypes.Structs;
 namespace Aaru.Images;
 
 /// <inheritdoc />
-/// <summary>Implements reading Hyper-V disk images</summary>
-public sealed partial class Vhdx : IMediaImage
+/// <summary>Implements reading and writing Hyper-V disk images</summary>
+public sealed partial class Vhdx : IWritableImage
 {
     const string              MODULE_NAME = "VHDX plugin";
     long                      _batOffset;
@@ -73,6 +73,16 @@ public sealed partial class Vhdx : IMediaImage
     ParentLocatorEntry[]      _vPars;
     RegionTableHeader         _vRegHdr;
     RegionTableEntry[]        _vRegs;
+    ulong[]                   _writingBat;
+    long                      _writingBatLength;
+    long                      _writingBatOffset;
+    byte[]                    _writingCache;
+    bool                      _writingCacheDirty;
+    long                      _writingCachedBlock;
+    bool                      _writingDynamic;
+    long                      _writingMetadataOffset;
+    long                      _writingNextOffset;
+    FileStream                _writingStream;
 
     public Vhdx() => _imageInfo = new ImageInfo
     {

@@ -32,14 +32,16 @@
 
 using System;
 using System.Collections.Generic;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
+using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs;
 
 namespace Aaru.Images;
 
 public sealed partial class Vhdx
 {
-#region IMediaImage Members
+#region IWritableImage Members
 
     /// <inheritdoc />
 
@@ -63,6 +65,36 @@ public sealed partial class Vhdx
 
     /// <inheritdoc />
     public Metadata AaruMetadata => null;
+
+    /// <inheritdoc />
+    public IEnumerable<MediaTagType> SupportedMediaTags => [];
+
+    /// <inheritdoc />
+    public IEnumerable<SectorTagType> SupportedSectorTags => [];
+
+    /// <inheritdoc />
+    public IEnumerable<MediaType> SupportedMediaTypes =>
+    [
+        MediaType.GENERIC_HDD, MediaType.Unknown, MediaType.FlashDrive, MediaType.CompactFlash,
+        MediaType.CompactFlashType2, MediaType.PCCardTypeI, MediaType.PCCardTypeII, MediaType.PCCardTypeIII,
+        MediaType.PCCardTypeIV
+    ];
+
+    /// <inheritdoc />
+    public IEnumerable<(string name, Type type, string description, object @default)> SupportedOptions =>
+    [
+        ("dynamic", typeof(bool), Localization.Create_a_dynamic_image, true),
+        ("block_size", typeof(uint), Localization.Vhdx_Block_size_option, 0)
+    ];
+
+    /// <inheritdoc />
+    public IEnumerable<string> KnownExtensions => [".vhdx"];
+
+    /// <inheritdoc />
+    public bool IsWriting { get; private set; }
+
+    /// <inheritdoc />
+    public string ErrorMessage { get; private set; }
 
 #endregion
 }
