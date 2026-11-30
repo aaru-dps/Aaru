@@ -79,11 +79,11 @@ public sealed partial class VMware
     struct Extent
     {
         public string  Access;
-        public uint    Sectors;
+        public ulong   Sectors;
         public string  Type;
         public IFilter Filter;
         public string  Filename;
-        public uint    Offset;
+        public ulong   Offset;
     }
 
 #endregion

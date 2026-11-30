@@ -252,8 +252,9 @@ public sealed partial class VMware
                     else
                         newExtent.Filter = imageFilter;
 
-                    uint.TryParse(matchExtent.Groups["offset"].Value,  out newExtent.Offset);
-                    uint.TryParse(matchExtent.Groups["sectors"].Value, out newExtent.Sectors);
+                    // Both are 64-bit in QEMU and VirtualBox, extents can be larger than 2 TiB
+                    ulong.TryParse(matchExtent.Groups["offset"].Value,  out newExtent.Offset);
+                    ulong.TryParse(matchExtent.Groups["sectors"].Value, out newExtent.Sectors);
                     newExtent.Type = matchExtent.Groups["type"].Value;
 
                     AaruLogging.Debug(MODULE_NAME,
