@@ -284,7 +284,7 @@ public sealed class SubdirectoryViewModel
 
             string outputPath = Path.Combine(folder, filename);
 
-            if(File.Exists(outputPath))
+            if(File.Exists(outputPath) || SymbolicLink.IsSymbolicLink(outputPath))
             {
                 mboxResult = await MessageBoxManager.GetMessageBoxStandard(UI.Existing_file,
                                                                            string
@@ -318,6 +318,28 @@ public sealed class SubdirectoryViewModel
 
                         break;
                 }
+            }
+
+            if(file.Stat.Attributes.HasFlag(FileAttributes.Symlink))
+            {
+                // Timestamps are not set, as setting them would follow the link and change its target instead
+                ErrorNumber linkError =
+                    SymbolicLink.Extract(_model.Plugin, _model.Path + "/" + file.Name, outputPath, out _);
+
+                if(linkError == ErrorNumber.NoError) continue;
+
+                mboxResult = await MessageBoxManager.GetMessageBoxStandard(UI.Error_creating_symbolic_link,
+                                                                           string
+                                                                              .Format(UI
+                                                                                      .Error_0_creating_symbolic_link_continue_Q,
+                                                                                   linkError),
+                                                                           ButtonEnum.YesNo,
+                                                                           Icon.Error)
+                                                    .ShowWindowDialogAsync(_view);
+
+                if(mboxResult == ButtonResult.No) return;
+
+                continue;
             }
 
             try

@@ -6283,4 +6283,25 @@ Probadores:
     <data name="Title_Mounted_device" xml:space="preserve">
         <value>Dispositivo montado</value>
     </data>
+    <data name="Created_symbolic_link_0_pointing_to_1" xml:space="preserve">
+        <value>[slateblue1]Creado enlace simbólico en [blue]{0}[/] apuntando a [teal]{1}[/][/]</value>
+    </data>
+    <data name="Error_0_reading_symbolic_link_1" xml:space="preserve">
+        <value>[red]Error [orange3]{0}[/] leyendo el enlace simbólico [green]{1}[/][/]</value>
+    </data>
+    <data name="Error_0_creating_symbolic_link_1_to_2" xml:space="preserve">
+        <value>[red]Error [orange3]{0}[/] creando el enlace simbólico [green]{1}[/] apuntando a [teal]{2}[/][/]</value>
+    </data>
+    <data name="Cannot_create_symbolic_link_0_output_exists" xml:space="preserve">
+        <value>[red]No se pudo crear el enlace simbólico [green]{0}[/], ya existe[/]</value>
+    </data>
+    <data name="Output_directory_0_is_a_symbolic_link_skipping" xml:space="preserve">
+        <value>[red]El directorio de salida [green]{0}[/] es un enlace simbólico, se omite su contenido[/]</value>
+    </data>
+    <data name="Error_creating_symbolic_link" xml:space="preserve">
+        <value>Error creando enlace simbólico</value>
+    </data>
+    <data name="Error_0_creating_symbolic_link_continue_Q" xml:space="preserve">
+        <value>Error {0} creando enlace simbólico. ¿Desea continuar?</value>
+    </data>
 </root>

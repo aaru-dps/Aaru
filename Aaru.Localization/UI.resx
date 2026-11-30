@@ -6370,4 +6370,25 @@ Do you want to continue?</value>
     <data name="Title_Mounted_device" xml:space="preserve">
         <value>Mounted device</value>
     </data>
+    <data name="Created_symbolic_link_0_pointing_to_1" xml:space="preserve">
+        <value>[slateblue1]Created symbolic link at [blue]{0}[/] pointing to [teal]{1}[/][/]</value>
+    </data>
+    <data name="Error_0_reading_symbolic_link_1" xml:space="preserve">
+        <value>[red]Error [orange3]{0}[/] reading symbolic link [green]{1}[/][/]</value>
+    </data>
+    <data name="Error_0_creating_symbolic_link_1_to_2" xml:space="preserve">
+        <value>[red]Error [orange3]{0}[/] creating symbolic link [green]{1}[/] pointing to [teal]{2}[/][/]</value>
+    </data>
+    <data name="Cannot_create_symbolic_link_0_output_exists" xml:space="preserve">
+        <value>[red]Cannot create symbolic link [green]{0}[/], output exists[/]</value>
+    </data>
+    <data name="Output_directory_0_is_a_symbolic_link_skipping" xml:space="preserve">
+        <value>[red]Output directory [green]{0}[/] is a symbolic link, skipping its contents[/]</value>
+    </data>
+    <data name="Error_creating_symbolic_link" xml:space="preserve">
+        <value>Error creating symbolic link</value>
+    </data>
+    <data name="Error_0_creating_symbolic_link_continue_Q" xml:space="preserve">
+        <value>Error {0} creating symbolic link. Do you want to continue?</value>
+    </data>
 </root>

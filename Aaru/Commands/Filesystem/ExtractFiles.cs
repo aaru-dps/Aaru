@@ -404,6 +404,14 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                                                .Replace('/',  '\\');
                     }
 
+                    // Never follow a symbolic link created earlier, or files could be written outside the output
+                    if(SymbolicLink.IsSymbolicLink(outputPath))
+                    {
+                        AaruLogging.Error(UI.Output_directory_0_is_a_symbolic_link_skipping, Markup.Escape(outputPath));
+
+                        continue;
+                    }
+
                     Directory.CreateDirectory(outputPath);
 
                     AaruLogging.WriteLine(UI.Created_subdirectory_at_0, Markup.Escape(outputPath));
@@ -438,6 +446,13 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                     {
                         SentrySdk.CaptureException(ex);
                     }
+
+                    continue;
+                }
+
+                if(stat.Attributes.HasFlag(FileAttributes.Symlink))
+                {
+                    ExtractSymbolicLink(path, entry, fs, volumeName, outputDir);
 
                     continue;
                 }
@@ -684,6 +699,73 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
         }
 
         fs.CloseDir(node);
+    }
+
+    static void ExtractSymbolicLink(string path, string entry, [NotNull] IReadOnlyFilesystem fs, string volumeName,
+                                    string outputDir)
+    {
+        string outputPath = Path.Combine(outputDir, fs.Metadata.Type, volumeName, path);
+
+        if(RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+        {
+            outputPath = outputPath.Replace('<', '\uFF1C')
+                                   .Replace('>',  '\uFF1E')
+                                   .Replace(':',  '\uFF1A')
+                                   .Replace('\"', '\uFF02')
+                                   .Replace('|',  '\uFF5C')
+                                   .Replace('?',  '\uFF1F')
+                                   .Replace('*',  '\uFF0A')
+                                   .Replace('/',  '\\');
+        }
+
+        Directory.CreateDirectory(outputPath);
+
+        outputPath = RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
+                         ? Path.Combine(outputPath, entry.Replace('/', '\uFF0F').Replace('\\', '\uFF3C'))
+                         : Path.Combine(outputPath, entry);
+
+        if(RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+        {
+            outputPath = outputPath.Replace('<', '\uFF1C')
+                                   .Replace('>',  '\uFF1E')
+                                   .Replace(':',  '\uFF1A')
+                                   .Replace('\"', '\uFF02')
+                                   .Replace('|',  '\uFF5C')
+                                   .Replace('?',  '\uFF1F')
+                                   .Replace('*',  '\uFF0A')
+                                   .Replace('/',  '\\');
+        }
+
+        if(File.Exists(outputPath) || Directory.Exists(outputPath) || SymbolicLink.IsSymbolicLink(outputPath))
+        {
+            AaruLogging.Error(UI.Cannot_create_symbolic_link_0_output_exists, Markup.Escape(entry));
+
+            return;
+        }
+
+        // Timestamps are not set, as setting them would follow the link and change its target instead
+        ErrorNumber error = SymbolicLink.Extract(fs, path + "/" + entry, outputPath, out string target);
+
+        if(error != ErrorNumber.NoError && target is null)
+        {
+            AaruLogging.Error(UI.Error_0_reading_symbolic_link_1, error, Markup.Escape(entry));
+
+            return;
+        }
+
+        if(error != ErrorNumber.NoError)
+        {
+            AaruLogging.Error(UI.Error_0_creating_symbolic_link_1_to_2,
+                              error,
+                              Markup.Escape(outputPath),
+                              Markup.Escape(target));
+
+            return;
+        }
+
+        AaruLogging.WriteLine(UI.Created_symbolic_link_0_pointing_to_1,
+                              Markup.Escape(outputPath),
+                              Markup.Escape(target));
     }
 
 #region Nested type: Settings

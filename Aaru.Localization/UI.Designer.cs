@@ -12575,5 +12575,47 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Created_symbolic_link_0_pointing_to_1 {
+            get {
+                return ResourceManager.GetString("Created_symbolic_link_0_pointing_to_1", resourceCulture);
+            }
+        }
+        
+        public static string Error_0_reading_symbolic_link_1 {
+            get {
+                return ResourceManager.GetString("Error_0_reading_symbolic_link_1", resourceCulture);
+            }
+        }
+        
+        public static string Error_0_creating_symbolic_link_1_to_2 {
+            get {
+                return ResourceManager.GetString("Error_0_creating_symbolic_link_1_to_2", resourceCulture);
+            }
+        }
+        
+        public static string Cannot_create_symbolic_link_0_output_exists {
+            get {
+                return ResourceManager.GetString("Cannot_create_symbolic_link_0_output_exists", resourceCulture);
+            }
+        }
+        
+        public static string Output_directory_0_is_a_symbolic_link_skipping {
+            get {
+                return ResourceManager.GetString("Output_directory_0_is_a_symbolic_link_skipping", resourceCulture);
+            }
+        }
+        
+        public static string Error_creating_symbolic_link {
+            get {
+                return ResourceManager.GetString("Error_creating_symbolic_link", resourceCulture);
+            }
+        }
+        
+        public static string Error_0_creating_symbolic_link_continue_Q {
+            get {
+                return ResourceManager.GetString("Error_0_creating_symbolic_link_continue_Q", resourceCulture);
+            }
+        }
+        
     }
 }
