@@ -110,9 +110,11 @@ public sealed partial class Parallels
 
         if(sectors * sectorSize % DEFAULT_CLUSTER_SIZE > 0) batEntries++;
 
-        // The data area starts in the first sector after the header and the BAT, data_off is in sectors
+        // The data area starts in the first cluster after the header and the BAT, as the specification recommends and
+        // QEMU does. data_off is in sectors.
         long headerBytes   = Marshal.SizeOf<Header>() + batEntries * 4L;
-        var  headerSectors = (uint)((headerBytes + 511) / 512);
+        long dataOffset    = (headerBytes + DEFAULT_CLUSTER_SIZE - 1) / DEFAULT_CLUSTER_SIZE * DEFAULT_CLUSTER_SIZE;
+        var  headerSectors = (uint)(dataOffset / 512);
 
         _pHdr = new Header
         {
