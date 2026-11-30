@@ -11,7 +11,7 @@ namespace Aaru.Archives;
 
 public sealed partial class Arc
 {
-    /// <summary>Archive was created by SEA ARC 7, whose method 10 is not PAK's Crush</summary>
+    /// <summary>Archive was created by SEA ARC 7, whose method 10 is "Trimmed" instead of PAK's Crush</summary>
     bool        _arc7;
     List<Entry> _entries;
 
@@ -178,7 +178,7 @@ public sealed partial class Arc
 
                         recordsRead += len;
 
-                        // SEA ARC 7 reuses method 10 for its own compression, unrelated to PAK's Crush
+                        // SEA ARC 7 reuses method 10 for its own "Trimmed" compression, unrelated to PAK's Crush
                         if(ainfoType == ArchiveInformationType.Creator &&
                            StringHandlers.CToString(info, _encoding).StartsWith("ARC 7", StringComparison.Ordinal))
                             _arc7 = true;

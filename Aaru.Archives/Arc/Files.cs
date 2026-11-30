@@ -137,9 +137,6 @@ public sealed partial class Arc
 
         if(_entries[entryNumber].Method > Method.Distill) return ErrorNumber.NotSupported;
 
-        // SEA ARC 7 method 10 is not PAK's Crush and is not implemented
-        if(_arc7 && _entries[entryNumber].Method == Method.Crush) return ErrorNumber.NotSupported;
-
         Stream stream = new OffsetStream(new NonClosableStream(_stream),
                                          _entries[entryNumber].DataOffset,
                                          _entries[entryNumber].DataOffset + _entries[entryNumber].Compressed - 1);
@@ -167,8 +164,13 @@ public sealed partial class Arc
         if(_entries[entryNumber].Method == Method.Squash)
             stream = new LzwStream(stream, _entries[entryNumber].Uncompressed, true);
 
+        // SEA ARC 7 method 10 is "Trimmed", unrelated to PAK's Crush
         if(_entries[entryNumber].Method == Method.Crush)
-            stream = new CrushStream(stream, _entries[entryNumber].Uncompressed);
+        {
+            stream = _arc7
+                         ? new TrimmedStream(stream, _entries[entryNumber].Uncompressed)
+                         : new CrushStream(stream, _entries[entryNumber].Uncompressed);
+        }
 
         if(_entries[entryNumber].Method == Method.Distill)
             stream = new DistillStream(stream, _entries[entryNumber].Uncompressed);
