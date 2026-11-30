@@ -538,4 +538,54 @@ public class VMwareTests
 
         ShouldReadAs(Path.Combine(_directory, "zero.vmdk"), contents);
     }
+
+    [Test]
+    public void RawDiskImagesWithExtentsInFilesAreRead()
+    {
+        // Same layout VirtualBox's createrawvmdk writes: the partition table in its own file, partitions from the disk,
+        // gaps between partitions as ZERO extents
+        byte[] disk = Contents(8, 10, 8);
+        File.WriteAllBytes(Path.Combine(_directory, "disk.img"), disk);
+        File.WriteAllBytes(Path.Combine(_directory, "part-pt.vmdk"), disk[..65536]);
+
+        File.WriteAllText(Path.Combine(_directory, "part.vmdk"),
+                          Descriptor("partitionedDevice",
+                                     "RW 128 FLAT \"part-pt.vmdk\" 0",
+                                     "RW 4096 FLAT \"disk.img\" 128",
+                                     "RW 4096 ZERO ",
+                                     "RW 4096 FLAT \"disk.img\" 8320",
+                                     "RW 3968 ZERO "));
+
+        byte[] partitioned = (byte[])disk.Clone();
+        Array.Clear(partitioned, 4224  * SECTOR, 4096 * SECTOR);
+        Array.Clear(partitioned, 12416  * SECTOR, 3968 * SECTOR);
+
+        ShouldReadAs(Path.Combine(_directory, "part.vmdk"), partitioned);
+
+        File.WriteAllText(Path.Combine(_directory, "full.vmdk"),
+                          Descriptor("fullDevice", $"RW {disk.Length / SECTOR} FLAT \"disk.img\" 0"));
+
+        ShouldReadAs(Path.Combine(_directory, "full.vmdk"), disk);
+    }
+
+    [Test]
+    public void RawDiskImagesPointingToDevicesAreRefused()
+    {
+        // Devices have no length, so they cannot be told apart from an empty file
+        File.WriteAllBytes(Path.Combine(_directory, "device"), []);
+
+        File.WriteAllText(Path.Combine(_directory, "full.vmdk"),
+                          Descriptor("fullDevice", "RW 16384 FLAT \"device\" 0"));
+
+        File.WriteAllText(Path.Combine(_directory, "missing.vmdk"),
+                          Descriptor("fullDevice", "RW 16384 FLAT \"\\\\.\\PhysicalDrive9\" 0"));
+
+        foreach(string name in (string[])["full.vmdk", "missing.vmdk"])
+        {
+            ZZZNoFilter filter = new();
+            filter.Open(Path.Combine(_directory, name)).Should().Be(ErrorNumber.NoError);
+
+            new VMware().Open(filter).Should().Be(ErrorNumber.NotSupported, name);
+        }
+    }
 }
