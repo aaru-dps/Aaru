@@ -34,10 +34,10 @@ public sealed partial class Stfs
         VolumeDescriptor vd =
             Marshal.ByteArrayToStructureLittleEndian<VolumeDescriptor>(header.Metadata.VolumeDescriptor);
 
-        // Convert big endian int24 to int32
-        int fileTableBlockNumber = vd.FileTableBlockNumber[0] << 16 |
+        // Convert little endian int24 to int32, same as the starting block of file entries
+        int fileTableBlockNumber = vd.FileTableBlockNumber[2] << 16 |
                                    vd.FileTableBlockNumber[1] << 8  |
-                                   vd.FileTableBlockNumber[2];
+                                   vd.FileTableBlockNumber[0];
 
         fileTableBlockNumber = ComputeBlockNumber(fileTableBlockNumber,
                                                   (int)header.Metadata.HeaderSize,
