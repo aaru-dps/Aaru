@@ -5745,6 +5745,24 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string VirtualPC_plugin_Invalid_dynamic_disk_header_magic {
+            get {
+                return ResourceManager.GetString("VirtualPC_plugin_Invalid_dynamic_disk_header_magic", resourceCulture);
+            }
+        }
+
+        internal static string VirtualPC_plugin_Invalid_block_size_0 {
+            get {
+                return ResourceManager.GetString("VirtualPC_plugin_Invalid_block_size_0", resourceCulture);
+            }
+        }
+
+        internal static string VirtualPC_plugin_Block_allocation_table_is_too_small_for_disk_size {
+            get {
+                return ResourceManager.GetString("VirtualPC_plugin_Block_allocation_table_is_too_small_for_disk_size", resourceCulture);
+            }
+        }
+
         internal static string Vhdx_Name {
             get {
                 return ResourceManager.GetString("Vhdx_Name", resourceCulture);

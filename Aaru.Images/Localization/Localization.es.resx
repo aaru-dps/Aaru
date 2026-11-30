@@ -2883,6 +2883,15 @@
     <data name="VirtualPC_plugin_Deprecated_image_type_found" xml:space="preserve">
     <value>(Extensión Virtual PC): Tipo de imagen abandonado. Por favor cree un reporte de errores con una imagen de ejemplo.</value>
   </data>
+    <data name="VirtualPC_plugin_Invalid_dynamic_disk_header_magic" xml:space="preserve">
+    <value>(Extensión Virtual PC): Firma de la cabecera de disco dinámico no válida, no se puede abrir la imagen.</value>
+  </data>
+    <data name="VirtualPC_plugin_Invalid_block_size_0" xml:space="preserve">
+    <value>(Extensión Virtual PC): Tamaño de bloque {0} no válido.</value>
+  </data>
+    <data name="VirtualPC_plugin_Block_allocation_table_is_too_small_for_disk_size" xml:space="preserve">
+    <value>(Extensión Virtual PC): La tabla de asignación de bloques es demasiado pequeña para el tamaño del disco.</value>
+  </data>
     <data name="VirtualPC_plugin_Error_0_opening_parent_disk_image" xml:space="preserve">
     <value>(Extensión Virtual PC): Error {0} al abrir la imagen padre.</value>
   </data>

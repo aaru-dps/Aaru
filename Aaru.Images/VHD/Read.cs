@@ -34,6 +34,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Text;
 using Aaru.Checksums;
@@ -481,6 +482,29 @@ public sealed partial class Vhd
             {
                 AaruLogging.Error(string.Format(Localization.VirtualPC_plugin_Unknown_image_type_0_found,
                                                 _thisFooter.DiskType));
+
+                return ErrorNumber.InvalidArgument;
+            }
+
+            // Same checks as QEMU
+            if(_thisDynamic.Cookie != DYNAMIC_COOKIE)
+            {
+                AaruLogging.Error(Localization.VirtualPC_plugin_Invalid_dynamic_disk_header_magic);
+
+                return ErrorNumber.InvalidArgument;
+            }
+
+            if(_thisDynamic.BlockSize < 512 || !BitOperations.IsPow2(_thisDynamic.BlockSize))
+            {
+                AaruLogging.Error(string.Format(Localization.VirtualPC_plugin_Invalid_block_size_0,
+                                                _thisDynamic.BlockSize));
+
+                return ErrorNumber.InvalidArgument;
+            }
+
+            if((ulong)_thisDynamic.MaxTableEntries * _thisDynamic.BlockSize < _thisFooter.CurrentSize)
+            {
+                AaruLogging.Error(Localization.VirtualPC_plugin_Block_allocation_table_is_too_small_for_disk_size);
 
                 return ErrorNumber.InvalidArgument;
             }

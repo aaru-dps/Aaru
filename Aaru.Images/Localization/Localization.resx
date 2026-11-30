@@ -2880,6 +2880,15 @@
     <data name="VirtualPC_plugin_Deprecated_image_type_found" xml:space="preserve">
     <value>(Virtual PC plugin): Deprecated image type found. Please submit a bug with an example image.</value>
   </data>
+    <data name="VirtualPC_plugin_Invalid_dynamic_disk_header_magic" xml:space="preserve">
+    <value>(Virtual PC plugin): Invalid dynamic disk header magic, image cannot be opened.</value>
+  </data>
+    <data name="VirtualPC_plugin_Invalid_block_size_0" xml:space="preserve">
+    <value>(Virtual PC plugin): Invalid block size {0}.</value>
+  </data>
+    <data name="VirtualPC_plugin_Block_allocation_table_is_too_small_for_disk_size" xml:space="preserve">
+    <value>(Virtual PC plugin): Block allocation table is too small for the disk size.</value>
+  </data>
     <data name="Vhdx_Name" xml:space="preserve">
     <value>Microsoft VHDX</value>
   </data>
