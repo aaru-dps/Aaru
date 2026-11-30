@@ -263,7 +263,7 @@ public sealed partial class Vhd
             Cookie = IMAGE_COOKIE,
             Features = FEATURES_RESERVED,
             Version = VERSION1,
-            Timestamp = (uint)(DateTime.Now - new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds,
+            Timestamp = (uint)(DateTime.UtcNow - new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds,
             CreatorApplication = CREATOR_AARU,
             CreatorVersion =
                 (uint)(((thisVersion.Major & 0xFF) << 24) +
