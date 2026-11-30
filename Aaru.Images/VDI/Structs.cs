@@ -47,9 +47,10 @@ public sealed partial class Vdi
         public string creator;
         /// <summary>Magic, <see cref="Vdi.VDI_MAGIC" /></summary>
         public uint magic;
-        /// <summary>Version</summary>
+        /// <summary>Minor version, low half of the little-endian version number</summary>
+        public ushort minorVersion;
+        /// <summary>Major version, high half of the little-endian version number</summary>
         public ushort majorVersion;
-        public          ushort        minorVersion;
         public          int           headerSize;
         public          VdiImageType  imageType;
         public readonly VdiImageFlags imageFlags;
