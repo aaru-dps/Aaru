@@ -196,7 +196,8 @@ public sealed partial class StuffIt5
 
             var nameData = new byte[nameLength];
             _stream.ReadExactly(nameData, 0, nameLength);
-            string name = _encoding.GetString(nameData);
+            // Mac names can contain '/' but not ':', swap it so it is not taken as a path separator
+            string name = _encoding.GetString(nameData).Replace('/', ':');
 
             // Read optional comment
             string entryComment = null;
