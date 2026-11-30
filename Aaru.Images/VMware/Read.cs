@@ -75,14 +75,10 @@ public sealed partial class VMware
         }
 
         var ddfStream = new MemoryStream();
-        var vmEHdrSet = false;
         var cowD      = false;
 
         if(_vmEHdr.magic == VMWARE_EXTENT_MAGIC)
         {
-            vmEHdrSet = true;
-            _gdFilter = imageFilter;
-
             if(_vmEHdr.descriptorOffset == 0 || _vmEHdr.descriptorSize == 0)
             {
                 AaruLogging.Error(Localization.Please_open_VMDK_descriptor);
@@ -100,8 +96,7 @@ public sealed partial class VMware
         }
         else if(_vmCHdr.magic == VMWARE_COW_MAGIC)
         {
-            _gdFilter = imageFilter;
-            cowD      = true;
+            cowD = true;
         }
         else
         {
@@ -328,10 +323,12 @@ public sealed partial class VMware
                 return ErrorNumber.InvalidArgument;
         }
 
-        bool oneNoFlat = cowD;
+        bool oneNoFlat = false;
 
-        foreach(Extent extent in _extents.Values)
+        foreach(ulong extentStart in _extents.Keys.ToList())
         {
+            Extent extent = _extents[extentStart];
+
             if(extent.Filter == null)
             {
                 AaruLogging.Error(string.Format(Localization.Extent_file_0_not_found, extent.Filename));
@@ -346,197 +343,32 @@ public sealed partial class VMware
                 return ErrorNumber.InvalidArgument;
             }
 
-            if(extent.Type is "FLAT" or "ZERO" or "VMFS" || cowD) continue;
+            if(extent.Type is "FLAT" or "ZERO" or "VMFS") continue;
 
-            Stream extentStream = extent.Filter.GetDataForkStream();
-            extentStream.Seek(0, SeekOrigin.Begin);
+            // Each sparse extent has its own header, grain directory and grain tables
+            ErrorNumber errno = cowD ? OpenCowExtent(ref extent) : OpenSparseExtent(ref extent);
 
-            if(extentStream.Length < SECTOR_SIZE)
-            {
-                AaruLogging.Error(string.Format(Localization.Extent_0_is_too_small, extent.Filename));
+            if(errno != ErrorNumber.NoError) return errno;
 
-                return ErrorNumber.InvalidArgument;
-            }
-
-            var extentHdrB = new byte[Marshal.SizeOf<ExtentHeader>()];
-            extentStream.EnsureRead(extentHdrB, 0, Marshal.SizeOf<ExtentHeader>());
-            ExtentHeader extentHdr = Marshal.ByteArrayToStructureLittleEndian<ExtentHeader>(extentHdrB);
-
-            if(extentHdr.magic != VMWARE_EXTENT_MAGIC)
-            {
-                AaruLogging.Error(string.Format(Localization._0_is_not_an_VMware_extent, extent.Filter));
-
-                return ErrorNumber.InvalidArgument;
-            }
-
-            if(extentHdr.capacity < extent.Sectors)
-            {
-                AaruLogging.Error(string.Format(Localization
-                                                   .Extent_contains_incorrect_number_of_sectors_0_1_were_expected,
-                                                extentHdr.capacity,
-                                                extent.Sectors));
-
-                return ErrorNumber.InvalidArgument;
-            }
-
-            // TODO: Support compressed extents
-            if(extentHdr.compression != COMPRESSION_NONE)
-            {
-                AaruLogging.Error(Localization.Compressed_extents_are_not_yet_supported);
-
-                return ErrorNumber.NotImplemented;
-            }
-
-            if(!vmEHdrSet)
-            {
-                _vmEHdr   = extentHdr;
-                _gdFilter = extent.Filter;
-                vmEHdrSet = true;
-            }
-
-            oneNoFlat = true;
-        }
-
-        if(oneNoFlat && !vmEHdrSet && !cowD)
-        {
-            AaruLogging.Error(Localization
-                                 .There_are_sparse_extents_but_there_is_no_header_to_find_the_grain_tables_cannot_proceed);
-
-            return ErrorNumber.InvalidArgument;
+            _extents[extentStart] = extent;
+            oneNoFlat              = true;
         }
 
         _imageInfo.Sectors = currentSector;
 
-        uint grains    = 0;
-        uint gdEntries = 0;
-        long gdOffset  = 0;
-        uint gtEsPerGt = 0;
-
-        switch(oneNoFlat)
+        if(cowD)
         {
-            case true when !cowD:
-            {
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.magic = 0x{0:X8}",       _vmEHdr.magic);
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.version = {0}",          _vmEHdr.version);
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.flags = 0x{0:X8}",       _vmEHdr.flags);
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.capacity = {0}",         _vmEHdr.capacity);
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.grainSize = {0}",        _vmEHdr.grainSize);
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.descriptorOffset = {0}", _vmEHdr.descriptorOffset);
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.descriptorSize = {0}",   _vmEHdr.descriptorSize);
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.GTEsPerGT = {0}",        _vmEHdr.GTEsPerGT);
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.rgdOffset = {0}",        _vmEHdr.rgdOffset);
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.gdOffset = {0}",         _vmEHdr.gdOffset);
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.overhead = {0}",         _vmEHdr.overhead);
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.uncleanShutdown = {0}",  _vmEHdr.uncleanShutdown);
-
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.singleEndLineChar = 0x{0:X2}", _vmEHdr.singleEndLineChar);
-
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.nonEndLineChar = 0x{0:X2}", _vmEHdr.nonEndLineChar);
-
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.doubleEndLineChar1 = 0x{0:X2}", _vmEHdr.doubleEndLineChar1);
-
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.doubleEndLineChar2 = 0x{0:X2}", _vmEHdr.doubleEndLineChar2);
-
-                AaruLogging.Debug(MODULE_NAME, "vmEHdr.compression = 0x{0:X4}", _vmEHdr.compression);
-
-                _grainSize = _vmEHdr.grainSize;
-                grains     = (uint)(_imageInfo.Sectors / _vmEHdr.grainSize) + 1;
-                gdEntries  = (grains + _vmEHdr.GTEsPerGT - 1) / _vmEHdr.GTEsPerGT;
-                gtEsPerGt  = _vmEHdr.GTEsPerGT;
-
-                if((_vmEHdr.flags & FLAGS_USE_REDUNDANT_TABLE) == FLAGS_USE_REDUNDANT_TABLE)
-                    gdOffset = (long)_vmEHdr.rgdOffset;
-                else
-                    gdOffset = (long)_vmEHdr.gdOffset;
-
-                break;
-            }
-            case true when cowD:
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.magic = 0x{0:X8}",   _vmCHdr.magic);
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.version = {0}",      _vmCHdr.version);
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.flags = 0x{0:X8}",   _vmCHdr.flags);
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.sectors = {0}",      _vmCHdr.sectors);
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.grainSize = {0}",    _vmCHdr.grainSize);
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.gdOffset = {0}",     _vmCHdr.gdOffset);
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.numGDEntries = {0}", _vmCHdr.numGDEntries);
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.freeSector = {0}",   _vmCHdr.freeSector);
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.cylinders = {0}",    _vmCHdr.cylinders);
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.heads = {0}",        _vmCHdr.heads);
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.spt = {0}",          _vmCHdr.spt);
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.generation = {0}",   _vmCHdr.generation);
-
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.name = {0}", StringHandlers.CToString(_vmCHdr.name));
-
-                AaruLogging.Debug(MODULE_NAME,
-                                  "vmCHdr.description = {0}",
-                                  StringHandlers.CToString(_vmCHdr.description));
-
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.savedGeneration = {0}", _vmCHdr.savedGeneration);
-                AaruLogging.Debug(MODULE_NAME, "vmCHdr.uncleanShutdown = {0}", _vmCHdr.uncleanShutdown);
-
-                _grainSize            = _vmCHdr.grainSize;
-                grains                = (uint)(_imageInfo.Sectors / _vmCHdr.grainSize) + 1;
-                gdEntries             = _vmCHdr.numGDEntries;
-                gdOffset              = _vmCHdr.gdOffset;
-                gtEsPerGt             = grains / gdEntries;
-                _imageInfo.MediaTitle = StringHandlers.CToString(_vmCHdr.name);
-                _imageInfo.Comments   = StringHandlers.CToString(_vmCHdr.description);
-                _version              = _vmCHdr.version;
-
-                break;
+            _imageInfo.MediaTitle = StringHandlers.CToString(_vmCHdr.name);
+            _imageInfo.Comments   = StringHandlers.CToString(_vmCHdr.description);
+            _version              = _vmCHdr.version;
         }
 
         if(oneNoFlat)
         {
-            if(grains == 0 || gdEntries == 0)
-            {
-                AaruLogging.Error(Localization.Some_error_occurred_setting_GD_sizes);
+            ulong maxGrainSize = _extents.Values.Max(static e => e.GrainSize);
 
-                return ErrorNumber.InOutError;
-            }
-
-            AaruLogging.Debug(MODULE_NAME,
-                              Localization._0_sectors_in_1_grains_in_2_tables,
-                              _imageInfo.Sectors,
-                              grains,
-                              gdEntries);
-
-            Stream gdStream = _gdFilter.GetDataForkStream();
-
-            gdStream.Seek(gdOffset * SECTOR_SIZE, SeekOrigin.Begin);
-
-            AaruLogging.Debug(MODULE_NAME, Localization.Reading_grain_directory);
-            var gdBytes = new byte[gdEntries * 4];
-            gdStream.EnsureRead(gdBytes, 0, gdBytes.Length);
-            ReadOnlySpan<uint> gd = MemoryMarshal.Cast<byte, uint>(gdBytes);
-
-            AaruLogging.Debug(MODULE_NAME, Localization.Reading_grain_tables);
-            uint currentGrain = 0;
-            _gTable = new uint[gdEntries * gtEsPerGt];
-
-            foreach(uint gtOff in gd)
-            {
-                var gtBytes = new byte[gtEsPerGt * 4];
-                gdStream.Seek(gtOff * SECTOR_SIZE, SeekOrigin.Begin);
-                gdStream.EnsureRead(gtBytes, 0, gtBytes.Length);
-
-                uint[] currentGt = MemoryMarshal.Cast<byte, uint>(gtBytes).ToArray();
-                Array.Copy(currentGt, 0, _gTable, currentGrain, gtEsPerGt);
-                currentGrain += gtEsPerGt;
-
-                // TODO: Check speed here
-                /*
-                for(int i = 0; i < gtEsPerGt; i++)
-                {
-                    gTable[currentGrain] = BitConverter.ToUInt32(gtBytes, i * 4);
-                    currentGrain++;
-                }
-            */
-            }
-
-            _maxCachedGrains = (uint)(MAX_CACHE_SIZE / (_grainSize * SECTOR_SIZE));
-
-            _grainCache = new Dictionary<ulong, byte[]>();
+            _maxCachedGrains = (uint)Math.Max(1, MAX_CACHE_SIZE / (maxGrainSize * SECTOR_SIZE));
+            _grainCache      = new Dictionary<(ulong extent, ulong grain), byte[]>();
         }
 
         if(_hasParent)
@@ -647,10 +479,12 @@ public sealed partial class VMware
                 return ErrorNumber.NoError;
         }
 
-        ulong index  = sectorAddress              / _grainSize;
-        ulong secOff = sectorAddress % _grainSize * SECTOR_SIZE;
+        // Grain tables are indexed from the start of their own extent
+        ulong extentSector = sectorAddress - extentStartSector;
+        ulong index        = extentSector / currentExtent.GrainSize;
+        ulong secOff       = extentSector % currentExtent.GrainSize * SECTOR_SIZE;
 
-        uint grainOff = _gTable[index];
+        ulong grainOff = index < (ulong)currentExtent.GrainTable.LongLength ? currentExtent.GrainTable[index] : 0;
 
         switch(grainOff)
         {
@@ -668,9 +502,10 @@ public sealed partial class VMware
             }
         }
 
-        if(!_grainCache.TryGetValue(grainOff, out byte[] grain))
+        // Different extent files can use the same grain offsets
+        if(!_grainCache.TryGetValue((extentStartSector, grainOff), out byte[] grain))
         {
-            grain      = new byte[SECTOR_SIZE * _grainSize];
+            grain      = new byte[SECTOR_SIZE * currentExtent.GrainSize];
             dataStream = currentExtent.Filter.GetDataForkStream();
             // The grain table entry is a sector offset inside the extent file itself
             dataStream.Seek((long)grainOff * SECTOR_SIZE, SeekOrigin.Begin);
@@ -678,7 +513,7 @@ public sealed partial class VMware
 
             if(_grainCache.Count >= _maxCachedGrains) _grainCache.Clear();
 
-            _grainCache.Add(grainOff, grain);
+            _grainCache.Add((extentStartSector, grainOff), grain);
         }
 
         buffer = new byte[SECTOR_SIZE];
@@ -723,4 +558,159 @@ public sealed partial class VMware
     }
 
 #endregion
+
+    /// <summary>Reads the header and grain tables of a hosted sparse extent</summary>
+    /// <param name="extent">Extent, gets its grain size and grain table set</param>
+    /// <returns>Error number indicating success or failure</returns>
+    ErrorNumber OpenSparseExtent(ref Extent extent)
+    {
+        Stream extentStream = extent.Filter.GetDataForkStream();
+
+        if(extentStream.Length < SECTOR_SIZE)
+        {
+            AaruLogging.Error(string.Format(Localization.Extent_0_is_too_small, extent.Filename));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        byte[] extentHdrB = new byte[Marshal.SizeOf<ExtentHeader>()];
+        extentStream.Seek(0, SeekOrigin.Begin);
+        extentStream.EnsureRead(extentHdrB, 0, extentHdrB.Length);
+        ExtentHeader extentHdr = Marshal.ByteArrayToStructureLittleEndian<ExtentHeader>(extentHdrB);
+
+        if(extentHdr.magic != VMWARE_EXTENT_MAGIC)
+        {
+            AaruLogging.Error(string.Format(Localization._0_is_not_an_VMware_extent, extent.Filter.Filename));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        AaruLogging.Debug(MODULE_NAME, "extentHdr.version = {0}",          extentHdr.version);
+        AaruLogging.Debug(MODULE_NAME, "extentHdr.flags = 0x{0:X8}",       extentHdr.flags);
+        AaruLogging.Debug(MODULE_NAME, "extentHdr.capacity = {0}",         extentHdr.capacity);
+        AaruLogging.Debug(MODULE_NAME, "extentHdr.grainSize = {0}",        extentHdr.grainSize);
+        AaruLogging.Debug(MODULE_NAME, "extentHdr.descriptorOffset = {0}", extentHdr.descriptorOffset);
+        AaruLogging.Debug(MODULE_NAME, "extentHdr.descriptorSize = {0}",   extentHdr.descriptorSize);
+        AaruLogging.Debug(MODULE_NAME, "extentHdr.GTEsPerGT = {0}",        extentHdr.GTEsPerGT);
+        AaruLogging.Debug(MODULE_NAME, "extentHdr.rgdOffset = {0}",        extentHdr.rgdOffset);
+        AaruLogging.Debug(MODULE_NAME, "extentHdr.gdOffset = {0}",         extentHdr.gdOffset);
+        AaruLogging.Debug(MODULE_NAME, "extentHdr.overhead = {0}",         extentHdr.overhead);
+        AaruLogging.Debug(MODULE_NAME, "extentHdr.compression = 0x{0:X4}", extentHdr.compression);
+
+        if(extentHdr.capacity < extent.Sectors)
+        {
+            AaruLogging.Error(string.Format(Localization.Extent_contains_incorrect_number_of_sectors_0_1_were_expected,
+                                            extentHdr.capacity,
+                                            extent.Sectors));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        // TODO: Support compressed extents
+        if(extentHdr.compression != COMPRESSION_NONE)
+        {
+            AaruLogging.Error(Localization.Compressed_extents_are_not_yet_supported);
+
+            return ErrorNumber.NotImplemented;
+        }
+
+        if(extentHdr.grainSize == 0 || extentHdr.GTEsPerGT == 0)
+        {
+            AaruLogging.Error(Localization.Some_error_occurred_setting_GD_sizes);
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        ulong grains    = extent.Sectors / extentHdr.grainSize + 1;
+        ulong gdEntries = (grains + extentHdr.GTEsPerGT - 1) / extentHdr.GTEsPerGT;
+
+        ulong gdOffset = (extentHdr.flags & FLAGS_USE_REDUNDANT_TABLE) == FLAGS_USE_REDUNDANT_TABLE
+                             ? extentHdr.rgdOffset
+                             : extentHdr.gdOffset;
+
+        AaruLogging.Debug(MODULE_NAME, Localization._0_sectors_in_1_grains_in_2_tables, extent.Sectors, grains, gdEntries);
+
+        extent.GrainSize  = extentHdr.grainSize;
+        extent.GrainTable = ReadGrainTables(extentStream, gdOffset, gdEntries, extentHdr.GTEsPerGT);
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>Reads the header and grain tables of a COWD extent</summary>
+    /// <param name="extent">Extent, gets its grain size and grain table set</param>
+    /// <returns>Error number indicating success or failure</returns>
+    ErrorNumber OpenCowExtent(ref Extent extent)
+    {
+        Stream extentStream = extent.Filter.GetDataForkStream();
+
+        byte[] cowHdrB = new byte[Marshal.SizeOf<CowHeader>()];
+        extentStream.Seek(0, SeekOrigin.Begin);
+        extentStream.EnsureRead(cowHdrB, 0, cowHdrB.Length);
+        CowHeader cowHdr = Marshal.ByteArrayToStructureLittleEndian<CowHeader>(cowHdrB);
+
+        AaruLogging.Debug(MODULE_NAME, "cowHdr.version = {0}",      cowHdr.version);
+        AaruLogging.Debug(MODULE_NAME, "cowHdr.flags = 0x{0:X8}",   cowHdr.flags);
+        AaruLogging.Debug(MODULE_NAME, "cowHdr.sectors = {0}",      cowHdr.sectors);
+        AaruLogging.Debug(MODULE_NAME, "cowHdr.grainSize = {0}",    cowHdr.grainSize);
+        AaruLogging.Debug(MODULE_NAME, "cowHdr.gdOffset = {0}",     cowHdr.gdOffset);
+        AaruLogging.Debug(MODULE_NAME, "cowHdr.numGDEntries = {0}", cowHdr.numGDEntries);
+
+        if(cowHdr.magic != VMWARE_COW_MAGIC)
+        {
+            AaruLogging.Error(string.Format(Localization._0_is_not_an_VMware_extent, extent.Filter.Filename));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        if(cowHdr.grainSize == 0 || cowHdr.numGDEntries == 0)
+        {
+            AaruLogging.Error(Localization.Some_error_occurred_setting_GD_sizes);
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        ulong grains = extent.Sectors / cowHdr.grainSize + 1;
+
+        extent.GrainSize  = cowHdr.grainSize;
+        extent.GrainTable = ReadGrainTables(extentStream, cowHdr.gdOffset, cowHdr.numGDEntries, grains / cowHdr.numGDEntries);
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>Reads a grain directory and all the grain tables it points to</summary>
+    /// <param name="stream">Extent stream</param>
+    /// <param name="gdOffset">Sector of the grain directory in the extent</param>
+    /// <param name="gdEntries">Number of grain directory entries</param>
+    /// <param name="gtEntries">Number of entries in each grain table</param>
+    /// <returns>Sector of every grain in the extent, 0 when unallocated</returns>
+    static ulong[] ReadGrainTables(Stream stream, ulong gdOffset, ulong gdEntries, ulong gtEntries)
+    {
+        AaruLogging.Debug(MODULE_NAME, Localization.Reading_grain_directory);
+
+        byte[] gdBytes = new byte[gdEntries * 4];
+        stream.Seek((long)(gdOffset * SECTOR_SIZE), SeekOrigin.Begin);
+        stream.EnsureRead(gdBytes, 0, gdBytes.Length);
+        uint[] gd = MemoryMarshal.Cast<byte, uint>(gdBytes).ToArray();
+
+        AaruLogging.Debug(MODULE_NAME, Localization.Reading_grain_tables);
+
+        ulong[] table   = new ulong[gdEntries * gtEntries];
+        byte[]  gtBytes = new byte[gtEntries * 4];
+
+        for(ulong i = 0; i < gdEntries; i++)
+        {
+            // Same as QEMU, a grain directory entry of 0 is a grain table that is not allocated
+            if(gd[i] == 0) continue;
+
+            Array.Clear(gtBytes);
+            stream.Seek((long)gd[i] * SECTOR_SIZE, SeekOrigin.Begin);
+            stream.EnsureRead(gtBytes, 0, gtBytes.Length);
+
+            ReadOnlySpan<uint> gt = MemoryMarshal.Cast<byte, uint>(gtBytes);
+
+            for(ulong j = 0; j < gtEntries; j++) table[i * gtEntries + j] = gt[(int)j];
+        }
+
+        return table;
+    }
 }

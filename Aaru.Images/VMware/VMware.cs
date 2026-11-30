@@ -46,10 +46,7 @@ public sealed partial class VMware : IWritableImage
     uint                      _cid;
     StreamWriter              _descriptorStream;
     Dictionary<ulong, Extent> _extents;
-    IFilter                   _gdFilter;
-    Dictionary<ulong, byte[]> _grainCache;
-    ulong                     _grainSize;
-    uint[]                    _gTable;
+    Dictionary<(ulong extent, ulong grain), byte[]> _grainCache;
     bool                      _hasParent;
     uint                      _hwversion;
     ImageInfo                 _imageInfo;

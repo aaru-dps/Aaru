@@ -84,6 +84,10 @@ public sealed partial class VMware
         public IFilter Filter;
         public string  Filename;
         public ulong   Offset;
+        /// <summary>Sectors per grain, for sparse extents</summary>
+        public ulong GrainSize;
+        /// <summary>Sector of each grain in the extent file, 0 when unallocated, for sparse extents</summary>
+        public ulong[] GrainTable;
     }
 
 #endregion
