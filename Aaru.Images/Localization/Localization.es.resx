@@ -2856,6 +2856,12 @@
     <data name="VHDX_header_not_found" xml:space="preserve">
     <value>La cabecera de VHDX no se pudo encontrar</value>
   </data>
+    <data name="Parent_candidate_0_is_not_the_parent" xml:space="preserve">
+    <value>El candidato a padre {0} no es el padre, su GUID de escritura de datos no coincide.</value>
+  </data>
+    <data name="Parent_candidate_0_has_a_different_sector_size" xml:space="preserve">
+    <value>El candidato a padre {0} tiene un tamaño de sector lógico distinto.</value>
+  </data>
     <data name="VHDX_unsupported_version_0" xml:space="preserve">
     <value>Versión de VHDX {0} no soportada.</value>
   </data>

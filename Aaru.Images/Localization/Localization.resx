@@ -2895,6 +2895,12 @@
     <data name="VHDX_header_not_found" xml:space="preserve">
     <value>VHDX header not found</value>
   </data>
+    <data name="Parent_candidate_0_is_not_the_parent" xml:space="preserve">
+    <value>Parent candidate {0} is not the parent, its data write GUID does not match.</value>
+  </data>
+    <data name="Parent_candidate_0_has_a_different_sector_size" xml:space="preserve">
+    <value>Parent candidate {0} has a different logical sector size.</value>
+  </data>
     <data name="VHDX_unsupported_version_0" xml:space="preserve">
     <value>Unsupported VHDX version {0}.</value>
   </data>

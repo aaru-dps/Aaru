@@ -5775,6 +5775,18 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string Parent_candidate_0_is_not_the_parent {
+            get {
+                return ResourceManager.GetString("Parent_candidate_0_is_not_the_parent", resourceCulture);
+            }
+        }
+
+        internal static string Parent_candidate_0_has_a_different_sector_size {
+            get {
+                return ResourceManager.GetString("Parent_candidate_0_has_a_different_sector_size", resourceCulture);
+            }
+        }
+
         internal static string VHDX_unsupported_version_0 {
             get {
                 return ResourceManager.GetString("VHDX_unsupported_version_0", resourceCulture);

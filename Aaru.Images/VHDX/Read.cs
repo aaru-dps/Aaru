@@ -373,6 +373,14 @@ public sealed partial class Vhdx
                 if(filename.Length > 0) candidates.Add(filename);
             }
 
+            List<Guid> linkages = [];
+
+            foreach(string key in (string[])[PARENT_LINKAGE_KEY, PARENT_LINKAGE2_KEY])
+            {
+                if(locators.TryGetValue(key, out string linkage) && Guid.TryParse(linkage, out Guid linkageGuid))
+                    linkages.Add(linkageGuid);
+            }
+
             bool parentWorks = false;
 
             foreach(string candidate in candidates)
@@ -384,11 +392,30 @@ public sealed partial class Vhdx
 
                     if(parentFilter == null) continue;
 
-                    _parentImage = new Vhdx();
+                    var parent = new Vhdx();
 
-                    if(_parentImage.Open(parentFilter) != ErrorNumber.NoError) continue;
+                    if(parent.Open(parentFilter) != ErrorNumber.NoError) continue;
 
-                    parentWorks = true;
+                    // The parent's data write GUID must be one of the linkage values, and both must use the same
+                    // logical sector size, as the specification requires
+                    if(linkages.Count > 0 && !linkages.Contains(parent._vHdr.DataWriteGuid))
+                    {
+                        AaruLogging.Debug(MODULE_NAME, Localization.Parent_candidate_0_is_not_the_parent, candidate);
+
+                        continue;
+                    }
+
+                    if(parent._logicalSectorSize != _logicalSectorSize)
+                    {
+                        AaruLogging.Debug(MODULE_NAME,
+                                          Localization.Parent_candidate_0_has_a_different_sector_size,
+                                          candidate);
+
+                        continue;
+                    }
+
+                    _parentImage = parent;
+                    parentWorks  = true;
 
                     break;
                 }
