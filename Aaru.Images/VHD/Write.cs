@@ -55,23 +55,20 @@ public sealed partial class Vhd
         {
             ulong cylinderTimesHeads;
 
-            if(_imageInfo.Sectors > 65535 * 16 * 255)
-            {
-                _imageInfo.Cylinders       = 65535;
-                _imageInfo.Heads           = 16;
-                _imageInfo.SectorsPerTrack = 255;
-            }
+            // Same as the specification, QEMU and VirtualBox, geometry is limited to 65535 cylinders, 16 heads and
+            // 255 sectors per track
+            ulong totalSectors = Math.Min(_imageInfo.Sectors, 65535 * 16 * 255);
 
-            if(_imageInfo.Sectors >= 65535 * 16 * 63)
+            if(totalSectors >= 65535 * 16 * 63)
             {
                 _imageInfo.Heads           = 16;
                 _imageInfo.SectorsPerTrack = 255;
-                cylinderTimesHeads         = _imageInfo.Sectors / _imageInfo.SectorsPerTrack;
+                cylinderTimesHeads         = totalSectors / _imageInfo.SectorsPerTrack;
             }
             else
             {
                 _imageInfo.SectorsPerTrack = 17;
-                cylinderTimesHeads         = _imageInfo.Sectors / _imageInfo.SectorsPerTrack;
+                cylinderTimesHeads         = totalSectors / _imageInfo.SectorsPerTrack;
 
                 _imageInfo.Heads = (uint)((cylinderTimesHeads + 1023) / 1024);
 
@@ -81,14 +78,14 @@ public sealed partial class Vhd
                 {
                     _imageInfo.SectorsPerTrack = 31;
                     _imageInfo.Heads           = 16;
-                    cylinderTimesHeads         = _imageInfo.Sectors / _imageInfo.SectorsPerTrack;
+                    cylinderTimesHeads         = totalSectors / _imageInfo.SectorsPerTrack;
                 }
 
                 if(cylinderTimesHeads >= _imageInfo.Heads * 1024)
                 {
                     _imageInfo.SectorsPerTrack = 63;
                     _imageInfo.Heads           = 16;
-                    cylinderTimesHeads         = _imageInfo.Sectors / _imageInfo.SectorsPerTrack;
+                    cylinderTimesHeads         = totalSectors / _imageInfo.SectorsPerTrack;
                 }
             }
 
