@@ -54,6 +54,8 @@ public sealed partial class Zoo
     const int SIZ_FLDR = 5;
     /// <summary>max packing method we can handle</summary>
     const int MAX_PACK = 2;
+    /// <summary>Size of the fixed part of a directory entry, up to the end of the short filename</summary>
+    const int MIN_DIRENTRY_SIZE = 51;
     /// <summary>Allowing location of file data</summary>
     readonly byte[] FILE_LEADER = "@)#("u8.ToArray();
     readonly byte[] HEADER_TEXT = "ZOO 2.10 Archive.\x1A"u8.ToArray();

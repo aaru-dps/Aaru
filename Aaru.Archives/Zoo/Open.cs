@@ -93,16 +93,23 @@ public sealed partial class Zoo
 
             var buf = new byte[Marshal.SizeOf<Direntry>()];
 
-            if(_stream.Position + buf.Length >= _stream.Length) break;
+            // The buffer is bigger than most entries, the last ones can be closer to the end of the file than its size
+            var available = (int)Math.Min(buf.Length, _stream.Length - _stream.Position);
 
-            _stream.ReadExactly(buf, 0, buf.Length);
+            // Not even the fixed part of an entry fits
+            if(available < MIN_DIRENTRY_SIZE) break;
+
+            _stream.ReadExactly(buf, 0, available);
 
             entry = Marshal.ByteArrayToStructureLittleEndian<Direntry>(buf);
 
+            // An entry that does not point to a next one ends the chain and is not a file
+            if(entry.next == 0) break;
+
             var pos = 58; // after namlen and dirlen, that follow dir_crc
 
-            // Variable fields plus the fixed tail cannot extend past the read buffer
-            if(pos + entry.namlen + entry.dirlen + 10 > buf.Length) return ErrorNumber.InvalidArgument;
+            // Variable fields cannot extend past what was read
+            if(pos + entry.namlen + entry.dirlen > available) return ErrorNumber.InvalidArgument;
 
             if(entry.namlen > 0)
             {
