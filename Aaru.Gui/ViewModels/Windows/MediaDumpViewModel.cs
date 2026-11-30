@@ -36,6 +36,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
@@ -52,6 +53,7 @@ using Aaru.Core.Devices.Dumping;
 using Aaru.Core.Logging;
 using Aaru.Core.Media.Info;
 using Aaru.Devices;
+using Aaru.Devices.Linux;
 using Aaru.Gui.Models;
 using Aaru.Localization;
 using Aaru.Logging;
@@ -199,7 +201,7 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
         StartVisible       = true;
         CloseVisible       = true;
         OptionsVisible     = true;
-        StartCommand       = new RelayCommand(Start);
+        StartCommand       = new AsyncRelayCommand(StartAsync);
         CloseCommand       = new RelayCommand(Close);
         StopCommand        = new RelayCommand(Stop);
         DestinationCommand = new AsyncRelayCommand(DestinationAsync);
@@ -664,7 +666,7 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
         _dumper?.Abort();
     }
 
-    void Start()
+    async Task StartAsync()
     {
         Log                = "";
         CloseVisible       = false;
@@ -739,6 +741,8 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
                 parsedOptions.Add(key, value);
             }
         */
+
+        if(OperatingSystem.IsLinux() && _dev is not Aaru.Devices.Remote.Device && !await EnsureUnmountedAsync()) return;
 
         DeviceLog.StartLog(_dev, false);
 
@@ -859,6 +863,61 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
         ProgressText          = text;
         ProgressIndeterminate = true;
     });
+
+    /// <summary>Checks if the device has mounted filesystems and, after asking the user, unmounts them</summary>
+    /// <returns><c>true</c> if the device is not mounted and dumping can continue</returns>
+    [SupportedOSPlatform("linux")]
+    async Task<bool> EnsureUnmountedAsync()
+    {
+        List<MountEntry> mounts = await Task.Run(() => Mounts.GetMounts(_devicePath));
+
+        if(mounts.Count == 0) return true;
+
+        var sb = new StringBuilder();
+        sb.AppendLine(UI.Device_has_mounted_filesystems);
+
+        foreach(MountEntry mount in mounts)
+            sb.AppendLine(string.Format(UI.Mounted_filesystem_0_on_1_type_2,
+                                        mount.Source,
+                                        mount.MountPoint,
+                                        mount.FileSystem));
+
+        sb.AppendLine();
+        sb.Append(UI.Do_you_want_to_unmount_them_and_continue_dumping_Q);
+
+        ButtonResult result = await MessageBoxManager
+                                   .GetMessageBoxStandard(UI.Title_Mounted_device,
+                                                          sb.ToString(),
+                                                          ButtonEnum.YesNo,
+                                                          Icon.Question)
+                                   .ShowWindowDialogAsync(_view);
+
+        if(result != ButtonResult.Yes)
+        {
+            StoppingErrorMessage(UI.Dump_aborted_device_is_mounted);
+
+            return false;
+        }
+
+        foreach(MountEntry mount in mounts)
+        {
+            UpdateStatus(string.Format(UI.Unmounting_0, mount.MountPoint));
+
+            (bool unmounted, string error) = await Task.Run(() => (Mounts.Unmount(mount, out string err), err));
+
+            if(unmounted) continue;
+
+            StoppingErrorMessage(string.Format(UI.Could_not_unmount_0_1, mount.MountPoint, error));
+
+            return false;
+        }
+
+        if((await Task.Run(() => Mounts.GetMounts(_devicePath))).Count == 0) return true;
+
+        StoppingErrorMessage(UI.Device_is_still_mounted_aborting);
+
+        return false;
+    }
 
     async void StoppingErrorMessage(string text) => await Dispatcher.UIThread.InvokeAsync(async () =>
     {

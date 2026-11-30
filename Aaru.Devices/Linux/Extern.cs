@@ -99,4 +99,10 @@ static partial class Extern
 
     [LibraryImport("libc", EntryPoint = "read", SetLastError = true)]
     internal static partial long read64(int fd, byte[] buf, long count);
+
+    [LibraryImport("libc",
+                   SetLastError = true,
+                   StringMarshalling = StringMarshalling.Custom,
+                   StringMarshallingCustomType = typeof(AnsiStringMarshaller))]
+    internal static partial int umount2(string target, int flags);
 }

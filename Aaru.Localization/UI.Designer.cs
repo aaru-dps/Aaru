@@ -12521,5 +12521,59 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Device_has_mounted_filesystems {
+            get {
+                return ResourceManager.GetString("Device_has_mounted_filesystems", resourceCulture);
+            }
+        }
+        
+        public static string Mounted_filesystem_0_on_1_type_2 {
+            get {
+                return ResourceManager.GetString("Mounted_filesystem_0_on_1_type_2", resourceCulture);
+            }
+        }
+        
+        public static string Do_you_want_to_unmount_them_and_continue_dumping_Q {
+            get {
+                return ResourceManager.GetString("Do_you_want_to_unmount_them_and_continue_dumping_Q", resourceCulture);
+            }
+        }
+        
+        public static string Unmounting_0 {
+            get {
+                return ResourceManager.GetString("Unmounting_0", resourceCulture);
+            }
+        }
+        
+        public static string Could_not_unmount_0_1 {
+            get {
+                return ResourceManager.GetString("Could_not_unmount_0_1", resourceCulture);
+            }
+        }
+        
+        public static string Device_is_still_mounted_aborting {
+            get {
+                return ResourceManager.GetString("Device_is_still_mounted_aborting", resourceCulture);
+            }
+        }
+        
+        public static string Device_is_mounted_and_input_is_not_interactive_aborting {
+            get {
+                return ResourceManager.GetString("Device_is_mounted_and_input_is_not_interactive_aborting", resourceCulture);
+            }
+        }
+        
+        public static string Dump_aborted_device_is_mounted {
+            get {
+                return ResourceManager.GetString("Dump_aborted_device_is_mounted", resourceCulture);
+            }
+        }
+        
+        public static string Title_Mounted_device {
+            get {
+                return ResourceManager.GetString("Title_Mounted_device", resourceCulture);
+            }
+        }
+        
     }
 }

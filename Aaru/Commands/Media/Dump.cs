@@ -312,6 +312,10 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
             if(devicePath.Length == 2 && devicePath[1] == ':' && devicePath[0] != '/' && char.IsLetter(devicePath[0]))
                 devicePath = "\\\\.\\" + char.ToUpper(devicePath[0]) + ':';
 
+            ErrorNumber mountErrno = EnsureUnmounted(devicePath);
+
+            if(mountErrno != ErrorNumber.NoError) return (int)mountErrno;
+
             Devices.Device dev      = null;
             ErrorNumber    devErrno = ErrorNumber.NoError;
 
@@ -721,6 +725,75 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         }
 
         return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     On Linux, checks if the device has mounted filesystems and, after asking the user, unmounts them
+    /// </summary>
+    /// <param name="devicePath">Device path</param>
+    /// <returns><see cref="ErrorNumber.NoError" /> if the device is not mounted, otherwise the error to abort with</returns>
+    static ErrorNumber EnsureUnmounted(string devicePath)
+    {
+        if(!OperatingSystem.IsLinux()) return ErrorNumber.NoError;
+
+        List<Devices.Linux.MountEntry> mounts = Devices.Linux.Mounts.GetMounts(devicePath);
+
+        if(mounts.Count == 0) return ErrorNumber.NoError;
+
+        AaruLogging.WriteLine(UI.Device_has_mounted_filesystems);
+
+        foreach(Devices.Linux.MountEntry mount in mounts)
+            AaruLogging.WriteLine(UI.Mounted_filesystem_0_on_1_type_2,
+                                  Markup.Escape(mount.Source),
+                                  Markup.Escape(mount.MountPoint),
+                                  Markup.Escape(mount.FileSystem));
+
+        if(Console.IsInputRedirected)
+        {
+            AaruLogging.Error(UI.Device_is_mounted_and_input_is_not_interactive_aborting);
+
+            return ErrorNumber.Busy;
+        }
+
+        if(!AnsiConsole.Confirm($"[italic]{UI.Do_you_want_to_unmount_them_and_continue_dumping_Q}[/]"))
+        {
+            AaruLogging.Error(UI.Dump_aborted_device_is_mounted);
+
+            return ErrorNumber.Busy;
+        }
+
+        string failedMount = null;
+        string failedError = null;
+
+        Core.Spectre.ProgressSingleSpinner(ctx =>
+        {
+            ProgressTask task = ctx.AddTask("").IsIndeterminate();
+
+            foreach(Devices.Linux.MountEntry mount in mounts)
+            {
+                task.Description = string.Format(UI.Unmounting_0, Markup.Escape(mount.MountPoint));
+
+                if(Devices.Linux.Mounts.Unmount(mount, out string error)) continue;
+
+                failedMount = mount.MountPoint;
+                failedError = error;
+
+                return;
+            }
+        });
+
+        if(failedMount is not null)
+        {
+            AaruLogging.Error(UI.Could_not_unmount_0_1, Markup.Escape(failedMount), Markup.Escape(failedError ?? ""));
+
+            return ErrorNumber.Busy;
+        }
+
+        if(Devices.Linux.Mounts.GetMounts(devicePath).Count == 0) return ErrorNumber.NoError;
+
+        AaruLogging.Error(UI.Device_is_still_mounted_aborting);
+
+        return ErrorNumber.Busy;
     }
 
 #region Nested type: Settings
