@@ -159,6 +159,8 @@ sealed class ArchiveExtractCommand : AsyncCommand<ArchiveExtractCommand.Settings
             }
 
 
+            List<(string path, FileEntryInfo stat)> directories = [];
+
             for(var i = 0; i < archive.NumberOfEntries; i++)
             {
                 ErrorNumber errno = archive.GetFilename(i, out string fileName);
@@ -188,13 +190,20 @@ sealed class ArchiveExtractCommand : AsyncCommand<ArchiveExtractCommand.Settings
                     continue;
                 }
 
-                errno = archive.GetEntry(i, out IFilter filter);
+                bool    isDirectory = stat.Attributes.HasFlag(CommonTypes.Structs.FileAttributes.Directory);
+                IFilter filter      = null;
 
-                if(errno != ErrorNumber.NoError)
+                // Directories have no data to read, they are created below
+                if(!isDirectory)
                 {
-                    AaruLogging.Error(UI.Error_0_getting_filter_for_archive_entry_1, errno, i);
+                    errno = archive.GetEntry(i, out filter);
 
-                    continue;
+                    if(errno != ErrorNumber.NoError)
+                    {
+                        AaruLogging.Error(UI.Error_0_getting_filter_for_archive_entry_1, errno, i);
+
+                        continue;
+                    }
                 }
 
                 if(RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
@@ -224,7 +233,20 @@ sealed class ArchiveExtractCommand : AsyncCommand<ArchiveExtractCommand.Settings
 
                 if(destinationDir is not null) Directory.CreateDirectory(destinationDir);
 
-                if(!File.Exists(outputPath) && !Directory.Exists(outputPath))
+                if(isDirectory)
+                {
+                    if(File.Exists(outputPath))
+                        AaruLogging.Error(UI.Cannot_write_file_0_output_exists, Markup.Escape(fileName));
+                    else
+                    {
+                        Directory.CreateDirectory(outputPath);
+                        AaruLogging.WriteLine(UI.Created_subdirectory_at_0, Markup.Escape(outputPath));
+
+                        // Writing the directory contents would change its timestamps, set them at the end
+                        directories.Add((outputPath, stat));
+                    }
+                }
+                else if(!File.Exists(outputPath) && !Directory.Exists(outputPath))
                 {
                     long written = 0;
 
@@ -420,6 +442,40 @@ sealed class ArchiveExtractCommand : AsyncCommand<ArchiveExtractCommand.Settings
                     }
                     else
                         AaruLogging.Error(UI.Cannot_write_file_0_output_exists, Markup.Escape(fileName));
+                }
+            }
+
+            // Deepest first, so setting a directory's timestamps does not change its parent's
+            for(int d = directories.Count - 1; d >= 0; d--)
+            {
+                (string path, FileEntryInfo stat) = directories[d];
+                var di = new DirectoryInfo(path);
+
+                try
+                {
+                    if(stat.CreationTimeUtc.HasValue) di.CreationTimeUtc = stat.CreationTimeUtc.Value;
+                }
+                catch(Exception ex)
+                {
+                    SentrySdk.CaptureException(ex);
+                }
+
+                try
+                {
+                    if(stat.LastWriteTimeUtc.HasValue) di.LastWriteTimeUtc = stat.LastWriteTimeUtc.Value;
+                }
+                catch(Exception ex)
+                {
+                    SentrySdk.CaptureException(ex);
+                }
+
+                try
+                {
+                    if(stat.AccessTimeUtc.HasValue) di.LastAccessTimeUtc = stat.AccessTimeUtc.Value;
+                }
+                catch(Exception ex)
+                {
+                    SentrySdk.CaptureException(ex);
                 }
             }
         }
