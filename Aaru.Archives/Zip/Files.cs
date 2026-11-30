@@ -29,6 +29,9 @@ public sealed partial class Zip
 
         fileName = _entries[entryNumber].Filename ?? "";
 
+        // ZIP stores directories with a trailing slash, it is not part of their name
+        if(_entries[entryNumber].IsDirectory) fileName = fileName.TrimEnd('/');
+
         return ErrorNumber.NoError;
     }
 
