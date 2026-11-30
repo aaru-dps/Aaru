@@ -116,9 +116,13 @@ public sealed partial class Parallels
         long dataOffset    = (headerBytes + DEFAULT_CLUSTER_SIZE - 1) / DEFAULT_CLUSTER_SIZE * DEFAULT_CLUSTER_SIZE;
         var  headerSectors = (uint)(dataOffset / 512);
 
+        // Only the low 32 bits of the sector count are valid in "WithoutFreeSpace" images. Bigger disks use
+        // "WithouFreSpacExt", with BAT entries in clusters, which VirtualBox cannot read.
+        _extended = sectors > uint.MaxValue;
+
         _pHdr = new Header
         {
-            magic        = _magic,
+            magic        = _extended ? _extMagic : _magic,
             version      = PARALLELS_VERSION,
             sectors      = sectors,
             in_use       = PARALLELS_CLOSED,
@@ -183,14 +187,16 @@ public sealed partial class Parallels
 
         uint batOff = _bat[index];
 
+        ulong batUnit = _extended ? _pHdr.cluster_size * 512UL : 512UL;
+
         if(batOff == 0)
         {
-            batOff                  =  (uint)(_currentWritingPosition / 512);
+            batOff                  =  (uint)((ulong)_currentWritingPosition / batUnit);
             _bat[index]             =  batOff;
             _currentWritingPosition += _pHdr.cluster_size * 512L;
         }
 
-        ulong imageOff = batOff * 512UL;
+        ulong imageOff = batOff * batUnit;
 
         _writingStream.Seek((long)imageOff,     SeekOrigin.Begin);
         _writingStream.Seek((long)secOff * 512, SeekOrigin.Current);
