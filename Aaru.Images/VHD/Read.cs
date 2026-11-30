@@ -557,7 +557,7 @@ public sealed partial class Vhd
                                 AaruLogging.Debug(MODULE_NAME,
                                                   "dynamic.locatorEntries[{0}] = \"{1}\"",
                                                   i,
-                                                  Encoding.BigEndianUnicode.GetString(_locatorEntriesData[i]));
+                                                  Encoding.Unicode.GetString(_locatorEntriesData[i]));
 
                                 break;
                             case PLATFORM_CODE_MACINTOSH_URI:
@@ -589,9 +589,10 @@ public sealed partial class Vhd
                             parentPath = Encoding.ASCII.GetString(_locatorEntriesData[currentLocator]);
 
                             break;
+                        // Little endian, unlike the parent name in the header, as VirtualBox and Windows write them
                         case PLATFORM_CODE_WINDOWS_ABSOLUTE_U:
                         case PLATFORM_CODE_WINDOWS_RELATIVE_U:
-                            parentPath = Encoding.BigEndianUnicode.GetString(_locatorEntriesData[currentLocator]);
+                            parentPath = Encoding.Unicode.GetString(_locatorEntriesData[currentLocator]);
 
                             break;
                         case PLATFORM_CODE_MACINTOSH_URI:
