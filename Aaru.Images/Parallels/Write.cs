@@ -302,6 +302,10 @@ public sealed partial class Parallels
         System.Runtime.InteropServices.Marshal.Copy(hdrPtr, hdr, 0, hdr.Length);
         System.Runtime.InteropServices.Marshal.FreeHGlobal(hdrPtr);
 
+        // Clusters are allocated whole, so the file must reach the end of the last one, or QEMU and VirtualBox
+        // consider it outside the image
+        if(_writingStream.Length < _currentWritingPosition) _writingStream.SetLength(_currentWritingPosition);
+
         _writingStream.Seek(0, SeekOrigin.Begin);
         _writingStream.Write(hdr, 0, hdr.Length);
 
