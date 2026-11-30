@@ -515,4 +515,27 @@ public class VMwareTests
 
         ShouldReadAs(Path.Combine(_directory, "se.vmdk"), contents);
     }
+
+    [Test]
+    public void ZeroExtentsWithAndWithoutFileNameAreRead()
+    {
+        byte[] first  = Contents(2, 8);
+        byte[] second = Contents(2, 9);
+        File.WriteAllBytes(Path.Combine(_directory, "zero-f001.vmdk"), first);
+        File.WriteAllBytes(Path.Combine(_directory, "zero-f002.vmdk"), second);
+
+        // VirtualBox writes ZERO extents without file name and with a trailing space, a file name points nowhere
+        File.WriteAllText(Path.Combine(_directory, "zero.vmdk"),
+                          Descriptor("twoGbMaxExtentFlat",
+                                     $"RW {first.Length / SECTOR} FLAT \"zero-f001.vmdk\" 0",
+                                     "RW 2048 ZERO ",
+                                     $"RW {second.Length / SECTOR} FLAT \"zero-f002.vmdk\" 0",
+                                     "RW 4096 ZERO \"missing.vmdk\""));
+
+        byte[] contents = new byte[first.Length + 1048576 + second.Length + 2097152];
+        first.CopyTo(contents, 0);
+        second.CopyTo(contents, first.Length + 1048576);
+
+        ShouldReadAs(Path.Combine(_directory, "zero.vmdk"), contents);
+    }
 }
