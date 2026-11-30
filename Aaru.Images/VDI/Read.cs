@@ -89,7 +89,8 @@ public sealed partial class Vdi
         AaruLogging.Debug(MODULE_NAME, "vHdr.logicalSpt = {0}",        _vHdr.logicalSpt);
         AaruLogging.Debug(MODULE_NAME, "vHdr.logicalSectorSize = {0}", _vHdr.logicalSectorSize);
 
-        if(_vHdr.imageType != VdiImageType.Normal)
+        // Fixed images have the same layout as normal ones, with every block allocated
+        if(_vHdr.imageType is not (VdiImageType.Normal or VdiImageType.Fixed))
         {
             AaruLogging.Error(string.Format(Localization.Support_for_image_type_0_not_yet_implemented,
                                             _vHdr.imageType));
