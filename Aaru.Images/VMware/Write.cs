@@ -336,7 +336,8 @@ public sealed partial class VMware
         _descriptorStream.WriteLine("createType=\"monolithicFlat\"");
         _descriptorStream.WriteLine();
         _descriptorStream.WriteLine("# Extent description");
-        _descriptorStream.WriteLine($"RW {_imageInfo.Sectors} FLAT \"{_writingBaseName + "-flat.vmdk"}\" 0");
+        // Extent names are relative to the descriptor's folder, as QEMU and VirtualBox expect
+        _descriptorStream.WriteLine($"RW {_imageInfo.Sectors} FLAT \"{Path.GetFileName(_writingBaseName)}-flat.vmdk\" 0");
         _descriptorStream.WriteLine();
         _descriptorStream.WriteLine("# The Disk Data Base");
         _descriptorStream.WriteLine("#DDB");
