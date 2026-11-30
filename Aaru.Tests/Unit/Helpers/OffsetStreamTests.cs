@@ -26,9 +26,11 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Threading.Tasks;
 using Aaru.Helpers.IO;
 using FluentAssertions;
 using NUnit.Framework;
@@ -109,5 +111,118 @@ public class OffsetStreamTests
         inflate.CopyTo(output);
 
         output.ToArray().Should().Equal(plain);
+    }
+
+    [Test]
+    public async Task ReadAsyncLargerThanWindowReturnsWholeWindow()
+    {
+        await using OffsetStream stream = CreateWindow();
+        var                      output = new MemoryStream();
+
+        await stream.CopyToAsync(output);
+
+        output.ToArray().Should().Equal(_data[START..(END + 1)]);
+    }
+
+    [Test]
+    public void PositionCanBeSetToEndOfStream()
+    {
+        using OffsetStream stream = CreateWindow();
+
+        stream.Position = stream.Length;
+
+        stream.Position.Should().Be(stream.Length);
+        stream.ReadByte().Should().Be(-1);
+    }
+
+    [Test]
+    public void PositionPastEndOfStreamThrows()
+    {
+        using OffsetStream stream = CreateWindow();
+
+        Action act = () => stream.Position = stream.Length + 1;
+
+        act.Should().Throw<IOException>();
+    }
+
+    [Test]
+    public void SeekFromEndIsRelativeToEndOfStream()
+    {
+        using OffsetStream stream = CreateWindow();
+
+        stream.Seek(0, SeekOrigin.End).Should().Be(stream.Length);
+        stream.ReadByte().Should().Be(-1);
+
+        stream.Seek(-1, SeekOrigin.End).Should().Be(stream.Length - 1);
+        stream.ReadByte().Should().Be(_data[END]);
+    }
+
+    [Test]
+    public void SeekFromBeginAndCurrentReachEndOfStream()
+    {
+        using OffsetStream stream = CreateWindow();
+
+        stream.Seek(stream.Length, SeekOrigin.Begin).Should().Be(stream.Length);
+
+        stream.Seek(-2, SeekOrigin.Current).Should().Be(stream.Length - 2);
+        stream.ReadByte().Should().Be(_data[END - 1]);
+    }
+
+    [Test]
+    public void SeekOutsideWindowThrows()
+    {
+        using OffsetStream stream = CreateWindow();
+
+        Action pastEnd      = () => stream.Seek(1,  SeekOrigin.End);
+        Action beforeStart  = () => stream.Seek(-1, SeekOrigin.Begin);
+        Action beforeStart2 = () => stream.Seek(-stream.Length - 1, SeekOrigin.End);
+
+        pastEnd.Should().Throw<IOException>();
+        beforeStart.Should().Throw<IOException>();
+        beforeStart2.Should().Throw<IOException>();
+    }
+
+    [Test]
+    public void WriteCanFillWholeWindow()
+    {
+        var buffer = new byte[32];
+
+        using var stream = new OffsetStream(new MemoryStream(buffer), START, END);
+
+        byte[] payload = Enumerable.Repeat((byte)0xEE, END - START + 1).ToArray();
+
+        stream.Write(payload, 0, payload.Length);
+
+        buffer[START..(END + 1)].Should().Equal(payload);
+        buffer[END + 1].Should().Be(0);
+    }
+
+    [Test]
+    public void WriteByteAtLastPositionSucceedsAndPastItThrows()
+    {
+        var buffer = new byte[32];
+
+        using var stream = new OffsetStream(new MemoryStream(buffer), START, END);
+
+        stream.Position = stream.Length - 1;
+        stream.WriteByte(0xEE);
+
+        buffer[END].Should().Be(0xEE);
+
+        Action act = () => stream.WriteByte(0xEE);
+
+        act.Should().Throw<IOException>();
+    }
+
+    [Test]
+    public void WritePastWindowThrows()
+    {
+        var buffer = new byte[32];
+
+        using var stream = new OffsetStream(new MemoryStream(buffer), START, END);
+
+        Action act = () => stream.Write(new byte[END - START + 2], 0, END - START + 2);
+
+        act.Should().Throw<IOException>();
     }
 }
