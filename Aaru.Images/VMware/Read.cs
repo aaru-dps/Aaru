@@ -669,10 +669,10 @@ public sealed partial class VMware
             return ErrorNumber.InvalidArgument;
         }
 
-        ulong grains = extent.Sectors / cowHdr.grainSize + 1;
+        extent.GrainSize = cowHdr.grainSize;
 
-        extent.GrainSize  = cowHdr.grainSize;
-        extent.GrainTable = ReadGrainTables(extentStream, cowHdr.gdOffset, cowHdr.numGDEntries, grains / cowHdr.numGDEntries);
+        // Same as QEMU, COWD grain tables always have 4096 entries
+        extent.GrainTable = ReadGrainTables(extentStream, cowHdr.gdOffset, cowHdr.numGDEntries, COW_GT_ENTRIES);
 
         return ErrorNumber.NoError;
     }

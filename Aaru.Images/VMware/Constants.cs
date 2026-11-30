@@ -79,6 +79,8 @@ public sealed partial class VMware
     const    ushort COMPRESSION_NONE = 0;
     const    ushort COMPRESSION_DEFLATE = 1;
     const    uint   MAX_CACHE_SIZE = 16777216;
+    /// <summary>Entries in each grain table of a COWD extent</summary>
+    const uint COW_GT_ENTRIES = 4096;
     const    uint   SECTOR_SIZE = 512;
     const    uint   MAX_CACHED_SECTORS = MAX_CACHE_SIZE / SECTOR_SIZE;
     readonly byte[] _ddfMagicBytes = "# Disk DescriptorFile"u8.ToArray();
