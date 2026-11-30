@@ -153,6 +153,14 @@ public sealed partial class Arc
                 continue;
             }
 
+            // Archive and other informational items are not entries, skip them
+            if((int)header.method is >= 20 and < 30)
+            {
+                _stream.Position += header.compressed;
+
+                continue;
+            }
+
             string filename;
 
             Entry entry;
