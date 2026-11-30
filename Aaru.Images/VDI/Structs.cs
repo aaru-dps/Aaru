@@ -75,7 +75,7 @@ public sealed partial class Vdi
         public          uint  logicalCylinders;
         public          uint  logicalHeads;
         public          uint  logicalSpt;
-        public readonly uint  logicalSectorSize;
+        public          uint  logicalSectorSize;
     }
 
 #endregion

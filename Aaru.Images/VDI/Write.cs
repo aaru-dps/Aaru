@@ -130,6 +130,9 @@ public sealed partial class Vdi
             offsetData   = (uint)_currentWritingPosition,
             sectorSize   = sectorSize,
             size         = sectors * sectorSize,
+
+            // VirtualBox refuses images whose LCHS geometry sector size is not 512
+            logicalSectorSize = sectorSize,
             blockSize    = DEFAULT_BLOCK_SIZE,
             blocks       = ibmEntries,
             uuid         = Guid.NewGuid(),
