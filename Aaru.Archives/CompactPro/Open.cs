@@ -28,7 +28,9 @@ public sealed partial class CompactPro
             {
                 var nameBytes = new byte[nameLen];
                 _stream.ReadExactly(nameBytes, 0, nameLen);
-                name = _encoding.GetString(nameBytes);
+
+                // Mac names can contain '/' but not ':', swap it so it is not taken as a path separator
+                name = _encoding.GetString(nameBytes).Replace('/', ':');
             }
 
             if(isDir)
