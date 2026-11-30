@@ -476,14 +476,13 @@ public partial class Dump
 
 #region Error handling
 
-                    if(_resume.BadBlocks.Count > 0 && !_aborted && _retryPasses > 0)
+                    if(_resume.BadBlocks.Count > 0 && !_aborted && RetryEnabled)
                     {
-                        var pass    = 1;
                         var forward = true;
 
                         InitProgress?.Invoke();
 
-                        long retryMaximum = _resume.BadBlocks.LongCount(b => !NoRetry(b)) * _retryPasses;
+                        RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.LongCount(b => !NoRetry(b)));
 
                     repeatRetryLba:
                         ulong[] tmpArray   = _resume.BadBlocks.Where(b => !NoRetry(b)).ToArray();
@@ -501,12 +500,9 @@ public partial class Dump
                                 break;
                             }
 
-                            long retryCurrent = RetryProgressCurrent(retryMaximum,
-                                                                     _retryPasses,
-                                                                     pass,
-                                                                     i,
-                                                                     tmpArray.Length,
-                                                                     _resume.BadBlocks.Count - noRetryBad);
+                            long retryCurrent = retryTracker.ProgressCurrent(i,
+                                                                             tmpArray.Length,
+                                                                             _resume.BadBlocks.Count - noRetryBad);
 
                             if(forward)
                             {
@@ -514,13 +510,13 @@ public partial class Dump
                                                            ? string.Format(Localization.Core
                                                                               .Retrying_sector_0_pass_1_recovering_partial_data_forward,
                                                                            badSector,
-                                                                           pass)
+                                                                           retryTracker.Pass)
                                                            : string.Format(Localization.Core
                                                                               .Retrying_sector_0_pass_1_forward,
                                                                            badSector,
-                                                                           pass),
+                                                                           retryTracker.Pass),
                                                        retryCurrent,
-                                                       retryMaximum);
+                                                       retryTracker.ProgressMaximum);
                             }
                             else
                             {
@@ -528,13 +524,13 @@ public partial class Dump
                                                            ? string.Format(Localization.Core
                                                                               .Retrying_sector_0_pass_1_recovering_partial_data_reverse,
                                                                            badSector,
-                                                                           pass)
+                                                                           retryTracker.Pass)
                                                            : string.Format(Localization.Core
                                                                               .Retrying_sector_0_pass_1_reverse,
                                                                            badSector,
-                                                                           pass),
+                                                                           retryTracker.Pass),
                                                        retryCurrent,
-                                                       retryMaximum);
+                                                       retryTracker.ProgressMaximum);
                             }
 
                             bool error = ataReader.ReadBlock(out cmdBuf,
@@ -556,15 +552,16 @@ public partial class Dump
                                 UpdateStatus?.Invoke(string.Format(Localization.Core
                                                                       .Correctly_retried_block_0_in_pass_1,
                                                                    badSector,
-                                                                   pass));
+                                                                   retryTracker.Pass));
                             }
                             else if(_persistent)
                                 outputFormat.WriteSector(cmdBuf, badSector, false, SectorStatus.Errored);
                         }
 
-                        if(pass < _retryPasses && !_aborted && _resume.BadBlocks.Count > noRetryBad)
+                        if(!_aborted                            &&
+                           _resume.BadBlocks.Count > noRetryBad &&
+                           retryTracker.NextPass(tmpArray.Length, _resume.BadBlocks.Count - noRetryBad))
                         {
-                            pass++;
                             forward = !forward;
                             _resume.BadBlocks.Sort();
 
@@ -572,6 +569,8 @@ public partial class Dump
 
                             goto repeatRetryLba;
                         }
+
+                        ReportRetryStop(retryTracker);
 
                         EndProgress?.Invoke();
                     }

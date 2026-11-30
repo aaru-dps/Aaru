@@ -36,6 +36,9 @@ namespace Aaru.Core.Devices.Dumping;
 
 partial class Dump
 {
+    /// <summary>Default maximum retry passes when deciding automatically</summary>
+    public const ushort DEFAULT_MAX_RETRY_PASSES = 32;
+
     /// <summary>
     ///     Computes the current progress of the retry passes. The maximum is the worst case, every block that was bad
     ///     when retrying started being retried in every pass. Every block still bad can be retried once in each of the
@@ -49,10 +52,42 @@ partial class Dump
     /// <param name="passLength">Number of blocks to retry in the current pass</param>
     /// <param name="stillBad">Number of blocks to retry still bad</param>
     /// <returns>Current progress, between 0 and <paramref name="maximum" /></returns>
-    static long RetryProgressCurrent(long maximum, ushort passes, int pass, int index, int passLength, int stillBad)
+    internal static long RetryProgressCurrent(long maximum, ushort passes, int pass, int index, int passLength,
+                                              int  stillBad)
     {
         long remaining = passLength - index + (long)(passes - pass) * stillBad;
 
         return Math.Clamp(maximum - remaining, 0, maximum);
+    }
+
+    /// <summary>If error retrying is enabled, either a fixed number of passes or automatically</summary>
+    bool RetryEnabled => _retryPasses != 0;
+
+    /// <summary>Creates the tracker that decides the retry passes of a retry loop</summary>
+    /// <param name="initialStillBad">Number of items to retry when retrying starts</param>
+    /// <returns>Retry pass tracker</returns>
+    RetryPassTracker NewRetryTracker(long initialStillBad) =>
+        new(_retryPasses, _maxRetryPasses, initialStillBad);
+
+    /// <summary>Tells the user why automatic retrying stopped</summary>
+    /// <param name="tracker">Retry pass tracker of the finished retry loop</param>
+    void ReportRetryStop(RetryPassTracker tracker)
+    {
+        if(!tracker.Adaptive) return;
+
+        string message = tracker.StopReason switch
+                         {
+                             RetryStopReason.NoProgress =>
+                                 string.Format(Localization.Core.Retries_stopped_last_0_passes_did_not_recover_enough,
+                                               tracker.DryStreak),
+                             RetryStopReason.MaximumReached =>
+                                 string.Format(Localization.Core.Retries_stopped_maximum_of_0_automatic_passes_reached,
+                                               tracker.MaxPasses),
+                             _ => null
+                         };
+
+        if(message is null) return;
+
+        UpdateStatus?.Invoke(message);
     }
 }

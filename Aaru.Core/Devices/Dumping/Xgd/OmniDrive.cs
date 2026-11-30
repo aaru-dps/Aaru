@@ -637,7 +637,7 @@ partial class Dump
 
 #region Error handling
 
-        if(_resume.BadBlocks.Count > 0 && !_aborted && _retryPasses > 0)
+        if(_resume.BadBlocks.Count > 0 && !_aborted && RetryEnabled)
         {
             List<ulong> tmpList = [];
 
@@ -647,14 +647,13 @@ partial class Dump
 
             tmpList.Sort();
 
-            var pass    = 1;
             var forward = true;
 
             _resume.BadBlocks = tmpList;
 
             InitProgress?.Invoke();
 
-            long retryMaximum = _resume.BadBlocks.LongCount(b => !NoRetry(b)) * _retryPasses;
+            RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.LongCount(b => !NoRetry(b)));
 
         repeatRetry:
             ulong[] tmpArray   = _resume.BadBlocks.Where(b => !NoRetry(b)).ToArray();
@@ -672,28 +671,25 @@ partial class Dump
                     break;
                 }
 
-                long retryCurrent = RetryProgressCurrent(retryMaximum,
-                                                         _retryPasses,
-                                                         pass,
-                                                         i,
-                                                         tmpArray.Length,
-                                                         _resume.BadBlocks.Count - noRetryBad);
+                long retryCurrent = retryTracker.ProgressCurrent(i,
+                                                                 tmpArray.Length,
+                                                                 _resume.BadBlocks.Count - noRetryBad);
 
                 if(forward)
                 {
                     UpdateProgress?.Invoke(string.Format(Localization.Core.Retrying_sector_0_pass_1_forward,
                                                          badSector,
-                                                         pass),
+                                                         retryTracker.Pass),
                                            retryCurrent,
-                                           retryMaximum);
+                                           retryTracker.ProgressMaximum);
                 }
                 else
                 {
                     UpdateProgress?.Invoke(string.Format(Localization.Core.Retrying_sector_0_pass_1_reverse,
                                                          badSector,
-                                                         pass),
+                                                         retryTracker.Pass),
                                            retryCurrent,
-                                           retryMaximum);
+                                           retryTracker.ProgressMaximum);
                 }
 
                 sense = _dev.OmniDriveReadRawDvd(out readBuffer,
@@ -702,7 +698,7 @@ partial class Dump
                                                  1,
                                                  _dev.Timeout,
                                                  out double cmdDuration,
-                                                 pass > 1);
+                                                 retryTracker.Pass > 1);
 
                 totalDuration += cmdDuration;
                 mhddLog.WriteRetry(badSector, cmdDuration, sense || _dev.Error);
@@ -723,13 +719,14 @@ partial class Dump
 
                     UpdateStatus?.Invoke(string.Format(Localization.Core.Correctly_retried_block_0_in_pass_1,
                                                        badSector,
-                                                       pass));
+                                                       retryTracker.Pass));
                 }
             }
 
-            if(pass < _retryPasses && !_aborted && _resume.BadBlocks.Count > noRetryBad)
+            if(!_aborted                            &&
+               _resume.BadBlocks.Count > noRetryBad &&
+               retryTracker.NextPass(tmpArray.Length, _resume.BadBlocks.Count - noRetryBad))
             {
-                pass++;
                 forward = !forward;
                 _resume.BadBlocks.Sort();
 
@@ -737,6 +734,8 @@ partial class Dump
 
                 goto repeatRetry;
             }
+
+            ReportRetryStop(retryTracker);
 
             EndProgress?.Invoke();
         }

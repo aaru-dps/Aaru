@@ -145,8 +145,25 @@
                         <CheckBox IsChecked="{Binding Force, Mode=TwoWay}">
                             <TextBlock Text="{x:Static localization:UI.Continue_dumping_whatever_happens}" />
                         </CheckBox>
+                        <CheckBox IsChecked="{Binding AutomaticRetries, Mode=TwoWay}">
+                            <TextBlock Text="{x:Static localization:UI.Automatic_retry_passes}" />
+                        </CheckBox>
                         <Grid ColumnDefinitions="Auto, *"
-                              ColumnSpacing="8">
+                              ColumnSpacing="8"
+                              IsVisible="{Binding AutomaticRetries}">
+                            <TextBlock Grid.Column="0"
+                                       Text="{x:Static localization:UI.Maximum_automatic_retry_passes}"
+                                       VerticalAlignment="Center" />
+                            <NumericUpDown Grid.Column="1"
+                                           HorizontalAlignment="Stretch"
+                                           Value="{Binding MaximumRetries, Mode=TwoWay}"
+                                           Increment="1"
+                                           Minimum="2"
+                                           Maximum="65535" />
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto, *"
+                              ColumnSpacing="8"
+                              IsVisible="{Binding !AutomaticRetries}">
                             <TextBlock Grid.Column="0"
                                        Text="{x:Static localization:UI.Retry_passes}"
                                        VerticalAlignment="Center" />
@@ -154,7 +171,8 @@
                                            HorizontalAlignment="Stretch"
                                            Value="{Binding Retries, Mode=TwoWay}"
                                            Increment="1"
-                                           Minimum="0" />
+                                           Minimum="0"
+                                           Maximum="65535" />
                         </Grid>
                         <CheckBox IsChecked="{Binding Persistent, Mode=TwoWay}">
                             <TextBlock Text="{x:Static localization:UI.Try_to_recover_partial_or_incorrect_data}" />

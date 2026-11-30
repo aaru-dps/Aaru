@@ -7605,5 +7605,17 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Connection_to_remote_lost_operation_aborted", resourceCulture);
             }
         }
+        public static string Retries_stopped_last_0_passes_did_not_recover_enough {
+            get {
+                return ResourceManager.GetString("Retries_stopped_last_0_passes_did_not_recover_enough", resourceCulture);
+            }
+        }
+        
+        public static string Retries_stopped_maximum_of_0_automatic_passes_reached {
+            get {
+                return ResourceManager.GetString("Retries_stopped_maximum_of_0_automatic_passes_reached", resourceCulture);
+            }
+        }
+        
     }
 }

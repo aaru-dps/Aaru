@@ -12485,5 +12485,41 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Maximum_retry_passes_when_deciding_automatically {
+            get {
+                return ResourceManager.GetString("Maximum_retry_passes_when_deciding_automatically", resourceCulture);
+            }
+        }
+        
+        public static string Retry_passes_must_be_between_0_and_1 {
+            get {
+                return ResourceManager.GetString("Retry_passes_must_be_between_0_and_1", resourceCulture);
+            }
+        }
+        
+        public static string Maximum_retry_passes_must_be_between_0_and_1 {
+            get {
+                return ResourceManager.GetString("Maximum_retry_passes_must_be_between_0_and_1", resourceCulture);
+            }
+        }
+        
+        public static string Maximum_retry_passes_ignored_when_retry_passes_given {
+            get {
+                return ResourceManager.GetString("Maximum_retry_passes_ignored_when_retry_passes_given", resourceCulture);
+            }
+        }
+        
+        public static string Automatic_retry_passes {
+            get {
+                return ResourceManager.GetString("Automatic_retry_passes", resourceCulture);
+            }
+        }
+        
+        public static string Maximum_automatic_retry_passes {
+            get {
+                return ResourceManager.GetString("Maximum_automatic_retry_passes", resourceCulture);
+            }
+        }
+        
     }
 }

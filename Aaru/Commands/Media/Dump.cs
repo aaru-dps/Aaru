@@ -100,7 +100,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         AaruLogging.Debug(MODULE_NAME, "--output={0}",                  Markup.Escape(settings.OutputPath ?? ""));
         AaruLogging.Debug(MODULE_NAME, "--persistent={0}",              settings.Persistent);
         AaruLogging.Debug(MODULE_NAME, "--resume={0}",                  settings.Resume);
-        AaruLogging.Debug(MODULE_NAME, "--retry-passes={0}",            settings.RetryPasses);
+        AaruLogging.Debug(MODULE_NAME, "--retry-passes={0}",            settings.RetryPasses?.ToString() ?? "auto");
+        AaruLogging.Debug(MODULE_NAME, "--max-retry-passes={0}",        settings.MaxRetryPasses);
         AaruLogging.Debug(MODULE_NAME, "--skip={0}",                    settings.Skip);
         AaruLogging.Debug(MODULE_NAME, "--stop-on-error={0}",           settings.StopOnError);
         AaruLogging.Debug(MODULE_NAME, "--trim={0}",                    settings.Trim);
@@ -144,6 +145,23 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
             return (int)ErrorNumber.InvalidArgument;
         }
+
+        if(settings.RetryPasses is < 0 or > ushort.MaxValue)
+        {
+            AaruLogging.Error(UI.Retry_passes_must_be_between_0_and_1, 0, ushort.MaxValue);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        if(settings.MaxRetryPasses is < 2 or > ushort.MaxValue)
+        {
+            AaruLogging.Error(UI.Maximum_retry_passes_must_be_between_0_and_1, 2, ushort.MaxValue);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        if(settings.RetryPasses is not null && settings.MaxRetryPasses != Dump.DEFAULT_MAX_RETRY_PASSES)
+            AaruLogging.Information(UI.Maximum_retry_passes_ignored_when_retry_passes_given);
 
         Dictionary<string, string> parsedOptions = Options.Parse(settings.Options);
         AaruLogging.Debug(MODULE_NAME, UI.Parsed_options);
@@ -536,7 +554,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                   dev,
                                   devicePath,
                                   outputFormat,
-                                  (ushort)settings.RetryPasses,
+                                  (ushort?)settings.RetryPasses,
+                                  (ushort)settings.MaxRetryPasses,
                                   settings.Force,
                                   settings.Raw,
                                   settings.Persistent,
@@ -754,8 +773,12 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         public bool Resume { get; init; }
         [LocalizedDescription(nameof(UI.How_many_retry_passes_to_do))]
         [CommandOption("-p|--retry-passes")]
-        [DefaultValue(5)]
-        public int RetryPasses { get; init; }
+        [DefaultValue(null)]
+        public int? RetryPasses { get; init; }
+        [LocalizedDescription(nameof(UI.Maximum_retry_passes_when_deciding_automatically))]
+        [CommandOption("--max-retry-passes")]
+        [DefaultValue((int)Dump.DEFAULT_MAX_RETRY_PASSES)]
+        public int MaxRetryPasses { get; init; }
         [LocalizedDescription(nameof(UI.When_an_unreadable_sector_is_found_skip_this_many_sectors))]
         [CommandOption("-k|--skip")]
         [DefaultValue(512)]

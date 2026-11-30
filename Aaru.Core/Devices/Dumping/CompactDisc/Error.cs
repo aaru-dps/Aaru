@@ -99,9 +99,8 @@ partial class Dump
                                          _                  => PlextorSubchannel.None
                                      };
 
-        if(_resume.BadBlocks.Count <= 0 || _aborted || _retryPasses <= 0) return;
+        if(_resume.BadBlocks.Count <= 0 || _aborted || !RetryEnabled) return;
 
-        var pass              = 1;
         var forward           = true;
         var runningPersistent = false;
 
@@ -214,8 +213,8 @@ partial class Dump
         }
 
         InitProgress?.Invoke();
-        long retryMaximum = _resume.BadBlocks.LongCount(b => !NoRetry(b)) * _retryPasses;
-        var  firstTry     = true;
+        RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.LongCount(b => !NoRetry(b)));
+        var firstTry = true;
 
     cdRepeatRetry:
         ulong[]     tmpArray              = _resume.BadBlocks.Where(b => !NoRetry(b)).ToArray();
@@ -263,12 +262,7 @@ partial class Dump
                 break;
             }
 
-            long retryCurrent = RetryProgressCurrent(retryMaximum,
-                                                     _retryPasses,
-                                                     pass,
-                                                     i,
-                                                     tmpArray.Length,
-                                                     _resume.BadBlocks.Count - noRetryBad);
+            long retryCurrent = retryTracker.ProgressCurrent(i, tmpArray.Length, _resume.BadBlocks.Count - noRetryBad);
 
             if(forward)
             {
@@ -276,12 +270,12 @@ partial class Dump
                                            ? string.Format(Localization.Core
                                                                        .Retrying_sector_0_pass_1_recovering_partial_data_forward,
                                                            badSector,
-                                                           pass)
+                                                           retryTracker.Pass)
                                            : string.Format(Localization.Core.Retrying_sector_0_pass_1_forward,
                                                            badSector,
-                                                           pass),
+                                                           retryTracker.Pass),
                                        retryCurrent,
-                                       retryMaximum);
+                                       retryTracker.ProgressMaximum);
             }
             else
             {
@@ -289,12 +283,12 @@ partial class Dump
                                            ? string.Format(Localization.Core
                                                                        .Retrying_sector_0_pass_1_recovering_partial_data_reverse,
                                                            badSector,
-                                                           pass)
+                                                           retryTracker.Pass)
                                            : string.Format(Localization.Core.Retrying_sector_0_pass_1_reverse,
                                                            badSector,
-                                                           pass),
+                                                           retryTracker.Pass),
                                        retryCurrent,
-                                       retryMaximum);
+                                       retryTracker.ProgressMaximum);
             }
 
             Track track = tracks.OrderBy(static t => t.StartSector).LastOrDefault(t => badSector >= t.StartSector);
@@ -326,7 +320,7 @@ partial class Dump
                                                           sectorsToReRead,
                                                           _dev.Timeout,
                                                           out cmdDuration,
-                                                          pass > 1);
+                                                          retryTracker.Pass > 1);
 
                 if(!c2Sense)
                 {
@@ -359,7 +353,7 @@ partial class Dump
                                                  sectorsToReRead,
                                                  _dev.Timeout,
                                                  out double plainDuration,
-                                                 pass > 1);
+                                                 retryTracker.Pass > 1);
 
                     cmdDuration += plainDuration;
                 }
@@ -635,7 +629,7 @@ partial class Dump
 
                             UpdateStatus?.Invoke(string.Format(Localization.Core.Correctly_retried_sector_0_in_pass_1,
                                                                badSector,
-                                                               pass));
+                                                               retryTracker.Pass));
                         }
                         else if(!audioExtents.Contains(badSector))
                         {
@@ -672,7 +666,7 @@ partial class Dump
                                 UpdateStatus?.Invoke(string.Format(Localization.Core
                                                                       .Correctly_retried_sector_0_in_pass_1,
                                                                    badSector,
-                                                                   pass));
+                                                                   retryTracker.Pass));
                             }
                         }
 
@@ -688,7 +682,7 @@ partial class Dump
 
                         UpdateStatus?.Invoke(string.Format(Localization.Core.Correctly_retried_sector_0_in_pass_1,
                                                            badSector,
-                                                           pass));
+                                                           retryTracker.Pass));
                     }
 
                     if(!recovered)
@@ -750,7 +744,7 @@ partial class Dump
 
                         UpdateStatus?.Invoke(string.Format(Localization.Core.Correctly_retried_sector_0_in_pass_1,
                                                            badSector,
-                                                           pass));
+                                                           retryTracker.Pass));
 
                         sectorsNotEvenPartial.Remove(badSector);
                     }
@@ -763,7 +757,7 @@ partial class Dump
 
                     UpdateStatus?.Invoke(string.Format(Localization.Core.Correctly_retried_sector_0_in_pass_1,
                                                        badSector,
-                                                       pass));
+                                                       retryTracker.Pass));
 
                     sectorsNotEvenPartial.Remove(badSector);
                 }
@@ -802,7 +796,7 @@ partial class Dump
 
                     UpdateStatus?.Invoke(string.Format(Localization.Core.Correctly_retried_sector_0_in_pass_1,
                                                        badSector,
-                                                       pass));
+                                                       retryTracker.Pass));
                 }
             }
             else
@@ -857,9 +851,10 @@ partial class Dump
             }
         }
 
-        if(pass < _retryPasses && !_aborted && _resume.BadBlocks.Count > noRetryBad)
+        if(!_aborted                            &&
+           _resume.BadBlocks.Count > noRetryBad &&
+           retryTracker.NextPass(tmpArray.Length, _resume.BadBlocks.Count - noRetryBad))
         {
-            pass++;
             forward = !forward;
             _resume.BadBlocks.Sort();
 
@@ -867,6 +862,8 @@ partial class Dump
 
             goto cdRepeatRetry;
         }
+
+        ReportRetryStop(retryTracker);
 
         EndProgress?.Invoke();
 
@@ -971,7 +968,9 @@ partial class Dump
                         continue;
                     }
 
-                    AaruLogging.WriteLine(Localization.Core.Got_partial_data_for_sector_0_in_pass_1, badSector, pass);
+                    AaruLogging.WriteLine(Localization.Core.Got_partial_data_for_sector_0_in_pass_1,
+                                          badSector,
+                                          retryTracker.Pass);
 
                     if(supportedSubchannel != MmcSubchannel.None)
                     {
@@ -1085,12 +1084,11 @@ partial class Dump
 
         if(_aborted) return;
 
-        var pass    = 1;
         var forward = true;
 
         InitProgress?.Invoke();
 
-        long retryMaximum = subchannelExtents.LongCount(s => !NoRetry((uint)s)) * _retryPasses;
+        RetryPassTracker retryTracker = NewRetryTracker(subchannelExtents.LongCount(s => !NoRetry((uint)s)));
 
     cdRepeatRetry:
 
@@ -1120,17 +1118,14 @@ partial class Dump
             UpdateProgress?.Invoke(forward
                                        ? string.Format(Localization.Core.Retrying_sector_0_subchannel_pass_1_forward,
                                                        badSector,
-                                                       pass)
+                                                       retryTracker.Pass)
                                        : string.Format(Localization.Core.Retrying_sector_0_subchannel_pass_1_reverse,
                                                        badSector,
-                                                       pass),
-                                   RetryProgressCurrent(retryMaximum,
-                                                        _retryPasses,
-                                                        pass,
-                                                        i,
-                                                        tmpArray.Length,
-                                                        subchannelExtents.Count - noRetryBad),
-                                   retryMaximum);
+                                                       retryTracker.Pass),
+                                   retryTracker.ProgressCurrent(i,
+                                                                tmpArray.Length,
+                                                                subchannelExtents.Count - noRetryBad),
+                                   retryTracker.ProgressMaximum);
 
             uint startSector = badSector >= 2 ? badSector - 2 : 0;
 
@@ -1207,16 +1202,19 @@ partial class Dump
 
             UpdateStatus?.Invoke(string.Format(Localization.Core.Correctly_retried_sector_0_subchannel_in_pass_1,
                                                badSector,
-                                               pass));
+                                               retryTracker.Pass));
         }
 
-        if(pass < _retryPasses && !_aborted && subchannelExtents.Count > noRetryBad)
+        if(!_aborted                            &&
+           subchannelExtents.Count > noRetryBad &&
+           retryTracker.NextPass(tmpArray.Length, subchannelExtents.Count - noRetryBad))
         {
-            pass++;
             forward = !forward;
 
             goto cdRepeatRetry;
         }
+
+        ReportRetryStop(retryTracker);
 
         EndProgress?.Invoke();
     }

@@ -274,7 +274,7 @@ partial class Dump
 
         if(suspects.Length == 0) return;
 
-        int  maxAttempts = Math.Max((int)_retryPasses, 8);
+        int  maxAttempts = RetryPassTracker.C2PlannedAttempts(_retryPasses);
         var  converged   = 0;
         var  improved    = 0;
         var  failed      = 0;
@@ -295,13 +295,18 @@ partial class Dump
             var    confirmed      = new bool[C2_DATA_SIZE]; // two agreeing clean reads seen for this byte
             var    confirmedCount = 0;
             var    attemptsRun    = 0;
+            var    lastProgress   = 0; // attempt, starting at 1, that last confirmed new bytes
 
-            for(var attempt = 0; attempt < maxAttempts && !_aborted; attempt++)
+            // With automatic retries, keep reading past the minimum while attempts are still confirming new bytes
+            for(var attempt = 0;
+                !_aborted &&
+                RetryPassTracker.ContinueC2Attempts(_retryPasses, _maxRetryPasses, attemptsRun, lastProgress);
+                attempt++)
             {
                 UpdateProgress?.Invoke(string.Format(Localization.Core.Converging_concealed_audio_sector_0_attempt_1,
                                                      badSector,
                                                      attempt + 1),
-                                       steps + attemptsRun,
+                                       Math.Min(steps + attemptsRun, totalSteps),
                                        totalSteps);
 
                 attemptsRun++;
@@ -337,6 +342,7 @@ partial class Dump
                         confirmed[j] = true;
                         merged[j]    = aligned[j];
                         confirmedCount++;
+                        lastProgress = attemptsRun;
                     }
                     else
                     {

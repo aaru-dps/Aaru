@@ -1264,7 +1264,7 @@ sealed partial class Dump
             for(ulong e = leadoutExtent.Item1; e <= leadoutExtent.Item2; e++)
                 subchannelExtents.Remove((int)e);
 
-        if(subchannelExtents.Count > 0 && _retryPasses > 0 && _retrySubchannel)
+        if(subchannelExtents.Count > 0 && RetryEnabled && _retrySubchannel)
         {
             RetrySubchannel(readcd,
                             subSize,

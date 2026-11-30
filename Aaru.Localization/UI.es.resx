@@ -1322,7 +1322,7 @@
     <value>Cuantos sectores de finalización de CD-R(W) deben ignorarse y regenerarse (0 para ninguno).</value>
   </data>
     <data name="How_many_retry_passes_to_do" xml:space="preserve">
-    <value>Cuantos pasos de reintento realizar.</value>
+    <value>Cuantos pasos de reintento realizar. Si no se especifica, se decide automáticamente según cuántos datos recupera cada paso.</value>
   </data>
     <data name="How_many_sectors_to_convert_at_once" xml:space="preserve">
     <value>Cuantos sectores convertir de una vez.</value>
@@ -6237,5 +6237,23 @@ Probadores:
     </data>
     <data name="Image_0_has_twin_sectors_that_cannot_be_kept_converting_this_media_continuing" xml:space="preserve">
         <value>La imagen {0} contiene sectores gemelos que no se pueden conservar al convertir este medio, se perderán, continuando...</value>
+    </data>
+    <data name="Maximum_retry_passes_when_deciding_automatically" xml:space="preserve">
+        <value>Máximo de pasos de reintento al decidirlos automáticamente.</value>
+    </data>
+    <data name="Retry_passes_must_be_between_0_and_1" xml:space="preserve">
+        <value>Los pasos de reintento deben estar entre {0} y {1}.</value>
+    </data>
+    <data name="Maximum_retry_passes_must_be_between_0_and_1" xml:space="preserve">
+        <value>El máximo de pasos de reintento debe estar entre {0} y {1}.</value>
+    </data>
+    <data name="Maximum_retry_passes_ignored_when_retry_passes_given" xml:space="preserve">
+        <value>--max-retry-passes se ignora cuando se indica --retry-passes.</value>
+    </data>
+    <data name="Automatic_retry_passes" xml:space="preserve">
+        <value>Decidir los pasos de reintento automáticamente</value>
+    </data>
+    <data name="Maximum_automatic_retry_passes" xml:space="preserve">
+        <value>Máximo de pasos de reintento</value>
     </data>
 </root>

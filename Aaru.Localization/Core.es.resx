@@ -3716,4 +3716,10 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Connection_to_remote_lost_operation_aborted" xml:space="preserve">
         <value>Se perdió la conexión con el remoto, la operación ha sido abortada.</value>
     </data>
+    <data name="Retries_stopped_last_0_passes_did_not_recover_enough" xml:space="preserve">
+        <value>[slateblue1]Se dejó de reintentar, los últimos [teal]{0}[/] pasos no recuperaron suficientes datos.[/]</value>
+    </data>
+    <data name="Retries_stopped_maximum_of_0_automatic_passes_reached" xml:space="preserve">
+        <value>[slateblue1]Se dejó de reintentar, se alcanzó el máximo de [teal]{0}[/] pasos de reintento automáticos.[/]</value>
+    </data>
 </root>

@@ -1565,7 +1565,7 @@ In you are unsure, please press N to not continue.</value>
     <value>Create/use resume mapfile.</value>
   </data>
     <data name="How_many_retry_passes_to_do" xml:space="preserve">
-    <value>How many retry passes to do.</value>
+    <value>How many retry passes to do. When not specified, decides automatically from how much data each pass recovers.</value>
   </data>
     <data name="When_an_unreadable_sector_is_found_skip_this_many_sectors" xml:space="preserve">
     <value>When an unreadable sector is found skip this many sectors.</value>
@@ -6324,5 +6324,23 @@ Do you want to continue?</value>
     </data>
     <data name="Image_0_has_twin_sectors_that_cannot_be_kept_converting_this_media_continuing" xml:space="preserve">
         <value>Image {0} contains twin sectors that cannot be kept when converting this media, they will be lost, continuing...</value>
+    </data>
+    <data name="Maximum_retry_passes_when_deciding_automatically" xml:space="preserve">
+        <value>Maximum retry passes when deciding them automatically.</value>
+    </data>
+    <data name="Retry_passes_must_be_between_0_and_1" xml:space="preserve">
+        <value>Retry passes must be between {0} and {1}.</value>
+    </data>
+    <data name="Maximum_retry_passes_must_be_between_0_and_1" xml:space="preserve">
+        <value>Maximum retry passes must be between {0} and {1}.</value>
+    </data>
+    <data name="Maximum_retry_passes_ignored_when_retry_passes_given" xml:space="preserve">
+        <value>--max-retry-passes is ignored when --retry-passes is given.</value>
+    </data>
+    <data name="Automatic_retry_passes" xml:space="preserve">
+        <value>Decide retry passes automatically</value>
+    </data>
+    <data name="Maximum_automatic_retry_passes" xml:space="preserve">
+        <value>Maximum retry passes</value>
     </data>
 </root>

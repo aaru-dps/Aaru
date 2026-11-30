@@ -3875,4 +3875,10 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Connection_to_remote_lost_operation_aborted" xml:space="preserve">
         <value>The connection to the remote was lost, the operation has been aborted.</value>
     </data>
+    <data name="Retries_stopped_last_0_passes_did_not_recover_enough" xml:space="preserve">
+        <value>[slateblue1]Stopped retrying, the last [teal]{0}[/] passes did not recover enough data.[/]</value>
+    </data>
+    <data name="Retries_stopped_maximum_of_0_automatic_passes_reached" xml:space="preserve">
+        <value>[slateblue1]Stopped retrying, the maximum of [teal]{0}[/] automatic retry passes was reached.[/]</value>
+    </data>
 </root>

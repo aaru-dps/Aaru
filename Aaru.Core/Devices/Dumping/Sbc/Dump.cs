@@ -1021,7 +1021,7 @@ partial class Dump
 
 #region Error handling
 
-        if(_resume.BadBlocks.Count > 0 && !_aborted && _retryPasses > 0)
+        if(_resume.BadBlocks.Count > 0 && !_aborted && RetryEnabled)
             RetrySbcData(scsiReader, currentTry, extents, ref totalDuration, blankExtents, mediaTag ?? null, mhddLog);
 
         mhddLog.Close();
@@ -1030,7 +1030,7 @@ partial class Dump
 
         if(MissingTitleKeyCount() > 0                 &&
            !_aborted                                  &&
-           _retryPasses > 0                           &&
+           RetryEnabled                           &&
            Settings.Settings.Current.EnableDecryption &&
            _titleKeys                                 &&
 

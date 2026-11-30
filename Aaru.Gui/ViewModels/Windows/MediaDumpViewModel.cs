@@ -128,6 +128,10 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
     bool _progressVisible;
     Resume _resume;
     [ObservableProperty]
+    bool _automaticRetries;
+    [ObservableProperty]
+    double _maximumRetries;
+    [ObservableProperty]
     double _retries;
     [ObservableProperty]
     EncodingModel _selectedEncoding;
@@ -212,6 +216,8 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
         Trim                  = true;
         ExistingMetadata      = false;
         Retries               = 5;
+        AutomaticRetries      = true;
+        MaximumRetries        = Dump.DEFAULT_MAX_RETRY_PASSES;
         Skipped               = 512;
         CreateSidecar         = true;
         FixSubchannelPosition = true;
@@ -744,7 +750,8 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
                            _dev,
                            _devicePath,
                            SelectedPlugin.Plugin,
-                           (ushort)Retries,
+                           AutomaticRetries ? null : (ushort)Retries,
+                           (ushort)MaximumRetries,
                            Force,
                            false,
                            Persistent,

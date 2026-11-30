@@ -60,7 +60,6 @@ partial class Dump
     void RetrySbcData(Reader       scsiReader, DumpHardware currentTry, ExtentsULong extents, ref double totalDuration,
                       ExtentsULong blankExtents, byte[] discKey, MhddLog mhddLog)
     {
-        var             pass              = 1;
         var             forward           = true;
         var             runningPersistent = false;
         bool            sense;
@@ -242,8 +241,8 @@ partial class Dump
 
         InitProgress?.Invoke();
 
-        long retryMaximum = _resume.BadBlocks.LongCount(b => !NoRetry(b)) * _retryPasses;
-        var  firstTry     = true;
+        RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.LongCount(b => !NoRetry(b)));
+        var firstTry = true;
     repeatRetry:
         ulong[] tmpArray   = _resume.BadBlocks.Where(b => !NoRetry(b)).ToArray();
         int     noRetryBad = _resume.BadBlocks.Count - tmpArray.Length;
@@ -274,12 +273,7 @@ partial class Dump
                 break;
             }
 
-            long retryCurrent = RetryProgressCurrent(retryMaximum,
-                                                     _retryPasses,
-                                                     pass,
-                                                     i,
-                                                     tmpArray.Length,
-                                                     _resume.BadBlocks.Count - noRetryBad);
+            long retryCurrent = retryTracker.ProgressCurrent(i, tmpArray.Length, _resume.BadBlocks.Count - noRetryBad);
 
             if(forward)
             {
@@ -287,12 +281,12 @@ partial class Dump
                                            ? string.Format(Localization.Core
                                                                        .Retrying_sector_0_pass_1_recovering_partial_data_forward,
                                                            badSector,
-                                                           pass)
+                                                           retryTracker.Pass)
                                            : string.Format(Localization.Core.Retrying_sector_0_pass_1_forward,
                                                            badSector,
-                                                           pass),
+                                                           retryTracker.Pass),
                                        retryCurrent,
-                                       retryMaximum);
+                                       retryTracker.ProgressMaximum);
             }
             else
             {
@@ -300,12 +294,12 @@ partial class Dump
                                            ? string.Format(Localization.Core
                                                                        .Retrying_sector_0_pass_1_recovering_partial_data_reverse,
                                                            badSector,
-                                                           pass)
+                                                           retryTracker.Pass)
                                            : string.Format(Localization.Core.Retrying_sector_0_pass_1_reverse,
                                                            badSector,
-                                                           pass),
+                                                           retryTracker.Pass),
                                        retryCurrent,
-                                       retryMaximum);
+                                       retryTracker.ProgressMaximum);
             }
 
             if(scsiReader.HldtstReadRaw)
@@ -331,7 +325,9 @@ partial class Dump
                 blankExtents.Add(badSector, badSector);
                 newBlank = true;
 
-                UpdateStatus?.Invoke(string.Format(Localization.Core.Found_blank_block_0_in_pass_1, badSector, pass));
+                UpdateStatus?.Invoke(string.Format(Localization.Core.Found_blank_block_0_in_pass_1,
+                                                   badSector,
+                                                   retryTracker.Pass));
 
                 continue;
             }
@@ -429,7 +425,7 @@ partial class Dump
 
                 UpdateStatus?.Invoke(string.Format(Localization.Core.Correctly_retried_block_0_in_pass_1,
                                                    badSector,
-                                                   pass));
+                                                   retryTracker.Pass));
             }
             else if(runningPersistent)
             {
@@ -449,9 +445,10 @@ partial class Dump
             }
         }
 
-        if(pass < _retryPasses && !_aborted && _resume.BadBlocks.Count > noRetryBad)
+        if(!_aborted                            &&
+           _resume.BadBlocks.Count > noRetryBad &&
+           retryTracker.NextPass(tmpArray.Length, _resume.BadBlocks.Count - noRetryBad))
         {
-            pass++;
             forward = !forward;
             _resume.BadBlocks.Sort();
 
@@ -479,12 +476,13 @@ partial class Dump
 
         if(newBlank) _resume.BlankExtents = ExtentsConverter.ToMetadata(blankExtents).ToArray();
 
+        ReportRetryStop(retryTracker);
+
         EndProgress?.Invoke();
     }
 
     void RetryTitleKeys(DVDDecryption dvdDecrypt, byte[] discKey, ref double totalDuration)
     {
-        var    pass    = 1;
         var    forward = true;
         bool   sense;
         byte[] buffer;
@@ -493,7 +491,7 @@ partial class Dump
 
         InitProgress?.Invoke();
 
-        long retryMaximum = (long)MissingTitleKeyCount() * _retryPasses;
+        RetryPassTracker retryTracker = NewRetryTracker(MissingTitleKeyCount());
 
     repeatRetry:
         ulong[] tmpArray = MissingTitleKeysSnapshot(forward);
@@ -512,17 +510,12 @@ partial class Dump
             UpdateProgress?.Invoke(forward
                                        ? string.Format(Localization.Core.Retrying_title_key_0_pass_1_forward,
                                                        missingKey,
-                                                       pass)
+                                                       retryTracker.Pass)
                                        : string.Format(Localization.Core.Retrying_title_key_0_pass_1_reverse,
                                                        missingKey,
-                                                       pass),
-                                   RetryProgressCurrent(retryMaximum,
-                                                        _retryPasses,
-                                                        pass,
-                                                        i,
-                                                        tmpArray.Length,
-                                                        MissingTitleKeyCount()),
-                                   retryMaximum);
+                                                       retryTracker.Pass),
+                                   retryTracker.ProgressCurrent(i, tmpArray.Length, MissingTitleKeyCount()),
+                                   retryTracker.ProgressMaximum);
 
             sense = dvdDecrypt.ReadTitleKey(out buffer,
                                             out _,
@@ -553,7 +546,7 @@ partial class Dump
 
                 UpdateStatus?.Invoke(string.Format(Localization.Core.Correctly_retried_title_key_0_in_pass_1,
                                                    missingKey,
-                                                   pass));
+                                                   retryTracker.Pass));
             }
             else
             {
@@ -568,17 +561,18 @@ partial class Dump
 
                 UpdateStatus?.Invoke(string.Format(Localization.Core.Correctly_retried_title_key_0_in_pass_1,
                                                    missingKey,
-                                                   pass));
+                                                   retryTracker.Pass));
             }
         }
 
-        if(pass < _retryPasses && !_aborted && MissingTitleKeyCount() > 0)
+        if(!_aborted && MissingTitleKeyCount() > 0 && retryTracker.NextPass(tmpArray.Length, MissingTitleKeyCount()))
         {
-            pass++;
             forward = !forward;
 
             goto repeatRetry;
         }
+
+        ReportRetryStop(retryTracker);
 
         EndProgress?.Invoke();
     }

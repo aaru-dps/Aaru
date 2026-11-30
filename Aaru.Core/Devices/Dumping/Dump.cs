@@ -171,7 +171,8 @@ public partial class Dump
     readonly        bool                       _persistent;
     readonly        Metadata                   _preSidecar;
     readonly        bool                       _private;
-    readonly        ushort                     _retryPasses;
+    readonly        ushort?                    _retryPasses;
+    readonly        ushort                     _maxRetryPasses;
     readonly        bool                       _retrySubchannel;
     readonly        Stopwatch                  _sidecarStopwatch;
     readonly        List<(ulong Start, ulong End)> _noRetrySectors;
@@ -222,7 +223,8 @@ public partial class Dump
     /// <param name="dev">Device</param>
     /// <param name="devicePath">Path to the device</param>
     /// <param name="outputPlugin">Plugin for output file</param>
-    /// <param name="retryPasses">How many times to retry</param>
+    /// <param name="retryPasses">How many times to retry, <c>null</c> to decide automatically</param>
+    /// <param name="maxRetryPasses">Maximum retry passes when deciding automatically</param>
     /// <param name="force">Force to continue dump whenever possible</param>
     /// <param name="dumpRaw">Dump long sectors</param>
     /// <param name="persistent">Store whatever data the drive returned on error</param>
@@ -272,10 +274,11 @@ public partial class Dump
     /// <param name="c2Repair">Repair audio sectors the drive concealed using C2 pointers</param>
     /// <param name="dpm">Measure Data Position Measurement of optical discs after dumping them</param>
     /// <param name="cdText">Read the CD-TEXT from the lead-in of CDs</param>
-    public Dump(bool doResume, Device dev, string devicePath, IBaseWritableImage outputPlugin, ushort retryPasses,
-                bool force, bool dumpRaw, bool persistent, bool stopOnError, Resume resume, Encoding encoding,
-                string outputPrefix, string outputPath, Dictionary<string, string> formatOptions, Metadata preSidecar,
-                uint skip, bool metadata, bool trim, bool dumpFirstTrackPregap, bool fixOffset, bool debug,
+    public Dump(bool doResume, Device dev, string devicePath, IBaseWritableImage outputPlugin, ushort? retryPasses,
+                ushort maxRetryPasses, bool force, bool dumpRaw, bool persistent, bool stopOnError, Resume resume,
+                Encoding encoding, string outputPrefix, string outputPath, Dictionary<string, string> formatOptions,
+                Metadata preSidecar, uint skip, bool metadata, bool trim, bool dumpFirstTrackPregap, bool fixOffset,
+                bool debug,
                 DumpSubchannel subchannel, int speed, bool @private, bool fixSubchannelPosition, bool retrySubchannel,
                 bool fixSubchannel, bool fixSubchannelCrc, bool skipCdireadyHole, ErrorLog errorLog,
                 bool generateSubchannels, uint maximumReadable, bool useBufferedReads, bool storeEncrypted,
@@ -289,6 +292,7 @@ public partial class Dump
         _devicePath            = devicePath;
         _outputPlugin          = outputPlugin;
         _retryPasses           = retryPasses;
+        _maxRetryPasses        = maxRetryPasses;
         _force                 = force;
         _dumpRaw               = dumpRaw;
         _persistent            = persistent;
