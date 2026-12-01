@@ -3,9 +3,9 @@
     "Aaru": {
       "commandName": "Project"
     },
-    "GUI":  {
-      "commandName":     "Project",
-      "commandLineArgs": "gui -d"
+    "GUI": {
+      "commandName": "Project",
+      "commandLineArgs": "gui"
     }
   }
 }

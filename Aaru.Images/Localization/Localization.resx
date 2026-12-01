@@ -3262,4 +3262,16 @@
     <data name="Invalid_DPM" xml:space="preserve">
         <value>Invalid Data Position Measurement.</value>
     </data>
+    <data name="CSO_Name" xml:space="preserve">
+        <value>Deflate Compressed ISO9660 (CSO)</value>
+    </data>
+    <data name="CSO_Format" xml:space="preserve">
+        <value>BOOSTER's Compressed ISO (CSO)</value>
+    </data>
+    <data name="ZSO_Name" xml:space="preserve">
+        <value>Lz4 Compressed ISO9660 (ZSO)</value>
+    </data>
+    <data name="ZSO_Format" xml:space="preserve">
+        <value>codestation's Compressed ISO (ZSO)</value>
+    </data>
 </root>

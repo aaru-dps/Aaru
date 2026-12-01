@@ -36,4 +36,5 @@ static class Authors
     internal const string MichaelDruing    = "Michael Drüing";
     internal const string NataliaPortillo  = "Natalia Portillo";
     internal const string RebeccaWallander = "Rebecca Wallander";
+    internal const string RicardoEscobar = "Ricardo Escobar";
 }
