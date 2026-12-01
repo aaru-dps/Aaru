@@ -95,6 +95,7 @@ Media image formats we can read
 * CopyQM
 * CPCEMU Disk file and Extended Disk File
 * Crunchdisk
+* CSO/ZSO Compressed ISO9660 (.CSO/.ZSO)
 * Dave Dunfield IMD
 * DiscJuggler images
 * Disk eXPress (DXP)
@@ -122,7 +123,6 @@ Media image formats we can read
 * WinOnCD (.C2D)
 * WUX
 * X68k DIM disk image files (.DIM)
-* CSO/ZSO Compressed ISO9660 (.cso/.zso)
 
 Media image formats we can write to
 ===================================

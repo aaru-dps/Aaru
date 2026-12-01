@@ -3166,15 +3166,15 @@
         <value>Medición de Posición de Datos no válida.</value>
     </data>
     <data name="CSO_Name" xml:space="preserve">
-        <value>ISO9660 Compreso en Deflate (CSO)</value>
+        <value>ISO9660 Comprimido en Deflate (CSO)</value>
     </data>
     <data name="CSO_Format" xml:space="preserve">
-        <value>BOOSTER ISO Compreso (CSO)</value>
+        <value>BOOSTER ISO Comprimido (CSO)</value>
     </data>
     <data name="ZSO_Name" xml:space="preserve">
-        <value>ISO9660 Compreso en Lz4 (ZSO)</value>
+        <value>ISO9660 Comprimido en Lz4 (ZSO)</value>
     </data>
     <data name="ZSO_Format" xml:space="preserve">
-        <value>codestation ISO Compreso (ZSO)</value>
+        <value>codestation ISO Comprimido (ZSO)</value>
     </data>
 </root>
