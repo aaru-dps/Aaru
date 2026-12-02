@@ -6433,4 +6433,22 @@ Do you want to continue?</value>
     <data name="Title_Sector_modes" xml:space="preserve">
         <value>Sector modes</value>
     </data>
+    <data name="Title_Audio_tracks" xml:space="preserve">
+        <value>Audio tracks</value>
+    </data>
+    <data name="Reading_track_0" xml:space="preserve">
+        <value>Reading track {0}</value>
+    </data>
+    <data name="Written_0_bytes_of_track_1_to_2" xml:space="preserve">
+        <value>[slateblue1]Written [lime]{0}[/] bytes of track [green]{1}[/] to [teal]{2}[/][/]</value>
+    </data>
+    <data name="Cannot_write_track_0_output_exists" xml:space="preserve">
+        <value>[red]Cannot write track [green]{0}[/], output exists[/]</value>
+    </data>
+    <data name="Error_0_reading_sector_1_of_track_2_filling_with_zeros" xml:space="preserve">
+        <value>[red]Error [orange3]{0}[/] reading sector [lime]{1}[/] of track [green]{2}[/], filling with zeros.[/]</value>
+    </data>
+    <data name="VideoNow_tracks_cannot_be_extracted_yet" xml:space="preserve">
+        <value>[olive]VideoNow tracks cannot be extracted yet, skipping them.[/]</value>
+    </data>
 </root>

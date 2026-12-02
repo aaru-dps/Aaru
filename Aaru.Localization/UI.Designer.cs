@@ -12701,5 +12701,41 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Title_Audio_tracks {
+            get {
+                return ResourceManager.GetString("Title_Audio_tracks", resourceCulture);
+            }
+        }
+        
+        public static string Reading_track_0 {
+            get {
+                return ResourceManager.GetString("Reading_track_0", resourceCulture);
+            }
+        }
+        
+        public static string Written_0_bytes_of_track_1_to_2 {
+            get {
+                return ResourceManager.GetString("Written_0_bytes_of_track_1_to_2", resourceCulture);
+            }
+        }
+        
+        public static string Cannot_write_track_0_output_exists {
+            get {
+                return ResourceManager.GetString("Cannot_write_track_0_output_exists", resourceCulture);
+            }
+        }
+        
+        public static string Error_0_reading_sector_1_of_track_2_filling_with_zeros {
+            get {
+                return ResourceManager.GetString("Error_0_reading_sector_1_of_track_2_filling_with_zeros", resourceCulture);
+            }
+        }
+        
+        public static string VideoNow_tracks_cannot_be_extracted_yet {
+            get {
+                return ResourceManager.GetString("VideoNow_tracks_cannot_be_extracted_yet", resourceCulture);
+            }
+        }
+        
     }
 }

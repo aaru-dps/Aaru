@@ -6346,4 +6346,22 @@ Probadores:
     <data name="Title_Sector_modes" xml:space="preserve">
         <value>Modos de sector</value>
     </data>
+    <data name="Title_Audio_tracks" xml:space="preserve">
+        <value>Pistas de audio</value>
+    </data>
+    <data name="Reading_track_0" xml:space="preserve">
+        <value>Leyendo pista {0}</value>
+    </data>
+    <data name="Written_0_bytes_of_track_1_to_2" xml:space="preserve">
+        <value>[slateblue1]Escritos [lime]{0}[/] bytes de la pista [green]{1}[/] en [teal]{2}[/][/]</value>
+    </data>
+    <data name="Cannot_write_track_0_output_exists" xml:space="preserve">
+        <value>[red]No se pudo escribir la pista [green]{0}[/], ya existe[/]</value>
+    </data>
+    <data name="Error_0_reading_sector_1_of_track_2_filling_with_zeros" xml:space="preserve">
+        <value>[red]Error [orange3]{0}[/] leyendo el sector [lime]{1}[/] de la pista [green]{2}[/], rellenando con ceros.[/]</value>
+    </data>
+    <data name="VideoNow_tracks_cannot_be_extracted_yet" xml:space="preserve">
+        <value>[olive]Las pistas de VideoNow todavía no se pueden extraer, omitiéndolas.[/]</value>
+    </data>
 </root>

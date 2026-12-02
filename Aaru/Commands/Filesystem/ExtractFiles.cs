@@ -31,9 +31,11 @@
 // ****************************************************************************/
 
 using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
@@ -54,8 +56,12 @@ namespace Aaru.Commands.Filesystem;
 
 sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
 {
-    const long   BUFFER_SIZE = 16777216;
-    const string MODULE_NAME = "Extract-Files command";
+    const long   BUFFER_SIZE         = 16777216;
+    const string MODULE_NAME         = "Extract-Files command";
+    const string AUDIO_DIRECTORY     = "Audio";
+    const uint   AUDIO_SECTOR_SIZE   = 2352;
+    const uint   AUDIO_SECTORS_CHUNK = 256;
+    const int    WAV_HEADER_SIZE     = 44;
 
     protected override int Execute(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
@@ -358,6 +364,10 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                                   settings.Volume.Value,
                                   volumeCounter);
             }
+
+            // Audio tracks are not part of any volume, so they are only extracted when no volume was requested
+            if(!settings.Volume.HasValue && imageFormat is IOpticalMediaImage opticalImage)
+                ExtractAudioTracks(opticalImage, settings.OutputDir, settings.Overwrite);
         }
         catch(Exception ex)
         {
@@ -778,6 +788,153 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
         AaruLogging.WriteLine(UI.Created_symbolic_link_0_pointing_to_1,
                               Markup.Escape(outputPath),
                               Markup.Escape(target));
+    }
+
+    /// <summary>Extracts the audio tracks of an optical disc image</summary>
+    /// <remarks>
+    ///     Audio tracks are written as WAV files, except the ones in the second session of an Atari Jaguar CD, that hold
+    ///     data and are written as raw 2352 bytes per sector files. VideoNow tracks are not extracted.
+    /// </remarks>
+    /// <param name="image">Optical disc image</param>
+    /// <param name="outputDir">Output directory</param>
+    /// <param name="overwrite">Overwrite existing files</param>
+    static void ExtractAudioTracks([NotNull] IOpticalMediaImage image, string outputDir, bool overwrite)
+    {
+        List<Track> audioTracks = image.Tracks?.Where(static t => t.Type == TrackType.Audio).ToList() ?? [];
+
+        if(audioTracks.Count == 0) return;
+
+        AaruLogging.WriteLine();
+        AaruLogging.WriteLine($"[bold]{UI.Title_Audio_tracks}[/]");
+
+        if(image.Info.MediaType is MediaType.VideoNow or MediaType.VideoNowColor or MediaType.VideoNowXp)
+        {
+            AaruLogging.WriteLine(UI.VideoNow_tracks_cannot_be_extracted_yet);
+
+            return;
+        }
+
+        string audioDir = Path.Combine(outputDir, AUDIO_DIRECTORY);
+
+        // Never follow a symbolic link created earlier, or files could be written outside the output
+        if(SymbolicLink.IsSymbolicLink(audioDir))
+        {
+            AaruLogging.Error(UI.Output_directory_0_is_a_symbolic_link_skipping, Markup.Escape(audioDir));
+
+            return;
+        }
+
+        if(overwrite && File.Exists(audioDir) && !PrepareOutputFile(audioDir, true)) return;
+
+        Directory.CreateDirectory(audioDir);
+
+        foreach(Track track in audioTracks)
+        {
+            // The second session of an Atari Jaguar CD stores data in audio tracks, so it is kept as raw sectors
+            bool   raw        = image.Info.MediaType == MediaType.JaguarCD && track.Session == 2;
+            string trackName  = $"Track {track.Sequence:D2}.{(raw ? "bin" : "wav")}";
+            string outputPath = Path.Combine(audioDir, trackName);
+
+            if(!PrepareOutputFile(outputPath, overwrite))
+            {
+                if(!overwrite) AaruLogging.Error(UI.Cannot_write_track_0_output_exists, Markup.Escape(trackName));
+
+                continue;
+            }
+
+            ulong trackSectors = track.EndSector - track.StartSector + 1;
+            ulong dataLength   = trackSectors * AUDIO_SECTOR_SIZE;
+
+            var outputFile = new FileStream(outputPath, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None);
+
+            if(!raw) outputFile.Write(WavHeader((uint)dataLength));
+
+            AnsiConsole.Progress()
+                       .AutoClear(true)
+                       .HideCompleted(true)
+                       .Columns(new TaskDescriptionColumn(), new ProgressBarColumn(), new PercentageColumn())
+                       .Start(ctx =>
+                        {
+                            ProgressTask task = ctx.AddTask(string.Format(UI.Reading_track_0, track.Sequence));
+
+                            task.MaxValue = trackSectors;
+                            ulong doneSectors = 0;
+
+                            while(doneSectors < trackSectors)
+                            {
+                                uint sectorsToDo = trackSectors - doneSectors >= AUDIO_SECTORS_CHUNK
+                                                       ? AUDIO_SECTORS_CHUNK
+                                                       : (uint)(trackSectors - doneSectors);
+
+                                ulong sectorAddress = track.StartSector + doneSectors;
+
+                                ErrorNumber errno = image.ReadSectors(sectorAddress,
+                                                                      false,
+                                                                      sectorsToDo,
+                                                                      out byte[] buffer,
+                                                                      out _);
+
+                                if(errno != ErrorNumber.NoError || buffer?.Length != sectorsToDo * AUDIO_SECTOR_SIZE)
+                                {
+                                    // Retry sector by sector so a single bad sector does not blank the whole chunk
+                                    buffer = new byte[sectorsToDo * AUDIO_SECTOR_SIZE];
+
+                                    for(uint i = 0; i < sectorsToDo; i++)
+                                    {
+                                        errno = image.ReadSector(sectorAddress + i, false, out byte[] sector, out _);
+
+                                        if(errno == ErrorNumber.NoError && sector?.Length == AUDIO_SECTOR_SIZE)
+                                        {
+                                            Array.Copy(sector, 0, buffer, i * AUDIO_SECTOR_SIZE, AUDIO_SECTOR_SIZE);
+
+                                            continue;
+                                        }
+
+                                        AaruLogging.Error(UI.Error_0_reading_sector_1_of_track_2_filling_with_zeros,
+                                                          errno,
+                                                          sectorAddress + i,
+                                                          track.Sequence);
+                                    }
+                                }
+
+                                outputFile.Write(buffer, 0, buffer.Length);
+
+                                doneSectors += sectorsToDo;
+                                task.Increment(sectorsToDo);
+                            }
+                        });
+
+            outputFile.Close();
+
+            AaruLogging.WriteLine(UI.Written_0_bytes_of_track_1_to_2,
+                                  dataLength,
+                                  track.Sequence,
+                                  Markup.Escape(outputPath));
+        }
+    }
+
+    /// <summary>Creates the header of a WAV file holding 16-bit stereo PCM audio at 44100 Hz, as in a Compact Disc</summary>
+    /// <param name="dataLength">Length in bytes of the audio data</param>
+    /// <returns>WAV header</returns>
+    static byte[] WavHeader(uint dataLength)
+    {
+        var header = new byte[WAV_HEADER_SIZE];
+
+        "RIFF"u8.CopyTo(header.AsSpan(0));
+        BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(4), dataLength + WAV_HEADER_SIZE - 8);
+        "WAVE"u8.CopyTo(header.AsSpan(8));
+        "fmt "u8.CopyTo(header.AsSpan(12));
+        BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(16), 16);     // Format chunk size
+        BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(20), 1);      // PCM
+        BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(22), 2);      // Channels
+        BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(24), 44100);  // Sample rate
+        BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(28), 176400); // Bytes per second
+        BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(32), 4);      // Block alignment
+        BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(34), 16);     // Bits per sample
+        "data"u8.CopyTo(header.AsSpan(36));
+        BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(40), dataLength);
+
+        return header;
     }
 
     /// <summary>Checks that a file or symbolic link can be created at the given host path</summary>
