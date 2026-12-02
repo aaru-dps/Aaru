@@ -3322,7 +3322,7 @@
     <data name="Track_0_goes_past_the_end_of_the_image_truncating_it_to_1" xml:space="preserve">
     <value>Track {0} goes past the end of the image, truncating it to {1} sectors.</value>
   </data>
-    <data name="Alcohol_120_session_0_repeats_track_1_ignoring_it" xml:space="preserve">
+    <data name="Session_0_repeats_track_1_ignoring_it" xml:space="preserve">
     <value>Session {0} repeats track {1}. The disc does not follow the CD specification, ignoring the repeated track.</value>
   </data>
     <data name="Track_0_is_shorter_than_its_indexes_image_only_holds_1_sectors" xml:space="preserve">

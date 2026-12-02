@@ -1544,6 +1544,36 @@ public class CloneCD : OpticalMediaImageTest
             ]
         },
 
+        // Mastered against the CD specification, with a repeated track at the lead-out, data tracks read as audio
+        new OpticalImageTestExpected
+        {
+            TestFile      = "test_track2_inside_session2_leadin.ccd",
+            MediaType     = MediaType.CDDA,
+            Sectors       = 36939,
+            Md5           = "ba3bbbd6698b03c49724de716d379402",
+            LongMd5       = "ba3bbbd6698b03c49724de716d379402",
+            SubchannelMd5 = "b05e4a9df7fae42962ab643a93aacab8",
+            Tracks =
+            [
+                new TrackInfoTestExpected
+                {
+                    Session = 1,
+                    Start   = 0,
+                    End     = 25499,
+                    Pregap  = 150,
+                    Flags   = 4
+                },
+                new TrackInfoTestExpected
+                {
+                    Session = 1,
+                    Start   = 25500,
+                    End     = 36938,
+                    Pregap  = 0,
+                    Flags   = 4
+                }
+            ]
+        },
+
 #region These test images violate the specifications and are not expected to work yet
 
         /*
@@ -1684,42 +1714,6 @@ public class CloneCD : OpticalMediaImageTest
                     End     = 25538,
                     Pregap  = 0,
                     Flags   = 0
-                }
-            }
-        },
-        new OpticalImageTestExpected
-        {
-            TestFile      = "test_track2_inside_session2_leadin.ccd",
-            MediaType     = MediaType.CDROMXA,
-            Sectors       = 62385,
-            MD5           = "6fa06c10561343438736a8d3d9a965ea",
-            LongMD5       = "608a73cd10bccdadde68523aead1ee72",
-            SubchannelMD5 = "933f1699ba88a70aff5062f9626ef529",
-            Tracks = new[]
-            {
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 0,
-                    End     = 25499,
-                    Pregap  = 150,
-                    Flags   = 4
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 25500,
-                    End     = 25538,
-                    Pregap  = 0,
-                    Flags   = 4
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 2,
-                    Start   = 36939,
-                    End     = 62384,
-                    Pregap  = 150,
-                    Flags   = 4
                 }
             }
         },

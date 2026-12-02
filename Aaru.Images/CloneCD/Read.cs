@@ -467,6 +467,18 @@ public sealed partial class CloneCd
                             default:
                                 if(descriptor.POINT is >= 0x01 and <= 0x63)
                                 {
+                                    // Discs mastered against the CD specification can repeat a track number, only the
+                                    // first one is used
+                                    if(Tracks.Any(t => t.Sequence == descriptor.POINT) ||
+                                       !firstTrackInSession && currentTrack.Sequence == descriptor.POINT)
+                                    {
+                                        AaruLogging.WriteLine(Localization.Session_0_repeats_track_1_ignoring_it,
+                                                              descriptor.SessionNumber,
+                                                              descriptor.POINT);
+
+                                        break;
+                                    }
+
                                     if(!firstTrackInSession)
                                     {
                                         currentTrack.EndSector =

@@ -282,7 +282,7 @@ public sealed partial class Alcohol120
 
                 if(duplicate)
                 {
-                    AaruLogging.WriteLine(Localization.Alcohol_120_session_0_repeats_track_1_ignoring_it,
+                    AaruLogging.WriteLine(Localization.Session_0_repeats_track_1_ignoring_it,
                                           session.sessionSequence,
                                           track.point);
                 }

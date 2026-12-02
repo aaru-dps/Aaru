@@ -6622,9 +6622,9 @@ namespace Aaru.Images {
             }
         }
 
-        internal static string Alcohol_120_session_0_repeats_track_1_ignoring_it {
+        internal static string Session_0_repeats_track_1_ignoring_it {
             get {
-                return ResourceManager.GetString("Alcohol_120_session_0_repeats_track_1_ignoring_it", resourceCulture);
+                return ResourceManager.GetString("Session_0_repeats_track_1_ignoring_it", resourceCulture);
             }
         }
 
