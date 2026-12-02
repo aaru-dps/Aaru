@@ -425,6 +425,7 @@ public sealed partial class CloneCd
             Tracks = [];
             ulong leadOutStart       = 0;
             ulong hiddenTrackSectors = 0;
+            Dictionary<byte, ulong> sessionLeadOuts = new();
 
             _dataStream = _dataFilter.GetDataForkStream();
 
@@ -460,6 +461,7 @@ public sealed partial class CloneCd
                                 break;
                             case 0xA2:
                                 leadOutStart = GetLba(descriptor.PMIN, descriptor.PSEC, descriptor.PFRAME);
+                                sessionLeadOuts[descriptor.SessionNumber] = leadOutStart;
 
                                 break;
                             default:
@@ -639,6 +641,8 @@ public sealed partial class CloneCd
 
                 Tracks.Add(hiddenTrack);
             }
+
+            SanitizeTracks(sessionLeadOuts);
 
             Track[] tmpTracks = Tracks.OrderBy(static t => t.Sequence).ToArray();
 
@@ -950,6 +954,61 @@ public sealed partial class CloneCd
             AaruLogging.Exception(ex, Localization.Exception_trying_to_identify_image_file_0, imageFilter.Filename);
 
             return ErrorNumber.UnexpectedException;
+        }
+    }
+
+    /// <summary>
+    ///     Checks the tracks against the lead-out of their session and against the data file. Discs mastered against
+    ///     the CD specification can have tracks starting after the lead-out, so the end of the last track, taken from
+    ///     the lead-out, comes before its start, and CloneCD only stores what the drive could read of them. Tracks are
+    ///     truncated to the data the image holds, and those that have no data in the image are removed.
+    /// </summary>
+    /// <param name="sessionLeadOuts">Start of the lead-out of each session</param>
+    void SanitizeTracks(Dictionary<byte, ulong> sessionLeadOuts)
+    {
+        foreach(Track track in Tracks.Where(t => sessionLeadOuts.TryGetValue((byte)t.Session, out ulong leadOut) &&
+                                                 t.Indexes.TryGetValue(1, out int index1)                       &&
+                                                 index1 >= 0                                                    &&
+                                                 (ulong)index1 >= leadOut))
+        {
+            AaruLogging.WriteLine(Localization.Track_0_starts_at_1_after_the_lead_out_at_2,
+                                  track.Sequence,
+                                  track.Indexes[1],
+                                  sessionLeadOuts[(byte)track.Session]);
+        }
+
+        // The image holds each track from its index 1 to its end, one after the other
+        long fileSectors = _dataStream.Length / 2352;
+        long usedSectors = 0;
+
+        foreach(Track track in Tracks.OrderBy(static t => t.Sequence).ToArray())
+        {
+            long index1    = track.Indexes[1];
+            long stored    = (long)track.EndSector - index1 + 1;
+            long available = fileSectors - usedSectors;
+
+            if(stored > 0 && stored <= available)
+            {
+                usedSectors += stored;
+
+                continue;
+            }
+
+            if(available <= 0)
+            {
+                AaruLogging.WriteLine(Localization.Track_0_has_no_data_in_the_image_ignoring_it, track.Sequence);
+
+                Tracks.Remove(track);
+
+                continue;
+            }
+
+            track.EndSector =  (ulong)(index1 + available - 1);
+            usedSectors     += available;
+
+            AaruLogging.WriteLine(Localization.Track_0_goes_past_the_end_of_the_image_truncating_it_to_1,
+                                  track.Sequence,
+                                  track.EndSector - track.StartSector + 1);
         }
     }
 

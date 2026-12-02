@@ -783,7 +783,7 @@ public sealed partial class Alcohol120
                                                                 alcSes.sessionEnd > 0                  &&
                                                                 t.startLba        >= alcSes.sessionEnd))
             {
-                AaruLogging.WriteLine(Localization.Alcohol_120_track_0_starts_at_1_after_the_lead_out_at_2,
+                AaruLogging.WriteLine(Localization.Track_0_starts_at_1_after_the_lead_out_at_2,
                                       track.point,
                                       track.startLba,
                                       alcSes.sessionEnd);
@@ -810,7 +810,7 @@ public sealed partial class Alcohol120
 
             if(available == 0)
             {
-                AaruLogging.WriteLine(Localization.Alcohol_120_track_0_has_no_data_in_the_image_ignoring_it,
+                AaruLogging.WriteLine(Localization.Track_0_has_no_data_in_the_image_ignoring_it,
                                       track.point);
 
                 _alcTracks.Remove(track.point);
@@ -822,7 +822,7 @@ public sealed partial class Alcohol120
             extra.sectors                = (uint)(available + notStored);
             _alcTrackExtras[track.point] = extra;
 
-            AaruLogging.WriteLine(Localization.Alcohol_120_track_0_goes_past_the_end_of_the_image_truncating_it_to_1,
+            AaruLogging.WriteLine(Localization.Track_0_goes_past_the_end_of_the_image_truncating_it_to_1,
                                   track.point,
                                   extra.sectors);
         }

@@ -1437,109 +1437,31 @@ public class CloneCD : OpticalMediaImageTest
             ]
         },
 
-#region These test images violate the specifications and are not expected to work yet
-
-        /*
+        // Mastered against the CD specification, with tracks past the lead-out that the image only partially holds
         new OpticalImageTestExpected
         {
             TestFile      = "test_castrated_leadout.ccd",
             MediaType     = MediaType.CDDA,
-            Sectors       = 1050,
-            MD5           = "UNKNOWN",
-            LongMD5       = "UNKNOWN",
-            SubchannelMD5 = "UNKNOWN",
-            Tracks = new[]
-            {
+            Sectors       = 7799,
+            Md5           = "e056ac692e272e9385a2b9549f2b54da",
+            LongMd5       = "e056ac692e272e9385a2b9549f2b54da",
+            SubchannelMd5 = "00531bc8b64654d3cc16aff6558cb8db",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 29901,
+                    End     = 7798,
                     Pregap  = 150,
                     Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 29902,
-                    End     = 65183,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 65184,
-                    End     = 78575,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 78576,
-                    End     = 95229,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 95230,
-                    End     = 126296,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 126297,
-                    End     = 155108,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 155109,
-                    End     = 191834,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 191835,
-                    End     = 222925,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 222926,
-                    End     = 243587,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 243588,
-                    End     = 269749,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 269750,
-                    End     = 1049,
-                    Pregap  = 0,
-                    Flags   = 2
                 }
-            }
+            ]
         },
+
+#region These test images violate the specifications and are not expected to work yet
+
+        /*
         new OpticalImageTestExpected
         {
             TestFile      = "test_disc_starts_at_track2.ccd",

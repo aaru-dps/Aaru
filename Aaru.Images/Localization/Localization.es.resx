@@ -3291,13 +3291,13 @@
     <data name="Backing_format_0" xml:space="preserve">
     <value>Formato de respaldo: {0}</value>
   </data>
-    <data name="Alcohol_120_track_0_starts_at_1_after_the_lead_out_at_2" xml:space="preserve">
+    <data name="Track_0_starts_at_1_after_the_lead_out_at_2" xml:space="preserve">
     <value>La pista {0} empieza en el sector {1}, después del lead-out en el sector {2}. El disco no sigue la especificación del CD, recuperando tantos datos como sea posible.</value>
   </data>
-    <data name="Alcohol_120_track_0_has_no_data_in_the_image_ignoring_it" xml:space="preserve">
+    <data name="Track_0_has_no_data_in_the_image_ignoring_it" xml:space="preserve">
     <value>La pista {0} no tiene datos en la imagen, ignorándola.</value>
   </data>
-    <data name="Alcohol_120_track_0_goes_past_the_end_of_the_image_truncating_it_to_1" xml:space="preserve">
+    <data name="Track_0_goes_past_the_end_of_the_image_truncating_it_to_1" xml:space="preserve">
     <value>La pista {0} sobrepasa el final de la imagen, truncándola a {1} sectores.</value>
   </data>
     <data name="Alcohol_120_session_0_repeats_track_1_ignoring_it" xml:space="preserve">
