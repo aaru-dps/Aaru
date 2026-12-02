@@ -585,6 +585,24 @@ public sealed partial class CloneCd
                 Tracks.Add(currentTrack);
             }
 
+            // Some software (e.g. UltraISO) does not store the hidden track, the image starts at the first track
+            if(hiddenTrackSectors > 0)
+            {
+                Track firstTrack = Tracks.FirstOrDefault(static t => t.Sequence == 1);
+
+                ulong storedSectors = 0;
+
+                foreach(Track track in Tracks) storedSectors += track.EndSector - (ulong)track.Indexes[1] + 1;
+
+                if(firstTrack != null && (ulong)_dataStream.Length < (storedSectors + hiddenTrackSectors) * 2352)
+                {
+                    firstTrack.Pregap      = firstTrack.StartSector + 150;
+                    firstTrack.Indexes[0]  = -150;
+                    firstTrack.StartSector = 0;
+                    hiddenTrackSectors     = 0;
+                }
+            }
+
             if(hiddenTrackSectors > 0)
             {
                 // The session pregap mode is the mode of the hidden track
