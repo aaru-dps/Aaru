@@ -3722,4 +3722,34 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Retries_stopped_maximum_of_0_automatic_passes_reached" xml:space="preserve">
         <value>[slateblue1]Se dejó de reintentar, se alcanzó el máximo de [teal]{0}[/] pasos de reintento automáticos.[/]</value>
     </data>
+    <data name="Reread_verify_starting" xml:space="preserve">
+        <value>[slateblue1]Releyendo el origen para verificar la imagen.[/]</value>
+    </data>
+    <data name="Reread_verifying_sector_0_of_1" xml:space="preserve">
+        <value>[slateblue1]Verificando sector [lime]{0}[/] de [violet]{1}[/][/]</value>
+    </data>
+    <data name="Reread_verify_finished_in_0" xml:space="preserve">
+        <value>[slateblue1]Verificación por relectura terminada en [aqua]{0}[/].[/]</value>
+    </data>
+    <data name="Reread_verify_mismatched_sectors_0" xml:space="preserve">
+        <value>[slateblue1]Sectores que no coinciden: [teal]{0}[/][/]</value>
+    </data>
+    <data name="Reread_verify_unreadable_sectors_0" xml:space="preserve">
+        <value>[slateblue1]Sectores que no se pudieron releer: [teal]{0}[/][/]</value>
+    </data>
+    <data name="Reread_verify_unverifiable_sectors_0" xml:space="preserve">
+        <value>[slateblue1]Sectores no verificables, no se volcaron correctamente: [teal]{0}[/][/]</value>
+    </data>
+    <data name="Reread_verify_none" xml:space="preserve">
+        <value>ninguno</value>
+    </data>
+    <data name="Reread_verify_not_supported_for_this_media" xml:space="preserve">
+        <value>[yellow]La verificación por relectura no está soportada para este medio.[/]</value>
+    </data>
+    <data name="Reread_verify_image_is_not_a_block_image" xml:space="preserve">
+        <value>[red]La imagen no se puede leer como sectores, no se puede verificar.[/]</value>
+    </data>
+    <data name="Reread_verify_image_is_not_a_byte_image" xml:space="preserve">
+        <value>[red]La imagen no se puede leer como bytes, no se puede verificar.[/]</value>
+    </data>
 </root>

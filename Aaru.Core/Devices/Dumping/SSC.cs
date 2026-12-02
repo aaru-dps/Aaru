@@ -73,6 +73,8 @@ partial class Dump
         double        minSpeed      = double.MaxValue;
         var           outputTape    = _outputPlugin as IWritableTapeImage;
 
+        ReReadVerifyNotSupported();
+
         if(outputTape is null)
         {
             ErrorMessage?.Invoke(Localization.Core.Output_format_not_initialized);

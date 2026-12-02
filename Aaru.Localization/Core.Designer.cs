@@ -7617,5 +7617,65 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Reread_verify_starting {
+            get {
+                return ResourceManager.GetString("Reread_verify_starting", resourceCulture);
+            }
+        }
+        
+        public static string Reread_verifying_sector_0_of_1 {
+            get {
+                return ResourceManager.GetString("Reread_verifying_sector_0_of_1", resourceCulture);
+            }
+        }
+        
+        public static string Reread_verify_finished_in_0 {
+            get {
+                return ResourceManager.GetString("Reread_verify_finished_in_0", resourceCulture);
+            }
+        }
+        
+        public static string Reread_verify_mismatched_sectors_0 {
+            get {
+                return ResourceManager.GetString("Reread_verify_mismatched_sectors_0", resourceCulture);
+            }
+        }
+        
+        public static string Reread_verify_unreadable_sectors_0 {
+            get {
+                return ResourceManager.GetString("Reread_verify_unreadable_sectors_0", resourceCulture);
+            }
+        }
+        
+        public static string Reread_verify_unverifiable_sectors_0 {
+            get {
+                return ResourceManager.GetString("Reread_verify_unverifiable_sectors_0", resourceCulture);
+            }
+        }
+        
+        public static string Reread_verify_none {
+            get {
+                return ResourceManager.GetString("Reread_verify_none", resourceCulture);
+            }
+        }
+        
+        public static string Reread_verify_not_supported_for_this_media {
+            get {
+                return ResourceManager.GetString("Reread_verify_not_supported_for_this_media", resourceCulture);
+            }
+        }
+        
+        public static string Reread_verify_image_is_not_a_block_image {
+            get {
+                return ResourceManager.GetString("Reread_verify_image_is_not_a_block_image", resourceCulture);
+            }
+        }
+        
+        public static string Reread_verify_image_is_not_a_byte_image {
+            get {
+                return ResourceManager.GetString("Reread_verify_image_is_not_a_byte_image", resourceCulture);
+            }
+        }
+        
     }
 }

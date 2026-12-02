@@ -6394,4 +6394,7 @@ Do you want to continue?</value>
     <data name="Error_0_creating_symbolic_link_continue_Q" xml:space="preserve">
         <value>Error {0} creating symbolic link. Do you want to continue?</value>
     </data>
+    <data name="Reread_verify_help" xml:space="preserve">
+        <value>Re-read the source after dumping and compare it with the image.</value>
+    </data>
 </root>

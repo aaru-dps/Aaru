@@ -127,6 +127,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         AaruLogging.Debug(MODULE_NAME, "--c2-repair={0}",               settings.C2Repair);
         AaruLogging.Debug(MODULE_NAME, "--dpm={0}",                     settings.Dpm);
         AaruLogging.Debug(MODULE_NAME, "--cd-text={0}",                 settings.CdText);
+        AaruLogging.Debug(MODULE_NAME, "--reread-verify={0}",           settings.RereadVerify);
         AaruLogging.Debug(MODULE_NAME, "--paranoia={0}",                settings.Paranoia);
         AaruLogging.Debug(MODULE_NAME, "--cure-paranoia={0}",           settings.CureParanoia);
         AaruLogging.Debug(MODULE_NAME, "--raw={0}",                     settings.Raw);
@@ -605,7 +606,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                   noRetrySectors,
                                   settings.C2Repair,
                                   settings.Dpm,
-                                  settings.CdText);
+                                  settings.CdText,
+                                  settings.RereadVerify);
 
             AnsiConsole.Progress()
                        .AutoClear(true)
@@ -952,6 +954,10 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         [CommandOption("--cd-text")]
         [DefaultValue(true)]
         public bool CdText { get; init; }
+        [LocalizedDescription(nameof(UI.Reread_verify_help))]
+        [CommandOption("--reread-verify")]
+        [DefaultValue(false)]
+        public bool RereadVerify { get; init; }
         [LocalizedDescription(nameof(UI.Cure_paranoia_help))]
         [CommandOption("--cure-paranoia")]
         [DefaultValue(false)]

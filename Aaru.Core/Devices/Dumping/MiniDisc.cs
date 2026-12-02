@@ -71,6 +71,8 @@ partial class Dump
         Dictionary<MediaTagType, byte[]> mediaTags = new();
         bool                             ret;
 
+        ReReadVerifyNotSupported();
+
         if(_outputPlugin is not IWritableImage outputFormat)
         {
             StoppingErrorMessage?.Invoke(Localization.Core.Image_is_not_writable_aborting);

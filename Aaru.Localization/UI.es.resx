@@ -6307,4 +6307,7 @@ Probadores:
     <data name="Error_0_creating_symbolic_link_continue_Q" xml:space="preserve">
         <value>Error {0} creando enlace simbólico. ¿Desea continuar?</value>
     </data>
+    <data name="Reread_verify_help" xml:space="preserve">
+        <value>Releer el origen tras el volcado y compararlo con la imagen.</value>
+    </data>
 </root>

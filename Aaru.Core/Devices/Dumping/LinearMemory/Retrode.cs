@@ -34,6 +34,7 @@ using System;
 using System.Linq;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
+using Aaru.CommonTypes.Extents;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.Core.Graphics;
 using Aaru.Logging;
@@ -254,7 +255,8 @@ public partial class Dump
         double imageWriteDuration = 0;
 
         _speedStopwatch.Restart();
-        SpeedMeter speedMeter = new();
+        SpeedMeter   speedMeter     = new();
+        ExtentsULong erroredSectors = new();
         InitProgress?.Invoke();
 
         for(ulong i = 0; i < romSectors; i += blocksToRead)
@@ -321,6 +323,7 @@ public partial class Dump
                 // Fill the skipped sectors so the data after them is written at its right position
                 int skippedBytes = (int)(Math.Min(_skip, romSectors - i) * 512);
                 outputBai.WriteBytes(new byte[skippedBytes], 0, skippedBytes, out _);
+                erroredSectors.Add(i, Math.Min(i + _skip, romSectors) - 1);
                 i += _skip - blocksToRead;
             }
 
@@ -378,6 +381,8 @@ public partial class Dump
                 AaruLogging.WriteLine(Localization.Core.Skipping_0_bytes_from_errored_byte_1,
                                       _skip      * 512,
                                       romSectors * 512);
+
+                erroredSectors.Add(romSectors);
             }
         }
 
@@ -424,6 +429,8 @@ public partial class Dump
             return;
         }
 
+        ReReadVerifyRetrode(startSector, romSize, erroredSectors);
+
         double totalChkDuration = 0;
 
         /* TODO: Create sidecar
@@ -451,5 +458,82 @@ public partial class Dump
         UpdateStatus?.Invoke("");
 
         Statistics.AddMedia(mediaType, true);
+    }
+
+    /// <summary>Re-reads the cartridge in a Retrode and compares it with the image just written</summary>
+    /// <param name="startSector">First sector of the cartridge file in the Retrode</param>
+    /// <param name="romSize">Bytes in the cartridge</param>
+    /// <param name="erroredSectors">Sectors, of 512 bytes from the start of the cartridge, the dump could not read</param>
+    void ReReadVerifyRetrode(uint startSector, uint romSize, ExtentsULong erroredSectors)
+    {
+        if(!_rereadVerify) return;
+
+        UpdateStatus?.Invoke(Localization.Core.Reread_verify_starting);
+
+        IFilter filter = PluginRegister.Singleton.GetFilter(_outputPath);
+
+        // Open it with the same plugin that wrote it, as sector image plugins may claim cartridge files
+        IByteAddressableImage image = PluginRegister.Singleton.ByteAddressableImages.Values
+                                                    .FirstOrDefault(p => p.Id == _outputPlugin.Id);
+
+        if(filter is null || image is null)
+        {
+            ErrorMessage?.Invoke(Localization.Core.Reread_verify_image_is_not_a_byte_image);
+
+            return;
+        }
+
+        ErrorNumber opened = image.Open(filter);
+
+        if(opened != ErrorNumber.NoError)
+        {
+            ErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_opening_created_image, opened));
+
+            return;
+        }
+
+        ulong sectors = (romSize + 511UL) / 512;
+
+        if(sectors == 0) return;
+
+        RunReReadVerify([(0, sectors - 1)],
+                        512,
+                        64,
+                        (ulong block, uint count, out byte[] buffer) =>
+                        {
+                            bool sense = _dev.Read10(out buffer,
+                                                     out _,
+                                                     0,
+                                                     false,
+                                                     true,
+                                                     false,
+                                                     false,
+                                                     (uint)(startSector + block),
+                                                     512,
+                                                     0,
+                                                     (ushort)count,
+                                                     _dev.Timeout,
+                                                     out _);
+
+                            if(sense || _dev.Error || buffer is null) return true;
+
+                            // The last sector is only partially used by the cartridge
+                            ulong used = Math.Min((ulong)count * 512, romSize - block * 512);
+
+                            if(used < (ulong)buffer.Length) Array.Clear(buffer, (int)used, buffer.Length - (int)used);
+
+                            return false;
+                        },
+                        (ulong block, uint count, out byte[] buffer, out SectorStatus[] statuses) =>
+                        {
+                            statuses = null;
+                            buffer   = new byte[count * 512];
+                            int length = (int)Math.Min((ulong)count * 512, romSize - block * 512);
+
+                            return image.ReadBytesAt((long)(block * 512), buffer, 0, length, out int read, false) !=
+                                   ErrorNumber.NoError ||
+                                   read < length;
+                        },
+                        erroredSectors.Contains);
     }
 }

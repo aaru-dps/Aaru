@@ -183,6 +183,8 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
     [ObservableProperty]
     bool _dumpCdText;
     [ObservableProperty]
+    bool _rereadVerify;
+    [ObservableProperty]
     bool _storeEncryptedAsIs;
     [ObservableProperty]
     bool _readTitleKeys;
@@ -801,7 +803,8 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
                            noRetrySectors,
                            true,
                            MeasureDpm,
-                           DumpCdText);
+                           DumpCdText,
+                           RereadVerify);
 
         _ = Task.Run(DoWorkAsync);
     }

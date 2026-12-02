@@ -12623,5 +12623,11 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Reread_verify_help {
+            get {
+                return ResourceManager.GetString("Reread_verify_help", resourceCulture);
+            }
+        }
+        
     }
 }

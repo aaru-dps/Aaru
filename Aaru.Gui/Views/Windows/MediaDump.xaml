@@ -99,6 +99,9 @@
                         <CheckBox IsChecked="{Binding MeasureDpm, Mode=TwoWay}">
                             <TextBlock Text="{x:Static localization:UI.Measure_DPM_after_dumping}" />
                         </CheckBox>
+                        <CheckBox IsChecked="{Binding RereadVerify, Mode=TwoWay}">
+                            <TextBlock Text="{x:Static localization:UI.Reread_verify_help}" />
+                        </CheckBox>
                         <CheckBox IsChecked="{Binding Track1Pregap, Mode=TwoWay}"
                                   IsVisible="{Binding Track1PregapVisible, Mode=OneWay}">
                             <TextBlock Text="{x:Static localization:UI.Try_to_read_track_1_pregap}" />

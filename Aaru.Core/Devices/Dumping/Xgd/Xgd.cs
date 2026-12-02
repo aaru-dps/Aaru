@@ -40,6 +40,8 @@ partial class Dump
 {
     void Xgd(Dictionary<MediaTagType, byte[]> mediaTags, MediaType dskType)
     {
+        ReReadVerifyNotSupported();
+
         if(_omnidrive)
             DumpXgdOmniDrive(mediaTags, dskType);
         else

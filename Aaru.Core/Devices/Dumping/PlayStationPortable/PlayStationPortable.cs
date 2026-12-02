@@ -49,6 +49,8 @@ public partial class Dump
     /// <summary>Dumps a CFW PlayStation Portable UMD</summary>
     void PlayStationPortable()
     {
+        ReReadVerifyNotSupported();
+
         if(!_outputPlugin.SupportedMediaTypes.Contains(MediaType.MemoryStickDuo)    &&
            !_outputPlugin.SupportedMediaTypes.Contains(MediaType.MemoryStickProDuo) &&
            !_outputPlugin.SupportedMediaTypes.Contains(MediaType.UMD))

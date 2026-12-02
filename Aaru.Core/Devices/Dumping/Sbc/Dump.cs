@@ -1255,6 +1255,8 @@ partial class Dump
             return;
         }
 
+        ReReadVerifySbc(scsiReader, blocks, blockSize, blocksToRead, dumpRaw, ngcwMode, mediaTags);
+
         double totalChkDuration = 0;
 
         if(_metadata)

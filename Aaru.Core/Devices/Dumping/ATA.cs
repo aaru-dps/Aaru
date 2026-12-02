@@ -765,6 +765,36 @@ public partial class Dump
                     return;
                 }
 
+                if(ataReader.IsLba)
+                {
+                    ReReadVerifyBlocks(blocks,
+                                       blockSize,
+                                       ataReader.BlocksToRead,
+                                       (ulong block, uint count, out byte[] buffer) =>
+                                           ataReader.ReadBlocks(out buffer, block, count, out _, out _, out _));
+                }
+                else
+                {
+                    ReReadVerifyBlocks(blocks,
+                                       blockSize,
+                                       1,
+                                       (ulong block, uint count, out byte[] buffer) =>
+                                       {
+                                           ushort cy = (ushort)(block / (ulong)(heads * sectors));
+                                           byte   hd = (byte)(block / sectors % heads);
+                                           byte   sc = (byte)(block % sectors + 1);
+
+                                           bool error = ataReader.ReadChs(out buffer,
+                                                                          cy,
+                                                                          hd,
+                                                                          sc,
+                                                                          out _,
+                                                                          out bool recoveredError);
+
+                                           return error && !recoveredError;
+                                       });
+                }
+
                 double totalChkDuration = 0;
 
                 outputFormat.WriteMediaTag(ataIdentify, MediaTagType.ATA_IDENTIFY);

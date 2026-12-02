@@ -657,6 +657,9 @@ public partial class Dump
 
         InitProgress?.Invoke();
 
+        // The dump loop shrinks it for the last sectors
+        ushort verifyBlocksToRead = blocksToRead;
+
         for(ulong i = _resume.NextBlock; i < blocks; i += blocksToRead)
         {
             if(_aborted)
@@ -682,32 +685,13 @@ public partial class Dump
 
             _speedStopwatch.Restart();
 
-            if(blocksToRead == 1)
-                error = _dev.ReadSingleBlock(out cmdBuf, out _, (uint)i, blockSize, byteAddressed, timeout, out _);
-            else if(supportsCmd23)
-            {
-                error = _dev.ReadWithBlockCount(out cmdBuf,
-                                                out _,
-                                                (uint)i,
-                                                blockSize,
-                                                blocksToRead,
-                                                byteAddressed,
-                                                timeout,
-                                                out _);
-            }
-            else if(_useBufferedReads)
-                error = _dev.BufferedOsRead(out cmdBuf, (long)(i * blockSize), blockSize * blocksToRead, out _);
-            else
-            {
-                error = _dev.ReadMultipleUsingSingle(out cmdBuf,
-                                                     out _,
-                                                     (uint)i,
-                                                     blockSize,
-                                                     blocksToRead,
-                                                     byteAddressed,
-                                                     timeout,
-                                                     out _);
-            }
+            error = ReadSecureDigitalBlocks(out cmdBuf,
+                                            i,
+                                            blocksToRead,
+                                            blockSize,
+                                            byteAddressed,
+                                            supportsCmd23,
+                                            timeout);
 
             _speedStopwatch.Stop();
 
@@ -976,6 +960,17 @@ public partial class Dump
 
             return;
         }
+
+        ReReadVerifyBlocks(blocks,
+                           blockSize,
+                           verifyBlocksToRead,
+                           (ulong block, uint count, out byte[] buffer) => ReadSecureDigitalBlocks(out buffer,
+                               block,
+                               count,
+                               blockSize,
+                               byteAddressed,
+                               supportsCmd23,
+                               timeout));
 
         double totalChkDuration = 0;
 

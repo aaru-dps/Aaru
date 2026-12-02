@@ -1405,6 +1405,15 @@ sealed partial class Dump
             return;
         }
 
+        ReReadVerifyCompactDisc(audioExtents,
+                                leadOutExtents,
+                                lastSector,
+                                offsetBytes,
+                                sectorsForOffset,
+                                readcd,
+                                supportsLongSectors,
+                                cdiReadyReadAsAudio);
+
         double totalChkDuration = 0;
 
         if(_metadata)
