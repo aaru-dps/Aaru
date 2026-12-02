@@ -587,6 +587,24 @@ public sealed partial class CloneCd
                 Tracks.Add(currentTrack);
             }
 
+            // Discs mastered against the CD specification can have the first track starting after the lead-out, then
+            // there is no hidden track, the data before it is the first track as the drive read it
+            if(hiddenTrackSectors > 0                                     &&
+               sessionLeadOuts.TryGetValue(1, out ulong firstSessionLeadOut) &&
+               hiddenTrackSectors >= firstSessionLeadOut)
+            {
+                Track firstTrack = Tracks.FirstOrDefault(static t => t.Sequence == 1);
+
+                if(firstTrack != null)
+                {
+                    firstTrack.Pregap      = 150;
+                    firstTrack.Indexes[0]  = -150;
+                    firstTrack.Indexes[1]  = 0;
+                    firstTrack.StartSector = 0;
+                    hiddenTrackSectors     = 0;
+                }
+            }
+
             // Some software (e.g. UltraISO) does not store the hidden track, the image starts at the first track
             if(hiddenTrackSectors > 0)
             {
@@ -678,7 +696,11 @@ public sealed partial class CloneCd
                     }
                 }
 
-                if(trackModes.TryGetValue((byte)tmpTrack.Sequence, out int trackMode))
+                // A track the control says is data cannot be audio, CloneCD sets that mode when it cannot read the
+                // track where the TOC says it starts, as on discs mastered against the CD specification, so the
+                // contents decide
+                if(trackModes.TryGetValue((byte)tmpTrack.Sequence, out int trackMode) &&
+                   (trackMode != 0 || tmpTrack.Type != TrackType.Data))
                 {
                     tmpTrack.Type = trackMode switch
                                     {
@@ -1010,6 +1032,17 @@ public sealed partial class CloneCd
                                   track.Sequence,
                                   track.EndSector - track.StartSector + 1);
         }
+
+        // The drive can read past a lead-out placed against the specification, that data is the end of the last track
+        Track lastTrack = Tracks.MaxBy(static t => t.Sequence);
+
+        if(lastTrack is null || usedSectors >= fileSectors) return;
+
+        lastTrack.EndSector += (ulong)(fileSectors - usedSectors);
+
+        AaruLogging.WriteLine(Localization.Track_0_goes_past_the_lead_out_extending_it_to_1,
+                              lastTrack.Sequence,
+                              lastTrack.EndSector - lastTrack.StartSector + 1);
     }
 
     /// <inheritdoc />

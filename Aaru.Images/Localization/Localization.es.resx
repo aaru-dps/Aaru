@@ -3306,4 +3306,7 @@
     <data name="Track_0_is_shorter_than_its_indexes_image_only_holds_1_sectors" xml:space="preserve">
     <value>La pista {0} es más corta que sus índices, la imagen solo contiene {1} sectores de ella. El disco no sigue la especificación del CD.</value>
   </data>
+    <data name="Track_0_goes_past_the_lead_out_extending_it_to_1" xml:space="preserve">
+    <value>La pista {0} sobrepasa el lead-out en la imagen, extendiéndola a {1} sectores.</value>
+  </data>
 </root>

@@ -3328,4 +3328,7 @@
     <data name="Track_0_is_shorter_than_its_indexes_image_only_holds_1_sectors" xml:space="preserve">
     <value>Track {0} is shorter than its indexes, the image only holds {1} sectors of it. The disc does not follow the CD specification.</value>
   </data>
+    <data name="Track_0_goes_past_the_lead_out_extending_it_to_1" xml:space="preserve">
+    <value>Track {0} goes past the lead-out in the image, extending it to {1} sectors.</value>
+  </data>
 </root>
