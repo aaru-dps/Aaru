@@ -37,11 +37,11 @@ using System.IO;
 
 namespace Aaru.Core.Graphics;
 
-/// <summary>Writes an AVI file with 8-bit palettized Microsoft RLE video and 16-bit stereo PCM audio</summary>
+/// <summary>Writes an AVI file with 8-bit palettized Microsoft RLE video and PCM audio</summary>
 /// <remarks>
 ///     Frames that only change some lines are written as delta frames, that only contain those lines. A keyframe is
 ///     written at the start, periodically, and after every palette change. The stream must be seekable, as the headers
-///     are completed when the file is closed.
+///     are completed when the file is closed. A display aspect ratio, if given, is stored as OpenDML video properties.
 /// </remarks>
 public sealed class AviWriter : IDisposable
 {
@@ -52,20 +52,21 @@ public sealed class AviWriter : IDisposable
     const int  AVISF_VIDEO_PALCHANGES = 0x10000;
     const int  BI_RLE8               = 1;
     const int  WAVE_FORMAT_PCM       = 1;
-    const int  AUDIO_CHANNELS        = 2;
-    const int  AUDIO_BITS            = 16;
-    const int  AUDIO_BLOCK_ALIGN     = AUDIO_CHANNELS * AUDIO_BITS / 8;
     const int  STREAM_HEADER_SIZE    = 56;
     const int  MAIN_HEADER_SIZE      = 56;
     const int  BITMAP_HEADER_SIZE    = 40;
     const int  WAVE_FORMAT_SIZE      = 18;
     const int  INDEX_ENTRY_SIZE      = 16;
+    const int  VIDEO_PROPERTIES_SIZE = 68;
     const byte RLE_ESCAPE            = 0;
     const byte RLE_END_OF_LINE       = 0;
     const byte RLE_END_OF_BITMAP     = 1;
     const int  RLE_MAX_RUN           = 255;
     const int  RLE_MIN_ABSOLUTE      = 3;
 
+    readonly int                                     _audioBits;
+    readonly int                                     _audioBlockAlign;
+    readonly int                                     _audioChannels;
     readonly int                                     _height;
     readonly byte[]                                  _palette = new byte[PALETTE_COLORS * 3];
     readonly List<(uint id, uint flags, uint offset, uint size)> _index = [];
@@ -93,15 +94,23 @@ public sealed class AviWriter : IDisposable
     /// <param name="height">Frame height in pixels</param>
     /// <param name="framesPerSecond">Frames per second</param>
     /// <param name="sampleRate">Audio samples per second</param>
+    /// <param name="audioChannels">Audio channels</param>
+    /// <param name="audioBits">Bits per audio sample, 8 (unsigned) or 16 (signed little-endian)</param>
     /// <param name="palette">Initial palette, 256 colours as red, green and blue bytes</param>
     /// <param name="keyframeInterval">Maximum frames between keyframes</param>
-    public AviWriter(Stream stream, int width, int height, int framesPerSecond, int sampleRate,
-                     ReadOnlySpan<byte> palette, int keyframeInterval)
+    /// <param name="aspectWidth">Horizontal part of the display aspect ratio, 0 for square pixels</param>
+    /// <param name="aspectHeight">Vertical part of the display aspect ratio, 0 for square pixels</param>
+    public AviWriter(Stream stream, int width, int height, int framesPerSecond, int sampleRate, int audioChannels,
+                     int audioBits, ReadOnlySpan<byte> palette, int keyframeInterval, int aspectWidth = 0,
+                     int aspectHeight = 0)
     {
         _stream           = stream;
         _width            = width;
         _height           = height;
         _sampleRate       = sampleRate;
+        _audioChannels    = audioChannels;
+        _audioBits        = audioBits;
+        _audioBlockAlign  = audioChannels * audioBits / 8;
         _keyframeInterval = keyframeInterval;
         _previous         = new byte[width * height];
         palette.CopyTo(_palette);
@@ -109,7 +118,7 @@ public sealed class AviWriter : IDisposable
         // Worst case is two bytes per pixel plus the line ends
         _rle = new byte[height * (width * 2 + 2) + 2];
 
-        WriteHeaders(framesPerSecond, palette);
+        WriteHeaders(framesPerSecond, palette, aspectWidth, aspectHeight);
     }
 
     /// <summary>Frames written so far</summary>
@@ -121,7 +130,7 @@ public sealed class AviWriter : IDisposable
     /// <summary>Writes a video frame and the audio that plays with it</summary>
     /// <param name="pixels">One byte per pixel indexing the palette, top line first</param>
     /// <param name="palette">New palette as red, green and blue bytes, or empty if it did not change</param>
-    /// <param name="audio">16-bit little-endian stereo samples</param>
+    /// <param name="audio">Audio samples in the format given when creating the file</param>
     public void WriteFrame(ReadOnlySpan<byte> pixels, ReadOnlySpan<byte> palette, ReadOnlySpan<byte> audio)
     {
         bool keyframe = Frames == 0 || !palette.IsEmpty || _framesSinceKeyframe >= _keyframeInterval;
@@ -148,7 +157,7 @@ public sealed class AviWriter : IDisposable
         if(audio.IsEmpty) return;
 
         WriteChunk("01wb"u8, audio, AVIIF_KEYFRAME);
-        _audioSamples  += audio.Length / AUDIO_BLOCK_ALIGN;
+        _audioSamples  += audio.Length / _audioBlockAlign;
         _maxAudioChunk =  Math.Max(_maxAudioChunk, (uint)audio.Length);
     }
 
@@ -208,7 +217,7 @@ public sealed class AviWriter : IDisposable
         _stream.Flush();
     }
 
-    void WriteHeaders(int framesPerSecond, ReadOnlySpan<byte> palette)
+    void WriteHeaders(int framesPerSecond, ReadOnlySpan<byte> palette, int aspectWidth, int aspectHeight)
     {
         _stream.Write("RIFF"u8);
         WriteUInt32(0);
@@ -221,7 +230,7 @@ public sealed class AviWriter : IDisposable
         WriteUInt32(MAIN_HEADER_SIZE);
         _mainHeaderPosition = _stream.Position;
         WriteUInt32((uint)(1000000 / framesPerSecond));                    // Microseconds per frame
-        WriteUInt32((uint)(_sampleRate * AUDIO_BLOCK_ALIGN + _width * _height * framesPerSecond));
+        WriteUInt32((uint)(_sampleRate * _audioBlockAlign + _width * _height * framesPerSecond));
         WriteUInt32(0);                                                    // Padding granularity
         WriteUInt32(AVIF_HASINDEX | AVIF_ISINTERLEAVED);
         WriteUInt32(0);                                                    // Total frames
@@ -283,6 +292,10 @@ public sealed class AviWriter : IDisposable
         }
 
         _stream.Write(quads);
+
+        if(aspectWidth > 0 && aspectHeight > 0)
+            WriteVideoProperties(framesPerSecond, aspectWidth, aspectHeight);
+
         EndList(strl);
 
         // Audio stream
@@ -295,26 +308,26 @@ public sealed class AviWriter : IDisposable
         WriteUInt32(0); // Flags
         WriteUInt32(0); // Priority and language
         WriteUInt32(0); // Initial frames
-        WriteUInt32(AUDIO_BLOCK_ALIGN);
-        WriteUInt32((uint)(_sampleRate * AUDIO_BLOCK_ALIGN));
+        WriteUInt32((uint)_audioBlockAlign);
+        WriteUInt32((uint)(_sampleRate * _audioBlockAlign));
         WriteUInt32(0); // Start
         _audioLengthPosition = _stream.Position;
         WriteUInt32(0);
         _audioBufferPosition = _stream.Position;
         WriteUInt32(0);
         WriteUInt32(uint.MaxValue); // Quality
-        WriteUInt32(AUDIO_BLOCK_ALIGN);
+        WriteUInt32((uint)_audioBlockAlign);
         WriteUInt32(0);
         WriteUInt32(0);
 
         _stream.Write("strf"u8);
         WriteUInt32(WAVE_FORMAT_SIZE);
         WriteUInt16(WAVE_FORMAT_PCM);
-        WriteUInt16(AUDIO_CHANNELS);
+        WriteUInt16((ushort)_audioChannels);
         WriteUInt32((uint)_sampleRate);
-        WriteUInt32((uint)(_sampleRate * AUDIO_BLOCK_ALIGN));
-        WriteUInt16(AUDIO_BLOCK_ALIGN);
-        WriteUInt16(AUDIO_BITS);
+        WriteUInt32((uint)(_sampleRate * _audioBlockAlign));
+        WriteUInt16((ushort)_audioBlockAlign);
+        WriteUInt16((ushort)_audioBits);
         WriteUInt16(0); // Extra size
         EndList(strl);
 
@@ -324,6 +337,32 @@ public sealed class AviWriter : IDisposable
 
         // Index offsets are relative to the movi fourcc
         _moviPosition = _stream.Position - 4;
+    }
+
+    /// <summary>Writes the OpenDML video properties, that hold the display aspect ratio</summary>
+    void WriteVideoProperties(int framesPerSecond, int aspectWidth, int aspectHeight)
+    {
+        _stream.Write("vprp"u8);
+        WriteUInt32(VIDEO_PROPERTIES_SIZE);
+        WriteUInt32(0); // Video format token, unknown
+        WriteUInt32(0); // Video standard, unknown
+        WriteUInt32((uint)framesPerSecond);
+        WriteUInt32((uint)_width);
+        WriteUInt32((uint)_height);
+        WriteUInt32((uint)((aspectWidth << 16) | aspectHeight));
+        WriteUInt32((uint)_width);
+        WriteUInt32((uint)_height);
+        WriteUInt32(1); // One field per frame
+
+        // Field description: compressed and valid sizes, offsets
+        WriteUInt32((uint)_height);
+        WriteUInt32((uint)_width);
+        WriteUInt32((uint)_height);
+        WriteUInt32((uint)_width);
+        WriteUInt32(0);
+        WriteUInt32(0);
+        WriteUInt32(0);
+        WriteUInt32(0);
     }
 
     /// <summary>Encodes a frame as Microsoft RLE8, lines bottom to top</summary>

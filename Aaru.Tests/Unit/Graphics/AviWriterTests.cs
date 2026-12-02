@@ -124,7 +124,7 @@ public class AviWriterTests
 
         var stream = new MemoryStream();
 
-        var writer = new AviWriter(stream, WIDTH, HEIGHT, 75, 44100, palette, 150);
+        var writer = new AviWriter(stream, WIDTH, HEIGHT, 75, 44100, 2, 16, palette, 150);
         writer.WriteFrame(first, [],         new byte[AUDIO]);
         writer.WriteFrame(first, [],         new byte[AUDIO]);
         writer.WriteFrame(third, newPalette, new byte[AUDIO]);
@@ -195,7 +195,7 @@ public class AviWriterTests
 
         var stream = new MemoryStream();
 
-        using(var writer = new AviWriter(stream, WIDTH, HEIGHT, 75, 44100, palette, 150))
+        using(var writer = new AviWriter(stream, WIDTH, HEIGHT, 75, 44100, 2, 16, palette, 150))
         {
             writer.WriteFrame(first,  [], []);
             writer.WriteFrame(second, [], []);
@@ -211,5 +211,38 @@ public class AviWriterTests
         var decoded = (byte[])first.Clone();
         DecodeRle8(avi.AsSpan(movi[2].offset + 8, movi[2].size), decoded);
         decoded.Should().Equal(second);
+    }
+
+    [Test]
+    public void WritesEightBitMonoAudioAndAspect()
+    {
+        var palette = new byte[256 * 3];
+        var frame   = new byte[WIDTH * HEIGHT];
+        var stream  = new MemoryStream();
+
+        using(var writer = new AviWriter(stream, WIDTH, HEIGHT, 15, 44100, 1, 8, palette, 150, 4, 3))
+        {
+            writer.WriteFrame(frame, [], new byte[2940]);
+            writer.WriteFrame(frame, [], new byte[2940]);
+        }
+
+        byte[] avi = stream.ToArray();
+
+        int vprp = avi.AsSpan().IndexOf("vprp"u8);
+        vprp.Should().BePositive();
+        BinaryPrimitives.ReadUInt32LittleEndian(avi.AsSpan(vprp + 4)).Should().Be(68);
+        BinaryPrimitives.ReadUInt32LittleEndian(avi.AsSpan(vprp + 8 + 20)).Should().Be(4u << 16 | 3);
+
+        int auds = avi.AsSpan().IndexOf("auds"u8);
+
+        // Scale (block align), rate (bytes per second) and length in samples
+        BinaryPrimitives.ReadUInt32LittleEndian(avi.AsSpan(auds + 20)).Should().Be(1);
+        BinaryPrimitives.ReadUInt32LittleEndian(avi.AsSpan(auds + 24)).Should().Be(44100);
+        BinaryPrimitives.ReadUInt32LittleEndian(avi.AsSpan(auds + 32)).Should().Be(5880);
+
+        int format = avi.AsSpan(auds).IndexOf("strf"u8) + auds + 8;
+        BinaryPrimitives.ReadUInt16LittleEndian(avi.AsSpan(format + 2)).Should().Be(1);
+        BinaryPrimitives.ReadUInt16LittleEndian(avi.AsSpan(format + 12)).Should().Be(1);
+        BinaryPrimitives.ReadUInt16LittleEndian(avi.AsSpan(format + 14)).Should().Be(8);
     }
 }

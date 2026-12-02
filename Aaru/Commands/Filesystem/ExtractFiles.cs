@@ -900,6 +900,8 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                                     CdGraphicsRenderer.HEIGHT,
                                     CD_FRAMES_PER_SECOND,
                                     CD_SAMPLE_RATE,
+                                    2,
+                                    16,
                                     palette,
                                     VIDEO_KEYFRAME_INTERVAL);
             }
