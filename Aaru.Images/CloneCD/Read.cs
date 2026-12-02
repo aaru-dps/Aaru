@@ -843,6 +843,16 @@ public sealed partial class CloneCd
 
                         break;
                     }
+
+                    // No data sector was found, keep what CloneCD read, as audio
+                    if(tmpTrack.Type == TrackType.Data                                    &&
+                       trackModes.TryGetValue((byte)tmpTrack.Sequence, out int ccdMode) &&
+                       ccdMode == 0)
+                    {
+                        tmpTrack.Type = TrackType.Audio;
+
+                        if(_imageInfo.SectorSize < 2352) _imageInfo.SectorSize = 2352;
+                    }
                 }
                 else
                 {
