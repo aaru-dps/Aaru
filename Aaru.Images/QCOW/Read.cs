@@ -106,11 +106,26 @@ public sealed partial class Qcow
                 return ErrorNumber.NotImplemented;
         }
 
+        _backing = null;
+
+        // As QEMU's qcow_open, the backing format is always probed
         if(_qHdr.backing_file_offset != 0)
         {
-            AaruLogging.Error(Localization.Differencing_images_not_yet_supported);
+            if(_qHdr.backing_file_size > MAX_BACKING_FILENAME)
+            {
+                AaruLogging.Error(Localization.Backing_filename_is_too_long);
 
-            return ErrorNumber.NotImplemented;
+                return ErrorNumber.InvalidArgument;
+            }
+
+            string backingFilename =
+                QemuBackingFile.ReadFilename(stream, _qHdr.backing_file_offset, _qHdr.backing_file_size);
+
+            AaruLogging.Debug(MODULE_NAME, Localization.Backing_file_0, backingFilename);
+
+            ErrorNumber errno = QemuBackingFile.Open(imageFilter, backingFilename, false, out _backing);
+
+            if(errno != ErrorNumber.NoError) return errno;
         }
 
         int shift = _qHdr.cluster_bits + _qHdr.l2_bits;
@@ -228,10 +243,17 @@ public sealed partial class Qcow
             return ErrorNumber.InvalidArgument;
         }
 
-        // TODO: Implement differential images
+        buffer = new byte[512];
+        ErrorNumber backingErrno;
+
+        // Clusters not allocated in this image are read from the backing file
         if(_l1Table[l1Off] == 0)
         {
-            buffer = new byte[512];
+            backingErrno = _backing?.Read(byteAddress, buffer) ?? ErrorNumber.NoError;
+
+            if(backingErrno != ErrorNumber.NoError) return backingErrno;
+
+            CacheSector(sectorAddress, buffer);
 
             return ErrorNumber.NoError;
         }
@@ -255,9 +277,13 @@ public sealed partial class Qcow
 
         ulong offset = l2Table[l2Off];
 
-        buffer = new byte[512];
+        if(offset == 0)
+        {
+            backingErrno = _backing?.Read(byteAddress, buffer) ?? ErrorNumber.NoError;
 
-        if(offset != 0)
+            if(backingErrno != ErrorNumber.NoError) return backingErrno;
+        }
+        else
         {
             if(!_clusterCache.TryGetValue(offset, out byte[] cluster))
             {
@@ -295,9 +321,7 @@ public sealed partial class Qcow
             Array.Copy(cluster, (int)(byteAddress & _sectorMask), buffer, 0, 512);
         }
 
-        if(_sectorCache.Count >= MAX_CACHED_SECTORS) _sectorCache.Clear();
-
-        _sectorCache.Add(sectorAddress, buffer);
+        CacheSector(sectorAddress, buffer);
 
         return ErrorNumber.NoError;
     }
@@ -334,4 +358,12 @@ public sealed partial class Qcow
     }
 
 #endregion
+
+    /// <summary>Caches a read sector, emptying the cache when full</summary>
+    void CacheSector(ulong sectorAddress, byte[] buffer)
+    {
+        if(_sectorCache.Count >= MAX_CACHED_SECTORS) _sectorCache.Clear();
+
+        _sectorCache.Add(sectorAddress, buffer);
+    }
 }

@@ -43,4 +43,7 @@ public sealed partial class Qcow
 
     const int MAX_CACHE_SIZE     = 16777216;
     const int MAX_CACHED_SECTORS = MAX_CACHE_SIZE / 512;
+
+    /// <summary>Longest backing filename QEMU reads</summary>
+    const uint MAX_BACKING_FILENAME = 1023;
 }
