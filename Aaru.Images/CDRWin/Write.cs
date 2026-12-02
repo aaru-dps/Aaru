@@ -39,6 +39,7 @@ using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs;
+using Aaru.Decoders.CD;
 using Aaru.Logging;
 using Track = Aaru.CommonTypes.Structs.Track;
 using TrackType = Aaru.CommonTypes.Enums.TrackType;
@@ -125,6 +126,8 @@ public sealed partial class CdrWin
             Tracks    = []
         };
 
+        _cdText = null;
+
         var mediaTypeAsInt = (int)_discImage.MediaType;
 
         _isCd = mediaTypeAsInt is >= 10 and <= 39
@@ -173,6 +176,7 @@ public sealed partial class CdrWin
                 cdTextStream.Write(data, 0, data.Length);
                 _discImage.CdTextFile = Path.GetFileName(cdTextStream.Name);
                 cdTextStream.Close();
+                _cdText = data;
 
                 return true;
             default:
@@ -598,7 +602,17 @@ public sealed partial class CdrWin
         if(!string.IsNullOrEmpty(_discImage.CdTextFile))
             _descriptorStream.WriteLine("CDTEXTFILE \"{0}\"", Path.GetFileName(_discImage.CdTextFile));
 
-        if(!string.IsNullOrEmpty(_discImage.Title)) _descriptorStream.WriteLine("TITLE {0}", _discImage.Title);
+        // CD-Text is also written as cue sheet commands, so software that ignores CDTEXTFILE can still use it
+        CDTextOnLeadIn.CdTextEntry[] cdTextEntries = null;
+
+        if(_isCd && CDTextOnLeadIn.Parse(_cdText) is { Blocks.Length: > 0 } cdText)
+            cdTextEntries = cdText.Blocks[0].Entries;
+
+        CDTextOnLeadIn.CdTextEntry album = cdTextEntries?[0] ?? default(CDTextOnLeadIn.CdTextEntry);
+
+        WriteCueText("", "TITLE",      string.IsNullOrEmpty(_discImage.Title) ? album.Title : _discImage.Title);
+        WriteCueText("", "PERFORMER",  album.Performer);
+        WriteCueText("", "SONGWRITER", album.Songwriter);
 
         if(!string.IsNullOrEmpty(_discImage.Mcn)) _descriptorStream.WriteLine("CATALOG {0}", _discImage.Mcn);
 
@@ -638,6 +652,15 @@ public sealed partial class CdrWin
 
                 if(_trackIsrcs.TryGetValue((byte)track.Sequence, out string isrc) && !string.IsNullOrWhiteSpace(isrc))
                     _descriptorStream.WriteLine("    ISRC {0}", isrc);
+
+                if(cdTextEntries is not null && track.Sequence < cdTextEntries.Length)
+                {
+                    CDTextOnLeadIn.CdTextEntry entry = cdTextEntries[track.Sequence];
+
+                    WriteCueText("    ", "TITLE",      entry.Title);
+                    WriteCueText("    ", "PERFORMER",  entry.Performer);
+                    WriteCueText("    ", "SONGWRITER", entry.Songwriter);
+                }
             }
 
             if(track.Sequence == 1 && trackZero != null)
@@ -813,4 +836,19 @@ public sealed partial class CdrWin
     }
 
 #endregion
+
+    /// <summary>Writes a cue sheet text command, if there is text for it</summary>
+    /// <param name="indentation">Indentation before the command</param>
+    /// <param name="command">Cue sheet command</param>
+    /// <param name="text">Text</param>
+    void WriteCueText(string indentation, string command, string text)
+    {
+        if(string.IsNullOrWhiteSpace(text)) return;
+
+        // Text read from other cue sheets keeps its quotes
+        if(text.Length >= 2 && text[0] == '"' && text[^1] == '"') text = text[1..^1];
+
+        // Cue sheets have no way to escape quotes
+        _descriptorStream.WriteLine("{0}{1} \"{2}\"", indentation, command, text.Replace('"', '\''));
+    }
 }
