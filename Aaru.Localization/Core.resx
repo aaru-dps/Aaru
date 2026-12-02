@@ -688,7 +688,13 @@
         <value>[olive]Failed crossing into Lead-Out, dump may not be correct.[/]</value>
     </data>
     <data name="Raw_CD_dumping_requires_OmniDrive_or_Plextor" xml:space="preserve">
-    <value>Raw CD dumping requires a drive with OmniDrive firmware or a Plextor drive that returns scrambled sectors with the READ CD-DA command.</value>
+    <value>Raw CD dumping requires a drive with OmniDrive firmware, or a drive that returns data sectors scrambled with Plextor's READ CD-DA command or when reading them as audio with READ CD.</value>
+  </data>
+    <data name="Raw_CD_dumping_using_READ_CD" xml:space="preserve">
+    <value>Dumping scrambled sectors reading them as audio with READ CD.</value>
+  </data>
+    <data name="Sectors_from_0_returned_from_cache_evicting" xml:space="preserve">
+    <value>Sectors from {0} were returned descrambled from the drive cache, evicting it and reading them again.</value>
   </data>
     <data name="Raw_CD_dumping_using_Plextor_READ_CD_DA" xml:space="preserve">
     <value>Dumping scrambled sectors using Plextor's READ CD-DA command.</value>

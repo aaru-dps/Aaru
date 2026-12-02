@@ -9,8 +9,8 @@
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Dumps user data part reading scrambled sectors, using an OmniDrive or
-//     Plextor's READ CD-DA command.
+//     Dumps user data part reading scrambled sectors, using an OmniDrive,
+//     Plextor's READ CD-DA command or reading them as audio with READ CD.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -151,6 +151,10 @@ partial class Dump
             SetCdSpeedClamped(1416);
         }
 
+        // Reading as audio returns data sectors descrambled while they are in the cache, and probing the disc has just
+        // read some of them in data mode
+        if(_readCdRaw) EvictCachedFar((uint)_resume.NextBlock);
+
         // Spin up
         ReadCdScrambled(out _, out _, (uint)_resume.NextBlock, _maximumReadable, blockSize, out _);
 
@@ -182,10 +186,13 @@ partial class Dump
                 blocksToRead = _c2Repair ? 24u : 32u;
             else
             {
-                blocksToRead = _maximumReadable;
+                // C2 pointers make each sector bigger, so read fewer to keep the same transfer size
+                blocksToRead = _readCdRaw && _c2Supported && _c2Repair
+                                   ? Math.Max(1u, _maximumReadable * blockSize / _c2BlockSize)
+                                   : _maximumReadable;
 
-                // READ CD-DA cannot be trusted to read past the end of the track into a Lead-Out, so do as the cooked
-                // dump does and stop at the track end, plus what is needed to fix the offset
+                // Reading as audio cannot be trusted to read past the end of the track into a Lead-Out, so do as the
+                // cooked dump does and stop at the track end, plus what is needed to fix the offset
                 if(track.Sequence != 0 && i + blocksToRead - (ulong)sectorsForOffset > track.EndSector + 1)
                     blocksToRead = (uint)(track.EndSector + 1 - i + (ulong)sectorsForOffset);
             }
@@ -250,14 +257,14 @@ partial class Dump
             // repair off we read larger plain blocks instead. OmniDrive returns C2 at the same speed as a plain read,
             // so gathering it in the main pass detects concealed audio up front. RepackAudioC2 collapses the C2 layout
             // into the normal layout in place (no per-read allocation) and flags concealed audio sectors.
-            if(_omnidrive && _c2Supported && _c2Repair)
+            if((_omnidrive || _readCdRaw) && _c2Supported && _c2Repair)
             {
-                sense = _dev.OmniDriveReadCdWithC2(out cmdBuf,
-                                                   out senseBuf,
-                                                   firstSectorToRead,
-                                                   blocksToRead,
-                                                   _dev.Timeout,
-                                                   out _);
+                sense = ReadCdScrambledWithC2(out cmdBuf,
+                                              out senseBuf,
+                                              firstSectorToRead,
+                                              blocksToRead,
+                                              false,
+                                              out _);
 
                 // Fall back to a plain read if the C2 read fails.
                 if(!sense && !_dev.Error)

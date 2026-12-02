@@ -104,6 +104,9 @@ partial class Dump
 
         if(_resume.BadBlocks.Count <= 0 || _aborted || !_trim || !newTrim) return;
 
+        // Data sectors read as audio come back descrambled while they are in the cache
+        if(_readCdRaw) EvictCachedFar((uint)_resume.BadBlocks.Min());
+
         UpdateStatus?.Invoke(Localization.Core.Trimming_skipped_sectors);
         InitProgress?.Invoke();
         _trimStopwatch.Restart();

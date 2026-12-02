@@ -1971,7 +1971,13 @@
     <value>Obteniendo SCSI REPORT DENSITY SUPPORT para los tipos del medio actual...</value>
   </data>
     <data name="Raw_CD_dumping_requires_OmniDrive_or_Plextor" xml:space="preserve">
-    <value>El volcado de CD en crudo requiere una unidad con firmware OmniDrive o una unidad Plextor que devuelva sectores codificados con el comando READ CD-DA.</value>
+    <value>El volcado de CD en crudo requiere una unidad con firmware OmniDrive, o una unidad que devuelva los sectores de datos codificados con el comando READ CD-DA de Plextor o al leerlos como audio con READ CD.</value>
+  </data>
+    <data name="Raw_CD_dumping_using_READ_CD" xml:space="preserve">
+    <value>Volcando sectores codificados leyéndolos como audio con READ CD.</value>
+  </data>
+    <data name="Sectors_from_0_returned_from_cache_evicting" xml:space="preserve">
+    <value>Los sectores desde {0} se devolvieron decodificados desde la caché de la unidad, vaciándola y leyéndolos de nuevo.</value>
   </data>
     <data name="Raw_CD_dumping_using_Plextor_READ_CD_DA" xml:space="preserve">
     <value>Volcando sectores codificados usando el comando READ CD-DA de Plextor.</value>

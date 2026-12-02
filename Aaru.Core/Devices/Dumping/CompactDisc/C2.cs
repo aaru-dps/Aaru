@@ -424,8 +424,8 @@ partial class Dump
         var  badSectorToReRead = (uint)badSector;
         var  offsetFix         = 0;
 
-        // OmniDrive always needs the offset window (like the retry path); the generic path only when fixing offset.
-        if((_fixOffset || _omnidrive) && offsetBytes != 0)
+        // Scrambled reads always need the offset window (like the retry path), others only when fixing it.
+        if((_fixOffset || ScrambledReads) && offsetBytes != 0)
         {
             if(offsetBytes < 0)
             {

@@ -1371,6 +1371,18 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Raw_CD_dumping_using_READ_CD {
+            get {
+                return ResourceManager.GetString("Raw_CD_dumping_using_READ_CD", resourceCulture);
+            }
+        }
+        
+        public static string Sectors_from_0_returned_from_cache_evicting {
+            get {
+                return ResourceManager.GetString("Sectors_from_0_returned_from_cache_evicting", resourceCulture);
+            }
+        }
+        
         public static string Could_not_get_tracks {
             get {
                 return ResourceManager.GetString("Could_not_get_tracks", resourceCulture);

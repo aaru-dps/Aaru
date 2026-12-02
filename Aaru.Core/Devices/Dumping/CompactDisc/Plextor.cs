@@ -186,37 +186,4 @@ partial class Dump
 
         return false;
     }
-
-    /// <summary>
-    ///     Reads scrambled sectors, with subchannel, from an OmniDrive or, in raw mode, using Plextor's D8h READ CD-DA
-    ///     command. Both return the 2352 bytes of the main channel followed by the subchannel for each sector.
-    /// </summary>
-    /// <param name="cmdBuf">Data buffer</param>
-    /// <param name="senseBuf">Sense buffer</param>
-    /// <param name="firstSectorToRead">First sector to read</param>
-    /// <param name="blocksToRead">How many sectors to read</param>
-    /// <param name="blockSize">Sector size in bytes, including subchannel</param>
-    /// <param name="cmdDuration">Time spent sending commands to the drive</param>
-    /// <returns><c>true</c> if an error occured, <c>false</c> otherwise</returns>
-    bool ReadCdScrambled(out byte[] cmdBuf, out ReadOnlySpan<byte> senseBuf, uint firstSectorToRead, uint blocksToRead,
-                         uint       blockSize, out double cmdDuration)
-    {
-        if(_omnidrive)
-        {
-            return _dev.OmniDriveReadCd(out cmdBuf,
-                                        out senseBuf,
-                                        firstSectorToRead,
-                                        blocksToRead,
-                                        _dev.Timeout,
-                                        out cmdDuration);
-        }
-
-        return ReadPlextorWithSubchannel(out cmdBuf,
-                                         out senseBuf,
-                                         firstSectorToRead,
-                                         blockSize,
-                                         blocksToRead,
-                                         _plextorRawSubchannel,
-                                         out cmdDuration);
-    }
 }

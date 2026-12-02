@@ -832,7 +832,11 @@ sealed partial class Dump
             }
         }
 
-        // OmniDrive always reads scrambled, so raw mode only needs a drive that can do the same with READ CD-DA
+        _cdLastSector     = lastSector;
+        _scrambledSubSize = _omnidrive ? 96 : subSize;
+
+        // OmniDrive always reads scrambled, so raw mode only needs a drive that can do the same, with Plextor's
+        // READ CD-DA or reading the data sectors as audio with READ CD
         if(_dumpRaw && !_omnidrive)
         {
             Track dataTrack = tracks.FirstOrDefault(static t => t.Type != TrackType.Audio);
@@ -852,6 +856,14 @@ sealed partial class Dump
 
                 UpdateStatus?.Invoke(Localization.Core.Raw_CD_dumping_using_Plextor_READ_CD_DA);
                 AaruLogging.WriteLine(Localization.Core.Raw_CD_dumping_using_Plextor_READ_CD_DA);
+            }
+            else if(readcd && combinedOffset is not null && ProbeReadCdScrambled(dataTrack))
+            {
+                _readCdRaw           = true;
+                _readCdRawSubchannel = supportedSubchannel;
+
+                UpdateStatus?.Invoke(Localization.Core.Raw_CD_dumping_using_READ_CD);
+                AaruLogging.WriteLine(Localization.Core.Raw_CD_dumping_using_READ_CD);
             }
             else
             {

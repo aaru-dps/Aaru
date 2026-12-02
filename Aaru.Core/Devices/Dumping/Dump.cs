@@ -211,6 +211,10 @@ public partial class Dump
     bool                                       _omnidrive;
     bool                                       _plextorRaw; // Dumping scrambled sectors with Plextor READ CD-DA
     PlextorSubchannel                          _plextorRawSubchannel;
+    bool                                       _readCdRaw; // Dumping scrambled sectors reading them as audio
+    MmcSubchannel                              _readCdRawSubchannel;
+    long                                       _cdLastSector;     // Last user area sector, to choose where to evict
+    uint                                       _scrambledSubSize; // Subchannel bytes returned by scrambled reads
     Resume                                     _resume;
     Sidecar                                    _sidecarClass;
     uint                                       _skip;
@@ -221,8 +225,8 @@ public partial class Dump
     bool                                       _supportsPlextorD8;
     bool                                       _useBufferedReads;
 
-    /// <summary>Whether CD sectors are being read scrambled (OmniDrive, or Plextor READ CD-DA in raw mode)</summary>
-    bool ScrambledReads => _omnidrive || _plextorRaw;
+    /// <summary>Whether CD sectors are read scrambled (OmniDrive, or Plextor or READ CD audio in raw mode)</summary>
+    bool ScrambledReads => _omnidrive || _plextorRaw || _readCdRaw;
 
     /// <summary>Initializes dumpers</summary>
     /// <param name="doResume">Should resume?</param>

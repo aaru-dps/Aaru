@@ -101,6 +101,9 @@ partial class Dump
 
         if(_resume.BadBlocks.Count <= 0 || _aborted || !RetryEnabled) return;
 
+        // Data sectors read as audio come back descrambled while they are in the cache
+        if(_readCdRaw) EvictCachedFar((uint)_resume.BadBlocks.Min());
+
         var forward           = true;
         var runningPersistent = false;
 
@@ -311,18 +314,23 @@ partial class Dump
 
             byte[] c2Pointers = null;
 
-            if(_omnidrive)
+            if(_omnidrive || _readCdRaw && _c2Supported)
             {
                 // The first pass can use the drive's read-ahead, the next ones must really read the disc again
-                bool c2Sense = _dev.OmniDriveReadCdWithC2(out byte[] c2Buf,
-                                                          out senseBuf,
-                                                          badSectorToReRead,
-                                                          sectorsToReRead,
-                                                          _dev.Timeout,
-                                                          out cmdDuration,
-                                                          retryTracker.Pass > 1);
+                bool c2Sense = ReadCdScrambledWithC2(out byte[] c2Buf,
+                                                     out senseBuf,
+                                                     badSectorToReRead,
+                                                     sectorsToReRead,
+                                                     retryTracker.Pass > 1,
+                                                     out cmdDuration);
 
-                if(!c2Sense)
+                // OmniDrive returns C2 in a fixed layout even when it was not enabled for lack of audio
+                var  c2BlockSize    = (int)(_c2Supported ? _c2BlockSize : C2_BLOCK_SIZE);
+                int  c2Offset       = _c2Supported ? _c2Offset : (int)C2_DATA_SIZE;
+                int  c2SubOffset    = _c2Supported ? _c2SubOffset : (int)(C2_DATA_SIZE + C2_POINTERS);
+                var  plainBlockSize = (int)(sectorSize + _scrambledSubSize);
+
+                if(!c2Sense && c2Buf is not null && c2Buf.Length >= c2BlockSize * sectorsToReRead)
                 {
                     sense = false;
 
@@ -330,22 +338,27 @@ partial class Dump
                     var sectorIndex = (int)((uint)badSector - badSectorToReRead);
 
                     // Extract C2 for the target sector from the coherent c2Buf.
-                    c2Pointers = new byte[294];
-                    Array.Copy(c2Buf, sectorIndex * 2742 + 2352, c2Pointers, 0, 294);
+                    c2Pointers = new byte[C2_POINTERS];
+                    Array.Copy(c2Buf, sectorIndex * c2BlockSize + c2Offset, c2Pointers, 0, C2_POINTERS);
 
-                    // Rebuild cmdBuf in OmniDriveReadCd format (2448 per sector = data+sub)
+                    // Rebuild cmdBuf in the plain scrambled read format (data + sub per sector)
                     // so FixOffsetData and downstream code see the expected layout.
-                    cmdBuf = new byte[2448 * sectorsToReRead];
+                    cmdBuf = new byte[plainBlockSize * sectorsToReRead];
 
                     for(var s = 0; s < sectorsToReRead; s++)
                     {
-                        int src = s * 2742;
-                        int dst = s * 2448;
-                        Array.Copy(c2Buf, src,        cmdBuf, dst,        2352); // data
-                        Array.Copy(c2Buf, src + 2646, cmdBuf, dst + 2352, 96);   // sub
+                        int src = s * c2BlockSize;
+                        int dst = s * plainBlockSize;
+                        Array.Copy(c2Buf, src, cmdBuf, dst, sectorSize); // data
+
+                        Array.Copy(c2Buf,
+                                   src + c2SubOffset,
+                                   cmdBuf,
+                                   dst + sectorSize,
+                                   _scrambledSubSize); // sub
                     }
                 }
-                else
+                else if(_omnidrive)
                 {
                     sense = _dev.OmniDriveReadCd(out cmdBuf,
                                                  out senseBuf,
@@ -357,10 +370,21 @@ partial class Dump
 
                     cmdDuration += plainDuration;
                 }
+                else
+                {
+                    sense = ReadCdScrambled(out cmdBuf,
+                                            out senseBuf,
+                                            badSectorToReRead,
+                                            sectorsToReRead,
+                                            blockSize,
+                                            out double plainDuration);
+
+                    cmdDuration += plainDuration;
+                }
 
                 totalDuration += cmdDuration;
             }
-            else if(_plextorRaw)
+            else if(_plextorRaw || _readCdRaw)
             {
                 sense = ReadCdScrambled(out cmdBuf,
                                         out senseBuf,

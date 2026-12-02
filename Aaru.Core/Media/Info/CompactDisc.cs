@@ -185,28 +185,7 @@ public static class CompactDisc
 
                         if(!sense && !dev.Error)
                         {
-                            // Clear cache
-                            for(var i = 0; i < 63; i++)
-                            {
-                                sense = dev.ReadCd(out _,
-                                                   out _,
-                                                   (uint)(wantedLba + 3 + 16 * i),
-                                                   sectorSize,
-                                                   16,
-                                                   MmcSectorTypes.AllTypes,
-                                                   false,
-                                                   false,
-                                                   false,
-                                                   MmcHeaderCodes.None,
-                                                   true,
-                                                   false,
-                                                   MmcErrorField.None,
-                                                   MmcSubchannel.None,
-                                                   dev.Timeout,
-                                                   out _);
-
-                                if(sense || dev.Error) break;
-                            }
+                            EvictCdCache(dev, wantedLba + 3);
 
                             dev.ReadCd(out cmdBuf,
                                        out _,
@@ -393,6 +372,40 @@ public static class CompactDisc
 
                 updateStatus?.Invoke(string.Format(Localization.Core.VideoNow_frame_is_offset_0_bytes, combinedOffset));
             }
+        }
+    }
+
+    /// <summary>
+    ///     Evicts the drive cache by reading 1008 sectors, in data mode, starting at the specified sector. Drives that
+    ///     return data sectors scrambled when reading them as audio do so only when the sector is not already cached
+    ///     from a data mode read.
+    /// </summary>
+    /// <param name="dev">Device</param>
+    /// <param name="startLba">First sector to read, far enough from the sectors that will be read scrambled</param>
+    public static void EvictCdCache(Aaru.Devices.Device dev, uint startLba)
+    {
+        const uint sectorSize = 2352;
+        const uint blocks     = 16;
+
+        for(uint i = 0; i < 63; i++)
+        {
+            // Continue on error, a read crossing into an unreadable area should not stop the eviction
+            dev.ReadCd(out _,
+                       out _,
+                       startLba + blocks * i,
+                       sectorSize,
+                       blocks,
+                       MmcSectorTypes.AllTypes,
+                       false,
+                       false,
+                       false,
+                       MmcHeaderCodes.None,
+                       true,
+                       false,
+                       MmcErrorField.None,
+                       MmcSubchannel.None,
+                       dev.Timeout,
+                       out _);
         }
     }
 

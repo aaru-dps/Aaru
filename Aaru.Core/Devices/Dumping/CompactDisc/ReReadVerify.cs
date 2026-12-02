@@ -118,6 +118,9 @@ partial class Dump
         {
             SetCdSpeedClamped(_ludicrousSpeed ? (ushort)0xFFFF : (ushort)1416);
 
+            // Data sectors read as audio come back descrambled while they are in the cache
+            if(_readCdRaw) EvictCachedFar(0);
+
             readDevice = (ulong block, uint count, out byte[] buffer) =>
                 ReReadScrambledCd(block, count, offsetBytes, sectorsForOffset, out buffer);
         }
@@ -363,15 +366,12 @@ partial class Dump
         uint firstSector = unchecked((uint)((long)block - (offsetBytes < 0 ? sectorsForOffset : 0)));
         uint toRead      = count + (offsetBytes != 0 ? (uint)sectorsForOffset : 0);
 
-        // Only used by READ CD-DA, OmniDrive always returns the 96 bytes of the raw subchannel
-        uint blockSize = _plextorRawSubchannel switch
-                         {
-                             PlextorSubchannel.Q16  => REREAD_CD_SECTOR_SIZE + 16,
-                             PlextorSubchannel.Pack => REREAD_CD_SECTOR_SIZE + 96,
-                             _                      => REREAD_CD_SECTOR_SIZE
-                         };
-
-        bool sense = ReadCdScrambled(out byte[] raw, out _, firstSector, toRead, blockSize, out _);
+        bool sense = ReadCdScrambled(out byte[] raw,
+                                     out _,
+                                     firstSector,
+                                     toRead,
+                                     REREAD_CD_SECTOR_SIZE + _scrambledSubSize,
+                                     out _);
 
         if(sense || _dev.Error || raw is null) return true;
 
