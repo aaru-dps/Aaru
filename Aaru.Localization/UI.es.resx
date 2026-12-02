@@ -6382,7 +6382,7 @@ Probadores:
     <data name="Written_0_bytes_with_1_pictures_to_2" xml:space="preserve">
         <value>[slateblue1]Escritos [lime]{0}[/] bytes con [lime]{1}[/] imágenes en [teal]{2}[/][/]</value>
     </data>
-    <data name="VideoNow_Color_and_XP_discs_cannot_be_extracted_yet" xml:space="preserve">
-        <value>[olive]Los discos VideoNow Color y XP todavía no se pueden extraer, omitiéndolos.[/]</value>
+    <data name="VideoNow_stream_lost_alignment_0_times" xml:space="preserve">
+        <value>[olive]El flujo de VideoNow perdió la alineación de los fotogramas [lime]{0}[/] veces, los fotogramas incompletos se omitieron.[/]</value>
     </data>
 </root>

@@ -809,8 +809,8 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
     /// <summary>Extracts the audio tracks of an optical disc image</summary>
     /// <remarks>
     ///     Audio tracks are written as WAV files, except the ones in the second session of an Atari Jaguar CD, that
-    ///     hold data and are written as raw 2352 bytes per sector files. Black and white VideoNow discs are written
-    ///     as a single video, VideoNow Color and XP ones are not extracted. Tracks
+    ///     hold data and are written as raw 2352 bytes per sector files. VideoNow discs, of any kind, are written as
+    ///     a single video. Tracks
     ///     with CD+G or CD+EG graphics also get their de-interleaved and corrected subchannel packs as a .cdg file, and
     ///     a video of the rendered graphics with the audio as an AVI file.
     /// </remarks>
@@ -826,17 +826,30 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
         AaruLogging.WriteLine();
         AaruLogging.WriteLine($"[bold]{UI.Title_Audio_tracks}[/]");
 
-        if(image.Info.MediaType is MediaType.VideoNowColor or MediaType.VideoNowXp)
+        // The tracks of a VideoNow disc are the chapters of a single video
+        if(image.Info.MediaType == MediaType.VideoNow ||
+           image.Info.MediaType is not (MediaType.VideoNowColor or MediaType.VideoNowXp) &&
+           IsVideoNow(image, audioTracks))
         {
-            AaruLogging.WriteLine(UI.VideoNow_Color_and_XP_discs_cannot_be_extracted_yet);
+            ExtractVideoNow(image, audioTracks, outputDir, overwrite);
 
             return;
         }
 
-        // The tracks of a VideoNow disc are the chapters of a single video
-        if(image.Info.MediaType == MediaType.VideoNow || IsVideoNow(image, audioTracks))
+        // Images do not tell VideoNow XP from Color discs, so it is decided from the content
+        VideoNowColorVariant colorVariant = IdentifyVideoNowColor(image, audioTracks);
+
+        if(colorVariant == VideoNowColorVariant.None &&
+           image.Info.MediaType is MediaType.VideoNowColor or MediaType.VideoNowXp)
         {
-            ExtractVideoNow(image, audioTracks, outputDir, overwrite);
+            colorVariant = image.Info.MediaType == MediaType.VideoNowXp
+                               ? VideoNowColorVariant.Xp
+                               : VideoNowColorVariant.Color;
+        }
+
+        if(colorVariant != VideoNowColorVariant.None)
+        {
+            ExtractVideoNowColor(image, audioTracks, outputDir, overwrite, colorVariant);
 
             return;
         }
@@ -1087,22 +1100,139 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
     }
 
     /// <summary>Checks the content of a disc for a black and white VideoNow stream</summary>
-    /// <remarks>For images that do not say the disc is a VideoNow, looks in the middle of its longest track.</remarks>
     /// <param name="image">Optical disc image</param>
     /// <param name="tracks">Audio tracks of the disc</param>
     /// <returns><c>true</c> if it is a black and white VideoNow disc</returns>
-    static bool IsVideoNow(IOpticalMediaImage image, List<Track> tracks)
+    static bool IsVideoNow(IOpticalMediaImage image, List<Track> tracks) =>
+        VideoNowSamples(image, tracks).Any(static sample => VideoNowDecoder.Identify(sample));
+
+    /// <summary>Checks the content of a disc for a VideoNow Color, Jr or XP stream</summary>
+    /// <param name="image">Optical disc image</param>
+    /// <param name="tracks">Audio tracks of the disc</param>
+    /// <returns>Kind of stream found, if any</returns>
+    static VideoNowColorVariant IdentifyVideoNowColor(IOpticalMediaImage image, List<Track> tracks)
     {
-        Track longest = tracks.MaxBy(static t => t.EndSector - t.StartSector);
-        ulong length  = longest.EndSector - longest.StartSector + 1;
+        foreach(byte[] sample in VideoNowSamples(image, tracks))
+        {
+            VideoNowColorVariant variant = VideoNowColorDecoder.Identify(sample);
 
-        if(length < VIDEONOW_IDENTIFY_SECTORS) return false;
+            if(variant != VideoNowColorVariant.None) return variant;
+        }
 
-        ulong start = longest.StartSector + (length - VIDEONOW_IDENTIFY_SECTORS) / 2;
+        return VideoNowColorVariant.None;
+    }
 
-        ErrorNumber errno = image.ReadSectors(start, false, VIDEONOW_IDENTIFY_SECTORS, out byte[] buffer, out _);
+    /// <summary>Reads some sectors from the middle of each track, longest first, to look for VideoNow streams</summary>
+    /// <remarks>Some discs have long blank tracks, so more than one track is looked at.</remarks>
+    /// <param name="image">Optical disc image</param>
+    /// <param name="tracks">Audio tracks of the disc</param>
+    /// <returns>Sector data of each track that could be read</returns>
+    static IEnumerable<byte[]> VideoNowSamples(IOpticalMediaImage image, List<Track> tracks)
+    {
+        foreach(Track track in tracks.OrderByDescending(static t => t.EndSector - t.StartSector))
+        {
+            ulong length = track.EndSector - track.StartSector + 1;
 
-        return errno == ErrorNumber.NoError && buffer is not null && VideoNowDecoder.Identify(buffer);
+            if(length < VIDEONOW_IDENTIFY_SECTORS) continue;
+
+            ulong start = track.StartSector + (length - VIDEONOW_IDENTIFY_SECTORS) / 2;
+
+            ErrorNumber errno = image.ReadSectors(start, false, VIDEONOW_IDENTIFY_SECTORS, out byte[] buffer, out _);
+
+            if(errno == ErrorNumber.NoError && buffer is not null) yield return buffer;
+        }
+    }
+
+    /// <summary>Extracts the video of a VideoNow Color, Jr or XP disc as a single AVI file</summary>
+    /// <remarks>
+    ///     Tracks are chapters of a continuous stream, frames continue from one track into the next when the image was
+    ///     not corrected for the read offset. Each frame is written with its own audio.
+    /// </remarks>
+    /// <param name="image">Optical disc image</param>
+    /// <param name="tracks">Audio tracks of the disc</param>
+    /// <param name="outputDir">Output directory</param>
+    /// <param name="overwrite">Overwrite an existing file</param>
+    /// <param name="variant">Kind of disc</param>
+    static void ExtractVideoNowColor(IOpticalMediaImage image, List<Track> tracks, string outputDir, bool overwrite,
+                                     VideoNowColorVariant variant)
+    {
+        string     path = Path.Combine(outputDir, VIDEONOW_FILE);
+        FileStream file = CreateTrackFile(path, overwrite);
+
+        if(file is null) return;
+
+        int samplesPerFrame = variant == VideoNowColorVariant.Xp
+                                  ? VideoNowColorDecoder.XP_SAMPLES_PER_FRAME
+                                  : VideoNowColorDecoder.COLOR_SAMPLES_PER_FRAME;
+
+        var decoder = new VideoNowColorDecoder();
+
+        var avi = new AviWriter(file,
+                                AviVideoFormat.Rgb555,
+                                VideoNowColorDecoder.WIDTH,
+                                VideoNowColorDecoder.HEIGHT,
+                                VideoNowColorDecoder.SAMPLE_RATE,
+                                samplesPerFrame,
+                                VideoNowColorDecoder.SAMPLE_RATE,
+                                1,
+                                8,
+                                [],
+                                VIDEO_KEYFRAME_INTERVAL,
+                                VIDEONOW_ASPECT_WIDTH,
+                                VIDEONOW_ASPECT_HEIGHT);
+
+        var chapter = 0;
+
+        foreach(Track track in tracks)
+        {
+            chapter++;
+
+            AaruLogging.WriteLine(UI.Chapter_0_track_1_starts_at_2,
+                                  chapter,
+                                  track.Sequence,
+                                  TimeSpan.FromSeconds((double)avi.Frames *
+                                                       samplesPerFrame /
+                                                       VideoNowColorDecoder.SAMPLE_RATE)
+                                          .ToString(@"hh\:mm\:ss\.ff"));
+
+            ulong trackSectors = track.EndSector - track.StartSector + 1;
+
+            AnsiConsole.Progress()
+                       .AutoClear(true)
+                       .HideCompleted(true)
+                       .Columns(new TaskDescriptionColumn(), new ProgressBarColumn(), new PercentageColumn())
+                       .Start(ctx =>
+                        {
+                            ProgressTask task = ctx.AddTask(string.Format(UI.Reading_track_0, track.Sequence));
+                            task.MaxValue = trackSectors;
+
+                            for(ulong done = 0; done < trackSectors; done += AUDIO_SECTORS_CHUNK)
+                            {
+                                var sectors = (uint)Math.Min(AUDIO_SECTORS_CHUNK, trackSectors - done);
+
+                                decoder.Process(ReadAudioSectors(image,
+                                                                 track.StartSector + done,
+                                                                 sectors,
+                                                                 track.Sequence));
+
+                                foreach((byte[] pixels, byte[] audio) frame in decoder.TakeFrames())
+                                    avi.WriteFrame(frame.pixels, [], frame.audio);
+
+                                task.Increment(sectors);
+                            }
+                        });
+        }
+
+        avi.Close();
+        long length = file.Length;
+        file.Close();
+
+        AaruLogging.WriteLine(UI.Written_0_bytes_with_1_pictures_to_2, length, decoder.Pictures, Markup.Escape(path));
+
+        if(decoder.Variant != VideoNowColorVariant.None && decoder.Variant != variant)
+            AaruLogging.Debug(MODULE_NAME, "VideoNow variant {0} expected, {1} found", variant, decoder.Variant);
+
+        if(decoder.Resyncs > 0) AaruLogging.WriteLine(UI.VideoNow_stream_lost_alignment_0_times, decoder.Resyncs);
     }
 
     /// <summary>Extracts the video of a black and white VideoNow disc as a single AVI file</summary>

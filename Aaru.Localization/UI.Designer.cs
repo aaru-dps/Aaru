@@ -12773,9 +12773,9 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string VideoNow_Color_and_XP_discs_cannot_be_extracted_yet {
+        public static string VideoNow_stream_lost_alignment_0_times {
             get {
-                return ResourceManager.GetString("VideoNow_Color_and_XP_discs_cannot_be_extracted_yet", resourceCulture);
+                return ResourceManager.GetString("VideoNow_stream_lost_alignment_0_times", resourceCulture);
             }
         }
         

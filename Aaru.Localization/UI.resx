@@ -6469,7 +6469,7 @@ Do you want to continue?</value>
     <data name="Written_0_bytes_with_1_pictures_to_2" xml:space="preserve">
         <value>[slateblue1]Written [lime]{0}[/] bytes with [lime]{1}[/] pictures to [teal]{2}[/][/]</value>
     </data>
-    <data name="VideoNow_Color_and_XP_discs_cannot_be_extracted_yet" xml:space="preserve">
-        <value>[olive]VideoNow Color and XP discs cannot be extracted yet, skipping them.[/]</value>
+    <data name="VideoNow_stream_lost_alignment_0_times" xml:space="preserve">
+        <value>[olive]The VideoNow stream lost its frame alignment [lime]{0}[/] times, incomplete frames were left out.[/]</value>
     </data>
 </root>
