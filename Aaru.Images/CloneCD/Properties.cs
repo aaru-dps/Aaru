@@ -50,14 +50,12 @@ public sealed partial class CloneCd
                                                            OpticalImageCapabilities.CanStoreDataTracks   |
                                                            OpticalImageCapabilities.CanStorePregaps      |
                                                            OpticalImageCapabilities.CanStoreSubchannelRw |
-
-                                                           // TODO: Disabled until 6.0
-                                                           //OpticalImageCapabilities.CanStoreSessions     |
-                                                           OpticalImageCapabilities.CanStoreIsrc       |
-                                                           OpticalImageCapabilities.CanStoreCdText     |
-                                                           OpticalImageCapabilities.CanStoreMcn        |
-                                                           OpticalImageCapabilities.CanStoreRawData    |
-                                                           OpticalImageCapabilities.CanStoreCookedData |
+                                                           OpticalImageCapabilities.CanStoreSessions     |
+                                                           OpticalImageCapabilities.CanStoreIsrc         |
+                                                           OpticalImageCapabilities.CanStoreCdText       |
+                                                           OpticalImageCapabilities.CanStoreMcn          |
+                                                           OpticalImageCapabilities.CanStoreRawData      |
+                                                           OpticalImageCapabilities.CanStoreCookedData   |
                                                            OpticalImageCapabilities.CanStoreMultipleTracks;
 
     /// <inheritdoc />
