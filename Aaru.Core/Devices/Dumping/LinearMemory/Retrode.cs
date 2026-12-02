@@ -317,6 +317,10 @@ public partial class Dump
                 if(_stopOnError) return; // TODO: Return more cleanly
 
                 AaruLogging.WriteLine(Localization.Core.Skipping_0_bytes_from_errored_byte_1, _skip * 512, i * 512);
+
+                // Fill the skipped sectors so the data after them is written at its right position
+                int skippedBytes = (int)(Math.Min(_skip, romSectors - i) * 512);
+                outputBai.WriteBytes(new byte[skippedBytes], 0, skippedBytes, out _);
                 i += _skip - blocksToRead;
             }
 
