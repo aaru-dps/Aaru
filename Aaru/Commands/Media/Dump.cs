@@ -137,6 +137,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         AaruLogging.Debug(MODULE_NAME, "--ludicrous-speed={0}",         settings.LudicrousSpeed);
         AaruLogging.Debug(MODULE_NAME, "--lead-out={0}",                settings.LeadOut);
         AaruLogging.Debug(MODULE_NAME, "--skip-safedisc={0}",           settings.SkipSafeDisc);
+        AaruLogging.Debug(MODULE_NAME, "--sound={0}",                   settings.Sound);
 
         AaruLogging.Debug(MODULE_NAME, "--no-retry-sectors={0}", Markup.Escape(settings.NoRetrySectors ?? ""));
 
@@ -723,6 +724,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
             dev.Close();
 
+            if(settings.Sound) Sound.PlayTaDa();
+
             if(dev.IsConnectionLost) return (int)ErrorNumber.InOutError;
         }
 
@@ -954,6 +957,10 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         [CommandOption("--cd-text")]
         [DefaultValue(true)]
         public bool CdText { get; init; }
+        [LocalizedDescription(nameof(UI.Play_sound_when_dump_finishes))]
+        [CommandOption("--sound")]
+        [DefaultValue(true)]
+        public bool Sound { get; init; }
         [LocalizedDescription(nameof(UI.Reread_verify_help))]
         [CommandOption("--reread-verify")]
         [DefaultValue(false)]

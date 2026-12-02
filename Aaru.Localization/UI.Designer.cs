@@ -11680,6 +11680,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Play_sound_when_dump_finishes {
+            get {
+                return ResourceManager.GetString("Play_sound_when_dump_finishes", resourceCulture);
+            }
+        }
+        
         public static string Dump_CD_Text_help {
             get {
                 return ResourceManager.GetString("Dump_CD_Text_help", resourceCulture);
