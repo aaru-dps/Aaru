@@ -12737,5 +12737,35 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Checking_track_0_for_graphics {
+            get {
+                return ResourceManager.GetString("Checking_track_0_for_graphics", resourceCulture);
+            }
+        }
+        
+        public static string Track_0_contains_CD_MIDI_data_that_is_not_extracted {
+            get {
+                return ResourceManager.GetString("Track_0_contains_CD_MIDI_data_that_is_not_extracted", resourceCulture);
+            }
+        }
+        
+        public static string Track_0_contains_CD_EG_graphics_their_video_is_experimental {
+            get {
+                return ResourceManager.GetString("Track_0_contains_CD_EG_graphics_their_video_is_experimental", resourceCulture);
+            }
+        }
+        
+        public static string _0_graphics_packs_of_track_1_had_errors_and_were_skipped {
+            get {
+                return ResourceManager.GetString("_0_graphics_packs_of_track_1_had_errors_and_were_skipped", resourceCulture);
+            }
+        }
+        
+        public static string Error_0_reading_subchannel_of_sector_1 {
+            get {
+                return ResourceManager.GetString("Error_0_reading_subchannel_of_sector_1", resourceCulture);
+            }
+        }
+        
     }
 }

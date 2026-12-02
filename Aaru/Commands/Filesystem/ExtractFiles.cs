@@ -44,6 +44,8 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 using Aaru.Core;
+using Aaru.Core.Graphics;
+using Aaru.Decoders.CD;
 using Aaru.Localization;
 using Aaru.Logging;
 using JetBrains.Annotations;
@@ -56,12 +58,20 @@ namespace Aaru.Commands.Filesystem;
 
 sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
 {
-    const long   BUFFER_SIZE         = 16777216;
-    const string MODULE_NAME         = "Extract-Files command";
-    const string AUDIO_DIRECTORY     = "Audio";
-    const uint   AUDIO_SECTOR_SIZE   = 2352;
-    const uint   AUDIO_SECTORS_CHUNK = 256;
-    const int    WAV_HEADER_SIZE     = 44;
+    const long   BUFFER_SIZE             = 16777216;
+    const string MODULE_NAME             = "Extract-Files command";
+    const string AUDIO_DIRECTORY         = "Audio";
+    const uint   AUDIO_SECTOR_SIZE       = 2352;
+    const uint   AUDIO_SECTORS_CHUNK     = 256;
+    const int    WAV_HEADER_SIZE         = 44;
+    const int    CD_FRAMES_PER_SECOND    = 75;
+    const int    CD_SAMPLE_RATE          = 44100;
+    const int    VIDEO_KEYFRAME_INTERVAL = 150;
+    const int    GRAPHICS_MIN_PACKS      = 4;
+
+    // De-interleaving a pack needs the packs that follow it, that come from the next sectors
+    const uint GRAPHICS_LOOKAHEAD_SECTORS =
+        (CdGraphics.INTERLEAVE_DEPTH + CdGraphics.PACKS_PER_SECTOR - 1) / CdGraphics.PACKS_PER_SECTOR;
 
     protected override int Execute(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
@@ -792,8 +802,10 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
 
     /// <summary>Extracts the audio tracks of an optical disc image</summary>
     /// <remarks>
-    ///     Audio tracks are written as WAV files, except the ones in the second session of an Atari Jaguar CD, that hold
-    ///     data and are written as raw 2352 bytes per sector files. VideoNow tracks are not extracted.
+    ///     Audio tracks are written as WAV files, except the ones in the second session of an Atari Jaguar CD, that
+    ///     hold data and are written as raw 2352 bytes per sector files. VideoNow tracks are not extracted. Tracks
+    ///     with CD+G or CD+EG graphics also get their de-interleaved and corrected subchannel packs as a .cdg file, and
+    ///     a video of the rendered graphics with the audio as an AVI file.
     /// </remarks>
     /// <param name="image">Optical disc image</param>
     /// <param name="outputDir">Output directory</param>
@@ -828,6 +840,9 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
 
         Directory.CreateDirectory(audioDir);
 
+        bool  subchannel = image.Info.ReadableSectorTags?.Contains(SectorTagType.CdSectorSubchannel) == true;
+        ulong lastSector = image.Info.Sectors - 1;
+
         foreach(Track track in audioTracks)
         {
             // The second session of an Atari Jaguar CD stores data in audio tracks, so it is kept as raw sectors
@@ -848,6 +863,42 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
             var outputFile = new FileStream(outputPath, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None);
 
             if(!raw) outputFile.Write(WavHeader((uint)dataLength));
+
+            var graphics = false;
+            var midi     = false;
+
+            if(subchannel && !raw)
+            {
+                Core.Spectre.ProgressSingleSpinner(ctx =>
+                {
+                    ctx.AddTask(string.Format(UI.Checking_track_0_for_graphics, track.Sequence)).IsIndeterminate();
+                    graphics = HasGraphics(image, track, lastSector, out midi);
+                });
+            }
+
+            if(midi) AaruLogging.WriteLine(UI.Track_0_contains_CD_MIDI_data_that_is_not_extracted, track.Sequence);
+
+            string             cdgPath  = Path.Combine(audioDir, $"Track {track.Sequence:D2}.cdg");
+            string             aviPath  = Path.Combine(audioDir, $"Track {track.Sequence:D2}.avi");
+            FileStream         cdgFile  = graphics ? CreateTrackFile(cdgPath, overwrite) : null;
+            FileStream         aviFile  = graphics ? CreateTrackFile(aviPath, overwrite) : null;
+            CdGraphicsRenderer renderer = aviFile is null ? null : new CdGraphicsRenderer();
+            var                palette  = new byte[CdGraphicsRenderer.PALETTE_COLORS * 3];
+            var                frame    = new byte[CdGraphicsRenderer.WIDTH * CdGraphicsRenderer.HEIGHT];
+            AviWriter          avi      = null;
+
+            if(renderer is not null)
+            {
+                renderer.GetPalette(palette);
+
+                avi = new AviWriter(aviFile,
+                                    CdGraphicsRenderer.WIDTH,
+                                    CdGraphicsRenderer.HEIGHT,
+                                    CD_FRAMES_PER_SECOND,
+                                    CD_SAMPLE_RATE,
+                                    palette,
+                                    VIDEO_KEYFRAME_INTERVAL);
+            }
 
             AnsiConsole.Progress()
                        .AutoClear(true)
@@ -899,6 +950,39 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
 
                                 outputFile.Write(buffer, 0, buffer.Length);
 
+                                if(cdgFile is not null || avi is not null)
+                                {
+                                    byte[] packs = ReadGraphicsPacks(image, sectorAddress, sectorsToDo, lastSector);
+
+                                    cdgFile?.Write(packs);
+
+                                    if(avi is not null)
+                                    {
+                                        for(var i = 0; i < sectorsToDo; i++)
+                                        {
+                                            for(var p = 0; p < CdGraphics.PACKS_PER_SECTOR; p++)
+                                            {
+                                                renderer.ProcessPack(packs.AsSpan((i * CdGraphics.PACKS_PER_SECTOR +
+                                                                                      p) *
+                                                                                  CdGraphics.PACK_SIZE,
+                                                                                  CdGraphics.PACK_SIZE));
+                                            }
+
+                                            if(renderer.Dirty) renderer.GetFrame(frame);
+
+                                            if(renderer.PaletteDirty) renderer.GetPalette(palette);
+
+                                            avi.WriteFrame(frame,
+                                                           renderer.PaletteDirty ? palette : [],
+                                                           buffer.AsSpan(i * (int)AUDIO_SECTOR_SIZE,
+                                                                         (int)AUDIO_SECTOR_SIZE));
+
+                                            renderer.Dirty        = false;
+                                            renderer.PaletteDirty = false;
+                                        }
+                                    }
+                                }
+
                                 doneSectors += sectorsToDo;
                                 task.Increment(sectorsToDo);
                             }
@@ -910,10 +994,153 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                                   dataLength,
                                   track.Sequence,
                                   Markup.Escape(outputPath));
+
+            if(cdgFile is not null)
+            {
+                long cdgLength = cdgFile.Length;
+                cdgFile.Close();
+
+                AaruLogging.WriteLine(UI.Written_0_bytes_of_track_1_to_2,
+                                      cdgLength,
+                                      track.Sequence,
+                                      Markup.Escape(cdgPath));
+            }
+
+            if(avi is null) continue;
+
+            avi.Close();
+            long aviLength = aviFile.Length;
+            aviFile.Close();
+
+            AaruLogging.WriteLine(UI.Written_0_bytes_of_track_1_to_2,
+                                  aviLength,
+                                  track.Sequence,
+                                  Markup.Escape(aviPath));
+
+            if(renderer.Extended)
+                AaruLogging.WriteLine(UI.Track_0_contains_CD_EG_graphics_their_video_is_experimental, track.Sequence);
+
+            if(renderer.BadPacks > 0)
+            {
+                AaruLogging.WriteLine(UI._0_graphics_packs_of_track_1_had_errors_and_were_skipped,
+                                      renderer.BadPacks,
+                                      track.Sequence);
+            }
         }
     }
 
-    /// <summary>Creates the header of a WAV file holding 16-bit stereo PCM audio at 44100 Hz, as in a Compact Disc</summary>
+    /// <summary>Creates an output file for a track, or reports why it cannot be created</summary>
+    /// <param name="path">Host path</param>
+    /// <param name="overwrite">Overwrite an existing file</param>
+    /// <returns>The file, or <c>null</c> if it cannot be created</returns>
+    static FileStream CreateTrackFile(string path, bool overwrite)
+    {
+        if(PrepareOutputFile(path, overwrite))
+            return new FileStream(path, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None);
+
+        if(!overwrite) AaruLogging.Error(UI.Cannot_write_track_0_output_exists, Markup.Escape(Path.GetFileName(path)));
+
+        return null;
+    }
+
+    /// <summary>Checks if a track contains CD+G or CD+EG graphics in its R-W subchannels</summary>
+    /// <remarks>Only packs with correct parity are counted, so subchannel noise is not taken as graphics.</remarks>
+    /// <param name="image">Optical disc image</param>
+    /// <param name="track">Track</param>
+    /// <param name="lastSector">Last sector of the image</param>
+    /// <param name="midi">The track contains CD+MIDI packs</param>
+    /// <returns><c>true</c> if the track contains graphics</returns>
+    static bool HasGraphics(IOpticalMediaImage image, Track track, ulong lastSector, out bool midi)
+    {
+        midi = false;
+
+        var   graphicsPacks = 0;
+        ulong trackSectors  = track.EndSector - track.StartSector + 1;
+
+        for(ulong done = 0; done < trackSectors; done += AUDIO_SECTORS_CHUNK)
+        {
+            var    sectors = (uint)Math.Min(AUDIO_SECTORS_CHUNK, trackSectors - done);
+            byte[] packs   = ReadGraphicsPacks(image, track.StartSector + done, sectors, lastSector);
+
+            for(var offset = 0; offset < packs.Length; offset += CdGraphics.PACK_SIZE)
+            {
+                ReadOnlySpan<byte> pack = packs.AsSpan(offset, CdGraphics.PACK_SIZE);
+
+                if(pack[0] is not (CdGraphics.MODE_TV_GRAPHICS or CdGraphics.MODE_EXTENDED_GRAPHICS
+                                                               or CdGraphics.MODE_MIDI) ||
+                   !CdGraphics.CheckPParity(pack))
+                    continue;
+
+                if(pack[0] == CdGraphics.MODE_MIDI)
+                {
+                    midi = true;
+
+                    continue;
+                }
+
+                if(++graphicsPacks >= GRAPHICS_MIN_PACKS) return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>Reads the subchannel of some sectors, de-interleaves its R-W packs and corrects them</summary>
+    /// <remarks>Unreadable subchannel is taken as zeros. Uncorrectable packs are left as they are.</remarks>
+    /// <param name="image">Optical disc image</param>
+    /// <param name="sectorAddress">First sector</param>
+    /// <param name="sectors">How many sectors</param>
+    /// <param name="lastSector">Last sector of the image</param>
+    /// <returns>4 packs of 24 symbols per sector</returns>
+    static byte[] ReadGraphicsPacks(IOpticalMediaImage image, ulong sectorAddress, uint sectors, ulong lastSector)
+    {
+        var raw = new byte[(sectors + GRAPHICS_LOOKAHEAD_SECTORS) * CdGraphics.SECTOR_SIZE];
+
+        ErrorNumber errno = image.ReadSectorsTag(sectorAddress,
+                                                 false,
+                                                 sectors,
+                                                 SectorTagType.CdSectorSubchannel,
+                                                 out byte[] buffer);
+
+        if(errno == ErrorNumber.NoError && buffer?.Length == sectors * CdGraphics.SECTOR_SIZE)
+            Array.Copy(buffer, raw, buffer.Length);
+        else
+        {
+            for(uint i = 0; i < sectors; i++) ReadSubchannel(image, sectorAddress + i, raw, i);
+        }
+
+        for(uint i = sectors; i < sectors + GRAPHICS_LOOKAHEAD_SECTORS && sectorAddress + i <= lastSector; i++)
+            ReadSubchannel(image, sectorAddress + i, raw, i);
+
+        var packs = new byte[sectors * CdGraphics.SECTOR_SIZE];
+        CdGraphics.Deinterleave(raw, (int)sectors * CdGraphics.PACKS_PER_SECTOR, packs);
+
+        // Players correct the packs before using them, and .cdg files hold corrected packs
+        for(var offset = 0; offset < packs.Length; offset += CdGraphics.PACK_SIZE)
+            CdGraphics.CorrectPack(packs.AsSpan(offset, CdGraphics.PACK_SIZE));
+
+        return packs;
+    }
+
+    /// <summary>Reads the subchannel of a sector into a buffer, leaving zeros if it cannot be read</summary>
+    static void ReadSubchannel(IOpticalMediaImage image, ulong sectorAddress, byte[] raw, uint position)
+    {
+        ErrorNumber errno = image.ReadSectorTag(sectorAddress,
+                                                false,
+                                                SectorTagType.CdSectorSubchannel,
+                                                out byte[] buffer);
+
+        if(errno == ErrorNumber.NoError && buffer?.Length == CdGraphics.SECTOR_SIZE)
+        {
+            Array.Copy(buffer, 0, raw, position * CdGraphics.SECTOR_SIZE, CdGraphics.SECTOR_SIZE);
+
+            return;
+        }
+
+        AaruLogging.Debug(MODULE_NAME, UI.Error_0_reading_subchannel_of_sector_1, errno, sectorAddress);
+    }
+
+    /// <summary>Creates the header of a WAV file with Compact Disc audio: 16-bit stereo PCM at 44100 Hz</summary>
     /// <param name="dataLength">Length in bytes of the audio data</param>
     /// <returns>WAV header</returns>
     static byte[] WavHeader(uint dataLength)
