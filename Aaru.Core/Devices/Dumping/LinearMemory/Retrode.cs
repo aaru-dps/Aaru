@@ -347,7 +347,7 @@ public partial class Dump
                                 true,
                                 false,
                                 false,
-                                romSectors,
+                                (uint)(startSector + romSectors),
                                 512,
                                 0,
                                 1,
