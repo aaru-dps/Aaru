@@ -2095,7 +2095,10 @@ public static class MMC
                         {
                             var tmpSub = new byte[96];
                             Array.Copy(subBuf, i * 96, tmpSub, 0, 96);
-                            DetectRwPackets(tmpSub, out bool cdgPacket, out bool cdegPacket, out bool cdmidiPacket);
+                            CdGraphics.DetectRwPackets(tmpSub,
+                                                       out bool cdgPacket,
+                                                       out bool cdegPacket,
+                                                       out bool cdmidiPacket);
 
                             if(cdgPacket) cdg = true;
 
@@ -2916,96 +2919,6 @@ public static class MMC
                             break;
                     }
                 }
-
-                break;
-        }
-    }
-
-    static void DetectRwPackets(byte[] subchannel, out bool cdgPacket, out bool cdegPacket, out bool cdmidiPacket)
-    {
-        cdgPacket    = false;
-        cdegPacket   = false;
-        cdmidiPacket = false;
-
-        var cdSubRwPack1 = new byte[24];
-        var cdSubRwPack2 = new byte[24];
-        var cdSubRwPack3 = new byte[24];
-        var cdSubRwPack4 = new byte[24];
-
-        var i = 0;
-
-        for(var j = 0; j < 24; j++) cdSubRwPack1[j] = (byte)(subchannel[i++] & 0x3F);
-
-        for(var j = 0; j < 24; j++) cdSubRwPack2[j] = (byte)(subchannel[i++] & 0x3F);
-
-        for(var j = 0; j < 24; j++) cdSubRwPack3[j] = (byte)(subchannel[i++] & 0x3F);
-
-        for(var j = 0; j < 24; j++) cdSubRwPack4[j] = (byte)(subchannel[i++] & 0x3F);
-
-        switch(cdSubRwPack1[0])
-        {
-            case 0x08:
-            case 0x09:
-                cdgPacket = true;
-
-                break;
-            case 0x0A:
-                cdegPacket = true;
-
-                break;
-            case 0x38:
-                cdmidiPacket = true;
-
-                break;
-        }
-
-        switch(cdSubRwPack2[0])
-        {
-            case 0x08:
-            case 0x09:
-                cdgPacket = true;
-
-                break;
-            case 0x0A:
-                cdegPacket = true;
-
-                break;
-            case 0x38:
-                cdmidiPacket = true;
-
-                break;
-        }
-
-        switch(cdSubRwPack3[0])
-        {
-            case 0x08:
-            case 0x09:
-                cdgPacket = true;
-
-                break;
-            case 0x0A:
-                cdegPacket = true;
-
-                break;
-            case 0x38:
-                cdmidiPacket = true;
-
-                break;
-        }
-
-        switch(cdSubRwPack4[0])
-        {
-            case 0x08:
-            case 0x09:
-                cdgPacket = true;
-
-                break;
-            case 0x0A:
-                cdegPacket = true;
-
-                break;
-            case 0x38:
-                cdmidiPacket = true;
 
                 break;
         }
