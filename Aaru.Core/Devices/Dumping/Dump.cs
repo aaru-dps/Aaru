@@ -209,6 +209,8 @@ public partial class Dump
     bool                                       _missingTitleKeysDirty;
     HashSet<ulong>                             _missingTitleKeysLookup;
     bool                                       _omnidrive;
+    bool                                       _plextorRaw; // Dumping scrambled sectors with Plextor READ CD-DA
+    PlextorSubchannel                          _plextorRawSubchannel;
     Resume                                     _resume;
     Sidecar                                    _sidecarClass;
     uint                                       _skip;
@@ -218,6 +220,9 @@ public partial class Dump
     int                                        _speedMultiplier;
     bool                                       _supportsPlextorD8;
     bool                                       _useBufferedReads;
+
+    /// <summary>Whether CD sectors are being read scrambled (OmniDrive, or Plextor READ CD-DA in raw mode)</summary>
+    bool ScrambledReads => _omnidrive || _plextorRaw;
 
     /// <summary>Initializes dumpers</summary>
     /// <param name="doResume">Should resume?</param>

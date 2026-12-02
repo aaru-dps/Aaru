@@ -32,6 +32,7 @@
 
 using System;
 using Aaru.Devices;
+using Track = Aaru.CommonTypes.Structs.Track;
 
 namespace Aaru.Core.Devices.Dumping;
 
@@ -147,5 +148,75 @@ partial class Dump
         }
 
         return false;
+    }
+
+    /// <summary>
+    ///     Checks that the drive returns data sectors scrambled when read with Plextor's D8h READ CD-DA command, as
+    ///     required to dump them raw
+    /// </summary>
+    /// <param name="dataTrack">A data track of the disc</param>
+    /// <returns><c>true</c> if a scrambled data sector was found where expected, <c>false</c> otherwise</returns>
+    bool ProbePlextorScrambled(Track dataTrack)
+    {
+        const uint sectorSize = 2352;
+        const uint probeCount = 3;
+
+        // Ensure to be out of the pregap, or multi-session discs give funny values
+        var wantedLba = (uint)(dataTrack.StartSector + 151);
+
+        bool sense = _dev.PlextorReadCdDa(out byte[] cmdBuf,
+                                          out _,
+                                          wantedLba,
+                                          sectorSize,
+                                          probeCount,
+                                          PlextorSubchannel.None,
+                                          _dev.Timeout,
+                                          out _);
+
+        if(sense || _dev.Error || cmdBuf is null || cmdBuf.Length < sectorSize * probeCount) return false;
+
+        var sector = new byte[sectorSize];
+
+        for(uint i = 0; i < probeCount; i++)
+        {
+            Array.Copy(cmdBuf, sectorSize * i, sector, 0, sectorSize);
+
+            if(IsScrambledData(sector, (int)(wantedLba + i), out _)) return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///     Reads scrambled sectors, with subchannel, from an OmniDrive or, in raw mode, using Plextor's D8h READ CD-DA
+    ///     command. Both return the 2352 bytes of the main channel followed by the subchannel for each sector.
+    /// </summary>
+    /// <param name="cmdBuf">Data buffer</param>
+    /// <param name="senseBuf">Sense buffer</param>
+    /// <param name="firstSectorToRead">First sector to read</param>
+    /// <param name="blocksToRead">How many sectors to read</param>
+    /// <param name="blockSize">Sector size in bytes, including subchannel</param>
+    /// <param name="cmdDuration">Time spent sending commands to the drive</param>
+    /// <returns><c>true</c> if an error occured, <c>false</c> otherwise</returns>
+    bool ReadCdScrambled(out byte[] cmdBuf, out ReadOnlySpan<byte> senseBuf, uint firstSectorToRead, uint blocksToRead,
+                         uint       blockSize, out double cmdDuration)
+    {
+        if(_omnidrive)
+        {
+            return _dev.OmniDriveReadCd(out cmdBuf,
+                                        out senseBuf,
+                                        firstSectorToRead,
+                                        blocksToRead,
+                                        _dev.Timeout,
+                                        out cmdDuration);
+        }
+
+        return ReadPlextorWithSubchannel(out cmdBuf,
+                                         out senseBuf,
+                                         firstSectorToRead,
+                                         blockSize,
+                                         blocksToRead,
+                                         _plextorRawSubchannel,
+                                         out cmdDuration);
     }
 }

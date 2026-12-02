@@ -1970,8 +1970,14 @@
     <data name="Querying_SCSI_REPORT_DENSITY_SUPPORT_for_medium_types_for_current_media" xml:space="preserve">
     <value>Obteniendo SCSI REPORT DENSITY SUPPORT para los tipos del medio actual...</value>
   </data>
-    <data name="Raw_CD_dumping_not_yet_implemented" xml:space="preserve">
-    <value>El volcado de CD en crudo todavía no está implementado</value>
+    <data name="Raw_CD_dumping_requires_OmniDrive_or_Plextor" xml:space="preserve">
+    <value>El volcado de CD en crudo requiere una unidad con firmware OmniDrive o una unidad Plextor que devuelva sectores codificados con el comando READ CD-DA.</value>
+  </data>
+    <data name="Raw_CD_dumping_using_Plextor_READ_CD_DA" xml:space="preserve">
+    <value>Volcando sectores codificados usando el comando READ CD-DA de Plextor.</value>
+  </data>
+    <data name="Raw_CD_dumping_not_needed_no_data_tracks" xml:space="preserve">
+    <value>El disco no tiene pistas de datos, no es necesario el volcado en crudo.</value>
   </data>
     <data name="Raw_dumping_is_not_supported_in_MMC_or_SD_devices_Aborting" xml:space="preserve">
     <value>El vocado de dispositivos MultiMediaCard o SecureDigital en crudo no está implementado. Abortando...</value>

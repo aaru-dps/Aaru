@@ -124,14 +124,6 @@ sealed partial class Dump
         Dictionary<byte, int>            smallestPregapLbaPerTrack = [];
         MediaType                        dskType                   = MediaType.CD;
 
-        if(_dumpRaw)
-        {
-            AaruLogging.WriteLine(Localization.Core.Raw_CD_dumping_not_yet_implemented);
-            StoppingErrorMessage?.Invoke(Localization.Core.Raw_CD_dumping_not_yet_implemented);
-
-            return;
-        }
-
         tracks = GetCdTracks(_dev,
                              _force,
                              out lastSector,
@@ -840,6 +832,42 @@ sealed partial class Dump
             }
         }
 
+        // OmniDrive always reads scrambled, so raw mode only needs a drive that can do the same with READ CD-DA
+        if(_dumpRaw && !_omnidrive)
+        {
+            Track dataTrack = tracks.FirstOrDefault(static t => t.Type != TrackType.Audio);
+
+            if(dataTrack is null)
+                UpdateStatus?.Invoke(Localization.Core.Raw_CD_dumping_not_needed_no_data_tracks);
+            else if(_supportsPlextorD8 && combinedOffset is not null && ProbePlextorScrambled(dataTrack))
+            {
+                _plextorRaw = true;
+
+                _plextorRawSubchannel = supportedSubchannel switch
+                                        {
+                                            MmcSubchannel.Raw => PlextorSubchannel.Pack,
+                                            MmcSubchannel.Q16 => PlextorSubchannel.Q16,
+                                            _                 => PlextorSubchannel.None
+                                        };
+
+                UpdateStatus?.Invoke(Localization.Core.Raw_CD_dumping_using_Plextor_READ_CD_DA);
+                AaruLogging.WriteLine(Localization.Core.Raw_CD_dumping_using_Plextor_READ_CD_DA);
+            }
+            else
+            {
+                AaruLogging.WriteLine(Localization.Core.Raw_CD_dumping_requires_OmniDrive_or_Plextor);
+                StoppingErrorMessage?.Invoke(Localization.Core.Raw_CD_dumping_requires_OmniDrive_or_Plextor);
+
+                if(!_force)
+                {
+                    StoppingErrorMessage?.Invoke(Localization.Core
+                                                             .If_you_want_to_continue_reading_cooked_data_when_raw_is_not_available_use_the_force_option);
+
+                    return;
+                }
+            }
+        }
+
         mhddLog = new MhddLog(_outputPrefix + ".mhddlog.bin",
                               _dev,
                               blocks,
@@ -872,7 +900,7 @@ sealed partial class Dump
         }
 
         // Try to read the first track pregap
-        if(_dumpFirstTrackPregap && (readcd || _omnidrive))
+        if(_dumpFirstTrackPregap && (readcd || ScrambledReads))
         {
             ReadCdFirstTrackPregap(blockSize,
                                    mediaTags,
@@ -1060,9 +1088,9 @@ sealed partial class Dump
             }
         }
 
-        if(_omnidrive)
+        if(ScrambledReads)
         {
-            ReadCdDataOmniDrive(audioExtents,
+            ReadCdDataScrambled(audioExtents,
                                 blocks,
                                 blockSize,
                                 ref currentSpeed,
@@ -1136,7 +1164,7 @@ sealed partial class Dump
                                 extents))
             newTrim = true;
 
-        if(_omnidrive                                                                                  &&
+        if(ScrambledReads                                                                              &&
            outputOptical.OpticalCapabilities.HasFlag(OpticalImageCapabilities.CanStoreOverflowSectors) &&
            _leadout)
         {
@@ -1447,7 +1475,7 @@ sealed partial class Dump
                                                ByteSize.FromMegabytes(minSpeed).Per(_oneSecond).Humanize()));
         }
 
-        if(_omnidrive)
+        if(ScrambledReads)
         {
             UpdateStatus?.Invoke(string.Format(UI._0_sectors_were_correct_when_read, _correctSectors));
             UpdateStatus?.Invoke(string.Format(UI._0_sectors_had_to_be_fixed,        _fixedSectors));

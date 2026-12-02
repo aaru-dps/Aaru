@@ -132,7 +132,7 @@ partial class Dump
             byte sectorsToTrim   = 1;
             var  badSectorToRead = (uint)badSector;
 
-            if((_fixOffset && audioExtents.Contains(badSector) || _omnidrive) && offsetBytes != 0)
+            if((_fixOffset && audioExtents.Contains(badSector) || ScrambledReads) && offsetBytes != 0)
             {
                 if(offsetBytes < 0)
                 {
@@ -145,14 +145,14 @@ partial class Dump
                 sectorsToTrim += (byte)sectorsForOffset;
             }
 
-            if(_omnidrive)
+            if(ScrambledReads)
             {
-                sense = _dev.OmniDriveReadCd(out cmdBuf,
-                                             out senseBuf,
-                                             badSectorToRead,
-                                             sectorsToTrim,
-                                             _dev.Timeout,
-                                             out cmdDuration);
+                sense = ReadCdScrambled(out cmdBuf,
+                                        out senseBuf,
+                                        badSectorToRead,
+                                        sectorsToTrim,
+                                        blockSize,
+                                        out cmdDuration);
             }
             else if(_supportsPlextorD8 && audioExtents.Contains(badSector))
             {
@@ -412,7 +412,7 @@ partial class Dump
             }
 
             // Because one block has been partially used to fix the offset
-            if((_fixOffset && audioExtents.Contains(badSector) || _omnidrive) && offsetBytes != 0)
+            if((_fixOffset && audioExtents.Contains(badSector) || ScrambledReads) && offsetBytes != 0)
             {
                 uint blocksToRead = sectorsToTrim;
 
@@ -431,7 +431,7 @@ partial class Dump
 
             if(!sense && !_dev.Error)
             {
-                if(_omnidrive)
+                if(ScrambledReads)
                 {
                     var recovered = false;
                     var sector    = new byte[sectorSize];

@@ -86,7 +86,8 @@ partial class Dump
                            _                  => 16
                        };
 
-        bool needsOffsetCorrection = _fixOffset && offsetBytes != 0;
+        // Scrambled reads must always be offset fixed to find the sector boundaries
+        bool needsOffsetCorrection = (_fixOffset || ScrambledReads) && offsetBytes != 0;
 
         // Expand read range to include extra sectors needed for offset correction.
         // For positive offset: we must read a few sectors past LBA -1 (into LBA 0, 1, …).
@@ -123,13 +124,13 @@ partial class Dump
             }
 
             // ReSharper disable IntVariableOverflowInUncheckedContext
-            sense = _omnidrive
-                        ? _dev.OmniDriveReadCd(out cmdBuf,
-                                               out _,
-                                               (uint)firstTrackPregapBlock,
-                                               1,
-                                               _dev.Timeout,
-                                               out cmdDuration)
+            sense = ScrambledReads
+                        ? ReadCdScrambled(out cmdBuf,
+                                          out _,
+                                          (uint)firstTrackPregapBlock,
+                                          1,
+                                          blockSize,
+                                          out cmdDuration)
                         : _dev.ReadCd(out cmdBuf,
                                       out _,
                                       (uint)firstTrackPregapBlock,
@@ -187,7 +188,7 @@ partial class Dump
         uint blocksToRead = 150;
 
         // Apply offset correction if any audio sector is present in the pregap range
-        if(needsOffsetCorrection || _omnidrive && offsetBytes != 0)
+        if(needsOffsetCorrection || ScrambledReads && offsetBytes != 0)
         {
             var hasAudioSectors = false;
 
@@ -198,7 +199,7 @@ partial class Dump
                 if(lba is >= -150 and <= -1 && readSuccess[i] && sectorIsAudio[i]) hasAudioSectors = true;
             }
 
-            if(hasAudioSectors || _omnidrive)
+            if(hasAudioSectors || ScrambledReads)
             {
                 blocksToRead = (uint)totalSectorsToRead;
 
@@ -234,7 +235,7 @@ partial class Dump
                 var data = new byte[2352];
                 Array.Copy(allSectorsBuffer, bufferIndex * (int)blockSize, data, 0, 2352);
 
-                if(_omnidrive)
+                if(ScrambledReads)
                 {
                     if(IsScrambledData(data, firstTrackPregapBlock, out _))
                     {

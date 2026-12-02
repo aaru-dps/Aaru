@@ -108,7 +108,7 @@ partial class Dump
         byte[]          md6;
         byte[]          md10;
 
-        if(_persistent && !_omnidrive)
+        if(_persistent && !ScrambledReads)
         {
             Modes.ModePage_01_MMC pgMmc;
 
@@ -296,7 +296,7 @@ partial class Dump
             byte sectorsToReRead   = 1;
             var  badSectorToReRead = (uint)badSector;
 
-            if((_fixOffset && audioExtents.Contains(badSector) || _omnidrive) && offsetBytes != 0)
+            if((_fixOffset && audioExtents.Contains(badSector) || ScrambledReads) && offsetBytes != 0)
             {
                 if(offsetBytes < 0)
                 {
@@ -357,6 +357,17 @@ partial class Dump
 
                     cmdDuration += plainDuration;
                 }
+
+                totalDuration += cmdDuration;
+            }
+            else if(_plextorRaw)
+            {
+                sense = ReadCdScrambled(out cmdBuf,
+                                        out senseBuf,
+                                        badSectorToReRead,
+                                        sectorsToReRead,
+                                        blockSize,
+                                        out cmdDuration);
 
                 totalDuration += cmdDuration;
             }
@@ -572,7 +583,7 @@ partial class Dump
             }
 
             // Because one block has been partially used to fix the offset
-            if((_fixOffset && audioExtents.Contains(badSector) || _omnidrive) && offsetBytes != 0)
+            if((_fixOffset && audioExtents.Contains(badSector) || ScrambledReads) && offsetBytes != 0)
             {
                 uint blocksToRead = sectorsToReRead;
 
@@ -592,7 +603,7 @@ partial class Dump
 
             if(!sense && !_dev.Error)
             {
-                if(_omnidrive)
+                if(ScrambledReads)
                 {
                     var recovered = false;
                     var sector    = new byte[sectorSize];
@@ -762,7 +773,7 @@ partial class Dump
                     sectorsNotEvenPartial.Remove(badSector);
                 }
             }
-            else if(_omnidrive && !audioExtents.Contains(badSector))
+            else if(ScrambledReads && !audioExtents.Contains(badSector))
             {
                 // Read scrambled failed, for some reason... — try READ CD as a last resort.
                 bool readCdSense = _dev.ReadCd(out byte[] readCdBuf,
@@ -875,7 +886,7 @@ partial class Dump
             */
 
         // Try to ignore read errors, on some drives this allows to recover partial even if damaged data
-        if(_persistent && !_omnidrive && sectorsNotEvenPartial.Count > 0)
+        if(_persistent && !ScrambledReads && sectorsNotEvenPartial.Count > 0)
         {
             var pgMmc = new Modes.ModePage_01_MMC
             {

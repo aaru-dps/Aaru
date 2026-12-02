@@ -1353,9 +1353,21 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Raw_CD_dumping_not_yet_implemented {
+        public static string Raw_CD_dumping_requires_OmniDrive_or_Plextor {
             get {
-                return ResourceManager.GetString("Raw_CD_dumping_not_yet_implemented", resourceCulture);
+                return ResourceManager.GetString("Raw_CD_dumping_requires_OmniDrive_or_Plextor", resourceCulture);
+            }
+        }
+        
+        public static string Raw_CD_dumping_using_Plextor_READ_CD_DA {
+            get {
+                return ResourceManager.GetString("Raw_CD_dumping_using_Plextor_READ_CD_DA", resourceCulture);
+            }
+        }
+        
+        public static string Raw_CD_dumping_not_needed_no_data_tracks {
+            get {
+                return ResourceManager.GetString("Raw_CD_dumping_not_needed_no_data_tracks", resourceCulture);
             }
         }
         

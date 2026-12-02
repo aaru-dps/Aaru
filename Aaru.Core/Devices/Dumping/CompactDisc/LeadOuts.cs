@@ -138,14 +138,14 @@ partial class Dump
                     }
                 }
 
-                if(_omnidrive)
+                if(ScrambledReads)
                 {
-                    sense = _dev.OmniDriveReadCd(out cmdBuf,
-                                                 out senseBuf,
-                                                 firstSectorToRead,
-                                                 blocksToRead,
-                                                 _dev.Timeout,
-                                                 out cmdDuration);
+                    sense = ReadCdScrambled(out cmdBuf,
+                                            out senseBuf,
+                                            firstSectorToRead,
+                                            blocksToRead,
+                                            blockSize,
+                                            out cmdDuration);
                 }
                 else if(readcd)
                 {

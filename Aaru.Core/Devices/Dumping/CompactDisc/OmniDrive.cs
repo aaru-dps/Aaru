@@ -5,11 +5,12 @@
 // Filename       : OmniDrive.cs
 // Author(s)      : Natalia Portillo <claunia@claunia.com>
 //
-// Component      : CompactDisc dumping with OmniDrive.
+// Component      : CompactDisc dumping with scrambled reads.
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Dumps user data part using an OmniDrive.
+//     Dumps user data part reading scrambled sectors, using an OmniDrive or
+//     Plextor's READ CD-DA command.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -82,7 +83,7 @@ partial class Dump
     /// <param name="mcn">Disc media catalogue number</param>
     /// <param name="subchannelExtents">List of subchannels not yet dumped correctly</param>
     /// <param name="smallestPregapLbaPerTrack">List of smallest pregap relative address per track</param>
-    void ReadCdDataOmniDrive(ExtentsULong audioExtents, ulong blocks, uint blockSize, ref double currentSpeed,
+    void ReadCdDataScrambled(ExtentsULong audioExtents, ulong blocks, uint blockSize, ref double currentSpeed,
                              DumpHardware currentTry, ExtentsULong extents, IbgLog ibgLog,
                              ref double imageWriteDuration, long lastSector, ExtentsULong leadOutExtents,
                              ref double maxSpeed, MhddLog mhddLog, ref double minSpeed, out bool newTrim,
@@ -151,7 +152,7 @@ partial class Dump
         }
 
         // Spin up
-        _dev.OmniDriveReadCd(out _, out _, (uint)_resume.NextBlock, _maximumReadable, _dev.Timeout, out _);
+        ReadCdScrambled(out _, out _, (uint)_resume.NextBlock, _maximumReadable, blockSize, out _);
 
         for(ulong i = _resume.NextBlock; (long)i <= lastSector; i += blocksToRead)
         {
@@ -177,7 +178,17 @@ partial class Dump
 
             Track track = tracks.OrderBy(static t => t.StartSector).LastOrDefault(t => i >= t.StartSector);
 
-            blocksToRead = _c2Repair ? 24u : 32u;
+            if(_omnidrive)
+                blocksToRead = _c2Repair ? 24u : 32u;
+            else
+            {
+                blocksToRead = _maximumReadable;
+
+                // READ CD-DA cannot be trusted to read past the end of the track into a Lead-Out, so do as the cooked
+                // dump does and stop at the track end, plus what is needed to fix the offset
+                if(track.Sequence != 0 && i + blocksToRead - (ulong)sectorsForOffset > track.EndSector + 1)
+                    blocksToRead = (uint)(track.EndSector + 1 - i + (ulong)sectorsForOffset);
+            }
 
             if(blocksToRead == 1) blocksToRead += (uint)sectorsForOffset;
 
@@ -239,7 +250,7 @@ partial class Dump
             // repair off we read larger plain blocks instead. OmniDrive returns C2 at the same speed as a plain read,
             // so gathering it in the main pass detects concealed audio up front. RepackAudioC2 collapses the C2 layout
             // into the normal layout in place (no per-read allocation) and flags concealed audio sectors.
-            if(_c2Supported && _c2Repair)
+            if(_omnidrive && _c2Supported && _c2Repair)
             {
                 sense = _dev.OmniDriveReadCdWithC2(out cmdBuf,
                                                    out senseBuf,
@@ -252,20 +263,15 @@ partial class Dump
                 if(!sense && !_dev.Error)
                     RepackAudioC2(cmdBuf, blocksToRead, blockSize, subSize, firstSectorToRead, audioExtents);
                 else
-                    sense = _dev.OmniDriveReadCd(out cmdBuf,
-                                                 out senseBuf,
-                                                 firstSectorToRead,
-                                                 blocksToRead,
-                                                 _dev.Timeout,
-                                                 out _);
+                    sense = ReadCdScrambled(out cmdBuf,
+                                            out senseBuf,
+                                            firstSectorToRead,
+                                            blocksToRead,
+                                            blockSize,
+                                            out _);
             }
             else
-                sense = _dev.OmniDriveReadCd(out cmdBuf,
-                                             out senseBuf,
-                                             firstSectorToRead,
-                                             blocksToRead,
-                                             _dev.Timeout,
-                                             out _);
+                sense = ReadCdScrambled(out cmdBuf, out senseBuf, firstSectorToRead, blocksToRead, blockSize, out _);
 
             _speedStopwatch.Stop();
 
@@ -454,7 +460,7 @@ partial class Dump
 
                 imageWriteDuration += _writeStopwatch.Elapsed.TotalSeconds;
 
-                // OmniDrive rarely reports sense: damaged sectors surface here as uncorrectable ECC/EDC in an
+                // Scrambled reads rarely report sense: damaged sectors surface here as uncorrectable ECC/EDC in an
                 // otherwise successful read, so the skip-on-error behaviour must be applied in this branch too.
                 if(paintBad.Count > 0)
                 {
