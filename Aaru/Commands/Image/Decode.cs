@@ -303,7 +303,7 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
                                 AaruLogging
                                    .WriteLine("================================================================================");
 
-                                AaruLogging.WriteLine(CDTextOnLeadIn.Prettify(cdText));
+                                AaruLogging.WriteLine(CDTextOnLeadIn.Prettify(cdText) ?? "");
 
                                 AaruLogging
                                    .WriteLine("================================================================================");

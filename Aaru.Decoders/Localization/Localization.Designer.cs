@@ -3127,174 +3127,6 @@ namespace Aaru.Decoders {
             }
         }
         
-        internal static string Expected_CD_TEXT_size_0_bytes_is_not_received_size_1_bytes_not_decoding {
-            get {
-                return ResourceManager.GetString("Expected_CD_TEXT_size_0_bytes_is_not_received_size_1_bytes_not_decoding", resourceCulture);
-            }
-        }
-        
-        internal static string Incorrect_CD_Text_pack_type_0_not_decoding {
-            get {
-                return ResourceManager.GetString("Incorrect_CD_Text_pack_type_0_not_decoding", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_title_for_album {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_title_for_album", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_title_for_track_0 {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_title_for_track_0", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_performer_for_album {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_performer_for_album", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_performer_for_track_0 {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_performer_for_track_0", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_songwriter_for_album {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_songwriter_for_album", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_songwriter_for_track_0 {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_songwriter_for_track_0", resourceCulture);
-            }
-        }
-        
-        internal static string album {
-            get {
-                return ResourceManager.GetString("album", resourceCulture);
-            }
-        }
-        
-        internal static string track_0 {
-            get {
-                return ResourceManager.GetString("track_0", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_arranger_for_album {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_arranger_for_album", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_arranger_for_track_0 {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_arranger_for_track_0", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_content_provider_message_for_album {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_content_provider_message_for_album", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_content_provider_message_for_track_0 {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_content_provider_message_for_track_0", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_disc_identification_information {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_disc_identification_information", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_genre_identification_information {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_genre_identification_information", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_table_of_contents_information {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_table_of_contents_information", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_second_table_of_contents_information {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_second_table_of_contents_information", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_reserved_data {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_reserved_data", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_data_reserved_for_content_provider_only {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_data_reserved_for_content_provider_only", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_UPC {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_UPC", resourceCulture);
-            }
-        }
-        
-        internal static string CD_Text_pack_contains_size_block_information {
-            get {
-                return ResourceManager.GetString("CD_Text_pack_contains_size_block_information", resourceCulture);
-            }
-        }
-        
-        internal static string Double_Byte_Character_Code_is_used {
-            get {
-                return ResourceManager.GetString("Double_Byte_Character_Code_is_used", resourceCulture);
-            }
-        }
-        
-        internal static string Block_number_0 {
-            get {
-                return ResourceManager.GetString("Block_number_0", resourceCulture);
-            }
-        }
-        
-        internal static string Character_position_0 {
-            get {
-                return ResourceManager.GetString("Character_position_0", resourceCulture);
-            }
-        }
-        
-        internal static string Text_field_0 {
-            get {
-                return ResourceManager.GetString("Text_field_0", resourceCulture);
-            }
-        }
-        
-        internal static string Binary_contents_0 {
-            get {
-                return ResourceManager.GetString("Binary_contents_0", resourceCulture);
-            }
-        }
-        
-        internal static string CRC_0_X4 {
-            get {
-                return ResourceManager.GetString("CRC_0_X4", resourceCulture);
-            }
-        }
-        
         internal static string Expected_CDFullTOC_size_0_bytes_is_not_received_size_1_bytes_not_decoding {
             get {
                 return ResourceManager.GetString("Expected_CDFullTOC_size_0_bytes_is_not_received_size_1_bytes_not_decoding", resourceCulture);
@@ -19475,6 +19307,330 @@ namespace Aaru.Decoders {
         internal static string Recommended_recording_wavelength_is_0_nm {
             get {
                 return ResourceManager.GetString("Recommended_recording_wavelength_is_0_nm", resourceCulture);
+            }
+        }
+        
+        internal static string Expected_CD_TEXT_size_0_bytes_is_not_received_size_1_bytes {
+            get {
+                return ResourceManager.GetString("Expected_CD_TEXT_size_0_bytes_is_not_received_size_1_bytes", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_unknown_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_unknown_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_character_code_ISO_8859_1 {
+            get {
+                return ResourceManager.GetString("CD_Text_character_code_ISO_8859_1", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_character_code_ISO_646 {
+            get {
+                return ResourceManager.GetString("CD_Text_character_code_ISO_646", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_character_code_MS_JIS {
+            get {
+                return ResourceManager.GetString("CD_Text_character_code_MS_JIS", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_character_code_Korean {
+            get {
+                return ResourceManager.GetString("CD_Text_character_code_Korean", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_character_code_Mandarin {
+            get {
+                return ResourceManager.GetString("CD_Text_character_code_Mandarin", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_adult_contemporary {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_adult_contemporary", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_alternative_rock {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_alternative_rock", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_childrens_music {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_childrens_music", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_classical {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_classical", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_contemporary_christian {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_contemporary_christian", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_country {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_country", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_dance {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_dance", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_easy_listening {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_easy_listening", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_erotic {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_erotic", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_folk {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_folk", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_gospel {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_gospel", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_hip_hop {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_hip_hop", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_jazz {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_jazz", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_latin {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_latin", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_musical {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_musical", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_new_age {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_new_age", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_opera {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_opera", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_operetta {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_operetta", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_pop {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_pop", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_rap {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_rap", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_reggae {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_reggae", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_rock {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_rock", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_rhythm_and_blues {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_rhythm_and_blues", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_sound_effects {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_sound_effects", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_spoken_word {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_spoken_word", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_world_music {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_world_music", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_block_0_language_1_character_code_2 {
+            get {
+                return ResourceManager.GetString("CD_Text_block_0_language_1_character_code_2", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_block_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_block_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_tracks_0_to_1 {
+            get {
+                return ResourceManager.GetString("CD_Text_tracks_0_to_1", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_copyright_flags_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_copyright_flags_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_album {
+            get {
+                return ResourceManager.GetString("CD_Text_album", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_track_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_track_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_title_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_title_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_performer_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_performer_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_songwriter_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_songwriter_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_composer_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_composer_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_arranger_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_arranger_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_message_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_message_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_UPC_EAN_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_UPC_EAN_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_ISRC_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_ISRC_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_disc_identification_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_disc_identification_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_genre_0_1 {
+            get {
+                return ResourceManager.GetString("CD_Text_genre_0_1", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_TOC_information_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_TOC_information_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_second_TOC_information_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_second_TOC_information_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_content_provider_data_0 {
+            get {
+                return ResourceManager.GetString("CD_Text_content_provider_data_0", resourceCulture);
+            }
+        }
+        
+        internal static string CD_Text_0_packs_incorrect_CRC {
+            get {
+                return ResourceManager.GetString("CD_Text_0_packs_incorrect_CRC", resourceCulture);
             }
         }
     }

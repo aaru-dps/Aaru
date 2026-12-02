@@ -745,7 +745,7 @@ sealed class MediaInfoCommand : Command<MediaInfoCommand.Settings>
                 if(scsiInfo.DecodedCdTextLeadIn.HasValue)
                 {
                     AaruLogging.WriteLine($"[bold]{Localization.Core.CD_TEXT_on_Lead_In}:[/]" +
-                                          $"\n{Markup.Escape(CDTextOnLeadIn.Prettify(scsiInfo.DecodedCdTextLeadIn))}");
+                                          $"\n{CDTextOnLeadIn.Prettify(scsiInfo.DecodedCdTextLeadIn)}");
                 }
             }
 

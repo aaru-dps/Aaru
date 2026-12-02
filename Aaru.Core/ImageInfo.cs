@@ -217,7 +217,8 @@ public static class ImageInfo
             AaruLogging.WriteLine(Localization.Core.Contains_0_readable_media_tags_WithMarkup,
                                   imageFormat.Info.ReadableMediaTags.Count);
 
-            foreach(MediaTagType tag in imageFormat.Info.ReadableMediaTags.OrderBy(static t => t.Humanize(), StringComparer.Ordinal))
+            foreach(MediaTagType tag in
+                    imageFormat.Info.ReadableMediaTags.OrderBy(static t => t.Humanize(), StringComparer.Ordinal))
                 AaruLogging.WriteLine("[italic][rosybrown]{0}[/][/]", Markup.Escape(tag.Humanize()));
         }
 
@@ -226,7 +227,8 @@ public static class ImageInfo
             AaruLogging.WriteLine(Localization.Core.Contains_0_readable_sector_tags_WithMarkup,
                                   imageFormat.Info.ReadableSectorTags.Count);
 
-            foreach(SectorTagType tag in imageFormat.Info.ReadableSectorTags.OrderBy(static t => t.Humanize(), StringComparer.Ordinal))
+            foreach(SectorTagType tag in
+                    imageFormat.Info.ReadableSectorTags.OrderBy(static t => t.Humanize(), StringComparer.Ordinal))
                 AaruLogging.WriteLine("[italic][rosybrown]{0}[/][/]", Markup.Escape(tag.Humanize()));
         }
 
@@ -505,19 +507,8 @@ public static class ImageInfo
 
             if(errno == ErrorNumber.NoError)
             {
-                ushort dataLen = Swapping.Swap(BitConverter.ToUInt16(cdtext, 0));
-
-                if(dataLen + 2 != cdtext.Length)
-                {
-                    var tmp = new byte[cdtext.Length + 4];
-                    Array.Copy(cdtext, 0, tmp, 4, cdtext.Length);
-                    tmp[0] = (byte)((cdtext.Length + 2 & 0xFF00) >> 8);
-                    tmp[1] = (byte)(cdtext.Length + 2 & 0xFF);
-                    cdtext = tmp;
-                }
-
                 AaruLogging.WriteLine(Localization.Core.CompactDisc_Lead_in_CD_Text_contained_in_image_WithMarkup);
-                AaruLogging.Write(Markup.Escape(CDTextOnLeadIn.Prettify(cdtext)));
+                AaruLogging.Write(CDTextOnLeadIn.Prettify(cdtext) ?? "");
                 AaruLogging.WriteLine();
             }
         }

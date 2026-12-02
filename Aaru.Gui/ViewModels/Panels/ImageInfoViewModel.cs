@@ -455,21 +455,7 @@ public sealed class ImageInfoViewModel : ViewModelBase
         {
             errno = imageFormat.ReadMediaTag(MediaTagType.CD_TEXT, out cdtext);
 
-            if(errno == ErrorNumber.NoError && cdtext.Length >= 2)
-            {
-                ushort dataLen = Swapping.Swap(BitConverter.ToUInt16(cdtext, 0));
-
-                if(dataLen + 2 != cdtext.Length)
-                {
-                    var tmp = new byte[cdtext.Length + 2];
-                    Array.Copy(cdtext, 0, tmp, 2, cdtext.Length);
-                    tmp[0] = (byte)((cdtext.Length & 0xFF00) >> 8);
-                    tmp[1] = (byte)(cdtext.Length & 0xFF);
-                    cdtext = tmp;
-                }
-
-                decodedCdText = CDTextOnLeadIn.Decode(cdtext);
-            }
+            if(errno == ErrorNumber.NoError) decodedCdText = CDTextOnLeadIn.Decode(cdtext);
         }
 
         if(imageFormat.Info.ReadableMediaTags?.Contains(MediaTagType.CD_MCN) == true)

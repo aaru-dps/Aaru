@@ -189,17 +189,6 @@ public sealed partial class DecodeMediaTagsViewModel : ViewModelBase
 
                     break;
                 case MediaTagType.CD_TEXT:
-                    dataLen = data.Length >= 2 ? Swapping.Swap(BitConverter.ToUInt16(data, 0)) : 0u;
-
-                    if(dataLen + 2 != data.Length)
-                    {
-                        var tmp = new byte[data.Length + 2];
-                        Array.Copy(data, 0, tmp, 2, data.Length);
-                        tmp[0] = (byte)((data.Length & 0xFF00) >> 8);
-                        tmp[1] = (byte)(data.Length & 0xFF);
-                        data   = tmp;
-                    }
-
                     DecodedText = CDTextOnLeadIn.Prettify(data);
                     if(string.IsNullOrEmpty(DecodedText)) DecodedVisible = false;
 

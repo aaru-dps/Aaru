@@ -1566,90 +1566,6 @@
     <data name="Disc_manufactured_by_0" xml:space="preserve">
         <value>[slateblue1]Disc manufactured by:[/] [green]{0}[/]</value>
     </data>
-    <data name="Expected_CD_TEXT_size_0_bytes_is_not_received_size_1_bytes_not_decoding" xml:space="preserve">
-    <value>Expected CD-TEXT size ({0} bytes) is not received size ({1} bytes), not decoding</value>
-  </data>
-    <data name="Incorrect_CD_Text_pack_type_0_not_decoding" xml:space="preserve">
-    <value>Incorrect CD-Text pack type {0}, not decoding</value>
-  </data>
-    <data name="CD_Text_pack_contains_title_for_album" xml:space="preserve">
-    <value>CD-Text pack contains title for album</value>
-  </data>
-    <data name="CD_Text_pack_contains_title_for_track_0" xml:space="preserve">
-    <value>CD-Text pack contains title for track {0}</value>
-  </data>
-    <data name="CD_Text_pack_contains_performer_for_album" xml:space="preserve">
-    <value>CD-Text pack contains performer for album</value>
-  </data>
-    <data name="CD_Text_pack_contains_performer_for_track_0" xml:space="preserve">
-    <value>CD-Text pack contains performer for track {0}</value>
-  </data>
-    <data name="CD_Text_pack_contains_songwriter_for_album" xml:space="preserve">
-    <value>CD-Text pack contains songwriter for album</value>
-  </data>
-    <data name="CD_Text_pack_contains_songwriter_for_track_0" xml:space="preserve">
-    <value>CD-Text pack contains songwriter for track {0}</value>
-  </data>
-    <data name="album" xml:space="preserve">
-    <value>album</value>
-  </data>
-    <data name="track_0" xml:space="preserve">
-    <value>track {0}</value>
-  </data>
-    <data name="CD_Text_pack_contains_arranger_for_album" xml:space="preserve">
-    <value>CD-Text pack contains arranger for album</value>
-  </data>
-    <data name="CD_Text_pack_contains_arranger_for_track_0" xml:space="preserve">
-    <value>CD-Text pack contains arranger for track {0}</value>
-  </data>
-    <data name="CD_Text_pack_contains_content_provider_message_for_album" xml:space="preserve">
-    <value>CD-Text pack contains content provider's message for album</value>
-  </data>
-    <data name="CD_Text_pack_contains_content_provider_message_for_track_0" xml:space="preserve">
-    <value>CD-Text pack contains content provider's message for track {0}</value>
-  </data>
-    <data name="CD_Text_pack_contains_disc_identification_information" xml:space="preserve">
-    <value>CD-Text pack contains disc identification information</value>
-  </data>
-    <data name="CD_Text_pack_contains_genre_identification_information" xml:space="preserve">
-    <value>CD-Text pack contains genre identification information</value>
-  </data>
-    <data name="CD_Text_pack_contains_table_of_contents_information" xml:space="preserve">
-    <value>CD-Text pack contains table of contents information</value>
-  </data>
-    <data name="CD_Text_pack_contains_second_table_of_contents_information" xml:space="preserve">
-    <value>CD-Text pack contains second table of contents information</value>
-  </data>
-    <data name="CD_Text_pack_contains_reserved_data" xml:space="preserve">
-    <value>CD-Text pack contains reserved data</value>
-  </data>
-    <data name="CD_Text_pack_contains_data_reserved_for_content_provider_only" xml:space="preserve">
-    <value>CD-Text pack contains data reserved for content provider only</value>
-  </data>
-    <data name="CD_Text_pack_contains_UPC" xml:space="preserve">
-    <value>CD-Text pack contains UPC</value>
-  </data>
-    <data name="CD_Text_pack_contains_size_block_information" xml:space="preserve">
-    <value>CD-Text pack contains size block information</value>
-  </data>
-    <data name="Double_Byte_Character_Code_is_used" xml:space="preserve">
-    <value>Double Byte Character Code is used</value>
-  </data>
-    <data name="Block_number_0" xml:space="preserve">
-    <value>Block number {0}</value>
-  </data>
-    <data name="Character_position_0" xml:space="preserve">
-    <value>Character position {0}</value>
-  </data>
-    <data name="Text_field_0" xml:space="preserve">
-    <value>Text field: "{0}"</value>
-  </data>
-    <data name="Binary_contents_0" xml:space="preserve">
-    <value>Binary contents: {0}</value>
-  </data>
-    <data name="CRC_0_X4" xml:space="preserve">
-    <value>CRC: 0x{0:X4}</value>
-  </data>
     <data name="Expected_CDFullTOC_size_0_bytes_is_not_received_size_1_bytes_not_decoding" xml:space="preserve">
     <value>Expected CDFullTOC size ({0} bytes) is not received size ({1} bytes), not decoding</value>
   </data>
@@ -9796,4 +9712,166 @@
     <data name="Recommended_recording_wavelength_is_0_nm" xml:space="preserve">
         <value>[slateblue1]Recommended recording wavelength is [teal]{0}[/]nm[/]</value>
     </data>
+    <data name="Expected_CD_TEXT_size_0_bytes_is_not_received_size_1_bytes" xml:space="preserve">
+    <value>Expected CD-Text size ({0} bytes) is not received size ({1} bytes)</value>
+  </data>
+    <data name="CD_Text_unknown_0" xml:space="preserve">
+    <value>Unknown (0x{0:X2})</value>
+  </data>
+    <data name="CD_Text_character_code_ISO_8859_1" xml:space="preserve">
+    <value>ISO 8859-1 (Latin-1)</value>
+  </data>
+    <data name="CD_Text_character_code_ISO_646" xml:space="preserve">
+    <value>ISO 646 (ASCII)</value>
+  </data>
+    <data name="CD_Text_character_code_MS_JIS" xml:space="preserve">
+    <value>MS-JIS (Japanese)</value>
+  </data>
+    <data name="CD_Text_character_code_Korean" xml:space="preserve">
+    <value>KS C 5601 (Korean)</value>
+  </data>
+    <data name="CD_Text_character_code_Mandarin" xml:space="preserve">
+    <value>GB 2312 (Mandarin Chinese)</value>
+  </data>
+    <data name="CD_Text_genre_adult_contemporary" xml:space="preserve">
+    <value>Adult contemporary</value>
+  </data>
+    <data name="CD_Text_genre_alternative_rock" xml:space="preserve">
+    <value>Alternative rock</value>
+  </data>
+    <data name="CD_Text_genre_childrens_music" xml:space="preserve">
+    <value>Children's music</value>
+  </data>
+    <data name="CD_Text_genre_classical" xml:space="preserve">
+    <value>Classical</value>
+  </data>
+    <data name="CD_Text_genre_contemporary_christian" xml:space="preserve">
+    <value>Contemporary christian</value>
+  </data>
+    <data name="CD_Text_genre_country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+    <data name="CD_Text_genre_dance" xml:space="preserve">
+    <value>Dance</value>
+  </data>
+    <data name="CD_Text_genre_easy_listening" xml:space="preserve">
+    <value>Easy listening</value>
+  </data>
+    <data name="CD_Text_genre_erotic" xml:space="preserve">
+    <value>Erotic</value>
+  </data>
+    <data name="CD_Text_genre_folk" xml:space="preserve">
+    <value>Folk</value>
+  </data>
+    <data name="CD_Text_genre_gospel" xml:space="preserve">
+    <value>Gospel</value>
+  </data>
+    <data name="CD_Text_genre_hip_hop" xml:space="preserve">
+    <value>Hip hop</value>
+  </data>
+    <data name="CD_Text_genre_jazz" xml:space="preserve">
+    <value>Jazz</value>
+  </data>
+    <data name="CD_Text_genre_latin" xml:space="preserve">
+    <value>Latin</value>
+  </data>
+    <data name="CD_Text_genre_musical" xml:space="preserve">
+    <value>Musical</value>
+  </data>
+    <data name="CD_Text_genre_new_age" xml:space="preserve">
+    <value>New age</value>
+  </data>
+    <data name="CD_Text_genre_opera" xml:space="preserve">
+    <value>Opera</value>
+  </data>
+    <data name="CD_Text_genre_operetta" xml:space="preserve">
+    <value>Operetta</value>
+  </data>
+    <data name="CD_Text_genre_pop" xml:space="preserve">
+    <value>Pop music</value>
+  </data>
+    <data name="CD_Text_genre_rap" xml:space="preserve">
+    <value>Rap</value>
+  </data>
+    <data name="CD_Text_genre_reggae" xml:space="preserve">
+    <value>Reggae</value>
+  </data>
+    <data name="CD_Text_genre_rock" xml:space="preserve">
+    <value>Rock music</value>
+  </data>
+    <data name="CD_Text_genre_rhythm_and_blues" xml:space="preserve">
+    <value>Rhythm and blues</value>
+  </data>
+    <data name="CD_Text_genre_sound_effects" xml:space="preserve">
+    <value>Sound effects</value>
+  </data>
+    <data name="CD_Text_genre_spoken_word" xml:space="preserve">
+    <value>Spoken word</value>
+  </data>
+    <data name="CD_Text_genre_world_music" xml:space="preserve">
+    <value>World music</value>
+  </data>
+    <data name="CD_Text_block_0_language_1_character_code_2" xml:space="preserve">
+    <value>Block {0}: {1}, character code {2}</value>
+  </data>
+    <data name="CD_Text_block_0" xml:space="preserve">
+    <value>Block {0}</value>
+  </data>
+    <data name="CD_Text_tracks_0_to_1" xml:space="preserve">
+    <value>Tracks {0} to {1}</value>
+  </data>
+    <data name="CD_Text_copyright_flags_0" xml:space="preserve">
+    <value>Copyright flags: 0x{0:X2}</value>
+  </data>
+    <data name="CD_Text_album" xml:space="preserve">
+    <value>Album</value>
+  </data>
+    <data name="CD_Text_track_0" xml:space="preserve">
+    <value>Track {0}</value>
+  </data>
+    <data name="CD_Text_title_0" xml:space="preserve">
+    <value>Title: {0}</value>
+  </data>
+    <data name="CD_Text_performer_0" xml:space="preserve">
+    <value>Performer: {0}</value>
+  </data>
+    <data name="CD_Text_songwriter_0" xml:space="preserve">
+    <value>Songwriter: {0}</value>
+  </data>
+    <data name="CD_Text_composer_0" xml:space="preserve">
+    <value>Composer: {0}</value>
+  </data>
+    <data name="CD_Text_arranger_0" xml:space="preserve">
+    <value>Arranger: {0}</value>
+  </data>
+    <data name="CD_Text_message_0" xml:space="preserve">
+    <value>Message: {0}</value>
+  </data>
+    <data name="CD_Text_UPC_EAN_0" xml:space="preserve">
+    <value>UPC/EAN: {0}</value>
+  </data>
+    <data name="CD_Text_ISRC_0" xml:space="preserve">
+    <value>ISRC: {0}</value>
+  </data>
+    <data name="CD_Text_disc_identification_0" xml:space="preserve">
+    <value>Disc identification: {0}</value>
+  </data>
+    <data name="CD_Text_genre_0" xml:space="preserve">
+    <value>Genre: {0}</value>
+  </data>
+    <data name="CD_Text_genre_0_1" xml:space="preserve">
+    <value>Genre: {0} ({1})</value>
+  </data>
+    <data name="CD_Text_TOC_information_0" xml:space="preserve">
+    <value>Table of contents information: {0}</value>
+  </data>
+    <data name="CD_Text_second_TOC_information_0" xml:space="preserve">
+    <value>Second table of contents information: {0}</value>
+  </data>
+    <data name="CD_Text_content_provider_data_0" xml:space="preserve">
+    <value>Data reserved for the content provider: {0}</value>
+  </data>
+    <data name="CD_Text_0_packs_incorrect_CRC" xml:space="preserve">
+    <value>{0} packs have an incorrect CRC, their contents may be wrong</value>
+  </data>
 </root>
