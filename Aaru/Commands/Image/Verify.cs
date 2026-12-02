@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -42,6 +43,7 @@ using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 using Aaru.Core;
 using Aaru.Core.Graphics;
+using Aaru.Decoders.CD;
 using Aaru.Localization;
 using Aaru.Logging;
 using Humanizer;
@@ -52,7 +54,8 @@ namespace Aaru.Commands.Image;
 
 sealed class VerifyCommand : Command<VerifyCommand.Settings>
 {
-    const string MODULE_NAME = "Verify command";
+    const string MODULE_NAME     = "Verify command";
+    const int    RAW_SECTOR_SIZE = 2352;
 
     protected override int Execute(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
@@ -184,6 +187,9 @@ sealed class VerifyCommand : Command<VerifyCommand.Settings>
         List<ulong> unknownLbas = [];
         IMediaGraph mediaGraph  = null;
 
+        List<SectorModeRange>         sectorModeRanges = [];
+        Dictionary<SectorMode, ulong> sectorModeCounts = [];
+
         if(verifiableSectorsImage is IOpticalMediaImage { Tracks: not null } opticalMediaImage)
         {
             Spiral.DiscParameters spiralParameters = null;
@@ -254,6 +260,16 @@ sealed class VerifyCommand : Command<VerifyCommand.Settings>
                                                                         currentTrack.Sequence,
                                                                         out tempFailingLbas,
                                                                         out tempUnknownLbas);
+                                    }
+
+                                    if(settings.Verbose)
+                                    {
+                                        CollectSectorModes(opticalMediaImage,
+                                                           currentTrack,
+                                                           currentSector,
+                                                           remainingSectors < 512 ? (uint)remainingSectors : 512,
+                                                           sectorModeRanges,
+                                                           sectorModeCounts);
                                     }
 
                                     if(mediaGraph != null)
@@ -394,13 +410,15 @@ sealed class VerifyCommand : Command<VerifyCommand.Settings>
 
         if(settings.Verbose)
         {
+            sectorModeRanges.Sort(static (a, b) => a.Start.CompareTo(b.Start));
+
             AaruLogging.Verbose($"[red]{UI.LBAs_with_error}[/]");
 
             if(failingLbas.Count == (int)inputFormat.Info.Sectors)
                 AaruLogging.Verbose($"\t[red]{UI.all_sectors}[/]");
             else
                 foreach(ulong t in failingLbas)
-                    AaruLogging.Verbose("\t{0}", t);
+                    AaruLogging.Verbose(FormatLbaWithMode(t, sectorModeRanges));
 
             AaruLogging.WriteLine($"[yellow3_1]{UI.LBAs_without_checksum}[/]");
 
@@ -408,7 +426,40 @@ sealed class VerifyCommand : Command<VerifyCommand.Settings>
                 AaruLogging.Verbose($"\t[yellow3_1]{UI.all_sectors}[/]");
             else
                 foreach(ulong t in unknownLbas)
-                    AaruLogging.Verbose("\t{0}", t);
+                    AaruLogging.Verbose(FormatLbaWithMode(t, sectorModeRanges));
+
+            if(sectorModeRanges.Count > 0)
+            {
+                uint? lastTrack = null;
+
+                foreach(SectorModeRange range in sectorModeRanges)
+                {
+                    if(lastTrack != range.Track)
+                    {
+                        AaruLogging.Verbose(UI.Track_0_sector_modes, range.Track);
+                        lastTrack = range.Track;
+                    }
+
+                    AaruLogging.Verbose("\t{0}-{1}\t{2}", range.Start, range.End, GetSectorModeName(range.Mode));
+                }
+
+                var modesTable = new Table();
+                modesTable.Title(UI.Title_Sector_modes);
+                modesTable.HideHeaders();
+                modesTable.AddColumn(new TableColumn("").RightAligned());
+                modesTable.AddColumn(new TableColumn("").RightAligned());
+                modesTable.Border(TableBorder.Rounded);
+                modesTable.BorderColor(Color.Yellow);
+
+                foreach(KeyValuePair<SectorMode, ulong> count in sectorModeCounts.OrderBy(static c => c.Key))
+                {
+                    modesTable.AddRow(GetSectorModeName(count.Key), $"[lime]{count.Value}[/]");
+
+                    AaruLogging.Information($"{GetSectorModeName(count.Key)}: {count.Value}");
+                }
+
+                AnsiConsole.Write(modesTable);
+            }
         }
 
         var table = new Table();
@@ -450,6 +501,139 @@ sealed class VerifyCommand : Command<VerifyCommand.Settings>
                    true                               => (int)ErrorNumber.NoError
                };
     }
+
+    /// <summary>Reads the raw sectors of a chunk and records their CD mode and form</summary>
+    static void CollectSectorModes(IOpticalMediaImage    image,  Track track, ulong trackSector, uint length,
+                                   List<SectorModeRange> ranges, Dictionary<SectorMode, ulong> counts)
+    {
+        if(track.Type == TrackType.Audio)
+        {
+            for(uint i = 0; i < length; i++)
+                AddSectorMode(ranges, counts, track.Sequence, track.StartSector + trackSector + i, SectorMode.Audio);
+
+            return;
+        }
+
+        ErrorNumber errno = image.ReadSectorsLong(trackSector, length, track.Sequence, out byte[] buffer, out _);
+
+        bool rawCd = errno == ErrorNumber.NoError && buffer?.Length == length * RAW_SECTOR_SIZE;
+
+        for(uint i = 0; i < length; i++)
+        {
+            SectorMode mode = rawCd ? GetSectorMode(buffer, (int)(i * RAW_SECTOR_SIZE)) : SectorMode.Unknown;
+
+            AddSectorMode(ranges, counts, track.Sequence, track.StartSector + trackSector + i, mode);
+        }
+    }
+
+    /// <summary>Adds a sector to the mode counts, extending the last range when contiguous</summary>
+    static void AddSectorMode(List<SectorModeRange> ranges, Dictionary<SectorMode, ulong> counts, uint track, ulong lba,
+                              SectorMode            mode)
+    {
+        counts[mode] = counts.GetValueOrDefault(mode) + 1;
+
+        if(ranges.Count > 0)
+        {
+            SectorModeRange last = ranges[^1];
+
+            if(last.Track == track && last.Mode == mode && last.End + 1 == lba)
+            {
+                last.End   = lba;
+                ranges[^1] = last;
+
+                return;
+            }
+        }
+
+        ranges.Add(new SectorModeRange
+        {
+            Track = track,
+            Start = lba,
+            End   = lba,
+            Mode  = mode
+        });
+    }
+
+    /// <summary>Gets the mode and form of a raw 2352-byte CD sector from its header and subheader</summary>
+    static SectorMode GetSectorMode(byte[] buffer, int offset)
+    {
+        if(!buffer.AsSpan(offset, Sector.SyncMark.Length).SequenceEqual(Sector.SyncMark)) return SectorMode.Unknown;
+
+        switch(buffer[offset + 0x0F] & 0x03)
+        {
+            case 0:
+                return SectorMode.Mode0;
+            case 1:
+                return SectorMode.Mode1;
+            case 2:
+                if(!buffer.AsSpan(offset + 0x10, 4).SequenceEqual(buffer.AsSpan(offset + 0x14, 4)))
+                    return SectorMode.Mode2Formless;
+
+                return (buffer[offset + 0x12] & 0x20) == 0x20 ? SectorMode.Mode2Form2 : SectorMode.Mode2Form1;
+            default:
+                return SectorMode.Unknown;
+        }
+    }
+
+    static string GetSectorModeName(SectorMode mode) => mode switch
+                                                        {
+                                                            SectorMode.Audio         => UI.Sector_mode_Audio,
+                                                            SectorMode.Mode0         => UI.Sector_mode_Mode_0,
+                                                            SectorMode.Mode1         => UI.Sector_mode_Mode_1,
+                                                            SectorMode.Mode2Formless => UI.Sector_mode_Mode_2_formless,
+                                                            SectorMode.Mode2Form1    => UI.Sector_mode_Mode_2_Form_1,
+                                                            SectorMode.Mode2Form2    => UI.Sector_mode_Mode_2_Form_2,
+                                                            _                        => UI.Sector_mode_Unknown
+                                                        };
+
+    /// <summary>Formats an LBA for the verbose lists, adding its mode and form when known</summary>
+    static string FormatLbaWithMode(ulong lba, List<SectorModeRange> ranges)
+    {
+        int lo = 0;
+        int hi = ranges.Count - 1;
+
+        while(lo <= hi)
+        {
+            int             mid   = lo + (hi - lo) / 2;
+            SectorModeRange range = ranges[mid];
+
+            if(lba < range.Start)
+                hi = mid - 1;
+            else if(lba > range.End)
+                lo = mid + 1;
+            else
+                return $"\t{lba} ({GetSectorModeName(range.Mode)})";
+        }
+
+        return $"\t{lba}";
+    }
+
+#region Nested type: SectorMode
+
+    enum SectorMode
+    {
+        Audio,
+        Mode0,
+        Mode1,
+        Mode2Formless,
+        Mode2Form1,
+        Mode2Form2,
+        Unknown
+    }
+
+#endregion
+
+#region Nested type: SectorModeRange
+
+    struct SectorModeRange
+    {
+        public uint       Track;
+        public ulong      Start;
+        public ulong      End;
+        public SectorMode Mode;
+    }
+
+#endregion
 
 #region Nested type: Settings
 

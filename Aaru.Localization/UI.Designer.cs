@@ -12629,5 +12629,59 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Sector_mode_Audio {
+            get {
+                return ResourceManager.GetString("Sector_mode_Audio", resourceCulture);
+            }
+        }
+        
+        public static string Sector_mode_Mode_0 {
+            get {
+                return ResourceManager.GetString("Sector_mode_Mode_0", resourceCulture);
+            }
+        }
+        
+        public static string Sector_mode_Mode_1 {
+            get {
+                return ResourceManager.GetString("Sector_mode_Mode_1", resourceCulture);
+            }
+        }
+        
+        public static string Sector_mode_Mode_2_formless {
+            get {
+                return ResourceManager.GetString("Sector_mode_Mode_2_formless", resourceCulture);
+            }
+        }
+        
+        public static string Sector_mode_Mode_2_Form_1 {
+            get {
+                return ResourceManager.GetString("Sector_mode_Mode_2_Form_1", resourceCulture);
+            }
+        }
+        
+        public static string Sector_mode_Mode_2_Form_2 {
+            get {
+                return ResourceManager.GetString("Sector_mode_Mode_2_Form_2", resourceCulture);
+            }
+        }
+        
+        public static string Sector_mode_Unknown {
+            get {
+                return ResourceManager.GetString("Sector_mode_Unknown", resourceCulture);
+            }
+        }
+        
+        public static string Track_0_sector_modes {
+            get {
+                return ResourceManager.GetString("Track_0_sector_modes", resourceCulture);
+            }
+        }
+        
+        public static string Title_Sector_modes {
+            get {
+                return ResourceManager.GetString("Title_Sector_modes", resourceCulture);
+            }
+        }
+        
     }
 }

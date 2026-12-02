@@ -6310,4 +6310,31 @@ Probadores:
     <data name="Reread_verify_help" xml:space="preserve">
         <value>Releer el origen tras el volcado y compararlo con la imagen.</value>
     </data>
+    <data name="Sector_mode_Audio" xml:space="preserve">
+        <value>Audio</value>
+    </data>
+    <data name="Sector_mode_Mode_0" xml:space="preserve">
+        <value>Modo 0</value>
+    </data>
+    <data name="Sector_mode_Mode_1" xml:space="preserve">
+        <value>Modo 1</value>
+    </data>
+    <data name="Sector_mode_Mode_2_formless" xml:space="preserve">
+        <value>Modo 2 sin forma</value>
+    </data>
+    <data name="Sector_mode_Mode_2_Form_1" xml:space="preserve">
+        <value>Modo 2 Forma 1</value>
+    </data>
+    <data name="Sector_mode_Mode_2_Form_2" xml:space="preserve">
+        <value>Modo 2 Forma 2</value>
+    </data>
+    <data name="Sector_mode_Unknown" xml:space="preserve">
+        <value>Desconocido</value>
+    </data>
+    <data name="Track_0_sector_modes" xml:space="preserve">
+        <value>[slateblue1]Modos de sector de la pista {0}:[/]</value>
+    </data>
+    <data name="Title_Sector_modes" xml:space="preserve">
+        <value>Modos de sector</value>
+    </data>
 </root>

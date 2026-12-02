@@ -6397,4 +6397,31 @@ Do you want to continue?</value>
     <data name="Reread_verify_help" xml:space="preserve">
         <value>Re-read the source after dumping and compare it with the image.</value>
     </data>
+    <data name="Sector_mode_Audio" xml:space="preserve">
+        <value>Audio</value>
+    </data>
+    <data name="Sector_mode_Mode_0" xml:space="preserve">
+        <value>Mode 0</value>
+    </data>
+    <data name="Sector_mode_Mode_1" xml:space="preserve">
+        <value>Mode 1</value>
+    </data>
+    <data name="Sector_mode_Mode_2_formless" xml:space="preserve">
+        <value>Mode 2 formless</value>
+    </data>
+    <data name="Sector_mode_Mode_2_Form_1" xml:space="preserve">
+        <value>Mode 2 Form 1</value>
+    </data>
+    <data name="Sector_mode_Mode_2_Form_2" xml:space="preserve">
+        <value>Mode 2 Form 2</value>
+    </data>
+    <data name="Sector_mode_Unknown" xml:space="preserve">
+        <value>Unknown</value>
+    </data>
+    <data name="Track_0_sector_modes" xml:space="preserve">
+        <value>[slateblue1]Track {0} sector modes:[/]</value>
+    </data>
+    <data name="Title_Sector_modes" xml:space="preserve">
+        <value>Sector modes</value>
+    </data>
 </root>
