@@ -90,7 +90,7 @@ public static class AACS
         if(response.Reserved2 != 0)
             sb.AppendFormat(Localization.Reserved2_equals_0_X8, response.Reserved2).AppendLine();
 #endif
-        sb.AppendFormat(Localization.AACS_Volume_Identifier_in_hex_follows);
+        sb.AppendLine(Localization.AACS_Volume_Identifier_in_hex_follows);
         sb.AppendLine(PrintHex.ByteArrayToHexArrayString(response.VolumeIdentifier, 80));
 
         return sb.ToString();
@@ -135,7 +135,7 @@ public static class AACS
         if(response.Reserved2 != 0)
             sb.AppendFormat(Localization.Reserved2_equals_0_X8, response.Reserved2).AppendLine();
 #endif
-        sb.AppendFormat(Localization.AACS_Media_Serial_Number_in_hex_follows);
+        sb.AppendLine(Localization.AACS_Media_Serial_Number_in_hex_follows);
         sb.AppendLine(PrintHex.ByteArrayToHexArrayString(response.MediaSerialNumber, 80));
 
         return sb.ToString();
@@ -180,7 +180,7 @@ public static class AACS
         if(response.Reserved2 != 0)
             sb.AppendFormat(Localization.Reserved2_equals_0_X8, response.Reserved2).AppendLine();
 #endif
-        sb.AppendFormat(Localization.AACS_Media_Identifier_in_hex_follows);
+        sb.AppendLine(Localization.AACS_Media_Identifier_in_hex_follows);
         sb.AppendLine(PrintHex.ByteArrayToHexArrayString(response.MediaIdentifier, 80));
 
         return sb.ToString();
@@ -224,7 +224,7 @@ public static class AACS
         sb.AppendFormat(Localization.Total_number_of_media_key_blocks_available_to_transfer_0, response.TotalPacks)
           .AppendLine();
 
-        sb.AppendFormat(Localization.AACS_Media_Key_Blocks_in_hex_follows);
+        sb.AppendLine(Localization.AACS_Media_Key_Blocks_in_hex_follows);
         sb.AppendLine(PrintHex.ByteArrayToHexArrayString(response.MediaKeyBlockPacks, 80));
 
         return sb.ToString();
@@ -269,7 +269,7 @@ public static class AACS
         if(response.Reserved2 != 0)
             sb.AppendFormat(Localization.Reserved2_equals_0_X8, response.Reserved2).AppendLine();
 #endif
-        sb.AppendFormat(Localization.AACS_Data_Keys_in_hex_follows);
+        sb.AppendLine(Localization.AACS_Data_Keys_in_hex_follows);
         sb.AppendLine(PrintHex.ByteArrayToHexArrayString(response.DataKeys, 80));
 
         return sb.ToString();

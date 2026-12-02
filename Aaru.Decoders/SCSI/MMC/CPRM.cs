@@ -89,7 +89,7 @@ public static class CPRM
         sb.AppendFormat(Localization.Total_number_of_CPRM_Media_Key_Blocks_available_to_transfer_0, response.TotalPacks)
           .AppendLine();
 
-        sb.AppendFormat(Localization.CPRM_Media_Key_Blocks_in_hex_follows);
+        sb.AppendLine(Localization.CPRM_Media_Key_Blocks_in_hex_follows);
         sb.AppendLine(PrintHex.ByteArrayToHexArrayString(response.MKBPackData, 80));
 
         return sb.ToString();
