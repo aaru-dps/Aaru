@@ -187,7 +187,16 @@ public static class CdGraphics
     /// <returns><c>true</c> if the mode and instruction have no errors</returns>
     public static bool CheckQParity(ReadOnlySpan<byte> pack) => Syndromes(pack[..4], 2);
 
+    /// <summary>Checks both the P and Q parity of a de-interleaved pack</summary>
+    /// <param name="pack">De-interleaved pack</param>
+    /// <returns><c>true</c> if the pack has no errors</returns>
+    public static bool CheckParity(ReadOnlySpan<byte> pack) => CheckPParity(pack) && CheckQParity(pack);
+
     /// <summary>Corrects up to two wrong symbols in a de-interleaved pack using its P parity</summary>
+    /// <remarks>
+    ///     A pack with more errors can be miscorrected into another valid P codeword. The Q parity, that is independent
+    ///     from it, is checked afterwards to reject most of those, and the pack is then left as received.
+    /// </remarks>
     /// <param name="pack">De-interleaved pack, corrected in place</param>
     /// <returns><c>true</c> if the pack had no errors or they were corrected, <c>false</c> if uncorrectable</returns>
     public static bool CorrectPack(Span<byte> pack)
@@ -196,7 +205,7 @@ public static class CdGraphics
 
         for(var k = 0; k < 4; k++) syndromes[k] = Syndrome(pack[..PACK_SIZE], k);
 
-        if(syndromes[0] == 0 && syndromes[1] == 0 && syndromes[2] == 0 && syndromes[3] == 0) return true;
+        if(syndromes[0] == 0 && syndromes[1] == 0 && syndromes[2] == 0 && syndromes[3] == 0) return CheckQParity(pack);
 
         // An error of value e at power p contributes e * α^(k * p) to syndrome k, where p = 23 - position
         for(var p = 0; p < PACK_SIZE; p++)
@@ -214,7 +223,11 @@ public static class CdGraphics
 
             pack[PACK_SIZE - 1 - p] ^= (byte)e;
 
-            return true;
+            if(CheckQParity(pack)) return true;
+
+            pack[PACK_SIZE - 1 - p] ^= (byte)e;
+
+            return false;
         }
 
         for(var p1 = 0; p1 < PACK_SIZE; p1++)
@@ -239,9 +252,139 @@ public static class CdGraphics
                 pack[PACK_SIZE - 1 - p1] ^= (byte)e1;
                 pack[PACK_SIZE - 1 - p2] ^= (byte)e2;
 
-                return true;
+                if(CheckQParity(pack)) return true;
+
+                pack[PACK_SIZE - 1 - p1] ^= (byte)e1;
+                pack[PACK_SIZE - 1 - p2] ^= (byte)e2;
+
+                return false;
             }
         }
+
+        return false;
+    }
+
+    /// <summary>De-interleaves and corrects packs from raw interleaved P-W subchannel</summary>
+    /// <remarks>
+    ///     Packs that cannot be corrected are retried taking the symbols that come from sectors without any R-W data as
+    ///     erasures, as some discs end their data without the symbols the interleave moves into the following sectors.
+    ///     Up to 4 erasures can be filled from the P parity. Packs that still fail are left as de-interleaved.
+    /// </remarks>
+    /// <param name="raw">
+    ///     Raw interleaved subchannel holding <paramref name="packs" /> packs plus the
+    ///     <see cref="INTERLEAVE_DEPTH" /> packs that follow them, starting at a sector boundary
+    /// </param>
+    /// <param name="packs">How many packs to de-interleave</param>
+    /// <param name="output">Receives <paramref name="packs" /> packs</param>
+    public static void DeinterleaveAndCorrect(ReadOnlySpan<byte> raw, int packs, Span<byte> output)
+    {
+        Deinterleave(raw, packs, output);
+
+        int sectors = (raw.Length + SECTOR_SIZE - 1) / SECTOR_SIZE;
+        var empty   = new bool[sectors];
+
+        for(var sector = 0; sector < sectors; sector++)
+        {
+            ReadOnlySpan<byte> data = raw[(sector * SECTOR_SIZE)..Math.Min(raw.Length, (sector + 1) * SECTOR_SIZE)];
+            empty[sector] = true;
+
+            foreach(byte symbol in data)
+            {
+                if((symbol & SYMBOL_MASK) == 0) continue;
+
+                empty[sector] = false;
+
+                break;
+            }
+        }
+
+        Span<int> erasures = stackalloc int[PACK_SIZE];
+
+        for(var pack = 0; pack < packs; pack++)
+        {
+            Span<byte> outPack = output.Slice(pack * PACK_SIZE, PACK_SIZE);
+
+            if(CorrectPack(outPack)) continue;
+
+            var count = 0;
+
+            for(var symbol = 0; symbol < PACK_SIZE; symbol++)
+            {
+                // Position the symbol had before the swaps, that sets where it was interleaved to
+                int original = symbol switch
+                               {
+                                   1  => 18,
+                                   18 => 1,
+                                   2  => 5,
+                                   5  => 2,
+                                   3  => 23,
+                                   23 => 3,
+                                   _  => symbol
+                               };
+
+                int sector = (pack + original % 8) / PACKS_PER_SECTOR;
+
+                if(sector >= sectors || empty[sector]) erasures[count++] = symbol;
+            }
+
+            if(count is > 0 and <= 4) CorrectErasures(outPack, erasures[..count]);
+        }
+    }
+
+    /// <summary>Fills erased symbols of a de-interleaved pack using its P parity</summary>
+    /// <param name="pack">De-interleaved pack, corrected in place</param>
+    /// <param name="erasures">Positions of up to 4 symbols known to be wrong</param>
+    /// <returns><c>true</c> if the pack is valid afterwards, <c>false</c> if it was left as it was</returns>
+    public static bool CorrectErasures(Span<byte> pack, ReadOnlySpan<int> erasures)
+    {
+        int count = erasures.Length;
+
+        if(count is 0 or > 4) return false;
+
+        // Solve sum(E_j * X_j^k) = S_k for k = 0 .. count - 1, where X_j = α^(23 - position)
+        var matrix = new int[count, count + 1];
+
+        for(var k = 0; k < count; k++)
+        {
+            for(var j = 0; j < count; j++) matrix[k, j] = Power(PACK_SIZE - 1 - erasures[j], k);
+
+            matrix[k, count] = Syndrome(pack[..PACK_SIZE], k);
+        }
+
+        for(var column = 0; column < count; column++)
+        {
+            int pivot = column;
+
+            while(pivot < count && matrix[pivot, column] == 0) pivot++;
+
+            if(pivot == count) return false;
+
+            for(var j = 0; j <= count; j++)
+                (matrix[column, j], matrix[pivot, j]) = (matrix[pivot, j], matrix[column, j]);
+
+            int inverse = Divide(1, matrix[column, column]);
+
+            for(var j = 0; j <= count; j++) matrix[column, j] = Multiply(matrix[column, j], inverse);
+
+            for(var row = 0; row < count; row++)
+            {
+                if(row == column || matrix[row, column] == 0) continue;
+
+                int factor = matrix[row, column];
+
+                for(var j = 0; j <= count; j++) matrix[row, j] ^= Multiply(factor, matrix[column, j]);
+            }
+        }
+
+        Span<byte> original = stackalloc byte[PACK_SIZE];
+        pack[..PACK_SIZE].CopyTo(original);
+
+        for(var j = 0; j < count; j++) pack[erasures[j]] ^= (byte)matrix[j, count];
+
+        // Remaining syndromes, and the Q parity, verify the result
+        if(CheckParity(pack)) return true;
+
+        original.CopyTo(pack);
 
         return false;
     }
