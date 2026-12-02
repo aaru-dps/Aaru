@@ -1273,6 +1273,16 @@ public sealed partial class CloneCd
 
         if(length + sectorAddress - 1 > aaruTrack.EndSector) return ErrorNumber.OutOfRange;
 
+        // The flags come from the TOC, so they are known whatever the contents of the track are
+        if(tag == SectorTagType.CdTrackFlags)
+        {
+            if(!_trackFlags.TryGetValue((byte)aaruTrack.Sequence, out byte trackFlags)) return ErrorNumber.NoData;
+
+            buffer = [trackFlags];
+
+            return ErrorNumber.NoError;
+        }
+
         if(aaruTrack.Type == TrackType.Data) return ErrorNumber.NotSupported;
 
         switch(tag)
@@ -1285,12 +1295,6 @@ public sealed partial class CloneCd
             case SectorTagType.CdSectorSubHeader:
             case SectorTagType.CdSectorSync:
                 break;
-            case SectorTagType.CdTrackFlags:
-                if(!_trackFlags.TryGetValue((byte)aaruTrack.Sequence, out byte flags)) return ErrorNumber.NoData;
-
-                buffer = [flags];
-
-                return ErrorNumber.NoError;
             case SectorTagType.CdSectorSubchannel:
                 buffer = new byte[96 * length];
                 _subStream.Seek((long)(aaruTrack.SubchannelOffset + sectorAddress * 96), SeekOrigin.Begin);
