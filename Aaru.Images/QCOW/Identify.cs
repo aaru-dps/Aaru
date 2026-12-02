@@ -46,7 +46,8 @@ public sealed partial class Qcow
         Stream stream = imageFilter.GetDataForkStream();
         stream.Seek(0, SeekOrigin.Begin);
 
-        if(stream.Length < 512) return false;
+        // As QEMU's qcow_probe, only the header must be present, files with a small L1 table can be under 512 bytes
+        if(stream.Length < 48) return false;
 
         var qHdrB = new byte[48];
         stream.EnsureRead(qHdrB, 0, 48);
