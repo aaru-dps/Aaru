@@ -700,6 +700,9 @@ public static class FullTOC
             // Lead-Out
             if(track.Session > currentSession && currentSession != 0)
             {
+                // CloneCD only creates the C0 entry in the first session
+                bool c0Entry = createC0Entry && currentSession == 1;
+
                 (byte minute, byte second, byte frame) leadoutAmsf = LbaToMsf(track.StartSector - 150);
 
                 (byte minute, byte second, byte frame) leadoutPmsf =
@@ -716,7 +719,8 @@ public static class FullTOC
                     Min           = leadoutAmsf.minute,
                     Sec           = leadoutAmsf.second,
                     Frame         = leadoutAmsf.frame,
-                    PHOUR         = 2,
+                    // Number of different mode 5 pointers in the session
+                    PHOUR         = (byte)(c0Entry ? 2 : 1),
                     PMIN          = leadoutPmsf.minute,
                     PSEC          = leadoutPmsf.second,
                     PFRAME        = leadoutPmsf.frame
@@ -724,7 +728,7 @@ public static class FullTOC
 
                 // This seems to be constant? It should not exist on CD-ROM but CloneCD creates them anyway
                 // Format seems like ATIP, but ATIP should not be as 0xC0 in TOC...
-                if(createC0Entry)
+                if(c0Entry)
                 {
                     trackDescriptors.Add(new TrackDataDescriptor
                     {
@@ -755,7 +759,14 @@ public static class FullTOC
                     POINT         = 0xA0,
                     ADR           = 1,
                     CONTROL       = trackControl,
-                    PMIN          = (byte)track.Sequence
+                    PMIN          = (byte)track.Sequence,
+
+                    // Disc type, CD-ROM XA when the session starts with a mode 2 track
+                    PSEC = (byte)(track.Type is TrackType.CdMode2Formless
+                                             or TrackType.CdMode2Form1
+                                             or TrackType.CdMode2Form2
+                                      ? 0x20
+                                      : 0x00)
                 });
 
                 // Ending track
