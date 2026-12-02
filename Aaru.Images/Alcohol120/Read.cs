@@ -1712,56 +1712,7 @@ public sealed partial class Alcohol120
     /// <inheritdoc />
     public List<CommonTypes.Structs.Track> GetSessionTracks(ushort session)
     {
-        List<CommonTypes.Structs.Track> tracks = [];
-
-        foreach(Track alcTrack in _alcTracks.Values)
-        {
-            ushort sessionNo =
-                (from ses in Sessions
-                 where alcTrack.point >= ses.StartTrack || alcTrack.point <= ses.EndTrack
-                 select ses.Sequence).FirstOrDefault();
-
-            if(!_alcTrackExtras.TryGetValue(alcTrack.point, out TrackExtra alcExtra) || session != sessionNo) continue;
-
-            var aaruTrack = new CommonTypes.Structs.Track
-            {
-                StartSector       = alcTrack.startLba,
-                EndSector         = alcExtra.sectors - 1,
-                Pregap            = alcExtra.pregap,
-                Session           = sessionNo,
-                Sequence          = alcTrack.point,
-                Type              = TrackModeToTrackType(alcTrack.mode),
-                Filter            = _alcImage,
-                File              = _alcImage.Filename,
-                FileOffset        = alcTrack.startOffset,
-                FileType          = "BINARY",
-                RawBytesPerSector = alcTrack.sectorSize,
-                BytesPerSector    = TrackModeToCookedBytesPerSector(alcTrack.mode)
-            };
-
-            if(alcExtra.pregap > 0) aaruTrack.Indexes.Add(0, (int)(alcTrack.startLba - alcExtra.pregap));
-
-            aaruTrack.Indexes.Add(1, (int)alcTrack.startLba);
-
-            switch(alcTrack.subMode)
-            {
-                case SubchannelMode.Interleaved:
-                    aaruTrack.SubchannelFilter = _alcImage;
-                    aaruTrack.SubchannelFile   = _alcImage.Filename;
-                    aaruTrack.SubchannelOffset = alcTrack.startOffset;
-                    aaruTrack.SubchannelType   = TrackSubchannelType.RawInterleaved;
-
-                    break;
-                case SubchannelMode.None:
-                    aaruTrack.SubchannelType = TrackSubchannelType.None;
-
-                    break;
-            }
-
-            tracks.Add(aaruTrack);
-        }
-
-        return tracks;
+        return Tracks.Where(t => t.Session == session).OrderBy(static t => t.Sequence).ToList();
     }
 
 #endregion
