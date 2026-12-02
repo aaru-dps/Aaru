@@ -114,8 +114,7 @@ public sealed partial class Qed
             return ErrorNumber.InvalidArgument;
         }
 
-        _backingImage  = null;
-        _backingStream = null;
+        _backing = null;
 
         if((_qHdr.features & QED_FEATURE_BACKING_FILE) == QED_FEATURE_BACKING_FILE)
         {
@@ -222,7 +221,7 @@ public sealed partial class Qed
         // Clusters not allocated in this image are read from the backing file
         if(_l1Table[l1Off] == 0)
         {
-            backingErrno = ReadBacking(byteAddress, buffer);
+            backingErrno = _backing?.Read(byteAddress, buffer) ?? ErrorNumber.NoError;
 
             if(backingErrno != ErrorNumber.NoError) return backingErrno;
 
@@ -254,7 +253,7 @@ public sealed partial class Qed
         // 0 is unallocated and 1 is a zero cluster, both before masking
         if(offset == 0)
         {
-            backingErrno = ReadBacking(byteAddress, buffer);
+            backingErrno = _backing?.Read(byteAddress, buffer) ?? ErrorNumber.NoError;
 
             if(backingErrno != ErrorNumber.NoError) return backingErrno;
         }

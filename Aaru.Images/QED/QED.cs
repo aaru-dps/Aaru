@@ -30,7 +30,6 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
-using System;
 using System.Collections.Generic;
 using System.IO;
 using Aaru.CommonTypes.Interfaces;
@@ -43,13 +42,8 @@ namespace Aaru.Images;
 public sealed partial class Qed : IWritableImage
 {
     const string MODULE_NAME = "QED plugin";
-    /// <summary>How many backing files are being opened on this thread, to stop backing chains that loop</summary>
-    [ThreadStatic]
-    static int _openDepth;
-    /// <summary>Backing file opened through the image plugin that recognized it</summary>
-    IMediaImage _backingImage;
-    /// <summary>Backing file read as raw bytes</summary>
-    Stream                     _backingStream;
+    /// <summary>Backing file of differencing images</summary>
+    QemuBackingFile            _backing;
     int                        _clusterBits;
     Dictionary<ulong, byte[]>  _clusterCache;
     uint                       _clusterSectors;
