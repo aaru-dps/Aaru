@@ -505,12 +505,6 @@
     <data name="Converting_file_0_of_partition_1" xml:space="preserve">
         <value>[slateblue1]Convirtiendo fichero [lime]{0}[/] de la partición [teal]{1}[/]...[/]</value>
     </data>
-    <data name="Converting_image_will_lose_media_tag_0" xml:space="preserve">
-        <value>[red]La conversión perdería la etiqueta de medio [orange3]{0}[/], no se continuará...[/]</value>
-    </data>
-    <data name="Converting_image_will_lose_sector_tag_0" xml:space="preserve">
-        <value>[red]La conversión perdería la etiqueta de sector [orange3]{0}[/], no se continuará...[/]</value>
-    </data>
     <data name="Converting_media" xml:space="preserve">
         <value>[slateblue1]Convirtiendo medio[/]</value>
     </data>
@@ -1401,10 +1395,6 @@
     </data>
     <data name="If_you_dont_care_use_force_option" xml:space="preserve">
         <value>[red]Si no le importa, use la opción "force".[/]</value>
-    </data>
-    <data name="If_you_dont_care_use_force_option_This_will_skip_all_sector_tags_converting_only_user_data"
-          xml:space="preserve">
-        <value>[red]Si no le importa, use la opción "force". Esto omitirá todas las etiquetas de sector convirtiendo sólo los datos de usuario.[/]</value>
     </data>
     <data name="Images_differ" xml:space="preserve">
         <value>[red]Las imágenes son diferentes[/]</value>
@@ -6384,5 +6374,74 @@ Probadores:
     </data>
     <data name="VideoNow_stream_lost_alignment_0_times" xml:space="preserve">
         <value>[olive]El flujo de VideoNow perdió la alineación de los fotogramas [lime]{0}[/] veces, los fotogramas incompletos se omitieron.[/]</value>
+    </data>
+    <data name="Conversion_loss_media_type_0" xml:space="preserve">
+        <value>Tipo de medio {0}</value>
+    </data>
+    <data name="Conversion_loss_media_tag_0" xml:space="preserve">
+        <value>Etiqueta de medio {0}</value>
+    </data>
+    <data name="Conversion_loss_sector_tag_0" xml:space="preserve">
+        <value>Etiqueta de sector {0}</value>
+    </data>
+    <data name="Conversion_loss_tape" xml:space="preserve">
+        <value>Particiones y ficheros de la cinta</value>
+    </data>
+    <data name="Conversion_loss_0_sessions" xml:space="preserve">
+        <value>{0} sesiones</value>
+    </data>
+    <data name="Conversion_loss_hidden_track" xml:space="preserve">
+        <value>Pista oculta antes de la pista 1</value>
+    </data>
+    <data name="Conversion_loss_0_tracks" xml:space="preserve">
+        <value>{0} pistas</value>
+    </data>
+    <data name="Conversion_loss_0_audio_tracks" xml:space="preserve">
+        <value>Tipo audio de {0} pistas</value>
+    </data>
+    <data name="Conversion_loss_indexes" xml:space="preserve">
+        <value>Índices de las pistas</value>
+    </data>
+    <data name="Conversion_loss_pregaps" xml:space="preserve">
+        <value>Pregaps de las pistas</value>
+    </data>
+    <data name="Conversion_loss_0_negative_sectors" xml:space="preserve">
+        <value>{0} sectores negativos</value>
+    </data>
+    <data name="Conversion_loss_0_overflow_sectors" xml:space="preserve">
+        <value>{0} sectores de desbordamiento</value>
+    </data>
+    <data name="Conversion_loss_dpm" xml:space="preserve">
+        <value>Medición de Posición de Datos</value>
+    </data>
+    <data name="Conversion_loss_0_twin_sectors" xml:space="preserve">
+        <value>{0} sectores gemelos</value>
+    </data>
+    <data name="Conversion_loss_0_flux_captures" xml:space="preserve">
+        <value>{0} capturas de flujo</value>
+    </data>
+    <data name="Conversion_loss_metadata" xml:space="preserve">
+        <value>Metadatos de Aaru</value>
+    </data>
+    <data name="Conversion_loss_dump_hardware" xml:space="preserve">
+        <value>Lista de hardware de volcado</value>
+    </data>
+    <data name="Conversion_loss_item_0" xml:space="preserve">
+        <value>[orange3]  - {0}[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_the_following_not_continuing" xml:space="preserve">
+        <value>[red]El formato de salida no puede almacenar lo siguiente, no se continuará ni con la opción "force":[/]</value>
+    </data>
+    <data name="Converting_image_will_lose_the_following_not_continuing" xml:space="preserve">
+        <value>[red]La conversión perdería lo siguiente, no se continuará:[/]</value>
+    </data>
+    <data name="Converting_image_will_lose_the_following_continuing" xml:space="preserve">
+        <value>[olive]La conversión perderá lo siguiente, continuando por la opción "force":[/]</value>
+    </data>
+    <data name="Output_format_did_not_store_Aaru_Metadata" xml:space="preserve">
+        <value>[olive]El formato de salida no almacenó los Metadatos de Aaru, se han perdido.[/]</value>
+    </data>
+    <data name="Output_format_did_not_store_dump_hardware_list" xml:space="preserve">
+        <value>[olive]El formato de salida no almacenó la lista de hardware de volcado, se ha perdido.[/]</value>
     </data>
 </root>

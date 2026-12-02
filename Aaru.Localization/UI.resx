@@ -1162,18 +1162,8 @@ In you are unsure, please press N to not continue.</value>
     <data name="Output_format_does_not_support_media_type" xml:space="preserve">
         <value>[red]Output format does not support media type, cannot continue...[/]</value>
     </data>
-    <data name="Converting_image_will_lose_media_tag_0" xml:space="preserve">
-        <value>[red]Converting image will lose media tag [orange3]{0}[/], not continuing...[/]</value>
-    </data>
     <data name="If_you_dont_care_use_force_option" xml:space="preserve">
         <value>[red]If you don't care, use force option.[/]</value>
-    </data>
-    <data name="Converting_image_will_lose_sector_tag_0" xml:space="preserve">
-        <value>[red]Converting image will lose sector tag [orange3]{0}[/], not continuing...[/]</value>
-    </data>
-    <data name="If_you_dont_care_use_force_option_This_will_skip_all_sector_tags_converting_only_user_data"
-          xml:space="preserve">
-        <value>[red]If you don't care, use force option. This will skip all sector tags converting only user data.[/]</value>
     </data>
     <data name="Input_format_contains_a_tape_image_and_is_not_supported_by_output_format" xml:space="preserve">
         <value>[red]Input format contains a tape image and is not supported by output format, not continuing...[/]</value>
@@ -6471,5 +6461,74 @@ Do you want to continue?</value>
     </data>
     <data name="VideoNow_stream_lost_alignment_0_times" xml:space="preserve">
         <value>[olive]The VideoNow stream lost its frame alignment [lime]{0}[/] times, incomplete frames were left out.[/]</value>
+    </data>
+    <data name="Conversion_loss_media_type_0" xml:space="preserve">
+        <value>Media type {0}</value>
+    </data>
+    <data name="Conversion_loss_media_tag_0" xml:space="preserve">
+        <value>Media tag {0}</value>
+    </data>
+    <data name="Conversion_loss_sector_tag_0" xml:space="preserve">
+        <value>Sector tag {0}</value>
+    </data>
+    <data name="Conversion_loss_tape" xml:space="preserve">
+        <value>Tape partitions and files</value>
+    </data>
+    <data name="Conversion_loss_0_sessions" xml:space="preserve">
+        <value>{0} sessions</value>
+    </data>
+    <data name="Conversion_loss_hidden_track" xml:space="preserve">
+        <value>Hidden track before track 1</value>
+    </data>
+    <data name="Conversion_loss_0_tracks" xml:space="preserve">
+        <value>{0} tracks</value>
+    </data>
+    <data name="Conversion_loss_0_audio_tracks" xml:space="preserve">
+        <value>Audio type of {0} tracks</value>
+    </data>
+    <data name="Conversion_loss_indexes" xml:space="preserve">
+        <value>Track indexes</value>
+    </data>
+    <data name="Conversion_loss_pregaps" xml:space="preserve">
+        <value>Track pregaps</value>
+    </data>
+    <data name="Conversion_loss_0_negative_sectors" xml:space="preserve">
+        <value>{0} negative sectors</value>
+    </data>
+    <data name="Conversion_loss_0_overflow_sectors" xml:space="preserve">
+        <value>{0} overflow sectors</value>
+    </data>
+    <data name="Conversion_loss_dpm" xml:space="preserve">
+        <value>Data Position Measurement</value>
+    </data>
+    <data name="Conversion_loss_0_twin_sectors" xml:space="preserve">
+        <value>{0} twin sectors</value>
+    </data>
+    <data name="Conversion_loss_0_flux_captures" xml:space="preserve">
+        <value>{0} flux captures</value>
+    </data>
+    <data name="Conversion_loss_metadata" xml:space="preserve">
+        <value>Aaru Metadata</value>
+    </data>
+    <data name="Conversion_loss_dump_hardware" xml:space="preserve">
+        <value>Dump hardware list</value>
+    </data>
+    <data name="Conversion_loss_item_0" xml:space="preserve">
+        <value>[orange3]  - {0}[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_the_following_not_continuing" xml:space="preserve">
+        <value>[red]Output format cannot store the following, not continuing even with the force option:[/]</value>
+    </data>
+    <data name="Converting_image_will_lose_the_following_not_continuing" xml:space="preserve">
+        <value>[red]Converting image will lose the following, not continuing:[/]</value>
+    </data>
+    <data name="Converting_image_will_lose_the_following_continuing" xml:space="preserve">
+        <value>[olive]Converting image will lose the following, continuing because of the force option:[/]</value>
+    </data>
+    <data name="Output_format_did_not_store_Aaru_Metadata" xml:space="preserve">
+        <value>[olive]Output format did not store the Aaru Metadata, it has been lost.[/]</value>
+    </data>
+    <data name="Output_format_did_not_store_dump_hardware_list" xml:space="preserve">
+        <value>[olive]Output format did not store the dump hardware list, it has been lost.[/]</value>
     </data>
 </root>

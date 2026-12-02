@@ -42,13 +42,13 @@ public partial class Convert
             return ErrorNumber.NoError;
         }
 
+        // Already reported, and stopped unless forced, by ValidateConversionLosses
+        if(canKeepTwins) return ErrorNumber.NoError;
+
         if(!_force)
         {
-            StoppingErrorMessage?.Invoke(string.Format(canKeepTwins
-                                                           ? UI
-                                                              .Image_0_has_twin_sectors_output_format_does_not_support_not_continuing
-                                                           : UI
-                                                              .Image_0_has_twin_sectors_that_cannot_be_kept_converting_this_media_not_continuing,
+            StoppingErrorMessage?.Invoke(string.Format(UI
+                                                          .Image_0_has_twin_sectors_that_cannot_be_kept_converting_this_media_not_continuing,
                                                        _inputPath) +
                                          Environment.NewLine +
                                          UI.If_you_dont_care_use_force_option);
@@ -56,10 +56,8 @@ public partial class Convert
             return ErrorNumber.DataWillBeLost;
         }
 
-        ErrorMessage?.Invoke(string.Format(canKeepTwins
-                                               ? UI.Image_0_has_twin_sectors_output_format_does_not_support_continuing
-                                               : UI
-                                                  .Image_0_has_twin_sectors_that_cannot_be_kept_converting_this_media_continuing,
+        ErrorMessage?.Invoke(string.Format(UI
+                                              .Image_0_has_twin_sectors_that_cannot_be_kept_converting_this_media_continuing,
                                            _inputPath));
 
         return ErrorNumber.NoError;

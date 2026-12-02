@@ -694,7 +694,7 @@ public partial class Convert
                   or MediaType.HDDVDRDL
                   or MediaType.HDDVDRWDL;
 
-    private bool IsCompactDiscMedia(MediaType mediaType) =>
+    internal static bool IsCompactDiscMedia(MediaType mediaType) =>
 
         // Checks if media type is any variant of compact disc (CD, CDDA, CDR, CDRW, etc.)
         // Covers all 45+ CD-based media types including gaming and specialty formats

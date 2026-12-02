@@ -46,10 +46,10 @@ public partial class Convert
     readonly string                                      _mediaSerialNumber;
     readonly string                                      _mediaTitle;
     readonly MediaType                                   _mediaType;
-    readonly uint                                        _negativeSectors;
+    uint                                                 _negativeSectors;
     readonly IWritableImage                              _outputImage;
     readonly string                                      _outputPath;
-    readonly uint                                        _overflowSectors;
+    uint                                                 _overflowSectors;
     readonly Dictionary<string, string>                  _parsedOptions;
     readonly PluginRegister                              _plugins;
     readonly Resume                                      _resume;
@@ -109,63 +109,23 @@ public partial class Convert
 
     public ErrorNumber Start()
     {
-        // Validate that output format supports the media type and tags
-        ErrorNumber errno = ValidateMediaCapabilities();
+        // Find everything the conversion would lose, stopping unless forced
+        ErrorNumber errno = ValidateConversionLosses();
 
         if(errno != ErrorNumber.NoError) return errno;
 
-        // Validate sector tags compatibility between formats
-        errno = ValidateSectorTags(out bool useLong);
+        // Decide if sectors are converted with their tags
+        ChooseSectorForm(out bool useLong);
 
-        if(errno != ErrorNumber.NoError) return errno;
-
-        // Check and setup tape image support if needed
+        // Setup tape image support if needed
         var inputTape  = _inputImage as ITapeImage;
         var outputTape = _outputImage as IWritableTapeImage;
-
-        errno = ValidateTapeImage(inputTape, outputTape);
-
-        if(errno != ErrorNumber.NoError) return errno;
 
         var ret = false;
 
         errno = SetupTapeImage(inputTape, outputTape);
 
         if(errno != ErrorNumber.NoError) return errno;
-
-        // Validate optical media capabilities (sessions, hidden tracks, etc.)
-        if((_outputImage as IWritableOpticalImage)?.OpticalCapabilities.HasFlag(OpticalImageCapabilities
-                                                                                   .CanStoreSessions) !=
-           true &&
-           (_inputImage as IOpticalMediaImage)?.Sessions?.Count > 1)
-        {
-            // TODO: Disabled until 6.0
-            /*if(!_force)
-            {*/
-            StoppingErrorMessage?.Invoke(Localization.Core.Output_format_does_not_support_sessions);
-
-            return ErrorNumber.UnsupportedMedia;
-            /*}
-
-            StoppingErrorMessage?.Invoke("Output format does not support sessions, this will end in a loss of data, continuing...");*/
-        }
-
-        // Check for hidden tracks support in optical media
-        if((_outputImage as IWritableOpticalImage)?.OpticalCapabilities.HasFlag(OpticalImageCapabilities
-                                                                                   .CanStoreHiddenTracks) !=
-           true &&
-           (_inputImage as IOpticalMediaImage)?.Tracks?.Any(static t => t.Sequence == 0) == true)
-        {
-            // TODO: Disabled until 6.0
-            /*if(!_force)
-            {*/
-            StoppingErrorMessage?.Invoke(Localization.Core.Output_format_does_not_support_hidden_tracks);
-
-            return ErrorNumber.UnsupportedMedia;
-            /*}
-
-            StoppingErrorMessage?.Invoke("Output format does not support sessions, this will end in a loss of data, continuing...");*/
-        }
 
         // Determine if PS3 conversion path should be active
         bool isPs3Conversion = _outputImage is AaruFormat                        &&
@@ -409,7 +369,10 @@ public partial class Convert
                 ret                           = _outputImage.SetDumpHardware(_resume.Tries);
             else if(dumpHardware != null) ret = _outputImage.SetDumpHardware(dumpHardware);
 
-            if(ret) UpdateStatus?.Invoke(UI.Written_dump_hardware_list_to_output_image);
+            if(ret)
+                UpdateStatus?.Invoke(UI.Written_dump_hardware_list_to_output_image);
+            else if(_outputImage.Capabilities.HasFlag(WritableImageCapabilities.CanStoreDumpHardware))
+                ErrorMessage?.Invoke(UI.Output_format_did_not_store_dump_hardware_list);
 
             EndProgress?.Invoke();
         }
@@ -425,7 +388,10 @@ public partial class Convert
                 ret                       = _outputImage.SetMetadata(_sidecar);
             else if(metadata != null) ret = _outputImage.SetMetadata(metadata);
 
-            if(ret) UpdateStatus?.Invoke(UI.Written_Aaru_Metadata_to_output_image);
+            if(ret)
+                UpdateStatus?.Invoke(UI.Written_Aaru_Metadata_to_output_image);
+            else if(_outputImage.Capabilities.HasFlag(WritableImageCapabilities.CanStoreAaruMetadata))
+                ErrorMessage?.Invoke(UI.Output_format_did_not_store_Aaru_Metadata);
 
             EndProgress?.Invoke();
         }

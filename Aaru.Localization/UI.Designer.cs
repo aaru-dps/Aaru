@@ -2307,28 +2307,9 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Converting_image_will_lose_media_tag_0 {
-            get {
-                return ResourceManager.GetString("Converting_image_will_lose_media_tag_0", resourceCulture);
-            }
-        }
-        
         public static string If_you_dont_care_use_force_option {
             get {
                 return ResourceManager.GetString("If_you_dont_care_use_force_option", resourceCulture);
-            }
-        }
-        
-        public static string Converting_image_will_lose_sector_tag_0 {
-            get {
-                return ResourceManager.GetString("Converting_image_will_lose_sector_tag_0", resourceCulture);
-            }
-        }
-        
-        public static string If_you_dont_care_use_force_option_This_will_skip_all_sector_tags_converting_only_user_data {
-            get {
-                return ResourceManager.GetString("If_you_dont_care_use_force_option_This_will_skip_all_sector_tags_converting_only_" +
-                        "user_data", resourceCulture);
             }
         }
         
@@ -12776,6 +12757,144 @@ namespace Aaru.Localization {
         public static string VideoNow_stream_lost_alignment_0_times {
             get {
                 return ResourceManager.GetString("VideoNow_stream_lost_alignment_0_times", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_media_type_0 {
+            get {
+                return ResourceManager.GetString("Conversion_loss_media_type_0", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_media_tag_0 {
+            get {
+                return ResourceManager.GetString("Conversion_loss_media_tag_0", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_sector_tag_0 {
+            get {
+                return ResourceManager.GetString("Conversion_loss_sector_tag_0", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_tape {
+            get {
+                return ResourceManager.GetString("Conversion_loss_tape", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_0_sessions {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_sessions", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_hidden_track {
+            get {
+                return ResourceManager.GetString("Conversion_loss_hidden_track", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_0_tracks {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_tracks", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_0_audio_tracks {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_audio_tracks", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_indexes {
+            get {
+                return ResourceManager.GetString("Conversion_loss_indexes", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_pregaps {
+            get {
+                return ResourceManager.GetString("Conversion_loss_pregaps", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_0_negative_sectors {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_negative_sectors", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_0_overflow_sectors {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_overflow_sectors", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_dpm {
+            get {
+                return ResourceManager.GetString("Conversion_loss_dpm", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_0_twin_sectors {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_twin_sectors", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_0_flux_captures {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_flux_captures", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_metadata {
+            get {
+                return ResourceManager.GetString("Conversion_loss_metadata", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_dump_hardware {
+            get {
+                return ResourceManager.GetString("Conversion_loss_dump_hardware", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_item_0 {
+            get {
+                return ResourceManager.GetString("Conversion_loss_item_0", resourceCulture);
+            }
+        }
+        
+        public static string Output_format_cannot_store_the_following_not_continuing {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_the_following_not_continuing", resourceCulture);
+            }
+        }
+        
+        public static string Converting_image_will_lose_the_following_not_continuing {
+            get {
+                return ResourceManager.GetString("Converting_image_will_lose_the_following_not_continuing", resourceCulture);
+            }
+        }
+        
+        public static string Converting_image_will_lose_the_following_continuing {
+            get {
+                return ResourceManager.GetString("Converting_image_will_lose_the_following_continuing", resourceCulture);
+            }
+        }
+        
+        public static string Output_format_did_not_store_Aaru_Metadata {
+            get {
+                return ResourceManager.GetString("Output_format_did_not_store_Aaru_Metadata", resourceCulture);
+            }
+        }
+        
+        public static string Output_format_did_not_store_dump_hardware_list {
+            get {
+                return ResourceManager.GetString("Output_format_did_not_store_dump_hardware_list", resourceCulture);
             }
         }
         
