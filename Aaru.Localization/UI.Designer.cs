@@ -753,6 +753,24 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Overwrite_existing_output_directory_and_files {
+            get {
+                return ResourceManager.GetString("Overwrite_existing_output_directory_and_files", resourceCulture);
+            }
+        }
+        
+        public static string Cannot_overwrite_0_1 {
+            get {
+                return ResourceManager.GetString("Cannot_overwrite_0_1", resourceCulture);
+            }
+        }
+        
+        public static string Cannot_overwrite_directory_0 {
+            get {
+                return ResourceManager.GetString("Cannot_overwrite_directory_0", resourceCulture);
+            }
+        }
+        
         public static string Extract_only_from_specified_volume_number {
             get {
                 return ResourceManager.GetString("Extract_only_from_specified_volume_number", resourceCulture);

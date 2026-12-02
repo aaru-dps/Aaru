@@ -68,6 +68,7 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
         AaruLogging.Debug(MODULE_NAME, "--input={0}",    Markup.Escape(settings.ImagePath ?? ""));
         AaruLogging.Debug(MODULE_NAME, "--options={0}",  Markup.Escape(settings.Options   ?? ""));
         AaruLogging.Debug(MODULE_NAME, "--output={0}",   Markup.Escape(settings.OutputDir ?? ""));
+        AaruLogging.Debug(MODULE_NAME, "--overwrite={0}", settings.Overwrite);
         AaruLogging.Debug(MODULE_NAME, "--verbose={0}",  settings.Verbose);
         AaruLogging.Debug(MODULE_NAME, "--volume={0}",   settings.Volume?.ToString() ?? "all");
         AaruLogging.Debug(MODULE_NAME, "--xattrs={0}",   settings.Xattrs);
@@ -153,7 +154,10 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                 return (int)ErrorNumber.MissingArgument;
             }
 
-            if(Directory.Exists(settings.OutputDir) || File.Exists(settings.OutputDir))
+            // Even when overwriting, an existing file or symbolic link is never replaced by the output directory
+            if(SymbolicLink.IsSymbolicLink(settings.OutputDir) ||
+               File.Exists(settings.OutputDir)                 ||
+               Directory.Exists(settings.OutputDir) && !settings.Overwrite)
             {
                 AaruLogging.Error(UI.Destination_exists_aborting);
 
@@ -330,7 +334,12 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
 
                             volumeName = volumeName.Replace('/', '_').Replace('\\', '_');
 
-                            ExtractFilesInDir("/", fs, volumeName, settings.OutputDir, settings.Xattrs);
+                            ExtractFilesInDir("/",
+                                              fs,
+                                              volumeName,
+                                              settings.OutputDir,
+                                              settings.Xattrs,
+                                              settings.Overwrite);
 
                             Statistics.AddFilesystem(fs.Metadata.Type);
                         }
@@ -362,7 +371,7 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
     }
 
     static void ExtractFilesInDir(string path, [NotNull] IReadOnlyFilesystem fs, string volumeName, string outputDir,
-                                  bool   doXattrs)
+                                  bool   doXattrs, bool overwrite)
     {
         if(path.StartsWith('/')) path = path[1..];
 
@@ -412,11 +421,14 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                         continue;
                     }
 
+                    // A file left by an earlier extraction where a directory is now needed
+                    if(overwrite && File.Exists(outputPath) && !PrepareOutputFile(outputPath, true)) continue;
+
                     Directory.CreateDirectory(outputPath);
 
                     AaruLogging.WriteLine(UI.Created_subdirectory_at_0, Markup.Escape(outputPath));
 
-                    ExtractFilesInDir(path + "/" + entry, fs, volumeName, outputDir, doXattrs);
+                    ExtractFilesInDir(path + "/" + entry, fs, volumeName, outputDir, doXattrs, overwrite);
 
                     var di = new DirectoryInfo(outputPath);
 
@@ -452,7 +464,7 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
 
                 if(stat.Attributes.HasFlag(FileAttributes.Symlink))
                 {
-                    ExtractSymbolicLink(path, entry, fs, volumeName, outputDir);
+                    ExtractSymbolicLink(path, entry, fs, volumeName, outputDir, overwrite);
 
                     continue;
                 }
@@ -515,7 +527,7 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                                                        .Replace('/',  '\\');
                             }
 
-                            if(!File.Exists(outputPath) && !Directory.Exists(outputPath))
+                            if(PrepareOutputFile(outputPath, overwrite))
                             {
                                 Core.Spectre.ProgressSingleSpinner(ctx =>
                                 {
@@ -566,7 +578,7 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                                                       entry,
                                                       outputPath);
                             }
-                            else
+                            else if(!overwrite)
                                 AaruLogging.Error(UI.Cannot_write_xattr_0_for_1_output_exists, xattr, entry);
                         }
                     }
@@ -604,7 +616,7 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                                            .Replace('/',  '\\');
                 }
 
-                if(!File.Exists(outputPath) && !Directory.Exists(outputPath))
+                if(PrepareOutputFile(outputPath, overwrite))
                 {
                     long position = 0;
 
@@ -691,7 +703,7 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                                           Markup.Escape(entry),
                                           Markup.Escape(outputPath));
                 }
-                else
+                else if(!overwrite)
                     AaruLogging.Error(UI.Cannot_write_file_0_output_exists, Markup.Escape(entry));
             }
             else
@@ -702,7 +714,7 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
     }
 
     static void ExtractSymbolicLink(string path, string entry, [NotNull] IReadOnlyFilesystem fs, string volumeName,
-                                    string outputDir)
+                                    string outputDir, bool overwrite)
     {
         string outputPath = Path.Combine(outputDir, fs.Metadata.Type, volumeName, path);
 
@@ -736,9 +748,9 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                                    .Replace('/',  '\\');
         }
 
-        if(File.Exists(outputPath) || Directory.Exists(outputPath) || SymbolicLink.IsSymbolicLink(outputPath))
+        if(!PrepareOutputFile(outputPath, overwrite))
         {
-            AaruLogging.Error(UI.Cannot_create_symbolic_link_0_output_exists, Markup.Escape(entry));
+            if(!overwrite) AaruLogging.Error(UI.Cannot_create_symbolic_link_0_output_exists, Markup.Escape(entry));
 
             return;
         }
@@ -768,6 +780,55 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                               Markup.Escape(target));
     }
 
+    /// <summary>Checks that a file or symbolic link can be created at the given host path</summary>
+    /// <remarks>
+    ///     When <paramref name="overwrite" /> is set, an existing file or symbolic link is removed. A symbolic link is
+    ///     removed itself, never followed, so nothing can be written outside the output directory. Directories are never
+    ///     removed.
+    /// </remarks>
+    /// <param name="outputPath">Host path</param>
+    /// <param name="overwrite">Remove an existing file or symbolic link</param>
+    /// <returns><c>true</c> if nothing exists at <paramref name="outputPath" /> anymore</returns>
+    static bool PrepareOutputFile(string outputPath, bool overwrite)
+    {
+        bool isLink = SymbolicLink.IsSymbolicLink(outputPath);
+
+        if(!isLink && !File.Exists(outputPath) && !Directory.Exists(outputPath)) return true;
+
+        if(!overwrite) return false;
+
+        try
+        {
+            if(isLink)
+            {
+                // Windows needs a link to a directory to be removed as a directory, the link target is untouched
+                if(Directory.Exists(outputPath))
+                    Directory.Delete(outputPath);
+                else
+                    File.Delete(outputPath);
+
+                return true;
+            }
+
+            if(Directory.Exists(outputPath))
+            {
+                AaruLogging.Error(UI.Cannot_overwrite_directory_0, Markup.Escape(outputPath));
+
+                return false;
+            }
+
+            File.Delete(outputPath);
+
+            return true;
+        }
+        catch(Exception ex)
+        {
+            AaruLogging.Error(UI.Cannot_overwrite_0_1, Markup.Escape(outputPath), Markup.Escape(ex.Message));
+
+            return false;
+        }
+    }
+
 #region Nested type: Settings
 
     public class Settings : FilesystemFamily
@@ -784,6 +845,10 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
         [LocalizedDescription(nameof(UI.Extract_extended_attributes_if_present))]
         [DefaultValue(false)]
         public bool Xattrs { get; init; }
+        [CommandOption("--overwrite")]
+        [LocalizedDescription(nameof(UI.Overwrite_existing_output_directory_and_files))]
+        [DefaultValue(false)]
+        public bool Overwrite { get; init; }
         [CommandOption("--volume")]
         [LocalizedDescription(nameof(UI.Extract_only_from_specified_volume_number))]
         [DefaultValue(null)]

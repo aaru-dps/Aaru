@@ -380,6 +380,15 @@ In you are unsure, please press N to not continue.</value>
     <data name="Extract_extended_attributes_if_present" xml:space="preserve">
     <value>Extract extended attributes if present.</value>
   </data>
+  <data name="Overwrite_existing_output_directory_and_files" xml:space="preserve">
+    <value>Extract into the output directory even if it already exists, overwriting existing files.</value>
+  </data>
+  <data name="Cannot_overwrite_0_1" xml:space="preserve">
+    <value>[red]Cannot overwrite [green]{0}[/]: {1}[/]</value>
+  </data>
+  <data name="Cannot_overwrite_directory_0" xml:space="preserve">
+    <value>[red]Cannot overwrite [green]{0}[/], it is a directory[/]</value>
+  </data>
     <data name="Extract_only_from_specified_volume_number" xml:space="preserve">
     <value>Extract only from the specified volume number (0-indexed). If not specified, extracts from all volumes.</value>
   </data>

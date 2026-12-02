@@ -1135,6 +1135,15 @@
     <data name="Extract_extended_attributes_if_present" xml:space="preserve">
     <value>Extraer atributos extendidos si existen.</value>
   </data>
+  <data name="Overwrite_existing_output_directory_and_files" xml:space="preserve">
+    <value>Extraer en el directorio de salida aunque ya exista, sobrescribiendo los ficheros existentes.</value>
+  </data>
+  <data name="Cannot_overwrite_0_1" xml:space="preserve">
+    <value>[red]No se pudo sobrescribir [green]{0}[/]: {1}[/]</value>
+  </data>
+  <data name="Cannot_overwrite_directory_0" xml:space="preserve">
+    <value>[red]No se pudo sobrescribir [green]{0}[/], es un directorio[/]</value>
+  </data>
     <data name="Extract_only_from_specified_volume_number" xml:space="preserve">
     <value>Extraer solo del número de volumen especificado (indexado desde 0). Si no se especifica, extrae de todos los volúmenes.</value>
   </data>
