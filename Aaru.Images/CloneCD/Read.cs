@@ -675,6 +675,7 @@ public sealed partial class CloneCd
             SanitizeTracks(sessionLeadOuts);
 
             Track[] tmpTracks = Tracks.OrderBy(static t => t.Sequence).ToArray();
+            _unstoredPregaps = [];
 
             ulong currentDataOffset       = 0;
             ulong currentSubchannelOffset = 0;
@@ -705,6 +706,9 @@ public sealed partial class CloneCd
                         tmpTrack.FileOffset -= (ulong)(2352 * indexDifference);
 
                         if(_subFilter != null) tmpTrack.SubchannelOffset -= (ulong)(96 * indexDifference);
+
+                        // CloneCD does not store the pregap of the first track of each session after the first
+                        if(indexDifference > 0) _unstoredPregaps.Add(((ulong)idx0, (ulong)tmpTrack.Indexes[1] - 1));
                     }
                 }
 
@@ -1235,15 +1239,17 @@ public sealed partial class CloneCd
                 return ErrorNumber.NotSupported;
         }
 
-        buffer = new byte[sectorSize * length];
+        byte[] rawSectors = ReadStoredSectors(aaruTrack, sectorAddress, length, false, out uint unstored);
 
-        _dataStream.Seek((long)(aaruTrack.FileOffset + sectorAddress * 2352), SeekOrigin.Begin);
+        for(var i = 0; i < unstored; i++) sectorStatus[i] = SectorStatus.NotDumped;
+
+        buffer = new byte[sectorSize * length];
 
         if(mode2)
         {
             var mode2Ms = new MemoryStream((int)(sectorSize * length));
 
-            _dataStream.EnsureRead(buffer, 0, buffer.Length);
+            buffer = rawSectors;
 
             var sector = new byte[sectorSize];
 
@@ -1257,15 +1263,11 @@ public sealed partial class CloneCd
             buffer = mode2Ms.ToArray();
         }
         else if(sectorOffset == 0 && sectorSkip == 0)
-            _dataStream.EnsureRead(buffer, 0, buffer.Length);
+            buffer = rawSectors;
         else
         {
             for(var i = 0; i < length; i++)
-            {
-                _dataStream.Seek(sectorOffset, SeekOrigin.Current);
-                _dataStream.EnsureRead(buffer, (int)(i * sectorSize), (int)sectorSize);
-                _dataStream.Seek(sectorSkip, SeekOrigin.Current);
-            }
+                Array.Copy(rawSectors, i * 2352 + sectorOffset, buffer, i * sectorSize, sectorSize);
         }
 
         return ErrorNumber.NoError;
@@ -1308,11 +1310,7 @@ public sealed partial class CloneCd
             case SectorTagType.CdSectorSync:
                 break;
             case SectorTagType.CdSectorSubchannel:
-                buffer = new byte[96 * length];
-                _subStream.Seek((long)(aaruTrack.SubchannelOffset + sectorAddress * 96), SeekOrigin.Begin);
-                _subStream.EnsureRead(buffer, 0, buffer.Length);
-
-                buffer = Subchannel.Interleave(buffer);
+                buffer = Subchannel.Interleave(ReadStoredSectors(aaruTrack, sectorAddress, length, true, out _));
 
                 return ErrorNumber.NoError;
             default:
@@ -1521,21 +1519,12 @@ public sealed partial class CloneCd
                 return ErrorNumber.NotSupported;
         }
 
+        byte[] rawSectors = ReadStoredSectors(aaruTrack, sectorAddress, length, false, out _);
+
         buffer = new byte[sectorSize * length];
 
-        _dataStream.Seek((long)(aaruTrack.FileOffset + sectorAddress * 2352), SeekOrigin.Begin);
-
-        if(sectorOffset == 0 && sectorSkip == 0)
-            _dataStream.EnsureRead(buffer, 0, buffer.Length);
-        else
-        {
-            for(var i = 0; i < length; i++)
-            {
-                _dataStream.Seek(sectorOffset, SeekOrigin.Current);
-                _dataStream.EnsureRead(buffer, (int)(i * sectorSize), (int)sectorSize);
-                _dataStream.Seek(sectorSkip, SeekOrigin.Current);
-            }
-        }
+        for(var i = 0; i < length; i++)
+            Array.Copy(rawSectors, i * 2352 + sectorOffset, buffer, i * sectorSize, sectorSize);
 
         return ErrorNumber.NoError;
     }
@@ -1590,14 +1579,50 @@ public sealed partial class CloneCd
 
         if(length + sectorAddress - 1 > aaruTrack.EndSector) return ErrorNumber.OutOfMemory;
 
-        buffer       = new byte[2352 * length];
+        buffer       = ReadStoredSectors(aaruTrack, sectorAddress, length, false, out uint unstored);
         sectorStatus = new SectorStatus[length];
         Array.Fill(sectorStatus, SectorStatus.Dumped);
 
-        _dataStream.Seek((long)(aaruTrack.FileOffset + sectorAddress * 2352), SeekOrigin.Begin);
-        _dataStream.EnsureRead(buffer, 0, buffer.Length);
+        for(var i = 0; i < unstored; i++) sectorStatus[i] = SectorStatus.NotDumped;
 
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Reads raw sectors or their subchannel from a track. Those in a pregap that CloneCD does not store, that of
+    ///     the first track of each session after the first, are left empty.
+    /// </summary>
+    /// <param name="track">Track to read from</param>
+    /// <param name="sectorAddress">First sector to read, relative to the start of the track</param>
+    /// <param name="length">Sectors to read</param>
+    /// <param name="subchannel"><c>true</c> to read the subchannel instead of the sectors</param>
+    /// <param name="unstored">How many of the first sectors are not stored in the image</param>
+    /// <returns>Raw sectors, 2352 bytes each, or subchannel, 96 bytes each</returns>
+    byte[] ReadStoredSectors(Track track, ulong sectorAddress, uint length, bool subchannel, out uint unstored)
+    {
+        int    size   = subchannel ? 96 : 2352;
+        var    buffer = new byte[size * length];
+        Stream stream = subchannel ? _subStream : _dataStream;
+        ulong  offset = subchannel ? track.SubchannelOffset : track.FileOffset;
+        ulong  first  = track.StartSector + sectorAddress;
+
+        unstored = 0;
+
+        foreach((ulong start, ulong end) in _unstoredPregaps ?? [])
+        {
+            if(first < start || first > end) continue;
+
+            unstored = (uint)Math.Min(length, end - first + 1);
+
+            break;
+        }
+
+        if(unstored == length) return buffer;
+
+        stream.Seek((long)(offset + (sectorAddress + unstored) * (ulong)size), SeekOrigin.Begin);
+        stream.EnsureRead(buffer, (int)(unstored * size), (int)((length - unstored) * size));
+
+        return buffer;
     }
 
     /// <inheritdoc />

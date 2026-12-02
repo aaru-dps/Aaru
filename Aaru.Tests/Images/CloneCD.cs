@@ -245,9 +245,9 @@ public class CloneCD : OpticalMediaImageTest
             TestFile      = "jaguarcd.ccd",
             MediaType     = MediaType.CDDA,
             Sectors       = 243587,
-            Md5           = "530a6d7a9ce9b60f8c727d2db0f6039e",
-            LongMd5       = "530a6d7a9ce9b60f8c727d2db0f6039e",
-            SubchannelMd5 = "47d4397c640734f5f85fe0c843e480f8",
+            Md5           = "5af7b9308c3a46f641c08076d3cbcb29",
+            LongMd5       = "5af7b9308c3a46f641c08076d3cbcb29",
+            SubchannelMd5 = "d15705a513c0b399d0458a2044ca6263",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -777,9 +777,9 @@ public class CloneCD : OpticalMediaImageTest
             TestFile      = "report_enhancedcd.ccd",
             MediaType     = MediaType.CDPLUS,
             Sectors       = 303316,
-            Md5           = "97e5bf1caf3998e818d40cd845c6ecc9",
-            LongMd5       = "07b4d88c8f38cc0168a2f5725b31c52e",
-            SubchannelMd5 = "a71264ddd9d364a4b1cd0ee4d4a7e1ad",
+            Md5           = "7f246bfb4eb27624eff35aa7d5b3cab2",
+            LongMd5       = "f6c747c8321fdb7578739c5a98f23a0e",
+            SubchannelMd5 = "178cd41d0efcc8c62342c5cbaa1e149c",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -1012,9 +1012,9 @@ public class CloneCD : OpticalMediaImageTest
             TestFile      = "test_enhancedcd.ccd",
             MediaType     = MediaType.CDPLUS,
             Sectors       = 59206,
-            Md5           = "0ddda63b1cb61f8f961eabfa90737171",
-            LongMd5       = "666ec8a1213cf4f6adc4675d9dd5955a",
-            SubchannelMd5 = "d6184c3ac1966e61c528ae875627e65c",
+            Md5           = "6426dc83ff302df3b728374d54162ae5",
+            LongMd5       = "304467913e50fc89f1374abf9c3a1cad",
+            SubchannelMd5 = "b8e25b9f5fcf78e2dcb398618efa2e3d",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -1301,9 +1301,9 @@ public class CloneCD : OpticalMediaImageTest
             TestFile      = "test_multisession.ccd",
             MediaType     = MediaType.CDROMXA,
             Sectors       = 51168,
-            Md5           = "236f95016ad395ba691517d35a05b767",
-            LongMd5       = "8c48c8951229fd083c1aafcb3e062f2b",
-            SubchannelMd5 = "a49b0b2dcebcc4a106524cb7f0f3c331",
+            Md5           = "671f5b747692780a979b3c4b59b39597",
+            LongMd5       = "4171f86df9f3b8c277958324a48c54d8",
+            SubchannelMd5 = "7d99de6b458946268fc6bc51de893b09",
             Tracks =
             [
                 new TrackInfoTestExpected
