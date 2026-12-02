@@ -150,7 +150,8 @@ public sealed partial class Qcow
 
         for(var i = 0; i < _qHdr.cluster_bits; i++) _sectorMask = (_sectorMask << 1) + 1;
 
-        var empty = new byte[_qHdr.l1_table_offset + _l1Size * 8];
+        // As QEMU's qcow_co_create, the L1 table is written in whole 512-byte sectors
+        var empty = new byte[_qHdr.l1_table_offset + (_l1Size * 8 + 511) / 512 * 512];
         _writingStream.Write(empty, 0, empty.Length);
 
         IsWriting    = true;
