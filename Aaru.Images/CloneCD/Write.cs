@@ -295,6 +295,31 @@ public sealed partial class CloneCd
         _trackSequenceCache = null;
         _trackRangeCache    = null;
 
+        // Work on copies, the caller's tracks (that can be the input image's cached ones) must not be modified, and
+        // calling this more than once with the same tracks must give the same layout
+        tracks = tracks.Select(static t => new Track
+                        {
+                            BytesPerSector    = t.BytesPerSector,
+                            Description       = t.Description,
+                            EndSector         = t.EndSector,
+                            File              = t.File,
+                            FileOffset        = t.FileOffset,
+                            FileType          = t.FileType,
+                            Filter            = t.Filter,
+                            Indexes           = t.Indexes is null ? [] : new Dictionary<ushort, int>(t.Indexes),
+                            Pregap            = t.Pregap,
+                            RawBytesPerSector = t.RawBytesPerSector,
+                            Sequence          = t.Sequence,
+                            Session           = t.Session,
+                            StartSector       = t.StartSector,
+                            SubchannelFile    = t.SubchannelFile,
+                            SubchannelFilter  = t.SubchannelFilter,
+                            SubchannelOffset  = t.SubchannelOffset,
+                            SubchannelType    = t.SubchannelType,
+                            Type              = t.Type
+                        })
+                       .ToList();
+
         foreach(Track track in tracks.OrderBy(static t => t.Sequence))
         {
             Track newTrack = track;
