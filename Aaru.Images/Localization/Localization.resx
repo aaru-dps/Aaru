@@ -3313,4 +3313,13 @@
     <data name="Backing_format_0" xml:space="preserve">
     <value>Backing format: {0}</value>
   </data>
+    <data name="Alcohol_120_track_0_starts_at_1_after_the_lead_out_at_2" xml:space="preserve">
+    <value>Track {0} starts at sector {1}, after the lead-out at sector {2}. The disc does not follow the CD specification, recovering as much data as possible.</value>
+  </data>
+    <data name="Alcohol_120_track_0_has_no_data_in_the_image_ignoring_it" xml:space="preserve">
+    <value>Track {0} has no data in the image, ignoring it.</value>
+  </data>
+    <data name="Alcohol_120_track_0_goes_past_the_end_of_the_image_truncating_it_to_1" xml:space="preserve">
+    <value>Track {0} goes past the end of the image, truncating it to {1} sectors.</value>
+  </data>
 </root>

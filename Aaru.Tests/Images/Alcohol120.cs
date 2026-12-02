@@ -1838,47 +1838,17 @@ public class Alcohol120 : OpticalMediaImageTest
             ]
         },
 
-#region These test images violate the specifications and are not expected to work yet
-
-        /*
-        new OpticalImageTestExpected
-        {
-            TestFile      = "test_all_tracks_are_track_1.mds",
-            MediaType     = MediaType.CDR,
-            Sectors       = 51078,
-            MD5           = "UNKNOWN",
-            LongMD5       = "UNKNOWN",
-            SubchannelMD5 = "UNKNOWN",
-            Tracks = new[]
-            {
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 0,
-                    End     = 25538,
-                    Pregap  = 150,
-                    Flags   = 4
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 2,
-                    Start   = 25539,
-                    End     = 51077,
-                    Pregap  = 150,
-                    Flags   = 4
-                }
-            }
-        },
+        // Mastered against the CD specification, with tracks past the lead-out that the image only partially holds
         new OpticalImageTestExpected
         {
             TestFile      = "test_castrated_leadout.mds",
             MediaType     = MediaType.CDR,
-            Sectors       = 1050,
-            MD5           = "UNKNOWN",
-            LongMD5       = "UNKNOWN",
-            SubchannelMD5 = "UNKNOWN",
-            Tracks = new[]
-            {
+            Sectors       = 104356,
+            Md5           = "3d86e7a7019a83ef9fac2fabf78accec",
+            LongMd5       = "3d86e7a7019a83ef9fac2fabf78accec",
+            SubchannelMd5 = "c835a004a4e850fa5e5cc7183d4cdad5",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
@@ -1915,57 +1885,61 @@ public class Alcohol120 : OpticalMediaImageTest
                 {
                     Session = 1,
                     Start   = 95230,
-                    End     = 126296,
+                    End     = 104355,
                     Pregap  = 0,
                     Flags   = 2
-                },
+                }
+            ]
+        },
+        new OpticalImageTestExpected
+        {
+            TestFile      = "test_track2_inside_leadout.mds",
+            MediaType     = MediaType.CDR,
+            Sectors       = 30628,
+            Md5           = "67639297973dd5dbc3429364464e09b4",
+            LongMd5       = "6b15738156e30c0fc3a598265003d6f4",
+            SubchannelMd5 = "5ad75d4fccf373cb7a0239b351227aa1",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
-                    Start   = 126297,
-                    End     = 155108,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
+                    Start   = 0,
+                    End     = 30627,
+                    Pregap  = 150,
+                    Flags   = 4
+                }
+            ]
+        },
+
+#region These test images violate the specifications and are not expected to work yet
+
+        /*
+        new OpticalImageTestExpected
+        {
+            TestFile      = "test_all_tracks_are_track_1.mds",
+            MediaType     = MediaType.CDR,
+            Sectors       = 51078,
+            MD5           = "UNKNOWN",
+            LongMD5       = "UNKNOWN",
+            SubchannelMD5 = "UNKNOWN",
+            Tracks = new[]
+            {
                 new TrackInfoTestExpected
                 {
                     Session = 1,
-                    Start   = 155109,
-                    End     = 191834,
-                    Pregap  = 0,
-                    Flags   = 2
+                    Start   = 0,
+                    End     = 25538,
+                    Pregap  = 150,
+                    Flags   = 4
                 },
                 new TrackInfoTestExpected
                 {
-                    Session = 1,
-                    Start   = 191835,
-                    End     = 222925,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 222926,
-                    End     = 243587,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 243588,
-                    End     = 269749,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 269750,
-                    End     = 1049,
-                    Pregap  = 0,
-                    Flags   = 2
+                    Session = 2,
+                    Start   = 25539,
+                    End     = 51077,
+                    Pregap  = 150,
+                    Flags   = 4
                 }
             }
         },
@@ -2137,34 +2111,6 @@ public class Alcohol120 : OpticalMediaImageTest
                     Start   = 13350,
                     End     = 25538,
                     Pregap  = 0,
-                    Flags   = 4
-                }
-            }
-        },
-        new OpticalImageTestExpected
-        {
-            TestFile      = "test_track2_inside_leadout.mds",
-            MediaType     = MediaType.CDR,
-            Sectors       = 25539,
-            MD5           = "UNKNOWN",
-            LongMD5       = "UNKNOWN",
-            SubchannelMD5 = "UNKNOWN",
-            Tracks = new[]
-            {
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 0,
-                    End     = 62234,
-                    Pregap  = 150,
-                    Flags   = 4
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 62385,
-                    End     = 25538,
-                    Pregap  = 150,
                     Flags   = 4
                 }
             }

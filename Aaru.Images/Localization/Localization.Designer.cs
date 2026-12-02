@@ -6603,5 +6603,23 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("Found_hidden_track_of_0_sectors_before_first_track", resourceCulture);
             }
         }
+
+        internal static string Alcohol_120_track_0_starts_at_1_after_the_lead_out_at_2 {
+            get {
+                return ResourceManager.GetString("Alcohol_120_track_0_starts_at_1_after_the_lead_out_at_2", resourceCulture);
+            }
+        }
+
+        internal static string Alcohol_120_track_0_has_no_data_in_the_image_ignoring_it {
+            get {
+                return ResourceManager.GetString("Alcohol_120_track_0_has_no_data_in_the_image_ignoring_it", resourceCulture);
+            }
+        }
+
+        internal static string Alcohol_120_track_0_goes_past_the_end_of_the_image_truncating_it_to_1 {
+            get {
+                return ResourceManager.GetString("Alcohol_120_track_0_goes_past_the_end_of_the_image_truncating_it_to_1", resourceCulture);
+            }
+        }
     }
 }

@@ -382,6 +382,19 @@ public sealed partial class Alcohol120
         // directory, so resolve it against the folder containing the image.
         alcFile = Path.Combine(alcDir, alcFile);
 
+        AaruLogging.Debug(MODULE_NAME, Localization.Data_filename_0, alcFile);
+
+        _alcImage = PluginRegister.Singleton.GetFilter(alcFile);
+
+        if(_alcImage == null)
+        {
+            AaruLogging.Error(Localization.Cannot_open_data_file);
+
+            return ErrorNumber.NoSuchFile;
+        }
+
+        if(!_isDvd) SanitizeTracks();
+
         if(_header is { bcaLength: > 0, bcaOffset: > 0 } && _isDvd)
         {
             _bca = new byte[_header.bcaLength];
@@ -409,22 +422,29 @@ public sealed partial class Alcohol120
         {
             var session = new CommonTypes.Structs.Session();
 
-            if(!_alcTracks.TryGetValue(alcSes.firstTrack, out Track startingTrack)) break;
+            // Tracks without data in the image have been removed, so the session spans the ones that remain
+            int[] sessionTracks = _alcTracks.Keys.Where(t => t >= alcSes.firstTrack &&
+                                                             t <= alcSes.lastTrack  &&
+                                                             _alcTrackExtras.ContainsKey(t))
+                                            .Order()
+                                            .ToArray();
 
-            if(!_alcTracks.TryGetValue(alcSes.lastTrack, out Track endingTrack)) break;
+            if(sessionTracks.Length == 0) continue;
 
-            if(!_alcTrackExtras.TryGetValue(alcSes.firstTrack, out TrackExtra startingTrackExtra)) break;
-
-            if(!_alcTrackExtras.TryGetValue(alcSes.lastTrack, out TrackExtra endingTrackExtra)) break;
+            Track      startingTrack      = _alcTracks[sessionTracks[0]];
+            Track      endingTrack        = _alcTracks[sessionTracks[^1]];
+            TrackExtra startingTrackExtra = _alcTrackExtras[sessionTracks[0]];
+            TrackExtra endingTrackExtra   = _alcTrackExtras[sessionTracks[^1]];
 
             // Sessions start at index 0 of their first track, except the first one that starts at 0
             session.StartSector = startingTrack.startLba >= startingTrackExtra.pregap
                                       ? startingTrack.startLba - startingTrackExtra.pregap
                                       : startingTrack.startLba;
-            session.StartTrack  = alcSes.firstTrack;
-            session.Sequence    = alcSes.sessionSequence;
-            session.EndSector   = endingTrack.startLba + endingTrackExtra.sectors - 1;
-            session.EndTrack    = alcSes.lastTrack;
+
+            session.StartTrack = (ushort)sessionTracks[0];
+            session.Sequence   = alcSes.sessionSequence;
+            session.EndSector  = endingTrack.startLba + endingTrackExtra.sectors - 1;
+            session.EndTrack   = (ushort)sessionTracks[^1];
 
             Sessions.Add(session);
 
@@ -672,17 +692,6 @@ public sealed partial class Alcohol120
 
         _imageInfo.Application = "Alcohol 120%";
 
-        AaruLogging.Debug(MODULE_NAME, Localization.Data_filename_0, alcFile);
-
-        _alcImage = PluginRegister.Singleton.GetFilter(alcFile);
-
-        if(_alcImage == null)
-        {
-            AaruLogging.Error(Localization.Cannot_open_data_file);
-
-            return ErrorNumber.NoSuchFile;
-        }
-
         _imageInfo.ImageSize            = (ulong)_alcImage.DataForkLength;
         _imageInfo.CreationTime         = _alcImage.CreationTime;
         _imageInfo.LastModificationTime = _alcImage.LastWriteTime;
@@ -742,6 +751,66 @@ public sealed partial class Alcohol120
         }
 
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Checks the tracks against the lead-out of their session and against the data file. Discs mastered against
+    ///     the CD specification can have tracks starting inside or after the lead-out, with lengths that do not make
+    ///     sense, and Alcohol 120% only stores what the drive could read of them. Tracks are truncated to the data the
+    ///     image holds, and those that have no data in the image are removed.
+    /// </summary>
+    void SanitizeTracks()
+    {
+        foreach(Session alcSes in _alcSessions.Values)
+        {
+            foreach(Track track in _alcTracks.Values.Where(t => t.point           >= alcSes.firstTrack &&
+                                                                t.point           <= alcSes.lastTrack  &&
+                                                                alcSes.sessionEnd > 0                  &&
+                                                                t.startLba        >= alcSes.sessionEnd))
+            {
+                AaruLogging.WriteLine(Localization.Alcohol_120_track_0_starts_at_1_after_the_lead_out_at_2,
+                                      track.point,
+                                      track.startLba,
+                                      alcSes.sessionEnd);
+            }
+        }
+
+        long fileLength = _alcImage.DataForkLength;
+
+        foreach(Track track in _alcTracks.Values.ToArray())
+        {
+            if(!_alcTrackExtras.TryGetValue(track.point, out TrackExtra extra) || track.sectorSize == 0) continue;
+
+            // The sector size in the track has already had the interleaved subchannel removed
+            long stride = track.sectorSize + (track.subMode == SubchannelMode.Interleaved ? 96 : 0);
+
+            long available = track.startOffset < (ulong)fileLength
+                                 ? (fileLength - (long)track.startOffset) / stride
+                                 : 0;
+
+            // The extra pregap of the first track, from faulty UltraISO images, is counted but not stored
+            long notStored = track.point == 1 && extra.pregap > 150 ? extra.pregap - 150 : 0;
+
+            if(extra.sectors - notStored <= available) continue;
+
+            if(available == 0)
+            {
+                AaruLogging.WriteLine(Localization.Alcohol_120_track_0_has_no_data_in_the_image_ignoring_it,
+                                      track.point);
+
+                _alcTracks.Remove(track.point);
+                _alcTrackExtras.Remove(track.point);
+
+                continue;
+            }
+
+            extra.sectors                = (uint)(available + notStored);
+            _alcTrackExtras[track.point] = extra;
+
+            AaruLogging.WriteLine(Localization.Alcohol_120_track_0_goes_past_the_end_of_the_image_truncating_it_to_1,
+                                  track.point,
+                                  extra.sectors);
+        }
     }
 
     /// <inheritdoc />
@@ -1040,6 +1109,12 @@ public sealed partial class Alcohol120
         if(alcTrack.startOffset >= pregapBytes) fileOffset = (long)(alcTrack.startOffset - pregapBytes);
 
         _imageStream = _alcImage.GetDataForkStream();
+
+        // Descriptors of discs mastered against the specification can point past the data that was dumped
+        if(fileOffset + (long)((sectorAddress + length) * (sectorOffset + sectorSize + sectorSkip)) >
+           _imageStream.Length)
+            return ErrorNumber.SectorNotFound;
+
         var br = new BinaryReader(_imageStream);
 
         br.BaseStream.Seek(fileOffset + (long)(sectorAddress * (sectorOffset + sectorSize + sectorSkip)),
@@ -1470,6 +1545,12 @@ public sealed partial class Alcohol120
         if(alcTrack.startOffset >= pregapBytes) fileOffset = (long)(alcTrack.startOffset - pregapBytes);
 
         _imageStream = _alcImage.GetDataForkStream();
+
+        // Descriptors of discs mastered against the specification can point past the data that was dumped
+        if(fileOffset + (long)((sectorAddress + length) * (sectorOffset + sectorSize + sectorSkip)) >
+           _imageStream.Length)
+            return ErrorNumber.SectorNotFound;
+
         var br = new BinaryReader(_imageStream);
 
         br.BaseStream.Seek(fileOffset + (long)(sectorAddress * (sectorOffset + sectorSize + sectorSkip)),
@@ -1598,6 +1679,11 @@ public sealed partial class Alcohol120
         if(alcTrack.startOffset >= pregapBytes) fileOffset = (long)(alcTrack.startOffset - pregapBytes);
 
         _imageStream = _alcImage.GetDataForkStream();
+
+        // Descriptors of discs mastered against the specification can point past the data that was dumped
+        if(fileOffset + (long)((sectorAddress + length) * (sectorSize + sectorSkip)) > _imageStream.Length)
+            return ErrorNumber.SectorNotFound;
+
         var br = new BinaryReader(_imageStream);
 
         br.BaseStream.Seek(fileOffset + (long)(sectorAddress * (sectorSize + sectorSkip)), SeekOrigin.Begin);
