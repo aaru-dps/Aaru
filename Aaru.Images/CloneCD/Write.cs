@@ -210,6 +210,11 @@ public sealed partial class CloneCd
             return false;
         }
 
+        uint singleSector = 1;
+
+        // Not stored in the image, nothing to write
+        if(SkipUnstoredSectors(ref sectorAddress, ref singleSector, out _)) return true;
+
         Track track = Tracks.FirstOrDefault(trk => sectorAddress >= trk.StartSector && sectorAddress <= trk.EndSector);
 
         if(track is null)
@@ -253,6 +258,20 @@ public sealed partial class CloneCd
             return false;
         }
 
+        if(length == 0 || data.Length % length != 0)
+        {
+            ErrorMessage = Localization.Incorrect_data_size;
+
+            return false;
+        }
+
+        int sectorSize = data.Length / (int)length;
+
+        // Not stored in the image, nothing to write
+        if(SkipUnstoredSectors(ref sectorAddress, ref length, out uint skipped)) return true;
+
+        if(skipped > 0) data = data[(int)(skipped * sectorSize)..];
+
         Track track = Tracks.FirstOrDefault(trk => sectorAddress >= trk.StartSector && sectorAddress <= trk.EndSector);
 
         if(track is null)
@@ -294,6 +313,7 @@ public sealed partial class CloneCd
         Tracks              = [];
         _trackSequenceCache = null;
         _trackRangeCache    = null;
+        _unstoredPregaps    = [];
 
         // Work on copies, the caller's tracks (that can be the input image's cached ones) must not be modified, and
         // calling this more than once with the same tracks must give the same layout
@@ -324,14 +344,23 @@ public sealed partial class CloneCd
         {
             Track newTrack = track;
 
+            // CloneCD does not store the pregap of the first track of each session after the first, the track
+            // starts at index 1 and the reader recreates the pregap
             if(newTrack.Session > 1)
             {
-                Track firstSessionTrack = tracks.FirstOrDefault(t => t.Session == newTrack.Session);
+                Track firstSessionTrack = tracks.Where(t => t.Session == newTrack.Session)
+                                                .OrderBy(static t => t.Sequence)
+                                                .FirstOrDefault();
 
-                if(firstSessionTrack?.Sequence == newTrack.Sequence && newTrack.Pregap >= 150)
+                if(firstSessionTrack?.Sequence == newTrack.Sequence)
                 {
-                    newTrack.Pregap      -= 150;
-                    newTrack.StartSector += 150;
+                    ulong index1 = TrackIndex1(newTrack);
+
+                    if(index1 > newTrack.StartSector)
+                        _unstoredPregaps.Add((newTrack.StartSector, index1 - 1));
+
+                    newTrack.StartSector = index1;
+                    newTrack.Pregap      = 0;
                 }
             }
 
@@ -513,6 +542,14 @@ public sealed partial class CloneCd
             return false;
         }
 
+        if(tag == SectorTagType.CdSectorSubchannel)
+        {
+            uint singleSector = 1;
+
+            // Not stored in the image, nothing to write
+            if(SkipUnstoredSectors(ref sectorAddress, ref singleSector, out _)) return true;
+        }
+
         Track track = Tracks.FirstOrDefault(trk => sectorAddress >= trk.StartSector && sectorAddress <= trk.EndSector);
 
         if(track is null)
@@ -606,6 +643,21 @@ public sealed partial class CloneCd
             ErrorMessage = Localization.Unsupported_feature;
 
             return false;
+        }
+
+        if(tag == SectorTagType.CdSectorSubchannel)
+        {
+            if(length == 0 || data.Length % 96 != 0)
+            {
+                ErrorMessage = Localization.Incorrect_data_size_for_subchannel;
+
+                return false;
+            }
+
+            // Not stored in the image, nothing to write
+            if(SkipUnstoredSectors(ref sectorAddress, ref length, out uint skipped)) return true;
+
+            if(skipped > 0) data = data[(int)(skipped * 96)..];
         }
 
         Track track = Tracks.FirstOrDefault(trk => sectorAddress >= trk.StartSector && sectorAddress <= trk.EndSector);

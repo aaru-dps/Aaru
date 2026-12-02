@@ -59,6 +59,7 @@ public sealed partial class CloneCd : IWritableOpticalImage
     IFilter                                   _subFilter;
     Stream                                    _subStream;
     Dictionary<byte, byte>                    _trackFlags;
+    List<(ulong Start, ulong End)>            _unstoredPregaps;
     string                                    _writingBaseName;
 
     public CloneCd() => _imageInfo = new ImageInfo

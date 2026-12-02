@@ -30,6 +30,9 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
+using Aaru.CommonTypes.Structs;
+
 namespace Aaru.Images;
 
 public sealed partial class CloneCd
@@ -38,4 +41,45 @@ public sealed partial class CloneCd
 
     static long MsfToLba((byte minute, byte second, byte frame) msf) =>
         msf.minute * 60 * 75 + msf.second * 75 + msf.frame - 150;
+
+    /// <summary>Gets the sector where index 1 of a track starts</summary>
+    /// <param name="track">Track</param>
+    /// <returns>Sector where index 1 starts</returns>
+    static ulong TrackIndex1(Track track)
+    {
+        if(track.Indexes?.TryGetValue(1, out int index1) == true && index1 >= 0 &&
+           (ulong)index1 >= track.StartSector && (ulong)index1 <= track.EndSector)
+            return (ulong)index1;
+
+        return track.StartSector + track.Pregap;
+    }
+
+    /// <summary>
+    ///     Skips the leading sectors of a write that fall in a pregap that CloneCD does not store, that of the first
+    ///     track of each session after the first
+    /// </summary>
+    /// <param name="sectorAddress">First sector to write, moved past the skipped sectors</param>
+    /// <param name="length">Sectors to write, reduced by the skipped sectors</param>
+    /// <param name="skipped">How many sectors were skipped</param>
+    /// <returns><c>true</c> if none of the sectors are stored in the image</returns>
+    bool SkipUnstoredSectors(ref ulong sectorAddress, ref uint length, out uint skipped)
+    {
+        skipped = 0;
+
+        if(_unstoredPregaps is null) return false;
+
+        foreach((ulong start, ulong end) in _unstoredPregaps)
+        {
+            if(sectorAddress < start || sectorAddress > end) continue;
+
+            skipped = (uint)Math.Min(length, end - sectorAddress + 1);
+
+            sectorAddress += skipped;
+            length        -= skipped;
+
+            return length == 0;
+        }
+
+        return false;
+    }
 }
