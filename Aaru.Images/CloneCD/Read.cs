@@ -97,20 +97,22 @@ public sealed partial class CloneCd
             Regex trkModeRegex   = TrackModeRegex();
             Regex trkIndexRegex  = TrackIndexRegex();
 
-            var                                     inCcd             = false;
-            var                                     inDisk            = false;
-            var                                     inSession         = false;
-            var                                     inEntry           = false;
-            var                                     inTrack           = false;
-            var                                     inCdText          = false;
-            var                                     cdtMs             = new MemoryStream();
-            int                                     minSession        = int.MaxValue;
-            int                                     maxSession        = int.MinValue;
-            var                                     currentEntry      = new FullTOC.TrackDataDescriptor();
-            byte                                    currentTrackEntry = 0;
-            Dictionary<byte, int>                   trackModes        = new();
-            Dictionary<byte, Dictionary<byte, int>> trackIndexes      = new();
-            List<FullTOC.TrackDataDescriptor>       entries           = [];
+            var                                     inCcd               = false;
+            var                                     inDisk              = false;
+            var                                     inSession           = false;
+            var                                     inEntry             = false;
+            var                                     inTrack             = false;
+            var                                     inCdText            = false;
+            var                                     cdtMs               = new MemoryStream();
+            int                                     minSession          = int.MaxValue;
+            int                                     maxSession          = int.MinValue;
+            var                                     currentEntry        = new FullTOC.TrackDataDescriptor();
+            byte                                    currentTrackEntry   = 0;
+            byte                                    currentSessionEntry = 0;
+            Dictionary<byte, int>                   sessionPregapModes  = new();
+            Dictionary<byte, int>                   trackModes          = new();
+            Dictionary<byte, Dictionary<byte, int>> trackIndexes        = new();
+            List<FullTOC.TrackDataDescriptor>       entries             = [];
             _scrambled = false;
             _catalog   = null;
 
@@ -163,6 +165,8 @@ public sealed partial class CloneCd
                     inCdText  = cdtIdMatch.Success;
 
                     if(inTrack) currentTrackEntry = Convert.ToByte(trackIdMatch.Groups["number"].Value, 10);
+
+                    if(inSession) currentSessionEntry = Convert.ToByte(sessIdMatch.Groups["number"].Value, 10);
                 }
                 else
                 {
@@ -239,7 +243,12 @@ public sealed partial class CloneCd
                         Match sessSubcMatch = sessSubcRegex.Match(line);
 
                         if(sessPregMatch.Success)
+                        {
                             AaruLogging.Debug(MODULE_NAME, Localization.Found_PreGapMode_at_line_0, lineNumber);
+
+                            sessionPregapModes[currentSessionEntry] =
+                                Convert.ToInt32(sessPregMatch.Groups["value"].Value, 10);
+                        }
                         else if(sessSubcMatch.Success)
                             AaruLogging.Debug(MODULE_NAME, Localization.Found_PreGapSubC_at_line_0, lineNumber);
                     }
@@ -414,7 +423,8 @@ public sealed partial class CloneCd
             var currentTrack        = new Track();
             var firstTrackInSession = true;
             Tracks = [];
-            ulong leadOutStart = 0;
+            ulong leadOutStart       = 0;
+            ulong hiddenTrackSectors = 0;
 
             _dataStream = _dataFilter.GetDataForkStream();
 
@@ -475,7 +485,15 @@ public sealed partial class CloneCd
                                         Session           = descriptor.SessionNumber
                                     };
 
-                                    if(descriptor.POINT == 1)
+                                    // Data before the first track is a hidden track (e.g. CD-i Ready, HTOA), stored as
+                                    // the pregap of the first track, it is split into its own track as dumped
+                                    if(descriptor.POINT == 1 && descriptor.SessionNumber == 1 &&
+                                       currentTrack.StartSector > 0)
+                                    {
+                                        hiddenTrackSectors      = currentTrack.StartSector;
+                                        currentTrack.Indexes[1] = (int)currentTrack.StartSector;
+                                    }
+                                    else if(descriptor.POINT == 1)
                                     {
                                         currentTrack.Pregap      = currentTrack.StartSector + 150;
                                         currentTrack.Indexes[0]  = -150;
@@ -565,6 +583,43 @@ public sealed partial class CloneCd
             {
                 currentTrack.EndSector = leadOutStart - 1;
                 Tracks.Add(currentTrack);
+            }
+
+            if(hiddenTrackSectors > 0)
+            {
+                // The session pregap mode is the mode of the hidden track
+                sessionPregapModes.TryGetValue(1, out int hiddenTrackMode);
+
+                var hiddenTrack = new Track
+                {
+                    BytesPerSector    = 2352,
+                    File              = _dataFilter.Filename,
+                    FileType          = _scrambled ? "SCRAMBLED" : "BINARY",
+                    Filter            = _dataFilter,
+                    RawBytesPerSector = 2352,
+                    Sequence          = 0,
+                    Session           = 1,
+                    StartSector       = 0,
+                    EndSector         = hiddenTrackSectors - 1,
+                    Pregap            = 150,
+                    Type              = hiddenTrackMode == 0 ? TrackType.Audio : TrackType.Data
+                };
+
+                hiddenTrack.Indexes[0] = -150;
+                hiddenTrack.Indexes[1] = 0;
+
+                _trackFlags.TryAdd(0, (byte)(hiddenTrack.Type == TrackType.Audio ? 0 : CdFlags.DataTrack));
+
+                if(_subFilter != null)
+                {
+                    hiddenTrack.SubchannelFile   = _subFilter.Filename;
+                    hiddenTrack.SubchannelFilter = _subFilter;
+                    hiddenTrack.SubchannelType   = TrackSubchannelType.Raw;
+                }
+                else
+                    hiddenTrack.SubchannelType = TrackSubchannelType.None;
+
+                Tracks.Add(hiddenTrack);
             }
 
             Track[] tmpTracks = Tracks.OrderBy(static t => t.Sequence).ToArray();
@@ -850,7 +905,9 @@ public sealed partial class CloneCd
             // TODO: Check format
             _cdtext = cdtMs.ToArray();
 
-            if(!data && !firstData)
+            if(hiddenTrackSectors > 0 && firstData && !data)
+                _imageInfo.MediaType = MediaType.CDIREADY;
+            else if(!data && !firstData)
                 _imageInfo.MediaType = MediaType.CDDA;
             else if(firstAudio && data && Sessions.Count > 1 && mode2)
                 _imageInfo.MediaType = MediaType.CDPLUS;
