@@ -56,8 +56,10 @@ public static class CdGraphics
     public const byte MODE_TV_GRAPHICS       = 0x09;
     /// <summary>Mode and item of extended TV graphics (CD+EG) packs</summary>
     public const byte MODE_EXTENDED_GRAPHICS = 0x0A;
-    /// <summary>Mode and item of MIDI (CD+MIDI) packs</summary>
-    public const byte MODE_MIDI              = 0x38;
+    /// <summary>Mode and item of MIDI (CD+MIDI) packs, mode 3 item 0 in IEC 60908</summary>
+    public const byte MODE_MIDI              = 0x18;
+    /// <summary>Mode and item of user mode packs, mode 7 item 0 in IEC 60908</summary>
+    public const byte MODE_USER              = 0x38;
 
     const int SYMBOL_MASK = 0x3F;
 
