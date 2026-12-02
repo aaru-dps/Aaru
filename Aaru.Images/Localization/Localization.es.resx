@@ -3264,4 +3264,25 @@
     <data name="Found_hidden_track_of_0_sectors_before_first_track" xml:space="preserve">
     <value>Encontrada pista oculta de {0} sectores antes de la primera pista</value>
   </data>
+    <data name="Backing_filename_is_outside_the_header" xml:space="preserve">
+    <value>El nombre del fichero de respaldo está fuera de la cabecera de la imagen</value>
+  </data>
+    <data name="Backing_filename_is_too_long" xml:space="preserve">
+    <value>El nombre del fichero de respaldo es demasiado largo</value>
+  </data>
+    <data name="Cannot_find_backing_file_0" xml:space="preserve">
+    <value>No se puede encontrar el fichero de respaldo {0}</value>
+  </data>
+    <data name="Error_0_opening_backing_file_1" xml:space="preserve">
+    <value>Error {0} abriendo el fichero de respaldo {1}</value>
+  </data>
+    <data name="Too_many_nested_backing_files" xml:space="preserve">
+    <value>Demasiados ficheros de respaldo anidados, la cadena de respaldo puede tener un bucle</value>
+  </data>
+    <data name="Backing_file_0" xml:space="preserve">
+    <value>Fichero de respaldo: {0}</value>
+  </data>
+    <data name="Backing_file_format_not_recognized_reading_as_raw" xml:space="preserve">
+    <value>Formato del fichero de respaldo no reconocido, leyéndolo como crudo</value>
+  </data>
 </root>

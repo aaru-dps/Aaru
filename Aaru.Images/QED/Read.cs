@@ -114,11 +114,14 @@ public sealed partial class Qed
             return ErrorNumber.InvalidArgument;
         }
 
+        _backingImage  = null;
+        _backingStream = null;
+
         if((_qHdr.features & QED_FEATURE_BACKING_FILE) == QED_FEATURE_BACKING_FILE)
         {
-            AaruLogging.Error(Localization.Differencing_images_not_yet_supported);
+            ErrorNumber errno = OpenBackingFile(imageFilter, stream);
 
-            return ErrorNumber.NotImplemented;
+            if(errno != ErrorNumber.NoError) return errno;
         }
 
         _clusterSectors = _qHdr.cluster_size                    / 512;
@@ -213,10 +216,17 @@ public sealed partial class Qed
             return ErrorNumber.InvalidArgument;
         }
 
-        // TODO: Implement differential images
+        buffer = new byte[512];
+        ErrorNumber backingErrno;
+
+        // Clusters not allocated in this image are read from the backing file
         if(_l1Table[l1Off] == 0)
         {
-            buffer = new byte[512];
+            backingErrno = ReadBacking(byteAddress, buffer);
+
+            if(backingErrno != ErrorNumber.NoError) return backingErrno;
+
+            CacheSector(sectorAddress, buffer);
 
             return ErrorNumber.NoError;
         }
@@ -241,10 +251,14 @@ public sealed partial class Qed
 
         ulong offset = l2Table[l2Off];
 
-        buffer = new byte[512];
-
         // 0 is unallocated and 1 is a zero cluster, both before masking
-        if(offset != 0 && offset != 1)
+        if(offset == 0)
+        {
+            backingErrno = ReadBacking(byteAddress, buffer);
+
+            if(backingErrno != ErrorNumber.NoError) return backingErrno;
+        }
+        else if(offset != 1)
         {
             offset &= offsetMask;
 
@@ -262,9 +276,7 @@ public sealed partial class Qed
             Array.Copy(cluster, (int)(byteAddress & _sectorMask), buffer, 0, 512);
         }
 
-        if(_sectorCache.Count >= MAX_CACHED_SECTORS) _sectorCache.Clear();
-
-        _sectorCache.Add(sectorAddress, buffer);
+        CacheSector(sectorAddress, buffer);
 
         return ErrorNumber.NoError;
     }

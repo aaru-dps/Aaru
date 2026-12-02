@@ -34,6 +34,14 @@ namespace Aaru.Images;
 
 public sealed partial class Qed
 {
+    /// <summary>Caches a read sector, emptying the cache when full</summary>
+    void CacheSector(ulong sectorAddress, byte[] buffer)
+    {
+        if(_sectorCache.Count >= MAX_CACHED_SECTORS) _sectorCache.Clear();
+
+        _sectorCache.Add(sectorAddress, buffer);
+    }
+
     static bool IsPowerOfTwo(uint x)
     {
         while((x & 1) == 0 && x > 1) x >>= 1;

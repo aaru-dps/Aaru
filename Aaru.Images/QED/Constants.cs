@@ -54,4 +54,11 @@ public sealed partial class Qed
     const uint MAX_CACHED_SECTORS   = MAX_CACHE_SIZE / 512;
     const uint DEFAULT_CLUSTER_SIZE = 65536;
     const uint DEFAULT_TABLE_SIZE   = 4;
+
+    /// <summary>Longest backing filename QEMU reads, PATH_MAX including the terminating NUL</summary>
+    const uint MAX_BACKING_FILENAME = 4096;
+    /// <summary>Deepest backing chain that will be opened</summary>
+    const int MAX_BACKING_DEPTH = 16;
+    /// <summary>Id of the raw image plugin, which is only used when nothing else recognizes the backing file</summary>
+    const string RAW_PLUGIN_ID = "12345678-AAAA-BBBB-CCCC-123456789000";
 }

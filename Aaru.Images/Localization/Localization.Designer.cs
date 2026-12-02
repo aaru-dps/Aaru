@@ -5067,6 +5067,48 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string Backing_filename_is_outside_the_header {
+            get {
+                return ResourceManager.GetString("Backing_filename_is_outside_the_header", resourceCulture);
+            }
+        }
+
+        internal static string Backing_filename_is_too_long {
+            get {
+                return ResourceManager.GetString("Backing_filename_is_too_long", resourceCulture);
+            }
+        }
+
+        internal static string Cannot_find_backing_file_0 {
+            get {
+                return ResourceManager.GetString("Cannot_find_backing_file_0", resourceCulture);
+            }
+        }
+
+        internal static string Error_0_opening_backing_file_1 {
+            get {
+                return ResourceManager.GetString("Error_0_opening_backing_file_1", resourceCulture);
+            }
+        }
+
+        internal static string Too_many_nested_backing_files {
+            get {
+                return ResourceManager.GetString("Too_many_nested_backing_files", resourceCulture);
+            }
+        }
+
+        internal static string Backing_file_0 {
+            get {
+                return ResourceManager.GetString("Backing_file_0", resourceCulture);
+            }
+        }
+
+        internal static string Backing_file_format_not_recognized_reading_as_raw {
+            get {
+                return ResourceManager.GetString("Backing_file_format_not_recognized_reading_as_raw", resourceCulture);
+            }
+        }
+
         internal static string Differencing_images_not_yet_supported {
             get {
                 return ResourceManager.GetString("Differencing_images_not_yet_supported", resourceCulture);

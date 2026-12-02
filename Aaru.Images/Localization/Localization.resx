@@ -3286,4 +3286,25 @@
     <data name="Found_hidden_track_of_0_sectors_before_first_track" xml:space="preserve">
     <value>Found hidden track of {0} sectors before the first track</value>
   </data>
+    <data name="Backing_filename_is_outside_the_header" xml:space="preserve">
+    <value>Backing filename is outside the image header</value>
+  </data>
+    <data name="Backing_filename_is_too_long" xml:space="preserve">
+    <value>Backing filename is too long</value>
+  </data>
+    <data name="Cannot_find_backing_file_0" xml:space="preserve">
+    <value>Cannot find backing file {0}</value>
+  </data>
+    <data name="Error_0_opening_backing_file_1" xml:space="preserve">
+    <value>Error {0} opening backing file {1}</value>
+  </data>
+    <data name="Too_many_nested_backing_files" xml:space="preserve">
+    <value>Too many nested backing files, the backing chain may be looping</value>
+  </data>
+    <data name="Backing_file_0" xml:space="preserve">
+    <value>Backing file: {0}</value>
+  </data>
+    <data name="Backing_file_format_not_recognized_reading_as_raw" xml:space="preserve">
+    <value>Backing file format not recognized, reading it as raw</value>
+  </data>
 </root>
