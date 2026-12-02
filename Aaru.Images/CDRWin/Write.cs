@@ -41,6 +41,7 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs;
 using Aaru.Logging;
 using Track = Aaru.CommonTypes.Structs.Track;
+using TrackType = Aaru.CommonTypes.Enums.TrackType;
 
 namespace Aaru.Images;
 
@@ -447,6 +448,31 @@ public sealed partial class CdrWin
             foreach(FileStream oldTrack in _writingStreams.Select(static t => t.Value).Distinct())
                 oldTrack.Close();
 
+        // A hidden track (track 0) can only be stored as the INDEX 00 of track 1, so it must be contiguous to it and
+        // of the same kind, as a cuesheet track has a single mode for all its indexes.
+        Track hiddenTrack = tracks.FirstOrDefault(static t => t.Sequence == 0);
+        Track firstTrack  = tracks.FirstOrDefault(static t => t.Sequence == 1);
+
+        if(hiddenTrack != null)
+        {
+            if(firstTrack                == null                ||
+               firstTrack.Session        != hiddenTrack.Session ||
+               hiddenTrack.EndSector + 1 != firstTrack.StartSector)
+            {
+                ErrorMessage = Localization.Hidden_track_must_be_followed_by_first_track;
+
+                return false;
+            }
+
+            if(hiddenTrack.Type == TrackType.Audio != (firstTrack.Type == TrackType.Audio) ||
+               hiddenTrack.RawBytesPerSector       != firstTrack.RawBytesPerSector)
+            {
+                ErrorMessage = Localization.Hidden_track_must_be_same_type_as_first_track;
+
+                return false;
+            }
+        }
+
         _writingTracks         = [];
         _trackSequenceCache    = null;
         _trackRangeCache       = null;
@@ -454,11 +480,22 @@ public sealed partial class CdrWin
 
         foreach(Track track in tracks.OrderBy(static t => t.Sequence))
         {
+            // The hidden track is stored at the beginning of the first track's file
+            uint fileSequence = track.Sequence == 0 ? 1 : track.Sequence;
+
             track.File = _separateTracksWriting
-                             ? _writingBaseName + $"_track{track.Sequence:D2}.bin"
+                             ? _writingBaseName + $"_track{fileSequence:D2}.bin"
                              : _writingBaseName + ".bin";
 
-            track.FileOffset = _separateTracksWriting ? 0 : track.StartSector * 2352;
+            if(_separateTracksWriting)
+            {
+                track.FileOffset = track.Sequence == 1 && hiddenTrack != null
+                                       ? (track.StartSector - hiddenTrack.StartSector) * 2352
+                                       : 0;
+            }
+            else
+                track.FileOffset = track.StartSector * 2352;
+
             _writingTracks.Add(track);
         }
 
@@ -466,7 +503,7 @@ public sealed partial class CdrWin
 
         if(_separateTracksWriting)
         {
-            foreach(Track track in _writingTracks)
+            foreach(Track track in _writingTracks.Where(static t => t.Sequence != 0))
             {
                 _writingStreams.Add(track.Sequence,
                                     new FileStream(track.File,
@@ -474,6 +511,8 @@ public sealed partial class CdrWin
                                                    FileAccess.ReadWrite,
                                                    FileShare.None));
             }
+
+            if(hiddenTrack != null) _writingStreams.Add(0, _writingStreams[1]);
         }
         else
         {
@@ -500,7 +539,7 @@ public sealed partial class CdrWin
 
         if(_separateTracksWriting)
         {
-            foreach(FileStream writingStream in _writingStreams.Values)
+            foreach(FileStream writingStream in _writingStreams.Values.Distinct())
             {
                 writingStream.Flush();
                 writingStream.Close();
@@ -568,23 +607,12 @@ public sealed partial class CdrWin
         if(!_separateTracksWriting)
             _descriptorStream.WriteLine("FILE \"{0}\" BINARY", Path.GetFileName(_writingStreams.First().Value.Name));
 
-        Track trackZero = null;
+        Track trackZero = _writingTracks.FirstOrDefault(static t => t.Sequence == 0);
 
         foreach(Track track in _writingTracks)
         {
-            switch(track.Sequence)
-            {
-                // You should not be able to write CD-i Ready as this format, but just in case
-                case 0 when _imageInfo.MediaType != MediaType.CDIREADY:
-                    trackZero = track;
-
-                    continue;
-                case 1 when trackZero != null && !track.Indexes.ContainsKey(0):
-                    track.StartSector = trackZero.StartSector;
-                    track.Pregap      = (ulong)track.Indexes[1] - track.StartSector;
-
-                    break;
-            }
+            // The hidden track is stored as the INDEX 00 of the first track, as other software does
+            if(track.Sequence == 0) continue;
 
             if(track.Session > currentSession) _descriptorStream.WriteLine("REM SESSION {0}", ++currentSession);
 
@@ -612,7 +640,25 @@ public sealed partial class CdrWin
                     _descriptorStream.WriteLine("    ISRC {0}", isrc);
             }
 
-            if(track.Pregap > 0 && _isCd)
+            if(track.Sequence == 1 && trackZero != null)
+            {
+                // File offsets are always 2352 bytes per sector, and are relative to the file start
+                (byte minute, byte second, byte frame) hiddenMsf = LbaToMsf(trackZero.FileOffset / 2352);
+                msf = LbaToMsf(track.FileOffset / 2352);
+
+                _descriptorStream.WriteLine("    INDEX {0:D2} {1:D2}:{2:D2}:{3:D2}",
+                                            0,
+                                            hiddenMsf.minute,
+                                            hiddenMsf.second,
+                                            hiddenMsf.frame);
+
+                _descriptorStream.WriteLine("    INDEX {0:D2} {1:D2}:{2:D2}:{3:D2}",
+                                            1,
+                                            msf.minute,
+                                            msf.second,
+                                            msf.frame);
+            }
+            else if(track.Pregap > 0 && _isCd)
             {
                 if(track.Sequence > _writingTracks.Where(t => t.Session == track.Session).Min(static t => t.Sequence))
                 {

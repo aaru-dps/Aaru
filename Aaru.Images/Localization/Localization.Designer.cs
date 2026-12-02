@@ -6525,5 +6525,23 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("ZSO_Format", resourceCulture);
             }
         }
+
+        internal static string Hidden_track_must_be_same_type_as_first_track {
+            get {
+                return ResourceManager.GetString("Hidden_track_must_be_same_type_as_first_track", resourceCulture);
+            }
+        }
+
+        internal static string Hidden_track_must_be_followed_by_first_track {
+            get {
+                return ResourceManager.GetString("Hidden_track_must_be_followed_by_first_track", resourceCulture);
+            }
+        }
+
+        internal static string Found_hidden_track_of_0_sectors_before_first_track {
+            get {
+                return ResourceManager.GetString("Found_hidden_track_of_0_sectors_before_first_track", resourceCulture);
+            }
+        }
     }
 }

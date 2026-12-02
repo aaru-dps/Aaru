@@ -3252,4 +3252,13 @@
     <data name="ZSO_Format" xml:space="preserve">
         <value>codestation ISO Comprimido (ZSO)</value>
     </data>
+    <data name="Hidden_track_must_be_same_type_as_first_track" xml:space="preserve">
+    <value>La pista oculta debe ser del mismo tipo que la primera pista para poder guardarse en una hoja CUE</value>
+  </data>
+    <data name="Hidden_track_must_be_followed_by_first_track" xml:space="preserve">
+    <value>La pista oculta debe ir seguida inmediatamente de la primera pista de la primera sesión</value>
+  </data>
+    <data name="Found_hidden_track_of_0_sectors_before_first_track" xml:space="preserve">
+    <value>Encontrada pista oculta de {0} sectores antes de la primera pista</value>
+  </data>
 </root>

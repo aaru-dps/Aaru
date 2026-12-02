@@ -32,6 +32,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
 using Aaru.CommonTypes.Enums;
@@ -59,7 +60,8 @@ public sealed partial class CdrWin
                                                            OpticalImageCapabilities.CanStoreMultipleTracks |
                                                            OpticalImageCapabilities.CanStoreNotCdSessions  |
                                                            OpticalImageCapabilities.CanStoreNotCdTracks    |
-                                                           OpticalImageCapabilities.CanStoreIndexes;
+                                                           OpticalImageCapabilities.CanStoreIndexes        |
+                                                           OpticalImageCapabilities.CanStoreHiddenTracks;
 
     /// <inheritdoc />
 
@@ -160,6 +162,45 @@ public sealed partial class CdrWin
                     aaruTrack.Indexes?.Clear();
                 }
 
+                // Split the hidden track stored as INDEX 00 of the first track into its own track, as dumped
+                if(aaruTrack.Sequence == 1 && _hiddenTrackSectors > 0)
+                {
+                    ulong hiddenBytes = _hiddenTrackSectors * (ulong)cdrTrack.Bps;
+
+                    var hiddenTrack = new Track
+                    {
+                        Description       = aaruTrack.Description,
+                        Pregap            = 150,
+                        Session           = aaruTrack.Session,
+                        Sequence          = 0,
+                        Type              = aaruTrack.Type,
+                        File              = aaruTrack.File,
+                        Filter            = aaruTrack.Filter,
+                        FileOffset        = aaruTrack.FileOffset,
+                        FileType          = aaruTrack.FileType,
+                        RawBytesPerSector = aaruTrack.RawBytesPerSector,
+                        BytesPerSector    = aaruTrack.BytesPerSector,
+                        StartSector       = aaruTrack.StartSector,
+                        EndSector         = aaruTrack.StartSector + _hiddenTrackSectors - 1,
+                        SubchannelFilter  = aaruTrack.SubchannelFilter,
+                        SubchannelFile    = aaruTrack.SubchannelFile,
+                        SubchannelOffset  = aaruTrack.SubchannelOffset,
+                        SubchannelType    = aaruTrack.SubchannelType
+                    };
+
+                    hiddenTrack.Indexes[0] = -150;
+                    hiddenTrack.Indexes[1] = (int)hiddenTrack.StartSector;
+
+                    aaruTrack.StartSector += _hiddenTrackSectors;
+                    aaruTrack.Pregap      =  0;
+                    aaruTrack.FileOffset  += hiddenBytes;
+                    aaruTrack.Indexes.Remove(0);
+
+                    if(aaruTrack.SubchannelType != TrackSubchannelType.None) aaruTrack.SubchannelOffset += hiddenBytes;
+
+                    tracks.Add(hiddenTrack);
+                }
+
                 tracks.Add(aaruTrack);
                 previousStartSector = aaruTrack.EndSector + 1;
             }
@@ -169,7 +210,15 @@ public sealed partial class CdrWin
     }
 
     /// <inheritdoc />
-    public List<Session> Sessions => _discImage.Sessions;
+    public List<Session> Sessions => _hiddenTrackSectors == 0
+                                         ? _discImage.Sessions
+                                         : _discImage.Sessions.Select(static s =>
+                                                      {
+                                                          if(s.StartTrack == 1) s.StartTrack = 0;
+
+                                                          return s;
+                                                      })
+                                                     .ToList();
 
     /// <inheritdoc />
     public List<DumpHardware> DumpHardware { get; private set; }

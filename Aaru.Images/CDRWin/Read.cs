@@ -1530,6 +1530,25 @@ public sealed partial class CdrWin
                 return ErrorNumber.InvalidArgument;
             }
 
+            // Data before the INDEX 01 of the first track is a hidden track (e.g. HTOA), as written by other software
+            _hiddenTrackSectors = 0;
+            CdrWinTrack firstCueTrack = _discImage.Tracks.FirstOrDefault(static t => t.Sequence == 1);
+
+            if(_isCd                                                     &&
+               _lostPregap == 0                                          &&
+               !_discImage.IsRedumpGigadisc                              &&
+               firstCueTrack?.Session == 1                               &&
+               firstCueTrack.Indexes.TryGetValue(0, out int hiddenStart) &&
+               firstCueTrack.Indexes.TryGetValue(1, out int firstStart)  &&
+               firstStart > hiddenStart)
+            {
+                _hiddenTrackSectors = (uint)(firstStart - hiddenStart);
+
+                AaruLogging.Debug(MODULE_NAME,
+                                  Localization.Found_hidden_track_of_0_sectors_before_first_track,
+                                  _hiddenTrackSectors);
+            }
+
             if(_discImage.Tracks.All(static t => t.Isrc == null))
                 _imageInfo.ReadableSectorTags.Remove(SectorTagType.CdTrackIsrc);
 
@@ -1643,6 +1662,78 @@ public sealed partial class CdrWin
         }
     }
 
+    /// <inheritdoc />
+    public ErrorNumber ReadSectors(ulong              sectorAddress, uint length, uint track, out byte[] buffer,
+                                   out SectorStatus[] sectorStatus)
+    {
+        if(MapHiddenTrack(ref sectorAddress, length, ref track))
+            return ReadSectorsInternal(sectorAddress, length, track, out buffer, out sectorStatus);
+
+        buffer       = null;
+        sectorStatus = null;
+
+        return ErrorNumber.OutOfRange;
+    }
+
+    /// <inheritdoc />
+    public ErrorNumber ReadSectorsTag(ulong      sectorAddress, uint length, uint track, SectorTagType tag,
+                                      out byte[] buffer)
+    {
+        // For these tags the sector address is the track number, and the hidden track shares the first track's
+        if(tag is SectorTagType.CdTrackFlags or SectorTagType.CdTrackIsrc)
+        {
+            if(_hiddenTrackSectors > 0 && sectorAddress == 0) sectorAddress = 1;
+
+            return ReadSectorsTagInternal(sectorAddress, length, track, tag, out buffer);
+        }
+
+        if(MapHiddenTrack(ref sectorAddress, length, ref track))
+            return ReadSectorsTagInternal(sectorAddress, length, track, tag, out buffer);
+
+        buffer = null;
+
+        return ErrorNumber.OutOfRange;
+    }
+
+    /// <inheritdoc />
+    public ErrorNumber ReadSectorsLong(ulong              sectorAddress, uint length, uint track, out byte[] buffer,
+                                       out SectorStatus[] sectorStatus)
+    {
+        if(MapHiddenTrack(ref sectorAddress, length, ref track))
+            return ReadSectorsLongInternal(sectorAddress, length, track, out buffer, out sectorStatus);
+
+        buffer       = null;
+        sectorStatus = null;
+
+        return ErrorNumber.OutOfRange;
+    }
+
+    /// <summary>
+    ///     Converts an address relative to a track as exposed in <see cref="Tracks" /> to an address relative to the
+    ///     cuesheet track, as the hidden track is stored as the INDEX 00 of the first track
+    /// </summary>
+    /// <returns><c>false</c> if the requested sectors go beyond the end of the hidden track</returns>
+    bool MapHiddenTrack(ref ulong sectorAddress, uint length, ref uint track)
+    {
+        if(_hiddenTrackSectors == 0) return true;
+
+        switch(track)
+        {
+            case 0:
+                if(sectorAddress + length > _hiddenTrackSectors) return false;
+
+                track = 1;
+
+                return true;
+            case 1:
+                sectorAddress += _hiddenTrackSectors;
+
+                return true;
+            default:
+                return true;
+        }
+    }
+
     void EnsureTrackCaches()
     {
         if(_trackSequenceCache != null && _trackRangeCache != null) return;
@@ -1677,7 +1768,7 @@ public sealed partial class CdrWin
         foreach((ulong start, ulong end, uint sequence) in _trackRangeCache)
         {
             if(sectorAddress >= start && sectorAddress < end)
-                return ReadSectors(sectorAddress - start, length, sequence, out buffer, out _);
+                return ReadSectorsInternal(sectorAddress - start, length, sequence, out buffer, out _);
         }
 
         return ErrorNumber.SectorNotFound;
@@ -1699,15 +1790,15 @@ public sealed partial class CdrWin
         foreach((ulong start, ulong end, uint sequence) in _trackRangeCache)
         {
             if(sectorAddress >= start && sectorAddress < end)
-                return ReadSectorsTag(sectorAddress - start, length, sequence, tag, out buffer);
+                return ReadSectorsTagInternal(sectorAddress - start, length, sequence, tag, out buffer);
         }
 
         return ErrorNumber.SectorNotFound;
     }
 
-    /// <inheritdoc />
-    public ErrorNumber ReadSectors(ulong              sectorAddress, uint length, uint track, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
+    /// <summary>Reads sectors with an address relative to the start of the cuesheet track</summary>
+    ErrorNumber ReadSectorsInternal(ulong              sectorAddress, uint length, uint track, out byte[] buffer,
+                                    out SectorStatus[] sectorStatus)
     {
         buffer       = null;
         sectorStatus = null;
@@ -1805,11 +1896,11 @@ public sealed partial class CdrWin
 
                 ulong pregapPos = _lostPregap - sectorAddress;
 
-                ErrorNumber errno = ReadSectors(_lostPregap,
-                                                (uint)(length - pregapPos),
-                                                track,
-                                                out byte[] presentData,
-                                                out sectorStatus);
+                ErrorNumber errno = ReadSectorsInternal(_lostPregap,
+                                                        (uint)(length - pregapPos),
+                                                        track,
+                                                        out byte[] presentData,
+                                                        out sectorStatus);
 
                 if(errno != ErrorNumber.NoError) return errno;
 
@@ -1833,11 +1924,11 @@ public sealed partial class CdrWin
 
                 ulong pregapPos = (ulong)(aaruTrack.Indexes[1] - aaruTrack.Indexes[0]) - sectorAddress;
 
-                ErrorNumber errno = ReadSectors((ulong)(aaruTrack.Indexes[1] - aaruTrack.Indexes[0]),
-                                                (uint)(length                - pregapPos),
-                                                track,
-                                                out byte[] presentData,
-                                                out sectorStatus);
+                ErrorNumber errno = ReadSectorsInternal((ulong)(aaruTrack.Indexes[1] - aaruTrack.Indexes[0]),
+                                                        (uint)(length                - pregapPos),
+                                                        track,
+                                                        out byte[] presentData,
+                                                        out sectorStatus);
 
                 if(errno != ErrorNumber.NoError) return errno;
 
@@ -1887,9 +1978,9 @@ public sealed partial class CdrWin
         return ErrorNumber.NoError;
     }
 
-    /// <inheritdoc />
-    public ErrorNumber ReadSectorsTag(ulong      sectorAddress, uint length, uint track, SectorTagType tag,
-                                      out byte[] buffer)
+    /// <summary>Reads sectors with an address relative to the start of the cuesheet track</summary>
+    ErrorNumber ReadSectorsTagInternal(ulong      sectorAddress, uint length, uint track, SectorTagType tag,
+                                       out byte[] buffer)
     {
         buffer = null;
 
@@ -2090,11 +2181,11 @@ public sealed partial class CdrWin
 
                 ulong pregapPos = _lostPregap - sectorAddress;
 
-                ErrorNumber errno = ReadSectors(_lostPregap,
-                                                (uint)(length - pregapPos),
-                                                track,
-                                                out byte[] presentData,
-                                                out _);
+                ErrorNumber errno = ReadSectorsInternal(_lostPregap,
+                                                        (uint)(length - pregapPos),
+                                                        track,
+                                                        out byte[] presentData,
+                                                        out _);
 
                 if(errno != ErrorNumber.NoError) return errno;
 
@@ -2158,20 +2249,20 @@ public sealed partial class CdrWin
         foreach((ulong start, ulong end, uint sequence) in _trackRangeCache)
         {
             if(sectorAddress >= start && sectorAddress < end)
-                return ReadSectorsLong(sectorAddress - start, length, sequence, out buffer, out sectorStatus);
+                return ReadSectorsLongInternal(sectorAddress - start, length, sequence, out buffer, out sectorStatus);
         }
 
         return ErrorNumber.SectorNotFound;
     }
 
-    /// <inheritdoc />
-    public ErrorNumber ReadSectorsLong(ulong              sectorAddress, uint length, uint track, out byte[] buffer,
-                                       out SectorStatus[] sectorStatus)
+    /// <summary>Reads sectors with an address relative to the start of the cuesheet track</summary>
+    ErrorNumber ReadSectorsLongInternal(ulong              sectorAddress, uint length, uint track, out byte[] buffer,
+                                        out SectorStatus[] sectorStatus)
     {
         buffer       = null;
         sectorStatus = null;
 
-        if(!_isCd) return ReadSectors(sectorAddress, length, track, out buffer, out sectorStatus);
+        if(!_isCd) return ReadSectorsInternal(sectorAddress, length, track, out buffer, out sectorStatus);
 
         EnsureTrackCaches();
 
@@ -2249,11 +2340,11 @@ public sealed partial class CdrWin
 
                 ulong pregapPos = _lostPregap - sectorAddress;
 
-                ErrorNumber errno = ReadSectors(_lostPregap,
-                                                (uint)(length - pregapPos),
-                                                track,
-                                                out byte[] presentData,
-                                                out sectorStatus);
+                ErrorNumber errno = ReadSectorsInternal(_lostPregap,
+                                                        (uint)(length - pregapPos),
+                                                        track,
+                                                        out byte[] presentData,
+                                                        out sectorStatus);
 
                 if(errno != ErrorNumber.NoError) return errno;
 
@@ -2277,11 +2368,11 @@ public sealed partial class CdrWin
 
                 ulong pregapPos = (ulong)(aaruTrack.Indexes[1] - aaruTrack.Indexes[0]) - sectorAddress;
 
-                ErrorNumber errno = ReadSectorsLong((ulong)(aaruTrack.Indexes[1] - aaruTrack.Indexes[0]),
-                                                    (uint)(length                - pregapPos),
-                                                    track,
-                                                    out byte[] presentData,
-                                                    out sectorStatus);
+                ErrorNumber errno = ReadSectorsLongInternal((ulong)(aaruTrack.Indexes[1] - aaruTrack.Indexes[0]),
+                                                            (uint)(length                - pregapPos),
+                                                            track,
+                                                            out byte[] presentData,
+                                                            out sectorStatus);
 
                 if(errno != ErrorNumber.NoError) return errno;
 
@@ -2375,9 +2466,7 @@ public sealed partial class CdrWin
 
                 for(uint i = 0; i < length; i++)
                 {
-                    _sectorBuilder.ReconstructPrefix(fullSector,
-                                                     TrackType.CdMode2Formless,
-                                                     (long)(sectorAddress + i));
+                    _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode2Formless, (long)(sectorAddress + i));
 
                     Array.Copy(buffer,     i * 2336, fullSector, 16,       2336);
                     Array.Copy(fullSector, 0,        fullBuffer, i * 2352, 2352);

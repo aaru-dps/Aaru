@@ -3274,4 +3274,13 @@
     <data name="ZSO_Format" xml:space="preserve">
         <value>codestation's Compressed ISO (ZSO)</value>
     </data>
+    <data name="Hidden_track_must_be_same_type_as_first_track" xml:space="preserve">
+    <value>Hidden track must be the same type as the first track to be stored in a cuesheet</value>
+  </data>
+    <data name="Hidden_track_must_be_followed_by_first_track" xml:space="preserve">
+    <value>Hidden track must be immediately followed by the first track of the first session</value>
+  </data>
+    <data name="Found_hidden_track_of_0_sectors_before_first_track" xml:space="preserve">
+    <value>Found hidden track of {0} sectors before the first track</value>
+  </data>
 </root>

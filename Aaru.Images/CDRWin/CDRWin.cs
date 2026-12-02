@@ -50,6 +50,8 @@ public sealed partial class CdrWin : IWritableOpticalImage, IVerifiableImage
     CdrWinDisc                                _discImage;
     ImageInfo                                 _imageInfo;
     Stream                                    _imageStream;
+    /// <summary>Sectors of the hidden track stored as INDEX 00 of the first track</summary>
+    uint                                      _hiddenTrackSectors;
     bool                                      _isCd;
     uint                                      _lostPregap;
     bool                                      _negativeEnd;
