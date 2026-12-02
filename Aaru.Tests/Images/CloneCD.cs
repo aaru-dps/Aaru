@@ -1574,19 +1574,17 @@ public class CloneCD : OpticalMediaImageTest
             ]
         },
 
-#region These test images violate the specifications and are not expected to work yet
-
-        /*
+        // Mastered against the CD specification, starting at the second track
         new OpticalImageTestExpected
         {
             TestFile      = "test_disc_starts_at_track2.ccd",
             MediaType     = MediaType.CDROMXA,
             Sectors       = 62385,
-            MD5           = "6fa06c10561343438736a8d3d9a965ea",
-            LongMD5       = "c82d20702d31bc15bdc91f7e107862ae",
-            SubchannelMD5 = "976f4684da623c64acee464e9dca046e",
-            Tracks = new[]
-            {
+            Md5           = "fe3251238ed63e415ee31860a7cf4ee9",
+            LongMd5       = "7aa4f1b21e0bd3844d5c9c5e06bc51c0",
+            SubchannelMd5 = "43ec8982f93d7326f031f7e46dc10082",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
@@ -1598,13 +1596,17 @@ public class CloneCD : OpticalMediaImageTest
                 new TrackInfoTestExpected
                 {
                     Session = 2,
-                    Start   = 36939,
+                    Start   = 36789,
                     End     = 62384,
                     Pregap  = 150,
                     Flags   = 4
                 }
-            }
+            ]
         },
+
+#region These test images violate the specifications and are not expected to work yet
+
+        /*
         new OpticalImageTestExpected
         {
             TestFile      = "test_data_track_as_audio_fixed_sub.ccd",

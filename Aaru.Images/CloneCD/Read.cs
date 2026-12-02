@@ -507,8 +507,11 @@ public sealed partial class CloneCd
                                         hiddenTrackSectors      = currentTrack.StartSector;
                                         currentTrack.Indexes[1] = (int)currentTrack.StartSector;
                                     }
-                                    else if(descriptor.POINT == 1)
+                                    else if(descriptor.POINT == 1 ||
+                                            firstTrackInSession && currentTrack.StartSector < 150)
                                     {
+                                        // Discs mastered against the CD specification can start at a track other
+                                        // than the first, it is then the first track of the disc
                                         currentTrack.Pregap      = currentTrack.StartSector + 150;
                                         currentTrack.Indexes[0]  = -150;
                                         currentTrack.Indexes[1]  = (int)currentTrack.StartSector;
