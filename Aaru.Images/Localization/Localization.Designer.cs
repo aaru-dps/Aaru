@@ -5109,9 +5109,21 @@ namespace Aaru.Images {
             }
         }
 
-        internal static string Differencing_images_not_yet_supported {
+        internal static string Header_extension_too_large {
             get {
-                return ResourceManager.GetString("Differencing_images_not_yet_supported", resourceCulture);
+                return ResourceManager.GetString("Header_extension_too_large", resourceCulture);
+            }
+        }
+
+        internal static string Backing_format_name_too_long {
+            get {
+                return ResourceManager.GetString("Backing_format_name_too_long", resourceCulture);
+            }
+        }
+
+        internal static string Backing_format_0 {
+            get {
+                return ResourceManager.GetString("Backing_format_0", resourceCulture);
             }
         }
 

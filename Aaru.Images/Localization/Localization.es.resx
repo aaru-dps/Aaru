@@ -665,9 +665,6 @@
     <data name="Did_not_find_any_track" xml:space="preserve">
     <value>No se encontró ninguna pista.</value>
   </data>
-    <data name="Differencing_images_not_yet_supported" xml:space="preserve">
-    <value>Las imágenes diferenciales todavía no están soportadas</value>
-  </data>
     <data name="Digital_Research_DiskCopy_image_contains_a_disk_of_type_0" xml:space="preserve">
     <value>La imagen del DiskCopy de Digital Research contiene un disco de tipo {0}</value>
   </data>
@@ -3284,5 +3281,14 @@
   </data>
     <data name="Backing_file_format_not_recognized_reading_as_raw" xml:space="preserve">
     <value>Formato del fichero de respaldo no reconocido, leyéndolo como crudo</value>
+  </data>
+    <data name="Header_extension_too_large" xml:space="preserve">
+    <value>Extensión de la cabecera demasiado grande</value>
+  </data>
+    <data name="Backing_format_name_too_long" xml:space="preserve">
+    <value>Nombre del formato de respaldo demasiado largo</value>
+  </data>
+    <data name="Backing_format_0" xml:space="preserve">
+    <value>Formato de respaldo: {0}</value>
   </data>
 </root>

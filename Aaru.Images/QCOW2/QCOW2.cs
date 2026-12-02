@@ -42,6 +42,8 @@ namespace Aaru.Images;
 public sealed partial class Qcow2 : IWritableImage
 {
     const string               MODULE_NAME = "QCOW2 plugin";
+    /// <summary>Backing file of differencing images</summary>
+    QemuBackingFile            _backing;
     Dictionary<ulong, byte[]>  _clusterCache;
     int                        _clusterSectors;
     int                        _clusterSize;

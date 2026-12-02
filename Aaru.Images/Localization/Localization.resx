@@ -2541,9 +2541,6 @@
     <data name="AES_encrypted_images_not_yet_supported" xml:space="preserve">
     <value>AES encrypted images not yet supported</value>
   </data>
-    <data name="Differencing_images_not_yet_supported" xml:space="preserve">
-    <value>Differencing images not yet supported</value>
-  </data>
     <data name="Image_is_too_large" xml:space="preserve">
     <value>Image is too large</value>
   </data>
@@ -3306,5 +3303,14 @@
   </data>
     <data name="Backing_file_format_not_recognized_reading_as_raw" xml:space="preserve">
     <value>Backing file format not recognized, reading it as raw</value>
+  </data>
+    <data name="Header_extension_too_large" xml:space="preserve">
+    <value>Header extension too large</value>
+  </data>
+    <data name="Backing_format_name_too_long" xml:space="preserve">
+    <value>Backing format name too long</value>
+  </data>
+    <data name="Backing_format_0" xml:space="preserve">
+    <value>Backing format: {0}</value>
   </data>
 </root>

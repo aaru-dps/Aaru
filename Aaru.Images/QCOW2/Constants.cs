@@ -61,10 +61,18 @@ public sealed partial class Qcow2
     /// <summary>Bit 0 of a standard cluster descriptor, cluster reads as all zeros (v3)</summary>
     const ulong QCOW_ALL_ZEROS = 0x01;
 
-    const ulong QCOW_HEADER_EXTENSION_BACKING_FILE  = 0xE2792ACA;
-    const ulong QCOW_HEADER_EXTENSION_FEATURE_TABLE = 0x6803F857;
-    const ulong QCOW_HEADER_EXTENSION_BITMAPS       = 0x23852875;
+    const uint  QCOW_HEADER_EXTENSION_END            = 0x00000000;
+    const uint  QCOW_HEADER_EXTENSION_BACKING_FORMAT = 0xE2792ACA;
+    const uint  QCOW_HEADER_EXTENSION_FEATURE_TABLE  = 0x6803F857;
+    const uint  QCOW_HEADER_EXTENSION_BITMAPS        = 0x23852875;
 
     const int MAX_CACHE_SIZE     = 16777216;
     const int MAX_CACHED_SECTORS = MAX_CACHE_SIZE / 512;
+
+    /// <summary>Size of a version 2 header, where its header extensions start</summary>
+    const uint QCOW_VERSION2_HEADER_LENGTH = 72;
+    /// <summary>Longest backing filename QEMU reads</summary>
+    const ulong MAX_BACKING_FILENAME = 1023;
+    /// <summary>Size of QEMU's backing format buffer, including the terminating NUL</summary>
+    const uint MAX_BACKING_FORMAT = 16;
 }
