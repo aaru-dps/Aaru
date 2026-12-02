@@ -48,6 +48,8 @@ public sealed partial class Alcohol120 : IWritableOpticalImage
     Dictionary<int, Dictionary<int, Track>> _alcToc;
     Dictionary<int, TrackExtra>             _alcTrackExtras;
     Dictionary<int, Track>                  _alcTracks;
+    /// <summary>Sectors at the start of each track, in its pregap, that the image does not store</summary>
+    Dictionary<int, uint> _unstoredPregaps = [];
     byte[]                                  _bca;
     FileStream                              _descriptorStream;
     byte[]                                  _dmi;

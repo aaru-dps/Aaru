@@ -265,9 +265,9 @@ public class Alcohol120 : OpticalMediaImageTest
             TestFile      = "jaguarcd.mds",
             MediaType     = MediaType.CDDA,
             Sectors       = 243587,
-            Md5           = "1dee46e2fa0de388d1f225ab8fa6d0b4",
-            LongMd5       = "1dee46e2fa0de388d1f225ab8fa6d0b4",
-            SubchannelMd5 = "b765ee54404c081b6aa8e67181d04e17",
+            Md5           = "e20824bc6258d8434096c84548f1c4cf",
+            LongMd5       = "e20824bc6258d8434096c84548f1c4cf",
+            SubchannelMd5 = "6eb301c9c595db4c6caeb704d81956f6",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -365,9 +365,9 @@ public class Alcohol120 : OpticalMediaImageTest
             TestFile      = "pcengine.mds",
             MediaType     = MediaType.CD,
             Sectors       = 160956,
-            Md5           = "248ff28ea147ecdf0724fdfb0e59174a",
-            LongMd5       = "eb48e46f5bd085dd6f9936d89afe6e9b",
-            SubchannelMd5 = "42eea856ab1bbb04d16b1efed7c54d3f",
+            Md5           = "5b6adaf95f49596755845dff10f798fa",
+            LongMd5       = "063a229c0a30268651ee05e58c8f1285",
+            SubchannelMd5 = "2ab09561605f897bbe9ea2318c29013e",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -515,9 +515,9 @@ public class Alcohol120 : OpticalMediaImageTest
             TestFile      = "pcfx.mds",
             MediaType     = MediaType.CD,
             Sectors       = 246680,
-            Md5           = "64d6baf711d2e0f24499d284ac2bc580",
-            LongMd5       = "f0af56f9d093b214e1b7c9148a869eb3",
-            SubchannelMd5 = "e596bcd432f69758678cda1e04207de5",
+            Md5           = "2e872a5cfa43959183677398ede15c08",
+            LongMd5       = "ea7033c4afc09c8089ca9fd6ceab09b8",
+            SubchannelMd5 = "a9982d2f1904af13f03e83393ddeed3a",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -1099,9 +1099,9 @@ public class Alcohol120 : OpticalMediaImageTest
             TestFile      = "report_enhancedcd.mds",
             MediaType     = MediaType.CDPLUS,
             Sectors       = 303316,
-            Md5           = "7246ab63afe862677302929fb3514676",
-            LongMd5       = "797e7cb29028763ab827212d8630cb50",
-            SubchannelMd5 = "ceee6cf49071da484dd995c50a0b09fb",
+            Md5           = "9ec65152ed7efc8a3f34394841d1ac4a",
+            LongMd5       = "4d8b7079c606460154caf68ad18cf30b",
+            SubchannelMd5 = "e99ac4e5560c046f996d978df1d7ba30",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -1334,9 +1334,9 @@ public class Alcohol120 : OpticalMediaImageTest
             TestFile      = "test_enhancedcd.mds",
             MediaType     = MediaType.CDR,
             Sectors       = 59206,
-            Md5           = "947139fcc9924337f11040945ee8f1f7",
-            LongMd5       = "5d755e3ea7c66f81a381b9c59168107a",
-            SubchannelMd5 = "84cb28d835c25e51fdcb6c2291707786",
+            Md5           = "8ccdde6e7b7a017318c948bfeeb9077e",
+            LongMd5       = "bde3890f8a2690406530221dea7c033f",
+            SubchannelMd5 = "eb91992d2f18776e65e575a509fff952",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -1422,9 +1422,9 @@ public class Alcohol120 : OpticalMediaImageTest
             TestFile      = "test_multi_karaoke_sampler.mds",
             MediaType     = MediaType.CDROMXA,
             Sectors       = 329158,
-            Md5           = "064afaa489a2f402f42aaf9b546a3fef",
-            LongMd5       = "4d02563f72bdfbbf5a41bacf7a0fe916",
-            SubchannelMd5 = "e5e51af5f0a689f956ffc52df2949e71",
+            Md5           = "e8bd12d1531c942a5e15ea8e93ca3ba5",
+            LongMd5       = "80ab306823383ea788e29faa051bf0da",
+            SubchannelMd5 = "3f3b21cbbbd179e1a34b4f6d0fb5c96c",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -1683,9 +1683,9 @@ public class Alcohol120 : OpticalMediaImageTest
             TestFile      = "test_multisession.mds",
             MediaType     = MediaType.CDR,
             Sectors       = 51168,
-            Md5           = "236f95016ad395ba691517d35a05b767",
-            LongMd5       = "8c48c8951229fd083c1aafcb3e062f2b",
-            SubchannelMd5 = "5731d17924f9fa8934c1e1ac076c6259",
+            Md5           = "671f5b747692780a979b3c4b59b39597",
+            LongMd5       = "4171f86df9f3b8c277958324a48c54d8",
+            SubchannelMd5 = "cdaa34f80db0b3c12fb6f791c0d1335c",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -1803,9 +1803,9 @@ public class Alcohol120 : OpticalMediaImageTest
             TestFile      = "test_videocd.mds",
             MediaType     = MediaType.CDR,
             Sectors       = 48794,
-            Md5           = "ab3cf9dfcc3e79c57e11e4675655d5e2",
-            LongMd5       = "cadb31c693c0996f50ba47e262d84518",
-            SubchannelMd5 = "4da6d2891fc0f916c1d6cd6eebe4586a",
+            Md5           = "aed3e271a71243497e044d2a82607c26",
+            LongMd5       = "d364a861a2c5d76ed7075388ec27562f",
+            SubchannelMd5 = "9a090eee1e597e6bc6df8a27ec430737",
             Tracks =
             [
                 new TrackInfoTestExpected

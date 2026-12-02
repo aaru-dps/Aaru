@@ -403,7 +403,11 @@ public sealed partial class Alcohol120
             return ErrorNumber.NoSuchFile;
         }
 
-        if(!_isDvd) SanitizeTracks();
+        if(!_isDvd)
+        {
+            SanitizeTracks();
+            FindUnstoredPregaps();
+        }
 
         if(_header is { bcaLength: > 0, bcaOffset: > 0 } && _isDvd)
         {
@@ -828,6 +832,69 @@ public sealed partial class Alcohol120
         }
     }
 
+    /// <summary>
+    ///     Finds the pregaps the image does not store. Alcohol 120% stores the data of each track from index 1, so the
+    ///     pregap of every track after the first is missing, unless it is stored just before the track, as Aaru does.
+    ///     What is between the end of the previous track and the start of a track is what the image holds of its
+    ///     pregap.
+    /// </summary>
+    void FindUnstoredPregaps()
+    {
+        _unstoredPregaps = [];
+
+        Track[] byOffset = _alcTracks.Values.OrderBy(static t => t.startOffset).ToArray();
+
+        for(var i = 1; i < byOffset.Length; i++)
+        {
+            Track track    = byOffset[i];
+            Track previous = byOffset[i - 1];
+
+            if(!_alcTrackExtras.TryGetValue(track.point, out TrackExtra extra)          ||
+               !_alcTrackExtras.TryGetValue(previous.point, out TrackExtra previousExtra) ||
+               extra.pregap == 0                                                        ||
+               track.startLba < extra.pregap)
+                continue;
+
+            long stride         = track.sectorSize    + (track.subMode    == SubchannelMode.Interleaved ? 96 : 0);
+            long previousStride = previous.sectorSize + (previous.subMode == SubchannelMode.Interleaved ? 96 : 0);
+
+            // The extra pregap of the first track, from faulty UltraISO images, is counted but not stored
+            long previousSectors = previousExtra.sectors;
+
+            if(previous.point == 1 && previousExtra.pregap > 150) previousSectors -= previousExtra.pregap - 150;
+
+            long previousEnd  = (long)previous.startOffset + previousSectors * previousStride;
+            long storedPregap = Math.Clamp(((long)track.startOffset - previousEnd) / stride, 0, extra.pregap);
+
+            if(storedPregap < extra.pregap) _unstoredPregaps[track.point] = (uint)(extra.pregap - storedPregap);
+        }
+    }
+
+    /// <summary>
+    ///     Reads sectors of a track, leaving empty those at its start that are in a pregap the image does not store
+    /// </summary>
+    /// <param name="track">Track number</param>
+    /// <param name="fileOffset">Offset in the image of the first sector of the track</param>
+    /// <param name="sectorAddress">First sector to read, relative to the start of the track</param>
+    /// <param name="length">Sectors to read</param>
+    /// <param name="stride">Bytes each sector takes in the image</param>
+    /// <returns>The sectors, <paramref name="stride" /> bytes each</returns>
+    byte[] ReadStoredSectors(int track, long fileOffset, ulong sectorAddress, uint length, uint stride)
+    {
+        var  buffer   = new byte[stride * length];
+        uint unstored = 0;
+
+        if(_unstoredPregaps.TryGetValue(track, out uint pregap) && sectorAddress < pregap)
+            unstored = (uint)Math.Min(length, pregap - sectorAddress);
+
+        if(unstored == length) return buffer;
+
+        _imageStream.Seek(fileOffset + (long)((sectorAddress + unstored) * stride), SeekOrigin.Begin);
+        _imageStream.EnsureRead(buffer, (int)(unstored * stride), (int)((length - unstored) * stride));
+
+        return buffer;
+    }
+
     /// <inheritdoc />
     public ErrorNumber ReadDpm(out DataPositionMeasurement dpm)
     {
@@ -911,6 +978,9 @@ public sealed partial class Alcohol120
     /// <param name="sectorAddress">Sector address relative to the track</param>
     SectorStatus StatusOf(uint track, ulong sectorAddress)
     {
+        if(_unstoredPregaps.TryGetValue((int)track, out uint unstored) && sectorAddress < unstored)
+            return SectorStatus.NotDumped;
+
         if(_readErrors.Count == 0 || !_offsetMap.TryGetValue(track, out ulong trackStart)) return SectorStatus.Dumped;
 
         return _readErrors.Contains(trackStart + sectorAddress) ? SectorStatus.Errored : SectorStatus.Dumped;
@@ -1130,38 +1200,27 @@ public sealed partial class Alcohol120
            _imageStream.Length)
             return ErrorNumber.SectorNotFound;
 
-        var br = new BinaryReader(_imageStream);
-
-        br.BaseStream.Seek(fileOffset + (long)(sectorAddress * (sectorOffset + sectorSize + sectorSkip)),
-                           SeekOrigin.Begin);
+        uint   stride     = sectorOffset + sectorSize + sectorSkip;
+        byte[] rawSectors = ReadStoredSectors(alcTrack.point, fileOffset, sectorAddress, length, stride);
 
         if(mode2)
         {
             var mode2Ms = new MemoryStream((int)(sectorSize * length));
 
-            buffer = br.ReadBytes((int)((sectorSize + sectorSkip) * length));
-
             for(var i = 0; i < length; i++)
             {
                 var sector = new byte[sectorSize];
-                Array.Copy(buffer, (sectorSize + sectorSkip) * i, sector, 0, sectorSize);
+                Array.Copy(rawSectors, stride * i, sector, 0, sectorSize);
                 sector = Sector.GetUserDataFromMode2(sector);
                 mode2Ms.Write(sector, 0, sector.Length);
             }
 
             buffer = mode2Ms.ToArray();
         }
-        else if(sectorOffset == 0 && sectorSkip == 0)
-            buffer = br.ReadBytes((int)(sectorSize * length));
         else
         {
             for(var i = 0; i < length; i++)
-            {
-                br.BaseStream.Seek(sectorOffset, SeekOrigin.Current);
-                byte[] sector = br.ReadBytes((int)sectorSize);
-                br.BaseStream.Seek(sectorSkip, SeekOrigin.Current);
-                Array.Copy(sector, 0, buffer, i * sectorSize, sectorSize);
-            }
+                Array.Copy(rawSectors, stride * i + sectorOffset, buffer, i * sectorSize, sectorSize);
         }
 
         return ErrorNumber.NoError;
@@ -1566,23 +1625,11 @@ public sealed partial class Alcohol120
            _imageStream.Length)
             return ErrorNumber.SectorNotFound;
 
-        var br = new BinaryReader(_imageStream);
+        uint   stride     = sectorOffset + sectorSize + sectorSkip;
+        byte[] rawSectors = ReadStoredSectors(alcTrack.point, fileOffset, sectorAddress, length, stride);
 
-        br.BaseStream.Seek(fileOffset + (long)(sectorAddress * (sectorOffset + sectorSize + sectorSkip)),
-                           SeekOrigin.Begin);
-
-        if(sectorOffset == 0 && sectorSkip == 0)
-            buffer = br.ReadBytes((int)(sectorSize * length));
-        else
-        {
-            for(var i = 0; i < length; i++)
-            {
-                br.BaseStream.Seek(sectorOffset, SeekOrigin.Current);
-                byte[] sector = br.ReadBytes((int)sectorSize);
-                br.BaseStream.Seek(sectorSkip, SeekOrigin.Current);
-                Array.Copy(sector, 0, buffer, i * sectorSize, sectorSize);
-            }
-        }
+        for(var i = 0; i < length; i++)
+            Array.Copy(rawSectors, stride * i + sectorOffset, buffer, i * sectorSize, sectorSize);
 
         return ErrorNumber.NoError;
     }
@@ -1699,23 +1746,10 @@ public sealed partial class Alcohol120
         if(fileOffset + (long)((sectorAddress + length) * (sectorSize + sectorSkip)) > _imageStream.Length)
             return ErrorNumber.SectorNotFound;
 
-        var br = new BinaryReader(_imageStream);
+        uint   stride     = sectorSize + sectorSkip;
+        byte[] rawSectors = ReadStoredSectors(alcTrack.point, fileOffset, sectorAddress, length, stride);
 
-        br.BaseStream.Seek(fileOffset + (long)(sectorAddress * (sectorSize + sectorSkip)), SeekOrigin.Begin);
-
-        if(sectorSkip == 0)
-            buffer = br.ReadBytes((int)(sectorSize * length));
-        else
-        {
-            for(var i = 0; i < length; i++)
-            {
-                br.BaseStream.Seek(sectorOffset, SeekOrigin.Current);
-                byte[] sector = br.ReadBytes((int)sectorSize);
-                br.BaseStream.Seek(sectorSkip, SeekOrigin.Current);
-
-                Array.Copy(sector, 0, buffer, i * sectorSize, sectorSize);
-            }
-        }
+        for(var i = 0; i < length; i++) Array.Copy(rawSectors, stride * i, buffer, i * sectorSize, sectorSize);
 
         return ErrorNumber.NoError;
     }
