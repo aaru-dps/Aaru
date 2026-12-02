@@ -403,12 +403,8 @@ public partial class Device
         (byte mode, byte bufferId)? variant = DetectReadBufferVariant(lba, timeout, out double variantDuration);
         duration += variantDuration;
 
-        if(!variant.HasValue)
-        {
-            _readBuffer3CDetected = true; // Mark as attempted even if failed
-
-            return false;
-        }
+        // Failed detections are not cached, as they may depend on the inserted media
+        if(!variant.HasValue) return false;
 
         _detectedReadBufferMode = variant.Value.mode;
         _detectedReadBufferId   = variant.Value.bufferId;
@@ -428,8 +424,7 @@ public partial class Device
                               "ReadBuffer 3C stride detection failed or invalid stride: {0}, using default",
                               stride);
 
-            _detectedBufferStride = 2384; // Default to known value
-            _readBuffer3CDetected = true;
+            _detectedBufferStride = 0;
 
             return false; // Detection partially succeeded but stride failed
         }
@@ -470,11 +465,10 @@ public partial class Device
                 AaruLogging.Debug(SCSI_MODULE_NAME,
                                   "ReadBuffer 3C detection failed - raw reading is not supported on this drive");
 
-                buffer                = Array.Empty<byte>();
-                senseBuffer           = SenseBuffer;
-                duration              = detectDuration;
-                Error                 = true;
-                _readBuffer3CDetected = true;
+                buffer      = Array.Empty<byte>();
+                senseBuffer = SenseBuffer;
+                duration    = detectDuration;
+                Error       = true;
 
                 return true; // Return failure - raw reading not supported
             }
@@ -596,6 +590,8 @@ public partial class Device
                                           out duration,
                                           lba);
 
+        if(sense || buffer is null || buffer.Length < transferLength * _detectedBufferStride) return true;
+
         byte[] deinterleaved = DeinterleaveEccBlock(buffer, transferLength, _detectedBufferStride, _bufferFormat);
 
         if(!CheckSectorNumber(deinterleaved, lba, transferLength, layerbreak, otp))
@@ -638,6 +634,8 @@ public partial class Device
                                          timeout,
                                          out duration,
                                          lba);
+
+            if(sense || buffer is null || buffer.Length < transferLength * _detectedBufferStride) return true;
 
             deinterleaved = DeinterleaveEccBlock(buffer, transferLength, _detectedBufferStride, _bufferFormat);
 
@@ -692,11 +690,24 @@ public partial class Device
 
         senseBuffer = SenseBuffer; // TODO
 
-        buffer = new byte[_detectedBufferStride * transferLength];
-        Array.Copy(buffer1, buffer, buffer1.Length);
-        Array.Copy(buffer2, 0,      buffer, buffer1.Length, buffer2.Length);
-
         duration = duration1 + duration2;
+
+        if(sense1                                                       ||
+           sense2                                                       ||
+           buffer1 is null                                              ||
+           buffer2 is null                                              ||
+           buffer1.Length < newTransferLength1 * _detectedBufferStride ||
+           buffer2.Length < newTransferLength2 * _detectedBufferStride)
+        {
+            buffer = Array.Empty<byte>();
+
+            return true;
+        }
+
+        buffer = new byte[_detectedBufferStride * transferLength];
+        uint length1 = newTransferLength1 * _detectedBufferStride;
+        Array.Copy(buffer1, 0, buffer, 0,       length1);
+        Array.Copy(buffer2, 0, buffer, length1, newTransferLength2 * _detectedBufferStride);
 
         byte[] deinterleaved = DeinterleaveEccBlock(buffer, transferLength, _detectedBufferStride, _bufferFormat);
 
@@ -725,13 +736,15 @@ public partial class Device
     {
         for(uint i = 0; i < _bufferCapacityInSectors; i++)
         {
-            ReadBuffer3CInternal(out byte[] buffer,
-                                 out _,
-                                 i * _detectedBufferStride,
-                                 _detectedBufferStride,
-                                 timeout,
-                                 out double _,
-                                 lba);
+            bool sense = ReadBuffer3CInternal(out byte[] buffer,
+                                              out _,
+                                              i * _detectedBufferStride,
+                                              _detectedBufferStride,
+                                              timeout,
+                                              out double _,
+                                              lba);
+
+            if(sense || buffer is null || buffer.Length < _detectedBufferStride) continue;
 
             byte[] deinterleaved = DeinterleaveEccBlock(buffer, 1, _detectedBufferStride, _bufferFormat);
 
