@@ -910,9 +910,11 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                 renderer.GetPalette(palette);
 
                 avi = new AviWriter(aviFile,
+                                    AviVideoFormat.Rle8,
                                     CdGraphicsRenderer.WIDTH,
                                     CdGraphicsRenderer.HEIGHT,
                                     CD_FRAMES_PER_SECOND,
+                                    1,
                                     CD_SAMPLE_RATE,
                                     2,
                                     16,
@@ -1126,9 +1128,11 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
         VideoNowDecoder.GetPalette(palette);
 
         var avi = new AviWriter(file,
+                                AviVideoFormat.Rle8,
                                 VideoNowDecoder.WIDTH,
                                 VideoNowDecoder.HEIGHT,
                                 VideoNowDecoder.FRAMES_PER_SECOND,
+                                1,
                                 VideoNowDecoder.SAMPLE_RATE,
                                 1,
                                 8,

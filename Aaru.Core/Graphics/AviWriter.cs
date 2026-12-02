@@ -37,7 +37,16 @@ using System.IO;
 
 namespace Aaru.Core.Graphics;
 
-/// <summary>Writes an AVI file with 8-bit palettized Microsoft RLE video and PCM audio</summary>
+/// <summary>Video formats an <see cref="AviWriter" /> can write</summary>
+public enum AviVideoFormat
+{
+    /// <summary>8-bit palettized Microsoft RLE, with delta frames and palette changes</summary>
+    Rle8,
+    /// <summary>Uncompressed 16-bit RGB with 5 bits per component, every frame a keyframe</summary>
+    Rgb555
+}
+
+/// <summary>Writes an AVI file with 8-bit palettized Microsoft RLE or uncompressed RGB555 video and PCM audio</summary>
 /// <remarks>
 ///     Frames that only change some lines are written as delta frames, that only contain those lines. A keyframe is
 ///     written at the start, periodically, and after every palette change. The stream must be seekable, as the headers
@@ -50,6 +59,7 @@ public sealed class AviWriter : IDisposable
     const int  AVIF_ISINTERLEAVED    = 0x100;
     const int  AVIIF_KEYFRAME        = 0x10;
     const int  AVISF_VIDEO_PALCHANGES = 0x10000;
+    const int  BI_RGB                = 0;
     const int  BI_RLE8               = 1;
     const int  WAVE_FORMAT_PCM       = 1;
     const int  STREAM_HEADER_SIZE    = 56;
@@ -67,6 +77,9 @@ public sealed class AviWriter : IDisposable
     readonly int                                     _audioBits;
     readonly int                                     _audioBlockAlign;
     readonly int                                     _audioChannels;
+    readonly AviVideoFormat                          _format;
+    readonly int                                     _frameRate;
+    readonly int                                     _frameScale;
     readonly int                                     _height;
     readonly byte[]                                  _palette = new byte[PALETTE_COLORS * 3];
     readonly List<(uint id, uint flags, uint offset, uint size)> _index = [];
@@ -90,21 +103,26 @@ public sealed class AviWriter : IDisposable
 
     /// <summary>Starts writing an AVI file</summary>
     /// <param name="stream">Seekable output stream</param>
+    /// <param name="format">Video format</param>
     /// <param name="width">Frame width in pixels</param>
     /// <param name="height">Frame height in pixels</param>
-    /// <param name="framesPerSecond">Frames per second</param>
+    /// <param name="frameRate">Frames per <paramref name="frameScale" /> seconds</param>
+    /// <param name="frameScale">Seconds the frame rate is given for, so frames per second is rate / scale</param>
     /// <param name="sampleRate">Audio samples per second</param>
     /// <param name="audioChannels">Audio channels</param>
     /// <param name="audioBits">Bits per audio sample, 8 (unsigned) or 16 (signed little-endian)</param>
-    /// <param name="palette">Initial palette, 256 colours as red, green and blue bytes</param>
+    /// <param name="palette">Initial palette, 256 colours as red, green and blue bytes, ignored for RGB555</param>
     /// <param name="keyframeInterval">Maximum frames between keyframes</param>
     /// <param name="aspectWidth">Horizontal part of the display aspect ratio, 0 for square pixels</param>
     /// <param name="aspectHeight">Vertical part of the display aspect ratio, 0 for square pixels</param>
-    public AviWriter(Stream stream, int width, int height, int framesPerSecond, int sampleRate, int audioChannels,
-                     int audioBits, ReadOnlySpan<byte> palette, int keyframeInterval, int aspectWidth = 0,
-                     int aspectHeight = 0)
+    public AviWriter(Stream stream, AviVideoFormat format, int width, int height, int frameRate, int frameScale,
+                     int sampleRate, int audioChannels, int audioBits, ReadOnlySpan<byte> palette, int keyframeInterval,
+                     int aspectWidth = 0, int aspectHeight = 0)
     {
         _stream           = stream;
+        _format           = format;
+        _frameRate        = frameRate;
+        _frameScale       = frameScale;
         _width            = width;
         _height           = height;
         _sampleRate       = sampleRate;
@@ -113,12 +131,15 @@ public sealed class AviWriter : IDisposable
         _audioBlockAlign  = audioChannels * audioBits / 8;
         _keyframeInterval = keyframeInterval;
         _previous         = new byte[width * height];
-        palette.CopyTo(_palette);
 
-        // Worst case is two bytes per pixel plus the line ends
-        _rle = new byte[height * (width * 2 + 2) + 2];
+        if(format == AviVideoFormat.Rle8) palette.CopyTo(_palette);
 
-        WriteHeaders(framesPerSecond, palette, aspectWidth, aspectHeight);
+        // RLE worst case is two bytes per pixel plus the line ends, RGB555 rows are padded to 4 bytes
+        _rle = format == AviVideoFormat.Rle8
+                   ? new byte[height * (width * 2 + 2) + 2]
+                   : new byte[height * RowStride];
+
+        WriteHeaders(aspectWidth, aspectHeight);
     }
 
     /// <summary>Frames written so far</summary>
@@ -127,12 +148,34 @@ public sealed class AviWriter : IDisposable
     /// <inheritdoc />
     public void Dispose() => Close();
 
+    /// <summary>Bytes in a row of an RGB555 frame</summary>
+    int RowStride => (_width * 2 + 3) & ~3;
+
     /// <summary>Writes a video frame and the audio that plays with it</summary>
-    /// <param name="pixels">One byte per pixel indexing the palette, top line first</param>
+    /// <param name="pixels">
+    ///     Top line first, one byte per pixel indexing the palette for RLE8, or a little-endian 16-bit RGB555 value per
+    ///     pixel for RGB555
+    /// </param>
     /// <param name="palette">New palette as red, green and blue bytes, or empty if it did not change</param>
     /// <param name="audio">Audio samples in the format given when creating the file</param>
     public void WriteFrame(ReadOnlySpan<byte> pixels, ReadOnlySpan<byte> palette, ReadOnlySpan<byte> audio)
     {
+        if(_format == AviVideoFormat.Rgb555)
+        {
+            // Bottom line first, every frame complete
+            int stride = RowStride;
+
+            for(var y = 0; y < _height; y++)
+                pixels.Slice(y * _width * 2, _width * 2).CopyTo(_rle.AsSpan((_height - 1 - y) * stride));
+
+            WriteChunk("00db"u8, _rle, AVIIF_KEYFRAME);
+            _maxVideoChunk = Math.Max(_maxVideoChunk, (uint)_rle.Length);
+            Frames++;
+            WriteAudio(audio);
+
+            return;
+        }
+
         bool keyframe = Frames == 0 || !palette.IsEmpty || _framesSinceKeyframe >= _keyframeInterval;
 
         if(!palette.IsEmpty)
@@ -153,7 +196,11 @@ public sealed class AviWriter : IDisposable
         pixels.CopyTo(_previous);
         Frames++;
         _framesSinceKeyframe = keyframe ? 1 : _framesSinceKeyframe + 1;
+        WriteAudio(audio);
+    }
 
+    void WriteAudio(ReadOnlySpan<byte> audio)
+    {
         if(audio.IsEmpty) return;
 
         WriteChunk("01wb"u8, audio, AVIIF_KEYFRAME);
@@ -217,8 +264,12 @@ public sealed class AviWriter : IDisposable
         _stream.Flush();
     }
 
-    void WriteHeaders(int framesPerSecond, ReadOnlySpan<byte> palette, int aspectWidth, int aspectHeight)
+    void WriteHeaders(int aspectWidth, int aspectHeight)
     {
+        bool rle             = _format == AviVideoFormat.Rle8;
+        long framesPerSecond = Math.Max(1, (_frameRate + _frameScale - 1) / _frameScale);
+        long frameBytes      = rle ? _width * _height : _height * RowStride;
+
         _stream.Write("RIFF"u8);
         WriteUInt32(0);
         _stream.Write("AVI "u8);
@@ -229,8 +280,8 @@ public sealed class AviWriter : IDisposable
         _stream.Write("avih"u8);
         WriteUInt32(MAIN_HEADER_SIZE);
         _mainHeaderPosition = _stream.Position;
-        WriteUInt32((uint)(1000000 / framesPerSecond));                    // Microseconds per frame
-        WriteUInt32((uint)(_sampleRate * _audioBlockAlign + _width * _height * framesPerSecond));
+        WriteUInt32((uint)(1000000L * _frameScale / _frameRate));           // Microseconds per frame
+        WriteUInt32((uint)(_sampleRate * _audioBlockAlign + frameBytes * framesPerSecond));
         WriteUInt32(0);                                                    // Padding granularity
         WriteUInt32(AVIF_HASINDEX | AVIF_ISINTERLEAVED);
         WriteUInt32(0);                                                    // Total frames
@@ -250,12 +301,12 @@ public sealed class AviWriter : IDisposable
         _stream.Write("strh"u8);
         WriteUInt32(STREAM_HEADER_SIZE);
         _stream.Write("vids"u8);
-        _stream.Write("mrle"u8);
-        WriteUInt32(AVISF_VIDEO_PALCHANGES);
+        _stream.Write(rle ? "mrle"u8 : "DIB "u8);
+        WriteUInt32(rle ? AVISF_VIDEO_PALCHANGES : 0u);
         WriteUInt32(0); // Priority and language
         WriteUInt32(0); // Initial frames
-        WriteUInt32(1); // Scale
-        WriteUInt32((uint)framesPerSecond);
+        WriteUInt32((uint)_frameScale);
+        WriteUInt32((uint)_frameRate);
         WriteUInt32(0); // Start
         _videoLengthPosition = _stream.Position;
         WriteUInt32(0);
@@ -269,32 +320,35 @@ public sealed class AviWriter : IDisposable
         WriteUInt16((ushort)_height);
 
         _stream.Write("strf"u8);
-        WriteUInt32(BITMAP_HEADER_SIZE + PALETTE_COLORS * 4);
+        WriteUInt32((uint)(BITMAP_HEADER_SIZE + (rle ? PALETTE_COLORS * 4 : 0)));
         WriteUInt32(BITMAP_HEADER_SIZE);
         WriteUInt32((uint)_width);
-        WriteUInt32((uint)_height); // Positive height, lines are stored bottom to top
-        WriteUInt16(1);             // Planes
-        WriteUInt16(8);             // Bits per pixel
-        WriteUInt32(BI_RLE8);
-        WriteUInt32((uint)(_width * _height));
+        WriteUInt32((uint)_height);       // Positive height, lines are stored bottom to top
+        WriteUInt16(1);                   // Planes
+        WriteUInt16((ushort)(rle ? 8 : 16)); // Bits per pixel
+        WriteUInt32((uint)(rle ? BI_RLE8 : BI_RGB));
+        WriteUInt32((uint)frameBytes);
         WriteUInt32(0);
         WriteUInt32(0);
-        WriteUInt32(PALETTE_COLORS);
+        WriteUInt32(rle ? PALETTE_COLORS : 0u);
         WriteUInt32(0);
 
-        var quads = new byte[PALETTE_COLORS * 4];
-
-        for(var i = 0; i < PALETTE_COLORS; i++)
+        if(rle)
         {
-            quads[i * 4]     = palette[i * 3 + 2];
-            quads[i * 4 + 1] = palette[i * 3 + 1];
-            quads[i * 4 + 2] = palette[i * 3];
+            var quads = new byte[PALETTE_COLORS * 4];
+
+            for(var i = 0; i < PALETTE_COLORS; i++)
+            {
+                quads[i * 4]     = _palette[i * 3 + 2];
+                quads[i * 4 + 1] = _palette[i * 3 + 1];
+                quads[i * 4 + 2] = _palette[i * 3];
+            }
+
+            _stream.Write(quads);
         }
 
-        _stream.Write(quads);
-
         if(aspectWidth > 0 && aspectHeight > 0)
-            WriteVideoProperties(framesPerSecond, aspectWidth, aspectHeight);
+            WriteVideoProperties((int)framesPerSecond, aspectWidth, aspectHeight);
 
         EndList(strl);
 

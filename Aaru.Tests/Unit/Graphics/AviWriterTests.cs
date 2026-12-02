@@ -124,7 +124,7 @@ public class AviWriterTests
 
         var stream = new MemoryStream();
 
-        var writer = new AviWriter(stream, WIDTH, HEIGHT, 75, 44100, 2, 16, palette, 150);
+        var writer = new AviWriter(stream, AviVideoFormat.Rle8, WIDTH, HEIGHT, 75, 1, 44100, 2, 16, palette, 150);
         writer.WriteFrame(first, [],         new byte[AUDIO]);
         writer.WriteFrame(first, [],         new byte[AUDIO]);
         writer.WriteFrame(third, newPalette, new byte[AUDIO]);
@@ -195,7 +195,7 @@ public class AviWriterTests
 
         var stream = new MemoryStream();
 
-        using(var writer = new AviWriter(stream, WIDTH, HEIGHT, 75, 44100, 2, 16, palette, 150))
+        using(var writer = new AviWriter(stream, AviVideoFormat.Rle8, WIDTH, HEIGHT, 75, 1, 44100, 2, 16, palette, 150))
         {
             writer.WriteFrame(first,  [], []);
             writer.WriteFrame(second, [], []);
@@ -220,7 +220,8 @@ public class AviWriterTests
         var frame   = new byte[WIDTH * HEIGHT];
         var stream  = new MemoryStream();
 
-        using(var writer = new AviWriter(stream, WIDTH, HEIGHT, 15, 44100, 1, 8, palette, 150, 4, 3))
+        using(var writer =
+                  new AviWriter(stream, AviVideoFormat.Rle8, WIDTH, HEIGHT, 15, 1, 44100, 1, 8, palette, 150, 4, 3))
         {
             writer.WriteFrame(frame, [], new byte[2940]);
             writer.WriteFrame(frame, [], new byte[2940]);
@@ -244,5 +245,42 @@ public class AviWriterTests
         BinaryPrimitives.ReadUInt16LittleEndian(avi.AsSpan(format + 2)).Should().Be(1);
         BinaryPrimitives.ReadUInt16LittleEndian(avi.AsSpan(format + 12)).Should().Be(1);
         BinaryPrimitives.ReadUInt16LittleEndian(avi.AsSpan(format + 14)).Should().Be(8);
+    }
+
+    [Test]
+    public void WritesRgb555FramesBottomUpWithRationalRate()
+    {
+        const int width  = 6;
+        const int height = 3;
+        var       frame  = new byte[width * height * 2];
+
+        // Pixel value = its index, little-endian
+        for(var p = 0; p < width * height; p++)
+            BinaryPrimitives.WriteUInt16LittleEndian(frame.AsSpan(p * 2), (ushort)p);
+
+        var stream = new MemoryStream();
+
+        using(var writer = new AviWriter(stream, AviVideoFormat.Rgb555, width, height, 35280, 1976, 35280, 1, 8, [],
+                                         150))
+            writer.WriteFrame(frame, [], new byte[1976]);
+
+        byte[] avi = stream.ToArray();
+
+        int vids = avi.AsSpan().IndexOf("vids"u8);
+        Encoding.ASCII.GetString(avi, vids + 4, 4).Should().Be("DIB ");
+        BinaryPrimitives.ReadUInt32LittleEndian(avi.AsSpan(vids + 20)).Should().Be(1976);
+        BinaryPrimitives.ReadUInt32LittleEndian(avi.AsSpan(vids + 24)).Should().Be(35280);
+
+        // Bitmap header: 16 bits per pixel, uncompressed, rows of 12 bytes padded to 12
+        int format = avi.AsSpan(vids).IndexOf("strf"u8) + vids + 8;
+        BinaryPrimitives.ReadUInt16LittleEndian(avi.AsSpan(format + 14)).Should().Be(16);
+        BinaryPrimitives.ReadUInt32LittleEndian(avi.AsSpan(format + 16)).Should().Be(0);
+
+        int chunk = avi.AsSpan().IndexOf("00db"u8);
+        BinaryPrimitives.ReadUInt32LittleEndian(avi.AsSpan(chunk + 4)).Should().Be(width * height * 2);
+
+        // First stored row is the bottom one
+        BinaryPrimitives.ReadUInt16LittleEndian(avi.AsSpan(chunk + 8)).Should().Be((ushort)(2 * width));
+        BinaryPrimitives.ReadUInt16LittleEndian(avi.AsSpan(chunk + 8 + 2 * width * 2)).Should().Be(0);
     }
 }
