@@ -6361,9 +6361,6 @@ Probadores:
     <data name="Error_0_reading_sector_1_of_track_2_filling_with_zeros" xml:space="preserve">
         <value>[red]Error [orange3]{0}[/] leyendo el sector [lime]{1}[/] de la pista [green]{2}[/], rellenando con ceros.[/]</value>
     </data>
-    <data name="VideoNow_tracks_cannot_be_extracted_yet" xml:space="preserve">
-        <value>[olive]Las pistas de VideoNow todavía no se pueden extraer, omitiéndolas.[/]</value>
-    </data>
     <data name="Checking_track_0_for_graphics" xml:space="preserve">
         <value>Comprobando si la pista {0} contiene gráficos</value>
     </data>
@@ -6378,5 +6375,14 @@ Probadores:
     </data>
     <data name="Error_0_reading_subchannel_of_sector_1" xml:space="preserve">
         <value>Error {0} leyendo el subcanal del sector {1}, usando ceros.</value>
+    </data>
+    <data name="Chapter_0_track_1_starts_at_2" xml:space="preserve">
+        <value>[slateblue1]El capítulo [teal]{0}[/] (pista [teal]{1}[/]) empieza en [lime]{2}[/][/]</value>
+    </data>
+    <data name="Written_0_bytes_with_1_pictures_to_2" xml:space="preserve">
+        <value>[slateblue1]Escritos [lime]{0}[/] bytes con [lime]{1}[/] imágenes en [teal]{2}[/][/]</value>
+    </data>
+    <data name="VideoNow_Color_and_XP_discs_cannot_be_extracted_yet" xml:space="preserve">
+        <value>[olive]Los discos VideoNow Color y XP todavía no se pueden extraer, omitiéndolos.[/]</value>
     </data>
 </root>

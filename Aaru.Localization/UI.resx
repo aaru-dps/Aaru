@@ -6448,9 +6448,6 @@ Do you want to continue?</value>
     <data name="Error_0_reading_sector_1_of_track_2_filling_with_zeros" xml:space="preserve">
         <value>[red]Error [orange3]{0}[/] reading sector [lime]{1}[/] of track [green]{2}[/], filling with zeros.[/]</value>
     </data>
-    <data name="VideoNow_tracks_cannot_be_extracted_yet" xml:space="preserve">
-        <value>[olive]VideoNow tracks cannot be extracted yet, skipping them.[/]</value>
-    </data>
     <data name="Checking_track_0_for_graphics" xml:space="preserve">
         <value>Checking track {0} for graphics</value>
     </data>
@@ -6465,5 +6462,14 @@ Do you want to continue?</value>
     </data>
     <data name="Error_0_reading_subchannel_of_sector_1" xml:space="preserve">
         <value>Error {0} reading subchannel of sector {1}, using zeros.</value>
+    </data>
+    <data name="Chapter_0_track_1_starts_at_2" xml:space="preserve">
+        <value>[slateblue1]Chapter [teal]{0}[/] (track [teal]{1}[/]) starts at [lime]{2}[/][/]</value>
+    </data>
+    <data name="Written_0_bytes_with_1_pictures_to_2" xml:space="preserve">
+        <value>[slateblue1]Written [lime]{0}[/] bytes with [lime]{1}[/] pictures to [teal]{2}[/][/]</value>
+    </data>
+    <data name="VideoNow_Color_and_XP_discs_cannot_be_extracted_yet" xml:space="preserve">
+        <value>[olive]VideoNow Color and XP discs cannot be extracted yet, skipping them.[/]</value>
     </data>
 </root>

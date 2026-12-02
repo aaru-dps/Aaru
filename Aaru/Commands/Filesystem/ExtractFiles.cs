@@ -70,6 +70,11 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
     const int    VIDEO_KEYFRAME_INTERVAL   = 150;
     const int    SUBCHANNEL_DATA_MIN_PACKS = 16;
 
+    const string VIDEONOW_FILE             = "VideoNow.avi";
+    const int    VIDEONOW_ASPECT_WIDTH     = 4;
+    const int    VIDEONOW_ASPECT_HEIGHT    = 3;
+    const uint   VIDEONOW_IDENTIFY_SECTORS = 20;
+
     // De-interleaving a pack needs the packs that follow it, that come from the next sectors
     const uint GRAPHICS_LOOKAHEAD_SECTORS =
         (CdGraphics.INTERLEAVE_DEPTH + CdGraphics.PACKS_PER_SECTOR - 1) / CdGraphics.PACKS_PER_SECTOR;
@@ -804,7 +809,8 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
     /// <summary>Extracts the audio tracks of an optical disc image</summary>
     /// <remarks>
     ///     Audio tracks are written as WAV files, except the ones in the second session of an Atari Jaguar CD, that
-    ///     hold data and are written as raw 2352 bytes per sector files. VideoNow tracks are not extracted. Tracks
+    ///     hold data and are written as raw 2352 bytes per sector files. Black and white VideoNow discs are written
+    ///     as a single video, VideoNow Color and XP ones are not extracted. Tracks
     ///     with CD+G or CD+EG graphics also get their de-interleaved and corrected subchannel packs as a .cdg file, and
     ///     a video of the rendered graphics with the audio as an AVI file.
     /// </remarks>
@@ -820,9 +826,17 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
         AaruLogging.WriteLine();
         AaruLogging.WriteLine($"[bold]{UI.Title_Audio_tracks}[/]");
 
-        if(image.Info.MediaType is MediaType.VideoNow or MediaType.VideoNowColor or MediaType.VideoNowXp)
+        if(image.Info.MediaType is MediaType.VideoNowColor or MediaType.VideoNowXp)
         {
-            AaruLogging.WriteLine(UI.VideoNow_tracks_cannot_be_extracted_yet);
+            AaruLogging.WriteLine(UI.VideoNow_Color_and_XP_discs_cannot_be_extracted_yet);
+
+            return;
+        }
+
+        // The tracks of a VideoNow disc are the chapters of a single video
+        if(image.Info.MediaType == MediaType.VideoNow || IsVideoNow(image, audioTracks))
+        {
+            ExtractVideoNow(image, audioTracks, outputDir, overwrite);
 
             return;
         }
@@ -925,34 +939,7 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
 
                                 ulong sectorAddress = track.StartSector + doneSectors;
 
-                                ErrorNumber errno = image.ReadSectors(sectorAddress,
-                                                                      false,
-                                                                      sectorsToDo,
-                                                                      out byte[] buffer,
-                                                                      out _);
-
-                                if(errno != ErrorNumber.NoError || buffer?.Length != sectorsToDo * AUDIO_SECTOR_SIZE)
-                                {
-                                    // Retry sector by sector so a single bad sector does not blank the whole chunk
-                                    buffer = new byte[sectorsToDo * AUDIO_SECTOR_SIZE];
-
-                                    for(uint i = 0; i < sectorsToDo; i++)
-                                    {
-                                        errno = image.ReadSector(sectorAddress + i, false, out byte[] sector, out _);
-
-                                        if(errno == ErrorNumber.NoError && sector?.Length == AUDIO_SECTOR_SIZE)
-                                        {
-                                            Array.Copy(sector, 0, buffer, i * AUDIO_SECTOR_SIZE, AUDIO_SECTOR_SIZE);
-
-                                            continue;
-                                        }
-
-                                        AaruLogging.Error(UI.Error_0_reading_sector_1_of_track_2_filling_with_zeros,
-                                                          errno,
-                                                          sectorAddress + i,
-                                                          track.Sequence);
-                                    }
-                                }
+                                byte[] buffer = ReadAudioSectors(image, sectorAddress, sectorsToDo, track.Sequence);
 
                                 outputFile.Write(buffer, 0, buffer.Length);
 
@@ -1060,6 +1047,180 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                                       track.Sequence);
             }
         }
+    }
+
+    /// <summary>Reads audio sectors, retrying one by one and filling with zeros the ones that cannot be read</summary>
+    /// <param name="image">Optical disc image</param>
+    /// <param name="sectorAddress">First sector</param>
+    /// <param name="sectors">How many sectors</param>
+    /// <param name="track">Track number, for the error messages</param>
+    /// <returns>2352 bytes per sector</returns>
+    static byte[] ReadAudioSectors(IOpticalMediaImage image, ulong sectorAddress, uint sectors, uint track)
+    {
+        ErrorNumber errno = image.ReadSectors(sectorAddress, false, sectors, out byte[] buffer, out _);
+
+        if(errno == ErrorNumber.NoError && buffer?.Length == sectors * AUDIO_SECTOR_SIZE) return buffer;
+
+        // Retry sector by sector so a single bad sector does not blank the whole chunk
+        buffer = new byte[sectors * AUDIO_SECTOR_SIZE];
+
+        for(uint i = 0; i < sectors; i++)
+        {
+            errno = image.ReadSector(sectorAddress + i, false, out byte[] sector, out _);
+
+            if(errno == ErrorNumber.NoError && sector?.Length == AUDIO_SECTOR_SIZE)
+            {
+                Array.Copy(sector, 0, buffer, i * AUDIO_SECTOR_SIZE, AUDIO_SECTOR_SIZE);
+
+                continue;
+            }
+
+            AaruLogging.Error(UI.Error_0_reading_sector_1_of_track_2_filling_with_zeros,
+                              errno,
+                              sectorAddress + i,
+                              track);
+        }
+
+        return buffer;
+    }
+
+    /// <summary>Checks the content of a disc for a black and white VideoNow stream</summary>
+    /// <remarks>For images that do not say the disc is a VideoNow, looks in the middle of its longest track.</remarks>
+    /// <param name="image">Optical disc image</param>
+    /// <param name="tracks">Audio tracks of the disc</param>
+    /// <returns><c>true</c> if it is a black and white VideoNow disc</returns>
+    static bool IsVideoNow(IOpticalMediaImage image, List<Track> tracks)
+    {
+        Track longest = tracks.MaxBy(static t => t.EndSector - t.StartSector);
+        ulong length  = longest.EndSector - longest.StartSector + 1;
+
+        if(length < VIDEONOW_IDENTIFY_SECTORS) return false;
+
+        ulong start = longest.StartSector + (length - VIDEONOW_IDENTIFY_SECTORS) / 2;
+
+        ErrorNumber errno = image.ReadSectors(start, false, VIDEONOW_IDENTIFY_SECTORS, out byte[] buffer, out _);
+
+        return errno == ErrorNumber.NoError && buffer is not null && VideoNowDecoder.Identify(buffer);
+    }
+
+    /// <summary>Extracts the video of a black and white VideoNow disc as a single AVI file</summary>
+    /// <remarks>
+    ///     The tracks are chapters of a continuous stream, and frames continue from one track into the next, so all
+    ///     of them are decoded in order. The video is kept in sync with the audio: a frame is written every 2940
+    ///     samples, showing the last picture completed by then.
+    /// </remarks>
+    /// <param name="image">Optical disc image</param>
+    /// <param name="tracks">Audio tracks of the disc</param>
+    /// <param name="outputDir">Output directory</param>
+    /// <param name="overwrite">Overwrite an existing file</param>
+    static void ExtractVideoNow(IOpticalMediaImage image, List<Track> tracks, string outputDir, bool overwrite)
+    {
+        string     path = Path.Combine(outputDir, VIDEONOW_FILE);
+        FileStream file = CreateTrackFile(path, overwrite);
+
+        if(file is null) return;
+
+        var decoder = new VideoNowDecoder();
+        var palette = new byte[CdGraphicsRenderer.PALETTE_COLORS * 3];
+        var frame   = new byte[VideoNowDecoder.WIDTH * VideoNowDecoder.HEIGHT];
+        VideoNowDecoder.GetPalette(palette);
+
+        var avi = new AviWriter(file,
+                                VideoNowDecoder.WIDTH,
+                                VideoNowDecoder.HEIGHT,
+                                VideoNowDecoder.FRAMES_PER_SECOND,
+                                VideoNowDecoder.SAMPLE_RATE,
+                                1,
+                                8,
+                                palette,
+                                VIDEO_KEYFRAME_INTERVAL,
+                                VIDEONOW_ASPECT_WIDTH,
+                                VIDEONOW_ASPECT_HEIGHT);
+
+        Queue<(long sample, byte[] pixels)> pictures = [];
+        List<byte>                          audio    = [];
+        long                                written  = 0;
+        long                                samples  = 0;
+        var                                 chapter  = 0;
+
+        foreach(Track track in tracks)
+        {
+            chapter++;
+
+            AaruLogging.WriteLine(UI.Chapter_0_track_1_starts_at_2,
+                                  chapter,
+                                  track.Sequence,
+                                  TimeSpan.FromSeconds((double)samples / VideoNowDecoder.SAMPLE_RATE)
+                                          .ToString(@"hh\:mm\:ss\.ff"));
+
+            ulong trackSectors = track.EndSector - track.StartSector + 1;
+            samples += (long)trackSectors * AUDIO_SECTOR_SIZE / 4;
+
+            AnsiConsole.Progress()
+                       .AutoClear(true)
+                       .HideCompleted(true)
+                       .Columns(new TaskDescriptionColumn(), new ProgressBarColumn(), new PercentageColumn())
+                       .Start(ctx =>
+                        {
+                            ProgressTask task = ctx.AddTask(string.Format(UI.Reading_track_0, track.Sequence));
+                            task.MaxValue = trackSectors;
+
+                            for(ulong done = 0; done < trackSectors; done += AUDIO_SECTORS_CHUNK)
+                            {
+                                var sectors = (uint)Math.Min(AUDIO_SECTORS_CHUNK, trackSectors - done);
+
+                                decoder.Process(ReadAudioSectors(image,
+                                                                 track.StartSector + done,
+                                                                 sectors,
+                                                                 track.Sequence));
+
+                                audio.AddRange(decoder.TakeAudio());
+
+                                foreach((long sample, byte[] pixels) picture in decoder.TakePictures())
+                                    pictures.Enqueue(picture);
+
+                                written = WriteVideoNowFrames(avi, audio, pictures, frame, written, false);
+                                task.Increment(sectors);
+                            }
+                        });
+        }
+
+        WriteVideoNowFrames(avi, audio, pictures, frame, written, true);
+        avi.Close();
+        long length = file.Length;
+        file.Close();
+
+        AaruLogging.WriteLine(UI.Written_0_bytes_with_1_pictures_to_2,
+                              length,
+                              decoder.Pictures,
+                              Markup.Escape(path));
+    }
+
+    /// <summary>Writes the frames for which all the audio is available</summary>
+    /// <param name="avi">Video file</param>
+    /// <param name="audio">Audio not written yet, taken from as frames are written</param>
+    /// <param name="pictures">Pictures, with the audio sample when they were completed</param>
+    /// <param name="frame">Picture currently shown</param>
+    /// <param name="written">Audio samples written so far</param>
+    /// <param name="end">Write the remaining audio too, even if it does not fill a frame</param>
+    /// <returns>Audio samples written</returns>
+    static long WriteVideoNowFrames(AviWriter avi, List<byte> audio, Queue<(long sample, byte[] pixels)> pictures,
+                                    byte[] frame, long written, bool end)
+    {
+        while(audio.Count >= VideoNowDecoder.SAMPLES_PER_FRAME || end && audio.Count > 0)
+        {
+            int count = Math.Min(audio.Count, VideoNowDecoder.SAMPLES_PER_FRAME);
+
+            // Show the last picture completed before the end of this frame
+            while(pictures.Count > 0 && pictures.Peek().sample <= written + count)
+                pictures.Dequeue().pixels.CopyTo(frame, 0);
+
+            avi.WriteFrame(frame, [], audio.GetRange(0, count).ToArray());
+            audio.RemoveRange(0, count);
+            written += count;
+        }
+
+        return written;
     }
 
     /// <summary>Creates an output file for a track, or reports why it cannot be created</summary>

@@ -12731,12 +12731,6 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string VideoNow_tracks_cannot_be_extracted_yet {
-            get {
-                return ResourceManager.GetString("VideoNow_tracks_cannot_be_extracted_yet", resourceCulture);
-            }
-        }
-        
         public static string Checking_track_0_for_graphics {
             get {
                 return ResourceManager.GetString("Checking_track_0_for_graphics", resourceCulture);
@@ -12764,6 +12758,24 @@ namespace Aaru.Localization {
         public static string Error_0_reading_subchannel_of_sector_1 {
             get {
                 return ResourceManager.GetString("Error_0_reading_subchannel_of_sector_1", resourceCulture);
+            }
+        }
+        
+        public static string Chapter_0_track_1_starts_at_2 {
+            get {
+                return ResourceManager.GetString("Chapter_0_track_1_starts_at_2", resourceCulture);
+            }
+        }
+        
+        public static string Written_0_bytes_with_1_pictures_to_2 {
+            get {
+                return ResourceManager.GetString("Written_0_bytes_with_1_pictures_to_2", resourceCulture);
+            }
+        }
+        
+        public static string VideoNow_Color_and_XP_discs_cannot_be_extracted_yet {
+            get {
+                return ResourceManager.GetString("VideoNow_Color_and_XP_discs_cannot_be_extracted_yet", resourceCulture);
             }
         }
         
