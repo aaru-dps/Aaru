@@ -12743,9 +12743,9 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Track_0_contains_CD_MIDI_data_that_is_not_extracted {
+        public static string _0_MIDI_packs_of_track_1_had_errors_and_were_skipped {
             get {
-                return ResourceManager.GetString("Track_0_contains_CD_MIDI_data_that_is_not_extracted", resourceCulture);
+                return ResourceManager.GetString("_0_MIDI_packs_of_track_1_had_errors_and_were_skipped", resourceCulture);
             }
         }
         

@@ -6454,8 +6454,8 @@ Do you want to continue?</value>
     <data name="Checking_track_0_for_graphics" xml:space="preserve">
         <value>Checking track {0} for graphics</value>
     </data>
-    <data name="Track_0_contains_CD_MIDI_data_that_is_not_extracted" xml:space="preserve">
-        <value>[olive]Track [teal]{0}[/] contains CD+MIDI data, that is not extracted.[/]</value>
+    <data name="_0_MIDI_packs_of_track_1_had_errors_and_were_skipped" xml:space="preserve">
+        <value>[olive][lime]{0}[/] MIDI packs of track [teal]{1}[/] had errors and were left out of the MIDI file.[/]</value>
     </data>
     <data name="Track_0_contains_CD_EG_graphics_their_video_is_experimental" xml:space="preserve">
         <value>[olive]Track [teal]{0}[/] contains CD+EG graphics, their rendering in the video is experimental.[/]</value>

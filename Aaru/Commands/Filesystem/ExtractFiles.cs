@@ -45,6 +45,7 @@ using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 using Aaru.Core;
 using Aaru.Core.Graphics;
+using Aaru.Core.Media;
 using Aaru.Decoders.CD;
 using Aaru.Localization;
 using Aaru.Logging;
@@ -58,16 +59,16 @@ namespace Aaru.Commands.Filesystem;
 
 sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
 {
-    const long   BUFFER_SIZE             = 16777216;
-    const string MODULE_NAME             = "Extract-Files command";
-    const string AUDIO_DIRECTORY         = "Audio";
-    const uint   AUDIO_SECTOR_SIZE       = 2352;
-    const uint   AUDIO_SECTORS_CHUNK     = 256;
-    const int    WAV_HEADER_SIZE         = 44;
-    const int    CD_FRAMES_PER_SECOND    = 75;
-    const int    CD_SAMPLE_RATE          = 44100;
-    const int    VIDEO_KEYFRAME_INTERVAL = 150;
-    const int    GRAPHICS_MIN_PACKS      = 4;
+    const long   BUFFER_SIZE               = 16777216;
+    const string MODULE_NAME               = "Extract-Files command";
+    const string AUDIO_DIRECTORY           = "Audio";
+    const uint   AUDIO_SECTOR_SIZE         = 2352;
+    const uint   AUDIO_SECTORS_CHUNK       = 256;
+    const int    WAV_HEADER_SIZE           = 44;
+    const int    CD_FRAMES_PER_SECOND      = 75;
+    const int    CD_SAMPLE_RATE            = 44100;
+    const int    VIDEO_KEYFRAME_INTERVAL   = 150;
+    const int    SUBCHANNEL_DATA_MIN_PACKS = 16;
 
     // De-interleaving a pack needs the packs that follow it, that come from the next sectors
     const uint GRAPHICS_LOOKAHEAD_SECTORS =
@@ -872,20 +873,23 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                 Core.Spectre.ProgressSingleSpinner(ctx =>
                 {
                     ctx.AddTask(string.Format(UI.Checking_track_0_for_graphics, track.Sequence)).IsIndeterminate();
-                    graphics = HasGraphics(image, track, lastSector, out midi);
+                    DetectSubchannelData(image, track, lastSector, out graphics, out midi);
                 });
             }
 
-            if(midi) AaruLogging.WriteLine(UI.Track_0_contains_CD_MIDI_data_that_is_not_extracted, track.Sequence);
-
             string             cdgPath  = Path.Combine(audioDir, $"Track {track.Sequence:D2}.cdg");
             string             aviPath  = Path.Combine(audioDir, $"Track {track.Sequence:D2}.avi");
+            string             midiPath = Path.Combine(audioDir, $"Track {track.Sequence:D2}.mid");
             FileStream         cdgFile  = graphics ? CreateTrackFile(cdgPath, overwrite) : null;
             FileStream         aviFile  = graphics ? CreateTrackFile(aviPath, overwrite) : null;
             CdGraphicsRenderer renderer = aviFile is null ? null : new CdGraphicsRenderer();
             var                palette  = new byte[CdGraphicsRenderer.PALETTE_COLORS * 3];
             var                frame    = new byte[CdGraphicsRenderer.WIDTH * CdGraphicsRenderer.HEIGHT];
             AviWriter          avi      = null;
+            FileStream         midiFile = midi ? CreateTrackFile(midiPath, overwrite) : null;
+            MidiFileWriter     midiWriter = midiFile is null ? null : new MidiFileWriter(midiFile);
+            var                midiBytes  = new byte[CdMidi.MAX_BYTES];
+            var                badMidi    = 0;
 
             if(renderer is not null)
             {
@@ -950,11 +954,19 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
 
                                 outputFile.Write(buffer, 0, buffer.Length);
 
-                                if(cdgFile is not null || avi is not null)
+                                if(cdgFile is not null || avi is not null || midiWriter is not null)
                                 {
                                     byte[] packs = ReadGraphicsPacks(image, sectorAddress, sectorsToDo, lastSector);
 
                                     cdgFile?.Write(packs);
+
+                                    if(midiWriter is not null)
+                                    {
+                                        badMidi += WriteMidiPacks(midiWriter,
+                                                                  packs,
+                                                                  (long)doneSectors * CdGraphics.PACKS_PER_SECTOR,
+                                                                  midiBytes);
+                                    }
 
                                     if(avi is not null)
                                     {
@@ -1006,6 +1018,25 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                                       Markup.Escape(cdgPath));
             }
 
+            if(midiWriter is not null)
+            {
+                midiWriter.Close((long)trackSectors * CdGraphics.PACKS_PER_SECTOR);
+                long midiLength = midiFile.Length;
+                midiFile.Close();
+
+                AaruLogging.WriteLine(UI.Written_0_bytes_of_track_1_to_2,
+                                      midiLength,
+                                      track.Sequence,
+                                      Markup.Escape(midiPath));
+
+                if(badMidi > 0)
+                {
+                    AaruLogging.WriteLine(UI._0_MIDI_packs_of_track_1_had_errors_and_were_skipped,
+                                          badMidi,
+                                          track.Sequence);
+                }
+            }
+
             if(avi is null) continue;
 
             avi.Close();
@@ -1043,18 +1074,18 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
         return null;
     }
 
-    /// <summary>Checks if a track contains CD+G or CD+EG graphics in its R-W subchannels</summary>
-    /// <remarks>Only packs with correct parity are counted, so subchannel noise is not taken as graphics.</remarks>
+    /// <summary>Checks if a track contains CD+G or CD+EG graphics, or CD+MIDI data, in its R-W subchannels</summary>
+    /// <remarks>Only packs with correct parity are counted, so subchannel noise is not taken as data.</remarks>
     /// <param name="image">Optical disc image</param>
     /// <param name="track">Track</param>
     /// <param name="lastSector">Last sector of the image</param>
-    /// <param name="midi">The track contains CD+MIDI packs</param>
-    /// <returns><c>true</c> if the track contains graphics</returns>
-    static bool HasGraphics(IOpticalMediaImage image, Track track, ulong lastSector, out bool midi)
+    /// <param name="graphics">The track contains CD+G or CD+EG graphics</param>
+    /// <param name="midi">The track contains CD+MIDI data</param>
+    static void DetectSubchannelData(IOpticalMediaImage image, Track track, ulong lastSector, out bool graphics,
+                                     out bool midi)
     {
-        midi = false;
-
         var   graphicsPacks = 0;
+        var   midiPacks     = 0;
         ulong trackSectors  = track.EndSector - track.StartSector + 1;
 
         for(ulong done = 0; done < trackSectors; done += AUDIO_SECTORS_CHUNK)
@@ -1066,23 +1097,56 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
             {
                 ReadOnlySpan<byte> pack = packs.AsSpan(offset, CdGraphics.PACK_SIZE);
 
-                if(pack[0] is not (CdGraphics.MODE_TV_GRAPHICS or CdGraphics.MODE_EXTENDED_GRAPHICS
-                                                               or CdGraphics.MODE_MIDI) ||
-                   !CdGraphics.CheckPParity(pack))
-                    continue;
-
-                if(pack[0] == CdGraphics.MODE_MIDI)
+                switch(pack[0])
                 {
-                    midi = true;
+                    case CdGraphics.MODE_TV_GRAPHICS or CdGraphics.MODE_EXTENDED_GRAPHICS
+                        when CdGraphics.CheckParity(pack):
+                        graphicsPacks++;
 
-                    continue;
+                        break;
+                    case CdGraphics.MODE_MIDI when CdGraphics.CheckParity(pack):
+                        midiPacks++;
+
+                        break;
                 }
-
-                if(++graphicsPacks >= GRAPHICS_MIN_PACKS) return true;
             }
+
+            if(graphicsPacks >= SUBCHANNEL_DATA_MIN_PACKS && midiPacks >= SUBCHANNEL_DATA_MIN_PACKS) break;
         }
 
-        return false;
+        graphics = graphicsPacks >= SUBCHANNEL_DATA_MIN_PACKS;
+        midi     = midiPacks     >= SUBCHANNEL_DATA_MIN_PACKS;
+    }
+
+    /// <summary>Adds the MIDI packs among some corrected packs to a MIDI file</summary>
+    /// <param name="writer">MIDI file</param>
+    /// <param name="packs">Corrected packs</param>
+    /// <param name="firstPack">Number of the first pack from the start of the track</param>
+    /// <param name="buffer">Buffer for the MIDI bytes of a pack</param>
+    /// <returns>How many MIDI packs were left out because their errors could not be corrected</returns>
+    static int WriteMidiPacks(MidiFileWriter writer, byte[] packs, long firstPack, byte[] buffer)
+    {
+        var bad = 0;
+
+        for(var p = 0; p < packs.Length / CdGraphics.PACK_SIZE; p++)
+        {
+            ReadOnlySpan<byte> pack = packs.AsSpan(p * CdGraphics.PACK_SIZE, CdGraphics.PACK_SIZE);
+
+            if(!CdMidi.IsMidiPack(pack)) continue;
+
+            // A wrong byte would be a wrong note, so packs that could not be corrected are left out
+            if(!CdGraphics.CheckParity(pack))
+            {
+                bad++;
+
+                continue;
+            }
+
+            int count = CdMidi.GetMidiBytes(pack, buffer);
+            writer.WritePack(firstPack + p, buffer.AsSpan(0, count));
+        }
+
+        return bad;
     }
 
     /// <summary>Reads the subchannel of some sectors, de-interleaves its R-W packs and corrects them</summary>
@@ -1112,12 +1176,9 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
         for(uint i = sectors; i < sectors + GRAPHICS_LOOKAHEAD_SECTORS && sectorAddress + i <= lastSector; i++)
             ReadSubchannel(image, sectorAddress + i, raw, i);
 
-        var packs = new byte[sectors * CdGraphics.SECTOR_SIZE];
-        CdGraphics.Deinterleave(raw, (int)sectors * CdGraphics.PACKS_PER_SECTOR, packs);
-
         // Players correct the packs before using them, and .cdg files hold corrected packs
-        for(var offset = 0; offset < packs.Length; offset += CdGraphics.PACK_SIZE)
-            CdGraphics.CorrectPack(packs.AsSpan(offset, CdGraphics.PACK_SIZE));
+        var packs = new byte[sectors * CdGraphics.SECTOR_SIZE];
+        CdGraphics.DeinterleaveAndCorrect(raw, (int)sectors * CdGraphics.PACKS_PER_SECTOR, packs);
 
         return packs;
     }
