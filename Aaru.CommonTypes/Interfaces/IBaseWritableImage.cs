@@ -69,6 +69,9 @@ public interface IBaseWritableImage : IBaseImage
     /// <summary>Gets a list of <see cref="SectorTagType" /> that are supported by the media image format</summary>
     IEnumerable<SectorTagType> SupportedSectorTags { get; }
 
+    /// <summary>Gets which optional information, like Aaru Metadata or dump hardware, the image format can store</summary>
+    WritableImageCapabilities Capabilities => WritableImageCapabilities.None;
+
     /// <summary>
     ///     Creates a new image in the specified path, for the specified <see cref="MediaType" />, with the specified
     ///     options to hold a media with the specified number of sectors

@@ -48,6 +48,9 @@ public sealed partial class CdrWin
 #region IWritableOpticalImage Members
 
     /// <inheritdoc />
+    public WritableImageCapabilities Capabilities => WritableImageCapabilities.CanStoreDumpHardware;
+
+    /// <inheritdoc />
     public OpticalImageCapabilities OpticalCapabilities => OpticalImageCapabilities.CanStoreAudioTracks    |
                                                            OpticalImageCapabilities.CanStoreDataTracks     |
                                                            OpticalImageCapabilities.CanStorePregaps        |

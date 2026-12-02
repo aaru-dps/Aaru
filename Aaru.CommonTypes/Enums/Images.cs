@@ -554,6 +554,18 @@ public enum OpticalImageCapabilities : ulong
     CanStoreDpm = 0x80000
 }
 
+/// <summary>Capabilities common to all writable image formats</summary>
+[Flags]
+public enum WritableImageCapabilities : ulong
+{
+    /// <summary>Cannot store any of the optional information</summary>
+    None = 0,
+    /// <summary>Can store Aaru Metadata?</summary>
+    CanStoreAaruMetadata = 0x01,
+    /// <summary>Can store the list of hardware used to dump the media?</summary>
+    CanStoreDumpHardware = 0x02
+}
+
 /// <summary>Enumeration of linear memory device types</summary>
 [SuppressMessage("ReSharper", "InconsistentNaming")]
 public enum LinearMemoryType

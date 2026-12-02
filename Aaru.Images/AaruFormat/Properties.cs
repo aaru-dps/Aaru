@@ -15,6 +15,10 @@ public sealed partial class AaruFormat
 #region IWritableOpticalImage Members
 
     /// <inheritdoc />
+    public WritableImageCapabilities Capabilities => WritableImageCapabilities.CanStoreAaruMetadata |
+                                                     WritableImageCapabilities.CanStoreDumpHardware;
+
+    /// <inheritdoc />
     public OpticalImageCapabilities OpticalCapabilities => OpticalImageCapabilities.CanStoreAudioTracks     |
                                                            OpticalImageCapabilities.CanStoreDataTracks      |
                                                            OpticalImageCapabilities.CanStorePregaps         |
