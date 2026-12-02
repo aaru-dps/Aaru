@@ -340,6 +340,29 @@ public sealed partial class CloneCd
                         })
                        .ToList();
 
+        // A hidden track (track 0) is stored as the pregap of the first track, so it must start the disc and be
+        // contiguous to the first track. Its mode is stored as the pregap mode of the first session.
+        Track hiddenTrack = tracks.FirstOrDefault(static t => t.Sequence == 0);
+
+        if(hiddenTrack != null)
+        {
+            Track firstTrack = tracks.FirstOrDefault(static t => t.Sequence == 1);
+
+            if(hiddenTrack.Session != 1 || hiddenTrack.StartSector != 0)
+            {
+                ErrorMessage = Localization.Hidden_track_must_start_at_first_sector;
+
+                return false;
+            }
+
+            if(firstTrack == null || firstTrack.Session != 1 || hiddenTrack.EndSector + 1 != firstTrack.StartSector)
+            {
+                ErrorMessage = Localization.Hidden_track_must_be_followed_by_first_track;
+
+                return false;
+            }
+        }
+
         foreach(Track track in tracks.OrderBy(static t => t.Sequence))
         {
             Track newTrack = track;

@@ -6538,6 +6538,12 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string Hidden_track_must_start_at_first_sector {
+            get {
+                return ResourceManager.GetString("Hidden_track_must_start_at_first_sector", resourceCulture);
+            }
+        }
+
         internal static string Found_hidden_track_of_0_sectors_before_first_track {
             get {
                 return ResourceManager.GetString("Found_hidden_track_of_0_sectors_before_first_track", resourceCulture);

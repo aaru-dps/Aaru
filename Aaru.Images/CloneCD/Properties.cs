@@ -46,17 +46,18 @@ public sealed partial class CloneCd
 #region IWritableOpticalImage Members
 
     /// <inheritdoc />
-    public OpticalImageCapabilities OpticalCapabilities => OpticalImageCapabilities.CanStoreAudioTracks  |
-                                                           OpticalImageCapabilities.CanStoreDataTracks   |
-                                                           OpticalImageCapabilities.CanStorePregaps      |
-                                                           OpticalImageCapabilities.CanStoreSubchannelRw |
-                                                           OpticalImageCapabilities.CanStoreSessions     |
-                                                           OpticalImageCapabilities.CanStoreIsrc         |
-                                                           OpticalImageCapabilities.CanStoreCdText       |
-                                                           OpticalImageCapabilities.CanStoreMcn          |
-                                                           OpticalImageCapabilities.CanStoreRawData      |
-                                                           OpticalImageCapabilities.CanStoreCookedData   |
-                                                           OpticalImageCapabilities.CanStoreMultipleTracks;
+    public OpticalImageCapabilities OpticalCapabilities => OpticalImageCapabilities.CanStoreAudioTracks    |
+                                                           OpticalImageCapabilities.CanStoreDataTracks     |
+                                                           OpticalImageCapabilities.CanStorePregaps        |
+                                                           OpticalImageCapabilities.CanStoreSubchannelRw   |
+                                                           OpticalImageCapabilities.CanStoreSessions       |
+                                                           OpticalImageCapabilities.CanStoreIsrc           |
+                                                           OpticalImageCapabilities.CanStoreCdText         |
+                                                           OpticalImageCapabilities.CanStoreMcn            |
+                                                           OpticalImageCapabilities.CanStoreRawData        |
+                                                           OpticalImageCapabilities.CanStoreCookedData     |
+                                                           OpticalImageCapabilities.CanStoreMultipleTracks |
+                                                           OpticalImageCapabilities.CanStoreHiddenTracks;
 
     /// <inheritdoc />
 

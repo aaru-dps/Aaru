@@ -3258,6 +3258,9 @@
     <data name="Hidden_track_must_be_followed_by_first_track" xml:space="preserve">
     <value>La pista oculta debe ir seguida inmediatamente de la primera pista de la primera sesión</value>
   </data>
+  <data name="Hidden_track_must_start_at_first_sector" xml:space="preserve">
+    <value>La pista oculta debe empezar en el primer sector del disco</value>
+  </data>
     <data name="Found_hidden_track_of_0_sectors_before_first_track" xml:space="preserve">
     <value>Encontrada pista oculta de {0} sectores antes de la primera pista</value>
   </data>
