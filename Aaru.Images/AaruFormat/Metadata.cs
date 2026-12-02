@@ -271,7 +271,7 @@ public sealed partial class AaruFormat
         JsonSerializer.Serialize(jsonMs,
                                  new MetadataJson
                                  {
-                                     AaruMetadata = AaruMetadata
+                                     AaruMetadata = metadata
                                  },
                                  typeof(MetadataJson),
                                  MetadataJsonContext.Default);
