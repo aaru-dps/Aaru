@@ -693,6 +693,7 @@ public static class FullTOC
                                               .Max(static t => t.Sequence));
 
         byte currentSession = 0;
+        byte sessionControl = 0;
 
         foreach(Track track in tracks.OrderBy(static t => t.Session).ThenBy(static t => t.Sequence))
         {
@@ -717,7 +718,7 @@ public static class FullTOC
                     SessionNumber = currentSession,
                     POINT         = 0xB0,
                     ADR           = 5,
-                    CONTROL       = 0,
+                    CONTROL       = sessionControl,
                     HOUR          = 0,
                     Min           = leadoutAmsf.minute,
                     Sec           = leadoutAmsf.second,
@@ -738,7 +739,7 @@ public static class FullTOC
                         SessionNumber = currentSession,
                         POINT         = 0xC0,
                         ADR           = 5,
-                        CONTROL       = 0,
+                        CONTROL       = sessionControl,
                         Min           = 128,
                         PMIN          = 97,
                         PSEC          = 25
@@ -750,6 +751,7 @@ public static class FullTOC
             if(track.Session > currentSession)
             {
                 currentSession = (byte)track.Session;
+                sessionControl = trackControl;
                 sessionEndingTrack.TryGetValue(currentSession, out byte endingTrackNumber);
 
                 (byte minute, byte second, byte frame) leadinPmsf =
