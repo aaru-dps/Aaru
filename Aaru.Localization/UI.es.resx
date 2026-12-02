@@ -6444,4 +6444,22 @@ Probadores:
     <data name="Output_format_did_not_store_dump_hardware_list" xml:space="preserve">
         <value>[olive]El formato de salida no almacenó la lista de hardware de volcado, se ha perdido.[/]</value>
     </data>
+    <data name="Formats_image_0_can_be_converted_to" xml:space="preserve">
+        <value>Formatos a los que se puede convertir la imagen {0}</value>
+    </data>
+    <data name="Title_Conversion" xml:space="preserve">
+        <value>Conversión</value>
+    </data>
+    <data name="Title_Lost_information" xml:space="preserve">
+        <value>Información perdida</value>
+    </data>
+    <data name="Conversion_status_lossless" xml:space="preserve">
+        <value>[green]Sin pérdida[/]</value>
+    </data>
+    <data name="Conversion_status_lossy" xml:space="preserve">
+        <value>[olive]Pierde información[/]</value>
+    </data>
+    <data name="Conversion_status_cannot_convert" xml:space="preserve">
+        <value>[red]No se puede convertir[/]</value>
+    </data>
 </root>

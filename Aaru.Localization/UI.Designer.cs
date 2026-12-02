@@ -12898,5 +12898,41 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Formats_image_0_can_be_converted_to {
+            get {
+                return ResourceManager.GetString("Formats_image_0_can_be_converted_to", resourceCulture);
+            }
+        }
+        
+        public static string Title_Conversion {
+            get {
+                return ResourceManager.GetString("Title_Conversion", resourceCulture);
+            }
+        }
+        
+        public static string Title_Lost_information {
+            get {
+                return ResourceManager.GetString("Title_Lost_information", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_status_lossless {
+            get {
+                return ResourceManager.GetString("Conversion_status_lossless", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_status_lossy {
+            get {
+                return ResourceManager.GetString("Conversion_status_lossy", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_status_cannot_convert {
+            get {
+                return ResourceManager.GetString("Conversion_status_cannot_convert", resourceCulture);
+            }
+        }
+        
     }
 }

@@ -30,12 +30,15 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.Core;
+using Aaru.Core.Image;
 using Aaru.Localization;
 using Aaru.Logging;
 using Spectre.Console;
@@ -56,6 +59,9 @@ sealed class FormatsCommand : Command<FormatsCommand.Settings>
 
         AaruLogging.Debug(MODULE_NAME, "--debug={0}",   settings.Debug);
         AaruLogging.Debug(MODULE_NAME, "--verbose={0}", settings.Verbose);
+        AaruLogging.Debug(MODULE_NAME, "--input={0}",   Markup.Escape(settings.ImagePath ?? ""));
+
+        if(settings.ImagePath is not null) return ListConversionFormats(settings);
 
         PluginRegister plugins = PluginRegister.Singleton;
 
@@ -321,9 +327,147 @@ sealed class FormatsCommand : Command<FormatsCommand.Settings>
         return (int)ErrorNumber.NoError;
     }
 
+    /// <summary>Lists the formats an image can be converted to, and what each of them would lose</summary>
+    static int ListConversionFormats(Settings settings)
+    {
+        IFilter inputFilter = null;
+
+        Core.Spectre.ProgressSingleSpinner(ctx =>
+        {
+            ctx.AddTask(UI.Identifying_file_filter).IsIndeterminate();
+            inputFilter = PluginRegister.Singleton.GetFilter(settings.ImagePath);
+        });
+
+        if(inputFilter == null)
+        {
+            AaruLogging.Error(UI.Cannot_open_specified_file);
+
+            return (int)ErrorNumber.CannotOpenFile;
+        }
+
+        IMediaImage inputFormat = null;
+
+        Core.Spectre.ProgressSingleSpinner(ctx =>
+        {
+            ctx.AddTask(UI.Identifying_image_format).IsIndeterminate();
+            inputFormat = ImageFormat.Detect(inputFilter) as IMediaImage;
+        });
+
+        if(inputFormat == null)
+        {
+            AaruLogging.WriteLine(UI.Input_image_format_not_identified);
+
+            return (int)ErrorNumber.UnrecognizedFormat;
+        }
+
+        try
+        {
+            ErrorNumber opened = ErrorNumber.NoData;
+
+            Core.Spectre.ProgressSingleSpinner(ctx =>
+            {
+                ctx.AddTask(UI.Invoke_Opening_image_file).IsIndeterminate();
+                opened = inputFormat.Open(inputFilter);
+            });
+
+            if(opened != ErrorNumber.NoError)
+            {
+                AaruLogging.WriteLine(UI.Unable_to_open_image_format);
+                AaruLogging.WriteLine(Localization.Core.Error_0, opened);
+
+                return (int)opened;
+            }
+        }
+        catch(Exception ex)
+        {
+            AaruLogging.Error(UI.Unable_to_open_image_format);
+            AaruLogging.Error(Localization.Core.Error_0, ex.Message);
+            AaruLogging.Exception(ex, Localization.Core.Error_0, ex.Message);
+
+            return (int)ErrorNumber.CannotOpenFormat;
+        }
+
+        AaruLogging.WriteLine(UI.Input_image_format_identified_by_0, Markup.Escape(inputFormat.Name));
+
+        bool hasMetadata     = inputFormat.AaruMetadata != null;
+        bool hasDumpHardware = inputFormat.DumpHardware?.Count > 0;
+
+        List<(IBaseWritableImage plugin, List<ConversionLossItem> losses)> results =
+            PluginRegister.Singleton.WritableImages.Values.Where(static p => p is not null)
+                                    .Select(p => (plugin: p,
+                                                  losses: ConversionLoss.Analyze(inputFormat,
+                                                                                 p,
+                                                                                 inputFormat.Info.MediaType,
+                                                                                 inputFormat.Info.NegativeSectors,
+                                                                                 inputFormat.Info.OverflowSectors,
+                                                                                 hasMetadata,
+                                                                                 hasDumpHardware)))
+                                    .OrderBy(static r => r.losses.Any(static l => l.Blocking))
+                                    .ThenBy(static r => r.losses.Count)
+                                    .ThenBy(static r => r.plugin.Name, StringComparer.OrdinalIgnoreCase)
+                                    .ToList();
+
+        var table = new Table
+        {
+            Title = new TableTitle(string.Format(UI.Formats_image_0_can_be_converted_to,
+                                                 Markup.Escape(settings.ImagePath)))
+        };
+
+        table.Border(TableBorder.Rounded);
+        table.BorderColor(Color.Yellow);
+
+        if(settings.Verbose) table.AddColumn(new TableColumn(new Markup(UI.Title_GUID).Centered()));
+
+        table.AddColumn(new TableColumn(new Markup(UI.Title_Media_image_format).Centered()));
+        table.AddColumn(new TableColumn(new Markup(UI.Title_Conversion).Centered()));
+        table.AddColumn(new TableColumn(new Markup(UI.Title_Lost_information).Centered()));
+
+        foreach((IBaseWritableImage plugin, List<ConversionLossItem> losses) in results)
+        {
+            string status = losses.Count == 0
+                                ? UI.Conversion_status_lossless
+                                : losses.Any(static l => l.Blocking)
+                                    ? UI.Conversion_status_cannot_convert
+                                    : UI.Conversion_status_lossy;
+
+            // When the image cannot be converted, only why matters
+            IEnumerable<ConversionLossItem> shown = losses.Any(static l => l.Blocking)
+                                                        ? losses.Where(static l => l.Blocking)
+                                                        : losses;
+
+            string lost = string.Join(Environment.NewLine,
+                                      shown.Select(static l => l.Blocking
+                                                                    ? $"[red]{Markup.Escape(l.Description)}[/]"
+                                                                    : $"[orange3]{Markup.Escape(l.Description)}[/]"));
+
+            if(settings.Verbose)
+            {
+                table.AddRow($"[italic][slateblue1]{plugin.Id.ToString()}[/][/]",
+                             $"[italic][slateblue1]{Markup.Escape(plugin.Name)}[/][/]",
+                             status,
+                             lost);
+            }
+            else
+                table.AddRow($"[italic][slateblue1]{Markup.Escape(plugin.Name)}[/][/]", status, lost);
+
+            AaruLogging.Information("{Name}: {Losses}",
+                                    plugin.Name,
+                                    string.Join(", ", losses.Select(static l => l.Description)));
+        }
+
+        AnsiConsole.Write(table);
+
+        return (int)ErrorNumber.NoError;
+    }
+
 #region Nested type: Settings
 
-    public class Settings : BaseSettings {}
+    public class Settings : BaseSettings
+    {
+        [LocalizedDescription(nameof(UI.Media_image_path))]
+        [CommandArgument(0, "[image-path]")]
+        public string ImagePath { get; init; }
+    }
 
 #endregion
 }
