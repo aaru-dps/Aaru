@@ -183,6 +183,8 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
     [ObservableProperty]
     bool _dumpCdText;
     [ObservableProperty]
+    bool _playSound;
+    [ObservableProperty]
     bool _rereadVerify;
     [ObservableProperty]
     bool _storeEncryptedAsIs;
@@ -233,6 +235,7 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
         CureParanoia          = false;
         MeasureDpm            = true;
         DumpCdText            = true;
+        PlaySound             = true;
         StoreEncryptedAsIs    = true;
         ReadTitleKeys         = false;
         BypassWiiDecryption   = false;
@@ -825,6 +828,8 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
         _dumper.Start();
 
         await WorkFinishedAsync();
+
+        if(PlaySound) Sound.PlayTaDa();
     }
 
     async Task WorkFinishedAsync() => await Dispatcher.UIThread.InvokeAsync(() =>

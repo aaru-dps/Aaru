@@ -122,6 +122,9 @@
                     Orientation="Horizontal"
                     Spacing="8"
                     HorizontalAlignment="Right">
+            <CheckBox IsChecked="{Binding PlaySound, Mode=TwoWay}">
+                <TextBlock Text="{x:Static localization:UI.Play_sound_when_finished}" />
+            </CheckBox>
             <Button Command="{Binding StartCommand, Mode=OneWay}"
                     IsVisible="{Binding StartVisible, Mode=OneWay}">
                 <TextBlock Text="{x:Static localization:UI.ButtonLabel_Start}" />

@@ -5922,8 +5922,8 @@ Do you want to continue?</value>
     <data name="Dump_CD_Text_help" xml:space="preserve">
         <value>Read the CD-TEXT from the lead-in of CDs.</value>
     </data>
-    <data name="Play_sound_when_dump_finishes" xml:space="preserve">
-        <value>Play a sound when the dump finishes.</value>
+    <data name="Play_sound_when_finished" xml:space="preserve">
+        <value>Play a sound when finished.</value>
     </data>
     <data name="Title_DPM_comparison" xml:space="preserve">
         <value>Data Position Measurement comparison</value>

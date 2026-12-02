@@ -957,7 +957,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         [CommandOption("--cd-text")]
         [DefaultValue(true)]
         public bool CdText { get; init; }
-        [LocalizedDescription(nameof(UI.Play_sound_when_dump_finishes))]
+        [LocalizedDescription(nameof(UI.Play_sound_when_finished))]
         [CommandOption("--sound")]
         [DefaultValue(true)]
         public bool Sound { get; init; }

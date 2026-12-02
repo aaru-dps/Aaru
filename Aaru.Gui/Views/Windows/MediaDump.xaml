@@ -99,6 +99,9 @@
                         <CheckBox IsChecked="{Binding MeasureDpm, Mode=TwoWay}">
                             <TextBlock Text="{x:Static localization:UI.Measure_DPM_after_dumping}" />
                         </CheckBox>
+                        <CheckBox IsChecked="{Binding PlaySound, Mode=TwoWay}">
+                            <TextBlock Text="{x:Static localization:UI.Play_sound_when_finished}" />
+                        </CheckBox>
                         <CheckBox IsChecked="{Binding RereadVerify, Mode=TwoWay}">
                             <TextBlock Text="{x:Static localization:UI.Reread_verify_help}" />
                         </CheckBox>

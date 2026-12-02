@@ -64,6 +64,7 @@ sealed class MediaScanCommand : Command<MediaScanCommand.Settings>
         AaruLogging.Debug(MODULE_NAME, "--mhdd-log={0}",           Markup.Escape(settings.MhddLog    ?? ""));
         AaruLogging.Debug(MODULE_NAME, "--verbose={0}",            settings.Verbose);
         AaruLogging.Debug(MODULE_NAME, "--use-buffered-reads={0}", settings.UseBufferedReads);
+        AaruLogging.Debug(MODULE_NAME, "--sound={0}",              settings.Sound);
 
         string devicePath = settings.DevicePath;
 
@@ -207,6 +208,8 @@ sealed class MediaScanCommand : Command<MediaScanCommand.Settings>
 
         dev.Close();
 
+        if(settings.Sound) Sound.PlayTaDa();
+
         return dev.IsConnectionLost ? (int)ErrorNumber.InOutError : (int)ErrorNumber.NoError;
     }
 
@@ -226,6 +229,10 @@ sealed class MediaScanCommand : Command<MediaScanCommand.Settings>
         [DefaultValue(true)]
         [CommandOption("--use-buffered-reads")]
         public bool UseBufferedReads { get; init; }
+        [LocalizedDescription(nameof(UI.Play_sound_when_finished))]
+        [CommandOption("--sound")]
+        [DefaultValue(true)]
+        public bool Sound { get; init; }
         [LocalizedDescription(nameof(UI.Device_path))]
         [CommandArgument(0, "<device-path>")]
         public string DevicePath { get; init; }

@@ -139,6 +139,8 @@ public sealed partial class MediaScanViewModel : ViewModelBase
     string _totalTime;
     [ObservableProperty]
     string _unreadableSectors;
+    [ObservableProperty]
+    bool _playSound;
 
     public MediaScanViewModel(Device device, string devicePath, Window view)
     {
@@ -152,6 +154,7 @@ public sealed partial class MediaScanViewModel : ViewModelBase
         StopCommand  = new RelayCommand(Stop);
         StartVisible = true;
         CloseVisible = true;
+        PlaySound    = true;
     }
 
     public string Title { get; }
@@ -255,6 +258,8 @@ public sealed partial class MediaScanViewModel : ViewModelBase
         Statistics.AddCommand("media-scan");
 
         await WorkFinishedAsync();
+
+        if(PlaySound) Sound.PlayTaDa();
     }
 
     async void ScanSpeed(ulong sector, double currentSpeed) => await Dispatcher.UIThread.InvokeAsync(() =>

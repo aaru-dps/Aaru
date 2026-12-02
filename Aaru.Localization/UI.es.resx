@@ -5835,8 +5835,8 @@ Probadores:
     <data name="Dump_CD_Text_help" xml:space="preserve">
         <value>Leer el CD-TEXT del lead-in de los CDs.</value>
     </data>
-    <data name="Play_sound_when_dump_finishes" xml:space="preserve">
-        <value>Reproducir un sonido cuando termine el volcado.</value>
+    <data name="Play_sound_when_finished" xml:space="preserve">
+        <value>Reproducir un sonido al terminar.</value>
     </data>
     <data name="Title_DPM_comparison" xml:space="preserve">
         <value>Comparación de la Medición de Posición de Datos</value>

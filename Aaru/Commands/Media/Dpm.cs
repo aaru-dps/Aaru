@@ -74,6 +74,7 @@ sealed class MediaDpmCommand : Command<MediaDpmCommand.Settings>
         AaruLogging.Debug(MODULE_NAME, "--start={0}",   settings.Start);
         AaruLogging.Debug(MODULE_NAME, "--end={0}",     settings.End);
         AaruLogging.Debug(MODULE_NAME, "--eject={0}",   settings.Eject);
+        AaruLogging.Debug(MODULE_NAME, "--sound={0}",   settings.Sound);
         AaruLogging.Debug(MODULE_NAME, "--verbose={0}", settings.Verbose);
 
         // Open the image, which must be an AaruFormat image that can be resumed
@@ -281,7 +282,12 @@ sealed class MediaDpmCommand : Command<MediaDpmCommand.Settings>
 
         dev.Close();
 
-        if(dpm is null) return (int)ErrorNumber.InOutError;
+        if(dpm is null)
+        {
+            if(settings.Sound) Sound.PlayTaDa();
+
+            return (int)ErrorNumber.InOutError;
+        }
 
         // Resume the image to add the DPM
         ulong     sectors         = aif.Info.Sectors;
@@ -310,6 +316,8 @@ sealed class MediaDpmCommand : Command<MediaDpmCommand.Settings>
             AaruLogging.Error(UI.Error_reopening_image_for_writing);
             AaruLogging.Error(aif.ErrorMessage);
 
+            if(settings.Sound) Sound.PlayTaDa();
+
             return (int)ErrorNumber.WriteError;
         }
 
@@ -319,6 +327,8 @@ sealed class MediaDpmCommand : Command<MediaDpmCommand.Settings>
         DpmSidecar.Write(dpm.Value, prefix);
 
         AaruLogging.WriteLine(UI.Written_DPM_with_0_entries_to_image, dpm.Value.Entries.Length);
+
+        if(settings.Sound) Sound.PlayTaDa();
 
         return (int)ErrorNumber.NoError;
     }
@@ -393,6 +403,10 @@ sealed class MediaDpmCommand : Command<MediaDpmCommand.Settings>
         [CommandOption("--eject")]
         [DefaultValue(false)]
         public bool Eject { get; init; }
+        [LocalizedDescription(nameof(UI.Play_sound_when_finished))]
+        [CommandOption("--sound")]
+        [DefaultValue(true)]
+        public bool Sound { get; init; }
         [LocalizedDescription(nameof(UI.Device_path))]
         [CommandArgument(0, "<device-path>")]
         public string DevicePath { get; init; }
