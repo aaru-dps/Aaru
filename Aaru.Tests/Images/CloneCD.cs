@@ -47,19 +47,27 @@ public class CloneCD : OpticalMediaImageTest
         new OpticalImageTestExpected
         {
             TestFile      = "cdiready_theapprentice.ccd",
-            MediaType     = MediaType.CDDA,
+            MediaType     = MediaType.CDIREADY,
             Sectors       = 279300,
-            Md5           = "a9412931e69111ba162d5d8b4822ac3f",
-            LongMd5       = "a9412931e69111ba162d5d8b4822ac3f",
-            SubchannelMd5 = "96f314754e66d95133308d5bb8573536",
+            Md5           = "d21bcb9b69c581a6164c8242a5ebf4b2",
+            LongMd5       = "2ea39a3ec9b5769dd31560da8d348c99",
+            SubchannelMd5 = "77badd2e3afd0779c0d202bc47fd9198",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
+                    End     = 69149,
+                    Pregap  = 150,
+                    Flags   = 4
+                },
+                new TrackInfoTestExpected
+                {
+                    Session = 1,
+                    Start   = 69150,
                     End     = 88799,
-                    Pregap  = 69300,
+                    Pregap  = 0,
                     Flags   = 0
                 },
                 new TrackInfoTestExpected
