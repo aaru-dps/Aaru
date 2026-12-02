@@ -669,6 +669,9 @@ public static class FullTOC
         List<TrackDataDescriptor> trackDescriptors = [];
         byte                      currentTrack     = 0;
 
+        // A hidden track (track 0) has no entry in the TOC, it is the pregap of the first track
+        tracks = tracks.Where(static t => t.Sequence > 0).ToList();
+
         foreach(Track track in tracks.OrderBy(static t => t.Session).ThenBy(static t => t.Sequence))
         {
             if(track.Session < toc.FirstCompleteSession) toc.FirstCompleteSession = (byte)track.Session;
