@@ -1604,47 +1604,17 @@ public class CloneCD : OpticalMediaImageTest
             ]
         },
 
-#region These test images violate the specifications and are not expected to work yet
-
-        /*
-        new OpticalImageTestExpected
-        {
-            TestFile      = "test_data_track_as_audio_fixed_sub.ccd",
-            MediaType     = MediaType.CDROMXA,
-            Sectors       = 62385,
-            MD5           = "d9d46cae2a3a46316c8e1411e84d40ef",
-            LongMD5       = "b3550e61649ba5276fed8d74f8e512ee",
-            SubchannelMD5 = "a53aba8a0fdb038ef67e68ba009aa5b1",
-            Tracks = new[]
-            {
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 0,
-                    End     = 25538,
-                    Pregap  = 150,
-                    Flags   = 4
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 2,
-                    Start   = 36939,
-                    End     = 62384,
-                    Pregap  = 150,
-                    Flags   = 2
-                }
-            }
-        },
+        // Mastered against the CD specification, with a data track marked as audio
         new OpticalImageTestExpected
         {
             TestFile      = "test_data_track_as_audio.ccd",
             MediaType     = MediaType.CDROMXA,
             Sectors       = 62385,
-            MD5           = "d9d46cae2a3a46316c8e1411e84d40ef",
-            LongMD5       = "b3550e61649ba5276fed8d74f8e512ee",
-            SubchannelMD5 = "a53aba8a0fdb038ef67e68ba009aa5b1",
-            Tracks = new[]
-            {
+            Md5           = "c8eb786aebdc73b4263b09540da8b92d",
+            LongMd5       = "2fc6ac04de3b823e2be69e9eaab8ceff",
+            SubchannelMd5 = "1c79aae1d7b027f4ed0d21292020bcda",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
@@ -1656,58 +1626,60 @@ public class CloneCD : OpticalMediaImageTest
                 new TrackInfoTestExpected
                 {
                     Session = 2,
-                    Start   = 36939,
+                    Start   = 36789,
                     End     = 62384,
                     Pregap  = 150,
                     Flags   = 2
                 }
-            }
+            ]
         },
+        // Mastered against the CD specification, with a data track marked as audio
         new OpticalImageTestExpected
         {
-            TestFile      = "test_track1-2-9_fixed_sub.ccd",
+            TestFile      = "test_data_track_as_audio_fixed_sub.ccd",
             MediaType     = MediaType.CDROMXA,
-            Sectors       = 25539,
-            MD5           = "f9efc75192a7c0f3252e696c617f8ddd",
-            LongMD5       = "649047a018bc6c1ba667397049eae888",
-            SubchannelMD5 = "5fcfa6ec0511a0b5c73a817a456d5412",
-            Tracks = new[]
-            {
+            Sectors       = 62385,
+            Md5           = "c8eb786aebdc73b4263b09540da8b92d",
+            LongMd5       = "2fc6ac04de3b823e2be69e9eaab8ceff",
+            SubchannelMd5 = "1c79aae1d7b027f4ed0d21292020bcda",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 13349,
+                    End     = 25538,
                     Pregap  = 150,
-                    Flags   = 0
+                    Flags   = 4
                 },
                 new TrackInfoTestExpected
                 {
-                    Session = 1,
-                    Start   = 13350,
-                    End     = 25538,
-                    Pregap  = 0,
-                    Flags   = 0
+                    Session = 2,
+                    Start   = 36789,
+                    End     = 62384,
+                    Pregap  = 150,
+                    Flags   = 2
                 }
-            }
+            ]
         },
+        // Mastered against the CD specification, with a second session without tracks
         new OpticalImageTestExpected
         {
             TestFile      = "test_track1-2-9.ccd",
             MediaType     = MediaType.CDROMXA,
             Sectors       = 25539,
-            MD5           = "f9efc75192a7c0f3252e696c617f8ddd",
-            LongMD5       = "3b3172070738044417ae5284195acbfd",
-            SubchannelMD5 = "5fcfa6ec0511a0b5c73a817a456d5412",
-            Tracks = new[]
-            {
+            Md5           = "f9efc75192a7c0f3252e696c617f8ddd",
+            LongMd5       = "3b3172070738044417ae5284195acbfd",
+            SubchannelMd5 = "5fcfa6ec0511a0b5c73a817a456d5412",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
                     End     = 13349,
                     Pregap  = 150,
-                    Flags   = 0
+                    Flags   = 4
                 },
                 new TrackInfoTestExpected
                 {
@@ -1715,27 +1687,57 @@ public class CloneCD : OpticalMediaImageTest
                     Start   = 13350,
                     End     = 25538,
                     Pregap  = 0,
-                    Flags   = 0
+                    Flags   = 4
                 }
-            }
+            ]
         },
+        // Mastered against the CD specification, with a second session without tracks
+        new OpticalImageTestExpected
+        {
+            TestFile      = "test_track1-2-9_fixed_sub.ccd",
+            MediaType     = MediaType.CDROMXA,
+            Sectors       = 25539,
+            Md5           = "f9efc75192a7c0f3252e696c617f8ddd",
+            LongMd5       = "649047a018bc6c1ba667397049eae888",
+            SubchannelMd5 = "5fcfa6ec0511a0b5c73a817a456d5412",
+            Tracks =
+            [
+                new TrackInfoTestExpected
+                {
+                    Session = 1,
+                    Start   = 0,
+                    End     = 13349,
+                    Pregap  = 150,
+                    Flags   = 4
+                },
+                new TrackInfoTestExpected
+                {
+                    Session = 1,
+                    Start   = 13350,
+                    End     = 25538,
+                    Pregap  = 0,
+                    Flags   = 4
+                }
+            ]
+        },
+        // Mastered against the CD specification, with the second track inside the first
         new OpticalImageTestExpected
         {
             TestFile      = "test_track2_inside_track1.ccd",
             MediaType     = MediaType.CDROMXA,
             Sectors       = 62385,
-            MD5           = "6fa06c10561343438736a8d3d9a965ea",
-            LongMD5       = "450fe640a58c0bc1fc9cd6e779884d2c",
-            SubchannelMD5 = "1bf8af738f8dddb7142b308c245d05f5",
-            Tracks = new[]
-            {
+            Md5           = "fe3251238ed63e415ee31860a7cf4ee9",
+            LongMd5       = "77560fcd3866336a0160cfac95d5d1bc",
+            SubchannelMd5 = "fc8db9bd30bc845810794dac5a50edfa",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
                     End     = 13349,
                     Pregap  = 150,
-                    Flags   = 0
+                    Flags   = 4
                 },
                 new TrackInfoTestExpected
                 {
@@ -1743,20 +1745,17 @@ public class CloneCD : OpticalMediaImageTest
                     Start   = 13350,
                     End     = 25538,
                     Pregap  = 0,
-                    Flags   = 0
+                    Flags   = 4
                 },
                 new TrackInfoTestExpected
                 {
                     Session = 2,
-                    Start   = 36939,
+                    Start   = 36789,
                     End     = 62384,
                     Pregap  = 150,
-                    Flags   = 0
+                    Flags   = 4
                 }
-            }
-        },
-        */
-
-#endregion
+            ]
+        }
     };
 }
