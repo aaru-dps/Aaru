@@ -276,7 +276,17 @@ public sealed partial class Alcohol120
 
                 if(track.subMode == SubchannelMode.Interleaved) track.sectorSize -= 96;
 
-                if(track is { point: 1, startLba: > 0 })
+                // Discs mastered against the CD specification can repeat a track number, the drive then reads the
+                // first track with that number again, so only the first one is used
+                bool duplicate = track.point < 0xA0 && _alcTracks.ContainsKey(track.point);
+
+                if(duplicate)
+                {
+                    AaruLogging.WriteLine(Localization.Alcohol_120_session_0_repeats_track_1_ignoring_it,
+                                          session.sessionSequence,
+                                          track.point);
+                }
+                else if(track is { point: 1, startLba: > 0 })
                 {
                     AaruLogging.Error(Localization
                                          .The_disc_this_image_represents_contained_a_hidden_track_in_the_first_pregap_that_this_image_format_cannot_store_This_dump_is_therefore_incorrect);
@@ -287,7 +297,7 @@ public sealed partial class Alcohol120
 
                 sesToc.TryAdd(track.point, track);
 
-                if(track.point < 0xA0) _alcTracks.Add(track.point, track);
+                if(track.point < 0xA0 && !duplicate) _alcTracks.Add(track.point, track);
 
                 if(footerOff == 0) footerOff = track.footerOffset;
 
@@ -417,19 +427,24 @@ public sealed partial class Alcohol120
         _imageInfo.MediaType = MediumTypeToMediaType(_header.type);
 
         Sessions = [];
+        HashSet<int> usedTracks = [];
 
         foreach(Session alcSes in _alcSessions.Values)
         {
             var session = new CommonTypes.Structs.Session();
 
-            // Tracks without data in the image have been removed, so the session spans the ones that remain
-            int[] sessionTracks = _alcTracks.Keys.Where(t => t >= alcSes.firstTrack &&
-                                                             t <= alcSes.lastTrack  &&
+            // Tracks without data in the image, or repeated from a previous session, have been removed, so the
+            // session spans the ones that remain
+            int[] sessionTracks = _alcTracks.Keys.Where(t => t >= alcSes.firstTrack     &&
+                                                             t <= alcSes.lastTrack      &&
+                                                             !usedTracks.Contains(t)    &&
                                                              _alcTrackExtras.ContainsKey(t))
                                             .Order()
                                             .ToArray();
 
             if(sessionTracks.Length == 0) continue;
+
+            usedTracks.UnionWith(sessionTracks);
 
             Track      startingTrack      = _alcTracks[sessionTracks[0]];
             Track      endingTrack        = _alcTracks[sessionTracks[^1]];

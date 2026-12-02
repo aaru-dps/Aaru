@@ -1912,19 +1912,17 @@ public class Alcohol120 : OpticalMediaImageTest
             ]
         },
 
-#region These test images violate the specifications and are not expected to work yet
-
-        /*
+        // Mastered against the CD specification, with the track of the second session numbered as the first one
         new OpticalImageTestExpected
         {
             TestFile      = "test_all_tracks_are_track_1.mds",
             MediaType     = MediaType.CDR,
-            Sectors       = 51078,
-            MD5           = "UNKNOWN",
-            LongMD5       = "UNKNOWN",
-            SubchannelMD5 = "UNKNOWN",
-            Tracks = new[]
-            {
+            Sectors       = 25539,
+            Md5           = "f9efc75192a7c0f3252e696c617f8ddd",
+            LongMd5       = "3b3172070738044417ae5284195acbfd",
+            SubchannelMd5 = "f6f0e8173b90eadb96e208f5d5ae3cca",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
@@ -1932,17 +1930,13 @@ public class Alcohol120 : OpticalMediaImageTest
                     End     = 25538,
                     Pregap  = 150,
                     Flags   = 4
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 2,
-                    Start   = 25539,
-                    End     = 51077,
-                    Pregap  = 150,
-                    Flags   = 4
                 }
-            }
+            ]
         },
+
+#region These test images violate the specifications and are not expected to work yet
+
+        /*
         new OpticalImageTestExpected
         {
             TestFile      = "test_data_track_as_audio_fixed_sub.mds",

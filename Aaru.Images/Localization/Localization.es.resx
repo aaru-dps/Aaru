@@ -3300,4 +3300,7 @@
     <data name="Alcohol_120_track_0_goes_past_the_end_of_the_image_truncating_it_to_1" xml:space="preserve">
     <value>La pista {0} sobrepasa el final de la imagen, truncándola a {1} sectores.</value>
   </data>
+    <data name="Alcohol_120_session_0_repeats_track_1_ignoring_it" xml:space="preserve">
+    <value>La sesión {0} repite la pista {1}. El disco no sigue la especificación del CD, ignorando la pista repetida.</value>
+  </data>
 </root>

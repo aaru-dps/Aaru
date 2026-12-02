@@ -6621,5 +6621,11 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("Alcohol_120_track_0_goes_past_the_end_of_the_image_truncating_it_to_1", resourceCulture);
             }
         }
+
+        internal static string Alcohol_120_session_0_repeats_track_1_ignoring_it {
+            get {
+                return ResourceManager.GetString("Alcohol_120_session_0_repeats_track_1_ignoring_it", resourceCulture);
+            }
+        }
     }
 }
