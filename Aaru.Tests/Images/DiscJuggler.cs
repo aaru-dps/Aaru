@@ -303,7 +303,7 @@ public class DiscJuggler : OpticalMediaImageTest
             MediaType = MediaType.CD,
             Sectors   = 335666,
             Md5       = "ce5de948ef5d1fccd1c1664451b1ba10",
-            LongMd5   = "fe4165656cc6023b999d9fbf05501b25",
+            LongMd5   = "cdbc4010eac6b7152c5eb5fe22a2d3ae",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -722,7 +722,7 @@ public class DiscJuggler : OpticalMediaImageTest
             MediaType = MediaType.CD,
             Sectors   = 246680,
             Md5       = "2e872a5cfa43959183677398ede15c08",
-            LongMd5   = "a8939e0fd28ee0bd876101b218af3572",
+            LongMd5   = "1e9f74ab79586032377b8958fda3191c",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -1484,7 +1484,7 @@ public class DiscJuggler : OpticalMediaImageTest
             MediaType = MediaType.CDPLUS,
             Sectors   = 59206,
             Md5       = "31054e6b8f4d51fe502ac340490bcd46",
-            LongMd5   = "2fc4b8966350322ed3fd553b9e628164",
+            LongMd5   = "34de939763f4edd8367efa9fa0c3fc55",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -1770,7 +1770,7 @@ public class DiscJuggler : OpticalMediaImageTest
             MediaType = MediaType.CDROMXA,
             Sectors   = 51168,
             Md5       = "46e43ed4712e5ae61b653b4d19f27080",
-            LongMd5   = "cac33e71b4693b2902f086a0a433129d",
+            LongMd5   = "8bd03a0bb0d36e2ab816375de87694ba",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -1928,7 +1928,7 @@ public class DiscJuggler : OpticalMediaImageTest
             MediaType = MediaType.CDROMXA,
             Sectors   = 48794,
             Md5       = "e5b596e73f46f646a51e1315b59e7cb9",
-            LongMd5   = "acd1a8de676ebe6feeb9d6964ccd63ea",
+            LongMd5   = "736a6e7de939d3e0976d1b6d7ea802ae",
             Tracks =
             [
                 new TrackInfoTestExpected

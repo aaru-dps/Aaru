@@ -1350,7 +1350,9 @@ public sealed partial class DiscJuggler
                 for(uint i = 0; i < length; i++)
                 {
                     Array.Copy(buffer, i * 2048, fullSector, 16, 2048);
-                    _sectorBuilder.ReconstructPrefix(fullSector, TrackType.CdMode1, (long)(sectorAddress + i));
+                    _sectorBuilder.ReconstructPrefix(fullSector,
+                                                     TrackType.CdMode1,
+                                                     (long)(aaruTrack.StartSector + sectorAddress + i));
                     _sectorBuilder.ReconstructEcc(fullSector, TrackType.CdMode1);
                     Array.Copy(fullSector, 0, fullBuffer, i * 2352, 2352);
                 }
@@ -1368,7 +1370,7 @@ public sealed partial class DiscJuggler
                 {
                     _sectorBuilder.ReconstructPrefix(fullSector,
                                                      TrackType.CdMode2Formless,
-                                                     (long)(sectorAddress + i));
+                                                     (long)(aaruTrack.StartSector + sectorAddress + i));
 
                     Array.Copy(buffer,     i * 2336, fullSector, 16,       2336);
                     Array.Copy(fullSector, 0,        fullBuffer, i * 2352, 2352);
