@@ -180,4 +180,57 @@ public class QcowWriteTests
         image.ReadSector(1000, false, out byte[] empty, out _).Should().Be(ErrorNumber.NoError);
         empty.Should().OnlyContain(static b => b == 0);
     }
+
+    [Test]
+    public void EmptyImageHasL1TablePaddedToSectorsAndReadsBack()
+    {
+        string path  = Path.Combine(_directory, "empty.qcow");
+        Qcow   image = new();
+
+        // 32 MiB, 16 L1 entries, 128 bytes of L1 table
+        image.Create(path, MediaType.GENERIC_HDD, new Dictionary<string, string>(), 65536, 0, 0, 512)
+             .Should()
+             .BeTrue(image.ErrorMessage);
+
+        image.Close().Should().BeTrue(image.ErrorMessage);
+
+        // As qcow_co_create, the L1 table is written in whole 512-byte sectors after the 48-byte header
+        byte[] file = File.ReadAllBytes(path);
+        file.LongLength.Should().Be(48 + 512);
+        file.AsSpan(48).ToArray().Should().OnlyContain(static b => b == 0);
+
+        ZZZNoFilter filter = new();
+        filter.Open(path).Should().Be(ErrorNumber.NoError);
+
+        Qcow reader = new();
+        reader.Identify(filter).Should().BeTrue();
+        reader.Open(filter).Should().Be(ErrorNumber.NoError);
+        reader.ReadSector(65535, false, out byte[] buffer, out _).Should().Be(ErrorNumber.NoError);
+        buffer.Should().OnlyContain(static b => b == 0);
+    }
+
+    [Test]
+    public void ImagesWithUnpaddedL1TableAreRead()
+    {
+        string path  = Path.Combine(_directory, "unpadded.qcow");
+        Qcow   image = new();
+
+        image.Create(path, MediaType.GENERIC_HDD, new Dictionary<string, string>(), 65536, 0, 0, 512)
+             .Should()
+             .BeTrue(image.ErrorMessage);
+
+        image.Close().Should().BeTrue(image.ErrorMessage);
+
+        // As written by earlier versions, header and L1 table only, under 512 bytes
+        using(FileStream fs = new(path, FileMode.Open, FileAccess.ReadWrite)) fs.SetLength(48 + 16 * 8);
+
+        ZZZNoFilter filter = new();
+        filter.Open(path).Should().Be(ErrorNumber.NoError);
+
+        Qcow reader = new();
+        reader.Identify(filter).Should().BeTrue();
+        reader.Open(filter).Should().Be(ErrorNumber.NoError);
+        reader.ReadSector(0, false, out byte[] buffer, out _).Should().Be(ErrorNumber.NoError);
+        buffer.Should().OnlyContain(static b => b == 0);
+    }
 }

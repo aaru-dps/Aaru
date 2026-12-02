@@ -62,10 +62,6 @@ public class QcowTests
     const ulong CLUSTER_SECTORS = 8;
     /// <summary>First sector covered by the third L1 entry</summary>
     const ulong THIRD_L1_SECTOR = 8192;
-    /// <summary>
-    ///     Cluster in the last L2 table, written so files are at least 512 bytes as QEMU makes them, not read by tests
-    /// </summary>
-    const ulong FILLER_CLUSTER = 2000;
     string _directory;
 
     /// <summary>Writes a QCOW image with whole clusters filled with a byte</summary>
@@ -172,7 +168,7 @@ public class QcowTests
         qed.Close().Should().BeTrue(qed.ErrorMessage);
 
         string child = Path.Combine(_directory, "child.qcow");
-        WriteQcow(child, [(FILLER_CLUSTER, 0xEE)]);
+        WriteQcow(child, []);
         SetBackingFile(child, "parent.qed");
 
         Read(OpenImage(child), 100).Should().OnlyContain(static b => b == 0xB5);
@@ -188,7 +184,7 @@ public class QcowTests
         File.WriteAllBytes(Path.Combine(_directory, "base.backing"), raw);
 
         string child = Path.Combine(_directory, "child.qcow");
-        WriteQcow(child, [(FILLER_CLUSTER, 0xEE)]);
+        WriteQcow(child, []);
         SetBackingFile(child, "base.backing");
 
         Qcow image = OpenImage(child);
@@ -206,7 +202,7 @@ public class QcowTests
     public void MissingBackingFileIsRefused()
     {
         string child = Path.Combine(_directory, "child.qcow");
-        WriteQcow(child, [(FILLER_CLUSTER, 0xEE)]);
+        WriteQcow(child, []);
         SetBackingFile(child, "missing.img");
 
         OpenImage(child, ErrorNumber.NoSuchFile);
@@ -216,7 +212,7 @@ public class QcowTests
     public void BackingFilenameLongerThanQemuReadsIsRefused()
     {
         string child = Path.Combine(_directory, "child.qcow");
-        WriteQcow(child, [(FILLER_CLUSTER, 0xEE)]);
+        WriteQcow(child, []);
         SetBackingFile(child, "base.img", 1024);
 
         OpenImage(child, ErrorNumber.InvalidArgument);
@@ -226,7 +222,7 @@ public class QcowTests
     public void BackingChainThatLoopsIsRefused()
     {
         string child = Path.Combine(_directory, "child.qcow");
-        WriteQcow(child, [(FILLER_CLUSTER, 0xEE)]);
+        WriteQcow(child, []);
         SetBackingFile(child, "child.qcow");
 
         OpenImage(child, ErrorNumber.InvalidArgument);
