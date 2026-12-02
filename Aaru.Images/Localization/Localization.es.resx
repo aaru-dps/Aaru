@@ -3303,4 +3303,7 @@
     <data name="Alcohol_120_session_0_repeats_track_1_ignoring_it" xml:space="preserve">
     <value>La sesión {0} repite la pista {1}. El disco no sigue la especificación del CD, ignorando la pista repetida.</value>
   </data>
+    <data name="Track_0_is_shorter_than_its_indexes_image_only_holds_1_sectors" xml:space="preserve">
+    <value>La pista {0} es más corta que sus índices, la imagen solo contiene {1} sectores de ella. El disco no sigue la especificación del CD.</value>
+  </data>
 </root>

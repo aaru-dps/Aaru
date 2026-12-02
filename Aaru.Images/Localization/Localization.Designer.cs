@@ -6627,5 +6627,11 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("Alcohol_120_session_0_repeats_track_1_ignoring_it", resourceCulture);
             }
         }
+
+        internal static string Track_0_is_shorter_than_its_indexes_image_only_holds_1_sectors {
+            get {
+                return ResourceManager.GetString("Track_0_is_shorter_than_its_indexes_image_only_holds_1_sectors", resourceCulture);
+            }
+        }
     }
 }

@@ -200,6 +200,8 @@ public sealed partial class DiscJuggler
                     AaruLogging.Debug(MODULE_NAME, "\tindex[{1}] = {0}", index, i);
                 }
 
+                long indexesLength = track.Indexes.Values.Sum(static l => (long)l);
+
                 // Read CD-Text
                 var maxC = BitConverter.ToUInt32(descriptor, position);
                 position += 4;
@@ -281,6 +283,33 @@ public sealed partial class DiscJuggler
 
                 track.EndSector = track.StartSector + trackLen - 1;
                 AaruLogging.Debug(MODULE_NAME, "\ttrackEnd = {0}", track.EndSector);
+
+                // Discs mastered against the CD specification can make the drive stop reading a track early, then the
+                // indexes are longer than the track, so place them from its start and drop those past its end
+                if(indexesLength > trackLen + (track.Sequence == 1 ? 150 : 0))
+                {
+                    AaruLogging.WriteLine(Localization.Track_0_is_shorter_than_its_indexes_image_only_holds_1_sectors,
+                                          track.Sequence,
+                                          trackLen);
+
+                    long indexPosition = track.Sequence == 1 ? -150 : (long)track.StartSector;
+
+                    foreach(ushort key in track.Indexes.Keys.Order().ToArray())
+                    {
+                        int indexLength = track.Indexes[key];
+
+                        if(key == 0) indexLength = (int)track.Pregap;
+
+                        if(indexPosition > (long)track.EndSector)
+                            track.Indexes.Remove(key);
+                        else
+                            track.Indexes[key] = (int)indexPosition;
+
+                        indexPosition += indexLength;
+                    }
+
+                    if(track.Pregap > trackLen) track.Pregap = trackLen;
+                }
                 position += 4;
 
                 if(track.Sequence > session.EndTrack)

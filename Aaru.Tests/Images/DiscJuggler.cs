@@ -1961,47 +1961,17 @@ public class DiscJuggler : OpticalMediaImageTest
             ]
         },
 
-#region These test images violate the specifications and are not expected to work yet
-
-        /*
+        // Discs mastered against the CD specification
         new OpticalImageTestExpected
         {
             TestFile      = "test_data_track_as_audio.cdi",
-            MediaType     = MediaType.CDDA,
-            Sectors       = 50985,
-            MD5           = "UNKNOWN",
-            LongMD5       = "UNKNOWN",
-            SubchannelMD5 = "UNKNOWN",
-            Tracks = new[]
-            {
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 0,
-                    End     = 25538,
-                    Pregap  = 150,
-                    Flags   = 1
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 2,
-                    Start   = 36789,
-                    End     = 62384,
-                    Pregap  = 150,
-                    Flags   = 0
-                }
-            }
-        },
-        new OpticalImageTestExpected
-        {
-            TestFile      = "test_data_track_as_audio_fixed_sub.cdi",
             MediaType     = MediaType.CDROMXA,
-            Sectors       = 50985,
-            MD5           = "UNKNOWN",
-            LongMD5       = "UNKNOWN",
-            SubchannelMD5 = "UNKNOWN",
-            Tracks = new[]
-            {
+            Sectors       = 62385,
+            Md5           = "8a91fa712337711581e8bb69ed1447a9",
+            LongMd5       = "47347f4c5d537794fbe2b40c20ab720c",
+            SubchannelMd5 = "59566119e1a40110f8f3e3e839fff2a8",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
@@ -2018,18 +1988,46 @@ public class DiscJuggler : OpticalMediaImageTest
                     Pregap  = 150,
                     Flags   = 2
                 }
-            }
+            ]
+        },
+        new OpticalImageTestExpected
+        {
+            TestFile      = "test_data_track_as_audio_fixed_sub.cdi",
+            MediaType     = MediaType.CDROMXA,
+            Sectors       = 62385,
+            Md5           = "8a91fa712337711581e8bb69ed1447a9",
+            LongMd5       = "47347f4c5d537794fbe2b40c20ab720c",
+            SubchannelMd5 = "43f8ca15a7ab1f805aa02ed70b13d3a7",
+            Tracks =
+            [
+                new TrackInfoTestExpected
+                {
+                    Session = 1,
+                    Start   = 0,
+                    End     = 25538,
+                    Pregap  = 150,
+                    Flags   = 4
+                },
+                new TrackInfoTestExpected
+                {
+                    Session = 2,
+                    Start   = 36789,
+                    End     = 62384,
+                    Pregap  = 150,
+                    Flags   = 2
+                }
+            ]
         },
         new OpticalImageTestExpected
         {
             TestFile      = "test_disc_starts_at_track2.cdi",
             MediaType     = MediaType.CDROMXA,
-            Sectors       = 50985,
-            MD5           = "UNKNOWN",
-            LongMD5       = "UNKNOWN",
-            SubchannelMD5 = "UNKNOWN",
-            Tracks = new[]
-            {
+            Sectors       = 62385,
+            Md5           = "dee83458b0cb115350a5f17c9ab46a6d",
+            LongMd5       = "945abb1de2b4c6ff3e91f894a75f1f00",
+            SubchannelMd5 = "b18c620ed1d56367586377ffa13e6746",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
@@ -2046,70 +2044,96 @@ public class DiscJuggler : OpticalMediaImageTest
                     Pregap  = 150,
                     Flags   = 4
                 }
-            }
+            ]
         },
         new OpticalImageTestExpected
         {
-            TestFile      = "test_track111_in_session2.cdi",
-            MediaType     = MediaType.CDDA,
-            Sectors       = 0,
-            MD5           = "UNKNOWN",
-            LongMD5       = "UNKNOWN",
-            SubchannelMD5 = "UNKNOWN",
-            Tracks = new[]
-            {
+            TestFile  = "test_track111_in_session2.cdi",
+            MediaType = MediaType.CDROMXA,
+            Sectors   = 36929,
+            Md5       = "5dcdbf77de5185b76b986085b93d060e",
+            LongMd5   = "e2e7f3a7ff615babfba289f105be1029",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
-                    Start   = 1,
-                    End     = 1,
-                    Pregap  = 1,
-                    Flags   = 1
+                    Start   = 0,
+                    End     = 25538,
+                    Pregap  = 150,
+                    Flags   = 4
+                },
+                new TrackInfoTestExpected
+                {
+                    Session = 2,
+                    Start   = 36789,
+                    End     = 36928,
+                    Pregap  = 140,
+                    Flags   = 4
                 }
-            }
+            ]
         },
         new OpticalImageTestExpected
         {
-            TestFile      = "test_track111_in_session2_fixed_sub.cdi",
-            MediaType     = MediaType.CDDA,
-            Sectors       = 0,
-            MD5           = "UNKNOWN",
-            LongMD5       = "UNKNOWN",
-            SubchannelMD5 = "UNKNOWN",
-            Tracks = new[]
-            {
+            TestFile  = "test_track111_in_session2_fixed_sub.cdi",
+            MediaType = MediaType.CDROMXA,
+            Sectors   = 36929,
+            Md5       = "3b7b5989d6c680f528fa448e9a97c0d3",
+            LongMd5   = "400b711992001b72380e72ed72a1a3d3",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
-                    Start   = 1,
-                    End     = 1,
-                    Pregap  = 1,
-                    Flags   = 1
+                    Start   = 0,
+                    End     = 25538,
+                    Pregap  = 150,
+                    Flags   = 4
+                },
+                new TrackInfoTestExpected
+                {
+                    Session = 2,
+                    Start   = 36789,
+                    End     = 36928,
+                    Pregap  = 140,
+                    Flags   = 4
                 }
-            }
+            ]
         },
         new OpticalImageTestExpected
         {
-            TestFile      = "test_track2_inside_track1.cdi",
-            MediaType     = MediaType.CDDA,
-            Sectors       = 0,
-            MD5           = "UNKNOWN",
-            LongMD5       = "UNKNOWN",
-            SubchannelMD5 = "UNKNOWN",
-            Tracks = new[]
-            {
+            TestFile  = "test_track2_inside_track1.cdi",
+            MediaType = MediaType.CDROMXA,
+            Sectors   = 62385,
+            Md5       = "a1efe4fdb6935718f717cafa30dc228c",
+            LongMd5   = "948f8e97b10937f1db09eccb2ac97946",
+            Tracks =
+            [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
-                    Start   = 1,
-                    End     = 1,
-                    Pregap  = 1,
-                    Flags   = 1
+                    Start   = 0,
+                    End     = 13199,
+                    Pregap  = 150,
+                    Flags   = 4
+                },
+                new TrackInfoTestExpected
+                {
+                    Session = 1,
+                    Start   = 13200,
+                    End     = 25538,
+                    Pregap  = 150,
+                    Flags   = 4
+                },
+                new TrackInfoTestExpected
+                {
+                    Session = 2,
+                    Start   = 36789,
+                    End     = 62384,
+                    Pregap  = 150,
+                    Flags   = 4
                 }
-            }
-        },
-        */
-
-#endregion
+            ]
+        }
     };
 }
