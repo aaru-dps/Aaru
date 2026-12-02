@@ -3764,4 +3764,10 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Reread_verify_image_is_not_a_byte_image" xml:space="preserve">
         <value>[red]La imagen no se puede leer como bytes, no se puede verificar.[/]</value>
     </data>
+    <data name="Not_enough_free_space_0_needed_1_available_not_continuing" xml:space="preserve">
+        <value>[red]No hay suficiente espacio libre en disco para volcar este medio: se pueden necesitar hasta [italic]{0}[/] pero solo hay [italic]{1}[/] disponibles, no se continuará. Use la opción de forzar para volcarlo de todas formas.[/]</value>
+    </data>
+    <data name="Not_enough_free_space_0_needed_1_available_continuing" xml:space="preserve">
+        <value>[olive]No hay suficiente espacio libre en disco para volcar este medio: se pueden necesitar hasta [italic]{0}[/] pero solo hay [italic]{1}[/] disponibles, continuando...[/]</value>
+    </data>
 </root>

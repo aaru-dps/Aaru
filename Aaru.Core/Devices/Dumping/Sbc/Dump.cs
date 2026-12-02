@@ -304,6 +304,9 @@ partial class Dump
 
         uint longBlockSize = scsiReader.LongBlockSize;
 
+        // Largest sector that can be stored, to calculate the maximum needed disk space
+        uint maximumSectorSize = dumpRaw ? Math.Max(blockSize, longBlockSize) : blockSize;
+
         if(dumpRaw)
         {
             if(blockSize == longBlockSize)
@@ -427,6 +430,8 @@ partial class Dump
 
         if(!opticalDisc)
         {
+            if(!CheckFreeSpace(blocks, maximumSectorSize)) return;
+
             ret = outputFormat.Create(_outputPath, dskType, _formatOptions, blocks, 0, 0, blockSize);
 
             // Cannot create image
@@ -593,6 +598,8 @@ partial class Dump
                         else
                             tracks = tracks.OrderBy(static t => t.Sequence).ToList();
 
+                        if(!CheckFreeSpace(blocks + nominalNegativeSectors + 15000, maximumSectorSize)) return;
+
                         ret = outputFormat.Create(_outputPath,
                                                   dskType,
                                                   _formatOptions,
@@ -729,6 +736,8 @@ partial class Dump
 
         if(!imageCreated)
         {
+            if(!CheckFreeSpace(blocks + nominalNegativeSectors + 15000, maximumSectorSize)) return;
+
             ret = outputFormat.Create(_outputPath,
                                       dskType,
                                       _formatOptions,

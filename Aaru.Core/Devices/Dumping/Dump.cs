@@ -47,6 +47,7 @@ using Aaru.CommonTypes.Metadata;
 using Aaru.Core.Logging;
 using Aaru.Database;
 using Aaru.Devices;
+using Aaru.Logging;
 using Humanizer;
 using File = System.IO.File;
 
@@ -384,6 +385,102 @@ public partial class Dump
                                                                     0,
                                                                     _dev.Timeout,
                                                                     out _);
+
+    /// <summary>Bytes reserved per sector for the image indexes, deduplication tables and sector status</summary>
+    const ulong INDEX_BYTES_PER_SECTOR = 16;
+    /// <summary>Bytes reserved for image headers, media tags, metadata, logs and the sidecar</summary>
+    const ulong FIXED_OVERHEAD_BYTES   = 64 * 1024 * 1024;
+
+    /// <summary>
+    ///     Calculates the maximum disk space a dump can need, as if nothing could be compressed nor deduplicated,
+    ///     including the space for the image indexes, headers, metadata and logs.
+    /// </summary>
+    /// <param name="sectors">Number of sectors that will be written, including negative and overflow ones</param>
+    /// <param name="bytesPerSector">Largest number of bytes stored for each sector, including tags</param>
+    /// <returns>Maximum needed space in bytes</returns>
+    internal static ulong MaximumNeededSpace(ulong sectors, uint bytesPerSector)
+    {
+        ulong perSector = bytesPerSector + INDEX_BYTES_PER_SECTOR;
+
+        if(sectors > 0 && perSector > (ulong.MaxValue - FIXED_OVERHEAD_BYTES) / sectors) return ulong.MaxValue;
+
+        return sectors * perSector + FIXED_OVERHEAD_BYTES;
+    }
+
+    /// <summary>Gets the free space available where the output image will be written</summary>
+    /// <param name="outputPath">Path to the output image</param>
+    /// <returns>Free space in bytes, <c>null</c> if it cannot be determined</returns>
+    static ulong? GetAvailableFreeSpace(string outputPath)
+    {
+        try
+        {
+            string directory = Path.GetDirectoryName(Path.GetFullPath(outputPath));
+
+            if(string.IsNullOrEmpty(directory) || !System.IO.Directory.Exists(directory)) return null;
+
+            var  drive     = new DriveInfo(directory);
+            long available = drive.AvailableFreeSpace;
+
+            return available < 0 ? null : (ulong)available;
+        }
+        catch(Exception ex)
+        {
+            AaruLogging.Debug(MODULE_NAME, "Could not get the free space for {0}: {1}", outputPath, ex.Message);
+
+            return null;
+        }
+    }
+
+    /// <summary>
+    ///     Checks, before creating the output image, that there is enough free disk space for the worst case of the
+    ///     dump, so it does not fail midway. When resuming, the space the image already takes is counted as available.
+    /// </summary>
+    /// <param name="sectors">Number of sectors that will be written, including negative and overflow ones</param>
+    /// <param name="bytesPerSector">Largest number of bytes stored for each sector, including tags</param>
+    /// <returns><c>false</c> if the dump must not continue</returns>
+    bool CheckFreeSpace(ulong sectors, uint bytesPerSector)
+    {
+        ulong  needed    = MaximumNeededSpace(sectors, bytesPerSector);
+        ulong? available = GetAvailableFreeSpace(_outputPath);
+
+        if(available is null) return true;
+
+        ulong existing = 0;
+
+        try
+        {
+            if(File.Exists(_outputPath)) existing = (ulong)new FileInfo(_outputPath).Length;
+        }
+        catch(Exception ex)
+        {
+            AaruLogging.Debug(MODULE_NAME, "Could not get the size of {0}: {1}", _outputPath, ex.Message);
+        }
+
+        ulong usable = available.Value > ulong.MaxValue - existing ? ulong.MaxValue : available.Value + existing;
+
+        AaruLogging.Debug(MODULE_NAME, "Maximum needed space is {0} bytes, {1} bytes are available", needed, usable);
+
+        if(needed <= usable) return true;
+
+        string neededText    = ByteSize.FromBytes(needed).Humanize();
+        string availableText = ByteSize.FromBytes(usable).Humanize();
+
+        if(_force)
+        {
+            ErrorMessage?.Invoke(string.Format(Localization.Core.Not_enough_free_space_0_needed_1_available_continuing,
+                                               neededText,
+                                               availableText));
+
+            return true;
+        }
+
+        StoppingErrorMessage?.Invoke(string.Format(Localization.Core
+                                                               .Not_enough_free_space_0_needed_1_available_not_continuing,
+                                                   neededText,
+                                                   availableText));
+
+        return false;
+    }
 
     /// <summary>Whether a previous run read anything, so its IBG and MHDD logs must be kept</summary>
     bool ResumingLogs => _resume?.NextBlock > 0;

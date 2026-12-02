@@ -7701,5 +7701,17 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Not_enough_free_space_0_needed_1_available_not_continuing {
+            get {
+                return ResourceManager.GetString("Not_enough_free_space_0_needed_1_available_not_continuing", resourceCulture);
+            }
+        }
+        
+        public static string Not_enough_free_space_0_needed_1_available_continuing {
+            get {
+                return ResourceManager.GetString("Not_enough_free_space_0_needed_1_available_continuing", resourceCulture);
+            }
+        }
+        
     }
 }

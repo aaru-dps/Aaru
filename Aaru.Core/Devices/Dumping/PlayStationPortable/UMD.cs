@@ -147,6 +147,8 @@ public partial class Dump
 
         bool ret;
 
+        if(!CheckFreeSpace(blocks, blockSize)) return;
+
         var mhddLog = new MhddLog(_outputPrefix + ".mhddlog.bin",
                                   _dev,
                                   blocks,

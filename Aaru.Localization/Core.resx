@@ -3923,4 +3923,10 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Reread_verify_image_is_not_a_byte_image" xml:space="preserve">
         <value>[red]The image cannot be read back as bytes, cannot verify it.[/]</value>
     </data>
+    <data name="Not_enough_free_space_0_needed_1_available_not_continuing" xml:space="preserve">
+        <value>[red]Not enough free disk space to dump this media: up to [italic]{0}[/] may be needed but only [italic]{1}[/] are available, not continuing. Use the force option to dump anyway.[/]</value>
+    </data>
+    <data name="Not_enough_free_space_0_needed_1_available_continuing" xml:space="preserve">
+        <value>[olive]Not enough free disk space to dump this media: up to [italic]{0}[/] may be needed but only [italic]{1}[/] are available, continuing...[/]</value>
+    </data>
 </root>

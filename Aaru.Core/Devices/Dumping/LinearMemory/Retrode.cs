@@ -237,6 +237,8 @@ public partial class Dump
 
         UpdateStatus?.Invoke(string.Format(Localization.Core.Media_identified_as_0, mediaType.Humanize()));
 
+        if(!CheckFreeSpace(romSectors + 1, 512)) return;
+
         ErrorNumber ret = outputBai.Create(_outputPath, mediaType, _formatOptions, romSize);
 
         // Cannot create image

@@ -238,6 +238,8 @@ public partial class Dump
                                                            _dev.IsPcmcia,
                                                            blocks);
 
+                if(!CheckFreeSpace(blocks, blockSize)) return;
+
                 // TODO: HPA
                 ret = outputFormat.Create(_outputPath, mediaType, _formatOptions, blocks, 0, 0, blockSize);
 

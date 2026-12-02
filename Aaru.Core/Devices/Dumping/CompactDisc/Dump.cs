@@ -559,6 +559,9 @@ sealed partial class Dump
         UpdateStatus?.Invoke(string.Format(Localization.Core.SCSI_device_type_0, _dev.ScsiType));
         UpdateStatus?.Invoke(string.Format(Localization.Core.Media_identified_as_0, dskType.Humanize()));
 
+        // Worst case: every sector long, with subchannel, plus all the lead-in and lead-out sectors
+        if(!CheckFreeSpace(blocks + 2750 + 2750, (supportsLongSectors ? blockSize : 2048) + 96)) return;
+
         ret = outputOptical.Create(_outputPath,
                                    dskType,
                                    _formatOptions,
