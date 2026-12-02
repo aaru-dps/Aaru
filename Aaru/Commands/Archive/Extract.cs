@@ -434,8 +434,9 @@ sealed class ArchiveExtractCommand : AsyncCommand<ArchiveExtractCommand.Settings
                                 SentrySdk.CaptureException(ex);
                             }
 
-                            AaruLogging.WriteLine(UI.Written_0_bytes_of_file_1_to_2,
+                            AaruLogging.WriteLine(UI.Written_0_bytes_of_xattr_1_from_file_2_to_3,
                                                   xattrBuffer.Length,
+                                                  Markup.Escape(xattrName),
                                                   Markup.Escape(fileName),
                                                   Markup.Escape(outputPath));
                         });
