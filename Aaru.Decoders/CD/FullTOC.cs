@@ -683,6 +683,9 @@ public static class FullTOC
             if(toc.LastCompleteSession > 0) sessionEndingTrack.Add(toc.LastCompleteSession, currentTrack);
 
             toc.LastCompleteSession = (byte)track.Session;
+
+            // The first track of a session can also be its last one
+            currentTrack = (byte)track.Sequence;
         }
 
         sessionEndingTrack.TryAdd(toc.LastCompleteSession,
