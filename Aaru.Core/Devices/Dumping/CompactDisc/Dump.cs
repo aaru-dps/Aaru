@@ -1455,8 +1455,12 @@ sealed partial class Dump
 
         UpdateStatus?.Invoke(string.Format(Localization.Core._0_sectors_could_not_be_read, _resume.BadBlocks.Count));
 
-        UpdateStatus?.Invoke(string.Format(Localization.Core._0_subchannels_could_not_be_read,
-                                           _resume.BadSubchannels.Count));
+        // Only report subchannel errors when subchannels were actually dumped
+        if(supportedSubchannel != MmcSubchannel.None && desiredSubchannel != MmcSubchannel.None)
+        {
+            UpdateStatus?.Invoke(string.Format(Localization.Core._0_subchannels_could_not_be_read,
+                                               _resume.BadSubchannels?.Count ?? 0));
+        }
 
         UpdateStatus?.Invoke("");
 
