@@ -45,6 +45,8 @@ public sealed partial class CdrWin : IWritableOpticalImage, IVerifiableImage
 {
     const string                              MODULE_NAME = "CDRWin plugin";
     IFilter                                   _cdrwinFilter;
+    /// <summary>Contents of the CD-Text file</summary>
+    byte[]                                    _cdText;
     StreamReader                              _cueStream;
     StreamWriter                              _descriptorStream;
     CdrWinDisc                                _discImage;

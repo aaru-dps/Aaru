@@ -1396,7 +1396,30 @@ public sealed partial class CdrWin
 
             if(_discImage.Mcn != null) _imageInfo.ReadableMediaTags.Add(MediaTagType.CD_MCN);
 
-            if(_discImage.CdTextFile != null) _imageInfo.ReadableMediaTags.Add(MediaTagType.CD_TEXT);
+            _cdText = null;
+
+            if(_discImage.CdTextFile != null)
+            {
+                string cdTextFile = _discImage.CdTextFile.Trim();
+
+                if(cdTextFile.Length >= 2 && cdTextFile[0] == '"' && cdTextFile[^1] == '"')
+                    cdTextFile = cdTextFile[1..^1];
+
+                IFilter cdTextFilter = ResolveDataFile(cdTextFile, imageFilter.ParentFolder);
+
+                if(cdTextFilter is not null)
+                {
+                    using Stream cdTextStream = cdTextFilter.GetDataForkStream();
+                    byte[]       cdText       = new byte[cdTextStream.Length];
+                    cdTextStream.Seek(0, SeekOrigin.Begin);
+                    cdTextStream.ReadExactly(cdText);
+
+                    // Only keep it if it really is CD-Text
+                    if(CDTextOnLeadIn.Decode(cdText).HasValue) _cdText = cdText;
+                }
+
+                if(_cdText is not null) _imageInfo.ReadableMediaTags.Add(MediaTagType.CD_TEXT);
+            }
 
             if(_imageInfo.Application is null)
             {
@@ -1611,8 +1634,11 @@ public sealed partial class CdrWin
             }
             case MediaTagType.CD_TEXT:
             {
-                // TODO: Check binary text file exists, open it, read it, send it to caller.
-                return _discImage.CdTextFile != null ? ErrorNumber.NotImplemented : ErrorNumber.NoData;
+                if(_cdText is null) return ErrorNumber.NoData;
+
+                buffer = (byte[])_cdText.Clone();
+
+                return ErrorNumber.NoError;
             }
             default:
                 return ErrorNumber.NotSupported;
