@@ -320,7 +320,7 @@ public sealed partial class AppleHFS
     {
         allExtents = [];
 
-        if(!_mounted) return ErrorNumber.AccessDenied;
+        // Not checking _mounted: this is used while mounting, before the volume is marked as mounted
 
         // Check cache first
         (uint fileId, ForkType forkType) cacheKey = (fileId, forkType);
@@ -393,7 +393,7 @@ public sealed partial class AppleHFS
     {
         extents = [];
 
-        if(!_mounted) return ErrorNumber.AccessDenied;
+        // Not checking _mounted: the catalog file can overflow its first three extents, so mounting needs this
 
         if(_extentsBTreeHeader.bthRoot == 0 || _extentsBTreeHeader.bthDepth == 0) return ErrorNumber.NoSuchFile;
 
