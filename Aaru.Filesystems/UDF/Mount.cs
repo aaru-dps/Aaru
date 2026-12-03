@@ -212,6 +212,15 @@ public sealed partial class UDF
 
         FileSetDescriptor fsd = Marshal.ByteArrayToStructureLittleEndian<FileSetDescriptor>(buffer);
 
+        // Some writers (e.g. Nero on VAT sessions) record a wrong File Set Descriptor location, while the VAT maps
+        // it, as usual on virtual partitions, at the first virtual block
+        if(fsd.tag.tagIdentifier != TagIdentifier.FileSetDescriptor &&
+           _hasVirtualPartition                                     &&
+           _vat is { Length: > 0 }                                  &&
+           ReadSectorFromPartition(0, _virtualPartitionNumber, _partitionStartingLocation, out buffer) ==
+           ErrorNumber.NoError)
+            fsd = Marshal.ByteArrayToStructureLittleEndian<FileSetDescriptor>(buffer);
+
         if(fsd.tag.tagIdentifier != TagIdentifier.FileSetDescriptor) return ErrorNumber.InvalidArgument;
 
         // The rootDirectoryICB contains the ICB of the root directory
