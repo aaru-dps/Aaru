@@ -468,27 +468,45 @@ public sealed partial class UDF
             // Found a file entry, check if it's the VAT
             FileEntry fe = Marshal.ByteArrayToStructureLittleEndian<FileEntry>(buffer);
 
-            // VAT file type is 248 (0xF8) in UDF 1.50
-            if(fe.icbTag.fileType != (FileType)248) continue;
+            // UDF 2.00+ marks the VAT with file type 248, UDF 1.50 uses file type 0 and identifies it by a trailer
+            bool vat200 = fe.icbTag.fileType == (FileType)248;
 
-            // Found the VAT file entry, read the VAT data
+            if(!vat200 && fe.icbTag.fileType != 0) continue;
+
             var adType = (byte)((ushort)fe.icbTag.flags & 0x07);
 
             ErrorNumber errno = ReadFileData(fe, buffer, adType, 0, out byte[] vatData);
 
-            if(errno != ErrorNumber.NoError) return errno;
+            if(errno != ErrorNumber.NoError || vatData is null) continue;
 
-            // Parse the VAT - in UDF 1.50 it's just an array of uint32 values
-            // The last entry is the previous VAT ICB location (for multi-session)
-            int vatEntries = vatData.Length / 4;
+            int entriesStart;
+            int entriesEnd;
 
-            if(vatEntries > 0)
+            if(vat200)
             {
-                // Last entry is previous VAT ICB, not used for address translation
-                _vat = new uint[vatEntries - 1];
+                // UDF 2.00+ (2.2.11): the entries follow a header whose first field is its own length
+                if(vatData.Length < 2) continue;
 
-                for(var j = 0; j < vatEntries - 1; j++) _vat[j] = BitConverter.ToUInt32(vatData, j * 4);
+                entriesStart = BitConverter.ToUInt16(vatData, 0);
+                entriesEnd   = vatData.Length;
             }
+            else
+            {
+                // UDF 1.50 (2.3.10): the entries are followed by a "*UDF Virtual Alloc Tbl" entity identifier and the
+                // location of the previous VAT ICB
+                if(vatData.Length < VAT150_TRAILER_LENGTH) continue;
+
+                entriesStart = 0;
+                entriesEnd   = vatData.Length - VAT150_TRAILER_LENGTH;
+
+                if(!vatData.AsSpan(entriesEnd + 1, _vat150Identifier.Length).SequenceEqual(_vat150Identifier)) continue;
+            }
+
+            if(entriesStart > entriesEnd) continue;
+
+            _vat = new uint[(entriesEnd - entriesStart) / 4];
+
+            for(var j = 0; j < _vat.Length; j++) _vat[j] = BitConverter.ToUInt32(vatData, entriesStart + j * 4);
 
             return ErrorNumber.NoError;
         }

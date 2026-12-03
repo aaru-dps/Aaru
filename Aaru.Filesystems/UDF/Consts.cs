@@ -55,6 +55,11 @@ public sealed partial class UDF
     static readonly byte[] _tea              = "TEA01"u8.ToArray();
     static readonly byte[] _boot2            = "BOOT2"u8.ToArray();
 
+    /// <summary>Identifies a UDF 1.50 Virtual Allocation Table in its trailer</summary>
+    static readonly byte[] _vat150Identifier     = "*UDF Virtual Alloc Tbl"u8.ToArray();
+    /// <summary>Length of the UDF 1.50 VAT trailer: an entity identifier and the previous VAT ICB location</summary>
+    const           int    VAT150_TRAILER_LENGTH = 36;
+
     // UDF 1.50 partition type identifiers
     static readonly byte[] _udf_VirtualPartition  = "*UDF Virtual Partition"u8.ToArray();
     static readonly byte[] _udf_SparablePartition = "*UDF Sparable Partition"u8.ToArray();
