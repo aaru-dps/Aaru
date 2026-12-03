@@ -1,3 +1,204 @@
+# [6.0.0-beta.4] - 2026-12-03
+
+## Highlights
+
+- **Raw CD dumping without OmniDrive.** Drives that return data sectors scrambled are dumped raw, with Plextor's READ CD-DA command or by reading data sectors as audio with READ CD, descrambling them and fixing the offset as with OmniDrive. ([#100](https://github.com/aaru-dps/Aaru/issues/100))
+- **Smarter dumps.** The number of retry passes is decided from how much each pass recovers, the source can be re-read and compared with the image after dumping, free disk space is checked before starting, mounted filesystems on Linux are offered to be unmounted, block 0 no longer needs to be readable, and a ta-da plays when the dump finishes.
+- **New image formats.** Read-only Advanced Forensic Format (AFF, AFD and AFM), AFF4, Xbox 360 Secure Virtual Optical Disc (Games on Demand) and CSO/ZSO compressed ISOs, and VHDX images can now be written.
+- **Virtual disks that QEMU and VirtualBox open.** QCOW, QCOW2, QED, VDI, VMware, VHD, VHDX and Parallels were checked against QEMU, VirtualBox and their specifications: differencing images read their parents, VMware stream optimized and ESXi extents are read, VHDX logs are replayed, and the images Aaru writes open in QEMU and VirtualBox.
+- **Discs mastered against the CD specification.** Alcohol 120%, CloneCD, BlindWrite 5 and DiscJuggler images of discs with tracks past the lead-out, repeated track numbers or oversized indexes can be read, and Alcohol 120% and CloneCD write multisession images, CloneCD and CDRWin write hidden tracks, and CloneCD writes CD-i Ready discs.
+- **Multimedia extraction.** Extracting files writes audio tracks as WAV, CD+G and CD+EG graphics as .cdg and AVI, CD+MIDI as Standard MIDI Files and VideoNow discs as AVI, and CD-Text is shown as album and track information.
+- **New filesystems.** Read-only AmigaOS 4 JXFileSystem, SCO DeskTop File System (DTFS) and SCO High Throughput File System (HTFS).
+- **Archives tested against their original tools.** Archives made by ACE, AMG, ARC, ARJ, Compact Pro, DiskDoubler, HA, LHA, PAK, PKPAK, PKZIP, RAR, StuffIt, Symbian, X1, ZIP and ZOO archivers are tested, fixing many listing and extraction bugs, and ARC 7 method 10 entries can be extracted.
+
+## Upgrade notes
+
+- When `--retry-passes` is not given, dumps decide the number of retry passes automatically, up to `--max-retry-passes` (32 by default). Before, 5 passes were done. Giving `--retry-passes` keeps a fixed number of passes. ([#555](https://github.com/aaru-dps/Aaru/issues/555))
+- Dumps stop before creating the image when there is not enough free disk space for the worst case, unless `--force` is given. ([#639](https://github.com/aaru-dps/Aaru/issues/639))
+- `dump`, `media scan` and `media dpm` play a sound when they finish, unless `--sound false` is given. ([#715](https://github.com/aaru-dps/Aaru/issues/715))
+- When an empty or valid `aaru.json` or `aaru.settings.json` exists next to the executable, Aaru keeps its settings, databases, reports and statistics in the executable folder. ([#246](https://github.com/aaru-dps/Aaru/issues/246))
+- Empty or relative `XDG_CONFIG_HOME` and `XDG_DATA_HOME` are taken as unset. Settings and databases that landed in the home directory because of them are no longer found there.
+- Extracting files from volumes of the same filesystem type sharing a name, such as the sessions of a multisession disc, adds a number to the directory of every volume after the first. ([#730](https://github.com/aaru-dps/Aaru/issues/730))
+- Alcohol 120% images no longer declare they can store the Media Catalogue Number, as the format has no place for it.
+- Requires libaaruformat 1.0.0-beta.4, Aaru.Checksums.Native 6.0.0-beta.4 and Aaru.Compression.Native 6.0.0-beta.4. ARC 7 method 10 extraction needs Aaru.Compression.Native 6.0.0-beta.4.
+
+## AaruFormat
+
+- **Changed:** Blocks written after resuming an image use the Zstandard options the image was created with, instead of always LZMA.
+- **Changed:** Uncompressed blocks of images with erasure coding are checked against their CRC64 and rebuilt when damaged, instead of returning the damaged data.
+- **Fixed:** Converting and dumping lost the metadata given to the image, storing its own. ([#270](https://github.com/aaru-dps/Aaru/issues/270))
+- **Fixed:** Reading a multi-level image whose primary DDT has no secondary table for part of the media failed instead of reporting those sectors as not dumped.
+- **Fixed:** Sectors of an image being created were reported as not dumped, and sectors still in the data block being written could not be read back.
+- **Fixed:** Tape images could not be written, and their files and partitions were lost when opening them.
+- **Fixed:** Variable-sized tape blocks bigger than 64KiB, such as those of QIC-150 dumps, could neither be read nor written.
+- **Fixed:** Zeroed prefixes and suffixes of CD sectors in version 1 images were returned as dumped when reading long sectors.
+
+## Archives
+
+- **New:** ARC 7 method 10 ("Trimmed") entries are extracted.
+- **New:** Directory entries of ARC archives are reported as directories.
+- **New:** DiskDoubler DDA2 archives list files stored without compression, and entries are placed under their parent folder.
+- **Changed:** ARC archives skip "." subdirectory entries, whose contents duplicate the directory they are in.
+- **Changed:** Directory names in ZIP archives no longer end with a slash.
+- **Fixed:** ARC archives listed archive comments and other informational items as entries, and their entries could not be extracted.
+- **Fixed:** ARC 7 archives were not detected, and method 10 entries were taken as PAK's Crush.
+- **Fixed:** HA archives could not extract their last entry.
+- **Fixed:** LHA archives with 26-byte headers were taken as ARC.
+- **Fixed:** LHA files in the archive root with absolute paths lost their root.
+- **Fixed:** Mac file names with slashes in Compact Pro, DiskDoubler, StuffIt and StuffIt 5 archives were split as paths.
+- **Fixed:** STFS packages read file data from wrong blocks, ignored the requested length and decoded the file table block number with the wrong endianness.
+- **Fixed:** StuffIt X catalog entries after the first lost their names.
+- **Fixed:** Symbian installation files were not identified, and their entries ended one byte past the file data.
+- **Fixed:** ZOO archives lost directories, long names and the entries near the end of the file.
+
+## Command line
+
+- **New:** `--overwrite` option of `filesystem extract`, extracting into an existing directory. ([#640](https://github.com/aaru-dps/Aaru/issues/640))
+- **New:** `formats`, given an image, lists the formats it can be converted to and what each of them would lose. ([#831](https://github.com/aaru-dps/Aaru/issues/831))
+- **New:** `image compare` reports how many sectors differ, could not be read or were only present in the bigger image. ([#541](https://github.com/aaru-dps/Aaru/issues/541))
+- **New:** `image verify` shows the mode and form of CD sectors in verbose mode.
+- **Changed:** Archive extraction reports the bytes actually written, fails when an entry is shorter than expected, creates directory entries instead of reading them as files, and names the extended attributes it extracts. ([#871](https://github.com/aaru-dps/Aaru/issues/871))
+- **Changed:** Debug output logs full exception details.
+- **Fixed:** AACS and CPRM hex dumps started on the line of their heading. ([#750](https://github.com/aaru-dps/Aaru/issues/750))
+- **Fixed:** Debug messages printed when tracks could not be read had their arguments in the wrong order.
+
+## Compression
+
+- **New:** Managed Snappy decoder.
+- **Changed:** FLAC 1.5.0, LZ4 1.11.1 and Zstandard 1.6.0 in Aaru.Compression.Native.
+- **Fixed:** lzip decompression could write past the output buffer, did not fail on truncated input and did not detect the end of the stream.
+- **Fixed:** RAR 5 filters were applied before all their data had been expanded, corrupting files using them.
+- **Fixed:** WavPack decompression in Windows builds used the wrong bit scan intrinsics.
+
+## Conversion
+
+- **Changed:** Converting lists everything the output format would lose before writing it, instead of stopping at the first lost tag, also checking indexes, pregaps, tracks, negative and overflow sectors, DPM, flux, Aaru Metadata and dump hardware, that were lost silently before.
+- **Fixed:** CD tracks converted in long form into formats storing raw sectors were rejected, and formats storing cooked sectors could not rebuild them.
+
+## Decoders
+
+- **New:** CD-Text is parsed into album and track information, with genres, languages and character sets, and shown readably in media info, image info, decode and the GUI.
+- **New:** CD+G and CD+EG graphics rendering following IEC 60908, with R-W subchannel de-interleaving, error correction and Q parity checking.
+- **New:** CD+MIDI, black and white VideoNow, and VideoNow Color, Jr and XP decoders.
+- **Fixed:** PCMCIA level 1 version tuples showed wrong product and additional strings.
+
+## Devices
+
+- **New:** Device reports of USB optical drives probe ATAPI IDENTIFY through SCSI/ATA translation.
+- **Changed:** CD device reports take the lead-out from the TOC as the media size when READ CAPACITY fails.
+- **Changed:** Finding read commands probes several blocks instead of only LBA 0.
+- **Fixed:** A failed READ BUFFER 3Ch detection was cached, and a short buffer could be deinterleaved.
+
+## Dumping
+
+- **New:** `--reread-verify` option, re-reading ATA, SCSI block, SecureDigital, MultiMediaCard, Retrode and CD devices after dumping and listing the sectors that do not match the image. ([#751](https://github.com/aaru-dps/Aaru/issues/751))
+- **New:** `--max-retry-passes` option, also in the GUI, limiting the retry passes when they are decided automatically. ([#555](https://github.com/aaru-dps/Aaru/issues/555))
+- **New:** `--sound` option, also in the GUI, playing a ta-da when the dump finishes. ([#715](https://github.com/aaru-dps/Aaru/issues/715))
+- **New:** Compact Discs are dumped raw with Plextor's READ CD-DA command, or reading data sectors as audio with READ CD, on drives that return them scrambled, descrambling them, fixing the offset, evicting the drive cache when it returns them descrambled and gathering C2 pointers. ([#100](https://github.com/aaru-dps/Aaru/issues/100))
+- **New:** DVD-R DL and DVD-RW DL discs have their pre-recorded information, media identifier, recordable physical information, layer capacity, middle zone start, jump interval size and manual layer jump start read.
+- **New:** Free disk space is checked against the worst case of the dump before creating the image. ([#639](https://github.com/aaru-dps/Aaru/issues/639))
+- **New:** On Linux, mounted filesystems of the device are detected, offering to unmount them before dumping, also in the GUI. ([#569](https://github.com/aaru-dps/Aaru/issues/569))
+- **New:** Retry passes are decided automatically from how much data each pass recovers, for sectors, CD subchannels, DVD title keys, the Kreon video partition and C2 convergence of audio sectors. ([#555](https://github.com/aaru-dps/Aaru/issues/555))
+- **Changed:** Blocks between the failed read probes and the first readable block are marked as bad.
+- **Changed:** Dumping from a Retrode does not ask for a device report.
+- **Fixed:** Compact Discs, SecureDigital and MultiMediaCard devices, and Xbox discs in Kreon and OmniDrive drives, could not be dumped when their first block was unreadable. ([#427](https://github.com/aaru-dps/Aaru/issues/427))
+- **Fixed:** Dumping crashed when the output or sidecar image did not support the needed operations.
+- **Fixed:** Retrode dumps read the last partial sector of the cartridge from the wrong position, and wrote at the wrong position after skipping unreadable sectors.
+- **Fixed:** Subchannels were reported unreadable when they were not dumped.
+- **Fixed:** The OmniDrive Xbox transfer length probe result was not checked.
+
+## Extracting files
+
+- **New:** Audio tracks are extracted as WAV files. ([#353](https://github.com/aaru-dps/Aaru/issues/353))
+- **New:** CD+G and CD+EG graphics are extracted as .cdg and AVI files. ([#354](https://github.com/aaru-dps/Aaru/issues/354))
+- **New:** CD+MIDI data is extracted as Standard MIDI Files. ([#392](https://github.com/aaru-dps/Aaru/issues/392))
+- **New:** Symbolic links are created in the host filesystem. ([#756](https://github.com/aaru-dps/Aaru/issues/756))
+- **New:** VideoNow, VideoNow Color, Jr and XP discs are extracted as a single AVI file.
+- **Fixed:** Sessions of multisession discs sharing a volume name were extracted on top of each other. ([#730](https://github.com/aaru-dps/Aaru/issues/730))
+
+## Filesystems
+
+- **New:** AmigaOS 4 JXFileSystem, read-only, with extent-stored files, soft links, comments, owners and protection bits.
+- **New:** SCO DeskTop File System (DTFS), read-only. ([#779](https://github.com/aaru-dps/Aaru/issues/779))
+- **New:** SCO High Throughput File System (HTFS) with 32-bit inodes, read-only, with indirect blocks, holes, fast symbolic links, versioned directory entries and hidden intent logs. ([#781](https://github.com/aaru-dps/Aaru/issues/781))
+- **Fixed:** GDFX partitions without a size in bytes reported no blocks.
+- **Fixed:** XENIX divisions of SCO OpenServer 5 disks were not found.
+
+## Filters
+
+- **New:** The resource fork of files is read natively on macOS, and from the AFP_Resource alternate data stream on Windows. ([#156](https://github.com/aaru-dps/Aaru/issues/156), [#157](https://github.com/aaru-dps/Aaru/issues/157))
+
+## Formats
+
+- **New:** Advanced Forensic Format images written by AFFLIB, read-only, including split directories (AFD) and metadata for raw images (AFM), with zlib, LZMA and zero pages, unreadable sector detection and hash verification.
+- **New:** AFF4 disk images, read-only, standard and pre-standard, following maps and symbolic streams, with Snappy, LZ4 and deflate chunks and stream hash verification. ([#759](https://github.com/aaru-dps/Aaru/issues/759))
+- **New:** CSO and ZSO compressed ISO images, read-only, identifying UMD, PS2 CD and PS2 DVD media. Contributed by Ricardo Escobar.
+- **New:** Xbox 360 Secure Virtual Optical Disc images used by Games on Demand, read-only, exposing the game partition with its GDF volume and verifying the SHA-1 hash tree. ([#863](https://github.com/aaru-dps/Aaru/issues/863))
+
+## GUI
+
+- **New:** Options to decide retry passes automatically, play a sound when dumping or scanning finishes, and unmount mounted filesystems before dumping.
+- **Changed:** Avalonia 12.2.0.
+- **Fixed:** Loading an existing metadata sidecar blocked the interface.
+- **Fixed:** Sidecar progress and image checksum work updated the interface from background threads.
+
+## Optical disc images
+
+- **New:** Alcohol 120% writes multisession images. ([#438](https://github.com/aaru-dps/Aaru/issues/438))
+- **New:** Alcohol 120% opens data files named with a wildcard in the descriptor, such as `*.img`, `*.iso` or `*.bin`. ([#859](https://github.com/aaru-dps/Aaru/issues/859))
+- **New:** BlindWrite 5 images whose data file is an ISO with only user data, generating sync, header, EDC and ECC. ([#448](https://github.com/aaru-dps/Aaru/issues/448))
+- **New:** CDRWin reads and writes hidden tracks as INDEX 00 of the first track, as other software does.
+- **New:** CDRWin reads the CD-Text file referenced by CDTEXTFILE and writes CD-Text as TITLE, PERFORMER and SONGWRITER. ([#710](https://github.com/aaru-dps/Aaru/issues/710))
+- **New:** CloneCD reads and writes hidden tracks, writes multisession images and writes CD-i Ready discs, creating TOCs as CloneCD does. ([#606](https://github.com/aaru-dps/Aaru/issues/606))
+- **New:** Nero images expose CD-Text, and DAO images their Media Catalogue Number. ([#104](https://github.com/aaru-dps/Aaru/issues/104))
+- **Changed:** Alcohol 120%, BlindWrite 5 and CloneCD images truncate tracks to the data the image holds, ignore tracks without any, and warn when tracks start after the lead-out. ([#479](https://github.com/aaru-dps/Aaru/issues/479), [#482](https://github.com/aaru-dps/Aaru/issues/482), [#494](https://github.com/aaru-dps/Aaru/issues/494))
+- **Changed:** Alcohol 120% and CloneCD images ignore tracks repeating the number of a previous one, as the drive reads the first one again. ([#478](https://github.com/aaru-dps/Aaru/issues/478), [#488](https://github.com/aaru-dps/Aaru/issues/488))
+- **Changed:** CloneCD data tracks marked as audio take their type from their contents, the data past the lead-out extends the last track, and data before a first track starting past the lead-out is not taken as a hidden track. ([#493](https://github.com/aaru-dps/Aaru/issues/493))
+- **Changed:** DiscJuggler indexes longer than their track are placed from the start of the track, dropping those past its end. ([#497](https://github.com/aaru-dps/Aaru/issues/497))
+- **Fixed:** Alcohol 120% and CloneCD read the pregaps they do not store from the end of the previous track, instead of as not dumped.
+- **Fixed:** Alcohol 120% descriptors were written with their signature overwritten by a track extra.
+- **Fixed:** Alcohol 120% failed writing long sectors crossing tracks, and sessions started at index 1 of their first track instead of index 0.
+- **Fixed:** CloneCD discs starting at a track other than the first started 150 sectors before the disc, and track flags were only returned for some track types.
+- **Fixed:** DiscJuggler tracks after the first got wrong sector headers and ECC.
+
+## Settings
+
+- **New:** Portable mode, keeping settings, databases, reports and statistics next to the executable. ([#246](https://github.com/aaru-dps/Aaru/issues/246))
+- **Fixed:** Empty `XDG_CONFIG_HOME` or `XDG_DATA_HOME` put settings and databases directly in the home directory.
+
+## Virtual disks
+
+- **New:** Parallels images are checked for header version, cluster size and BAT size, and disks of 2 TiB or more are written as WithouFreSpacExt images.
+- **New:** QCOW, QCOW2 and QED differencing images read unallocated clusters from their backing file. ([#142](https://github.com/aaru-dps/Aaru/issues/142), [#143](https://github.com/aaru-dps/Aaru/issues/143), [#144](https://github.com/aaru-dps/Aaru/issues/144))
+- **New:** VDI fixed and version 0 images, refusing versions VirtualBox does not support.
+- **New:** VHDX images can be written, dynamic and fixed.
+- **New:** VHDX logs are replayed in memory before reading, without modifying the file, and the valid header and region table with the highest sequence number are used.
+- **New:** VMware stream optimized images, ESXi VMFSSPARSE and SESPARSE extents, ZERO extents without a file name, and VirtualBox fullDevice and partitionedDevice images whose extents are files.
+- **Changed:** Parallels images align the data area to the cluster size and write multi-sector runs a cluster at a time.
+- **Changed:** QCOW aligns new data clusters to the cluster size, and VDI aligns its block map and data to 1 MiB, as QEMU and VirtualBox do.
+- **Changed:** VHD checks the dynamic header magic, block size and block allocation table size, and VHDX header version, block size, sector sizes and virtual disk size.
+- **Fixed:** Parallels images could not be read by QEMU and VirtualBox, stored the data offset wrongly, kept old data in zeroed sectors and divided by zero on images without cylinders or heads.
+- **Fixed:** QCOW empty images were too small to be read, images under 512 bytes written by earlier versions could not be opened, and the modification time was not UTC.
+- **Fixed:** QCOW2 images had no refcounts for their metadata clusters, refcount entries written at wrong offsets, too small tables and no copied flags on L1 and L2 entries. ([#644](https://github.com/aaru-dps/Aaru/issues/644))
+- **Fixed:** QED headers had wrong backing file name fields, images larger than the tables could address were created, and reserved bits of table offsets were not masked.
+- **Fixed:** VDI images could not be opened by VirtualBox, had their version fields swapped and ignored block extra data.
+- **Fixed:** VHD data past 4 GiB in the file was read from and written to the wrong place.
+- **Fixed:** VHD differencing images returned zeros for blocks not allocated in them, and their W2ku and W2ru parent locators were not read.
+- **Fixed:** VHD images got a truncated unique ID, a local creation time, wrong geometry above the specification limits and only the first sector of multi-sector zero writes cleared.
+- **Fixed:** VHDX BAT entries used the wrong layout, differencing images did not reach the last sector bitmap, parent locators were read from wrong offsets and in the wrong order, parents were not checked, and the creator kept its NUL padding.
+- **Fixed:** VMware images used the redundant grain directory, the first extent's grain directory for every extent, a wrong number of grain directory entries and 32-bit extent sizes, and wrote an absolute extent file name and a short flat extent.
+
+## For developers
+
+- New `WritableImageCapabilities` enumeration and `Capabilities` property in `IBaseWritableImage`, telling if a format stores Aaru Metadata and the dump hardware list.
+- AVI writer with palettized RLE8 and RGB555 video and PCM audio, and Standard MIDI File writer.
+- Code cleanup across the solution: nullable, trimming and analyzer warnings fixed, source-generated JSON contexts, readonly structs, static classes, and async GUI code without `async void`.
+- `OffsetStream` reads dropped the last byte of the window, and async reads, seeking, positioning and writes at its end were wrong.
+- Tests for archives from every supported archiver with an `AARU_TESTS_BUILD` mode regenerating their expectations, `OffsetStream`, written and differencing virtual disks, conversion losses, free space checks, CD-Text, AFF4 images written by pyaff4, JXFS, DTFS and HTFS. BlindWrite 5 tests whose data files do not exist were removed. ([#484](https://github.com/aaru-dps/Aaru/issues/484))
+- libaaruformat: `aaruf_flush` writing checkpoints of images being written so they can be opened if the program stops, `aaruf_set_compression` changing compression while writing, install rules and a pkg-config file, and tests for both.
+- Aaru.Checksums.Native: scalar CRC-16, CRC-16 CCITT, Fletcher-16 and Fletcher-32 paths exported as `*_slicing` and tested, GitHub Actions CI, and Mac OS libraries built in separate directories.
+- Aaru.Compression.Native: GitHub Actions CI with big endian targets disabled, GoogleTest 1.18.0, FLAC SIMD configuration ported from libaaruformat, Apple algorithms moved to their own folder, and no NuGet package built on Mac OS.
+
 # [6.0.0-beta.3] - 2026-11-26
 
 ## Highlights
@@ -3522,6 +3723,10 @@
 - Apple Partition Map (aka APM).
 - Master Boot Record (aka MBR).
 - NeXT disklabels.
+
+[6.0.0-beta.4]: https://github.com/aaru-dps/Aaru/releases/tag/v6.0.0-beta.4
+
+[6.0.0-beta.3]: https://github.com/aaru-dps/Aaru/releases/tag/v6.0.0-beta.3
 
 [6.0.0-beta.2]: https://github.com/aaru-dps/Aaru/releases/tag/v6.0.0-beta.2
 
