@@ -49,6 +49,11 @@ public sealed class XENIX : IPartition
     const int    MAXPARTS    = 16;
     const uint   XENIX_BSIZE = 1024;
 
+    // Only the first DKNPARTS divisions are used (<sys/disk.h>), the rest of the table is left with whatever was in
+    // memory when divvy wrote it. Division WHOLE_VIRT covers the whole fdisk partition, from its very start.
+    const int DKNPARTS   = 8;
+    const int WHOLE_VIRT = 7;
+
     // Sectors reserved at the start of the fdisk partition (boot0 + boot1 + division table + bad track table),
     // GDSECS in SCO's <sys/dio.h>
     const uint GDSECS = 52;
@@ -119,41 +124,59 @@ public sealed class XENIX : IPartition
 
         AaruLogging.Debug(MODULE_NAME, "b_maxbad = {0}", maxBad);
 
-        uint heads = imagePlugin.Info.Heads;
-        uint spt   = imagePlugin.Info.SectorsPerTrack;
+        // The base was computed by divvy from the BIOS geometry, which is the one the fdisk entry records. The image
+        // geometry may be a different translation (e.g. 16 heads on a disk the BIOS saw with 255), so it only comes
+        // second.
+        List<(uint heads, uint spt)> geometries = [];
 
-        if(heads == 0 || spt == 0) GetMbrGeometry(imagePlugin, sectorOffset, out heads, out spt);
+        GetMbrGeometry(imagePlugin, sectorOffset, out uint mbrHeads, out uint mbrSpt);
+
+        if(mbrHeads > 0 && mbrSpt > 0) geometries.Add((mbrHeads, mbrSpt));
+
+        if(imagePlugin.Info.Heads           > 0 &&
+           imagePlugin.Info.SectorsPerTrack > 0 &&
+           (imagePlugin.Info.Heads != mbrHeads || imagePlugin.Info.SectorsPerTrack != mbrSpt))
+            geometries.Add((imagePlugin.Info.Heads, imagePlugin.Info.SectorsPerTrack));
 
         ulong legacyBase = XENIX_OFFSET * XENIX_BSIZE / imagePlugin.Info.SectorSize + sectorOffset;
         ulong fsBase     = legacyBase;
+        var   found      = false;
 
-        if(heads > 0 && spt > 0)
+        foreach((uint heads, uint spt) in geometries)
         {
-            ulong spc      = (ulong)heads * spt;
-            ulong reserved = sectorOffset + GDSECS + (ulong)maxBad * spt;
-            ulong cylBase  = (reserved + spc - 1)                  / spc * spc;
+            ulong cylBase = CylinderBase(sectorOffset, maxBad, heads, spt);
 
             AaruLogging.Debug(MODULE_NAME, "heads = {0}, spt = {1}, computed base = {2}", heads, spt, cylBase);
 
-            // Keep the legacy base only if the computed one shows no superblock where division 0 should have it
-            // but the legacy one does
-            if(HasSuperblock(imagePlugin, cylBase) || !HasSuperblock(imagePlugin, legacyBase)) fsBase = cylBase;
+            if(!HasSuperblock(imagePlugin, cylBase)) continue;
+
+            fsBase = cylBase;
+            found  = true;
+
+            break;
         }
+
+        // With no superblock found anywhere, keep the legacy base only if it shows one, otherwise trust the preferred
+        // geometry
+        if(!found && geometries.Count > 0 && !HasSuperblock(imagePlugin, legacyBase))
+            fsBase = CylinderBase(sectorOffset, maxBad, geometries[0].heads, geometries[0].spt);
 
         AaruLogging.Debug(MODULE_NAME, "fsBase = {0}", fsBase);
 
-        for(var i = 0; i < MAXPARTS; i++)
+        for(var i = 0; i < DKNPARTS; i++)
         {
             AaruLogging.Debug(MODULE_NAME, "xnxtbl.p[{0}].p_off = {1}",  i, xnxtbl.p[i].p_off);
             AaruLogging.Debug(MODULE_NAME, "xnxtbl.p[{0}].p_size = {1}", i, xnxtbl.p[i].p_size);
 
-            if(xnxtbl.p[i].p_size <= 0) continue;
+            if(xnxtbl.p[i].p_size <= 0 || xnxtbl.p[i].p_off < 0) continue;
+
+            ulong divBase = i == WHOLE_VIRT ? sectorOffset : fsBase;
 
             var part = new CommonTypes.Partition
             {
-                Start    = fsBase + (ulong)xnxtbl.p[i].p_off * XENIX_BSIZE / imagePlugin.Info.SectorSize,
+                Start    = divBase + (ulong)xnxtbl.p[i].p_off * XENIX_BSIZE / imagePlugin.Info.SectorSize,
                 Length   = (ulong)xnxtbl.p[i].p_size * XENIX_BSIZE / imagePlugin.Info.SectorSize,
-                Offset   = fsBase * imagePlugin.Info.SectorSize + (ulong)xnxtbl.p[i].p_off * XENIX_BSIZE,
+                Offset   = divBase * imagePlugin.Info.SectorSize + (ulong)xnxtbl.p[i].p_off * XENIX_BSIZE,
                 Size     = (ulong)xnxtbl.p[i].p_size * XENIX_BSIZE,
                 Sequence = (ulong)i,
                 Type     = "XENIX",
@@ -167,6 +190,18 @@ public sealed class XENIX : IPartition
     }
 
 #endregion
+
+    /// <summary>
+    ///     Computes the base the divisions are relative to: the reserved area (GDSECS plus the bad track alternates)
+    ///     rounded up to the next cylinder boundary
+    /// </summary>
+    static ulong CylinderBase(ulong sectorOffset, ushort maxBad, uint heads, uint spt)
+    {
+        ulong spc      = (ulong)heads * spt;
+        ulong reserved = sectorOffset + GDSECS + (ulong)maxBad * spt;
+
+        return (reserved + spc - 1) / spc * spc;
+    }
 
     /// <summary>Derives heads and sectors per track from the MBR entry that starts at <paramref name="sectorOffset" /></summary>
     static void GetMbrGeometry(IMediaImage imagePlugin, ulong sectorOffset, out uint heads, out uint spt)
