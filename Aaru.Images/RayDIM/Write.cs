@@ -90,6 +90,14 @@ public sealed partial class RayDim
         (ushort cylinders, byte heads, ushort sectorsPerTrack, uint bytesPerSector, MediaEncoding encoding, bool
             variableSectorsPerTrack, MediaType type) geometry = Geometry.GetGeometry(mediaType);
 
+        // The image is laid out by tracks of 512 bytes sectors, it cannot be written without a known geometry
+        if(geometry.sectorsPerTrack == 0 || geometry.bytesPerSector != 512)
+        {
+            ErrorMessage = string.Format(Localization.Unsupported_media_format_0, mediaType);
+
+            return false;
+        }
+
         _imageInfo = new ImageInfo
         {
             MediaType       = mediaType,
