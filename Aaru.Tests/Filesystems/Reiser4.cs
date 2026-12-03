@@ -48,7 +48,7 @@ public class Reiser4() : ReadOnlyFilesystemTest("reiser4")
             MediaType    = MediaType.GENERIC_HDD,
             Sectors      = 262144,
             SectorSize   = 512,
-            Clusters     = 32511,
+            Clusters     = 32512,
             ClusterSize  = 4096,
             VolumeName   = "Volume label",
             VolumeSerial = "b0c1924e-6f10-8c42-b6c5-66a457896460"
