@@ -29,18 +29,17 @@
 using System.IO;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
-using Aaru.Filesystems;
 using NUnit.Framework;
 
 namespace Aaru.Tests.Filesystems.HTFS;
 
 [TestFixture]
-public class Whole() : FilesystemTest("HTFS")
+public class Whole() : ReadOnlyFilesystemTest("HTFS")
 {
     public override string DataFolder =>
         Path.Combine(Consts.TestFilesRoot, "Filesystems", "High Throughput File System");
 
-    public override IFilesystem Plugin     => new SysVfs();
+    public override IFilesystem Plugin     => new Aaru.Filesystems.HTFS();
     public override bool        Partitions => false;
 
     public override FileSystemTest[] Tests =>

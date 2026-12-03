@@ -29,18 +29,17 @@
 using System.IO;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
-using Aaru.Filesystems;
 using NUnit.Framework;
 
 namespace Aaru.Tests.Filesystems.HTFS;
 
 [TestFixture]
-public class MBR() : FilesystemTest("HTFS")
+public class MBR() : ReadOnlyFilesystemTest("HTFS")
 {
     public override string DataFolder =>
         Path.Combine(Consts.TestFilesRoot, "Filesystems", "High Throughput File System (MBR)");
 
-    public override IFilesystem Plugin     => new SysVfs();
+    public override IFilesystem Plugin     => new Aaru.Filesystems.HTFS();
     public override bool        Partitions => true;
 
     public override FileSystemTest[] Tests =>
@@ -51,9 +50,9 @@ public class MBR() : FilesystemTest("HTFS")
             MediaType   = MediaType.GENERIC_HDD,
             Sectors     = 2097152,
             SectorSize  = 512,
-            Clusters    = 1020096,
+            Clusters    = 1044288,
             ClusterSize = 1024,
-            VolumeName  = "Volume label"
+            VolumeName  = "d1150"
         }
     ];
 }
