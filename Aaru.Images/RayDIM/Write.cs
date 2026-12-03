@@ -268,7 +268,7 @@ public sealed partial class RayDim
         {
             signature       = Encoding.ASCII.GetBytes(headerSignature),
             cylinders       = (byte)(_imageInfo.Cylinders - 1),
-            diskType        = RayDiskTypes.Mf2ed,
+            diskType        = DiskTypeForMediaType(_imageInfo.MediaType),
             heads           = (byte)(_imageInfo.Heads - 1),
             sectorsPerTrack = (byte)_imageInfo.SectorsPerTrack
         };
@@ -312,6 +312,30 @@ public sealed partial class RayDim
     /// <returns>Offset in bytes from the start of the image</returns>
     long SectorOffset(ulong sectorAddress) => TrackOffset(sectorAddress / _imageInfo.SectorsPerTrack) +
                                               (long)(sectorAddress      % _imageInfo.SectorsPerTrack * 512);
+
+    /// <summary>
+    ///     Gets the disk type to record for a media type, the reader uses it to tell apart media types sharing the
+    ///     same geometry
+    /// </summary>
+    /// <param name="mediaType">Media type</param>
+    /// <returns>Disk type</returns>
+    static RayDiskTypes DiskTypeForMediaType(MediaType mediaType) => mediaType switch
+                                                                     {
+                                                                         MediaType.DOS_525_SS_DD_8
+                                                                          or MediaType.DOS_525_SS_DD_9
+                                                                          or MediaType.DOS_525_DS_DD_8
+                                                                          or MediaType.DOS_525_DS_DD_9 => RayDiskTypes
+                                                                                .Md2dd,
+                                                                         MediaType.DOS_525_HD
+                                                                          or MediaType.FDFORMAT_525_HD
+                                                                          or MediaType.XDF_525 => RayDiskTypes.Md2hd,
+                                                                         MediaType.DOS_35_HD
+                                                                          or MediaType.DMF
+                                                                          or MediaType.FDFORMAT_35_HD
+                                                                          or MediaType.XDF_35 => RayDiskTypes.Mf2hd,
+                                                                         MediaType.DOS_35_ED => RayDiskTypes.Mf2ed,
+                                                                         _                   => RayDiskTypes.Mf2dd
+                                                                     };
 
 #endregion
 }
