@@ -54,7 +54,12 @@ public sealed partial class UDF
         // UDF needs at least that
         if(imagePlugin.Info.SectorSize < 512) return false;
 
-        if(!LocateVolume(imagePlugin, out bool mrw, out uint ratio, out _, out AnchorVolumeDescriptorPointer anchor))
+        if(!LocateVolume(imagePlugin,
+                         partition,
+                         out bool mrw,
+                         out uint ratio,
+                         out _,
+                         out AnchorVolumeDescriptorPointer anchor))
             return false;
 
         // Search for Logical Volume Descriptor to confirm it's UDF
@@ -116,6 +121,7 @@ public sealed partial class UDF
         sbInformation.AppendLine(Localization.Universal_Disk_Format);
 
         if(!LocateVolume(imagePlugin,
+                         partition,
                          out bool mrw,
                          out uint ratio,
                          out ulong beaBlock,
@@ -287,13 +293,14 @@ public sealed partial class UDF
     ///     2048-byte blocks on 512-byte sector media).
     /// </summary>
     /// <param name="imagePlugin">The media image</param>
+    /// <param name="partition">Partition (e.g. a session of a multisession disc) holding the volume</param>
     /// <param name="mrw">Medium follows the raw (non-compatible mode) MRW layout</param>
     /// <param name="blockRatio">How many media sectors make one logical block</param>
     /// <param name="beaBlock">Logical block holding the Beginning Extended Area descriptor</param>
     /// <param name="anchor">The Anchor Volume Descriptor Pointer</param>
     /// <returns>True if a UDF volume layout was found</returns>
-    static bool LocateVolume(IMediaImage imagePlugin, out bool mrw, out uint blockRatio, out ulong beaBlock,
-                             out AnchorVolumeDescriptorPointer anchor)
+    static bool LocateVolume(IMediaImage imagePlugin, Partition partition, out bool mrw, out uint blockRatio,
+                             out ulong   beaBlock,    out AnchorVolumeDescriptorPointer anchor)
     {
         uint sectorSize = imagePlugin.Info.SectorSize;
 
@@ -308,12 +315,25 @@ public sealed partial class UDF
                 // On the second pass, look for the VRS as laid out on a raw (non-compatible mode) MRW medium
                 bool rawMrw = pass == 1;
 
-                if(rawMrw && (ratio > 1 || !MrwPossible(imagePlugin))) break;
+                // A raw MRW layout spans the whole medium
+                if(rawMrw && (ratio > 1 || partition.Start != 0 || !MrwPossible(imagePlugin))) break;
 
-                if(!FindVolumeRecognitionSequence(imagePlugin, rawMrw, ratio, sectorSize * ratio, out beaBlock))
+                // Addresses recorded in the volume are absolute, but the volume starts and ends with the partition
+                ulong firstBlock = partition.Start / ratio;
+
+                ulong lastBlock = rawMrw
+                                      ? MrwUserSectors(imagePlugin.Info.Sectors) - 1
+                                      : (partition.End + 1) / ratio              - 1;
+
+                if(!FindVolumeRecognitionSequence(imagePlugin,
+                                                  rawMrw,
+                                                  ratio,
+                                                  sectorSize * ratio,
+                                                  firstBlock,
+                                                  out beaBlock))
                     continue;
 
-                if(!FindAnchor(imagePlugin, rawMrw, ratio, out anchor)) continue;
+                if(!FindAnchor(imagePlugin, rawMrw, ratio, firstBlock, lastBlock, out anchor)) continue;
 
                 mrw        = rawMrw;
                 blockRatio = ratio;
@@ -335,14 +355,15 @@ public sealed partial class UDF
     /// <param name="mrw">Medium follows the raw (non-compatible mode) MRW layout</param>
     /// <param name="blockRatio">How many media sectors make one logical block</param>
     /// <param name="blockSize">Logical block size in bytes</param>
+    /// <param name="firstBlock">First logical block of the volume</param>
     /// <param name="beaBlock">Logical block holding the Beginning Extended Area descriptor</param>
     /// <returns>True if the sequence describes an ECMA-167 volume</returns>
-    static bool FindVolumeRecognitionSequence(IMediaImage imagePlugin, bool mrw, uint blockRatio, uint blockSize,
-                                              out ulong   beaBlock)
+    static bool FindVolumeRecognitionSequence(IMediaImage imagePlugin, bool      mrw, uint blockRatio, uint blockSize,
+                                              ulong       firstBlock,  out ulong beaBlock)
     {
         // The Volume Recognition Sequence starts at byte offset 0x8000 (block 16 for 2048-byte blocks).
         // The VRS can contain various descriptors (including ISO 9660's CD001), traverse them all until BEA
-        ulong vrsStart = 0x8000 / blockSize;
+        ulong vrsStart = firstBlock + 0x8000 / blockSize;
         var   beaFound = false;
 
         beaBlock = 0;
@@ -381,24 +402,24 @@ public sealed partial class UDF
         return false;
     }
 
-    /// <summary>Finds the Anchor Volume Descriptor Pointer at logical block 256, N-256 or N</summary>
+    /// <summary>Finds the Anchor Volume Descriptor Pointer at logical block S+256, N-256 or N</summary>
     /// <param name="imagePlugin">The media image</param>
     /// <param name="mrw">Medium follows the raw (non-compatible mode) MRW layout</param>
     /// <param name="blockRatio">How many media sectors make one logical block</param>
+    /// <param name="firstBlock">First logical block of the volume (S)</param>
+    /// <param name="lastBlock">Last logical block of the volume (N)</param>
     /// <param name="anchor">The Anchor Volume Descriptor Pointer</param>
     /// <returns>True if a valid anchor was found</returns>
-    static bool FindAnchor(IMediaImage imagePlugin, bool mrw, uint blockRatio, out AnchorVolumeDescriptorPointer anchor)
+    static bool FindAnchor(IMediaImage imagePlugin, bool mrw, uint blockRatio, ulong firstBlock, ulong lastBlock,
+                           out AnchorVolumeDescriptorPointer anchor)
     {
-        // On a raw MRW medium only the user data area is addressable by the volume
-        ulong blocks = (mrw ? MrwUserSectors(imagePlugin.Info.Sectors) : imagePlugin.Info.Sectors) / blockRatio;
-
         anchor = default(AnchorVolumeDescriptorPointer);
 
-        if(blocks <= 256) return false;
+        if(lastBlock <= firstBlock + 256) return false;
 
         foreach(ulong position in new[]
                 {
-                    256UL, blocks - 256, blocks - 1
+                    firstBlock + 256, lastBlock - 256, lastBlock
                 })
         {
             if(ReadMrwAwareSector(imagePlugin, mrw, blockRatio, position, out byte[] buffer) != ErrorNumber.NoError)

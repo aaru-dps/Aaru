@@ -52,6 +52,7 @@ public sealed partial class UDF
 
         // UDF does not play well with partitioning schemes
         if(!LocateVolume(imagePlugin,
+                         partition,
                          out _mrw,
                          out _blockRatio,
                          out ulong beaBlock,
