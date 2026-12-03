@@ -15,9 +15,53 @@ namespace Aaru.Core.Image;
 public partial class Convert
 {
     byte[][]  _aacsDecryptedCpsUnitKeys;
+    /// <summary>
+    ///     Raw bytes per sector of a track in the output image. Sectors converted in long form are full 2352 byte CD
+    ///     sectors, also when the input stores them cooked and rebuilds them, so the output must expect those.
+    /// </summary>
+    /// <param name="track">Input track</param>
+    /// <param name="useLong">Sectors are converted in long form</param>
+    /// <returns>Raw bytes per sector</returns>
+    static int OutputRawBytesPerSector(Track track, bool useLong)
+    {
+        return useLong && track.Type is TrackType.Audio or TrackType.CdMode1 or TrackType.CdMode2Formless
+                                        or TrackType.CdMode2Form1 or TrackType.CdMode2Form2
+                   ? 2352
+                   : track.RawBytesPerSector;
+    }
+
+    /// <summary>Copies an input track for the output image, without changing the track of the input image</summary>
+    /// <param name="track">Input track</param>
+    /// <param name="useLong">Sectors are converted in long form</param>
+    /// <returns>Track for the output image</returns>
+    static Track OutputTrack(Track track, bool useLong)
+    {
+        return new Track
+        {
+            BytesPerSector    = track.BytesPerSector,
+            Description       = track.Description,
+            EndSector         = track.EndSector,
+            File              = track.File,
+            FileOffset        = track.FileOffset,
+            FileType          = track.FileType,
+            Filter            = track.Filter,
+            Indexes           = new Dictionary<ushort, int>(track.Indexes),
+            Pregap            = track.Pregap,
+            RawBytesPerSector = OutputRawBytesPerSector(track, useLong),
+            Sequence          = track.Sequence,
+            Session           = track.Session,
+            StartSector       = track.StartSector,
+            SubchannelFile    = track.SubchannelFile,
+            SubchannelFilter  = track.SubchannelFilter,
+            SubchannelOffset  = track.SubchannelOffset,
+            SubchannelType    = track.SubchannelType,
+            Type              = track.Type
+        };
+    }
+
     ErrorNumber ConvertOptical(IOpticalMediaImage inputOptical, IWritableOpticalImage outputOptical, bool useLong)
     {
-        if(!outputOptical.SetTracks(inputOptical.Tracks))
+        if(!outputOptical.SetTracks(inputOptical.Tracks.Select(t => OutputTrack(t, useLong)).ToList()))
         {
             StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_sending_tracks_list_to_output_image,
                                                        outputOptical.ErrorMessage));
@@ -51,7 +95,7 @@ public partial class Convert
                 Sequence          = inputOptical.Tracks[i].Sequence,
                 Session           = inputOptical.Tracks[i].Session,
                 BytesPerSector    = inputOptical.Tracks[i].BytesPerSector,
-                RawBytesPerSector = inputOptical.Tracks[i].RawBytesPerSector,
+                RawBytesPerSector = OutputRawBytesPerSector(inputOptical.Tracks[i], useLong),
                 Type              = inputOptical.Tracks[i].Type,
                 SubchannelType    = inputOptical.Tracks[i].SubchannelType
             };
