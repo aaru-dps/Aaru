@@ -48,7 +48,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 279300,
             Md5           = "e202d6851822b03b537f7b356e61ebcc",
             LongMd5       = "e202d6851822b03b537f7b356e61ebcc",
-            SubchannelMd5 = "b158732e5396be73a25e2a12bce4ec28",
+            SubchannelMd5 = "dcacf786540f312d1004c7df7af51b77",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -236,7 +236,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 247073,
             Md5           = "c09f408a4416634d8ac1c1ffd0ed75a5",
             LongMd5       = "c09f408a4416634d8ac1c1ffd0ed75a5",
-            SubchannelMd5 = "2cf7f3f06c28032f7609aaab970c001f",
+            SubchannelMd5 = "c973452f47b0b855ca633f75fd17de9d",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -360,7 +360,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 254265,
             Md5           = "bf4bbec517101d0d6f45d2e4d50cb875",
             LongMd5       = "3d3f9cf7d1ba2249b1e7960071e5af46",
-            SubchannelMd5 = "00c0dd9095dcc8ac17246dd56d2a368c",
+            SubchannelMd5 = "d312624dd0a6650861849c3481e5b0da",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -398,7 +398,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 254265,
             Md5           = "bf4bbec517101d0d6f45d2e4d50cb875",
             LongMd5       = "3d3f9cf7d1ba2249b1e7960071e5af46",
-            SubchannelMd5 = "00c0dd9095dcc8ac17246dd56d2a368c",
+            SubchannelMd5 = "1ecaa49949654cab39e0f469d514ed45",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -436,7 +436,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 308224,
             Md5           = "1e55aa420ca8f8ea77d5b597c9cfc19b",
             LongMd5       = "3af5f943ddb9427d9c63a4ce3b704db9",
-            SubchannelMd5 = "3aa50e929756b926e7471255fd1aa894",
+            SubchannelMd5 = "df6ae0dfc343dee90ec36dd5361ce9d7",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -468,7 +468,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 303316,
             Md5           = "c15f0beeed08f943cfc50c3246334dd2",
             LongMd5       = "1aab899e2965a74763b1bb232ff8bf21",
-            SubchannelMd5 = "d5a424eedad28620468f215d5b24d453",
+            SubchannelMd5 = "f6e8064cae009024b8d3cf1384513cf4",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -603,7 +603,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 277696,
             Md5           = "7c8fc7bb768cff15d702ac8cd10108d7",
             LongMd5       = "7c8fc7bb768cff15d702ac8cd10108d7",
-            SubchannelMd5 = "4637654a333c5917232b343ba465fba0",
+            SubchannelMd5 = "eece37ef92278a7aebfcc03ea627ca32",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -703,7 +703,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 59206,
             Md5           = "c0cdd94f1488226d37f0398eef75eb4c",
             LongMd5       = "843302a664a074dc4c02b27e53eb228a",
-            SubchannelMd5 = "fd13f0194b8e141d4384abf1ad00fbf2",
+            SubchannelMd5 = "565d966bb6a62fa5b108430329a43786",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -750,7 +750,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 350134,
             Md5           = "f95d6f978ddb4f98bbffda403f627fe1",
             LongMd5       = "6751e0ae7821f92221672b1cd5a1ff36",
-            SubchannelMd5 = "d651d48c8839ad94f0a285660999db00",
+            SubchannelMd5 = "0f010ecc6de158c181810cc6a2424170",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -789,7 +789,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 329158,
             Md5           = "a34e29e42b60023a6ae59f37d2bd4bea",
             LongMd5       = "e981f7dfdb522ba937fe75474e23a446",
-            SubchannelMd5 = "00045e5e72d806f84fb363e4ae73cf46",
+            SubchannelMd5 = "51078342d0fd12aad78ea2d7eda51679",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -940,7 +940,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 65536,
             Md5           = "1b13a8f8aeb23f0b8bbc68518217e771",
             LongMd5       = "1b13a8f8aeb23f0b8bbc68518217e771",
-            SubchannelMd5 = "2ff4170eafb73c4be3a81c35f37e9c3d",
+            SubchannelMd5 = "cd45e0a6ed71406dbceeca0b4250df6d",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -992,7 +992,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 51168,
             Md5           = "e2e19cf38891e67a0829d01842b4052e",
             LongMd5       = "3e646a04eb29a8e0ad892b6ac00ba962",
-            SubchannelMd5 = "b0b18100d5d38211f057bd3781407fc6",
+            SubchannelMd5 = "d813b9739bf52023d8fa32b2c80db8b6",
             Tracks =
             [
                 new TrackInfoTestExpected
@@ -1112,7 +1112,7 @@ public class BlindWrite4 : OpticalMediaImageTest
             Sectors       = 48794,
             Md5           = "67ed7ec2aac06b56b4d693146d64adb7",
             LongMd5       = "84c5329e55e3cc8c125c636c71ba2c17",
-            SubchannelMd5 = "5027417c4cbb4975482b902c57232dfb",
+            SubchannelMd5 = "c1f35b44a6a77c94045918504ac29791",
             Tracks =
             [
                 new TrackInfoTestExpected

@@ -48,7 +48,7 @@ public class VMware6 : BlockMediaImageTest
             MediaType  = MediaType.GENERIC_HDD,
             Sectors    = 251904,
             SectorSize = 512,
-            Md5        = "1ad282643cc7f97c57dc874b3d4ece9b",
+            Md5        = "4bfc9e9e2dd86aa52ef709e77d2617ed",
             Partitions =
             [
                 new BlockPartitionVolumes

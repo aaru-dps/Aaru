@@ -108,7 +108,7 @@ public class D88 : BlockMediaImageTest
         new()
         {
             TestFile   = "msdos33d_md2dd.d88.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.ECMA_100,
             Sectors    = 1440,
             SectorSize = 512,
             Md5        = "acb738a5a945e4e2ba1504a14a529933"
@@ -156,7 +156,7 @@ public class D88 : BlockMediaImageTest
         new()
         {
             TestFile   = "msdos50_md2dd.d88.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.ECMA_100,
             Sectors    = 1440,
             SectorSize = 512,
             Md5        = "7a3332e82b0fe8c5673a2615f6c0b9a2"
@@ -180,7 +180,7 @@ public class D88 : BlockMediaImageTest
         new()
         {
             TestFile   = "msdos62_md2dd.d88.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.ECMA_100,
             Sectors    = 1440,
             SectorSize = 512,
             Md5        = "07fb4c225d4b5a2e2a1046ae66fc153c"

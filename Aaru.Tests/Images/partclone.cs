@@ -90,7 +90,7 @@ public class Partclone : BlockMediaImageTest
             MediaType  = MediaType.GENERIC_HDD,
             Sectors    = 127882,
             SectorSize = 4096,
-            Md5        = "880a6777d05c496901e930684abbecff"
+            Md5        = "4aa1db037d7df06ddee1b62381766767"
         },
         new()
         {

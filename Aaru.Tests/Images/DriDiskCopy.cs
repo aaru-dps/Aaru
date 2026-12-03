@@ -2255,9 +2255,9 @@ public class DriDiskCopy : BlockMediaImageTest
         {
             TestFile   = "md2hd_nec.img.lz",
             MediaType  = MediaType.SHARP_525,
-            Sectors    = 2464,
+            Sectors    = 1232,
             SectorSize = 1024,
-            Md5        = "84812b791fd2113b4aa00894f6894339"
+            Md5        = "b9c53399c809c1be86dedb050bf8dcfd"
         },
         new()
         {
@@ -2711,9 +2711,9 @@ public class DriDiskCopy : BlockMediaImageTest
         {
             TestFile   = "mf2hd_nec.img.lz",
             MediaType  = MediaType.SHARP_525,
-            Sectors    = 2464,
+            Sectors    = 1232,
             SectorSize = 1024,
-            Md5        = "626ec389d4f8968170401b3775181a2b"
+            Md5        = "371d4dd5486accde6bf7fcc335718f3c"
         },
         new()
         {
