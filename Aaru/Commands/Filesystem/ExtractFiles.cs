@@ -256,6 +256,10 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
 
             var volumeCounter = 0;
 
+            // Output directories already used in this run, so volumes sharing a name, such as the sessions of a
+            // multisession disc, are not extracted on top of each other.
+            var usedVolumeDirectories = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
             for(var i = 0; i < partitions.Count; i++)
             {
                 // Skip partitions if we've already found and processed the requested volume
@@ -355,6 +359,15 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
                                                     : fs.Metadata.VolumeName;
 
                             volumeName = volumeName.Replace('/', '_').Replace('\\', '_');
+
+                            string uniqueVolumeName = volumeName;
+
+                            for(var suffix = 2;
+                                !usedVolumeDirectories.Add(Path.Combine(fs.Metadata.Type, uniqueVolumeName));
+                                suffix++)
+                                uniqueVolumeName = $"{volumeName} ({suffix})";
+
+                            volumeName = uniqueVolumeName;
 
                             ExtractFilesInDir("/",
                                               fs,
