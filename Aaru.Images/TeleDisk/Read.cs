@@ -593,6 +593,22 @@ public sealed partial class TeleDisk
         return ErrorNumber.NoError;
     }
 
+    /// <summary>
+    ///     Checks if a sector is in the geometry of the image but was not stored in it (e.g. formats with fewer
+    ///     sectors in some tracks than the geometry declares).
+    /// </summary>
+    /// <param name="sectorAddress">Sector address</param>
+    /// <returns><c>true</c> if the sector is in the geometry but its contents are not in the image</returns>
+    bool IsSectorMissing(ulong sectorAddress)
+    {
+        (ushort cylinder, byte head, byte sector) = LbaToChs(sectorAddress);
+
+        return cylinder < _sectorsData.Length                 &&
+               head     < _sectorsData[cylinder].Length       &&
+               sector   < _sectorsData[cylinder][head].Length &&
+               _sectorsData[cylinder][head][sector] is null;
+    }
+
     /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
                                    out SectorStatus[] sectorStatus)
@@ -613,7 +629,7 @@ public sealed partial class TeleDisk
         {
             ErrorNumber errno = ReadSector(sectorAddress + i, false, out byte[] sector, out SectorStatus status);
 
-            if(errno != ErrorNumber.NoError) return errno;
+            if(errno != ErrorNumber.NoError && !IsSectorMissing(sectorAddress + i)) return errno;
 
             // Sector not in image
             if(sector is null)
