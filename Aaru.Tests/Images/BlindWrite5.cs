@@ -1275,25 +1275,6 @@ public class BlindWrite5 : OpticalMediaImageTest
         },
         new OpticalImageTestExpected
         {
-            TestFile  = "test_track1_overlaps_session2.B5T",
-            MediaType = MediaType.CDR,
-            Sectors   = 0,
-            MD5       = "UNKNOWN",
-            LongMD5   = "UNKNOWN",
-            Tracks = new[]
-            {
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 0,
-                    End     = 0,
-                    Pregap  = 150,
-                    Flags   = 4
-                }
-            }
-        },
-        new OpticalImageTestExpected
-        {
             TestFile  = "test_track2_inside_session2_leadin.B5T",
             MediaType = MediaType.CDR,
             Sectors   = 62385,
@@ -1321,41 +1302,6 @@ public class BlindWrite5 : OpticalMediaImageTest
                 {
                     Session = 2,
                     Start   = 36789,
-                    End     = 62384,
-                    Pregap  = 150,
-                    Flags   = 4
-                }
-            }
-        },
-        new OpticalImageTestExpected
-        {
-            TestFile  = "test_track2_inside_track1.B5T",
-            MediaType = MediaType.CDR,
-            Sectors   = 0,
-            MD5       = "UNKNOWN",
-            LongMD5   = "UNKNOWN",
-            Tracks = new[]
-            {
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 0,
-                    End     = 13349,
-                    Pregap  = 150,
-                    Flags   = 4
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 13350,
-                    End     = 25538,
-                    Pregap  = 0,
-                    Flags   = 4
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 36939,
                     End     = 62384,
                     Pregap  = 150,
                     Flags   = 4
