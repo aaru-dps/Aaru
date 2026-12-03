@@ -50,6 +50,7 @@ public class Whole() : ReadOnlyFilesystemTest("xenixfs")
             MediaType   = MediaType.DMF,
             Sectors     = 3360,
             SectorSize  = 512,
+            Clusters    = 1680,
             ClusterSize = 1024,
             VolumeName  = ""
         },
@@ -59,6 +60,7 @@ public class Whole() : ReadOnlyFilesystemTest("xenixfs")
             MediaType   = MediaType.DOS_525_HD,
             Sectors     = 2400,
             SectorSize  = 512,
+            Clusters    = 1200,
             ClusterSize = 1024,
             VolumeName  = ""
         },
@@ -68,6 +70,7 @@ public class Whole() : ReadOnlyFilesystemTest("xenixfs")
             MediaType   = MediaType.DOS_35_DS_DD_9,
             Sectors     = 1440,
             SectorSize  = 512,
+            Clusters    = 720,
             ClusterSize = 1024,
             VolumeName  = ""
         },
@@ -77,6 +80,7 @@ public class Whole() : ReadOnlyFilesystemTest("xenixfs")
             MediaType   = MediaType.ECMA_147,
             Sectors     = 5760,
             SectorSize  = 512,
+            Clusters    = 2880,
             ClusterSize = 1024,
             VolumeName  = ""
         },
@@ -86,6 +90,7 @@ public class Whole() : ReadOnlyFilesystemTest("xenixfs")
             MediaType   = MediaType.DOS_35_HD,
             Sectors     = 2880,
             SectorSize  = 512,
+            Clusters    = 1440,
             ClusterSize = 1024,
             VolumeName  = ""
         }

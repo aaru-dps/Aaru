@@ -49,6 +49,7 @@ public class MBR() : ReadOnlyFilesystemTest("xenixfs")
             MediaType   = MediaType.GENERIC_HDD,
             Sectors     = 40960,
             SectorSize  = 512,
+            Clusters    = 18647,
             ClusterSize = 1024,
             VolumeName  = ""
         },
@@ -58,6 +59,7 @@ public class MBR() : ReadOnlyFilesystemTest("xenixfs")
             MediaType   = MediaType.GENERIC_HDD,
             Sectors     = 40960,
             SectorSize  = 512,
+            Clusters    = 18647,
             ClusterSize = 1024,
             VolumeName  = ""
         },
@@ -67,8 +69,9 @@ public class MBR() : ReadOnlyFilesystemTest("xenixfs")
             MediaType   = MediaType.GENERIC_HDD,
             Sectors     = 2097152,
             SectorSize  = 512,
+            Clusters    = 1044288,
             ClusterSize = 1024,
-            VolumeName  = ""
+            VolumeName  = "d1350"
         }
     ];
 }
