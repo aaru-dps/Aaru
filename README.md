@@ -89,6 +89,7 @@ Media image formats we can read
 
 * A2R Disk Image 2.x and 3.x
 * Advanced Forensic Format (AFF), including split directories (.AFD) and metadata for raw images (.AFM)
+* Advanced Forensic Format 4 (AFF4), both standard and pre-standard containers
 * Apple Disk Archival/Retrieval Tool (DART)
 * Apple II nibble images (NIB)
 * BlindWrite 4 TOC files (.BWT/.BWI/.BWS)

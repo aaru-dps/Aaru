@@ -3352,4 +3352,37 @@
     <data name="Forensic_case_number_0" xml:space="preserve">
     <value>Case number: {0}</value>
   </data>
+    <data name="Aff4_Name" xml:space="preserve">
+    <value>Advanced Forensic Format 4 (AFF4)</value>
+  </data>
+    <data name="Aff4_Cannot_decompress_chunk" xml:space="preserve">
+    <value>Cannot decompress chunk.</value>
+  </data>
+    <data name="Aff4_Cannot_read_chunk_0" xml:space="preserve">
+    <value>Cannot read chunk {0}.</value>
+  </data>
+    <data name="Aff4_Cannot_parse_metadata" xml:space="preserve">
+    <value>Cannot parse the container metadata.</value>
+  </data>
+    <data name="Aff4_Container_does_not_hold_a_disk_image" xml:space="preserve">
+    <value>The container does not hold a disk image.</value>
+  </data>
+    <data name="Aff4_Cannot_read_map_0" xml:space="preserve">
+    <value>Cannot read map {0}.</value>
+  </data>
+    <data name="Aff4_Stream_0_is_not_in_this_container" xml:space="preserve">
+    <value>Stream {0} is not in this container, images spread across several containers are not supported.</value>
+  </data>
+    <data name="Aff4_Unknown_compression_method_0" xml:space="preserve">
+    <value>Unknown compression method {0}.</value>
+  </data>
+    <data name="Forensic_case_name_0" xml:space="preserve">
+    <value>Case name: {0}</value>
+  </data>
+    <data name="Forensic_examiner_0" xml:space="preserve">
+    <value>Examiner: {0}</value>
+  </data>
+    <data name="Forensic_evidence_number_0" xml:space="preserve">
+    <value>Evidence number: {0}</value>
+  </data>
 </root>

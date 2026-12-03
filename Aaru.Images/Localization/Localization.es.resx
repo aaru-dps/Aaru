@@ -3330,4 +3330,37 @@
     <data name="Forensic_case_number_0" xml:space="preserve">
     <value>Número de caso: {0}</value>
   </data>
+    <data name="Aff4_Name" xml:space="preserve">
+    <value>Formato forense avanzado 4 (AFF4)</value>
+  </data>
+    <data name="Aff4_Cannot_decompress_chunk" xml:space="preserve">
+    <value>No se puede descomprimir el bloque.</value>
+  </data>
+    <data name="Aff4_Cannot_read_chunk_0" xml:space="preserve">
+    <value>No se puede leer el bloque {0}.</value>
+  </data>
+    <data name="Aff4_Cannot_parse_metadata" xml:space="preserve">
+    <value>No se pueden interpretar los metadatos del contenedor.</value>
+  </data>
+    <data name="Aff4_Container_does_not_hold_a_disk_image" xml:space="preserve">
+    <value>El contenedor no contiene una imagen de disco.</value>
+  </data>
+    <data name="Aff4_Cannot_read_map_0" xml:space="preserve">
+    <value>No se puede leer el mapa {0}.</value>
+  </data>
+    <data name="Aff4_Stream_0_is_not_in_this_container" xml:space="preserve">
+    <value>El flujo {0} no está en este contenedor, las imágenes repartidas en varios contenedores no están soportadas.</value>
+  </data>
+    <data name="Aff4_Unknown_compression_method_0" xml:space="preserve">
+    <value>Método de compresión desconocido {0}.</value>
+  </data>
+    <data name="Forensic_case_name_0" xml:space="preserve">
+    <value>Nombre del caso: {0}</value>
+  </data>
+    <data name="Forensic_examiner_0" xml:space="preserve">
+    <value>Examinador: {0}</value>
+  </data>
+    <data name="Forensic_evidence_number_0" xml:space="preserve">
+    <value>Número de prueba: {0}</value>
+  </data>
 </root>

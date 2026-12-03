@@ -6681,5 +6681,71 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("Forensic_case_number_0", resourceCulture);
             }
         }
+
+        internal static string Aff4_Name {
+            get {
+                return ResourceManager.GetString("Aff4_Name", resourceCulture);
+            }
+        }
+
+        internal static string Aff4_Cannot_decompress_chunk {
+            get {
+                return ResourceManager.GetString("Aff4_Cannot_decompress_chunk", resourceCulture);
+            }
+        }
+
+        internal static string Aff4_Cannot_read_chunk_0 {
+            get {
+                return ResourceManager.GetString("Aff4_Cannot_read_chunk_0", resourceCulture);
+            }
+        }
+
+        internal static string Aff4_Cannot_parse_metadata {
+            get {
+                return ResourceManager.GetString("Aff4_Cannot_parse_metadata", resourceCulture);
+            }
+        }
+
+        internal static string Aff4_Container_does_not_hold_a_disk_image {
+            get {
+                return ResourceManager.GetString("Aff4_Container_does_not_hold_a_disk_image", resourceCulture);
+            }
+        }
+
+        internal static string Aff4_Cannot_read_map_0 {
+            get {
+                return ResourceManager.GetString("Aff4_Cannot_read_map_0", resourceCulture);
+            }
+        }
+
+        internal static string Aff4_Stream_0_is_not_in_this_container {
+            get {
+                return ResourceManager.GetString("Aff4_Stream_0_is_not_in_this_container", resourceCulture);
+            }
+        }
+
+        internal static string Aff4_Unknown_compression_method_0 {
+            get {
+                return ResourceManager.GetString("Aff4_Unknown_compression_method_0", resourceCulture);
+            }
+        }
+
+        internal static string Forensic_case_name_0 {
+            get {
+                return ResourceManager.GetString("Forensic_case_name_0", resourceCulture);
+            }
+        }
+
+        internal static string Forensic_examiner_0 {
+            get {
+                return ResourceManager.GetString("Forensic_examiner_0", resourceCulture);
+            }
+        }
+
+        internal static string Forensic_evidence_number_0 {
+            get {
+                return ResourceManager.GetString("Forensic_evidence_number_0", resourceCulture);
+            }
+        }
     }
 }
