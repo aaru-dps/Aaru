@@ -374,19 +374,18 @@ public sealed partial class Alcohol120
             AaruLogging.Debug(MODULE_NAME, "footer.filename = {0}", alcFile);
         }
 
-        string alcDir = Path.GetDirectoryName(imageFilter.BasePath) ?? "";
+        string alcDir         = Path.GetDirectoryName(imageFilter.BasePath) ?? "";
+        string alcBaseName    = Path.GetFileNameWithoutExtension(imageFilter.BasePath);
+        string defaultAlcFile = alcBaseName + ".mdf";
 
+        if(Path.GetExtension(imageFilter.BasePath).Equals(".xmd", StringComparison.InvariantCultureIgnoreCase))
+            defaultAlcFile = alcBaseName + ".xmf";
+
+        // A wildcard name ("*.mdf", but also "*.img", "*.iso", "*.bin"...) means the data file has the same name
+        // as the descriptor, with the given extension.
         if(_alcFooter.filenameOffset == 0)
-        {
-            if(Path.GetExtension(imageFilter.BasePath).Equals(".mds", StringComparison.InvariantCultureIgnoreCase))
-                alcFile = Path.GetFileNameWithoutExtension(imageFilter.BasePath) + ".mdf";
-            else if(Path.GetExtension(imageFilter.BasePath).Equals(".xmd", StringComparison.InvariantCultureIgnoreCase))
-                alcFile = Path.GetFileNameWithoutExtension(imageFilter.BasePath) + ".xmf";
-        }
-        else if(string.Compare(alcFile, "*.mdf", StringComparison.InvariantCultureIgnoreCase) == 0)
-            alcFile = Path.GetFileNameWithoutExtension(imageFilter.BasePath) + ".mdf";
-        else if(string.Compare(alcFile, "*.xmf", StringComparison.InvariantCultureIgnoreCase) == 0)
-            alcFile = Path.GetFileNameWithoutExtension(imageFilter.BasePath) + ".xmf";
+            alcFile                                                         = defaultAlcFile;
+        else if(alcFile.StartsWith("*.", StringComparison.Ordinal)) alcFile = alcBaseName + alcFile[1..];
 
         // The name comes from the image footer or is derived from the image name, in both cases without a
         // directory, so resolve it against the folder containing the image.
@@ -395,6 +394,19 @@ public sealed partial class Alcohol120
         AaruLogging.Debug(MODULE_NAME, Localization.Data_filename_0, alcFile);
 
         _alcImage = PluginRegister.Singleton.GetFilter(alcFile);
+
+        // The data file may have been renamed to the usual extension, ignoring the one the descriptor names.
+        if(_alcImage == null)
+        {
+            string defaultAlcPath = Path.Combine(alcDir, defaultAlcFile);
+
+            if(!string.Equals(defaultAlcPath, alcFile, StringComparison.Ordinal))
+            {
+                AaruLogging.Debug(MODULE_NAME, Localization.Data_filename_0, defaultAlcPath);
+
+                _alcImage = PluginRegister.Singleton.GetFilter(defaultAlcPath);
+            }
+        }
 
         if(_alcImage == null)
         {
@@ -439,9 +451,9 @@ public sealed partial class Alcohol120
 
             // Tracks without data in the image, or repeated from a previous session, have been removed, so the
             // session spans the ones that remain
-            int[] sessionTracks = _alcTracks.Keys.Where(t => t >= alcSes.firstTrack     &&
-                                                             t <= alcSes.lastTrack      &&
-                                                             !usedTracks.Contains(t)    &&
+            int[] sessionTracks = _alcTracks.Keys.Where(t => t >= alcSes.firstTrack  &&
+                                                             t <= alcSes.lastTrack   &&
+                                                             !usedTracks.Contains(t) &&
                                                              _alcTrackExtras.ContainsKey(t))
                                             .Order()
                                             .ToArray();
@@ -814,8 +826,7 @@ public sealed partial class Alcohol120
 
             if(available == 0)
             {
-                AaruLogging.WriteLine(Localization.Track_0_has_no_data_in_the_image_ignoring_it,
-                                      track.point);
+                AaruLogging.WriteLine(Localization.Track_0_has_no_data_in_the_image_ignoring_it, track.point);
 
                 _alcTracks.Remove(track.point);
                 _alcTrackExtras.Remove(track.point);
@@ -849,9 +860,9 @@ public sealed partial class Alcohol120
             Track track    = byOffset[i];
             Track previous = byOffset[i - 1];
 
-            if(!_alcTrackExtras.TryGetValue(track.point, out TrackExtra extra)          ||
+            if(!_alcTrackExtras.TryGetValue(track.point,    out TrackExtra extra)         ||
                !_alcTrackExtras.TryGetValue(previous.point, out TrackExtra previousExtra) ||
-               extra.pregap == 0                                                        ||
+               extra.pregap   == 0                                                        ||
                track.startLba < extra.pregap)
                 continue;
 
