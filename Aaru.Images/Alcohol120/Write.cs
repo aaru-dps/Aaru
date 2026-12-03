@@ -1193,28 +1193,28 @@ public sealed partial class Alcohol120
             {
                 Track alcoholTrack = track;
 
-                // Write extra
+                // Write extra, only tracks have one, other entries have none and writing it would overwrite the header
                 if(!_isDvd)
                 {
-                    long position = _descriptorStream.Position;
-                    _descriptorStream.Seek(alcoholTrack.extraOffset, SeekOrigin.Begin);
-
-                    block = new byte[Marshal.SizeOf<TrackExtra>()];
-
-                    if(_alcTrackExtras.TryGetValue(alcoholTrack.point, out TrackExtra extra))
+                    if(alcoholTrack.extraOffset > 0 &&
+                       _alcTrackExtras.TryGetValue(alcoholTrack.point, out TrackExtra extra))
                     {
+                        long position = _descriptorStream.Position;
+                        _descriptorStream.Seek(alcoholTrack.extraOffset, SeekOrigin.Begin);
+
+                        block    = new byte[Marshal.SizeOf<TrackExtra>()];
                         blockPtr = System.Runtime.InteropServices.Marshal.AllocHGlobal(Marshal.SizeOf<TrackExtra>());
 
                         System.Runtime.InteropServices.Marshal.StructureToPtr(extra, blockPtr, true);
                         System.Runtime.InteropServices.Marshal.Copy(blockPtr, block, 0, block.Length);
                         System.Runtime.InteropServices.Marshal.FreeHGlobal(blockPtr);
+
+                        _descriptorStream.Write(block, 0, block.Length);
+
+                        _descriptorStream.Seek(position, SeekOrigin.Begin);
                     }
                     else
                         alcoholTrack.extraOffset = 0;
-
-                    _descriptorStream.Write(block, 0, block.Length);
-
-                    _descriptorStream.Seek(position, SeekOrigin.Begin);
                 }
 
                 block    = new byte[Marshal.SizeOf<Track>()];
