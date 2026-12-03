@@ -177,6 +177,9 @@ public sealed partial class CdrWin
             var currentEmptyPregap    = 0;
             var cumulativeEmptyPregap = 0;
 
+            // Only an INDEX 00 present in the cuesheet marks a hidden track, not one assumed for a missing pregap
+            var firstTrackHasIndex0 = false;
+
             const ulong gdRomSession2Offset = 45000;
 
             while(_cueStream.Peek() >= 0)
@@ -627,6 +630,9 @@ public sealed partial class CdrWin
 
                         var index  = ushort.Parse(matchIndex.Groups[1].Value);
                         int offset = CdrWinMsfToLba(matchIndex.Groups[2].Value) + cumulativeEmptyPregap;
+
+                        if(index == 0 && currentTrack.Sequence == 1 && currentTrack.Session == 1)
+                            firstTrackHasIndex0 = true;
 
                         if(index != 0 && index != 1 && currentTrack.Indexes.Count == 0)
                         {
@@ -1558,6 +1564,7 @@ public sealed partial class CdrWin
             CdrWinTrack firstCueTrack = _discImage.Tracks.FirstOrDefault(static t => t.Sequence == 1);
 
             if(_isCd                                                     &&
+               firstTrackHasIndex0                                       &&
                _lostPregap == 0                                          &&
                !_discImage.IsRedumpGigadisc                              &&
                firstCueTrack?.Session == 1                               &&
