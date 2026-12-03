@@ -157,8 +157,7 @@ public sealed partial class RayDim
             return false;
         }
 
-        _writingStream.Seek((long)((ulong)Marshal.SizeOf<Header>() + sectorAddress * _imageInfo.SectorSize),
-                            SeekOrigin.Begin);
+        _writingStream.Seek(SectorOffset(sectorAddress), SeekOrigin.Begin);
 
         _writingStream.Write(data, 0, data.Length);
 
@@ -198,10 +197,12 @@ public sealed partial class RayDim
             return false;
         }
 
-        _writingStream.Seek((long)((ulong)Marshal.SizeOf<Header>() + sectorAddress * _imageInfo.SectorSize),
-                            SeekOrigin.Begin);
-
-        _writingStream.Write(data, 0, data.Length);
+        // Sectors are not contiguous across tracks, as each track is followed by one byte per sector
+        for(uint i = 0; i < length; i++)
+        {
+            _writingStream.Seek(SectorOffset(sectorAddress + i), SeekOrigin.Begin);
+            _writingStream.Write(data, (int)(i * 512), 512);
+        }
 
         ErrorMessage = "";
 
@@ -283,6 +284,11 @@ public sealed partial class RayDim
         _writingStream.Seek(0, SeekOrigin.Begin);
         _writingStream.Write(hdr, 0, hdr.Length);
 
+        // Make sure every track, with its trailing bytes, is in the file, unwritten areas read as zeroes
+        long imageLength = TrackOffset(_imageInfo.Cylinders * _imageInfo.Heads);
+
+        if(_writingStream.Length < imageLength) _writingStream.SetLength(imageLength);
+
         _writingStream.Flush();
         _writingStream.Close();
 
@@ -294,6 +300,18 @@ public sealed partial class RayDim
 
     /// <inheritdoc />
     public bool SetImageInfo(ImageInfo imageInfo) => true;
+
+    /// <summary>Gets the offset of a track in the image, each track is followed by one byte per sector</summary>
+    /// <param name="track">Track number, counting all heads</param>
+    /// <returns>Offset in bytes from the start of the image</returns>
+    long TrackOffset(ulong track) => (long)((ulong)Marshal.SizeOf<Header>() +
+                                            track * (_imageInfo.SectorsPerTrack * 512 + _imageInfo.SectorsPerTrack));
+
+    /// <summary>Gets the offset of a sector in the image</summary>
+    /// <param name="sectorAddress">Sector address</param>
+    /// <returns>Offset in bytes from the start of the image</returns>
+    long SectorOffset(ulong sectorAddress) => TrackOffset(sectorAddress / _imageInfo.SectorsPerTrack) +
+                                              (long)(sectorAddress      % _imageInfo.SectorsPerTrack * 512);
 
 #endregion
 }
