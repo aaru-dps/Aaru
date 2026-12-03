@@ -216,7 +216,21 @@ public sealed partial class AcornADFS
     {
         data = null;
 
-        if(size == 0) size = _isBigDirectory ? 0 : NEW_DIRECTORY_SIZE;
+        if(size == 0 && _isBigDirectory)
+        {
+            // The disc record's root size may be zero (e.g. floppies); take the size from the directory header
+            ErrorNumber headerErr = ReadDirectoryData(indAddr, 28, out byte[] headerData);
+
+            if(headerErr != ErrorNumber.NoError) return headerErr;
+
+            BigDirectoryHeader header = Marshal.ByteArrayToStructureLittleEndian<BigDirectoryHeader>(headerData);
+
+            if(header.bigDirStartName != BIG_DIR_START_NAME || header.bigDirSize == 0)
+                return ErrorNumber.InvalidArgument;
+
+            size = header.bigDirSize;
+        }
+        else if(size == 0) size = NEW_DIRECTORY_SIZE;
 
         // For old formats, indAddr from directory entries is the disc address / 256
         // (i.e., sector number in 256-byte sectors), so multiply by 256 to get byte offset.
