@@ -34,7 +34,7 @@ using NUnit.Framework;
 
 namespace Aaru.Tests.Images;
 
-/// <summary>Tests with the AFF4 reference images</summary>
+/// <summary>Tests with the AFF4 reference images, and images written by pyaff4 with each compression</summary>
 [TestFixture]
 public class AFF4 : BlockMediaImageTest
 {
@@ -74,6 +74,38 @@ public class AFF4 : BlockMediaImageTest
             Sectors    = 524288,
             SectorSize = 512,
             Md5        = "d87230b5905109efdf7b0776a37fa6b4"
+        },
+        new()
+        {
+            TestFile   = "pyaff4_zlib.aff4",
+            MediaType  = MediaType.GENERIC_HDD,
+            Sectors    = 6151,
+            SectorSize = 512,
+            Md5        = "a4aa03eade47646576d6bf503c7cf2d7"
+        },
+        new()
+        {
+            TestFile   = "pyaff4_lz4.aff4",
+            MediaType  = MediaType.GENERIC_HDD,
+            Sectors    = 6151,
+            SectorSize = 512,
+            Md5        = "a4aa03eade47646576d6bf503c7cf2d7"
+        },
+        new()
+        {
+            TestFile   = "pyaff4_snappy.aff4",
+            MediaType  = MediaType.GENERIC_HDD,
+            Sectors    = 6151,
+            SectorSize = 512,
+            Md5        = "a4aa03eade47646576d6bf503c7cf2d7"
+        },
+        new()
+        {
+            TestFile   = "pyaff4_stored.aff4",
+            MediaType  = MediaType.GENERIC_HDD,
+            Sectors    = 6151,
+            SectorSize = 512,
+            Md5        = "a4aa03eade47646576d6bf503c7cf2d7"
         }
     ];
 }
