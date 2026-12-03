@@ -158,7 +158,10 @@ public sealed partial class UDF
         // For UDF 1.50+ with virtual partition, we need to load the VAT
         if(_hasVirtualPartition)
         {
-            errno = LoadVirtualAllocationTable(imagePlugin, partitionDescriptors);
+            // The VAT is in the last recorded block, which is the end of the track holding the volume
+            errno = LoadVirtualAllocationTable(imagePlugin,
+                                               partitionDescriptors,
+                                               (partition.End + 1) / _blockRatio - 1);
 
             if(errno != ErrorNumber.NoError) return errno;
         }
@@ -432,8 +435,12 @@ public sealed partial class UDF
     ///     Loads the Virtual Allocation Table (VAT) for UDF 1.50 virtual partitions.
     ///     The VAT is stored as a file at the end of the recorded area.
     /// </summary>
+    /// <param name="imagePlugin">The media image</param>
+    /// <param name="partitionDescriptors">Partition descriptors of the volume</param>
+    /// <param name="lastRecordedBlock">Last recorded logical block of the volume</param>
     ErrorNumber LoadVirtualAllocationTable(IMediaImage                             imagePlugin,
-                                           Dictionary<ushort, PartitionDescriptor> partitionDescriptors)
+                                           Dictionary<ushort, PartitionDescriptor> partitionDescriptors,
+                                           ulong                                   lastRecordedBlock)
     {
         // In UDF 1.50, the VAT ICB is located in the last recorded sector
         // We need to search backwards from the end of the partition for the VAT file entry
@@ -448,6 +455,9 @@ public sealed partial class UDF
         // Search backwards from the last sector for the VAT file entry
         // The VAT ICB should be at the last valid sector of the partition
         ulong partitionEnd = physicalPartition.partitionStartingLocation + physicalPartition.partitionLength - 1;
+
+        // The partition can extend past what was recorded (e.g. a finalized packet written disc)
+        if(lastRecordedBlock < partitionEnd) partitionEnd = lastRecordedBlock;
 
         // Search up to 256 sectors back for the VAT
         for(ulong i = 0; i < 256; i++)
