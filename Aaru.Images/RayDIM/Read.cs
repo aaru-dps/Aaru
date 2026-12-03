@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -77,8 +78,15 @@ public sealed partial class RayDim
 
         for(var i = 0; i < _imageInfo.Cylinders * _imageInfo.Heads; i++)
         {
-            stream.EnsureRead(sectors, 0, sectors.Length);
+            int read = stream.EnsureRead(sectors, 0, sectors.Length);
+
+            // Some images have fewer tracks than the header declares, what is missing reads as empty
+            if(read < sectors.Length) Array.Clear(sectors, read, sectors.Length - read);
+
             _disk.Write(sectors, 0, sectors.Length);
+
+            // Each track is followed by one byte per sector
+            stream.Seek(_imageInfo.SectorsPerTrack, SeekOrigin.Current);
         }
 
         _imageInfo.MediaType = Geometry.GetMediaType(((ushort)_imageInfo.Cylinders, (byte)_imageInfo.Heads,
