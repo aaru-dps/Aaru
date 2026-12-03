@@ -151,6 +151,9 @@ public static class StringHandlers
     /// <param name="dstring">OSTA compressed unicode byte array.</param>
     public static string DecompressUnicode(byte[] dstring)
     {
+        // An empty identifier has not even the compression ID
+        if(dstring is null || dstring.Length == 0) return null;
+
         byte compId = dstring[0];
 
         if(compId != 8 && compId != 16) return null;
