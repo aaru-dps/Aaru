@@ -63,6 +63,48 @@ namespace Aaru.Filesystems {
             }
         }
 
+        internal static string HTFS_Name {
+            get {
+                return ResourceManager.GetString("HTFS_Name", resourceCulture);
+            }
+        }
+
+        internal static string HTFS_Inode_list_takes_0_blocks {
+            get {
+                return ResourceManager.GetString("HTFS_Inode_list_takes_0_blocks", resourceCulture);
+            }
+        }
+
+        internal static string HTFS_Intent_log_is_inode_0 {
+            get {
+                return ResourceManager.GetString("HTFS_Intent_log_is_inode_0", resourceCulture);
+            }
+        }
+
+        internal static string HTFS_Sync_log_is_inode_0 {
+            get {
+                return ResourceManager.GetString("HTFS_Sync_log_is_inode_0", resourceCulture);
+            }
+        }
+
+        internal static string HTFS_Last_transaction_0 {
+            get {
+                return ResourceManager.GetString("HTFS_Last_transaction_0", resourceCulture);
+            }
+        }
+
+        internal static string HTFS_Root_directory_is_marked_bad {
+            get {
+                return ResourceManager.GetString("HTFS_Root_directory_is_marked_bad", resourceCulture);
+            }
+        }
+
+        internal static string HTFS_Volume_was_damaged_by_a_bad_block {
+            get {
+                return ResourceManager.GetString("HTFS_Volume_was_damaged_by_a_bad_block", resourceCulture);
+            }
+        }
+
         internal static string DTFS_Name {
             get {
                 return ResourceManager.GetString("DTFS_Name", resourceCulture);

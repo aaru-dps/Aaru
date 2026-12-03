@@ -4040,4 +4040,25 @@
   <data name="DTFS_Superblock_checksum_0_is_incorrect_should_be_1" xml:space="preserve">
     <value>Superblock checksum 0x{0:X8} is incorrect, it should be 0x{1:X8}</value>
   </data>
+  <data name="HTFS_Name" xml:space="preserve">
+    <value>SCO High Throughput File System</value>
+  </data>
+  <data name="HTFS_Inode_list_takes_0_blocks" xml:space="preserve">
+    <value>Inode list takes {0} blocks</value>
+  </data>
+  <data name="HTFS_Intent_log_is_inode_0" xml:space="preserve">
+    <value>Intent log is inode {0}</value>
+  </data>
+  <data name="HTFS_Sync_log_is_inode_0" xml:space="preserve">
+    <value>Synchronous write log is inode {0}</value>
+  </data>
+  <data name="HTFS_Last_transaction_0" xml:space="preserve">
+    <value>Last transaction ID: {0}</value>
+  </data>
+  <data name="HTFS_Root_directory_is_marked_bad" xml:space="preserve">
+    <value>Root directory is marked as bad</value>
+  </data>
+  <data name="HTFS_Volume_was_damaged_by_a_bad_block" xml:space="preserve">
+    <value>Volume was damaged by a bad block</value>
+  </data>
 </root>

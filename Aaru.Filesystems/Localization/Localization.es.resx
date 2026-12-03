@@ -4004,4 +4004,25 @@
   <data name="DTFS_Superblock_checksum_0_is_incorrect_should_be_1" xml:space="preserve">
     <value>La suma de comprobación del superbloque 0x{0:X8} es incorrecta, debería ser 0x{1:X8}</value>
   </data>
+  <data name="HTFS_Name" xml:space="preserve">
+    <value>Sistema de archivos de alto rendimiento de SCO (HTFS)</value>
+  </data>
+  <data name="HTFS_Inode_list_takes_0_blocks" xml:space="preserve">
+    <value>La lista de inodos ocupa {0} bloques</value>
+  </data>
+  <data name="HTFS_Intent_log_is_inode_0" xml:space="preserve">
+    <value>El registro de intenciones es el inodo {0}</value>
+  </data>
+  <data name="HTFS_Sync_log_is_inode_0" xml:space="preserve">
+    <value>El registro de escrituras síncronas es el inodo {0}</value>
+  </data>
+  <data name="HTFS_Last_transaction_0" xml:space="preserve">
+    <value>ID de la última transacción: {0}</value>
+  </data>
+  <data name="HTFS_Root_directory_is_marked_bad" xml:space="preserve">
+    <value>El directorio raíz está marcado como dañado</value>
+  </data>
+  <data name="HTFS_Volume_was_damaged_by_a_bad_block" xml:space="preserve">
+    <value>El volumen fue dañado por un bloque defectuoso</value>
+  </data>
 </root>

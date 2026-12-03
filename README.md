@@ -285,6 +285,7 @@ Fully supported file-systems (identify and extraction)
 * Reiser v3 file systems
 * Reiser v4 file system
 * SCO DeskTop File System (DTFS), including compressed files
+* SCO High Throughput File System (HTFS), with 32-bit inodes
 * SGI Extent File System (EFS)
 * SGI XFS
 * SmartFileSystem
