@@ -688,19 +688,19 @@
         <value>[olive]Failed crossing into Lead-Out, dump may not be correct.[/]</value>
     </data>
     <data name="Raw_CD_dumping_requires_OmniDrive_or_Plextor" xml:space="preserve">
-    <value>Raw CD dumping requires a drive with OmniDrive firmware, or a drive that returns data sectors scrambled with Plextor's READ CD-DA command or when reading them as audio with READ CD.</value>
+    <value>[red]Raw CD dumping requires a drive with OmniDrive firmware, or a drive that returns data sectors scrambled with Plextor's READ CD-DA command or when reading them as audio with READ CD.[/]</value>
   </data>
     <data name="Raw_CD_dumping_using_READ_CD" xml:space="preserve">
-    <value>Dumping scrambled sectors reading them as audio with READ CD.</value>
+    <value>[slateblue1]Dumping scrambled sectors reading them as audio with READ CD.[/]</value>
   </data>
     <data name="Sectors_from_0_returned_from_cache_evicting" xml:space="preserve">
-    <value>Sectors from {0} were returned descrambled from the drive cache, evicting it and reading them again.</value>
+    <value>[olive]Sectors from {0} were returned descrambled from the drive cache, evicting it and reading them again.[/]</value>
   </data>
     <data name="Raw_CD_dumping_using_Plextor_READ_CD_DA" xml:space="preserve">
-    <value>Dumping scrambled sectors using Plextor's READ CD-DA command.</value>
+    <value>[slateblue1]Dumping scrambled sectors using Plextor's READ CD-DA command.[/]</value>
   </data>
     <data name="Raw_CD_dumping_not_needed_no_data_tracks" xml:space="preserve">
-    <value>Disc has no data tracks, raw dumping is not needed.</value>
+    <value>[olive]Disc has no data tracks, raw dumping is not needed.[/]</value>
   </data>
     <data name="Could_not_get_tracks" xml:space="preserve">
         <value>[red]Could not get tracks![/]</value>
@@ -1369,10 +1369,10 @@
     <value>Found blank block {0}.</value>
   </data>
     <data name="Raw_dumping_not_yet_supported_in_ATA_devices_continuing" xml:space="preserve">
-    <value>Raw dumping not yet supported in ATA devices, continuing...</value>
+    <value>[olive]Raw dumping not yet supported in ATA devices, continuing...[/]</value>
   </data>
     <data name="Raw_dumping_not_yet_supported_in_ATA_devices_aborting" xml:space="preserve">
-    <value>Raw dumping not yet supported in ATA devices, aborting...</value>
+    <value>[red]Raw dumping not yet supported in ATA devices, aborting...[/]</value>
   </data>
     <data name="Requesting_ATA_IDENTIFY_DEVICE" xml:space="preserve">
         <value>[slateblue1]Requesting [fuchsia]ATA IDENTIFY DEVICE[/].[/]</value>
@@ -1575,10 +1575,10 @@
     <value>The specified image format cannot represent streaming tapes.</value>
   </data>
     <data name="Raw_dumping_is_not_supported_in_MMC_or_SD_devices_Continuing" xml:space="preserve">
-    <value>Raw dumping is not supported in MultiMediaCard or SecureDigital devices. Continuing...</value>
+    <value>[olive]Raw dumping is not supported in MultiMediaCard or SecureDigital devices. Continuing...[/]</value>
   </data>
     <data name="Raw_dumping_is_not_supported_in_MMC_or_SD_devices_Aborting" xml:space="preserve">
-    <value>Raw dumping is not supported in MultiMediaCard or SecureDigital devices. Aborting...</value>
+    <value>[red]Raw dumping is not supported in MultiMediaCard or SecureDigital devices. Aborting...[/]</value>
   </data>
     <data name="Reading_CSD" xml:space="preserve">
         <value>[slateblue1]Reading CSD[/]</value>

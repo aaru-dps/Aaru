@@ -1274,31 +1274,31 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Aborted", resourceCulture);
             }
         }
-
+        
         public static string Operation_aborted_by_user {
             get {
                 return ResourceManager.GetString("Operation_aborted_by_user", resourceCulture);
             }
         }
-
+        
         public static string Dump_aborted_due_to_fatal_error {
             get {
                 return ResourceManager.GetString("Dump_aborted_due_to_fatal_error", resourceCulture);
             }
         }
-
+        
         public static string Dump_aborted_after_0 {
             get {
                 return ResourceManager.GetString("Dump_aborted_after_0", resourceCulture);
             }
         }
-
+        
         public static string Scan_aborted_partial_results {
             get {
                 return ResourceManager.GetString("Scan_aborted_partial_results", resourceCulture);
             }
         }
-
+        
         public static string Sidecar_aborted_partial_metadata {
             get {
                 return ResourceManager.GetString("Sidecar_aborted_partial_metadata", resourceCulture);
@@ -1359,18 +1359,6 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Raw_CD_dumping_using_Plextor_READ_CD_DA {
-            get {
-                return ResourceManager.GetString("Raw_CD_dumping_using_Plextor_READ_CD_DA", resourceCulture);
-            }
-        }
-        
-        public static string Raw_CD_dumping_not_needed_no_data_tracks {
-            get {
-                return ResourceManager.GetString("Raw_CD_dumping_not_needed_no_data_tracks", resourceCulture);
-            }
-        }
-        
         public static string Raw_CD_dumping_using_READ_CD {
             get {
                 return ResourceManager.GetString("Raw_CD_dumping_using_READ_CD", resourceCulture);
@@ -1380,6 +1368,18 @@ namespace Aaru.Localization {
         public static string Sectors_from_0_returned_from_cache_evicting {
             get {
                 return ResourceManager.GetString("Sectors_from_0_returned_from_cache_evicting", resourceCulture);
+            }
+        }
+        
+        public static string Raw_CD_dumping_using_Plextor_READ_CD_DA {
+            get {
+                return ResourceManager.GetString("Raw_CD_dumping_using_Plextor_READ_CD_DA", resourceCulture);
+            }
+        }
+        
+        public static string Raw_CD_dumping_not_needed_no_data_tracks {
+            get {
+                return ResourceManager.GetString("Raw_CD_dumping_not_needed_no_data_tracks", resourceCulture);
             }
         }
         
@@ -5539,34 +5539,10 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Found_VideoNow_Color_frame", resourceCulture);
             }
         }
-
+        
         public static string Found_VideoNow_frame {
             get {
                 return ResourceManager.GetString("Found_VideoNow_frame", resourceCulture);
-            }
-        }
-
-        public static string Could_not_find_VideoNow_frame_offset {
-            get {
-                return ResourceManager.GetString("Could_not_find_VideoNow_frame_offset", resourceCulture);
-            }
-        }
-
-        public static string VideoNow_frame_is_offset_0_bytes {
-            get {
-                return ResourceManager.GetString("VideoNow_frame_is_offset_0_bytes", resourceCulture);
-            }
-        }
-
-        public static string Could_not_find_Atari_Jaguar_CD_header_offset {
-            get {
-                return ResourceManager.GetString("Could_not_find_Atari_Jaguar_CD_header_offset", resourceCulture);
-            }
-        }
-
-        public static string Atari_Jaguar_CD_header_is_offset_0_bytes {
-            get {
-                return ResourceManager.GetString("Atari_Jaguar_CD_header_is_offset_0_bytes", resourceCulture);
             }
         }
         
@@ -5687,6 +5663,30 @@ namespace Aaru.Localization {
         public static string VideoNow_Color_frame_is_offset_0_bytes {
             get {
                 return ResourceManager.GetString("VideoNow_Color_frame_is_offset_0_bytes", resourceCulture);
+            }
+        }
+        
+        public static string Could_not_find_VideoNow_frame_offset {
+            get {
+                return ResourceManager.GetString("Could_not_find_VideoNow_frame_offset", resourceCulture);
+            }
+        }
+        
+        public static string VideoNow_frame_is_offset_0_bytes {
+            get {
+                return ResourceManager.GetString("VideoNow_frame_is_offset_0_bytes", resourceCulture);
+            }
+        }
+        
+        public static string Could_not_find_Atari_Jaguar_CD_header_offset {
+            get {
+                return ResourceManager.GetString("Could_not_find_Atari_Jaguar_CD_header_offset", resourceCulture);
+            }
+        }
+        
+        public static string Atari_Jaguar_CD_header_is_offset_0_bytes {
+            get {
+                return ResourceManager.GetString("Atari_Jaguar_CD_header_is_offset_0_bytes", resourceCulture);
             }
         }
         
@@ -7462,6 +7462,7 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("C2_layout_data_subchannel_C2", resourceCulture);
             }
         }
+        
         public static string DPM_0_entries_every_1_sectors_from_2_to_3_4_turns_WithMarkup {
             get {
                 return ResourceManager.GetString("DPM_0_entries_every_1_sectors_from_2_to_3_4_turns_WithMarkup", resourceCulture);
@@ -7629,6 +7630,7 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Connection_to_remote_lost_operation_aborted", resourceCulture);
             }
         }
+        
         public static string Retries_stopped_last_0_passes_did_not_recover_enough {
             get {
                 return ResourceManager.GetString("Retries_stopped_last_0_passes_did_not_recover_enough", resourceCulture);
@@ -7712,6 +7714,5 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Not_enough_free_space_0_needed_1_available_continuing", resourceCulture);
             }
         }
-        
     }
 }

@@ -1971,31 +1971,31 @@
     <value>Obteniendo SCSI REPORT DENSITY SUPPORT para los tipos del medio actual...</value>
   </data>
     <data name="Raw_CD_dumping_requires_OmniDrive_or_Plextor" xml:space="preserve">
-    <value>El volcado de CD en crudo requiere una unidad con firmware OmniDrive, o una unidad que devuelva los sectores de datos codificados con el comando READ CD-DA de Plextor o al leerlos como audio con READ CD.</value>
+    <value>[red]El volcado de CD en crudo requiere una unidad con firmware OmniDrive, o una unidad que devuelva los sectores de datos codificados con el comando READ CD-DA de Plextor o al leerlos como audio con READ CD.[/]</value>
   </data>
     <data name="Raw_CD_dumping_using_READ_CD" xml:space="preserve">
-    <value>Volcando sectores codificados leyéndolos como audio con READ CD.</value>
+    <value>[slateblue1]Volcando sectores codificados leyéndolos como audio con READ CD.[/]</value>
   </data>
     <data name="Sectors_from_0_returned_from_cache_evicting" xml:space="preserve">
-    <value>Los sectores desde {0} se devolvieron decodificados desde la caché de la unidad, vaciándola y leyéndolos de nuevo.</value>
+    <value>[olive]Los sectores desde {0} se devolvieron decodificados desde la caché de la unidad, vaciándola y leyéndolos de nuevo.[/]</value>
   </data>
     <data name="Raw_CD_dumping_using_Plextor_READ_CD_DA" xml:space="preserve">
-    <value>Volcando sectores codificados usando el comando READ CD-DA de Plextor.</value>
+    <value>[slateblue1]Volcando sectores codificados usando el comando READ CD-DA de Plextor.[/]</value>
   </data>
     <data name="Raw_CD_dumping_not_needed_no_data_tracks" xml:space="preserve">
-    <value>El disco no tiene pistas de datos, no es necesario el volcado en crudo.</value>
+    <value>[olive]El disco no tiene pistas de datos, no es necesario el volcado en crudo.[/]</value>
   </data>
     <data name="Raw_dumping_is_not_supported_in_MMC_or_SD_devices_Aborting" xml:space="preserve">
-    <value>El vocado de dispositivos MultiMediaCard o SecureDigital en crudo no está implementado. Abortando...</value>
+    <value>[red]El vocado de dispositivos MultiMediaCard o SecureDigital en crudo no está implementado. Abortando...[/]</value>
   </data>
     <data name="Raw_dumping_is_not_supported_in_MMC_or_SD_devices_Continuing" xml:space="preserve">
-    <value>El vocado de dispositivos MultiMediaCard o SecureDigital en crudo no está implementado. Continuando...</value>
+    <value>[olive]El vocado de dispositivos MultiMediaCard o SecureDigital en crudo no está implementado. Continuando...[/]</value>
   </data>
     <data name="Raw_dumping_not_yet_supported_in_ATA_devices_aborting" xml:space="preserve">
-    <value>El vocado de dispositivos ATA en crudo no está implementado, abortando...</value>
+    <value>[red]El vocado de dispositivos ATA en crudo no está implementado, abortando...[/]</value>
   </data>
     <data name="Raw_dumping_not_yet_supported_in_ATA_devices_continuing" xml:space="preserve">
-    <value>El vocado de dispositivos ATA en crudo no está implementado, continuando...</value>
+    <value>[olive]El vocado de dispositivos ATA en crudo no está implementado, continuando...[/]</value>
   </data>
     <data name="Raw_TOC" xml:space="preserve">
         <value>[bold][blue]Tabla de contenidos sin procesar:[/][/]</value>
