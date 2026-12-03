@@ -122,7 +122,8 @@ public sealed partial class UDF
             var filenameBytes = new byte[fid.lengthOfFileIdentifier];
             Array.Copy(directoryData, filenameOffset, filenameBytes, 0, fid.lengthOfFileIdentifier);
 
-            string filename = StringHandlers.DecompressUnicode(filenameBytes);
+            // Some systems (e.g. Mac OS) allow '/' in file names, which is the path separator here
+            string filename = StringHandlers.DecompressUnicode(filenameBytes)?.Replace('/', '\u2215');
 
             if(!string.IsNullOrEmpty(filename))
             {
