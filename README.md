@@ -284,6 +284,7 @@ Fully supported file-systems (identify and extraction)
 * QNX6 filesystems
 * Reiser v3 file systems
 * Reiser v4 file system
+* SCO DeskTop File System (DTFS), including compressed files
 * SGI Extent File System (EFS)
 * SGI XFS
 * SmartFileSystem
