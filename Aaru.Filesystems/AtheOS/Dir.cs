@@ -53,8 +53,7 @@ public sealed partial class AtheOS
         // Root directory - return cached entries
         if(normalizedPath == "/" || string.Equals(normalizedPath, "/", StringComparison.OrdinalIgnoreCase))
         {
-            if(_rootDirectoryCache.Count == 0) return ErrorNumber.NoSuchFile;
-
+            // An empty root directory (e.g. a freshly formatted volume) is still a valid directory
             node = new AtheosDirNode
             {
                 Path     = "/",
