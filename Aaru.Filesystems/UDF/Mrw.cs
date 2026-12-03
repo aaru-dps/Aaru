@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -60,9 +60,23 @@ public sealed partial class UDF
     static bool MrwPossible(IMediaImage imagePlugin) =>
         imagePlugin.Info.SectorSize is 2048 or 2352 && imagePlugin.Info.Sectors > MRW_HEADER_SECTORS + 32;
 
-    /// <summary>Reads a single user data area sector, translating the address when the medium is raw MRW.</summary>
-    static ErrorNumber ReadMrwAwareSector(IMediaImage imagePlugin, bool mrw, ulong sectorAddress, out byte[] buffer) =>
-        imagePlugin.ReadSector(mrw ? MrwTranslate(sectorAddress) : sectorAddress, false, out buffer, out _);
+    /// <summary>
+    ///     Reads a single logical block, translating the address when the medium is raw MRW, or reading several media
+    ///     sectors when the logical block is bigger than the sector (e.g. 2048-byte blocks on 512-byte sector media).
+    /// </summary>
+    /// <param name="imagePlugin">Media image</param>
+    /// <param name="mrw">Medium follows the raw (non-compatible mode) MRW layout</param>
+    /// <param name="blockRatio">How many media sectors make one logical block</param>
+    /// <param name="blockAddress">Logical block address</param>
+    /// <param name="buffer">Logical block contents</param>
+    static ErrorNumber ReadMrwAwareSector(IMediaImage imagePlugin, bool mrw, uint blockRatio, ulong blockAddress,
+                                          out byte[]  buffer)
+    {
+        if(blockRatio > 1)
+            return imagePlugin.ReadSectors(blockAddress * blockRatio, false, blockRatio, out buffer, out _);
+
+        return imagePlugin.ReadSector(mrw ? MrwTranslate(blockAddress) : blockAddress, false, out buffer, out _);
+    }
 
     /// <summary>
     ///     Reads several user data area sectors, translating addresses and splitting reads at spare area
@@ -70,7 +84,10 @@ public sealed partial class UDF
     /// </summary>
     ErrorNumber ReadMrwAwareSectors(ulong sectorAddress, uint count, out byte[] buffer)
     {
-        if(!_mrw) return _imagePlugin.ReadSectors(sectorAddress, false, count, out buffer, out _);
+        if(!_mrw)
+        {
+            return _imagePlugin.ReadSectors(sectorAddress * _blockRatio, false, count * _blockRatio, out buffer, out _);
+        }
 
         buffer = new byte[count * _sectorSize];
         var offset = 0;

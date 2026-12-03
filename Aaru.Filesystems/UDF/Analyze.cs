@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -178,7 +178,8 @@ public sealed partial class UDF
     }
 
     List<(ulong Start, ulong End)> FindOverlappingExtents(UdfFileEntryInfo info, byte[] feBuffer,
-                                                          ushort partitionReferenceNumber, in LongAllocationDescriptor icb,
+                                                          ushort partitionReferenceNumber,
+                                                          in LongAllocationDescriptor icb,
                                                           IReadOnlyList<(ulong Start, ulong End)> sectorExtents)
     {
         List<(ulong Start, ulong End)> overlaps = [];
@@ -228,7 +229,10 @@ public sealed partial class UDF
 
                 if(sectorsInExtent == 0) sectorsInExtent = 1;
 
-                AddExtentOverlaps(startSector, startSector + sectorsInExtent - 1, sectorExtents, overlaps);
+                AddExtentOverlaps(startSector * _blockRatio,
+                                  (startSector + sectorsInExtent) * _blockRatio - 1,
+                                  sectorExtents,
+                                  overlaps);
 
                 break;
             }
@@ -281,7 +285,11 @@ public sealed partial class UDF
 
             if(sectorsInExtent == 0) sectorsInExtent = 1;
 
-            AddExtentOverlaps(startSector, startSector + sectorsInExtent - 1, sectorExtents, overlaps);
+            AddExtentOverlaps(startSector * _blockRatio,
+                              (startSector + sectorsInExtent) * _blockRatio - 1,
+                              sectorExtents,
+                              overlaps);
+
             remainingBytes -= bytesInExtent;
         }
     }
@@ -319,7 +327,11 @@ public sealed partial class UDF
 
                 if(sectorsInExtent == 0) sectorsInExtent = 1;
 
-                AddExtentOverlaps(startSector, startSector + sectorsInExtent - 1, sectorExtents, overlaps);
+                AddExtentOverlaps(startSector * _blockRatio,
+                                  (startSector + sectorsInExtent) * _blockRatio - 1,
+                                  sectorExtents,
+                                  overlaps);
+
                 remainingBytes -= bytesInExtent;
             }
 

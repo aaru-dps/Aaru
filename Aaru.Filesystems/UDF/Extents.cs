@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -90,7 +90,8 @@ public sealed partial class UDF
                                                 extent.PartitionReferenceNumber,
                                                 _partitionStartingLocation);
 
-            extents.Add((start, sectorCount));
+            // Report media sectors, several of which make one logical block on some media
+            extents.Add((start * _blockRatio, sectorCount * _blockRatio));
         }
 
         return ErrorNumber.NoError;

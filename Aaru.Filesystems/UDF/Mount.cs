@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -46,109 +46,24 @@ public sealed partial class UDF
     public ErrorNumber Mount(IMediaImage                imagePlugin, Partition partition, Encoding encoding,
                              Dictionary<string, string> options,     string    @namespace)
     {
-        // Volume Recognition Sequence starts at sector 16 (for 2048 bps) or byte offset 0x8000 (for other bps)
         uint sectorSize = imagePlugin.Info.SectorSize;
 
         if(sectorSize == 2352) sectorSize = 2048;
 
-        // Calculate starting sector: sector 16 for 2048 bps, or 0x8000 / sectorSize for other sizes
-        ulong vrsStart = sectorSize == 2048 ? 16 : 0x8000 / sectorSize;
-
-        // Search through the Volume Recognition Sequence for BEA
-        // The VRS can contain various descriptors (including ISO 9660's CD001)
-        // We must traverse them all until finding BEA
-        var    beaFound  = false;
-        ulong  beaSector = 0;
-        byte[] buffer;
-
-        _mrw = false;
-
-        for(var pass = 0; pass < 2 && !beaFound; pass++)
-        {
-            // On the second pass, look for the VRS as laid out on a raw (non-compatible mode) MRW medium
-            if(pass == 1)
-            {
-                if(!MrwPossible(imagePlugin)) break;
-
-                _mrw = true;
-            }
-
-            for(ulong i = 0; i < 32; i++) // Search up to 32 sectors
-            {
-                ulong sector = vrsStart + i;
-
-                if(ReadMrwAwareSector(imagePlugin, _mrw, sector, out buffer) != ErrorNumber.NoError) continue;
-
-                // Check for BEA01 identifier at offset 1
-                if(buffer.Length < 6 || !buffer[1..6].SequenceEqual(_bea)) continue;
-
-                beaFound  = true;
-                beaSector = sector;
-
-                break;
-            }
-        }
-
-        if(!beaFound) return ErrorNumber.InvalidArgument;
+        // UDF does not play well with partitioning schemes
+        if(!LocateVolume(imagePlugin,
+                         out _mrw,
+                         out _blockRatio,
+                         out ulong beaBlock,
+                         out AnchorVolumeDescriptorPointer avdp))
+            return ErrorNumber.InvalidArgument;
 
         if(_mrw) AaruLogging.Debug(MODULE_NAME, Localization.Raw_MRW_layout_detected);
 
-        // Now search within the extended area (after BEA) for NSR02/NSR03 before TEA
-        var foundNsr = false;
+        // Logical block size, bigger than the media sector when several sectors make one block
+        sectorSize *= _blockRatio;
 
-        for(ulong i = 1; i < 16; i++)
-        {
-            ulong sector = beaSector + i;
-
-            if(ReadMrwAwareSector(imagePlugin, _mrw, sector, out buffer) != ErrorNumber.NoError)
-                return ErrorNumber.InvalidArgument;
-
-            // Check identifier at offset 1-5
-            if(buffer.Length < 6) continue;
-
-            // Found NSR02 or NSR03 - this media is recorded according to ECMA-167
-            if(buffer[1..6].SequenceEqual(_nsr) || buffer[1..6].SequenceEqual(_nsr3))
-            {
-                foundNsr = true;
-
-                continue;
-            }
-
-            // Found TEA01 - Terminating Extended Area Descriptor, stop searching
-            if(buffer[1..6].SequenceEqual(_tea)) break;
-        }
-
-        if(!foundNsr) return ErrorNumber.InvalidArgument;
-
-        // Next we search for the anchor volume descriptor pointer
-        // It should be at sector 256, N-256 or N, with N being the last sector of the volume
-        // UDF does not play well with partitioning schemes
-        AnchorVolumeDescriptorPointer avdp      = default;
-        var                           avdpFound = false;
-
-        // On a raw MRW medium only the user data area is addressable by the volume
-        ulong sectors = _mrw ? MrwUserSectors(imagePlugin.Info.Sectors) : imagePlugin.Info.Sectors;
-
-        foreach(ulong location in new[]
-                {
-                    256UL, sectors - 256, sectors - 1
-                })
-        {
-            if(ReadMrwAwareSector(imagePlugin, _mrw, location, out buffer) != ErrorNumber.NoError)
-                return ErrorNumber.InvalidArgument;
-
-            avdp = Marshal.ByteArrayToStructureLittleEndian<AnchorVolumeDescriptorPointer>(buffer);
-
-            if(avdp.tag.tagIdentifier != TagIdentifier.AnchorVolumeDescriptorPointer ||
-               avdp.tag.tagLocation   != location)
-                continue;
-
-            avdpFound = true;
-
-            break;
-        }
-
-        if(!avdpFound) return ErrorNumber.InvalidArgument;
+        byte[] buffer;
 
         // Parse Volume Descriptor Sequence to find PVD, LVD, and Partition Descriptor(s)
         var                     partitionDescriptors = new Dictionary<ushort, PartitionDescriptor>();
@@ -161,7 +76,8 @@ public sealed partial class UDF
 
         for(uint i = 0; i < vdsLength; i++)
         {
-            if(ReadMrwAwareSector(imagePlugin, _mrw, vdsLocation + i, out buffer) != ErrorNumber.NoError) continue;
+            if(ReadMrwAwareSector(imagePlugin, _mrw, _blockRatio, vdsLocation + i, out buffer) != ErrorNumber.NoError)
+                continue;
 
             var tagId = (TagIdentifier)BitConverter.ToUInt16(buffer, 0);
 
@@ -199,7 +115,11 @@ public sealed partial class UDF
         if(!lvd.domainIdentifier.identifier.SequenceEqual(_magic)) return ErrorNumber.InvalidArgument;
 
         // Read the Logical Volume Integrity Descriptor to check UDF revision
-        if(ReadMrwAwareSector(imagePlugin, _mrw, lvd.integritySequenceExtent.location, out byte[] lvidBuffer) !=
+        if(ReadMrwAwareSector(imagePlugin,
+                              _mrw,
+                              _blockRatio,
+                              lvd.integritySequenceExtent.location,
+                              out byte[] lvidBuffer) !=
            ErrorNumber.NoError)
             return ErrorNumber.InvalidArgument;
 
@@ -339,7 +259,7 @@ public sealed partial class UDF
             ModificationDate      = EcmaToDateTime(lvid.recordingDateTime),
             ApplicationIdentifier = Encoding.ASCII.GetString(pvd.implementationIdentifier.identifier).TrimEnd('\u0000'),
             SystemIdentifier      = Encoding.ASCII.GetString(pvd.implementationIdentifier.identifier).TrimEnd('\u0000'),
-            Bootable              = IsBootable(imagePlugin, _mrw)
+            Bootable              = IsBootable(imagePlugin, _mrw, _blockRatio, beaBlock)
         };
 
 
@@ -375,6 +295,7 @@ public sealed partial class UDF
         _imagePlugin               = null;
         _sectorSize                = 0;
         _mrw                       = false;
+        _blockRatio                = 1;
         _partitionStartingLocation = 0;
         _rootDirectoryIcb          = default(LongAllocationDescriptor);
         _statfs                    = null;
@@ -408,7 +329,7 @@ public sealed partial class UDF
     ///     Parses partition maps from the Logical Volume Descriptor to identify
     ///     Type 1, Virtual, and Sparable partitions.
     /// </summary>
-    ErrorNumber ParsePartitionMaps(in LogicalVolumeDescriptor                 lvd,
+    ErrorNumber ParsePartitionMaps(in LogicalVolumeDescriptor              lvd,
                                    Dictionary<ushort, PartitionDescriptor> partitionDescriptors)
     {
         _partitionMap         = [];
@@ -534,7 +455,8 @@ public sealed partial class UDF
 
             if(sector < physicalPartition.partitionStartingLocation) break;
 
-            if(ReadMrwAwareSector(imagePlugin, _mrw, sector, out byte[] buffer) != ErrorNumber.NoError) continue;
+            if(ReadMrwAwareSector(imagePlugin, _mrw, _blockRatio, sector, out byte[] buffer) != ErrorNumber.NoError)
+                continue;
 
             if(buffer.Length < 16) continue;
 
@@ -591,7 +513,8 @@ public sealed partial class UDF
         // Try to find it by scanning the first part of the volume
         for(ulong sector = 0; sector < 256; sector++)
         {
-            if(ReadMrwAwareSector(imagePlugin, _mrw, sector, out byte[] buffer) != ErrorNumber.NoError) continue;
+            if(ReadMrwAwareSector(imagePlugin, _mrw, _blockRatio, sector, out byte[] buffer) != ErrorNumber.NoError)
+                continue;
 
             if(buffer.Length < 24) continue;
 
@@ -652,7 +575,7 @@ public sealed partial class UDF
         // Read the metadata file entry from the physical partition
         ulong metadataFileSector = physicalPartition.partitionStartingLocation + _metadataFileLocation;
 
-        if(ReadMrwAwareSector(imagePlugin, _mrw, metadataFileSector, out byte[] metadataFeBuffer) !=
+        if(ReadMrwAwareSector(imagePlugin, _mrw, _blockRatio, metadataFileSector, out byte[] metadataFeBuffer) !=
            ErrorNumber.NoError)
         {
             // Try the mirror location if primary fails
@@ -660,7 +583,7 @@ public sealed partial class UDF
             {
                 metadataFileSector = physicalPartition.partitionStartingLocation + _metadataMirrorFileLocation;
 
-                if(ReadMrwAwareSector(imagePlugin, _mrw, metadataFileSector, out metadataFeBuffer) !=
+                if(ReadMrwAwareSector(imagePlugin, _mrw, _blockRatio, metadataFileSector, out metadataFeBuffer) !=
                    ErrorNumber.NoError)
                     return ErrorNumber.InvalidArgument;
             }
@@ -759,7 +682,7 @@ public sealed partial class UDF
         // For other partitions, translate and read from the image
         ulong absoluteSector = TranslateLogicalBlock(logicalBlock, partitionNumber, partitionStart);
 
-        return ReadMrwAwareSector(_imagePlugin, _mrw, absoluteSector, out buffer);
+        return ReadMrwAwareSector(_imagePlugin, _mrw, _blockRatio, absoluteSector, out buffer);
     }
 
     /// <summary>

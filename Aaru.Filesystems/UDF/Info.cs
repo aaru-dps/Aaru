@@ -54,104 +54,8 @@ public sealed partial class UDF
         // UDF needs at least that
         if(imagePlugin.Info.SectorSize < 512) return false;
 
-        // Volume Recognition Sequence starts at sector 16 (for 2048 bps) or byte offset 0x8000 (for other bps)
-        uint sectorSize = imagePlugin.Info.SectorSize;
-
-        if(sectorSize == 2352) sectorSize = 2048;
-
-        // Calculate starting sector: sector 16 for 2048 bps, or 0x8000 / sectorSize for other sizes
-        ulong vrsStart = sectorSize == 2048 ? 16 : 0x8000 / sectorSize;
-
-        // Search through the Volume Recognition Sequence for BEA
-        // The VRS can contain various descriptors (including ISO 9660's CD001)
-        // We must traverse them all until finding BEA
-        var    beaFound  = false;
-        ulong  beaSector = 0;
-        byte[] buffer    = [];
-        var    mrw       = false;
-
-        for(var pass = 0; pass < 2 && !beaFound; pass++)
-        {
-            // On the second pass, look for the VRS as laid out on a raw (non-compatible mode) MRW medium
-            if(pass == 1)
-            {
-                if(!MrwPossible(imagePlugin)) break;
-
-                mrw = true;
-            }
-
-            for(ulong i = 0; i < 32; i++) // Search up to 32 sectors
-            {
-                ulong sector = vrsStart + i;
-
-                if(ReadMrwAwareSector(imagePlugin, mrw, sector, out buffer) != ErrorNumber.NoError) continue;
-
-                // Check for BEA01 identifier at offset 1
-                if(buffer.Length < 6 || !buffer[1..6].SequenceEqual(_bea)) continue;
-
-                beaFound  = true;
-                beaSector = sector;
-
-                break;
-            }
-        }
-
-        if(!beaFound) return false;
-
-        // Now search within the extended area (after BEA) for NSR02/NSR03 before TEA
-        var foundNsr = false;
-
-        for(ulong i = 1; i < 16; i++)
-        {
-            ulong sector = beaSector + i;
-
-            if(ReadMrwAwareSector(imagePlugin, mrw, sector, out buffer) != ErrorNumber.NoError) continue;
-
-            // Check identifier at offset 1-5
-            if(buffer.Length < 6) continue;
-
-            // Found NSR02 or NSR03 - this media is recorded according to ECMA-167
-            if(buffer[1..6].SequenceEqual(_nsr) || buffer[1..6].SequenceEqual(_nsr3))
-            {
-                foundNsr = true;
-
-                continue;
-            }
-
-            // Found TEA01 - Terminating Extended Area Descriptor, stop searching
-            if(buffer[1..6].SequenceEqual(_tea)) break;
-        }
-
-        if(!foundNsr) return false;
-
-        // Now search for anchor volume descriptor pointer
-        var anchor = new AnchorVolumeDescriptorPointer();
-
-        // On a raw MRW medium only the user data area is addressable by the volume
-        ulong sectors = mrw ? MrwUserSectors(imagePlugin.Info.Sectors) : imagePlugin.Info.Sectors;
-
-        // All positions where anchor may reside
-        ulong[] anchorPositions = [256, sectors - 256, sectors - 1];
-
-        var anchorFound = false;
-
-        foreach(ulong position in from position in anchorPositions
-                                  let errno = ReadMrwAwareSector(imagePlugin, mrw, position, out buffer)
-                                  where errno == ErrorNumber.NoError
-                                  select position)
-        {
-            anchor = Marshal.ByteArrayToStructureLittleEndian<AnchorVolumeDescriptorPointer>(buffer);
-
-            if(anchor.tag.tagIdentifier != TagIdentifier.AnchorVolumeDescriptorPointer ||
-               anchor.tag.tagLocation   != position)
-                continue;
-
-            anchorFound = true;
-
-            break;
-        }
-
-        if(!anchorFound) return false;
+        if(!LocateVolume(imagePlugin, out bool mrw, out uint ratio, out _, out AnchorVolumeDescriptorPointer anchor))
+            return false;
 
         // Search for Logical Volume Descriptor to confirm it's UDF
         ulong count = 0;
@@ -160,8 +64,9 @@ public sealed partial class UDF
         {
             ErrorNumber errno = ReadMrwAwareSector(imagePlugin,
                                                    mrw,
+                                                   ratio,
                                                    anchor.mainVolumeDescriptorSequenceExtent.location + count,
-                                                   out buffer);
+                                                   out byte[] buffer);
 
             if(errno != ErrorNumber.NoError)
             {
@@ -210,104 +115,12 @@ public sealed partial class UDF
 
         sbInformation.AppendLine(Localization.Universal_Disk_Format);
 
-        // Volume Recognition Sequence starts at sector 16 (for 2048 bps) or byte offset 0x8000 (for other bps)
-        uint sectorSize = imagePlugin.Info.SectorSize;
-
-        if(sectorSize == 2352) sectorSize = 2048;
-
-        // Calculate starting sector: sector 16 for 2048 bps, or 0x8000 / sectorSize for other sizes
-        ulong vrsStart = sectorSize == 2048 ? 16 : 0x8000 / sectorSize;
-
-        // Search through the Volume Recognition Sequence for BEA
-        // The VRS can contain various descriptors (including ISO 9660's CD001)
-        // We must traverse them all until finding BEA
-        var   beaFound  = false;
-        ulong beaSector = 0;
-        var   mrw       = false;
-
-        for(var pass = 0; pass < 2 && !beaFound; pass++)
-        {
-            // On the second pass, look for the VRS as laid out on a raw (non-compatible mode) MRW medium
-            if(pass == 1)
-            {
-                if(!MrwPossible(imagePlugin)) break;
-
-                mrw = true;
-            }
-
-            for(ulong i = 0; i < 32; i++) // Search up to 32 sectors
-            {
-                ulong sector = vrsStart + i;
-
-                if(ReadMrwAwareSector(imagePlugin, mrw, sector, out buffer) != ErrorNumber.NoError) continue;
-
-                // Check for BEA01 identifier at offset 1
-                if(buffer.Length < 6 || !buffer[1..6].SequenceEqual(_bea)) continue;
-
-                beaFound  = true;
-                beaSector = sector;
-
-                break;
-            }
-        }
-
-        if(!beaFound) return;
-
-        // Now search within the extended area (after BEA) for NSR02/NSR03 before TEA
-        var foundNsr = false;
-
-        for(ulong i = 1; i < 16; i++)
-        {
-            ulong sector = beaSector + i;
-
-            if(ReadMrwAwareSector(imagePlugin, mrw, sector, out buffer) != ErrorNumber.NoError) continue;
-
-            // Check identifier at offset 1-5
-            if(buffer.Length < 6) continue;
-
-            // Found NSR02 or NSR03 - this media is recorded according to ECMA-167
-            if(buffer[1..6].SequenceEqual(_nsr) || buffer[1..6].SequenceEqual(_nsr3))
-            {
-                foundNsr = true;
-
-                continue;
-            }
-
-            // Found TEA01 - Terminating Extended Area Descriptor, stop searching
-            if(buffer[1..6].SequenceEqual(_tea)) break;
-        }
-
-        if(!foundNsr) return;
-
-        // Now search for anchor volume descriptor pointer
-        var anchor = new AnchorVolumeDescriptorPointer();
-
-        // On a raw MRW medium only the user data area is addressable by the volume
-        ulong sectors = mrw ? MrwUserSectors(imagePlugin.Info.Sectors) : imagePlugin.Info.Sectors;
-
-        // All positions where anchor may reside
-        ulong[] anchorPositions = [256, sectors - 256, sectors - 1];
-
-        var anchorFound = false;
-
-        foreach(ulong position in anchorPositions)
-        {
-            errno = ReadMrwAwareSector(imagePlugin, mrw, position, out buffer);
-
-            if(errno != ErrorNumber.NoError) continue;
-
-            anchor = Marshal.ByteArrayToStructureLittleEndian<AnchorVolumeDescriptorPointer>(buffer);
-
-            if(anchor.tag.tagIdentifier != TagIdentifier.AnchorVolumeDescriptorPointer ||
-               anchor.tag.tagLocation   != position)
-                continue;
-
-            anchorFound = true;
-
-            break;
-        }
-
-        if(!anchorFound) return;
+        if(!LocateVolume(imagePlugin,
+                         out bool mrw,
+                         out uint ratio,
+                         out ulong beaBlock,
+                         out AnchorVolumeDescriptorPointer anchor))
+            return;
 
         ulong count = 0;
 
@@ -319,6 +132,7 @@ public sealed partial class UDF
         {
             errno = ReadMrwAwareSector(imagePlugin,
                                        mrw,
+                                       ratio,
                                        anchor.mainVolumeDescriptorSequenceExtent.location + count,
                                        out buffer);
 
@@ -354,7 +168,7 @@ public sealed partial class UDF
             count++;
         }
 
-        errno = ReadMrwAwareSector(imagePlugin, mrw, lvd.integritySequenceExtent.location, out buffer);
+        errno = ReadMrwAwareSector(imagePlugin, mrw, ratio, lvd.integritySequenceExtent.location, out buffer);
 
         if(errno != ErrorNumber.NoError) return;
 
@@ -429,7 +243,7 @@ public sealed partial class UDF
             VolumeSetIdentifier   = StringHandlers.DecompressUnicode(pvd.volumeSetIdentifier),
             VolumeSerial          = StringHandlers.DecompressUnicode(pvd.volumeSetIdentifier),
             SystemIdentifier      = encoding.GetString(pvd.implementationIdentifier.identifier).TrimEnd('\u0000'),
-            Bootable              = IsBootable(imagePlugin, mrw)
+            Bootable              = IsBootable(imagePlugin, mrw, ratio, beaBlock)
         };
 
         metadata.Clusters = (partition.End - partition.Start + 1) * imagePlugin.Info.SectorSize / metadata.ClusterSize;
@@ -444,45 +258,16 @@ public sealed partial class UDF
     /// </summary>
     /// <param name="imagePlugin">The media image</param>
     /// <param name="mrw">Medium follows the raw (non-compatible mode) MRW layout</param>
+    /// <param name="blockRatio">How many media sectors make one logical block</param>
+    /// <param name="beaBlock">Logical block holding the Beginning Extended Area descriptor</param>
     /// <returns>True if the volume contains a valid Boot Descriptor</returns>
-    static bool IsBootable(IMediaImage imagePlugin, bool mrw)
+    static bool IsBootable(IMediaImage imagePlugin, bool mrw, uint blockRatio, ulong beaBlock)
     {
-        // Volume Recognition Sequence starts at sector 16 (for 2048 bps) or byte offset 0x8000 (for other bps)
-        uint sectorSize = imagePlugin.Info.SectorSize;
-
-        if(sectorSize == 2352) sectorSize = 2048;
-
-        // Calculate starting sector: sector 16 for 2048 bps, or 0x8000 / sectorSize for other sizes
-        ulong vrsStart = sectorSize == 2048 ? 16 : 0x8000 / sectorSize;
-
-        // Search through the Volume Recognition Sequence for BEA
-        ulong  beaSector = 0;
-        var    beaFound  = false;
-        byte[] buffer;
-
-        for(ulong i = 0; i < 32; i++)
-        {
-            ulong sector = vrsStart + i;
-
-            if(ReadMrwAwareSector(imagePlugin, mrw, sector, out buffer) != ErrorNumber.NoError) continue;
-
-            // Check for BEA01 identifier at offset 1
-            if(buffer.Length < 6 || !buffer[1..6].SequenceEqual(_bea)) continue;
-
-            beaFound  = true;
-            beaSector = sector;
-
-            break;
-        }
-
-        if(!beaFound) return false;
-
         // Search within the extended area (after BEA) for BOOT2 before TEA
         for(ulong i = 1; i < 16; i++)
         {
-            ulong sector = beaSector + i;
-
-            if(ReadMrwAwareSector(imagePlugin, mrw, sector, out buffer) != ErrorNumber.NoError) continue;
+            if(ReadMrwAwareSector(imagePlugin, mrw, blockRatio, beaBlock + i, out byte[] buffer) != ErrorNumber.NoError)
+                continue;
 
             if(buffer.Length < 6) continue;
 
@@ -491,6 +276,139 @@ public sealed partial class UDF
 
             // Found TEA01 - Terminating Extended Area Descriptor, stop searching
             if(buffer[1..6].SequenceEqual(_tea)) break;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///     Locates the Volume Recognition Sequence and the Anchor Volume Descriptor Pointer, trying the plain layout,
+    ///     the raw (non-compatible mode) MRW layout, and logical blocks bigger than the media sector (e.g. Apple writes
+    ///     2048-byte blocks on 512-byte sector media).
+    /// </summary>
+    /// <param name="imagePlugin">The media image</param>
+    /// <param name="mrw">Medium follows the raw (non-compatible mode) MRW layout</param>
+    /// <param name="blockRatio">How many media sectors make one logical block</param>
+    /// <param name="beaBlock">Logical block holding the Beginning Extended Area descriptor</param>
+    /// <param name="anchor">The Anchor Volume Descriptor Pointer</param>
+    /// <returns>True if a UDF volume layout was found</returns>
+    static bool LocateVolume(IMediaImage imagePlugin, out bool mrw, out uint blockRatio, out ulong beaBlock,
+                             out AnchorVolumeDescriptorPointer anchor)
+    {
+        uint sectorSize = imagePlugin.Info.SectorSize;
+
+        if(sectorSize == 2352) sectorSize = 2048;
+
+        uint[] ratios = sectorSize < 2048 ? [1, 2048 / sectorSize] : [1];
+
+        foreach(uint ratio in ratios)
+        {
+            for(var pass = 0; pass < 2; pass++)
+            {
+                // On the second pass, look for the VRS as laid out on a raw (non-compatible mode) MRW medium
+                bool rawMrw = pass == 1;
+
+                if(rawMrw && (ratio > 1 || !MrwPossible(imagePlugin))) break;
+
+                if(!FindVolumeRecognitionSequence(imagePlugin, rawMrw, ratio, sectorSize * ratio, out beaBlock))
+                    continue;
+
+                if(!FindAnchor(imagePlugin, rawMrw, ratio, out anchor)) continue;
+
+                mrw        = rawMrw;
+                blockRatio = ratio;
+
+                return true;
+            }
+        }
+
+        mrw        = false;
+        blockRatio = 1;
+        beaBlock   = 0;
+        anchor     = default(AnchorVolumeDescriptorPointer);
+
+        return false;
+    }
+
+    /// <summary>Finds the Beginning Extended Area descriptor followed by an NSR02 or NSR03 descriptor</summary>
+    /// <param name="imagePlugin">The media image</param>
+    /// <param name="mrw">Medium follows the raw (non-compatible mode) MRW layout</param>
+    /// <param name="blockRatio">How many media sectors make one logical block</param>
+    /// <param name="blockSize">Logical block size in bytes</param>
+    /// <param name="beaBlock">Logical block holding the Beginning Extended Area descriptor</param>
+    /// <returns>True if the sequence describes an ECMA-167 volume</returns>
+    static bool FindVolumeRecognitionSequence(IMediaImage imagePlugin, bool mrw, uint blockRatio, uint blockSize,
+                                              out ulong   beaBlock)
+    {
+        // The Volume Recognition Sequence starts at byte offset 0x8000 (block 16 for 2048-byte blocks).
+        // The VRS can contain various descriptors (including ISO 9660's CD001), traverse them all until BEA
+        ulong vrsStart = 0x8000 / blockSize;
+        var   beaFound = false;
+
+        beaBlock = 0;
+
+        for(ulong i = 0; i < 32; i++)
+        {
+            if(ReadMrwAwareSector(imagePlugin, mrw, blockRatio, vrsStart + i, out byte[] buffer) != ErrorNumber.NoError)
+                continue;
+
+            // Check for BEA01 identifier at offset 1
+            if(buffer.Length < 6 || !buffer[1..6].SequenceEqual(_bea)) continue;
+
+            beaFound = true;
+            beaBlock = vrsStart + i;
+
+            break;
+        }
+
+        if(!beaFound) return false;
+
+        // Now search within the extended area (after BEA) for NSR02/NSR03 before TEA
+        for(ulong i = 1; i < 16; i++)
+        {
+            if(ReadMrwAwareSector(imagePlugin, mrw, blockRatio, beaBlock + i, out byte[] buffer) != ErrorNumber.NoError)
+                continue;
+
+            if(buffer.Length < 6) continue;
+
+            // Found NSR02 or NSR03 - this media is recorded according to ECMA-167
+            if(buffer[1..6].SequenceEqual(_nsr) || buffer[1..6].SequenceEqual(_nsr3)) return true;
+
+            // Found TEA01 - Terminating Extended Area Descriptor, stop searching
+            if(buffer[1..6].SequenceEqual(_tea)) break;
+        }
+
+        return false;
+    }
+
+    /// <summary>Finds the Anchor Volume Descriptor Pointer at logical block 256, N-256 or N</summary>
+    /// <param name="imagePlugin">The media image</param>
+    /// <param name="mrw">Medium follows the raw (non-compatible mode) MRW layout</param>
+    /// <param name="blockRatio">How many media sectors make one logical block</param>
+    /// <param name="anchor">The Anchor Volume Descriptor Pointer</param>
+    /// <returns>True if a valid anchor was found</returns>
+    static bool FindAnchor(IMediaImage imagePlugin, bool mrw, uint blockRatio, out AnchorVolumeDescriptorPointer anchor)
+    {
+        // On a raw MRW medium only the user data area is addressable by the volume
+        ulong blocks = (mrw ? MrwUserSectors(imagePlugin.Info.Sectors) : imagePlugin.Info.Sectors) / blockRatio;
+
+        anchor = default(AnchorVolumeDescriptorPointer);
+
+        if(blocks <= 256) return false;
+
+        foreach(ulong position in new[]
+                {
+                    256UL, blocks - 256, blocks - 1
+                })
+        {
+            if(ReadMrwAwareSector(imagePlugin, mrw, blockRatio, position, out byte[] buffer) != ErrorNumber.NoError)
+                continue;
+
+            anchor = Marshal.ByteArrayToStructureLittleEndian<AnchorVolumeDescriptorPointer>(buffer);
+
+            if(anchor.tag.tagIdentifier == TagIdentifier.AnchorVolumeDescriptorPointer &&
+               anchor.tag.tagLocation   == position)
+                return true;
         }
 
         return false;

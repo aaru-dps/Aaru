@@ -42,6 +42,8 @@ public sealed partial class UDF : IReadOnlyFilesystem
 {
     const string MODULE_NAME = "UDF Plugin";
 
+    /// <summary>How many media sectors make one logical block (e.g. 4 for 2048-byte blocks on 512-byte media)</summary>
+    uint                                                      _blockRatio = 1;
     Dictionary<string, Dictionary<string, UdfDirectoryEntry>> _directoryCache;
     IMediaImage                                               _imagePlugin;
     bool                                                      _mounted;
