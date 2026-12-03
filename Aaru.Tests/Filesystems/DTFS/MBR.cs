@@ -29,17 +29,16 @@
 using System.IO;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
-using Aaru.Filesystems;
 using NUnit.Framework;
 
 namespace Aaru.Tests.Filesystems.DTFS;
 
 [TestFixture]
-public class MBR() : FilesystemTest("DTFS")
+public class MBR() : ReadOnlyFilesystemTest("DTFS")
 {
     public override string DataFolder =>
         Path.Combine(Consts.TestFilesRoot, "Filesystems", "DeskTop File System (MBR)");
-    public override IFilesystem Plugin     => new SysVfs();
+    public override IFilesystem Plugin     => new Aaru.Filesystems.DTFS();
     public override bool        Partitions => true;
 
     public override FileSystemTest[] Tests =>
@@ -50,9 +49,9 @@ public class MBR() : FilesystemTest("DTFS")
             MediaType   = MediaType.GENERIC_HDD,
             Sectors     = 1024000,
             SectorSize  = 512,
-            Clusters    = 510048,
-            ClusterSize = 1024,
-            VolumeName  = "Volume label"
+            Clusters    = 1020096,
+            ClusterSize = 512,
+            VolumeName  = "d1250"
         }
     ];
 }
