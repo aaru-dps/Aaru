@@ -2147,10 +2147,10 @@
     <value>Guardar datos encriptados tal cual.</value>
   </data>
     <data name="Subchannel_name_any" xml:space="preserve">
-    <value>cualquiera</value>
+    <value>any</value>
   </data>
     <data name="Subchannel_name_none" xml:space="preserve">
-    <value>ninguno</value>
+    <value>none</value>
   </data>
     <data name="Subchannel_name_pq" xml:space="preserve">
     <value>pq</value>
