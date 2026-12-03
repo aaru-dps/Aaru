@@ -1063,6 +1063,27 @@ public class BlindWrite5 : OpticalMediaImageTest
             ]
         },
 
+        // Mastered against the CD specification, with tracks past the lead-out that the image only partially holds
+        new OpticalImageTestExpected
+        {
+            TestFile  = "test_castrated_leadout.B5T",
+            MediaType = MediaType.CDR,
+            Sectors   = 1050,
+            Md5       = "fbd8544bbc7669d8c4a268971cda4147",
+            LongMd5   = "fbd8544bbc7669d8c4a268971cda4147",
+            Tracks =
+            [
+                new TrackInfoTestExpected
+                {
+                    Session = 1,
+                    Start   = 0,
+                    End     = 1049,
+                    Pregap  = 150,
+                    Flags   = 2
+                }
+            ]
+        },
+
 #region These test images violate the specifications and are not expected to work yet
 
         /*
@@ -1090,105 +1111,6 @@ public class BlindWrite5 : OpticalMediaImageTest
                     End     = 51077,
                     Pregap  = 150,
                     Flags   = 4
-                }
-            }
-        },
-        new OpticalImageTestExpected
-        {
-            TestFile  = "test_castrated_leadout.B5T",
-            MediaType = MediaType.CDR,
-            Sectors   = 0,
-            MD5       = "UNKNOWN",
-            LongMD5   = "UNKNOWN",
-            Tracks = new[]
-            {
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 0,
-                    End     = 29901,
-                    Pregap  = 150,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 29902,
-                    End     = 65183,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 65184,
-                    End     = 78575,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 78576,
-                    End     = 95229,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 95230,
-                    End     = 126296,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 126297,
-                    End     = 155108,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 155109,
-                    End     = 191834,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 191835,
-                    End     = 222925,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 222926,
-                    End     = 243587,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 243588,
-                    End     = 269749,
-                    Pregap  = 0,
-                    Flags   = 2
-                },
-                new TrackInfoTestExpected
-                {
-                    Session = 1,
-                    Start   = 269750,
-                    End     = 1049,
-                    Pregap  = 0,
-                    Flags   = 2
                 }
             }
         },

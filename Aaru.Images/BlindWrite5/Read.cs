@@ -841,24 +841,59 @@ public sealed partial class BlindWrite5
                                       ? (long)(track.StartSector - trk.pregap)
                                       : (long)track.StartSector;
 
+                // Discs mastered against the CD specification can have tracks whose length ends before their start
                 var fileCharsForThisTrack = _filePaths
-                                           .Where(chars => trk.startLba               >= chars.StartLba &&
+                                           .Where(chars => trk.sectors                > 0               &&
+                                                           trk.startLba               >= chars.StartLba &&
                                                            trk.startLba + trk.sectors <= chars.StartLba + chars.Sectors)
                                            .ToList();
 
                 // Data files with only user data (e.g. ISO) do not contain the pregap of the first track
                 if(fileCharsForThisTrack.Count == 0)
                 {
-                    fileCharsForThisTrack = _filePaths.Where(chars => trk.startLba + trk.pregap >= chars.StartLba &&
+                    fileCharsForThisTrack = _filePaths.Where(chars => trk.sectors                > 0               &&
+                                                                      trk.startLba + trk.pregap >= chars.StartLba &&
                                                                       trk.startLba   + trk.sectors <=
                                                                       chars.StartLba + chars.Sectors)
                                                       .ToList();
                 }
 
-                if(fileCharsForThisTrack.Count == 0 &&
-                   _filePaths.Any(static f => string.Equals(Path.GetExtension(f.FilePath),
-                                                            ".b00",
-                                                            StringComparison.InvariantCultureIgnoreCase)))
+                bool splitFiles = _filePaths.Any(static f => string.Equals(Path.GetExtension(f.FilePath),
+                                                                           ".b00",
+                                                                           StringComparison.InvariantCultureIgnoreCase));
+
+                // Discs mastered against the CD specification can have tracks past the lead-out, BlindWrite only
+                // stores what the drive could read of them
+                if(fileCharsForThisTrack.Count == 0 && !splitFiles)
+                {
+                    if(trk.startLba + trk.pregap >= ses.End)
+                    {
+                        AaruLogging.WriteLine(Localization.Track_0_starts_at_1_after_the_lead_out_at_2,
+                                              trk.point,
+                                              trk.startLba + trk.pregap,
+                                              ses.End);
+                    }
+
+                    fileCharsForThisTrack = _filePaths.Where(chars => trk.startLba >= chars.StartLba &&
+                                                                      trk.startLba < chars.StartLba + chars.Sectors)
+                                                      .ToList();
+
+                    if(fileCharsForThisTrack.Count == 0)
+                    {
+                        AaruLogging.WriteLine(Localization.Track_0_has_no_data_in_the_image_ignoring_it, trk.point);
+
+                        continue;
+                    }
+
+                    DataFileCharacteristics holding = fileCharsForThisTrack[0];
+                    track.EndSector = (ulong)(holding.StartLba + holding.Sectors - 1);
+
+                    AaruLogging.WriteLine(Localization.Track_0_goes_past_the_end_of_the_image_truncating_it_to_1,
+                                          trk.point,
+                                          track.EndSector - track.StartSector + 1);
+                }
+
+                if(fileCharsForThisTrack.Count == 0 && splitFiles)
                 {
                     DataFileCharacteristics splitStartChars =
                         _filePaths.FirstOrDefault(static f => string.Equals(Path.GetExtension(f.FilePath),
@@ -1160,6 +1195,25 @@ public sealed partial class BlindWrite5
                 Sessions.FirstOrDefault(s => track.Sequence >= s.StartTrack && track.Sequence <= s.EndTrack);
 
             track.Session = trackSession.Sequence;
+        }
+
+        // Tracks without data in the image have been ignored, sessions span the ones that remain
+        for(int i = Sessions.Count - 1; i >= 0; i--)
+        {
+            Session  session       = Sessions[i];
+            Track[] sessionTracks = Tracks.Where(t => t.Session == session.Sequence).ToArray();
+
+            if(sessionTracks.Length == 0)
+            {
+                Sessions.RemoveAt(i);
+
+                continue;
+            }
+
+            session.StartTrack = sessionTracks.Min(static t => t.Sequence);
+            session.EndTrack   = sessionTracks.Max(static t => t.Sequence);
+            session.EndSector  = Math.Min(session.EndSector, sessionTracks.Max(static t => t.EndSector));
+            Sessions[i]        = session;
         }
 
         AaruLogging.Debug(MODULE_NAME, Localization.printing_track_map);
