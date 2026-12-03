@@ -13,7 +13,7 @@
 #
 
 Name:           aaru
-Version:        6.0.0~beta.3
+Version:        6.0.0~beta.4
 Release:        1%{?dist}
 Summary:        Disc image management and creation tool
 
@@ -188,6 +188,57 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/icons/hicolor/512x512/apps/aaru.png
 
 %changelog
+* Thu Dec 03 2026 Natalia Portillo <claunia@claunia.com> - 6.0.0~beta.4-1
+- New upstream beta release 6.0.0-beta.4
+- Added raw Compact Disc dumping on drives returning scrambled data
+  sectors, with Plextor's READ CD-DA command or reading them as audio
+- Added automatic retry passes decided from how much each pass recovers,
+  with the --max-retry-passes option
+- Added --reread-verify dump option, comparing the media with the image
+  after dumping
+- Added free disk space check before dumping, and detection of mounted
+  filesystems offering to unmount them
+- Added a sound when dumps, scans and DPM measurements finish, disabled
+  with --sound false
+- Added reading of DVD-R DL and DVD-RW DL recordable information
+- Added read-only AFF, AFF4, Xbox 360 SVOD and CSO/ZSO image support
+- Added VHDX image writing
+- Added reading of QCOW, QCOW2, QED and VHD differencing images from their
+  backing files, VMware stream optimized and ESXi images, and VDI fixed
+  and version 0 images
+- Added extraction of audio tracks as WAV, CD+G graphics as .cdg and AVI,
+  CD+MIDI as Standard MIDI Files and VideoNow discs as AVI
+- Added extraction of symbolic links and --overwrite option to extract
+- Added readable CD-Text album and track information
+- Added read-only JXFileSystem, SCO DeskTop File System and SCO High
+  Throughput File System support
+- Added multisession writing to Alcohol 120% and CloneCD images, hidden
+  track writing to CloneCD and CDRWin images, and CD-i Ready writing to
+  CloneCD images
+- Added CD-Text and Media Catalogue Number to Nero images, and CD-Text
+  files to CDRWin images
+- Added ARC 7 method 10 extraction
+- Added portable mode, keeping settings and databases next to the
+  executable when aaru.json exists there
+- Changed image conversion to list everything the output would lose before
+  writing it
+- Changed formats command to list the formats an image can be converted to
+- Changed image compare to report the number of differing sectors
+- Changed GUI to Avalonia 12.2
+- Fixed dumps failing when the first block of the media is unreadable
+- Fixed Alcohol 120%, CloneCD, BlindWrite 5 and DiscJuggler images of discs
+  mastered against the CD specification
+- Fixed VHD data past 4 GiB being read and written in the wrong place
+- Fixed virtual disk images written by Aaru not opening in QEMU and
+  VirtualBox
+- Fixed AaruFormat losing metadata when converting and dumping, and tape
+  images failing to be written
+- Fixed ARC, HA, LHA, ZOO, StuffIt, Symbian and STFS archive listing and
+  extraction
+- Fixed sessions of multisession discs being extracted over each other
+- Built for RHEL 9+, Fedora 38+, openSUSE Leap 15.5+
+- Multi-architecture support (x86_64, aarch64, armv7hl)
+
 * Thu Nov 26 2026 Natalia Portillo <claunia@claunia.com> - 6.0.0~beta.3-1
 - New upstream beta release 6.0.0-beta.3
 - Added twin sectors to AaruFormat, storing every physical instance of a
