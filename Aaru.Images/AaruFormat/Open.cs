@@ -256,6 +256,16 @@ public sealed partial class AaruFormat
 
         SetMetadataFromTags();
 
+        // The library does not flag opened images as tapes, but only tapes contain tape files or partitions
+        nuint tapeLength = 0;
+
+        IsTape = aaruf_get_all_tape_files(_context, IntPtr.Zero, ref tapeLength) is Status.Ok or Status.BufferTooSmall;
+
+        tapeLength = 0;
+
+        IsTape |= aaruf_get_all_tape_partitions(_context, IntPtr.Zero, ref tapeLength) is Status.Ok
+                   or Status.BufferTooSmall;
+
         uint negativeSectors = 0;
 
         ret = aaruf_get_negative_sectors(_context, ref negativeSectors);
