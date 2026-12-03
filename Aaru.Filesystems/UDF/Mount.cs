@@ -463,23 +463,24 @@ public sealed partial class UDF
 
             var tagId = (TagIdentifier)BitConverter.ToUInt16(buffer, 0);
 
-            if(tagId != TagIdentifier.FileEntry) continue;
+            // UDF 2.00+ may record the VAT in an Extended File Entry
+            if(tagId != TagIdentifier.FileEntry && tagId != TagIdentifier.ExtendedFileEntry) continue;
 
             // Found a file entry, check if it's the VAT
-            FileEntry fe = Marshal.ByteArrayToStructureLittleEndian<FileEntry>(buffer);
+            if(ParseFileEntryInfo(buffer, out UdfFileEntryInfo feInfo) != ErrorNumber.NoError) continue;
 
             // UDF 2.00+ marks the VAT with file type 248, UDF 1.50 uses file type 0 and identifies it by a trailer
-            bool vat200 = fe.icbTag.fileType == (FileType)248;
+            bool vat200 = feInfo.IcbTag.fileType == (FileType)248;
 
-            if(!vat200 && fe.icbTag.fileType != 0) continue;
+            if(!vat200 && feInfo.IcbTag.fileType != 0) continue;
 
-            var adType = (byte)((ushort)fe.icbTag.flags & 0x07);
+            var adType = (byte)((ushort)feInfo.IcbTag.flags & 0x07);
 
             // The VAT allocation descriptors are relative to the physical partition, which is not selected yet
             uint originalPartitionStart = _partitionStartingLocation;
             _partitionStartingLocation = physicalPartition.partitionStartingLocation;
 
-            ErrorNumber errno = ReadFileData(fe, buffer, adType, 0, out byte[] vatData);
+            ErrorNumber errno = ReadFileDataFromInfo(feInfo, buffer, adType, 0, out byte[] vatData);
 
             _partitionStartingLocation = originalPartitionStart;
 
