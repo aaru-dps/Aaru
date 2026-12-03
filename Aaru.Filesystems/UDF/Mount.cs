@@ -475,7 +475,13 @@ public sealed partial class UDF
 
             var adType = (byte)((ushort)fe.icbTag.flags & 0x07);
 
+            // The VAT allocation descriptors are relative to the physical partition, which is not selected yet
+            uint originalPartitionStart = _partitionStartingLocation;
+            _partitionStartingLocation = physicalPartition.partitionStartingLocation;
+
             ErrorNumber errno = ReadFileData(fe, buffer, adType, 0, out byte[] vatData);
+
+            _partitionStartingLocation = originalPartitionStart;
 
             if(errno != ErrorNumber.NoError || vatData is null) continue;
 
