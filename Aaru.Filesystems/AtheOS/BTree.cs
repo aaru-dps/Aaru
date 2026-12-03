@@ -45,6 +45,9 @@ public sealed partial class AtheOS
     {
         entries = new Dictionary<string, long>();
 
+        // A directory whose B+tree was never initialized (e.g. the root of a freshly formatted volume) has no data
+        if(dataStream.size == 0 && dataStream.max_direct_range == 0) return ErrorNumber.NoError;
+
         // Read B+tree header from the start of the data stream
         ErrorNumber errno = ReadFromDataStream(dataStream, 0, 32, out byte[] headerData);
 
