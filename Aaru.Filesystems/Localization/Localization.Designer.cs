@@ -63,6 +63,24 @@ namespace Aaru.Filesystems {
             }
         }
 
+        internal static string DTFS_Name {
+            get {
+                return ResourceManager.GetString("DTFS_Name", resourceCulture);
+            }
+        }
+
+        internal static string DTFS_Compression_saves_0_of_the_space {
+            get {
+                return ResourceManager.GetString("DTFS_Compression_saves_0_of_the_space", resourceCulture);
+            }
+        }
+
+        internal static string DTFS_Superblock_checksum_0_is_incorrect_should_be_1 {
+            get {
+                return ResourceManager.GetString("DTFS_Superblock_checksum_0_is_incorrect_should_be_1", resourceCulture);
+            }
+        }
+
         internal static string JXFS_Name {
             get {
                 return ResourceManager.GetString("JXFS_Name", resourceCulture);

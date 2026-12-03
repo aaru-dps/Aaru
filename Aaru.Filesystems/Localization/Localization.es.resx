@@ -3995,4 +3995,13 @@
   <data name="Volume_has_an_unfinished_transaction" xml:space="preserve">
     <value>El volumen tiene una transacción sin terminar que no se ha aplicado</value>
   </data>
+  <data name="DTFS_Name" xml:space="preserve">
+    <value>Sistema de archivos DeskTop de SCO</value>
+  </data>
+  <data name="DTFS_Compression_saves_0_of_the_space" xml:space="preserve">
+    <value>La compresión ahorra un {0:F1}% del espacio usado por los archivos</value>
+  </data>
+  <data name="DTFS_Superblock_checksum_0_is_incorrect_should_be_1" xml:space="preserve">
+    <value>La suma de comprobación del superbloque 0x{0:X8} es incorrecta, debería ser 0x{1:X8}</value>
+  </data>
 </root>
