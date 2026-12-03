@@ -69,9 +69,9 @@ public class MBR() : ReadOnlyFilesystemTest("sysv_r4")
             MediaType   = MediaType.GENERIC_HDD,
             Sectors     = 2097152,
             SectorSize  = 512,
-            Clusters    = 1020096,
+            Clusters    = 1044288,
             ClusterSize = 1024,
-            VolumeName  = "Volume label"
+            VolumeName  = "250"
         }
     ];
 }
