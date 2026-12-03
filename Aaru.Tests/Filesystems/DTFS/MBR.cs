@@ -37,7 +37,8 @@ namespace Aaru.Tests.Filesystems.DTFS;
 [TestFixture]
 public class MBR() : FilesystemTest("DTFS")
 {
-    public override string      DataFolder => Path.Combine(Consts.TestFilesRoot, "Filesystems", "DTFS (MBR)");
+    public override string DataFolder =>
+        Path.Combine(Consts.TestFilesRoot, "Filesystems", "DeskTop File System (MBR)");
     public override IFilesystem Plugin     => new SysVfs();
     public override bool        Partitions => true;
 
