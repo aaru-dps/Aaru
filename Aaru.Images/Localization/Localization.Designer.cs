@@ -6645,5 +6645,41 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("Data_files_are_shorter_than_the_header_says", resourceCulture);
             }
         }
+
+        internal static string Aff_Name {
+            get {
+                return ResourceManager.GetString("Aff_Name", resourceCulture);
+            }
+        }
+
+        internal static string Aff_Image_does_not_declare_a_page_size {
+            get {
+                return ResourceManager.GetString("Aff_Image_does_not_declare_a_page_size", resourceCulture);
+            }
+        }
+
+        internal static string Aff_Cannot_decompress_page {
+            get {
+                return ResourceManager.GetString("Aff_Cannot_decompress_page", resourceCulture);
+            }
+        }
+
+        internal static string Aff_Unknown_page_compression_0 {
+            get {
+                return ResourceManager.GetString("Aff_Unknown_page_compression_0", resourceCulture);
+            }
+        }
+
+        internal static string Aff_Cannot_find_raw_data_file_0 {
+            get {
+                return ResourceManager.GetString("Aff_Cannot_find_raw_data_file_0", resourceCulture);
+            }
+        }
+
+        internal static string Forensic_case_number_0 {
+            get {
+                return ResourceManager.GetString("Forensic_case_number_0", resourceCulture);
+            }
+        }
     }
 }

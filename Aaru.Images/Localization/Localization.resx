@@ -3334,4 +3334,22 @@
     <data name="Data_files_are_shorter_than_the_header_says" xml:space="preserve">
     <value>Data files are shorter than the header says.</value>
   </data>
+    <data name="Aff_Name" xml:space="preserve">
+    <value>Advanced Forensic Format (AFF)</value>
+  </data>
+    <data name="Aff_Image_does_not_declare_a_page_size" xml:space="preserve">
+    <value>The image does not declare a page size.</value>
+  </data>
+    <data name="Aff_Cannot_decompress_page" xml:space="preserve">
+    <value>Cannot decompress page.</value>
+  </data>
+    <data name="Aff_Unknown_page_compression_0" xml:space="preserve">
+    <value>Unknown page compression algorithm 0x{0:X2}.</value>
+  </data>
+    <data name="Aff_Cannot_find_raw_data_file_0" xml:space="preserve">
+    <value>Cannot find the raw data file {0}.</value>
+  </data>
+    <data name="Forensic_case_number_0" xml:space="preserve">
+    <value>Case number: {0}</value>
+  </data>
 </root>

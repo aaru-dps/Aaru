@@ -3312,4 +3312,22 @@
     <data name="Data_files_are_shorter_than_the_header_says" xml:space="preserve">
     <value>Los archivos de datos son más cortos de lo que indica la cabecera.</value>
   </data>
+    <data name="Aff_Name" xml:space="preserve">
+    <value>Formato forense avanzado (AFF)</value>
+  </data>
+    <data name="Aff_Image_does_not_declare_a_page_size" xml:space="preserve">
+    <value>La imagen no declara un tamaño de página.</value>
+  </data>
+    <data name="Aff_Cannot_decompress_page" xml:space="preserve">
+    <value>No se puede descomprimir la página.</value>
+  </data>
+    <data name="Aff_Unknown_page_compression_0" xml:space="preserve">
+    <value>Algoritmo de compresión de página desconocido 0x{0:X2}.</value>
+  </data>
+    <data name="Aff_Cannot_find_raw_data_file_0" xml:space="preserve">
+    <value>No se puede encontrar el fichero de datos en bruto {0}.</value>
+  </data>
+    <data name="Forensic_case_number_0" xml:space="preserve">
+    <value>Número de caso: {0}</value>
+  </data>
 </root>
