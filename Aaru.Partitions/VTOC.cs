@@ -387,6 +387,10 @@ public sealed partial class VTOC : IPartition
             timestamps = vtoc.timestamp;
         }
 
+        // pdinfo.logicalst holds the absolute sector where the UNIX partition starts. When it matches the start we
+        // know, slice starts are absolute (e.g. SCO OpenServer 6, whose backup slice does not start there)
+        if(!useOld && sectorOffset > 0 && pd.logicalst == sectorOffset) absolute = true;
+
         // Check for a partition describing the VTOC whose start is the same as the start we know.
         // This means partition starts are absolute, not relative, to the VTOC position
         for(var i = 0; i < V_NUMPAR; i++)
