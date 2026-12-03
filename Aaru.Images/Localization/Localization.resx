@@ -3331,4 +3331,7 @@
     <data name="Track_0_goes_past_the_lead_out_extending_it_to_1" xml:space="preserve">
     <value>Track {0} goes past the lead-out in the image, extending it to {1} sectors.</value>
   </data>
+    <data name="Data_files_are_shorter_than_the_header_says" xml:space="preserve">
+    <value>Data files are shorter than the header says.</value>
+  </data>
 </root>

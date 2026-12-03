@@ -6639,5 +6639,11 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("Track_0_goes_past_the_lead_out_extending_it_to_1", resourceCulture);
             }
         }
+
+        internal static string Data_files_are_shorter_than_the_header_says {
+            get {
+                return ResourceManager.GetString("Data_files_are_shorter_than_the_header_says", resourceCulture);
+            }
+        }
     }
 }

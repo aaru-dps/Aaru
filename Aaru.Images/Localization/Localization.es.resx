@@ -3309,4 +3309,7 @@
     <data name="Track_0_goes_past_the_lead_out_extending_it_to_1" xml:space="preserve">
     <value>La pista {0} sobrepasa el lead-out en la imagen, extendiéndola a {1} sectores.</value>
   </data>
+    <data name="Data_files_are_shorter_than_the_header_says" xml:space="preserve">
+    <value>Los archivos de datos son más cortos de lo que indica la cabecera.</value>
+  </data>
 </root>
