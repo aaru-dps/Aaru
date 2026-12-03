@@ -54,8 +54,7 @@ public sealed partial class AcornADFS
         // Root directory case
         if(normalizedPath == "/")
         {
-            if(_rootDirectoryCache.Count == 0) return ErrorNumber.NoSuchFile;
-
+            // An empty root directory (e.g. a freshly formatted disc) is still a valid directory
             node = new AcornDirNode
             {
                 Path       = "/",
