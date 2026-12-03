@@ -167,7 +167,7 @@ public sealed partial class GDFX
 
         metadata.Type        = FS_TYPE;
         metadata.ClusterSize = SECTOR_SIZE;
-        metadata.Clusters    = partition.Size / SECTOR_SIZE;
+        metadata.Clusters    = partition.Length * imagePlugin.Info.SectorSize / SECTOR_SIZE;
     }
 
 #endregion

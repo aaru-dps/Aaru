@@ -111,7 +111,7 @@ public sealed partial class GDFX
 
         _statFs = new FileSystemInfo
         {
-            Blocks         = partition.Size / SECTOR_SIZE,
+            Blocks         = partition.Length * imagePlugin.Info.SectorSize / SECTOR_SIZE,
             FilenameLength = 255,
             FreeBlocks     = 0,
             PluginId       = Id,
