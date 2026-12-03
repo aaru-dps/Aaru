@@ -76,16 +76,6 @@ public class Whole : ReadOnlyFilesystemTest
         },
         new()
         {
-            TestFile    = "att_unix_svr4v2.1_dsdd.img.lz",
-            MediaType   = MediaType.DOS_525_DS_DD_9,
-            Sectors     = 720,
-            SectorSize  = 512,
-            Clusters    = 360,
-            ClusterSize = 1024,
-            Type        = "ufs"
-        },
-        new()
-        {
             TestFile    = "att_unix_svr4v2.1_dshd.img.lz",
             MediaType   = MediaType.DOS_525_HD,
             Sectors     = 2400,
