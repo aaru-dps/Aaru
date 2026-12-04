@@ -398,7 +398,13 @@ public sealed partial class ZZZRawImage
             }
         }
 
-        if(_toastXa) _imageInfo.MediaType = MediaType.CD;
+        if(_toastXa)
+        {
+            _imageInfo.MediaType = MediaType.CD;
+
+            // Toast XA images store partial long sectors, the subheader and user data, of 2056 bytes
+            _imageInfo.Sectors = _imageInfo.ImageSize / 2056;
+        }
 
         if(_rawDvd) _imageInfo.Sectors = _imageInfo.ImageSize / 2064;
 

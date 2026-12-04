@@ -46,16 +46,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_apple.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 826,
-            Md5       = "d6bbb43811561cb9fa415b1fa05dcfdb",
-            LongMd5   = "577e9f2b27a8181669b0e96eb55eb688",
+            Sectors   = 946,
+            Md5       = "03dbf81f34f32df8eef5bfaf14187cbd",
+            LongMd5   = "94ba005742293121eccb6e80e81fddce",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 825,
+                    End     = 945,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -76,16 +76,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_dos_apple.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 826,
-            Md5       = "6f79117d7fc8649635896f2d0e2e9546",
-            LongMd5   = "6dfb9b49b268392c0127664ca1e5a915",
+            Sectors   = 946,
+            Md5       = "ca1ba3848ca8ff9099bc8b1fb297a6a7",
+            LongMd5   = "07c6d4313626c1338f92e5494f1c971f",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 825,
+                    End     = 945,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -106,16 +106,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_dos.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 262,
-            Md5       = "e7ce7b651b029ca8a4249ca1d8fad69c",
-            LongMd5   = "7fa666dd62d11a537da5c48d0caf780b",
+            Sectors   = 300,
+            Md5       = "ae8a8adad7d043ffb3cbe07186ebc46a",
+            LongMd5   = "f202ba3e0ef1eaab5526bd0d38666401",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 261,
+                    End     = 299,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -136,16 +136,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_ebook_eng.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 262,
-            Md5       = "fc097ef49cc9b578cf31d6430dc13df2",
-            LongMd5   = "8f4a95e750ed53e5a345e89d5cd839a6",
+            Sectors   = 300,
+            Md5       = "5c48ff4320d76104ca8ec0c79be924f0",
+            LongMd5   = "c1bf17b286a55cc7fe9e01aac1aede4e",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 261,
+                    End     = 299,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -166,16 +166,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_ebook_fra.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 262,
-            Md5       = "a8867952b5e0e5293871959b4b91ef48",
-            LongMd5   = "1eb4cf2ed8f438646766b8a8a36954f7",
+            Sectors   = 300,
+            Md5       = "0a03b9ed8d5dd2a29611b6c73cfff3c0",
+            LongMd5   = "069699945f9710fc78dc155c2dbed82a",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 261,
+                    End     = 299,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -196,16 +196,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_joliet_apple.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 831,
-            Md5       = "e62b21444f0c895a396a63d136a35558",
-            LongMd5   = "264213ffb43772397c562158d10b404a",
+            Sectors   = 951,
+            Md5       = "d85435a451712505fd1bd5e9b29a1ab1",
+            LongMd5   = "4011f3a60d7881e1a2673771825d0efe",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 830,
+                    End     = 950,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -226,16 +226,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_joliet.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 262,
-            Md5       = "ac825459dbbbf08c77c8b0fa7efde389",
-            LongMd5   = "04262d65e3f09e417550d06dfc0bf9f3",
+            Sectors   = 300,
+            Md5       = "131967c92b93b76cb3620959a895db3f",
+            LongMd5   = "20ae4f7a093fb196c5012c3fb8b751ab",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 261,
+                    End     = 299,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -256,16 +256,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_mac_apple.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 826,
-            Md5       = "5ab7aab16d297a8cf5014e4af95acfcc",
-            LongMd5   = "1fb4ac43c918f5a33df5920e35e05d4a",
+            Sectors   = 946,
+            Md5       = "25eb64103e52ea18927a9d9e928c9f91",
+            LongMd5   = "496b8117b47e4907c7b431c90685535c",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 825,
+                    End     = 945,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -286,16 +286,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_mac.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 262,
-            Md5       = "3060b6c4a6096dd80c47c1d3b850370e",
-            LongMd5   = "83d8b04d7bc6c77862aa9c48c75cdb4c",
+            Sectors   = 300,
+            Md5       = "269240bb10d8d62fba41cf4bbd6258a0",
+            LongMd5   = "2b3634c2de88c8fa82afaf8922c82a01",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 261,
+                    End     = 299,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -316,16 +316,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_ver_apple.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 826,
-            Md5       = "fd8a0d1d4faa28928afc3fc0bd5ae206",
-            LongMd5   = "86d168eb16f47329f3e13f69d4a9300f",
+            Sectors   = 946,
+            Md5       = "a3d4ccc8b01d60adc632979d095add46",
+            LongMd5   = "5eb78256d62d4a800ac4a6019c6136b3",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 825,
+                    End     = 945,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -346,16 +346,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_ver_dos_apple.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 826,
-            Md5       = "6284b4c7800a20b98618e29566e6e59f",
-            LongMd5   = "103fde59a213126f6fe7319c15fea293",
+            Sectors   = 946,
+            Md5       = "940ebaacfd7d66a667e53ed309f7d993",
+            LongMd5   = "d4ede8c582b251f9a59fe71213fb3542",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 825,
+                    End     = 945,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -376,16 +376,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_ver_dos.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 262,
-            Md5       = "5c604e9b6c2caa9d23748a1b188f9614",
-            LongMd5   = "24d5ffc906f4dd603818829f2a28c00c",
+            Sectors   = 300,
+            Md5       = "5f2b290c35b9d965be14210555fe6c3d",
+            LongMd5   = "cf243cc1ae02fad1c2f4c96efb06bd0b",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 261,
+                    End     = 299,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -406,16 +406,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_ver_joliet_apple.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 831,
-            Md5       = "61c3ba8655a9076ac72c999ea5663787",
-            LongMd5   = "964b12844c4b0159fc88631093496b91",
+            Sectors   = 951,
+            Md5       = "8f6425e2c5bcff6b0424b3e6385a5109",
+            LongMd5   = "7f081f41056ece714eea7691451214c4",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 830,
+                    End     = 950,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -436,16 +436,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_ver_joliet.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 262,
-            Md5       = "02d9e7c51156243c514ffe5140be4c6b",
-            LongMd5   = "19693d6f99c6a1d59090bc47d0ca4466",
+            Sectors   = 300,
+            Md5       = "f31cddc3a5c20a751db874ff51b6cfc9",
+            LongMd5   = "fce0e0c665d19ca1b53b95802d3bacd4",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 261,
+                    End     = 299,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
@@ -466,16 +466,16 @@ public class Toast : OpticalMediaImageTest
         {
             TestFile  = "toast_3.5.7_iso9660_xa_ver.toast.lz",
             MediaType = MediaType.CD,
-            Sectors   = 262,
-            Md5       = "51d7be9014160e4052ce833b9511e901",
-            LongMd5   = "34e2b00526e812272c0f980a7663284c",
+            Sectors   = 300,
+            Md5       = "5f64413db6ee269d2174eeabf17c2503",
+            LongMd5   = "3a6848c29e0f1c134931abb46305b79c",
             Tracks =
             [
                 new TrackInfoTestExpected
                 {
                     Session = 1,
                     Start   = 0,
-                    End     = 261,
+                    End     = 299,
                     Pregap  = 150,
                     Flags   = 4,
                     Number  = 1,
