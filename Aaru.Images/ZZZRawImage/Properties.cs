@@ -84,7 +84,10 @@ public sealed partial class ZZZRawImage
                 File              = _rawImageFilter?.Filename ?? _basePath,
                 FileOffset        = 0,
                 FileType          = "BINARY",
-                RawBytesPerSector = _rawCompactDisc ? 2352 : (int)_imageInfo.SectorSize,
+                // Long sectors of cooked compact discs are rebuilt when read, so they are 2352 bytes too
+                RawBytesPerSector = _rawCompactDisc || _compactDisc && _imageInfo.SectorSize == 2048
+                                        ? 2352
+                                        : (int)_imageInfo.SectorSize,
                 Sequence          = 1,
                 StartSector       = 0,
                 SubchannelType    = _hasSubchannel ? TrackSubchannelType.RawInterleaved : TrackSubchannelType.None,
