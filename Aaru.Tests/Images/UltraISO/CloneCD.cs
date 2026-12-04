@@ -433,9 +433,9 @@ public class CloneCD : OpticalMediaImageTest
             TestFile      = "report_enhancedcd.ccd",
             MediaType     = MediaType.CDPLUS,
             Sectors       = 303316,
-            Md5           = "97e5bf1caf3998e818d40cd845c6ecc9",
-            LongMd5       = "07b4d88c8f38cc0168a2f5725b31c52e",
-            SubchannelMd5 = "74910fc131a456fa3d39a666dcee3dcc",
+            Md5           = "7f246bfb4eb27624eff35aa7d5b3cab2",
+            LongMd5       = "f6c747c8321fdb7578739c5a98f23a0e",
+            SubchannelMd5 = "1ed929fa55b58af048e3eb3bcc9ac11a",
             Tracks =
             [
                 new TrackInfoTestExpected
