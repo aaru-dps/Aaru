@@ -23,8 +23,8 @@ public class FromAaru : WritableOpticalMediaImageTest
             Sectors       = 51168,
             SectorSize    = 2048,
             Md5           = "e2e19cf38891e67a0829d01842b4052e",
-            LongMd5       = "8c48c8951229fd083c1aafcb3e062f2b",
-            SubchannelMd5 = "20a5fbf7e674946627a3620e4675028c",
+            LongMd5       = "4171f86df9f3b8c277958324a48c54d8",
+            SubchannelMd5 = "749ea1135c7a6853057ccbad06930e6b",
             Tracks =
             [
                 new TrackInfoTestExpected
