@@ -304,7 +304,8 @@ public sealed partial class UDF
     {
         uint sectorSize = imagePlugin.Info.SectorSize;
 
-        if(sectorSize == 2352) sectorSize = 2048;
+        // CD images report their raw or Mode 2 sector size, but return 2048 bytes user data sectors
+        if(sectorSize is 2336 or 2352 or 2448) sectorSize = 2048;
 
         uint[] ratios = sectorSize < 2048 ? [1, 2048 / sectorSize] : [1];
 
