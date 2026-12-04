@@ -1925,7 +1925,12 @@ public sealed partial class CdrWin
             if(sectorAddress < _lostPregap)
             {
                 // If we need to mix lost with present data
-                if(sectorAddress + length <= _lostPregap) return ErrorNumber.NoError;
+                if(sectorAddress + length <= _lostPregap)
+                {
+                    Array.Fill(sectorStatus, SectorStatus.NotDumped);
+
+                    return ErrorNumber.NoError;
+                }
 
                 ulong pregapPos = _lostPregap - sectorAddress;
 
@@ -1933,11 +1938,13 @@ public sealed partial class CdrWin
                                                         (uint)(length - pregapPos),
                                                         track,
                                                         out byte[] presentData,
-                                                        out sectorStatus);
+                                                        out SectorStatus[] presentStatus);
 
                 if(errno != ErrorNumber.NoError) return errno;
 
                 Array.Copy(presentData, 0, buffer, (long)(pregapPos * sectorSize), presentData.Length);
+                Array.Fill(sectorStatus, SectorStatus.NotDumped, 0, (int)pregapPos);
+                Array.Copy(presentStatus, 0, sectorStatus, (int)pregapPos, presentStatus.Length);
 
                 return ErrorNumber.NoError;
             }
@@ -1952,8 +1959,13 @@ public sealed partial class CdrWin
         {
             if(sectorAddress < (ulong)(aaruTrack.Indexes[1] - aaruTrack.Indexes[0]))
             {
+                // Sectors in the pregap are not in the image
                 if(sectorAddress + length + (ulong)aaruTrack.Indexes[0] <= (ulong)aaruTrack.Indexes[1])
+                {
+                    Array.Fill(sectorStatus, SectorStatus.NotDumped);
+
                     return ErrorNumber.NoError;
+                }
 
                 ulong pregapPos = (ulong)(aaruTrack.Indexes[1] - aaruTrack.Indexes[0]) - sectorAddress;
 
@@ -1961,11 +1973,13 @@ public sealed partial class CdrWin
                                                         (uint)(length                - pregapPos),
                                                         track,
                                                         out byte[] presentData,
-                                                        out sectorStatus);
+                                                        out SectorStatus[] presentStatus);
 
                 if(errno != ErrorNumber.NoError) return errno;
 
                 Array.Copy(presentData, 0, buffer, (long)(pregapPos * sectorSize), presentData.Length);
+                Array.Fill(sectorStatus, SectorStatus.NotDumped, 0, (int)pregapPos);
+                Array.Copy(presentStatus, 0, sectorStatus, (int)pregapPos, presentStatus.Length);
 
                 return ErrorNumber.NoError;
             }
@@ -2369,7 +2383,12 @@ public sealed partial class CdrWin
             if(sectorAddress < _lostPregap)
             {
                 // If we need to mix lost with present data
-                if(sectorAddress + length <= _lostPregap) return ErrorNumber.NoError;
+                if(sectorAddress + length <= _lostPregap)
+                {
+                    Array.Fill(sectorStatus, SectorStatus.NotDumped);
+
+                    return ErrorNumber.NoError;
+                }
 
                 ulong pregapPos = _lostPregap - sectorAddress;
 
@@ -2377,11 +2396,13 @@ public sealed partial class CdrWin
                                                         (uint)(length - pregapPos),
                                                         track,
                                                         out byte[] presentData,
-                                                        out sectorStatus);
+                                                        out SectorStatus[] presentStatus);
 
                 if(errno != ErrorNumber.NoError) return errno;
 
                 Array.Copy(presentData, 0, buffer, (long)(pregapPos * sectorSize), presentData.Length);
+                Array.Fill(sectorStatus, SectorStatus.NotDumped, 0, (int)pregapPos);
+                Array.Copy(presentStatus, 0, sectorStatus, (int)pregapPos, presentStatus.Length);
 
                 return ErrorNumber.NoError;
             }
@@ -2396,8 +2417,13 @@ public sealed partial class CdrWin
         {
             if(sectorAddress < (ulong)(aaruTrack.Indexes[1] - aaruTrack.Indexes[0]))
             {
+                // Sectors in the pregap are not in the image
                 if(sectorAddress + length + (ulong)aaruTrack.Indexes[0] <= (ulong)aaruTrack.Indexes[1])
+                {
+                    Array.Fill(sectorStatus, SectorStatus.NotDumped);
+
                     return ErrorNumber.NoError;
+                }
 
                 ulong pregapPos = (ulong)(aaruTrack.Indexes[1] - aaruTrack.Indexes[0]) - sectorAddress;
 
@@ -2405,11 +2431,13 @@ public sealed partial class CdrWin
                                                             (uint)(length                - pregapPos),
                                                             track,
                                                             out byte[] presentData,
-                                                            out sectorStatus);
+                                                            out SectorStatus[] presentStatus);
 
                 if(errno != ErrorNumber.NoError) return errno;
 
                 Array.Copy(presentData, 0, buffer, (long)(pregapPos * sectorSize), presentData.Length);
+                Array.Fill(sectorStatus, SectorStatus.NotDumped, 0, (int)pregapPos);
+                Array.Copy(presentStatus, 0, sectorStatus, (int)pregapPos, presentStatus.Length);
 
                 return ErrorNumber.NoError;
             }
