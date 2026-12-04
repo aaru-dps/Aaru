@@ -404,6 +404,8 @@ public sealed partial class ISO9660
             LastWriteTimeUtc = entry.Timestamp
         };
 
+        // The extent is unique on the disc, unlike the XA file number or the Rock Ridge file serial number, that some
+        // writers repeat for different files
         if(entry.Extents?.Count > 0) stat.Inode = entry.Extents[0].extent;
 
         if(fileLength % 2048 > 0) stat.Blocks++;
@@ -470,9 +472,8 @@ public sealed partial class ISO9660
 
             if(entry.XA.Value.attributes.HasFlag(XaAttributes.SystemRead)) stat.Mode |= 4;
 
-            stat.UID   = entry.XA.Value.user;
-            stat.GID   = entry.XA.Value.group;
-            stat.Inode = entry.XA.Value.filenumber;
+            stat.UID = entry.XA.Value.user;
+            stat.GID = entry.XA.Value.group;
         }
 
         if(entry.PosixAttributes != null)
@@ -484,7 +485,6 @@ public sealed partial class ISO9660
             stat.Links = entry.PosixAttributes.Value.st_nlink;
             stat.UID   = entry.PosixAttributes.Value.st_uid;
             stat.GID   = entry.PosixAttributes.Value.st_gid;
-            stat.Inode = entry.PosixAttributes.Value.st_ino;
         }
         else if(entry.PosixAttributesOld != null)
         {
