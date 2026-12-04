@@ -304,6 +304,7 @@ public sealed partial class ISO9660
                 {
                     owner = new DecodedDirectoryEntry
                     {
+                        Extents              = [],
                         Size                 = 0,
                         Flags                = record.flags ^ FileFlags.Associated,
                         FileUnitSize         = 0,
@@ -1546,12 +1547,12 @@ public sealed partial class ISO9660
 
             currentPath = p == 0 ? pieces[0] : $"{currentPath}/{pieces[p]}";
 
-            if(entry.Value.Extents.Count > 0)
+            if(entry.Value.Extents?.Count > 0)
                 ancestorExtents.Add((ulong)entry.Value.Extents[0].extent + entry.Value.XattrLength);
 
             if(_directoryCache.TryGetValue(currentPath, out currentDirectory)) continue;
 
-            if(entry.Value.Extents.Count == 0) return ErrorNumber.InvalidArgument;
+            if(entry.Value.Extents is not { Count: > 0 }) return ErrorNumber.InvalidArgument;
 
             currentDirectory = _cdi
                                    ? DecodeCdiDirectory(entry.Value.Extents[0].extent + entry.Value.XattrLength,
