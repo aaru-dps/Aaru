@@ -1857,7 +1857,11 @@ public sealed partial class ZZZRawImage
 
         if(_rawDvd) sectorSize = 2064u;
 
-        if(_compactDisc) sectorSize = 2048u;
+        // Only cooked 2048 bytes images are rebuilt as mode 1, raw images and Toast XA partial sectors have their
+        // own path
+        bool cookedCompactDisc = _compactDisc && _imageInfo.SectorSize == 2048;
+
+        if(cookedCompactDisc) sectorSize = 2048u;
 
         uint sectorSkip = 0;
 
@@ -1869,10 +1873,8 @@ public sealed partial class ZZZRawImage
 
         stream.Seek((long)(sectorAddress * (sectorSize + sectorSkip)), SeekOrigin.Begin);
 
-        if(_compactDisc)
+        if(cookedCompactDisc)
         {
-            if(_imageInfo.SectorSize != 2048) return ErrorNumber.NotSupported;
-
             buffer = new byte[2352 * length];
 
             _sectorBuilder ??= new SectorBuilder();
