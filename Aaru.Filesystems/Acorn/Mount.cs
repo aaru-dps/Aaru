@@ -284,7 +284,7 @@ public sealed partial class AcornADFS
         DiscRecord drSb;
 
         // Check if new map checksum is valid
-        if(newChk == sector[0] && newChk != 0)
+        if(IsNewMapZone(sector))
         {
             AaruLogging.Debug(MODULE_NAME, "TryNewMapFormat: Using new map checksum");
             NewMap nmap = Marshal.ByteArrayToStructureLittleEndian<NewMap>(sector);

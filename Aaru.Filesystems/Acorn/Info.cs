@@ -195,7 +195,7 @@ public sealed partial class AcornADFS
         AaruLogging.Debug(MODULE_NAME, "bootChk = {0}",         bootChk);
         AaruLogging.Debug(MODULE_NAME, "bBlock.checksum = {0}", bootSector[0x1FF]);
 
-        if(newChk == sector[0] && newChk != 0)
+        if(IsNewMapZone(sector))
         {
             NewMap nmap = Marshal.ByteArrayToStructureLittleEndian<NewMap>(sector);
             drSb = nmap.discRecord;
@@ -445,7 +445,7 @@ public sealed partial class AcornADFS
         AaruLogging.Debug(MODULE_NAME, "bootChk = {0}",         bootChk);
         AaruLogging.Debug(MODULE_NAME, "bBlock.checksum = {0}", bootSector[0x1FF]);
 
-        if(newChk == sector[0] && newChk != 0)
+        if(IsNewMapZone(sector))
         {
             NewMap nmap = Marshal.ByteArrayToStructureLittleEndian<NewMap>(sector);
             drSb = nmap.discRecord;

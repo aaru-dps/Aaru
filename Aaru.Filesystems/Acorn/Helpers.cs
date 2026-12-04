@@ -59,6 +59,17 @@ public sealed partial class AcornADFS
         return (byte)(sum & 0xFF);
     }
 
+    /// <summary>
+    ///     Checks if a sector is the first zone of a new map. A zone check byte of 0 is valid, so a blank sector is told
+    ///     apart by its disc record, whose sector size must be 256, 512 or 1024 bytes.
+    /// </summary>
+    static bool IsNewMapZone(byte[] sector)
+    {
+        if(sector.Length < 5 || NewMapChecksum(sector) != sector[0]) return false;
+
+        return sector[0] != 0 || sector[4] is >= 8 and <= 10;
+    }
+
     static byte NewMapChecksum(byte[] mapBase)
     {
         uint rover;
