@@ -2392,11 +2392,11 @@ public sealed partial class CdrWin
 
                 ulong pregapPos = _lostPregap - sectorAddress;
 
-                ErrorNumber errno = ReadSectorsInternal(_lostPregap,
-                                                        (uint)(length - pregapPos),
-                                                        track,
-                                                        out byte[] presentData,
-                                                        out SectorStatus[] presentStatus);
+                ErrorNumber errno = ReadSectorsLongInternal(_lostPregap,
+                                                            (uint)(length - pregapPos),
+                                                            track,
+                                                            out byte[] presentData,
+                                                            out SectorStatus[] presentStatus);
 
                 if(errno != ErrorNumber.NoError) return errno;
 
