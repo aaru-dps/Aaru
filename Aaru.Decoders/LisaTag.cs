@@ -500,10 +500,10 @@ public static class LisaTag
             Array.Copy(tmp, 0, tagBytes, 4, 2);
             tmp = BigEndianBitConverter.GetBytes(RelPage);
             Array.Copy(tmp, 0, tagBytes, 6, 2);
-            tmp = BigEndianBitConverter.GetBytes(IsLast ? 0x7FF : NextBlock);
-            Array.Copy(tmp, 1, tagBytes, 8, 2);
-            tmp = BigEndianBitConverter.GetBytes(IsFirst ? 0x7FF : PrevBlock);
-            Array.Copy(tmp, 1, tagBytes, 10, 2);
+            tmp = BigEndianBitConverter.GetBytes((ushort)(IsLast ? 0x7FF : NextBlock));
+            Array.Copy(tmp, 0, tagBytes, 8, 2);
+            tmp = BigEndianBitConverter.GetBytes((ushort)(IsFirst ? 0x7FF : PrevBlock));
+            Array.Copy(tmp, 0, tagBytes, 10, 2);
 
             return tagBytes;
         }
