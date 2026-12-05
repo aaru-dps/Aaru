@@ -332,23 +332,25 @@ public sealed partial class LisaFS
         public ushort   blocksize;
         /// <summary>0x7E, Data only block size</summary>
         public ushort   datasize;
-        /// <summary>0x80, unknown</summary>
-        public ushort   unknown4;
-        /// <summary>0x82, unknown</summary>
-        public uint     unknown5;
-        /// <summary>0x86, unknown</summary>
-        public uint     unknown6;
-        /// <summary>0x8A, Size in sectors of filesystem clusters</summary>
+        /// <summary>0x80, Blocks per cluster</summary>
         public ushort   clustersize;
-        /// <summary>0x8C, Filesystem size in blocks</summary>
-        public uint     fs_size;
-        /// <summary>0x90, unknown</summary>
-        public uint     unknown7;
+        /// <summary>0x82, Page where the MDDF starts</summary>
+        public uint     mddf_addr;
+        /// <summary>0x86, Size in bytes of the MDDF</summary>
+        public ushort   mddf_size;
+        /// <summary>0x88, Page where the allocation bitmap starts</summary>
+        public uint     bitmap_addr;
+        /// <summary>0x8C, Size in bits of the allocation bitmap, one per filesystem block</summary>
+        public uint     bitmap_size;
+        /// <summary>0x90, Size in bytes of the allocation bitmap</summary>
+        public ushort   bitmap_bytes;
+        /// <summary>0x92, Data pages taken by the allocation bitmap</summary>
+        public ushort   bitmap_pages;
         /// <summary>0x94, Pointer to S-Records</summary>
         public uint     srec_ptr;
         /// <summary>0x98, S-list entries per data block</summary>
         public ushort   slist_packing;
-        /// <summary>0x9A, S-Records length</summary>
+        /// <summary>0x9A, S-Records length in blocks</summary>
         public ushort   srec_len;
         /// <summary>0x9C, first allocatable S-file number</summary>
         public ushort   first_file;
@@ -372,16 +374,18 @@ public sealed partial class LisaFS
         public ushort   map_size;
         /// <summary>0xB0, Files in volume</summary>
         public ushort   filecount;
-        /// <summary>0xB2, spare field reserved for future use</summary>
-        public uint     unusedl1;
-        /// <summary>0xB6, first free page in the allocation list</summary>
+        /// <summary>0xB2, first free page in the allocation list</summary>
         public uint     freestart;
+        /// <summary>0xB6, spare field reserved for future use</summary>
+        public uint     unusedl1;
         /// <summary>0xBA, Free blocks</summary>
         public uint     freecount;
-        /// <summary>0xBE, maximum catalog entries in the root catalog</summary>
+        /// <summary>0xBE, S-file number of the root catalog</summary>
+        public ushort   rootsnum;
+        /// <summary>0xC0, maximum catalog entries in the root catalog</summary>
         public ushort   rootmaxentries;
-        /// <summary>0xC0, mount state information</summary>
-        public uint     mountinfo;
+        /// <summary>0xC2, mount state information</summary>
+        public byte     mountinfo;
         /// <summary>0xC4, no idea</summary>
         public ulong    overmount_stamp;
         /// <summary>0xCC, machine ID for this copy of parameter memory</summary>
@@ -394,22 +398,22 @@ public sealed partial class LisaFS
         public byte     vol_scavenged;
         /// <summary>0x113, volume has been copied</summary>
         public byte     tbt_copied;
-        /// <summary>0x114, ID of volume where this volume was backed up</summary>
-        public ulong    backup_volid;
-        /// <summary>0x11C, Return code of Scavenger</summary>
-        public ushort   result_scavenge;
-        /// <summary>0x11E, byte offset of the small map in the hint page</summary>
+        /// <summary>0x114, byte offset of the small map in the hint page</summary>
         public ushort   smallmap_offset;
-        /// <summary>0x120, byte offset of hentry in first page of hints</summary>
+        /// <summary>0x116, byte offset of hentry in first page of hints</summary>
         public ushort   hentry_offset;
-        /// <summary>0x122, reserved for future use</summary>
-        public ushort   boot_code;
-        /// <summary>0x124, reserved for future use</summary>
-        public ushort   boot_environ;
-        /// <summary>0x126, size of user-defined file label</summary>
+        /// <summary>0x118, ID of volume where this volume was backed up</summary>
+        public ulong    backup_volid;
+        /// <summary>0x120, size of user-defined file label</summary>
         public ushort   flabel_size;
-        /// <summary>0x128, filesystem overhead in pages</summary>
+        /// <summary>0x122, filesystem overhead in pages</summary>
         public ushort   fs_overhead;
+        /// <summary>0x124, Return code of Scavenger</summary>
+        public ushort   result_scavenge;
+        /// <summary>0x126, reserved for future use</summary>
+        public ushort   boot_code;
+        /// <summary>0x128, reserved for future use</summary>
+        public ushort   boot_environ;
         /// <summary>0x12A, OEM identifier</summary>
         public uint     oem_id;
         /// <summary>0x12E, root page for the catalog B-tree</summary>
