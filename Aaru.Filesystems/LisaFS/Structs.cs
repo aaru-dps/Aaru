@@ -219,11 +219,13 @@ public sealed partial class LisaFS
         public byte[]   hint_padding;
         /// <summary>0x80, 0x200 in v1, file length in blocks</summary>
         public int      length;
-        /// <summary>0x84, 0x204 in v1, physical file size in bytes</summary>
-        public int      phys_length;
+        /// <summary>0x84, 0x204 in v1, index of the last entry the first section of the file map can hold</summary>
+        public ushort   map_entries;
+        /// <summary>0x86, 0x206 in v1, entries used in the first section of the file map</summary>
+        public ushort   map_count;
         /// <summary>
-        ///     0x88, 0x208 in v1, extents, can contain up to 41 extents (85 in v1), dunno LisaOS maximum (never seen more
-        ///     than 3)
+        ///     0x88, 0x208 in v1, extents: 10 in the leader (84 in v1), then 84 more in each file map page chained after
+        ///     it
         /// </summary>
         public Extent[] extents;
         /// <summary>0x17E, empty padding before label</summary>

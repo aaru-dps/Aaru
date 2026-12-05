@@ -309,8 +309,13 @@ public sealed partial class LisaFS
 
             if(errno != ErrorNumber.NoError) return errno;
 
-            Array.Copy(sector, 0, temp, offset, sector.Length);
-            offset += sector.Length;
+            // A map giving more blocks than the file has
+            int toCopy = Math.Min(sector.Length, temp.Length - offset);
+
+            Array.Copy(sector, 0, temp, offset, toCopy);
+            offset += toCopy;
+
+            if(offset >= temp.Length) break;
         }
 
         if(!tags)

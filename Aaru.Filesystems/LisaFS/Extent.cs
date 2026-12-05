@@ -27,6 +27,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
 using Aaru.CommonTypes.Enums;
 using Aaru.Decoders;
 using Aaru.Helpers;
@@ -180,39 +181,70 @@ public sealed partial class LisaFS
         file.LisaInfo      = new byte[128];
         Array.Copy(sector, 0x180, file.LisaInfo, 0, 128);
 
-        var extentsCount = 0;
-        int extentsOffset;
+        // The first section of the file map follows the hints: a full map on the second leader page of a v1
+        // volume, a small map inside the leader page of newer ones. Further sections are full maps chained through
+        // the forward link of their page labels.
+        int   mapOffset;
+        ulong mapPage;
 
         if(_mddf.fsversion == LISA_V1)
         {
-            file.length      = BigEndianBitConverter.ToInt32(sector, 0x200);
-            file.phys_length = BigEndianBitConverter.ToInt32(sector, 0x204);
-            extentsOffset    = 0x208;
+            mapOffset = 0x200;
+            mapPage   = ptr + 1;
         }
         else
         {
-            file.length      = BigEndianBitConverter.ToInt32(sector, 0x80);
-            file.phys_length = BigEndianBitConverter.ToInt32(sector, 0x84);
-            extentsOffset    = 0x88;
+            mapOffset = _mddf.smallmap_offset is > 0 and <= SMALLMAP_MAX_OFFSET
+                            ? _mddf.smallmap_offset
+                            : SMALLMAP_DEFAULT_OFFSET;
+
+            mapPage = ptr;
         }
 
-        for(var j = 0; j < 41; j++)
+        file.length      = BigEndianBitConverter.ToInt32(sector, mapOffset);
+        file.map_entries = BigEndianBitConverter.ToUInt16(sector, mapOffset + 4);
+        file.map_count   = BigEndianBitConverter.ToUInt16(sector, mapOffset + 6);
+
+        List<Extent> extents  = [];
+        byte[]       map      = sector;
+        int          maxIndex = _mddf.fsversion == LISA_V1 ? FULLMAP_MAX_INDEX : SMALLMAP_MAX_INDEX;
+        var          relPage  = (ushort)(mapPage - ptr);
+
+        while(true)
         {
-            if(BigEndianBitConverter.ToInt16(sector, extentsOffset + j * 6 + 4) == 0) break;
+            int lastIndex = Math.Min(BigEndianBitConverter.ToUInt16(map, mapOffset + 4), maxIndex);
+            var ended     = false;
 
-            extentsCount++;
-        }
-
-        file.extents = new Extent[extentsCount];
-
-        for(var j = 0; j < extentsCount; j++)
-        {
-            file.extents[j] = new Extent
+            for(var j = 0; j <= lastIndex; j++)
             {
-                start  = BigEndianBitConverter.ToInt32(sector, extentsOffset + j * 6),
-                length = BigEndianBitConverter.ToInt16(sector, extentsOffset + j * 6 + 4)
-            };
+                int   start  = BigEndianBitConverter.ToInt32(map, mapOffset + 8 + j * 6);
+                short length = BigEndianBitConverter.ToInt16(map, mapOffset + 8 + j * 6 + 4);
+
+                // Lisa OS ends the map on the first entry with no address
+                if(start <= 0)
+                {
+                    ended = true;
+
+                    break;
+                }
+
+                extents.Add(new Extent
+                {
+                    start  = start,
+                    length = length
+                });
+            }
+
+            if(ended) break;
+
+            // Map section full, the next one is in the page its label links to
+            if(!ReadNextMapPage(fileId, ref mapPage, ref relPage, out map)) break;
+
+            mapOffset = 0;
+            maxIndex  = FULLMAP_MAX_INDEX;
         }
+
+        file.extents = extents.ToArray();
 
         _extentCache.Add(fileId, file);
 
@@ -289,7 +321,8 @@ public sealed partial class LisaFS
                           file.hint_padding[15]);
 
         AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].length = {1}",      fileId, file.length);
-        AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].phys_length = {1}", fileId, file.phys_length);
+        AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].map_entries = {1}", fileId, file.map_entries);
+        AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].map_count = {1}",   fileId, file.map_count);
 
         for(var ext = 0; ext < file.extents.Length; ext++)
         {
@@ -311,6 +344,66 @@ public sealed partial class LisaFS
         _printedExtents.Add(fileId);
 
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>Reads the file map page that follows another one, as Lisa OS does with the page label link</summary>
+    /// <param name="fileId">File identifier the map belongs to.</param>
+    /// <param name="mapPage">Sector of the current map page, updated to the next one.</param>
+    /// <param name="relPage">Relative page of the current map page in the leader, updated to the next one.</param>
+    /// <param name="map">Contents of the next map page.</param>
+    /// <returns><c>true</c> if there is a next map page and it was read.</returns>
+    bool ReadNextMapPage(short fileId, ref ulong mapPage, ref ushort relPage, out byte[] map)
+    {
+        map = null;
+
+        if(ReadLisaSectorTag(mapPage, out byte[] tag) != ErrorNumber.NoError) return false;
+
+        DecodeTag(tag, out LisaTag.PriamTag mapTag);
+
+        // End of the chain
+        if(mapTag.IsLast) return false;
+
+        ulong next    = mapTag.NextBlock + _mddf.mddf_block + _volumePrefix;
+        var   wantRel = (ushort)(relPage + 1);
+        var   found   = false;
+
+        if(next < _device.Info.Sectors && ReadLisaSectorTag(next, out tag) == ErrorNumber.NoError)
+        {
+            DecodeTag(tag, out mapTag);
+            found = mapTag.FileId == -fileId && mapTag.RelPage == wantRel;
+        }
+
+        // The link does not lead to the next page of the leader, search it by its tag
+        if(!found)
+        {
+            for(ulong i = 0; i < _device.Info.Sectors; i++)
+            {
+                if(ReadLisaSectorTag(i, out tag) != ErrorNumber.NoError) continue;
+
+                DecodeTag(tag, out mapTag);
+
+                if(mapTag.FileId != -fileId || mapTag.RelPage != wantRel) continue;
+
+                next  = i;
+                found = true;
+
+                break;
+            }
+        }
+
+        if(!found)
+        {
+            AaruLogging.Debug(MODULE_NAME, "File map of file {0} ends at a missing page {1}", fileId, wantRel);
+
+            return false;
+        }
+
+        if(ReadLisaSector(next, out map) != ErrorNumber.NoError) return false;
+
+        mapPage = next;
+        relPage = wantRel;
+
+        return true;
     }
 
     /// <summary>Reads all the S-Records and caches it</summary>

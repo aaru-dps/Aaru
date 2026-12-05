@@ -73,6 +73,15 @@ public sealed partial class LisaFS
 
     const string FS_TYPE = "lisafs";
 
+    /// <summary>Index of the last entry in a small file map, kept in the leader page</summary>
+    const int SMALLMAP_MAX_INDEX = 9;
+    /// <summary>Index of the last entry in a full file map, filling a page</summary>
+    const int FULLMAP_MAX_INDEX = 83;
+    /// <summary>Byte offset Lisa OS gives the small file map in the leader page</summary>
+    const int SMALLMAP_DEFAULT_OFFSET = 128;
+    /// <summary>Highest byte offset where a small file map still fits in a page</summary>
+    const int SMALLMAP_MAX_OFFSET = 512 - 8 - (SMALLMAP_MAX_INDEX + 1) * 6;
+
 #region Nested type: FileType
 
     enum FileType : byte
