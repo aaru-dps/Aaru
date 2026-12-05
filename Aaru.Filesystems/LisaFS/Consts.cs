@@ -82,6 +82,17 @@ public sealed partial class LisaFS
     /// <summary>Highest byte offset where a small file map still fits in a page</summary>
     const int SMALLMAP_MAX_OFFSET = 512 - 8 - (SMALLMAP_MAX_INDEX + 1) * 6;
 
+    /// <summary>Blocks taken by a catalog B-tree node</summary>
+    const uint NODE_BLOCKS = 4;
+    /// <summary>Offset of the record count in the descriptor at the end of a catalog node</summary>
+    const int NODE_NKEYS_OFFSET = 0x7F4;
+    /// <summary>Offset of the node kind in the descriptor at the end of a catalog node</summary>
+    const int NODE_KIND_OFFSET = 0x7FE;
+    /// <summary>Offset of the first record offset, the array grows down from here</summary>
+    const int NODE_OFFSETS_OFFSET = 0x7F2;
+    /// <summary>Kind of a catalog node holding records instead of index entries</summary>
+    const byte NODE_KIND_LEAF = 0;
+
 #region Nested type: FileType
 
     enum FileType : byte

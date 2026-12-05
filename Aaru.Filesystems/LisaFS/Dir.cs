@@ -123,26 +123,28 @@ public sealed partial class LisaFS
             return ErrorNumber.NoError;
         }
 
-        byte[] firstCatalogBlock = null;
+        // Lisa OS descends from the root node of the catalog B-tree to its leftmost leaf
+        byte[] firstCatalogBlock = FindFirstCatalogLeaf();
 
         // Search for the first sector describing the catalog
-        // While root catalog is not stored in S-Records, probably rest are? (unchecked)
-        // If root catalog is not pointed in MDDF (unchecked) maybe it's always following S-Records File?
-        for(ulong i = 0; i < _device.Info.Sectors; i++)
+        if(firstCatalogBlock == null)
         {
-            errno = ReadLisaSectorTag(i, out byte[] tag);
+            for(ulong i = 0; i < _device.Info.Sectors; i++)
+            {
+                errno = ReadLisaSectorTag(i, out byte[] tag);
 
-            if(errno != ErrorNumber.NoError) continue;
+                if(errno != ErrorNumber.NoError) continue;
 
-            DecodeTag(tag, out LisaTag.PriamTag catTag);
+                DecodeTag(tag, out LisaTag.PriamTag catTag);
 
-            if(catTag.FileId != FILEID_CATALOG || catTag.RelPage != 0) continue;
+                if(catTag.FileId != FILEID_CATALOG || catTag.RelPage != 0) continue;
 
-            errno = ReadLisaSectors(i, 4, out firstCatalogBlock);
+                errno = ReadLisaSectors(i, NODE_BLOCKS, out firstCatalogBlock);
 
-            if(errno != ErrorNumber.NoError) return errno;
+                if(errno != ErrorNumber.NoError) return errno;
 
-            break;
+                break;
+            }
         }
 
         // Catalog not found
@@ -161,7 +163,9 @@ public sealed partial class LisaFS
 
             if(prevTag.FileId != FILEID_CATALOG) return ErrorNumber.InvalidArgument;
 
-            errno = ReadLisaSectors(prevCatalogPointer + _mddf.mddf_block + _volumePrefix, 4, out firstCatalogBlock);
+            errno = ReadLisaSectors(prevCatalogPointer + _mddf.mddf_block + _volumePrefix,
+                                    NODE_BLOCKS,
+                                    out firstCatalogBlock);
 
             if(errno != ErrorNumber.NoError) return errno;
 
@@ -184,7 +188,7 @@ public sealed partial class LisaFS
             if(nextTag.FileId != FILEID_CATALOG) return ErrorNumber.InvalidArgument;
 
             errno = ReadLisaSectors(nextCatalogPointer + _mddf.mddf_block + _volumePrefix,
-                                    4,
+                                    NODE_BLOCKS,
                                     out byte[] nextCatalogBlock);
 
             if(errno != ErrorNumber.NoError) return errno;
@@ -196,95 +200,125 @@ public sealed partial class LisaFS
         // Foreach catalog block
         foreach(byte[] buf in catalogBlocks)
         {
-            var offset = 0;
+            // Only leaves keep catalog records
+            if(buf[NODE_KIND_OFFSET] != NODE_KIND_LEAF) continue;
 
-            // Traverse all entries
-            while(offset + 64 <= buf.Length)
+            int nkeys = BigEndianBitConverter.ToUInt16(buf, NODE_NKEYS_OFFSET);
 
-                // Catalog block header
+            // Records are found through the offsets array, past them is free space with stale records
+            for(var r = 0; r < nkeys; r++)
             {
-                if(buf[offset + 0x24] == 0x08)
-                    offset += 78;
+                int offsetPosition = NODE_OFFSETS_OFFSET - r * 2;
 
-                // Maybe just garbage? Found in more than 1 disk
-                else if(buf[offset + 0x24] == 0x7C)
-                    offset += 50;
+                if(offsetPosition < 0) break;
 
-                // Apparently reserved to indicate end of catalog?
-                else if(buf[offset + 0x24] == 0xFF)
-                    break;
+                int offset = BigEndianBitConverter.ToUInt16(buf, offsetPosition);
 
-                // Normal entry
-                else if(buf[offset + 0x24] == 0x03 && buf[offset] == 0x24)
+                if(offset + 0x26 > NODE_NKEYS_OFFSET || buf[offset] != 0x24) continue;
+
+                switch(buf[offset + 0x24])
                 {
-                    var entry = new CatalogEntry
+                    // File entry
+                    case 0x03 when offset + 64 <= NODE_NKEYS_OFFSET:
                     {
-                        key_length     = buf[offset],
-                        parentID       = BigEndianBitConverter.ToUInt16(buf, offset + 0x01),
-                        filename       = new byte[E_NAME],
-                        terminator     = buf[offset                                 + 0x23],
-                        entry_type     = buf[offset                                 + 0x24],
-                        entry_type_pad = buf[offset                                 + 0x25],
-                        fileID         = BigEndianBitConverter.ToInt16(buf, offset  + 0x26),
-                        dtc            = BigEndianBitConverter.ToUInt32(buf, offset + 0x28),
-                        dtm            = BigEndianBitConverter.ToUInt32(buf, offset + 0x2C),
-                        length         = BigEndianBitConverter.ToInt32(buf, offset  + 0x30),
-                        physSize       = BigEndianBitConverter.ToInt32(buf, offset  + 0x34),
-                        fsOvrhd        = BigEndianBitConverter.ToUInt16(buf, offset + 0x38),
-                        flags          = BigEndianBitConverter.ToUInt16(buf, offset + 0x3A),
-                        unused         = BigEndianBitConverter.ToUInt32(buf, offset + 0x3C)
-                    };
+                        var entry = new CatalogEntry
+                        {
+                            key_length     = buf[offset],
+                            parentID       = BigEndianBitConverter.ToUInt16(buf, offset + 0x01),
+                            filename       = new byte[E_NAME],
+                            terminator     = buf[offset                                 + 0x23],
+                            entry_type     = buf[offset                                 + 0x24],
+                            entry_type_pad = buf[offset                                 + 0x25],
+                            fileID         = BigEndianBitConverter.ToInt16(buf, offset  + 0x26),
+                            dtc            = BigEndianBitConverter.ToUInt32(buf, offset + 0x28),
+                            dtm            = BigEndianBitConverter.ToUInt32(buf, offset + 0x2C),
+                            length         = BigEndianBitConverter.ToInt32(buf, offset  + 0x30),
+                            physSize       = BigEndianBitConverter.ToInt32(buf, offset  + 0x34),
+                            fsOvrhd        = BigEndianBitConverter.ToUInt16(buf, offset + 0x38),
+                            flags          = BigEndianBitConverter.ToUInt16(buf, offset + 0x3A),
+                            unused         = BigEndianBitConverter.ToUInt32(buf, offset + 0x3C)
+                        };
 
-                    Array.Copy(buf, offset + 0x03, entry.filename, 0, E_NAME);
+                        Array.Copy(buf, offset + 0x03, entry.filename, 0, E_NAME);
 
-                    if(ReadExtentsFile(entry.fileID, out _) == ErrorNumber.NoError)
-                    {
-                        if(!_fileSizeCache.ContainsKey(entry.fileID))
+                        if(ReadExtentsFile(entry.fileID, out _) == ErrorNumber.NoError &&
+                           !_fileSizeCache.ContainsKey(entry.fileID))
                         {
                             _catalogCache.Add(entry);
                             _fileSizeCache.Add(entry.fileID, entry.length);
                         }
+
+                        break;
                     }
 
-                    offset += 64;
-                }
-
-                // Subdirectory entry
-                else if(buf[offset + 0x24] == 0x01 && buf[offset] == 0x24)
-                {
-                    var entry = new CatalogEntry
+                    // Subdirectory entry
+                    case 0x01 when offset + 48 <= NODE_NKEYS_OFFSET:
                     {
-                        key_length     = buf[offset],
-                        parentID       = BigEndianBitConverter.ToUInt16(buf, offset + 0x01),
-                        filename       = new byte[E_NAME],
-                        terminator     = buf[offset                                 + 0x23],
-                        entry_type     = buf[offset                                 + 0x24],
-                        entry_type_pad = buf[offset                                 + 0x25],
-                        fileID         = BigEndianBitConverter.ToInt16(buf, offset  + 0x26),
-                        dtc            = BigEndianBitConverter.ToUInt32(buf, offset + 0x28),
-                        dtm            = BigEndianBitConverter.ToUInt32(buf, offset + 0x2C),
-                        length         = 0,
-                        physSize       = 0,
-                        fsOvrhd        = 0,
-                        flags          = 0,
-                        unused         = 0
-                    };
+                        var entry = new CatalogEntry
+                        {
+                            key_length     = buf[offset],
+                            parentID       = BigEndianBitConverter.ToUInt16(buf, offset + 0x01),
+                            filename       = new byte[E_NAME],
+                            terminator     = buf[offset                                 + 0x23],
+                            entry_type     = buf[offset                                 + 0x24],
+                            entry_type_pad = buf[offset                                 + 0x25],
+                            fileID         = BigEndianBitConverter.ToInt16(buf, offset  + 0x26),
+                            dtc            = BigEndianBitConverter.ToUInt32(buf, offset + 0x28),
+                            dtm            = BigEndianBitConverter.ToUInt32(buf, offset + 0x2C)
+                        };
 
-                    Array.Copy(buf, offset + 0x03, entry.filename, 0, E_NAME);
+                        Array.Copy(buf, offset + 0x03, entry.filename, 0, E_NAME);
 
-                    if(!_directoryDtcCache.ContainsKey(entry.fileID))
+                        if(_directoryDtcCache.ContainsKey(entry.fileID)) break;
+
                         _directoryDtcCache.Add(entry.fileID, DateHandlers.LisaToDateTime(entry.dtc));
+                        _catalogCache.Add(entry);
 
-                    _catalogCache.Add(entry);
+                        break;
+                    }
 
-                    offset += 48;
+                    // Thread records and anything else carry no entry to list
                 }
-                else
-                    break;
             }
         }
 
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>Reads the leftmost leaf of the catalog B-tree, descending from the root node in the MDDF</summary>
+    /// <returns>The leaf node, or <c>null</c> if the tree cannot be followed.</returns>
+    byte[] FindFirstCatalogLeaf()
+    {
+        ulong page = _mddf.root_page;
+
+        // Lisa OS keeps a path of at most 16 nodes
+        for(var depth = 0; depth < 16; depth++)
+        {
+            ulong sector = page + _mddf.mddf_block + _volumePrefix;
+
+            if(sector + NODE_BLOCKS > _device.Info.Sectors) return null;
+
+            if(ReadLisaSectorTag(sector, out byte[] tag) != ErrorNumber.NoError) return null;
+
+            DecodeTag(tag, out LisaTag.PriamTag nodeTag);
+
+            if(nodeTag.FileId != FILEID_CATALOG) return null;
+
+            if(ReadLisaSectors(sector, NODE_BLOCKS, out byte[] node) != ErrorNumber.NoError) return null;
+
+            if(node[NODE_KIND_OFFSET] == NODE_KIND_LEAF) return node;
+
+            if(BigEndianBitConverter.ToUInt16(node, NODE_NKEYS_OFFSET) == 0) return null;
+
+            // Index records start with the page of the node they lead to
+            int offset = BigEndianBitConverter.ToUInt16(node, NODE_OFFSETS_OFFSET);
+
+            if(offset + 4 > NODE_NKEYS_OFFSET) return null;
+
+            page = BigEndianBitConverter.ToUInt32(node, offset);
+        }
+
+        return null;
     }
 
     ErrorNumber StatDir(short dirId, out FileEntryInfo stat)
