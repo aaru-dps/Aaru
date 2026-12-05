@@ -111,7 +111,6 @@ public sealed partial class LisaFS : IReadOnlyFilesystem
     /// <inheritdoc />
     public string Author => Authors.NataliaPortillo;
 
-    // TODO: Implement Lisa 7/7 namespace (needs decoding {!CATALOG} file)
     /// <inheritdoc />
     public IEnumerable<(string name, Type type, string description)> SupportedOptions => [];
 
@@ -122,7 +121,7 @@ public sealed partial class LisaFS : IReadOnlyFilesystem
             "workshop", "Filenames as shown by the Lisa Pascal Workshop (default)"
         },
         {
-            "office", "Filenames as shown by the Lisa Office System (not yet implemented)"
+            "office", "Documents, tools and folders as shown by the Lisa Office System"
         }
     };
 

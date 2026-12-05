@@ -54,6 +54,21 @@ public sealed partial class LisaFS
             _device   = imagePlugin;
             _encoding = new LisaRoman();
 
+            switch(@namespace?.ToLowerInvariant())
+            {
+                case null:
+                case "workshop":
+                    _officeNamespace = false;
+
+                    break;
+                case "office":
+                    _officeNamespace = true;
+
+                    break;
+                default:
+                    return ErrorNumber.InvalidArgument;
+            }
+
             // Lisa OS is unable to work on disks without tags.
             // This code is designed like that.
             // However with some effort the code may be modified to ignore them.
@@ -240,6 +255,8 @@ public sealed partial class LisaFS
                 return error;
             }
 
+            if(_officeNamespace) ReadOfficeView();
+
             // If debug, cache system files
             if(_debug)
             {
@@ -338,6 +355,8 @@ public sealed partial class LisaFS
         _interleaved       = false;
         _tagType           = SectorTagType.AppleSonyTag;
         _srecords          = null;
+        _officeDirs        = null;
+        _officeNamespace   = false;
 
         return ErrorNumber.NoError;
     }

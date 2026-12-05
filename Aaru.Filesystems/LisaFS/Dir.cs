@@ -44,13 +44,23 @@ namespace Aaru.Filesystems;
 
 public sealed partial class LisaFS
 {
-    void ReadDir(short dirId, out List<string> contents) =>
+    void ReadDir(short dirId, out List<string> contents)
+    {
+        if(_officeNamespace)
+        {
+            contents = dirId >= 0 && dirId < _officeDirs.Count
+                           ? _officeDirs[dirId].Children.Select(c => c.Name).ToList()
+                           : [];
+
+            return;
+        }
 
         // Do same trick as Mac OS X, replace filesystem '/' with '-',
         // as '-' is the path separator in Lisa OS
         contents = (from entry in _catalogCache
                     where entry.parentID == dirId
                     select StringHandlers.CToString(entry.filename, _encoding).Replace('/', '-')).ToList();
+    }
 
     /// <summary>Reads, interprets and caches the Catalog File</summary>
     ErrorNumber ReadCatalog()
@@ -340,6 +350,21 @@ public sealed partial class LisaFS
             BlockSize  = _mddf.datasize,
             Blocks     = 0
         };
+
+        if(_officeNamespace)
+        {
+            if(dirId < 0 || dirId >= _officeDirs.Count) return ErrorNumber.NoSuchFile;
+
+            OfficeNode dir = _officeDirs[dirId];
+
+            stat.Inode = (ulong)dirId;
+
+            if(dir.Created != default) stat.CreationTime = dir.Created;
+
+            if(dir.Modified != default) stat.LastWriteTime = dir.Modified;
+
+            return ErrorNumber.NoError;
+        }
 
         _directoryDtcCache.TryGetValue(dirId, out DateTime tmp);
         stat.CreationTime = tmp;

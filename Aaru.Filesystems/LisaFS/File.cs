@@ -351,8 +351,8 @@ public sealed partial class LisaFS
 
                 return ErrorNumber.NoError;
 
-            // Only V3 supports subdirectories
-            case > 1 when _mddf.fsversion != LISA_V3:
+            // Only V3 supports subdirectories, the Office System has folders on every version
+            case > 1 when _mddf.fsversion != LISA_V3 && !_officeNamespace:
                 return ErrorNumber.NotSupported;
         }
 
@@ -401,6 +401,8 @@ public sealed partial class LisaFS
                 return ErrorNumber.NoError;
             }
         }
+
+        if(_officeNamespace) return LookupOfficePath(pathElements, out fileId, out isDir);
 
         for(var lvl = 0; lvl < pathElements.Length; lvl++)
         {
