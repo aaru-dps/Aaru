@@ -74,7 +74,11 @@ public sealed partial class Blu
     /// <inheritdoc />
 
     // ReSharper disable once ArrayWithDefaultValuesInitialization
-    public IEnumerable<SectorTagType> SupportedSectorTags => [SectorTagType.AppleSonyTag, SectorTagType.AppleWidgetTag];
+    public IEnumerable<SectorTagType> SupportedSectorTags =>
+    [
+        SectorTagType.AppleSonyTag, SectorTagType.AppleProfileTag, SectorTagType.AppleWidgetTag,
+        SectorTagType.PriamDataTowerTag
+    ];
 
     /// <inheritdoc />
     public IEnumerable<MediaType> SupportedMediaTypes =>

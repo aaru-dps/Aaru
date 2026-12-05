@@ -48,7 +48,7 @@ public sealed partial class Blu : IWritableImage, IVerifiableSectorsImage
     int          _bptag;
     BluHeader    _imageHeader;
     ImageInfo    _imageInfo;
-    /// <summary>Type the tags are reported as: Widget headers on Widgets, Sony tags (whatever their size) otherwise</summary>
+    /// <summary>Type the tags are reported as: the format of the media, Sony tags (whatever their size) if unknown</summary>
     SectorTagType _tagType;
     FileStream    _writingStream;
 

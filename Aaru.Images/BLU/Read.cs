@@ -146,10 +146,15 @@ public sealed partial class Blu
 
         _imageInfo.MetadataMediaType = MetadataMediaType.BlockMedia;
 
-        // A Widget keeps the header the Lisa OS writes after the data of its blocks
-        _tagType = _imageInfo.MediaType == MediaType.AppleWidget && _bptag == 20
-                       ? SectorTagType.AppleWidgetTag
-                       : SectorTagType.AppleSonyTag;
+        // Tags are reported in the format of the media: the header the Lisa OS writes after the data of the blocks of a
+        // Widget, Profile or Priam tags; tags of other drives in no known format, as Sony tags
+        _tagType = _imageInfo.MediaType switch
+                   {
+                       MediaType.AppleWidget when _bptag == 20    => SectorTagType.AppleWidgetTag,
+                       MediaType.AppleProfile when _bptag == 20   => SectorTagType.AppleProfileTag,
+                       MediaType.PriamDataTower when _bptag == 24 => SectorTagType.PriamDataTowerTag,
+                       _                                          => SectorTagType.AppleSonyTag
+                   };
 
         if(_bptag > 0) _imageInfo.ReadableSectorTags.Add(_tagType);
 
