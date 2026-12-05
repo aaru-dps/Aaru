@@ -139,12 +139,11 @@ public sealed partial class LisaFS
         file.filenameLen = sector[0];
         file.filename    = new byte[file.filenameLen];
         Array.Copy(sector, 0x01, file.filename, 0, file.filenameLen);
-        file.version             = BigEndianBitConverter.ToUInt16(sector, 0x20);
+        file.filename_pad        = sector[0x21];
         file.unique_id           = BigEndianBitConverter.ToUInt64(sector, 0x22);
-        file.unknown2            = sector[0x2A];
-        file.etype               = sector[0x2B];
+        file.version             = BigEndianBitConverter.ToUInt16(sector, 0x2A);
         file.ftype               = (FileType)sector[0x2C];
-        file.unknown3            = sector[0x2D];
+        file.ftype_pad           = sector[0x2D];
         file.dtc                 = BigEndianBitConverter.ToUInt32(sector, 0x2E);
         file.dta                 = BigEndianBitConverter.ToUInt32(sector, 0x32);
         file.dtm                 = BigEndianBitConverter.ToUInt32(sector, 0x36);
@@ -172,8 +171,8 @@ public sealed partial class LisaFS
         file.password_length     = sector[0x62];
         file.password            = new byte[8];
         Array.Copy(sector, 0x63, file.password, 0, 8);
-        file.parent_id     = BigEndianBitConverter.ToUInt16(sector, 0x6B);
-        file.parent_id_pad = sector[0x6D];
+        file.password_pad  = sector[0x6B];
+        file.parent_id     = BigEndianBitConverter.ToUInt16(sector, 0x6C);
         file.fs_overhead   = BigEndianBitConverter.ToUInt16(sector, 0x6E);
         file.hint_padding  = new byte[16];
         Array.Copy(sector, 0x70, file.hint_padding, 0, 16);
@@ -230,10 +229,7 @@ public sealed partial class LisaFS
 
         AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].version = 0x{1:X4}",    fileId, file.version);
         AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].unique_id = 0x{1:X16}", fileId, file.unique_id);
-        AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].unknown2 = 0x{1:X2}",   fileId, file.unknown2);
-        AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].etype = 0x{1:X2}",      fileId, file.etype);
         AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].ftype = {1}",           fileId, file.ftype);
-        AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].unknown3 = 0x{1:X2}",   fileId, file.unknown3);
         AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].dtc = {1}",             fileId, file.dtc);
         AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].dta = {1}",             fileId, file.dta);
         AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].dtm = {1}",             fileId, file.dtm);
@@ -268,7 +264,7 @@ public sealed partial class LisaFS
         AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].password = {1}", fileId, _encoding.GetString(file.password));
 
         AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].parent_id = {1}",          fileId, file.parent_id);
-        AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].parent_id_pad = 0x{1:X2}", fileId, file.parent_id_pad);
+        AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].password_pad = 0x{1:X2}",  fileId, file.password_pad);
         AaruLogging.Debug(MODULE_NAME, "ExtentFile[{0}].fs_overhead = {1}",        fileId, file.fs_overhead);
 
         AaruLogging.Debug(MODULE_NAME,

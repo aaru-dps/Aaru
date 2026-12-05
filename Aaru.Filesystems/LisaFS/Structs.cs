@@ -147,18 +147,16 @@ public sealed partial class LisaFS
         public byte     filenameLen;
         /// <summary>0x01, filename</summary>
         public byte[]   filename;
-        /// <summary>0x20, file format version</summary>
-        public ushort   version;
+        /// <summary>0x21, padding after the filename</summary>
+        public byte     filename_pad;
         /// <summary>0x22, unique identifier</summary>
         public ulong    unique_id;
-        /// <summary>0x2A, unknown</summary>
-        public byte     unknown2;
-        /// <summary>0x2B, entry type? gets modified</summary>
-        public byte     etype;
+        /// <summary>0x2A, file format version</summary>
+        public ushort   version;
         /// <summary>0x2C, file type</summary>
         public FileType ftype;
-        /// <summary>0x2D, unknown</summary>
-        public byte     unknown3;
+        /// <summary>0x2D, padding after the file type</summary>
+        public byte     ftype_pad;
         /// <summary>0x2E, creation time</summary>
         public uint     dtc;
         /// <summary>0x32, last access time</summary>
@@ -211,10 +209,10 @@ public sealed partial class LisaFS
         public byte     password_length;
         /// <summary>0x63, 8 bytes, scrambled password</summary>
         public byte[]   password;
-        /// <summary>0x6B, identifier of parent directory object</summary>
+        /// <summary>0x6B, padding after the password</summary>
+        public byte     password_pad;
+        /// <summary>0x6C, identifier of parent directory object</summary>
         public ushort   parent_id;
-        /// <summary>0x6D, padding before fs overhead</summary>
-        public byte     parent_id_pad;
         /// <summary>0x6E, filesystem overhead</summary>
         public ushort   fs_overhead;
         /// <summary>0x70, padding before file length fields</summary>
