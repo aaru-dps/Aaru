@@ -399,7 +399,8 @@ public sealed partial class LisaFS
 
         for(var lvl = 0; lvl < pathElements.Length; lvl++)
         {
-            string wantedFilename = pathElements[0].Replace('-', '/');
+            string wantedFilename = pathElements[lvl].Replace('-', '/');
+            var    found          = false;
 
             foreach(CatalogEntry entry in _catalogCache)
             {
@@ -412,16 +413,18 @@ public sealed partial class LisaFS
 
                 fileId = entry.fileID;
                 isDir  = entry.entry_type == 0x01;
+                found  = true;
 
-                // Not last path element, and it's not a directory
-                if(lvl != pathElements.Length - 1 && !isDir) return ErrorNumber.NotDirectory;
-
-                // Arrived last path element
-                if(lvl == pathElements.Length - 1) return ErrorNumber.NoError;
+                break;
             }
+
+            if(!found) return ErrorNumber.NoSuchFile;
+
+            // Not last path element, and it's not a directory
+            if(lvl != pathElements.Length - 1 && !isDir) return ErrorNumber.NotDirectory;
         }
 
-        return ErrorNumber.NoSuchFile;
+        return ErrorNumber.NoError;
     }
 
 #region IReadOnlyFilesystem Members
