@@ -198,8 +198,12 @@ public sealed partial class Blu
             return false;
         }
 
-        _writingStream.Seek(longSectorSize + (long)sectorAddress * longSectorSize, SeekOrigin.Begin);
-        _writingStream.Write(data, 0, data.Length);
+        // Every block keeps its tag after its data
+        for(uint i = 0; i < length; i++)
+        {
+            _writingStream.Seek(longSectorSize + (long)(sectorAddress + i) * longSectorSize, SeekOrigin.Begin);
+            _writingStream.Write(data, (int)(i * 512), 512);
+        }
 
         ErrorMessage = "";
 
@@ -408,7 +412,7 @@ public sealed partial class Blu
 
             newTag ??= new byte[longSectorSize - 512];
 
-            _writingStream.Seek(longSectorSize + (long)sectorAddress * longSectorSize, SeekOrigin.Begin);
+            _writingStream.Seek(longSectorSize + (long)(sectorAddress + i) * longSectorSize, SeekOrigin.Begin);
             _writingStream.Write(data,   (int)(givenSectorSize * i), 512);
             _writingStream.Write(newTag, 0,                          newTag.Length);
         }
