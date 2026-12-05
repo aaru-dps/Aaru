@@ -97,6 +97,8 @@ public sealed partial class LisaFS
 
     ulong ResolveSectorAddress(ulong sectorAddress)
     {
+        if(_interleaved) sectorAddress = InterleaveBlock(sectorAddress, _device.Info.Sectors);
+
         if(_twiggyBadBlockMap != null && _twiggyBadBlockMap.TryGetValue(sectorAddress, out ulong remappedSector))
             return remappedSector;
 
@@ -121,7 +123,7 @@ public sealed partial class LisaFS
     {
         buffer = null;
 
-        if(_twiggyBadBlockMap == null || _twiggyBadBlockMap.Count == 0)
+        if(!_interleaved && (_twiggyBadBlockMap == null || _twiggyBadBlockMap.Count == 0))
             return _device.ReadSectors(sectorAddress, false, length, out buffer, out _);
 
         buffer = new byte[length * _device.Info.SectorSize];
@@ -142,7 +144,7 @@ public sealed partial class LisaFS
     {
         buffer = null;
 
-        if(_twiggyBadBlockMap == null || _twiggyBadBlockMap.Count == 0)
+        if(!_interleaved && (_twiggyBadBlockMap == null || _twiggyBadBlockMap.Count == 0))
             return _device.ReadSectorsTag(sectorAddress, false, length, _tagType, out buffer);
 
         buffer = new byte[length * (uint)_devTagSize];

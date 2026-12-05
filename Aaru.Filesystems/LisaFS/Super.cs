@@ -72,270 +72,244 @@ public sealed partial class LisaFS
                 return ErrorNumber.InOutError;
             }
 
-            // MDDF cannot be at end of device, of course
-            _volumePrefix = _device.Info.Sectors;
-
-            // LisaOS searches sectors until tag tells MDDF resides there, so we'll search 100 sectors
-            for(ulong i = 0; i < 100; i++)
+            // LisaOS searches sectors until tag tells MDDF resides there, in the order its driver keeps the blocks
+            if(!FindMddf(_device,
+                         _tagType,
+                         out _interleaved,
+                         out _,
+                         out int volumePrefix,
+                         out byte[] sector,
+                         out _devTagSize) ||
+               volumePrefix < 0)
             {
-                ErrorNumber errno = _device.ReadSectorTag(i, false, _tagType, out byte[] tag);
+                AaruLogging.Debug(MODULE_NAME, Localization.Not_a_Lisa_filesystem);
 
-                if(errno != ErrorNumber.NoError) continue;
+                return ErrorNumber.NotSupported;
+            }
 
-                DecodeTag(tag, out LisaTag.PriamTag searchTag);
+            _volumePrefix = (ulong)volumePrefix;
 
-                AaruLogging.Debug(MODULE_NAME, Localization.Sector_0_file_ID_1, i, searchTag.FileId);
+            _mddf = new MDDF();
+            var pString = new byte[33];
 
-                if(_volumePrefix == _device.Info.Sectors && searchTag.FileId == FILEID_LOADER_SIGNED)
-                    _volumePrefix = i - 1;
+            _mddf.fsversion = BigEndianBitConverter.ToUInt16(sector, 0x00);
+            _mddf.volid     = BigEndianBitConverter.ToUInt64(sector, 0x02);
+            _mddf.volnum    = BigEndianBitConverter.ToUInt16(sector, 0x0A);
+            Array.Copy(sector, 0x0C, pString, 0, 33);
+            _mddf.volname     = StringHandlers.PascalToString(pString, _encoding);
+            _mddf.volname_pad = sector[0x2D];
+            Array.Copy(sector, 0x2E, pString, 0, 33);
 
-                if(searchTag.FileId != FILEID_MDDF) continue;
+            // Prevent garbage
+            _mddf.password          = pString[0] <= 32 ? StringHandlers.PascalToString(pString, _encoding) : "";
+            _mddf.password_pad      = sector[0x4F];
+            _mddf.machine_id        = BigEndianBitConverter.ToUInt32(sector, 0x50);
+            _mddf.master_machine_id = BigEndianBitConverter.ToUInt32(sector, 0x54);
+            var lisaTime = BigEndianBitConverter.ToUInt32(sector, 0x58);
+            _mddf.dtvc                         = DateHandlers.LisaToDateTime(lisaTime);
+            lisaTime                           = BigEndianBitConverter.ToUInt32(sector, 0x5C);
+            _mddf.dtcc                         = DateHandlers.LisaToDateTime(lisaTime);
+            lisaTime                           = BigEndianBitConverter.ToUInt32(sector, 0x60);
+            _mddf.dtvb                         = DateHandlers.LisaToDateTime(lisaTime);
+            lisaTime                           = BigEndianBitConverter.ToUInt32(sector, 0x64);
+            _mddf.dtvs                         = DateHandlers.LisaToDateTime(lisaTime);
+            _mddf.copy_thread                  = BigEndianBitConverter.ToUInt32(sector, 0x68);
+            _mddf.mddf_block                   = BigEndianBitConverter.ToUInt32(sector, 0x6C);
+            _mddf.volsize_minus_one            = BigEndianBitConverter.ToUInt32(sector, 0x70);
+            _mddf.volsize_minus_mddf_minus_one = BigEndianBitConverter.ToUInt32(sector, 0x74);
+            _mddf.vol_size                     = BigEndianBitConverter.ToUInt32(sector, 0x78);
+            _mddf.blocksize                    = BigEndianBitConverter.ToUInt16(sector, 0x7C);
+            _mddf.datasize                     = BigEndianBitConverter.ToUInt16(sector, 0x7E);
+            _mddf.unknown4                     = BigEndianBitConverter.ToUInt16(sector, 0x80);
+            _mddf.unknown5                     = BigEndianBitConverter.ToUInt32(sector, 0x82);
+            _mddf.unknown6                     = BigEndianBitConverter.ToUInt32(sector, 0x86);
+            _mddf.clustersize                  = BigEndianBitConverter.ToUInt16(sector, 0x8A);
+            _mddf.fs_size                      = BigEndianBitConverter.ToUInt32(sector, 0x8C);
+            _mddf.unknown7                     = BigEndianBitConverter.ToUInt32(sector, 0x90);
+            _mddf.srec_ptr                     = BigEndianBitConverter.ToUInt32(sector, 0x94);
+            _mddf.slist_packing                = BigEndianBitConverter.ToUInt16(sector, 0x98);
+            _mddf.srec_len                     = BigEndianBitConverter.ToUInt16(sector, 0x9A);
+            _mddf.first_file                   = BigEndianBitConverter.ToUInt16(sector, 0x9C);
+            _mddf.empty_file                   = BigEndianBitConverter.ToUInt16(sector, 0x9E);
+            _mddf.maxfiles                     = BigEndianBitConverter.ToUInt16(sector, 0xA0);
+            _mddf.hintsize                     = BigEndianBitConverter.ToUInt16(sector, 0xA2);
+            _mddf.leader_offset                = BigEndianBitConverter.ToUInt16(sector, 0xA4);
+            _mddf.leader_pages                 = BigEndianBitConverter.ToUInt16(sector, 0xA6);
+            _mddf.flabel_offset                = BigEndianBitConverter.ToUInt16(sector, 0xA8);
+            _mddf.unusedi1                     = BigEndianBitConverter.ToUInt16(sector, 0xAA);
+            _mddf.map_offset                   = BigEndianBitConverter.ToUInt16(sector, 0xAC);
+            _mddf.map_size                     = BigEndianBitConverter.ToUInt16(sector, 0xAE);
+            _mddf.filecount                    = BigEndianBitConverter.ToUInt16(sector, 0xB0);
+            _mddf.unusedl1                     = BigEndianBitConverter.ToUInt32(sector, 0xB2);
+            _mddf.freestart                    = BigEndianBitConverter.ToUInt32(sector, 0xB6);
+            _mddf.freecount                    = BigEndianBitConverter.ToUInt32(sector, 0xBA);
+            _mddf.rootmaxentries               = BigEndianBitConverter.ToUInt16(sector, 0xBE);
+            _mddf.mountinfo                    = BigEndianBitConverter.ToUInt32(sector, 0xC0);
+            _mddf.overmount_stamp              = BigEndianBitConverter.ToUInt64(sector, 0xC4);
+            _mddf.pmem_id                      = BigEndianBitConverter.ToUInt32(sector, 0xCC);
+            _mddf.pmem_alarm_ref               = BigEndianBitConverter.ToUInt16(sector, 0xD0);
+            _mddf.pmem_parm_mem                = new ushort[32];
 
-                _devTagSize = tag.Length;
-                errno       = _device.ReadSector(i, false, out byte[] sector, out _);
+            for(var j = 0; j < _mddf.pmem_parm_mem.Length; j++)
+                _mddf.pmem_parm_mem[j] = BigEndianBitConverter.ToUInt16(sector, 0xD2 + j * 2);
 
-                if(errno != ErrorNumber.NoError) return errno;
+            _mddf.vol_scavenged   = sector[0x112];
+            _mddf.tbt_copied      = sector[0x113];
+            _mddf.backup_volid    = BigEndianBitConverter.ToUInt64(sector, 0x114);
+            _mddf.result_scavenge = BigEndianBitConverter.ToUInt16(sector, 0x11C);
+            _mddf.smallmap_offset = BigEndianBitConverter.ToUInt16(sector, 0x11E);
+            _mddf.hentry_offset   = BigEndianBitConverter.ToUInt16(sector, 0x120);
+            _mddf.boot_code       = BigEndianBitConverter.ToUInt16(sector, 0x122);
+            _mddf.boot_environ    = BigEndianBitConverter.ToUInt16(sector, 0x124);
+            _mddf.flabel_size     = BigEndianBitConverter.ToUInt16(sector, 0x126);
+            _mddf.fs_overhead     = BigEndianBitConverter.ToUInt16(sector, 0x128);
+            _mddf.oem_id          = BigEndianBitConverter.ToUInt32(sector, 0x12A);
+            _mddf.root_page       = BigEndianBitConverter.ToUInt32(sector, 0x12E);
+            _mddf.tree_depth      = BigEndianBitConverter.ToUInt16(sector, 0x132);
+            _mddf.node_id         = BigEndianBitConverter.ToUInt16(sector, 0x134);
+            _mddf.vol_seq_no      = BigEndianBitConverter.ToUInt16(sector, 0x136);
+            _mddf.vol_mounted     = sector[0x138];
 
-                _mddf = new MDDF();
-                var pString = new byte[33];
+            // Check MDDF version
+            switch(_mddf.fsversion)
+            {
+                case LISA_V1:
+                    AaruLogging.Debug(MODULE_NAME, Localization.Mounting_LisaFS_v1);
 
-                _mddf.fsversion = BigEndianBitConverter.ToUInt16(sector, 0x00);
-                _mddf.volid     = BigEndianBitConverter.ToUInt64(sector, 0x02);
-                _mddf.volnum    = BigEndianBitConverter.ToUInt16(sector, 0x0A);
-                Array.Copy(sector, 0x0C, pString, 0, 33);
-                _mddf.volname     = StringHandlers.PascalToString(pString, _encoding);
-                _mddf.volname_pad = sector[0x2D];
-                Array.Copy(sector, 0x2E, pString, 0, 33);
+                    break;
+                case LISA_V2:
+                    AaruLogging.Debug(MODULE_NAME, Localization.Mounting_LisaFS_v2);
 
-                // Prevent garbage
-                _mddf.password          = pString[0] <= 32 ? StringHandlers.PascalToString(pString, _encoding) : "";
-                _mddf.password_pad      = sector[0x4F];
-                _mddf.machine_id        = BigEndianBitConverter.ToUInt32(sector, 0x50);
-                _mddf.master_machine_id = BigEndianBitConverter.ToUInt32(sector, 0x54);
-                var lisaTime = BigEndianBitConverter.ToUInt32(sector, 0x58);
-                _mddf.dtvc                         = DateHandlers.LisaToDateTime(lisaTime);
-                lisaTime                           = BigEndianBitConverter.ToUInt32(sector, 0x5C);
-                _mddf.dtcc                         = DateHandlers.LisaToDateTime(lisaTime);
-                lisaTime                           = BigEndianBitConverter.ToUInt32(sector, 0x60);
-                _mddf.dtvb                         = DateHandlers.LisaToDateTime(lisaTime);
-                lisaTime                           = BigEndianBitConverter.ToUInt32(sector, 0x64);
-                _mddf.dtvs                         = DateHandlers.LisaToDateTime(lisaTime);
-                _mddf.copy_thread                  = BigEndianBitConverter.ToUInt32(sector, 0x68);
-                _mddf.mddf_block                   = BigEndianBitConverter.ToUInt32(sector, 0x6C);
-                _mddf.volsize_minus_one            = BigEndianBitConverter.ToUInt32(sector, 0x70);
-                _mddf.volsize_minus_mddf_minus_one = BigEndianBitConverter.ToUInt32(sector, 0x74);
-                _mddf.vol_size                     = BigEndianBitConverter.ToUInt32(sector, 0x78);
-                _mddf.blocksize                    = BigEndianBitConverter.ToUInt16(sector, 0x7C);
-                _mddf.datasize                     = BigEndianBitConverter.ToUInt16(sector, 0x7E);
-                _mddf.unknown4                     = BigEndianBitConverter.ToUInt16(sector, 0x80);
-                _mddf.unknown5                     = BigEndianBitConverter.ToUInt32(sector, 0x82);
-                _mddf.unknown6                     = BigEndianBitConverter.ToUInt32(sector, 0x86);
-                _mddf.clustersize                  = BigEndianBitConverter.ToUInt16(sector, 0x8A);
-                _mddf.fs_size                      = BigEndianBitConverter.ToUInt32(sector, 0x8C);
-                _mddf.unknown7                     = BigEndianBitConverter.ToUInt32(sector, 0x90);
-                _mddf.srec_ptr                     = BigEndianBitConverter.ToUInt32(sector, 0x94);
-                _mddf.slist_packing                = BigEndianBitConverter.ToUInt16(sector, 0x98);
-                _mddf.srec_len                     = BigEndianBitConverter.ToUInt16(sector, 0x9A);
-                _mddf.first_file                   = BigEndianBitConverter.ToUInt16(sector, 0x9C);
-                _mddf.empty_file                   = BigEndianBitConverter.ToUInt16(sector, 0x9E);
-                _mddf.maxfiles                     = BigEndianBitConverter.ToUInt16(sector, 0xA0);
-                _mddf.hintsize                     = BigEndianBitConverter.ToUInt16(sector, 0xA2);
-                _mddf.leader_offset                = BigEndianBitConverter.ToUInt16(sector, 0xA4);
-                _mddf.leader_pages                 = BigEndianBitConverter.ToUInt16(sector, 0xA6);
-                _mddf.flabel_offset                = BigEndianBitConverter.ToUInt16(sector, 0xA8);
-                _mddf.unusedi1                     = BigEndianBitConverter.ToUInt16(sector, 0xAA);
-                _mddf.map_offset                   = BigEndianBitConverter.ToUInt16(sector, 0xAC);
-                _mddf.map_size                     = BigEndianBitConverter.ToUInt16(sector, 0xAE);
-                _mddf.filecount                    = BigEndianBitConverter.ToUInt16(sector, 0xB0);
-                _mddf.unusedl1                     = BigEndianBitConverter.ToUInt32(sector, 0xB2);
-                _mddf.freestart                    = BigEndianBitConverter.ToUInt32(sector, 0xB6);
-                _mddf.freecount                    = BigEndianBitConverter.ToUInt32(sector, 0xBA);
-                _mddf.rootmaxentries               = BigEndianBitConverter.ToUInt16(sector, 0xBE);
-                _mddf.mountinfo                    = BigEndianBitConverter.ToUInt32(sector, 0xC0);
-                _mddf.overmount_stamp              = BigEndianBitConverter.ToUInt64(sector, 0xC4);
-                _mddf.pmem_id                      = BigEndianBitConverter.ToUInt32(sector, 0xCC);
-                _mddf.pmem_alarm_ref               = BigEndianBitConverter.ToUInt16(sector, 0xD0);
-                _mddf.pmem_parm_mem                = new ushort[32];
+                    break;
+                case LISA_V3:
+                    AaruLogging.Debug(MODULE_NAME, Localization.Mounting_LisaFS_v3);
 
-                for(var j = 0; j < _mddf.pmem_parm_mem.Length; j++)
-                    _mddf.pmem_parm_mem[j] = BigEndianBitConverter.ToUInt16(sector, 0xD2 + j * 2);
+                    break;
+                default:
+                    AaruLogging.Error(Localization.Cannot_mount_LisaFS_version_0, _mddf.fsversion.ToString());
 
-                _mddf.vol_scavenged   = sector[0x112];
-                _mddf.tbt_copied      = sector[0x113];
-                _mddf.backup_volid    = BigEndianBitConverter.ToUInt64(sector, 0x114);
-                _mddf.result_scavenge = BigEndianBitConverter.ToUInt16(sector, 0x11C);
-                _mddf.smallmap_offset = BigEndianBitConverter.ToUInt16(sector, 0x11E);
-                _mddf.hentry_offset   = BigEndianBitConverter.ToUInt16(sector, 0x120);
-                _mddf.boot_code       = BigEndianBitConverter.ToUInt16(sector, 0x122);
-                _mddf.boot_environ    = BigEndianBitConverter.ToUInt16(sector, 0x124);
-                _mddf.flabel_size     = BigEndianBitConverter.ToUInt16(sector, 0x126);
-                _mddf.fs_overhead     = BigEndianBitConverter.ToUInt16(sector, 0x128);
-                _mddf.oem_id          = BigEndianBitConverter.ToUInt32(sector, 0x12A);
-                _mddf.root_page       = BigEndianBitConverter.ToUInt32(sector, 0x12E);
-                _mddf.tree_depth      = BigEndianBitConverter.ToUInt16(sector, 0x132);
-                _mddf.node_id         = BigEndianBitConverter.ToUInt16(sector, 0x134);
-                _mddf.vol_seq_no      = BigEndianBitConverter.ToUInt16(sector, 0x136);
-                _mddf.vol_mounted     = sector[0x138];
+                    return ErrorNumber.NotSupported;
+            }
 
-                // Check that the MDDF is correct
-                if(_mddf.mddf_block       != i - _volumePrefix                                  ||
-                   _mddf.vol_size         > _device.Info.Sectors                                ||
-                   _mddf.vol_size - 1     != _mddf.volsize_minus_one                            ||
-                   _mddf.vol_size - i - 1 != _mddf.volsize_minus_mddf_minus_one - _volumePrefix ||
-                   _mddf.datasize         > _mddf.blocksize                                     ||
-                   _mddf.blocksize        < _device.Info.SectorSize                             ||
-                   _mddf.datasize         != _device.Info.SectorSize)
+            // Initialize caches
+            _extentCache     = new Dictionary<short, ExtentFile>();
+            _systemFileCache = new Dictionary<short, byte[]>();
+            _fileCache       = new Dictionary<short, byte[]>();
+
+            //catalogCache = new Dictionary<short, List<CatalogEntry>>();
+            _fileSizeCache = new Dictionary<short, int>();
+
+            _mounted = true;
+
+            options ??= GetDefaultOptions();
+
+            if(options.TryGetValue("debug", out string debugString)) bool.TryParse(debugString, out _debug);
+
+            if(_debug) _printedExtents = [];
+
+            InitializeTwiggyBadBlockMap();
+
+            // Read the S-Records file
+            ErrorNumber error = ReadSRecords();
+
+            if(error != ErrorNumber.NoError)
+            {
+                AaruLogging.Error(Localization.Error_0_reading_S_Records_file, error);
+
+                return error;
+            }
+
+            _directoryDtcCache = new Dictionary<short, DateTime>
+            {
                 {
-                    AaruLogging.Debug(MODULE_NAME, Localization.Incorrect_MDDF_found);
-
-                    return ErrorNumber.InvalidArgument;
+                    DIRID_ROOT, _mddf.dtcc
                 }
+            };
 
-                // Check MDDF version
-                switch(_mddf.fsversion)
-                {
-                    case LISA_V1:
-                        AaruLogging.Debug(MODULE_NAME, Localization.Mounting_LisaFS_v1);
+            // Read the Catalog File
+            error = ReadCatalog();
 
-                        break;
-                    case LISA_V2:
-                        AaruLogging.Debug(MODULE_NAME, Localization.Mounting_LisaFS_v2);
+            if(error != ErrorNumber.NoError)
+            {
+                AaruLogging.Debug(MODULE_NAME, Localization.Cannot_read_Catalog_File_error_0, error.ToString());
 
-                        break;
-                    case LISA_V3:
-                        AaruLogging.Debug(MODULE_NAME, Localization.Mounting_LisaFS_v3);
+                _mounted = false;
 
-                        break;
-                    default:
-                        AaruLogging.Error(Localization.Cannot_mount_LisaFS_version_0, _mddf.fsversion.ToString());
+                return error;
+            }
 
-                        return ErrorNumber.NotSupported;
-                }
-
-                // Initialize caches
-                _extentCache     = new Dictionary<short, ExtentFile>();
-                _systemFileCache = new Dictionary<short, byte[]>();
-                _fileCache       = new Dictionary<short, byte[]>();
-
-                //catalogCache = new Dictionary<short, List<CatalogEntry>>();
-                _fileSizeCache = new Dictionary<short, int>();
-
-                _mounted = true;
-
-                options ??= GetDefaultOptions();
-
-                if(options.TryGetValue("debug", out string debugString)) bool.TryParse(debugString, out _debug);
-
-                if(_debug) _printedExtents = [];
-
-                InitializeTwiggyBadBlockMap();
-
-                // Read the S-Records file
-                ErrorNumber error = ReadSRecords();
+            // If debug, cache system files
+            if(_debug)
+            {
+                error = ReadSystemFile(FILEID_BOOT_SIGNED, out _);
 
                 if(error != ErrorNumber.NoError)
                 {
-                    AaruLogging.Error(Localization.Error_0_reading_S_Records_file, error);
-
-                    return error;
-                }
-
-                _directoryDtcCache = new Dictionary<short, DateTime>
-                {
-                    {
-                        DIRID_ROOT, _mddf.dtcc
-                    }
-                };
-
-                // Read the Catalog File
-                error = ReadCatalog();
-
-                if(error != ErrorNumber.NoError)
-                {
-                    AaruLogging.Debug(MODULE_NAME, Localization.Cannot_read_Catalog_File_error_0, error.ToString());
-
+                    AaruLogging.Debug(MODULE_NAME, Localization.Unable_to_read_boot_blocks);
                     _mounted = false;
 
                     return error;
                 }
 
-                // If debug, cache system files
-                if(_debug)
+                error = ReadSystemFile(FILEID_LOADER_SIGNED, out _);
+
+                if(error != ErrorNumber.NoError)
                 {
-                    error = ReadSystemFile(FILEID_BOOT_SIGNED, out _);
+                    AaruLogging.Debug(MODULE_NAME, Localization.Unable_to_read_boot_loader);
+                    _mounted = false;
 
-                    if(error != ErrorNumber.NoError)
-                    {
-                        AaruLogging.Debug(MODULE_NAME, Localization.Unable_to_read_boot_blocks);
-                        _mounted = false;
-
-                        return error;
-                    }
-
-                    error = ReadSystemFile(FILEID_LOADER_SIGNED, out _);
-
-                    if(error != ErrorNumber.NoError)
-                    {
-                        AaruLogging.Debug(MODULE_NAME, Localization.Unable_to_read_boot_loader);
-                        _mounted = false;
-
-                        return error;
-                    }
-
-                    error = ReadSystemFile((short)FILEID_MDDF, out _);
-
-                    if(error != ErrorNumber.NoError)
-                    {
-                        AaruLogging.Debug(MODULE_NAME, Localization.Unable_to_read_MDDF);
-                        _mounted = false;
-
-                        return error;
-                    }
-
-                    error = ReadSystemFile((short)FILEID_BITMAP, out _);
-
-                    if(error != ErrorNumber.NoError)
-                    {
-                        AaruLogging.Debug(MODULE_NAME, Localization.Unable_to_read_volume_bitmap);
-                        _mounted = false;
-
-                        return error;
-                    }
-
-                    error = ReadSystemFile((short)FILEID_SRECORD, out _);
-
-                    if(error != ErrorNumber.NoError)
-                    {
-                        AaruLogging.Debug(MODULE_NAME, Localization.Unable_to_read_S_Records_file);
-                        _mounted = false;
-
-                        return error;
-                    }
+                    return error;
                 }
 
-                // Create XML metadata for mounted filesystem
-                Metadata = new FileSystem();
+                error = ReadSystemFile((short)FILEID_MDDF, out _);
 
-                if(DateTime.Compare(_mddf.dtvb, DateHandlers.LisaToDateTime(0)) > 0) Metadata.BackupDate = _mddf.dtvb;
+                if(error != ErrorNumber.NoError)
+                {
+                    AaruLogging.Debug(MODULE_NAME, Localization.Unable_to_read_MDDF);
+                    _mounted = false;
 
-                Metadata.Clusters    = _mddf.vol_size;
-                Metadata.ClusterSize = (uint)(_mddf.clustersize * _mddf.datasize);
+                    return error;
+                }
 
-                if(DateTime.Compare(_mddf.dtvc, DateHandlers.LisaToDateTime(0)) > 0) Metadata.CreationDate = _mddf.dtvc;
+                error = ReadSystemFile((short)FILEID_BITMAP, out _);
 
-                Metadata.Dirty        = _mddf.vol_mounted != 0;
-                Metadata.Files        = _mddf.filecount;
-                Metadata.FreeClusters = _mddf.freecount;
-                Metadata.Type         = FS_TYPE;
-                Metadata.VolumeName   = _mddf.volname;
-                Metadata.VolumeSerial = $"{_mddf.volid:X16}";
+                if(error != ErrorNumber.NoError)
+                {
+                    AaruLogging.Debug(MODULE_NAME, Localization.Unable_to_read_volume_bitmap);
+                    _mounted = false;
 
-                return ErrorNumber.NoError;
+                    return error;
+                }
+
+                error = ReadSystemFile((short)FILEID_SRECORD, out _);
+
+                if(error != ErrorNumber.NoError)
+                {
+                    AaruLogging.Debug(MODULE_NAME, Localization.Unable_to_read_S_Records_file);
+                    _mounted = false;
+
+                    return error;
+                }
             }
 
-            AaruLogging.Debug(MODULE_NAME, Localization.Not_a_Lisa_filesystem);
+            // Create XML metadata for mounted filesystem
+            Metadata = new FileSystem();
 
-            return ErrorNumber.NotSupported;
+            if(DateTime.Compare(_mddf.dtvb, DateHandlers.LisaToDateTime(0)) > 0) Metadata.BackupDate = _mddf.dtvb;
+
+            Metadata.Clusters    = _mddf.vol_size;
+            Metadata.ClusterSize = (uint)(_mddf.clustersize * _mddf.datasize);
+
+            if(DateTime.Compare(_mddf.dtvc, DateHandlers.LisaToDateTime(0)) > 0) Metadata.CreationDate = _mddf.dtvc;
+
+            Metadata.Dirty        = _mddf.vol_mounted != 0;
+            Metadata.Files        = _mddf.filecount;
+            Metadata.FreeClusters = _mddf.freecount;
+            Metadata.Type         = FS_TYPE;
+            Metadata.VolumeName   = _mddf.volname;
+            Metadata.VolumeSerial = $"{_mddf.volid:X16}";
+
+            return ErrorNumber.NoError;
         }
         catch(Exception ex)
         {
@@ -359,6 +333,7 @@ public sealed partial class LisaFS
         _twiggyBadBlockMap = null;
         _volumePrefix      = 0;
         _devTagSize        = 0;
+        _interleaved       = false;
         _tagType           = SectorTagType.AppleSonyTag;
         _srecords          = null;
 

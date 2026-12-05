@@ -48,6 +48,7 @@ public sealed partial class LisaFS : IReadOnlyFilesystem
     Encoding     _encoding;
     MDDF         _mddf;
     bool         _mounted;
+    bool         _interleaved;
     SRecord[]    _srecords;
     SectorTagType _tagType;
     Dictionary<ulong, ulong> _twiggyBadBlockMap;
