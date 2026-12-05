@@ -32,6 +32,7 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
+using Aaru.CommonTypes.Enums;
 using Aaru.Helpers;
 
 namespace Aaru.Decoders;
@@ -165,6 +166,58 @@ public static class LisaTag
     /// <summary>Decodes tag from any known format</summary>
     /// <param name="tag">Byte array containing raw tag data</param>
     /// <returns>Decoded tag in Priam's format</returns>
+    /// <summary>Decodes the 20-byte header the Lisa OS writes after the data of a Widget block</summary>
+    /// <param name="tag">Widget block header</param>
+    /// <returns>Decoded header, or <c>null</c> if it is not 20 bytes long</returns>
+    public static WidgetTag? DecodeWidgetTag(byte[] tag)
+    {
+        if(tag is not { Length: 20 }) return null;
+
+        var wdTag = new WidgetTag
+        {
+            Flags     = (byte)((tag[0] & 0xF0) >> 4),
+            Version   = (ushort)((tag[0] & 0x0F) << 8 | tag[1]),
+            FileId    = BigEndianBitConverter.ToInt16(tag, 2),
+            ValidChk  = (tag[4] & 0x80) == 0x80,
+            UsedBytes = (ushort)(BigEndianBitConverter.ToUInt16(tag, 4) & 0x7FFF),
+            AbsPage   = (uint)(tag[6]  << 16 | tag[7]  << 8 | tag[8]),
+            RelPage   = (uint)(tag[9]  << 16 | tag[10] << 8 | tag[11]),
+            NextBlock = (uint)(tag[12] << 16 | tag[13] << 8 | tag[14]),
+            PrevBlock = (uint)(tag[15] << 16 | tag[16] << 8 | tag[17]),
+            Volume    = tag[18],
+            Checksum  = tag[19]
+        };
+
+        wdTag.IsLast  = wdTag.NextBlock == 0xFFFFFF;
+        wdTag.IsFirst = wdTag.PrevBlock == 0xFFFFFF;
+
+        return wdTag;
+    }
+
+    /// <summary>Decodes a sector tag of the given type into the Priam DataTower format, which has every field</summary>
+    /// <param name="tag">Sector tag</param>
+    /// <param name="type">
+    ///     Type the image reports the tag as. Images that report every Lisa tag as a Sony tag are decoded by size.
+    /// </param>
+    /// <returns>Decoded tag, or <c>null</c> if it cannot be decoded</returns>
+    public static PriamTag? DecodeTag(byte[] tag, SectorTagType type)
+    {
+        switch(type)
+        {
+            case SectorTagType.AppleWidgetTag:
+                return DecodeWidgetTag(tag)?.ToPriam();
+            case SectorTagType.AppleProfileTag:
+                return DecodeProfileTag(tag)?.ToPriam();
+            case SectorTagType.PriamDataTowerTag:
+                return DecodePriamTag(tag);
+            default:
+                return DecodeTag(tag);
+        }
+    }
+
+    /// <summary>Decodes a sector tag into the Priam DataTower format, telling its format by its size</summary>
+    /// <param name="tag">Sector tag: 12 bytes for Sony, 20 for Profile, 24 for Priam DataTower</param>
+    /// <returns>Decoded tag, or <c>null</c> if it cannot be decoded</returns>
     public static PriamTag? DecodeTag(byte[] tag)
     {
         if(tag == null) return null;
@@ -299,6 +352,24 @@ public static class LisaTag
             Volume    = Volume
         };
 
+        /// <summary>Converts this tag to Apple Widget format</summary>
+        public WidgetTag ToWidget() => new()
+        {
+            AbsPage   = AbsPage,
+            Checksum  = Checksum,
+            FileId    = FileId,
+            Flags     = (byte)((Kind & 0x03) << 2 | Reserved >> 4 & 0x03),
+            IsFirst   = IsFirst,
+            IsLast    = IsLast,
+            NextBlock = IsLast ? 0xFFFFFF : NextBlock  & 0xFFFFFF,
+            PrevBlock = IsFirst ? 0xFFFFFF : PrevBlock & 0xFFFFFF,
+            RelPage   = RelPage,
+            UsedBytes = UsedBytes,
+            ValidChk  = ValidChk,
+            Version   = (ushort)(Version & 0x0FFF),
+            Volume    = Volume
+        };
+
         /// <summary>Gets a byte array representation of this tag</summary>
         public byte[] GetBytes()
         {
@@ -400,6 +471,24 @@ public static class LisaTag
             Volume    = Volume
         };
 
+        /// <summary>Converts this tag to Apple Widget format</summary>
+        public WidgetTag ToWidget() => new()
+        {
+            AbsPage   = AbsPage,
+            Checksum  = Checksum,
+            FileId    = FileId,
+            Flags     = (byte)((Kind & 0x03) << 2 | Reserved >> 4 & 0x03),
+            IsFirst   = IsFirst,
+            IsLast    = IsLast,
+            NextBlock = IsLast ? 0xFFFFFF : NextBlock  & 0xFFFFFF,
+            PrevBlock = IsFirst ? 0xFFFFFF : PrevBlock & 0xFFFFFF,
+            RelPage   = RelPage,
+            UsedBytes = UsedBytes,
+            ValidChk  = ValidChk,
+            Version   = (ushort)(Version & 0x0FFF),
+            Volume    = Volume
+        };
+
         /// <summary>Gets a byte array representation of this tag</summary>
         public byte[] GetBytes()
         {
@@ -487,6 +576,9 @@ public static class LisaTag
             Volume    = Volume
         };
 
+        /// <summary>Converts this tag to Apple Widget format</summary>
+        public WidgetTag ToWidget() => ToProfile().ToWidget();
+
         /// <summary>Gets a byte array representation of this tag</summary>
         public byte[] GetBytes()
         {
@@ -504,6 +596,98 @@ public static class LisaTag
             Array.Copy(tmp, 0, tagBytes, 8, 2);
             tmp = BigEndianBitConverter.GetBytes((ushort)(IsFirst ? 0x7FF : PrevBlock));
             Array.Copy(tmp, 0, tagBytes, 10, 2);
+
+            return tagBytes;
+        }
+    }
+
+#endregion
+
+#region Nested type: WidgetTag
+
+    /// <summary>
+    ///     Header the Lisa OS writes after the data of an Apple Widget block (20 bytes), with the fields of the Profile
+    ///     tag in another order
+    /// </summary>
+    public struct WidgetTag
+    {
+        /// <summary>0x00 bits 7 to 4, flags: bits 7 to 4 of the kind and reserved byte</summary>
+        public byte Flags;
+        /// <summary>0x00 bits 3 to 0 and 0x01, Lisa OS version number</summary>
+        public ushort Version;
+        /// <summary>0x02, file ID</summary>
+        public short FileId;
+        /// <summary>0x04 bit 7, checksum present?</summary>
+        public bool ValidChk;
+        /// <summary>0x04 bits 6 to 0, used bytes in block</summary>
+        public ushort UsedBytes;
+        /// <summary>0x06, 3 bytes, absolute page number</summary>
+        public uint AbsPage;
+        /// <summary>0x09, 3 bytes, relative page number</summary>
+        public uint RelPage;
+        /// <summary>0x0C, 3 bytes, next block, 0xFFFFFF if it's last block</summary>
+        public uint NextBlock;
+        /// <summary>0x0F, 3 bytes, previous block, 0xFFFFFF if it's first block</summary>
+        public uint PrevBlock;
+        /// <summary>0x12, disk volume number</summary>
+        public byte Volume;
+        /// <summary>0x13, exclusive or of the 512 data bytes and the 19 bytes before it</summary>
+        public byte Checksum;
+
+        /// <summary>On-memory value for easy first block search.</summary>
+        public bool IsFirst;
+        /// <summary>On-memory value for easy last block search.</summary>
+        public bool IsLast;
+
+        /// <summary>Converts this tag to Priam DataTower format</summary>
+        public PriamTag ToPriam() => new()
+        {
+            AbsPage   = AbsPage,
+            Checksum  = Checksum,
+            FileId    = FileId,
+            IsFirst   = IsFirst,
+            IsLast    = IsLast,
+            Kind      = (byte)(Flags >> 2 & 0x03),
+            Reserved  = (byte)((Flags & 0x03) << 4),
+            NextBlock = IsLast ? 0xFFFFFF : NextBlock  & 0xFFFFFF,
+            PrevBlock = IsFirst ? 0xFFFFFF : PrevBlock & 0xFFFFFF,
+            RelPage   = (ushort)RelPage,
+            UsedBytes = UsedBytes,
+            ValidChk  = ValidChk,
+            Version   = Version,
+            Volume    = Volume
+        };
+
+        /// <summary>Converts this tag to Apple Profile format</summary>
+        public ProfileTag ToProfile() => ToPriam().ToProfile();
+
+        /// <summary>Converts this tag to Sony format</summary>
+        public SonyTag ToSony() => ToPriam().ToSony();
+
+        /// <summary>Gets a byte array representation of this tag</summary>
+        public byte[] GetBytes()
+        {
+            var tagBytes = new byte[20];
+
+            tagBytes[0] = (byte)((Flags & 0x0F) << 4 | Version >> 8 & 0x0F);
+            tagBytes[1] = (byte)(Version & 0xFF);
+            byte[] tmp = BigEndianBitConverter.GetBytes(FileId);
+            Array.Copy(tmp, 0, tagBytes, 2, 2);
+            tmp = BigEndianBitConverter.GetBytes((ushort)(UsedBytes & 0x7FFF));
+            Array.Copy(tmp, 0, tagBytes, 4, 2);
+
+            if(ValidChk) tagBytes[4] += 0x80;
+
+            tmp = BigEndianBitConverter.GetBytes(AbsPage);
+            Array.Copy(tmp, 1, tagBytes, 6, 3);
+            tmp = BigEndianBitConverter.GetBytes(RelPage);
+            Array.Copy(tmp, 1, tagBytes, 9, 3);
+            tmp = BigEndianBitConverter.GetBytes(IsLast ? 0xFFFFFF : NextBlock);
+            Array.Copy(tmp, 1, tagBytes, 12, 3);
+            tmp = BigEndianBitConverter.GetBytes(IsFirst ? 0xFFFFFF : PrevBlock);
+            Array.Copy(tmp, 1, tagBytes, 15, 3);
+            tagBytes[18] = Volume;
+            tagBytes[19] = Checksum;
 
             return tagBytes;
         }
