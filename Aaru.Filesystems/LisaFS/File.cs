@@ -256,6 +256,9 @@ public sealed partial class LisaFS
         else
             stat.Length = len;
 
+        // Files with no blocks, like the scraps of a volume never written, keep a size in their S-Record
+        stat.Length = Math.Min(stat.Length, (long)file.length * _mddf.datasize);
+
         stat.BlockSize = _mddf.datasize;
         stat.Blocks    = file.length;
 
