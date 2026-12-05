@@ -132,6 +132,7 @@ public sealed partial class Merger
             {
                 case SectorTagType.AppleSonyTag:
                 case SectorTagType.AppleProfileTag:
+                case SectorTagType.AppleWidgetTag:
                 case SectorTagType.PriamDataTowerTag:
                 case SectorTagType.CdSectorSync:
                 case SectorTagType.CdSectorHeader:
@@ -305,6 +306,7 @@ public sealed partial class Merger
             {
                 case SectorTagType.AppleSonyTag:
                 case SectorTagType.AppleProfileTag:
+                case SectorTagType.AppleWidgetTag:
                 case SectorTagType.PriamDataTowerTag:
                 case SectorTagType.CdSectorSync:
                 case SectorTagType.CdSectorHeader:

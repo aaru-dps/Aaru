@@ -70,6 +70,7 @@ public sealed partial class Merger
                {
                    SectorTagType.AppleSonyTag
                     or SectorTagType.AppleProfileTag
+                    or SectorTagType.AppleWidgetTag
                     or SectorTagType.PriamDataTowerTag
                     or SectorTagType.CdSectorSync
                     or SectorTagType.CdSectorHeader

@@ -292,6 +292,7 @@ public abstract class OpticalImageConvertIssueTest
             {
                 case SectorTagType.AppleSonyTag:
                 case SectorTagType.AppleProfileTag:
+                case SectorTagType.AppleWidgetTag:
                 case SectorTagType.PriamDataTowerTag:
                 case SectorTagType.CdSectorSync:
                 case SectorTagType.CdSectorHeader:

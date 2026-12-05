@@ -156,7 +156,10 @@ public enum SectorTagType
     PriamDataTowerTag = 21,
     /// <summary>Blu-ray sector EDC, 4 bytes</summary>
     [Description("Blu-ray sector EDC")]
-    BluRaySectorEdc = 22
+    BluRaySectorEdc = 22,
+    /// <summary>Apple's Widget sector tag, 20 bytes</summary>
+    [Description("Widget sector tag")]
+    AppleWidgetTag = 23
 }
 
 /// <summary>Metadata present for each media.</summary>

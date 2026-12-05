@@ -74,6 +74,7 @@ public partial class Convert
                {
                    SectorTagType.AppleSonyTag
                     or SectorTagType.AppleProfileTag
+                    or SectorTagType.AppleWidgetTag
                     or SectorTagType.PriamDataTowerTag
                     or SectorTagType.CdSectorSync
                     or SectorTagType.CdSectorHeader
