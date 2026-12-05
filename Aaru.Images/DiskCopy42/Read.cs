@@ -161,8 +161,6 @@ public sealed partial class DiskCopy42
 
                 return ErrorNumber.NotSupported;
             }
-
-            imageInfo.ReadableSectorTags.Add(SectorTagType.AppleSonyTag);
         }
 
         imageInfo.ImageSize            = imageInfo.Sectors * imageInfo.SectorSize + imageInfo.Sectors * bptag;
@@ -190,6 +188,26 @@ public sealed partial class DiskCopy42
                                                         },
                                   _ => MediaType.Unknown
                               };
+
+        // A Widget has as many blocks as a 10 MB ProFile: the boot block, file ID 0xAAAA, tells their tags apart, as the
+        // Widget keeps the file ID 2 bytes before the ProFile does
+        if(header.Format == kNotStandardFormat && imageInfo.Sectors == 19456 && bptag == 20)
+        {
+            var    bootTag   = new byte[20];
+            Stream tagStream = imageFilter.GetDataForkStream();
+            tagStream.Seek(tagOffset, SeekOrigin.Begin);
+            tagStream.EnsureRead(bootTag, 0, 20);
+
+            if(bootTag[2] == 0xAA && bootTag[3] == 0xAA && (bootTag[4] != 0xAA || bootTag[5] != 0xAA))
+                imageInfo.MediaType = MediaType.AppleWidget;
+        }
+
+        // A Widget keeps the header the Lisa OS writes after the data of its blocks
+        tagType = imageInfo.MediaType == MediaType.AppleWidget && bptag == 20
+                      ? SectorTagType.AppleWidgetTag
+                      : SectorTagType.AppleSonyTag;
+
+        if(bptag > 0) imageInfo.ReadableSectorTags.Add(tagType);
 
         if(imageInfo.MediaType == MediaType.AppleFileWare)
         {
@@ -489,7 +507,7 @@ public sealed partial class DiskCopy42
 
         if(negative) return ErrorNumber.NotSupported;
 
-        if(tag != SectorTagType.AppleSonyTag) return ErrorNumber.NotSupported;
+        if(tag != tagType) return ErrorNumber.NotSupported;
 
         if(header.TagSize == 0) return ErrorNumber.NoData;
 
@@ -537,7 +555,7 @@ public sealed partial class DiskCopy42
 
         if(errno != ErrorNumber.NoError) return errno;
 
-        errno = ReadSectorsTag(sectorAddress, false, length, SectorTagType.AppleSonyTag, out byte[] tags);
+        errno = ReadSectorsTag(sectorAddress, false, length, tagType, out byte[] tags);
 
         if(errno != ErrorNumber.NoError) return errno;
 

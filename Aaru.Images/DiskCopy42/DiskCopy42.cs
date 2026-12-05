@@ -32,6 +32,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -62,6 +63,8 @@ public sealed partial class DiskCopy42 : IWritableImage, IVerifiableImage
     ImageInfo imageInfo;
     /// <summary>Start of tags in disk image, after data sectors</summary>
     uint tagOffset;
+    /// <summary>Type the tags are reported as: Widget headers on Widgets, Sony tags (whatever their size) otherwise</summary>
+    SectorTagType tagType;
     TwiggyMode twiggyMode;
     byte[]     twiggyCache;
     byte[]     twiggyCacheTags;

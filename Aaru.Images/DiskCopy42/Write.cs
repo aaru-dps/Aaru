@@ -141,7 +141,7 @@ public sealed partial class DiskCopy42
 
                 break;
             case MediaType.AppleWidget:
-                if(sectors != 39040)
+                if(sectors != 19456)
                 {
                     ErrorMessage = Localization.Incorrect_number_of_sectors_for_Apple_Widget_image;
 
@@ -200,7 +200,10 @@ public sealed partial class DiskCopy42
         header.Valid    = 1;
         header.DataSize = (uint)(sectors * 512);
 
-        if(tags) header.TagSize = (uint)(sectors * 12);
+        // A Widget keeps the 20-byte header the Lisa OS writes after the data of its blocks
+        bptag = tags ? mediaType == MediaType.AppleWidget ? 20u : 12u : 0;
+
+        header.TagSize = (uint)(sectors * bptag);
 
         tagOffset = header.TagSize != 0 ? 0x54 + header.DataSize : 0;
 
@@ -332,7 +335,7 @@ public sealed partial class DiskCopy42
             return false;
         }
 
-        if(data.Length != 524)
+        if(data.Length != 512 + bptag)
         {
             ErrorMessage = Localization.Incorrect_data_size;
 
@@ -348,8 +351,8 @@ public sealed partial class DiskCopy42
 
         writingStream.Seek((long)(dataOffset + sectorAddress * 512), SeekOrigin.Begin);
         writingStream.Write(data, 0, 512);
-        writingStream.Seek((long)(tagOffset + sectorAddress * 12), SeekOrigin.Begin);
-        writingStream.Write(data, 512, 12);
+        writingStream.Seek((long)(tagOffset + sectorAddress * bptag), SeekOrigin.Begin);
+        writingStream.Write(data, 512, (int)bptag);
 
         ErrorMessage = "";
 
@@ -374,7 +377,9 @@ public sealed partial class DiskCopy42
             return false;
         }
 
-        if(data.Length % 524 != 0)
+        uint longSectorSize = 512 + bptag;
+
+        if(data.Length % longSectorSize != 0)
         {
             ErrorMessage = Localization.Incorrect_data_size;
 
@@ -391,11 +396,11 @@ public sealed partial class DiskCopy42
         for(uint i = 0; i < length; i++)
         {
             writingStream.Seek((long)(dataOffset + (sectorAddress + i) * 512), SeekOrigin.Begin);
-            writingStream.Write(data, (int)(i                          * 524 + 0), 512);
+            writingStream.Write(data, (int)(i * longSectorSize), 512);
 
-            writingStream.Seek((long)(tagOffset + (sectorAddress + i) * 12), SeekOrigin.Begin);
+            writingStream.Seek((long)(tagOffset + (sectorAddress + i) * bptag), SeekOrigin.Begin);
 
-            writingStream.Write(data, (int)(i * 524 + 512), 12);
+            writingStream.Write(data, (int)(i * longSectorSize + 512), (int)bptag);
         }
 
         ErrorMessage = "";
