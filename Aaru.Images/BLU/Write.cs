@@ -468,7 +468,7 @@ public sealed partial class Blu
         _writingStream.Seek(0x12, SeekOrigin.Begin);
         _writingStream.Write(driveBlocks, 1, 3);
         _writingStream.Seek(0x15, SeekOrigin.Begin);
-        _writingStream.Write(blockSize, 1, 2);
+        _writingStream.Write(blockSize, 0, 2);
         _writingStream.Seek(512, SeekOrigin.Begin);
 
         _writingStream.Write(markerTag,
