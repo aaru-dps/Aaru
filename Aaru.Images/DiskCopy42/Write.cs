@@ -196,12 +196,13 @@ public sealed partial class DiskCopy42
         }
 
         dataOffset      = 0x54;
-        tagOffset       = header.TagSize != 0 ? 0x54 + header.DataSize : 0;
         header.DiskName = "-Aaru converted image-";
         header.Valid    = 1;
         header.DataSize = (uint)(sectors * 512);
 
         if(tags) header.TagSize = (uint)(sectors * 12);
+
+        tagOffset = header.TagSize != 0 ? 0x54 + header.DataSize : 0;
 
         imageInfo = new ImageInfo
         {
