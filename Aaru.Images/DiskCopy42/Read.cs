@@ -202,10 +202,14 @@ public sealed partial class DiskCopy42
                 imageInfo.MediaType = MediaType.AppleWidget;
         }
 
-        // A Widget keeps the header the Lisa OS writes after the data of its blocks
-        tagType = imageInfo.MediaType == MediaType.AppleWidget && bptag == 20
-                      ? SectorTagType.AppleWidgetTag
-                      : SectorTagType.AppleSonyTag;
+        // Tags are reported in the format of the media: the header the Lisa OS writes after the data of the blocks of a
+        // Widget, Profile tags; Sony tags otherwise
+        tagType = imageInfo.MediaType switch
+                  {
+                      MediaType.AppleWidget when bptag == 20  => SectorTagType.AppleWidgetTag,
+                      MediaType.AppleProfile when bptag == 20 => SectorTagType.AppleProfileTag,
+                      _                                       => SectorTagType.AppleSonyTag
+                  };
 
         if(bptag > 0) imageInfo.ReadableSectorTags.Add(tagType);
 

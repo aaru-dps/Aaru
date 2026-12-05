@@ -200,8 +200,8 @@ public sealed partial class DiskCopy42
         header.Valid    = 1;
         header.DataSize = (uint)(sectors * 512);
 
-        // A Widget keeps the 20-byte header the Lisa OS writes after the data of its blocks
-        bptag = tags ? mediaType == MediaType.AppleWidget ? 20u : 12u : 0;
+        // ProFiles keep 20-byte tags, and a Widget the 20-byte header the Lisa OS writes after the data of its blocks
+        bptag = tags ? mediaType is MediaType.AppleWidget or MediaType.AppleProfile ? 20u : 12u : 0;
 
         header.TagSize = (uint)(sectors * bptag);
 

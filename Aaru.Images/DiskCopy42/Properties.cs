@@ -70,7 +70,8 @@ public sealed partial class DiskCopy42
     /// <inheritdoc />
 
     // ReSharper disable once ArrayWithDefaultValuesInitialization
-    public IEnumerable<SectorTagType> SupportedSectorTags => [SectorTagType.AppleSonyTag, SectorTagType.AppleWidgetTag];
+    public IEnumerable<SectorTagType> SupportedSectorTags =>
+        [SectorTagType.AppleSonyTag, SectorTagType.AppleProfileTag, SectorTagType.AppleWidgetTag];
 
     /// <inheritdoc />
     public IEnumerable<MediaType> SupportedMediaTypes =>
