@@ -49,8 +49,45 @@ public sealed partial class LisaFS : IReadOnlyFilesystem
     MDDF         _mddf;
     bool         _mounted;
     SRecord[]    _srecords;
+    SectorTagType _tagType;
     Dictionary<ulong, ulong> _twiggyBadBlockMap;
     ulong        _volumePrefix;
+
+    /// <summary>
+    ///     Sector tag types an image may report the Lisa tags as, in order of preference: images that report every Lisa
+    ///     tag as a Sony tag, whatever its format, report no other
+    /// </summary>
+    static readonly SectorTagType[] _lisaTagTypes =
+    [
+        SectorTagType.AppleWidgetTag, SectorTagType.AppleProfileTag, SectorTagType.PriamDataTowerTag,
+        SectorTagType.AppleSonyTag
+    ];
+
+    /// <summary>Gets the type the image reports the Lisa sector tags as.</summary>
+    /// <remarks>
+    ///     Some images report all Lisa tags as Sony tags whatever their size, others as ProFile, Widget or Priam tags in
+    ///     their own format.
+    /// </remarks>
+    /// <param name="image">Media image.</param>
+    /// <param name="tagType">Sector tag type the image reports the tags as.</param>
+    /// <returns><c>true</c> if the image has Lisa sector tags, <c>false</c> otherwise.</returns>
+    static bool TryGetTagType(IMediaImage image, out SectorTagType tagType)
+    {
+        tagType = SectorTagType.AppleSonyTag;
+
+        if(image.Info.ReadableSectorTags is null) return false;
+
+        foreach(SectorTagType type in _lisaTagTypes)
+        {
+            if(!image.Info.ReadableSectorTags.Contains(type)) continue;
+
+            tagType = type;
+
+            return true;
+        }
+
+        return false;
+    }
 
     static Dictionary<string, string> GetDefaultOptions() => new()
     {

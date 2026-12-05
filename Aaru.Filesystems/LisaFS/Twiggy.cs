@@ -114,7 +114,7 @@ public sealed partial class LisaFS
     {
         ulong mappedSector = ResolveSectorAddress(sectorAddress);
 
-        return _device.ReadSectorTag(mappedSector, false, SectorTagType.AppleSonyTag, out buffer);
+        return _device.ReadSectorTag(mappedSector, false, _tagType, out buffer);
     }
 
     ErrorNumber ReadLisaSectors(ulong sectorAddress, uint length, out byte[] buffer)
@@ -143,7 +143,7 @@ public sealed partial class LisaFS
         buffer = null;
 
         if(_twiggyBadBlockMap == null || _twiggyBadBlockMap.Count == 0)
-            return _device.ReadSectorsTag(sectorAddress, false, length, SectorTagType.AppleSonyTag, out buffer);
+            return _device.ReadSectorsTag(sectorAddress, false, length, _tagType, out buffer);
 
         buffer = new byte[length * (uint)_devTagSize];
 

@@ -57,7 +57,7 @@ public sealed partial class LisaFS
             // Lisa OS is unable to work on disks without tags.
             // This code is designed like that.
             // However with some effort the code may be modified to ignore them.
-            if(_device.Info.ReadableSectorTags?.Contains(SectorTagType.AppleSonyTag) != true)
+            if(!TryGetTagType(_device, out _tagType))
             {
                 AaruLogging.Debug(MODULE_NAME, Localization.Underlying_device_does_not_support_Lisa_tags);
 
@@ -78,7 +78,7 @@ public sealed partial class LisaFS
             // LisaOS searches sectors until tag tells MDDF resides there, so we'll search 100 sectors
             for(ulong i = 0; i < 100; i++)
             {
-                ErrorNumber errno = _device.ReadSectorTag(i, false, SectorTagType.AppleSonyTag, out byte[] tag);
+                ErrorNumber errno = _device.ReadSectorTag(i, false, _tagType, out byte[] tag);
 
                 if(errno != ErrorNumber.NoError) continue;
 
@@ -359,6 +359,7 @@ public sealed partial class LisaFS
         _twiggyBadBlockMap = null;
         _volumePrefix      = 0;
         _devTagSize        = 0;
+        _tagType           = SectorTagType.AppleSonyTag;
         _srecords          = null;
 
         return ErrorNumber.NoError;

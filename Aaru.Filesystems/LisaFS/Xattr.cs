@@ -159,14 +159,24 @@ public sealed partial class LisaFS
         return ErrorNumber.NoSuchExtendedAttribute;
     }
 
-    /// <summary>Decodes a sector tag. Not tested with 24-byte tags.</summary>
+    /// <summary>Decodes a sector tag of the mounted device.</summary>
     /// <returns>Error number.</returns>
     /// <param name="tag">Sector tag.</param>
     /// <param name="decoded">Decoded sector tag.</param>
-    static ErrorNumber DecodeTag(byte[] tag, out LisaTag.PriamTag decoded)
+    ErrorNumber DecodeTag(byte[] tag, out LisaTag.PriamTag decoded)
+    {
+        return DecodeTag(tag, _tagType, out decoded);
+    }
+
+    /// <summary>Decodes a sector tag. Not tested with 24-byte tags.</summary>
+    /// <returns>Error number.</returns>
+    /// <param name="tag">Sector tag.</param>
+    /// <param name="tagType">Sector tag type the image reports the tag as.</param>
+    /// <param name="decoded">Decoded sector tag.</param>
+    static ErrorNumber DecodeTag(byte[] tag, SectorTagType tagType, out LisaTag.PriamTag decoded)
     {
         decoded = new LisaTag.PriamTag();
-        LisaTag.PriamTag? pmTag = LisaTag.DecodeTag(tag);
+        LisaTag.PriamTag? pmTag = LisaTag.DecodeTag(tag, tagType);
 
         if(!pmTag.HasValue) return ErrorNumber.InvalidArgument;
 

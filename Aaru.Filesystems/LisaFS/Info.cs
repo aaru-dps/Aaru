@@ -47,7 +47,7 @@ public sealed partial class LisaFS
     /// <inheritdoc />
     public bool Identify(IMediaImage imagePlugin, Partition partition)
     {
-        if(imagePlugin.Info.ReadableSectorTags?.Contains(SectorTagType.AppleSonyTag) != true) return false;
+        if(!TryGetTagType(imagePlugin, out SectorTagType tagType)) return false;
 
         // Minimal LisaOS disk is 3.5" single sided double density, 800 sectors
         if(imagePlugin.Info.Sectors < 800) return false;
@@ -57,11 +57,11 @@ public sealed partial class LisaFS
         // LisaOS searches sectors until tag tells MDDF resides there, so we'll search 100 sectors
         for(var i = 0; i < 100; i++)
         {
-            ErrorNumber errno = imagePlugin.ReadSectorTag((ulong)i, false, SectorTagType.AppleSonyTag, out byte[] tag);
+            ErrorNumber errno = imagePlugin.ReadSectorTag((ulong)i, false, tagType, out byte[] tag);
 
             if(errno != ErrorNumber.NoError) continue;
 
-            DecodeTag(tag, out LisaTag.PriamTag searchTag);
+            DecodeTag(tag, tagType, out LisaTag.PriamTag searchTag);
 
             AaruLogging.Debug(MODULE_NAME, Localization.Sector_0_file_ID_1, i, searchTag.FileId);
 
@@ -124,7 +124,7 @@ public sealed partial class LisaFS
         metadata    = new FileSystem();
         var sb = new StringBuilder();
 
-        if(imagePlugin.Info.ReadableSectorTags?.Contains(SectorTagType.AppleSonyTag) != true) return;
+        if(!TryGetTagType(imagePlugin, out SectorTagType tagType)) return;
 
         // Minimal LisaOS disk is 3.5" single sided double density, 800 sectors
         if(imagePlugin.Info.Sectors < 800) return;
@@ -134,11 +134,11 @@ public sealed partial class LisaFS
         // LisaOS searches sectors until tag tells MDDF resides there, so we'll search 100 sectors
         for(var i = 0; i < 100; i++)
         {
-            ErrorNumber errno = imagePlugin.ReadSectorTag((ulong)i, false, SectorTagType.AppleSonyTag, out byte[] tag);
+            ErrorNumber errno = imagePlugin.ReadSectorTag((ulong)i, false, tagType, out byte[] tag);
 
             if(errno != ErrorNumber.NoError) continue;
 
-            DecodeTag(tag, out LisaTag.PriamTag searchTag);
+            DecodeTag(tag, tagType, out LisaTag.PriamTag searchTag);
 
             AaruLogging.Debug(MODULE_NAME, Localization.Sector_0_file_ID_1, i, searchTag.FileId);
 
