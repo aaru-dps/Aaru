@@ -329,7 +329,7 @@ public sealed partial class LisaFS
 
         stat = new FileEntryInfo
         {
-            Attributes = new FileAttributes(),
+            Attributes = FileAttributes.Directory,
             Inode      = FILEID_CATALOG,
             Mode       = 0x16D,
             Links      = 0,
