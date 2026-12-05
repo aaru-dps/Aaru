@@ -2930,5 +2930,65 @@ namespace Aaru.Partitions {
                 return ResourceManager.GetString("APA_type_unknown_0", resourceCulture);
             }
         }
+        
+        internal static string Uniplus_Name {
+            get {
+                return ResourceManager.GetString("Uniplus_Name", resourceCulture);
+            }
+        }
+        
+        internal static string Uniplus_root_filesystem {
+            get {
+                return ResourceManager.GetString("Uniplus_root_filesystem", resourceCulture);
+            }
+        }
+        
+        internal static string Uniplus_root_filesystem_10MB {
+            get {
+                return ResourceManager.GetString("Uniplus_root_filesystem_10MB", resourceCulture);
+            }
+        }
+        
+        internal static string Uniplus_root_filesystem_5MB {
+            get {
+                return ResourceManager.GetString("Uniplus_root_filesystem_5MB", resourceCulture);
+            }
+        }
+        
+        internal static string Uniplus_second_filesystem_10MB {
+            get {
+                return ResourceManager.GetString("Uniplus_second_filesystem_10MB", resourceCulture);
+            }
+        }
+        
+        internal static string Uniplus_second_half_20MB {
+            get {
+                return ResourceManager.GetString("Uniplus_second_half_20MB", resourceCulture);
+            }
+        }
+        
+        internal static string Uniplus_old_root_filesystem {
+            get {
+                return ResourceManager.GetString("Uniplus_old_root_filesystem", resourceCulture);
+            }
+        }
+        
+        internal static string Uniplus_old_swap {
+            get {
+                return ResourceManager.GetString("Uniplus_old_swap", resourceCulture);
+            }
+        }
+        
+        internal static string Uniplus_swap {
+            get {
+                return ResourceManager.GetString("Uniplus_swap", resourceCulture);
+            }
+        }
+        
+        internal static string Uniplus_whole_disk {
+            get {
+                return ResourceManager.GetString("Uniplus_whole_disk", resourceCulture);
+            }
+        }
     }
 }

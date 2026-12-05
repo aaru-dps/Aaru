@@ -217,6 +217,7 @@ Supported partitioning schemes
 * SGI volume headers
 * Solaris slices inside MBR
 * Sun disklabel
+* UniPlus (Apple Lisa) hardcoded partitions
 * UNIX VTOC and disklabel
 * UNIX VTOC inside MBR
 * Xbox 360 hard coded partitions

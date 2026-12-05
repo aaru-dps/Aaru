@@ -1459,4 +1459,34 @@
     <data name="APA_type_unknown_0" xml:space="preserve">
     <value>Tipo desconocido 0x{0:X4}</value>
   </data>
+    <data name="Uniplus_Name" xml:space="preserve">
+    <value>UniPlus</value>
+  </data>
+    <data name="Uniplus_root_filesystem" xml:space="preserve">
+    <value>Sistema de archivos raíz</value>
+  </data>
+    <data name="Uniplus_root_filesystem_10MB" xml:space="preserve">
+    <value>Sistema de archivos raíz en un disco de 10 MB</value>
+  </data>
+    <data name="Uniplus_root_filesystem_5MB" xml:space="preserve">
+    <value>Sistema de archivos raíz en un disco de 5 MB</value>
+  </data>
+    <data name="Uniplus_second_filesystem_10MB" xml:space="preserve">
+    <value>Segundo sistema de archivos en un disco de 10 MB</value>
+  </data>
+    <data name="Uniplus_second_half_20MB" xml:space="preserve">
+    <value>Segunda mitad de un disco de 20 MB</value>
+  </data>
+    <data name="Uniplus_old_root_filesystem" xml:space="preserve">
+    <value>Antiguo sistema de archivos raíz</value>
+  </data>
+    <data name="Uniplus_old_swap" xml:space="preserve">
+    <value>Antigua área de intercambio</value>
+  </data>
+    <data name="Uniplus_swap" xml:space="preserve">
+    <value>Área de intercambio</value>
+  </data>
+    <data name="Uniplus_whole_disk" xml:space="preserve">
+    <value>Sistema de archivos que usa el disco entero</value>
+  </data>
 </root>
