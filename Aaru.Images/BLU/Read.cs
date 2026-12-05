@@ -146,7 +146,12 @@ public sealed partial class Blu
 
         _imageInfo.MetadataMediaType = MetadataMediaType.BlockMedia;
 
-        if(_bptag > 0) _imageInfo.ReadableSectorTags.Add(SectorTagType.AppleSonyTag);
+        // A Widget keeps the header the Lisa OS writes after the data of its blocks
+        _tagType = _imageInfo.MediaType == MediaType.AppleWidget && _bptag == 20
+                       ? SectorTagType.AppleWidgetTag
+                       : SectorTagType.AppleSonyTag;
+
+        if(_bptag > 0) _imageInfo.ReadableSectorTags.Add(_tagType);
 
         AaruLogging.Verbose(Localization.BLU_image_contains_a_disk_of_type_0, _imageInfo.MediaType);
 
@@ -209,7 +214,7 @@ public sealed partial class Blu
 
         if(negative) return ErrorNumber.NotSupported;
 
-        if(tag != SectorTagType.AppleSonyTag) return ErrorNumber.NotSupported;
+        if(tag != _tagType) return ErrorNumber.NotSupported;
 
         if(_bptag == 0) return ErrorNumber.NoData;
 

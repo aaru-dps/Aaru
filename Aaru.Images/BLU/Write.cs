@@ -236,64 +236,11 @@ public sealed partial class Blu
 
         int longSectorSize = _imageInfo.MediaType == MediaType.PriamDataTower ? 536 : 532;
 
-        byte[] oldTag;
-        byte[] newTag;
-
-        switch(data.Length - 512)
+        if(!ConvertTag(data, 512, data.Length - 512, longSectorSize, out byte[] newTag))
         {
-            // Sony tag, convert to Profile
-            case 12 when longSectorSize == 532:
-                oldTag = new byte[12];
-                Array.Copy(data, 512, oldTag, 0, 12);
-                newTag = LisaTag.DecodeSonyTag(oldTag)?.ToProfile().GetBytes();
+            ErrorMessage = Localization.Incorrect_data_size;
 
-                break;
-
-            // Sony tag, convert to Priam
-            case 12:
-                oldTag = new byte[12];
-                Array.Copy(data, 512, oldTag, 0, 12);
-                newTag = LisaTag.DecodeSonyTag(oldTag)?.ToPriam().GetBytes();
-
-                break;
-
-            // Profile tag, copy to Profile
-            case 20 when longSectorSize == 532:
-                newTag = new byte[20];
-                Array.Copy(data, 512, newTag, 0, 20);
-
-                break;
-
-            // Profile tag, convert to Priam
-            case 20:
-                oldTag = new byte[20];
-                Array.Copy(data, 512, oldTag, 0, 20);
-                newTag = LisaTag.DecodeProfileTag(oldTag)?.ToPriam().GetBytes();
-
-                break;
-
-            // Priam tag, convert to Profile
-            case 24 when longSectorSize == 532:
-                oldTag = new byte[24];
-                Array.Copy(data, 512, oldTag, 0, 24);
-                newTag = LisaTag.DecodePriamTag(oldTag)?.ToProfile().GetBytes();
-
-                break;
-
-            // Priam tag, copy to Priam
-            case 24:
-                newTag = new byte[24];
-                Array.Copy(data, 512, newTag, 0, 24);
-
-                break;
-            case 0:
-                newTag = null;
-
-                break;
-            default:
-                ErrorMessage = Localization.Incorrect_data_size;
-
-                return false;
+            return false;
         }
 
         newTag ??= new byte[longSectorSize - 512];
@@ -303,6 +250,50 @@ public sealed partial class Blu
         _writingStream.Write(newTag, 0, newTag.Length);
 
         ErrorMessage = "";
+
+        return true;
+    }
+
+    /// <summary>Converts the tag of a long sector to the format of the media</summary>
+    /// <param name="data">Long sectors</param>
+    /// <param name="offset">Offset of the tag in <paramref name="data" /></param>
+    /// <param name="size">Size of the tag: 0, 12 (Sony), 20 (Profile, or Widget on a Widget) or 24 (Priam)</param>
+    /// <param name="longSectorSize">Size of a block in the image</param>
+    /// <param name="newTag">Tag in the format of the media, <c>null</c> if there is none</param>
+    /// <returns><c>false</c> if the tag has an unknown size</returns>
+    bool ConvertTag(byte[] data, int offset, int size, int longSectorSize, out byte[] newTag)
+    {
+        newTag = null;
+
+        if(size is not (0 or 12 or 20 or 24)) return false;
+
+        if(size == 0) return true;
+
+        var oldTag = new byte[size];
+        Array.Copy(data, offset, oldTag, 0, size);
+
+        // A Widget keeps the header the Lisa OS writes after the data of its blocks, any other tag is converted to it
+        if(_imageInfo.MediaType == MediaType.AppleWidget && longSectorSize == 532)
+        {
+            newTag = size switch
+                     {
+                         12 => LisaTag.DecodeSonyTag(oldTag)?.ToWidget().GetBytes(),
+                         24 => LisaTag.DecodePriamTag(oldTag)?.ToWidget().GetBytes(),
+                         _  => oldTag
+                     };
+
+            return true;
+        }
+
+        newTag = size switch
+                 {
+                     12 when longSectorSize == 532 => LisaTag.DecodeSonyTag(oldTag)?.ToProfile().GetBytes(),
+                     12                            => LisaTag.DecodeSonyTag(oldTag)?.ToPriam().GetBytes(),
+                     20 when longSectorSize == 532 => oldTag,
+                     20                            => LisaTag.DecodeProfileTag(oldTag)?.ToPriam().GetBytes(),
+                     24 when longSectorSize == 532 => LisaTag.DecodePriamTag(oldTag)?.ToProfile().GetBytes(),
+                     _                             => oldTag
+                 };
 
         return true;
     }
@@ -350,64 +341,15 @@ public sealed partial class Blu
 
         for(uint i = 0; i < length; i++)
         {
-            byte[] oldTag;
-            byte[] newTag;
-
-            switch(givenSectorSize - 512)
+            if(!ConvertTag(data,
+                           (int)(givenSectorSize * i + 512),
+                           (int)(givenSectorSize - 512),
+                           longSectorSize,
+                           out byte[] newTag))
             {
-                // Sony tag, convert to Profile
-                case 12 when longSectorSize == 532:
-                    oldTag = new byte[12];
-                    Array.Copy(data, givenSectorSize * i + 512, oldTag, 0, 12);
-                    newTag = LisaTag.DecodeSonyTag(oldTag)?.ToProfile().GetBytes();
+                ErrorMessage = Localization.Incorrect_data_size;
 
-                    break;
-
-                // Sony tag, convert to Priam
-                case 12:
-                    oldTag = new byte[12];
-                    Array.Copy(data, givenSectorSize * i + 512, oldTag, 0, 12);
-                    newTag = LisaTag.DecodeSonyTag(oldTag)?.ToPriam().GetBytes();
-
-                    break;
-
-                // Profile tag, copy to Profile
-                case 20 when longSectorSize == 532:
-                    newTag = new byte[20];
-                    Array.Copy(data, givenSectorSize * i + 512, newTag, 0, 20);
-
-                    break;
-
-                // Profile tag, convert to Priam
-                case 20:
-                    oldTag = new byte[20];
-                    Array.Copy(data, givenSectorSize * i + 512, oldTag, 0, 20);
-                    newTag = LisaTag.DecodeProfileTag(oldTag)?.ToPriam().GetBytes();
-
-                    break;
-
-                // Priam tag, convert to Profile
-                case 24 when longSectorSize == 532:
-                    oldTag = new byte[24];
-                    Array.Copy(data, givenSectorSize * i + 512, oldTag, 0, 24);
-                    newTag = LisaTag.DecodePriamTag(oldTag)?.ToProfile().GetBytes();
-
-                    break;
-
-                // Priam tag, copy to Priam
-                case 24:
-                    newTag = new byte[24];
-                    Array.Copy(data, givenSectorSize * i + 512, newTag, 0, 24);
-
-                    break;
-                case 0:
-                    newTag = null;
-
-                    break;
-                default:
-                    ErrorMessage = Localization.Incorrect_data_size;
-
-                    return false;
+                return false;
             }
 
             newTag ??= new byte[longSectorSize - 512];

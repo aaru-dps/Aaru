@@ -32,6 +32,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -47,7 +48,9 @@ public sealed partial class Blu : IWritableImage, IVerifiableSectorsImage
     int          _bptag;
     BluHeader    _imageHeader;
     ImageInfo    _imageInfo;
-    FileStream   _writingStream;
+    /// <summary>Type the tags are reported as: Widget headers on Widgets, Sony tags (whatever their size) otherwise</summary>
+    SectorTagType _tagType;
+    FileStream    _writingStream;
 
     public Blu() => _imageInfo = new ImageInfo
     {
