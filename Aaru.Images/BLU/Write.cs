@@ -447,7 +447,7 @@ public sealed partial class Blu
                 break;
             case MediaType.AppleWidget when _imageInfo.Sectors == 0x4C00:
                 driveType[1] = 0x01;
-                driveName    = Encoding.ASCII.GetBytes(PROFILE10_NAME);
+                driveName    = Encoding.ASCII.GetBytes(WIDGET_NAME);
 
                 break;
             case MediaType.PriamDataTower when _imageInfo.Sectors == 0x22C7C:
