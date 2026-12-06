@@ -67,6 +67,7 @@
     <PackageReference Include="SkiaSharp.NativeAssets.Linux" Condition="$([MSBuild]::IsOSPlatform('Linux'))"/>
     <PackageReference Include="Spectre.Console"/>
     <PackageReference Include="Spectre.Console.Json"/>
+    <PackageReference Include="System.IO.Hashing"/>
     <PackageReference Include="System.ValueTuple"/>
   </ItemGroup>
 </Project>

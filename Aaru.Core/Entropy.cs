@@ -32,8 +32,10 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO.Hashing;
 using System.Linq;
-using Aaru.Checksums;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
@@ -45,6 +47,13 @@ namespace Aaru.Core;
 /// <summary>Media image entropy operations</summary>
 public sealed class Entropy
 {
+    /// <summary>Sectors read at once, and between progress updates</summary>
+    const uint SECTORS_PER_CHUNK = 256;
+    /// <summary>Bytes read at once from byte addressable media</summary>
+    const int LINEAR_CHUNK_SIZE = 1048576;
+    /// <summary>Bytes counted into the 32-bit sub-tables before they are flushed, so they cannot overflow</summary>
+    const int COUNT_SEGMENT_SIZE = 1 << 30;
+
     readonly bool       _debug;
     readonly IBaseImage _inputFormat;
 
@@ -92,74 +101,61 @@ public sealed class Entropy
         try
         {
             List<Track> inputTracks = opticalMediaImage.Tracks;
+            uint        lastTrack   = inputTracks.Max(static t => t.Sequence);
 
             InitProgressEvent?.Invoke();
 
             foreach(Track currentTrack in inputTracks)
             {
-                var trackEntropy = new EntropyResults
+                uint  trackSequence = currentTrack.Sequence;
+                ulong trackSectors  = currentTrack.EndSector - currentTrack.StartSector + 1;
+
+                EntropyResults trackEntropy = new()
                 {
-                    Track   = currentTrack.Sequence,
-                    Entropy = 0
+                    Track   = trackSequence,
+                    Entropy = 0,
+                    Sectors = trackSectors
                 };
 
                 UpdateProgressEvent?.Invoke(string.Format(Localization.Core.Entropying_track_0_of_1,
-                                                          currentTrack.Sequence,
-                                                          inputTracks.Max(static t => t.Sequence)),
-                                            currentTrack.Sequence,
-                                            inputTracks.Max(static t => t.Sequence));
+                                                          trackSequence,
+                                                          lastTrack),
+                                            trackSequence,
+                                            lastTrack);
 
-                var          entTable              = new ulong[256];
-                ulong        trackSize             = 0;
-                List<string> uniqueSectorsPerTrack = [];
+                ulong[]          entTable      = new ulong[256];
+                HashSet<UInt128> uniqueSectors = duplicatedSectors ? [] : null;
 
-                trackEntropy.Sectors = currentTrack.EndSector - currentTrack.StartSector + 1;
-
-                AaruLogging.Verbose(Localization.Core.Track_0_has_1_sectors,
-                                    currentTrack.Sequence,
-                                    trackEntropy.Sectors);
+                AaruLogging.Verbose(Localization.Core.Track_0_has_1_sectors, trackSequence, trackSectors);
 
                 InitProgress2Event?.Invoke();
 
-                for(ulong i = 0; i < trackEntropy.Sectors; i++)
-                {
-                    UpdateProgress2Event?.Invoke(string.Format(Localization.Core.Entropying_sector_0_of_track_1,
-                                                               i + 1,
-                                                               currentTrack.Sequence),
-                                                 (long)(i + 1),
-                                                 (long)trackEntropy.Sectors);
-
-                    ErrorNumber errno =
-                        opticalMediaImage.ReadSector(i, currentTrack.Sequence, out byte[] sector, out _);
-
-                    if(errno != ErrorNumber.NoError)
-                    {
-                        AaruLogging.Error(string.Format(Localization.Core.Error_0_while_reading_sector_1_continuing,
-                                                        errno,
-                                                        i));
-
-                        continue;
-                    }
-
-                    if(duplicatedSectors)
-                    {
-                        string sectorHash = Sha1Context.Data(sector, out _);
-
-                        if(!uniqueSectorsPerTrack.Contains(sectorHash)) uniqueSectorsPerTrack.Add(sectorHash);
-                    }
-
-                    foreach(byte b in sector) entTable[b]++;
-
-                    trackSize += (ulong)sector.LongLength;
-                }
+                ulong trackSize = ProcessSectors(trackSectors,
+                                                 entTable,
+                                                 uniqueSectors,
+                                                 (ulong address, uint length, out byte[] buffer) =>
+                                                     opticalMediaImage.ReadSectors(address,
+                                                                                   length,
+                                                                                   trackSequence,
+                                                                                   out buffer,
+                                                                                   out _),
+                                                 (ulong address, out byte[] buffer) =>
+                                                     opticalMediaImage.ReadSector(address,
+                                                                                  trackSequence,
+                                                                                  out buffer,
+                                                                                  out _),
+                                                 done => UpdateProgress2Event?.Invoke(string.Format(Localization.Core
+                                                                                              .Entropying_sector_0_of_track_1,
+                                                                                          done,
+                                                                                          trackSequence),
+                                                                                      (long)done,
+                                                                                      (long)trackSectors));
 
                 EndProgress2Event?.Invoke();
 
-                trackEntropy.Entropy += entTable.Where(static l => l > 0)
-                                                .Select(l => l / (double)trackSize)
-                                                .Sum(static frequency => -(frequency * Math.Log(frequency, 2)));
+                trackEntropy.Entropy = ComputeEntropy(entTable, trackSize);
 
-                if(duplicatedSectors) trackEntropy.UniqueSectors = uniqueSectorsPerTrack.Count;
+                if(duplicatedSectors) trackEntropy.UniqueSectors = uniqueSectors.Count;
 
                 entropyResults.Add(trackEntropy);
             }
@@ -182,57 +178,37 @@ public sealed class Entropy
     /// <returns>Calculated entropy</returns>
     public EntropyResults CalculateMediaEntropy(bool duplicatedSectors)
     {
-        var entropy = new EntropyResults
+        EntropyResults entropy = new()
         {
             Entropy = 0
         };
 
         if(_inputFormat is not IMediaImage mediaImage) return entropy;
 
-        var          entTable      = new ulong[256];
-        ulong        diskSize      = 0;
-        List<string> uniqueSectors = [];
+        ulong[]          entTable      = new ulong[256];
+        HashSet<UInt128> uniqueSectors = duplicatedSectors ? [] : null;
+        ulong            sectors       = mediaImage.Info.Sectors;
 
-        entropy.Sectors = mediaImage.Info.Sectors;
-        AaruLogging.WriteLine(Localization.Core.Sectors_0, entropy.Sectors);
+        entropy.Sectors = sectors;
+        AaruLogging.WriteLine(Localization.Core.Sectors_0, sectors);
         InitProgressEvent?.Invoke();
 
-        for(ulong i = 0; i < entropy.Sectors; i++)
-        {
-            UpdateProgressEvent?.Invoke(string.Format(Localization.Core.Entropying_sector_0, i + 1),
-                                        (long)(i + 1),
-                                        (long)entropy.Sectors);
-
-            ErrorNumber errno = mediaImage.ReadSector(i, false, out byte[] sector, out _);
-
-            if(errno != ErrorNumber.NoError)
-            {
-                AaruLogging.Error(string.Format(Localization.Core.Error_0_while_reading_sector_1_continuing, errno, i));
-
-                continue;
-            }
-
-            if(duplicatedSectors)
-            {
-                string sectorHash = Sha1Context.Data(sector, out _);
-
-                if(!uniqueSectors.Contains(sectorHash)) uniqueSectors.Add(sectorHash);
-            }
-
-            foreach(byte b in sector) entTable[b]++;
-
-            diskSize += (ulong)sector.LongLength;
-        }
+        ulong diskSize = ProcessSectors(sectors,
+                                        entTable,
+                                        uniqueSectors,
+                                        (ulong address, uint length, out byte[] buffer) =>
+                                            mediaImage.ReadSectors(address, false, length, out buffer, out _),
+                                        (ulong address, out byte[] buffer) =>
+                                            mediaImage.ReadSector(address, false, out buffer, out _),
+                                        done => UpdateProgressEvent?.Invoke(string.Format(Localization.Core
+                                                                                     .Entropying_sector_0,
+                                                                                 done),
+                                                                            (long)done,
+                                                                            (long)sectors));
 
         EndProgressEvent?.Invoke();
 
-        for(var j = 0; j < 256; j++)
-        {
-            if(entTable[j] == 0) continue;
-
-            double frequency = entTable[j] / (double)diskSize;
-            entropy.Entropy += -(frequency * Math.Log(frequency, 2));
-        }
+        entropy.Entropy = ComputeEntropy(entTable, diskSize);
 
         if(duplicatedSectors) entropy.UniqueSectors = uniqueSectors.Count;
 
@@ -243,43 +219,182 @@ public sealed class Entropy
     /// <returns>Calculated entropy</returns>
     public EntropyResults CalculateLinearMediaEntropy()
     {
-        var entropy = new EntropyResults
+        EntropyResults entropy = new()
         {
             Entropy = 0
         };
 
         if(_inputFormat is not IByteAddressableImage byteAddressableImage) return entropy;
 
-        var entTable = new ulong[256];
-        var data     = new byte[byteAddressableImage.Info.Sectors];
+        ulong[] entTable  = new ulong[256];
+        ulong   totalRead = 0;
+        ulong   size      = _inputFormat.Info.Sectors;
 
-        entropy.Sectors = _inputFormat.Info.Sectors;
-        AaruLogging.WriteLine(Localization.Core._0_bytes, entropy.Sectors);
+        entropy.Sectors = size;
+        AaruLogging.WriteLine(Localization.Core._0_bytes, size);
         InitProgressEvent?.Invoke();
 
-        ErrorNumber errno = byteAddressableImage.ReadBytes(data, 0, data.Length, out int bytesRead);
+        byte[] data = new byte[(int)Math.Min(LINEAR_CHUNK_SIZE, Math.Max(size, 1))];
 
-        if(errno != ErrorNumber.NoError)
+        while(totalRead < size)
         {
-            AaruLogging.Error(string.Format(Localization.Core.Error_0_while_reading_data__not_continuing, errno));
+            int toRead = (int)Math.Min((ulong)data.Length, size - totalRead);
 
-            return entropy;
+            ErrorNumber errno = byteAddressableImage.ReadBytesAt((long)totalRead, data, 0, toRead, out int bytesRead);
+
+            if(errno != ErrorNumber.NoError)
+            {
+                AaruLogging.Error(string.Format(Localization.Core.Error_0_while_reading_data__not_continuing, errno));
+
+                EndProgressEvent?.Invoke();
+
+                return entropy;
+            }
+
+            if(bytesRead <= 0) break;
+
+            CountBytes(data.AsSpan(0, bytesRead), entTable);
+            totalRead += (ulong)bytesRead;
+
+            UpdateProgressEvent?.Invoke(string.Format(Localization.Core._0_bytes, totalRead),
+                                        (long)totalRead,
+                                        (long)size);
         }
-
-        foreach(byte b in data.AsSpan(0, bytesRead)) entTable[b]++;
 
         EndProgressEvent?.Invoke();
 
-        for(var j = 0; j < 256; j++)
-        {
-            if(entTable[j] == 0) continue;
+        entropy.Entropy = ComputeEntropy(entTable, totalRead);
 
-            double frequency = entTable[j] / (double)bytesRead;
-            entropy.Entropy += -(frequency * Math.Log(frequency, 2));
+        return entropy;
+    }
+
+    /// <summary>
+    ///     Reads <paramref name="sectorCount" /> sectors starting at 0, counting their bytes and, when
+    ///     <paramref name="uniqueSectors" /> is not null, the distinct sectors among them.
+    /// </summary>
+    /// <param name="sectorCount">How many sectors to read</param>
+    /// <param name="entTable">Byte frequency table to add to</param>
+    /// <param name="uniqueSectors">Hashes of the sectors seen, or null not to look for duplicates</param>
+    /// <param name="readSectors">Reads several sectors</param>
+    /// <param name="readSector">Reads one sector</param>
+    /// <param name="reportProgress">Receives how many sectors have been processed</param>
+    /// <returns>How many bytes were counted</returns>
+    static ulong ProcessSectors(ulong sectorCount, ulong[] entTable, HashSet<UInt128> uniqueSectors,
+                                ReadSectorsHandler readSectors, ReadSectorHandler readSector,
+                                Action<ulong> reportProgress)
+    {
+        ulong totalSize = 0;
+
+        for(ulong i = 0; i < sectorCount; i += SECTORS_PER_CHUNK)
+        {
+            uint length  = (uint)Math.Min(SECTORS_PER_CHUNK, sectorCount - i);
+            bool batched = false;
+
+            // Sector lengths may vary from one sector to the next, so a buffer holding several sectors cannot be
+            // split reliably: duplicate detection reads them one by one.
+            if(uniqueSectors is null && length > 1)
+            {
+                ErrorNumber errno = readSectors(i, length, out byte[] buffer);
+
+                if(errno == ErrorNumber.NoError && buffer is not null)
+                {
+                    CountBytes(buffer, entTable);
+                    totalSize += (ulong)buffer.LongLength;
+                    batched   =  true;
+                }
+            }
+
+            if(!batched)
+            {
+                for(ulong j = i; j < i + length; j++)
+                {
+                    ErrorNumber errno = readSector(j, out byte[] sector);
+
+                    if(errno != ErrorNumber.NoError || sector is null)
+                    {
+                        AaruLogging.Error(string.Format(Localization.Core.Error_0_while_reading_sector_1_continuing,
+                                                        errno,
+                                                        j));
+
+                        continue;
+                    }
+
+                    uniqueSectors?.Add(XxHash128.HashToUInt128(sector));
+
+                    CountBytes(sector, entTable);
+                    totalSize += (ulong)sector.LongLength;
+                }
+            }
+
+            reportProgress(i + length);
+        }
+
+        return totalSize;
+    }
+
+    /// <summary>Adds the frequency of every byte value in <paramref name="data" /> to <paramref name="table" /></summary>
+    /// <param name="data">Data to count</param>
+    /// <param name="table">Frequency table of 256 entries</param>
+    internal static void CountBytes(ReadOnlySpan<byte> data, ulong[] table)
+    {
+        // Four interleaved sub-tables, so runs of the same byte value do not stall on a single counter
+        Span<uint> counts = stackalloc uint[1024];
+
+        while(data.Length > 0)
+        {
+            ReadOnlySpan<byte> segment = data.Length > COUNT_SEGMENT_SIZE ? data[..COUNT_SEGMENT_SIZE] : data;
+            data = data[segment.Length..];
+
+            counts.Clear();
+            ref uint c = ref MemoryMarshal.GetReference(counts);
+
+            int i = 0;
+
+            for(; i <= segment.Length - 8; i += 8)
+            {
+                ulong v = MemoryMarshal.Read<ulong>(segment[i..]);
+
+                Unsafe.Add(ref c, (int)(v & 0xFF))++;
+                Unsafe.Add(ref c, 256 + (int)(v >> 8  & 0xFF))++;
+                Unsafe.Add(ref c, 512 + (int)(v >> 16 & 0xFF))++;
+                Unsafe.Add(ref c, 768 + (int)(v >> 24 & 0xFF))++;
+                Unsafe.Add(ref c, (int)(v >> 32 & 0xFF))++;
+                Unsafe.Add(ref c, 256 + (int)(v >> 40 & 0xFF))++;
+                Unsafe.Add(ref c, 512 + (int)(v >> 48 & 0xFF))++;
+                Unsafe.Add(ref c, 768 + (int)(v >> 56))++;
+            }
+
+            for(; i < segment.Length; i++) counts[segment[i]]++;
+
+            for(int b = 0; b < 256; b++)
+                table[b] += (ulong)counts[b] + counts[256 + b] + counts[512 + b] + counts[768 + b];
+        }
+    }
+
+    /// <summary>Calculates the Shannon entropy, in bits per byte, of a byte frequency table</summary>
+    /// <param name="table">Frequency table of 256 entries</param>
+    /// <param name="total">Total number of bytes counted</param>
+    /// <returns>Entropy, between 0 and 8, or 0 if nothing was counted</returns>
+    internal static double ComputeEntropy(ulong[] table, ulong total)
+    {
+        if(total == 0) return 0;
+
+        double entropy = 0;
+
+        foreach(ulong count in table)
+        {
+            if(count == 0) continue;
+
+            double frequency = count / (double)total;
+            entropy -= frequency * Math.Log2(frequency);
         }
 
         return entropy;
     }
+
+    delegate ErrorNumber ReadSectorHandler(ulong address, out byte[] buffer);
+
+    delegate ErrorNumber ReadSectorsHandler(ulong address, uint length, out byte[] buffer);
 }
 
 /// <summary>Entropy results</summary>
