@@ -1337,9 +1337,6 @@ sealed partial class Dump
             UpdateStatus?.Invoke(string.Format(Localization.Core
                                                            .Corrected_0_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels,
                                                correctedPacks));
-
-            AaruLogging.WriteLine(Localization.Core.Corrected_0_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels,
-                                  correctedPacks);
         }
 
         MeasureDpm(outputOptical);
