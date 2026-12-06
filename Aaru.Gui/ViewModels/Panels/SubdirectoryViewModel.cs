@@ -99,14 +99,18 @@ public sealed class SubdirectoryViewModel
                 continue;
             }
 
-            if(stat.Attributes.HasFlag(FileAttributes.Directory) && !model.Listed)
+            // Directories are shown in the tree, not in the file list
+            if(stat.Attributes.HasFlag(FileAttributes.Directory))
             {
-                model.Subdirectories.Add(new SubdirectoryModel
+                if(!model.Listed)
                 {
-                    Name   = dirent,
-                    Path   = model.Path + "/" + dirent,
-                    Plugin = model.Plugin
-                });
+                    model.Subdirectories.Add(new SubdirectoryModel
+                    {
+                        Name   = dirent,
+                        Path   = model.Path + "/" + dirent,
+                        Plugin = model.Plugin
+                    });
+                }
 
                 continue;
             }
