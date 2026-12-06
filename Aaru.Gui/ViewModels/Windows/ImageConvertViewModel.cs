@@ -46,6 +46,7 @@ using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Metadata;
 using Aaru.Core;
 using Aaru.Gui.Models;
+using Aaru.Gui.ViewModels.Dialogs;
 using Aaru.Localization;
 using Aaru.Logging;
 using Avalonia.Controls;
@@ -381,9 +382,7 @@ public sealed partial class ImageConvertViewModel : ViewModelBase
         {
             stopped = true;
 
-            _ = Dispatcher.UIThread.InvokeAsync(() => MessageBoxManager
-                                                     .GetMessageBoxStandard(UI.Title_Error, text, icon: Icon.Error)
-                                                     .ShowWindowDialogAsync(_view));
+            _ = Dispatcher.UIThread.InvokeAsync(() => ErrorViewModel.ShowAsync(_view, text));
         };
 
         _converter.UpdateProgress += (text, current, maximum) =>
