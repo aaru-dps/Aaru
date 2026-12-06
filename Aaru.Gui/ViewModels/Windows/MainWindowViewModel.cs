@@ -35,6 +35,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Aaru.CommonTypes;
@@ -489,6 +490,9 @@ public partial class MainWindowViewModel : ViewModelBase
                     Filter    = inputFilter
                 };
 
+                // Serializes the filesystem browsing on this image, as the tree lists directories in the background
+                SemaphoreSlim imageLock = new(1, 1);
+
                 // Extract all partitions from the image
                 List<Partition> partitions = Core.Partitions.GetAll(imageFormat);
                 Core.Partitions.AddSchemesToStats(partitions);
@@ -509,10 +513,9 @@ public partial class MainWindowViewModel : ViewModelBase
                     AaruLogging.WriteLine(UI._0_partitions_found, partitions.Count);
 
                     // Scheme used by the optical image plugins for their tracks, shown with a friendlier name
-                    string opticalTrackScheme =
-                        imageFormat is IOpticalMediaImage { Partitions.Count: > 0 } opticalImage
-                            ? opticalImage.Partitions[0].Scheme
-                            : null;
+                    string opticalTrackScheme = imageFormat is IOpticalMediaImage { Partitions.Count: > 0 } opticalImage
+                                                    ? opticalImage.Partitions[0].Scheme
+                                                    : null;
 
                     // Group partitions by scheme and process each one
                     foreach(string scheme in partitions.Select(static p => p.Scheme).Distinct().Order())
@@ -580,15 +583,18 @@ public partial class MainWindowViewModel : ViewModelBase
                                         ViewModel = new FileSystemViewModel(rofs?.Metadata ?? fsMetadata, information)
                                     };
 
-                                    // TODO: Trap expanding item
                                     if(rofs != null)
                                     {
-                                        filesystemModel.Roots.Add(new SubdirectoryModel
+                                        SubdirectoryModel root = new()
                                         {
-                                            Name   = "/",
-                                            Path   = "",
-                                            Plugin = rofs
-                                        });
+                                            Name       = "/",
+                                            Path       = "",
+                                            Plugin     = rofs,
+                                            PluginLock = imageLock
+                                        };
+
+                                        filesystemModel.Roots.Add(root);
+                                        _ = root.LoadSubdirectoriesAsync();
 
                                         Statistics.AddCommand("ls");
                                     }
@@ -656,15 +662,18 @@ public partial class MainWindowViewModel : ViewModelBase
                                 ViewModel          = new FileSystemViewModel(rofs?.Metadata ?? fsMetadata, information)
                             };
 
-                            // TODO: Trap expanding item
                             if(rofs != null)
                             {
-                                filesystemModel.Roots.Add(new SubdirectoryModel
+                                SubdirectoryModel root = new()
                                 {
-                                    Name   = "/",
-                                    Path   = "",
-                                    Plugin = rofs
-                                });
+                                    Name       = "/",
+                                    Path       = "",
+                                    Plugin     = rofs,
+                                    PluginLock = imageLock
+                                };
+
+                                filesystemModel.Roots.Add(root);
+                                _ = root.LoadSubdirectoriesAsync();
 
                                 Statistics.AddCommand("ls");
                             }

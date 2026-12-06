@@ -71,65 +71,84 @@ public sealed class SubdirectoryViewModel
         _model              = model;
         _view               = view;
 
-        ErrorNumber errno = model.Plugin.OpenDir(model.Path, out IDirNode node);
+        // Selecting a directory also prepares its subdirectories' expanders in the tree
+        _ = model.LoadChildrenSubdirectoriesAsync();
+        _ = LoadEntriesAsync();
+    }
+
+    /// <summary>Lists the files in the directory in the background, then shows them</summary>
+    async Task LoadEntriesAsync()
+    {
+        (ErrorNumber errno, List<(string name, FileEntryInfo stat)> files) = await Task.Run(ListFilesAsync);
 
         if(errno != ErrorNumber.NoError)
         {
-            _ = MessageBoxManager.GetMessageBoxStandard(UI.Title_Error,
-                                                        string.Format(UI.Error_0_trying_to_read_1_of_chosen_filesystem,
-                                                                      errno,
-                                                                      model.Path),
-                                                        ButtonEnum.Ok,
-                                                        Icon.Error)
-                                 .ShowWindowDialogAsync(view);
+            await MessageBoxManager.GetMessageBoxStandard(UI.Title_Error,
+                                                          string
+                                                             .Format(UI.Error_0_trying_to_read_1_of_chosen_filesystem,
+                                                                     errno,
+                                                                     _model.Path),
+                                                          ButtonEnum.Ok,
+                                                          Icon.Error)
+                                   .ShowWindowDialogAsync(_view);
 
             return;
         }
 
-        while(model.Plugin.ReadDir(node, out string dirent) == ErrorNumber.NoError && dirent is not null)
+        foreach((string name, FileEntryInfo stat) in files)
         {
-            errno = model.Plugin.Stat(model.Path + "/" + dirent, out FileEntryInfo stat);
-
-            if(errno != ErrorNumber.NoError)
-            {
-                AaruLogging.Error(string.Format(UI.Error_0_trying_to_get_information_about_filesystem_entry_named_1,
-                                                errno,
-                                                dirent));
-
-                continue;
-            }
-
-            // Directories are shown in the tree, not in the file list
-            if(stat.Attributes.HasFlag(FileAttributes.Directory))
-            {
-                if(!model.Listed)
-                {
-                    model.Subdirectories.Add(new SubdirectoryModel
-                    {
-                        Name   = dirent,
-                        Path   = model.Path + "/" + dirent,
-                        Plugin = model.Plugin
-                    });
-                }
-
-                continue;
-            }
-
             Entries.Add(new FileModel
             {
-                Name = dirent,
+                Name = name,
                 Stat = stat,
                 Color =
                     new SolidColorBrush(Color.Parse(DirColorsParser.Instance.ExtensionColors
-                                                                   .TryGetValue(Path.GetExtension(dirent),
-                                                                                    out string hex)
+                                                                   .TryGetValue(Path.GetExtension(name), out string hex)
                                                         ? hex
                                                         : DirColorsParser.Instance.NormalColor))
             });
         }
+    }
 
-        model.Plugin.CloseDir(node);
-        model.Listed = true;
+    async Task<(ErrorNumber errno, List<(string name, FileEntryInfo stat)> files)> ListFilesAsync()
+    {
+        List<(string name, FileEntryInfo stat)> files = [];
+
+        await _model.PluginLock.WaitAsync();
+
+        try
+        {
+            ErrorNumber errno = _model.Plugin.OpenDir(_model.Path, out IDirNode node);
+
+            if(errno != ErrorNumber.NoError) return (errno, files);
+
+            while(_model.Plugin.ReadDir(node, out string dirent) == ErrorNumber.NoError && dirent is not null)
+            {
+                errno = _model.Plugin.Stat(_model.Path + "/" + dirent, out FileEntryInfo stat);
+
+                if(errno != ErrorNumber.NoError)
+                {
+                    AaruLogging.Error(string.Format(UI.Error_0_trying_to_get_information_about_filesystem_entry_named_1,
+                                                    errno,
+                                                    dirent));
+
+                    continue;
+                }
+
+                // Directories are shown in the tree, not in the file list
+                if(stat.Attributes.HasFlag(FileAttributes.Directory)) continue;
+
+                files.Add((dirent, stat));
+            }
+
+            _model.Plugin.CloseDir(node);
+        }
+        finally
+        {
+            _model.PluginLock.Release();
+        }
+
+        return (ErrorNumber.NoError, files);
     }
 
     public ObservableCollection<FileModel> Entries             { get; }
@@ -327,8 +346,18 @@ public sealed class SubdirectoryViewModel
             if(file.Stat.Attributes.HasFlag(FileAttributes.Symlink))
             {
                 // Timestamps are not set, as setting them would follow the link and change its target instead
-                ErrorNumber linkError =
-                    SymbolicLink.Extract(_model.Plugin, _model.Path + "/" + file.Name, outputPath, out _);
+                ErrorNumber linkError;
+
+                await _model.PluginLock.WaitAsync();
+
+                try
+                {
+                    linkError = SymbolicLink.Extract(_model.Plugin, _model.Path + "/" + file.Name, outputPath, out _);
+                }
+                finally
+                {
+                    _model.PluginLock.Release();
+                }
 
                 if(linkError == ErrorNumber.NoError) continue;
 
@@ -350,12 +379,23 @@ public sealed class SubdirectoryViewModel
             {
                 var outBuf = new byte[file.Stat.Length];
 
-                ErrorNumber error = _model.Plugin.OpenFile(_model.Path + "/" + file.Name, out IFileNode fileNode);
+                ErrorNumber error;
 
-                if(error == ErrorNumber.NoError)
+                await _model.PluginLock.WaitAsync();
+
+                try
                 {
-                    error = _model.Plugin.ReadFile(fileNode, file.Stat.Length, outBuf, out _);
-                    _model.Plugin.CloseFile(fileNode);
+                    error = _model.Plugin.OpenFile(_model.Path + "/" + file.Name, out IFileNode fileNode);
+
+                    if(error == ErrorNumber.NoError)
+                    {
+                        error = _model.Plugin.ReadFile(fileNode, file.Stat.Length, outBuf, out _);
+                        _model.Plugin.CloseFile(fileNode);
+                    }
+                }
+                finally
+                {
+                    _model.PluginLock.Release();
                 }
 
                 if(error != ErrorNumber.NoError)
