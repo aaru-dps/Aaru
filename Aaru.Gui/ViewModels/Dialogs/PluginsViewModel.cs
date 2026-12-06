@@ -74,7 +74,7 @@ public sealed class PluginsViewModel : ViewModelBase
 
         foreach(IFloppyImage floppyImage in PluginRegister.Singleton.FloppyImages.Values)
         {
-            if(floppyImage is null) continue;
+            if(floppyImage is null or IWritableFloppyImage) continue;
 
             FloppyImages.Add(new PluginModel
             {
@@ -87,7 +87,7 @@ public sealed class PluginsViewModel : ViewModelBase
 
         foreach(IMediaImage mediaImage in PluginRegister.Singleton.MediaImages.Values)
         {
-            if(mediaImage is null) continue;
+            if(mediaImage is null or IBaseWritableImage) continue;
 
             Images.Add(new PluginModel
             {
@@ -113,7 +113,7 @@ public sealed class PluginsViewModel : ViewModelBase
 
         foreach(IFilesystem filesystem in PluginRegister.Singleton.Filesystems.Values)
         {
-            if(filesystem is null) continue;
+            if(filesystem is null or IReadOnlyFilesystem) continue;
 
             Filesystems.Add(new PluginModel
             {
