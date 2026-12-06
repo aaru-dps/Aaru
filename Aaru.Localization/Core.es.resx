@@ -3761,14 +3761,14 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Reread_verify_finished_in_0" xml:space="preserve">
         <value>[slateblue1]Verificación por relectura terminada en [aqua]{0}[/].[/]</value>
     </data>
-    <data name="Reread_verify_mismatched_sectors_0" xml:space="preserve">
-        <value>[slateblue1]Sectores que no coinciden: [teal]{0}[/][/]</value>
+    <data name="Reread_verify_mismatched_sectors_0_1" xml:space="preserve">
+        <value>[slateblue1]Sectores que no coinciden ([lime]{0}[/]): [teal]{1}[/][/]</value>
     </data>
-    <data name="Reread_verify_unreadable_sectors_0" xml:space="preserve">
-        <value>[slateblue1]Sectores que no se pudieron releer: [teal]{0}[/][/]</value>
+    <data name="Reread_verify_unreadable_sectors_0_1" xml:space="preserve">
+        <value>[slateblue1]Sectores que no se pudieron releer ([lime]{0}[/]): [teal]{1}[/][/]</value>
     </data>
-    <data name="Reread_verify_unverifiable_sectors_0" xml:space="preserve">
-        <value>[slateblue1]Sectores no verificables, no se volcaron correctamente: [teal]{0}[/][/]</value>
+    <data name="Reread_verify_unverifiable_sectors_0_1" xml:space="preserve">
+        <value>[slateblue1]Sectores no verificables, no se volcaron correctamente ([lime]{0}[/]): [teal]{1}[/][/]</value>
     </data>
     <data name="Reread_verify_none" xml:space="preserve">
         <value>ninguno</value>

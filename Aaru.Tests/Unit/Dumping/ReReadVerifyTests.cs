@@ -136,6 +136,19 @@ public class ReReadVerifyTests
     }
 
     [Test]
+    public void CountsNoSectors() => Dump.CountSectors(null).Should().Be(0);
+
+    [Test]
+    public void CountsSectorsInAllRanges()
+    {
+        ExtentsULong extents = Extents(34);
+        extents.Add(20, 30);
+        extents.Add(1, 15);
+
+        Dump.CountSectors(extents).Should().Be(27);
+    }
+
+    [Test]
     public void IdenticalMediumHasNoFindings()
     {
         byte[] medium = Medium(100);

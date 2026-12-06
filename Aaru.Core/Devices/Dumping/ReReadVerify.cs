@@ -90,6 +90,12 @@ partial class Dump
                                                                           e.Item2)));
     }
 
+    /// <summary>Counts the sectors in a list of sector extents</summary>
+    /// <param name="extents">Sector extents</param>
+    /// <returns>How many sectors there are</returns>
+    internal static ulong CountSectors(ExtentsULong extents) =>
+        extents?.ToArray().Aggregate(0UL, static (sum, e) => sum + (e.Item2 - e.Item1 + 1)) ?? 0;
+
     /// <summary>Tells if a sector stored with the given status holds data that can be compared with the device</summary>
     /// <param name="status">Sector status</param>
     /// <returns><c>true</c> if the sector can be verified</returns>
@@ -408,7 +414,8 @@ partial class Dump
         [
             string.Format(Localization.Core.Reread_verify_finished_in_0,
                           elapsed.Humanize(minUnit: TimeUnit.Second)),
-            string.Format(Localization.Core.Reread_verify_mismatched_sectors_0,
+            string.Format(Localization.Core.Reread_verify_mismatched_sectors_0_1,
+                          CountSectors(result.Mismatched),
                           FormatSectorRanges(result.Mismatched, none))
         ];
 
@@ -417,7 +424,8 @@ partial class Dump
             lines =
             [
                 .. lines,
-                string.Format(Localization.Core.Reread_verify_unreadable_sectors_0,
+                string.Format(Localization.Core.Reread_verify_unreadable_sectors_0_1,
+                              CountSectors(result.Unreadable),
                               FormatSectorRanges(result.Unreadable, none))
             ];
         }
@@ -427,7 +435,8 @@ partial class Dump
             lines =
             [
                 .. lines,
-                string.Format(Localization.Core.Reread_verify_unverifiable_sectors_0,
+                string.Format(Localization.Core.Reread_verify_unverifiable_sectors_0_1,
+                              CountSectors(result.Unverifiable),
                               FormatSectorRanges(result.Unverifiable, none))
             ];
         }

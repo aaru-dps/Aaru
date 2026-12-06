@@ -7697,21 +7697,21 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Reread_verify_mismatched_sectors_0 {
+        public static string Reread_verify_mismatched_sectors_0_1 {
             get {
-                return ResourceManager.GetString("Reread_verify_mismatched_sectors_0", resourceCulture);
+                return ResourceManager.GetString("Reread_verify_mismatched_sectors_0_1", resourceCulture);
             }
         }
         
-        public static string Reread_verify_unreadable_sectors_0 {
+        public static string Reread_verify_unreadable_sectors_0_1 {
             get {
-                return ResourceManager.GetString("Reread_verify_unreadable_sectors_0", resourceCulture);
+                return ResourceManager.GetString("Reread_verify_unreadable_sectors_0_1", resourceCulture);
             }
         }
         
-        public static string Reread_verify_unverifiable_sectors_0 {
+        public static string Reread_verify_unverifiable_sectors_0_1 {
             get {
-                return ResourceManager.GetString("Reread_verify_unverifiable_sectors_0", resourceCulture);
+                return ResourceManager.GetString("Reread_verify_unverifiable_sectors_0_1", resourceCulture);
             }
         }
         
