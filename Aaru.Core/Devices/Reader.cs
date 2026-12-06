@@ -82,6 +82,18 @@ sealed partial class Reader
     internal uint   PhysicalBlockSize { get; private set; }
     internal uint   LongBlockSize     { get; private set; }
     internal bool   CanReadRaw        { get; private set; }
+
+    /// <summary>Sense returned by the last failed SCSI read, empty if it did not fail or returned none</summary>
+    internal byte[] LastSense { get; private set; } = [];
+
+    /// <summary>Status register of the last failed ATA read</summary>
+    internal byte LastAtaStatus { get; private set; }
+
+    /// <summary>Error register of the last failed ATA read</summary>
+    internal byte LastAtaError { get; private set; }
+
+    /// <summary>Command timeout, in seconds</summary>
+    internal uint Timeout => _timeout;
     /// <summary>When true with OmniDrive raw reads, use descramble=0 and software Nintendo descrambling (GameCube/Wii).</summary>
     internal bool OmniDriveNintendoMode { get; set; }
 

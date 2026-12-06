@@ -27,6 +27,8 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Aaru.Core.Devices.Dumping;
 using FluentAssertions;
 using NUnit.Framework;
@@ -36,93 +38,138 @@ namespace Aaru.Tests.Unit.Dumping;
 [TestFixture]
 public class RetryPassTrackerTests
 {
-    /// <summary>Runs a retry loop recovering, in each pass, what <paramref name="recover" /> says</summary>
-    /// <returns>Passes done</returns>
-    static int Run(RetryPassTracker tracker, int initialStillBad, Func<int, int, int> recover)
+    const ushort NO_TIME_LIMIT = 0;
+
+    /// <summary>Simulated drive: tells whether an attempt brings the item back, why not and how long it took</summary>
+    delegate (bool Recovered, RetryOutcome Outcome, double Ms) Drive(int pass, bool forward, ulong item, int attempt);
+
+    sealed class Simulation
     {
-        int stillBad = initialStillBad;
+        public readonly Dictionary<ulong, int> Attempts  = [];
+        public readonly List<ulong[]>          Passes    = [];
+        public readonly List<bool>             Forwards  = [];
+        public readonly List<int>              BackedOff = [];
+        public readonly HashSet<ulong>         Recovered = [];
+        public          int                    PassCount;
+    }
+
+    static ulong[] Range(int start, int count) => [..Enumerable.Range(start, count).Select(static i => (ulong)i)];
+
+    /// <summary>Runs a retry loop the way the dumpers do</summary>
+    static Simulation Run(RetryPassTracker tracker, IEnumerable<ulong> items, Drive drive)
+    {
+        var            sim     = new Simulation();
+        HashSet<ulong> pending = [..items];
 
         while(true)
         {
-            int passLength = stillBad;
-            stillBad -= Math.Min(stillBad, recover(tracker.Pass, stillBad));
+            sim.PassCount++;
+            sim.Passes.Add(tracker.PassItems);
+            sim.Forwards.Add(tracker.Forward);
+            sim.BackedOff.Add(tracker.BackedOffItems);
 
-            if(!tracker.NextPass(passLength, stillBad)) return tracker.Pass;
+            long previous = -1;
+
+            for(var i = 0; i < tracker.PassItems.Length; i++)
+            {
+                ulong item    = tracker.PassItems[i];
+                int   attempt = sim.Attempts[item] = sim.Attempts.GetValueOrDefault(item) + 1;
+
+                (bool recovered, RetryOutcome outcome, double ms) = drive(tracker.Pass, tracker.Forward, item, attempt);
+
+                if(recovered)
+                {
+                    pending.Remove(item);
+                    sim.Recovered.Add(item);
+                }
+
+                tracker.Record(item, recovered ? RetryOutcome.Good : outcome, ms);
+
+                long current = tracker.ProgressCurrent(i, pending.Count);
+                current.Should().BeInRange(0, tracker.ProgressMaximum);
+                current.Should().BeGreaterThanOrEqualTo(previous);
+                previous = current;
+            }
+
+            if(!tracker.NextPass(pending)) return sim;
+
+            tracker.Pass.Should().Be(sim.PassCount + 1);
         }
     }
 
-    [Test]
-    public void FixedStopsExactlyAtPasses()
-    {
-        var tracker = new RetryPassTracker(5, Dump.DEFAULT_MAX_RETRY_PASSES, 100);
+    static (bool Recovered, RetryOutcome Outcome, double Ms) Dead(int pass, bool forward, ulong item, int attempt) =>
+        (false, RetryOutcome.HardMedium, 0);
 
-        Run(tracker, 100, static (_, _) => 0).Should().Be(5);
+    static RetryPassTracker Adaptive(IEnumerable<ulong> items, uint unitSize = 1,
+                                     ushort minutesPerSector = NO_TIME_LIMIT,
+                                     ushort maxPasses = Dump.DEFAULT_MAX_RETRY_PASSES) =>
+        new(null, maxPasses, minutesPerSector, unitSize, items);
+
+    [Test]
+    public void FixedStopsExactlyAtPassesAlternatingDirection()
+    {
+        ulong[] items   = Range(0, 100);
+        var     tracker = new RetryPassTracker(5, Dump.DEFAULT_MAX_RETRY_PASSES, 10, 1, items);
+
+        Simulation sim = Run(tracker, items, Dead);
+
+        sim.PassCount.Should().Be(5);
         tracker.StopReason.Should().Be(RetryStopReason.MaximumReached);
         tracker.Adaptive.Should().BeFalse();
+        sim.Forwards.Should().Equal(true, false, true, false, true);
+        sim.Passes[0].Should().Equal(items);
+        sim.Passes[1].Should().Equal(items.Reverse());
+        sim.Passes.Should().AllSatisfy(p => p.Should().HaveCount(100));
     }
 
     [Test]
-    public void FixedIgnoresProgress()
+    public void FixedIgnoresProgressAndTime()
     {
-        var tracker = new RetryPassTracker(3, Dump.DEFAULT_MAX_RETRY_PASSES, 1000);
+        ulong[] items   = Range(0, 1000);
+        var     tracker = new RetryPassTracker(3, Dump.DEFAULT_MAX_RETRY_PASSES, 1, 1, items);
 
-        Run(tracker, 1000, static (_, _) => 10).Should().Be(3);
+        Run(tracker, items, static (_, _, item, _) => (item % 100 == 0, RetryOutcome.Timeout, 30000)).PassCount.
+            Should().
+            Be(3);
     }
 
     [Test]
-    public void DeadSectorsStopAfterOnePassInEachDirection()
+    public void StartReverse()
     {
-        var tracker = new RetryPassTracker(null, Dump.DEFAULT_MAX_RETRY_PASSES, 50);
+        ulong[] items   = Range(0, 10);
+        var     tracker = new RetryPassTracker(null, Dump.DEFAULT_MAX_RETRY_PASSES, 0, 1, items, true);
 
-        Run(tracker, 50, static (_, _) => 0).Should().Be(2);
+        Simulation sim = Run(tracker, items, Dead);
+
+        sim.Forwards[0].Should().BeFalse();
+        sim.Passes[0].Should().Equal(items.Reverse());
+        sim.Passes[1].Should().Equal(items);
+    }
+
+    [TestCase(50)]
+    [TestCase(10000)]
+    public void DeadItemsStopAfterOnePassInEachDirection(int count)
+    {
+        ulong[]          items   = Range(0, count);
+        RetryPassTracker tracker = Adaptive(items);
+
+        Run(tracker, items, Dead).PassCount.Should().Be(2);
         tracker.StopReason.Should().Be(RetryStopReason.NoProgress);
-        tracker.DryStreak.Should().Be(2);
+        tracker.ExpectedSectors.Should().BeLessThan(RetryPassTracker.MIN_EXPECTED_SECTORS);
     }
 
     [Test]
-    public void ProductiveThenDryNeedsThreeDryPasses()
+    public void SteadyRecoveryReachesCeiling()
     {
-        var tracker = new RetryPassTracker(null, Dump.DEFAULT_MAX_RETRY_PASSES, 50);
+        ulong[]          items   = Range(0, 1000);
+        RetryPassTracker tracker = Adaptive(items);
 
-        // Passes 1 to 4 recover one sector each, then nothing comes back
-        Run(tracker, 50, static (pass, _) => pass <= 4 ? 1 : 0).Should().Be(7);
-        tracker.StopReason.Should().Be(RetryStopReason.NoProgress);
-        tracker.DryStreak.Should().Be(3);
-    }
+        // Every pass the drive gives back 20 more sectors
+        Simulation sim = Run(tracker,
+                             items,
+                             static (pass, _, item, _) => (item < (ulong)(pass * 20), RetryOutcome.HardMedium, 0));
 
-    [Test]
-    public void ProductiveInSecondPassContinues()
-    {
-        var tracker = new RetryPassTracker(null, Dump.DEFAULT_MAX_RETRY_PASSES, 50);
-
-        // Nothing in the first pass, something in the reverse one, then nothing
-        Run(tracker, 50, static (pass, _) => pass == 2 ? 1 : 0).Should().Be(5);
-    }
-
-    [Test]
-    public void LowYieldOnLargeSetIsDry()
-    {
-        var tracker = new RetryPassTracker(null, Dump.DEFAULT_MAX_RETRY_PASSES, 10000);
-
-        // 5 of 10000 is below the 0.1% yield needed to be worth another pass
-        Run(tracker, 10000, static (_, _) => 5).Should().Be(2);
-        tracker.StopReason.Should().Be(RetryStopReason.NoProgress);
-    }
-
-    [Test]
-    public void EnoughYieldOnLargeSetContinues()
-    {
-        var tracker = new RetryPassTracker(null, Dump.DEFAULT_MAX_RETRY_PASSES, 10000);
-
-        Run(tracker, 10000, static (pass, _) => pass <= 3 ? 10 : 0).Should().Be(6);
-    }
-
-    [Test]
-    public void StopsAtDefaultCeiling()
-    {
-        var tracker = new RetryPassTracker(null, Dump.DEFAULT_MAX_RETRY_PASSES, 1000);
-
-        Run(tracker, 1000, static (_, _) => 1).Should().Be(32);
+        sim.PassCount.Should().Be(Dump.DEFAULT_MAX_RETRY_PASSES);
         tracker.StopReason.Should().Be(RetryStopReason.MaximumReached);
     }
 
@@ -130,9 +177,13 @@ public class RetryPassTrackerTests
     [TestCase((ushort)100)]
     public void StopsAtCustomCeiling(ushort ceiling)
     {
-        var tracker = new RetryPassTracker(null, ceiling, 1000);
+        ulong[]          items   = Range(0, 1000);
+        RetryPassTracker tracker = Adaptive(items, maxPasses: ceiling);
 
-        Run(tracker, 1000, static (_, _) => 1).Should().Be(ceiling);
+        Run(tracker, items, static (pass, _, item, _) => (item < (ulong)(pass * 5), RetryOutcome.HardMedium, 0)).
+            PassCount.Should().
+            Be(ceiling);
+
         tracker.StopReason.Should().Be(RetryStopReason.MaximumReached);
         tracker.MaxPasses.Should().Be(ceiling);
     }
@@ -140,53 +191,205 @@ public class RetryPassTrackerTests
     [Test]
     public void CeilingBelowMinimumIsRaised()
     {
-        var tracker = new RetryPassTracker(null, 1, 1000);
+        ulong[]          items   = Range(0, 1000);
+        RetryPassTracker tracker = Adaptive(items, maxPasses: 1);
 
         tracker.MaxPasses.Should().Be(RetryPassTracker.ADAPTIVE_MIN_PASSES);
-        Run(tracker, 1000, static (_, _) => 1).Should().Be(2);
+        Run(tracker, items, static (pass, _, item, _) => (item < (ulong)pass, RetryOutcome.HardMedium, 0)).PassCount.
+            Should().
+            Be(2);
     }
 
     [Test]
     public void StopsWhenNothingIsLeft()
     {
-        var tracker = new RetryPassTracker(null, Dump.DEFAULT_MAX_RETRY_PASSES, 10);
+        ulong[]          items   = Range(0, 10);
+        RetryPassTracker tracker = Adaptive(items);
 
-        Run(tracker, 10, static (_, stillBad) => stillBad).Should().Be(1);
+        Run(tracker, items, static (_, _, _, _) => (true, RetryOutcome.Good, 0)).PassCount.Should().Be(1);
         tracker.StopReason.Should().Be(RetryStopReason.Exhausted);
 
-        tracker = new RetryPassTracker(5, Dump.DEFAULT_MAX_RETRY_PASSES, 10);
+        tracker = new RetryPassTracker(5, Dump.DEFAULT_MAX_RETRY_PASSES, 0, 1, items);
 
-        Run(tracker, 10, static (_, stillBad) => stillBad).Should().Be(1);
+        Run(tracker, items, static (_, _, _, _) => (true, RetryOutcome.Good, 0)).PassCount.Should().Be(1);
         tracker.StopReason.Should().Be(RetryStopReason.Exhausted);
     }
 
     [Test]
-    public void ProgressStaysWithinMaximumAndPlanNeverShrinks()
+    public void DecayingYieldStopsBeforeCeiling()
     {
-        const int initial  = 100;
-        var       tracker  = new RetryPassTracker(null, Dump.DEFAULT_MAX_RETRY_PASSES, initial);
-        int       stillBad = initial;
-        ushort    planned  = tracker.PlannedPasses;
+        ulong[]          items   = Range(0, 1000);
+        RetryPassTracker tracker = Adaptive(items);
 
-        while(true)
-        {
-            int passLength = stillBad;
+        // Recoveries halve every pass: 64, 32, 16, 8, 4, 2, 1, then nothing
+        ulong[] recoveredBy = [0, 64, 96, 112, 120, 124, 126, 127];
 
-            for(var i = 0; i < passLength; i++)
+        Simulation sim =
+            Run(tracker,
+                items,
+                (pass, _, item, _) => (item < recoveredBy[Math.Min(pass, recoveredBy.Length - 1)],
+                                       RetryOutcome.HardMedium, 0));
+
+        tracker.StopReason.Should().Be(RetryStopReason.NoProgress);
+        sim.PassCount.Should().BeInRange(8, 12);
+        sim.Recovered.Should().HaveCount(127);
+    }
+
+    [Test]
+    public void DeadSectorsBackOffWhileMarginalOnesRecover()
+    {
+        // 190 sectors fail the same way every time; 10 marginal ones answer differently and come back eventually
+        ulong[]          items   = Range(0, 200);
+        RetryPassTracker tracker = Adaptive(items);
+
+        Simulation sim = Run(tracker,
+                             items,
+                             static (_, _, item, attempt) =>
+                             {
+                                 if(item < 190) return (false, RetryOutcome.HardMedium, 1000);
+
+                                 bool recovered = attempt >= 3 + (int)(item % 5) * 2;
+
+                                 return (recovered, attempt % 2 == 0 ? RetryOutcome.NotFound : RetryOutcome.HardMedium,
+                                         1000);
+                             });
+
+        sim.Recovered.Should().BeEquivalentTo(Range(190, 10));
+        sim.BackedOff.Should().Contain(b => b > 0);
+
+        // The hopeless sectors are still retried now and then, never dropped
+        foreach(ulong dead in Range(0, 190)) sim.Attempts[dead].Should().BeGreaterThanOrEqualTo(2);
+
+        sim.Attempts[0].Should().BeLessThan(sim.PassCount);
+        tracker.StopReason.Should().NotBe(RetryStopReason.MaximumReached);
+    }
+
+    [Test]
+    public void ClusteredDamageFollowsRecoveredNeighbours()
+    {
+        // A scratch: sector k comes back once sector k - 1 has, far from 500 dead sectors
+        ulong[]        items     = [..Range(0, 20), ..Range(10000, 500)];
+        HashSet<ulong> recovered = [];
+
+        RetryPassTracker tracker = Adaptive(items);
+
+        Run(tracker,
+            items,
+            (_, _, item, attempt) =>
             {
-                // Every third sector of the first passes comes back
-                if(tracker.Pass <= 3 && i % 3 == 0) stillBad--;
+                bool ok = item < 20 && (item == 0 ? attempt >= 2 : recovered.Contains(item - 1));
 
-                long current = tracker.ProgressCurrent(i, passLength, stillBad);
-                current.Should().BeInRange(0, tracker.ProgressMaximum);
-            }
+                if(ok) recovered.Add(item);
 
-            if(!tracker.NextPass(passLength, stillBad)) break;
+                return (ok, RetryOutcome.HardMedium, 500);
+            });
 
-            tracker.PlannedPasses.Should().BeGreaterThanOrEqualTo(planned);
-            tracker.PlannedPasses.Should().BeGreaterThanOrEqualTo((ushort)tracker.Pass);
-            planned = tracker.PlannedPasses;
+        recovered.Should().BeEquivalentTo(Range(0, 20));
+    }
+
+    [Test]
+    public void SlowFailuresStopWhenTooCostly()
+    {
+        // Every attempt takes 20 seconds, and the drive gives back five scattered sectors of a thousand per pass
+        ulong[] items = Range(0, 1000);
+
+        static (bool Recovered, RetryOutcome Outcome, double Ms) Slow(int pass, bool forward, ulong item,
+                                                                      int attempt) =>
+            ((item * 7 + (ulong)pass * 13) % 200 == 0, RetryOutcome.Timeout, 20000);
+
+        RetryPassTracker tracker = Adaptive(items, minutesPerSector: 10);
+
+        Simulation sim = Run(tracker, items, Slow);
+
+        tracker.StopReason.Should().Be(RetryStopReason.TooCostly);
+        tracker.MinutesPerExpectedSector.Should().BeGreaterThan(10);
+        sim.PassCount.Should().BeInRange(2, 4);
+
+        // Without a limit on drive time the cost never stops it
+        tracker = Adaptive(items);
+        Run(tracker, items, Slow);
+        tracker.StopReason.Should().NotBe(RetryStopReason.TooCostly);
+    }
+
+    [Test]
+    public void EccBlocksAreRetriedWhole()
+    {
+        // Two DVD ECC blocks, the first one recovers in the third pass, the second one never
+        ulong[]          items   = Range(0, 32);
+        RetryPassTracker tracker = Adaptive(items, 16);
+
+        Simulation sim = Run(tracker,
+                             items,
+                             static (pass, _, item, _) => (item < 16 && pass >= 3, RetryOutcome.HardMedium, 0));
+
+        foreach(ulong[] pass in sim.Passes)
+        {
+            // A block is never split between passes
+            foreach(IGrouping<ulong, ulong> block in pass.GroupBy(static i => i / 16)) block.Count().Should().Be(16);
         }
+
+        sim.Recovered.Should().BeEquivalentTo(Range(0, 16));
+    }
+
+    [Test]
+    public void AllDeadEccBlocksStopSoon()
+    {
+        // A recovered block brings back its 16 sectors, so few dead blocks get a little more patience than few sectors
+        ulong[]          items   = Range(0, 64);
+        RetryPassTracker tracker = Adaptive(items, 16);
+
+        Run(tracker, items, Dead).PassCount.Should().BeInRange(2, 5);
+        tracker.StopReason.Should().Be(RetryStopReason.NoProgress);
+    }
+
+    [Test]
+    public void ItemsRemovedOutsideThePassAreForgotten()
+    {
+        ulong[]          items   = Range(0, 10);
+        RetryPassTracker tracker = Adaptive(items);
+
+        foreach(ulong item in tracker.PassItems) tracker.Record(item, RetryOutcome.HardMedium, 0);
+
+        tracker.NextPass(Range(0, 5)).Should().BeTrue();
+        tracker.PassItems.Should().BeEquivalentTo(Range(0, 5));
+        tracker.StillBad.Should().Be(5);
+    }
+
+    [Test]
+    public void ClassifiesScsiSense()
+    {
+        byte[] medium   = [0x70, 0, 0x03, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0x11, 0x00, 0, 0, 0, 0];
+        byte[] position = [0x70, 0, 0x03, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0x15, 0x01, 0, 0, 0, 0];
+        byte[] illegal  = [0x70, 0, 0x05, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0x21, 0x00, 0, 0, 0, 0];
+
+        RetryClassifier.Scsi(medium,   100, 10).Should().Be(RetryOutcome.HardMedium);
+        RetryClassifier.Scsi(position, 100, 10).Should().Be(RetryOutcome.NotFound);
+        RetryClassifier.Scsi(illegal,  100, 10).Should().Be(RetryOutcome.Other);
+        RetryClassifier.Scsi([],       100, 10).Should().Be(RetryOutcome.Other);
+        RetryClassifier.Scsi(medium,   9500, 10).Should().Be(RetryOutcome.Timeout);
+        RetryClassifier.Scsi(medium,   100, 10, true).Should().Be(RetryOutcome.Partial);
+    }
+
+    [Test]
+    public void ClassifiesAtaRegisters()
+    {
+        RetryClassifier.Ata(0x51, 0x40, 100, 10).Should().Be(RetryOutcome.HardMedium);
+        RetryClassifier.Ata(0x51, 0x10, 100, 10).Should().Be(RetryOutcome.NotFound);
+        RetryClassifier.Ata(0x51, 0x04, 100, 10).Should().Be(RetryOutcome.Other);
+        RetryClassifier.Ata(0x51, 0x40, 9500, 10).Should().Be(RetryOutcome.Timeout);
+        RetryClassifier.Generic(100, 10).Should().Be(RetryOutcome.Other);
+    }
+
+    static C2AttemptHistory C2History(params int[] confirmedAfterEachAttempt)
+    {
+        C2AttemptHistory history = new()
+        {
+            TotalBytes = 2352
+        };
+
+        foreach(int confirmed in confirmedAfterEachAttempt) history.Record(confirmed, 20);
+
+        return history;
     }
 
     [Test]
@@ -196,26 +399,49 @@ public class RetryPassTrackerTests
         RetryPassTracker.C2PlannedAttempts(20).Should().Be(20);
         RetryPassTracker.C2PlannedAttempts(null).Should().Be(RetryPassTracker.C2_MIN_ATTEMPTS);
 
-        RetryPassTracker.ContinueC2Attempts(20, 32, 19, 19).Should().BeTrue();
-        RetryPassTracker.ContinueC2Attempts(20, 32, 20, 20).Should().BeFalse();
-        RetryPassTracker.ContinueC2Attempts(0, 32, 7, 0).Should().BeTrue();
-        RetryPassTracker.ContinueC2Attempts(0, 32, 8, 8).Should().BeFalse();
+        RetryPassTracker.ContinueC2Attempts(20, 32, 10, C2History(new int[19])).Should().BeTrue();
+        RetryPassTracker.ContinueC2Attempts(20, 32, 10, C2History(new int[20])).Should().BeFalse();
+        RetryPassTracker.ContinueC2Attempts(1, 32, 10, C2History(new int[7])).Should().BeTrue();
+        RetryPassTracker.ContinueC2Attempts(1, 32, 10, C2History(new int[8])).Should().BeFalse();
     }
 
     [Test]
     public void C2AdaptiveAttempts()
     {
         // Always the minimum
-        RetryPassTracker.ContinueC2Attempts(null, 32, 7, 0).Should().BeTrue();
+        RetryPassTracker.ContinueC2Attempts(null, 32, 10, C2History(new int[7])).Should().BeTrue();
 
-        // Past the minimum only while still confirming new bytes
-        RetryPassTracker.ContinueC2Attempts(null, 32, 8, 0).Should().BeFalse();
-        RetryPassTracker.ContinueC2Attempts(null, 32, 8, 8).Should().BeTrue();
-        RetryPassTracker.ContinueC2Attempts(null, 32, 10, 8).Should().BeTrue();
-        RetryPassTracker.ContinueC2Attempts(null, 32, 11, 8).Should().BeFalse();
+        // Nothing ever confirmed: stop after the minimum
+        RetryPassTracker.ContinueC2Attempts(null, 32, 10, C2History(new int[8])).Should().BeFalse();
+
+        // Still confirming bytes: keep going
+        RetryPassTracker.ContinueC2Attempts(null, 32, 10, C2History(0, 0, 0, 0, 100, 200, 300, 400)).Should().BeTrue();
+
+        // Confirmed some bytes long ago, nothing in the last eight attempts
+        RetryPassTracker.ContinueC2Attempts(null, 32, 10, C2History(100, 200, 200, 200, 200, 200, 200, 200, 200, 200))
+                        .Should()
+                        .BeFalse();
 
         // Never past the ceiling
-        RetryPassTracker.ContinueC2Attempts(null, 32, 32, 32).Should().BeFalse();
-        RetryPassTracker.ContinueC2Attempts(null, 2,  8,  8).Should().BeFalse();
+        int[] growing = [..Enumerable.Range(1, 8).Select(static i => i * 10)];
+
+        RetryPassTracker.ContinueC2Attempts(null, 2, 10, C2History(growing))
+                        .Should()
+                        .BeFalse();
+    }
+
+    [Test]
+    public void C2StopsWhenConvergingWouldTakeTooLong()
+    {
+        // One byte confirmed per attempt, each attempt 20 seconds: thousands of minutes to converge
+        C2AttemptHistory history = new()
+        {
+            TotalBytes = 2352
+        };
+
+        for(var i = 1; i <= 8; i++) history.Record(i, 20000);
+
+        RetryPassTracker.ContinueC2Attempts(null, 32, 10, history).Should().BeFalse();
+        RetryPassTracker.ContinueC2Attempts(null, 32, 0,  history).Should().BeTrue();
     }
 }

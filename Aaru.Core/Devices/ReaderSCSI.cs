@@ -1031,6 +1031,8 @@ sealed partial class Reader
 
         if(sense || _dev.Error) _errorLog?.WriteLine(block, _dev.Error, _dev.LastError, senseBuf.ToArray());
 
+        LastSense = sense || _dev.Error ? senseBuf.ToArray() : [];
+
         if(!sense && !_dev.Error) return false;
 
         recoveredError = Sense.Decode(senseBuf)?.SenseKey == SenseKeys.RecoveredError;

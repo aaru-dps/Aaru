@@ -57,10 +57,10 @@ partial class Dump
     /// <param name="blankExtents">Blank extents</param>
     /// <param name="discKey">Disc key used to decrypt sectors, if any</param>
     /// <param name="mhddLog">MHDD log</param>
+    /// <param name="retryUnitSize">Sectors the drive reads and corrects together, as the ECC block of a DVD</param>
     void RetrySbcData(Reader       scsiReader, DumpHardware currentTry, ExtentsULong extents, ref double totalDuration,
-                      ExtentsULong blankExtents, byte[] discKey, MhddLog mhddLog)
+                      ExtentsULong blankExtents, byte[] discKey, MhddLog mhddLog, uint retryUnitSize)
     {
-        var             forward           = true;
         var             runningPersistent = false;
         bool            sense;
         byte[]          buffer;
@@ -241,20 +241,15 @@ partial class Dump
 
         InitProgress?.Invoke();
 
-        RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.LongCount(b => !NoRetry(b)));
+        RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.Where(b => !NoRetry(b)), retryUnitSize);
         var firstTry = true;
     repeatRetry:
-        ulong[] tmpArray   = _resume.BadBlocks.Where(b => !NoRetry(b)).ToArray();
-        int     noRetryBad = _resume.BadBlocks.Count - tmpArray.Length;
+        ulong[] tmpArray   = retryTracker.PassItems;
+        bool    forward    = retryTracker.Forward;
+        int     noRetryBad = _resume.BadBlocks.Count(NoRetry);
 
         if(firstTry && tmpArray.Length > 0)
         {
-            if(_startReverse)
-            {
-                tmpArray = tmpArray.Reverse().ToArray();
-                forward  = false;
-            }
-
             // Spin up... usually always fails...
             _ = scsiReader.ReadBlock(out _, tmpArray[0], out _, out _, out _);
 
@@ -273,7 +268,7 @@ partial class Dump
                 break;
             }
 
-            long retryCurrent = retryTracker.ProgressCurrent(i, tmpArray.Length, _resume.BadBlocks.Count - noRetryBad);
+            long retryCurrent = retryTracker.ProgressCurrent(i, _resume.BadBlocks.Count - noRetryBad);
 
             if(forward)
             {
@@ -318,6 +313,13 @@ partial class Dump
 
             totalDuration += cmdDuration;
             mhddLog.WriteRetry(badSector, cmdDuration, !blankCheck && (sense || _dev.Error) && !recoveredError);
+
+            retryTracker.Record(badSector,
+                                RetryClassifier.Scsi(scsiReader.LastSense,
+                                                     cmdDuration,
+                                                     _dev.Timeout,
+                                                     runningPersistent && buffer is { Length: > 0 }),
+                                cmdDuration);
 
             if(blankCheck)
             {
@@ -447,15 +449,10 @@ partial class Dump
 
         if(!_aborted                            &&
            _resume.BadBlocks.Count > noRetryBad &&
-           retryTracker.NextPass(tmpArray.Length, _resume.BadBlocks.Count - noRetryBad))
-        {
-            forward = !forward;
-            _resume.BadBlocks.Sort();
-
-            if(!forward) _resume.BadBlocks.Reverse();
-
+           NextRetryPass(retryTracker, _resume.BadBlocks.Where(b => !NoRetry(b))))
             goto repeatRetry;
-        }
+
+        _resume.BadBlocks.Sort();
 
         if(runningPersistent && currentModePage.HasValue)
         {
@@ -483,7 +480,6 @@ partial class Dump
 
     void RetryTitleKeys(DVDDecryption dvdDecrypt, byte[] discKey, ref double totalDuration)
     {
-        var    forward = true;
         bool   sense;
         byte[] buffer;
 
@@ -491,10 +487,11 @@ partial class Dump
 
         InitProgress?.Invoke();
 
-        RetryPassTracker retryTracker = NewRetryTracker(MissingTitleKeyCount());
+        RetryPassTracker retryTracker = NewRetryTracker(MissingTitleKeysSnapshot(true));
 
     repeatRetry:
-        ulong[] tmpArray = MissingTitleKeysSnapshot(forward);
+        ulong[] tmpArray = retryTracker.PassItems;
+        bool    forward  = retryTracker.Forward;
 
         for(var i = 0; i < tmpArray.Length; i++)
         {
@@ -514,7 +511,7 @@ partial class Dump
                                        : string.Format(Localization.Core.Retrying_title_key_0_pass_1_reverse,
                                                        missingKey,
                                                        retryTracker.Pass),
-                                   retryTracker.ProgressCurrent(i, tmpArray.Length, MissingTitleKeyCount()),
+                                   retryTracker.ProgressCurrent(i, MissingTitleKeyCount()),
                                    retryTracker.ProgressMaximum);
 
             sense = dvdDecrypt.ReadTitleKey(out buffer,
@@ -525,6 +522,8 @@ partial class Dump
                                             out double cmdDuration);
 
             totalDuration += cmdDuration;
+
+            retryTracker.Record(missingKey, RetryClassifier.Generic(cmdDuration, _dev.Timeout), cmdDuration);
 
             if(sense || _dev.Error) continue;
 
@@ -565,12 +564,8 @@ partial class Dump
             }
         }
 
-        if(!_aborted && MissingTitleKeyCount() > 0 && retryTracker.NextPass(tmpArray.Length, MissingTitleKeyCount()))
-        {
-            forward = !forward;
-
+        if(!_aborted && MissingTitleKeyCount() > 0 && NextRetryPass(retryTracker, MissingTitleKeysSnapshot(true)))
             goto repeatRetry;
-        }
 
         ReportRetryStop(retryTracker);
 

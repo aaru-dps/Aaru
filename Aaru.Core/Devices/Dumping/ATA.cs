@@ -480,15 +480,14 @@ public partial class Dump
 
                     if(_resume.BadBlocks.Count > 0 && !_aborted && RetryEnabled)
                     {
-                        var forward = true;
-
                         InitProgress?.Invoke();
 
-                        RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.LongCount(b => !NoRetry(b)));
+                        RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.Where(b => !NoRetry(b)));
 
                     repeatRetryLba:
-                        ulong[] tmpArray   = _resume.BadBlocks.Where(b => !NoRetry(b)).ToArray();
-                        int     noRetryBad = _resume.BadBlocks.Count - tmpArray.Length;
+                        ulong[] tmpArray   = retryTracker.PassItems;
+                        bool    forward    = retryTracker.Forward;
+                        int     noRetryBad = _resume.BadBlocks.Count(NoRetry);
 
                         for(var i = 0; i < tmpArray.Length; i++)
                         {
@@ -502,9 +501,8 @@ public partial class Dump
                                 break;
                             }
 
-                            long retryCurrent = retryTracker.ProgressCurrent(i,
-                                                                             tmpArray.Length,
-                                                                             _resume.BadBlocks.Count - noRetryBad);
+                            long retryCurrent =
+                                retryTracker.ProgressCurrent(i, _resume.BadBlocks.Count - noRetryBad);
 
                             if(forward)
                             {
@@ -544,6 +542,14 @@ public partial class Dump
                             totalDuration += duration;
                             mhddLog.WriteRetry(badSector, duration, error && !recoveredError);
 
+                            retryTracker.Record(badSector,
+                                                RetryClassifier.Ata(ataReader.LastAtaStatus,
+                                                                    ataReader.LastAtaError,
+                                                                    duration,
+                                                                    ataReader.Timeout,
+                                                                    _persistent && cmdBuf is { Length: > 0 }),
+                                                duration);
+
                             if(!error || recoveredError)
                             {
                                 _resume.BadBlocks.Remove(badSector);
@@ -562,15 +568,10 @@ public partial class Dump
 
                         if(!_aborted                            &&
                            _resume.BadBlocks.Count > noRetryBad &&
-                           retryTracker.NextPass(tmpArray.Length, _resume.BadBlocks.Count - noRetryBad))
-                        {
-                            forward = !forward;
-                            _resume.BadBlocks.Sort();
-
-                            if(!forward) _resume.BadBlocks.Reverse();
-
+                           NextRetryPass(retryTracker, _resume.BadBlocks.Where(b => !NoRetry(b))))
                             goto repeatRetryLba;
-                        }
+
+                        _resume.BadBlocks.Sort();
 
                         ReportRetryStop(retryTracker);
 

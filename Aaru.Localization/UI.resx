@@ -6333,6 +6333,15 @@ Do you want to continue?</value>
     <data name="Maximum_retry_passes_when_deciding_automatically" xml:space="preserve">
         <value>Maximum retry passes when deciding them automatically.</value>
     </data>
+    <data name="Most_minutes_of_drive_time_per_recovered_sector" xml:space="preserve">
+        <value>Most minutes of drive time worth spending to recover a sector when deciding retry passes automatically, 0 to not consider drive time.</value>
+    </data>
+    <data name="Retry_minutes_per_sector_must_be_between_0_and_1" xml:space="preserve">
+        <value>Retry minutes per sector must be between {0} and {1}.</value>
+    </data>
+    <data name="Maximum_drive_minutes_per_recovered_sector" xml:space="preserve">
+        <value>Maximum drive minutes per recovered sector (0 = no limit)</value>
+    </data>
     <data name="Retry_passes_must_be_between_0_and_1" xml:space="preserve">
         <value>Retry passes must be between {0} and {1}.</value>
     </data>

@@ -6246,6 +6246,15 @@ Probadores:
     <data name="Maximum_retry_passes_when_deciding_automatically" xml:space="preserve">
         <value>Máximo de pasos de reintento al decidirlos automáticamente.</value>
     </data>
+    <data name="Most_minutes_of_drive_time_per_recovered_sector" xml:space="preserve">
+        <value>Máximo de minutos de uso de la unidad que vale la pena dedicar a recuperar un sector al decidir los pasos de reintento automáticamente, 0 para no tener en cuenta el tiempo de la unidad.</value>
+    </data>
+    <data name="Retry_minutes_per_sector_must_be_between_0_and_1" xml:space="preserve">
+        <value>Los minutos de reintento por sector deben estar entre {0} y {1}.</value>
+    </data>
+    <data name="Maximum_drive_minutes_per_recovered_sector" xml:space="preserve">
+        <value>Máximo de minutos de unidad por sector recuperado (0 = sin límite)</value>
+    </data>
     <data name="Retry_passes_must_be_between_0_and_1" xml:space="preserve">
         <value>Los pasos de reintento deben estar entre {0} y {1}.</value>
     </data>

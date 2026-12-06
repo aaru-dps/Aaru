@@ -31,6 +31,8 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
+using Aaru.CommonTypes;
 
 namespace Aaru.Core.Devices.Dumping;
 
@@ -38,6 +40,8 @@ partial class Dump
 {
     /// <summary>Default maximum retry passes when deciding automatically</summary>
     public const ushort DEFAULT_MAX_RETRY_PASSES = 32;
+    /// <summary>Default most minutes of drive time worth spending to recover a sector in automatic retries</summary>
+    public const ushort DEFAULT_RETRY_MINUTES_PER_SECTOR = 10;
 
     /// <summary>
     ///     Computes the current progress of the retry passes. The maximum is the worst case, every block that was bad
@@ -64,10 +68,45 @@ partial class Dump
     bool RetryEnabled => _retryPasses != 0;
 
     /// <summary>Creates the tracker that decides the retry passes of a retry loop</summary>
-    /// <param name="initialStillBad">Number of items to retry when retrying starts</param>
+    /// <param name="items">Items to retry</param>
+    /// <param name="unitSize">Items the drive reads and corrects together, as the sectors of an ECC block</param>
     /// <returns>Retry pass tracker</returns>
-    RetryPassTracker NewRetryTracker(long initialStillBad) =>
-        new(_retryPasses, _maxRetryPasses, initialStillBad);
+    RetryPassTracker NewRetryTracker(IEnumerable<ulong> items, uint unitSize = 1) =>
+        new(_retryPasses, _maxRetryPasses, _retryMinutesPerSector, unitSize, items, _startReverse);
+
+    /// <summary>Sectors a drive reads and corrects together for a medium, the ECC block of DVDs and Blu-rays</summary>
+    /// <param name="mediaType">Medium being dumped</param>
+    /// <returns>Sectors in a retry unit</returns>
+    internal static uint RetryUnitSize(MediaType mediaType)
+    {
+        (string type, _) = CommonTypes.Metadata.MediaType.MediaTypeToString(mediaType);
+
+        return type switch
+               {
+                   "DVD" or "HD DVD" => 16,
+                   "Blu-ray"         => 32,
+                   _                 => 1
+               };
+    }
+
+    /// <summary>Learns from the retry pass just finished, decides on another one and tells the user</summary>
+    /// <param name="tracker">Retry pass tracker of the retry loop</param>
+    /// <param name="stillBad">Items to retry still bad</param>
+    /// <returns><c>true</c> to do another pass</returns>
+    bool NextRetryPass(RetryPassTracker tracker, IEnumerable<ulong> stillBad)
+    {
+        if(!tracker.NextPass(stillBad)) return false;
+
+        if(tracker.Adaptive && tracker.BackedOffItems > 0)
+        {
+            UpdateStatus?.Invoke(string.Format(Localization.Core.Retry_pass_0_retrying_1_items_2_left_for_later_passes,
+                                               tracker.Pass,
+                                               tracker.PassItems.Length,
+                                               tracker.BackedOffItems));
+        }
+
+        return true;
+    }
 
     /// <summary>Tells the user why automatic retrying stopped</summary>
     /// <param name="tracker">Retry pass tracker of the finished retry loop</param>
@@ -78,8 +117,12 @@ partial class Dump
         string message = tracker.StopReason switch
                          {
                              RetryStopReason.NoProgress =>
-                                 string.Format(Localization.Core.Retries_stopped_last_0_passes_did_not_recover_enough,
-                                               tracker.DryStreak),
+                                 string.Format(Localization.Core.Retries_stopped_expected_to_recover_only_0_sectors,
+                                               tracker.ExpectedSectors.ToString("0.##")),
+                             RetryStopReason.TooCostly =>
+                                 string.Format(Localization.Core.Retries_stopped_0_minutes_per_sector_above_limit_of_1,
+                                               tracker.MinutesPerExpectedSector.ToString("0.#"),
+                                               tracker.MinutesPerSectorLimit),
                              RetryStopReason.MaximumReached =>
                                  string.Format(Localization.Core.Retries_stopped_maximum_of_0_automatic_passes_reached,
                                                tracker.MaxPasses),

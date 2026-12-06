@@ -169,6 +169,19 @@
                         </Grid>
                         <Grid ColumnDefinitions="Auto, *"
                               ColumnSpacing="8"
+                              IsVisible="{Binding AutomaticRetries}">
+                            <TextBlock Grid.Column="0"
+                                       Text="{x:Static localization:UI.Maximum_drive_minutes_per_recovered_sector}"
+                                       VerticalAlignment="Center" />
+                            <NumericUpDown Grid.Column="1"
+                                           HorizontalAlignment="Stretch"
+                                           Value="{Binding RetryMinutesPerSector, Mode=TwoWay}"
+                                           Increment="1"
+                                           Minimum="0"
+                                           Maximum="65535" />
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto, *"
+                              ColumnSpacing="8"
                               IsVisible="{Binding !AutomaticRetries}">
                             <TextBlock Grid.Column="0"
                                        Text="{x:Static localization:UI.Retry_passes}"

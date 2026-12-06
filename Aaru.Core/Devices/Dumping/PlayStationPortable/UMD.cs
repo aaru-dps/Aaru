@@ -435,7 +435,6 @@ public partial class Dump
 
         if(_resume.BadBlocks.Count > 0 && !_aborted && RetryEnabled)
         {
-            var forward           = true;
             var runningPersistent = false;
 
             Modes.ModePage? currentModePage = null;
@@ -535,11 +534,12 @@ public partial class Dump
 
             InitProgress?.Invoke();
 
-            RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.LongCount(b => !NoRetry(b)));
+            RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.Where(b => !NoRetry(b)));
 
         repeatRetry:
-            ulong[] tmpArray   = _resume.BadBlocks.Where(b => !NoRetry(b)).ToArray();
-            int     noRetryBad = _resume.BadBlocks.Count - tmpArray.Length;
+            ulong[] tmpArray   = retryTracker.PassItems;
+            bool    forward    = retryTracker.Forward;
+            int     noRetryBad = _resume.BadBlocks.Count - _resume.BadBlocks.Count(b => !NoRetry(b));
 
             for(var i = 0; i < tmpArray.Length; i++)
             {
@@ -553,9 +553,7 @@ public partial class Dump
                     break;
                 }
 
-                long retryCurrent = retryTracker.ProgressCurrent(i,
-                                                                 tmpArray.Length,
-                                                                 _resume.BadBlocks.Count - noRetryBad);
+                long retryCurrent = retryTracker.ProgressCurrent(i, _resume.BadBlocks.Count - noRetryBad);
 
                 if(forward)
                 {
@@ -602,6 +600,13 @@ public partial class Dump
                 totalDuration += cmdDuration;
                 mhddLog.WriteRetry(badSector, cmdDuration, sense || _dev.Error);
 
+                retryTracker.Record(badSector,
+                                    RetryClassifier.Scsi(senseBuf,
+                                                         cmdDuration,
+                                                         _dev.Timeout,
+                                                         runningPersistent && readBuffer is { Length: > 0 }),
+                                    cmdDuration);
+
                 if(sense || _dev.Error) _errorLog?.WriteLine(badSector, _dev.Error, _dev.LastError, senseBuf);
 
                 if(!sense && !_dev.Error)
@@ -621,15 +626,10 @@ public partial class Dump
 
             if(!_aborted                            &&
                _resume.BadBlocks.Count > noRetryBad &&
-               retryTracker.NextPass(tmpArray.Length, _resume.BadBlocks.Count - noRetryBad))
-            {
-                forward = !forward;
-                _resume.BadBlocks.Sort();
-
-                if(!forward) _resume.BadBlocks.Reverse();
-
+               NextRetryPass(retryTracker, _resume.BadBlocks.Where(b => !NoRetry(b))))
                 goto repeatRetry;
-            }
+
+            _resume.BadBlocks.Sort();
 
             if(runningPersistent && currentModePage.HasValue)
             {

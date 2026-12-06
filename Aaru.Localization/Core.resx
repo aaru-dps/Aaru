@@ -3899,8 +3899,14 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Connection_to_remote_lost_operation_aborted" xml:space="preserve">
         <value>The connection to the remote was lost, the operation has been aborted.</value>
     </data>
-    <data name="Retries_stopped_last_0_passes_did_not_recover_enough" xml:space="preserve">
-        <value>[slateblue1]Stopped retrying, the last [teal]{0}[/] passes did not recover enough data.[/]</value>
+    <data name="Retries_stopped_expected_to_recover_only_0_sectors" xml:space="preserve">
+        <value>[slateblue1]Stopped retrying, the next passes are expected to recover only [teal]{0}[/] sectors.[/]</value>
+    </data>
+    <data name="Retries_stopped_0_minutes_per_sector_above_limit_of_1" xml:space="preserve">
+        <value>[slateblue1]Stopped retrying, each sector the next pass could recover would cost about [teal]{0}[/] minutes of drive time, more than the limit of [teal]{1}[/].[/]</value>
+    </data>
+    <data name="Retry_pass_0_retrying_1_items_2_left_for_later_passes" xml:space="preserve">
+        <value>[slateblue1]Retry pass [teal]{0}[/]: retrying [teal]{1}[/] sectors, [teal]{2}[/] that are unlikely to be recovered are left for later passes.[/]</value>
     </data>
     <data name="Retries_stopped_maximum_of_0_automatic_passes_reached" xml:space="preserve">
         <value>[slateblue1]Stopped retrying, the maximum of [teal]{0}[/] automatic retry passes was reached.[/]</value>

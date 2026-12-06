@@ -1031,7 +1031,14 @@ partial class Dump
 #region Error handling
 
         if(_resume.BadBlocks.Count > 0 && !_aborted && RetryEnabled)
-            RetrySbcData(scsiReader, currentTry, extents, ref totalDuration, blankExtents, mediaTag ?? null, mhddLog);
+            RetrySbcData(scsiReader,
+                         currentTry,
+                         extents,
+                         ref totalDuration,
+                         blankExtents,
+                         mediaTag ?? null,
+                         mhddLog,
+                         RetryUnitSize(dskType));
 
         mhddLog.Close();
 

@@ -104,7 +104,6 @@ partial class Dump
         // Data sectors read as audio come back descrambled while they are in the cache
         if(_readCdRaw) EvictCachedFar((uint)_resume.BadBlocks.Min());
 
-        var forward           = true;
         var runningPersistent = false;
 
         Modes.ModePage? currentModePage = null;
@@ -216,22 +215,17 @@ partial class Dump
         }
 
         InitProgress?.Invoke();
-        RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.LongCount(b => !NoRetry(b)));
+        RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.Where(b => !NoRetry(b)));
         var firstTry = true;
 
     cdRepeatRetry:
-        ulong[]     tmpArray              = _resume.BadBlocks.Where(b => !NoRetry(b)).ToArray();
-        int         noRetryBad            = _resume.BadBlocks.Count - tmpArray.Length;
+        ulong[]     tmpArray              = retryTracker.PassItems;
+        bool        forward               = retryTracker.Forward;
+        int         noRetryBad            = _resume.BadBlocks.Count(NoRetry);
         List<ulong> sectorsNotEvenPartial = [];
 
         if(firstTry && tmpArray.Length > 0)
         {
-            if(_startReverse)
-            {
-                tmpArray = tmpArray.Reverse().ToArray();
-                forward  = false;
-            }
-
             // Spin up... usually always fails...
             _ = _dev.ReadCd(out _,
                             out _,
@@ -265,7 +259,7 @@ partial class Dump
                 break;
             }
 
-            long retryCurrent = retryTracker.ProgressCurrent(i, tmpArray.Length, _resume.BadBlocks.Count - noRetryBad);
+            long retryCurrent = retryTracker.ProgressCurrent(i, _resume.BadBlocks.Count - noRetryBad);
 
             if(forward)
             {
@@ -595,6 +589,13 @@ partial class Dump
                 {
                     mhddLog.WriteRetry(badSector, cmdDuration, true);
 
+                    retryTracker.Record(badSector,
+                                        RetryClassifier.Scsi(senseBuf,
+                                                             cmdDuration,
+                                                             _dev.Timeout,
+                                                             c2Pointers is not null),
+                                        cmdDuration);
+
                     continue;
                 }
 
@@ -839,6 +840,14 @@ partial class Dump
 
             mhddLog.WriteRetry(badSector, cmdDuration, sectorStatus == SectorStatus.Errored);
 
+            retryTracker.Record(badSector,
+                                RetryClassifier.Scsi(senseBuf,
+                                                     cmdDuration,
+                                                     _dev.Timeout,
+                                                     c2Pointers is not null ||
+                                                     runningPersistent && !sectorsNotEvenPartial.Contains(badSector)),
+                                cmdDuration);
+
             if(supportedSubchannel != MmcSubchannel.None)
             {
                 var data = new byte[sectorSize];
@@ -888,15 +897,10 @@ partial class Dump
 
         if(!_aborted                            &&
            _resume.BadBlocks.Count > noRetryBad &&
-           retryTracker.NextPass(tmpArray.Length, _resume.BadBlocks.Count - noRetryBad))
-        {
-            forward = !forward;
-            _resume.BadBlocks.Sort();
-
-            if(!forward) _resume.BadBlocks.Reverse();
-
+           NextRetryPass(retryTracker, _resume.BadBlocks.Where(b => !NoRetry(b))))
             goto cdRepeatRetry;
-        }
+
+        _resume.BadBlocks.Sort();
 
         ReportRetryStop(retryTracker);
 
@@ -1119,11 +1123,10 @@ partial class Dump
 
         if(_aborted) return;
 
-        var forward = true;
-
         InitProgress?.Invoke();
 
-        RetryPassTracker retryTracker = NewRetryTracker(subchannelExtents.LongCount(s => !NoRetry((uint)s)));
+        RetryPassTracker retryTracker =
+            NewRetryTracker(subchannelExtents.Where(s => !NoRetry((uint)s)).Select(static s => (ulong)s));
 
     cdRepeatRetry:
 
@@ -1131,10 +1134,9 @@ partial class Dump
         _resume.BadSubchannels.AddRange(subchannelExtents);
         _resume.BadSubchannels.Sort();
 
-        if(!forward) _resume.BadSubchannels.Reverse();
-
-        int[] tmpArray   = _resume.BadSubchannels.Where(s => !NoRetry((uint)s)).ToArray();
-        int   noRetryBad = _resume.BadSubchannels.Count - tmpArray.Length;
+        int[] tmpArray   = retryTracker.PassItems.Select(static s => (int)s).ToArray();
+        bool  forward    = retryTracker.Forward;
+        int   noRetryBad = _resume.BadSubchannels.Count(s => NoRetry((uint)s));
 
         for(var i = 0; i < tmpArray.Length; i++)
         {
@@ -1157,12 +1159,12 @@ partial class Dump
                                        : string.Format(Localization.Core.Retrying_sector_0_subchannel_pass_1_reverse,
                                                        badSector,
                                                        retryTracker.Pass),
-                                   retryTracker.ProgressCurrent(i,
-                                                                tmpArray.Length,
-                                                                subchannelExtents.Count - noRetryBad),
+                                   retryTracker.ProgressCurrent(i, subchannelExtents.Count - noRetryBad),
                                    retryTracker.ProgressMaximum);
 
             uint startSector = badSector >= 2 ? badSector - 2 : 0;
+
+            cmdDuration = 0;
 
             if(_supportsPlextorD8)
             {
@@ -1198,6 +1200,8 @@ partial class Dump
 
                 totalDuration += cmdDuration;
             }
+
+            retryTracker.Record(badSector, RetryClassifier.Scsi(senseBuf, cmdDuration, _dev.Timeout), cmdDuration);
 
             if(sense || _dev.Error)
             {
@@ -1242,12 +1246,9 @@ partial class Dump
 
         if(!_aborted                            &&
            subchannelExtents.Count > noRetryBad &&
-           retryTracker.NextPass(tmpArray.Length, subchannelExtents.Count - noRetryBad))
-        {
-            forward = !forward;
-
+           NextRetryPass(retryTracker,
+                         subchannelExtents.Where(s => !NoRetry((uint)s)).Select(static s => (ulong)s)))
             goto cdRepeatRetry;
-        }
 
         ReportRetryStop(retryTracker);
 

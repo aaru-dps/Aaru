@@ -134,6 +134,8 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
     [ObservableProperty]
     double _maximumRetries;
     [ObservableProperty]
+    double _retryMinutesPerSector;
+    [ObservableProperty]
     double _retries;
     [ObservableProperty]
     EncodingModel _selectedEncoding;
@@ -224,6 +226,7 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
         Retries               = 5;
         AutomaticRetries      = true;
         MaximumRetries        = Dump.DEFAULT_MAX_RETRY_PASSES;
+        RetryMinutesPerSector = Dump.DEFAULT_RETRY_MINUTES_PER_SECTOR;
         Skipped               = 512;
         CreateSidecar         = true;
         FixSubchannelPosition = true;
@@ -761,6 +764,7 @@ public sealed partial class MediaDumpViewModel : ViewModelBase
                            SelectedPlugin.Plugin,
                            AutomaticRetries ? null : (ushort)Retries,
                            (ushort)MaximumRetries,
+                           (ushort)RetryMinutesPerSector,
                            Force,
                            false,
                            Persistent,

@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Diagnostics;
 using System.Linq;
 using Aaru.Checksums;
 using Aaru.CommonTypes.Enums;
@@ -294,30 +295,39 @@ partial class Dump
             var    haveClean      = new bool[C2_DATA_SIZE]; // a clean value has been observed for this byte
             var    confirmed      = new bool[C2_DATA_SIZE]; // two agreeing clean reads seen for this byte
             var    confirmedCount = 0;
-            var    attemptsRun    = 0;
-            var    lastProgress   = 0; // attempt, starting at 1, that last confirmed new bytes
 
-            // With automatic retries, keep reading past the minimum while attempts are still confirming new bytes
+            C2AttemptHistory history = new()
+            {
+                TotalBytes = (int)C2_DATA_SIZE
+            };
+
+            // With automatic retries, keep reading past the minimum while attempts are still confirming new bytes at a
+            // pace worth the drive time
             for(var attempt = 0;
                 !_aborted &&
-                RetryPassTracker.ContinueC2Attempts(_retryPasses, _maxRetryPasses, attemptsRun, lastProgress);
+                RetryPassTracker.ContinueC2Attempts(_retryPasses, _maxRetryPasses, _retryMinutesPerSector, history);
                 attempt++)
             {
                 UpdateProgress?.Invoke(string.Format(Localization.Core.Converging_concealed_audio_sector_0_attempt_1,
                                                      badSector,
                                                      attempt + 1),
-                                       Math.Min(steps + attemptsRun, totalSteps),
+                                       Math.Min(steps + history.Attempts, totalSteps),
                                        totalSteps);
 
-                attemptsRun++;
+                long readStart = Stopwatch.GetTimestamp();
 
-                if(!TryReadAudioC2Aligned(badSector,
-                                          offsetBytes,
-                                          sectorsForOffset,
-                                          supportedSubchannel,
-                                          out byte[] aligned,
-                                          out bool[] cleanMask))
+                bool read = TryReadAudioC2Aligned(badSector,
+                                                  offsetBytes,
+                                                  sectorsForOffset,
+                                                  supportedSubchannel,
+                                                  out byte[] aligned,
+                                                  out bool[] cleanMask);
+
+                double readMs = Stopwatch.GetElapsedTime(readStart).TotalMilliseconds;
+
+                if(!read)
                 {
+                    history.Record(confirmedCount, readMs);
                     RecoverFromDriveCrash(badSector);
 
                     continue;
@@ -342,7 +352,6 @@ partial class Dump
                         confirmed[j] = true;
                         merged[j]    = aligned[j];
                         confirmedCount++;
-                        lastProgress = attemptsRun;
                     }
                     else
                     {
@@ -351,6 +360,8 @@ partial class Dump
                         merged[j]     = aligned[j];
                     }
                 }
+
+                history.Record(confirmedCount, readMs);
 
                 if(confirmedCount == (int)C2_DATA_SIZE) break;
             }

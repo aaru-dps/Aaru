@@ -174,6 +174,7 @@ public partial class Dump
     readonly        bool                       _private;
     readonly        ushort?                    _retryPasses;
     readonly        ushort                     _maxRetryPasses;
+    readonly        ushort                     _retryMinutesPerSector;
     readonly        bool                       _retrySubchannel;
     readonly        Stopwatch                  _sidecarStopwatch;
     readonly        List<(ulong Start, ulong End)> _noRetrySectors;
@@ -237,6 +238,10 @@ public partial class Dump
     /// <param name="outputPlugin">Plugin for output file</param>
     /// <param name="retryPasses">How many times to retry, <c>null</c> to decide automatically</param>
     /// <param name="maxRetryPasses">Maximum retry passes when deciding automatically</param>
+    /// <param name="retryMinutesPerSector">
+    ///     Most minutes of drive time worth spending to recover a sector when deciding the retry passes automatically,
+    ///     0 to not consider drive time
+    /// </param>
     /// <param name="force">Force to continue dump whenever possible</param>
     /// <param name="dumpRaw">Dump long sectors</param>
     /// <param name="persistent">Store whatever data the drive returned on error</param>
@@ -288,8 +293,9 @@ public partial class Dump
     /// <param name="cdText">Read the CD-TEXT from the lead-in of CDs</param>
     /// <param name="rereadVerify">Re-read the source after dumping and compare it with the image</param>
     public Dump(bool doResume, Device dev, string devicePath, IBaseWritableImage outputPlugin, ushort? retryPasses,
-                ushort maxRetryPasses, bool force, bool dumpRaw, bool persistent, bool stopOnError, Resume resume,
-                Encoding encoding, string outputPrefix, string outputPath, Dictionary<string, string> formatOptions,
+                ushort maxRetryPasses, ushort retryMinutesPerSector, bool force, bool dumpRaw, bool persistent,
+                bool stopOnError, Resume resume, Encoding encoding, string outputPrefix, string outputPath,
+                Dictionary<string, string> formatOptions,
                 Metadata preSidecar, uint skip, bool metadata, bool trim, bool dumpFirstTrackPregap, bool fixOffset,
                 bool debug,
                 DumpSubchannel subchannel, int speed, bool @private, bool fixSubchannelPosition, bool retrySubchannel,
@@ -306,6 +312,7 @@ public partial class Dump
         _outputPlugin          = outputPlugin;
         _retryPasses           = retryPasses;
         _maxRetryPasses        = maxRetryPasses;
+        _retryMinutesPerSector = retryMinutesPerSector;
         _force                 = force;
         _dumpRaw               = dumpRaw;
         _persistent            = persistent;

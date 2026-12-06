@@ -842,15 +842,15 @@ public partial class Dump
 
         if(_resume.BadBlocks.Count > 0 && !_aborted && RetryEnabled)
         {
-            var forward = true;
 
             InitProgress?.Invoke();
 
-            RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.LongCount(b => !NoRetry(b)));
+            RetryPassTracker retryTracker = NewRetryTracker(_resume.BadBlocks.Where(b => !NoRetry(b)));
 
         repeatRetryLba:
-            ulong[] tmpArray   = _resume.BadBlocks.Where(b => !NoRetry(b)).ToArray();
-            int     noRetryBad = _resume.BadBlocks.Count - tmpArray.Length;
+            ulong[] tmpArray   = retryTracker.PassItems;
+            bool    forward    = retryTracker.Forward;
+            int     noRetryBad = _resume.BadBlocks.Count - _resume.BadBlocks.Count(b => !NoRetry(b));
 
             for(var i = 0; i < tmpArray.Length; i++)
             {
@@ -864,9 +864,7 @@ public partial class Dump
                     break;
                 }
 
-                long retryCurrent = retryTracker.ProgressCurrent(i,
-                                                                 tmpArray.Length,
-                                                                 _resume.BadBlocks.Count - noRetryBad);
+                long retryCurrent = retryTracker.ProgressCurrent(i, _resume.BadBlocks.Count - noRetryBad);
 
                 UpdateProgress?.Invoke(forward
                                            ? string.Format(Localization.Core.Retrying_sector_0_pass_1_forward,
@@ -889,6 +887,8 @@ public partial class Dump
                 totalDuration += duration;
                 mhddLog.WriteRetry(badSector, duration, error);
 
+                retryTracker.Record(badSector, RetryClassifier.Generic(duration, timeout), duration);
+
                 if(error)
                 {
                     _errorLog?.WriteLine(badSector, _dev.Error, _dev.LastError, byteAddressed, response);
@@ -908,15 +908,10 @@ public partial class Dump
 
             if(!_aborted                            &&
                _resume.BadBlocks.Count > noRetryBad &&
-               retryTracker.NextPass(tmpArray.Length, _resume.BadBlocks.Count - noRetryBad))
-            {
-                forward = !forward;
-                _resume.BadBlocks.Sort();
-
-                if(!forward) _resume.BadBlocks.Reverse();
-
+               NextRetryPass(retryTracker, _resume.BadBlocks.Where(b => !NoRetry(b))))
                 goto repeatRetryLba;
-            }
+
+            _resume.BadBlocks.Sort();
 
             ReportRetryStop(retryTracker);
 

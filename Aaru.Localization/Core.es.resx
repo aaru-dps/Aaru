@@ -3740,8 +3740,14 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Connection_to_remote_lost_operation_aborted" xml:space="preserve">
         <value>Se perdió la conexión con el remoto, la operación ha sido abortada.</value>
     </data>
-    <data name="Retries_stopped_last_0_passes_did_not_recover_enough" xml:space="preserve">
-        <value>[slateblue1]Se dejó de reintentar, los últimos [teal]{0}[/] pasos no recuperaron suficientes datos.[/]</value>
+    <data name="Retries_stopped_expected_to_recover_only_0_sectors" xml:space="preserve">
+        <value>[slateblue1]Se dejó de reintentar, se espera que los siguientes pasos recuperen solo [teal]{0}[/] sectores.[/]</value>
+    </data>
+    <data name="Retries_stopped_0_minutes_per_sector_above_limit_of_1" xml:space="preserve">
+        <value>[slateblue1]Se dejó de reintentar, cada sector que el siguiente paso podría recuperar costaría unos [teal]{0}[/] minutos de uso de la unidad, más que el límite de [teal]{1}[/].[/]</value>
+    </data>
+    <data name="Retry_pass_0_retrying_1_items_2_left_for_later_passes" xml:space="preserve">
+        <value>[slateblue1]Paso de reintento [teal]{0}[/]: reintentando [teal]{1}[/] sectores, [teal]{2}[/] con pocas posibilidades de recuperarse se dejan para pasos posteriores.[/]</value>
     </data>
     <data name="Retries_stopped_maximum_of_0_automatic_passes_reached" xml:space="preserve">
         <value>[slateblue1]Se dejó de reintentar, se alcanzó el máximo de [teal]{0}[/] pasos de reintento automáticos.[/]</value>

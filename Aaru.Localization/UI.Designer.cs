@@ -12504,6 +12504,24 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Most_minutes_of_drive_time_per_recovered_sector {
+            get {
+                return ResourceManager.GetString("Most_minutes_of_drive_time_per_recovered_sector", resourceCulture);
+            }
+        }
+        
+        public static string Retry_minutes_per_sector_must_be_between_0_and_1 {
+            get {
+                return ResourceManager.GetString("Retry_minutes_per_sector_must_be_between_0_and_1", resourceCulture);
+            }
+        }
+        
+        public static string Maximum_drive_minutes_per_recovered_sector {
+            get {
+                return ResourceManager.GetString("Maximum_drive_minutes_per_recovered_sector", resourceCulture);
+            }
+        }
+        
         public static string Retry_passes_must_be_between_0_and_1 {
             get {
                 return ResourceManager.GetString("Retry_passes_must_be_between_0_and_1", resourceCulture);

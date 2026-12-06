@@ -438,6 +438,9 @@ sealed partial class Reader
             if(error) _errorLog?.WriteLine(block, _dev.Error, _dev.LastError, errorLba);
         }
 
+        LastAtaStatus = status;
+        LastAtaError  = errorByte;
+
         if(!error) return false;
 
         if((status & 0x04) == 0x04) recoveredError = true;
