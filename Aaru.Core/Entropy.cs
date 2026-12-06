@@ -155,7 +155,8 @@ public sealed class Entropy
 
                 EndProgress2Event?.Invoke();
 
-                trackEntropy.Entropy += entTable.Select(l => l / (double)trackSize)
+                trackEntropy.Entropy += entTable.Where(static l => l > 0)
+                                                .Select(l => l / (double)trackSize)
                                                 .Sum(static frequency => -(frequency * Math.Log(frequency, 2)));
 
                 if(duplicatedSectors) trackEntropy.UniqueSectors = uniqueSectorsPerTrack.Count;
@@ -227,6 +228,8 @@ public sealed class Entropy
 
         for(var j = 0; j < 256; j++)
         {
+            if(entTable[j] == 0) continue;
+
             double frequency = entTable[j] / (double)diskSize;
             entropy.Entropy += -(frequency * Math.Log(frequency, 2));
         }
@@ -269,6 +272,8 @@ public sealed class Entropy
 
         for(var j = 0; j < 256; j++)
         {
+            if(entTable[j] == 0) continue;
+
             double frequency = entTable[j] / (double)bytesRead;
             entropy.Entropy += -(frequency * Math.Log(frequency, 2));
         }
