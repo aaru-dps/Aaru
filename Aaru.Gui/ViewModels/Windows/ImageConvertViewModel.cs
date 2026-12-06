@@ -41,6 +41,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
+using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Metadata;
 using Aaru.Core;
@@ -301,6 +302,7 @@ public sealed partial class ImageConvertViewModel : ViewModelBase
     async Task DoWorkAsync(object plugin)
     {
         var warning = false;
+        bool stopped = false;
 
         if(plugin is not IWritableImage outputFormat)
         {
@@ -377,6 +379,8 @@ public sealed partial class ImageConvertViewModel : ViewModelBase
 
         _converter.StoppingErrorMessage += text =>
         {
+            stopped = true;
+
             _ = Dispatcher.UIThread.InvokeAsync(() => MessageBoxManager
                                                      .GetMessageBoxStandard(UI.Title_Error, text, icon: Icon.Error)
                                                      .ShowWindowDialogAsync(_view));
@@ -421,7 +425,7 @@ public sealed partial class ImageConvertViewModel : ViewModelBase
             });
         };
 
-        _converter.Start();
+        ErrorNumber errno = _converter.Start();
 
         if(_cancel)
         {
@@ -433,6 +437,19 @@ public sealed partial class ImageConvertViewModel : ViewModelBase
                                             icon: Icon.Error)
                      .ShowWindowDialogAsync(_view);
 
+                CloseVisible    = true;
+                StopVisible     = false;
+                ProgressVisible = false;
+            });
+
+            return;
+        }
+
+        if(errno != ErrorNumber.NoError || stopped)
+        {
+            // The stopping error message has already been shown, do not tell the image was converted
+            await Dispatcher.UIThread.InvokeAsync(() =>
+            {
                 CloseVisible    = true;
                 StopVisible     = false;
                 ProgressVisible = false;
