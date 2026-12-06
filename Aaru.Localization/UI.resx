@@ -6439,7 +6439,7 @@ Do you want to continue?</value>
         <value>[green]Audio tracks[/]</value>
     </data>
     <data name="Reading_track_0" xml:space="preserve">
-        <value>Reading track {0}</value>
+        <value>[slateblue1]Reading track[/] [teal]{0}[/]</value>
     </data>
     <data name="Written_0_bytes_of_track_1_to_2" xml:space="preserve">
         <value>[slateblue1]Written [lime]{0}[/] bytes of track [green]{1}[/] to [teal]{2}[/][/]</value>

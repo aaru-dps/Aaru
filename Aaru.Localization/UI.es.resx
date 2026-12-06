@@ -6352,7 +6352,7 @@ Probadores:
         <value>[green]Pistas de audio[/]</value>
     </data>
     <data name="Reading_track_0" xml:space="preserve">
-        <value>Leyendo pista {0}</value>
+        <value>[slateblue1]Leyendo pista[/] [teal]{0}[/]</value>
     </data>
     <data name="Written_0_bytes_of_track_1_to_2" xml:space="preserve">
         <value>[slateblue1]Escritos [lime]{0}[/] bytes de la pista [green]{1}[/] en [teal]{2}[/][/]</value>
