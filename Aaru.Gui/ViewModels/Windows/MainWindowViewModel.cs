@@ -127,6 +127,7 @@ public partial class MainWindowViewModel : ViewModelBase
         ImageMetadataCommand        = new AsyncRelayCommand(ImageMetadataAsync);
         CreateMetadataCommand       = new AsyncRelayCommand(CreateMetadataAsync);
         EditMetadataCommand         = new AsyncRelayCommand(EditMetadataAsync);
+        ChangeNamespaceCommand      = new AsyncRelayCommand<NamespaceModel>(ChangeNamespaceAsync);
 
         _genericHddIcon = new SvgImage
         {
@@ -187,6 +188,7 @@ public partial class MainWindowViewModel : ViewModelBase
     public ICommand ImageMetadataCommand        { get; }
     public ICommand CreateMetadataCommand       { get; }
     public ICommand EditMetadataCommand         { get; }
+    public ICommand ChangeNamespaceCommand      { get; }
 
     public bool NativeMenuSupported
     {
@@ -556,51 +558,10 @@ public partial class MainWindowViewModel : ViewModelBase
                                     if(!plugins.Filesystems.TryGetValue(pluginName, out IFilesystem fs)) continue;
                                     if(fs is null) continue;
 
-                                    fs.GetInformation(imageFormat,
-                                                      partition,
-                                                      null,
-                                                      out string information,
-                                                      out FileSystem fsMetadata);
-
-                                    var rofs = fs as IReadOnlyFilesystem;
-
-                                    if(rofs != null)
-                                    {
-                                        ErrorNumber error = rofs.Mount(imageFormat, partition, null, [], null);
-
-                                        if(error != ErrorNumber.NoError) rofs = null;
-                                    }
-
-                                    var filesystemModel = new FileSystemModel
-                                    {
-                                        VolumeName = rofs?.Metadata.VolumeName is null
-                                                         ? fsMetadata.VolumeName is null
-                                                               ? fsMetadata.Type
-                                                               : $"{fsMetadata.VolumeName} ({fsMetadata.Type})"
-                                                         : $"{rofs.Metadata.VolumeName} ({rofs.Metadata.Type})",
-                                        Filesystem = fs,
-                                        ReadOnlyFilesystem = rofs,
-                                        ViewModel = new FileSystemViewModel(rofs?.Metadata ?? fsMetadata, information)
-                                    };
-
-                                    if(rofs != null)
-                                    {
-                                        SubdirectoryModel root = new()
-                                        {
-                                            Name       = "/",
-                                            Path       = "",
-                                            Plugin     = rofs,
-                                            PluginLock = imageLock
-                                        };
-
-                                        filesystemModel.Roots.Add(root);
-                                        _ = root.LoadSubdirectoriesAsync();
-
-                                        Statistics.AddCommand("ls");
-                                    }
-
-                                    Statistics.AddFilesystem(rofs?.Metadata.Type ?? fsMetadata.Type);
-                                    partitionModel.FileSystems.Add(filesystemModel);
+                                    partitionModel.FileSystems.Add(CreateFileSystemModel(fs,
+                                                                       imageFormat,
+                                                                       partition,
+                                                                       imageLock));
                                 }
                             }
 
@@ -635,51 +596,10 @@ public partial class MainWindowViewModel : ViewModelBase
                             if(!plugins.Filesystems.TryGetValue(pluginName, out IFilesystem fs)) continue;
                             if(fs is null) continue;
 
-                            fs.GetInformation(imageFormat,
-                                              wholePart,
-                                              null,
-                                              out string information,
-                                              out FileSystem fsMetadata);
-
-                            var rofs = fs as IReadOnlyFilesystem;
-
-                            if(rofs != null)
-                            {
-                                ErrorNumber error = rofs.Mount(imageFormat, wholePart, null, [], null);
-
-                                if(error != ErrorNumber.NoError) rofs = null;
-                            }
-
-                            var filesystemModel = new FileSystemModel
-                            {
-                                VolumeName = rofs?.Metadata.VolumeName is null
-                                                 ? fsMetadata.VolumeName is null
-                                                       ? fsMetadata.Type
-                                                       : $"{fsMetadata.VolumeName} ({fsMetadata.Type})"
-                                                 : $"{rofs.Metadata.VolumeName} ({rofs.Metadata.Type})",
-                                Filesystem         = fs,
-                                ReadOnlyFilesystem = rofs,
-                                ViewModel          = new FileSystemViewModel(rofs?.Metadata ?? fsMetadata, information)
-                            };
-
-                            if(rofs != null)
-                            {
-                                SubdirectoryModel root = new()
-                                {
-                                    Name       = "/",
-                                    Path       = "",
-                                    Plugin     = rofs,
-                                    PluginLock = imageLock
-                                };
-
-                                filesystemModel.Roots.Add(root);
-                                _ = root.LoadSubdirectoriesAsync();
-
-                                Statistics.AddCommand("ls");
-                            }
-
-                            Statistics.AddFilesystem(rofs?.Metadata.Type ?? fsMetadata.Type);
-                            imageModel.PartitionSchemesOrFileSystems.Add(filesystemModel);
+                            imageModel.PartitionSchemesOrFileSystems.Add(CreateFileSystemModel(fs,
+                                                                             imageFormat,
+                                                                             wholePart,
+                                                                             imageLock));
                         }
                     }
                 }
@@ -730,6 +650,209 @@ public partial class MainWindowViewModel : ViewModelBase
         }
 
         Statistics.AddCommand("image-info");
+    }
+
+    /// <summary>Gets the information of a filesystem, mounts it if possible and creates its tree model</summary>
+    /// <param name="fs">Filesystem plugin that identified the filesystem</param>
+    /// <param name="imageFormat">Image the filesystem lives on</param>
+    /// <param name="partition">Partition the filesystem lives on</param>
+    /// <param name="imageLock">Serializes every access to the image</param>
+    /// <returns>The filesystem model, with its root directory being listed in the background</returns>
+    FileSystemModel CreateFileSystemModel(IFilesystem   fs, IMediaImage imageFormat, Partition partition,
+                                          SemaphoreSlim imageLock)
+    {
+        fs.GetInformation(imageFormat, partition, null, out string information, out FileSystem fsMetadata);
+
+        var rofs = fs as IReadOnlyFilesystem;
+
+        if(rofs != null)
+        {
+            ErrorNumber error = rofs.Mount(imageFormat, partition, null, [], null);
+
+            if(error != ErrorNumber.NoError) rofs = null;
+        }
+
+        var filesystemModel = new FileSystemModel
+        {
+            VolumeName         = BuildVolumeName(rofs?.Metadata, fsMetadata),
+            Filesystem         = fs,
+            ReadOnlyFilesystem = rofs,
+            ViewModel          = new FileSystemViewModel(rofs?.Metadata ?? fsMetadata, information),
+            Image              = imageFormat,
+            Partition          = partition,
+            PluginLock         = imageLock,
+            Information        = information
+        };
+
+        if(rofs != null)
+        {
+            AddNamespaces(filesystemModel, ChangeNamespaceCommand);
+            AddRootDirectory(filesystemModel);
+
+            Statistics.AddCommand("ls");
+        }
+
+        Statistics.AddFilesystem(rofs?.Metadata.Type ?? fsMetadata.Type);
+
+        return filesystemModel;
+    }
+
+    /// <summary>Builds the name shown in the tree for a filesystem</summary>
+    /// <param name="mountedMetadata">Metadata of the mounted filesystem, <c>null</c> if it could not be mounted</param>
+    /// <param name="fsMetadata">Metadata given by the filesystem information</param>
+    static string BuildVolumeName(FileSystem mountedMetadata, FileSystem fsMetadata)
+    {
+        if(mountedMetadata?.VolumeName is not null) return $"{mountedMetadata.VolumeName} ({mountedMetadata.Type})";
+
+        return fsMetadata.VolumeName is null ? fsMetadata.Type : $"{fsMetadata.VolumeName} ({fsMetadata.Type})";
+    }
+
+    /// <summary>Fills the namespaces a mounted filesystem offers, when it offers more than one</summary>
+    /// <param name="filesystemModel">Mounted filesystem</param>
+    /// <param name="changeCommand">Command that mounts the filesystem again with a namespace</param>
+    static void AddNamespaces(FileSystemModel filesystemModel, ICommand changeCommand)
+    {
+        Dictionary<string, string> namespaces = filesystemModel.ReadOnlyFilesystem.Namespaces;
+
+        if(namespaces is null || namespaces.Count < 2) return;
+
+        filesystemModel.Namespaces.Add(new NamespaceModel
+        {
+            Name       = null,
+            Header     = UI.Default_namespace,
+            FileSystem = filesystemModel,
+            Command    = changeCommand,
+            IsChecked  = true
+        });
+
+        foreach(KeyValuePair<string, string> ns in namespaces.OrderBy(static n => n.Key, StringComparer.Ordinal))
+        {
+            filesystemModel.Namespaces.Add(new NamespaceModel
+            {
+                Name       = ns.Key,
+                Header     = $"{ns.Value} ({ns.Key})",
+                FileSystem = filesystemModel,
+                Command    = changeCommand
+            });
+        }
+    }
+
+    /// <summary>Adds the root directory of a mounted filesystem to the tree and lists it in the background</summary>
+    static void AddRootDirectory(FileSystemModel filesystemModel)
+    {
+        SubdirectoryModel root = new()
+        {
+            Name       = "/",
+            Path       = "",
+            Plugin     = filesystemModel.ReadOnlyFilesystem,
+            PluginLock = filesystemModel.PluginLock
+        };
+
+        filesystemModel.Roots.Add(root);
+        _ = root.LoadSubdirectoriesAsync();
+    }
+
+    /// <summary>Mounts a filesystem again with the chosen namespace and lists its directories again</summary>
+    /// <param name="ns">Chosen namespace</param>
+    async Task ChangeNamespaceAsync(NamespaceModel ns)
+    {
+        FileSystemModel     filesystemModel = ns?.FileSystem;
+        IReadOnlyFilesystem rofs            = filesystemModel?.ReadOnlyFilesystem;
+
+        if(rofs is null) return;
+
+        if(ns.Name == filesystemModel.Namespace)
+        {
+            // The menu toggles the radio item by itself, so put the checkmark back where it belongs
+            ns.IsChecked = true;
+
+            return;
+        }
+
+        string      previous = filesystemModel.Namespace;
+        ErrorNumber error;
+        bool        mounted;
+
+        await filesystemModel.PluginLock.WaitAsync();
+
+        try
+        {
+            (error, mounted) = await Task.Run(() =>
+            {
+                rofs.Unmount();
+
+                ErrorNumber errno = rofs.Mount(filesystemModel.Image, filesystemModel.Partition, null, [], ns.Name);
+
+                if(errno == ErrorNumber.NoError) return (errno, true);
+
+                // Go back to the namespace that worked
+                ErrorNumber restoreErrno =
+                    rofs.Mount(filesystemModel.Image, filesystemModel.Partition, null, [], previous);
+
+                return (errno, restoreErrno == ErrorNumber.NoError);
+            });
+        }
+        finally
+        {
+            filesystemModel.PluginLock.Release();
+        }
+
+        foreach(NamespaceModel item in filesystemModel.Namespaces) item.IsChecked = item.Name == previous;
+
+        if(error != ErrorNumber.NoError)
+        {
+            string message = string.Format(UI.Unable_to_mount_filesystem_with_namespace_0_error_1,
+                                           ns.Name ?? UI.Default_namespace,
+                                           error);
+
+            AaruLogging.Error(message);
+
+            // Not even the previous namespace could be mounted again, so there is nothing left to browse
+            if(!mounted)
+            {
+                filesystemModel.Roots.Clear();
+                RefreshSelection(filesystemModel);
+            }
+
+            IMsBox<ButtonResult> msbox =
+                MessageBoxManager.GetMessageBoxStandard(UI.Title_Error, message, ButtonEnum.Ok, Icon.Error);
+
+            await msbox.ShowAsync();
+
+            return;
+        }
+
+        filesystemModel.Namespace = ns.Name;
+
+        foreach(NamespaceModel item in filesystemModel.Namespaces) item.IsChecked = item.Name == ns.Name;
+
+        filesystemModel.VolumeName = BuildVolumeName(rofs.Metadata, rofs.Metadata);
+        filesystemModel.ViewModel  = new FileSystemViewModel(rofs.Metadata, filesystemModel.Information);
+
+        filesystemModel.Roots.Clear();
+        AddRootDirectory(filesystemModel);
+
+        RefreshSelection(filesystemModel);
+    }
+
+    /// <summary>
+    ///     When the selected tree item belongs to a filesystem whose directories were replaced, selects the filesystem
+    ///     itself so the panel does not show stale contents
+    /// </summary>
+    void RefreshSelection(FileSystemModel filesystemModel)
+    {
+        bool selectedInFilesystem = TreeViewSelectedItem switch
+                                    {
+                                        FileSystemModel selected => selected == filesystemModel,
+                                        SubdirectoryModel selected => selected.Plugin ==
+                                                                      filesystemModel.ReadOnlyFilesystem,
+                                        _ => false
+                                    };
+
+        if(!selectedInFilesystem) return;
+
+        TreeViewSelectedItem = null;
+        TreeViewSelectedItem = filesystemModel;
     }
 
     async Task OpenArchiveAsync(IArchive archiveFormat, IFilter inputFilter, string path)

@@ -307,6 +307,32 @@
                                       ItemsSource="{Binding Roots, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal"
                                     Spacing="4">
+                            <StackPanel.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="{x:Static localization:UI.ButtonLabel_Namespace}"
+                                              ItemsSource="{Binding Namespaces, Mode=OneWay}">
+                                        <MenuItem.Icon>
+                                            <ic:FluentIcon Icon="TextFont" />
+                                        </MenuItem.Icon>
+                                        <MenuItem.ItemContainerTheme>
+                                            <ControlTheme TargetType="MenuItem"
+                                                          x:DataType="models:NamespaceModel"
+                                                          BasedOn="{StaticResource {x:Type MenuItem}}">
+                                                <Setter Property="Header"
+                                                        Value="{Binding Header, Mode=OneWay}" />
+                                                <Setter Property="ToggleType"
+                                                        Value="Radio" />
+                                                <Setter Property="IsChecked"
+                                                        Value="{Binding IsChecked, Mode=TwoWay}" />
+                                                <Setter Property="Command"
+                                                        Value="{Binding Command, Mode=OneWay}" />
+                                                <Setter Property="CommandParameter"
+                                                        Value="{Binding}" />
+                                            </ControlTheme>
+                                        </MenuItem.ItemContainerTheme>
+                                    </MenuItem>
+                                </ContextMenu>
+                            </StackPanel.ContextMenu>
                             <Image Width="24"
                                    Height="24"
                                    Source="{Binding Icon, Mode=OneWay}" />

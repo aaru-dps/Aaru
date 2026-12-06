@@ -6474,4 +6474,13 @@ Probadores:
     <data name="Conversion_status_cannot_convert" xml:space="preserve">
         <value>[red]No se puede convertir[/]</value>
     </data>
+    <data name="ButtonLabel_Namespace" xml:space="preserve">
+        <value>Espacio de nombres</value>
+    </data>
+    <data name="Default_namespace" xml:space="preserve">
+        <value>Predeterminado</value>
+    </data>
+    <data name="Unable_to_mount_filesystem_with_namespace_0_error_1" xml:space="preserve">
+        <value>No se pudo montar el sistema de ficheros con el espacio de nombres {0}: {1}</value>
+    </data>
 </root>

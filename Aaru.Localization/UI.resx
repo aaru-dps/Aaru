@@ -6561,4 +6561,13 @@ Do you want to continue?</value>
     <data name="Conversion_status_cannot_convert" xml:space="preserve">
         <value>[red]Cannot convert[/]</value>
     </data>
+    <data name="ButtonLabel_Namespace" xml:space="preserve">
+        <value>Namespace</value>
+    </data>
+    <data name="Default_namespace" xml:space="preserve">
+        <value>Default</value>
+    </data>
+    <data name="Unable_to_mount_filesystem_with_namespace_0_error_1" xml:space="preserve">
+        <value>Unable to mount the filesystem with namespace {0}: {1}</value>
+    </data>
 </root>

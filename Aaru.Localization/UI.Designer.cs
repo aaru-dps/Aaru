@@ -12959,5 +12959,23 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Conversion_status_cannot_convert", resourceCulture);
             }
         }
+
+        public static string ButtonLabel_Namespace {
+            get {
+                return ResourceManager.GetString("ButtonLabel_Namespace", resourceCulture);
+            }
+        }
+
+        public static string Default_namespace {
+            get {
+                return ResourceManager.GetString("Default_namespace", resourceCulture);
+            }
+        }
+
+        public static string Unable_to_mount_filesystem_with_namespace_0_error_1 {
+            get {
+                return ResourceManager.GetString("Unable_to_mount_filesystem_with_namespace_0_error_1", resourceCulture);
+            }
+        }
     }
 }
