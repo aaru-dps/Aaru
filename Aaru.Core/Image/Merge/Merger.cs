@@ -63,6 +63,7 @@ public sealed partial class Merger
     volatile bool           _aborted;
     readonly PluginRegister _plugins = PluginRegister.Singleton;
     byte[][]                _aacsDecryptedCpsUnitKeys;
+    bool                    _rwPacksDetected; // Subchannel has CD+G, CD+EG or CD+MIDI packs
     /// <summary>
     ///     Sectors chosen from the secondary image that could not be read from it, so the output kept the primary's.
     /// </summary>

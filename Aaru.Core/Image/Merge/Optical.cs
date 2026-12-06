@@ -147,6 +147,22 @@ public sealed partial class Merger
 
         if(errno != ErrorNumber.NoError) return errno;
 
+        // Packs are spread over the following sectors, so they are corrected once all subchannels have been written
+        if(fixSubchannel && _rwPacksDetected && !_aborted)
+        {
+            UpdateStatus?.Invoke(Localization.Core.Correcting_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels);
+
+            int correctedPacks = CompactDisc.CorrectRwPacks(outputOptical,
+                                                            primaryOptical.Info.Sectors,
+                                                            null,
+                                                            InitProgress,
+                                                            UpdateProgress,
+                                                            EndProgress);
+
+            UpdateStatus?.Invoke(string.Format(Localization.Core
+                                                           .Corrected_0_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels,
+                                               correctedPacks));
+        }
 
         if(!IsCompactDiscMedia(primaryOptical.Info.MediaType) || !generateSubchannels) return ErrorNumber.NoError;
 
@@ -583,6 +599,9 @@ public sealed partial class Merger
                         {
                             if(tag == SectorTagType.CdSectorSubchannel)
                             {
+                                if(fixSubchannel && !_rwPacksDetected)
+                                    _rwPacksDetected = CompactDisc.HasRwPacks(sector);
+
                                 bool indexesChanged = CompactDisc.WriteSubchannelToImage(MmcSubchannel.Raw,
                                     MmcSubchannel.Raw,
                                     sector,
@@ -650,6 +669,9 @@ public sealed partial class Merger
                         {
                             if(tag == SectorTagType.CdSectorSubchannel)
                             {
+                                if(fixSubchannel && !_rwPacksDetected)
+                                    _rwPacksDetected = CompactDisc.HasRwPacks(sector);
+
                                 bool indexesChanged = CompactDisc.WriteSubchannelToImage(MmcSubchannel.Raw,
                                     MmcSubchannel.Raw,
                                     sector,
@@ -788,6 +810,9 @@ public sealed partial class Merger
                 {
                     if(tag == SectorTagType.CdSectorSubchannel)
                     {
+                        if(fixSubchannel && !_rwPacksDetected)
+                            _rwPacksDetected = CompactDisc.HasRwPacks(sector);
+
                         bool indexesChanged = CompactDisc.WriteSubchannelToImage(MmcSubchannel.Raw,
                             MmcSubchannel.Raw,
                             sector,
