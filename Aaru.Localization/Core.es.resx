@@ -1190,10 +1190,10 @@
     <value>Corrigiendo paquetes CD+G, CD+EG y CD+MIDI en el subcanal del sector {0}</value>
   </data>
     <data name="Correcting_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels" xml:space="preserve">
-    <value>Corrigiendo paquetes CD+G, CD+EG y CD+MIDI en los subcanales...</value>
+    <value>[slateblue1]Corrigiendo paquetes CD+G, CD+EG y CD+MIDI en los subcanales...[/]</value>
   </data>
     <data name="Corrected_0_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels" xml:space="preserve">
-    <value>Corregidos {0} paquetes CD+G, CD+EG y CD+MIDI en los subcanales.</value>
+    <value>[slateblue1]Corregidos [teal]{0}[/] paquetes CD+G, CD+EG y CD+MIDI en los subcanales.[/]</value>
   </data>
     <data name="Format_0_version_1_WithMarkup" xml:space="preserve">
         <value>[bold][slateblue1]Formato:[/][/] [italic][rosybrown]{0}[/][/] [slateblue1]versión[/] [rosybrown]{1}[/]</value>
