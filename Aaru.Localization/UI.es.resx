@@ -6340,7 +6340,7 @@ Probadores:
         <value>Modos de sector</value>
     </data>
     <data name="Title_Audio_tracks" xml:space="preserve">
-        <value>Pistas de audio</value>
+        <value>[green]Pistas de audio[/]</value>
     </data>
     <data name="Reading_track_0" xml:space="preserve">
         <value>Leyendo pista {0}</value>

@@ -483,6 +483,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Please_remove_any_media {
+            get {
+                return ResourceManager.GetString("Please_remove_any_media", resourceCulture);
+            }
+        }
+        
         public static string Please_remove_media_before_ATA_PASS_THROUGH_12 {
             get {
                 return ResourceManager.GetString("Please_remove_media_before_ATA_PASS_THROUGH_12", resourceCulture);
@@ -492,12 +498,6 @@ namespace Aaru.Localization {
         public static string Device_answered_ATAPI_IDENTIFY_through_ATA_PASS_THROUGH {
             get {
                 return ResourceManager.GetString("Device_answered_ATAPI_IDENTIFY_through_ATA_PASS_THROUGH", resourceCulture);
-            }
-        }
-        
-        public static string Please_remove_any_media {
-            get {
-                return ResourceManager.GetString("Please_remove_any_media", resourceCulture);
             }
         }
         
@@ -912,12 +912,6 @@ namespace Aaru.Localization {
         public static string Enumerating_partitions {
             get {
                 return ResourceManager.GetString("Enumerating_partitions", resourceCulture);
-            }
-        }
-        
-        public static string Optical_disc_partitions {
-            get {
-                return ResourceManager.GetString("Optical_disc_partitions", resourceCulture);
             }
         }
         
@@ -3374,7 +3368,7 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Configure_crash_report_disclaimer", resourceCulture);
             }
         }
-
+        
         public static string Configure_share_report_disclaimer {
             get {
                 return ResourceManager.GetString("Configure_share_report_disclaimer", resourceCulture);
@@ -3386,7 +3380,7 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Do_you_want_to_share_crash_reports_with_us_Q", resourceCulture);
             }
         }
-
+        
         public static string Do_you_want_to_share_your_device_reports_with_us_Q {
             get {
                 return ResourceManager.GetString("Do_you_want_to_share_your_device_reports_with_us_Q", resourceCulture);
@@ -3800,7 +3794,7 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Share_crash_reports_with_us_Q", resourceCulture);
             }
         }
-
+        
         public static string Share_your_device_reports_with_us_Q {
             get {
                 return ResourceManager.GetString("Share_your_device_reports_with_us_Q", resourceCulture);
@@ -6902,25 +6896,25 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Ignore_overflow_sectors", resourceCulture);
             }
         }
-
+        
         public static string Ignore_sector_not_found {
             get {
                 return ResourceManager.GetString("Ignore_sector_not_found", resourceCulture);
             }
         }
-
+        
         public static string Skipping_sector_0_not_found {
             get {
                 return ResourceManager.GetString("Skipping_sector_0_not_found", resourceCulture);
             }
         }
-
+        
         public static string Skipping_tag_0_for_sector_1_not_found {
             get {
                 return ResourceManager.GetString("Skipping_tag_0_for_sector_1_not_found", resourceCulture);
             }
         }
-
+        
         public static string Create_sidecar_block_size_help {
             get {
                 return ResourceManager.GetString("Create_sidecar_block_size_help", resourceCulture);
@@ -7016,55 +7010,55 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Images_have_identical_contents", resourceCulture);
             }
         }
-
+        
         public static string _0_sectors_compared {
             get {
                 return ResourceManager.GetString("_0_sectors_compared", resourceCulture);
             }
         }
-
+        
         public static string _0_sectors_differ_WithMarkup {
             get {
                 return ResourceManager.GetString("_0_sectors_differ_WithMarkup", resourceCulture);
             }
         }
-
+        
         public static string No_sectors_differ_WithMarkup {
             get {
                 return ResourceManager.GetString("No_sectors_differ_WithMarkup", resourceCulture);
             }
         }
-
+        
         public static string _0_sectors_could_not_be_read_from_first_image {
             get {
                 return ResourceManager.GetString("_0_sectors_could_not_be_read_from_first_image", resourceCulture);
             }
         }
-
+        
         public static string _0_sectors_could_not_be_read_from_second_image {
             get {
                 return ResourceManager.GetString("_0_sectors_could_not_be_read_from_second_image", resourceCulture);
             }
         }
-
+        
         public static string _0_sectors_beyond_smaller_image_not_compared {
             get {
                 return ResourceManager.GetString("_0_sectors_beyond_smaller_image_not_compared", resourceCulture);
             }
         }
-
+        
         public static string Title_Sectors_compared {
             get {
                 return ResourceManager.GetString("Title_Sectors_compared", resourceCulture);
             }
         }
-
+        
         public static string Title_Different_sectors {
             get {
                 return ResourceManager.GetString("Title_Different_sectors", resourceCulture);
             }
         }
-
+        
         public static string Title_Unreadable_sectors {
             get {
                 return ResourceManager.GetString("Title_Unreadable_sectors", resourceCulture);
@@ -11000,19 +10994,13 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Images_have_different_number_of_sectors_cannot_merge", resourceCulture);
             }
         }
-
-        public static string Will_copy_0_sectors_from_primary_image_and_1_sectors_from_secondary {
-            get {
-                return ResourceManager.GetString("Will_copy_0_sectors_from_primary_image_and_1_sectors_from_secondary", resourceCulture);
-            }
-        }
-
+        
         public static string Ignore_mismatched_image_sector_count {
             get {
                 return ResourceManager.GetString("Ignore_mismatched_image_sector_count", resourceCulture);
             }
         }
-
+        
         public static string Images_have_different_number_of_sectors_merging_up_to_0 {
             get {
                 return ResourceManager.GetString("Images_have_different_number_of_sectors_merging_up_to_0", resourceCulture);
@@ -11066,6 +11054,12 @@ namespace Aaru.Localization {
         public static string Will_copy_0_sectors_from_secondary_image {
             get {
                 return ResourceManager.GetString("Will_copy_0_sectors_from_secondary_image", resourceCulture);
+            }
+        }
+        
+        public static string Will_copy_0_sectors_from_primary_image_and_1_sectors_from_secondary {
+            get {
+                return ResourceManager.GetString("Will_copy_0_sectors_from_primary_image_and_1_sectors_from_secondary", resourceCulture);
             }
         }
         
@@ -11560,6 +11554,7 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Setting_speed_to_8x_for_scrambled_reading", resourceCulture);
             }
         }
+        
         public static string C2_repair_help {
             get {
                 return ResourceManager.GetString("C2_repair_help", resourceCulture);
@@ -11680,15 +11675,15 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Play_sound_when_finished {
-            get {
-                return ResourceManager.GetString("Play_sound_when_finished", resourceCulture);
-            }
-        }
-        
         public static string Dump_CD_Text_help {
             get {
                 return ResourceManager.GetString("Dump_CD_Text_help", resourceCulture);
+            }
+        }
+        
+        public static string Play_sound_when_finished {
+            get {
+                return ResourceManager.GetString("Play_sound_when_finished", resourceCulture);
             }
         }
         
@@ -12394,6 +12389,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Optical_disc_partitions {
+            get {
+                return ResourceManager.GetString("Optical_disc_partitions", resourceCulture);
+            }
+        }
+        
         public static string Continue_merge_even_if_data_lost {
             get {
                 return ResourceManager.GetString("Continue_merge_even_if_data_lost", resourceCulture);
@@ -12486,7 +12487,8 @@ namespace Aaru.Localization {
         
         public static string Image_0_has_twin_sectors_that_cannot_be_kept_converting_this_media_not_continuing {
             get {
-                return ResourceManager.GetString("Image_0_has_twin_sectors_that_cannot_be_kept_converting_this_media_not_continuing", resourceCulture);
+                return ResourceManager.GetString("Image_0_has_twin_sectors_that_cannot_be_kept_converting_this_media_not_continuing" +
+                        "", resourceCulture);
             }
         }
         
@@ -12939,6 +12941,5 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Conversion_status_cannot_convert", resourceCulture);
             }
         }
-        
     }
 }

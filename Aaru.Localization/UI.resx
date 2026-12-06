@@ -6427,7 +6427,7 @@ Do you want to continue?</value>
         <value>Sector modes</value>
     </data>
     <data name="Title_Audio_tracks" xml:space="preserve">
-        <value>Audio tracks</value>
+        <value>[green]Audio tracks[/]</value>
     </data>
     <data name="Reading_track_0" xml:space="preserve">
         <value>Reading track {0}</value>
