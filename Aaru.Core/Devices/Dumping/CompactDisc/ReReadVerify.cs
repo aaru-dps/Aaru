@@ -37,7 +37,9 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Extents;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.Decoders.CD;
+using Aaru.Decoders.SCSI;
 using Aaru.Devices;
+using Aaru.Logging;
 
 namespace Aaru.Core.Devices.Dumping;
 
@@ -215,7 +217,7 @@ partial class Dump
     bool ReReadCdData(ulong block, uint count, out byte[] buffer)
     {
         bool sense = _dev.ReadCd(out buffer,
-                                 out _,
+                                 out ReadOnlySpan<byte> senseBuf,
                                  (uint)block,
                                  REREAD_CD_SECTOR_SIZE,
                                  count,
@@ -231,8 +233,24 @@ partial class Dump
                                  _dev.Timeout,
                                  out _);
 
-        return sense || _dev.Error;
+        if(!sense && !_dev.Error) return false;
+
+        LogReReadError(block, count, sense, senseBuf);
+
+        return true;
     }
+
+    /// <summary>Logs why the device could not re-read sectors</summary>
+    /// <param name="block">First sector</param>
+    /// <param name="count">How many sectors</param>
+    /// <param name="sense">The device returned sense data</param>
+    /// <param name="senseBuf">Sense data</param>
+    void LogReReadError(ulong block, uint count, bool sense, ReadOnlySpan<byte> senseBuf) =>
+        AaruLogging.Debug(MODULE_NAME,
+                          "Re-read of {0} sectors from {1} failed: {2}",
+                          count,
+                          block,
+                          sense ? Sense.PrettifySense(senseBuf)?.Trim() : $"error {_dev.LastError}");
 
     /// <summary>Reads audio sectors without fixing the offset, the same way the dump does</summary>
     /// <param name="firstSector">First sector, negative ones are in two's complement</param>
@@ -277,7 +295,7 @@ partial class Dump
 
         // Same firmware workaround as the dump, some drives refuse to read as audio sectors next to data
         sense = _dev.ReadCd(out buffer,
-                            out _,
+                            out ReadOnlySpan<byte> senseBuf,
                             firstSector,
                             REREAD_CD_SECTOR_SIZE,
                             count,
@@ -293,7 +311,11 @@ partial class Dump
                             _dev.Timeout,
                             out _);
 
-        return sense || _dev.Error;
+        if(!sense && !_dev.Error) return false;
+
+        LogReReadError(firstSector, count, sense, senseBuf);
+
+        return true;
     }
 
     /// <summary>Re-reads audio sectors and fixes their offset the same way the dump does</summary>
@@ -367,13 +389,18 @@ partial class Dump
         uint toRead      = count + (offsetBytes != 0 ? (uint)sectorsForOffset : 0);
 
         bool sense = ReadCdScrambled(out byte[] raw,
-                                     out _,
+                                     out ReadOnlySpan<byte> senseBuf,
                                      firstSector,
                                      toRead,
                                      REREAD_CD_SECTOR_SIZE + _scrambledSubSize,
                                      out _);
 
-        if(sense || _dev.Error || raw is null) return true;
+        if(sense || _dev.Error || raw is null)
+        {
+            LogReReadError(firstSector, toRead, sense, senseBuf);
+
+            return true;
+        }
 
         // Scrambled reads return the main channel followed by the subchannel
         uint rawSectorSize = (uint)raw.Length / toRead;
