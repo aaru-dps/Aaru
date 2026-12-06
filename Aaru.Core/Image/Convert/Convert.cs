@@ -50,6 +50,7 @@ public partial class Convert
     readonly IWritableImage                              _outputImage;
     readonly string                                      _outputPath;
     uint                                                 _overflowSectors;
+    bool                                                 _rwPacksDetected; // Subchannel has CD+G, CD+EG or CD+MIDI packs
     readonly Dictionary<string, string>                  _parsedOptions;
     readonly PluginRegister                              _plugins;
     readonly Resume                                      _resume;

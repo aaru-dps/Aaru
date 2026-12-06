@@ -153,6 +153,23 @@ public partial class Convert
 
         if(errno != ErrorNumber.NoError) return errno;
 
+        // Packs are spread over the following sectors, so they are corrected once all subchannels have been written
+        if(_fixSubchannel && _rwPacksDetected && !_aborted)
+        {
+            UpdateStatus?.Invoke(Localization.Core.Correcting_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels);
+
+            int correctedPacks = CompactDisc.CorrectRwPacks(outputOptical,
+                                                            inputOptical.Info.Sectors,
+                                                            null,
+                                                            InitProgress,
+                                                            UpdateProgress,
+                                                            EndProgress);
+
+            UpdateStatus?.Invoke(string.Format(Localization.Core
+                                                           .Corrected_0_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels,
+                                               correctedPacks));
+        }
+
         // Write ISRCs
         foreach(KeyValuePair<byte, string> isrc in isrcs)
         {
@@ -555,6 +572,9 @@ public partial class Convert
                         {
                             if(tag == SectorTagType.CdSectorSubchannel)
                             {
+                                if(_fixSubchannel && !_rwPacksDetected)
+                                    _rwPacksDetected = CompactDisc.HasRwPacks(sector);
+
                                 bool indexesChanged = CompactDisc.WriteSubchannelToImage(MmcSubchannel.Raw,
                                     MmcSubchannel.Raw,
                                     sector,
@@ -620,6 +640,9 @@ public partial class Convert
                         {
                             if(tag == SectorTagType.CdSectorSubchannel)
                             {
+                                if(_fixSubchannel && !_rwPacksDetected)
+                                    _rwPacksDetected = CompactDisc.HasRwPacks(sector);
+
                                 bool indexesChanged = CompactDisc.WriteSubchannelToImage(MmcSubchannel.Raw,
                                     MmcSubchannel.Raw,
                                     sector,
