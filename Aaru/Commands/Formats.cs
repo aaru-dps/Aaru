@@ -116,8 +116,8 @@ sealed class FormatsCommand : Command<FormatsCommand.Settings>
 
         table.AddColumn(new TableColumn(new Markup(UI.Title_Media_image_format).Centered()));
 
-        foreach(IMediaImage imagePlugin in
-                plugins.MediaImages.Values.Where(t => !plugins.WritableImages.ContainsKey(t.Name)))
+        foreach(IMediaImage imagePlugin in plugins.MediaImages.Where(t => !plugins.WritableImages.ContainsKey(t.Key))
+                                                  .Select(static t => t.Value))
         {
             if(settings.Verbose)
             {
