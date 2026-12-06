@@ -3237,6 +3237,9 @@
     <data name="Invalid_DPM" xml:space="preserve">
         <value>Medición de Posición de Datos no válida.</value>
     </data>
+    <data name="CSO_ZSO_Name" xml:space="preserve">
+        <value>Imagen de disco comprimida CSO/ZSO</value>
+    </data>
     <data name="CSO_Name" xml:space="preserve">
         <value>ISO9660 Comprimido en Deflate (CSO)</value>
     </data>

@@ -43,7 +43,7 @@ public partial class Cso
 {
     #region IOpticalMediaImage Members
 
-    private string _name = string.Empty;
+    private string _name;
     private string _format = string.Empty;
 
     /// <inheritdoc />
@@ -51,7 +51,7 @@ public partial class Cso
     public ImageInfo Info => _imageInfo;
 
     /// <inheritdoc />
-    public string Name => _name ?? "CSO/ZSO compressed disc image";
+    public string Name => _name ?? Localization.CSO_ZSO_Name;
 
     /// <inheritdoc />
     public Guid Id => new("B4E9E655-8B6D-4957-A0B0-95DE9A637548");

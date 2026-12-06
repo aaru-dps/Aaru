@@ -6556,6 +6556,12 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string CSO_ZSO_Name {
+            get {
+                return ResourceManager.GetString("CSO_ZSO_Name", resourceCulture);
+            }
+        }
+
         internal static string CSO_Name {
             get {
                 return ResourceManager.GetString("CSO_Name", resourceCulture);
