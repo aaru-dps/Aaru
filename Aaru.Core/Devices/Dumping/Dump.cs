@@ -213,6 +213,7 @@ public partial class Dump
     bool                                       _plextorRaw; // Dumping scrambled sectors with Plextor READ CD-DA
     PlextorSubchannel                          _plextorRawSubchannel;
     bool                                       _readCdRaw; // Dumping scrambled sectors reading them as audio
+    bool                                       _rwPacksDetected; // Subchannel read has CD+G, CD+EG or CD+MIDI packs
     MmcSubchannel                              _readCdRawSubchannel;
     long                                       _cdLastSector;     // Last user area sector, to choose where to evict
     uint                                       _scrambledSubSize; // Subchannel bytes returned by scrambled reads

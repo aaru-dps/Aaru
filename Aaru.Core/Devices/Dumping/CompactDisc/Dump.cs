@@ -1322,6 +1322,26 @@ sealed partial class Dump
                             smallestPregapLbaPerTrack);
         }
 
+        // Packs are spread over the following sectors, so they are corrected once all subchannels have been read
+        if(_fixSubchannel && _rwPacksDetected && !_aborted)
+        {
+            UpdateStatus?.Invoke(Localization.Core.Correcting_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels);
+
+            int correctedPacks = Media.CompactDisc.CorrectRwPacks(outputOptical,
+                                                                  blocks,
+                                                                  subLog,
+                                                                  InitProgress,
+                                                                  UpdateProgress,
+                                                                  EndProgress);
+
+            UpdateStatus?.Invoke(string.Format(Localization.Core
+                                                           .Corrected_0_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels,
+                                               correctedPacks));
+
+            AaruLogging.WriteLine(Localization.Core.Corrected_0_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels,
+                                  correctedPacks);
+        }
+
         MeasureDpm(outputOptical);
 
         // Write media tags to image

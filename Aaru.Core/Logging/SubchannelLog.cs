@@ -237,6 +237,19 @@ public class SubchannelLog
     public void WriteRwFix(long lba) =>
         WriteMessageWithPosition(lba, Localization.Core.fixed_R_W_subchannels_writing_empty_data);
 
+    /// <summary>Logs message indicating CD+G, CD+EG or CD+MIDI packs in the R-W subchannels have been corrected</summary>
+    /// <param name="firstLba">First sector holding symbols of the corrected packs</param>
+    /// <param name="lastLba">Last sector holding symbols of the corrected packs</param>
+    /// <param name="packs">How many packs were corrected</param>
+    /// <param name="kind">Kind of the corrected packs: CD+G, CD+EG or CD+MIDI</param>
+    public void WriteRwCorrection(long firstLba, long lastLba, int packs, string kind) =>
+        WriteMessageWithPosition(firstLba,
+                                 string.Format(Localization.Core.fixed_R_W_subchannels_correcting_0_1_packs_sectors_2_3,
+                                               packs,
+                                               kind,
+                                               firstLba,
+                                               lastLba));
+
     /// <summary>Logs message indicating the ADR field of the Q subchannel has been fixed</summary>
     /// <param name="lba">LBA fix belongs to</param>
     public void WriteQAdrFix(long lba) =>

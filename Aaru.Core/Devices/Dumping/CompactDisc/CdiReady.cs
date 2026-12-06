@@ -329,6 +329,9 @@ partial class Dump
                                                            1,
                                                            Enumerable.Repeat(SectorStatus.Dumped, 1).ToArray());
 
+                            if(_fixSubchannel && !_rwPacksDetected && supportedSubchannel == MmcSubchannel.Raw)
+                                _rwPacksDetected = Media.CompactDisc.HasRwPacks(sub);
+
                             bool indexesChanged = Media.CompactDisc.WriteSubchannelToImage(supportedSubchannel,
                                 desiredSubchannel,
                                 sub,
@@ -470,6 +473,9 @@ partial class Dump
                     }
 
                     outputOptical.WriteSectorsLong(data, i, false, blocksToRead, status);
+
+                    if(_fixSubchannel && !_rwPacksDetected && supportedSubchannel == MmcSubchannel.Raw)
+                        _rwPacksDetected = Media.CompactDisc.HasRwPacks(sub);
 
                     bool indexesChanged = Media.CompactDisc.WriteSubchannelToImage(supportedSubchannel,
                         desiredSubchannel,

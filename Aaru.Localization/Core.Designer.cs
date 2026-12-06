@@ -5330,6 +5330,30 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string fixed_R_W_subchannels_correcting_0_1_packs_sectors_2_3 {
+            get {
+                return ResourceManager.GetString("fixed_R_W_subchannels_correcting_0_1_packs_sectors_2_3", resourceCulture);
+            }
+        }
+
+        public static string Correcting_subchannel_packs_of_sector_0 {
+            get {
+                return ResourceManager.GetString("Correcting_subchannel_packs_of_sector_0", resourceCulture);
+            }
+        }
+
+        public static string Correcting_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels {
+            get {
+                return ResourceManager.GetString("Correcting_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels", resourceCulture);
+            }
+        }
+
+        public static string Corrected_0_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels {
+            get {
+                return ResourceManager.GetString("Corrected_0_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels", resourceCulture);
+            }
+        }
+
         public static string fixed_Q_subchannel_with_correct_ADR {
             get {
                 return ResourceManager.GetString("fixed_Q_subchannel_with_correct_ADR", resourceCulture);

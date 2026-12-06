@@ -2691,6 +2691,18 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="fixed_R_W_subchannels_writing_empty_data" xml:space="preserve">
     <value>fixed R-W subchannels writing empty data.</value>
   </data>
+    <data name="fixed_R_W_subchannels_correcting_0_1_packs_sectors_2_3" xml:space="preserve">
+    <value>fixed R-W subchannels correcting {0} {1} packs in the subchannels of sectors {2} to {3}.</value>
+  </data>
+    <data name="Correcting_subchannel_packs_of_sector_0" xml:space="preserve">
+    <value>Correcting CD+G, CD+EG and CD+MIDI packs in the subchannel of sector {0}</value>
+  </data>
+    <data name="Correcting_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels" xml:space="preserve">
+    <value>Correcting CD+G, CD+EG and CD+MIDI packs in the subchannels...</value>
+  </data>
+    <data name="Corrected_0_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels" xml:space="preserve">
+    <value>Corrected {0} CD+G, CD+EG and CD+MIDI packs in the subchannels.</value>
+  </data>
     <data name="fixed_Q_subchannel_with_correct_ADR" xml:space="preserve">
     <value>fixed Q subchannel with correct ADR.</value>
   </data>

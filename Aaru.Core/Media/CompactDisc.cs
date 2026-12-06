@@ -1529,4 +1529,221 @@ public static class CompactDisc
 
         endProgress?.Invoke();
     }
+
+    /// <summary>Checks if raw subchannel contains valid CD+G, CD+EG or CD+MIDI packs</summary>
+    /// <remarks>
+    ///     Only the packs whose symbols are all in the buffer are checked, and only valid ones are counted. A buffer
+    ///     too short to hold all the symbols of any pack is only checked for the modes, that are not interleaved.
+    /// </remarks>
+    /// <param name="sub">Raw interleaved P-W subchannel of one or more sectors</param>
+    /// <returns><c>true</c> if at least one pack has one of those modes and no errors</returns>
+    public static bool HasRwPacks(byte[] sub)
+    {
+        int packs = sub.Length / CdGraphics.PACK_SIZE - CdGraphics.INTERLEAVE_DEPTH;
+
+        if(packs <= 0)
+        {
+            for(var p = 0; p < sub.Length / CdGraphics.PACK_SIZE; p++)
+                if(IsCorrectableMode(sub[p * CdGraphics.PACK_SIZE]))
+                    return true;
+
+            return false;
+        }
+
+        var deinterleaved = new byte[packs * CdGraphics.PACK_SIZE];
+        CdGraphics.Deinterleave(sub, packs, deinterleaved);
+
+        for(var p = 0; p < packs; p++)
+        {
+            ReadOnlySpan<byte> pack = deinterleaved.AsSpan(p * CdGraphics.PACK_SIZE, CdGraphics.PACK_SIZE);
+
+            if(IsCorrectableMode(pack[0]) && CdGraphics.CheckParity(pack)) return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Gets if a pack mode and item is one of CD+G, CD+EG or CD+MIDI</summary>
+    static bool IsCorrectableMode(byte mode) => (mode & 0x3F) is CdGraphics.MODE_LINE_GRAPHICS
+                                                              or CdGraphics.MODE_TV_GRAPHICS
+                                                              or CdGraphics.MODE_EXTENDED_GRAPHICS
+                                                              or CdGraphics.MODE_MIDI;
+
+    /// <summary>Position a de-interleaved symbol had in its pack before the interleave swaps</summary>
+    static int InterleavedSymbol(int symbol) => symbol switch
+                                                {
+                                                    1  => 18,
+                                                    18 => 1,
+                                                    2  => 5,
+                                                    5  => 2,
+                                                    3  => 23,
+                                                    23 => 3,
+                                                    _  => symbol
+                                                };
+
+    /// <summary>
+    ///     Corrects the CD+G, CD+EG and CD+MIDI packs in the R-W subchannels of a whole image, writing the corrected
+    ///     subchannels back to it
+    /// </summary>
+    /// <remarks>
+    ///     Each pack is spread by the interleave over the 7 packs that follow it, so the subchannels are read back from
+    ///     the image, where all of them are available. Only packs whose symbols are all in the image are corrected,
+    ///     and only if they are one of those modes afterwards and both their P and Q parity are right. The P and Q
+    ///     subchannels are never changed.
+    /// </remarks>
+    /// <param name="outputPlugin">Output image, that must be able to read back the subchannels written to it</param>
+    /// <param name="blocks">Disc size</param>
+    /// <param name="subLog">Subchannel log</param>
+    /// <param name="initProgress">Progress initialization callback</param>
+    /// <param name="updateProgress">Progress update callback</param>
+    /// <param name="endProgress">Progress finalization callback</param>
+    /// <returns>How many packs were corrected</returns>
+    public static int CorrectRwPacks(IWritableOpticalImage outputPlugin, ulong blocks, SubchannelLog subLog,
+                                     InitProgressHandler   initProgress, UpdateProgressHandler updateProgress,
+                                     EndProgressHandler    endProgress)
+    {
+        const int CHUNK_SECTORS = 256;
+
+        // Sectors after a chunk holding the symbols of its last packs
+        const int LOOKAHEAD_SECTORS = (CdGraphics.INTERLEAVE_DEPTH + CdGraphics.PACKS_PER_SECTOR - 1) /
+                                      CdGraphics.PACKS_PER_SECTOR;
+
+        const int BUFFER_SECTORS = CHUNK_SECTORS + LOOKAHEAD_SECTORS;
+
+        var    raw      = new byte[BUFFER_SECTORS * CdGraphics.SECTOR_SIZE];
+        var    present  = new bool[BUFFER_SECTORS];
+        var    changed  = new bool[BUFFER_SECTORS];
+        var    pack     = new byte[CdGraphics.PACK_SIZE];
+        var    original = new byte[CdGraphics.PACK_SIZE];
+        var    total    = 0;
+        var    runPacks = 0;
+        string runKind  = null;
+        long   runFirst = 0;
+        long   runLast  = 0;
+
+        initProgress?.Invoke();
+
+        for(ulong start = 0; start < blocks; start += CHUNK_SECTORS)
+        {
+            updateProgress?.Invoke(string.Format(Localization.Core.Correcting_subchannel_packs_of_sector_0, start),
+                                   (long)start,
+                                   (long)blocks);
+
+            var sectors = (int)Math.Min(BUFFER_SECTORS, blocks - start);
+            var anyData = false;
+
+            Array.Clear(changed);
+
+            for(var s = 0; s < BUFFER_SECTORS; s++)
+            {
+                present[s] = false;
+
+                if(s >= sectors) continue;
+
+                ErrorNumber errno = outputPlugin.ReadSectorTag(start + (ulong)s,
+                                                               false,
+                                                               SectorTagType.CdSectorSubchannel,
+                                                               out byte[] buffer);
+
+                if(errno != ErrorNumber.NoError || buffer?.Length != CdGraphics.SECTOR_SIZE) continue;
+
+                Array.Copy(buffer, 0, raw, s * CdGraphics.SECTOR_SIZE, CdGraphics.SECTOR_SIZE);
+                present[s] = true;
+
+                if(!anyData && buffer.Any(static b => (b & 0x3F) != 0)) anyData = true;
+            }
+
+            if(!anyData) continue;
+
+            int chunkPacks = Math.Min(CHUNK_SECTORS, sectors) * CdGraphics.PACKS_PER_SECTOR;
+
+            for(var p = 0; p < chunkPacks; p++)
+            {
+                int lastSector = (p + CdGraphics.INTERLEAVE_DEPTH) / CdGraphics.PACKS_PER_SECTOR;
+
+                // All the symbols of the pack must have been read
+                if(lastSector >= sectors) break;
+
+                var complete = true;
+
+                for(int s = p / CdGraphics.PACKS_PER_SECTOR; s <= lastSector; s++) complete &= present[s];
+
+                if(!complete) continue;
+
+                CdGraphics.Deinterleave(raw.AsSpan(p                                 * CdGraphics.PACK_SIZE,
+                                                   (CdGraphics.INTERLEAVE_DEPTH + 1) * CdGraphics.PACK_SIZE),
+                                        1,
+                                        pack);
+
+                if(CdGraphics.CheckParity(pack)) continue;
+
+                pack.CopyTo(original, 0);
+
+                if(!CdGraphics.CorrectPack(pack) || !IsCorrectableMode(pack[0])) continue;
+
+                for(var symbol = 0; symbol < CdGraphics.PACK_SIZE; symbol++)
+                {
+                    if(pack[symbol] == original[symbol]) continue;
+
+                    int interleaved = InterleavedSymbol(symbol);
+                    int position    = (p + interleaved % 8) * CdGraphics.PACK_SIZE + interleaved;
+
+                    raw[position] = (byte)((raw[position] & 0xC0) | pack[symbol]);
+
+                    changed[position / CdGraphics.SECTOR_SIZE] = true;
+                }
+
+                total++;
+
+                // Packs of the same kind whose sectors overlap or follow each other are logged together
+                string kind      = PackKind(pack[0]);
+                long   packFirst = (long)start + p / CdGraphics.PACKS_PER_SECTOR;
+                long   packLast  = (long)start + lastSector;
+
+                if(runPacks > 0 && (kind != runKind || packFirst > runLast + 1))
+                {
+                    subLog?.WriteRwCorrection(runFirst, runLast, runPacks, runKind);
+                    runPacks = 0;
+                }
+
+                if(runPacks == 0)
+                {
+                    runKind  = kind;
+                    runFirst = packFirst;
+                }
+
+                runLast = packLast;
+                runPacks++;
+            }
+
+            for(var s = 0; s < sectors; s++)
+            {
+                long lba = (long)start + s;
+
+                if(!changed[s]) continue;
+
+                var sub = new byte[CdGraphics.SECTOR_SIZE];
+                Array.Copy(raw, s * CdGraphics.SECTOR_SIZE, sub, 0, CdGraphics.SECTOR_SIZE);
+
+                // Symbols in the lookahead sectors are written now, so the next chunk reads them corrected
+                outputPlugin.WriteSectorTag(sub, (ulong)lba, false, SectorTagType.CdSectorSubchannel);
+
+                subLog?.WriteEntry(sub, true, lba, 1, false, true);
+            }
+        }
+
+        if(runPacks > 0) subLog?.WriteRwCorrection(runFirst, runLast, runPacks, runKind);
+
+        endProgress?.Invoke();
+
+        return total;
+    }
+
+    /// <summary>Gets the name of the kind of a CD+G, CD+EG or CD+MIDI pack</summary>
+    static string PackKind(byte mode) => (mode & 0x3F) switch
+                                         {
+                                             CdGraphics.MODE_EXTENDED_GRAPHICS => "CD+EG",
+                                             CdGraphics.MODE_MIDI              => "CD+MIDI",
+                                             _                                 => "CD+G"
+                                         };
 }
