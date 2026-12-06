@@ -40,7 +40,7 @@
         xmlns:controls="clr-namespace:Aaru.Gui.Controls"
         mc:Ignorable="d"
         d:DesignWidth="800"
-        d:DesignHeight="450"
+        d:DesignHeight="500"
         Width="800"
         Height="600"
         x:Class="Aaru.Gui.Views.Windows.ImageChecksum"
