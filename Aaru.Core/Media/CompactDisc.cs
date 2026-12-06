@@ -164,10 +164,11 @@ public static class CompactDisc
                 var sectorSub = new byte[96];
                 Array.Copy(sub, subPos, sectorSub, 0, 96);
 
-                DetectRwPackets(sectorSub, out _, out rwPacket, out cdtextPacket);
+                DetectRwPackets(sectorSub, out bool allZeroModes, out rwPacket, out cdtextPacket);
 
-                // TODO: CD+G reed solomon
-                if(rwPacket && !cdtextPacket) rwOk = true;
+                // Packs with no mode that follow graphics or MIDI packs still hold the symbols of those packs that the
+                // interleave delays up to 7 packs, so they are kept as they are
+                if((rwPacket || allZeroModes) && !cdtextPacket) rwOk = true;
 
                 if(cdtextPacket) rwOk = CheckCdTextPackets(sectorSub);
             }
@@ -482,12 +483,15 @@ public static class CompactDisc
 
     /// <summary>Detect RW packets</summary>
     /// <param name="subchannel">Subchannel data</param>
-    /// <param name="zero">Set if it contains a ZERO packet</param>
+    /// <param name="allZeroModes">
+    ///     Set if the mode and item of all packs are zero. Their other symbols can still hold the parts of earlier
+    ///     packs that the interleave delays into this sector.
+    /// </param>
     /// <param name="rwPacket">Set if it contains a GRAPHICS, EXTENDED GRAPHICS or MIDI packet</param>
     /// <param name="cdtextPacket">Set if it contains a TEXT packet</param>
-    static void DetectRwPackets(byte[] subchannel, out bool zero, out bool rwPacket, out bool cdtextPacket)
+    internal static void DetectRwPackets(byte[]   subchannel, out bool allZeroModes, out bool rwPacket,
+                                         out bool cdtextPacket)
     {
-        zero         = false;
         rwPacket     = false;
         cdtextPacket = false;
 
@@ -572,12 +576,10 @@ public static class CompactDisc
 
         for(var j = 0; j < 24; j++) cdSubRwPack4[j] = (byte)(subchannel[i++] & 0x3F);
 
+        allZeroModes = cdSubRwPack1[0] == 0 && cdSubRwPack2[0] == 0 && cdSubRwPack3[0] == 0 && cdSubRwPack4[0] == 0;
+
         switch(cdSubRwPack1[0])
         {
-            case 0x00:
-                zero = true;
-
-                break;
             case 0x08:
             case 0x09:
             case 0x0A:
@@ -594,10 +596,6 @@ public static class CompactDisc
 
         switch(cdSubRwPack2[0])
         {
-            case 0x00:
-                zero = true;
-
-                break;
             case 0x08:
             case 0x09:
             case 0x0A:
@@ -614,10 +612,6 @@ public static class CompactDisc
 
         switch(cdSubRwPack3[0])
         {
-            case 0x00:
-                zero = true;
-
-                break;
             case 0x08:
             case 0x09:
             case 0x0A:
@@ -634,10 +628,6 @@ public static class CompactDisc
 
         switch(cdSubRwPack4[0])
         {
-            case 0x00:
-                zero = true;
-
-                break;
             case 0x08:
             case 0x09:
             case 0x0A:
