@@ -66,4 +66,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Aaru.Generators\Aaru.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
   </ItemGroup>
+  <ItemGroup>
+    <None Remove="Parallels\parallels.rst" />
+  </ItemGroup>
 </Project>
