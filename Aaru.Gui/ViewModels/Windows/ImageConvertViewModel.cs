@@ -446,9 +446,20 @@ public sealed partial class ImageConvertViewModel : ViewModelBase
 
         if(errno != ErrorNumber.NoError || stopped)
         {
-            // The stopping error message has already been shown, do not tell the image was converted
+            // The stopping error message has already been shown, do not tell the image was converted.
+            // If it stopped before creating the output image, return the window to how it was when opened so the
+            // user can change the selections and try again.
+            bool beforeConversion = !_converter.OutputCreated;
+
             await Dispatcher.UIThread.InvokeAsync(() =>
             {
+                if(beforeConversion)
+                {
+                    ResetToInitialState();
+
+                    return;
+                }
+
                 CloseVisible    = true;
                 StopVisible     = false;
                 ProgressVisible = false;
@@ -475,6 +486,36 @@ public sealed partial class ImageConvertViewModel : ViewModelBase
     }
 
     void Close() => _view.Close();
+
+    /// <summary>
+    ///     Returns the window to the state it has when just opened, keeping every selection the user made,
+    ///     so a conversion that stopped before starting can be tried again without reopening the window.
+    /// </summary>
+    void ResetToInitialState()
+    {
+        _converter = null;
+        _cancel    = false;
+
+        ProgressVisible        = false;
+        Progress1Visible       = false;
+        Progress2Visible       = false;
+        ProgressText           = null;
+        ProgressValue          = 0;
+        ProgressMaxValue       = 0;
+        ProgressIndeterminate  = false;
+        Progress2Text          = null;
+        Progress2Value         = 0;
+        Progress2MaxValue      = 0;
+        Progress2Indeterminate = false;
+        StopVisible            = false;
+        StopEnabled            = false;
+        FormatReadOnly         = false;
+        DestinationVisible     = true;
+        DestinationEnabled     = true;
+        OptionsVisible         = true;
+        StartVisible           = true;
+        CloseVisible           = true;
+    }
 
     internal void Stop()
     {

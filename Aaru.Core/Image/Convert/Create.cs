@@ -31,7 +31,12 @@ public partial class Convert
 
         EndProgress?.Invoke();
 
-        if(created) return ErrorNumber.NoError;
+        if(created)
+        {
+            OutputCreated = true;
+
+            return ErrorNumber.NoError;
+        }
 
         StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_creating_output_image, _outputImage.ErrorMessage));
 

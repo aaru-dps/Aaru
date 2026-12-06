@@ -108,6 +108,12 @@ public partial class Convert
         _errorRecovery         = errorRecovery;
     }
 
+    /// <summary>
+    ///     Whether the output image has been created, that is, the conversion has started writing.
+    ///     If it is not set when <see cref="Start" /> returns an error, nothing was written.
+    /// </summary>
+    public bool OutputCreated { get; private set; }
+
     public ErrorNumber Start()
     {
         // Find everything the conversion would lose, stopping unless forced
