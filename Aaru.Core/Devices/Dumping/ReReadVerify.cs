@@ -345,10 +345,14 @@ partial class Dump
 
         if(deviceError || deviceBuffer is null || deviceBuffer.Length < count * sectorSize) deviceError = true;
 
+        bool skipsAny = false;
+
+        for(uint s = 0; skip is not null && s < count && !skipsAny; s++) skipsAny = skip(start + s);
+
         // Fast path, everything verifiable and equal
         if(!deviceError                                           &&
            (statuses is null || statuses.All(IsReReadVerifiable)) &&
-           skip is null                                           &&
+           !skipsAny                                              &&
            imageBuffer.AsSpan(0, (int)(count * sectorSize))
                       .SequenceEqual(deviceBuffer.AsSpan(0, (int)(count * sectorSize))))
             return;

@@ -108,6 +108,7 @@ partial class Dump
 
             _resume.BadBlocks.Remove(s);
             extents.Add(s);
+            _cdrRunOutSectors.Add(s);
 
             if(desiredSubchannel == MmcSubchannel.None) continue;
 

@@ -206,7 +206,10 @@ partial class Dump
 
         uint sectorsToRead = _omnidrive ? 24u : Math.Max(1u, _maximumReadable);
 
-        RunReReadVerify(ranges, REREAD_CD_SECTOR_SIZE, sectorsToRead, readDevice, readImage);
+        // CD-R run-out sectors the dump could not read were written empty, there is nothing on the disc to compare
+        Func<ulong, bool> skip = _cdrRunOutSectors.Count > 0 ? _cdrRunOutSectors.Contains : null;
+
+        RunReReadVerify(ranges, REREAD_CD_SECTOR_SIZE, sectorsToRead, readDevice, readImage, skip);
     }
 
     /// <summary>Re-reads data sectors the same way the dump does</summary>

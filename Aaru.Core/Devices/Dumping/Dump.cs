@@ -159,6 +159,8 @@ public partial class Dump
     readonly        bool                       _generateSubchannels;
     readonly        bool                       _hyperSpeed;
     readonly        uint                       _ignoreCdrRunOuts;
+    /// <summary>CD-R run-out sectors that could not be read and were written empty, so they cannot be re-read</summary>
+    readonly        ExtentsULong               _cdrRunOutSectors = new();
     readonly        Stopwatch                  _imageCloseStopwatch;
     /// <summary>Time the whole dump takes, from start to closing the image</summary>
     readonly        Stopwatch                  _totalStopwatch;
