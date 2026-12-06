@@ -6483,4 +6483,13 @@ Probadores:
     <data name="Unable_to_mount_filesystem_with_namespace_0_error_1" xml:space="preserve">
         <value>No se pudo montar el sistema de ficheros con el espacio de nombres {0}: {1}</value>
     </data>
+    <data name="ButtonLabel_Encoding" xml:space="preserve">
+        <value>Codificación</value>
+    </data>
+    <data name="Default_encoding" xml:space="preserve">
+        <value>Predeterminada</value>
+    </data>
+    <data name="Unable_to_mount_filesystem_with_encoding_0_error_1" xml:space="preserve">
+        <value>No se pudo montar el sistema de ficheros con la codificación {0}: {1}</value>
+    </data>
 </root>

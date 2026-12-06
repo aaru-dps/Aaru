@@ -12977,5 +12977,23 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Unable_to_mount_filesystem_with_namespace_0_error_1", resourceCulture);
             }
         }
+
+        public static string ButtonLabel_Encoding {
+            get {
+                return ResourceManager.GetString("ButtonLabel_Encoding", resourceCulture);
+            }
+        }
+
+        public static string Default_encoding {
+            get {
+                return ResourceManager.GetString("Default_encoding", resourceCulture);
+            }
+        }
+
+        public static string Unable_to_mount_filesystem_with_encoding_0_error_1 {
+            get {
+                return ResourceManager.GetString("Unable_to_mount_filesystem_with_encoding_0_error_1", resourceCulture);
+            }
+        }
     }
 }

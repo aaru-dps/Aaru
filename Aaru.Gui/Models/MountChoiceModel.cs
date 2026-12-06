@@ -2,14 +2,14 @@
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
-// Filename       : NamespaceModel.cs
+// Filename       : MountChoiceModel.cs
 // Author(s)      : Natalia Portillo <claunia@claunia.com>
 //
 // Component      : GUI data models.
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Contains information about a filesystem namespace.
+//     Contains a choice to mount a filesystem with, as a namespace or an encoding.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -35,21 +35,21 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Aaru.Gui.Models;
 
-/// <summary>A filename namespace a filesystem can be mounted with</summary>
-public sealed partial class NamespaceModel : ObservableObject
+/// <summary>A namespace or encoding a filesystem can be mounted with</summary>
+public sealed partial class MountChoiceModel : ObservableObject
 {
     [ObservableProperty]
     bool _isChecked;
 
-    /// <summary>Name of the namespace as given to the plugin, <c>null</c> for the plugin's default</summary>
+    /// <summary>Name of the namespace or encoding, <c>null</c> for the plugin's default</summary>
     public string Name { get; init; }
 
     /// <summary>Text shown in the menu</summary>
     public string Header { get; init; }
 
-    /// <summary>Filesystem this namespace belongs to</summary>
+    /// <summary>Filesystem this choice belongs to</summary>
     public FileSystemModel FileSystem { get; init; }
 
-    /// <summary>Command that mounts the filesystem again with this namespace</summary>
+    /// <summary>Command that mounts the filesystem again with this choice</summary>
     public ICommand Command { get; init; }
 }

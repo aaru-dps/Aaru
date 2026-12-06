@@ -35,6 +35,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -87,6 +88,7 @@ public partial class MainWindowViewModel : ViewModelBase
     readonly SvgImage _genericTapeIcon;
     readonly Window   _view;
     ArchiveModel      _archive;
+    List<(string name, string displayName)> _availableEncodings;
     [ObservableProperty]
     bool _archiveLoaded;
     Console _console;
@@ -127,7 +129,8 @@ public partial class MainWindowViewModel : ViewModelBase
         ImageMetadataCommand        = new AsyncRelayCommand(ImageMetadataAsync);
         CreateMetadataCommand       = new AsyncRelayCommand(CreateMetadataAsync);
         EditMetadataCommand         = new AsyncRelayCommand(EditMetadataAsync);
-        ChangeNamespaceCommand      = new AsyncRelayCommand<NamespaceModel>(ChangeNamespaceAsync);
+        ChangeNamespaceCommand      = new AsyncRelayCommand<MountChoiceModel>(ChangeNamespaceAsync);
+        ChangeEncodingCommand       = new AsyncRelayCommand<MountChoiceModel>(ChangeEncodingAsync);
 
         _genericHddIcon = new SvgImage
         {
@@ -189,6 +192,7 @@ public partial class MainWindowViewModel : ViewModelBase
     public ICommand CreateMetadataCommand       { get; }
     public ICommand EditMetadataCommand         { get; }
     public ICommand ChangeNamespaceCommand      { get; }
+    public ICommand ChangeEncodingCommand       { get; }
 
     public bool NativeMenuSupported
     {
@@ -692,9 +696,56 @@ public partial class MainWindowViewModel : ViewModelBase
             Statistics.AddCommand("ls");
         }
 
+        // The encoding also changes the information of filesystems that cannot be mounted
+        AddEncodings(filesystemModel, ChangeEncodingCommand);
+
         Statistics.AddFilesystem(rofs?.Metadata.Type ?? fsMetadata.Type);
 
         return filesystemModel;
+    }
+
+    /// <summary>Gets every encoding Aaru can use, by name and display name, sorted by display name</summary>
+    /// <remarks>Claunia.Encoding is searched first when resolving a name, so its encodings replace any with the same name</remarks>
+    static List<(string name, string displayName)> GetAvailableEncodings()
+    {
+        Dictionary<string, string> encodings = new(StringComparer.OrdinalIgnoreCase);
+
+        foreach(EncodingInfo info in Encoding.GetEncodings()) encodings[info.Name] = info.GetEncoding().EncodingName;
+
+        foreach(Claunia.Encoding.EncodingInfo info in Claunia.Encoding.Encoding.GetEncodings())
+            encodings[info.Name] = info.DisplayName;
+
+        return encodings.Select(static e => (e.Key, e.Value))
+                        .OrderBy(static e => e.Value, StringComparer.CurrentCulture)
+                        .ToList();
+    }
+
+    /// <summary>Fills the encodings a filesystem can be read with</summary>
+    /// <param name="filesystemModel">Filesystem</param>
+    /// <param name="changeCommand">Command that reads the filesystem again with an encoding</param>
+    void AddEncodings(FileSystemModel filesystemModel, ICommand changeCommand)
+    {
+        _availableEncodings ??= GetAvailableEncodings();
+
+        filesystemModel.Encodings.Add(new MountChoiceModel
+        {
+            Name       = null,
+            Header     = UI.Default_encoding,
+            FileSystem = filesystemModel,
+            Command    = changeCommand,
+            IsChecked  = true
+        });
+
+        foreach((string name, string displayName) in _availableEncodings)
+        {
+            filesystemModel.Encodings.Add(new MountChoiceModel
+            {
+                Name       = name,
+                Header     = $"{displayName} ({name})",
+                FileSystem = filesystemModel,
+                Command    = changeCommand
+            });
+        }
     }
 
     /// <summary>Builds the name shown in the tree for a filesystem</summary>
@@ -716,7 +767,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
         if(namespaces is null || namespaces.Count < 2) return;
 
-        filesystemModel.Namespaces.Add(new NamespaceModel
+        filesystemModel.Namespaces.Add(new MountChoiceModel
         {
             Name       = null,
             Header     = UI.Default_namespace,
@@ -727,7 +778,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
         foreach(KeyValuePair<string, string> ns in namespaces.OrderBy(static n => n.Key, StringComparer.Ordinal))
         {
-            filesystemModel.Namespaces.Add(new NamespaceModel
+            filesystemModel.Namespaces.Add(new MountChoiceModel
             {
                 Name       = ns.Key,
                 Header     = $"{ns.Value} ({ns.Key})",
@@ -753,86 +804,165 @@ public partial class MainWindowViewModel : ViewModelBase
     }
 
     /// <summary>Mounts a filesystem again with the chosen namespace and lists its directories again</summary>
-    /// <param name="ns">Chosen namespace</param>
-    async Task ChangeNamespaceAsync(NamespaceModel ns)
+    /// <param name="choice">Chosen namespace</param>
+    Task ChangeNamespaceAsync(MountChoiceModel choice)
     {
-        FileSystemModel     filesystemModel = ns?.FileSystem;
-        IReadOnlyFilesystem rofs            = filesystemModel?.ReadOnlyFilesystem;
+        FileSystemModel filesystemModel = choice?.FileSystem;
 
-        if(rofs is null) return;
+        if(filesystemModel?.ReadOnlyFilesystem is null) return Task.CompletedTask;
 
-        if(ns.Name == filesystemModel.Namespace)
+        if(choice.Name != filesystemModel.Namespace)
+            return RemountAsync(filesystemModel, choice.Name, filesystemModel.EncodingName);
+
+        // The menu toggles the radio item by itself, so put the checkmark back where it belongs
+        choice.IsChecked = true;
+
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Reads a filesystem again with the chosen encoding, mounting it again if it can be mounted</summary>
+    /// <param name="choice">Chosen encoding</param>
+    Task ChangeEncodingAsync(MountChoiceModel choice)
+    {
+        FileSystemModel filesystemModel = choice?.FileSystem;
+
+        if(filesystemModel is null) return Task.CompletedTask;
+
+        if(choice.Name != filesystemModel.EncodingName)
+            return RemountAsync(filesystemModel, filesystemModel.Namespace, choice.Name);
+
+        // The menu toggles the radio item by itself, so put the checkmark back where it belongs
+        choice.IsChecked = true;
+
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    ///     Gets the information of a filesystem again and, when it can be mounted, unmounts it and mounts it again with
+    ///     the given namespace and encoding, listing its directories again. Goes back to the previous ones on failure.
+    /// </summary>
+    /// <param name="filesystemModel">Filesystem</param>
+    /// <param name="namespaceName">Namespace to mount with, <c>null</c> for the plugin's default</param>
+    /// <param name="encodingName">Encoding to read with, <c>null</c> for the plugin's default</param>
+    async Task RemountAsync(FileSystemModel filesystemModel, string namespaceName, string encodingName)
+    {
+        IReadOnlyFilesystem rofs             = filesystemModel.ReadOnlyFilesystem;
+        string              previousNs       = filesystemModel.Namespace;
+        Encoding            previousEncoding = filesystemModel.Encoding;
+        Encoding            encoding         = null;
+        ErrorNumber         error            = ErrorNumber.NoError;
+        bool                mounted          = true;
+        string              information      = null;
+        FileSystem          fsMetadata       = null;
+
+        if(encodingName is not null)
         {
-            // The menu toggles the radio item by itself, so put the checkmark back where it belongs
-            ns.IsChecked = true;
-
-            return;
-        }
-
-        string      previous = filesystemModel.Namespace;
-        ErrorNumber error;
-        bool        mounted;
-
-        await filesystemModel.PluginLock.WaitAsync();
-
-        try
-        {
-            (error, mounted) = await Task.Run(() =>
+            try
             {
-                rofs.Unmount();
-
-                ErrorNumber errno = rofs.Mount(filesystemModel.Image, filesystemModel.Partition, null, [], ns.Name);
-
-                if(errno == ErrorNumber.NoError) return (errno, true);
-
-                // Go back to the namespace that worked
-                ErrorNumber restoreErrno =
-                    rofs.Mount(filesystemModel.Image, filesystemModel.Partition, null, [], previous);
-
-                return (errno, restoreErrno == ErrorNumber.NoError);
-            });
-        }
-        finally
-        {
-            filesystemModel.PluginLock.Release();
-        }
-
-        foreach(NamespaceModel item in filesystemModel.Namespaces) item.IsChecked = item.Name == previous;
-
-        if(error != ErrorNumber.NoError)
-        {
-            string message = string.Format(UI.Unable_to_mount_filesystem_with_namespace_0_error_1,
-                                           ns.Name ?? UI.Default_namespace,
-                                           error);
-
-            AaruLogging.Error(message);
-
-            // Not even the previous namespace could be mounted again, so there is nothing left to browse
-            if(!mounted)
-            {
-                filesystemModel.Roots.Clear();
-                RefreshSelection(filesystemModel);
+                encoding = Claunia.Encoding.Encoding.GetEncoding(encodingName);
             }
-
-            IMsBox<ButtonResult> msbox =
-                MessageBoxManager.GetMessageBoxStandard(UI.Title_Error, message, ButtonEnum.Ok, Icon.Error);
-
-            await msbox.ShowAsync();
-
-            return;
+            catch(ArgumentException)
+            {
+                error = ErrorNumber.EncodingUnknown;
+            }
         }
 
-        filesystemModel.Namespace = ns.Name;
+        if(error == ErrorNumber.NoError)
+        {
+            await filesystemModel.PluginLock.WaitAsync();
 
-        foreach(NamespaceModel item in filesystemModel.Namespaces) item.IsChecked = item.Name == ns.Name;
+            try
+            {
+                await Task.Run(() =>
+                {
+                    rofs?.Unmount();
 
-        filesystemModel.VolumeName = BuildVolumeName(rofs.Metadata, rofs.Metadata);
-        filesystemModel.ViewModel  = new FileSystemViewModel(rofs.Metadata, filesystemModel.Information);
+                    filesystemModel.Filesystem.GetInformation(filesystemModel.Image,
+                                                              filesystemModel.Partition,
+                                                              encoding,
+                                                              out information,
+                                                              out fsMetadata);
 
-        filesystemModel.Roots.Clear();
-        AddRootDirectory(filesystemModel);
+                    if(rofs is null) return;
+
+                    error = rofs.Mount(filesystemModel.Image,
+                                       filesystemModel.Partition,
+                                       encoding,
+                                       [],
+                                       namespaceName);
+
+                    if(error == ErrorNumber.NoError) return;
+
+                    // Go back to what worked
+                    filesystemModel.Filesystem.GetInformation(filesystemModel.Image,
+                                                              filesystemModel.Partition,
+                                                              previousEncoding,
+                                                              out information,
+                                                              out fsMetadata);
+
+                    mounted = rofs.Mount(filesystemModel.Image,
+                                         filesystemModel.Partition,
+                                         previousEncoding,
+                                         [],
+                                         previousNs) ==
+                              ErrorNumber.NoError;
+                });
+            }
+            finally
+            {
+                filesystemModel.PluginLock.Release();
+            }
+        }
+
+        if(error == ErrorNumber.NoError)
+        {
+            filesystemModel.Namespace    = namespaceName;
+            filesystemModel.EncodingName = encodingName;
+            filesystemModel.Encoding     = encoding;
+        }
+
+        foreach(MountChoiceModel item in filesystemModel.Namespaces)
+            item.IsChecked = item.Name == filesystemModel.Namespace;
+
+        foreach(MountChoiceModel item in filesystemModel.Encodings)
+            item.IsChecked = item.Name == filesystemModel.EncodingName;
+
+        // Information was read again, either with the new choice or with the previous one
+        if(information is not null)
+        {
+            filesystemModel.Information = information;
+            filesystemModel.VolumeName  = BuildVolumeName(mounted ? rofs?.Metadata : null, fsMetadata);
+
+            filesystemModel.ViewModel =
+                new FileSystemViewModel((mounted ? rofs?.Metadata : null) ?? fsMetadata, information);
+        }
+
+        if(rofs is not null && information is not null)
+        {
+            filesystemModel.Roots.Clear();
+
+            // When not even the previous choice could be mounted again, there is nothing left to browse
+            if(mounted) AddRootDirectory(filesystemModel);
+        }
 
         RefreshSelection(filesystemModel);
+
+        if(error == ErrorNumber.NoError) return;
+
+        string message = namespaceName != previousNs
+                             ? string.Format(UI.Unable_to_mount_filesystem_with_namespace_0_error_1,
+                                             namespaceName ?? UI.Default_namespace,
+                                             error)
+                             : string.Format(UI.Unable_to_mount_filesystem_with_encoding_0_error_1,
+                                             encodingName ?? UI.Default_encoding,
+                                             error);
+
+        AaruLogging.Error(message);
+
+        IMsBox<ButtonResult> msbox =
+            MessageBoxManager.GetMessageBoxStandard(UI.Title_Error, message, ButtonEnum.Ok, Icon.Error);
+
+        await msbox.ShowAsync();
     }
 
     /// <summary>

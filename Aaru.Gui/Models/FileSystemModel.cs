@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System.Collections.ObjectModel;
+using System.Text;
 using System.Threading;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
@@ -52,6 +53,7 @@ public sealed partial class FileSystemModel : RootModel
     {
         Roots      = [];
         Namespaces = [];
+        Encodings  = [];
     }
 
     public IFilesystem                             Filesystem         { get; set; }
@@ -75,8 +77,17 @@ public sealed partial class FileSystemModel : RootModel
     public string Namespace { get; set; }
 
     /// <summary>Namespaces the filesystem can be mounted with, empty when it offers only one</summary>
-    public ObservableCollection<NamespaceModel> Namespaces { get; }
+    public ObservableCollection<MountChoiceModel> Namespaces { get; }
 
     /// <summary>Whether the filesystem can be mounted with several namespaces</summary>
     public bool HasNamespaces => Namespaces.Count > 1;
+
+    /// <summary>Name of the encoding the filesystem is read with, <c>null</c> for the plugin's default</summary>
+    public string EncodingName { get; set; }
+
+    /// <summary>Encoding the filesystem is read with, <c>null</c> for the plugin's default</summary>
+    public Encoding Encoding { get; set; }
+
+    /// <summary>Encodings the filesystem can be read with</summary>
+    public ObservableCollection<MountChoiceModel> Encodings { get; }
 }

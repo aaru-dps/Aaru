@@ -310,13 +310,36 @@
                             <StackPanel.ContextMenu>
                                 <ContextMenu>
                                     <MenuItem Header="{x:Static localization:UI.ButtonLabel_Namespace}"
+                                              IsVisible="{Binding HasNamespaces, Mode=OneWay}"
                                               ItemsSource="{Binding Namespaces, Mode=OneWay}">
                                         <MenuItem.Icon>
                                             <ic:FluentIcon Icon="TextFont" />
                                         </MenuItem.Icon>
                                         <MenuItem.ItemContainerTheme>
                                             <ControlTheme TargetType="MenuItem"
-                                                          x:DataType="models:NamespaceModel"
+                                                          x:DataType="models:MountChoiceModel"
+                                                          BasedOn="{StaticResource {x:Type MenuItem}}">
+                                                <Setter Property="Header"
+                                                        Value="{Binding Header, Mode=OneWay}" />
+                                                <Setter Property="ToggleType"
+                                                        Value="Radio" />
+                                                <Setter Property="IsChecked"
+                                                        Value="{Binding IsChecked, Mode=TwoWay}" />
+                                                <Setter Property="Command"
+                                                        Value="{Binding Command, Mode=OneWay}" />
+                                                <Setter Property="CommandParameter"
+                                                        Value="{Binding}" />
+                                            </ControlTheme>
+                                        </MenuItem.ItemContainerTheme>
+                                    </MenuItem>
+                                    <MenuItem Header="{x:Static localization:UI.ButtonLabel_Encoding}"
+                                              ItemsSource="{Binding Encodings, Mode=OneWay}">
+                                        <MenuItem.Icon>
+                                            <ic:FluentIcon Icon="LocalLanguage" />
+                                        </MenuItem.Icon>
+                                        <MenuItem.ItemContainerTheme>
+                                            <ControlTheme TargetType="MenuItem"
+                                                          x:DataType="models:MountChoiceModel"
                                                           BasedOn="{StaticResource {x:Type MenuItem}}">
                                                 <Setter Property="Header"
                                                         Value="{Binding Header, Mode=OneWay}" />
