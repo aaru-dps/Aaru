@@ -127,7 +127,7 @@ public sealed class Entropy
                                                                i + 1,
                                                                currentTrack.Sequence),
                                                  (long)(i + 1),
-                                                 (long)currentTrack.EndSector);
+                                                 (long)trackEntropy.Sectors);
 
                     ErrorNumber errno =
                         opticalMediaImage.ReadSector(i, currentTrack.Sequence, out byte[] sector, out _);
