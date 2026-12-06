@@ -51,7 +51,7 @@ public partial class Cso
     public ImageInfo Info => _imageInfo;
 
     /// <inheritdoc />
-    public string Name => _name;
+    public string Name => _name ?? "CSO/ZSO compressed disc image";
 
     /// <inheritdoc />
     public Guid Id => new("B4E9E655-8B6D-4957-A0B0-95DE9A637548");
