@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Path_cannot_be_empty" xml:space="preserve">
+        <value>Le chemin ne peut pas être vide</value>
+    </data>
+    <data name="Path_does_not_exist" xml:space="preserve">
+        <value>Le chemin n'existe pas</value>
+    </data>
+    <data name="Please_enter_a_valid_number" xml:space="preserve">
+        <value>Veuillez saisir un nombre valide.</value>
+    </data>
+    <data name="Sector_number_must_be_less_than_or_equal_to_0" xml:space="preserve">
+        <value>Le numéro de secteur doit être inférieur ou égal à {0}.</value>
+    </data>
+    <data name="Long_Mode" xml:space="preserve">
+        <value> (Mode long)</value>
+    </data>
+    <data name="_0_sectors" xml:space="preserve">
+        <value>{0} secteurs</value>
+    </data>
+    <data name="Loading_partitions" xml:space="preserve">
+        <value>Chargement des partitions...</value>
+    </data>
+    <data name="Loading_filesystems" xml:space="preserve">
+        <value>Chargement des systèmes de fichiers...</value>
+    </data>
+    <data name="Partition_0" xml:space="preserve">
+        <value>Partition {0}</value>
+    </data>
+    <data name="Done" xml:space="preserve">
+        <value>Terminé.</value>
+    </data>
+    <data name="Loading" xml:space="preserve">
+        <value>Chargement...</value>
+    </data>
+    <data name="Loading_file_information" xml:space="preserve">
+        <value>Chargement des informations du fichier...</value>
+    </data>
+    <data name="DestinationPath.Text" xml:space="preserve">
+        <value>Entrez le chemin de destination :</value>
+    </data>
+    <data name="DestinationPath.Watermark" xml:space="preserve">
+        <value>Chemin de destination</value>
+    </data>
+    <data name="OkButton.Content" xml:space="preserve">
+        <value>OK</value>
+    </data>
+    <data name="CancelButton.Content" xml:space="preserve">
+        <value>Annuler</value>
+    </data>
+    <data name="SectorNumber.Text" xml:space="preserve">
+        <value>Entrez le numéro de secteur :</value>
+    </data>
+    <data name="SectorNumber.Watermark" xml:space="preserve">
+        <value>Numéro de secteur</value>
+    </data>
+    <data name="GoToPath.Title" xml:space="preserve">
+        <value>Aller au chemin</value>
+    </data>
+    <data name="GoToSector.Title" xml:space="preserve">
+        <value>Aller au secteur</value>
+    </data>
+    <data name="GoBack.Text" xml:space="preserve">
+        <value>Revenir à la fenêtre précédente</value>
+    </data>
+    <data name="ShowHelp.Text" xml:space="preserve">
+        <value>Afficher cette aide</value>
+    </data>
+    <data name="GoNextSector.Text" xml:space="preserve">
+        <value>Aller au secteur suivant</value>
+    </data>
+    <data name="GoPreviousSector.Text" xml:space="preserve">
+        <value>Aller au secteur précédent</value>
+    </data>
+    <data name="GoSpecifiedSector.Text" xml:space="preserve">
+        <value>Aller au secteur spécifié</value>
+    </data>
+    <data name="ToggleLongMode.Text" xml:space="preserve">
+        <value>Basculer le mode secteur long</value>
+    </data>
+    <data name="ExitApplication.Text" xml:space="preserve">
+        <value>Quitter l'application</value>
+    </data>
+    <data name="Help.Title" xml:space="preserve">
+        <value>Aide</value>
+    </data>
+    <data name="SectorViewer.Text" xml:space="preserve">
+        <value>Visionneur de secteur</value>
+    </data>
+    <data name="GoToSpecifiedPath.Text" xml:space="preserve">
+        <value>Aller au chemin spécifié</value>
+    </data>
+    <data name="Back.Header" xml:space="preserve">
+        <value>ESC Retour</value>
+    </data>
+    <data name="Help.Header" xml:space="preserve">
+        <value>F1  Aide</value>
+    </data>
+    <data name="Next.Header" xml:space="preserve">
+        <value>F2  Suivant</value>
+    </data>
+    <data name="Prev.Header" xml:space="preserve">
+        <value>F3  Précédent</value>
+    </data>
+    <data name="GoTo.Header" xml:space="preserve">
+        <value>F4  Aller à</value>
+    </data>
+    <data name="Long.Header" xml:space="preserve">
+        <value>F5  Long</value>
+    </data>
+    <data name="Exit.Header" xml:space="preserve">
+        <value>F10 Quitter</value>
+    </data>
+    <data name="Offset.Text" xml:space="preserve">
+        <value>Offset</value>
+    </data>
+    <data name="ASCII.Text" xml:space="preserve">
+        <value>ASCII          </value>
+    </data>
+    <data name="CurrentSector.Text" xml:space="preserve">
+        <value>Secteur actuel : </value>
+    </data>
+    <data name="PartitionInformation.Text" xml:space="preserve">
+        <value>Informations de partition</value>
+    </data>
+    <data name="PartitionSequence.Text" xml:space="preserve">
+        <value>Séquence : </value>
+    </data>
+    <data name="PartitionName.Text" xml:space="preserve">
+        <value>Nom:</value>
+    </data>
+    <data name="PartitionType.Text" xml:space="preserve">
+        <value>Type:</value>
+    </data>
+    <data name="PartitionStartingSector.Text" xml:space="preserve">
+        <value>Secteur de départ:</value>
+    </data>
+    <data name="PartitionOffset.Text" xml:space="preserve">
+        <value>Offset:</value>
+    </data>
+    <data name="PartitionLength.Text" xml:space="preserve">
+        <value>Longueur :</value>
+    </data>
+    <data name="PartitionSize.Text" xml:space="preserve">
+        <value>Taille :</value>
+    </data>
+    <data name="PartitionScheme.Text" xml:space="preserve">
+        <value>Schéma :</value>
+    </data>
+    <data name="PartitionDescription.Text" xml:space="preserve">
+        <value>Description :</value>
+    </data>
+    <data name="FilesystemInformation.Text" xml:space="preserve">
+        <value>Informations du système de fichiers</value>
+    </data>
+    <data name="SectorViewer.Header" xml:space="preserve">
+        <value>F2  ScVw</value>
+    </data>
+    <data name="FileInformation.Text" xml:space="preserve">
+        <value>Informations du fichier</value>
+    </data>
+    <data name="FileLength.Text" xml:space="preserve">
+        <value>Longueur :</value>
+    </data>
+    <data name="FileCreationTime.Text" xml:space="preserve">
+        <value>Heure de création :</value>
+    </data>
+    <data name="FileLastWriteTime.Text" xml:space="preserve">
+        <value>Heure de dernière écriture :</value>
+    </data>
+    <data name="FileAttributes.Text" xml:space="preserve">
+        <value>Attributs :</value>
+    </data>
+    <data name="FileMode.Text" xml:space="preserve">
+        <value>Mode :</value>
+    </data>
+    <data name="ImageInformation.Text" xml:space="preserve">
+        <value>Informations de l'image</value>
+    </data>
+</root>

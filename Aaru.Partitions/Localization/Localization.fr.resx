@@ -1,0 +1,1499 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Acorn_Name" xml:space="preserve">
+    <value>Partitions Acorn FileCore</value>
+  </data>
+    <data name="AppleMap_Name" xml:space="preserve">
+    <value>Table de partition Apple</value>
+  </data>
+    <data name="Found_misaligned_entry" xml:space="preserve">
+    <value>Entrée non alignée détectée.</value>
+  </data>
+    <data name="Found_aligned_entry" xml:space="preserve">
+    <value>Entrée alignée détectée.</value>
+  </data>
+    <data name="Partition_flags" xml:space="preserve">
+    <value>Drapeaux de la partition:</value>
+  </data>
+    <data name="Partition_is_valid" xml:space="preserve">
+    <value>La partition est valide.</value>
+  </data>
+    <data name="Partition_entry_is_allocated" xml:space="preserve">
+    <value>L'entrée de partition est allouée.</value>
+  </data>
+    <data name="Partition_is_in_use" xml:space="preserve">
+    <value>La partition est utilisée.</value>
+  </data>
+    <data name="Partition_is_bootable" xml:space="preserve">
+    <value>La partition est amorçable.</value>
+  </data>
+    <data name="Partition_is_readable" xml:space="preserve">
+    <value>La partition est lisible.</value>
+  </data>
+    <data name="Partition_is_writable" xml:space="preserve">
+    <value>La partition est inscriptible.</value>
+  </data>
+    <data name="First_boot_sector_0" xml:space="preserve">
+    <value>Premier secteur d'amorçage : {0}</value>
+  </data>
+    <data name="Boot_is_0_bytes" xml:space="preserve">
+    <value>Le démarrage occupe {0} octets.</value>
+  </data>
+    <data name="Boot_load_address_0_X8" xml:space="preserve">
+    <value>Adresse de chargement du démarrage : 0x{0:X8}</value>
+  </data>
+    <data name="Boot_entry_point_0_X8" xml:space="preserve">
+    <value>Point d'entrée du démarrage : 0x{0:X8}</value>
+  </data>
+    <data name="Boot_code_checksum_0_X8" xml:space="preserve">
+    <value>Somme de contrôle du code de démarrage : 0x{0:X8}</value>
+  </data>
+    <data name="Processor_0" xml:space="preserve">
+    <value>Processeur : {0}</value>
+  </data>
+    <data name="Partition_boot_code_is_position_independent" xml:space="preserve">
+    <value>Le code d'amorçage de la partition est indépendant de sa position.</value>
+  </data>
+    <data name="Cutting_last_partition_end_0_to_media_size_1" xml:space="preserve">
+    <value>Raccourcissement de la fin de la dernière partition ({0}) à la taille du support ({1})</value>
+  </data>
+    <data name="Not_adding_partition_because_start_0_is_outside_media_size_1" xml:space="preserve">
+    <value>Pas d'ajout de la partition car le départ ({0}) dépasse la taille du support ({1})</value>
+  </data>
+    <data name="Apricot_Name" xml:space="preserve">
+    <value>Partitions ACT Apricot</value>
+  </data>
+    <data name="Non_bootable" xml:space="preserve">
+    <value>Non amorçable</value>
+  </data>
+    <data name="Apricot_XI_RAM_BIOS" xml:space="preserve">
+    <value>BIOS RAM Apricot &amp; XI</value>
+  </data>
+    <data name="Generic_ROM_BIOS" xml:space="preserve">
+    <value>BIOS ROM générique</value>
+  </data>
+    <data name="Apricot_XI_ROM_BIOS" xml:space="preserve">
+    <value>BIOS ROM Apricot &amp; XI</value>
+  </data>
+    <data name="Apricot_Portable_ROM_BIOS" xml:space="preserve">
+    <value>BIOS ROM portable Apricot</value>
+  </data>
+    <data name="Apricot_F1_ROM_BIOS" xml:space="preserve">
+    <value>BIOS ROM Apricot F1</value>
+  </data>
+    <data name="MF1DD_70_track" xml:space="preserve">
+    <value>MF1DD 70 pistes</value>
+  </data>
+    <data name="Invalid_operating_system" xml:space="preserve">
+    <value>Invalide</value>
+  </data>
+    <data name="None_parity" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+    <data name="Odd_parity" xml:space="preserve">
+    <value>Impair</value>
+  </data>
+    <data name="Even_parity" xml:space="preserve">
+    <value>Pair</value>
+  </data>
+    <data name="Mark_parity" xml:space="preserve">
+    <value>Marque</value>
+  </data>
+    <data name="Space_parity" xml:space="preserve">
+    <value>Espace</value>
+  </data>
+    <data name="Parallel_print_device" xml:space="preserve">
+    <value>Parallèle</value>
+  </data>
+    <data name="Serial_print_device" xml:space="preserve">
+    <value>Série</value>
+  </data>
+    <data name="Unknown_operating_system" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+    <data name="Unknown_boot_type" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+    <data name="Unknown_disk_type" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+    <data name="Unknown_print_device" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+    <data name="Unknown_parity_type" xml:space="preserve">
+    <value>Inconnue</value>
+  </data>
+    <data name="AtariPartitions_Name" xml:space="preserve">
+    <value>Partitions Atari</value>
+  </data>
+    <data name="Boot_code_SHA1_0" xml:space="preserve">
+    <value>SHA1 du code de démarrage : {0}</value>
+  </data>
+    <data name="WARNING_End_of_partition_goes_beyond_device_size" xml:space="preserve">
+    <value>AVERTISSEMENT : La fin de la partition dépasse la taille du périphérique</value>
+  </data>
+    <data name="Atari_GEMDOS_partition" xml:space="preserve">
+    <value>Partition Atari GEMDOS</value>
+  </data>
+    <data name="Atari_GEMDOS_partition_bigger_than_32_MiB" xml:space="preserve">
+    <value>Partition Atari GEMDOS supérieure à 32 MiB</value>
+  </data>
+    <data name="Linux_partition" xml:space="preserve">
+    <value>Partition Linux</value>
+  </data>
+    <data name="Swap_partition" xml:space="preserve">
+    <value>Partition d'échange</value>
+  </data>
+    <data name="RAW_partition" xml:space="preserve">
+    <value>Partition RAW</value>
+  </data>
+    <data name="NetBSD_partition" xml:space="preserve">
+    <value>Partition NetBSD</value>
+  </data>
+    <data name="NetBSD_swap_partition" xml:space="preserve">
+    <value>Partition d'échange NetBSD</value>
+  </data>
+    <data name="Atari_UNIX_partition" xml:space="preserve">
+    <value>Partition Atari UNIX</value>
+  </data>
+    <data name="Macintosh_partition" xml:space="preserve">
+    <value>Partition Macintosh</value>
+  </data>
+    <data name="MINIX_partition" xml:space="preserve">
+    <value>Partition MINIX</value>
+  </data>
+    <data name="Unknown_partition_type" xml:space="preserve">
+    <value>Type de partition inconnu</value>
+  </data>
+    <data name="BSD_Name" xml:space="preserve">
+    <value>Étiquette disque BSD</value>
+  </data>
+    <data name="BSD_GetInformation_dl_magic_on_sector_0_at_offset_1_equals_2_X8_expected_3_X8" xml:space="preserve">
+    <value>dl.magic sur le secteur {0} à l'offset {1} = 0x{2:X8} (attendu 0x{3:X8})</value>
+  </data>
+    <data name="BSD_GetInformation_Adding_it" xml:space="preserve">
+    <value>Ajout en cours...</value>
+  </data>
+    <data name="Unused_entry" xml:space="preserve">
+    <value>Entrée inutilisée</value>
+  </data>
+    <data name="UNIX_6th_Edition" xml:space="preserve">
+    <value>UNIX 6e édition</value>
+  </data>
+    <data name="UNIX_7th_Edition" xml:space="preserve">
+    <value>UNIX 7e édition</value>
+  </data>
+    <data name="UNIX_System_V" xml:space="preserve">
+    <value>UNIX System V</value>
+  </data>
+    <data name="UNIX_7th_Edition_with_1K_blocks" xml:space="preserve">
+    <value>UNIX 7e édition avec blocs de 1K</value>
+  </data>
+    <data name="UNIX_8th_Edition_with_4K_blocks" xml:space="preserve">
+    <value>UNIX 8e édition avec blocs de 4K</value>
+  </data>
+    <data name="_4_2_BSD_Fast_File_System" xml:space="preserve">
+    <value>Système de fichiers rapide 4.2BSD</value>
+  </data>
+    <data name="_4_4_LFS" xml:space="preserve">
+    <value>4.4LFS</value>
+  </data>
+    <data name="HPFS" xml:space="preserve">
+    <value>HPFS</value>
+  </data>
+    <data name="ISO9660" xml:space="preserve">
+    <value>ISO9660</value>
+  </data>
+    <data name="Boot" xml:space="preserve">
+    <value>Démarrage</value>
+  </data>
+    <data name="Amiga_FFS" xml:space="preserve">
+    <value>Amiga FFS</value>
+  </data>
+    <data name="Apple_HFS" xml:space="preserve">
+    <value>Apple HFS</value>
+  </data>
+    <data name="Digital_Advanced_File_System" xml:space="preserve">
+    <value>Digital Advanced File System</value>
+  </data>
+    <data name="Digital_LSM_Public_Region" xml:space="preserve">
+    <value>Région publique LSM Digital</value>
+  </data>
+    <data name="Digital_LSM_Private_Region" xml:space="preserve">
+    <value>Région privée LSM Digital</value>
+  </data>
+    <data name="Digital_LSM_Simple_Disk" xml:space="preserve">
+    <value>Disque simple LSM Digital</value>
+  </data>
+    <data name="Concatenated_disk" xml:space="preserve">
+    <value>Disque concaténé</value>
+  </data>
+    <data name="IBM_JFS2" xml:space="preserve">
+    <value>IBM JFS2</value>
+  </data>
+    <data name="Hammer" xml:space="preserve">
+    <value>Hammer</value>
+  </data>
+    <data name="Hammer2" xml:space="preserve">
+    <value>Hammer2</value>
+  </data>
+    <data name="UDF" xml:space="preserve">
+    <value>UDF</value>
+  </data>
+    <data name="EFS" xml:space="preserve">
+    <value>EFS</value>
+  </data>
+    <data name="ZFS" xml:space="preserve">
+    <value>ZFS</value>
+  </data>
+    <data name="FreeBSD_nandfs" xml:space="preserve">
+    <value>FreeBSD nandfs</value>
+  </data>
+    <data name="FAT" xml:space="preserve">
+    <value>FAT</value>
+  </data>
+    <data name="Other_or_unknown" xml:space="preserve">
+    <value>Autre ou inconnu</value>
+  </data>
+    <data name="DEC_Name" xml:space="preserve">
+    <value>Étiquette de disque DEC</value>
+  </data>
+    <data name="DragonFlyBSD_Name" xml:space="preserve">
+    <value>Étiquette de disque 64 bits DragonFly BSD</value>
+  </data>
+    <data name="GuidPartitionTable_Name" xml:space="preserve">
+    <value>Table de partition GUID</value>
+  </data>
+    <data name="Found_unaligned_signature" xml:space="preserve">
+    <value>Signature non alignée trouvée</value>
+  </data>
+    <data name="MBR_scheme" xml:space="preserve">
+    <value>Schéma MBR</value>
+  </data>
+    <data name="EFI_System" xml:space="preserve">
+    <value>Système EFI</value>
+  </data>
+    <data name="BIOS_Boot" xml:space="preserve">
+    <value>Démarrage BIOS</value>
+  </data>
+    <data name="Intel_Fast_Flash_iFFS" xml:space="preserve">
+    <value>Intel Fast Flash (iFFS)</value>
+  </data>
+    <data name="Sony_boot" xml:space="preserve">
+    <value>Démarrage Sony</value>
+  </data>
+    <data name="Lenovo_boot" xml:space="preserve">
+    <value>Démarrage Lenovo</value>
+  </data>
+    <data name="Microsoft_Reserved_MSR" xml:space="preserve">
+    <value>Réservé Microsoft (MSR)</value>
+  </data>
+    <data name="Microsoft_Basic_data" xml:space="preserve">
+    <value>Données de base Microsoft</value>
+  </data>
+    <data name="Logical_Disk_Manager_LDM_metadata" xml:space="preserve">
+    <value>Métadonnées du Gestionnaire de disques logiques (LDM)</value>
+  </data>
+    <data name="Logical_Disk_Manager_data" xml:space="preserve">
+    <value>Données du Gestionnaire de disques logiques (LDM)</value>
+  </data>
+    <data name="Windows_Recovery_Environment" xml:space="preserve">
+    <value>Environnement de récupération Windows</value>
+  </data>
+    <data name="IBM_General_Parallel_File_System_GPFS" xml:space="preserve">
+    <value>Système de fichiers parallèle général IBM (GPFS)</value>
+  </data>
+    <data name="Windows_Storage_Spaces" xml:space="preserve">
+    <value>Espaces de stockage Windows</value>
+  </data>
+    <data name="HP_UX_Data" xml:space="preserve">
+    <value>Données HP-UX</value>
+  </data>
+    <data name="HP_UX_Service" xml:space="preserve">
+    <value>Service HP-UX</value>
+  </data>
+    <data name="Linux_filesystem" xml:space="preserve">
+    <value>Système de fichiers Linux</value>
+  </data>
+    <data name="Linux_RAID" xml:space="preserve">
+    <value>RAID Linux</value>
+  </data>
+    <data name="Linux_Root_x86" xml:space="preserve">
+    <value>Racine Linux (x86)</value>
+  </data>
+    <data name="Linux_Root_x86_64" xml:space="preserve">
+    <value>Racine Linux (x86-64)</value>
+  </data>
+    <data name="Linux_Root_32_bit_ARM" xml:space="preserve">
+    <value>Racine Linux (ARM 32 bits)</value>
+  </data>
+    <data name="Linux_Root_AArch64" xml:space="preserve">
+    <value>Racine Linux (ARM/AArch64 64 bits)</value>
+  </data>
+    <data name="Logical_Volume_Manager_LVM" xml:space="preserve">
+    <value>Gestionnaire de volumes logiques (LVM)</value>
+  </data>
+    <data name="Linux_home" xml:space="preserve">
+    <value>Linux /home</value>
+  </data>
+    <data name="Linux_srv" xml:space="preserve">
+    <value>Linux /srv</value>
+  </data>
+    <data name="Plain_dm_crypt" xml:space="preserve">
+    <value>dm-crypt simple</value>
+  </data>
+    <data name="LUKS" xml:space="preserve">
+    <value>LUKS</value>
+  </data>
+    <data name="Linux_Reserved" xml:space="preserve">
+    <value>Réservé Linux</value>
+  </data>
+    <data name="FreeBSD_Boot" xml:space="preserve">
+    <value>Démarrage FreeBSD</value>
+  </data>
+    <data name="FreeBSD_Data" xml:space="preserve">
+    <value>Données FreeBSD</value>
+  </data>
+    <data name="FreeBSD_UFS" xml:space="preserve">
+    <value>FreeBSD UFS</value>
+  </data>
+    <data name="FreeBSD_UFS2" xml:space="preserve">
+    <value>FreeBSD UFS2</value>
+  </data>
+    <data name="FreeBSD_Vinum" xml:space="preserve">
+    <value>FreeBSD Vinum</value>
+  </data>
+    <data name="FreeBSD_ZFS" xml:space="preserve">
+    <value>FreeBSD ZFS</value>
+  </data>
+    <data name="Apple_UFS" xml:space="preserve">
+    <value>Apple UFS</value>
+  </data>
+    <data name="Apple_RAID" xml:space="preserve">
+    <value>Apple RAID</value>
+  </data>
+    <data name="Apple_RAID_offline" xml:space="preserve">
+    <value>Apple RAID, hors ligne</value>
+  </data>
+    <data name="Apple_Boot" xml:space="preserve">
+    <value>Apple Démarrage</value>
+  </data>
+    <data name="Apple_Label" xml:space="preserve">
+    <value>Apple Étiquette</value>
+  </data>
+    <data name="Apple_TV_Recovery" xml:space="preserve">
+    <value>Récupération Apple TV</value>
+  </data>
+    <data name="Apple_Core_Storage" xml:space="preserve">
+    <value>Apple Core Storage</value>
+  </data>
+    <data name="Solaris_Root" xml:space="preserve">
+    <value>Solaris Racine</value>
+  </data>
+    <data name="Solaris_Swap" xml:space="preserve">
+    <value>Solaris Échange</value>
+  </data>
+    <data name="Solaris_Backup" xml:space="preserve">
+    <value>Solaris Sauvegarde</value>
+  </data>
+    <data name="Solaris_usr_or_Apple_ZFS" xml:space="preserve">
+    <value>Solaris /usr ou Apple ZFS</value>
+  </data>
+    <data name="Solaris_var" xml:space="preserve">
+    <value>Solaris /var</value>
+  </data>
+    <data name="Solaris_home" xml:space="preserve">
+    <value>Solaris /home</value>
+  </data>
+    <data name="Solaris_Alternate_sector" xml:space="preserve">
+    <value>Secteur alternatif Solaris</value>
+  </data>
+    <data name="Solaris_Reserved" xml:space="preserve">
+    <value>Solaris Réservé</value>
+  </data>
+    <data name="NetBSD_Swap" xml:space="preserve">
+    <value>NetBSD Échange</value>
+  </data>
+    <data name="NetBSD_FFS" xml:space="preserve">
+    <value>NetBSD FFS</value>
+  </data>
+    <data name="NetBSD_LFS" xml:space="preserve">
+    <value>NetBSD LFS</value>
+  </data>
+    <data name="NetBSD_RAID" xml:space="preserve">
+    <value>NetBSD RAID</value>
+  </data>
+    <data name="NetBSD_Concatenated" xml:space="preserve">
+    <value>NetBSD concaténé</value>
+  </data>
+    <data name="NetBSD_Encrypted" xml:space="preserve">
+    <value>NetBSD chiffré</value>
+  </data>
+    <data name="ChromeOS_kernel" xml:space="preserve">
+    <value>noyau ChromeOS</value>
+  </data>
+    <data name="ChromeOS_rootfs" xml:space="preserve">
+    <value>rootfs ChromeOS</value>
+  </data>
+    <data name="ChromeOS_future_use" xml:space="preserve">
+    <value>usage futur ChromeOS</value>
+  </data>
+    <data name="Haiku_BFS" xml:space="preserve">
+    <value>Haiku BFS</value>
+  </data>
+    <data name="MidnightBSD_Boot" xml:space="preserve">
+    <value>MidnightBSD Démarrage</value>
+  </data>
+    <data name="MidnightBSD_Data" xml:space="preserve">
+    <value>MidnightBSD Données</value>
+  </data>
+    <data name="MidnightBSD_Swap" xml:space="preserve">
+    <value>MidnightBSD Échange</value>
+  </data>
+    <data name="MidnightBSD_UFS" xml:space="preserve">
+    <value>MidnightBSD UFS</value>
+  </data>
+    <data name="MidnightBSD_Vinum" xml:space="preserve">
+    <value>MidnightBSD Vinum</value>
+  </data>
+    <data name="MidnightBSD_ZFS" xml:space="preserve">
+    <value>MidnightBSD ZFS</value>
+  </data>
+    <data name="Ceph_Journal" xml:space="preserve">
+    <value>Journal Ceph</value>
+  </data>
+    <data name="Ceph_dm_crypt_Encrypted_Journal" xml:space="preserve">
+    <value>Ceph dm-crypt Journal chiffré</value>
+  </data>
+    <data name="Ceph_OSD" xml:space="preserve">
+    <value>OSD Ceph</value>
+  </data>
+    <data name="Ceph_dm_crypt_OSD" xml:space="preserve">
+    <value>Ceph dm-crypt OSD</value>
+  </data>
+    <data name="Ceph_disk_in_creation" xml:space="preserve">
+    <value>Disque Ceph en création</value>
+  </data>
+    <data name="Ceph_dm_crypt_disk_in_creation" xml:space="preserve">
+    <value>Disque dm-crypt Ceph en création</value>
+  </data>
+    <data name="OpenBSD_Data" xml:space="preserve">
+    <value>Données OpenBSD</value>
+  </data>
+    <data name="QNX_Power_safe_QNX6" xml:space="preserve">
+    <value>QNX Power-safe (QNX6)</value>
+  </data>
+    <data name="Plan_9" xml:space="preserve">
+    <value>Plan 9</value>
+  </data>
+    <data name="VMware_vmkcore_coredump" xml:space="preserve">
+    <value>VMware vmkcore (vidage de mémoire)</value>
+  </data>
+    <data name="VMware_VMFS" xml:space="preserve">
+    <value>VMware VMFS</value>
+  </data>
+    <data name="VMware_Reserved" xml:space="preserve">
+    <value>VMware Réservé</value>
+  </data>
+    <data name="ONIE_boot" xml:space="preserve">
+    <value>Démarrage ONIE</value>
+  </data>
+    <data name="ONIE_config" xml:space="preserve">
+    <value>Configuration ONIE</value>
+  </data>
+    <data name="PowerPC_PReP_boot" xml:space="preserve">
+    <value>Démarrage PReP PowerPC</value>
+  </data>
+    <data name="Acronis_Secure_Zone" xml:space="preserve">
+    <value>Zone sécurisée Acronis</value>
+  </data>
+    <data name="Apple_File_System" xml:space="preserve">
+    <value>Système de fichiers Apple</value>
+  </data>
+    <data name="DragonflyBSD_Label" xml:space="preserve">
+    <value>Étiquette DragonFly BSD</value>
+  </data>
+    <data name="DragonflyBSD_Swap" xml:space="preserve">
+    <value>Échange DragonFly BSD</value>
+  </data>
+    <data name="DragonflyBSD_UFS" xml:space="preserve">
+    <value>DragonFly BSD UFS</value>
+  </data>
+    <data name="DragonflyBSD_Vinum" xml:space="preserve">
+    <value>DragonFly BSD Vinum</value>
+  </data>
+    <data name="DragonflyBSD_CCD" xml:space="preserve">
+    <value>DragonFly BSD CCD</value>
+  </data>
+    <data name="DragonflyBSD_Legacy" xml:space="preserve">
+    <value>Ancien DragonFly BSD</value>
+  </data>
+    <data name="DragonflyBSD_Hammer" xml:space="preserve">
+    <value>DragonFly BSD Hammer</value>
+  </data>
+    <data name="DragonflyBSD_Hammer2" xml:space="preserve">
+    <value>DragonFly BSD Hammer2</value>
+  </data>
+    <data name="Human68K_Name" xml:space="preserve">
+    <value>Partitions Human 68k</value>
+  </data>
+    <data name="Empty" xml:space="preserve">
+    <value>Vide</value>
+  </data>
+    <data name="FAT12" xml:space="preserve">
+    <value>FAT12</value>
+  </data>
+    <data name="XENIX_root" xml:space="preserve">
+    <value>racine XENIX</value>
+  </data>
+    <data name="XENIX_usr" xml:space="preserve">
+    <value>XENIX /usr</value>
+  </data>
+    <data name="FAT16_32_MiB" xml:space="preserve">
+    <value>FAT16 &lt; 32 MiB</value>
+  </data>
+    <data name="Extended" xml:space="preserve">
+    <value>Étendue</value>
+  </data>
+    <data name="FAT16" xml:space="preserve">
+    <value>FAT16</value>
+  </data>
+    <data name="IFS_HPFS_NTFS" xml:space="preserve">
+    <value>IFS (HPFS/NTFS)</value>
+  </data>
+    <data name="AIX_boot_OS2_Commodore_DOS" xml:space="preserve">
+    <value>Démarrage AIX, OS/2, Commodore DOS</value>
+  </data>
+    <data name="AIX_data_Coherent_QNX" xml:space="preserve">
+    <value>Données AIX, Coherent, QNX</value>
+  </data>
+    <data name="Coherent_swap_OPUS_OS_2_Boot_Manager" xml:space="preserve">
+    <value>Échange Coherent, OPUS, Gestionnaire de démarrage OS/2</value>
+  </data>
+    <data name="FAT32" xml:space="preserve">
+    <value>FAT32</value>
+  </data>
+    <data name="FAT32_LBA" xml:space="preserve">
+    <value>FAT32 (LBA)</value>
+  </data>
+    <data name="FAT16_LBA" xml:space="preserve">
+    <value>FAT16 (LBA)</value>
+  </data>
+    <data name="Extended_LBA" xml:space="preserve">
+    <value>Étendue (LBA)</value>
+  </data>
+    <data name="OPUS" xml:space="preserve">
+    <value>OPUS</value>
+  </data>
+    <data name="Hidden_FAT12" xml:space="preserve">
+    <value>FAT12 cachée</value>
+  </data>
+    <data name="Compaq_diagnostics_recovery_partition" xml:space="preserve">
+    <value>Diagnostics Compaq, partition de récupération</value>
+  </data>
+    <data name="Hidden_FAT16_32_MiB_AST_DOS" xml:space="preserve">
+    <value>FAT16 &lt; 32 MiB cachée, AST-DOS</value>
+  </data>
+    <data name="Hidden_FAT16" xml:space="preserve">
+    <value>FAT16 cachée</value>
+  </data>
+    <data name="Hidden_IFS_HPFS_NTFS" xml:space="preserve">
+    <value>IFS (HPFS/NTFS) caché</value>
+  </data>
+    <data name="AST_Windows_swap" xml:space="preserve">
+    <value>Échange AST-Windows</value>
+  </data>
+    <data name="Willowtech_Photon_coS" xml:space="preserve">
+    <value>Willowtech Photon coS</value>
+  </data>
+    <data name="Hidden_FAT32" xml:space="preserve">
+    <value>FAT32 cachée</value>
+  </data>
+    <data name="Hidden_FAT32_LBA" xml:space="preserve">
+    <value>FAT32 (LBA) cachée</value>
+  </data>
+    <data name="Hidden_FAT16_LBA" xml:space="preserve">
+    <value>FAT16 (LBA) cachée</value>
+  </data>
+    <data name="Willowsoft_Overture_File_System" xml:space="preserve">
+    <value>Système de fichiers Overture de Willowsoft</value>
+  </data>
+    <data name="Oxygen_FSo2" xml:space="preserve">
+    <value>Oxygen FSo2</value>
+  </data>
+    <data name="Oxygen_Extended" xml:space="preserve">
+    <value>Oxygen Étendue</value>
+  </data>
+    <data name="SpeedStor_reserved" xml:space="preserve">
+    <value>Réservé SpeedStor</value>
+  </data>
+    <data name="NEC_DOS" xml:space="preserve">
+    <value>NEC-DOS</value>
+  </data>
+    <data name="Hidden_NTFS" xml:space="preserve">
+    <value>NTFS caché</value>
+  </data>
+    <data name="Theos" xml:space="preserve">
+    <value>Theos</value>
+  </data>
+    <data name="Partition_Magic" xml:space="preserve">
+    <value>Partition Magic</value>
+  </data>
+    <data name="Hidden_NetWare" xml:space="preserve">
+    <value>NetWare caché</value>
+  </data>
+    <data name="VENIX_80286" xml:space="preserve">
+    <value>VENIX 80286</value>
+  </data>
+    <data name="PReP_Boot" xml:space="preserve">
+    <value>Démarrage PReP</value>
+  </data>
+    <data name="Secure_File_System" xml:space="preserve">
+    <value>Système de fichiers sécurisé</value>
+  </data>
+    <data name="PTS_DOS" xml:space="preserve">
+    <value>PTS-DOS</value>
+  </data>
+    <data name="Priam_EUMEL_Elan" xml:space="preserve">
+    <value>Priam, EUMEL/Elan</value>
+  </data>
+    <data name="EUMEL_Elan" xml:space="preserve">
+    <value>EUMEL/Elan</value>
+  </data>
+    <data name="ALFS_THIN_lightweight_filesystem_for_DOS" xml:space="preserve">
+    <value>Système de fichiers léger ALFS/THIN pour DOS</value>
+  </data>
+    <data name="QNX_4" xml:space="preserve">
+    <value>QNX 4</value>
+  </data>
+    <data name="QNX_4_Oberon" xml:space="preserve">
+    <value>QNX 4, Oberon</value>
+  </data>
+    <data name="Ontrack_DM_RO_FAT" xml:space="preserve">
+    <value>Ontrack DM, R/O, FAT</value>
+  </data>
+    <data name="Ontrack_DM_RW_FAT" xml:space="preserve">
+    <value>Ontrack DM, R/W, FAT</value>
+  </data>
+    <data name="CPM_Microport_UNIX" xml:space="preserve">
+    <value>CP/M, Microport UNIX</value>
+  </data>
+    <data name="Ontrack_DM_6" xml:space="preserve">
+    <value>Ontrack DM 6</value>
+  </data>
+    <data name="EZ_Drive" xml:space="preserve">
+    <value>EZ-Drive</value>
+  </data>
+    <data name="Golden_Bow_VFeature" xml:space="preserve">
+    <value>Golden Bow VFeature</value>
+  </data>
+    <data name="Priam_EDISK" xml:space="preserve">
+    <value>Priam EDISK</value>
+  </data>
+    <data name="SpeedStor" xml:space="preserve">
+    <value>SpeedStor</value>
+  </data>
+    <data name="GNU_Hurd_System_V_386ix" xml:space="preserve">
+    <value>GNU Hurd, System V, 386/ix</value>
+  </data>
+    <data name="NetWare_286" xml:space="preserve">
+    <value>NetWare 286</value>
+  </data>
+    <data name="NetWare" xml:space="preserve">
+    <value>NetWare</value>
+  </data>
+    <data name="NetWare_386" xml:space="preserve">
+    <value>NetWare 386</value>
+  </data>
+    <data name="NetWare_NSS" xml:space="preserve">
+    <value>NetWare NSS</value>
+  </data>
+    <data name="DiskSecure_Multi_Boot" xml:space="preserve">
+    <value>Multi-démarrage DiskSecure</value>
+  </data>
+    <data name="IBM_PC_IX" xml:space="preserve">
+    <value>IBM PC/IX</value>
+  </data>
+    <data name="Old_MINIX" xml:space="preserve">
+    <value>Ancien MINIX</value>
+  </data>
+    <data name="MINIX_Old_Linux" xml:space="preserve">
+    <value>MINIX, ancien Linux</value>
+  </data>
+    <data name="Linux_swap_Solaris" xml:space="preserve">
+    <value>Échange Linux, Solaris</value>
+  </data>
+    <data name="Linux" xml:space="preserve">
+    <value>Linux</value>
+  </data>
+    <data name="Hidden_by_OS2_APM_hibernation" xml:space="preserve">
+    <value>Masqué par OS/2, mise en veille APM</value>
+  </data>
+    <data name="Linux_extended" xml:space="preserve">
+    <value>Étendu Linux</value>
+  </data>
+    <data name="NT_Stripe_Set" xml:space="preserve">
+    <value>Ensemble de bandes NT</value>
+  </data>
+    <data name="Linux_Plaintext" xml:space="preserve">
+    <value>Texte brut Linux</value>
+  </data>
+    <data name="Linux_LVM" xml:space="preserve">
+    <value>LVM Linux</value>
+  </data>
+    <data name="Amoeba_Hidden_Linux" xml:space="preserve">
+    <value>Amoeba, Linux masqué</value>
+  </data>
+    <data name="Amoeba_bad_blocks" xml:space="preserve">
+    <value>Blocs défectueux Amoeba</value>
+  </data>
+    <data name="Mylex_EISA_SCSI" xml:space="preserve">
+    <value>Mylex EISA SCSI</value>
+  </data>
+    <data name="BSD_OS" xml:space="preserve">
+    <value>BSD/OS</value>
+  </data>
+    <data name="Hibernation" xml:space="preserve">
+    <value>Mise en veille prolongée</value>
+  </data>
+    <data name="HP_Volume_Expansion" xml:space="preserve">
+    <value>Extension de volume HP</value>
+  </data>
+    <data name="FreeBSD" xml:space="preserve">
+    <value>FreeBSD</value>
+  </data>
+    <data name="OpenBSD" xml:space="preserve">
+    <value>OpenBSD</value>
+  </data>
+    <data name="NeXTStep" xml:space="preserve">
+    <value>NeXTStep</value>
+  </data>
+    <data name="NetBSD" xml:space="preserve">
+    <value>NetBSD</value>
+  </data>
+    <data name="Olivetti_DOS_FAT12" xml:space="preserve">
+    <value>FAT12 Olivetti DOS</value>
+  </data>
+    <data name="BootStar" xml:space="preserve">
+    <value>BootStar</value>
+  </data>
+    <data name="BSDi" xml:space="preserve">
+    <value>BSDi</value>
+  </data>
+    <data name="PTS_BootWizard" xml:space="preserve">
+    <value>PTS BootWizard</value>
+  </data>
+    <data name="Solaris_boot" xml:space="preserve">
+    <value>Démarrage Solaris</value>
+  </data>
+    <data name="Solaris" xml:space="preserve">
+    <value>Solaris</value>
+  </data>
+    <data name="Novell_DOS_DR_DOS_secured" xml:space="preserve">
+    <value>Novell DOS, sécurisé DR-DOS</value>
+  </data>
+    <data name="DR_DOS_secured_FAT12" xml:space="preserve">
+    <value>FAT12 sécurisé DR-DOS</value>
+  </data>
+    <data name="DR_DOS_reserved" xml:space="preserve">
+    <value>Réservé DR-DOS</value>
+  </data>
+    <data name="DR_DOS_secured_FAT16_32_MiB" xml:space="preserve">
+    <value>FAT16 &lt; 32 MiB sécurisé DR-DOS</value>
+  </data>
+    <data name="DR_DOS_secured_FAT16" xml:space="preserve">
+    <value>FAT16 sécurisé DR-DOS</value>
+  </data>
+    <data name="Syrinx" xml:space="preserve">
+    <value>Syrinx</value>
+  </data>
+    <data name="DR_DOS_secured_FAT32_LBA" xml:space="preserve">
+    <value>FAT32 (LBA) sécurisé DR-DOS</value>
+  </data>
+    <data name="DR_DOS_secured_FAT16_LBA" xml:space="preserve">
+    <value>DR-DOS sécurisé FAT16 (LBA)</value>
+  </data>
+    <data name="DR_DOS_secured_FAT32" xml:space="preserve">
+    <value>DR-DOS sécurisé FAT32</value>
+  </data>
+    <data name="DR_DOS_secured_extended_LBA" xml:space="preserve">
+    <value>DR-DOS sécurisé étendu (LBA)</value>
+  </data>
+    <data name="Multiuser_DOS_secured_FAT12" xml:space="preserve">
+    <value>Multiuser DOS sécurisé FAT12</value>
+  </data>
+    <data name="Multiuser_DOS_secured_FAT16_32_MiB" xml:space="preserve">
+    <value>Multiuser DOS sécurisé FAT16 &lt; 32 MiB</value>
+  </data>
+    <data name="Multiuser_DOS_secured_extended" xml:space="preserve">
+    <value>Multiuser DOS sécurisé étendu</value>
+  </data>
+    <data name="Multiuser_DOS_secured_FAT16" xml:space="preserve">
+    <value>Multiuser DOS sécurisé FAT16</value>
+  </data>
+    <data name="CPM" xml:space="preserve">
+    <value>CP/M</value>
+  </data>
+    <data name="Filesystem_less_data" xml:space="preserve">
+    <value>Données sans système de fichiers</value>
+  </data>
+    <data name="CPM_CCPM_CTOS" xml:space="preserve">
+    <value>CP/M, CCP/M, CTOS</value>
+  </data>
+    <data name="Dell_partition" xml:space="preserve">
+    <value>Partition Dell</value>
+  </data>
+    <data name="BootIt_EMBRM" xml:space="preserve">
+    <value>BootIt EMBRM</value>
+  </data>
+    <data name="DOS_read_only" xml:space="preserve">
+    <value>DOS en lecture seule</value>
+  </data>
+    <data name="Tandy_DOS" xml:space="preserve">
+    <value>Tandy DOS</value>
+  </data>
+    <data name="BeOS" xml:space="preserve">
+    <value>BeOS</value>
+  </data>
+    <data name="Sprytx" xml:space="preserve">
+    <value>Spryt*x</value>
+  </data>
+    <data name="Guid_Partition_Table" xml:space="preserve">
+    <value>Table de partitions GUID</value>
+  </data>
+    <data name="EFI_system_partition" xml:space="preserve">
+    <value>Partition système EFI</value>
+  </data>
+    <data name="Linux_boot" xml:space="preserve">
+    <value>Démarrage Linux</value>
+  </data>
+    <data name="DOS_3_3_secondary_Unisys_DOS" xml:space="preserve">
+    <value>DOS 3.3 secondaire, Unisys DOS</value>
+  </data>
+    <data name="Prologue" xml:space="preserve">
+    <value>Prologue</value>
+  </data>
+    <data name="VMWare_VMKCORE" xml:space="preserve">
+    <value>VMKCORE VMware</value>
+  </data>
+    <data name="Linux_RAID_FreeDOS" xml:space="preserve">
+    <value>RAID Linux, FreeDOS</value>
+  </data>
+    <data name="SpeedStor_LANStep_PS2_IML" xml:space="preserve">
+    <value>SpeedStor, LANStep, PS/2 IML</value>
+  </data>
+    <data name="Xenix_bad_block" xml:space="preserve">
+    <value>Bloc défectueux XENIX</value>
+  </data>
+    <data name="MBR_Name" xml:space="preserve">
+    <value>Enregistrement maître de démarrage (MBR)</value>
+  </data>
+    <data name="MINIX" xml:space="preserve">
+    <value>MINIX</value>
+  </data>
+    <data name="NeXTDisklabel_Name" xml:space="preserve">
+    <value>Étiquette de disque NeXT</value>
+  </data>
+    <data name="Partition_bigger_than_device_reducing" xml:space="preserve">
+    <value>Partition plus grande que le périphérique, réduction...</value>
+  </data>
+    <data name="_0_bytes_per_block" xml:space="preserve">
+    <value>{0} octets par bloc</value>
+  </data>
+    <data name="_0_bytes_per_fragment" xml:space="preserve">
+    <value>{0} octets par fragment</value>
+  </data>
+    <data name="Space_optimized" xml:space="preserve">
+    <value>Optimisé pour l'espace</value>
+  </data>
+    <data name="Time_optimized" xml:space="preserve">
+    <value>Optimisé pour le temps</value>
+  </data>
+    <data name="Unknown_optimization_0_X2" xml:space="preserve">
+    <value>Optimisation inconnue {0:X2}</value>
+  </data>
+    <data name="_0_cylinders_per_group" xml:space="preserve">
+    <value>{0} cylindres par groupe</value>
+  </data>
+    <data name="_0_bytes_per_inode" xml:space="preserve">
+    <value>{0} octets par inode</value>
+  </data>
+    <data name="_0_of_space_must_be_free_at_minimum" xml:space="preserve">
+    <value>Au moins {0}% de l'espace doit être libre</value>
+  </data>
+    <data name="Filesystem_should_be_formatted_at_start" xml:space="preserve">
+    <value>Le système de fichiers devrait être formaté au démarrage</value>
+  </data>
+    <data name="Filesystem_should_be_automatically_mounted" xml:space="preserve">
+    <value>Le système de fichiers devrait être monté automatiquement</value>
+  </data>
+    <data name="PC98_Name" xml:space="preserve">
+    <value>Table de partitions NEC PC-9800</value>
+  </data>
+    <data name="PC_UX" xml:space="preserve">
+    <value>PC-UX</value>
+  </data>
+    <data name="N88_BASIC_86" xml:space="preserve">
+    <value>N88-BASIC(86)</value>
+  </data>
+    <data name="Windows_Volume_Set" xml:space="preserve">
+    <value>Ensemble de volumes Windows</value>
+  </data>
+    <data name="Plan9_Name" xml:space="preserve">
+    <value>Table de partitions Plan9</value>
+  </data>
+    <data name="AmigaRigidDiskBlock_Name" xml:space="preserve">
+    <value>Bloc de disque rigide Amiga</value>
+  </data>
+    <data name="Possible_magic_at_block_0_is_1_X8" xml:space="preserve">
+    <value>La valeur magique possible au bloc {0} est 0x{1:X8}</value>
+  </data>
+    <data name="Found_RDB_magic_at_block_0" xml:space="preserve">
+    <value>Valeur magique RDB trouvée au bloc {0}</value>
+  </data>
+    <data name="Going_to_block_0_in_search_of_a_BadBlock_block" xml:space="preserve">
+    <value>Aller au bloc {0} à la recherche d'un bloc BadBlock</value>
+  </data>
+    <data name="Found_BadBlock_block" xml:space="preserve">
+    <value>Bloc BadBlock trouvé</value>
+  </data>
+    <data name="Bad_block_at_0_replaced_with_good_block_at_1" xml:space="preserve">
+    <value>Bloc défectueux à {0} remplacé par un bon bloc à {1}</value>
+  </data>
+    <data name="Going_to_block_0_in_search_of_a_PartitionEntry_block" xml:space="preserve">
+    <value>Aller au bloc {0} à la recherche d'un bloc PartitionEntry</value>
+  </data>
+    <data name="Found_PartitionEntry_block" xml:space="preserve">
+    <value>Bloc PartitionEntry trouvé</value>
+  </data>
+    <data name="Going_to_block_0_in_search_of_a_FileSystemHeader_block" xml:space="preserve">
+    <value>Aller au bloc {0} à la recherche d'un bloc FileSystemHeader</value>
+  </data>
+    <data name="Found_FileSystemHeader_block" xml:space="preserve">
+    <value>Bloc FileSystemHeader trouvé</value>
+  </data>
+    <data name="Going_to_block_0_in_search_of_a_LoadSegment_block" xml:space="preserve">
+    <value>Aller au bloc {0} à la recherche d'un bloc LoadSegment</value>
+  </data>
+    <data name="Found_LoadSegment_block" xml:space="preserve">
+    <value>Bloc LoadSegment trouvé</value>
+  </data>
+    <data name="LoadSegment_data_SHA1_0" xml:space="preserve">
+    <value>SHA1 des données LoadSegment : {0}</value>
+  </data>
+    <data name="Amiga_Original_File_System" xml:space="preserve">
+    <value>Système de fichiers original Amiga</value>
+  </data>
+    <data name="Amiga_Fast_File_System" xml:space="preserve">
+    <value>Système de fichiers rapide Amiga</value>
+  </data>
+    <data name="Amiga_Original_File_System_with_international_characters" xml:space="preserve">
+    <value>Système de fichiers original Amiga avec caractères internationaux</value>
+  </data>
+    <data name="Amiga_Fast_File_System_with_international_characters" xml:space="preserve">
+    <value>Système de fichiers rapide Amiga avec caractères internationaux</value>
+  </data>
+    <data name="Amiga_Original_File_System_with_directory_cache" xml:space="preserve">
+    <value>Système de fichiers original Amiga avec cache de répertoire</value>
+  </data>
+    <data name="Amiga_Fast_File_System_with_directory_cache" xml:space="preserve">
+    <value>Système de fichiers rapide Amiga avec cache de répertoire</value>
+  </data>
+    <data name="Amiga_Original_File_System_with_long_filenames" xml:space="preserve">
+    <value>Système de fichiers original Amiga avec noms de fichiers longs</value>
+  </data>
+    <data name="Amiga_Fast_File_System_with_long_filenames" xml:space="preserve">
+    <value>Système de fichiers rapide Amiga avec noms de fichiers longs</value>
+  </data>
+    <data name="Amiga_UNIX_System_V_filesystem" xml:space="preserve">
+    <value>Système de fichiers System V d'Amiga UNIX</value>
+  </data>
+    <data name="Amiga_UNIX_boot_filesystem" xml:space="preserve">
+    <value>Système de fichiers de démarrage d'Amiga UNIX</value>
+  </data>
+    <data name="Amiga_UNIX_BSD_filesystem" xml:space="preserve">
+    <value>Système de fichiers BSD d'Amiga UNIX</value>
+  </data>
+    <data name="Amiga_UNIX_Reserved_partition__swap_" xml:space="preserve">
+    <value>Partition réservée (swap) d'Amiga UNIX</value>
+  </data>
+    <data name="ProfessionalFileSystem" xml:space="preserve">
+    <value>ProfessionalFileSystem</value>
+  </data>
+    <data name="SmartFileSystem_v1" xml:space="preserve">
+    <value>SmartFileSystem v1</value>
+  </data>
+    <data name="SmartFileSystem_v2" xml:space="preserve">
+    <value>SmartFileSystem v2</value>
+  </data>
+    <data name="JXFS" xml:space="preserve">
+    <value>JXFS</value>
+  </data>
+    <data name="FAT_as_set_by_CrossDOS" xml:space="preserve">
+    <value>FAT, tel que défini par CrossDOS</value>
+  </data>
+    <data name="HFS_as_set_by_CrossMac" xml:space="preserve">
+    <value>HFS, tel que défini par CrossMac</value>
+  </data>
+    <data name="_4_2_UFS_for_BFFS" xml:space="preserve">
+    <value>4.2UFS, pour BFFS</value>
+  </data>
+    <data name="Amiga_Original_File_System_with_multi_user_patches" xml:space="preserve">
+    <value>Système de fichiers original Amiga avec correctifs multi-utilisateur</value>
+  </data>
+    <data name="Amiga_Fast_File_System_with_multi_user_patches" xml:space="preserve">
+    <value>Système de fichiers rapide Amiga avec correctifs multi-utilisateur</value>
+  </data>
+    <data name="Amiga_Original_File_System_with_international_characters_and_multi_user_patches" xml:space="preserve">
+    <value>Système de fichiers original Amiga avec caractères internationaux et correctifs multi-utilisateur</value>
+  </data>
+    <data name="Amiga_Fast_File_System_with_international_characters_and_multi_user_patches" xml:space="preserve">
+    <value>Système de fichiers rapide Amiga avec caractères internationaux et correctifs multi-utilisateur</value>
+  </data>
+    <data name="Amiga_Original_File_System_with_directory_cache_and_multi_user_patches" xml:space="preserve">
+    <value>Système de fichiers original Amiga avec cache de répertoire et correctifs multi-utilisateur</value>
+  </data>
+    <data name="Amiga_Fast_File_System_with_directory_cache_and_multi_user_patches" xml:space="preserve">
+    <value>Système de fichiers rapide Amiga avec cache de répertoire et correctifs multi-utilisateur</value>
+  </data>
+    <data name="BSD_unused" xml:space="preserve">
+    <value>BSD inutilisé</value>
+  </data>
+    <data name="BSD_swap" xml:space="preserve">
+    <value>Swap BSD</value>
+  </data>
+    <data name="BSD_4_2_FFS" xml:space="preserve">
+    <value>BSD 4.2 FFS</value>
+  </data>
+    <data name="BSD_4_4_LFS" xml:space="preserve">
+    <value>BSD 4.4 LFS</value>
+  </data>
+    <data name="NetBSD_unused_root_partition" xml:space="preserve">
+    <value>Partition racine NetBSD inutilisée</value>
+  </data>
+    <data name="NetBSD_4_2_FFS_root_partition" xml:space="preserve">
+    <value>Partition racine NetBSD 4.2 FFS</value>
+  </data>
+    <data name="NetBSD_4_4_LFS_root_partition" xml:space="preserve">
+    <value>Partition racine NetBSD 4.4 LFS</value>
+  </data>
+    <data name="NetBSD_unused_user_partition" xml:space="preserve">
+    <value>Partition utilisateur NetBSD inutilisée</value>
+  </data>
+    <data name="NetBSD_4_2_FFS_user_partition" xml:space="preserve">
+    <value>Partition utilisateur FFS NetBSD 4.2</value>
+  </data>
+    <data name="NetBSD_4_4_LFS_user_partition" xml:space="preserve">
+    <value>Partition utilisateur LFS NetBSD 4.4</value>
+  </data>
+    <data name="Linux_filesystem_partition" xml:space="preserve">
+    <value>Partition de système de fichiers Linux</value>
+  </data>
+    <data name="Linux_swap_partition" xml:space="preserve">
+    <value>Partition d'échange Linux</value>
+  </data>
+    <data name="RaidFrame_partition" xml:space="preserve">
+    <value>Partition RaidFrame</value>
+  </data>
+    <data name="Unknown_Amiga_DOS_filesystem_type_0" xml:space="preserve">
+    <value>Type de système de fichiers Amiga DOS {0} inconnu</value>
+  </data>
+    <data name="Unknown_Amiga_UNIX_filesystem_type_0" xml:space="preserve">
+    <value>Type de système de fichiers Amiga UNIX {0} inconnu</value>
+  </data>
+    <data name="Unknown_ProfessionalFileSystem_type_0" xml:space="preserve">
+    <value>Type de ProfessionalFileSystem {0} inconnu</value>
+  </data>
+    <data name="Unknown_SmartFileSystem_type_0" xml:space="preserve">
+    <value>Type de SmartFileSystem {0} inconnu</value>
+  </data>
+    <data name="Unknown_Amiga_DOS_multi_user_filesystem_type_0" xml:space="preserve">
+    <value>Type de système de fichiers Amiga DOS multi-utilisateur {0} inconnu</value>
+  </data>
+    <data name="Unknown_BSD_filesystem_type_0" xml:space="preserve">
+    <value>Type de système de fichiers BSD {0} inconnu</value>
+  </data>
+    <data name="Unknown_NetBSD_root_filesystem_type_0" xml:space="preserve">
+    <value>Type de système de fichiers racine NetBSD {0} inconnu</value>
+  </data>
+    <data name="Unknown_NetBSD_user_filesystem_type_0" xml:space="preserve">
+    <value>Type de système de fichiers utilisateur NetBSD {0} inconnu</value>
+  </data>
+    <data name="Unknown_NetBSD_swap_filesystem_type_0" xml:space="preserve">
+    <value>Type de système de fichiers d'échange NetBSD {0} inconnu</value>
+  </data>
+    <data name="Unknown_Linux_filesystem_type_0" xml:space="preserve">
+    <value>Type de système de fichiers Linux {0} inconnu</value>
+  </data>
+    <data name="Unknown_partition_type_0" xml:space="preserve">
+    <value>Type de partition {0} inconnu</value>
+  </data>
+    <data name="RioKarma_Name" xml:space="preserve">
+    <value>Partitionnement Rio Karma</value>
+  </data>
+    <data name="Rio_Karma" xml:space="preserve">
+    <value>Rio Karma</value>
+  </data>
+    <data name="SGI_Name" xml:space="preserve">
+    <value>En-tête de volume disque SGI</value>
+  </data>
+    <data name="dvh_magic_equals_0_X8_should_be_1_X8" xml:space="preserve">
+    <value>dvh.magic = 0x{0:X8} (devrait être 0x{1:X8})</value>
+  </data>
+    <data name="Volume_header" xml:space="preserve">
+    <value>En-tête du volume</value>
+  </data>
+    <data name="Track_replacements" xml:space="preserve">
+    <value>Remplacements de piste</value>
+  </data>
+    <data name="Sector_replacements" xml:space="preserve">
+    <value>Remplacements de secteur</value>
+  </data>
+    <data name="Raw_data_swap" xml:space="preserve">
+    <value>Données brutes (échange)</value>
+  </data>
+    <data name="Whole_device" xml:space="preserve">
+    <value>Périphérique complet</value>
+  </data>
+    <data name="Logical_volume" xml:space="preserve">
+    <value>Volume logique</value>
+  </data>
+    <data name="Raw_logical_volume" xml:space="preserve">
+    <value>Volume logique brut</value>
+  </data>
+    <data name="XFS" xml:space="preserve">
+    <value>XFS</value>
+  </data>
+    <data name="XFS_log_device" xml:space="preserve">
+    <value>Périphérique de journal XFS</value>
+  </data>
+    <data name="XLV_volume" xml:space="preserve">
+    <value>Volume XLV</value>
+  </data>
+    <data name="SGI_XVM" xml:space="preserve">
+    <value>SGI XVM</value>
+  </data>
+    <data name="Linux_swap" xml:space="preserve">
+    <value>Échange Linux</value>
+  </data>
+    <data name="SunDisklabel_Name" xml:space="preserve">
+    <value>Étiquette de disque Sun</value>
+  </data>
+    <data name="SunOS_partition" xml:space="preserve">
+    <value>Partition SunOS</value>
+  </data>
+    <data name="Partition_timestamped_on_0" xml:space="preserve">
+    <value>Partition horodatée le {0}</value>
+  </data>
+    <data name="Swapping_dk_label" xml:space="preserve">
+    <value>Permutation dk_label</value>
+  </data>
+    <data name="Swapping_dk_label8" xml:space="preserve">
+    <value>Permutation dk_label8</value>
+  </data>
+    <data name="Swapping_dk_label16" xml:space="preserve">
+    <value>Permutation dk_label16</value>
+  </data>
+    <data name="Unmountable" xml:space="preserve">
+    <value>Non montable</value>
+  </data>
+    <data name="Read_only" xml:space="preserve">
+    <value>Lecture seule</value>
+  </data>
+    <data name="LVM" xml:space="preserve">
+    <value>LVM</value>
+  </data>
+    <data name="Sun_boot" xml:space="preserve">
+    <value>Démarrage Sun</value>
+  </data>
+    <data name="Sun_home" xml:space="preserve">
+    <value>Sun /home</value>
+  </data>
+    <data name="Sun_root" xml:space="preserve">
+    <value>Sun /</value>
+  </data>
+    <data name="Sun_stand" xml:space="preserve">
+    <value>Sun /stand</value>
+  </data>
+    <data name="Sun_swap" xml:space="preserve">
+    <value>Échange Sun</value>
+  </data>
+    <data name="Sun_usr" xml:space="preserve">
+    <value>Sun /usr</value>
+  </data>
+    <data name="Sun_var" xml:space="preserve">
+    <value>Sun /var</value>
+  </data>
+    <data name="Whole_disk" xml:space="preserve">
+    <value>Disque complet</value>
+  </data>
+    <data name="Replacement_sectors" xml:space="preserve">
+    <value>Secteurs de remplacement</value>
+  </data>
+    <data name="Sun_cachefs" xml:space="preserve">
+    <value>Sun cachefs</value>
+  </data>
+    <data name="Reserved_for_SMI" xml:space="preserve">
+    <value>Réservé pour SMI</value>
+  </data>
+    <data name="Veritas_public" xml:space="preserve">
+    <value>Veritas publique</value>
+  </data>
+    <data name="Veritas_private" xml:space="preserve">
+    <value>Veritas privé</value>
+  </data>
+    <data name="FreeBSD_swap" xml:space="preserve">
+    <value>Échange FreeBSD</value>
+  </data>
+    <data name="Vinum" xml:space="preserve">
+    <value>Vinum</value>
+  </data>
+    <data name="data" xml:space="preserve">
+    <value>données</value>
+  </data>
+    <data name="error_log" xml:space="preserve">
+    <value>journal d'erreurs</value>
+  </data>
+    <data name="errorlog" xml:space="preserve">
+    <value>journal d'erreurs</value>
+  </data>
+    <data name="swap" xml:space="preserve">
+    <value>échange</value>
+  </data>
+    <data name="user" xml:space="preserve">
+    <value>utilisateur</value>
+  </data>
+    <data name="maintenance_area" xml:space="preserve">
+    <value>zone de maintenance</value>
+  </data>
+    <data name="maintenance" xml:space="preserve">
+    <value>maintenance</value>
+  </data>
+    <data name="bad_sector_file" xml:space="preserve">
+    <value>fichier de secteurs défectueux</value>
+  </data>
+    <data name="bad" xml:space="preserve">
+    <value>défectueux</value>
+  </data>
+    <data name="UNIX_Name" xml:space="preserve">
+    <value>UNIX intégré</value>
+  </data>
+    <data name="VTOC_Name" xml:space="preserve">
+    <value>UNIX VTOC</value>
+  </data>
+    <data name="sanity_at_0_is_1_X8_should_be_2_X8_or_3_X8" xml:space="preserve">
+    <value>vérification à {0} est 0x{1:X8} (devrait être 0x{2:X8} ou 0x{3:X8})</value>
+  </data>
+    <data name="New_VTOC_found_at_0" xml:space="preserve">
+    <value>Nouveau VTOC trouvé à {0}</value>
+  </data>
+    <data name="Old_VTOC_found_at_0" xml:space="preserve">
+    <value>Ancien VTOC trouvé à {0}</value>
+  </data>
+    <data name="Searching_for_VTOC_on_relative_byte_0" xml:space="preserve">
+    <value>Recherche du VTOC sur l'octet relatif {0}</value>
+  </data>
+    <data name="Going_to_read_0_sectors_from_sector_1_getting_VTOC_from_byte_2" xml:space="preserve">
+    <value>Lecture de {0} secteurs depuis le secteur {1}, obtention du VTOC à partir de l'octet {2}</value>
+  </data>
+    <data name="Going_to_read_past_device_size_aborting" xml:space="preserve">
+    <value>Lecture au-delà de la taille du périphérique, abandon...</value>
+  </data>
+    <data name="New_VTOC_found" xml:space="preserve">
+    <value>Nouveau VTOC trouvé.</value>
+  </data>
+    <data name="Cannot_find_VTOC" xml:space="preserve">
+    <value>Impossible de trouver le VTOC.</value>
+  </data>
+    <data name="valid" xml:space="preserve">
+    <value> (valide)</value>
+  </data>
+    <data name="_unmountable_" xml:space="preserve">
+    <value> (non montable)</value>
+  </data>
+    <data name="open" xml:space="preserve">
+    <value> (ouvert)</value>
+  </data>
+    <data name="alternate_sector_mapping" xml:space="preserve">
+    <value> (mappage de secteurs alternatif)</value>
+  </data>
+    <data name="_read_only_" xml:space="preserve">
+    <value> (lecture seule)</value>
+  </data>
+    <data name="created_on_0" xml:space="preserve">
+    <value> créé le {0}</value>
+  </data>
+    <data name="Unused" xml:space="preserve">
+    <value>Inutilisé</value>
+  </data>
+    <data name="Alternate_sector_space" xml:space="preserve">
+    <value>Espace de secteurs alternatifs</value>
+  </data>
+    <data name="non_UNIX" xml:space="preserve">
+    <value>non UNIX</value>
+  </data>
+    <data name="Alternate_track_space" xml:space="preserve">
+    <value>Espace de pistes alternatives</value>
+  </data>
+    <data name="Alternate_sector_track" xml:space="preserve">
+    <value>Piste de secteur alternatif</value>
+  </data>
+    <data name="Cache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+    <data name="Reserved" xml:space="preserve">
+    <value>Réservé</value>
+  </data>
+    <data name="dump" xml:space="preserve">
+    <value>copie</value>
+  </data>
+    <data name="volume_mgt_public_partition" xml:space="preserve">
+    <value>partition publique de gestion de volume</value>
+  </data>
+    <data name="volume_mgt_private_partition" xml:space="preserve">
+    <value>partition privée de gestion du volume</value>
+  </data>
+    <data name="Unknown_TAG_0" xml:space="preserve">
+    <value>TAG inconnu : 0x{0:X4}</value>
+  </data>
+    <data name="Xbox_Name" xml:space="preserve">
+    <value>Partitionnement Xbox</value>
+  </data>
+    <data name="Content_volume" xml:space="preserve">
+    <value>Volume de contenu</value>
+  </data>
+    <data name="Dashboard_volume" xml:space="preserve">
+    <value>Volume du tableau de bord</value>
+  </data>
+    <data name="System_cache" xml:space="preserve">
+    <value>Cache système</value>
+  </data>
+    <data name="Data_volume" xml:space="preserve">
+    <value>Volume de données</value>
+  </data>
+    <data name="Security_sectors" xml:space="preserve">
+    <value>Secteurs de sécurité</value>
+  </data>
+    <data name="Game_cache" xml:space="preserve">
+    <value>Cache de jeux</value>
+  </data>
+    <data name="System_volume" xml:space="preserve">
+    <value>Volume système</value>
+  </data>
+    <data name="System_volume_2" xml:space="preserve">
+    <value>Volume système 2</value>
+  </data>
+    <data name="Xbox_backwards_compatibility" xml:space="preserve">
+    <value>Compatibilité descendante Xbox</value>
+  </data>
+    <data name="XENIX_Name" xml:space="preserve">
+    <value>XENIX</value>
+  </data>
+    <data name="Filecore" xml:space="preserve">
+    <value>FileCore</value>
+  </data>
+    <data name="APA_Name" xml:space="preserve">
+    <value>PlayStation 2 APA</value>
+  </data>
+    <data name="APA_magic_not_found" xml:space="preserve">
+    <value>Signature magique APA non trouvée</value>
+  </data>
+    <data name="APA_invalid_checksum" xml:space="preserve">
+    <value>En-tête APA avec somme de contrôle invalide</value>
+  </data>
+    <data name="APA_MBR_magic_not_found" xml:space="preserve">
+    <value>Chaîne magique du MBR APA non trouvée</value>
+  </data>
+    <data name="APA_MBR_version_0" xml:space="preserve">
+    <value>Version du MBR APA : {0}</value>
+  </data>
+    <data name="APA_total_sectors_0" xml:space="preserve">
+    <value>Secteurs totaux APA : {0}</value>
+  </data>
+    <data name="APA_circular_reference_at_sector_0" xml:space="preserve">
+    <value>Référence circulaire APA détectée au secteur {0}</value>
+  </data>
+    <data name="APA_invalid_checksum_at_sector_0" xml:space="preserve">
+    <value>Somme de contrôle invalide APA au secteur {0}</value>
+  </data>
+    <data name="APA_sub_partition_0_of_1" xml:space="preserve">
+    <value>Sous-partition {0} de {1}</value>
+  </data>
+    <data name="APA_type_MBR" xml:space="preserve">
+    <value>Enregistrement de démarrage maître</value>
+  </data>
+    <data name="APA_type_EXT2_swap" xml:space="preserve">
+    <value>Échange Linux EXT2</value>
+  </data>
+    <data name="APA_type_EXT2" xml:space="preserve">
+    <value>Linux EXT2</value>
+  </data>
+    <data name="APA_type_ReiserFS" xml:space="preserve">
+    <value>ReiserFS</value>
+  </data>
+    <data name="APA_type_PFS" xml:space="preserve">
+    <value>Système de fichiers PlayStation (PFS)</value>
+  </data>
+    <data name="APA_type_CFS" xml:space="preserve">
+    <value>CFS</value>
+  </data>
+    <data name="APA_type_HDLoader" xml:space="preserve">
+    <value>HDLoader</value>
+  </data>
+    <data name="APA_type_unknown_0" xml:space="preserve">
+    <value>Type inconnu 0x{0:X4}</value>
+  </data>
+    <data name="Uniplus_Name" xml:space="preserve">
+    <value>UniPlus</value>
+  </data>
+    <data name="Uniplus_root_filesystem" xml:space="preserve">
+    <value>Système de fichiers racine</value>
+  </data>
+    <data name="Uniplus_root_filesystem_10MB" xml:space="preserve">
+    <value>Système de fichiers racine sur un disque de 10 MB</value>
+  </data>
+    <data name="Uniplus_root_filesystem_5MB" xml:space="preserve">
+    <value>Système de fichiers racine sur un disque de 5 MB</value>
+  </data>
+    <data name="Uniplus_second_filesystem_10MB" xml:space="preserve">
+    <value>Deuxième système de fichiers sur un disque de 10 MB</value>
+  </data>
+    <data name="Uniplus_second_half_20MB" xml:space="preserve">
+    <value>Seconde moitié d'un disque de 20 MB</value>
+  </data>
+    <data name="Uniplus_old_root_filesystem" xml:space="preserve">
+    <value>Ancien système de fichiers racine</value>
+  </data>
+    <data name="Uniplus_old_swap" xml:space="preserve">
+    <value>Ancienne zone d'échange</value>
+  </data>
+    <data name="Uniplus_swap" xml:space="preserve">
+    <value>Zone d'échange</value>
+  </data>
+    <data name="Uniplus_whole_disk" xml:space="preserve">
+    <value>Système de fichiers utilisant tout le disque</value>
+  </data>
+</root>

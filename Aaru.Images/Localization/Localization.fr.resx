@@ -1,0 +1,3391 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Took_0_ms_to_deinterleave_subchannel" xml:space="preserve">
+    <value>A pris {0}ms pour désentrelacer le sous-canal.</value>
+  </data>
+    <data name="Took_0_ms_to_sequentialize_subchannel" xml:space="preserve">
+    <value>A pris {0}ms pour séquencer le sous-canal.</value>
+  </data>
+    <data name="Took_0_ms_to_transform_subchannel" xml:space="preserve">
+    <value>A pris {0}ms pour transformer le sous-canal.</value>
+  </data>
+    <data name="Took_0_ms_to_desequentialize_subchannel" xml:space="preserve">
+    <value>A pris {0}ms pour dés-séquencer le sous-canal.</value>
+  </data>
+    <data name="Took_0_ms_to_interleave_subchannel" xml:space="preserve">
+    <value>A pris {0}ms pour entrelacer le sous-canal.</value>
+  </data>
+    <data name="Took_0_ms_to_untransform_subchannel" xml:space="preserve">
+    <value>A pris {0}ms pour détransformer le sous-canal.</value>
+  </data>
+    <data name="AaruFormat_Name" xml:space="preserve">
+    <value>Format Aaru</value>
+  </data>
+    <data name="How_many_sectors_to_store_per_block_will_be_rounded_to_next_power_of_two" xml:space="preserve">
+    <value>Combien de secteurs stocker par bloc (sera arrondi à la puissance de deux suivante)</value>
+  </data>
+    <data name="Size_in_bytes_of_the_LZMA_dictionary" xml:space="preserve">
+    <value>Taille, en octets, du dictionnaire LZMA</value>
+  </data>
+    <data name="Maximum_size_in_mebibytes_for_in_memory_DDT_If_image_needs_a_bigger_one_it_will_be_on_disk"
+          xml:space="preserve">
+    <value>Taille maximale, en mébioctets, de la DDT en mémoire. Si l'image nécessite une plus grande, elle sera sur disque</value>
+  </data>
+    <data name="Calculate_and_store_MD5_of_image_user_data" xml:space="preserve">
+    <value>Calculer et stocker le MD5 des données utilisateur de l'image</value>
+  </data>
+    <data name="Calculate_and_store_SHA1_of_image_user_data" xml:space="preserve">
+    <value>Calculer et stocker le SHA1 des données utilisateur de l'image</value>
+  </data>
+    <data name="Calculate_and_store_SHA256_of_image_user_data" xml:space="preserve">
+    <value>Calculer et stocker le SHA256 des données utilisateur de l'image</value>
+  </data>
+    <data name="Calculate_and_store_SpamSum_of_image_user_data" xml:space="preserve">
+    <value>Calculer et stocker le SpamSum des données utilisateur de l'image</value>
+  </data>
+    <data name="Store_only_unique_sectors_This_consumes_more_memory_and_is_slower_but_its_enabled_by_default"
+          xml:space="preserve">
+    <value>Ne stocker que les secteurs uniques. Cela consomme plus de mémoire et est plus lent, mais c'est activé par défaut</value>
+  </data>
+    <data name="Compress_user_data_blocks_Other_blocks_will_always_be_compressed" xml:space="preserve">
+    <value>Compresser les blocs de données utilisateur. Les autres blocs seront toujours compressés</value>
+  </data>
+    <data name="Memory_snapshot_0_bytes" xml:space="preserve">
+    <value>Instantané mémoire : {0} octets</value>
+  </data>
+    <data name="Image_version_0_not_recognized" xml:space="preserve">
+    <value>Version d'image {0} non reconnue.</value>
+  </data>
+    <data name="Index_not_found" xml:space="preserve">
+    <value>Indice introuvable !</value>
+  </data>
+    <data name="Index_at_0_contains_1_entries" xml:space="preserve">
+    <value>Indice à {0} contient {1} entrées</value>
+  </data>
+    <data name="Block_type_0_with_data_type_1_is_indexed_to_be_at_2" xml:space="preserve">
+    <value>Bloc de type {0} avec le type de données {1} est indexé pour être à {2}</value>
+  </data>
+    <data name="Incorrect_identifier_for_data_block_at_position_0" xml:space="preserve">
+    <value>Identifiant incorrect pour le bloc de données à la position {0}</value>
+  </data>
+    <data name="Expected_block_with_data_type_0_at_position_1_but_found_data_type_2" xml:space="preserve">
+    <value>Bloc attendu avec le type de données {0} à la position {1} mais trouvé le type de données {2}</value>
+  </data>
+    <data name="Found_data_block_type_0_at_position_1" xml:space="preserve">
+    <value>Bloc de données de type {0} trouvé à la position {1}</value>
+  </data>
+    <data name="Invalid_compression_type_0_for_block_with_data_type_1_continuing" xml:space="preserve">
+    <value>Type de compression {0} invalide pour le bloc avec le type de données {1}, continuation...</value>
+  </data>
+    <data name="Error_decompressing_block_should_be_0_bytes_but_got_1_bytes" xml:space="preserve">
+    <value>Erreur lors de la décompression du bloc, devrait être {0} octets mais reçu {1} octets.</value>
+  </data>
+    <data name="Took_0_seconds_to_decompress_block" xml:space="preserve">
+    <value>A pris {0} secondes pour décompresser le bloc</value>
+  </data>
+    <data name="Found_unknown_compression_type_0_continuing" xml:space="preserve">
+    <value>Type de compression inconnu {0} trouvé, continuation...</value>
+  </data>
+    <data name="Incorrect_CRC_found_0_X16_found_expected_1_X16_continuing" xml:space="preserve">
+    <value>CRC incorrect : 0x{0:X16} trouvé, attendu 0x{1:X16}, continuation...</value>
+  </data>
+    <data name="Media_tag_type_0_duplicated_removing_previous_entry" xml:space="preserve">
+    <value>Étiquette de support de type {0} dupliquée, suppression de l'entrée précédente...</value>
+  </data>
+    <data name="Decompressing_DDT" xml:space="preserve">
+    <value>Décompression de la DDT...</value>
+  </data>
+    <data name="Error_decompressing_DDT_should_be_0_bytes_but_got_1_bytes" xml:space="preserve">
+    <value>Erreur lors de la décompression de la DDT, devrait être {0} octets mais a reçu {1} octets.</value>
+  </data>
+    <data name="Took_0_seconds_to_decompress_DDT" xml:space="preserve">
+    <value>La décompression de la DDT a pris {0} secondes</value>
+  </data>
+    <data name="Found_unsupported_compression_algorithm_0" xml:space="preserve">
+    <value>Algorithme de compression {0} non supporté</value>
+  </data>
+    <data name="Geometry_set_to_0_cylinders_1_heads_2_sectors_per_track" xml:space="preserve">
+    <value>Géométrie définie à {0} cylindres, {1} têtes, {2} secteurs par piste</value>
+  </data>
+    <data name="Found_metadata_block_at_position_0" xml:space="preserve">
+    <value>Bloc de métadonnées trouvé à la position {0}</value>
+  </data>
+    <data name="Setting_media_sequence_as_0_of_1" xml:space="preserve">
+    <value>Séquence du support définie à {0} sur {1}</value>
+  </data>
+    <data name="Setting_creator_0" xml:space="preserve">
+    <value>Créateur : {0}</value>
+  </data>
+    <data name="Setting_comments_0" xml:space="preserve">
+    <value>Commentaires : {0}</value>
+  </data>
+    <data name="Setting_media_title_0" xml:space="preserve">
+    <value>Titre du support : {0}</value>
+  </data>
+    <data name="Setting_media_manufacturer_0" xml:space="preserve">
+    <value>Fabricant du support : {0}</value>
+  </data>
+    <data name="Setting_media_model_0" xml:space="preserve">
+    <value>Modèle du support : {0}</value>
+  </data>
+    <data name="Setting_media_serial_number_0" xml:space="preserve">
+    <value>Numéro de série du support : {0}</value>
+  </data>
+    <data name="Setting_media_barcode_0" xml:space="preserve">
+    <value>Code-barres du support : {0}</value>
+  </data>
+    <data name="Setting_media_part_number_0" xml:space="preserve">
+    <value>Numéro de pièce du support : {0}</value>
+  </data>
+    <data name="Setting_drive_manufacturer_0" xml:space="preserve">
+    <value>Fabricant du lecteur : {0}</value>
+  </data>
+    <data name="Setting_drive_model_0" xml:space="preserve">
+    <value>Modèle du lecteur : {0}</value>
+  </data>
+    <data name="Setting_drive_serial_number_0" xml:space="preserve">
+    <value>Numéro de série du lecteur : {0}</value>
+  </data>
+    <data name="Setting_drive_firmware_revision_0" xml:space="preserve">
+    <value>Révision du firmware du lecteur : {0}</value>
+  </data>
+    <data name="Incorrect_identifier_for_tracks_block_at_position_0" xml:space="preserve">
+    <value>Identifiant incorrect pour le bloc de pistes à la position {0}</value>
+  </data>
+    <data name="Found_0_tracks_at_position_1" xml:space="preserve">
+    <value>{0} pistes trouvées à la position {1}</value>
+  </data>
+    <data name="Found_CICM_XML_metadata_block_at_position_0" xml:space="preserve">
+    <value>Bloc de métadonnées XML CICM trouvé à la position {0}</value>
+  </data>
+    <data name="Exception_0_processing_CICM_XML_metadata_block" xml:space="preserve">
+    <value>Exception {0} lors du traitement du bloc de métadonnées XML CICM</value>
+  </data>
+    <data name="Found_dump_hardware_block_at_position_0" xml:space="preserve">
+    <value>Bloc matériel de copie trouvé à la position {0}</value>
+  </data>
+    <data name="Found_tape_partition_block_at_position_0" xml:space="preserve">
+    <value>Bloc de partition de bande trouvé à la position {0}</value>
+  </data>
+    <data name="Found_tape_file_block_at_position_0" xml:space="preserve">
+    <value>Bloc de fichier de bande trouvé à la position {0}</value>
+  </data>
+    <data name="Incorrect_identifier_for_compact_disc_indexes_block_at_position_0" xml:space="preserve">
+    <value>Identifiant incorrect pour le bloc d'index de disque compact à la position {0}</value>
+  </data>
+    <data name="Found_0_compact_disc_indexes_at_position_1" xml:space="preserve">
+    <value>{0} index de disque compact trouvés à la position {1}</value>
+  </data>
+    <data name="Could_not_find_user_data_deduplication_table" xml:space="preserve">
+    <value>Impossible de trouver la table de déduplication des données utilisateur.</value>
+  </data>
+    <data name="Image_created_on_0" xml:space="preserve">
+    <value>Image créée le {0}</value>
+  </data>
+    <data name="Image_last_written_on_0" xml:space="preserve">
+    <value>Image écrite pour la dernière fois le {0}</value>
+  </data>
+    <data name="This_image_has_a_corrupted_track_list_convert_will_fix_it" xml:space="preserve">
+    <value>Cette image a une liste de pistes corrompue, convert la réparera.</value>
+  </data>
+    <data
+        name="This_image_has_a_corrupted_track_list_a_best_effort_has_been_tried_but_may_require_manual_editing_or_redump"
+        xml:space="preserve">
+    <value>Cette image a une liste de pistes corrompue, un effort maximal a été tenté mais cela peut nécessiter une édition manuelle ou une nouvelle copie.</value>
+  </data>
+    <data name="Optical_disc_track" xml:space="preserve">
+    <value>Piste de disque optique</value>
+  </data>
+    <data name="Checking_index_integrity_at_0" xml:space="preserve">
+    <value>Vérification de l'intégrité de l'index à {0}</value>
+  </data>
+    <data name="Incorrect_index_identifier" xml:space="preserve">
+    <value>Identifiant d'index incorrect</value>
+  </data>
+    <data name="Expected_index_CRC_0_X16_but_got_1_X16" xml:space="preserve">
+    <value>CRC d'index attendu {0:X16} mais reçu {1:X16}</value>
+  </data>
+    <data name="Verifying_data_block_type_0_at_position_1" xml:space="preserve">
+    <value>Vérification du bloc de données type {0} à la position {1}</value>
+  </data>
+    <data name="Expected_block_CRC_0_X16_but_got_1_X16" xml:space="preserve">
+    <value>CRC de bloc attendu {0:X16} mais reçu {1:X16}</value>
+  </data>
+    <data name="Verifying_deduplication_table_type_0_at_position_1" xml:space="preserve">
+    <value>Vérification de la table de déduplication type {0} à la position {1}</value>
+  </data>
+    <data name="Expected_DDT_CRC_0_but_got_1" xml:space="preserve">
+    <value>CRC DDT attendu {0:X16} mais reçu {1:X16}</value>
+  </data>
+    <data name="Track_block_at_0_contains_1_entries" xml:space="preserve">
+    <value>Bloc de pistes à {0} contient {1} entrées</value>
+  </data>
+    <data name="Ignored_field_type_0" xml:space="preserve">
+    <value>Type de champ {0} ignoré</value>
+  </data>
+    <data name="Invalid_value_for_sectors_per_block_option" xml:space="preserve">
+    <value>Valeur invalide pour l'option sectors_per_block</value>
+  </data>
+    <data name="Invalid_value_for_dictionary_option" xml:space="preserve">
+    <value>Valeur invalide pour l'option dictionary</value>
+  </data>
+    <data name="Invalid_value_for_max_ddt_size_option" xml:space="preserve">
+    <value>Valeur invalide pour l'option max_ddt_size</value>
+  </data>
+    <data name="Invalid_value_for_md5_option" xml:space="preserve">
+    <value>Valeur invalide pour l'option md5</value>
+  </data>
+    <data name="Invalid_value_for_sha1_option" xml:space="preserve">
+    <value>Valeur invalide pour l'option sha1</value>
+  </data>
+    <data name="Invalid_value_for_sha256_option" xml:space="preserve">
+    <value>Valeur invalide pour l'option sha256</value>
+  </data>
+    <data name="Invalid_value_for_spamsum_option" xml:space="preserve">
+    <value>Valeur invalide pour l'option spamsum</value>
+  </data>
+    <data name="Invalid_value_for_deduplicate_option" xml:space="preserve">
+    <value>Valeur invalide pour l'option deduplicate</value>
+  </data>
+    <data name="Invalid_value_for_compress_option" xml:space="preserve">
+    <value>Valeur invalide pour l'option compress</value>
+  </data>
+    <data name="Unsupported_media_format_0" xml:space="preserve">
+    <value>Format de support non pris en charge {0}</value>
+  </data>
+    <data name="Got_a_shift_of_0_for_1_sectors_per_block" xml:space="preserve">
+    <value>Déplacement de {0} obtenu pour {1} secteurs par bloc</value>
+  </data>
+    <data name="Could_not_create_new_image_file_exception_0" xml:space="preserve">
+    <value>Impossible de créer un nouveau fichier d'image, exception {0}</value>
+  </data>
+    <data name="Cannot_append_to_a_non_Aaru_Format_image" xml:space="preserve">
+    <value>Impossible d'ajouter à une image qui n'est pas au format Aaru</value>
+  </data>
+    <data name="Cannot_append_to_an_unknown_image_version_0" xml:space="preserve">
+    <value>Impossible d'ajouter à une image avec version inconnue {0}</value>
+  </data>
+    <data name="Cannot_write_a_media_with_type_0_to_an_image_with_type_1" xml:space="preserve">
+    <value>Impossible d'écrire un support de type {0} dans une image de type {1}</value>
+  </data>
+    <data name="Index_not_found_in_existing_image_cannot_continue" xml:space="preserve">
+    <value>Index introuvable dans l'image existante, impossible de continuer</value>
+  </data>
+    <data name="Trying_to_write_a_media_with_0_sectors_to_an_image_with_1_sectors_not_continuing" xml:space="preserve">
+    <value>Tentative d'écriture d'un support avec {0} secteurs dans une image avec {1} secteurs, arrêt...</value>
+  </data>
+    <data name="In_memory_DDT_0" xml:space="preserve">
+    <value>DDT en mémoire ?: {0}</value>
+  </data>
+    <data name="Tried_to_write_on_a_non_writable_image" xml:space="preserve">
+    <value>Tentative d'écriture sur une image non inscriptible</value>
+  </data>
+    <data name="A2R_could_not_scale_index_signals_to_data_resolution" xml:space="preserve">
+    <value>Impossible de mettre à l'échelle les signaux d'index à la résolution de capture du flux (résolution invalide ou débordement).</value>
+  </data>
+    <data name="A2R_cannot_index_align_without_index_signals" xml:space="preserve">
+    <value>Impossible d'écrire la capture A2R : aucun signal d'index fourni ; le flux aligné sur l'index nécessite au moins une impulsion d'index.</value>
+  </data>
+    <data name="A2R_index_alignment_trim_removed_entire_capture" xml:space="preserve">
+    <value>Impossible d'écrire la capture A2R : aligner le flux sur la première impulsion d'index supprimerait tout le flux (incohérence entre index et timing du flux).</value>
+  </data>
+    <data name="Tried_to_write_past_image_size" xml:space="preserve">
+    <value>Tentative d'écriture au-delà de la taille de l'image</value>
+  </data>
+    <data name="Track_not_found" xml:space="preserve">
+    <value>Piste introuvable</value>
+  </data>
+    <data name="Incorrect_data_size" xml:space="preserve">
+    <value>Taille de données incorrecte</value>
+  </data>
+    <data name="Unknown_long_sector_type_cannot_write" xml:space="preserve">
+    <value>Type de secteur long inconnu, impossible d'écrire.</value>
+  </data>
+    <data name="Unsupported_feature" xml:space="preserve">
+    <value>Fonctionnalité non prise en charge</value>
+  </data>
+    <data name="Image_is_not_opened_for_writing" xml:space="preserve">
+    <value>L'image n'est pas ouverte en écriture</value>
+  </data>
+    <data name="Of_0_sectors_written_1_are_unique_2" xml:space="preserve">
+    <value>Sur {0} secteurs écrits, {1} sont uniques ({2:P})</value>
+  </data>
+    <data name="Tag_type_0_is_null_skipping" xml:space="preserve">
+    <value>Le type d'étiquette {0} est nul, omission...</value>
+  </data>
+    <data name="Writing_tag_type_0_to_position_1" xml:space="preserve">
+    <value>Écriture du type d'étiquette {0} à la position {1}</value>
+  </data>
+    <data name="Writing_geometry_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc de géométrie à la position {0}</value>
+  </data>
+    <data name="Writing_dump_hardware_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc matériel du dump à la position {0}</value>
+  </data>
+    <data name="Writing_CICM_XML_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc XML CICM à la position {0}</value>
+  </data>
+    <data name="Writing_checksum_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc de somme de contrôle à la position {0}</value>
+  </data>
+    <data name="Writing_tape_partitions_to_position_0" xml:space="preserve">
+    <value>Écriture des partitions de bande à la position {0}</value>
+  </data>
+    <data name="Writing_tape_files_to_position_0" xml:space="preserve">
+    <value>Écriture des fichiers de bande à la position {0}</value>
+  </data>
+    <data name="Writing_user_data_DDT_to_position_0" xml:space="preserve">
+    <value>Écriture du DDT des données utilisateur à la position {0}</value>
+  </data>
+    <data name="Writing_CD_sector_prefix_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc préfixe de secteur CD à la position {0}</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_prefix" xml:space="preserve">
+    <value>A pris {0} secondes pour compresser le préfixe</value>
+  </data>
+    <data name="Writing_CD_sector_suffix_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc suffixe de secteur CD à la position {0}</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_suffix" xml:space="preserve">
+    <value>A pris {0} secondes pour compresser le suffixe</value>
+  </data>
+    <data name="_0_1_prefixes_are_correct_2_3_prefixes_have_not_been_dumped_4_5_prefixes_have_been_written_to_image"
+          xml:space="preserve">
+    <value>{0} ({1:P}%) préfixes sont corrects, {2} ({3:P}%) préfixes n'ont pas été volés, {4} ({5:P}%) préfixes ont été écrits dans l'image</value>
+  </data>
+    <data name="_0_1_suffixes_are_correct_2_3_suffixes_have_not_been_dumped_4_5_suffixes_have_been_written_to_image"
+          xml:space="preserve">
+    <value>{0} ({1:P}%) suffixes sont corrects, {2} ({3:P}%) suffixes n'ont pas été volés, {4} ({5:P}%) suffixes ont été écrits dans l'image</value>
+  </data>
+    <data name="_0_1_MODE_2_Form_1_are_correct_2_3_MODE_2_Form_2_are_correct_4_5_MODE_2_Form_2_have_empty_CRC"
+          xml:space="preserve">
+    <value>{0} ({1:P}%) MODE 2 Form 1 sont corrects, {2} ({3:P}%) MODE 2 Form 2 sont corrects, {4} ({5:P}%) MODE 2 Form 2 ont un CRC vide</value>
+  </data>
+    <data name="Writing_CompactDisc_sector_prefix_DDT_to_position_0" xml:space="preserve">
+    <value>Écriture du DDT de préfixes de secteurs CD à la position {0}</value>
+  </data>
+    <data name="Writing_CompactDisc_sector_suffix_DDT_to_position_0" xml:space="preserve">
+    <value>Écriture du DDT de suffixes de secteurs CD à la position {0}</value>
+  </data>
+    <data name="Writing_CD_sector_corrected_prefix_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc de préfixe corrigé du secteur CD à la position {0}</value>
+  </data>
+    <data name="Writing_CD_sector_corrected_suffix_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc de suffixe corrigé du secteur CD à la position {0}</value>
+  </data>
+    <data name="Writing_CD_MODE2_subheaders_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc des sous-en-têtes MODE2 du CD à la position {0}</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_MODE2_subheaders" xml:space="preserve">
+    <value>Compression des sous-en-têtes MODE2 en {0} secondes</value>
+  </data>
+    <data name="Writing_CD_subchannel_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc de sous-canal CD à la position {0}</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_subchannel" xml:space="preserve">
+    <value>Compression du sous-canal en {0} secondes</value>
+  </data>
+    <data name="Writing_DVD_CPR_MAI_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc CPR_MAI DVD à la position {0}</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_CPR_MAI" xml:space="preserve">
+    <value>Compression du CPR_MAI en {0} secondes</value>
+  </data>
+    <data name="Writing_DVD_ID_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc ID DVD à la position {0}</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_ID" xml:space="preserve">
+    <value>Compression de l'ID en {0} secondes</value>
+  </data>
+    <data name="Writing_DVD_IED_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc IED DVD à la position {0}</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_IED" xml:space="preserve">
+    <value>Compression de l'IED en {0} secondes</value>
+  </data>
+    <data name="Writing_DVD_EDC_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc EDC DVD à la position {0}</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_EDC" xml:space="preserve">
+    <value>Compression de l'EDC en {0} secondes</value>
+  </data>
+    <data name="Writing_decrypted_DVD_title_key_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc de clé de titre DVD déchiffrée à la position {0}</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_decrypted_DVD_title_keys" xml:space="preserve">
+    <value>Compression des clés de titre DVD déchiffrées en {0} secondes</value>
+  </data>
+    <data name="Writing_tracks_to_position_0" xml:space="preserve">
+    <value>Écriture des pistes à la position {0}</value>
+  </data>
+    <data name="Writing_compact_disc_indexes_to_position_0" xml:space="preserve">
+    <value>Écriture des index du disque compact à la position {0}</value>
+  </data>
+    <data name="Writing_apple_sector_tag_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc d'étiquette de secteur Apple à la position {0}</value>
+  </data>
+    <data name="Writing_metadata_to_position_0" xml:space="preserve">
+    <value>Écriture des métadonnées à la position {0}</value>
+  </data>
+    <data name="Writing_index_to_position_0" xml:space="preserve">
+    <value>Écriture de l'index à la position {0}</value>
+  </data>
+    <data name="Writing_header" xml:space="preserve">
+    <value>Écriture de l'en-tête</value>
+  </data>
+    <data name="Tried_to_set_geometry_on_a_media_that_doesnt_support_it" xml:space="preserve">
+    <value>Tentative de définir la géométrie sur un support qui ne le prend pas en charge</value>
+  </data>
+    <data name="Incorrect_tag_for_disk_type" xml:space="preserve">
+    <value>Étiquette incorrecte pour le type de disque</value>
+  </data>
+    <data name="Cant_find_track_0" xml:space="preserve">
+    <value>Impossible de trouver la piste {0}</value>
+  </data>
+    <data name="Incorrect_data_size_for_track_flags" xml:space="preserve">
+    <value>Taille de données incorrecte pour les indicateurs de piste</value>
+  </data>
+    <data name="Incorrect_data_size_for_subchannel" xml:space="preserve">
+    <value>Taille de données incorrecte pour le sous-canal</value>
+  </data>
+    <data name="Incorrect_data_size_for_CMI" xml:space="preserve">
+    <value>Taille de données incorrecte pour le CMI</value>
+  </data>
+    <data name="Incorrect_data_size_for_title_key" xml:space="preserve">
+    <value>Taille de données incorrecte pour la clé de titre</value>
+  </data>
+    <data name="Incorrect_data_size_for_dvd_id_information" xml:space="preserve">
+    <value>Taille de données incorrecte pour les informations d'ID DVD</value>
+  </data>
+    <data name="Incorrect_data_size_for_dvd_id_number" xml:space="preserve">
+    <value>Taille de données incorrecte pour le numéro d'ID du DVD</value>
+  </data>
+    <data name="Incorrect_data_size_for_ied" xml:space="preserve">
+    <value>Taille de données incorrecte pour IED</value>
+  </data>
+    <data name="Incorrect_data_size_for_edc" xml:space="preserve">
+    <value>Taille de données incorrecte pour EDC</value>
+  </data>
+    <data name="Incorrect_data_size_for_decrypted_title_key" xml:space="preserve">
+    <value>Taille de données incorrecte pour la clé de titre déchiffrée</value>
+  </data>
+    <data name="Dont_know_how_to_write_sector_tag_type_0" xml:space="preserve">
+    <value>Je ne sais pas comment écrire l'étiquette de secteur type {0}</value>
+  </data>
+    <data name="Tried_to_write_more_data_than_possible" xml:space="preserve">
+    <value>Tentative d'écriture de plus de données que possible</value>
+  </data>
+    <data name="Alcohol120_Name" xml:space="preserve">
+    <value>Structure de description du support Alcohol 120 %</value>
+  </data>
+    <data
+        name="The_disc_this_image_represents_contained_a_hidden_track_in_the_first_pregap_that_this_image_format_cannot_store_This_dump_is_therefore_incorrect"
+        xml:space="preserve">
+    <value>Le disque représenté par cette image contenait une piste cachée dans le premier pregap, que ce format d'image ne peut pas stocker. Cette copie est donc incorrecte.</value>
+  </data>
+    <data name="Track_0" xml:space="preserve">
+    <value>Piste {0}.</value>
+  </data>
+    <data name="printing_partition_map" xml:space="preserve">
+    <value>affichage de la carte des partitions</value>
+  </data>
+    <data name="Partition_sequence_0" xml:space="preserve">
+    <value>Séquence de partition : {0}</value>
+  </data>
+    <data name="Partition_name_0" xml:space="preserve">
+    <value>Nom de la partition : {0}</value>
+  </data>
+    <data name="Partition_description_0" xml:space="preserve">
+    <value>Description de la partition : {0}</value>
+  </data>
+    <data name="Partition_type_0" xml:space="preserve">
+    <value>Type de partition : {0}</value>
+  </data>
+    <data name="Partition_starting_sector_0" xml:space="preserve">
+    <value>Secteur de départ de la partition : {0}</value>
+  </data>
+    <data name="Partition_sectors_0" xml:space="preserve">
+    <value>Secteurs de la partition : {0}</value>
+  </data>
+    <data name="Partition_starting_offset_0" xml:space="preserve">
+    <value>Décalage de début de la partition : {0}</value>
+  </data>
+    <data name="Partition_size_in_bytes_0" xml:space="preserve">
+    <value>Taille de la partition en octets : {0}</value>
+  </data>
+    <data name="Data_filename_0" xml:space="preserve">
+    <value>Nom du fichier de données : {0}</value>
+  </data>
+    <data name="Cannot_open_data_file" xml:space="preserve">
+    <value>Impossible d'ouvrir le fichier de données</value>
+  </data>
+    <data name="Rebuilding_TOC" xml:space="preserve">
+    <value>Reconstruire la table des matières</value>
+  </data>
+    <data name="Alcohol_120_image_describes_a_disc_of_type_0" xml:space="preserve">
+    <value>L'image Alcohol 120 % décrit un disque de type {0}</value>
+  </data>
+    <data name="Incorrect_Alcohol_120_image_created_by_an_old_version_of_Aaru_Convert_image_to_correct_it"
+          xml:space="preserve">
+    <value>Image Alcohol 120 % incorrecte créée par une ancienne version d'Aaru. Convertissez l'image pour la corriger.</value>
+  </data>
+    <data name="Unsupported_media_tag_0_for_medium_type_1" xml:space="preserve">
+    <value>Étiquette de support {0} non prise en charge pour le type de support {1}</value>
+  </data>
+    <data name="Cannot_write_non_long_sectors_to_CD_images" xml:space="preserve">
+    <value>Impossible d'écrire des secteurs non longs sur les images CD.</value>
+  </data>
+    <data name="Cant_find_track_containing_0" xml:space="preserve">
+    <value>Impossible de trouver la piste contenant {0}</value>
+  </data>
+    <data name="Invalid_write_mode_for_this_sector" xml:space="preserve">
+    <value>Mode d'écriture invalide pour ce secteur</value>
+  </data>
+    <data name="Cant_cross_tracks" xml:space="preserve">
+    <value>Impossible de traverser les pistes</value>
+  </data>
+    <data name="Invalid_subchannel_mode_for_this_sector" xml:space="preserve">
+    <value>Mode de sous-canal invalide pour ce secteur</value>
+  </data>
+    <data name="Unsupported_subchannel_type_0" xml:space="preserve">
+    <value>Type de sous-canal {0} non pris en charge</value>
+  </data>
+    <data name="Trying_to_write_subchannel_to_track_0_that_does_not_have_subchannel" xml:space="preserve">
+    <value>Tentative d'écriture du sous-canal sur la piste {0}, qui n'en possède pas</value>
+  </data>
+    <data name="Unsupported_tag_type_0" xml:space="preserve">
+    <value>Type d'étiquette {0} non pris en charge</value>
+  </data>
+    <data name="Anex86_Name" xml:space="preserve">
+    <value>Image disque Anex86</value>
+  </data>
+    <data name="MediaType_0" xml:space="preserve">
+    <value>MediaType : {0}</value>
+  </data>
+    <data name="Unsupported_sector_size" xml:space="preserve">
+    <value>Taille de secteur non prise en charge</value>
+  </data>
+    <data name="Too_many_sectors" xml:space="preserve">
+    <value>Trop de secteurs</value>
+  </data>
+    <data name="Writing_media_tags_is_not_supported" xml:space="preserve">
+    <value>L'écriture d'étiquettes de support n'est pas prise en charge.</value>
+  </data>
+    <data name="Writing_sectors_with_tags_is_not_supported" xml:space="preserve">
+    <value>L'écriture de secteurs avec étiquettes n'est pas prise en charge.</value>
+  </data>
+    <data name="Too_many_cylinders" xml:space="preserve">
+    <value>Trop de cylindres.</value>
+  </data>
+    <data name="Too_many_heads" xml:space="preserve">
+    <value>Trop de têtes.</value>
+  </data>
+    <data name="Too_many_sectors_per_track" xml:space="preserve">
+    <value>Trop de secteurs par piste.</value>
+  </data>
+    <data name="Apple2Mg_Name" xml:space="preserve">
+    <value>Apple 2IMG</value>
+  </data>
+    <data name="Detected_incorrect_endian_on_data_size_field_correcting" xml:space="preserve">
+    <value>Endianité incorrecte détectée sur le champ de taille des données, correction en cours.</value>
+  </data>
+    <data name="Unknown_creator_code_0" xml:space="preserve">
+    <value>Code créateur "{0}" inconnu</value>
+  </data>
+    <data name="_2MG_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image 2MG contient un disque de type {0}</value>
+  </data>
+    <data name="_2MG_comments_0" xml:space="preserve">
+    <value>Commentaires 2MG : {0}</value>
+  </data>
+    <data name="AppleDos_Name" xml:space="preserve">
+    <value>Image disque entrelacée Apple ][</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_media" xml:space="preserve">
+    <value>Nombre de secteurs incorrect pour le support</value>
+  </data>
+    <data name="AppleNib_Name" xml:space="preserve">
+    <value>Apple NIB</value>
+  </data>
+    <data name="Decoding_whole_image" xml:space="preserve">
+    <value>Décodage de l'image complète</value>
+  </data>
+    <data name="Got_0_tracks" xml:space="preserve">
+    <value>Obtenu {0} pistes</value>
+  </data>
+    <data name="Using_DOS_skewing" xml:space="preserve">
+    <value>Utilisation du décalage DOS</value>
+  </data>
+    <data name="Using_ProDOS_skewing" xml:space="preserve">
+    <value>Utilisation du décalage ProDOS</value>
+  </data>
+    <data name="Hardware_sector_0_of_track_1_goes_to_logical_sector_2" xml:space="preserve">
+    <value>Le secteur matériel {0} de la piste {1} correspond au secteur logique {2}</value>
+  </data>
+    <data name="Got_0_sectors" xml:space="preserve">
+    <value>Obtenu {0} secteurs</value>
+  </data>
+    <data name="Cooking_sectors" xml:space="preserve">
+    <value>Traitement des secteurs</value>
+  </data>
+    <data name="Apridisk_Name" xml:space="preserve">
+    <value>Image disque ACT Apricot</value>
+  </data>
+    <data name="Enable_Apridisk_compression" xml:space="preserve">
+    <value>Activer la compression Apridisk.</value>
+  </data>
+    <data name="Found_deleted_record_at_0" xml:space="preserve">
+    <value>Enregistrement supprimé trouvé à {0}</value>
+  </data>
+    <data name="Found_comment_record_at_0" xml:space="preserve">
+    <value>Enregistrement de commentaire trouvé à {0}</value>
+  </data>
+    <data name="Comment_0" xml:space="preserve">
+    <value>Commentaire : "{0}"</value>
+  </data>
+    <data name="Found_creator_record_at_0" xml:space="preserve">
+    <value>Enregistrement du créateur trouvé à {0}</value>
+  </data>
+    <data name="Creator_0" xml:space="preserve">
+    <value>Créateur : "{0}"</value>
+  </data>
+    <data name="Found_compressed_sector_record_at_0_for_cylinder_1_head_2_sector_3" xml:space="preserve">
+    <value>Enregistrement de secteur compressé trouvé à {0} pour le cylindre {1} tête {2} secteur {3}</value>
+  </data>
+    <data name="Found_uncompressed_sector_record_at_0_for_cylinder_1_head_2_sector_3" xml:space="preserve">
+    <value>Enregistrement de secteur non compressé trouvé à {0} pour le cylindre {1} tête {2} secteur {3}</value>
+  </data>
+    <data name="Found_0_cylinders_and_1_heads_with_a_maximum_sector_number_of_2" xml:space="preserve">
+    <value>Trouvé {0} cylindres et {1} têtes avec un numéro de secteur maximal de {2}</value>
+  </data>
+    <data name="Found_a_minimum_of_0_bytes_per_sector" xml:space="preserve">
+    <value>Taille minimale de {0} octets par secteur</value>
+  </data>
+    <data name="Found_a_minimum_of_0_sectors_per_track" xml:space="preserve">
+    <value>Nombre minimal de {0} secteurs par piste</value>
+  </data>
+    <data name="Sector_address_not_found" xml:space="preserve">
+    <value>Adresse du secteur introuvable</value>
+  </data>
+    <data name="BlindWrite4_Name" xml:space="preserve">
+    <value>BlindWrite 4</value>
+  </data>
+    <data name="Data_file_0_not_found" xml:space="preserve">
+    <value>Fichier de données {0} non trouvé</value>
+  </data>
+    <data name="Unable_to_find_data_file" xml:space="preserve">
+    <value>Impossible de trouver le fichier de données</value>
+  </data>
+    <data name="BlindWrite_image_describes_a_disc_of_type_0" xml:space="preserve">
+    <value>L'image BlindWrite décrit un disque de type {0}</value>
+  </data>
+    <data name="BlindWrite_comments_0" xml:space="preserve">
+    <value>Commentaires BlindWrite : {0}</value>
+  </data>
+    <data name="BlindWrite5_Name" xml:space="preserve">
+    <value>BlindWrite 5</value>
+  </data>
+    <data name="mode_page_2A_0" xml:space="preserve">
+    <value>page de mode 2A : {0}</value>
+  </data>
+    <data name="PMA_0" xml:space="preserve">
+    <value>PMA : {0}</value>
+  </data>
+    <data name="PFI_0" xml:space="preserve">
+    <value>PFI : {0}</value>
+  </data>
+    <data name="Disc_information_0" xml:space="preserve">
+    <value>Informations du disque : {0}</value>
+  </data>
+    <data name="Data_path_0" xml:space="preserve">
+    <value>Chemin des données : {0}</value>
+  </data>
+    <data name="Correctly_arrived_end_of_image" xml:space="preserve">
+    <value>Fin de l'image atteinte correctement</value>
+  </data>
+    <data name="BlindWrite5_image_ends_after_expected_position_Probably_new_version_with_different_data_Errors_may_occur"
+          xml:space="preserve">
+    <value>L'image BlindWrite5 se termine après la position attendue. Probablement une nouvelle version avec des données différentes. Des erreurs peuvent survenir.</value>
+  </data>
+    <data name="Cannot_find_data_file_0" xml:space="preserve">
+    <value>Impossible de trouver le fichier de données {0}</value>
+  </data>
+    <data name="BW5_track_0_user_data_only_file_unsupported_type_1" xml:space="preserve">
+    <value>La piste BlindWrite5 {0} utilise un fichier de données contenant uniquement les données utilisateur, ce qui n'est pas pris en charge pour les pistes de type {1}</value>
+  </data>
+    <data name="BlindWrite5_found_unknown_subchannel_size_0" xml:space="preserve">
+    <value>BlindWrite5 a trouvé une taille de sous-canal inconnue : {0}</value>
+  </data>
+    <data name="Building_maps" xml:space="preserve">
+    <value>Construction des cartes</value>
+  </data>
+    <data name="Could_not_find_image_for_track_0" xml:space="preserve">
+    <value>Impossible de trouver l'image pour la piste {0}</value>
+  </data>
+    <data name="Partition_ending_sector_0" xml:space="preserve">
+    <value>Secteur final de la partition : {0}</value>
+  </data>
+    <data name="printing_track_map" xml:space="preserve">
+    <value>affichage de la carte des pistes</value>
+  </data>
+    <data name="Track_description_0" xml:space="preserve">
+    <value>Description de la piste : {0}</value>
+  </data>
+    <data name="Track_type_0" xml:space="preserve">
+    <value>Type de piste: {0}</value>
+  </data>
+    <data name="Track_starting_sector_0" xml:space="preserve">
+    <value>Secteur de début de la piste: {0}</value>
+  </data>
+    <data name="Track_ending_sector_0" xml:space="preserve">
+    <value>Secteur final de la piste: {0}</value>
+  </data>
+    <data name="TOC_len_0" xml:space="preserve">
+    <value>Longueur du TOC {0}</value>
+  </data>
+    <data name="Blu_Name" xml:space="preserve">
+    <value>Basic Lisa Utility</value>
+  </data>
+    <data name="BLU_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image BLU contient un disque de type {0}</value>
+  </data>
+    <data name="AtariLynx_Name" xml:space="preserve">
+    <value>Atari Lynx</value>
+  </data>
+    <data name="Name_0" xml:space="preserve">
+    <value>Nom: {0}</value>
+  </data>
+    <data name="Manufacturer_0" xml:space="preserve">
+    <value>Fabricant: {0}</value>
+  </data>
+    <data name="Bank_zero_size_0_pages_1_bytes" xml:space="preserve">
+    <value>Taille de la banque 0: {0} pages ({1} octets)</value>
+  </data>
+    <data name="Bank_one_size_0_pages_1_bytes" xml:space="preserve">
+    <value>Taille de la banque 1: {0} pages ({1} octets)</value>
+  </data>
+    <data name="Rotation_0" xml:space="preserve">
+    <value>Rotation: {0}</value>
+  </data>
+    <data name="No_image_has_been_opened" xml:space="preserve">
+    <value>Aucune image n'a été ouverte.</value>
+  </data>
+    <data name="Cannot_create_an_opened_image" xml:space="preserve">
+    <value>Impossible de créer une image ouverte</value>
+  </data>
+    <data name="The_requested_position_is_out_of_range" xml:space="preserve">
+    <value>La position demandée est hors limites.</value>
+  </data>
+    <data name="Buffer_must_not_be_null" xml:space="preserve">
+    <value>Le tampon ne doit pas être nul.</value>
+  </data>
+    <data name="GameBoy_Name" xml:space="preserve">
+    <value>Nintendo Game Boy</value>
+  </data>
+    <data name="Requires_Game_Boy_Color" xml:space="preserve">
+    <value>Nécessite Game Boy Color</value>
+  </data>
+    <data name="Contains_features_for_Game_Boy_Color" xml:space="preserve">
+    <value>Contient des fonctionnalités pour Game Boy Color</value>
+  </data>
+    <data name="Contains_features_for_Super_Game_Boy" xml:space="preserve">
+    <value>Contient des fonctionnalités pour Super Game Boy</value>
+  </data>
+    <data name="Region_0" xml:space="preserve">
+    <value>Région: {0}</value>
+  </data>
+    <data name="Japan" xml:space="preserve">
+    <value>Japon</value>
+  </data>
+    <data name="World" xml:space="preserve">
+    <value>Monde</value>
+  </data>
+    <data name="Cartridge_type_0" xml:space="preserve">
+    <value>Type de cartouche: {0}</value>
+  </data>
+    <data name="ROM_size_0_bytes" xml:space="preserve">
+    <value>Taille de la ROM: {0} octets</value>
+  </data>
+    <data name="Save_RAM_size_0_bytes" xml:space="preserve">
+    <value>Taille de la RAM de sauvegarde: {0} octets</value>
+  </data>
+    <data name="Licensee_0" xml:space="preserve">
+    <value>Licencié: {0}</value>
+  </data>
+    <data name="Revision_0" xml:space="preserve">
+    <value>Révision: {0}</value>
+  </data>
+    <data name="Header_checksum_0" xml:space="preserve">
+    <value>Somme de contrôle d'en-tête: 0x{0:X2}</value>
+  </data>
+    <data name="Checksum_0_X4" xml:space="preserve">
+    <value>Somme de contrôle: 0x{0:X4}</value>
+  </data>
+    <data name="none_licensee" xml:space="preserve">
+    <value>aucun</value>
+  </data>
+    <data name="Unknown_licensee" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+    <data name="GBC_see_above" xml:space="preserve">
+    <value>'''GBC - voir ci-dessus'''</value>
+  </data>
+    <data name="ROM_only" xml:space="preserve">
+    <value>ROM uniquement</value>
+  </data>
+    <data name="ROM_and_MBC1" xml:space="preserve">
+    <value>ROM et MBC1</value>
+  </data>
+    <data name="ROM_MBC1_and_RAM" xml:space="preserve">
+    <value>ROM, MBC1 et RAM</value>
+  </data>
+    <data name="ROM_MBC1_RAM_and_battery" xml:space="preserve">
+    <value>ROM, MBC1, RAM et batterie</value>
+  </data>
+    <data name="ROM_and_MBC2" xml:space="preserve">
+    <value>ROM et MBC2</value>
+  </data>
+    <data name="ROM_MBC2_and_battery" xml:space="preserve">
+    <value>ROM, MBC2 et batterie</value>
+  </data>
+    <data name="ROM_and_RAM" xml:space="preserve">
+    <value>ROM et RAM</value>
+  </data>
+    <data name="ROM_RAM_and_battery" xml:space="preserve">
+    <value>ROM, RAM et batterie</value>
+  </data>
+    <data name="ROM_and_MMM01" xml:space="preserve">
+    <value>ROM et MMM01</value>
+  </data>
+    <data name="ROM_MMM01_and_RAM" xml:space="preserve">
+    <value>ROM, MMM01 et RAM</value>
+  </data>
+    <data name="ROM_MMM01_RAM_and_battery" xml:space="preserve">
+    <value>ROM, MMM01, RAM et batterie</value>
+  </data>
+    <data name="ROM_MBC3_timer_and_battery" xml:space="preserve">
+    <value>ROM, MBC3, temporisateur et batterie</value>
+  </data>
+    <data name="ROM_MBC3_RAM_timer_and_battery" xml:space="preserve">
+    <value>ROM, MBC3, RAM, temporisateur et batterie</value>
+  </data>
+    <data name="ROM_and_MBC3" xml:space="preserve">
+    <value>ROM et MBC3</value>
+  </data>
+    <data name="ROM_MBC3_and_RAM" xml:space="preserve">
+    <value>ROM, MBC3 et RAM</value>
+  </data>
+    <data name="ROM_MBC3_RAM_and_battery" xml:space="preserve">
+    <value>ROM, MBC3, RAM et batterie</value>
+  </data>
+    <data name="ROM_and_MBC5" xml:space="preserve">
+    <value>ROM et MBC5</value>
+  </data>
+    <data name="ROM_MBC5_and_RAM" xml:space="preserve">
+    <value>ROM, MBC5 et RAM</value>
+  </data>
+    <data name="ROM_MBC5_RAM_and_battery" xml:space="preserve">
+    <value>ROM, MBC5, RAM et batterie</value>
+  </data>
+    <data name="ROM_MBC5_and_vibration_motor" xml:space="preserve">
+    <value>ROM, MBC5 et moteur de vibration</value>
+  </data>
+    <data name="ROM_MBC5_RAM_and_vibration_motor" xml:space="preserve">
+    <value>ROM, MBC5, RAM et moteur de vibration</value>
+  </data>
+    <data name="ROM_MBC5_RAM_battery_and_vibration_motor" xml:space="preserve">
+    <value>ROM, MBC5, RAM, batterie et moteur de vibration</value>
+  </data>
+    <data name="ROM_and_MBC6" xml:space="preserve">
+    <value>ROM et MBC6</value>
+  </data>
+    <data name="ROM_MBC7_RAM_battery_light_sensor_and_vibration_motor" xml:space="preserve">
+    <value>ROM, MBC7, RAM, batterie, capteur de lumière et moteur de vibration</value>
+  </data>
+    <data name="Pocket_Camera" xml:space="preserve">
+    <value>Pocket Camera</value>
+  </data>
+    <data name="ROM_and_TAMA5" xml:space="preserve">
+    <value>ROM et TAMA5</value>
+  </data>
+    <data name="ROM_and_HuC_3" xml:space="preserve">
+    <value>ROM et HuC-3</value>
+  </data>
+    <data name="ROM_and_HuC_1" xml:space="preserve">
+    <value>ROM et HuC-1</value>
+  </data>
+    <data name="Unknown_cartridge_type" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+    <data name="GameBoyAdvance_Name" xml:space="preserve">
+    <value>Nintendo Game Boy Advance</value>
+  </data>
+    <data name="Device_type_0" xml:space="preserve">
+    <value>Type de périphérique: {0}</value>
+  </data>
+    <data name="Console_type_0" xml:space="preserve">
+    <value>Type de console: {0}</value>
+  </data>
+    <data name="Product_code_AGB_0" xml:space="preserve">
+    <value>Code produit: AGB-{0}</value>
+  </data>
+    <data name="Maker_code_0" xml:space="preserve">
+    <value>Code fabricant: {0}</value>
+  </data>
+    <data name="MasterSystem_Name" xml:space="preserve">
+    <value>Sega Game Gear / Master System</value>
+  </data>
+    <data name="Product_code_0" xml:space="preserve">
+    <value>Code produit: {0}</value>
+  </data>
+    <data name="Master_System" xml:space="preserve">
+    <value>Master System</value>
+  </data>
+    <data name="Export" xml:space="preserve">
+    <value>Exporter</value>
+  </data>
+    <data name="Game_Gear" xml:space="preserve">
+    <value>Game Gear</value>
+  </data>
+    <data name="International" xml:space="preserve">
+    <value>International</value>
+  </data>
+    <data name="Unknown_region" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+    <data name="Nes_Name" xml:space="preserve">
+    <value>iNES</value>
+  </data>
+    <data name="PRG_ROM_size_0_bytes" xml:space="preserve">
+    <value>Taille de la ROM PRG: {0} octets</value>
+  </data>
+    <data name="CHR_ROM_size_0_bytes" xml:space="preserve">
+    <value>Taille de la ROM CHR: {0} octets</value>
+  </data>
+    <data name="Trainer_size_0_bytes" xml:space="preserve">
+    <value>Taille du trainer: {0} octets</value>
+  </data>
+    <data name="Mapper_0" xml:space="preserve">
+    <value>Mappeur: {0}</value>
+  </data>
+    <data name="Has_battery_backed_RAM" xml:space="preserve">
+    <value>Dispose de RAM alimentée par batterie</value>
+  </data>
+    <data name="Uses_four_screen_VRAM" xml:space="preserve">
+    <value>Utilise la VRAM à quatre écrans</value>
+  </data>
+    <data name="Uses_vertical_mirroring" xml:space="preserve">
+    <value>Utilise le miroir vertical</value>
+  </data>
+    <data name="Uses_horizontal_mirroring" xml:space="preserve">
+    <value>Utilise le miroir horizontal</value>
+  </data>
+    <data name="VS_Unisystem_game" xml:space="preserve">
+    <value>Jeu VS Unisystem</value>
+  </data>
+    <data name="PlayChoice_10_game" xml:space="preserve">
+    <value>Jeu PlayChoice-10</value>
+  </data>
+    <data name="INST_ROM_size_0_bytes" xml:space="preserve">
+    <value>Taille de l'INST-ROM: {0} octets</value>
+  </data>
+    <data name="PROM_size_0_bytes" xml:space="preserve">
+    <value>Taille du PROM: 0x{0} octets</value>
+  </data>
+    <data name="VR_Technology_VT01" xml:space="preserve">
+    <value>V.R. Technology VT01</value>
+  </data>
+    <data name="VR_Technology_VT02" xml:space="preserve">
+    <value>V.R. Technology VT02</value>
+  </data>
+    <data name="VR_Technology_VT03" xml:space="preserve">
+    <value>V.R. Technology VT03</value>
+  </data>
+    <data name="VR_Technology_VT09" xml:space="preserve">
+    <value>V.R. Technology VT09</value>
+  </data>
+    <data name="VR_Technology_VT32" xml:space="preserve">
+    <value>V.R. Technology VT32</value>
+  </data>
+    <data name="VR_Technology_VT369" xml:space="preserve">
+    <value>V.R. Technology VT369</value>
+  </data>
+    <data name="Nintendo64_Name" xml:space="preserve">
+    <value>Nintendo 64</value>
+  </data>
+    <data name="Cartridge_ID_0" xml:space="preserve">
+    <value>ID du cartouche : {0}</value>
+  </data>
+    <data name="Version_0_1" xml:space="preserve">
+    <value>Version : {0}.{1}</value>
+  </data>
+    <data name="CRC1_0" xml:space="preserve">
+    <value>CRC1: 0x{0:X8}</value>
+  </data>
+    <data name="CRC2_0" xml:space="preserve">
+    <value>CRC2: 0x{0:X8}</value>
+  </data>
+    <data name="Beta" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+    <data name="Asia_NTSC" xml:space="preserve">
+    <value>Asie (NTSC)</value>
+  </data>
+    <data name="Brazil" xml:space="preserve">
+    <value>Brésil</value>
+  </data>
+    <data name="China" xml:space="preserve">
+    <value>Chine</value>
+  </data>
+    <data name="Germany" xml:space="preserve">
+    <value>Allemagne</value>
+  </data>
+    <data name="North_America" xml:space="preserve">
+    <value>Amérique du Nord</value>
+  </data>
+    <data name="France" xml:space="preserve">
+    <value>France</value>
+  </data>
+    <data name="Gateway_64_NTSC" xml:space="preserve">
+    <value>Gateway 64 (NTSC)</value>
+  </data>
+    <data name="Netherlands" xml:space="preserve">
+    <value>Pays-Bas</value>
+  </data>
+    <data name="Italy" xml:space="preserve">
+    <value>Italie</value>
+  </data>
+    <data name="Korea" xml:space="preserve">
+    <value>Corée</value>
+  </data>
+    <data name="Gateway_64_PAL" xml:space="preserve">
+    <value>Gateway 64 (PAL)</value>
+  </data>
+    <data name="Canada" xml:space="preserve">
+    <value>Canada</value>
+  </data>
+    <data name="Europe" xml:space="preserve">
+    <value>Europe</value>
+  </data>
+    <data name="Spain" xml:space="preserve">
+    <value>Espagne</value>
+  </data>
+    <data name="Australia" xml:space="preserve">
+    <value>Australie</value>
+  </data>
+    <data name="Scandinavia" xml:space="preserve">
+    <value>Scandinavie</value>
+  </data>
+    <data name="Unknown_country" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+    <data name="SegaMegaDrive_Name" xml:space="preserve">
+    <value>Sega Mega Drive / 32X / Pico</value>
+  </data>
+    <data name="System_type_0" xml:space="preserve">
+    <value>Type de système : {0}</value>
+  </data>
+    <data name="Copyright_string_0" xml:space="preserve">
+    <value>Chaîne de copyright : {0}</value>
+  </data>
+    <data name="Domestic_title_0" xml:space="preserve">
+    <value>Titre domestique : {0}</value>
+  </data>
+    <data name="Overseas_title_0" xml:space="preserve">
+    <value>Titre étranger : {0}</value>
+  </data>
+    <data name="Serial_number_0" xml:space="preserve">
+    <value>Numéro de série : {0}</value>
+  </data>
+    <data name="Devices_supported_0" xml:space="preserve">
+    <value>Périphériques supportés : {0}</value>
+  </data>
+    <data name="ROM_starts_at_0_and_ends_at_1_2_bytes" xml:space="preserve">
+    <value>La ROM commence à 0x{0:X8} et se termine à 0x{1:X8} ({2} octets)</value>
+  </data>
+    <data name="RAM_starts_at_0_and_ends_at_1_2_bytes" xml:space="preserve">
+    <value>La RAM commence à 0x{0:X8} et se termine à 0x{1:X8} ({2} octets)</value>
+  </data>
+    <data name="Extra_RAM_present" xml:space="preserve">
+    <value>RAM supplémentaire présente.</value>
+  </data>
+    <data name="Extra_RAM_uses_16_bit_access" xml:space="preserve">
+    <value>La RAM supplémentaire utilise un accès de 16 bits.</value>
+  </data>
+    <data name="Extra_RAM_uses_8_bit_access_even_addresses" xml:space="preserve">
+    <value>La RAM supplémentaire utilise un accès de 8 bits (adresses paires).</value>
+  </data>
+    <data name="Extra_RAM_uses_8_bit_access_odd_addresses" xml:space="preserve">
+    <value>La RAM supplémentaire utilise un accès de 8 bits (adresses impaires).</value>
+  </data>
+    <data name="Extra_RAM_uses_16_bit_access_and_persists_when_powered_off" xml:space="preserve">
+    <value>La RAM supplémentaire utilise un accès de 16 bits et persiste lorsqu'elle est éteinte.</value>
+  </data>
+    <data name="Extra_RAM_uses_8_bit_access_even_addresses_and_persists_when_powered_off" xml:space="preserve">
+    <value>La RAM supplémentaire utilise un accès de 8 bits (adresses paires) et persiste lorsqu'elle est éteinte.</value>
+  </data>
+    <data name="Extra_RAM_uses_8_bit_access_odd_addresses_and_persists_when_powered_off" xml:space="preserve">
+    <value>La RAM supplémentaire utilise un accès de 8 bits (adresses impaires) et persiste lorsqu'elle est éteinte.</value>
+  </data>
+    <data name="Extra_RAM_is_of_unknown_type_0" xml:space="preserve">
+    <value>La RAM supplémentaire est d'un type inconnu 0x{0:X2}</value>
+  </data>
+    <data name="Extra_RAM_starts_at_0_and_ends_at_1_2_bytes" xml:space="preserve">
+    <value>La RAM supplémentaire commence à 0x{0:X8} et se termine à 0x{1:X8} ({2} octets)</value>
+  </data>
+    <data name="Extra_RAM_not_present" xml:space="preserve">
+    <value>RAM supplémentaire non présente.</value>
+  </data>
+    <data name="Modem_support_0" xml:space="preserve">
+    <value>Support du modem : {0}</value>
+  </data>
+    <data name="Region_support_0" xml:space="preserve">
+    <value>Support de région : {0}</value>
+  </data>
+    <data name="SuperNintendo_Name" xml:space="preserve">
+    <value>Super Nintendo</value>
+  </data>
+    <data name="Game_code_0" xml:space="preserve">
+    <value>Code du jeu : {0}</value>
+  </data>
+    <data name="Special_revision_0" xml:space="preserve">
+    <value>Révision spéciale : {0}</value>
+  </data>
+    <data name="Header_checksum_0_X4" xml:space="preserve">
+    <value>Somme de contrôle de l'en-tête : 0x{0:X4}</value>
+  </data>
+    <data name="Header_checksum_complement_0" xml:space="preserve">
+    <value>Complément de la somme de contrôle de l'en-tête : 0x{0:X4}</value>
+  </data>
+    <data name="RAM_size_0_bytes" xml:space="preserve">
+    <value>Taille de la RAM : {0} octets</value>
+  </data>
+    <data name="Flash_size_0_bytes" xml:space="preserve">
+    <value>Taille du flash : {0} octets</value>
+  </data>
+    <data name="Expansion_RAM_size_0_bytes" xml:space="preserve">
+    <value>Taille de la RAM d'expansion : {0} octets</value>
+  </data>
+    <data name="ROM_speed_0" xml:space="preserve">
+    <value>Vitesse de la ROM : {0}</value>
+  </data>
+    <data name="Bank_size_0_bytes" xml:space="preserve">
+    <value>Taille de la banque : {0} octets</value>
+  </data>
+    <data name="Cartridge_chip_set_0" xml:space="preserve">
+    <value>Jeu de puces du cartouche : {0}</value>
+  </data>
+    <data name="Coprocessor_0" xml:space="preserve">
+    <value>Coprocesseur : {0}</value>
+  </data>
+    <data name="None_coprocessor" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+    <data name="Unknown_coprocessor" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+    <data name="Other_coprocessor" xml:space="preserve">
+    <value>Autre</value>
+  </data>
+    <data name="ROM" xml:space="preserve">
+    <value>ROM</value>
+  </data>
+    <data name="ROM_and_coprocessor" xml:space="preserve">
+    <value>ROM et coprocesseur</value>
+  </data>
+    <data name="ROM_RAM_and_coprocessor" xml:space="preserve">
+    <value>ROM, RAM et coprocesseur</value>
+  </data>
+    <data name="ROM_RAM_battery_and_coprocessor" xml:space="preserve">
+    <value>ROM, RAM, batterie et coprocesseur</value>
+  </data>
+    <data name="ROM_battery_and_coprocessor" xml:space="preserve">
+    <value>ROM, batterie et coprocesseur</value>
+  </data>
+    <data name="ROM_RAM_battery_coprocessor_and_RTC" xml:space="preserve">
+    <value>ROM, RAM, batterie, coprocesseur et RTC</value>
+  </data>
+    <data name="Unknown_chipset" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+    <data name="USA_and_Canada" xml:space="preserve">
+    <value>États-Unis et Canada</value>
+  </data>
+    <data name="Europe_Oceania_Asia" xml:space="preserve">
+    <value>Europe, Océanie, Asie</value>
+  </data>
+    <data name="Sweden_Scandinavia" xml:space="preserve">
+    <value>Suède/Scandinavie</value>
+  </data>
+    <data name="Finland" xml:space="preserve">
+    <value>Finlande</value>
+  </data>
+    <data name="Denmark" xml:space="preserve">
+    <value>Danemark</value>
+  </data>
+    <data name="Germany_Austria_Switzerland" xml:space="preserve">
+    <value>Allemagne, Autriche, Suisse</value>
+  </data>
+    <data name="China_Hong_Kong" xml:space="preserve">
+    <value>Chine, Hong Kong</value>
+  </data>
+    <data name="Indonesia" xml:space="preserve">
+    <value>Indonésie</value>
+  </data>
+    <data name="South_Korea" xml:space="preserve">
+    <value>Corée du Sud</value>
+  </data>
+    <data name="Unknown_manufacturer" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+    <data name="Cdrdao_Name" xml:space="preserve">
+    <value>Fichier toc CDRDAO</value>
+  </data>
+    <data name="Exception_trying_to_identify_image_file_0" xml:space="preserve">
+    <value>Exception lors de l'identification du fichier image {0}</value>
+  </data>
+    <data name="Exception_0" xml:space="preserve">
+    <value>Exception : {0}</value>
+  </data>
+    <data name="Stack_trace_0" xml:space="preserve">
+    <value>Trace de la pile : {0}</value>
+  </data>
+    <data name="Not_a_CDRDAO_TOC_or_TOC_type_not_in_line_0" xml:space="preserve">
+    <value>Ce n'est pas un TOC CDRDAO ou le type de TOC n'est pas présent à la ligne {0}.</value>
+  </data>
+    <data name="Found_comment_1_at_line_0" xml:space="preserve">
+    <value>Commentaire trouvé « {1} » à la ligne {0}</value>
+  </data>
+    <data name="Found_1_at_line_0" xml:space="preserve">
+    <value>{1} trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_CATALOG_1_at_line_0" xml:space="preserve">
+    <value>CATALOG trouvé « {1} » à la ligne {0}</value>
+  </data>
+    <data name="Found_TRACK_type_1_with_no_subchannel_at_line_0" xml:space="preserve">
+    <value>TRACK de type « {1} » sans sous-canal à la ligne {0}</value>
+  </data>
+    <data name="Found_TRACK_type_1_subchannel_2_at_line_0" xml:space="preserve">
+    <value>TRACK de type « {1} », sous-canal {2} à la ligne {0}</value>
+  </data>
+    <data name="Track_mode_0_is_unsupported" xml:space="preserve">
+    <value>Le mode de piste {0} n'est pas pris en charge</value>
+  </data>
+    <data name="Track_subchannel_mode_0_is_unsupported" xml:space="preserve">
+    <value>Le mode de sous-canal de piste {0} n'est pas pris en charge</value>
+  </data>
+    <data name="Found_1_COPY_at_line_0" xml:space="preserve">
+    <value>Trouvé {1} COPY à la ligne {0}</value>
+  </data>
+    <data name="Found_1_PRE_EMPHASIS_at_line_0" xml:space="preserve">
+    <value>Trouvé {1} PRE_EMPHASIS à la ligne {0}</value>
+  </data>
+    <data name="Found_1_CHANNEL_AUDIO_at_line_0" xml:space="preserve">
+    <value>Trouvé {1}_CHANNEL_AUDIO à la ligne {0}</value>
+  </data>
+    <data name="Found_ISRC_1_at_line_0" xml:space="preserve">
+    <value>Trouvé ISRC "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_INDEX_1_at_line_0" xml:space="preserve">
+    <value>Trouvé INDEX "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_START_1_at_line_0" xml:space="preserve">
+    <value>Trouvé START "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_PREGAP_1_at_line_0" xml:space="preserve">
+    <value>Trouvé PREGAP "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_ZERO_1_at_line_0" xml:space="preserve">
+    <value>Trouvé ZERO "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_SILENCE_1_at_line_0" xml:space="preserve">
+    <value>Trouvé SILENCE "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_AUDIOFILE_1_at_line_0" xml:space="preserve">
+    <value>Trouvé AUDIOFILE "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_DATAFILE_1_at_line_0" xml:space="preserve">
+    <value>Trouvé DATAFILE "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_TITLE_1_at_line_0" xml:space="preserve">
+    <value>Trouvé TITLE "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_PERFORMER_1_at_line_0" xml:space="preserve">
+    <value>Trouvé PERFORMER "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_SONGWRITER_1_at_line_0" xml:space="preserve">
+    <value>Trouvé SONGWRITER "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_COMPOSER_1_at_line_0" xml:space="preserve">
+    <value>Trouvé COMPOSER "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_ARRANGER_1_at_line_0" xml:space="preserve">
+    <value>Trouvé ARRANGER "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_MESSAGE_1_at_line_0" xml:space="preserve">
+    <value>Trouvé MESSAGE "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_DISC_ID_1_at_line_0" xml:space="preserve">
+    <value>Trouvé DISC_ID "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Found_UPC_EAN_1_at_line_0" xml:space="preserve">
+    <value>Trouvé UPC_EAN "{1}" à la ligne {0}</value>
+  </data>
+    <data name="Disc_image_parsing_results" xml:space="preserve">
+    <value>Résultats de l'analyse de l'image disque</value>
+  </data>
+    <data name="Disc_CD_TEXT" xml:space="preserve">
+    <value>CD-TEXT du disque :</value>
+  </data>
+    <data name="Arranger_is_not_set" xml:space="preserve">
+    <value>L'arrangeur n'est pas renseigné.</value>
+  </data>
+    <data name="Arranger_0" xml:space="preserve">
+    <value>Arrangeur : {0}</value>
+  </data>
+    <data name="Composer_is_not_set" xml:space="preserve">
+    <value>Le compositeur n'est pas renseigné.</value>
+  </data>
+    <data name="Composer_0" xml:space="preserve">
+    <value>Compositeur : {0}</value>
+  </data>
+    <data name="Performer_is_not_set" xml:space="preserve">
+    <value>L'interprète n'est pas renseigné.</value>
+  </data>
+    <data name="Performer_0" xml:space="preserve">
+    <value>Interprète : {0}</value>
+  </data>
+    <data name="Songwriter_is_not_set" xml:space="preserve">
+    <value>Le parolier n'est pas renseigné.</value>
+  </data>
+    <data name="Songwriter_0" xml:space="preserve">
+    <value>Parolier : {0}</value>
+  </data>
+    <data name="Title_is_not_set" xml:space="preserve">
+    <value>Titre non défini.</value>
+  </data>
+    <data name="Title_0" xml:space="preserve">
+    <value>Titre : {0}</value>
+  </data>
+    <data name="Disc_information" xml:space="preserve">
+    <value>Informations du disque :</value>
+  </data>
+    <data name="Guessed_disk_type_0" xml:space="preserve">
+    <value>Type de disque deviné : {0}</value>
+  </data>
+    <data name="Barcode_not_set" xml:space="preserve">
+    <value>Code-barres non défini.</value>
+  </data>
+    <data name="Barcode_0" xml:space="preserve">
+    <value>Code-barres : {0}</value>
+  </data>
+    <data name="Disc_ID_not_set" xml:space="preserve">
+    <value>ID du disque non défini.</value>
+  </data>
+    <data name="Disc_ID_0" xml:space="preserve">
+    <value>ID du disque : {0}</value>
+  </data>
+    <data name="MCN_not_set" xml:space="preserve">
+    <value>MCN non défini.</value>
+  </data>
+    <data name="MCN_0" xml:space="preserve">
+    <value>MCN : {0}</value>
+  </data>
+    <data name="Comment_not_set" xml:space="preserve">
+    <value>Commentaire non défini.</value>
+  </data>
+    <data name="Track_information" xml:space="preserve">
+    <value>Informations de la piste :</value>
+  </data>
+    <data name="Disc_contains_0_tracks" xml:space="preserve">
+    <value>Le disque contient {0} pistes</value>
+  </data>
+    <data name="Track_0_information" xml:space="preserve">
+    <value>Informations de la piste {0} :</value>
+  </data>
+    <data name="_0_bytes_per_sector" xml:space="preserve">
+    <value>{0} octets par secteur</value>
+  </data>
+    <data name="Pregap_0_sectors" xml:space="preserve">
+    <value>Pré-écart : {0} secteurs</value>
+  </data>
+    <data name="Data_0_sectors_starting_at_sector_1" xml:space="preserve">
+    <value>Données : {0} secteurs à partir du secteur {1}</value>
+  </data>
+    <data name="Postgap_0_sectors" xml:space="preserve">
+    <value>Post-écart : {0} secteurs</value>
+  </data>
+    <data name="Track_is_flagged_as_quadraphonic" xml:space="preserve">
+    <value>La piste est marquée comme quadraphonique</value>
+  </data>
+    <data name="Track_allows_digital_copy" xml:space="preserve">
+    <value>La piste autorise la copie numérique</value>
+  </data>
+    <data name="Track_has_pre_emphasis_applied" xml:space="preserve">
+    <value>La piste a un pré-accentuation appliqué</value>
+  </data>
+    <data name="Track_resides_in_file_0_type_defined_as_1_starting_at_byte_2" xml:space="preserve">
+    <value>La piste se trouve dans le fichier {0}, type défini comme {1}, à partir du byte {2}</value>
+  </data>
+    <data name="Indexes" xml:space="preserve">
+    <value>Index :</value>
+  </data>
+    <data name="Index_0_starts_at_sector_1" xml:space="preserve">
+    <value>L'index {0} commence au secteur {1}</value>
+  </data>
+    <data name="ISRC_is_not_set" xml:space="preserve">
+    <value>ISRC non défini.</value>
+  </data>
+    <data name="ISRC_0" xml:space="preserve">
+    <value>ISRC : {0}</value>
+  </data>
+    <data name="Building_offset_map" xml:space="preserve">
+    <value>Construction de la carte des décalages</value>
+  </data>
+    <data name="Unordered_tracks" xml:space="preserve">
+    <value>Pistes désordonnées</value>
+  </data>
+    <data name="CDRDAO_image_describes_a_disc_of_type_0" xml:space="preserve">
+    <value>L'image CDRDAO décrit un disque de type {0}</value>
+  </data>
+    <data name="CDRDAO_comments_0" xml:space="preserve">
+    <value>Commentaires CDRDAO : {0}</value>
+  </data>
+    <data name="Invalid_value_for_split_option" xml:space="preserve">
+    <value>Valeur invalide pour l'option split</value>
+  </data>
+    <data name="Separate_tracks_not_yet_implemented" xml:space="preserve">
+    <value>Pistes séparées pas encore implémentées</value>
+  </data>
+    <data name="Cant_find_file_containing_0" xml:space="preserve">
+    <value>Impossible de trouver le fichier contenant {0}</value>
+  </data>
+    <data name="Invalid_tracks_sent" xml:space="preserve">
+    <value>Pistes invalides envoyées</value>
+  </data>
+    <data name="Unsupported_subchannel_type_0_for_track_1" xml:space="preserve">
+    <value>Type de sous-canal {0} non supporté pour la piste {1}</value>
+  </data>
+    <data name="CdrWin_Name" xml:space="preserve">
+    <value>Feuille de repère CDRWin</value>
+  </data>
+    <data name="Write_each_track_to_a_separate_file" xml:space="preserve">
+    <value>Écrire chaque piste dans un fichier séparé.</value>
+  </data>
+    <data name="Found_TRACK_0_out_of_order_in_line_1" xml:space="preserve">
+    <value>TRACK {0} trouvé hors ordre à la ligne {1}</value>
+  </data>
+    <data name="No_tracks_found" xml:space="preserve">
+    <value>Aucune piste trouvée</value>
+  </data>
+    <data name="Found_REM_CRC32_at_line_0" xml:space="preserve">
+    <value>REM CRC32 trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_MD5_at_line_0" xml:space="preserve">
+    <value>REM MD5 trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_SHA1_at_line_0" xml:space="preserve">
+    <value>REM SHA1 trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_CRC32_for_1_2_at_line_0" xml:space="preserve">
+    <value>CRC32 trouvé pour {1} {2} à la ligne {0}</value>
+  </data>
+    <data name="track" xml:space="preserve">
+    <value>piste</value>
+  </data>
+    <data name="Found_MD5_for_1_2_at_line_0" xml:space="preserve">
+    <value>MD5 trouvé pour {1} {2} à la ligne {0}</value>
+  </data>
+    <data name="gap" xml:space="preserve">
+    <value>espace</value>
+  </data>
+    <data name="Found_SHA1_for_1_2_at_line_0" xml:space="preserve">
+    <value>SHA1 trouvé pour {1} {2} à la ligne {0}</value>
+  </data>
+    <data name="Found_unknown_hash_for_1_2_at_line_0_Please_report_this_disc_image" xml:space="preserve">
+    <value>Hash inconnu trouvé pour {1} {2} à la ligne {0}. Veuillez signaler cette image de disque.</value>
+  </data>
+    <data name="Found_REM_METADATA_DUMP_EXTENT_at_line_0" xml:space="preserve">
+    <value>REM METADATA DUMP EXTENT trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_METADATA_DIC_MEDIA_TYPE_at_line_0" xml:space="preserve">
+    <value>REM METADATA DIC MEDIA-TYPE trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_METADATA_AARU_MEDIA_TYPE_at_line_0" xml:space="preserve">
+    <value>REM METADATA AARU MEDIA-TYPE trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_ORIGINAL_MEDIA_TYPE_at_line_0" xml:space="preserve">
+    <value>REM ORIGINAL MEDIA TYPE trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_SESSION_at_line_0" xml:space="preserve">
+    <value>REM SESSION trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_SINGLE_DENSITY_AREA_at_line_0" xml:space="preserve">
+    <value>REM SINGLE-DENSITY AREA trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_HIGH_DENSITY_AREA_at_line_0" xml:space="preserve">
+    <value>REM HIGH-DENSITY AREA trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_MSF_at_line_0" xml:space="preserve">
+    <value>REM MSF trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_LEAD_OUT_at_line_0" xml:space="preserve">
+    <value>REM LEAD-OUT trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_Ripping_Tool_at_line_0" xml:space="preserve">
+    <value>REM Ripping Tool trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_Ripping_Tool_Version_at_line_0" xml:space="preserve">
+    <value>REM Ripping Tool Version trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_DISC_HASHES_at_line_0" xml:space="preserve">
+    <value>REM DISC HASHES trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_Gap_Append_Method_1_2_HASHES_at_line_0" xml:space="preserve">
+    <value>Méthode d'ajout de gap REM : {1} [{2}] HACHAGES à la ligne {0}</value>
+  </data>
+    <data name="Found_REM_at_line_0" xml:space="preserve">
+    <value>REM trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_ARRANGER_at_line_0" xml:space="preserve">
+    <value>ARRANGER trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_UPC_EAN_at_line_0" xml:space="preserve">
+    <value>UPC_EAN trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_barcode_field_in_incorrect_place_at_line_0" xml:space="preserve">
+    <value>Champ code-barres trouvé à un endroit incorrect à la ligne {0}</value>
+  </data>
+    <data name="Found_CDTEXTFILE_at_line_0" xml:space="preserve">
+    <value>CDTEXTFILE trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_CD_Text_file_field_in_incorrect_place_at_line_0" xml:space="preserve">
+    <value>Champ de fichier CD-Text trouvé à un endroit incorrect à la ligne {0}</value>
+  </data>
+    <data name="Found_COMPOSER_at_line_0" xml:space="preserve">
+    <value>COMPOSER trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_DISC_ID_at_line_0" xml:space="preserve">
+    <value>DISC_ID trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_CDDB_ID_field_in_incorrect_place_at_line_0" xml:space="preserve">
+    <value>Champ d'ID CDDB trouvé à un endroit incorrect à la ligne {0}</value>
+  </data>
+    <data name="Found_FILE_at_line_0" xml:space="preserve">
+    <value>FILE trouvé à la ligne {0}</value>
+  </data>
+    <data name="File_0_not_found" xml:space="preserve">
+    <value>Fichier "{0}" introuvable.</value>
+  </data>
+    <data name="File_0_found" xml:space="preserve">
+    <value>Fichier "{0}" trouvé</value>
+  </data>
+    <data name="Unsupported_file_type_0" xml:space="preserve">
+    <value>Type de fichier {0} non pris en charge</value>
+  </data>
+    <data name="Unknown_file_type_0" xml:space="preserve">
+    <value>Type de fichier {0} inconnu</value>
+  </data>
+    <data name="Found_FLAGS_at_line_0" xml:space="preserve">
+    <value>FLAGS trouvés à la ligne {0}</value>
+  </data>
+    <data name="Found_FLAGS_field_in_incorrect_place_at_line_0" xml:space="preserve">
+    <value>Champ FLAGS trouvé à un endroit incorrect à la ligne {0}</value>
+  </data>
+    <data name="Found_GENRE_at_line_0" xml:space="preserve">
+    <value>GENRE trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_INDEX_at_line_0" xml:space="preserve">
+    <value>INDEX trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_INDEX_before_a_track_0" xml:space="preserve">
+    <value>INDEX trouvé avant une piste à la ligne {0}</value>
+  </data>
+    <data name="Found_INDEX_0_before_INDEX_00_or_INDEX_01" xml:space="preserve">
+    <value>INDEX {0} trouvé avant INDEX 00 ou INDEX 01</value>
+  </data>
+    <data name="Sets_currentFile_offset_to_0" xml:space="preserve">
+    <value>Définit currentFile.offset à {0}</value>
+  </data>
+    <data name="Found_ISRC_at_line_0" xml:space="preserve">
+    <value>ISRC trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_ISRC_before_a_track_0" xml:space="preserve">
+    <value>ISRC trouvé avant une piste à la ligne {0}</value>
+  </data>
+    <data name="Found_CATALOG_at_line_0" xml:space="preserve">
+    <value>CATALOG trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_CATALOG_field_in_incorrect_place_at_line_0" xml:space="preserve">
+    <value>Champ CATALOG trouvé à un endroit incorrect à la ligne {0}</value>
+  </data>
+    <data name="Found_PERFORMER_at_line_0" xml:space="preserve">
+    <value>PERFORMER trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_POSTGAP_at_line_0" xml:space="preserve">
+    <value>POSTGAP trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_POSTGAP_field_before_a_track_at_line_0" xml:space="preserve">
+    <value>Champ POSTGAP trouvé avant une piste à la ligne {0}</value>
+  </data>
+    <data name="Found_PREGAP_at_line_0" xml:space="preserve">
+    <value>PREGAP trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_SONGWRITER_at_line_0" xml:space="preserve">
+    <value>SONGWRITER trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_PREGAP_field_before_a_track_at_line_0" xml:space="preserve">
+    <value>Champ PREGAP trouvé avant une piste à la ligne {0}</value>
+  </data>
+    <data name="Found_TITLE_at_line_0" xml:space="preserve">
+    <value>TITLE trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_TRACK_at_line_0" xml:space="preserve">
+    <value>TRACK trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_TRACK_field_before_a_file_is_defined_at_line_0" xml:space="preserve">
+    <value>Champ TRACK trouvé avant qu'un fichier ne soit défini à la ligne {0}</value>
+  </data>
+    <data name="Setting_currentTrack_sequence_to_0" xml:space="preserve">
+    <value>Définition de currentTrack.sequence à {0}</value>
+  </data>
+    <data name="This_image_from_PowerISO_is_damaged_beyond_possible_recovery_Will_not_open" xml:space="preserve">
+    <value>Cette image provenant de PowerISO est endommagée au point d'être irrécupérable. Elle ne sera pas ouverte.</value>
+  </data>
+    <data name="Found_unknown_field_defined_at_line_0_1" xml:space="preserve">
+    <value>Champ inconnu trouvé défini à la ligne {0} : « {1} »</value>
+  </data>
+    <data name="The_data_files_are_not_correct_according_to_the_cuesheet_file_cannot_continue_with_this_file"
+          xml:space="preserve">
+    <value>Les fichiers de données ne sont pas corrects selon le fichier cuesheet, impossible de continuer avec ce fichier.</value>
+  </data>
+    <data
+        name="The_data_files_are_missing_a_pregap_or_hidden_track_contents_will_do_best_effort_to_make_the_rest_of_the_image_readable"
+        xml:space="preserve">
+    <value>Il manque un pregap ou le contenu d'une piste cachée dans les fichiers de données ; nous ferons notre possible pour rendre le reste de l'image lisible.</value>
+  </data>
+    <data
+        name="This_image_is_most_probably_corrupted_beyond_repair_It_is_highly_recommended_to_dump_it_with_another_software"
+        xml:space="preserve">
+    <value>Cette image est très probablement corrompue au point d'être irréparable. Il est fortement recommandé de la copier avec un autre logiciel.</value>
+  </data>
+    <data name="Genre_is_not_set" xml:space="preserve">
+    <value>Le genre n'est pas défini.</value>
+  </data>
+    <data name="Genre_0" xml:space="preserve">
+    <value>Genre : {0}</value>
+  </data>
+    <data name="CD_TEXT_binary_file_not_set" xml:space="preserve">
+    <value>Fichier binaire CD-TEXT non défini.</value>
+  </data>
+    <data name="CD_TEXT_binary_file_0" xml:space="preserve">
+    <value>Fichier binaire CD-TEXT : {0}</value>
+  </data>
+    <data name="ISOBuster_disc_type_not_set" xml:space="preserve">
+    <value>Type de disque ISOBuster non défini.</value>
+  </data>
+    <data name="ISOBuster_disc_type_0" xml:space="preserve">
+    <value>Type de disque ISOBuster : {0}</value>
+  </data>
+    <data name="Data_0_sectors" xml:space="preserve">
+    <value>Données : {0} secteurs</value>
+  </data>
+    <data name="Track_has_SCMS" xml:space="preserve">
+    <value>La piste possède SCMS</value>
+  </data>
+    <data name="Session_information" xml:space="preserve">
+    <value>Informations de session :</value>
+  </data>
+    <data name="Disc_contains_0_sessions" xml:space="preserve">
+    <value>Le disque contient {0} sessions</value>
+  </data>
+    <data name="Session_0_information" xml:space="preserve">
+    <value>Informations de la session {0} :</value>
+  </data>
+    <data name="Starting_track_0" xml:space="preserve">
+    <value>Piste de départ : {0}</value>
+  </data>
+    <data name="Starting_sector_0" xml:space="preserve">
+    <value>Secteur de départ : {0}</value>
+  </data>
+    <data name="Ending_track_0" xml:space="preserve">
+    <value>Piste finale : {0}</value>
+  </data>
+    <data name="Ending_sector_0" xml:space="preserve">
+    <value>Secteur final : {0}</value>
+  </data>
+    <data name="Track_0_lacks_index_01" xml:space="preserve">
+    <value>La piste {0} ne possède pas l'index 01</value>
+  </data>
+    <data name="CDRWIN_image_describes_a_disc_of_type_0" xml:space="preserve">
+    <value>L'image CDRWIN décrit un disque de type {0}</value>
+  </data>
+    <data name="CDRWIN_comments_0" xml:space="preserve">
+    <value>Commentaires CDRWIN : {0}</value>
+  </data>
+    <data name="This_image_is_missing_vital_multi_session_data_and_cannot_be_read_correctly" xml:space="preserve">
+    <value>Cette image manque de données multi-session vitales et ne peut pas être lue correctement.</value>
+  </data>
+    <data name="Calculated_SHA1_0" xml:space="preserve">
+    <value>SHA1 calculé : {0}</value>
+  </data>
+    <data name="Expected_SHA1_0" xml:space="preserve">
+    <value>SHA1 attendu : {0}</value>
+  </data>
+    <data name="Calculated_MD5_0" xml:space="preserve">
+    <value>MD5 calculé : {0}</value>
+  </data>
+    <data name="Expected_MD5_0" xml:space="preserve">
+    <value>MD5 attendu : {0}</value>
+  </data>
+    <data name="Calculated_CRC32_0" xml:space="preserve">
+    <value>CRC32 calculé : {0}</value>
+  </data>
+    <data name="Expected_CRC32_0" xml:space="preserve">
+    <value>CRC32 attendu : {0}</value>
+  </data>
+    <data name="Found_unsupported_hash_0" xml:space="preserve">
+    <value>Hash non pris en charge trouvé {0}</value>
+  </data>
+    <data name="Unsupported_compression_0" xml:space="preserve">
+    <value>Compression non prise en charge {0}</value>
+  </data>
+    <data name="Unable_to_decompress_hunk_correctly_got_0_bytes_expected_1" xml:space="preserve">
+    <value>Impossible de décompresser le morceau correctement, reçu {0} octets, attendu {1}</value>
+  </data>
+    <data name="Invalid_hunk_found" xml:space="preserve">
+    <value>Morceau invalide trouvé.</value>
+  </data>
+    <data name="Compressed_CD_GD_ROM_hunks_are_not_yet_supported" xml:space="preserve">
+    <value>Les morceaux compressés CD/GD-ROM ne sont pas encore pris en charge</value>
+  </data>
+    <data name="Parent_images_are_not_supported" xml:space="preserve">
+    <value>Les images parentes ne sont pas prises en charge</value>
+  </data>
+    <data name="FLAC_is_not_supported" xml:space="preserve">
+    <value>FLAC n'est pas pris en charge</value>
+  </data>
+    <data name="Hunk_type_0_is_not_supported" xml:space="preserve">
+    <value>Le type de morceau {0} n'est pas pris en charge</value>
+  </data>
+    <data name="Compressed_v5_hunks_not_yet_supported" xml:space="preserve">
+    <value>Les morceaux compressés v5 ne sont pas encore pris en charge</value>
+  </data>
+    <data name="Unsupported_hunk_map_version_0" xml:space="preserve">
+    <value>Version du tableau de morceaux non prise en charge {0}</value>
+  </data>
+    <data name="Chd_Name" xml:space="preserve">
+    <value>MAME Compressed Hunks of Data</value>
+  </data>
+    <data name="Reading_Hunk_map" xml:space="preserve">
+    <value>Lecture du tableau de morceaux.</value>
+  </data>
+    <data name="Took_0_seconds" xml:space="preserve">
+    <value>Durée : {0} secondes</value>
+  </data>
+    <data name="CHD_version_5_is_not_yet_supported" xml:space="preserve">
+    <value>La version 5 de CHD n'est pas encore prise en charge.</value>
+  </data>
+    <data name="Cannot_read_compressed_CHD_version_5" xml:space="preserve">
+    <value>Impossible de lire le CHD compressé version 5</value>
+  </data>
+    <data name="Unsupported_CHD_version_0" xml:space="preserve">
+    <value>Version de CHD non prise en charge {0}</value>
+  </data>
+    <data name="Reading_metadata" xml:space="preserve">
+    <value>Lecture des métadonnées.</value>
+  </data>
+    <data name="Found_metadata_0_" xml:space="preserve">
+    <value>Métadonnée trouvée « {0} »</value>
+  </data>
+    <data name="Image_cannot_be_a_hard_disk_and_a_CGD_ROM_at_the_same_time_aborting" xml:space="preserve">
+    <value>L'image ne peut pas être à la fois un disque dur et un C/GD-ROM, abandon.</value>
+  </data>
+    <data name="Image_cannot_be_a_hard_disk_and_a_CD_ROM_at_the_same_time_aborting" xml:space="preserve">
+    <value>L'image ne peut pas être à la fois un disque dur et un CD-ROM, abandon.</value>
+  </data>
+    <data name="Image_cannot_be_a_GD_ROM_and_a_CD_ROM_at_the_same_time_aborting" xml:space="preserve">
+    <value>L'image ne peut pas être à la fois un GD-ROM et un CD-ROM, abandon.</value>
+  </data>
+    <data name="Unsupported_track_type_0" xml:space="preserve">
+    <value>Type de piste non pris en charge {0}</value>
+  </data>
+    <data name="Unsorted_tracks_cannot_proceed" xml:space="preserve">
+    <value>Pistes désordonnées, impossible de poursuivre.</value>
+  </data>
+    <data name="Image_cannot_be_a_hard_disk_and_a_GD_ROM_at_the_same_time_aborting" xml:space="preserve">
+    <value>L'image ne peut pas être à la fois un disque dur et un GD-ROM, abandon.</value>
+  </data>
+    <data name="Image_cannot_be_a_CD_ROM_and_a_GD_ROM_at_the_same_time_aborting" xml:space="preserve">
+    <value>L'image ne peut pas être à la fois un CD-ROM et un GD-ROM, abandon.</value>
+  </data>
+    <data name="Image_does_not_represent_a_known_media_aborting" xml:space="preserve">
+    <value>L'image ne représente pas de support connu, abandon</value>
+  </data>
+    <data name="CisCopy_Name" xml:space="preserve">
+    <value>Image disque CisCopy (DC-File)</value>
+  </data>
+    <data name="CrunchDisk_Name" xml:space="preserve">
+    <value>Image disque CrunchDisk</value>
+  </data>
+    <data name="CrunchDisk_image_is_password_protected" xml:space="preserve">
+    <value>L'image CrunchDisk est protégée par mot de passe.</value>
+  </data>
+    <data name="CrunchDisk_unsupported_packer_type_0" xml:space="preserve">
+    <value>L'image CrunchDisk utilise un type de packer non pris en charge {0}.</value>
+  </data>
+    <data name="CrunchDisk_0_cylinders_1_heads_2_sectors_per_track_3_bytes_per_sector" xml:space="preserve">
+    <value>Image CrunchDisk : {0} cylindres, {1} têtes, {2} secteurs par piste, {3} octets par secteur.</value>
+  </data>
+    <data name="CrunchDisk_unexpected_cylinder_magic_0" xml:space="preserve">
+    <value>L'image CrunchDisk a une valeur magique de cylindre inattendue 0x{0:X8}.</value>
+  </data>
+    <data name="CrunchDisk_unknown_media_type" xml:space="preserve">
+    <value>La géométrie de l'image CrunchDisk ne correspond à aucun type de support connu.</value>
+  </data>
+    <data name="Incorrect_disk_type_0" xml:space="preserve">
+    <value>Type de disque incorrect {0}</value>
+  </data>
+    <data name="Compressed_images_are_not_supported" xml:space="preserve">
+    <value>Les images compressées ne sont pas prises en charge.</value>
+  </data>
+    <data name="CisCopy_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image CisCopy contient un disque de type {0}</value>
+  </data>
+    <data name="CloneCd_Name" xml:space="preserve">
+    <value>CloneCD</value>
+  </data>
+    <data name="Found_CloneCD_out_of_order_in_line_0" xml:space="preserve">
+    <value>[[CloneCD]] trouvé hors ordre à la ligne {0}</value>
+  </data>
+    <data name="Found_Version_at_line_0" xml:space="preserve">
+    <value>Version trouvée à la ligne {0}</value>
+  </data>
+    <data name="CloneCD_plugin_Warning_Unknown_CCD_image_version_0_may_not_work" xml:space="preserve">
+    <value>(Extension CloneCD) : Attention ! Version inconnue de l'image CCD {0}, pourrait ne pas fonctionner !</value>
+  </data>
+    <data name="Found_TocEntries_at_line_0" xml:space="preserve">
+    <value>TocEntries trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_Sessions_at_line_0" xml:space="preserve">
+    <value>Sessions trouvées à la ligne {0}</value>
+  </data>
+    <data name="Found_DataTracksScrambled_at_line_0" xml:space="preserve">
+    <value>DataTracksScrambled trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_CDTextLength_at_line_0" xml:space="preserve">
+    <value>CDTextLength trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_Catalog_at_line_0_smallcase" xml:space="preserve">
+    <value>Catalog trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_CD_Text_Entries_at_line_0" xml:space="preserve">
+    <value>Entrées CD-Text trouvées à la ligne {0}</value>
+  </data>
+    <data name="Found_CD_Text_Entry_at_line_0" xml:space="preserve">
+    <value>Entrée CD-Text trouvée à la ligne {0}</value>
+  </data>
+    <data name="Found_PreGapMode_at_line_0" xml:space="preserve">
+    <value>PreGapMode trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_PreGapSubC_at_line_0" xml:space="preserve">
+    <value>PreGapSubC trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_Session_at_line_0" xml:space="preserve">
+    <value>Session trouvée à la ligne {0}</value>
+  </data>
+    <data name="Found_Point_at_line_0" xml:space="preserve">
+    <value>Point trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_ADR_at_line_0" xml:space="preserve">
+    <value>ADR trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_Control_at_line_0" xml:space="preserve">
+    <value>Control trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_TrackNo_at_line_0" xml:space="preserve">
+    <value>TrackNo trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_AMin_at_line_0" xml:space="preserve">
+    <value>AMin trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_ASec_at_line_0" xml:space="preserve">
+    <value>ASec trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_AFrame_at_line_0" xml:space="preserve">
+    <value>AFrame trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_ALBA_at_line_0" xml:space="preserve">
+    <value>ALBA trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_Zero_at_line_0" xml:space="preserve">
+    <value>Zero trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_PMin_at_line_0" xml:space="preserve">
+    <value>PMin trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_PSec_at_line_0" xml:space="preserve">
+    <value>PSec trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_PFrame_at_line_0" xml:space="preserve">
+    <value>PFrame trouvé à la ligne {0}</value>
+  </data>
+    <data name="Found_PLBA_at_line_0" xml:space="preserve">
+    <value>PLBA trouvé à la ligne {0}</value>
+  </data>
+    <data name="Did_not_find_any_track" xml:space="preserve">
+    <value>Aucune piste trouvée.</value>
+  </data>
+    <data name="Disc_Type_0" xml:space="preserve">
+    <value>Type de disque : {0}</value>
+  </data>
+    <data name="Disc_manufactured_by_0" xml:space="preserve">
+    <value>Disque fabriqué par : {0}</value>
+  </data>
+    <data name="Disc_ID_0_X6" xml:space="preserve">
+    <value>ID du disque : {0:X6}</value>
+  </data>
+    <data name="This_format_requires_sectors_to_be_raw_Generating_ECC_is_not_yet_implemented" xml:space="preserve">
+    <value>Ce format nécessite que les secteurs soient bruts. La génération de l'ECC n'est pas encore implémentée</value>
+  </data>
+    <data name="Unexpected_first_session_track_type_0" xml:space="preserve">
+    <value>Type de piste inattendu dans la première session {0}</value>
+  </data>
+    <data name="Could_not_create_subchannel_file_exception_0" xml:space="preserve">
+    <value>Impossible de créer le fichier de sous-canal, exception {0}</value>
+  </data>
+    <data name="CopyQm_Name" xml:space="preserve">
+    <value>Sydex CopyQM</value>
+  </data>
+    <data name="Dxp_Name" xml:space="preserve">
+    <value>Disk eXPress</value>
+  </data>
+    <data name="Dxp_header_CRC_does_not_match_any_known_seed" xml:space="preserve">
+    <value>Le CRC d'en-tête DXP ne correspond à aucun seed connu ; l'image peut être corrompue.</value>
+  </data>
+    <data name="Dxp_image_is_password_protected_and_unsupported" xml:space="preserve">
+    <value>L'image DXP est protégée par mot de passe ; le déchiffrement n'est pas pris en charge.</value>
+  </data>
+    <data name="Dxp_invalid_track_count" xml:space="preserve">
+    <value>L'image DXP indique un nombre de pistes invalide.</value>
+  </data>
+    <data name="Dxp_unknown_compression_type_0" xml:space="preserve">
+    <value>L'image DXP utilise un type de compression inconnu {0}.</value>
+  </data>
+    <data name="Dxp_track_decompression_failed_0" xml:space="preserve">
+    <value>Échec de la décompression de la piste DXP {0}.</value>
+  </data>
+    <data name="Dxp_invalid_compressed_track_length_0" xml:space="preserve">
+    <value>La piste DXP a une longueur compressée invalide {0}.</value>
+  </data>
+    <data name="Dxp_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image DXP contient un disque de type {0}</value>
+  </data>
+    <data name="Dxp_comments_0" xml:space="preserve">
+    <value>Commentaires DXP : {0}</value>
+  </data>
+    <data name="Sxd_Name" xml:space="preserve">
+    <value>Sydex CopyQM+ Self-eXtracting Disk</value>
+  </data>
+    <data name="Sxd_header_CRC_mismatch" xml:space="preserve">
+    <value>Le CRC d'en-tête SXD ne correspond pas ; l'image est corrompue ou n'est pas une image SXD.</value>
+  </data>
+    <data name="Sxd_image_is_password_protected_and_unsupported" xml:space="preserve">
+    <value>L'image SXD est protégée par mot de passe ; le déchiffrement n'est pas pris en charge.</value>
+  </data>
+    <data name="Sxd_image_has_invalid_geometry" xml:space="preserve">
+    <value>L'image SXD indique une géométrie de disque invalide.</value>
+  </data>
+    <data name="Sxd_inconsistent_track_length" xml:space="preserve">
+    <value>La longueur de piste de l'en-tête SXD est incohérente avec les secteurs par piste.</value>
+  </data>
+    <data name="Sxd_comment_CRC_mismatch_discarded" xml:space="preserve">
+    <value>Le CRC du commentaire SXD ne correspond pas ; le commentaire a été rejeté.</value>
+  </data>
+    <data name="Sxd_track_decompression_failed_0" xml:space="preserve">
+    <value>Échec de la décompression de la piste SXD {0}.</value>
+  </data>
+    <data name="Sxd_track_compressed_length_out_of_range_0" xml:space="preserve">
+    <value>La piste SXD a une longueur compressée hors plage {0}.</value>
+  </data>
+    <data name="Sxd_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image SXD contient un disque de type {0}</value>
+  </data>
+    <data name="Sxd_comments_0" xml:space="preserve">
+    <value>Commentaires SXD : {0}</value>
+  </data>
+    <data name="Sxd_all_track_CRCs_match_0" xml:space="preserve">
+    <value>Tous les CRC des pistes SXD validés = {0}</value>
+  </data>
+    <data name="Calculated_header_checksum_equals_0_X2_1" xml:space="preserve">
+    <value>Somme de contrôle d'en-tête calculée = 0x{0:X2}, {1}</value>
+  </data>
+    <data name="Calculated_data_CRC_equals_0_X8_1" xml:space="preserve">
+    <value>CRC des données calculé = 0x{0:X8}, {1}</value>
+  </data>
+    <data name="CopyQM_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image CopyQM contient un disque de type {0}</value>
+  </data>
+    <data name="CopyQM_comments_0" xml:space="preserve">
+    <value>Commentaires CopyQM : {0}</value>
+  </data>
+    <data name="CopyTape_Name" xml:space="preserve">
+    <value>CopyTape</value>
+  </data>
+    <data name="Found_unhandled_header_cannot_open" xml:space="preserve">
+    <value>En-tête non géré trouvé, impossible d'ouvrir.</value>
+  </data>
+    <data name="Cannot_decode_block_header_cannot_open" xml:space="preserve">
+    <value>Impossible de décoder l'en-tête du bloc, impossible d'ouvrir.</value>
+  </data>
+    <data name="Cannot_write_unwritten_blocks" xml:space="preserve">
+    <value>Impossible d'écrire les blocs non écrits</value>
+  </data>
+    <data name="Cannot_skip_blocks" xml:space="preserve">
+    <value>Impossible d'ignorer les blocs</value>
+  </data>
+    <data name="magic_equals_0_quoted" xml:space="preserve">
+    <value>magic = "{0}"</value>
+  </data>
+    <data name="Cpcdsk_Name" xml:space="preserve">
+    <value>Fichier-disque CPCEMU et fichier-disque CPCEMU étendu</value>
+  </data>
+    <data name="Extended_equals_0" xml:space="preserve">
+    <value>Étendu = {0}</value>
+  </data>
+    <data name="Track_0_Side_1_size_equals_2" xml:space="preserve">
+    <value>Piste {0} Face {1} taille = {2}</value>
+  </data>
+    <data name="Not_the_expected_track_info" xml:space="preserve">
+    <value>Ce n'est pas l'information de piste attendue.</value>
+  </data>
+    <data name="Read_0_sectors" xml:space="preserve">
+    <value>Lu {0} secteurs</value>
+  </data>
+    <data name="Read_0_tracks" xml:space="preserve">
+    <value>Lu {0} pistes</value>
+  </data>
+    <data name="All_tracks_are_same_size_0" xml:space="preserve">
+    <value>Toutes les pistes ont la même taille ? {0}</value>
+  </data>
+    <data name="_0_tracks" xml:space="preserve">
+    <value>{0} pistes</value>
+  </data>
+    <data name="D88_Name" xml:space="preserve">
+    <value>Image disque D88</value>
+  </data>
+    <data name="Disk_tracks_are_not_same_size" xml:space="preserve">
+    <value>Les pistes du disque n'ont pas la même taille. spt = {0} (attendu {1}), bps = {2} (attendu {3}) à la piste {4} secteur {5}</value>
+  </data>
+    <data name="_0_sectors" xml:space="preserve">
+    <value>{0} secteurs</value>
+  </data>
+    <data name="Dart_Name" xml:space="preserve">
+    <value>Outil d'archivage/récupération de disques Apple</value>
+  </data>
+    <data name="LZH_Compressed_images_not_yet_supported" xml:space="preserve">
+    <value>Les images compressées LZH ne sont pas encore prises en charge</value>
+  </data>
+    <data name="Image_application_0_version_1" xml:space="preserve">
+    <value>Application d'image = {0} version {1}</value>
+  </data>
+    <data name="Dim_Name" xml:space="preserve">
+    <value>Image disque DIM</value>
+  </data>
+    <data name="DIM_shows_unknown_image_with_0_tracks" xml:space="preserve">
+    <value>DIM indique une image inconnue avec {0} pistes</value>
+  </data>
+    <data name="DIM_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image DIM contient un disque de type {0}</value>
+  </data>
+    <data name="DIM_comments_0" xml:space="preserve">
+    <value>Commentaires DIM : {0}</value>
+  </data>
+    <data name="DiscFerret_Name" xml:space="preserve">
+    <value>DiscFerret</value>
+  </data>
+    <data name="Invalid_track_block_found_at_0" xml:space="preserve">
+    <value>Bloc de piste invalide trouvé à {0}</value>
+  </data>
+    <data name="Flux_decoding_is_not_yet_implemented" xml:space="preserve">
+    <value>Le décodage de flux n'est pas encore implémenté.</value>
+  </data>
+    <data name="DiscJuggler_Name" xml:space="preserve">
+    <value>DiscJuggler</value>
+  </data>
+    <data name="Track_title_0" xml:space="preserve">
+    <value>Titre de la piste = {0}</value>
+  </data>
+    <data name="Unknown_read_mode_0" xml:space="preserve">
+    <value>Mode de lecture inconnu {0}</value>
+  </data>
+    <data name="Invalid_read_mode_0_for_this_track" xml:space="preserve">
+    <value>Mode de lecture {0} invalide pour cette piste</value>
+  </data>
+    <data name="Unknown_track_mode_0" xml:space="preserve">
+    <value>Mode de piste inconnu {0}</value>
+  </data>
+    <data name="Current_position_equals_0" xml:space="preserve">
+    <value>Position actuelle = {0}</value>
+  </data>
+    <data name="End_position_equals_0" xml:space="preserve">
+    <value>Position finale = {0}</value>
+  </data>
+    <data name="Unknown_tmp_header_format_equals_0_value" xml:space="preserve">
+    <value>Valeur inconnue de tmp_header.format = 0x{0:X2}</value>
+  </data>
+    <data name="Unknown_tmp_header_fmtByte_equals_0_value" xml:space="preserve">
+    <value>Valeur inconnue de tmp_header.fmtByte = 0x{0:X2}</value>
+  </data>
+    <data name="Image_says_its_unformatted" xml:space="preserve">
+    <value>L'image indique qu'elle n'est pas formatée</value>
+  </data>
+    <data name="DiskCopy42_Name" xml:space="preserve">
+    <value>Apple DiskCopy 4.2</value>
+  </data>
+    <data name="Use_Mac_OS_X_format_byte" xml:space="preserve">
+    <value>Utiliser l'octet de format Mac OS X</value>
+  </data>
+    <data name="Unknown_header_format_equals_0_value" xml:space="preserve">
+    <value>Valeur inconnue de header.format = 0x{0:X2}</value>
+  </data>
+    <data name="Unknown_tag_size" xml:space="preserve">
+    <value>Taille d'étiquette inconnue</value>
+  </data>
+    <data name="Macintosh_Twiggy_detected_reversing_disk_sides" xml:space="preserve">
+    <value>Twiggy Macintosh détecté, inversion des faces du disque</value>
+  </data>
+    <data name="Lisa_Twiggy_detected_reversing_second_half_of_disk" xml:space="preserve">
+    <value>Twiggy Lisa détecté, inversion de la seconde moitié du disque</value>
+  </data>
+    <data name="DiskCopy_4_2_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image DiskCopy 4.2 contient un disque de type {0}</value>
+  </data>
+    <data name="Reading_data" xml:space="preserve">
+    <value>Lecture des données</value>
+  </data>
+    <data name="Calculating_data_checksum" xml:space="preserve">
+    <value>Calcul de la somme de contrôle des données</value>
+  </data>
+    <data name="Calculated_data_checksum_equals_0_X8" xml:space="preserve">
+    <value>Somme de contrôle calculée = 0x{0:X8}</value>
+  </data>
+    <data name="Stored_data_checksum_equals_0_X8" xml:space="preserve">
+    <value>Somme de contrôle stockée = 0x{0:X8}</value>
+  </data>
+    <data name="Reading_tags" xml:space="preserve">
+    <value>Lecture des étiquettes</value>
+  </data>
+    <data name="Calculating_tag_checksum" xml:space="preserve">
+    <value>Calcul de la somme de contrôle des étiquettes</value>
+  </data>
+    <data name="Calculated_tag_checksum_equals_0_X8" xml:space="preserve">
+    <value>Somme de contrôle calculée = 0x{0:X8}</value>
+  </data>
+    <data name="Stored_tag_checksum_equals_0_X8" xml:space="preserve">
+    <value>Somme de contrôle stockée = 0x{0:X8}</value>
+  </data>
+    <data name="Twiggy_write_support_not_yet_implemented" xml:space="preserve">
+    <value>Le support d'écriture Twiggy n'est pas encore implémenté</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_Apple_HD20_image" xml:space="preserve">
+    <value>Nombre de secteurs incorrect pour l'image Apple HD20</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_Apple_Profile_image" xml:space="preserve">
+    <value>Nombre de secteurs incorrect pour l'image Apple Profile</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_Apple_MF2DD_image" xml:space="preserve">
+    <value>Nombre de secteurs incorrect pour l'image Apple MF2DD</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_Apple_MF1DD_image" xml:space="preserve">
+    <value>Nombre de secteurs incorrect pour l'image Apple MF1DD</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_Apple_Widget_image" xml:space="preserve">
+    <value>Nombre de secteurs incorrect pour l'image Apple Widget</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_MF2DD_image" xml:space="preserve">
+    <value>Nombre de secteurs incorrect pour l'image MF2DD</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_MF2HD_image" xml:space="preserve">
+    <value>Nombre de secteurs incorrect pour l'image MF2HD</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_DMF_image" xml:space="preserve">
+    <value>Nombre de secteurs incorrect pour l'image DMF</value>
+  </data>
+    <data name="Identified_image_with_CHS_equals_0_1_2" xml:space="preserve">
+    <value>Image identifiée avec C/H/S = {0}/{1}/{2}</value>
+  </data>
+    <data name="DiskDupe_Name" xml:space="preserve">
+    <value>Image disque DDI DiskDupe</value>
+  </data>
+    <data name="Detected_DiskDupe_DDI_image_with_0_tracks_and_1_sectors_per_track" xml:space="preserve">
+    <value>Image DDI DiskDupe détectée avec {0} pistes et {1} secteurs par piste.</value>
+  </data>
+    <data name="DriDiskCopy_Name" xml:space="preserve">
+    <value>Digital Research DiskCopy</value>
+  </data>
+    <data name="Digital_Research_DiskCopy_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image Digital Research DiskCopy contient un disque de type {0}</value>
+  </data>
+    <data name="Gdi_Name" xml:space="preserve">
+    <value>Image GDI Dreamcast</value>
+  </data>
+    <data name="Not_a_correct_Dreamcast_GDI_image" xml:space="preserve">
+    <value>Ce n'est pas une image GDI Dreamcast correcte</value>
+  </data>
+    <data name="Unknown_line_0_at_line_1" xml:space="preserve">
+    <value>Ligne inconnue "{0}" à la ligne {1}</value>
+  </data>
+    <data name="Found_track_0_starts_at_1_flags_2_type_3_file_4_offset_5_at_line_6" xml:space="preserve">
+    <value>Piste {0} trouvée démarre à {1} indicateurs {2} type {3} fichier {4} décalage {5} à la ligne {6}</value>
+  </data>
+    <data name="Track_size_not_a_multiple_of_sector_size" xml:space="preserve">
+    <value>La taille de la piste n'est pas un multiple de la taille du secteur</value>
+  </data>
+    <data name="Track_is_data" xml:space="preserve">
+    <value>La piste contient des données</value>
+  </data>
+    <data name="GDI_image_describes_a_disc_of_type_0" xml:space="preserve">
+    <value>L'image GDI décrit un disque de type {0}</value>
+  </data>
+    <data name="Tried_reading_a_track_that_is_not_present_in_image" xml:space="preserve">
+    <value>Tentative de lecture d'une piste qui n'est pas présente dans l'image</value>
+  </data>
+    <data name="Track_decompression_yielded_incomplete_data" xml:space="preserve">
+    <value>La décompression de la piste a produit des données incomplètes</value>
+  </data>
+    <data name="HdCopy_Name" xml:space="preserve">
+    <value>Image disque HD-Copy</value>
+  </data>
+    <data name="Detected_HD_Copy_image_with_0_tracks_and_1_sectors_per_track" xml:space="preserve">
+    <value>Image HD-Copy détectée avec {0} pistes et {1} secteurs par piste.</value>
+  </data>
+    <data name="Track_0_offset_1_size_equals_2" xml:space="preserve">
+    <value>Piste {0} offset 0x{1:x8}, taille={2:x4}</value>
+  </data>
+    <data name="Imd_Name" xml:space="preserve">
+    <value>IMD de Dunfield</value>
+  </data>
+    <data name="Invalid_sector_type_0" xml:space="preserve">
+    <value>Type de secteur {0} invalide</value>
+  </data>
+    <data name="IMD_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image IMD contient un disque de type {0}</value>
+  </data>
+    <data name="IMD_comments_0" xml:space="preserve">
+    <value>Commentaires IMD : {0}</value>
+  </data>
+    <data name="KryoFlux_Name" xml:space="preserve">
+    <value>STREAM KryoFlux</value>
+  </data>
+    <data name="Cannot_find_cyl_0_hd_0_supposing_only_top_head_was_dumped" xml:space="preserve">
+    <value>Impossible de trouver le cyl 0 hd 0, en supposant que seule la tête supérieure a été copiée</value>
+  </data>
+    <data name="Cannot_find_cyl_0_hd_1_supposing_only_bottom_head_was_dumped" xml:space="preserve">
+    <value>Impossible de trouver le cyl 0 hd 1, en supposant que seule la tête inférieure a été copiée</value>
+  </data>
+    <data name="Cannot_find_cyl_1_supposing_double_stepping" xml:space="preserve">
+    <value>Impossible de trouver le cyl 1, en supposant un pas double</value>
+  </data>
+    <data name="Arrived_end_of_disk_at_cylinder_0" xml:space="preserve">
+    <value>Fin du disque atteinte au cylindre {0}</value>
+  </data>
+    <data name="Found_timestamp_0" xml:space="preserve">
+    <value>Horodatage trouvé : {0}</value>
+  </data>
+    <data name="MaxiDisk_Name" xml:space="preserve">
+    <value>Image disque MAXI</value>
+  </data>
+    <data name="Ndif_Name" xml:space="preserve">
+    <value>Nouveau format d'image de disque Apple (NDIF)</value>
+  </data>
+    <data name="Exception_trying_to_open_image_file_0" xml:space="preserve">
+    <value>Exception lors de l'ouverture du fichier image {0}</value>
+  </data>
+    <data name="Chunks_compressed_with_KenCode_are_not_yet_supported" xml:space="preserve">
+    <value>Les blocs compressés avec KenCode ne sont pas encore pris en charge.</value>
+  </data>
+    <data name="Chunks_compressed_with_LZH_are_not_yet_supported" xml:space="preserve">
+    <value>Les blocs compressés avec LZH ne sont pas encore pris en charge.</value>
+  </data>
+    <data name="Chunks_compressed_with_StuffIt_are_not_yet_supported" xml:space="preserve">
+    <value>Les blocs compressés avec StuffIt! ne sont pas encore pris en charge.</value>
+  </data>
+    <data name="Unsupported_chunk_type_0_found" xml:space="preserve">
+    <value>Type de bloc non supporté 0x{0:X8} trouvé</value>
+  </data>
+    <data name="Segmented_images_are_not_yet_supported" xml:space="preserve">
+    <value>Les images segmentées ne sont pas encore prises en charge.</value>
+  </data>
+    <data name="Encrypted_images_are_not_yet_supported" xml:space="preserve">
+    <value>Les images chiffrées ne sont pas encore prises en charge.</value>
+  </data>
+    <data name="Nero_Name" xml:space="preserve">
+    <value>Image Nero Burning ROM</value>
+  </data>
+    <data name="Nero_version_not_recognized" xml:space="preserve">
+    <value>Version de Nero non reconnue.</value>
+  </data>
+    <data name="Found_CUES_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Bloc "CUES" trouvé, analyse de {0} octets</value>
+  </data>
+    <data name="Cuesheet_entry_0" xml:space="preserve">
+    <value>Entrée de la feuille de repères {0}</value>
+  </data>
+    <data name="Found_CUEX_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Bloc "CUEX" trouvé, analyse de {0} octets</value>
+  </data>
+    <data name="Found_DAOI_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Bloc "DAOI" trouvé, analyse de {0} octets</value>
+  </data>
+    <data name="Disc_At_Once_entry_0" xml:space="preserve">
+    <value>Entrée Disc-At-Once {0}</value>
+  </data>
+    <data name="Found_DAOX_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Bloc "DAOX" trouvé, analyse de {0} octets</value>
+  </data>
+    <data name="Found_CDTX_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Bloc "CDTX" trouvé, analyse de {0} octets</value>
+  </data>
+    <data name="CD_TEXT_entry_0" xml:space="preserve">
+    <value>Entrée CD-TEXT {0}</value>
+  </data>
+    <data name="Found_TINF_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Bloc "TINF" trouvé, analyse de {0} octets</value>
+  </data>
+    <data name="Track_at_Once_entry_0" xml:space="preserve">
+    <value>Entrée Track-at-Once {0}</value>
+  </data>
+    <data name="Found_ETNF_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Trouvé le bloc "ETNF", analyse de {0} octets</value>
+  </data>
+    <data name="Found_ETN2_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Trouvé le bloc "ETN2", analyse de {0} octets</value>
+  </data>
+    <data name="Found_SINF_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Trouvé le bloc "SINF", analyse de {0} octets</value>
+  </data>
+    <data name="Session_0_has_1_tracks" xml:space="preserve">
+    <value>La session {0} contient {1} pistes</value>
+  </data>
+    <data name="Found_MTYP_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Trouvé le bloc "MTYP", analyse de {0} octets</value>
+  </data>
+    <data name="Media_type_is_0_1" xml:space="preserve">
+    <value>Le type de support est {0} ({1})</value>
+  </data>
+    <data name="Found_DINF_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Trouvé le bloc "DINF", analyse de {0} octets</value>
+  </data>
+    <data name="Found_RELO_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Trouvé le bloc "RELO", analyse de {0} octets</value>
+  </data>
+    <data name="Found_TOCT_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>Trouvé le bloc "TOCT", analyse de {0} octets</value>
+  </data>
+    <data name="Found_END_chunk_finishing_parse" xml:space="preserve">
+    <value>Trouvé le bloc "END!", fin de l'analyse</value>
+  </data>
+    <data name="Unknown_chunk_ID_0_skipping" xml:space="preserve">
+    <value>ID de bloc "{0}" inconnu, omission...</value>
+  </data>
+    <data name="Inconsistent_track_mode_and_track_sector_size_found" xml:space="preserve">
+    <value>Mode de piste et taille du secteur de la piste incohérents. Une tentative de correction a été effectuée. Il est recommandé de copier ce disque avec un autre logiciel.</value>
+  </data>
+    <data name="Building_offset_track_and_session_maps" xml:space="preserve">
+    <value>Construction des cartes de décalage, de pistes et de sessions</value>
+  </data>
+    <data name="This_image_contains_a_track_that_is_set_to_start_outside_the_file" xml:space="preserve">
+    <value>Cette image contient une piste dont le début se situe en dehors du fichier.</value>
+  </data>
+    <data name="Breaking_track_processing_and_trying_recovery_of_information" xml:space="preserve">
+    <value>Interruption du traitement de la piste et tentative de récupération des informations.</value>
+  </data>
+    <data name="Image_corrupted_beyond_recovery_cannot_open" xml:space="preserve">
+    <value>Image corrompue au point d'être irrécupérable, impossible à ouvrir.</value>
+  </data>
+    <data name="Warning_This_image_is_missing_the_last_150_sectors" xml:space="preserve">
+    <value>Attention ! Cette image ne contient pas les 150 derniers secteurs.</value>
+  </data>
+    <data name="Nero_image_contains_a_disc_of_type_0" xml:space="preserve">
+    <value>L'image Nero contient un disque de type {0}</value>
+  </data>
+    <data name="Exception_occurred_opening_file" xml:space="preserve">
+    <value>Une exception s'est produite lors de l'ouverture du fichier.</value>
+  </data>
+    <data name="Nhdr0_Name" xml:space="preserve">
+    <value>T98-Next NHD r0 Disk Image</value>
+  </data>
+    <data name="Parallels_Name" xml:space="preserve">
+    <value>Image disque Parallels</value>
+  </data>
+    <data name="Reading_BAT" xml:space="preserve">
+    <value>Lecture du BAT</value>
+  </data>
+    <data name="Too_many_sectors_for_selected_cluster_size" xml:space="preserve">
+    <value>Trop de secteurs pour la taille de cluster sélectionnée</value>
+  </data>
+    <data name="PartClone_Name" xml:space="preserve">
+    <value>Image disque PartClone</value>
+  </data>
+    <data name="Reading_bytemap_0_bytes" xml:space="preserve">
+    <value>Lecture du bytemap {0} octets</value>
+  </data>
+    <data name="Could_not_find_partclone_BiTmAgIc_not_continuing" xml:space="preserve">
+    <value>Impossible de trouver le BiTmAgIc de partclone, arrêt...</value>
+  </data>
+    <data name="Filling_extents" xml:space="preserve">
+    <value>Remplissage des étendues</value>
+  </data>
+    <data name="Took_0_seconds_to_fill_extents" xml:space="preserve">
+    <value>Cela a pris {0} secondes pour remplir les étendues</value>
+  </data>
+    <data name="PartClone_v2_invalid_header_checksum_0_1" xml:space="preserve">
+    <value>Somme de contrôle d'en-tête partclone v0002 invalide : stockée 0x{0:X8}, calculée 0x{1:X8}</value>
+  </data>
+    <data name="PartClone_v2_unsupported_endianness_0" xml:space="preserve">
+    <value>Marqueur d'endianité partclone v0002 non pris en charge : 0x{0:X4}</value>
+  </data>
+    <data name="PartClone_v2_unexpected_cpu_bits_0" xml:space="preserve">
+    <value>Valeur inattendue de cpu_bits {0} dans partclone v0002, poursuite</value>
+  </data>
+    <data name="PartClone_v2_invalid_block_size_0" xml:space="preserve">
+    <value>Taille de bloc invalide pour partclone v0002 {0}</value>
+  </data>
+    <data name="PartClone_v2_unknown_checksum_mode_0" xml:space="preserve">
+    <value>Mode de somme de contrôle inconnu pour partclone v0002 0x{0:X2}</value>
+  </data>
+    <data name="PartClone_v2_checksum_size_mismatch_0_1" xml:space="preserve">
+    <value>La taille de la somme de contrôle de partclone v0002 ({0}) ne correspond pas au mode 0x{1:X2}</value>
+  </data>
+    <data name="PartClone_v2_blocks_per_checksum_zero" xml:space="preserve">
+    <value>blocks_per_checksum de partclone v0002 ne peut être zéro lorsqu'une somme de contrôle est activée</value>
+  </data>
+    <data name="PartClone_v2_unknown_bitmap_mode_0" xml:space="preserve">
+    <value>Mode de bitmap inconnu pour partclone v0002 0x{0:X2}</value>
+  </data>
+    <data name="PartClone_v2_bitmap_too_large_0" xml:space="preserve">
+    <value>Bitmap de partclone v0002 trop grand à charger : {0} octets</value>
+  </data>
+    <data name="PartClone_v2_short_read_bitmap" xml:space="preserve">
+    <value>Lecture incomplète lors du chargement du bitmap de partclone v0002</value>
+  </data>
+    <data name="PartClone_v2_short_read_bitmap_crc" xml:space="preserve">
+    <value>Lecture incomplète lors du chargement du CRC du bitmap de partclone v0002</value>
+  </data>
+    <data name="PartClone_v2_bitmap_crc_mismatch_0_1" xml:space="preserve">
+    <value>Mauvaise correspondance du CRC du bitmap de partclone v0002 : stocké 0x{0:X8}, calculé 0x{1:X8}</value>
+  </data>
+    <data name="Partimage_Name" xml:space="preserve">
+    <value>Image disque Partimage</value>
+  </data>
+    <data name="Support_for_multiple_volumes_not_supported" xml:space="preserve">
+    <value>La prise en charge des volumes multiples n'est pas supportée</value>
+  </data>
+    <data name="Cannot_find_MBRs" xml:space="preserve">
+    <value>Impossible de trouver les MBR</value>
+  </data>
+    <data name="Cannot_find_local_header" xml:space="preserve">
+    <value>Impossible de trouver l'en-tête locale</value>
+  </data>
+    <data name="Cannot_find_bitmap" xml:space="preserve">
+    <value>Impossible de trouver le bitmap</value>
+  </data>
+    <data name="Cannot_find_info_block" xml:space="preserve">
+    <value>Impossible de trouver le bloc d'informations</value>
+  </data>
+    <data name="Cannot_find_data_blocks" xml:space="preserve">
+    <value>Impossible de trouver les blocs de données</value>
+  </data>
+    <data name="Cannot_find_tail_Multiple_volumes_are_not_supported_or_image_is_corrupt" xml:space="preserve">
+    <value>Impossible de trouver la fin. Les volumes multiples ne sont pas supportés ou l'image est corrompue.</value>
+  </data>
+    <data name="Qcow_Name" xml:space="preserve">
+    <value>Image disque QEMU Copy-On-Write</value>
+  </data>
+    <data name="Image_size_is_too_small" xml:space="preserve">
+    <value>La taille de l'image est trop petite</value>
+  </data>
+    <data name="Cluster_size_must_be_between_512_bytes_and_64_Kbytes" xml:space="preserve">
+    <value>La taille du cluster doit être comprise entre 512 octets et 64 Koctets</value>
+  </data>
+    <data name="L2_size_must_be_between_512_bytes_and_64_Kbytes" xml:space="preserve">
+    <value>La taille L2 doit être comprise entre 512 octets et 64 Koctets</value>
+  </data>
+    <data name="Invalid_encryption_method" xml:space="preserve">
+    <value>Méthode de chiffrement invalide</value>
+  </data>
+    <data name="AES_encrypted_images_not_yet_supported" xml:space="preserve">
+    <value>Les images chiffrées AES ne sont pas encore supportées</value>
+  </data>
+    <data name="Image_is_too_large" xml:space="preserve">
+    <value>L'image est trop grande</value>
+  </data>
+    <data name="Reading_L1_table" xml:space="preserve">
+    <value>Lecture de la table L1</value>
+  </data>
+    <data name="Trying_to_read_past_L1_table_position_0_of_a_max_1" xml:space="preserve">
+    <value>Tentative de lecture au-delà de la table L1, position {0} sur un maximum de {1}</value>
+  </data>
+    <data name="Reading_L2_table_0" xml:space="preserve">
+    <value>Lecture de la table L2 n°{0}</value>
+  </data>
+    <data name="Trying_to_write_past_L1_table_position_0_of_a_max_1" xml:space="preserve">
+    <value>Tentative d'écriture au-delà de la table L1, position {0} sur un maximum de {1}</value>
+  </data>
+    <data name="Qcow2_Name" xml:space="preserve">
+    <value>Image disque QEMU Copy-On-Write v2</value>
+  </data>
+    <data name="Unknown_incompatible_features_0_enabled_not_proceeding" xml:space="preserve">
+    <value>Fonctions incompatibles inconnues {0:X} activées, aucune poursuite.</value>
+  </data>
+    <data name="Qed_Name" xml:space="preserve">
+    <value>Image disque améliorée QEMU</value>
+  </data>
+    <data name="Cluster_size_must_be_a_power_of_2" xml:space="preserve">
+    <value>La taille du cluster doit être une puissance de 2</value>
+  </data>
+    <data name="Cluster_size_must_be_between_4_Kbytes_and_64_Mbytes" xml:space="preserve">
+    <value>La taille du cluster doit être comprise entre 4 Kbytes et 64 Mbytes</value>
+  </data>
+    <data name="Table_size_must_be_a_power_of_2" xml:space="preserve">
+    <value>La taille de la table doit être une puissance de 2</value>
+  </data>
+    <data name="Table_size_must_be_between_1_and_16_clusters" xml:space="preserve">
+    <value>La taille de la table doit être comprise entre 1 et 16 clusters</value>
+  </data>
+    <data name="Image_uses_unknown_incompatible_features_0" xml:space="preserve">
+    <value>L'image utilise des fonctions incompatibles inconnues {0:X}</value>
+  </data>
+    <data name="RsIde_Name" xml:space="preserve">
+    <value>Image disque dur RS-IDE</value>
+  </data>
+    <data name="Unsupported_media_tag_0" xml:space="preserve">
+    <value>Étiquette de support non prise en charge {0}.</value>
+  </data>
+    <data name="SaveDskF_Name" xml:space="preserve">
+    <value>IBM SaveDskF</value>
+  </data>
+    <data name="Calculated_checksum_equals_0_X8_1" xml:space="preserve">
+    <value>Somme de contrôle calculée = 0x{0:X8}, {1}</value>
+  </data>
+    <data name="SaveDskF_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image SaveDskF contient un disque de type {0}</value>
+  </data>
+    <data name="SaveDskF_comments_0" xml:space="preserve">
+    <value>Commentaires SaveDskF : {0}</value>
+  </data>
+    <data name="Compressed_SaveDskF_images_are_not_supported" xml:space="preserve">
+    <value>Les images SaveDskF compressées ne sont pas prises en charge.</value>
+  </data>
+    <data name="SnatchIt_Name" xml:space="preserve">
+    <value>Software Pirates SNATCH-IT</value>
+  </data>
+    <data name="SnatchIt_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image SNATCH-IT contient un disque de type {0}</value>
+  </data>
+    <data name="SuperCardPro_Name" xml:space="preserve">
+    <value>SuperCardPro</value>
+  </data>
+    <data name="Track_header_at_0_contains_incorrect_signature" xml:space="preserve">
+    <value>L'en-tête de piste à {0} contient une signature incorrecte.</value>
+  </data>
+    <data name="Track_number_at_0_should_be_1_but_is_2" xml:space="preserve">
+    <value>Le numéro de piste à {0} devrait être {1} mais est {2}.</value>
+  </data>
+    <data name="Found_track_0_at_1" xml:space="preserve">
+    <value>Piste {0} trouvée à {1}.</value>
+  </data>
+    <data name="Found_footer_at_0" xml:space="preserve">
+    <value>Pied de page trouvé à {0}</value>
+  </data>
+    <data name="cylinders_equal_0" xml:space="preserve">
+    <value>cylindres = {0}</value>
+  </data>
+    <data name="T98_Name" xml:space="preserve">
+    <value>Image disque dur T98</value>
+  </data>
+    <data name="Sector_size_0_is_incorrect" xml:space="preserve">
+    <value>La taille du secteur {0} est incorrecte.</value>
+  </data>
+    <data name="Block_pattern_decoder_Input_data_size_0_bytes" xml:space="preserve">
+    <value>(Décodeur de motif de bloc) : Taille des données d'entrée : {0} octets</value>
+  </data>
+    <data name="Block_pattern_decoder_Processed_input_0_bytes" xml:space="preserve">
+    <value>(Décodeur de motif de bloc) : Entrée traitée : {0} octets</value>
+  </data>
+    <data name="Block_pattern_decoder_Output_data_size_0_bytes" xml:space="preserve">
+    <value>(Décodeur de motif de bloc) : Taille des données de sortie : {0} octets</value>
+  </data>
+    <data name="Block_pattern_decoder_Processed_Output_0_bytes" xml:space="preserve">
+    <value>(Décodeur de motif de bloc) : Sortie traitée : {0} octets</value>
+  </data>
+    <data name="RLE_decoder_Input_data_size_0_bytes" xml:space="preserve">
+    <value>(Décodeur RLE) : Taille des données d'entrée : {0} octets</value>
+  </data>
+    <data name="RLE_decoder_Processed_input_0_bytes" xml:space="preserve">
+    <value>(Décodeur RLE) : Entrée traitée : {0} octets</value>
+  </data>
+    <data name="RLE_decoder_Output_data_size_0_bytes" xml:space="preserve">
+    <value>(décodeur RLE): taille des données de sortie : {0} octets</value>
+  </data>
+    <data name="RLE_decoder_Processed_Output_0_bytes" xml:space="preserve">
+    <value>(décodeur RLE): sortie traitée : {0} octets</value>
+  </data>
+    <data name="Data_encoding_0_is_incorrect" xml:space="preserve">
+    <value>Le codage des données {0} est incorrect.</value>
+  </data>
+    <data name="calculated_header_crc_equals_0_X4" xml:space="preserve">
+    <value>crc d'en-tête calculé = 0x{0:X4}</value>
+  </data>
+    <data name="TeleDisk_Name" xml:space="preserve">
+    <value>Sydex TeleDisk</value>
+  </data>
+    <data name="Calculated_CRC_does_not_coincide_with_stored_one" xml:space="preserve">
+    <value>Le CRC calculé ne coïncide pas avec celui stocké.</value>
+  </data>
+    <data name="Comment_header" xml:space="preserve">
+    <value>En-tête de commentaire</value>
+  </data>
+    <data name="Calculated_CRC_equals_0_X4" xml:space="preserve">
+    <value>CRC calculé = 0x{0:X4}</value>
+  </data>
+    <data name="Comment" xml:space="preserve">
+    <value>Commentaire</value>
+  </data>
+    <data name="Image_modified_on_0" xml:space="preserve">
+    <value>Image modifiée le {0}</value>
+  </data>
+    <data name="Parsing_image" xml:space="preserve">
+    <value>Analyse de l'image</value>
+  </data>
+    <data name="No_cylinders_or_heads_found" xml:space="preserve">
+    <value>Aucun cylindre ou tête trouvé</value>
+  </data>
+    <data name="Track_follows" xml:space="preserve">
+    <value>Piste suivante</value>
+  </data>
+    <data name="Track_cylinder_0" xml:space="preserve">
+    <value>Cylindre de piste : {0}</value>
+  </data>
+    <data name="Track_head_0" xml:space="preserve">
+    <value>Tête de piste : {0}</value>
+  </data>
+    <data name="Sectors_in_track_0" xml:space="preserve">
+    <value>Secteurs dans la piste : {0}</value>
+  </data>
+    <data name="Track_header_CRC_0_X2_calculated_1_X2" xml:space="preserve">
+    <value>CRC d'en-tête de piste : 0x{0:X2} (calculé 0x{1:X2})</value>
+  </data>
+    <data name="End_of_disk_image_arrived" xml:space="preserve">
+    <value>Fin de l'image disque atteinte</value>
+  </data>
+    <data name="Total_of_0_data_sectors_for_1_bytes" xml:space="preserve">
+    <value>Total de {0} secteurs de données, soit {1} octets</value>
+  </data>
+    <data name="Sector_follows" xml:space="preserve">
+    <value>Secteur suivant</value>
+  </data>
+    <data name="AddressMark_cylinder_0" xml:space="preserve">
+    <value>Cylindre AddressMark : {0}</value>
+  </data>
+    <data name="AddressMark_head_0" xml:space="preserve">
+    <value>Tête AddressMark : {0}</value>
+  </data>
+    <data name="AddressMark_sector_number_0" xml:space="preserve">
+    <value>Numéro de secteur AddressMark : {0}</value>
+  </data>
+    <data name="Sector_size_0" xml:space="preserve">
+    <value>Taille du secteur : {0}</value>
+  </data>
+    <data name="Sector_flags_0_X2" xml:space="preserve">
+    <value>Drapeaux du secteur : 0x{0:X2}</value>
+  </data>
+    <data name="Sector_CRC_plus_headers_0_X2" xml:space="preserve">
+    <value>CRC du secteur (plus en-têtes) : 0x{0:X2}</value>
+  </data>
+    <data name="Data_size_in_image_0" xml:space="preserve">
+    <value>Taille des données (dans l'image) : {0}</value>
+  </data>
+    <data name="Data_encoding_0_X2" xml:space="preserve">
+    <value>Codage des données : 0x{0:X2}</value>
+  </data>
+    <data name="Sector_0_3_4_calculated_CRC_1_X2_differs_from_stored_CRC_2_X2" xml:space="preserve">
+    <value>Le secteur {0}:{3}:{4} a un CRC calculé 0x{1:X2} différent du CRC stocké 0x{2:X2}</value>
+  </data>
+    <data name="LBA_0" xml:space="preserve">
+    <value>LBA : {0}</value>
+  </data>
+    <data name="Sector_0_on_cylinder_1_head_2_is_duplicate_and_marked_so" xml:space="preserve">
+    <value>Le secteur {0} sur le cylindre {1} tête {2} est dupliqué, et marqué ainsi</value>
+  </data>
+    <data name="Sector_0_on_cylinder_1_head_2_is_duplicate_but_is_not_marked_so" xml:space="preserve">
+    <value>Le secteur {0} sur le cylindre {1} tête {2} est dupliqué, mais n'est pas marqué ainsi</value>
+  </data>
+    <data name="TeleDisk_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image TeleDisk contient un disque de type {0}</value>
+  </data>
+    <data name="TeleDisk_comments_0" xml:space="preserve">
+    <value>Commentaires TeleDisk : {0}</value>
+  </data>
+    <data name="Udif_Name" xml:space="preserve">
+    <value>Apple Universal Disk Image Format</value>
+  </data>
+    <data name="Unable_to_find_UDIF_signature" xml:space="preserve">
+    <value>Impossible de trouver la signature UDIF.</value>
+  </data>
+    <data name="Found_obsolete_UDIF_format" xml:space="preserve">
+    <value>Format UDIF obsolète trouvé.</value>
+  </data>
+    <data name="Reading_resource_fork" xml:space="preserve">
+    <value>Lecture du fork de ressources.</value>
+  </data>
+    <data name="Image_resource_fork_doesnt_contain_UDIF_block_chunks" xml:space="preserve">
+    <value>Le fork de ressources de l'image ne contient pas de blocs UDIF. Veuillez créer un problème et nous l'envoyer.</value>
+  </data>
+    <data name="Reading_property_list" xml:space="preserve">
+    <value>Lecture de la liste des propriétés.</value>
+  </data>
+    <data name="Could_not_parse_property_list" xml:space="preserve">
+    <value>Impossible d'analyser la liste des propriétés.</value>
+  </data>
+    <data name="Parsing_property_list" xml:space="preserve">
+    <value>Analyse de la liste des propriétés.</value>
+  </data>
+    <data name="Could_not_retrieve_resource_fork" xml:space="preserve">
+    <value>Impossible de récupérer le fork de ressources.</value>
+  </data>
+    <data name="Could_not_retrieve_block_chunks_array" xml:space="preserve">
+    <value>Impossible de récupérer le tableau des morceaux de blocs.</value>
+  </data>
+    <data name="Could_not_retrieve_Name" xml:space="preserve">
+    <value>Impossible de récupérer le nom</value>
+  </data>
+    <data name="Could_not_retrieve_Data" xml:space="preserve">
+    <value>Impossible de récupérer les données</value>
+  </data>
+    <data name="This_image_needs_the_resource_fork_to_work" xml:space="preserve">
+    <value>Cette image nécessite le fork de ressources pour fonctionner.</value>
+  </data>
+    <data name="Could_not_retrieve_block_chunks" xml:space="preserve">
+    <value>Impossible de récupérer les morceaux de blocs. Veuillez créer un problème et nous l'envoyer.</value>
+  </data>
+    <data name="Chunks_compressed_with_lzfse_are_not_yet_supported" xml:space="preserve">
+    <value>Les morceaux compressés avec lzfse ne sont pas encore pris en charge.</value>
+  </data>
+    <data name="zlib_exception_on_chunk_starting_at_sector_0" xml:space="preserve">
+    <value>Exception zlib sur le morceau commençant au secteur {0}</value>
+  </data>
+    <data name="Tried_to_rewind_this_format_not_supported" xml:space="preserve">
+    <value>Tentative de rembobinage lors de l'écriture, non supportée par ce format</value>
+  </data>
+    <data name="UkvFdi_Name" xml:space="preserve">
+    <value>Spectrum Floppy Disk Image</value>
+  </data>
+    <data name="Vdi_Name" xml:space="preserve">
+    <value>VirtualBox Disk Image</value>
+  </data>
+    <data name="Support_for_image_type_0_not_yet_implemented" xml:space="preserve">
+    <value>Le support du type d'image {0} n'est pas encore implémenté</value>
+  </data>
+    <data name="Reading_Image_Block_Map" xml:space="preserve">
+    <value>Lecture de la carte des blocs d'image</value>
+  </data>
+    <data name="Reading_Image_Block_Map_took_0_ms" xml:space="preserve">
+    <value>La lecture de la carte des blocs d'image a duré {0} ms</value>
+  </data>
+    <data name="Vhd_Name" xml:space="preserve">
+    <value>Virtual PC</value>
+  </data>
+    <data name="Header_checksum_equals_0_X8_calculated_equals_1_X8" xml:space="preserve">
+    <value>Somme de contrôle de l'en-tête = 0x{0:X8}, calculée = 0x{1:X8}</value>
+  </data>
+    <data name="VirtualPC_plugin_Both_header_and_footer_are_corrupt_image_cannot_be_opened" xml:space="preserve">
+    <value>(Extension Virtual PC) : L'en-tête et le pied de page sont corrompus, l'image ne peut pas être ouverte.</value>
+  </data>
+    <data name="VirtualPC_plugin_Unknown_image_type_0_found" xml:space="preserve">
+    <value>(Extension Virtual PC) : Type d'image {0} inconnu trouvé. Veuillez soumettre un bug avec une image d'exemple.</value>
+  </data>
+    <data name="VirtualBox_for_unknown_OS_0" xml:space="preserve">
+    <value>VirtualBox pour le système d'exploitation inconnu "{0}"</value>
+  </data>
+    <data name="Unknown_version_0_X8" xml:space="preserve">
+    <value>Version inconnue 0x{0:X8}</value>
+  </data>
+    <data name="_5_6_or_7" xml:space="preserve">
+    <value>5, 6 ou 7</value>
+  </data>
+    <data name="Virtual_PC_for_unknown_OS_0" xml:space="preserve">
+    <value>Virtual PC pour le système d'exploitation inconnu "{0}"</value>
+  </data>
+    <data name="Unknown_application_0" xml:space="preserve">
+    <value>Application inconnue "{0}"</value>
+  </data>
+    <data name="Dynamic_header_checksum_equals_0_X8_calculated_1_X8" xml:space="preserve">
+    <value>Somme de contrôle d'en-tête dynamique = 0x{0:X8}, calculée = 0x{1:X8}</value>
+  </data>
+    <data name="Filling_the_BAT_took_0_seconds" xml:space="preserve">
+    <value>Le remplissage du BAT a pris {0} secondes</value>
+  </data>
+    <data name="Bitmap_is_0_sectors" xml:space="preserve">
+    <value>La carte de bits fait {0} secteurs</value>
+  </data>
+    <data name="Unsupported_protocol_classified_found_in_URI_parent_path_0" xml:space="preserve">
+    <value>Protocole classifié non supporté trouvé dans le chemin parent d'URI : "{0}"</value>
+  </data>
+    <data name="Possible_parent_path_0" xml:space="preserve">
+    <value>Chemin parent possible : "{0}"</value>
+  </data>
+    <data name="VirtualPC_plugin_Cannot_find_parent_file_for_differencing_disk_image" xml:space="preserve">
+    <value>(Extension Virtual PC) : Impossible de trouver le fichier parent pour l'image disque différentielle</value>
+  </data>
+    <data name="VirtualPC_plugin_Cannot_find_parent_image_filter" xml:space="preserve">
+    <value>(Extension Virtual PC) : Impossible de trouver le filtre d'image parent</value>
+  </data>
+    <data name="VirtualPC_plugin_Parent_image_is_not_a_Virtual_PC_disk_image" xml:space="preserve">
+    <value>(Extension Virtual PC) : L'image parent n'est pas une image disque Virtual PC</value>
+  </data>
+    <data name="VirtualPC_plugin_Error_0_opening_parent_disk_image" xml:space="preserve">
+    <value>(Extension Virtual PC) : Erreur {0} lors de l'ouverture de l'image disque parent</value>
+  </data>
+    <data name="VirtualPC_plugin_Parent_image_is_of_different_size" xml:space="preserve">
+    <value>(Extension Virtual PC) : L'image parent a une taille différente</value>
+  </data>
+    <data name="VirtualPC_plugin_Deprecated_image_type_found" xml:space="preserve">
+    <value>(Extension Virtual PC) : Type d'image obsolète trouvé. Veuillez soumettre un bug avec une image d'exemple.</value>
+  </data>
+    <data name="VirtualPC_plugin_Invalid_dynamic_disk_header_magic" xml:space="preserve">
+    <value>(Extension Virtual PC) : Magie d'en-tête de disque dynamique invalide, l'image ne peut pas être ouverte.</value>
+  </data>
+    <data name="VirtualPC_plugin_Invalid_block_size_0" xml:space="preserve">
+    <value>(Extension Virtual PC) : Taille de bloc {0} invalide.</value>
+  </data>
+    <data name="VirtualPC_plugin_Block_allocation_table_is_too_small_for_disk_size" xml:space="preserve">
+    <value>(Extension Virtual PC) : La table d'allocation de blocs est trop petite pour la taille du disque.</value>
+  </data>
+    <data name="Vhdx_Name" xml:space="preserve">
+    <value>Microsoft VHDX</value>
+  </data>
+    <data name="VHDX_header_not_found" xml:space="preserve">
+    <value>En-tête VHDX non trouvé</value>
+  </data>
+    <data name="Parallels_unsupported_version_0" xml:space="preserve">
+    <value>Version d'image Parallels {0} non prise en charge.</value>
+  </data>
+    <data name="Parallels_invalid_cluster_size_0" xml:space="preserve">
+    <value>Taille de cluster invalide de {0} secteurs.</value>
+  </data>
+    <data name="Parallels_BAT_is_too_small_for_the_disk_size" xml:space="preserve">
+    <value>La table d'allocation de blocs est trop petite pour la taille du disque.</value>
+  </data>
+    <data name="Vhdx_Block_size_option" xml:space="preserve">
+    <value>Taille de bloc, puissance de 2 entre 1 MiB et 256 MiB. 0 la choisit en fonction de la taille du disque, comme QEMU le fait.</value>
+  </data>
+    <data name="Parent_candidate_0_is_not_the_parent" xml:space="preserve">
+    <value>Le candidat parent {0} n'est pas le parent, son GUID d'écriture de données ne correspond pas.</value>
+  </data>
+    <data name="Parent_candidate_0_has_a_different_sector_size" xml:space="preserve">
+    <value>Le candidat parent {0} a une taille de secteur logique différente.</value>
+  </data>
+    <data name="VHDX_unsupported_version_0" xml:space="preserve">
+    <value>Version VHDX {0} non prise en charge.</value>
+  </data>
+    <data name="VHDX_invalid_block_size_0" xml:space="preserve">
+    <value>Taille de bloc {0} invalide, elle doit être une puissance de deux entre 1 MiB et 256 MiB.</value>
+  </data>
+    <data name="VHDX_invalid_sector_sizes_logical_0_physical_1" xml:space="preserve">
+    <value>Tailles de secteur invalides, logique {0} et physique {1}, elles doivent être 512 ou 4096.</value>
+  </data>
+    <data name="VHDX_invalid_virtual_disk_size_0" xml:space="preserve">
+    <value>Taille de disque virtuel invalide {0}.</value>
+  </data>
+    <data name="VHDX_block_0_has_reserved_bits_set_1" xml:space="preserve">
+    <value>Le bloc {0} a des bits réservés activés (0x{1:X16}).</value>
+  </data>
+    <data name="VHDX_block_0_has_reserved_state_1" xml:space="preserve">
+    <value>Le bloc {0} a un état réservé {1}.</value>
+  </data>
+    <data name="VHDX_log_is_invalid_offset_0_length_1_version_2" xml:space="preserve">
+    <value>Le journal de l'image est invalide (décalage {0}, longueur {1}, version {2}), impossible de le rejouer.</value>
+  </data>
+    <data name="VHDX_log_has_no_valid_entries_nothing_to_replay" xml:space="preserve">
+    <value>Le journal de l'image n'a aucune entrée valide, rien à rejouer.</value>
+  </data>
+    <data name="VHDX_file_is_shorter_than_its_log_says_it_has_been_truncated" xml:space="preserve">
+    <value>Le fichier image est plus court que ce que indique son journal, il a été tronqué.</value>
+  </data>
+    <data name="Replayed_0_VHDX_log_entries_up_to_sequence_1" xml:space="preserve">
+    <value>{0} entrées du journal rejouées, jusqu'à la séquence {1}.</value>
+  </data>
+    <data name="VHDX_region_table_not_found" xml:space="preserve">
+    <value>Table de région VHDX non trouvée</value>
+  </data>
+    <data name="Found_unsupported_and_required_region_Guid_0_not_proceeding_with_image" xml:space="preserve">
+    <value>GUID de région {0} trouvé, non pris en charge et requis, aucune poursuite avec l'image.</value>
+  </data>
+    <data name="BAT_not_found_cannot_continue" xml:space="preserve">
+    <value>BAT non trouvé, impossible de continuer.</value>
+  </data>
+    <data name="Metadata_not_found_cannot_continue" xml:space="preserve">
+    <value>Métadonnées non trouvées, impossible de continuer.</value>
+  </data>
+    <data name="Found_unsupported_and_required_metadata_Guid_0_not_proceeding_with_image" xml:space="preserve">
+    <value>GUID de métadonnées {0} trouvé, non pris en charge et requis, aucune poursuite avec l'image.</value>
+  </data>
+    <data name="File_parameters_not_found" xml:space="preserve">
+    <value>Paramètres du fichier non trouvés.</value>
+  </data>
+    <data name="Virtual_disk_size_not_found" xml:space="preserve">
+    <value>Taille du disque virtuel non trouvée.</value>
+  </data>
+    <data name="Logical_sector_size_not_found" xml:space="preserve">
+    <value>Taille du secteur logique non trouvée.</value>
+  </data>
+    <data name="Physical_sector_size_not_found" xml:space="preserve">
+    <value>Taille du secteur physique non trouvée.</value>
+  </data>
+    <data name="Found_unsupported_and_required_parent_locator_type_0_not_proceeding_with_image" xml:space="preserve">
+    <value>Type de localisateur parent {0} trouvé, non pris en charge et requis, aucune poursuite avec l'image.</value>
+  </data>
+    <data name="Parent_locator_not_found" xml:space="preserve">
+    <value>Localisateur parent non trouvé.</value>
+  </data>
+    <data name="Image_is_differential_but_parent_cannot_be_opened" xml:space="preserve">
+    <value>L'image est différentielle mais le parent ne peut pas être ouvert.</value>
+  </data>
+    <data name="Reading_Sector_Bitmap" xml:space="preserve">
+    <value>Lecture du bitmap de secteur</value>
+  </data>
+    <data name="Unsupported_sector_bitmap_block_flags_0_found_not_proceeding" xml:space="preserve">
+    <value>Drapeaux de bloc bitmap de secteur non pris en charge (0x{0:X16}) trouvés, aucune poursuite.</value>
+  </data>
+    <data name="Virtual98_Name" xml:space="preserve">
+    <value>Image disque Virtual98</value>
+  </data>
+    <data name="VMware_Name" xml:space="preserve">
+    <value>Image disque VMware</value>
+  </data>
+    <data name="Name_of_adapter_type" xml:space="preserve">
+    <value>Nom du type d'adaptateur. Valeurs possibles : ide, lsilogic, buslogic, legacyESX.</value>
+  </data>
+    <data name="VDMK_hardware_version" xml:space="preserve">
+    <value>Version matérielle VDMK.</value>
+  </data>
+    <data name="VMware_SupportedOptions_Use_sparse_extents" xml:space="preserve">
+    <value>Utiliser des étendues sparses.</value>
+  </data>
+    <data name="Split_data_file_at_2GiB" xml:space="preserve">
+    <value>Diviser le fichier de données à 2 GiB.</value>
+  </data>
+    <data name="Please_open_VMDK_descriptor" xml:space="preserve">
+    <value>Veuillez ouvrir le descripteur VMDK.</value>
+  </data>
+    <data name="Not_a_descriptor" xml:space="preserve">
+    <value>Ce n'est pas un descripteur.</value>
+  </data>
+    <data name="Did_not_find_any_extent" xml:space="preserve">
+    <value>Aucun étendue trouvé</value>
+  </data>
+    <data name="Raw_device_image_files_are_not_supported" xml:space="preserve">
+    <value>Les fichiers d'image de périphérique bruts ne sont pas pris en charge, essayez d'accéder directement au périphérique.</value>
+  </data>
+    <data name="Dunno_how_to_handle_0_extents" xml:space="preserve">
+    <value>Je ne sais pas comment gérer les extents « {0} ».</value>
+  </data>
+    <data name="Extent_file_0_not_found" xml:space="preserve">
+    <value>Fichier d'extent {0} introuvable.</value>
+  </data>
+    <data name="Cannot_access_NOACCESS_extents" xml:space="preserve">
+    <value>Impossible d'accéder aux extents NOACCESS 😉.</value>
+  </data>
+    <data name="Extent_0_is_too_small" xml:space="preserve">
+    <value>L'extent {0} est trop petit.</value>
+  </data>
+    <data name="_0_is_not_an_VMware_extent" xml:space="preserve">
+    <value>{0} n'est pas un extent VMware.</value>
+  </data>
+    <data name="Extent_contains_incorrect_number_of_sectors_0_1_were_expected" xml:space="preserve">
+    <value>L'extent contient un nombre incorrect de secteurs, {0}. {1} étaient attendus</value>
+  </data>
+    <data name="Compressed_extents_are_not_yet_supported" xml:space="preserve">
+    <value>Les extents compressés ne sont pas encore pris en charge.</value>
+  </data>
+    <data name="Invalid_stream_optimized_footer" xml:space="preserve">
+    <value>Pied d'extent optimisé pour le flux invalide.</value>
+  </data>
+    <data name="Error_decompressing_grain_at_sector_0" xml:space="preserve">
+    <value>Erreur lors de la décompression du grain au secteur {0}.</value>
+  </data>
+    <data name="Unsupported_SESPARSE_extent_parameters" xml:space="preserve">
+    <value>Paramètres d'extent SESPARSE non pris en charge.</value>
+  </data>
+    <data name="SESPARSE_extent_is_dirty_journal_replay_is_not_supported" xml:space="preserve">
+    <value>L'extent SESPARSE est sale, la relecture de son journal n'est pas prise en charge.</value>
+  </data>
+    <data name="Invalid_grain_table_entry_0" xml:space="preserve">
+    <value>Entrée de table de grains invalide 0x{0:X16}.</value>
+  </data>
+    <data name="There_are_sparse_extents_but_there_is_no_header_to_find_the_grain_tables_cannot_proceed"
+          xml:space="preserve">
+    <value>Il existe des extents dispersés mais aucune en-tête pour trouver les tables de grains, impossible de continuer.</value>
+  </data>
+    <data name="Some_error_occurred_setting_GD_sizes" xml:space="preserve">
+    <value>Une erreur s'est produite lors du réglage des tailles GD</value>
+  </data>
+    <data name="_0_sectors_in_1_grains_in_2_tables" xml:space="preserve">
+    <value>{0} secteurs dans {1} grains dans {2} tables</value>
+  </data>
+    <data name="Reading_grain_directory" xml:space="preserve">
+    <value>Lecture du répertoire de grains</value>
+  </data>
+    <data name="Reading_grain_tables" xml:space="preserve">
+    <value>Lecture des tables de grains</value>
+  </data>
+    <data name="Cannot_find_parent_0" xml:space="preserve">
+    <value>Impossible de trouver le parent « {0} ».</value>
+  </data>
+    <data name="Error_0_opening_parent_1" xml:space="preserve">
+    <value>Erreur {0} lors de l'ouverture du parent « {1} ».</value>
+  </data>
+    <data name="Invalid_adapter_type_0" xml:space="preserve">
+    <value>Type d'adaptateur invalide {0}</value>
+  </data>
+    <data name="Invalid_value_for_hwversion_option" xml:space="preserve">
+    <value>Valeur invalide pour l'option hwversion</value>
+  </data>
+    <data name="Splitted_images_not_yet_implemented" xml:space="preserve">
+    <value>Les images découpées ne sont pas encore implémentées</value>
+  </data>
+    <data name="Invalid_value_for_sparse_option" xml:space="preserve">
+    <value>Valeur invalide pour l'option sparse</value>
+  </data>
+    <data name="Sparse_images_not_yet_implemented" xml:space="preserve">
+    <value>Les images disperses ne sont pas encore implémentées</value>
+  </data>
+    <data name="WCDiskImage_Name" xml:space="preserve">
+    <value>image disque d2f</value>
+  </data>
+    <data name="Detected_WC_DISK_IMAGE_with_0_heads_1_tracks_and_2_sectors_per_track" xml:space="preserve">
+    <value>Image WC DISK détectée avec {0} têtes, {1} pistes et {2} secteurs par piste.</value>
+  </data>
+    <data name="Extra_track_1_head_0_present_reading" xml:space="preserve">
+    <value>Piste supplémentaire 1 (tête 0) présente, lecture</value>
+  </data>
+    <data name="Extra_track_1_head_1_present_reading" xml:space="preserve">
+    <value>Piste supplémentaire 1 (tête 1) présente, lecture</value>
+  </data>
+    <data name="Extra_track_2_head_0_present_reading" xml:space="preserve">
+    <value>Piste supplémentaire 2 (tête 0) présente, lecture</value>
+  </data>
+    <data name="Extra_track_2_head_1_present_reading" xml:space="preserve">
+    <value>Piste supplémentaire 2 (tête 1) présente, lecture</value>
+  </data>
+    <data name="Comment_present_reading" xml:space="preserve">
+    <value>Commentaire présent, lecture</value>
+  </data>
+    <data name="Invalid_sector_type_0_encountered" xml:space="preserve">
+    <value>Type de secteur '{0}' invalide rencontré</value>
+  </data>
+    <data name="Directory_listing_present_reading" xml:space="preserve">
+    <value>Liste du répertoire présente, lecture</value>
+  </data>
+    <data name="reading_bad_sector_0_1_2_3" xml:space="preserve">
+    <value>lecture du secteur défectueux {0} ({1},{2},{3})</value>
+  </data>
+    <data name="Unexpected_sector_encountered_Found_CHS_0_1_2_but_expected_3_4_5" xml:space="preserve">
+    <value>Secteur inattendu rencontré. CHS trouvé {0},{1},{2} mais attendu {3},{4},{5}</value>
+  </data>
+    <data name="CHS_0_1_2_CRC_mismatch_stored_CRC_3_X4_calculated_CRC_4_X4" xml:space="preserve">
+    <value>CHS {0},{1},{2} : incohérence CRC : CRC stocké=0x{3:x4}, CRC calculé=0x{4:x4}</value>
+  </data>
+    <data name="ZZZRawImage_Name" xml:space="preserve">
+    <value>Image disque brute</value>
+  </data>
+    <data name="Found_media_tag_0" xml:space="preserve">
+    <value>Étiquette de support {0} trouvée</value>
+  </data>
+    <data name="Raw_disk_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image disque brute contient un disque de type {0}</value>
+  </data>
+    <data name="The_specified_sector_size_does_not_correspond_with_the_requested_image_extension" xml:space="preserve">
+    <value>La taille de secteur spécifiée ne correspond pas à l'extension d'image demandée.</value>
+  </data>
+    <data name="Cannot_write_a_Mode_2_sector_to_an_ISO_image" xml:space="preserve">
+    <value>Impossible d'écrire un secteur Mode 2 dans une image ISO.</value>
+  </data>
+    <data name="Found_Aaru_Metadata_block_at_position_0" xml:space="preserve">
+    <value>Bloc de métadonnées Aaru trouvé à la position {0}</value>
+  </data>
+    <data name="Exception_0_processing_Aaru_Metadata_block" xml:space="preserve">
+    <value>Exception {0} lors du traitement du bloc de métadonnées Aaru</value>
+  </data>
+    <data name="Writing_Aaru_Metadata_block_to_position_0" xml:space="preserve">
+    <value>Écriture du bloc de métadonnées Aaru à la position {0}</value>
+  </data>
+    <data name="A2R_Name" xml:space="preserve">
+    <value>A2R</value>
+  </data>
+    <data name="Invalid_block_size" xml:space="preserve">
+        <value>Taille de bloc invalide.</value>
+    </data>
+    <data name="Invalid_value_for_dynamic_option" xml:space="preserve">
+        <value>Valeur invalide pour l'option dynamique.</value>
+    </data>
+    <data name="Block_size_too_small_for_number_of_sectors" xml:space="preserve">
+        <value>Taille de bloc trop petite pour le nombre de secteurs, essayez une valeur plus grande.</value>
+    </data>
+    <data name="Create_a_dynamic_image" xml:space="preserve">
+        <value>Créer une image dynamique, les secteurs vides sont ignorés</value>
+    </data>
+    <data name="Vhd_Block_size_Must_be_a_power_of_2" xml:space="preserve">
+        <value>Taille de bloc. Doit être une puissance de 2. Seuls 2 MiB et 512 KiB sont pris en charge par VirtualPC</value>
+    </data>
+    <data name="Negative_sectors_are_not_supported" xml:space="preserve">
+        <value>Les secteurs négatifs ne sont pas supportés.</value>
+    </data>
+    <data name="Overflow_sectors_are_not_supported" xml:space="preserve">
+        <value>Les secteurs en dépassement ne sont pas supportés.</value>
+    </data>
+    <data name="HxCStream_Name" xml:space="preserve">
+        <value>HxCStream</value>
+    </data>
+    <data name="UltraISO_disc_image" xml:space="preserve">
+        <value>Image disque UltraISO</value>
+    </data>
+    <data name="PowerISO_disc_image" xml:space="preserve">
+        <value>Image disque PowerISO</value>
+    </data>
+    <data name="Easy_CD_Creator_disc_image" xml:space="preserve">
+        <value>Image disque Easy CD Creator</value>
+    </data>
+    <data name="WinOnCD_disc_image" xml:space="preserve">
+        <value>Image disque WinOnCD</value>
+    </data>
+    <data name="Redumper_Name" xml:space="preserve">
+        <value>Copie brute DVD Redumper</value>
+    </data>
+    <data name="Redumper_disc_image" xml:space="preserve">
+        <value>Image disque DVD brute Redumper</value>
+    </data>
+    <data name="Ewf_Name" xml:space="preserve">
+        <value>Expert Witness Format (EWF)</value>
+    </data>
+    <data name="Ewf_Identify_Signature_0" xml:space="preserve">
+        <value>Signature: {0}</value>
+    </data>
+    <data name="MagicIso_disc_image" xml:space="preserve">
+        <value>Image de disque UIF MagicISO</value>
+    </data>
+    <data name="MagicIso_bbis_signature_not_found" xml:space="preserve">
+        <value>Signature du pied de page UIF de MagicISO non trouvée.</value>
+    </data>
+    <data name="MagicIso_blhr_signature_not_found" xml:space="preserve">
+        <value>En-tête de liste de blocs BLHR UIF de MagicISO introuvable.</value>
+    </data>
+    <data name="MagicIso_password_protected_images_are_not_supported" xml:space="preserve">
+        <value>Les images UIF MagicISO protégées par mot de passe ne sont pas prises en charge.</value>
+    </data>
+    <data name="MagicIso_unsupported_image_type_0" xml:space="preserve">
+        <value>Le type d'image UIF MagicISO {0} n'est pas pris en charge.</value>
+    </data>
+    <data name="MagicIso_unsupported_block_type_0" xml:space="preserve">
+        <value>Le type de bloc UIF MagicISO {0} n'est pas pris en charge.</value>
+    </data>
+    <data name="MagicIso_NRG_trailer_not_found" xml:space="preserve">
+        <value>L'ancre NRG n'a pas été trouvée dans l'image UIF de MagicISO.</value>
+    </data>
+    <data name="MagicIso_NRG_trailer_has_no_tracks" xml:space="preserve">
+        <value>Le trailer NRG intégré dans l'image UIF de MagicISO ne contient aucune piste.</value>
+    </data>
+    <data name="Verifying_NDIF_image_CRC" xml:space="preserve">
+        <value>[slateblue1]Vérification du CRC de l'image NDIF…[/]</value>
+    </data>
+    <data name="NDIF_CRC_mismatch_expected_0_got_1" xml:space="preserve">
+        <value>Mauvaise correspondance du CRC de l'image NDIF : attendu 0x{0:X7}, obtenu 0x{1:X7}</value>
+    </data>
+    <data name="TheDuplicator_Name" xml:space="preserve">
+        <value>Image disque The Duplicator</value>
+    </data>
+    <data name="Detected_TheDuplicator_image_with_CHS_equals_0_1_2" xml:space="preserve">
+        <value>Image The Duplicator détectée avec C/H/S = {0}/{1}/{2}.</value>
+    </data>
+    <data name="TheDuplicator_header_version_0_media_1_unknown_2" xml:space="preserve">
+        <value>En-tête de The Duplicator : version={0}, support={1}, inconnu={2}.</value>
+    </data>
+    <data name="TheDuplicator_cylinder_0_flags_1_start_2_cksum_3_filler_4" xml:space="preserve">
+        <value>Cylindre {0} de The Duplicator : flags=0x{1:X4}, start=0x{2:X4}, cksum=0x{3:X4}, filler=0x{4:X2}.</value>
+    </data>
+    <data name="Qrst_Name" xml:space="preserve">
+        <value>Image disque Quick Release Sector Transfer</value>
+    </data>
+    <data name="Detected_QRST_image_with_CHS_equals_0_1_2" xml:space="preserve">
+        <value>Image QRST détectée avec C/H/S = {0}/{1}/{2}.</value>
+    </data>
+    <data name="Qrst_V5_images_are_not_supported" xml:space="preserve">
+        <value>Les images QRST V5 (compressées PKWARE) ne sont pas prises en charge.</value>
+    </data>
+    <data name="Qrst_V5_requires_native_decompressor" xml:space="preserve">
+        <value>Les images QRST V5 (compressées PKWARE) nécessitent la bibliothèque de décompression native.</value>
+    </data>
+    <data name="Qrst_V5_decompression_yielded_incomplete_data" xml:space="preserve">
+        <value>La décompression QRST V5 a produit des données incomplètes.</value>
+    </data>
+    <data name="Qrst_track_decompression_yielded_incomplete_data" xml:space="preserve">
+        <value>La décompression de la piste QRST a produit des données incomplètes.</value>
+    </data>
+    <data name="Invalid_DPM" xml:space="preserve">
+        <value>Mesure de position de données invalide.</value>
+    </data>
+    <data name="CSO_ZSO_Name" xml:space="preserve">
+        <value>Image disque compressée CSO/ZSO</value>
+    </data>
+    <data name="CSO_Name" xml:space="preserve">
+        <value>ISO9660 compressé en Deflate (CSO)</value>
+    </data>
+    <data name="CSO_Format" xml:space="preserve">
+        <value>ISO compressé de BOOSTER (CSO)</value>
+    </data>
+    <data name="ZSO_Name" xml:space="preserve">
+        <value>ISO9660 compressé en Lz4 (ZSO)</value>
+    </data>
+    <data name="ZSO_Format" xml:space="preserve">
+        <value>ISO compressé de codestation (ZSO)</value>
+    </data>
+    <data name="Hidden_track_must_be_same_type_as_first_track" xml:space="preserve">
+    <value>La piste cachée doit être du même type que la première piste pour être stockée dans une feuille CUE.</value>
+  </data>
+    <data name="Hidden_track_must_be_followed_by_first_track" xml:space="preserve">
+    <value>La piste cachée doit être immédiatement suivie par la première piste de la première session.</value>
+  </data>
+  <data name="Hidden_track_must_start_at_first_sector" xml:space="preserve">
+    <value>La piste cachée doit commencer au premier secteur du disque.</value>
+  </data>
+    <data name="Found_hidden_track_of_0_sectors_before_first_track" xml:space="preserve">
+    <value>Piste cachée de {0} secteurs trouvée avant la première piste</value>
+  </data>
+    <data name="Backing_filename_is_outside_the_header" xml:space="preserve">
+    <value>Le nom du fichier de sauvegarde est en dehors de l'en-tête de l'image</value>
+  </data>
+    <data name="Backing_filename_is_too_long" xml:space="preserve">
+    <value>Le nom du fichier de sauvegarde est trop long</value>
+  </data>
+    <data name="Cannot_find_backing_file_0" xml:space="preserve">
+    <value>Impossible de trouver le fichier de sauvegarde {0}</value>
+  </data>
+    <data name="Error_0_opening_backing_file_1" xml:space="preserve">
+    <value>Erreur {0} lors de l'ouverture du fichier de sauvegarde {1}</value>
+  </data>
+    <data name="Too_many_nested_backing_files" xml:space="preserve">
+    <value>Trop de fichiers de sauvegarde imbriqués, la chaîne de sauvegarde peut former une boucle</value>
+  </data>
+    <data name="Backing_file_0" xml:space="preserve">
+    <value>Fichier de sauvegarde : {0}</value>
+  </data>
+    <data name="Backing_file_format_not_recognized_reading_as_raw" xml:space="preserve">
+    <value>Format du fichier de sauvegarde non reconnu, lecture brute</value>
+  </data>
+    <data name="Header_extension_too_large" xml:space="preserve">
+    <value>Extension d'en-tête trop grande</value>
+  </data>
+    <data name="Backing_format_name_too_long" xml:space="preserve">
+    <value>Nom du format de sauvegarde trop long</value>
+  </data>
+    <data name="Backing_format_0" xml:space="preserve">
+    <value>Format de sauvegarde : {0}</value>
+  </data>
+    <data name="Track_0_starts_at_1_after_the_lead_out_at_2" xml:space="preserve">
+    <value>Piste {0} commence au secteur {1}, après le lead-out au secteur {2}. Le disque ne respecte pas la spécification CD, récupération du maximum de données possibles.</value>
+  </data>
+    <data name="Track_0_has_no_data_in_the_image_ignoring_it" xml:space="preserve">
+    <value>La piste {0} n'a aucune donnée dans l'image, elle est ignorée.</value>
+  </data>
+    <data name="Track_0_goes_past_the_end_of_the_image_truncating_it_to_1" xml:space="preserve">
+    <value>La piste {0} dépasse la fin de l'image, elle est tronquée à {1} secteurs.</value>
+  </data>
+    <data name="Session_0_repeats_track_1_ignoring_it" xml:space="preserve">
+    <value>Session {0} répète la piste {1}. Le disque ne respecte pas la spécification CD, la piste répétée est ignorée.</value>
+  </data>
+    <data name="Track_0_is_shorter_than_its_indexes_image_only_holds_1_sectors" xml:space="preserve">
+    <value>La piste {0} est plus courte que ses index, l'image ne contient que {1} secteurs de celle-ci. Le disque ne respecte pas la spécification CD.</value>
+  </data>
+    <data name="Track_0_goes_past_the_lead_out_extending_it_to_1" xml:space="preserve">
+    <value>La piste {0} dépasse le lead-out dans l'image, elle est étendue à {1} secteurs.</value>
+  </data>
+    <data name="Data_files_are_shorter_than_the_header_says" xml:space="preserve">
+    <value>Les fichiers de données sont plus courts que ce qu'indique l'en-tête.</value>
+  </data>
+    <data name="Aff_Name" xml:space="preserve">
+    <value>Format forensique avancé (AFF)</value>
+  </data>
+    <data name="Aff_Image_does_not_declare_a_page_size" xml:space="preserve">
+    <value>L'image ne déclare pas de taille de page.</value>
+  </data>
+    <data name="Aff_Cannot_decompress_page" xml:space="preserve">
+    <value>Impossible de décompresser la page.</value>
+  </data>
+    <data name="Aff_Unknown_page_compression_0" xml:space="preserve">
+    <value>Algorithme de compression de page inconnu 0x{0:X2}.</value>
+  </data>
+    <data name="Aff_Cannot_find_raw_data_file_0" xml:space="preserve">
+    <value>Impossible de trouver le fichier de données brutes {0}.</value>
+  </data>
+    <data name="Forensic_case_number_0" xml:space="preserve">
+    <value>Numéro de cas : {0}</value>
+  </data>
+    <data name="Aff4_Name" xml:space="preserve">
+    <value>Format forensique avancé 4 (AFF4)</value>
+  </data>
+    <data name="Aff4_Cannot_decompress_chunk" xml:space="preserve">
+    <value>Impossible de décompresser le bloc.</value>
+  </data>
+    <data name="Aff4_Cannot_read_chunk_0" xml:space="preserve">
+    <value>Impossible de lire le bloc {0}.</value>
+  </data>
+    <data name="Aff4_Cannot_parse_metadata" xml:space="preserve">
+    <value>Impossible d'analyser les métadonnées du conteneur.</value>
+  </data>
+    <data name="Aff4_Container_does_not_hold_a_disk_image" xml:space="preserve">
+    <value>Le conteneur ne contient pas d'image disque.</value>
+  </data>
+    <data name="Aff4_Cannot_read_map_0" xml:space="preserve">
+    <value>Impossible de lire la carte {0}.</value>
+  </data>
+    <data name="Aff4_Stream_0_is_not_in_this_container" xml:space="preserve">
+    <value>Le flux {0} n'est pas dans ce conteneur, les images réparties sur plusieurs conteneurs ne sont pas prises en charge.</value>
+  </data>
+    <data name="Aff4_Unknown_compression_method_0" xml:space="preserve">
+    <value>Méthode de compression inconnue {0}.</value>
+  </data>
+    <data name="Forensic_case_name_0" xml:space="preserve">
+    <value>Nom du cas : {0}</value>
+  </data>
+    <data name="Forensic_examiner_0" xml:space="preserve">
+    <value>Examinateur : {0}</value>
+  </data>
+    <data name="Forensic_evidence_number_0" xml:space="preserve">
+    <value>Numéro de la preuve : {0}</value>
+  </data>
+</root>

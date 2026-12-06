@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Unhandled_exception_calling_uname_0" xml:space="preserve">
+    <value>Exception non gérée lors de l'appel à uname : {0}</value>
+  </data>
+    <data name="Drive_manufacturer_is_SyQuest_media_has_1961069_blocks_of_512_bytes_setting_media_type_to_SparQ"
+          xml:space="preserve">
+    <value>Le fabricant du lecteur est SyQuest, le support possède 1961069 blocs de 512 octets, définition du type de support à SparQ.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_media_has_1_blocks_of_2_bytes_setting_media_type_to_WORM_PD_650"
+          xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à WORM PD-650.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_media_has_1_blocks_of_2_bytes_setting_media_type_to_PD_650" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à PD-650.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_Compact_Disc" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, définition du type de support à Compact Disc.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_CD_ROM" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, définition du type de support à CD-ROM.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_Compact_Disc_Digital_Audio" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, définition du type de support à Compact Disc Digital Audio.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_CD_Plus" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, définition du type de support à CD+.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_Photo_CD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, définition du type de support à Photo CD.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_CDR" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, définition du type de support à CD-R.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_CDRW" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, définition du type de support à CD-RW.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_and_device_is_USB_setting_media_type_to_Flash_Drive" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h et le périphérique est USB, définition du type de support à Flash Drive.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_density_code_is_1_drive_starts_with_ult_setting_media_type_to_LTO2"
+          xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le lecteur commence par « ult », définition du type de support à LTO-2.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_density_code_is_1_drive_starts_with_ult_setting_media_type_to_LTO3"
+          xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le lecteur commence par « ult », définition du type de support à LTO-3.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_density_code_is_1_drive_starts_with_ult_setting_media_type_to_LTO4"
+          xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le lecteur commence par « ult », définition du type de support à LTO-4.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_density_code_is_1_drive_starts_with_ult_setting_media_type_to_LTO5"
+          xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le lecteur commence par « ult », définition du type de support à LTO-5.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_unknown_magneto_optical" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, définition du type de support à magnéto-optique inconnu.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA154" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-154 / ISO 10090 conforme aux magnéto-optiques 3½".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA201_embossed" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-201 / ISO 13963 magnéto-optique embossé 3½" conforme.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA201" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-201 / ISO 13963 magnéto-optique 3½" conforme.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA223" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-223 magnéto-optique 3½" conforme.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA183" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-183 / ISO 13481 magnéto-optique 5¼" conforme.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ISO15041" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ISO 15041 magnéto-optique 3½" conforme.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA184" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-184 / ISO 13549 magnéto-optique 5¼" conforme.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA195" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-195 / ISO 13842 magnéto-optique 5¼" conforme.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ISO14517" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ISO 14517 magnéto-optique 5¼" conforme.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Unknown_MO" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à magnéto-optique inconnu.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ISO10089" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ISO 10089 magnéto-optique 5¼" conforme.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA238" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-238 / ISO 15486 magnéto-optique 5¼" conforme.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ISO15286" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ISO 15286 magnéto-optique 5¼" conforme.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA322" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-322 / ISO 22092 conforme au magnétoptique 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA260" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-260 / ISO 15898 conforme au magnétoptique 356 mm.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA239" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-239 / ISO 15498 conforme au magnétoptique 3½".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_GigaMO" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à GigaMO 3½" magnétoptique.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_GigaMO2" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à GigaMO 2 3½" magnétoptique.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA280" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-280 / ISO 18093 conforme au magnétoptique 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA317" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à ECMA-317 / ISO 20162 conforme au magnétoptique 300 mm.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_UDO" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à UDO.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_UDO2" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à WORM UDO2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_UDO2" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à UDO2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA54" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette 8" formatée ECMA-54.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA59" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette 8" formatée ECMA-59.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA69" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette 8" formatée ECMA-69.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Unknown" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à inconnu.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA66" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette 5¼" formatée ECMA-66.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA70" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette 5¼" formatée ECMA-70.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA78" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette 5¼" formatée ECMA-78.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA99" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette 5¼" formatée ECMA-99.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF2DD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette double densité 3½" formatée IBM.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_REV120" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à REV 120 Go.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_REV70" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à REV 70 Go.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_REV35" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à REV 35 Go.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_PC98_MF2HD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette haute densité 3½" formatée PC-98 (15 secteurs).</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF2HD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette haute densité 3½" formatée IBM.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Atari_MD1SD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette simple densité 5¼" formatée Atari.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Atari_MD1DD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette double densité 5¼" formatée Atari.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_33FD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette 8" (33FD) formatée IBM.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_43FD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette 8" (43FD) formatée IBM.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA56" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à disquette double densité 5¼" formatée ECMA-56.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MD1SD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette Acorn formatée simple densité 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_DOS32" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette Apple DOS 3.2 formatée 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_DOS33" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette Apple DOS 3.3 formatée 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MD1DD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette Acorn formatée double densité 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_DOS32_DS" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette Apple DOS 3.2 formatée double face 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_DOS33_DS" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette Apple DOS 3.3 formatée double face 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MetaFloppy" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette MetaFloppy formatée double densité simple face 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MD1DD_80" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette Acorn formatée double densité 5¼" avec 80 pistes.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DEC_RX02" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette DEC RX02.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_53FD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette IBM formatée 8" (53FD).</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Bernoulli10" xml:space="preserve">
+    <value>Le fabricant du lecteur est IOMEGA, le support a {0} blocs de 256 octets, définition du type de support à Bernoulli Box 10 Mo.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_23FD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette IBM formatée 8" (23FD).</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD1DD_8" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette IBM formatée double densité simple face 5¼" (8 secteurs).</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD1DD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette IBM formatée double densité simple face 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apricot_MF2DD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette Apricot formatée 3½".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF1DD_8" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette IBM formatée double densité simple face 3½" (8 secteurs).</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD2DD_8" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette IBM formatée double densité 5¼" (8 secteurs).</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF1DD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette IBM formatée double densité simple face 3½".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD2DD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette IBM formatée double densité 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_MF1DD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette Apple formatée double densité simple face 3½".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF2DD_8" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette IBM formatée double densité 3½" (8 secteurs).</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_FDFORMAT_MF2DD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette FDFORMAT formatée double densité 3½".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Amiga_MF2DD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette Amiga formatée double densité 3½".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD2HD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette IBM formatée haute densité 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_FDFORMAT_MD2HD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette FDFORMAT formatée haute densité 5¼".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DMF_MF2HD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support a {1} blocs de {2} octets, définition du type de support à disquette Microsoft DMF formatée haute densité 3½".</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_FDFORMAT_MF2HD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à FDFORMAT formaté 3½" haute densité.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Amiga_MF2HD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à Amiga formaté 3½" haute densité.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF2ED" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à IBM formaté 3½" densité extra.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Floptical" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à Floptical.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_FD32MB" xml:space="preserve">
+    <value>Le modèle du lecteur est LS (SuperDisk), le support possède 65536 blocs de 512 octets, définition du type de support à FD32MB.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_PocketZIP" xml:space="preserve">
+    <value>Le fabricant du lecteur est IOMEGA, le support possède 78882 blocs de 512 octets, définition du type de support à PocketZIP.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ400" xml:space="preserve">
+    <value>Le fabricant du lecteur est SyQuest, le support possède 86700 blocs de 512 octets, définition du type de support à SQ400.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Bernoulli2_44" xml:space="preserve">
+    <value>Le fabricant du lecteur est IOMEGA, le support possède 87040 blocs de 512 octets, définition du type de support à Bernoulli Box II 44 Mb.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ800" xml:space="preserve">
+    <value>Le fabricant du lecteur est SyQuest, le support possède 173456 blocs de 512 octets, définition du type de support à SQ800.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Bernoulli2_90" xml:space="preserve">
+    <value>Le fabricant du lecteur est IOMEGA, le support possède 175856 blocs de 512 octets, définition du type de support à Bernoulli Box II 90 Mb.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ZIP100" xml:space="preserve">
+    <value>Le fabricant du lecteur est IOMEGA, le modèle du lecteur est ZIP, le support possède 196608 blocs de 512 octets, définition du type de support à ZIP 100 Mb.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ310" xml:space="preserve">
+    <value>Le fabricant du lecteur est SyQuest, le support possède 215440 blocs de 512 octets, définition du type de support à SQ310.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LS120" xml:space="preserve">
+    <value>Le modèle du lecteur est LS (SuperDisk), le support possède 246528 blocs de 512 octets, définition du type de support à LS-120.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_EZ135" xml:space="preserve">
+    <value>Le fabricant du lecteur est SyQuest, le support possède 262144 blocs de 512 octets, définition du type de support à EZ135.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Bernoulli2_150" xml:space="preserve">
+    <value>Le fabricant du lecteur est IOMEGA, le support possède 294918 blocs de 512 octets, définition du type de support à Bernoulli Box II 150 Mb.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ2000" xml:space="preserve">
+    <value>Le fabricant du lecteur est SyQuest, le support possède 390696 blocs de 512 octets, définition du type de support à SQ2000.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_HiFD" xml:space="preserve">
+    <value>Le modèle du lecteur est HiFD, le support possède 393380 blocs de 512 octets, définition du type de support à HiFD.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_EZ230" xml:space="preserve">
+    <value>Le fabricant du lecteur est SyQuest, le support possède 450560 blocs de 512 octets, définition du type de support à EZ230.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LS240" xml:space="preserve">
+    <value>Le modèle du lecteur est LS (SuperDisk), le support possède 469504 blocs de 512 octets, définition du type de support à LS-240.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ZIP250" xml:space="preserve">
+    <value>Le fabricant du lecteur est IOMEGA, le modèle du lecteur est ZIP, le support possède 489532 blocs de 512 octets, définition du type de support à ZIP 250 Mb.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ327" xml:space="preserve">
+    <value>Le fabricant du lecteur est SyQuest, le support possède 524288 blocs de 512 octets, définition du type de support à SQ327.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_JAZ" xml:space="preserve">
+    <value>Le fabricant du lecteur est IOMEGA, le modèle du lecteur est JAZ, le support possède 2091050 blocs de 512 octets, définition du type de support à JAZ 1 Gb.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SyJet" xml:space="preserve">
+    <value>Le fabricant du lecteur est SyQuest, le support possède 2929800 blocs de 512 octets, définition du type de support à SyJet.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_JAZ2" xml:space="preserve">
+    <value>Le fabricant du lecteur est IOMEGA, le modèle du lecteur est JAZ, le support possède 3915600 blocs de 512 octets, définition du type de support à JAZ 2 Gb.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Orb" xml:space="preserve">
+    <value>Le modèle du lecteur est Castlewood Orb, le support possède 4307184 blocs de 512 octets, définition du type de support à Orb.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_RDX320" xml:space="preserve">
+    <value>Le modèle du lecteur est RDX, le support possède {0} blocs de {1} octets, définition du type de support à RDX320.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MF2DD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à Acorn formaté 3½" double densité.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LS_PC98_MF2HD" xml:space="preserve">
+    <value>Le modèle du lecteur est LS (SuperDisk), le support possède 2880 blocs de 512 octets, définition du type de support à PC-98 formaté 3½" haute densité.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Sharp_MF2HD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à Sharp formaté 3½" haute densité.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_PC98_MD2HD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support à PC-98 formaté 5¼" haute densité.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MF2HD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support comme disquette haute densité 3½" formatée Acorn.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD60" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support comme MiniDisc de 60 minutes.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD74" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support comme MiniDisc de 74 minutes.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD80" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support comme MiniDisc de 80 minutes.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_HiMD" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support comme Sony HiMD.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MDDATA" xml:space="preserve">
+    <value>Le type de périphérique SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support comme MiniDisc for Data.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD60_MDDATA" xml:space="preserve">
+    <value>Le type de périphérique SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support comme MiniDisc de 60 minutes.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD74_MDDATA" xml:space="preserve">
+    <value>Le type de périphérique SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support comme MiniDisc de 74 minutes.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD80_MDDATA" xml:space="preserve">
+    <value>Le type de périphérique SCSI est {0:X2}h, le support possède {1} blocs de {2} octets, définition du type de support comme MiniDisc de 80 minutes.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ZBC_Host_Managed" xml:space="preserve">
+    <value>Le type de périphérique SCSI est {0:X2}h, définition du type de support comme dispositif zoné à blocs géré par l'hôte.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_QIC11" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définition du type de support comme QIC-11.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_QIC24" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définition du type de support comme QIC-24.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM3490" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définition du type de support comme IBM 3490.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_QIC120" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définition du type de support comme QIC-120.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_QIC150" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définition du type de support comme QIC-150.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définition du type de support comme DDS.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS2" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définition du type de support comme DDS-2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS3" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définition du type de support comme DDS-3.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS4" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définition du type de support comme DDS-4.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM3490E" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définition du type de support comme IBM 3490E.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO_ult" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "ult", définition du type de support comme LTO.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SAIT" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "sdz", définition du type de support comme Super AIT.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO2_ult" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "ult", définition du type de support comme LTO-2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9840A" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le fabricant du lecteur est StorageTek, définition du type de support comme T9840A.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9940A" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le fabricant du lecteur est StorageTek, définition du type de support comme T9940A.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO3" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "ult", définition du type de support comme LTO-3.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9940B" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le fabricant du lecteur est StorageTek, définition du type de support comme T9940B.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9940C" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le fabricant du lecteur est StorageTek, définition du type de support comme T9840C.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO4" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "ult", définition du type de support comme LTO-4.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9840D" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le fabricant du lecteur est StorageTek, définition du type de support comme T9840D.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T10000A" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le fabricant du lecteur est StorageTek, définition du type de support à T10000A.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T10000B" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le fabricant du lecteur est StorageTek, définition du type de support à T10000B.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T10000C" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le fabricant du lecteur est StorageTek, définition du type de support à T10000C.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T10000D" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le fabricant du lecteur est StorageTek, définition du type de support à T10000D.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO5" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "ult", définition du type de support à LTO-5.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO3" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "ult", définition du type de support à WORM LTO-3.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO4" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "ult", définition du type de support à WORM LTO-4.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO5" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "ult", définition du type de support à WORM LTO-5.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définition du type de support à LTO.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO2" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définition du type de support à LTO-2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS3_dat" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "dat", définition du type de support à DDS-3.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS4_alt" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "dat", définition du type de support à DDS-4.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DAT72_dat" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "dat", définition du type de support à DAT72.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS2_dat" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "dat", définition du type de support à DDS-2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO6_ult" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "ult", définition du type de support à LTO-6.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO6_ult" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "ult", définition du type de support à WORM LTO-6.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO7_ult" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "ult", définition du type de support à LTO-7.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO7_ult" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "ult", définition du type de support à WORM LTO-7.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_15m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb", définition du type de support à Exatape 15 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM3592" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le fabricant du lecteur est IBM, définition du type de support à IBM 3592.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_VXA" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "vxa", définition du type de support à VXA.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_28m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb", définition du type de support à Exatape 28 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_CompactTape" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "dlt", définition du type de support à CompactTape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_CompactTapeII" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "dlt", définition du type de support à CompactTape II.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_VXA2" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "vxa", définition du type de support à VXA 2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_VXA3" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "vxa", définition du type de support à VXA 3.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_54m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb", définition du type de support à Exatape 54 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DLTtapeIII" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "dlt", définition du type de support à DLTtape III.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DLTtapeIIIxt" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "dlt", définition du type de support à DLTtape IIIxt.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_106m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb", définition du type de support à Exatape 106 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DLTtapeIV" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "dlt" définissant le type de support à DLTtape IV.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Travan5_stt" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "stt" définissant le type de support à Travan 5.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_160m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape XL 160 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SDLT" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "dlt" définissant le type de support à SuperDLT.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SDLT2" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "dlt" définissant le type de support à SuperDLT 2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_VStape" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "dlt" définissant le type de support à VStape I.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Travan7" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "stt" définissant le type de support à Travan 7.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Travan4" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définissant le type de support à Travan 4.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Travan5" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, définissant le type de support à Travan 5.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_22m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape 22 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_40m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape 40 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_76m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape 76 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_112m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape 112 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_22m_AME" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape AME 22 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_170m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape 170 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_125m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape 125 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_45m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape 45 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_225m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape 225 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_150m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape 150 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_75m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape 75 m.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_80m" xml:space="preserve">
+    <value>Le type de support SCSI est {0:X2}h, le code de densité est {1:X2}h, le modèle du lecteur commence par "exb" définissant le type de support à Exatape 80 m.</value>
+  </data>
+    <data name="IDENTIFY_response_is_different_than_512_bytes_not_decoding" xml:space="preserve">
+    <value>La réponse IDENTIFY diffère de 512 octets, décodage annulé.</value>
+  </data>
+    <data name="INQUIRY_response_is_0_bytes_less_than_minimum_of_36_bytes" xml:space="preserve">
+    <value>La réponse INQUIRY fait {0} octets, moins que le minimum de 36 octets ; les données décodées peuvent être incorrectes, décodage annulé.</value>
+  </data>
+    <data name="INQUIRY_response_length_0_bytes_is_different_than_specified_in_length_field" xml:space="preserve">
+    <value>La longueur de la réponse INQUIRY ({0} octets) diffère de celle spécifiée dans le champ de longueur ({1} octets) ; les données décodées peuvent être incorrectes, décodage annulé.</value>
+  </data>
+    <data name="Exception_0" xml:space="preserve">
+    <value>Exception {0}</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_HF12" xml:space="preserve">
+    <value>Le support possède 46956 blocs de 256 octets, définissant le type de support à HyperFlex 12 Mb.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_HF24" xml:space="preserve">
+    <value>Le support possède 78936 blocs de 256 octets, définissant le type de support à HyperFlex 24 Mb.</value>
+  </data>
+</root>

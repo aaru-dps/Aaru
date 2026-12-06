@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="READ_BUFFER_took_0_ms" xml:space="preserve">
+    <value>READ BUFFER a pris {0} ms.</value>
+  </data>
+    <data name="READ_BUFFER_DMA_took_0_ms" xml:space="preserve">
+    <value>READ BUFFER DMA a pris {0} ms.</value>
+  </data>
+    <data name="READ_DMA_took_0_ms" xml:space="preserve">
+    <value>READ DMA a pris {0} ms.</value>
+  </data>
+    <data name="READ_MULTIPLE_took_0_ms" xml:space="preserve">
+    <value>READ MULTIPLE a pris {0} ms.</value>
+  </data>
+    <data name="READ_NATIVE_MAX_ADDRESS_took_0_ms" xml:space="preserve">
+    <value>READ NATIVE MAX ADDRESS a pris {0} ms.</value>
+  </data>
+    <data name="READ_SECTORS_took_0_ms" xml:space="preserve">
+    <value>READ SECTORS a pris {0} ms.</value>
+  </data>
+    <data name="READ_LONG_took_0_ms" xml:space="preserve">
+    <value>READ LONG a pris {0} ms.</value>
+  </data>
+    <data name="SEEK_took_0_ms" xml:space="preserve">
+    <value>SEEK a pris {0} ms.</value>
+  </data>
+    <data name="GET_NATIVE_MAX_ADDRESS_EXT_took_0_ms" xml:space="preserve">
+    <value>GET NATIVE MAX ADDRESS EXT a pris {0} ms.</value>
+  </data>
+    <data name="READ_DMA_EXT_took_0_ms" xml:space="preserve">
+    <value>READ DMA EXT a pris {0} ms.</value>
+  </data>
+    <data name="READ_LOG_EXT_took_0_ms" xml:space="preserve">
+    <value>READ LOG EXT a pris {0} ms.</value>
+  </data>
+    <data name="READ_LOG_DMA_EXT_took_0_ms" xml:space="preserve">
+    <value>READ LOG DMA EXT a pris {0} ms.</value>
+  </data>
+    <data name="READ_MULTIPLE_EXT_took_0_ms" xml:space="preserve">
+    <value>READ MULTIPLE EXT a pris {0} ms.</value>
+  </data>
+    <data name="READ_NATIVE_MAX_ADDRESS_EXT_took_0_ms" xml:space="preserve">
+    <value>READ NATIVE MAX ADDRESS EXT a pris {0} ms.</value>
+  </data>
+    <data name="READ_SECTORS_EXT_took_0_ms" xml:space="preserve">
+    <value>READ SECTORS EXT a pris {0} ms.</value>
+  </data>
+    <data name="SET_FEATURES_took_0_ms" xml:space="preserve">
+    <value>SET FEATURES a pris {0} ms.</value>
+  </data>
+    <data name="DOOR_LOCK_took_0_ms" xml:space="preserve">
+    <value>DOOR LOCK a pris {0} ms.</value>
+  </data>
+    <data name="DOOR_UNLOCK_took_0_ms" xml:space="preserve">
+    <value>DOOR UNLOCK a pris {0} ms.</value>
+  </data>
+    <data name="MEDIA_EJECT_took_0_ms" xml:space="preserve">
+    <value>MEDIA EJECT a pris {0} ms.</value>
+  </data>
+    <data name="IDENTIFY_PACKET_DEVICE_took_0_ms" xml:space="preserve">
+    <value>IDENTIFY PACKET DEVICE a pris {0} ms.</value>
+  </data>
+    <data name="IDENTIFY_PACKET_DEVICE_through_ATA_PASS_THROUGH_1_took_0_ms" xml:space="preserve">
+    <value>IDENTIFY PACKET DEVICE through ATA PASS-THROUGH ({1}) a pris {0} ms.</value>
+  </data>
+    <data name="CFA_TRANSLATE_SECTOR_took_0_ms" xml:space="preserve">
+    <value>CFA TRANSLATE SECTOR a pris {0} ms.</value>
+  </data>
+    <data name="CFA_REQUEST_EXTENDED_ERROR_CODE_took_0_ms" xml:space="preserve">
+    <value>CFA REQUEST EXTENDED ERROR CODE a pris {0} ms.</value>
+  </data>
+    <data name="CHECK_MEDIA_CARD_TYPE_took_0_ms" xml:space="preserve">
+    <value>CHECK MEDIA CARD TYPE a pris {0} ms.</value>
+  </data>
+    <data name="SMART_DISABLE_OPERATIONS_took_0_ms" xml:space="preserve">
+    <value>SMART DISABLE OPERATIONS a pris {0} ms.</value>
+  </data>
+    <data name="SMART_ENABLE_ATTRIBUTE_AUTOSAVE_took_0_ms" xml:space="preserve">
+    <value>SMART ENABLE ATTRIBUTE AUTOSAVE a pris {0} ms.</value>
+  </data>
+    <data name="SMART_DISABLE_ATTRIBUTE_AUTOSAVE_took_0_ms" xml:space="preserve">
+    <value>SMART DISABLE ATTRIBUTE AUTOSAVE a pris {0} ms.</value>
+  </data>
+    <data name="SMART_ENABLE_OPERATIONS_took_0_ms" xml:space="preserve">
+    <value>SMART ENABLE OPERATIONS a pris {0} ms.</value>
+  </data>
+    <data name="SMART_EXECUTE_OFF_LINE_IMMEDIATE_took_0_ms" xml:space="preserve">
+    <value>SMART EXECUTE OFF-LINE IMMEDIATE a pris {0} ms.</value>
+  </data>
+    <data name="SMART_READ_DATA_took_0_ms" xml:space="preserve">
+    <value>SMART READ DATA a pris {0} ms.</value>
+  </data>
+    <data name="SMART_READ_LOG_took_0_ms" xml:space="preserve">
+    <value>SMART READ LOG a pris {0} ms.</value>
+  </data>
+    <data name="SMART_RETURN_STATUS_took_0_ms" xml:space="preserve">
+    <value>SMART RETURN STATUS a pris {0} ms.</value>
+  </data>
+    <data name="SEND_CSD_took_0_ms" xml:space="preserve">
+    <value>SEND_CSD a pris {0} ms.</value>
+  </data>
+    <data name="SEND_CID_took_0_ms" xml:space="preserve">
+    <value>SEND_CID a pris {0} ms.</value>
+  </data>
+    <data name="SEND_OP_COND_took_0_ms" xml:space="preserve">
+    <value>SEND_OP_COND a pris {0} ms.</value>
+  </data>
+    <data name="SEND_EXT_CSD_took_0_ms" xml:space="preserve">
+    <value>SEND_EXT_CSD a pris {0} ms.</value>
+  </data>
+    <data name="SET_BLOCKLEN_took_0_ms" xml:space="preserve">
+    <value>SET_BLOCKLEN a pris {0} ms.</value>
+  </data>
+    <data name="READ_SINGLE_BLOCK_took_0_ms" xml:space="preserve">
+    <value>READ_SINGLE_BLOCK a pris {0} ms.</value>
+  </data>
+    <data name="READ_MULTIPLE_BLOCK_took_0_ms" xml:space="preserve">
+    <value>READ_MULTIPLE_BLOCK a pris {0} ms.</value>
+  </data>
+    <data name="Multiple_READ_SINGLE_BLOCKs_took_0_ms" xml:space="preserve">
+    <value>Plusieurs READ_SINGLE_BLOCKs ont pris {0} ms.</value>
+  </data>
+    <data name="SEND_STATUS_took_0_ms" xml:space="preserve">
+    <value>SEND_STATUS a pris {0} ms.</value>
+  </data>
+    <data name="SD_STATUS_took_0_ms" xml:space="preserve">
+    <value>SD_STATUS a pris {0} ms.</value>
+  </data>
+    <data name="SD_SEND_OP_COND_took_0_ms" xml:space="preserve">
+    <value>SD_SEND_OP_COND a pris {0} ms.</value>
+  </data>
+    <data name="SEND_SCR_took_0_ms" xml:space="preserve">
+    <value>SEND_SCR a pris {0} ms.</value>
+  </data>
+    <data name="ADAPTEC_TRANSLATE_took_0_ms" xml:space="preserve">
+    <value>ADAPTEC TRANSLATE a pris {0} ms.</value>
+  </data>
+    <data name="ADAPTEC_SET_ERROR_THRESHOLD_took_0_ms" xml:space="preserve">
+    <value>ADAPTEC SET ERROR THRESHOLD a pris {0} ms.</value>
+  </data>
+    <data name="ADAPTEC_READ_RESET_USAGE_COUNTER_took_0_ms" xml:space="preserve">
+    <value>ADAPTEC READ/RESET USAGE COUNTER a pris {0} ms.</value>
+  </data>
+    <data name="ADAPTEC_WRITE_DATA_BUFFER_took_0_ms" xml:space="preserve">
+    <value>ADAPTEC WRITE DATA BUFFER a pris {0} ms.</value>
+  </data>
+    <data name="ADAPTEC_READ_DATA_BUFFER_took_0_ms" xml:space="preserve">
+    <value>ADAPTEC READ DATA BUFFER a pris {0} ms.</value>
+  </data>
+    <data name="ARCHIVE_CORP_REQUEST_BLOCK_ADDRESS_took_0_ms" xml:space="preserve">
+    <value>ARCHIVE CORP. REQUEST BLOCK ADDRESS a pris {0} ms.</value>
+  </data>
+    <data name="ARCHIVE_CORP_SEEK_BLOCK_took_0_ms" xml:space="preserve">
+    <value>ARCHIVE CORP. SEEK BLOCK a pris {0} ms.</value>
+  </data>
+    <data name="CERTANCE_PARK_UNPARK_took_0_ms" xml:space="preserve">
+    <value>CERTANCE PARK UNPARK a pris {0} ms.</value>
+  </data>
+    <data name="FUJITSU_DISPLAY_took_0_ms" xml:space="preserve">
+    <value>FUJITSU DISPLAY a pris {0} ms.</value>
+  </data>
+    <data name="HL_DT_ST_READ_DVD_RAW_took_0_ms" xml:space="preserve">
+    <value>HL-DT-ST READ DVD (RAW) a pris {0} ms.</value>
+  </data>
+    <data name="HP_READ_LONG_took_0_ms" xml:space="preserve">
+    <value>HP READ LONG a pris {0} ms.</value>
+  </data>
+    <data name="KREON_DEPRECATED_UNLOCK_took_0_ms" xml:space="preserve">
+    <value>KREON DEPRECATED UNLOCK a pris {0} ms.</value>
+  </data>
+    <data name="KREON_SET_LOCK_STATE_took_0_ms" xml:space="preserve">
+    <value>KREON SET LOCK STATE a pris {0} ms.</value>
+  </data>
+    <data name="KREON_GET_FEATURE_LIST_took_0_ms" xml:space="preserve">
+    <value>KREON GET FEATURE LIST a pris {0} ms.</value>
+  </data>
+    <data name="KREON_EXTRACT_SS_took_0_ms" xml:space="preserve">
+    <value>KREON EXTRACT SS a pris {0} ms.</value>
+  </data>
+    <data name="MediaTek_READ_DRAM_took_0_ms" xml:space="preserve">
+    <value>MediaTek READ DRAM a pris {0} ms.</value>
+  </data>
+    <data name="MINIDISC_READ_UTOC_took_0_ms" xml:space="preserve">
+    <value>MINIDISC READ U-TOC a pris {0} ms.</value>
+  </data>
+    <data name="MINIDISC_READ_PTOC_took_0_ms" xml:space="preserve">
+    <value>MINIDISC READ P-TOC a pris {0} ms.</value>
+  </data>
+    <data name="MINIDISC_command_D5h_took_0_ms" xml:space="preserve">
+    <value>Commande MINIDISC D5h a pris {0} ms.</value>
+  </data>
+    <data name="MINIDISC_STOP_PLAY_took_0_ms" xml:space="preserve">
+    <value>MINIDISC STOP PLAY a pris {0} ms.</value>
+  </data>
+    <data name="MINIDISC_READ_POSITION_took_0_ms" xml:space="preserve">
+    <value>MINIDISC READ POSITION a pris {0} ms.</value>
+  </data>
+    <data name="MINIDISC_GET_TYPE_took_0_ms" xml:space="preserve">
+    <value>MINIDISC GET TYPE a pris {0} ms.</value>
+  </data>
+    <data name="GET_CONFIGURATION_Starting_Feature_Number_1_Return_Type_2_Sense_3_Last_Error_4_took_0_ms"
+          xml:space="preserve">
+    <value>GET CONFIGURATION (Numéro de fonctionnalité initiale : {1}, Type de retour : {2}, Sense : {3}, Dernière erreur : {4}) a pris {0} ms.</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Media_Type_1_Address_2_Layer_Number_3_Format_4_AGID_5_Sense_6_Last_Error_7_took_0_ms"
+          xml:space="preserve">
+    <value>READ DISC STRUCTURE (Type de support : {1}, Adresse : {2}, Numéro de couche : {3}, Format : {4}, AGID : {5}, Sense : {6}, Dernière erreur : {7}) a pris {0} ms.</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_took_MSF_1_Format_2_Track_Session_Number_3_Sense_4_LastError_5_0_ms"
+          xml:space="preserve">
+    <value>READ TOC/PMA/ATIP a pris (MSF : {1}, Format : {2}, Numéro de piste/session : {3}, Sense : {4}, Dernière erreur : {5}) {0} ms.</value>
+  </data>
+    <data name="READ_DISC_INFORMATION_Data_Type_1_Sense_2_Last_Error_3_took_0_ms" xml:space="preserve">
+    <value>READ DISC INFORMATION (Type de données : {1}, Sense : {2}, Dernière erreur : {3}) a pris {0} ms.</value>
+  </data>
+    <data
+        name="READ_CD_LBA_1_Block_Size_2_Transfer_Length_3_Expected_Sector_Type_4_DAP_5_Relative_Address_6_Sync_7_Headers_8_User_Data_9_ECC_EDC_10_C2_11_Subchannel_12_Sense_13_Last_Error_14_took_0_ms"
+        xml:space="preserve">
+    <value>READ CD (LBA : {1}, Taille du bloc : {2}, Longueur de transfert : {3}, Type de secteur attendu : {4}, DAP : {5}, Adresse relative : {6}, Sync : {7}, En-têtes : {8}, Données utilisateur : {9}, ECC/EDC : {10}, C2 : {11}, Sous-canal : {12}, Sense : {13}, Dernière erreur : {14}) a pris {0} ms.</value>
+  </data>
+    <data
+        name="READ_CD_MSF_Start_MSF_1_End_MSF_2_Block_Size_3_Expected_Sector_Type_4_DAP_5_Sync_6_Headers_7_User_Data_8_ECC_EDC_9_C2_10_Subchannel_11_Sense_12_LastError_13_took_0_ms"
+        xml:space="preserve">
+    <value>READ CD MSF (Début MSF : {1}, Fin MSF : {2}, Taille du bloc : {3}, Type de secteur attendu : {4}, DAP : {5}, Sync : {6}, En-têtes : {7}, Données utilisateur : {8}, ECC/EDC : {9}, C2 : {10}, Sous-canal : {11}, Sense : {12}, Dernière erreur : {13}) a pris {0} ms.</value>
+  </data>
+    <data name="PREVENT_ALLOW_MEDIUM_REMOVAL_Persistent_1_Prevent_2_Sense_3_LastError_4_took_0_ms" xml:space="preserve">
+    <value>PREVENT ALLOW MEDIUM REMOVAL (Persistant : {1}, Empêcher : {2}, Sense : {3}, Dernière erreur : {4}) a pris {0} ms.</value>
+  </data>
+    <data
+        name="START_STOP_UNIT_Immediate_1_FormatLayer_2_Power_Conditions_3_Change_Format_Layer_4_Load_Eject_5_Start_6_Sense_7_Last_Error_8_took_0_ms"
+        xml:space="preserve">
+    <value>START STOP UNIT (Immédiat : {1}, Couche de formatage : {2}, Conditions d'alimentation : {3}, Changer la couche de formatage : {4}, Charger/Ejecter : {5}, Démarrer : {6}, Sense : {7}, Dernière erreur : {8}) a pris {0} ms.</value>
+  </data>
+    <data name="READ_READ_SUB_CHANNEL_MCN_Sense_1_Last_Error_2_took_0_ms" xml:space="preserve">
+    <value>READ READ SUB-CHANNEL (MCN, Sense {1}, Dernière erreur {2}) a pris {0} ms.</value>
+  </data>
+    <data name="READ_READ_SUB_CHANNEL_ISRC_Track_Number_1_Sense_2_Last_Error_3_took_0_ms" xml:space="preserve">
+    <value>READ READ SUB-CHANNEL (ISRC, Numéro de piste : {1}, Sense : {2}, Dernière erreur : {3}) a pris {0} ms.</value>
+  </data>
+    <data name="SET_CD_SPEED_Rotational_Control_1_Read_Speed_2_Write_Speed_3_Sense_4_Last_Error_5_took_0_ms"
+          xml:space="preserve">
+    <value>SET CD SPEED (Contrôle de rotation : {1}, Vitesse de lecture : {2}, Vitesse d'écriture : {3}, Sense : {4}, Dernière erreur : {5}) a pris {0} ms.</value>
+  </data>
+    <data name="READ_TRACK_INFORMATION_Data_Type_1_Sense_2_Last_Error_3_took_0_ms" xml:space="preserve">
+    <value>READ TRACK INFORMATION (Type de données : {1}, Sense : {2}, Dernière erreur : {3}) a pris {0} ms.</value>
+  </data>
+    <data name="NEC_READ_CD_DA_took_0_ms" xml:space="preserve">
+    <value>NEC READ CD-DA a pris {0} ms.</value>
+  </data>
+    <data name="MEDIUM_SCAN_took_0_ms" xml:space="preserve">
+    <value>MEDIUM SCAN a pris {0} ms.</value>
+  </data>
+    <data name="PIONEER_READ_CD_DA_took_0_ms" xml:space="preserve">
+    <value>PIONEER READ CD-DA a pris {0} ms.</value>
+  </data>
+    <data name="PIONEER_READ_CD_DA_MSF_took_0_ms" xml:space="preserve">
+    <value>PIONEER READ CD-DA MSF a pris {0} ms.</value>
+  </data>
+    <data name="PIONEER_READ_CD_XA_took_0_ms" xml:space="preserve">
+    <value>PIONEER READ CD-XA a pris {0} ms.</value>
+  </data>
+    <data name="PLASMON_READ_SECTOR_LOCATION_took_0_ms" xml:space="preserve">
+    <value>PLASMON READ SECTOR LOCATION a pris {0} ms.</value>
+  </data>
+    <data name="Plextor_READ_CD_DA_LBA_1_Block_Size_2_Transfer_Length_3_Subchannel_4_Sense_5_Last_Error_6_took_0_ms"
+          xml:space="preserve">
+    <value>Plextor READ CD-DA (LBA : {1}, Taille du bloc : {2}, Longueur de transfert : {3}, Sous-canal : {4}, Sense : {5}, Dernière erreur : {6}) a pris {0} ms.</value>
+  </data>
+    <data name="Plextor_READ_DVD_RAW_took_0_ms" xml:space="preserve">
+    <value>Plextor READ DVD (RAW) a pris {0} ms.</value>
+  </data>
+    <data name="PLEXTOR_READ_EEPROM_took_0_ms" xml:space="preserve">
+    <value>PLEXTOR READ EEPROM a pris {0} ms.</value>
+  </data>
+    <data name="PLEXTOR_POWEREC_GET_SPEEDS_took_0_ms" xml:space="preserve">
+    <value>PLEXTOR POWEREC GET SPEEDS a pris {0} ms.</value>
+  </data>
+    <data name="PLEXTOR_GET_SILENT_MODE_took_0_ms" xml:space="preserve">
+    <value>PLEXTOR GET SILENT MODE a pris {0} ms.</value>
+  </data>
+    <data name="PLEXTOR_GET_GIGAREC_took_0_ms" xml:space="preserve">
+    <value>PLEXTOR GET GIGAREC a pris {0} ms.</value>
+  </data>
+    <data name="PLEXTOR_GET_VARIREC_took_0_ms" xml:space="preserve">
+    <value>PLEXTOR GET VARIREC a pris {0} ms.</value>
+  </data>
+    <data name="PLEXTOR_GET_SECUREC_took_0_ms" xml:space="preserve">
+    <value>PLEXTOR GET SECUREC a pris {0} ms.</value>
+  </data>
+    <data name="PLEXTOR_GET_SPEEDREAD_took_0_ms" xml:space="preserve">
+    <value>PLEXTOR GET SPEEDREAD a pris {0} ms.</value>
+  </data>
+    <data name="PLEXTOR_GET_SINGLE_SESSION_HIDE_CD_R_took_0_ms" xml:space="preserve">
+    <value>PLEXTOR GET SINGLE-SESSION / HIDE CD-R a pris {0} ms.</value>
+  </data>
+    <data name="PLEXTOR_GET_BOOK_BITSETTING_took_0_ms" xml:space="preserve">
+    <value>PLEXTOR GET BOOK BITSETTING a pris {0} ms.</value>
+  </data>
+    <data name="PLEXTOR_GET_TEST_WRITE_DVD_took_0_ms" xml:space="preserve">
+    <value>PLEXTOR GET TEST WRITE DVD+ a pris {0} ms.</value>
+  </data>
+    <data name="READ_6_took_0_ms" xml:space="preserve">
+    <value>READ (6) a pris {0} ms.</value>
+  </data>
+    <data name="READ_10_took_0_ms" xml:space="preserve">
+    <value>READ (10) a pris {0} ms.</value>
+  </data>
+    <data name="READ_12_took_0_ms" xml:space="preserve">
+    <value>READ (12) a pris {0} ms.</value>
+  </data>
+    <data name="READ_16_took_0_ms" xml:space="preserve">
+    <value>READ (16) a pris {0} ms.</value>
+  </data>
+    <data name="READ_LONG_10_took_0_ms" xml:space="preserve">
+    <value>READ LONG (10) a pris {0} ms.</value>
+  </data>
+    <data name="READ_LONG_16_took_0_ms" xml:space="preserve">
+    <value>READ LONG (16) a pris {0} ms.</value>
+  </data>
+    <data name="SEEK_6_took_0_ms" xml:space="preserve">
+    <value>SEEK (6) a pris {0} ms.</value>
+  </data>
+    <data name="SEEK_10_took_0_ms" xml:space="preserve">
+    <value>SEEK (10) a pris {0} ms.</value>
+  </data>
+    <data name="READ_ATTRIBUTE_took_0_ms" xml:space="preserve">
+    <value>READ ATTRIBUTE a pris {0} ms.</value>
+  </data>
+    <data name="INQUIRY_took_0_ms" xml:space="preserve">
+    <value>INQUIRY a pris {0} ms.</value>
+  </data>
+    <data name="TEST_UNIT_READY_took_0_ms" xml:space="preserve">
+    <value>TEST UNIT READY a pris {0} ms.</value>
+  </data>
+    <data name="MODE_SENSE_6_took_0_ms" xml:space="preserve">
+    <value>MODE SENSE(6) a pris {0} ms.</value>
+  </data>
+    <data name="MODE_SENSE_10_took_0_ms" xml:space="preserve">
+    <value>MODE SENSE(10) a pris {0} ms.</value>
+  </data>
+    <data name="PREVENT_ALLOW_MEDIUM_REMOVAL_took_0_ms" xml:space="preserve">
+    <value>PREVENT ALLOW MEDIUM REMOVAL a pris {0} ms.</value>
+  </data>
+    <data name="READ_CAPACITY_took_0_ms" xml:space="preserve">
+    <value>READ CAPACITY a pris {0} ms.</value>
+  </data>
+    <data name="READ_CAPACITY_16_took_0_ms" xml:space="preserve">
+    <value>READ CAPACITY(16) a pris {0} ms.</value>
+  </data>
+    <data name="READ_MEDIA_SERIAL_NUMBER_took_0_ms" xml:space="preserve">
+    <value>READ MEDIA SERIAL NUMBER a pris {0} ms.</value>
+  </data>
+    <data name="MODE_SELECT_6_took_0_ms" xml:space="preserve">
+    <value>MODE SELECT(6) a pris {0} ms.</value>
+  </data>
+    <data name="MODE_SELECT_10_took_0_ms" xml:space="preserve">
+    <value>MODE SELECT(10) a pris {0} ms.</value>
+  </data>
+    <data name="REQUEST_SENSE_took_0_ms" xml:space="preserve">
+    <value>REQUEST SENSE a pris {0} ms.</value>
+  </data>
+    <data name="LOAD_UNLOAD_6_took_0_ms" xml:space="preserve">
+    <value>LOAD UNLOAD (6) a pris {0} ms.</value>
+  </data>
+    <data name="LOCATE_10_took_0_ms" xml:space="preserve">
+    <value>LOCATE (10) a pris {0} ms.</value>
+  </data>
+    <data name="LOCATE_16_took_0_ms" xml:space="preserve">
+    <value>LOCATE (16) a pris {0} ms.</value>
+  </data>
+    <data name="READ_BLOCK_LIMITS_took_0_ms" xml:space="preserve">
+    <value>READ BLOCK LIMITS a pris {0} ms.</value>
+  </data>
+    <data name="READ_POSITION_took_0_ms" xml:space="preserve">
+    <value>READ POSITION a pris {0} ms.</value>
+  </data>
+    <data name="READ_REVERSE_6_took_0_ms" xml:space="preserve">
+    <value>READ REVERSE (6) a pris {0} ms.</value>
+  </data>
+    <data name="READ_REVERSE_16_took_0_ms" xml:space="preserve">
+    <value>READ REVERSE (16) a pris {0} ms.</value>
+  </data>
+    <data name="RECOVER_BUFFERED_DATA_took_0_ms" xml:space="preserve">
+    <value>RECOVER BUFFERED DATA a pris {0} ms.</value>
+  </data>
+    <data name="REPORT_DENSITY_SUPPORT_took_0_ms" xml:space="preserve">
+    <value>REPORT DENSITY SUPPORT a pris {0} ms.</value>
+  </data>
+    <data name="REWIND_took_0_ms" xml:space="preserve">
+    <value>REWIND a pris {0} ms.</value>
+  </data>
+    <data name="TRACK_SELECT_took_0_ms" xml:space="preserve">
+    <value>TRACK SELECT a pris {0} ms.</value>
+  </data>
+    <data name="SPACE_took_0_ms" xml:space="preserve">
+    <value>SPACE a pris {0} ms.</value>
+  </data>
+    <data name="SYQUEST_READ_6_took_0_ms" xml:space="preserve">
+    <value>SYQUEST READ (6) a pris {0} ms.</value>
+  </data>
+    <data name="SYQUEST_READ_10_took_0_ms" xml:space="preserve">
+    <value>SYQUEST READ (10) a pris {0} ms.</value>
+  </data>
+    <data name="Platform_0_not_yet_supported" xml:space="preserve">
+    <value>Plateforme {0} non encore prise en charge.</value>
+  </data>
+    <data name="Invalid_remote_URI" xml:space="preserve">
+    <value>URI distante invalide.</value>
+  </data>
+    <data name="Error_connecting_to_host" xml:space="preserve">
+        <value>[red]Erreur de connexion à l'hôte.[/]</value>
+    </data>
+    <data name="Invalid_remote_protocol" xml:space="preserve">
+    <value>Protocole distant invalide.</value>
+  </data>
+    <data name="Host_not_found" xml:space="preserve">
+    <value>Hôte introuvable</value>
+  </data>
+    <data name="Connected_to_0" xml:space="preserve">
+        <value>[slateblue1]Connecté à [teal]{0}[/][/]</value>
+    </data>
+    <data name="Could_not_read_from_the_network" xml:space="preserve">
+    <value>Impossible de lire depuis le réseau...</value>
+  </data>
+    <data name="Received_data_is_not_an_Aaru_Remote_Packet" xml:space="preserve">
+    <value>Les données reçues ne sont pas un paquet Aaru Remote...</value>
+  </data>
+    <data name="Expected_Hello_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet Hello attendu, reçu le type de paquet {0}...</value>
+  </data>
+    <data name="Unrecognized_packet_version" xml:space="preserve">
+    <value>Version de paquet non reconnue...</value>
+  </data>
+    <data name="Could_not_write_to_the_network" xml:space="preserve">
+    <value>Impossible d'écrire vers le réseau...</value>
+  </data>
+    <data name="Remote_IsRoot_Expected_Am_I_Root_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse « Suis-je root ? » attendu, reçu le type de paquet {0}...</value>
+  </data>
+    <data name="Remote_ListDevices_Expected_List_Devices_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse Liste des périphériques attendu, reçu le type de paquet {0}...</value>
+  </data>
+    <data name="Expected_SCSI_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse SCSI attendu, reçu le type de paquet {0}...</value>
+  </data>
+    <data name="Expected_ATA_CHS_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse ATA CHS attendu, reçu le type de paquet {0}...</value>
+  </data>
+    <data name="Expected_ATA_LBA28_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse ATA LBA28 attendu, reçu le type de paquet {0}...</value>
+  </data>
+    <data name="Expected_ATA_LBA48_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse ATA LBA48 attendu, reçu le type de paquet {0}...</value>
+  </data>
+    <data name="Expected_SDHCI_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse SDHCI attendu, reçu le type de paquet {0}...</value>
+  </data>
+    <data name="Expected_Device_Type_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse Type de périphérique attendu, reçu le type de paquet {0}...</value>
+  </data>
+    <data name="Expected_USB_Data_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse données USB attendu, reçu le type de paquet {0}...</value>
+  </data>
+    <data name="Expected_FireWire_Data_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse de données FireWire attendu, paquet de type {0} reçu...</value>
+  </data>
+    <data name="Expected_PCMCIA_Data_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse de données PCMCIA attendu, paquet de type {0} reçu...</value>
+  </data>
+    <data name="Expected_multi_MMC_SD_command_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse d'ordre multi MMC/SD attendu, paquet de type {0} reçu...</value>
+  </data>
+    <data name="Expected_the_response_to_0_SD_MMC_commands_but_got_1_responses" xml:space="preserve">
+    <value>Réponse attendue à {0} ordres SD/MMC, mais {1} réponses reçues...</value>
+  </data>
+    <data name="Expected_NOP_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet NOP attendu, paquet de type {0} reçu...</value>
+  </data>
+    <data name="ReOpen_error_closing_device" xml:space="preserve">
+    <value>Erreur de réouverture lors de la fermeture du périphérique...</value>
+  </data>
+    <data name="ReOpen_error_0_with_reason_1" xml:space="preserve">
+    <value>Erreur de réouverture {0} avec raison : {1}...</value>
+  </data>
+    <data name="Expected_OS_Read_Response_Packet_got_packet_type_0" xml:space="preserve">
+    <value>Paquet de réponse de lecture OS attendu, paquet de type {0} reçu...</value>
+  </data>
+    <data name="Remote_error_0_in_OS_Read" xml:space="preserve">
+    <value>Erreur distante {0} lors de la lecture OS...</value>
+  </data>
+    <data name="LiteOn_READ_DVD_RAW_took_0_ms" xml:space="preserve">
+    <value>Lite-On READ DVD (RAW) a pris {0} ms.</value>
+  </data>
+    <data name="Connection_to_remote_lost_0" xml:space="preserve">
+        <value>Connexion au distant perdue : {0}</value>
+    </data>
+</root>

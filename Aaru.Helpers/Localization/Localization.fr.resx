@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Length_of_value_array_must_not_be_more_than_length_of_destination" xml:space="preserve">
+    <value>La longueur du tableau de valeurs ne doit pas dépasser celle de la destination</value>
+  </data>
+    <data name="Offset" xml:space="preserve">
+    <value>Décalage</value>
+  </data>
+    <data name="Start_cant_be_a_negative_number" xml:space="preserve">
+    <value>Le départ ne peut pas être un nombre négatif.</value>
+  </data>
+    <data name="End_cant_be_a_negative_number" xml:space="preserve">
+    <value>La fin ne peut pas être un nombre négatif.</value>
+  </data>
+    <data name="End_is_after_stream_end" xml:space="preserve">
+    <value>La fin se situe après la fin du flux.</value>
+  </data>
+    <data name="Cannot_set_position_past_stream_end" xml:space="preserve">
+    <value>Impossible de définir la position au-delà de la fin du flux.</value>
+  </data>
+    <data name="Cannot_read_past_stream_end" xml:space="preserve">
+    <value>Impossible de lire au-delà de la fin du flux.</value>
+  </data>
+    <data name="Cannot_write_past_stream_end" xml:space="preserve">
+    <value>Impossible d'écrire au-delà de la fin du flux.</value>
+  </data>
+    <data name="Growing_OffsetStream_is_not_supported" xml:space="preserve">
+    <value>La croissance d'OffsetStream n'est pas prise en charge.</value>
+  </data>
+    <data name="Cannot_seek_before_stream_start" xml:space="preserve">
+    <value>Impossible de se positionner avant le début du flux.</value>
+  </data>
+    <data name="Cannot_seek_after_stream_end" xml:space="preserve">
+    <value>Impossible de se positionner après la fin du flux.</value>
+  </data>
+    <data name="Non_seekable_streams_are_not_supported" xml:space="preserve">
+    <value>Les flux non positionnables ne sont pas pris en charge</value>
+  </data>
+    <data name="Non_readable_streams_are_not_supported" xml:space="preserve">
+    <value>Les flux non lisibles ne sont pas pris en charge</value>
+  </data>
+    <data name="Asynchronous_IO_is_not_supported" xml:space="preserve">
+    <value>L'E/S asynchrone n'est pas prise en charge.</value>
+  </data>
+    <data name="This_stream_is_read_only" xml:space="preserve">
+    <value>Ce flux est en lecture seule</value>
+  </data>
+</root>
