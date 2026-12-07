@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Button.Save" xml:space="preserve">
+        <value>Speichern</value>
+    </data>
+    <data name="Button.Cancel" xml:space="preserve">
+        <value>Abbrechen</value>
+    </data>
+    <data name="Header.Basic_Information" xml:space="preserve">
+        <value>Grundlegende Informationen</value>
+    </data>
+    <data name="Header.General_Information" xml:space="preserve">
+        <value>Allgemeine Informationen</value>
+    </data>
+    <data name="Label.Name" xml:space="preserve">
+        <value>Name:</value>
+    </data>
+    <data name="Watermark.Enter_name" xml:space="preserve">
+        <value>Namen eingeben...</value>
+    </data>
+    <data name="Label.Version" xml:space="preserve">
+        <value>Version:</value>
+    </data>
+    <data name="Watermark.Enter_version" xml:space="preserve">
+        <value>Version eingeben...</value>
+    </data>
+    <data name="Label.Release_type" xml:space="preserve">
+        <value>Veröffentlichungstyp:</value>
+    </data>
+    <data name="Placeholder.Select_release_type" xml:space="preserve">
+        <value>Veröffentlichungstyp auswählen...</value>
+    </data>
+    <data name="Label.Release_Date" xml:space="preserve">
+        <value>Veröffentlichungsdatum:</value>
+    </data>
+    <data name="Label.Part_Number" xml:space="preserve">
+        <value>Teilenummer:</value>
+    </data>
+    <data name="Watermark.Enter_part_number" xml:space="preserve">
+        <value>Teilenummer eingeben...</value>
+    </data>
+    <data name="Label.Serial_Number" xml:space="preserve">
+        <value>Seriennummer:</value>
+    </data>
+    <data name="Watermark.Enter_serial_number" xml:space="preserve">
+        <value>Seriennummer eingeben...</value>
+    </data>
+    <data name="Header.People_and_Organizations" xml:space="preserve">
+        <value>Personen &amp; Organisationen</value>
+    </data>
+    <data name="Header.Developers" xml:space="preserve">
+        <value>Entwickler</value>
+    </data>
+    <data name="Button.Add_Developer" xml:space="preserve">
+        <value>+ Entwickler hinzufügen</value>
+    </data>
+    <data name="Button.Remove" xml:space="preserve">
+        <value>Entfernen</value>
+    </data>
+    <data name="Watermark.Enter_developer_name" xml:space="preserve">
+        <value>Entwicklernamen eingeben...</value>
+    </data>
+    <data name="Header.Publishers" xml:space="preserve">
+        <value>Verlage</value>
+    </data>
+    <data name="Button.Add_Publisher" xml:space="preserve">
+        <value>+ Verlag hinzufügen</value>
+    </data>
+    <data name="Watermark.Enter_publisher_name" xml:space="preserve">
+        <value>Verlagsnamen eingeben...</value>
+    </data>
+    <data name="Header.Authors" xml:space="preserve">
+        <value>Autoren</value>
+    </data>
+    <data name="Button.Add_Author" xml:space="preserve">
+        <value>+ Autor hinzufügen</value>
+    </data>
+    <data name="Watermark.Enter_author_name" xml:space="preserve">
+        <value>Autorennamen eingeben...</value>
+    </data>
+    <data name="Header.Performers" xml:space="preserve">
+        <value>Interpreten</value>
+    </data>
+    <data name="Button.Add_Performer" xml:space="preserve">
+        <value>+ Interpret hinzufügen</value>
+    </data>
+    <data name="Watermark.Enter_performer_name" xml:space="preserve">
+        <value>Interpretennamen eingeben...</value>
+    </data>
+    <data name="Header.Classification" xml:space="preserve">
+        <value>Klassifizierung</value>
+    </data>
+    <data name="Header.Keywords" xml:space="preserve">
+        <value>Schlüsselwörter</value>
+    </data>
+    <data name="Button.Add_Keyword" xml:space="preserve">
+        <value>+ Schlüsselwort hinzufügen</value>
+    </data>
+    <data name="Watermark.Enter_keyword" xml:space="preserve">
+        <value>Schlüsselwort eingeben...</value>
+    </data>
+    <data name="Header.Categories" xml:space="preserve">
+        <value>Kategorien</value>
+    </data>
+    <data name="Button.Add_Category" xml:space="preserve">
+        <value>+ Kategorie hinzufügen</value>
+    </data>
+    <data name="Watermark.Enter_category" xml:space="preserve">
+        <value>Kategorie eingeben...</value>
+    </data>
+    <data name="Header.Subcategories" xml:space="preserve">
+        <value>Unterkategorien</value>
+    </data>
+    <data name="Button.Add_Subcategory" xml:space="preserve">
+        <value>+ Unterkategorie hinzufügen</value>
+    </data>
+    <data name="Watermark.Enter_subcategory" xml:space="preserve">
+        <value>Unterkategorie eingeben...</value>
+    </data>
+    <data name="Header.Systems" xml:space="preserve">
+        <value>Systeme</value>
+    </data>
+    <data name="Button.Add_System" xml:space="preserve">
+        <value>+ System hinzufügen</value>
+    </data>
+    <data name="Watermark.Enter_system" xml:space="preserve">
+        <value>System eingeben...</value>
+    </data>
+    <data name="Header.Technical_Details" xml:space="preserve">
+        <value>Technische Details</value>
+    </data>
+    <data name="Header.Languages" xml:space="preserve">
+        <value>Sprachen</value>
+    </data>
+    <data name="Button.Add" xml:space="preserve">
+        <value>Hinzufügen</value>
+    </data>
+    <data name="Placeholder.Select_language_to_add" xml:space="preserve">
+        <value>Sprache zum Hinzufügen auswählen...</value>
+    </data>
+    <data name="Header.Architectures" xml:space="preserve">
+        <value>Architekturen</value>
+    </data>
+    <data name="Placeholder.Select_architecture_to_add" xml:space="preserve">
+        <value>Architektur zum Hinzufügen auswählen...</value>
+    </data>
+    <data name="Header.Required_Operating_Systems" xml:space="preserve">
+        <value>Erforderliche Betriebssysteme</value>
+    </data>
+    <data name="Button.Add_Operating_System" xml:space="preserve">
+        <value>+ Betriebssystem hinzufügen</value>
+    </data>
+    <data name="Label.OS_Name" xml:space="preserve">
+        <value>Betriebssystemname:</value>
+    </data>
+    <data name="Watermark.Enter_OS_name" xml:space="preserve">
+        <value>Betriebssystemnamen eingeben...</value>
+    </data>
+    <data name="Label.OS_Versions" xml:space="preserve">
+        <value>Versionen:</value>
+    </data>
+    <data name="Button.Add_Version" xml:space="preserve">
+        <value>+ Version hinzufügen</value>
+    </data>
+    <data name="Watermark.Enter_OS_version" xml:space="preserve">
+        <value>Betriebssystemversion eingeben...</value>
+    </data>
+    <data name="Header.Barcodes" xml:space="preserve">
+        <value>Barcodes</value>
+    </data>
+    <data name="Button.Add_Barcode" xml:space="preserve">
+        <value>+ Barcode hinzufügen</value>
+    </data>
+    <data name="Button.Remove_Barcode" xml:space="preserve">
+        <value>Barcode entfernen</value>
+    </data>
+    <data name="Label.Barcode_Type" xml:space="preserve">
+        <value>Barcode-Typ:</value>
+    </data>
+    <data name="Label.Value" xml:space="preserve">
+        <value>Wert:</value>
+    </data>
+    <data name="Watermark.Enter_barcode_value" xml:space="preserve">
+        <value>Barcode-Wert eingeben...</value>
+    </data>
+    <data name="Header.Publications" xml:space="preserve">
+        <value>Veröffentlichungen</value>
+    </data>
+    <data name="Header.Magazines" xml:space="preserve">
+        <value>Magazine</value>
+    </data>
+    <data name="Button.Add_Magazine" xml:space="preserve">
+        <value>+ Magazin hinzufügen</value>
+    </data>
+    <data name="Label.Editorial" xml:space="preserve">
+        <value>Redaktion:</value>
+    </data>
+    <data name="Label.Number" xml:space="preserve">
+        <value>Nummer:</value>
+    </data>
+    <data name="Label.Pages" xml:space="preserve">
+        <value>Seiten:</value>
+    </data>
+    <data name="Header.Books" xml:space="preserve">
+        <value>Bücher</value>
+    </data>
+    <data name="Button.Add_Book" xml:space="preserve">
+        <value>+ Buch hinzufügen</value>
+    </data>
+    <data name="Label.Author" xml:space="preserve">
+        <value>Autor:</value>
+    </data>
+    <data name="Header.User_Manuals" xml:space="preserve">
+        <value>Handbücher</value>
+    </data>
+    <data name="Button.Add_User_Manual" xml:space="preserve">
+        <value>+ Handbuch hinzufügen</value>
+    </data>
+    <data name="Label.Page_Size" xml:space="preserve">
+        <value>Seitengröße:</value>
+    </data>
+    <data name="Header.Media" xml:space="preserve">
+        <value>Medien</value>
+    </data>
+    <data name="Header.Optical_Discs" xml:space="preserve">
+        <value>Optische Discs</value>
+    </data>
+    <data name="Button.Add_Optical_Disc" xml:space="preserve">
+        <value>+ Optischen Disc hinzufügen</value>
+    </data>
+    <data name="Label.Disc_Type" xml:space="preserve">
+        <value>Disc-Typ:</value>
+    </data>
+    <data name="Label.Disc_SubType" xml:space="preserve">
+        <value>Disc-Subtyp:</value>
+    </data>
+    <data name="Header.Block_Media" xml:space="preserve">
+        <value>Blockmedien</value>
+    </data>
+    <data name="Button.Add_Block_Media" xml:space="preserve">
+        <value>+ Blockmedium hinzufügen</value>
+    </data>
+    <data name="Label.Manufacturer" xml:space="preserve">
+        <value>Hersteller:</value>
+    </data>
+    <data name="Label.Serial" xml:space="preserve">
+        <value>Seriennummer:</value>
+    </data>
+    <data name="Label.Model" xml:space="preserve">
+        <value>Modell:</value>
+    </data>
+    <data name="Label.Firmware" xml:space="preserve">
+        <value>Firmware:</value>
+    </data>
+    <data name="Header.Linear_Media" xml:space="preserve">
+        <value>Lineare Medien</value>
+    </data>
+    <data name="Button.Add_Linear_Media" xml:space="preserve">
+        <value>+ Lineares Medium hinzufügen</value>
+    </data>
+    <data name="Header.Audio_Media" xml:space="preserve">
+        <value>Audio-Medien</value>
+    </data>
+    <data name="Button.Add_Audio_Media" xml:space="preserve">
+        <value>+ Audio-Medium hinzufügen</value>
+    </data>
+    <data name="Header.Hardware" xml:space="preserve">
+        <value>Hardware</value>
+    </data>
+    <data name="Header.PCI_Cards" xml:space="preserve">
+        <value>PCI-Karten</value>
+    </data>
+    <data name="Button.Add_PCI_Card" xml:space="preserve">
+        <value>+ PCI-Karte hinzufügen</value>
+    </data>
+    <data name="Label.Vendor_ID" xml:space="preserve">
+        <value>Hersteller-ID:</value>
+    </data>
+    <data name="Label.Device_ID" xml:space="preserve">
+        <value>Geräte-ID:</value>
+    </data>
+    <data name="Header.Advertisements" xml:space="preserve">
+        <value>Anzeigen</value>
+    </data>
+    <data name="Button.Add_Advertisement" xml:space="preserve">
+        <value>+ Anzeige hinzufügen</value>
+    </data>
+    <data name="Label.Product" xml:space="preserve">
+        <value>Produkt:</value>
+    </data>
+    <data name="Title.Create_Metadata" xml:space="preserve">
+        <value>Metadaten erstellen</value>
+    </data>
+    <data name="Title.Edit_Metadata" xml:space="preserve">
+        <value>Metadaten bearbeiten</value>
+    </data>
+    <data name="Error.Loading_metadata" xml:space="preserve">
+        <value>Fehler beim Laden der Metadaten: {0}</value>
+    </data>
+    <data name="Dialog.Save_Metadata_File" xml:space="preserve">
+        <value>Metadatendatei speichern</value>
+    </data>
+    <data name="FileType.JSON" xml:space="preserve">
+        <value>JSON</value>
+    </data>
+    <data name="Title.Success" xml:space="preserve">
+        <value>Erfolg</value>
+    </data>
+    <data name="Message.Metadata_saved_successfully" xml:space="preserve">
+        <value>Metadaten erfolgreich gespeichert</value>
+    </data>
+    <data name="Error.Saving_metadata" xml:space="preserve">
+        <value>Fehler beim Speichern der Metadaten: {0}</value>
+    </data>
+</root>

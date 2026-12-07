@@ -1,0 +1,4064 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Boot_Block" xml:space="preserve">
+    <value>Boot-Block:</value>
+  </data>
+    <data name="Boot_block_is_in_new_format" xml:space="preserve">
+    <value>Boot-Block ist im neuen Format.</value>
+  </data>
+    <data name="Boot_block_should_be_executed" xml:space="preserve">
+    <value>Boot-Block sollte ausgeführt werden.</value>
+  </data>
+    <data name="System_heap_will_be_extended_by_0_bytes_and_a_1_fraction_of_the_available_RAM" xml:space="preserve">
+    <value>System-Heap wird um {0} Bytes und einen {1}-Bruchteil des verfügbaren RAM erweitert</value>
+  </data>
+    <data name="Allocate_secondary_sound_buffer_at_boot" xml:space="preserve">
+    <value>Sekundären Sound-Puffer beim Booten zuweisen.</value>
+  </data>
+    <data name="Allocate_secondary_sound_and_video_buffers_at_boot" xml:space="preserve">
+    <value>Sekundäre Sound- und Video-Puffer beim Booten zuweisen.</value>
+  </data>
+    <data name="System_filename_0" xml:space="preserve">
+    <value>Systemdateiname: {0}</value>
+  </data>
+    <data name="Finder_filename_0" xml:space="preserve">
+    <value>Finder-Dateiname: {0}</value>
+  </data>
+    <data name="Debugger_filename_0" xml:space="preserve">
+    <value>Debugger-Dateiname: {0}</value>
+  </data>
+    <data name="Disassembler_filename_0" xml:space="preserve">
+    <value>Disassembler-Dateiname: {0}</value>
+  </data>
+    <data name="Startup_screen_filename_0" xml:space="preserve">
+    <value>Startbildschirm-Dateiname: {0}</value>
+  </data>
+    <data name="First_program_to_execute_at_boot_0" xml:space="preserve">
+    <value>Erstes Programm, das beim Booten ausgeführt wird: {0}</value>
+  </data>
+    <data name="Clipboard_filename_0" xml:space="preserve">
+    <value>Zwischenablage-Dateiname: {0}</value>
+  </data>
+    <data name="Maximum_opened_files_0" xml:space="preserve">
+    <value>Maximale geöffnete Dateien: {0}</value>
+  </data>
+    <data name="Event_queue_size_0" xml:space="preserve">
+    <value>Größe der Ereigniswarteschlange: {0}</value>
+  </data>
+    <data name="Heap_size_with_128KiB_of_RAM_0_bytes" xml:space="preserve">
+    <value>Heap-Größe bei 128 KiB RAM: {0} Bytes</value>
+  </data>
+    <data name="Heap_size_with_256KiB_of_RAM_0_bytes" xml:space="preserve">
+    <value>Heap-Größe bei 256 KiB RAM: {0} Bytes</value>
+  </data>
+    <data name="Heap_size_with_512KiB_of_RAM_or_more_0_bytes" xml:space="preserve">
+    <value>Heap-Größe bei 512 KiB RAM oder mehr: {0} Bytes</value>
+  </data>
+    <data name="AppleDOS_Name" xml:space="preserve">
+    <value>Apple DOS Dateisystem</value>
+  </data>
+    <data name="Catalog_starts_at_sector_0_of_track_1" xml:space="preserve">
+    <value>Katalog beginnt bei Sektor {0} von Spur {1}</value>
+  </data>
+    <data name="File_system_initialized_by_DOS_release_0" xml:space="preserve">
+    <value>Dateisystem initialisiert durch DOS-Version {0}</value>
+  </data>
+    <data name="Disk_volume_number_0" xml:space="preserve">
+    <value>Datenträger-Volumennummer {0}</value>
+  </data>
+    <data name="Sectors_allocated_at_most_in_track_0" xml:space="preserve">
+    <value>Maximal {0} Sektoren pro Spur zugewiesen</value>
+  </data>
+    <data name="_0_tracks_in_volume" xml:space="preserve">
+    <value>{0} Spuren im Volume</value>
+  </data>
+    <data name="_0_sectors_per_track" xml:space="preserve">
+    <value>{0} Sektoren pro Spur.</value>
+  </data>
+    <data name="_0_bytes_per_sector" xml:space="preserve">
+    <value>{0} Bytes pro Sektor.</value>
+  </data>
+    <data name="Track_allocation_is_forward" xml:space="preserve">
+    <value>Spurzuweisung ist vorwärts</value>
+  </data>
+    <data name="Track_allocation_is_reverse" xml:space="preserve">
+    <value>Spurzuweisung ist rückwärts</value>
+  </data>
+    <data name="Incorrect_device_size" xml:space="preserve">
+    <value>Ungültige Gerätegröße.</value>
+  </data>
+    <data name="Partitions_are_not_supported" xml:space="preserve">
+    <value>Partitionen werden nicht unterstützt.</value>
+  </data>
+    <data name="Incorrect_sector_size" xml:space="preserve">
+    <value>Falsche Sektorgröße.</value>
+  </data>
+    <data name="Unable_to_read_catalog" xml:space="preserve">
+    <value>Katalog kann nicht gelesen werden.</value>
+  </data>
+    <data name="Unable_cache_all_files" xml:space="preserve">
+    <value>Alle Dateien können nicht zwischengespeichert werden.</value>
+  </data>
+    <data name="Name_Apple_Hierarchical_File_System" xml:space="preserve">
+    <value>Apple Hierarchical File System</value>
+  </data>
+    <data name="HFS_uses_512_bytes_sector_while_device_uses_2048_bytes_sector" xml:space="preserve">
+    <value>HFS verwendet 512 Bytes pro Sektor, während das Gerät 2048 Bytes pro Sektor verwendet.</value>
+  </data>
+    <data name="Master_Directory_Block" xml:space="preserve">
+    <value>Master Directory Block:</value>
+  </data>
+    <data name="Creation_date_0" xml:space="preserve">
+    <value>Erstellungsdatum: {0}</value>
+  </data>
+    <data name="Last_modification_date_0" xml:space="preserve">
+    <value>Datum der letzten Änderung: {0}</value>
+  </data>
+    <data name="Last_backup_date_0" xml:space="preserve">
+    <value>Datum des letzten Backups: {0}</value>
+  </data>
+    <data name="Backup_sequence_number_0" xml:space="preserve">
+    <value>Backup-Sequenznummer: {0}</value>
+  </data>
+    <data name="Volume_has_never_been_backed_up" xml:space="preserve">
+    <value>Datenträger wurde nie gesichert</value>
+  </data>
+    <data name="Volume_is_locked_by_hardware" xml:space="preserve">
+    <value>Datenträger ist durch Hardware gesperrt.</value>
+  </data>
+    <data name="Volume_was_unmonted" xml:space="preserve">
+    <value>Datenträger war ausgehängt.</value>
+  </data>
+    <data name="Volume_is_mounted" xml:space="preserve">
+    <value>Datenträger ist eingehängt.</value>
+  </data>
+    <data name="Volume_has_spared_bad_blocks" xml:space="preserve">
+    <value>Datenträger hat reservierte fehlerhafte Blöcke.</value>
+  </data>
+    <data name="Volume_does_not_need_cache" xml:space="preserve">
+    <value>Datenträger benötigt keinen Cache.</value>
+  </data>
+    <data name="Boot_volume_is_inconsistent" xml:space="preserve">
+    <value>Boot-Datenträger ist inkonsistent.</value>
+  </data>
+    <data name="There_are_reused_CNIDs" xml:space="preserve">
+    <value>Es gibt wiederverwendete CNIDs.</value>
+  </data>
+    <data name="Volume_is_journaled" xml:space="preserve">
+    <value>Datenträger verwendet ein Journal.</value>
+  </data>
+    <data name="Volume_is_seriously_inconsistent" xml:space="preserve">
+    <value>Datenträger weist schwere Inkonsistenzen auf.</value>
+  </data>
+    <data name="Volume_is_locked_by_software" xml:space="preserve">
+    <value>Datenträger ist durch Software gesperrt.</value>
+  </data>
+    <data name="_0_directories_in_root_directory" xml:space="preserve">
+    <value>{0} Verzeichnisse im Stammverzeichnis</value>
+  </data>
+    <data name="_0_directories_in_volume" xml:space="preserve">
+    <value>{0} Verzeichnisse im Datenträger</value>
+  </data>
+    <data name="Volume_write_count_0" xml:space="preserve">
+    <value>Schreibanzahl des Datenträgers: {0}</value>
+  </data>
+    <data name="Volume_bitmap_starting_sector_in_512_bytes_0" xml:space="preserve">
+    <value>Startsektor der Datenträger-Bitmap (in 512-Byte-Blöcken): {0}</value>
+  </data>
+    <data name="Next_allocation_block_0" xml:space="preserve">
+    <value>Nächster Allokationsblock: {0}.</value>
+  </data>
+    <data name="_0_volume_allocation_blocks" xml:space="preserve">
+    <value>{0} Allokationsblöcke im Datenträger.</value>
+  </data>
+    <data name="_0_bytes_per_allocation_block" xml:space="preserve">
+    <value>{0} Bytes pro Allokationsblock.</value>
+  </data>
+    <data name="_0_bytes_to_allocate_when_extending_a_file" xml:space="preserve">
+    <value>{0} Bytes zuzuweisen beim Vergrößern einer Datei.</value>
+  </data>
+    <data name="_0_bytes_to_allocate_when_extending_a_Extents_B_Tree" xml:space="preserve">
+    <value>{0} Bytes zuzuweisen beim Erweitern eines Extents-B-Baums.</value>
+  </data>
+    <data name="_0_bytes_to_allocate_when_extending_a_Catalog_B_Tree" xml:space="preserve">
+    <value>{0} Bytes zum Zuweisen beim Erweitern eines Katalog-B-Baums.</value>
+  </data>
+    <data name="Sector_of_first_allocation_block_0" xml:space="preserve">
+    <value>Sektor des ersten Allokationsblocks: {0}</value>
+  </data>
+    <data name="Next_unused_CNID_0" xml:space="preserve">
+    <value>Nächste unbenutzte CNID: {0}</value>
+  </data>
+    <data name="_0_unused_allocation_blocks" xml:space="preserve">
+    <value>{0} unbenutzte Allokationsblöcke.</value>
+  </data>
+    <data name="_0_bytes_in_the_Extents_B_Tree" xml:space="preserve">
+    <value>{0} Bytes im Extents-B-Baum</value>
+  </data>
+    <data name="_0_bytes_in_the_Catalog_B_Tree" xml:space="preserve">
+    <value>{0} Bytes im Katalog-B-Baum</value>
+  </data>
+    <data name="Volume_name_0" xml:space="preserve">
+    <value>[slateblue1]Volumenname:[/] [rosybrown]{0}[/]</value>
+  </data>
+    <data name="Finder_info" xml:space="preserve">
+    <value>Finder-Info:</value>
+  </data>
+    <data name="CNID_of_bootable_system_directory_0" xml:space="preserve">
+    <value>CNID des startfähigen Systemverzeichnisses: {0}</value>
+  </data>
+    <data name="CNID_of_first_run_application_directory_0" xml:space="preserve">
+    <value>CNID des Verzeichnisses der ersten auszuführenden Anwendung: {0}</value>
+  </data>
+    <data name="CNID_of_previously_opened_directory_0" xml:space="preserve">
+    <value>CNID des zuvor geöffneten Verzeichnisses: {0}</value>
+  </data>
+    <data name="CNID_of_bootable_Mac_OS_8_or_9_directory_0" xml:space="preserve">
+    <value>CNID des startfähigen Mac OS-8- oder 9-Verzeichnisses: {0}</value>
+  </data>
+    <data name="CNID_of_bootable_Mac_OS_X_directory_0" xml:space="preserve">
+    <value>CNID des startfähigen Mac OS-X-Verzeichnisses: {0}</value>
+  </data>
+    <data name="Mac_OS_X_Volume_ID_0_1" xml:space="preserve">
+    <value>Mac OS X-Volume-ID: {0:X8}{1:X8}</value>
+  </data>
+    <data name="Volume_wraps_a_HFS_Plus_volume" xml:space="preserve">
+    <value>Volumen umschließt ein HFS+-Volume.</value>
+  </data>
+    <data name="Starting_block_of_the_HFS_Plus_volume_0" xml:space="preserve">
+    <value>Startblock des HFS+-Volumes: {0}</value>
+  </data>
+    <data name="Allocations_blocks_of_the_HFS_Plus_volume_0" xml:space="preserve">
+    <value>Allokationsblöcke des HFS+-Volumes: {0}</value>
+  </data>
+    <data name="_0_blocks_in_volume_cache" xml:space="preserve">
+    <value>{0} Blöcke im Volume-Cache</value>
+  </data>
+    <data name="_0_blocks_in_volume_bitmap_cache" xml:space="preserve">
+    <value>{0} Blöcke im Bitmap-Cache des Volumes</value>
+  </data>
+    <data name="_0_blocks_in_volume_common_cache" xml:space="preserve">
+    <value>{0} Blöcke im gemeinsamen Cache des Volumes</value>
+  </data>
+    <data name="Volume_is_bootable" xml:space="preserve">
+    <value>Volumen ist startfähig.</value>
+  </data>
+    <data name="Volume_is_not_bootable" xml:space="preserve">
+    <value>Volumen ist nicht startfähig.</value>
+  </data>
+    <data name="File_truncated_at_block_0" xml:space="preserve">
+    <value>Datei bei Block {0} abgeschnitten</value>
+  </data>
+    <data name="AppleMFS_Name" xml:space="preserve">
+    <value>Apple Macintosh Dateisystem</value>
+  </data>
+    <data name="First_directory_sector_0" xml:space="preserve">
+    <value>Erster Verzeichnissektor: {0}</value>
+  </data>
+    <data name="_0_sectors_in_directory" xml:space="preserve">
+    <value>{0} Sektoren im Verzeichnis.</value>
+  </data>
+    <data name="Size_of_allocation_blocks_0_bytes" xml:space="preserve">
+    <value>Größe der Allokationsblöcke: {0} Bytes</value>
+  </data>
+    <data name="_0_bytes_to_allocate" xml:space="preserve">
+    <value>{0} Bytes zuzuweisen.</value>
+  </data>
+    <data name="First_allocation_block_number_two_starts_in_sector_0" xml:space="preserve">
+    <value>Erster Allokationsblock (Nr. 2) beginnt im Sektor {0}.</value>
+  </data>
+    <data name="Next_unused_file_number_0" xml:space="preserve">
+    <value>Nächste unbenutzte Dateinummer: {0}</value>
+  </data>
+    <data name="CPM_Name" xml:space="preserve">
+    <value>CP/M-Dateisystem</value>
+  </data>
+    <data name="Found_Amstrad_superblock" xml:space="preserve">
+    <value>Amstrad-Superblock gefunden.</value>
+  </data>
+    <data name="Found_CPM_86_hard_disk_superblock" xml:space="preserve">
+    <value>CP/M-86-Hartdisk-Superblock gefunden.</value>
+  </data>
+    <data name="Found_CPM_86_floppy_identifier" xml:space="preserve">
+    <value>CP/M-86-Diskettenkennzeichen gefunden.</value>
+  </data>
+    <data name="First_directory_block_seems_correct" xml:space="preserve">
+    <value>Erster Verzeichnisblock scheint korrekt zu sein.</value>
+  </data>
+    <data name="Trying_to_load_definitions" xml:space="preserve">
+    <value>Lade Definitionen.</value>
+  </data>
+    <data name="Trying_all_known_definitions" xml:space="preserve">
+    <value>Versuche alle bekannten Definitionen.</value>
+  </data>
+    <data name="Trying_definition_0" xml:space="preserve">
+    <value>Teste Definition "{0}"</value>
+  </data>
+    <data name="Dont_know_how_to_handle_COLUMBIA_ordering_not_proceeding_with_this_definition" xml:space="preserve">
+    <value>Unbekannt, wie die COLUMBIA-Reihenfolge zu handhaben ist; diese Definition wird nicht weiterverarbeitet.</value>
+  </data>
+    <data name="Don_know_how_to_handle_EAGLE_ordering_not_proceeding_with_this_definition" xml:space="preserve">
+    <value>Unbekannt, wie die EAGLE-Reihenfolge zu handhaben ist; diese Definition wird nicht weiterverarbeitet.</value>
+  </data>
+    <data name="Unknown_order_type_0_not_proceeding_with_this_definition" xml:space="preserve">
+    <value>Unbekannter Auftrags­typ "{0}", diese Definition wird nicht weiterverarbeitet.</value>
+  </data>
+    <data name="Definition_contains_EVEN_ODD_field_with_unknown_meaning_detection_may_be_wrong" xml:space="preserve">
+    <value>Definition enthält ein EVEN-ODD-Feld mit unbekannter Bedeutung; die Erkennung könnte falsch sein.</value>
+  </data>
+    <data name="Definition_0_has_a_correct_directory" xml:space="preserve">
+    <value>Definition "{0}" hat ein korrektes Verzeichnis</value>
+  </data>
+    <data name="Identified_as_0" xml:space="preserve">
+    <value>Identifiziert als {0}</value>
+  </data>
+    <data name="Volume_block_is_0_bytes" xml:space="preserve">
+    <value>Volumenblock ist {0} Bytes</value>
+  </data>
+    <data name="Volume_contains_0_blocks_1_bytes" xml:space="preserve">
+    <value>Volumen enthält {0} Blöcke ({1} Bytes)</value>
+  </data>
+    <data name="CPM_filesystem" xml:space="preserve">
+    <value>CP/M-Dateisystem</value>
+  </data>
+    <data name="Volume_contains_0_directory_entries" xml:space="preserve">
+    <value>Volumen enthält {0} Verzeichniseinträge</value>
+  </data>
+    <data name="Volume_reserves_0_sectors_for_system" xml:space="preserve">
+    <value>Volumen reserviert {0} Sektoren für das System</value>
+  </data>
+    <data name="Volume_reserves_1_tracks_0_sectors_for_system" xml:space="preserve">
+    <value>Volumen reserviert {1} Spuren ({0} Sektoren) für das System</value>
+  </data>
+    <data name="Side_zero_uses_0_one_software_interleaving" xml:space="preserve">
+    <value>Seite 0 verwendet {0}:1 Software-Interleaving</value>
+  </data>
+    <data name="Side_one_uses_0_one_software_interleaving" xml:space="preserve">
+    <value>Seite 1 verwendet {0}:1 Software-Interleaving</value>
+  </data>
+    <data name="Head_changes_after_each_whole_track" xml:space="preserve">
+    <value>Kopf wechselt nach jeder vollständigen Spur</value>
+  </data>
+    <data name="Head_changes_after_whole_side" xml:space="preserve">
+    <value>Kopf wechselt nach einer kompletten Seite</value>
+  </data>
+    <data name="Unknown_how_0_side_ordering_works" xml:space="preserve">
+    <value>Unbekannt, wie die {0}-Seiten-Reihenfolge funktioniert</value>
+  </data>
+    <data name="Device_uses_0_one_hardware_interleaving" xml:space="preserve">
+    <value>Gerät verwendet {0}:1 Hardware-Interleaving</value>
+  </data>
+    <data name="Volume_label_0" xml:space="preserve">
+    <value>Volumenbezeichnung: {0}</value>
+  </data>
+    <data name="Volume_uses_standard_CPM_timestamps" xml:space="preserve">
+    <value>Volumen verwendet Standard-CP/M-Zeitstempel</value>
+  </data>
+    <data name="Volume_uses_third_party_timestamps" xml:space="preserve">
+    <value>Volumen verwendet Zeitstempel von Drittanbietern</value>
+  </data>
+    <data name="Volume_created_on_0" xml:space="preserve">
+    <value>Volumen erstellt am {0}</value>
+  </data>
+    <data name="Volume_updated_on_0" xml:space="preserve">
+    <value>Datenträger aktualisiert am {0}</value>
+  </data>
+    <data name="CYLINDERS_ordering_not_yet_implemented" xml:space="preserve">
+    <value>Zylinder-Sortierung noch nicht implementiert.</value>
+  </data>
+    <data name="Deinterleaving_whole_volume" xml:space="preserve">
+    <value>Entflechtung des gesamten Datenträgers.</value>
+  </data>
+    <data name="Creating_allocation_blocks" xml:space="preserve">
+    <value>Erstelle Zuweisungsblöcke.</value>
+  </data>
+    <data name="Reading_directory" xml:space="preserve">
+    <value>Lese Verzeichnis.</value>
+  </data>
+    <data name="Traversing_directory" xml:space="preserve">
+    <value>Durchsuche Verzeichnis.</value>
+  </data>
+    <data name="Using_Human68k_BPB" xml:space="preserve">
+    <value>Verwende Human68k-BPB</value>
+  </data>
+    <data name="Using_FAT32_BPB" xml:space="preserve">
+    <value>Verwende FAT32-BPB</value>
+  </data>
+    <data name="Using_short_FAT32_BPB" xml:space="preserve">
+    <value>Verwende kurzen FAT32-BPB</value>
+  </data>
+    <data name="Using_MSX_BPB" xml:space="preserve">
+    <value>Verwende MSX-BPB</value>
+  </data>
+    <data name="Using_Apricot_BPB" xml:space="preserve">
+    <value>Verwende Apricot-BPB</value>
+  </data>
+    <data name="Using_DOS_4_0_BPB" xml:space="preserve">
+    <value>Verwende DOS 4.0-BPB</value>
+  </data>
+    <data name="Using_DOS_3_4_BPB" xml:space="preserve">
+    <value>Verwende DOS 3.4-BPB</value>
+  </data>
+    <data name="Using_DOS_3_3_BPB" xml:space="preserve">
+    <value>Verwende DOS 3.3-BPB</value>
+  </data>
+    <data name="Using_Atari_BPB" xml:space="preserve">
+    <value>Verwende Atari-BPB</value>
+  </data>
+    <data name="Using_DOS_3_2_BPB" xml:space="preserve">
+    <value>Verwende DOS 3.2-BPB</value>
+  </data>
+    <data name="Using_DOS_3_0_BPB" xml:space="preserve">
+    <value>Verwende DOS 3.0-BPB</value>
+  </data>
+    <data name="Using_DOS_2_0_BPB" xml:space="preserve">
+    <value>Verwende DOS 2.0-BPB</value>
+  </data>
+    <data name="Using_DEC_Rainbow_hardcoded_BPB" xml:space="preserve">
+    <value>Verwende fest codiertes DEC Rainbow-BPB.</value>
+  </data>
+    <data name="Using_hardcoded_BPB" xml:space="preserve">
+    <value>Verwende fest codiertes BPB.</value>
+  </data>
+    <data name="Using_hardcoded_BPB_for_5_25_SSDD" xml:space="preserve">
+    <value>Verwende fest codiertes BPB für 5.25" SSDD.</value>
+  </data>
+    <data name="Using_hardcoded_BPB_for_5_25_DSDD" xml:space="preserve">
+    <value>Verwende fest codiertes BPB für 5.25" DSDD.</value>
+  </data>
+    <data name="Found_empty_filename_in_0" xml:space="preserve">
+    <value>Leerer Dateiname gefunden in {0}</value>
+  </data>
+    <data name="FAT_Name" xml:space="preserve">
+    <value>Microsoft File Allocation Table</value>
+  </data>
+    <data name="DOS_8_3_all_uppercase" xml:space="preserve">
+    <value>DOS (8.3 alles großgeschrieben)</value>
+  </data>
+    <data name="Windows_NT_8_3_mixed_case" xml:space="preserve">
+    <value>Windows NT (8.3 gemischte Schreibweise)</value>
+  </data>
+    <data name="OS2_LONGNAME_extended_attribute" xml:space="preserve">
+    <value>OS/2 .LONGNAME erweitertes Attribut</value>
+  </data>
+    <data name="Use_LFN_when_available_with_fallback_to_LONGNAME_default" xml:space="preserve">
+    <value>Verwenden Sie LFN, wenn verfügbar, mit Rückfall zu .LONGNAME (Standard)</value>
+  </data>
+    <data name="Long_file_names" xml:space="preserve">
+    <value>Lange Dateinamen</value>
+  </data>
+    <data name="Second_fat_starts_at_0" xml:space="preserve">
+    <value>Zweite FAT beginnt bei = {0}</value>
+  </data>
+    <data name="FAT_Plus" xml:space="preserve">
+    <value>FAT+</value>
+  </data>
+    <data name="Microsoft_FAT32" xml:space="preserve">
+    <value>Microsoft FAT32</value>
+  </data>
+    <data name="Volume_has_been_modified_by_Windows_9x_Me_Volume_Tracker" xml:space="preserve">
+    <value>Volume wurde von Windows 9x/Me Volume Tracker geändert.</value>
+  </data>
+    <data name="_0_sectors_per_cluster" xml:space="preserve">
+    <value>{0} Sektoren pro Cluster.</value>
+  </data>
+    <data name="_0_sectors_reserved_between_BPB_and_FAT" xml:space="preserve">
+    <value>{0} reservierte Sektoren zwischen BPB und FAT.</value>
+  </data>
+    <data name="_0_sectors_on_volume_1_bytes" xml:space="preserve">
+    <value>{0} Sektoren auf dem Volume ({1} Bytes).</value>
+  </data>
+    <data name="_0_clusters_on_volume" xml:space="preserve">
+    <value>{0} Cluster auf dem Volume.</value>
+  </data>
+    <data name="Media_descriptor_0" xml:space="preserve">
+    <value>Medien-Deskriptor: 0x{0:X2}</value>
+  </data>
+    <data name="_0_sectors_per_FAT" xml:space="preserve">
+    <value>{0} Sektoren pro FAT.</value>
+  </data>
+    <data name="_0_heads" xml:space="preserve">
+    <value>{0} Köpfe.</value>
+  </data>
+    <data name="_0_hidden_sectors_before_BPB" xml:space="preserve">
+    <value>{0} versteckte Sektoren vor dem BPB.</value>
+  </data>
+    <data name="Cluster_of_root_directory_0" xml:space="preserve">
+    <value>Cluster des Stammverzeichnisses: {0}</value>
+  </data>
+    <data name="Sector_of_FSINFO_structure_0" xml:space="preserve">
+    <value>Sektor der FSINFO-Struktur: {0}</value>
+  </data>
+    <data name="Sector_of_backup_FAT32_parameter_block_0" xml:space="preserve">
+    <value>Sektor des Backup-FAT32-Parameterblocks: {0}</value>
+  </data>
+    <data name="Drive_number_0" xml:space="preserve">
+    <value>Laufwerksnummer: 0x{0:X2}</value>
+  </data>
+    <data name="Volume_should_be_checked_on_next_mount" xml:space="preserve">
+    <value>Volume sollte beim nächsten Einbinden geprüft werden.</value>
+  </data>
+    <data name="Disk_surface_should_be_checked_on_next_mount" xml:space="preserve">
+    <value>Datenträgeroberfläche sollte beim nächsten Einbinden geprüft werden.</value>
+  </data>
+    <data name="FATs_are_out_of_sync_FAT_0_is_in_use" xml:space="preserve">
+    <value>FATs sind nicht synchronisiert. FAT #{0} ist in Gebrauch.</value>
+  </data>
+    <data name="All_copies_of_FAT_are_the_same" xml:space="preserve">
+    <value>Alle Kopien der FAT sind identisch.</value>
+  </data>
+    <data name="DR_DOS_will_boot_this_FAT32_using_CHS" xml:space="preserve">
+    <value>DR-DOS wird dieses FAT32 mittels CHS starten.</value>
+  </data>
+    <data name="DR_DOS_will_boot_this_FAT32_using_LBA" xml:space="preserve">
+    <value>DR-DOS wird dieses FAT32 mittels LBA starten.</value>
+  </data>
+    <data name="Filesystem_type_0" xml:space="preserve">
+    <value>Dateisystemtyp: {0}</value>
+  </data>
+    <data name="_0_free_clusters" xml:space="preserve">
+    <value>{0} freie Cluster</value>
+  </data>
+    <data name="Last_allocated_cluster_0" xml:space="preserve">
+    <value>Letzter zugewiesener Cluster {0}</value>
+  </data>
+    <data name="cmdload_will_be_loaded_with_value_0" xml:space="preserve">
+    <value>cmdload wird mit dem Wert {0:X4}h geladen</value>
+  </data>
+    <data name="Boot_program_will_be_loaded_at_address_0" xml:space="preserve">
+    <value>Boot-Programm wird an Adresse {0:X4}h geladen</value>
+  </data>
+    <data name="FAT_and_directory_will_be_cached_at_address_0" xml:space="preserve">
+    <value>FAT und Verzeichnis werden an Adresse {0:X4}h zwischengespeichert</value>
+  </data>
+    <data name="Boot_program_resides_in_file_0" xml:space="preserve">
+    <value>Boot-Programm befindet sich in Datei „{0}“</value>
+  </data>
+    <data name="Boot_program_starts_in_sector_0_and_is_1_sectors_long_2_bytes" xml:space="preserve">
+    <value>Boot-Programm beginnt im Sektor {0} und ist {1} Sektoren lang ({2} Bytes)</value>
+  </data>
+    <data name="Atari_FAT12" xml:space="preserve">
+    <value>Atari FAT12</value>
+  </data>
+    <data name="Apricot_FAT12" xml:space="preserve">
+    <value>Apricot FAT12</value>
+  </data>
+    <data name="Human68k_FAT12" xml:space="preserve">
+    <value>Human68k FAT12</value>
+  </data>
+    <data name="Microsoft_FAT12" xml:space="preserve">
+    <value>Microsoft FAT12</value>
+  </data>
+    <data name="Atari_FAT16" xml:space="preserve">
+    <value>Atari FAT16</value>
+  </data>
+    <data name="Human68k_FAT16" xml:space="preserve">
+    <value>Human68k FAT16</value>
+  </data>
+    <data name="Microsoft_FAT16" xml:space="preserve">
+    <value>Microsoft FAT16</value>
+  </data>
+    <data name="_0_FATs" xml:space="preserve">
+    <value>{0} FATs.</value>
+  </data>
+    <data name="_0_entries_in_root_directory" xml:space="preserve">
+    <value>{0} Einträge im Stammverzeichnis.</value>
+  </data>
+    <data name="Volume_Serial_Number_0" xml:space="preserve">
+    <value>Volumeseriennummer: {0}</value>
+  </data>
+    <data name="Volume_last_modified_on_0" xml:space="preserve">
+    <value>Volumen zuletzt geändert am {0}</value>
+  </data>
+    <data name="Volume_last_accessed_on_0_d" xml:space="preserve">
+    <value>Volumen zuletzt zugegriffen am {0:d}</value>
+  </data>
+    <data name="Boot_code_SHA1_0" xml:space="preserve">
+    <value>SHA1 des Bootcodes: {0}</value>
+  </data>
+    <data name="Unknown_boot_code" xml:space="preserve">
+    <value>Unbekannter Bootcode.</value>
+  </data>
+    <data name="Boot_code_corresponds_to_0" xml:space="preserve">
+    <value>Bootcode entspricht {0}</value>
+  </data>
+    <data name="Reading_BPB" xml:space="preserve">
+    <value>Lese BPB</value>
+  </data>
+    <data name="Found_empty_filename_in_root_directory" xml:space="preserve">
+    <value>Leerer Dateiname im Stammverzeichnis gefunden</value>
+  </data>
+    <data name="Reading_FAT12" xml:space="preserve">
+    <value>Lese FAT12</value>
+  </data>
+    <data name="Reading_FAT16" xml:space="preserve">
+    <value>Lese FAT16</value>
+  </data>
+    <data name="Casting_FAT" xml:space="preserve">
+    <value>FAT umwandeln</value>
+  </data>
+    <data name="XboxFatPlugin_Name" xml:space="preserve">
+    <value>FATX-Dateisystem-Plugin</value>
+  </data>
+    <data name="FATX_filesystem" xml:space="preserve">
+    <value>FATX-Dateisystem</value>
+  </data>
+    <data name="_0_logical_sectors_1_bytes_per_physical_sector" xml:space="preserve">
+    <value>{0} logische Sektoren ({1} Bytes) pro physikalischen Sektor</value>
+  </data>
+    <data name="_0_sectors_1_bytes_per_cluster" xml:space="preserve">
+    <value>{0} Sektoren ({1} Bytes) pro Cluster</value>
+  </data>
+    <data name="Volume_serial_0_X8" xml:space="preserve">
+    <value>Volumeseriennummer: {0:X8}</value>
+  </data>
+    <data name="Reading_superblock" xml:space="preserve">
+    <value>Lese Superblock</value>
+  </data>
+    <data name="Filesystem_is_little_endian" xml:space="preserve">
+    <value>Dateisystem ist Little Endian</value>
+  </data>
+    <data name="Filesystem_is_big_endian" xml:space="preserve">
+    <value>Dateisystem ist Big Endian</value>
+  </data>
+    <data name="Reading_FAT32" xml:space="preserve">
+    <value>Lese FAT32</value>
+  </data>
+    <data name="FAT_is_0_sectors" xml:space="preserve">
+    <value>FAT ist {0} Sektoren</value>
+  </data>
+    <data name="Reading_root_directory" xml:space="preserve">
+    <value>Lese Stammverzeichnis</value>
+  </data>
+    <data name="HPOFS_Name" xml:space="preserve">
+    <value>Hochleistungs-Optisches Dateisystem</value>
+  </data>
+    <data name="HPOFS_WORM_volume" xml:space="preserve">
+    <value>Das Volume ist als Write-Once-Dateisystem (WORM) formatiert.</value>
+  </data>
+    <data name="HPOFS_rewritable_volume" xml:space="preserve">
+    <value>Das Volume ist als wiederbeschreibbares Dateisystem formatiert.</value>
+  </data>
+    <data name="OEM_name_0" xml:space="preserve">
+    <value>OEM-Name: {0}</value>
+  </data>
+    <data name="_0_sectors_hidden_before_BPB" xml:space="preserve">
+    <value>{0} Sektoren vor dem BPB verborgen</value>
+  </data>
+    <data name="Serial_number_0" xml:space="preserve">
+    <value>Seriennummer: 0x{0:X8}</value>
+  </data>
+    <data name="Volume_comment_0" xml:space="preserve">
+    <value>Volumenkommentar: {0}</value>
+  </data>
+    <data name="Volume_owner_0" xml:space="preserve">
+    <value>Volumeneigentümer: {0}</value>
+  </data>
+    <data name="Volume_uses_0_codepage_1" xml:space="preserve">
+    <value>Das Volume verwendet {0} Codepage {1}</value>
+  </data>
+    <data name="EBCDIC" xml:space="preserve">
+    <value>EBCDIC</value>
+  </data>
+    <data name="ASCII" xml:space="preserve">
+    <value>ASCII</value>
+  </data>
+    <data name="Unknown_codepage" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+    <data name="RPS_level_0" xml:space="preserve">
+    <value>RPS-Stufe: {0}</value>
+  </data>
+    <data name="Filesystem_version_0_1" xml:space="preserve">
+    <value>Dateisystemversion: {0}.{1}</value>
+  </data>
+    <data name="Volume_can_be_filled_up_to_0" xml:space="preserve">
+    <value>Das Volume kann bis zu {0}% gefüllt werden</value>
+  </data>
+    <data name="Exception_reading_CD_i_audio_file" xml:space="preserve">
+    <value>Ausnahme beim Lesen der CD-i Audiodatei</value>
+  </data>
+    <data name="Processing_VD_loop_no_0" xml:space="preserve">
+    <value>Verarbeite VD-Schleife Nr. {0}</value>
+  </data>
+    <data name="Reading_sector_0" xml:space="preserve">
+    <value>Lese Sektor {0}</value>
+  </data>
+    <data name="Unknown_specification" xml:space="preserve">
+    <value>[yellow]Unbekannt[/]</value>
+  </data>
+    <data name="Found_unknown_supplementary_volume_descriptor" xml:space="preserve">
+    <value>Unbekannten ergänzenden Volume-Deskriptor gefunden</value>
+  </data>
+    <data name="ERROR_Could_not_find_primary_volume_descriptor" xml:space="preserve">
+    <value>[red]FEHLER: Primären Volume-Deskriptor nicht gefunden[/]</value>
+  </data>
+    <data name="SYSTEM_USE_SHARING_PROTOCOL_INFORMATION" xml:space="preserve">
+    <value>[slateblue1]INFORMATIONEN ZUM SYSTEM-USE-SHARING-PROTOKOLL:[/]</value>
+  </data>
+    <data name="SYSTEM_USE_SHARING_PROTOCOL_INFORMATION_border" xml:space="preserve">
+    <value>[slateblue1]----------------------------------------[/]</value>
+  </data>
+    <data name="Extension_0" xml:space="preserve">
+    <value>[slateblue1]Erweiterung:[/] [green]{0}[/]</value>
+  </data>
+    <data name="ID_0_version_1" xml:space="preserve">
+    <value>[slateblue1]ID: [lime]{0}[/], Version [blue]{1}[/][/]</value>
+  </data>
+    <data name="Description_0" xml:space="preserve">
+    <value>[slateblue1]Beschreibung:[/] [navy]{0}[/]</value>
+  </data>
+    <data name="Source_0" xml:space="preserve">
+    <value>[slateblue1]Quelle:[/] [red]{0}[/]</value>
+  </data>
+    <data name="High_Sierra_Format_file_system" xml:space="preserve">
+    <value>[bold][fuchsia]High-Sierra-Format-Dateisystem[/][/]</value>
+  </data>
+    <data name="CD_i_file_system" xml:space="preserve">
+    <value>[bold][fuchsia]CD-i-Dateisystem[/][/]</value>
+  </data>
+    <data name="ISO9660_file_system" xml:space="preserve">
+    <value>[bold][fuchsia]ISO9660-Dateisystem[/][/]</value>
+  </data>
+    <data name="CD_ROM_XA_extensions_present" xml:space="preserve">
+    <value>[fuchsia]CD-ROM-XA-Erweiterungen vorhanden.[/]</value>
+  </data>
+    <data name="Acorn_RISC_OS_extensions_present" xml:space="preserve">
+    <value>[fuchsia]Acorn RISC OS-Erweiterungen vorhanden.[/]</value>
+  </data>
+    <data name="Amiga_extensions_present" xml:space="preserve">
+    <value>[fuchsia]Amiga-Erweiterungen vorhanden.[/]</value>
+  </data>
+    <data name="Apple_extensions_present" xml:space="preserve">
+    <value>[fuchsia]Apple-Erweiterungen vorhanden.[/]</value>
+  </data>
+    <data name="Apple_extensions_protocol_version_0" xml:space="preserve">
+    <value>[fuchsia]Volume gibt Version [teal]{0}[/] der Apple-Erweiterungen zu ISO 9660 an.[/]</value>
+  </data>
+    <data name="ProDOS_filenames_transformed_to_ISO9660" xml:space="preserve">
+    <value>[fuchsia]ProDOS-Dateinamen wurden in ISO 9660-Dateinamen umgewandelt.[/]</value>
+  </data>
+    <data name="Joliet_extensions_present" xml:space="preserve">
+    <value>[fuchsia]Joliet-Erweiterungen vorhanden.[/]</value>
+  </data>
+    <data name="System_Use_Sharing_Protocol_present" xml:space="preserve">
+    <value>[fuchsia]System Use Sharing Protocol ist vorhanden.[/]</value>
+  </data>
+    <data name="Rock_Ridge_Interchange_Protocol_present" xml:space="preserve">
+    <value>[fuchsia]Rock Ridge Interchange Protocol ist vorhanden.[/]</value>
+  </data>
+    <data name="Rock_Ridge_Interchange_Protocol_0_present" xml:space="preserve">
+    <value>[fuchsia]Rock Ridge Interchange Protocol [teal]{0}[/] ist vorhanden.[/]</value>
+  </data>
+    <data name="Arbitrary_Attribute_Interchange_Protocol_present" xml:space="preserve">
+    <value>[fuchsia]Arbitrary Attribute Interchange Protocol ist vorhanden.[/]</value>
+  </data>
+    <data name="zisofs_compression_present" xml:space="preserve">
+    <value>[fuchsia]Zisofs-Komprimierung vorhanden.[/]</value>
+  </data>
+    <data name="Contains_Enhanced_Volume_Descriptor" xml:space="preserve">
+    <value>[fuchsia]Enthält verbesserten Volumendescriptor.[/]</value>
+  </data>
+    <data name="Contains_Volume_Partition_Descriptor" xml:space="preserve">
+    <value>[fuchsia]Enthält Volumen-Partitionsdescriptor.[/]</value>
+  </data>
+    <data name="Disc_bootable_following_0_specifications" xml:space="preserve">
+    <value>[fuchsia]Datenträger ist bootfähig nach den {0}-Spezifikationen.[/]</value>
+  </data>
+    <data name="This_is_a_SegaCD_MegaCD_disc" xml:space="preserve">
+    <value>[fuchsia]Dies ist ein SegaCD-/MegaCD-Disc.[/]</value>
+  </data>
+    <data name="This_is_a_Sega_Saturn_disc" xml:space="preserve">
+    <value>[fuchsia]Dies ist ein Sega Saturn-Disc.[/]</value>
+  </data>
+    <data name="This_is_a_Sega_Dreamcast_disc" xml:space="preserve">
+    <value>[fuchsia]Dies ist ein Sega Dreamcast-Disc.[/]</value>
+  </data>
+    <data name="FILE_STRUCTURE_VOLUME_DESCRIPTOR_INFORMATION" xml:space="preserve">
+    <value>[slateblue1]INFORMATIONEN ZU DATEISTRUKTUR-VOLUMENDESKRIPTOREN:[/]</value>
+  </data>
+    <data name="FILE_STRUCTURE_VOLUME_DESCRIPTOR_INFORMATION_border" xml:space="preserve">
+    <value>[slateblue1]---------------------------------------------[/]</value>
+  </data>
+    <data name="VOLUME_DESCRIPTOR_INFORMATION" xml:space="preserve">
+    <value>[slateblue1]VOLUMENDESKRIPTOR-INFORMATIONEN:[/]</value>
+  </data>
+    <data name="VOLUME_DESCRIPTOR_INFORMATION_border" xml:space="preserve">
+    <value>[slateblue1]------------------------------[/]</value>
+  </data>
+    <data name="System_identifier_0" xml:space="preserve">
+    <value>[slateblue1]Systemkennung:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Volume_identifier_0" xml:space="preserve">
+    <value>[slateblue1]Volumenkennung:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Volume_set_identifier_0" xml:space="preserve">
+    <value>[slateblue1]Volumensatzkennung:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Publisher_identifier_0" xml:space="preserve">
+    <value>[slateblue1]Verlegerkennung:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Data_preparer_identifier_0" xml:space="preserve">
+    <value>[slateblue1]Datenvorbereiterkennung:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Application_identifier_0" xml:space="preserve">
+    <value>[slateblue1]Anwendungskennung:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Volume_creation_date_0" xml:space="preserve">
+    <value>[slateblue1]Erstellungsdatum des Volumens:[/] [yellow]{0}[/]</value>
+  </data>
+    <data name="Volume_modification_date_0" xml:space="preserve">
+    <value>[slateblue1]Änderungsdatum des Volumens:[/] [yellow]{0}[/]</value>
+  </data>
+    <data name="Volume_has_not_been_modified" xml:space="preserve">
+    <value>[slateblue1]Volumen wurde nicht geändert.[/]</value>
+  </data>
+    <data name="Volume_expiration_date_0" xml:space="preserve">
+    <value>[slateblue1]Ablaufdatum des Volumens:[/] [yellow]{0}[/]</value>
+  </data>
+    <data name="Volume_does_not_expire" xml:space="preserve">
+    <value>[slateblue1]Volumen läuft nicht ab.[/]</value>
+  </data>
+    <data name="Volume_effective_date_0" xml:space="preserve">
+    <value>[slateblue1]Gültigkeitsdatum des Volumens:[/] [yellow]{0}[/]</value>
+  </data>
+    <data name="Volume_has_always_been_effective" xml:space="preserve">
+    <value>[slateblue1]Volumen war stets wirksam.[/]</value>
+  </data>
+    <data name="Volume_has_0_blocks_of_1_bytes_each" xml:space="preserve">
+    <value>[slateblue1]Volumen hat [violet]{0}[/] Blöcke zu je [lime]{1}[/] Bytes[/]</value>
+  </data>
+    <data name="JOLIET_VOLUME_DESCRIPTOR_INFORMATION" xml:space="preserve">
+    <value>[slateblue1]JOLIET-VOLUMEN-DESKRIPTOR-INFORMATIONEN:[/]</value>
+  </data>
+    <data name="JOLIET_VOLUME_DESCRIPTOR_INFORMATION_border" xml:space="preserve">
+    <value>[slateblue1]-------------------------------------[/]</value>
+  </data>
+    <data name="EL_TORITO_INFORMATION" xml:space="preserve">
+    <value>[slateblue1]EL TORITO-INFORMATIONEN:[/]</value>
+  </data>
+    <data name="EL_TORITO_INFORMATION_border" xml:space="preserve">
+    <value>[slateblue1]----------------------[/]</value>
+  </data>
+    <data name="Initial_entry" xml:space="preserve">
+    <value>[slateblue1]Erster Eintrag:[/]</value>
+  </data>
+    <data name="Developer_ID_0" xml:space="preserve">
+    <value>[slateblue1]Entwickler-ID:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Bootable_on_0" xml:space="preserve">
+    <value>[slateblue1]Bootfähig auf[/] [rosybrown]{0}[/]</value>
+  </data>
+    <data name="Bootable_image_starts_at_sector_0_and_runs_for_1_sectors" xml:space="preserve">
+    <value>[slateblue1]Bootfähiges Image startet bei Sektor [violet]{0}[/] und läuft über [lime]{1}[/] Sektoren[/]</value>
+  </data>
+    <data name="Bootable_image_will_be_loaded_at_segment_0" xml:space="preserve">
+    <value>[slateblue1]Bootfähiges Image wird geladen bei Segment[/] [aqua]{0:X4}h[/]</value>
+  </data>
+    <data name="Bootable_image_will_be_loaded_at_0" xml:space="preserve">
+    <value>[slateblue1]Bootfähiges Image wird geladen bei[/] [aqua]0x{0:X8}[/]</value>
+  </data>
+    <data name="Image_uses_no_emulation" xml:space="preserve">
+    <value>[slateblue1]Image verwendet keine Emulation[/]</value>
+  </data>
+    <data name="Image_emulates_a_high_density_MD2HD_floppy" xml:space="preserve">
+    <value>[slateblue1]Image emuliert eine 5,25"-High-Density-Diskette (MD2HD, 1,2 MiB)[/]</value>
+  </data>
+    <data name="Image_emulates_a_high_density_MF2HD_floppy" xml:space="preserve">
+    <value>[slateblue1]Image emuliert eine 3,5"-High-Density-Diskette (MF2HD, 1,44 MiB)[/]</value>
+  </data>
+    <data name="Image_emulates_a_extra_density_MF2ED_floppy" xml:space="preserve">
+    <value>[slateblue1]Image emuliert eine 3,5"-Extra-Density-Diskette (MF2ED, 2,88 MiB)[/]</value>
+  </data>
+    <data name="Image_uses_unknown_emulation_type_0" xml:space="preserve">
+    <value>[slateblue1]Image verwendet unbekannten Emulations­typ[/] [yellow]{0}[/]</value>
+  </data>
+    <data name="System_type_0" xml:space="preserve">
+    <value>[slateblue1]Systemtyp:[/] [red]0x{0:X2}[/]</value>
+  </data>
+    <data name="Bootable_image_SHA1_0" xml:space="preserve">
+    <value>[slateblue1]SHA1 des bootfähigen Images:[/] [purple]{0}[/]</value>
+  </data>
+    <data name="Not_bootable" xml:space="preserve">
+    <value>[red]Nicht bootfähig[/]</value>
+  </data>
+    <data name="Boot_section_0" xml:space="preserve">
+    <value>[slateblue1]Boot-Abschnitt [fuchsia]{0}[/]:[/]</value>
+  </data>
+    <data name="Section_ID_0" xml:space="preserve">
+    <value>[slateblue1]Abschnitts-ID:[/] [darkgreen]{0}[/]</value>
+  </data>
+    <data name="Entry_0" xml:space="preserve">
+    <value>[slateblue1]Eintrag [cyan]{0}[/]:[/]</value>
+  </data>
+    <data name="Selection_criteria_type_0" xml:space="preserve">
+    <value>[slateblue1]Auswahlkriteriumstyp:[/] [gold3]{0}[/]</value>
+  </data>
+    <data name="Image_contains_ATAPI_drivers" xml:space="preserve">
+    <value>[slateblue1]Image enthält ATAPI-Treiber[/]</value>
+  </data>
+    <data name="Image_contains_SCSI_drivers" xml:space="preserve">
+    <value>[slateblue1]Image enthält SCSI-Treiber[/]</value>
+  </data>
+    <data name="tor_Sector_0_Cooked_Mode_zero_one_Mode_two_Form_one" xml:space="preserve">
+    <value>Sektor {0}, verarbeitet, Modus 0/1 / Modus 2 Formular 1</value>
+  </data>
+    <data name="tor_Sector_0_Cooked_Mode_two_Form_two" xml:space="preserve">
+    <value>Sektor {0}, verarbeitet, Modus 2 Formular 2</value>
+  </data>
+    <data name="tor_Sector_0_Cooked_Mode_two_Form_1_File_Number_2_Channel_Number_3_Submode_4_Coding_Information_5"
+          xml:space="preserve">
+    <value>Sektor {0}, verarbeitet, Modus 2 Formular {1}, Dateinummer {2}, Kanalnummer {3}, Submodus {4}, Codierungsinformation {5}</value>
+  </data>
+    <data name="tor_Sector_0_Raw_Audio" xml:space="preserve">
+    <value>Sektor {0}, Roh, Audio</value>
+  </data>
+    <data name="tor_Sector_0_1_2_3_Raw_Mode_4" xml:space="preserve">
+    <value>Sektor {0} ({1:X2}:{2:X2}:{3:X2}), Roh, Modus {4}</value>
+  </data>
+    <data name="tor_Sector_0_1_2_3_Raw_Mode_two_Form_4_File_Number_5_Channel_Number_6_Submode_7_Coding_Information_8"
+          xml:space="preserve">
+    <value>Sektor {0} ({1:X2}:{2:X2}:{3:X2}), Raw, Mode 2 Form {4}, Dateinummer {5}, Kanalnummer {6}, Submodus {7}, Codierungsinformation {8}</value>
+  </data>
+    <data name="Path_table_and_PVD_do_not_point_to_the_same_location_for_the_root_directory" xml:space="preserve">
+    <value>Pfadtabelle und PVD zeigen nicht auf denselben Ort für das Wurzelverzeichnis!</value>
+  </data>
+    <data name="PVD_does_not_point_to_correct_root_directory_checking_path_table" xml:space="preserve">
+    <value>PVD zeigt nicht auf das korrekte Wurzelverzeichnis, prüfe Pfadtabelle...</value>
+  </data>
+    <data name="Cannot_find_root_directory" xml:space="preserve">
+    <value>Wurzelverzeichnis kann nicht gefunden werden...</value>
+  </data>
+    <data name="File_0_gets_truncated" xml:space="preserve">
+    <value>Datei {0} wird abgeschnitten.</value>
+  </data>
+    <data name="Sector_0_file_ID_1" xml:space="preserve">
+    <value>Sektor {0}, Datei-ID 0x{1:X4}</value>
+  </data>
+    <data name="Current_sector_0" xml:space="preserve">
+    <value>Aktueller Sektor = {0}</value>
+  </data>
+    <data name="Unknown_LisaFS_version_0" xml:space="preserve">
+    <value>Unbekannte LisaFS-Version {0}</value>
+  </data>
+    <data name="Volume_password_0" xml:space="preserve">
+    <value>Datenträger-Passwort: "{0}"</value>
+  </data>
+    <data name="Volume_ID_0_X16" xml:space="preserve">
+    <value>Datenträger-ID: 0x{0:X16}</value>
+  </data>
+    <data name="Backup_volume_ID_0" xml:space="preserve">
+    <value>Sicherungs-Datenträger-ID: 0x{0:X16}</value>
+  </data>
+    <data name="Master_copy_ID_0" xml:space="preserve">
+    <value>Masterkopie-ID: 0x{0:X8}</value>
+  </data>
+    <data name="Volume_is_number_0_of_1" xml:space="preserve">
+    <value>[slateblue1]Datenträger ist Nummer [aqua]{0}[/] von [teal]{1}[/][/]</value>
+  </data>
+    <data name="Serial_number_of_Lisa_computer_that_created_this_volume_0" xml:space="preserve">
+    <value>Seriennummer des Lisa-Computers, der diesen Datenträger erstellt hat: {0}</value>
+  </data>
+    <data name="Serial_number_of_Lisa_computer_that_can_use_this_volume_software_0" xml:space="preserve">
+    <value>Seriennummer des Lisa-Computers, der die Software dieses Datenträgers nutzen kann: {0}</value>
+  </data>
+    <data name="Volume_catalog_created_on_0" xml:space="preserve">
+    <value>Katalog des Datenträgers erstellt am {0}</value>
+  </data>
+    <data name="Volume_backed_up_on_0" xml:space="preserve">
+    <value>Datenträger gesichert am {0}</value>
+  </data>
+    <data name="Volume_scavenged_on_0" xml:space="preserve">
+    <value>Datenträger abgearbeitet am {0}</value>
+  </data>
+    <data name="MDDF_is_in_block_0" xml:space="preserve">
+    <value>MDDF befindet sich im Block {0}</value>
+  </data>
+    <data name="There_are_0_reserved_blocks_before_volume" xml:space="preserve">
+    <value>Es gibt {0} reservierte Blöcke vor dem Datenträger</value>
+  </data>
+    <data name="_0_blocks_minus_one" xml:space="preserve">
+    <value>{0} Blöcke minus eins</value>
+  </data>
+    <data name="_0_blocks_minus_one_minus_MDDF_offset" xml:space="preserve">
+    <value>{0} Blöcke minus eins minus MDDF-Offset</value>
+  </data>
+    <data name="_0_blocks_in_volume" xml:space="preserve">
+    <value>{0} Blöcke im Datenträger</value>
+  </data>
+    <data name="_0_bytes_per_sector_uncooked" xml:space="preserve">
+    <value>{0} Bytes pro Sektor (uncooked)</value>
+  </data>
+    <data name="_0_blocks_per_cluster" xml:space="preserve">
+    <value>{0} Blöcke pro Cluster</value>
+  </data>
+    <data name="_0_blocks_in_filesystem" xml:space="preserve">
+    <value>{0} Blöcke im Dateisystem</value>
+  </data>
+    <data name="_0_files_in_volume" xml:space="preserve">
+    <value>{0} Dateien im Datenträger</value>
+  </data>
+    <data name="_0_blocks_free" xml:space="preserve">
+    <value>{0} freie Blöcke</value>
+  </data>
+    <data name="_0_bytes_in_LisaInfo" xml:space="preserve">
+    <value>{0} Bytes in LisaInfo</value>
+  </data>
+    <data name="Filesystem_overhead_0" xml:space="preserve">
+    <value>Dateisystem-Overhead: {0}</value>
+  </data>
+    <data name="Scavenger_result_code_0" xml:space="preserve">
+    <value>Scavenger-Ergebniscode: 0x{0:X8}</value>
+  </data>
+    <data name="Boot_code_0" xml:space="preserve">
+    <value>Boot-Code: 0x{0:X8}</value>
+  </data>
+    <data name="Boot_environment_0" xml:space="preserve">
+    <value>Boot-Umgebung: 0x{0:X8}</value>
+  </data>
+    <data name="Overmount_stamp_0" xml:space="preserve">
+    <value>Übermontage-Stempel: 0x{0:X16}</value>
+  </data>
+    <data name="S_Records_start_at_0_and_spans_for_1_blocks" xml:space="preserve">
+    <value>S-Records beginnen bei {0} und erstrecken sich über {1} Blöcke</value>
+  </data>
+    <data name="Volume_is_clean" xml:space="preserve">
+    <value>Datenträger ist sauber</value>
+  </data>
+    <data name="Volume_is_dirty" xml:space="preserve">
+    <value>Datenträger ist schmutzig</value>
+  </data>
+    <data name="Underlying_device_does_not_support_Lisa_tags" xml:space="preserve">
+    <value>Das zugrunde liegende Gerät unterstützt keine Lisa-Tags</value>
+  </data>
+    <data name="Device_is_too_small" xml:space="preserve">
+    <value>Gerät ist zu klein</value>
+  </data>
+    <data name="Incorrect_MDDF_found" xml:space="preserve">
+    <value>Ungültiges MDDF gefunden</value>
+  </data>
+    <data name="Mounting_LisaFS_v1" xml:space="preserve">
+    <value>LisaFS v1 wird eingehängt</value>
+  </data>
+    <data name="Mounting_LisaFS_v2" xml:space="preserve">
+    <value>LisaFS v2 wird eingehängt</value>
+  </data>
+    <data name="Mounting_LisaFS_v3" xml:space="preserve">
+    <value>LisaFS v3 wird eingehängt</value>
+  </data>
+    <data name="Cannot_mount_LisaFS_version_0" xml:space="preserve">
+    <value>LisaFS Version {0} kann nicht eingehängt werden</value>
+  </data>
+    <data name="Error_0_reading_S_Records_file" xml:space="preserve">
+    <value>Fehler {0} beim Lesen der S-Records-Datei.</value>
+  </data>
+    <data name="Cannot_read_Catalog_File_error_0" xml:space="preserve">
+    <value>Katalogdatei kann nicht gelesen werden, Fehler {0}</value>
+  </data>
+    <data name="Unable_to_read_boot_blocks" xml:space="preserve">
+    <value>Boot-Blöcke können nicht gelesen werden</value>
+  </data>
+    <data name="Unable_to_read_boot_loader" xml:space="preserve">
+    <value>Bootloader kann nicht gelesen werden</value>
+  </data>
+    <data name="Unable_to_read_MDDF" xml:space="preserve">
+    <value>MDDF kann nicht gelesen werden</value>
+  </data>
+    <data name="Unable_to_read_volume_bitmap" xml:space="preserve">
+    <value>Volume-Bitmap kann nicht gelesen werden</value>
+  </data>
+    <data name="Unable_to_read_S_Records_file" xml:space="preserve">
+    <value>S-Records-Datei kann nicht gelesen werden</value>
+  </data>
+    <data name="Not_a_Lisa_filesystem" xml:space="preserve">
+    <value>Kein Lisa-Dateisystem</value>
+  </data>
+    <data name="Exception_0_1_2" xml:space="preserve">
+    <value>Ausnahme {0}, {1}, {2}</value>
+  </data>
+    <data name="OperaFS_Name" xml:space="preserve">
+    <value>Opera-Dateisystem-Plugin</value>
+  </data>
+    <data name="Opera_filesystem_disc" xml:space="preserve">
+    <value>Opera-Dateisystem-Disc.</value>
+  </data>
+    <data name="Volume_identifier_0_X8" xml:space="preserve">
+    <value>Datenträgerkennung: 0x{0:X8}</value>
+  </data>
+    <data name="Block_size_0_bytes" xml:space="preserve">
+    <value>Blockgröße: {0} Bytes</value>
+  </data>
+    <data name="WARNING_Filesystem_indicates_0_bytes_block_while_device_indicates_1_bytes_block" xml:space="preserve">
+    <value>WARNUNG: Dateisystem gibt {0} Bytes/Block an, Gerät gibt {1} Bytes/Block an</value>
+  </data>
+    <data name="Volume_size_0_blocks_1_bytes" xml:space="preserve">
+    <value>Datenträgergröße: {0} Blöcke, {1} Bytes</value>
+  </data>
+    <data name="WARNING__Filesystem_indicates_0_blocks_while_device_indicates_1_blocks" xml:space="preserve">
+    <value>WARNUNG: Dateisystem gibt {0} Blöcke an, Gerät gibt {1} Blöcke an</value>
+  </data>
+    <data name="Root_directory_identifier_0" xml:space="preserve">
+    <value>Root-Verzeichnis-Identifikator: 0x{0:X8}</value>
+  </data>
+    <data name="Root_directory_block_size_0_bytes" xml:space="preserve">
+    <value>Blockgröße des Root-Verzeichnisses: {0} Bytes</value>
+  </data>
+    <data name="Root_directory_size_0_blocks_1_bytes" xml:space="preserve">
+    <value>Größe des Root-Verzeichnisses: {0} Blöcke, {1} Bytes</value>
+  </data>
+    <data name="Last_root_directory_copy_0" xml:space="preserve">
+    <value>Letzte Kopie des Root-Verzeichnisses: {0}</value>
+  </data>
+    <data name="PascalPlugin_Name" xml:space="preserve">
+    <value>U.C.S.D. Pascal Dateisystem</value>
+  </data>
+    <data name="Volume_record_spans_from_block_0_to_block_1" xml:space="preserve">
+    <value>Datensatz des Volumes erstreckt sich von Block {0} bis Block {1}</value>
+  </data>
+    <data name="Volume_has_0_blocks" xml:space="preserve">
+    <value>Volume hat {0} Blöcke</value>
+  </data>
+    <data name="Volume_has_0_files" xml:space="preserve">
+    <value>Volume hat {0} Dateien</value>
+  </data>
+    <data name="Volume_last_booted_on_0" xml:space="preserve">
+    <value>Volume zuletzt gebootet am {0}</value>
+  </data>
+    <data name="Volume_is_big_endian" xml:space="preserve">
+    <value>Volume ist Big Endian</value>
+  </data>
+    <data name="Volume_is_little_endian" xml:space="preserve">
+    <value>Volume ist Little Endian</value>
+  </data>
+    <data name="AcornADFS_Name" xml:space="preserve">
+    <value>Acorn Advanced Disc Filing System</value>
+  </data>
+    <data name="Acorn_Advanced_Disc_Filing_System" xml:space="preserve">
+    <value>Acorn Advanced Disc Filing System</value>
+  </data>
+    <data name="Format_0" xml:space="preserve">
+    <value>Format: {0}</value>
+  </data>
+    <data name="Format_version_0" xml:space="preserve">
+    <value>Formatversion: {0}</value>
+  </data>
+    <data name="Volume_has_0_bytes" xml:space="preserve">
+    <value>Volume hat {0} Bytes</value>
+  </data>
+    <data name="Volume_ID_0_X4" xml:space="preserve">
+    <value>Volume-ID: {0:X4}</value>
+  </data>
+    <data name="Version_0" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+    <data name="Density_code_0" xml:space="preserve">
+    <value>Dichtecode: {0}</value>
+  </data>
+    <data name="Skew_0" xml:space="preserve">
+    <value>Versatz: {0}</value>
+  </data>
+    <data name="Boot_option_0" xml:space="preserve">
+    <value>Boot-Option: {0}</value>
+  </data>
+    <data name="Root_starts_at_frag_0" xml:space="preserve">
+    <value>Root beginnt bei Fragment {0}</value>
+  </data>
+    <data name="Volume_has_0_bytes_in_1_zones" xml:space="preserve">
+    <value>Volume hat {0} Bytes in {1} Zonen</value>
+  </data>
+    <data name="Volume_flags_0_X4" xml:space="preserve">
+    <value>Volume-Flags: 0x{0:X4}</value>
+  </data>
+    <data name="AmigaDOSPlugin_Name" xml:space="preserve">
+    <value>Amiga DOS Dateisystem</value>
+  </data>
+    <data name="Bootblock_points_to_0_as_Rootblock" xml:space="preserve">
+    <value>Bootblock zeigt auf {0} als Rootblock</value>
+  </data>
+    <data name="Searching_for_Rootblock_in_sector_0" xml:space="preserve">
+    <value>Suche nach Rootblock im Sektor {0}</value>
+  </data>
+    <data name="Amiga_Original_File_System" xml:space="preserve">
+    <value>Amiga Original-Dateisystem</value>
+  </data>
+    <data name="Amiga_Fast_File_System" xml:space="preserve">
+    <value>Amiga Fast-Dateisystem</value>
+  </data>
+    <data name="Amiga_Original_File_System_with_international_characters" xml:space="preserve">
+    <value>Amiga Original-Dateisystem mit internationalen Zeichen</value>
+  </data>
+    <data name="Amiga_Fast_File_System_with_international_characters" xml:space="preserve">
+    <value>Amiga Fast File System mit internationalen Zeichen</value>
+  </data>
+    <data name="Amiga_Original_File_System_with_directory_cache" xml:space="preserve">
+    <value>Amiga Original File System mit Verzeichnis-Cache</value>
+  </data>
+    <data name="Amiga_Fast_File_System_with_directory_cache" xml:space="preserve">
+    <value>Amiga Fast File System mit Verzeichnis-Cache</value>
+  </data>
+    <data name="Amiga_Original_File_System_with_long_filenames" xml:space="preserve">
+    <value>Amiga Original File System mit langen Dateinamen</value>
+  </data>
+    <data name="Amiga_Fast_File_System_with_long_filenames" xml:space="preserve">
+    <value>Amiga Fast File System mit langen Dateinamen</value>
+  </data>
+    <data name="with_multi_user_patches" xml:space="preserve">
+    <value>, mit Multi-User-Patches</value>
+  </data>
+    <data name="Volume_bitmap_is_valid" xml:space="preserve">
+    <value>Volumen-Bitmap ist gültig</value>
+  </data>
+    <data name="Bitmap_extension_at_block_0" xml:space="preserve">
+    <value>Bitmap-Erweiterung bei Block {0}</value>
+  </data>
+    <data name="Directory_cache_starts_at_block_0" xml:space="preserve">
+    <value>Verzeichnis-Cache beginnt bei Block {0}</value>
+  </data>
+    <data name="Volume_block_size_is_0_bytes" xml:space="preserve">
+    <value>Blockgröße des Volumens beträgt {0} Bytes</value>
+  </data>
+    <data name="Volume_root_directory_last_modified_on_0" xml:space="preserve">
+    <value>Root-Verzeichnis des Volumens zuletzt geändert am {0}</value>
+  </data>
+    <data name="Root_block_checksum_is_0" xml:space="preserve">
+    <value>Prüfsumme des Root-Blocks ist 0x{0:X8}</value>
+  </data>
+    <data name="AODOS_Name" xml:space="preserve">
+    <value>Alexander Osipov DOS Dateisystem</value>
+  </data>
+    <data name="Alexander_Osipov_DOS_file_system" xml:space="preserve">
+    <value>Alexander Osipov DOS Dateisystem</value>
+  </data>
+    <data name="_0_used_sectors_on_volume" xml:space="preserve">
+    <value>{0} benutzte Sektoren auf dem Volume</value>
+  </data>
+    <data name="Disk_name_0" xml:space="preserve">
+    <value>Datenträgername: {0}</value>
+  </data>
+    <data name="APFS_Name" xml:space="preserve">
+    <value>Apple File System</value>
+  </data>
+    <data name="Apple_File_System" xml:space="preserve">
+    <value>Apple File System</value>
+  </data>
+    <data name="_0_bytes_per_block" xml:space="preserve">
+    <value>{0} Bytes pro Block</value>
+  </data>
+    <data name="Container_has_0_bytes_in_1_blocks" xml:space="preserve">
+    <value>Container hat {0} Bytes in {1} Blöcken</value>
+  </data>
+    <data name="AppleHFSPlus_Name" xml:space="preserve">
+    <value>Apple HFS+ Dateisystem</value>
+  </data>
+    <data name="HFS_filesystem" xml:space="preserve">
+    <value>HFS+ Dateisystem.</value>
+  </data>
+    <data name="HFSX_filesystem" xml:space="preserve">
+    <value>HFSX Dateisystem.</value>
+  </data>
+    <data name="Volume_is_wrapped_inside_an_HFS_volume" xml:space="preserve">
+    <value>Volume ist in ein HFS-Volume eingebettet.</value>
+  </data>
+    <data name="Filesystem_version_is_0" xml:space="preserve">
+    <value>Dateisystemversion ist {0}.</value>
+  </data>
+    <data name="Volume_is_unmounted" xml:space="preserve">
+    <value>Volume ist nicht eingehängt.</value>
+  </data>
+    <data name="There_are_bad_blocks_in_the_extents_file" xml:space="preserve">
+    <value>Im Extents-File gibt es fehlerhafte Blöcke.</value>
+  </data>
+    <data name="Volume_state_is_inconsistent" xml:space="preserve">
+    <value>Der Volume-Zustand ist inkonsistent.</value>
+  </data>
+    <data name="Implementation_that_last_mounted_the_volume_0" xml:space="preserve">
+    <value>Implementierung, die das Volume zuletzt eingehängt hat: "{0}".</value>
+  </data>
+    <data name="Journal_starts_at_allocation_block_0" xml:space="preserve">
+    <value>Journal beginnt bei Zuweisungsblock {0}.</value>
+  </data>
+    <data name="Last_check_date_0" xml:space="preserve">
+    <value>Letztes Prüfungsdatum: {0}</value>
+  </data>
+    <data name="Volume_has_never_been_checked_up" xml:space="preserve">
+    <value>Datenträger wurde nie geprüft</value>
+  </data>
+    <data name="_0_allocation_blocks" xml:space="preserve">
+    <value>{0} Zuweisungsblöcke.</value>
+  </data>
+    <data name="_0_free_blocks" xml:space="preserve">
+    <value>{0} freie Blöcke.</value>
+  </data>
+    <data name="Resource_fork_clump_size_0_bytes" xml:space="preserve">
+    <value>Ressourcen-Fork-Blockgröße: {0} Bytes.</value>
+  </data>
+    <data name="Data_fork_clump_size_0_bytes" xml:space="preserve">
+    <value>Daten-Fork-Blockgröße: {0} Bytes.</value>
+  </data>
+    <data name="Volume_has_been_mounted_writable_0_times" xml:space="preserve">
+    <value>Datenträger wurde {0}-mal schreibbar eingehängt.</value>
+  </data>
+    <data name="Allocation_File_is_0_bytes" xml:space="preserve">
+    <value>Zuweisungsdatei ist {0} Bytes groß.</value>
+  </data>
+    <data name="Extents_File_is_0_bytes" xml:space="preserve">
+    <value>Extent-Datei ist {0} Bytes groß.</value>
+  </data>
+    <data name="Catalog_File_is_0_bytes" xml:space="preserve">
+    <value>Katalogdatei ist {0} Bytes groß.</value>
+  </data>
+    <data name="Attributes_File_is_0_bytes" xml:space="preserve">
+    <value>Attributdatei ist {0} Bytes groß.</value>
+  </data>
+    <data name="Startup_File_is_0_bytes" xml:space="preserve">
+    <value>Startdatei ist {0} Bytes groß.</value>
+  </data>
+    <data name="This_version_is_not_supported_yet" xml:space="preserve">
+    <value>Diese Version wird noch nicht unterstützt.</value>
+  </data>
+    <data name="AtheOS_Name" xml:space="preserve">
+    <value>AtheOS-Dateisystem</value>
+  </data>
+    <data name="Atheos_filesystem" xml:space="preserve">
+    <value>AtheOS-Dateisystem</value>
+  </data>
+    <data name="Filesystem_is_read_only" xml:space="preserve">
+    <value>Dateisystem ist schreibgeschützt</value>
+  </data>
+    <data name="_0_blocks_in_volume_1_bytes" xml:space="preserve">
+    <value>{0} Blöcke im Datenträger ({1} Bytes)</value>
+  </data>
+    <data name="_0_used_blocks_1_bytes" xml:space="preserve">
+    <value>{0} benutzte Blöcke ({1} Bytes)</value>
+  </data>
+    <data name="_0_bytes_per_i_node" xml:space="preserve">
+    <value>{0} Bytes pro i-Node</value>
+  </data>
+    <data name="_0_blocks_per_allocation_group_1_bytes" xml:space="preserve">
+    <value>{0} Blöcke pro Zuweisungsgruppe ({1} Bytes)</value>
+  </data>
+    <data name="_0_allocation_groups_in_volume" xml:space="preserve">
+    <value>{0} Zuweisungsgruppen im Datenträger</value>
+  </data>
+    <data name="Journal_resides_in_block_0_of_allocation_group_1_and_runs_for_2_blocks_3_bytes" xml:space="preserve">
+    <value>Journal befindet sich in Block {0} der Zuweisungsgruppe {1} und erstreckt sich über {2} Blöcke ({3} Bytes)</value>
+  </data>
+    <data name="Journal_starts_in_byte_0_and_has_1_bytes_in_2_blocks" xml:space="preserve">
+    <value>Journal beginnt bei Byte {0} und hat {1} Bytes in {2} Blöcken</value>
+  </data>
+    <data name="Root_folder_s_i_node_resides_in_block_0_of_allocation_group_1_and_runs_for_2_blocks_3_bytes"
+          xml:space="preserve">
+    <value>i-Node des Stammordners befindet sich in Block {0} der Zuweisungsgruppe {1} und erstreckt sich über {2} Blöcke ({3} Bytes)</value>
+  </data>
+    <data
+        name="Directory_containing_files_scheduled_for_deletion_i_node_resides_in_block_0_of_allocation_group_1_and_runs_for_2_blocks_3_bytes"
+        xml:space="preserve">
+    <value>i-Node des Verzeichnisses mit zur Löschung geplanten Dateien befindet sich in Block {0} der Zuweisungsgruppe {1} und erstreckt sich über {2} Blöcke ({3} Bytes)</value>
+  </data>
+    <data name="Indices_i_node_resides_in_block_0_of_allocation_group_1_and_runs_for_2_blocks_3_bytes"
+          xml:space="preserve">
+    <value>i-Node der Indizes befindet sich in Block {0} der Zuweisungsgruppe {1} und erstreckt sich über {2} Blöcke ({3} Bytes)</value>
+  </data>
+    <data name="_0_blocks_for_bootloader_1_bytes" xml:space="preserve">
+    <value>{0} Blöcke für Bootloader ({1} Bytes)</value>
+  </data>
+    <data name="BeFS_Name" xml:space="preserve">
+    <value>Be-Dateisystem</value>
+  </data>
+    <data name="Little_endian_BeFS" xml:space="preserve">
+    <value>Little-endian BeFS</value>
+  </data>
+    <data name="Big_endian_BeFS" xml:space="preserve">
+    <value>Big-endian BeFS</value>
+  </data>
+    <data name="Superblock_seems_corrupt_following_information_may_be_incorrect" xml:space="preserve">
+    <value>Superblock scheint beschädigt zu sein, folgende Informationen könnten inkorrekt sein</value>
+  </data>
+    <data name="Magic_one_0_Should_be_0x42465331" xml:space="preserve">
+    <value>Magische Nummer 1: 0x{0:X8} (Sollte 0x42465331 sein)</value>
+  </data>
+    <data name="Magic_two_0_Should_be_0xDD121031" xml:space="preserve">
+    <value>Magische Nummer 2: 0x{0:X8} (Sollte 0xDD121031 sein)</value>
+  </data>
+    <data name="Magic_three_0_Should_be_0x15B6830E" xml:space="preserve">
+    <value>Magische Nummer 3: 0x{0:X8} (Sollte 0x15B6830E sein)</value>
+  </data>
+    <data name="Filesystem_endianness_0_Should_be_0x42494745" xml:space="preserve">
+    <value>Endianität des Dateisystems: 0x{0:X8} (Sollte 0x42494745 sein)</value>
+  </data>
+    <data name="Root_folder_i_node_size_0_blocks_Should_be_one" xml:space="preserve">
+    <value>i-Node-Größe des Wurzelordners: {0} Blöcke (Sollte 1 sein)</value>
+  </data>
+    <data name="Indices_i_node_size_0_blocks_Should_be_one" xml:space="preserve">
+    <value>i-Node-Größe der Indizes: {0} Blöcke (Sollte 1 sein)</value>
+  </data>
+    <data name="blockshift_0_1_should_be_2" xml:space="preserve">
+    <value>1 &lt;&lt; block_shift == block_size =&gt; 1 &lt;&lt; {0} == {1} (Sollte {2} sein)</value>
+  </data>
+    <data name="Unknown_flags_0_X8" xml:space="preserve">
+    <value>Unbekannte Flags: {0:X8}</value>
+  </data>
+    <data name="Journal_starts_in_byte_0_and_ends_in_byte_1" xml:space="preserve">
+    <value>Journal beginnt bei Byte {0} und endet bei Byte {1}</value>
+  </data>
+    <data name="BTRFS_Name" xml:space="preserve">
+    <value>B-Baum-Dateisystem</value>
+  </data>
+    <data name="B_tree_filesystem" xml:space="preserve">
+    <value>B-Baum-Dateisystem</value>
+  </data>
+    <data name="UUID_0" xml:space="preserve">
+    <value>UUID: {0}</value>
+  </data>
+    <data name="This_superblock_resides_on_physical_block_0" xml:space="preserve">
+    <value>Dieser Superblock befindet sich auf physischem Block {0}</value>
+  </data>
+    <data name="Root_tree_starts_at_LBA_0" xml:space="preserve">
+    <value>Wurzelbaum beginnt bei LBA {0}</value>
+  </data>
+    <data name="Chunk_tree_starts_at_LBA_0" xml:space="preserve">
+    <value>Chunk-Baum beginnt bei LBA {0}</value>
+  </data>
+    <data name="Log_tree_starts_at_LBA_0" xml:space="preserve">
+    <value>Protokollbaum beginnt bei LBA {0}</value>
+  </data>
+    <data name="Volume_has_0_bytes_spanned_in_1_devices" xml:space="preserve">
+    <value>Datenträger hat {0} Bytes verteilt auf {1} Geräte</value>
+  </data>
+    <data name="Volume_has_0_bytes_used" xml:space="preserve">
+    <value>Datenträger hat {0} Bytes verwendet</value>
+  </data>
+    <data name="_0_bytes_sector" xml:space="preserve">
+    <value>{0} Bytes/Sektor</value>
+  </data>
+    <data name="_0_bytes_node" xml:space="preserve">
+    <value>{0} Bytes/Node</value>
+  </data>
+    <data name="_0_bytes_leaf" xml:space="preserve">
+    <value>{0} Bytes/Leaf</value>
+  </data>
+    <data name="_0_bytes_stripe" xml:space="preserve">
+    <value>{0} Bytes/Stripe</value>
+  </data>
+    <data name="Flags_0" xml:space="preserve">
+    <value>Flags: 0x{0:X}</value>
+  </data>
+    <data name="Compatible_flags_0" xml:space="preserve">
+    <value>Kompatible Flags: 0x{0:X}</value>
+  </data>
+    <data name="Read_only_compatible_flags_0" xml:space="preserve">
+    <value>Nur-Lese-kompatible Flags: 0x{0:X}</value>
+  </data>
+    <data name="Incompatible_flags_0" xml:space="preserve">
+    <value>Inkompatible Flags: 0x{0:X}</value>
+  </data>
+    <data name="Device_UUID_0" xml:space="preserve">
+    <value>Geräte-UUID: {0}</value>
+  </data>
+    <data name="CBM_Name" xml:space="preserve">
+    <value>Commodore-Dateisystem</value>
+  </data>
+    <data name="Commodore_file_system" xml:space="preserve">
+    <value>Commodore-Dateisystem</value>
+  </data>
+    <data name="Directory_starts_at_track_0_sector_1" xml:space="preserve">
+    <value>Verzeichnis beginnt bei Spur {0} Sektor {1}</value>
+  </data>
+    <data name="Disk_DOS_Version_0" xml:space="preserve">
+    <value>Disk DOS-Version: {0}</value>
+  </data>
+    <data name="DOS_Version_0" xml:space="preserve">
+    <value>DOS-Version: {0}</value>
+  </data>
+    <data name="Disk_Version_0" xml:space="preserve">
+    <value>Disk-Version: {0}</value>
+  </data>
+    <data name="Disk_ID_0" xml:space="preserve">
+    <value>Disk-ID: {0}</value>
+  </data>
+    <data name="Disk_DOS_type_0" xml:space="preserve">
+    <value>Disk-DOS-Typ: {0}</value>
+  </data>
+    <data name="Cram_Name" xml:space="preserve">
+    <value>Cram-Dateisystem</value>
+  </data>
+    <data name="Cram_file_system" xml:space="preserve">
+    <value>Cram-Dateisystem</value>
+  </data>
+    <data name="Cram_CRC_0" xml:space="preserve">
+    <value>CRC: 0x{0:X8}</value>
+  </data>
+    <data name="Cram_Flags_0" xml:space="preserve">
+    <value>Flaggen: 0x{0:X8}</value>
+  </data>
+    <data name="Cram_Flag_FsIdVersion2" xml:space="preserve">
+    <value>  - FSID-Version 2</value>
+  </data>
+    <data name="Cram_Flag_SortedDirs" xml:space="preserve">
+    <value>  - Sortierte Verzeichnisse</value>
+  </data>
+    <data name="Cram_Flag_Holes" xml:space="preserve">
+    <value>  - Unterstützung für Sparse-Dateien (Löcher)</value>
+  </data>
+    <data name="Cram_Flag_ShiftedRootOffset" xml:space="preserve">
+    <value>  - Verschobener Root-Offset</value>
+  </data>
+    <data name="Cram_Flag_ExtBlockPointers" xml:space="preserve">
+    <value>  - Erweiterte Blockzeiger</value>
+  </data>
+    <data name="Cram_Root_directory_mode_0" xml:space="preserve">
+    <value>Root-Verzeichnismodus: 0{0}</value>
+  </data>
+    <data name="Cram_Root_directory_size_0_bytes" xml:space="preserve">
+    <value>Größe des Root-Verzeichnisses: {0} Bytes</value>
+  </data>
+    <data name="Little_endian" xml:space="preserve">
+    <value>Little-endian</value>
+  </data>
+    <data name="Big_endian" xml:space="preserve">
+    <value>Big-endian</value>
+  </data>
+    <data name="Volume_edition_0" xml:space="preserve">
+    <value>Bandausgabe {0}</value>
+  </data>
+    <data name="dump_Name" xml:space="preserve">
+    <value>dump(8)-Plugin</value>
+  </data>
+    <data name="Could_not_read_dump_8_header_block" xml:space="preserve">
+    <value>Konnte den Header-Block von dump(8) nicht lesen</value>
+  </data>
+    <data name="Old_16_bit_dump_8" xml:space="preserve">
+    <value>Altes 16-Bit-dump(8)</value>
+  </data>
+    <data name="Dump_created_on_0" xml:space="preserve">
+    <value>Dump erstellt am {0}</value>
+  </data>
+    <data name="Previous_dump_created_on_0" xml:space="preserve">
+    <value>Vorheriger Dump erstellt am {0}</value>
+  </data>
+    <data name="Dump_volume_number_0" xml:space="preserve">
+    <value>Dump-Volumen-Nummer: {0}</value>
+  </data>
+    <data name="Dump_level_0" xml:space="preserve">
+    <value>Dump-Level: {0}</value>
+  </data>
+    <data name="Dump_label_0" xml:space="preserve">
+    <value>Dump-Bezeichnung: {0}</value>
+  </data>
+    <data name="Dumped_filesystem_name_0" xml:space="preserve">
+    <value>Ausgelesener Dateisystemname: {0}</value>
+  </data>
+    <data name="Dumped_device_0" xml:space="preserve">
+    <value>Ausgelesenes Gerät: {0}</value>
+  </data>
+    <data name="Dump_hostname_0" xml:space="preserve">
+    <value>Dump-Hostname: {0}</value>
+  </data>
+    <data name="ECMA67_Name" xml:space="preserve">
+    <value>ECMA-67</value>
+  </data>
+    <data name="ECMA_67" xml:space="preserve">
+    <value>ECMA-67</value>
+  </data>
+    <data name="EFS_Name" xml:space="preserve">
+    <value>Extent-Dateisystem-Plugin</value>
+  </data>
+    <data name="magic_at_0_X3_equals_1_expected_2_or_3" xml:space="preserve">
+    <value>magic at 0x{0:X3} = 0x{1:X8} (expected 0x{2:X8} or 0x{3:X8})</value>
+  </data>
+    <data name="magic_at_0_equals_1_expected_2_or_3" xml:space="preserve">
+    <value>magic at {0} = 0x{1:X8} (expected 0x{2:X8} or 0x{3:X8})</value>
+  </data>
+    <data name="SGI_extent_filesystem" xml:space="preserve">
+    <value>SGI Extent-Dateisystem</value>
+  </data>
+    <data name="Grown_filesystem" xml:space="preserve">
+    <value>Gewachsenes (erweitertes) Dateisystem</value>
+  </data>
+    <data name="Filesystem_size_0_basic_blocks" xml:space="preserve">
+    <value>Dateisystemgröße: {0} Basisblöcke</value>
+  </data>
+    <data name="First_cylinder_group_starts_at_block_0" xml:space="preserve">
+    <value>Erste Zylindergruppe beginnt bei Block {0}</value>
+  </data>
+    <data name="Cylinder_group_size_0_basic_blocks" xml:space="preserve">
+    <value>Größe der Zylindergruppe: {0} Basisblöcke</value>
+  </data>
+    <data name="_0_inodes_per_cylinder_group" xml:space="preserve">
+    <value>{0} Inodes pro Zylindergruppe</value>
+  </data>
+    <data name="_0_heads_per_cylinder" xml:space="preserve">
+    <value>{0} Köpfe pro Zylinder</value>
+  </data>
+    <data name="_0_cylinder_groups" xml:space="preserve">
+    <value>{0} Zylindergruppen</value>
+  </data>
+    <data name="_0_bytes_on_bitmap" xml:space="preserve">
+    <value>{0} Bytes im Bitmap</value>
+  </data>
+    <data name="_0_free_inodes" xml:space="preserve">
+    <value>{0} freie Inodes</value>
+  </data>
+    <data name="Bitmap_resides_at_block_0" xml:space="preserve">
+    <value>Bitmap befindet sich bei Block {0}</value>
+  </data>
+    <data name="Replacement_superblock_resides_at_block_0" xml:space="preserve">
+    <value>Ersatz-Superblock befindet sich bei Block {0}</value>
+  </data>
+    <data name="Last_inode_allocated_0" xml:space="preserve">
+    <value>Letzter zugewiesener Inode: {0}</value>
+  </data>
+    <data name="Checksum_0_X8" xml:space="preserve">
+    <value>Prüfsumme: 0x{0:X8}</value>
+  </data>
+    <data name="Volume_pack_0" xml:space="preserve">
+    <value>Volumenpaket: {0}</value>
+  </data>
+    <data name="exFAT_Name" xml:space="preserve">
+    <value>Microsoft Extended File Allocation Table</value>
+  </data>
+    <data name="Microsoft_exFAT" xml:space="preserve">
+    <value>Microsoft exFAT</value>
+  </data>
+    <data name="Partition_offset_0" xml:space="preserve">
+    <value>Partitionsversatz: {0}</value>
+  </data>
+    <data name="Volume_has_0_sectors_of_1_bytes_each_for_a_total_of_2_bytes" xml:space="preserve">
+    <value>Volumen hat {0} Sektoren zu je {1} Bytes, insgesamt {2} Bytes</value>
+  </data>
+    <data name="Volume_uses_clusters_of_0_sectors_1_bytes_each" xml:space="preserve">
+    <value>Volumen verwendet Cluster von {0} Sektoren ({1} Bytes) jeweils</value>
+  </data>
+    <data name="First_FAT_starts_at_sector_0_and_runs_for_1_sectors" xml:space="preserve">
+    <value>Erste FAT beginnt bei Sektor {0} und erstreckt sich über {1} Sektoren</value>
+  </data>
+    <data name="Volume_uses_0_FATs" xml:space="preserve">
+    <value>Volumen verwendet {0} FATs</value>
+  </data>
+    <data name="Cluster_heap_starts_at_sector_0_contains_1_clusters_and_is_2_used" xml:space="preserve">
+    <value>Cluster-Heap beginnt bei Sektor {0}, enthält {1} Cluster und ist zu {2}% belegt</value>
+  </data>
+    <data name="Root_directory_starts_at_cluster_0" xml:space="preserve">
+    <value>Stammverzeichnis beginnt bei Cluster {0}</value>
+  </data>
+    <data name="Filesystem_revision_is_0_1" xml:space="preserve">
+    <value>Dateisystemrevision ist {0}.{1:D2}</value>
+  </data>
+    <data name="Volume_serial_number_0_X8" xml:space="preserve">
+    <value>Volumeseriennummer: {0:X8}</value>
+  </data>
+    <data name="BIOS_drive_is_0" xml:space="preserve">
+    <value>BIOS-Laufwerk ist {0:X2}h</value>
+  </data>
+    <data name="Second_FAT_is_in_use" xml:space="preserve">
+    <value>2. FAT wird verwendet</value>
+  </data>
+    <data name="Underlying_media_presented_errors" xml:space="preserve">
+    <value>Das zugrunde liegende Medium zeigte Fehler</value>
+  </data>
+    <data name="OEM_Parameters_0" xml:space="preserve">
+    <value>OEM-Parameter: {0}</value>
+  </data>
+    <data name="_0_bytes_in_erase_block" xml:space="preserve">
+    <value>{0} Bytes im Löschblock</value>
+  </data>
+    <data name="_0_bytes_per_page" xml:space="preserve">
+    <value>{0} Bytes pro Seite</value>
+  </data>
+    <data name="_0_spare_blocks" xml:space="preserve">
+    <value>{0} Reserveblöcke</value>
+  </data>
+    <data name="_0_nanoseconds_random_access_time" xml:space="preserve">
+    <value>{0} Nanosekunden zufällige Zugriffszeit</value>
+  </data>
+    <data name="_0_nanoseconds_program_time" xml:space="preserve">
+    <value>{0} Nanosekunden Programmierzeit</value>
+  </data>
+    <data name="_0_nanoseconds_read_cycle_time" xml:space="preserve">
+    <value>{0} Nanosekunden Lesezykluszeit</value>
+  </data>
+    <data name="_0_nanoseconds_write_cycle_time" xml:space="preserve">
+    <value>{0} Nanosekunden Schreibzykluszeit</value>
+  </data>
+    <data name="Found_unknown_parameter_type_0" xml:space="preserve">
+    <value>Unbekannter Parametertyp gefunden {0}</value>
+  </data>
+    <data name="ext2FS_Name_Linux_extended_Filesystem_2_3_and_4" xml:space="preserve">
+    <value>Linux erweitertes Dateisystem 2, 3 und 4</value>
+  </data>
+    <data name="ext2_old_filesystem" xml:space="preserve">
+    <value>ext2 (alt) Dateisystem</value>
+  </data>
+    <data name="ext2_filesystem" xml:space="preserve">
+    <value>ext2-Dateisystem</value>
+  </data>
+    <data name="ext3_filesystem" xml:space="preserve">
+    <value>ext3-Dateisystem</value>
+  </data>
+    <data name="ext4_filesystem" xml:space="preserve">
+    <value>ext4-Dateisystem</value>
+  </data>
+    <data name="Not_an_ext2_3_4_filesystem" xml:space="preserve">
+    <value>Kein ext2/3/4-Dateisystem</value>
+  </data>
+    <data name="Unknown_OS_0" xml:space="preserve">
+    <value>Unbekanntes Betriebssystem ({0})</value>
+  </data>
+    <data name="Volume_was_created_on_0_for_1" xml:space="preserve">
+    <value>Volumen wurde am {0} für {1} erstellt</value>
+  </data>
+    <data name="Volume_was_created_for_0" xml:space="preserve">
+    <value>Volumen wurde für {0} erstellt</value>
+  </data>
+    <data name="Volume_has_0_blocks_of_1_bytes_for_a_total_of_2_bytes" xml:space="preserve">
+    <value>Volumen hat {0} Blöcke zu je {1} Bytes, insgesamt {2} Bytes</value>
+  </data>
+    <data name="Last_mounted_on_0" xml:space="preserve">
+    <value>Zuletzt eingehängt am {0}</value>
+  </data>
+    <data name="Volume_has_been_mounted_0_times_of_a_maximum_of_1_mounts_before_checking" xml:space="preserve">
+    <value>Volumen wurde {0} Mal gemountet, von maximal {1} Mounts vor der Prüfung</value>
+  </data>
+    <data name="Volume_has_been_mounted_0_times_with_no_maximum_no_of_mounts_before_checking" xml:space="preserve">
+    <value>Volumen wurde {0} Mal gemountet, ohne maximale Anzahl von Mounts vor der Prüfung</value>
+  </data>
+    <data name="Last_mounted_at_0" xml:space="preserve">
+    <value>Zuletzt eingehängt bei: "{0}"</value>
+  </data>
+    <data name="Last_used_mount_options_were_0" xml:space="preserve">
+    <value>Zuletzt verwendete Einhängeoptionen waren: {0}</value>
+  </data>
+    <data name="Volume_has_never_been_mounted" xml:space="preserve">
+    <value>Volumen wurde nie eingehängt</value>
+  </data>
+    <data name="Volume_can_be_mounted_0_times_before_checking" xml:space="preserve">
+    <value>Volume kann {0} mal gemountet werden, bevor es überprüft wird</value>
+  </data>
+    <data name="Volume_has_no_maximum_no_of_mounts_before_checking" xml:space="preserve">
+    <value>Volume hat keine maximale Anzahl von Mounts, bevor geprüft wird</value>
+  </data>
+    <data name="Last_checked_on_0_should_check_every_1_seconds" xml:space="preserve">
+    <value>Zuletzt überprüft am {0} (sollte alle {1} Sekunden prüfen)</value>
+  </data>
+    <data name="Last_checked_on_0" xml:space="preserve">
+    <value>Zuletzt überprüft am {0}</value>
+  </data>
+    <data name="Volume_has_never_been_checked_should_check_every_0_" xml:space="preserve">
+    <value>Volume wurde nie geprüft (sollte alle {0} prüfen)</value>
+  </data>
+    <data name="Volume_has_never_been_checked" xml:space="preserve">
+    <value>Volume wurde nie geprüft</value>
+  </data>
+    <data name="Last_written_on_0" xml:space="preserve">
+    <value>Zuletzt geschrieben am {0}</value>
+  </data>
+    <data name="Volume_is_recovering_orphan_files" xml:space="preserve">
+    <value>Volume stellt verwaiste Dateien wieder her</value>
+  </data>
+    <data name="Volume_is_in_an_unknown_state_0" xml:space="preserve">
+    <value>Volume befindet sich in einem unbekannten Zustand ({0})</value>
+  </data>
+    <data name="On_errors_filesystem_should_continue" xml:space="preserve">
+    <value>Bei Fehlern sollte das Dateisystem fortfahren</value>
+  </data>
+    <data name="On_errors_filesystem_should_remount_read_only" xml:space="preserve">
+    <value>Bei Fehlern sollte das Dateisystem im Nur-Lese-Modus neu gemountet werden</value>
+  </data>
+    <data name="On_errors_filesystem_should_panic" xml:space="preserve">
+    <value>Bei Fehlern sollte das Dateisystem in den Panic-Zustand gehen</value>
+  </data>
+    <data name="On_errors_filesystem_will_do_an_unknown_thing_0" xml:space="preserve">
+    <value>Bei Fehlern wird das Dateisystem etwas Unbekanntes tun ({0})</value>
+  </data>
+    <data name="Filesystem_revision_0_1" xml:space="preserve">
+    <value>Dateisystemrevision: {0}.{1}</value>
+  </data>
+    <data name="Volume_UUID_0" xml:space="preserve">
+    <value>Volume-UUID: {0}</value>
+  </data>
+    <data name="_0_KiB_has_been_written_on_volume" xml:space="preserve">
+    <value>{0} KiB wurden auf das Volume geschrieben</value>
+  </data>
+    <data name="_0_reserved_and_1_free_blocks" xml:space="preserve">
+    <value>{0} reservierte und {1} freie Blöcke</value>
+  </data>
+    <data name="_0_inodes_with_1_free_inodes_2" xml:space="preserve">
+    <value>{0} Inodes mit {1} freien Inodes ({2} %)</value>
+  </data>
+    <data name="First_inode_is_0" xml:space="preserve">
+    <value>Erster Inode ist {0}</value>
+  </data>
+    <data name="_0_bytes_per_fragment" xml:space="preserve">
+    <value>{0} Bytes pro Fragment</value>
+  </data>
+    <data name="_0_blocks_1_flags_and_2_inodes_per_group" xml:space="preserve">
+    <value>{0} Blöcke, {1} Flags und {2} Inodes pro Gruppe</value>
+  </data>
+    <data name="_0_is_first_data_block" xml:space="preserve">
+    <value>{0} ist der erste Datenblock</value>
+  </data>
+    <data name="Default_UID_0_GID_1" xml:space="preserve">
+    <value>Standard-UID: {0}, GID: {1}</value>
+  </data>
+    <data name="Block_group_number_is_0" xml:space="preserve">
+    <value>Blockgruppennummer ist {0}</value>
+  </data>
+    <data name="Group_descriptor_size_is_0_bytes" xml:space="preserve">
+    <value>Größe des Gruppendeskriptors beträgt {0} Bytes</value>
+  </data>
+    <data name="First_metablock_group_is_0" xml:space="preserve">
+    <value>Erste Metablock-Gruppe ist {0}</value>
+  </data>
+    <data name="RAID_stride_0" xml:space="preserve">
+    <value>RAID-Stride: {0}</value>
+  </data>
+    <data name="_0_blocks_on_all_data_disks" xml:space="preserve">
+    <value>{0} Blöcke auf allen Datenplatten</value>
+  </data>
+    <data name="_0_seconds_for_multi_mount_protection_wait_on_block_1" xml:space="preserve">
+    <value>{0} Sekunden Wartezeit für Multi-Mount-Schutz bei Block {1}</value>
+  </data>
+    <data name="_0_Flexible_block_group_size" xml:space="preserve">
+    <value>Größe der FLEX_BG-Gruppe: {0}</value>
+  </data>
+    <data name="Hash_seed_0_1_2_3_version_4" xml:space="preserve">
+    <value>Hash-Seed: {0:X8}{1:X8}{2:X8}{3:X8}, Version {4}</value>
+  </data>
+    <data name="Journal_UUID_0" xml:space="preserve">
+    <value>Journal-UUID: {0}</value>
+  </data>
+    <data name="Journal_has_inode_0" xml:space="preserve">
+    <value>Journal hat Inode {0}</value>
+  </data>
+    <data name="Journal_is_on_device_0" xml:space="preserve">
+    <value>Journal befindet sich auf Gerät {0}</value>
+  </data>
+    <data name="Journal_backup_type_0" xml:space="preserve">
+    <value>Journal-Sicherungstyp: {0}</value>
+  </data>
+    <data name="Last_orphaned_inode_is_0" xml:space="preserve">
+    <value>Letzter verwaister Inode ist {0}</value>
+  </data>
+    <data name="There_are_no_orphaned_inodes" xml:space="preserve">
+    <value>Es gibt keine verwaisten Inodes</value>
+  </data>
+    <data name="Active_snapshot_has_ID_0_on_inode_1_with_2_blocks_reserved_list_starting_on_block_3"
+          xml:space="preserve">
+    <value>Aktiver Schnappschuss hat ID {0}, auf Inode {1}, mit {2} reservierten Blöcken, Liste beginnt bei Block {3}</value>
+  </data>
+    <data name="_0_errors_registered" xml:space="preserve">
+    <value>{0} Fehler registriert</value>
+  </data>
+    <data name="First_error_occurred_on_0_last_on_1" xml:space="preserve">
+    <value>Erster Fehler trat am {0} auf, letzter am {1}</value>
+  </data>
+    <data name="First_error_inode_is_0_last_is_1" xml:space="preserve">
+    <value>Erster fehlerhafter Inode ist {0}, letzter ist {1}</value>
+  </data>
+    <data name="First_error_block_is_0_last_is_1" xml:space="preserve">
+    <value>Erster fehlerhafter Block ist {0}, letzter ist {1}</value>
+  </data>
+    <data name="First_error_function_is_0_last_is_1" xml:space="preserve">
+    <value>Erste Fehlerfunktion ist "{0}", letzte ist "{1}"</value>
+  </data>
+    <data name="Flags_ellipsis" xml:space="preserve">
+    <value>Flags…:</value>
+  </data>
+    <data name="Signed_directory_hash_is_in_use" xml:space="preserve">
+    <value>Signierter Verzeichnis-Hash wird verwendet</value>
+  </data>
+    <data name="Unsigned_directory_hash_is_in_use" xml:space="preserve">
+    <value>Unsignierter Verzeichnis-Hash wird verwendet</value>
+  </data>
+    <data name="Volume_is_testing_development_code" xml:space="preserve">
+    <value>Datenträger testet Entwicklungscode</value>
+  </data>
+    <data name="Unknown_set_flags_0" xml:space="preserve">
+    <value>Unbekannte gesetzte Flags: {0:X8}</value>
+  </data>
+    <data name="Default_mount_options" xml:space="preserve">
+    <value>Standard-Mount-Optionen…:</value>
+  </data>
+    <data name="debug_Enable_debugging_code" xml:space="preserve">
+    <value>(debug): Debug-Code aktivieren</value>
+  </data>
+    <data name="bsdgroups_Emulate_BSD_behaviour_when_creating_new_files" xml:space="preserve">
+    <value>(bsdgroups): BSD-Verhalten beim Erstellen neuer Dateien emulieren</value>
+  </data>
+    <data name="user_xattr_Enable_user_specified_extended_attributes" xml:space="preserve">
+    <value>(user_xattr): Benutzerdefinierte erweiterte Attribute aktivieren</value>
+  </data>
+    <data name="acl_Enable_POSIX_ACLs" xml:space="preserve">
+    <value>(acl): POSIX-ACLs aktivieren</value>
+  </data>
+    <data name="uid16_Disable_32bit_UIDs_and_GIDs" xml:space="preserve">
+    <value>(uid16): 32-Bit-UIDs und GIDs deaktivieren</value>
+  </data>
+    <data name="journal_data_Journal_data_and_metadata" xml:space="preserve">
+    <value>(journal_data): Journal-Daten und Metadaten</value>
+  </data>
+    <data name="journal_data_ordered_Write_data_before_journaling_metadata" xml:space="preserve">
+    <value>(journal_data_ordered): Daten vor dem Journaling der Metadaten schreiben</value>
+  </data>
+    <data name="journal_data_writeback_Write_journal_before_data" xml:space="preserve">
+    <value>(journal_data_writeback): Journal vor den Daten schreiben</value>
+  </data>
+    <data name="Unknown_set_default_mount_options_0" xml:space="preserve">
+    <value>Unbekannte Standard-Mount-Optionen: {0:X8}</value>
+  </data>
+    <data name="Compatible_features" xml:space="preserve">
+    <value>Kompatible Funktionen…:</value>
+  </data>
+    <data name="Pre_allocate_directories" xml:space="preserve">
+    <value>Verzeichnisse vorab reservieren</value>
+  </data>
+    <data name="imagic_inodes__" xml:space="preserve">
+    <value>Hat Zuordnung zwischen Inodes und AFS (Imagic-Inodes-Tabelle)</value>
+  </data>
+    <data name="Has_journal_ext3" xml:space="preserve">
+    <value>Hat Journal (ext3)</value>
+  </data>
+    <data name="Has_extended_attribute_blocks" xml:space="preserve">
+    <value>Hat erweiterte Attributblöcke</value>
+  </data>
+    <data name="Has_online_filesystem_resize_reservations" xml:space="preserve">
+    <value>Hat Reservierungen für Online-Dateisystem-Größenänderung</value>
+  </data>
+    <data name="Can_use_hashed_indexes_on_directories" xml:space="preserve">
+    <value>Kann gehashte Indizes in Verzeichnissen verwenden</value>
+  </data>
+    <data name="Unknown_compatible_features_0" xml:space="preserve">
+    <value>Unbekannte kompatible Merkmale: {0:X8}</value>
+  </data>
+    <data name="Compatible_features_if_read_only" xml:space="preserve">
+    <value>Kompatible Features im Nur-Lese-Modus…:</value>
+  </data>
+    <data name="Reduced_number_of_superblocks" xml:space="preserve">
+    <value>Reduzierte Anzahl von Superblöcken</value>
+  </data>
+    <data name="Can_have_files_bigger_than_2GiB" xml:space="preserve">
+    <value>Kann Dateien größer als 2 GiB haben</value>
+  </data>
+    <data name="Uses_B_Tree_for_directories" xml:space="preserve">
+    <value>Verwendet B-Baum für Verzeichnisse</value>
+  </data>
+    <data name="Can_have_files_bigger_than_2TiB_ext4" xml:space="preserve">
+    <value>Kann Dateien größer als 2 TiB haben (ext4)</value>
+  </data>
+    <data name="Group_descriptor_checksums_and_sparse_inode_table_ext4" xml:space="preserve">
+    <value>Gruppen-Deskriptor-Prüfsummen und spärliche Inode-Tabelle (ext4)</value>
+  </data>
+    <data name="More_than_32000_directory_entries_ext4" xml:space="preserve">
+    <value>Mehr als 32 000 Verzeichniseinträge (ext4)</value>
+  </data>
+    <data name="Supports_nanosecond_timestamps_and_creation_time_ext4" xml:space="preserve">
+    <value>Unterstützt Nanosekunden-Zeitstempel und Erstellungszeit (ext4)</value>
+  </data>
+    <data name="Unknown_read_only_compatible_features_0" xml:space="preserve">
+    <value>Unbekannte nur-Lese-kompatible Features: {0:X8}</value>
+  </data>
+    <data name="Incompatible_features" xml:space="preserve">
+    <value>Inkompatible Features…:</value>
+  </data>
+    <data name="Uses_compression" xml:space="preserve">
+    <value>Verwendet Kompression</value>
+  </data>
+    <data name="Filetype_in_directory_entries" xml:space="preserve">
+    <value>Dateityp in Verzeichniseinträgen</value>
+  </data>
+    <data name="Journal_needs_recovery_ext3" xml:space="preserve">
+    <value>Journal benötigt Wiederherstellung (ext3)</value>
+  </data>
+    <data name="Has_journal_on_another_device_ext3" xml:space="preserve">
+    <value>Hat Journal auf einem anderen Gerät (ext3)</value>
+  </data>
+    <data name="Reduced_block_group_backups" xml:space="preserve">
+    <value>Reduzierte Blockgruppen-Backups</value>
+  </data>
+    <data name="Volume_use_extents_ext4" xml:space="preserve">
+    <value>Datenträger verwendet Extents (ext4)</value>
+  </data>
+    <data name="Supports_volumes_bigger_than_2_32_blocks_ext4" xml:space="preserve">
+    <value>Unterstützt Volumen größer als 2^32 Blöcke (ext4)</value>
+  </data>
+    <data name="Multi_mount_protection_ext4" xml:space="preserve">
+    <value>Mehrfach-Mount-Schutz (ext4)</value>
+  </data>
+    <data name="Flexible_block_group_metadata_location_ext4" xml:space="preserve">
+    <value>Flexibler Speicherort für Blockgruppen-Metadaten (ext4)</value>
+  </data>
+    <data name="Extended_attributes_can_reside_in_inode_ext4" xml:space="preserve">
+    <value>Erweiterte Attribute können im Inode liegen (ext4)</value>
+  </data>
+    <data name="Data_can_reside_in_directory_entry_ext4" xml:space="preserve">
+    <value>Daten können im Verzeichniseintrag liegen (ext4)</value>
+  </data>
+    <data name="Unknown_incompatible_features_0" xml:space="preserve">
+    <value>Unbekannte inkompatible Features: {0:X8}</value>
+  </data>
+    <data name="extFS_Name" xml:space="preserve">
+    <value>Linux erweitertes Dateisystem</value>
+  </data>
+    <data name="ext_filesystem" xml:space="preserve">
+    <value>ext-Dateisystem</value>
+  </data>
+    <data name="_0_zones_in_volume" xml:space="preserve">
+    <value>{0} Zonen im Volume</value>
+  </data>
+    <data name="_0_free_blocks_1_bytes" xml:space="preserve">
+    <value>{0} freie Blöcke ({1} Bytes)</value>
+  </data>
+    <data name="_0_inodes_in_volume_1_free_2" xml:space="preserve">
+    <value>{0} Inodes im Volume, {1} frei ({2}%)</value>
+  </data>
+    <data name="First_free_inode_is_0" xml:space="preserve">
+    <value>Der erste freie Inode ist {0}</value>
+  </data>
+    <data name="First_free_block_is_0" xml:space="preserve">
+    <value>Der erste freie Block ist {0}</value>
+  </data>
+    <data name="First_data_zone_is_0" xml:space="preserve">
+    <value>Die erste Datenzone ist {0}</value>
+  </data>
+    <data name="Log_zone_size_0" xml:space="preserve">
+    <value>Log-Zonengröße: {0}</value>
+  </data>
+    <data name="Max_zone_size_0" xml:space="preserve">
+    <value>Maximale Zonengröße: {0}</value>
+  </data>
+    <data name="F2FS_Name" xml:space="preserve">
+    <value>F2FS-Plugin</value>
+  </data>
+    <data name="F2FS_filesystem" xml:space="preserve">
+    <value>F2FS-Dateisystem</value>
+  </data>
+    <data name="Version_0_1" xml:space="preserve">
+    <value>Version {0}.{1}</value>
+  </data>
+    <data name="_0_sectors_1_bytes_per_block" xml:space="preserve">
+    <value>{0} Sektoren ({1} Bytes) pro Block</value>
+  </data>
+    <data name="_0_blocks_per_segment" xml:space="preserve">
+    <value>{0} Blöcke pro Segment</value>
+  </data>
+    <data name="_0_segments_per_section" xml:space="preserve">
+    <value>{0} Segmente pro Abschnitt</value>
+  </data>
+    <data name="_0_sections_per_zone" xml:space="preserve">
+    <value>{0} Abschnitte pro Zone</value>
+  </data>
+    <data name="_0_sections" xml:space="preserve">
+    <value>{0} Abschnitte</value>
+  </data>
+    <data name="_0_segments" xml:space="preserve">
+    <value>{0} Segmente</value>
+  </data>
+    <data name="Root_directory_resides_on_inode_0" xml:space="preserve">
+    <value>Root-Verzeichnis befindet sich auf Inode {0}</value>
+  </data>
+    <data name="Volume_last_mounted_on_kernel_version_0" xml:space="preserve">
+    <value>Volume zuletzt eingehängt mit Kernel-Version: {0}</value>
+  </data>
+    <data name="Volume_created_on_kernel_version_0" xml:space="preserve">
+    <value>Volume erstellt mit Kernel-Version: {0}</value>
+  </data>
+    <data name="UFSPlugin_Name" xml:space="preserve">
+    <value>BSD-UNIX-Dateisystem</value>
+  </data>
+    <data name="Not_a_UFS_filesystem_I_shouldnt_have_arrived_here" xml:space="preserve">
+    <value>Kein UFS-Dateisystem, ich sollte nicht hierher gekommen sein!</value>
+  </data>
+    <data name="UFS_filesystem" xml:space="preserve">
+    <value>UFS-Dateisystem</value>
+  </data>
+    <data name="Big_endian_UFS_filesystem" xml:space="preserve">
+    <value>Big-Endian UFS-Dateisystem</value>
+  </data>
+    <data name="BorderWare_UFS_filesystem" xml:space="preserve">
+    <value>BorderWare UFS-Dateisystem</value>
+  </data>
+    <data name="Big_endian_BorderWare_UFS_filesystem" xml:space="preserve">
+    <value>Big-Endian BorderWare UFS-Dateisystem</value>
+  </data>
+    <data name="UFS2_filesystem" xml:space="preserve">
+    <value>UFS2-Dateisystem</value>
+  </data>
+    <data name="Big_endian_UFS2_filesystem" xml:space="preserve">
+    <value>Big-Endian UFS2-Dateisystem</value>
+  </data>
+    <data name="Incompletely_initialized_UFS_filesystem" xml:space="preserve">
+    <value>Unvollständig initialisiertes UFS-Dateisystem</value>
+  </data>
+    <data name="BEWARE_Following_information_may_be_completely_wrong" xml:space="preserve">
+    <value>ACHTUNG!!! Die folgende Information könnte völlig falsch sein!</value>
+  </data>
+    <data name="Incompletely_initialized_big_endian_UFS_filesystem" xml:space="preserve">
+    <value>Unvollständig initialisiertes Big-Endian-UFS-Dateisystem</value>
+  </data>
+    <data name="There_are_a_lot_of_variants_of_UFS_using_overlapped_values_on_same_fields" xml:space="preserve">
+    <value>Es gibt viele Varianten von UFS, die überlappende Werte in denselben Feldern verwenden</value>
+  </data>
+    <data name="I_will_try_to_guess_which_one_it_is_but_unless_its_UFS2_I_may_be_surely_wrong" xml:space="preserve">
+    <value>Ich werde versuchen zu erraten, welches es ist, aber wenn es nicht UFS2 ist, liege ich sicher falsch</value>
+  </data>
+    <data name="Guessed_as_42BSD_FFS" xml:space="preserve">
+    <value>Geraten als 42BSD FFS</value>
+  </data>
+    <data name="Guessed_as_43BSD_FFS" xml:space="preserve">
+    <value>Geraten als 43BSD FFS</value>
+  </data>
+    <data name="Guessed_as_44BSD_FFS" xml:space="preserve">
+    <value>Geraten als 44BSD FFS</value>
+  </data>
+    <data name="Guessed_as_SunOS_FFS" xml:space="preserve">
+    <value>Geraten als SunOS FFS</value>
+  </data>
+    <data name="Guessed_as_SunOS_x86_FFS" xml:space="preserve">
+    <value>Geraten als SunOS/x86 FFS</value>
+  </data>
+    <data name="Guessed_as_UFS" xml:space="preserve">
+    <value>Geraten als UFS</value>
+  </data>
+    <data name="Guessed_as_HPUX_UFS" xml:space="preserve">
+    <value>Geraten als HP-UX UFS</value>
+  </data>
+    <data name="Guessed_as_SVR4_UFS" xml:space="preserve">
+    <value>Geraten als SVR4 UFS</value>
+  </data>
+    <data name="Guessed_as_AUX_UFS" xml:space="preserve">
+    <value>Geraten als A/UX UFS</value>
+  </data>
+    <data name="Guessed_as_Ultrix_UFS" xml:space="preserve">
+    <value>Geraten als Ultrix UFS</value>
+  </data>
+    <data name="Guessed_as_386BSD_FFS" xml:space="preserve">
+    <value>Geraten als 386BSD FFS</value>
+  </data>
+    <data name="Guessed_as_Solaris_UFS" xml:space="preserve">
+    <value>Geraten als Solaris UFS</value>
+  </data>
+    <data name="Guessed_as_OSF1_UFS" xml:space="preserve">
+    <value>Geraten als OSF/1 UFS</value>
+  </data>
+    <data name="HPUX_UFS_filesystem_long_file_names" xml:space="preserve">
+    <value>HP-UX-UFS-Dateisystem (lange Dateinamen)</value>
+  </data>
+    <data name="HPUX_UFS_filesystem_feature_bits" xml:space="preserve">
+    <value>HP-UX-UFS-Dateisystem (Feature-Bits)</value>
+  </data>
+    <data name="OSF1_secure_UFS_filesystem" xml:space="preserve">
+    <value>OSF/1 Secure-UFS-Dateisystem</value>
+  </data>
+    <data name="Big_endian_OSF1_secure_UFS_filesystem" xml:space="preserve">
+    <value>Big-Endian OSF/1 Secure-UFS-Dateisystem</value>
+  </data>
+    <data name="Solaris_multi_terabyte_UFS_filesystem" xml:space="preserve">
+    <value>Solaris Multi-Terabyte-UFS-Dateisystem</value>
+  </data>
+    <data name="Big_endian_Solaris_multi_terabyte_UFS_filesystem" xml:space="preserve">
+    <value>Big-Endian Solaris Multi-Terabyte-UFS-Dateisystem</value>
+  </data>
+    <data name="File_system_name_0" xml:space="preserve">
+    <value>Dateisystemname: {0}</value>
+  </data>
+    <data name="File_system_pack_name_0" xml:space="preserve">
+    <value>Paketname des Dateisystems: {0}</value>
+  </data>
+    <data name="Last_fsck_on_0" xml:space="preserve">
+    <value>Letzter fsck am {0}</value>
+  </data>
+    <data name="File_system_generation_number_0" xml:space="preserve">
+    <value>Generationsnummer des Dateisystems: {0}</value>
+  </data>
+    <data name="Solaris_UFS_version_0" xml:space="preserve">
+    <value>Solaris-UFS-Version: {0}</value>
+  </data>
+    <data name="Log_block_number_0" xml:space="preserve">
+    <value>Logblock-Nummer: {0}</value>
+  </data>
+    <data name="File_system_state_0_X8" xml:space="preserve">
+    <value>Dateisystemstatus: 0x{0:X8}</value>
+  </data>
+    <data name="Feature_bits_0_X8" xml:space="preserve">
+    <value>Feature-Bits: 0x{0:X8}</value>
+  </data>
+    <data name="Unique_file_system_id_0" xml:space="preserve">
+    <value>Eindeutige Dateisystem-ID: {0}</value>
+  </data>
+    <data name="Linked_list_of_filesystems_0" xml:space="preserve">
+    <value>Verkettete Liste der Dateisysteme: 0x{0:X8}</value>
+  </data>
+    <data name="Superblock_LBA_0" xml:space="preserve">
+    <value>Superblock-LBA: {0}</value>
+  </data>
+    <data name="Cylinder_block_LBA_0" xml:space="preserve">
+    <value>Zylinder-Block-LBA: {0}</value>
+  </data>
+    <data name="inode_block_LBA_0" xml:space="preserve">
+    <value>Inode-Block-LBA: {0}</value>
+  </data>
+    <data name="First_data_block_LBA_0" xml:space="preserve">
+    <value>Erster Datenblock-LBA: {0}</value>
+  </data>
+    <data name="Cylinder_group_offset_in_cylinder_0" xml:space="preserve">
+    <value>Zylindergruppenversatz im Zylinder: {0}</value>
+  </data>
+    <data name="Volume_last_written_on_0" xml:space="preserve">
+    <value>Volumen zuletzt geschrieben am {0}</value>
+  </data>
+    <data name="_0_data_blocks_in_volume_1_bytes" xml:space="preserve">
+    <value>{0} Datenblöcke im Volume ({1} Bytes)</value>
+  </data>
+    <data name="_0_cylinder_groups_in_volume" xml:space="preserve">
+    <value>{0} Zylindergruppen im Volume</value>
+  </data>
+    <data name="_0_bytes_in_a_basic_block" xml:space="preserve">
+    <value>{0} Bytes in einem Basisblock</value>
+  </data>
+    <data name="_0_bytes_in_a_frag_block" xml:space="preserve">
+    <value>{0} Bytes in einem Fragmentblock</value>
+  </data>
+    <data name="_0_frags_in_a_block" xml:space="preserve">
+    <value>{0} Fragmente in einem Block</value>
+  </data>
+    <data name="_0_of_blocks_must_be_free" xml:space="preserve">
+    <value>{0}% der Blöcke müssen frei sein</value>
+  </data>
+    <data name="_0_ms_for_optimal_next_block" xml:space="preserve">
+    <value>{0} ms für den optimalen nächsten Block</value>
+  </data>
+    <data name="Disk_rotates_0_times_per_second_1_rpm" xml:space="preserve">
+    <value>Datenträger rotiert {0} Mal pro Sekunde ({1} U/min)</value>
+  </data>
+    <data name="_0_contiguous_blocks_at_maximum" xml:space="preserve">
+    <value>maximal {0} zusammenhängende Blöcke</value>
+  </data>
+    <data name="_0_blocks_per_cylinder_group_at_maximum" xml:space="preserve">
+    <value>maximal {0} Blöcke pro Zylinderguppe</value>
+  </data>
+    <data name="Superblock_is_0_bytes" xml:space="preserve">
+    <value>Superblock ist {0} Bytes</value>
+  </data>
+    <data name="NINDIR_0" xml:space="preserve">
+    <value>NINDIR: 0x{0:X8}</value>
+  </data>
+    <data name="INOPB_0" xml:space="preserve">
+    <value>INOPB: 0x{0:X8}</value>
+  </data>
+    <data name="NSPF_0" xml:space="preserve">
+    <value>NSPF: 0x{0:X8}</value>
+  </data>
+    <data name="Filesystem_will_minimize_allocation_time" xml:space="preserve">
+    <value>Dateisystem wird die Zuweisungszeit minimieren</value>
+  </data>
+    <data name="Filesystem_will_minimize_volume_fragmentation" xml:space="preserve">
+    <value>Dateisystem wird die Fragmentierung des Volumes minimieren</value>
+  </data>
+    <data name="Unknown_optimization_value_0" xml:space="preserve">
+    <value>Unbekannter Optimierungswert: 0x{0:X8}</value>
+  </data>
+    <data name="_0_sectors_track" xml:space="preserve">
+    <value>{0} Sektoren pro Spur</value>
+  </data>
+    <data name="Volume_state_on_0" xml:space="preserve">
+    <value>Volumenstatus am {0}</value>
+  </data>
+    <data name="Hardware_sector_interleave_0" xml:space="preserve">
+    <value>Hardware-Sektor-Interleave: {0}</value>
+  </data>
+    <data name="Sector_zero_skew_0_track" xml:space="preserve">
+    <value>Sektor-0-Skew: {0} pro Spur</value>
+  </data>
+    <data name="Volume_ID_0_X8_1_X8" xml:space="preserve">
+    <value>Volumen-ID: 0x{0:X8}{1:X8}</value>
+  </data>
+    <data name="_0_µsec_for_head_switch" xml:space="preserve">
+    <value>{0} µs für Kopfwechsel</value>
+  </data>
+    <data name="_0_µsec_for_track_to_track_seek" xml:space="preserve">
+    <value>{0} µs für Spur-zu-Spur-Suche</value>
+  </data>
+    <data name="Cylinder_group_summary_LBA_0" xml:space="preserve">
+    <value>Zylindergruppenzusammenfassung LBA: {0}</value>
+  </data>
+    <data name="_0_bytes_in_cylinder_group_summary" xml:space="preserve">
+    <value>{0} Bytes in Zylindergruppenzusammenfassung</value>
+  </data>
+    <data name="_0_bytes_in_cylinder_group" xml:space="preserve">
+    <value>{0} Bytes im Zylindergruppe</value>
+  </data>
+    <data name="_0_tracks_cylinder" xml:space="preserve">
+    <value>{0} Spuren/Zylinder</value>
+  </data>
+    <data name="_0_sectors_cylinder" xml:space="preserve">
+    <value>{0} Sektoren/Zylinder</value>
+  </data>
+    <data name="_0_cylinders_in_volume" xml:space="preserve">
+    <value>{0} Zylinder im Volume</value>
+  </data>
+    <data name="_0_cylinders_group" xml:space="preserve">
+    <value>{0} Zylinder/Gruppe</value>
+  </data>
+    <data name="_0_blocks_per_group" xml:space="preserve">
+    <value>{0} Blöcke pro Gruppe</value>
+  </data>
+    <data name="_0_directories" xml:space="preserve">
+    <value>{0} Verzeichnisse</value>
+  </data>
+    <data name="_0_free_frags" xml:space="preserve">
+    <value>{0} freie Fragmente</value>
+  </data>
+    <data name="Volume_is_read_only" xml:space="preserve">
+    <value>Volume ist schreibgeschützt</value>
+  </data>
+    <data name="Volume_flags_0_X2" xml:space="preserve">
+    <value>Volume-Flags: 0x{0:X2}</value>
+  </data>
+    <data name="Volume_last_mounted_at_0" xml:space="preserve">
+    <value>Volume zuletzt eingehängt am "{0}"</value>
+  </data>
+    <data name="Last_searched_cylinder_group_0" xml:space="preserve">
+    <value>Zuletzt gesuchte Zylindergruppe: {0}</value>
+  </data>
+    <data name="_0_contiguously_allocated_directories" xml:space="preserve">
+    <value>{0} zusammenhängend zugewiesene Verzeichnisse</value>
+  </data>
+    <data name="Standard_superblock_LBA_0" xml:space="preserve">
+    <value>Standard-Superblock LBA: {0}</value>
+  </data>
+    <data name="_0_blocks_1_bytes" xml:space="preserve">
+    <value>{0} Blöcke ({1} Bytes)</value>
+  </data>
+    <data name="_0_data_blocks_1_bytes" xml:space="preserve">
+    <value>{0} Datenblöcke ({1} Bytes)</value>
+  </data>
+    <data name="Cylinder_group_summary_area_LBA_0" xml:space="preserve">
+    <value>Zylindergruppenzusammenfassungsbereich LBA: {0}</value>
+  </data>
+    <data name="_0_blocks_pending_of_being_freed" xml:space="preserve">
+    <value>{0} Blöcke, die freigegeben werden sollen</value>
+  </data>
+    <data name="_0_inodes_pending_of_being_freed" xml:space="preserve">
+    <value>{0} Inodes, die freigegeben werden sollen</value>
+  </data>
+    <data name="_0_blocks_on_cluster_summary_array" xml:space="preserve">
+    <value>{0} Blöcke im Cluster-Zusammenfassungsarray</value>
+  </data>
+    <data name="Maximum_length_of_a_symbolic_link_0" xml:space="preserve">
+    <value>Maximale Länge eines symbolischen Links: {0}</value>
+  </data>
+    <data name="A_file_can_be_0_bytes_at_max" xml:space="preserve">
+    <value>Eine Datei kann maximal {0} Bytes groß sein</value>
+  </data>
+    <data name="_0_rotational_positions" xml:space="preserve">
+    <value>{0} Rotationspositionen</value>
+  </data>
+    <data name="_0_blocks_per_rotation" xml:space="preserve">
+    <value>{0} Blöcke pro Umdrehung</value>
+  </data>
+    <data name="Fossil_Name" xml:space="preserve">
+    <value>Fossil-Dateisystem-Plugin</value>
+  </data>
+    <data name="magic_at_0_expected_1" xml:space="preserve">
+    <value>Magic bei 0x{0:X8} (erwartet 0x{1:X8})</value>
+  </data>
+    <data name="Fossil_filesystem" xml:space="preserve">
+    <value>Fossil-Dateisystem</value>
+  </data>
+    <data name="Filesystem_version_0" xml:space="preserve">
+    <value>Dateisystem-Version {0}</value>
+  </data>
+    <data name="Superblock_resides_in_block_0" xml:space="preserve">
+    <value>Superblock befindet sich im Block {0}</value>
+  </data>
+    <data name="Labels_resides_in_block_0" xml:space="preserve">
+    <value>Bezeichnungen befinden sich im Block {0}</value>
+  </data>
+    <data name="Data_starts_at_block_0" xml:space="preserve">
+    <value>Daten beginnen bei Block {0}</value>
+  </data>
+    <data name="magic_0_expected_1" xml:space="preserve">
+    <value>Magic 0x{0:X8} (erwartet 0x{1:X8})</value>
+  </data>
+    <data name="Epoch_low_0" xml:space="preserve">
+    <value>Epoche niedrig {0}</value>
+  </data>
+    <data name="Epoch_high_0" xml:space="preserve">
+    <value>Epoche hoch {0}</value>
+  </data>
+    <data name="Next_QID_0" xml:space="preserve">
+    <value>Nächste QID {0}</value>
+  </data>
+    <data name="Active_root_block_0" xml:space="preserve">
+    <value>Aktiver Root-Block {0}</value>
+  </data>
+    <data name="Next_root_block_0" xml:space="preserve">
+    <value>Nächster Root-Block {0}</value>
+  </data>
+    <data name="Current_root_block_0" xml:space="preserve">
+    <value>Aktueller Root-Block {0}</value>
+  </data>
+    <data name="HAMMER_Name" xml:space="preserve">
+    <value>HAMMER-Dateisystem</value>
+  </data>
+    <data name="HAMMER_filesystem" xml:space="preserve">
+    <value>HAMMER-Dateisystem</value>
+  </data>
+    <data name="Volume_0_of_1_on_this_filesystem" xml:space="preserve">
+    <value>Volumen {0} von {1} in diesem Dateisystem</value>
+  </data>
+    <data name="Volume_serial_0" xml:space="preserve">
+    <value>Volumeseriennummer: {0}</value>
+  </data>
+    <data name="Boot_area_starts_at_0" xml:space="preserve">
+    <value>Bootbereich beginnt bei {0}</value>
+  </data>
+    <data name="Memory_log_starts_at_0" xml:space="preserve">
+    <value>Speicherprotokoll beginnt bei {0}</value>
+  </data>
+    <data name="First_volume_buffer_starts_at_0" xml:space="preserve">
+    <value>Erster Volumen-Puffer beginnt bei {0}</value>
+  </data>
+    <data name="Volume_ends_at_0" xml:space="preserve">
+    <value>Volumen endet bei {0}</value>
+  </data>
+    <data name="Filesystem_contains_0_big_blocks_1_bytes" xml:space="preserve">
+    <value>Dateisystem enthält {0} „große Blöcke“ ({1} Bytes)</value>
+  </data>
+    <data name="Filesystem_has_0_big_blocks_free_1_bytes" xml:space="preserve">
+    <value>Dateisystem hat {0} freie „große Blöcke“ ({1} Bytes)</value>
+  </data>
+    <data name="Filesystem_has_0_inodes_used" xml:space="preserve">
+    <value>Dateisystem hat {0} benutzte Inodes</value>
+  </data>
+    <data name="HPFS_Name" xml:space="preserve">
+    <value>OS/2 High Performance Dateisystem</value>
+  </data>
+    <data name="This_may_not_be_HPFS_following_information_may_be_not_correct" xml:space="preserve">
+    <value>Dies ist möglicherweise nicht HPFS, die folgenden Informationen könnten inkorrekt sein.</value>
+  </data>
+    <data name="File_system_type_0_Should_be_HPFS" xml:space="preserve">
+    <value>Dateisystemtyp: "{0}" (Sollte "HPFS    " sein)</value>
+  </data>
+    <data name="Superblock_magic1_0_Should_be_0xF995E849" xml:space="preserve">
+    <value>Superblock-Magic1: 0x{0:X8} (Sollte 0xF995E849 sein)</value>
+  </data>
+    <data name="Superblock_magic2_0_Should_be_0xFA53E9C5" xml:space="preserve">
+    <value>Superblock-Magic2: 0x{0:X8} (Sollte 0xFA53E9C5 sein)</value>
+  </data>
+    <data name="Spareblock_magic1_0_Should_be_0xF9911849" xml:space="preserve">
+    <value>Reserveblock-Magic1: 0x{0:X8} (Sollte 0xF9911849 sein)</value>
+  </data>
+    <data name="Spareblock_magic2_0_Should_be_0xFA5229C5" xml:space="preserve">
+    <value>Reserveblock-Magic2: 0x{0:X8} (Sollte 0xFA5229C5 sein)</value>
+  </data>
+    <data name="NT_Flags_0" xml:space="preserve">
+    <value>NT-Flags: 0x{0:X2}</value>
+  </data>
+    <data name="Signature_0" xml:space="preserve">
+    <value>Signatur: 0x{0:X2}</value>
+  </data>
+    <data name="HPFS_version_0" xml:space="preserve">
+    <value>HPFS-Version: {0}</value>
+  </data>
+    <data name="Functional_version_0" xml:space="preserve">
+    <value>Funktionale Version: {0}</value>
+  </data>
+    <data name="Sector_of_root_directory_FNode_0" xml:space="preserve">
+    <value>Sektor des Wurzelverzeichnis-FNode: {0}</value>
+  </data>
+    <data name="_0_sectors_are_marked_bad" xml:space="preserve">
+    <value>{0} Sektoren sind als defekt markiert</value>
+  </data>
+    <data name="Sector_of_free_space_bitmaps_0" xml:space="preserve">
+    <value>Sektor der freien Speicherplatz-Bitmaps: {0}</value>
+  </data>
+    <data name="Sector_of_bad_blocks_list_0" xml:space="preserve">
+    <value>Sektor der Liste fehlerhafter Blöcke: {0}</value>
+  </data>
+    <data name="Date_of_last_integrity_check_0" xml:space="preserve">
+    <value>Datum der letzten Integritätsprüfung: {0}</value>
+  </data>
+    <data name="Filesystem_integrity_has_never_been_checked" xml:space="preserve">
+    <value>Die Integrität des Dateisystems wurde nie geprüft</value>
+  </data>
+    <data name="Date_of_last_optimization_0" xml:space="preserve">
+    <value>Datum der letzten Optimierung: {0}</value>
+  </data>
+    <data name="Filesystem_has_never_been_optimized" xml:space="preserve">
+    <value>Das Dateisystem wurde nie optimiert</value>
+  </data>
+    <data name="Directory_band_has_0_sectors" xml:space="preserve">
+    <value>Verzeichnis-Band hat {0} Sektoren</value>
+  </data>
+    <data name="Directory_band_starts_at_sector_0" xml:space="preserve">
+    <value>Verzeichnis-Band beginnt bei Sektor {0}</value>
+  </data>
+    <data name="Directory_band_ends_at_sector_0" xml:space="preserve">
+    <value>Verzeichnis-Band endet bei Sektor {0}</value>
+  </data>
+    <data name="Sector_of_directory_band_bitmap_0" xml:space="preserve">
+    <value>Sektor der Bitmap des Verzeichnis-Bands: {0}</value>
+  </data>
+    <data name="Sector_of_ACL_directory_0" xml:space="preserve">
+    <value>Sektor des ACL-Verzeichnisses: {0}</value>
+  </data>
+    <data name="Sector_of_Hotfix_directory_0" xml:space="preserve">
+    <value>Sektor des Hotfix-Verzeichnisses: {0}</value>
+  </data>
+    <data name="_0_used_Hotfix_entries" xml:space="preserve">
+    <value>{0} benutzte Hotfix-Einträge</value>
+  </data>
+    <data name="_0_total_Hotfix_entries" xml:space="preserve">
+    <value>{0} Hotfix-Einträge insgesamt</value>
+  </data>
+    <data name="_0_free_spare_DNodes" xml:space="preserve">
+    <value>{0} freie Ersatz-DNodes</value>
+  </data>
+    <data name="_0_total_spare_DNodes" xml:space="preserve">
+    <value>{0} Ersatz-DNodes insgesamt</value>
+  </data>
+    <data name="Sector_of_codepage_directory_0" xml:space="preserve">
+    <value>Sektor des Codepage-Verzeichnisses: {0}</value>
+  </data>
+    <data name="_0_codepages_used_in_the_volume" xml:space="preserve">
+    <value>{0} im Volume verwendete Codepages</value>
+  </data>
+    <data name="SuperBlock_CRC32_0" xml:space="preserve">
+    <value>SuperBlock CRC32: {0:X8}</value>
+  </data>
+    <data name="SpareBlock_CRC32_0" xml:space="preserve">
+    <value>SpareBlock CRC32: {0:X8}</value>
+  </data>
+    <data name="Flags" xml:space="preserve">
+    <value>Flags:</value>
+  </data>
+    <data name="Filesystem_is_dirty" xml:space="preserve">
+    <value>Dateisystem ist nicht sauber.</value>
+  </data>
+    <data name="Filesystem_is_clean" xml:space="preserve">
+    <value>Dateisystem ist sauber.</value>
+  </data>
+    <data name="Spare_directory_blocks_are_in_use" xml:space="preserve">
+    <value>Ersatz-Verzeichnisblöcke sind in Gebrauch</value>
+  </data>
+    <data name="Hotfixes_are_in_use" xml:space="preserve">
+    <value>Hotfixes sind im Einsatz</value>
+  </data>
+    <data name="Disk_contains_bad_sectors" xml:space="preserve">
+    <value>Datenträger enthält fehlerhafte Sektoren</value>
+  </data>
+    <data name="Disk_has_a_bad_bitmap" xml:space="preserve">
+    <value>Datenträger hat ein beschädigtes Bitmap</value>
+  </data>
+    <data name="Filesystem_was_formatted_fast" xml:space="preserve">
+    <value>Dateisystem wurde schnell formatiert</value>
+  </data>
+    <data name="Unknown_flag_0x40_on_flags1_is_active" xml:space="preserve">
+    <value>Unbekanntes Flag 0x40 bei flags1 ist aktiv</value>
+  </data>
+    <data name="Filesystem_has_been_mounted_by_an_old_IFS" xml:space="preserve">
+    <value>Dateisystem wurde von einem alten IFS eingehängt</value>
+  </data>
+    <data name="Install_DASD_limits" xml:space="preserve">
+    <value>DASD-Grenzen installieren</value>
+  </data>
+    <data name="Resync_DASD_limits" xml:space="preserve">
+    <value>DASD-Grenzen neu synchronisieren</value>
+  </data>
+    <data name="DASD_limits_are_operational" xml:space="preserve">
+    <value>DASD-Grenzen sind betriebsbereit</value>
+  </data>
+    <data name="Multimedia_is_active" xml:space="preserve">
+    <value>Multimedia ist aktiv</value>
+  </data>
+    <data name="DCE_ACLs_are_active" xml:space="preserve">
+    <value>DCE-ACLs sind aktiv</value>
+  </data>
+    <data name="DASD_limits_are_dirty" xml:space="preserve">
+    <value>DASD-Grenzen sind unsauber</value>
+  </data>
+    <data name="Unknown_flag_0x40_on_flags2_is_active" xml:space="preserve">
+    <value>Unbekanntes Flag 0x40 bei flags2 ist aktiv</value>
+  </data>
+    <data name="Unknown_flag_0x80_on_flags2_is_active" xml:space="preserve">
+    <value>Unbekanntes Flag 0x80 bei flags2 ist aktiv</value>
+  </data>
+    <data name="JFS_Name" xml:space="preserve">
+    <value>JFS-Plugin</value>
+  </data>
+    <data name="JFS_filesystem" xml:space="preserve">
+    <value>JFS-Dateisystem</value>
+  </data>
+    <data name="_0_blocks_of_1_bytes" xml:space="preserve">
+    <value>{0} Blöcke von {1} Bytes</value>
+  </data>
+    <data name="_0_blocks_per_allocation_group" xml:space="preserve">
+    <value>{0} Blöcke pro Allokationsgruppe</value>
+  </data>
+    <data name="Volume_uses_Unicode_for_directory_entries" xml:space="preserve">
+    <value>Datenträger verwendet Unicode für Verzeichniseinträge</value>
+  </data>
+    <data name="Volume_remounts_read_only_on_error" xml:space="preserve">
+    <value>Datenträger wird bei einem Fehler schreibgeschützt neu eingehängt</value>
+  </data>
+    <data name="Volume_continues_on_error" xml:space="preserve">
+    <value>Datenträger setzt Betrieb bei Fehler fort</value>
+  </data>
+    <data name="Volume_panics_on_error" xml:space="preserve">
+    <value>Datenträger gerät bei Fehler in den Panic-Zustand</value>
+  </data>
+    <data name="Volume_has_user_quotas_enabled" xml:space="preserve">
+    <value>Datenträger hat Benutzerquoten aktiviert</value>
+  </data>
+    <data name="Volume_has_group_quotas_enabled" xml:space="preserve">
+    <value>Datenträger hat Gruppenquoten aktiviert</value>
+  </data>
+    <data name="Volume_is_not_using_any_journal" xml:space="preserve">
+    <value>Datenträger verwendet kein Journal</value>
+  </data>
+    <data name="Volume_sends_TRIM_UNMAP_commands_to_underlying_device" xml:space="preserve">
+    <value>Datenträger sendet TRIM/UNMAP-Befehle an das zugrunde liegende Gerät</value>
+  </data>
+    <data name="Volume_commits_in_groups_of_1" xml:space="preserve">
+    <value>Datenträger schreibt in Gruppen von 1</value>
+  </data>
+    <data name="Volume_commits_lazy" xml:space="preserve">
+    <value>Datenträger schreibt verzögert</value>
+  </data>
+    <data name="Volume_does_not_commit_to_log" xml:space="preserve">
+    <value>Datenträger schreibt nicht ins Log</value>
+  </data>
+    <data name="Volume_has_log_within_itself" xml:space="preserve">
+    <value>Datenträger besitzt ein integriertes Log</value>
+  </data>
+    <data name="Volume_has_log_within_itself_and_is_moving_it_out" xml:space="preserve">
+    <value>Datenträger enthält ein Protokoll und verschiebt es heraus</value>
+  </data>
+    <data name="Volume_supports_sparse_files" xml:space="preserve">
+    <value>Datenträger unterstützt Sparse-Dateien</value>
+  </data>
+    <data name="Volume_has_bad_current_secondary_ait" xml:space="preserve">
+    <value>Datenträger hat aktuelle sekundäre AIT beschädigt</value>
+  </data>
+    <data name="Volume_has_DASD_limits_enabled" xml:space="preserve">
+    <value>Datenträger hat DASD-Grenzen aktiviert</value>
+  </data>
+    <data name="Volume_primes_DASD_on_boot" xml:space="preserve">
+    <value>Datenträger initialisiert DASD beim Systemstart</value>
+  </data>
+    <data name="Volume_is_in_a_big_endian_system" xml:space="preserve">
+    <value>Datenträger befindet sich in einem Big-Endian-System.</value>
+  </data>
+    <data name="Volume_has_persistent_indexes" xml:space="preserve">
+    <value>Datenträger hat persistente Indizes</value>
+  </data>
+    <data name="Volume_supports_Linux" xml:space="preserve">
+    <value>Datenträger unterstützt Linux</value>
+  </data>
+    <data name="Volume_supports_DCE_DFS_LFS" xml:space="preserve">
+    <value>Datenträger unterstützt DCE DFS LFS</value>
+  </data>
+    <data name="Volume_supports_OS2_and_is_case_insensitive" xml:space="preserve">
+    <value>Datenträger unterstützt OS/2 und ist nicht case-sensitiv</value>
+  </data>
+    <data name="Volume_supports_AIX" xml:space="preserve">
+    <value>Datenträger unterstützt AIX</value>
+  </data>
+    <data name="Volume_was_last_updated_on_0_" xml:space="preserve">
+    <value>Datenträger wurde zuletzt am {0} aktualisiert</value>
+  </data>
+    <data name="GDFX_Name" xml:space="preserve">
+    <value>Xbox DVD Dateisystem</value>
+  </data>
+    <data name="Xbox_DVD_File_System" xml:space="preserve">
+    <value>Xbox DVD Dateisystem</value>
+  </data>
+    <data name="Disc_type_0" xml:space="preserve">
+    <value>Disc-Typ: {0}</value>
+  </data>
+    <data name="Root_directory_sector_0" xml:space="preserve">
+    <value>Root-Verzeichnissektor: {0}</value>
+  </data>
+    <data name="Rebuilt_XISO" xml:space="preserve">
+    <value>XISO neu erstellt</value>
+  </data>
+    <data name="XGD1" xml:space="preserve">
+    <value>XGD1</value>
+  </data>
+    <data name="XGD2" xml:space="preserve">
+    <value>XGD2</value>
+  </data>
+    <data name="XGD3" xml:space="preserve">
+    <value>XGD3</value>
+  </data>
+    <data name="Standard_Xbox_image" xml:space="preserve">
+    <value>Standard-Xbox-Image</value>
+  </data>
+    <data name="LIF_Name" xml:space="preserve">
+    <value>HP Logical Interchange Format-Plugin</value>
+  </data>
+    <data name="HP_Logical_Interchange_Format" xml:space="preserve">
+    <value>HP Logical Interchange Format</value>
+  </data>
+    <data name="Directory_starts_at_cluster_0" xml:space="preserve">
+    <value>Verzeichnis beginnt bei Cluster {0}</value>
+  </data>
+    <data name="LIF_identifier_0" xml:space="preserve">
+    <value>LIF-Kennung: {0}</value>
+  </data>
+    <data name="Directory_size_0_clusters" xml:space="preserve">
+    <value>Verzeichnisgröße: {0} Cluster</value>
+  </data>
+    <data name="LIF_version_0" xml:space="preserve">
+    <value>LIF-Version: {0}</value>
+  </data>
+    <data name="_0_tracks" xml:space="preserve">
+    <value>{0} Spuren</value>
+  </data>
+    <data name="_0_sectors" xml:space="preserve">
+    <value>{0} Sektoren</value>
+  </data>
+    <data name="Locus_Name" xml:space="preserve">
+    <value>Locus-Dateisystem-Plugin</value>
+  </data>
+    <data name="magic_at_1_equals_0" xml:space="preserve">
+    <value>Magic bei {1} = 0x{0:X8}</value>
+  </data>
+    <data name="Locus_filesystem_old" xml:space="preserve">
+    <value>Locus-Dateisystem (alt)</value>
+  </data>
+    <data name="Locus_filesystem" xml:space="preserve">
+    <value>Locus-Dateisystem</value>
+  </data>
+    <data name="Superblock_last_modified_on_0" xml:space="preserve">
+    <value>Superblock zuletzt geändert am {0}</value>
+  </data>
+    <data name="Volume_has_0_blocks_of_1_bytes_each_total_2_bytes" xml:space="preserve">
+    <value>Volume hat {0} Blöcke von jeweils {1} Bytes (insgesamt {2} Bytes)</value>
+  </data>
+    <data name="_0_blocks_free_1_bytes" xml:space="preserve">
+    <value>{0} freie Blöcke ({1} Bytes)</value>
+  </data>
+    <data name="Inode_list_uses_0_blocks" xml:space="preserve">
+    <value>I-Node-Liste verwendet {0} Blöcke</value>
+  </data>
+    <data name="Next_free_inode_search_will_start_at_inode_0" xml:space="preserve">
+    <value>Nächste Suche nach freiem Inode startet bei Inode {0}</value>
+  </data>
+    <data name="There_are_an_estimate_of_0_free_inodes_before_next_search_start" xml:space="preserve">
+    <value>Es wird geschätzt, dass {0} freie Inodes vor dem nächsten Suchstart vorhanden sind</value>
+  </data>
+    <data name="Read_only_volume" xml:space="preserve">
+    <value>Schreibgeschütztes Volume</value>
+  </data>
+    <data name="Clean_volume" xml:space="preserve">
+    <value>Sauberes Volume</value>
+  </data>
+    <data name="Dirty_volume" xml:space="preserve">
+    <value>Verunreinigtes Volume</value>
+  </data>
+    <data name="Removable_volume" xml:space="preserve">
+    <value>Entfernbares Volume</value>
+  </data>
+    <data name="This_is_the_primary_pack" xml:space="preserve">
+    <value>Dies ist das primäre Paket</value>
+  </data>
+    <data name="Replicated_volume" xml:space="preserve">
+    <value>Repliziertes Volume</value>
+  </data>
+    <data name="User_replicated_volume" xml:space="preserve">
+    <value>Vom Benutzer repliziertes Volume</value>
+  </data>
+    <data name="Backbone_volume" xml:space="preserve">
+    <value>Backbone-Volume</value>
+  </data>
+    <data name="NFS_volume" xml:space="preserve">
+    <value>NFS-Volume</value>
+  </data>
+    <data name="Volume_inhibits_automatic_fsck" xml:space="preserve">
+    <value>Volume verhindert automatisches fsck</value>
+  </data>
+    <data name="Set_uid_set_gid_is_disabled" xml:space="preserve">
+    <value>Set-uid/Set-gid ist deaktiviert</value>
+  </data>
+    <data name="Volume_uses_synchronous_writes" xml:space="preserve">
+    <value>Volume verwendet synchrone Schreibvorgänge</value>
+  </data>
+    <data name="Physical_volume_name_0" xml:space="preserve">
+    <value>Physischer Volume-Name: {0}</value>
+  </data>
+    <data name="Global_File_System_number_0" xml:space="preserve">
+    <value>Globale Dateisystemnummer: {0}</value>
+  </data>
+    <data name="Global_File_System_pack_number_0" xml:space="preserve">
+    <value>Globale Dateisystem-Paketnummer {0}</value>
+  </data>
+    <data name="MicroDOS_Name" xml:space="preserve">
+    <value>MicroDOS-Dateisystem</value>
+  </data>
+    <data name="MicroDOS_filesystem" xml:space="preserve">
+    <value>MicroDOS-Dateisystem</value>
+  </data>
+    <data name="Volume_has_0_blocks_1_bytes" xml:space="preserve">
+    <value>Volume hat {0} Blöcke ({1} Bytes)</value>
+  </data>
+    <data name="Volume_has_0_blocks_used_1_bytes" xml:space="preserve">
+    <value>Volume hat {0} verwendete Blöcke ({1} Bytes)</value>
+  </data>
+    <data name="Volume_contains_0_files" xml:space="preserve">
+    <value>Volume enthält {0} Dateien</value>
+  </data>
+    <data name="First_used_block_is_0" xml:space="preserve">
+    <value>Erster verwendeter Block ist {0}</value>
+  </data>
+    <data name="MinixFS_Name" xml:space="preserve">
+    <value>Minix-Dateisystem</value>
+  </data>
+    <data name="Minix_v3_filesystem" xml:space="preserve">
+    <value>Minix v3 Dateisystem</value>
+  </data>
+    <data name="Minix_3_v2_filesystem" xml:space="preserve">
+    <value>Minix 3 v2 Dateisystem</value>
+  </data>
+    <data name="Minix_3_v1_filesystem" xml:space="preserve">
+    <value>Minix 3 v1 Dateisystem</value>
+  </data>
+    <data name="Minix_v1_filesystem" xml:space="preserve">
+    <value>Minix v1 Dateisystem</value>
+  </data>
+    <data name="Minix_v2_filesystem" xml:space="preserve">
+    <value>Minix v2 Dateisystem</value>
+  </data>
+    <data name="_0_chars_in_filename" xml:space="preserve">
+    <value>{0} Zeichen im Dateinamen</value>
+  </data>
+    <data name="_0_zones_in_volume_1_bytes" xml:space="preserve">
+    <value>{0} Zonen im Volume ({1} Bytes)</value>
+  </data>
+    <data name="_0_bytes_block" xml:space="preserve">
+    <value>{0} Bytes/Block</value>
+  </data>
+    <data name="_0_blocks_on_inode_map_1_bytes" xml:space="preserve">
+    <value>{0} Blöcke in der Inode-Karte ({1} Bytes)</value>
+  </data>
+    <data name="_0_blocks_on_zone_map_1_bytes" xml:space="preserve">
+    <value>{0} Blöcke in der Zonen-Karte ({1} Bytes)</value>
+  </data>
+    <data name="First_data_zone_0" xml:space="preserve">
+    <value>Erste Datenzone: {0}</value>
+  </data>
+    <data name="_0_bytes_maximum_per_file" xml:space="preserve">
+    <value>Maximum von {0} Bytes pro Datei</value>
+  </data>
+    <data name="On_disk_filesystem_version_0" xml:space="preserve">
+    <value>Version des Dateisystems auf dem Medium: {0}</value>
+  </data>
+    <data name="Filesystem_state_0" xml:space="preserve">
+    <value>Dateisystemstatus: {0:X4}</value>
+  </data>
+    <data name="NILFS2_Name" xml:space="preserve">
+    <value>NILFS2-Plugin</value>
+  </data>
+    <data name="NILFS2_filesystem" xml:space="preserve">
+    <value>NILFS2-Dateisystem</value>
+  </data>
+    <data name="_0_bytes_in_volume" xml:space="preserve">
+    <value>{0} Bytes im Volume</value>
+  </data>
+    <data name="Filesystem_created_on_Linux" xml:space="preserve">
+    <value>Dateisystem unter Linux erstellt</value>
+  </data>
+    <data name="Creator_OS_code_0" xml:space="preserve">
+    <value>Erzeugendes OS-Code: {0}</value>
+  </data>
+    <data name="_0_bytes_per_inode" xml:space="preserve">
+    <value>{0} Bytes pro Inode</value>
+  </data>
+    <data name="Volume_last_mounted_on_0" xml:space="preserve">
+    <value>Volume zuletzt eingehängt am {0}</value>
+  </data>
+    <data name="NintendoPlugin_Name" xml:space="preserve">
+    <value>Nintendo-optische Dateisysteme</value>
+  </data>
+    <data name="Nintendo_optical_filesystem" xml:space="preserve">
+    <value>Nintendo-optisches Dateisystem</value>
+  </data>
+    <data name="Nintendo_Wii_Optical_Disc" xml:space="preserve">
+    <value>Nintendo Wii Optical Disc</value>
+  </data>
+    <data name="Nintendo_GameCube_Optical_Disc" xml:space="preserve">
+    <value>Nintendo GameCube Optical Disc</value>
+  </data>
+    <data name="Disc_ID_is_0" xml:space="preserve">
+    <value>Disc-ID ist {0}</value>
+  </data>
+    <data name="Disc_is_a_0_disc" xml:space="preserve">
+    <value>Disc ist ein {0}-Disc</value>
+  </data>
+    <data name="Disc_region_is_0" xml:space="preserve">
+    <value>Disc-Region ist {0}</value>
+  </data>
+    <data name="Published_by_0" xml:space="preserve">
+    <value>Veröffentlicht von {0}</value>
+  </data>
+    <data name="Disc_number_0_of_a_multi_disc_set" xml:space="preserve">
+    <value>Disc-Nummer {0} eines Multi-Disc-Sets</value>
+  </data>
+    <data name="Disc_is_prepared_for_audio_streaming" xml:space="preserve">
+    <value>Disc ist für Audio-Streaming vorbereitet</value>
+  </data>
+    <data name="Audio_streaming_buffer_size_is_0_bytes" xml:space="preserve">
+    <value>Puffergröße für Audio-Streaming beträgt {0} Bytes</value>
+  </data>
+    <data name="Title_0" xml:space="preserve">
+    <value>Titel: {0}</value>
+  </data>
+    <data name="First_0_partition_starts_at_sector_1" xml:space="preserve">
+    <value>Erste {0} Partition beginnt bei Sektor {1}</value>
+  </data>
+    <data name="Second_0_partition_starts_at_sector_1" xml:space="preserve">
+    <value>Zweite {0} Partition beginnt bei Sektor {1}</value>
+  </data>
+    <data name="Third_0_partition_starts_at_sector_1" xml:space="preserve">
+    <value>Dritte {0} Partition beginnt bei Sektor {1}</value>
+  </data>
+    <data name="Fourth_0_partition_starts_at_sector_1" xml:space="preserve">
+    <value>Vierte {0} Partition beginnt bei Sektor {1}</value>
+  </data>
+    <data name="Japan_age_rating_is_0" xml:space="preserve">
+    <value>Altersfreigabe Japan ist {0}</value>
+  </data>
+    <data name="ESRB_age_rating_is_0" xml:space="preserve">
+    <value>Altersfreigabe ESRB ist {0}</value>
+  </data>
+    <data name="German_age_rating_is_0" xml:space="preserve">
+    <value>Deutsche Altersfreigabe ist {0}</value>
+  </data>
+    <data name="PEGI_age_rating_is_0" xml:space="preserve">
+    <value>Altersfreigabe PEGI ist {0}</value>
+  </data>
+    <data name="Finland_age_rating_is_0" xml:space="preserve">
+    <value>Altersfreigabe Finnland ist {0}</value>
+  </data>
+    <data name="Portugal_age_rating_is_0" xml:space="preserve">
+    <value>Altersfreigabe Portugal ist {0}</value>
+  </data>
+    <data name="UK_age_rating_is_0" xml:space="preserve">
+    <value>Altersfreigabe UK ist {0}</value>
+  </data>
+    <data name="Australia_age_rating_is_0" xml:space="preserve">
+    <value>Altersfreigabe Australien ist {0}</value>
+  </data>
+    <data name="Korea_age_rating_is_0" xml:space="preserve">
+    <value>Altersfreigabe Korea ist {0}</value>
+  </data>
+    <data name="FST_starts_at_0_and_has_1_bytes" xml:space="preserve">
+    <value>FST beginnt bei {0} und hat {1} Bytes</value>
+  </data>
+    <data name="Commodore_64_Virtual_Console" xml:space="preserve">
+    <value>Commodore 64 Virtual Console</value>
+  </data>
+    <data name="Demo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+    <data name="Neo_Geo_Virtual_Console" xml:space="preserve">
+    <value>Neo-Geo Virtual Console</value>
+  </data>
+    <data name="NES_Virtual_Console" xml:space="preserve">
+    <value>NES Virtual Console</value>
+  </data>
+    <data name="Gamecube" xml:space="preserve">
+    <value>Gamecube</value>
+  </data>
+    <data name="Wii_channel" xml:space="preserve">
+    <value>Wii channel</value>
+  </data>
+    <data name="Super_Nintendo_Virtual_Console" xml:space="preserve">
+    <value>Super Nintendo Virtual Console</value>
+  </data>
+    <data name="Master_System_Virtual_Console" xml:space="preserve">
+    <value>Master System Virtual Console</value>
+  </data>
+    <data name="Megadrive_Virtual_Console" xml:space="preserve">
+    <value>Mega Drive Virtual Console</value>
+  </data>
+    <data name="Nintendo_64_Virtual_Console" xml:space="preserve">
+    <value>Nintendo 64 Virtual Console</value>
+  </data>
+    <data name="Promotional_or_TurboGrafx_Virtual_Console" xml:space="preserve">
+    <value>Promotional or TurboGrafx Virtual Console</value>
+  </data>
+    <data name="TurboGrafx_CD_Virtual_Console" xml:space="preserve">
+    <value>TurboGrafx CD Virtual Console</value>
+  </data>
+    <data name="Wii" xml:space="preserve">
+    <value>Wii</value>
+  </data>
+    <data name="Utility" xml:space="preserve">
+    <value>Dienstprogramm</value>
+  </data>
+    <data name="WiiWare" xml:space="preserve">
+    <value>WiiWare</value>
+  </data>
+    <data name="MSX_Virtual_Console_or_WiiWare_demo" xml:space="preserve">
+    <value>MSX Virtual Console oder WiiWare-Demo</value>
+  </data>
+    <data name="Diagnostic" xml:space="preserve">
+    <value>Diagnose</value>
+  </data>
+    <data name="Wii_Backup" xml:space="preserve">
+    <value>Wii-Backup</value>
+  </data>
+    <data name="WiiFit" xml:space="preserve">
+    <value>WiiFit</value>
+  </data>
+    <data name="unknown_type_0" xml:space="preserve">
+    <value>unbekannter Typ '{0}'</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_any_region" xml:space="preserve">
+    <value>beliebige Region</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Germany" xml:space="preserve">
+    <value>Deutschland</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_USA" xml:space="preserve">
+    <value>USA</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_France" xml:space="preserve">
+    <value>Frankreich</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Italy" xml:space="preserve">
+    <value>Italien</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Japan" xml:space="preserve">
+    <value>Japan</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Korea" xml:space="preserve">
+    <value>Korea</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_PAL" xml:space="preserve">
+    <value>PAL</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Russia" xml:space="preserve">
+    <value>Russland</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Spain" xml:space="preserve">
+    <value>Spanien</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Taiwan" xml:space="preserve">
+    <value>Taiwan</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Australia" xml:space="preserve">
+    <value>Australien</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_unknown_region_code_0" xml:space="preserve">
+    <value>unbekannter Regionscode '{0}'</value>
+  </data>
+    <data name="Unknown_publisher_0" xml:space="preserve">
+    <value>Unbekannter Publisher '{0}'</value>
+  </data>
+    <data name="data" xml:space="preserve">
+    <value>Daten</value>
+  </data>
+    <data name="update" xml:space="preserve">
+    <value>Aktualisierung</value>
+  </data>
+    <data name="channel" xml:space="preserve">
+    <value>Kanal</value>
+  </data>
+    <data name="unknown_partition_type_0" xml:space="preserve">
+    <value>unbekannter Partitionstyp {0}</value>
+  </data>
+    <data name="NTFS_Name" xml:space="preserve">
+    <value>New Technology File System (NTFS)</value>
+  </data>
+    <data name="_0_sectors_per_cluster_1_bytes" xml:space="preserve">
+    <value>{0} Sektoren pro Cluster ({1} Bytes)</value>
+  </data>
+    <data name="_0_hidden_sectors_before_filesystem" xml:space="preserve">
+    <value>{0} versteckte Sektoren vor Dateisystem</value>
+  </data>
+    <data name="BIOS_drive_number_0" xml:space="preserve">
+    <value>BIOS-Laufwerksnummer: 0x{0:X2}</value>
+  </data>
+    <data name="Cluster_where_MFT_starts_0" xml:space="preserve">
+    <value>Cluster, in dem $MFT beginnt: {0}</value>
+  </data>
+    <data name="Cluster_where_MFTMirr_starts_0" xml:space="preserve">
+    <value>Cluster, in dem $MFTMirr beginnt: {0}</value>
+  </data>
+    <data name="_0_clusters_per_MFT_record_1_bytes" xml:space="preserve">
+    <value>{0} Cluster pro MFT-Eintrag ({1} Bytes)</value>
+  </data>
+    <data name="_0_bytes_per_MFT_record" xml:space="preserve">
+    <value>{0} Bytes pro MFT-Eintrag</value>
+  </data>
+    <data name="_0_clusters_per_Index_block_1_bytes" xml:space="preserve">
+    <value>{0} Cluster pro Index-Block ({1} Bytes)</value>
+  </data>
+    <data name="_0_bytes_per_Index_block" xml:space="preserve">
+    <value>{0} Bytes pro Index-Block</value>
+  </data>
+    <data name="Volume_serial_number_0_X16" xml:space="preserve">
+    <value>Volumeseriennummer: {0:X16}</value>
+  </data>
+    <data name="ODS_Name" xml:space="preserve">
+    <value>Files-11 On-Disk-Struktur</value>
+  </data>
+    <data name="magic_0" xml:space="preserve">
+    <value>Magic: "{0}"</value>
+  </data>
+    <data name="unaligned_magic_0" xml:space="preserve">
+    <value>Unausgerichtetes Magic: "{0}"</value>
+  </data>
+    <data name="The_following_information_may_be_incorrect_for_this_volume" xml:space="preserve">
+    <value>Die folgenden Informationen könnten für dieses Volume inkorrekt sein.</value>
+  </data>
+    <data name="This_volume_may_be_corrupted" xml:space="preserve">
+    <value>Dieses Volume könnte beschädigt sein.</value>
+  </data>
+    <data name="Homeblock_checksum1_invalid_expected_0_X4_calculated_1_X4" xml:space="preserve">
+    <value>Home-Block-Prüfsumme 1 ist ungültig (erwartet {0:X4}, berechnet {1:X4})</value>
+  </data>
+    <data name="Homeblock_checksum2_invalid_expected_0_X4_calculated_1_X4" xml:space="preserve">
+    <value>Home-Block-Prüfsumme 2 ist ungültig (erwartet {0:X4}, berechnet {1:X4})</value>
+  </data>
+    <data name="Volume_format_is_0" xml:space="preserve">
+    <value>Volumenformat ist {0}</value>
+  </data>
+    <data name="Volume_is_Level_0_revision_1" xml:space="preserve">
+    <value>Volume hat Level {0} Revision {1}</value>
+  </data>
+    <data name="Lowest_structure_in_the_volume_is_Level_0_revision_1" xml:space="preserve">
+    <value>Niedrigste Struktur im Volume ist Level {0}, Revision {1}</value>
+  </data>
+    <data name="Highest_structure_in_the_volume_is_Level_0_revision_1" xml:space="preserve">
+    <value>Höchste Struktur im Volume ist Level {0}, Revision {1}</value>
+  </data>
+    <data name="This_home_block_is_on_sector_0_VBN_1" xml:space="preserve">
+    <value>Dieser Home-Block befindet sich auf Sektor {0} (VBN {1})</value>
+  </data>
+    <data name="Secondary_home_block_is_on_sector_0_VBN_1" xml:space="preserve">
+    <value>Sekundärer Home-Block befindet sich auf Sektor {0} (VBN {1})</value>
+  </data>
+    <data name="Volume_bitmap_starts_in_sector_0_VBN_1" xml:space="preserve">
+    <value>Volume-Bitmap beginnt in Sektor {0} (VBN {1})</value>
+  </data>
+    <data name="Volume_bitmap_runs_for_0_sectors_1_bytes" xml:space="preserve">
+    <value>Volume-Bitmap erstreckt sich über {0} Sektoren ({1} Bytes)</value>
+  </data>
+    <data name="Backup_INDEXF_SYS_is_in_sector_0_VBN_1" xml:space="preserve">
+    <value>Backup INDEXF.SYS;1 befindet sich in Sektor {0} (VBN {1})</value>
+  </data>
+    <data name="_0_maximum_files_on_the_volume" xml:space="preserve">
+    <value>{0} maximale Dateien im Volume</value>
+  </data>
+    <data name="_0_reserved_files" xml:space="preserve">
+    <value>{0} reservierte Dateien</value>
+  </data>
+    <data name="Volume_is_0_of_1_in_set_2" xml:space="preserve">
+    <value>Volume ist {0} von {1} im Satz "{2}".</value>
+  </data>
+    <data name="Volume_owner_is_0_ID_1" xml:space="preserve">
+    <value>Volumenbesitzer ist "{0}" (ID 0x{1:X8})</value>
+  </data>
+    <data name="Drive_serial_number_0" xml:space="preserve">
+    <value>Laufwerksseriennummer: 0x{0:X8}</value>
+  </data>
+    <data name="Volume_was_created_on_0" xml:space="preserve">
+    <value>Volume wurde am {0} erstellt</value>
+  </data>
+    <data name="Volume_was_last_modified_on_0" xml:space="preserve">
+    <value>Volume wurde zuletzt am {0} geändert</value>
+  </data>
+    <data name="Volume_copied_on_0" xml:space="preserve">
+    <value>Datenträger kopiert am {0}</value>
+  </data>
+    <data name="Checksums_0_and_1" xml:space="preserve">
+    <value>Prüfsummen: 0x{0:X4} und 0x{1:X4}</value>
+  </data>
+    <data name="Window_0" xml:space="preserve">
+    <value>Fenster: {0}</value>
+  </data>
+    <data name="Cached_directories_0" xml:space="preserve">
+    <value>Zwischengespeicherte Verzeichnisse: {0}</value>
+  </data>
+    <data name="Default_allocation_0_blocks" xml:space="preserve">
+    <value>Standardzuweisung: {0} Blöcke</value>
+  </data>
+    <data name="Readings_should_be_verified" xml:space="preserve">
+    <value>Lesungen sollten überprüft werden</value>
+  </data>
+    <data name="Writings_should_be_verified" xml:space="preserve">
+    <value>Schreibvorgänge sollten überprüft werden</value>
+  </data>
+    <data name="Files_should_be_erased_or_overwritten_when_deleted" xml:space="preserve">
+    <value>Dateien sollten beim Löschen gelöscht oder überschrieben werden</value>
+  </data>
+    <data name="Highwater_mark_is_to_be_disabled" xml:space="preserve">
+    <value>Markierung für Höchstwert soll deaktiviert werden</value>
+  </data>
+    <data name="Classification_checks_are_enabled" xml:space="preserve">
+    <value>Klassifikationsprüfungen sind aktiviert</value>
+  </data>
+    <data name="Volume_permissions_r_read_w_write_c_create_d_delete" xml:space="preserve">
+    <value>Datenträgerberechtigungen (r = lesen, w = schreiben, c = erstellen, d = löschen)</value>
+        <comment>Do not translate r, w, c or d letters</comment>
+  </data>
+    <data name="System_owner_group_world" xml:space="preserve">
+    <value>System, Eigentümer, Gruppe, Welt</value>
+  </data>
+    <data name="Unknown_structures" xml:space="preserve">
+    <value>Unbekannte Strukturen:</value>
+  </data>
+    <data name="Security_mask_0" xml:space="preserve">
+    <value>Sicherheitsmaske: 0x{0:X8}</value>
+  </data>
+    <data name="File_protection_0" xml:space="preserve">
+    <value>Dateischutz: 0x{0:X4}</value>
+  </data>
+    <data name="Record_protection_0" xml:space="preserve">
+    <value>Datensatzschutz: 0x{0:X4}</value>
+  </data>
+    <data name="PCEnginePlugin_Name" xml:space="preserve">
+    <value>PC Engine CD-Plugin</value>
+  </data>
+    <data name="PCFX_Name" xml:space="preserve">
+    <value>PC-FX-Plugin</value>
+  </data>
+    <data name="PC_FX_executable" xml:space="preserve">
+    <value>PC-FX-Executable:</value>
+  </data>
+    <data name="Identifier_0" xml:space="preserve">
+    <value>Kennung: {0}</value>
+  </data>
+    <data name="Copyright_0" xml:space="preserve">
+    <value>Copyright: {0}</value>
+  </data>
+    <data name="Maker_ID_0" xml:space="preserve">
+    <value>Hersteller-ID: {0}</value>
+  </data>
+    <data name="Maker_name_0" xml:space="preserve">
+    <value>Herstellername: {0}</value>
+  </data>
+    <data name="Volume_number_0" xml:space="preserve">
+    <value>Datenträgernummer: {0}</value>
+  </data>
+    <data name="Country_code_0" xml:space="preserve">
+    <value>Ländercode: {0}</value>
+  </data>
+    <data name="Dated_0" xml:space="preserve">
+    <value>Datum {0}</value>
+  </data>
+    <data name="Load_0_sectors_from_sector_1" xml:space="preserve">
+    <value>Lade {0} Sektoren ab Sektor {1}</value>
+  </data>
+    <data name="Load_at_0_and_jump_to_1" xml:space="preserve">
+    <value>Lade bei 0x{0:X8} und springe zu 0x{1:X8}</value>
+  </data>
+    <data name="PFS_Name" xml:space="preserve">
+    <value>Professional File System</value>
+  </data>
+    <data name="Professional_File_System_v1" xml:space="preserve">
+    <value>Professional File System v1</value>
+  </data>
+    <data name="Professional_File_System_v2" xml:space="preserve">
+    <value>Professional Dateisystem v2</value>
+  </data>
+    <data name="Professional_File_System_v3" xml:space="preserve">
+    <value>Professional Dateisystem v3</value>
+  </data>
+    <data name="with_multi_user_support" xml:space="preserve">
+    <value>, mit Mehrbenutzerunterstützung</value>
+  </data>
+    <data name="Volume_has_0_free_sectors_of_1" xml:space="preserve">
+    <value>Datenträger hat {0} freie Sektoren von {1}</value>
+  </data>
+    <data name="Root_block_extension_resides_at_block_0" xml:space="preserve">
+    <value>Root-Block-Erweiterung befindet sich bei Block {0}</value>
+  </data>
+    <data name="ProDOSPlugin_Name" xml:space="preserve">
+    <value>Apple ProDOS Dateisystem</value>
+  </data>
+    <data name="Datetime_field_year_0_month_1_day_2_hour_3_minute_4" xml:space="preserve">
+    <value>Datumsfeld Jahr {0}, Monat {1}, Tag {2}, Stunde {3}, Minute {4}.</value>
+  </data>
+    <data name="ProDOS_uses_512_bytes_sector_while_device_uses_2048_bytes_sector" xml:space="preserve">
+    <value>ProDOS verwendet 512 Bytes pro Sektor, während das Gerät 2048 Bytes pro Sektor verwendet.</value>
+  </data>
+    <data name="Warning_Detected_unknown_ProDOS_version_ProDOS_filesystem" xml:space="preserve">
+    <value>Warnung! Unbekannte ProDOS-Version im ProDOS-Dateisystem erkannt.</value>
+  </data>
+    <data name="All_of_the_following_information_may_be_incorrect" xml:space="preserve">
+    <value>Alle folgenden Informationen können falsch sein</value>
+  </data>
+    <data name="ProDOS_version_one_used_to_create_this_volume" xml:space="preserve">
+    <value>ProDOS Version 1 wurde zum Erstellen dieses Datenträgers verwendet.</value>
+  </data>
+    <data name="Unknown_ProDOS_version_with_field_0_used_to_create_this_volume" xml:space="preserve">
+    <value>Unbekannte ProDOS-Version mit Feld {0} wurde zum Erstellen dieses Datenträgers verwendet.</value>
+  </data>
+    <data name="ProDOS_version_one_at_least_required_for_reading_this_volume" xml:space="preserve">
+    <value>Für das Lesen dieses Datenträgers ist mindestens ProDOS Version 1 erforderlich.</value>
+  </data>
+    <data name="Unknown_ProDOS_version_with_field_0_is_at_least_required_for_reading_this_volume" xml:space="preserve">
+    <value>Für das Lesen dieses Datenträgers ist mindestens die unbekannte ProDOS-Version mit Feld {0} erforderlich.</value>
+  </data>
+    <data name="Volume_name_is_0" xml:space="preserve">
+    <value>Datenträgername ist {0}</value>
+  </data>
+    <data name="_0_bytes_per_directory_entry" xml:space="preserve">
+    <value>{0} Bytes pro Verzeichniseintrag</value>
+  </data>
+    <data name="_0_entries_per_directory_block" xml:space="preserve">
+    <value>{0} Einträge pro Verzeichnisblock</value>
+  </data>
+    <data name="_0_files_in_root_directory" xml:space="preserve">
+    <value>{0} Dateien im Stammverzeichnis</value>
+  </data>
+    <data name="Bitmap_starts_at_block_0" xml:space="preserve">
+    <value>Bitmap beginnt bei Block {0}</value>
+  </data>
+    <data name="Volume_can_be_read" xml:space="preserve">
+    <value>Datenträger kann gelesen werden</value>
+  </data>
+    <data name="Volume_can_be_written" xml:space="preserve">
+    <value>Datenträger kann beschrieben werden</value>
+  </data>
+    <data name="Volume_can_be_renamed" xml:space="preserve">
+    <value>Datenträger kann umbenannt werden</value>
+  </data>
+    <data name="Volume_can_be_destroyed" xml:space="preserve">
+    <value>Datenträger kann zerstört werden</value>
+  </data>
+    <data name="Volume_must_be_backed_up" xml:space="preserve">
+    <value>Datenträger muss gesichert werden</value>
+  </data>
+    <data name="Reserved_attributes_are_set_0" xml:space="preserve">
+    <value>Reservierte Attribute sind gesetzt: {0:X2}</value>
+  </data>
+    <data name="QNX4_Name" xml:space="preserve">
+    <value>QNX4-Plugin</value>
+  </data>
+    <data name="QNX4_filesystem" xml:space="preserve">
+    <value>QNX4 Dateisystem</value>
+  </data>
+    <data name="Root_directory_size_0_bytes" xml:space="preserve">
+    <value>Größe des Stammverzeichnisses: {0} Bytes</value>
+  </data>
+    <data name="Root_directory_extents_0" xml:space="preserve">
+    <value>Ausdehnungen des Stammverzeichnisses: {0}</value>
+  </data>
+    <data name="Root_directory_starts_at_block_0" xml:space="preserve">
+    <value>Stammverzeichnis beginnt bei Block {0}</value>
+  </data>
+    <data name="Inode_bitmap_size_0_bytes" xml:space="preserve">
+    <value>Inode-Bitmap-Größe: {0} Bytes</value>
+  </data>
+    <data name="Inode_bitmap_starts_at_block_0" xml:space="preserve">
+    <value>Inode-Bitmap beginnt bei Block {0}</value>
+  </data>
+    <data name="Boot_image_size_0_bytes" xml:space="preserve">
+    <value>Boot-Image-Größe: {0} Bytes</value>
+  </data>
+    <data name="Boot_image_starts_at_block_0" xml:space="preserve">
+    <value>Boot-Image beginnt bei Block {0}</value>
+  </data>
+    <data name="Alternate_boot_image_size_0_bytes" xml:space="preserve">
+    <value>Alternative Boot-Image-Größe: {0} Bytes</value>
+  </data>
+    <data name="Alternate_boot_image_starts_at_block_0" xml:space="preserve">
+    <value>Alternatives Boot-Image beginnt bei Block {0}</value>
+  </data>
+    <data name="Last_modified_on_0" xml:space="preserve">
+    <value>Zuletzt geändert am {0}</value>
+  </data>
+    <data name="Last_accessed_on_0" xml:space="preserve">
+    <value>Zuletzt zugegriffen am {0}</value>
+  </data>
+    <data name="Created_on_0" xml:space="preserve">
+    <value>Erstellt am {0}</value>
+  </data>
+    <data name="QNX6_Name" xml:space="preserve">
+    <value>QNX6-Plugin</value>
+  </data>
+    <data name="QNX6_Audi_filesystem" xml:space="preserve">
+    <value>QNX6 (Audi)-Dateisystem</value>
+  </data>
+    <data name="Serial_0_X16" xml:space="preserve">
+    <value>Seriennummer: 0x{0:X16}</value>
+  </data>
+    <data name="_0_inodes_free_of_1" xml:space="preserve">
+    <value>{0} Inodes frei von {1}</value>
+  </data>
+    <data name="_0_blocks_1_bytes_free_of_2_3_bytes" xml:space="preserve">
+    <value>{0} Blöcke ({1} Bytes) frei von {2} ({3} Bytes)</value>
+  </data>
+    <data name="QNX6_filesystem" xml:space="preserve">
+    <value>QNX6-Dateisystem</value>
+  </data>
+    <data name="Flags_0_X8" xml:space="preserve">
+    <value>Flags: 0x{0:X8}</value>
+  </data>
+    <data name="Version1_0_X4" xml:space="preserve">
+    <value>Version1: 0x{0:X4}</value>
+  </data>
+    <data name="Version2_0_X4" xml:space="preserve">
+    <value>Version2: 0x{0:X4}</value>
+  </data>
+    <data name="RBF_Name" xml:space="preserve">
+    <value>OS-9 Random Block File-Plugin</value>
+  </data>
+    <data name="magic_at_0_equals_1_or_2_expected_3_or_4" xml:space="preserve">
+    <value>Magic bei {0} = 0x{1:X8} oder 0x{2:X8} (erwartet 0x{3:X8} oder 0x{4:X8})</value>
+  </data>
+    <data name="OS_9_Random_Block_File" xml:space="preserve">
+    <value>OS-9 Random Block File</value>
+  </data>
+    <data name="Volume_ID_0_X8" xml:space="preserve">
+    <value>Volume-ID: {0:X8}</value>
+  </data>
+    <data name="_0_cylinders" xml:space="preserve">
+    <value>{0} Zylinder</value>
+  </data>
+    <data name="_0_blocks_in_cylinder_zero" xml:space="preserve">
+    <value>{0} Blöcke im Zylinder 0</value>
+  </data>
+    <data name="_0_blocks_per_cylinder" xml:space="preserve">
+    <value>{0} Blöcke pro Zylinder</value>
+  </data>
+    <data name="Disk_is_double_sided" xml:space="preserve">
+    <value>Datenträger ist doppelseitig</value>
+  </data>
+    <data name="Disk_is_single_sided" xml:space="preserve">
+    <value>Datenträger ist einseitig</value>
+  </data>
+    <data name="Disk_is_double_density" xml:space="preserve">
+    <value>Datenträger hat Doppeldichte</value>
+  </data>
+    <data name="Disk_is_single_density" xml:space="preserve">
+    <value>Datenträger hat Einfachdichte</value>
+  </data>
+    <data name="Disk_is_384_TPI" xml:space="preserve">
+    <value>Datenträger hat 384 TPI</value>
+  </data>
+    <data name="Disk_is_192_TPI" xml:space="preserve">
+    <value>Datenträger hat 192 TPI</value>
+  </data>
+    <data name="Disk_is_96_TPI_or_135_TPI" xml:space="preserve">
+    <value>Datenträger hat 96 TPI oder 135 TPI</value>
+  </data>
+    <data name="Disk_is_48_TPI" xml:space="preserve">
+    <value>Datenträger hat 48 TPI</value>
+  </data>
+    <data name="Allocation_bitmap_descriptor_starts_at_block_0" xml:space="preserve">
+    <value>Zuweisungs-Bitmap-Deskriptor beginnt bei Block {0}</value>
+  </data>
+    <data name="Debugger_descriptor_starts_at_block_0" xml:space="preserve">
+    <value>Debugger-Deskriptor beginnt bei Block {0}</value>
+  </data>
+    <data name="Boot_file_descriptor_starts_at_block_0" xml:space="preserve">
+    <value>Bootdatei-Deskriptor beginnt bei Block {0}</value>
+  </data>
+    <data name="Root_directory_descriptor_starts_at_block_0" xml:space="preserve">
+    <value>Root-Verzeichnis-Deskriptor beginnt bei Block {0}</value>
+  </data>
+    <data name="Disk_is_owned_by_group_0_user_1" xml:space="preserve">
+    <value>Datenträger gehört Gruppe {0} Benutzer {1}</value>
+  </data>
+    <data name="Volume_identification_block_was_last_written_on_0" xml:space="preserve">
+    <value>Identifikationsblock des Volumes wurde zuletzt am {0} geschrieben</value>
+  </data>
+    <data name="_0_bytes_in_allocation_bitmap" xml:space="preserve">
+    <value>{0} Bytes in Zuweisungs-Bitmap</value>
+  </data>
+    <data name="Boot_file_starts_at_block_0_and_has_1_bytes" xml:space="preserve">
+    <value>Bootdatei beginnt bei Block {0} und hat {1} Bytes</value>
+  </data>
+    <data name="Disk_is_owned_by_user_0" xml:space="preserve">
+    <value>Datenträger gehört Benutzer {0}</value>
+  </data>
+    <data name="Volume_attributes_0" xml:space="preserve">
+    <value>Volume-Attribute: {0:X2}</value>
+  </data>
+    <data name="Path_descriptor_options_0" xml:space="preserve">
+    <value>Pfad-Deskriptor-Optionen: {0}</value>
+  </data>
+    <data name="ReFS_Name" xml:space="preserve">
+    <value>Resilient File System-Plugin</value>
+  </data>
+    <data name="Microsoft_Resilient_File_System" xml:space="preserve">
+    <value>Microsoft Resilient File System</value>
+  </data>
+    <data name="Volume_uses_0_bytes_per_sector" xml:space="preserve">
+    <value>Volume verwendet {0} Bytes pro Sektor</value>
+  </data>
+    <data name="Volume_uses_0_sectors_per_cluster_1_bytes" xml:space="preserve">
+    <value>Volume verwendet {0} Sektoren pro Cluster ({1} Bytes)</value>
+  </data>
+    <data name="Volume_has_0_sectors_1_bytes" xml:space="preserve">
+    <value>Volume hat {0} Sektoren ({1} Bytes)</value>
+  </data>
+    <data name="Reiser_Name" xml:space="preserve">
+    <value>Reiser-Dateisystem-Plugin</value>
+  </data>
+    <data name="Reiser_3_5_filesystem" xml:space="preserve">
+    <value>Reiser 3.5 Dateisystem</value>
+  </data>
+    <data name="Reiser_3_6_filesystem" xml:space="preserve">
+    <value>Reiser 3.6 Dateisystem</value>
+  </data>
+    <data name="Reiser_Jr_filesystem" xml:space="preserve">
+    <value>Reiser Jr. Dateisystem</value>
+  </data>
+    <data name="Volume_has_0_blocks_with_1_blocks_free" xml:space="preserve">
+    <value>Volume hat {0} Blöcke, davon {1} frei</value>
+  </data>
+    <data name="Root_directory_resides_on_block_0" xml:space="preserve">
+    <value>Root-Verzeichnis befindet sich auf Block {0}</value>
+  </data>
+    <data name="Volume_has_not_been_cleanly_umounted" xml:space="preserve">
+    <value>Volume wurde nicht sauber ausgehängt</value>
+  </data>
+    <data name="Volume_last_checked_on_0" xml:space="preserve">
+    <value>Volume zuletzt geprüft am {0}</value>
+  </data>
+    <data name="Reiser4_Name" xml:space="preserve">
+    <value>Reiser4-Dateisystem-Plugin</value>
+  </data>
+    <data name="Reiser_4_filesystem" xml:space="preserve">
+    <value>Reiser 4 Dateisystem</value>
+  </data>
+    <data name="Volume_disk_format_0" xml:space="preserve">
+    <value>Volume-Diskformat: {0}</value>
+  </data>
+    <data name="RT11_Name" xml:space="preserve">
+    <value>RT-11 Dateisystem</value>
+  </data>
+    <data name="First_directory_segment_starts_at_block_0" xml:space="preserve">
+    <value>Erster Verzeichnisabschnitt beginnt bei Block {0}</value>
+  </data>
+    <data name="Volume_owner_is_0" xml:space="preserve">
+    <value>Volumenbesitzer ist "{0}"</value>
+  </data>
+    <data name="Checksum_0_calculated_1" xml:space="preserve">
+    <value>Prüfsumme: 0x{0:X4} (berechnet 0x{1:X4})</value>
+  </data>
+    <data name="SFS_Name" xml:space="preserve">
+    <value>SmartFileSystem</value>
+  </data>
+    <data name="SmartFileSystem" xml:space="preserve">
+    <value>SmartFileSystem</value>
+  </data>
+    <data name="Volume_version_0" xml:space="preserve">
+    <value>Volumenversion {0}</value>
+  </data>
+    <data name="Volume_starts_on_device_byte_0_and_ends_on_byte_1" xml:space="preserve">
+    <value>Volumen beginnt bei Gerätbyte {0} und endet bei Byte {1}</value>
+  </data>
+    <data name="Admin_space_container_starts_in_block_0" xml:space="preserve">
+    <value>Administrativer Speichercontainer beginnt bei Block {0}</value>
+  </data>
+    <data name="Root_object_container_starts_in_block_0" xml:space="preserve">
+    <value>Root-Objektcontainer beginnt bei Block {0}</value>
+  </data>
+    <data name="Root_node_of_the_extent_B_tree_resides_in_block_0" xml:space="preserve">
+    <value>Wurzelknoten des Extent-B-Baums befindet sich in Block {0}</value>
+  </data>
+    <data name="Root_node_of_the_object_B_tree_resides_in_block_0" xml:space="preserve">
+    <value>Wurzelknoten des Objekt-B-Baums befindet sich in Block {0}</value>
+  </data>
+    <data name="Volume_is_case_sensitive" xml:space="preserve">
+    <value>Volumen unterscheidet Groß- und Kleinschreibung</value>
+  </data>
+    <data name="Volume_moves_deleted_files_to_a_recycled_folder" xml:space="preserve">
+    <value>Volumen verschiebt gelöschte Dateien in einen Papierkorbordner</value>
+  </data>
+    <data name="SolarFS_Name" xml:space="preserve">
+    <value>Solar_OS Dateisystem</value>
+  </data>
+    <data name="Solar_OS_filesystem" xml:space="preserve">
+    <value>Solar_OS Dateisystem</value>
+  </data>
+    <data name="WARNING_Filesystem_describes_a_0_bytes_sector_while_device_describes_a_1_bytes_sector"
+          xml:space="preserve">
+    <value>WARNUNG: Das Dateisystem beschreibt ein {0}-Bytes/Sektor, während das Gerät ein {1}-Bytes/Sektor beschreibt</value>
+  </data>
+    <data name="WARNING_Filesystem_describes_a_0_sectors_volume_bigger_than_device_1_sectors" xml:space="preserve">
+    <value>WARNUNG: Das Dateisystem beschreibt ein Volumen von {0} Sektoren, größer als das Gerät ({1} Sektoren)</value>
+  </data>
+    <data name="Squash_Name" xml:space="preserve">
+    <value>Squash-Dateisystem</value>
+  </data>
+    <data name="Squash_file_system" xml:space="preserve">
+    <value>Squash-Dateisystem</value>
+  </data>
+    <data name="Volume_version_0_1" xml:space="preserve">
+    <value>Volumenversion {0}.{1}</value>
+  </data>
+    <data name="Volume_has_0_bytes_per_block" xml:space="preserve">
+    <value>Volumen hat {0} Bytes pro Block</value>
+  </data>
+    <data name="Volume_has_0_inodes" xml:space="preserve">
+    <value>Volumen hat {0} Inodes</value>
+  </data>
+    <data name="Volume_is_compressed_using_LZ4" xml:space="preserve">
+    <value>Volumen ist mit LZ4 komprimiert</value>
+  </data>
+    <data name="Volume_is_compressed_using_LZO" xml:space="preserve">
+    <value>Volumen ist mit LZO komprimiert</value>
+  </data>
+    <data name="Volume_is_compressed_using_LZMA" xml:space="preserve">
+    <value>Volumen ist mit LZMA komprimiert</value>
+  </data>
+    <data name="Volume_is_compressed_using_XZ" xml:space="preserve">
+    <value>Volumen ist mit XZ komprimiert</value>
+  </data>
+    <data name="Volume_is_compressed_using_GZIP" xml:space="preserve">
+    <value>Volumen ist mit GZIP komprimiert</value>
+  </data>
+    <data name="Volume_is_compressed_using_Zstandard" xml:space="preserve">
+    <value>Volumen ist mit Zstandard komprimiert</value>
+  </data>
+    <data name="Volume_is_compressed_using_unknown_algorithm_0" xml:space="preserve">
+    <value>Volumen ist mit unbekanntem Algorithmus {0} komprimiert</value>
+  </data>
+    <data name="SysVfs_Name" xml:space="preserve">
+    <value>UNIX System V Dateisystem</value>
+  </data>
+    <data name="XENIX_filesystem" xml:space="preserve">
+    <value>XENIX-Dateisystem</value>
+  </data>
+    <data name="_512_bytes_per_block" xml:space="preserve">
+    <value>512 Bytes pro Block</value>
+  </data>
+    <data name="_1024_bytes_per_block" xml:space="preserve">
+    <value>1024 Bytes pro Block</value>
+  </data>
+    <data name="_2048_bytes_per_block" xml:space="preserve">
+    <value>2048 Bytes pro Block</value>
+  </data>
+    <data name="Unknown_s_type_value_0" xml:space="preserve">
+    <value>Unbekannter s_type-Wert: 0x{0:X8}</value>
+  </data>
+    <data name="_0_free_zones_on_volume_1_bytes" xml:space="preserve">
+    <value>{0} freie Zonen auf dem Volume ({1} Bytes)</value>
+  </data>
+    <data name="_0_free_blocks_on_list_1_bytes" xml:space="preserve">
+    <value>{0} freie Blöcke in der Liste ({1} Bytes)</value>
+  </data>
+    <data name="_0_blocks_per_cylinder_1_bytes" xml:space="preserve">
+    <value>{0} Blöcke pro Zylinder ({1} Bytes)</value>
+  </data>
+    <data name="_0_blocks_per_gap_1_bytes" xml:space="preserve">
+    <value>{0} Blöcke pro Lücke ({1} Bytes)</value>
+  </data>
+    <data name="_0_free_inodes_on_volume" xml:space="preserve">
+    <value>{0} freie Inodes auf dem Volume</value>
+  </data>
+    <data name="_0_free_inodes_on_list" xml:space="preserve">
+    <value>{0} freie Inodes in der Liste</value>
+  </data>
+    <data name="Free_block_list_is_locked" xml:space="preserve">
+    <value>Freie-Block-Liste ist gesperrt</value>
+  </data>
+    <data name="inode_cache_is_locked" xml:space="preserve">
+    <value>Inode-Cache ist gesperrt</value>
+  </data>
+    <data name="Superblock_is_being_modified" xml:space="preserve">
+    <value>Superblock wird geändert</value>
+  </data>
+    <data name="Volume_is_mounted_read_only" xml:space="preserve">
+    <value>Volume ist nur lesend eingehängt</value>
+  </data>
+    <data name="Superblock_last_updated_on_0" xml:space="preserve">
+    <value>Superblock zuletzt aktualisiert am {0}</value>
+  </data>
+    <data name="Pack_name_0" xml:space="preserve">
+    <value>Paketname: {0}</value>
+  </data>
+    <data name="System_V_Release_4_filesystem" xml:space="preserve">
+    <value>System V Release-4-Dateisystem</value>
+  </data>
+    <data name="System_V_Release_2_filesystem" xml:space="preserve">
+    <value>System V Release-2-Dateisystem</value>
+  </data>
+    <data name="Coherent_UNIX_filesystem" xml:space="preserve">
+    <value>Coherent UNIX-Dateisystem</value>
+  </data>
+    <data name="UNIX_7th_Edition_filesystem" xml:space="preserve">
+    <value>UNIX-7-Edition-Dateisystem</value>
+  </data>
+    <data name="SCO_AFS_filesystem" xml:space="preserve">
+    <value>Acer File System (AFS)</value>
+  </data>
+    <data name="EAFS_filesystem" xml:space="preserve">
+    <value>Extended Acer File System (EAFS)</value>
+  </data>
+    <data name="ISC_long_filenames_detected" xml:space="preserve">
+    <value>Lange Dateinamen von ISC erkannt</value>
+  </data>
+    <data name="_8192_bytes_per_block" xml:space="preserve">
+    <value>8192 Bytes pro Block</value>
+  </data>
+    <data name="UDF_Name" xml:space="preserve">
+    <value>Universal Disk Format</value>
+  </data>
+    <data name="Raw_MRW_layout_detected" xml:space="preserve">
+    <value>Roh-MRW-Layout (nicht kompatibler Modus) erkannt, Sektoradressen werden übersetzt</value>
+  </data>
+    <data name="Universal_Disk_Format" xml:space="preserve">
+    <value>[bold][fuchsia]Universelles Disk-Format[/][/]</value>
+  </data>
+    <data name="Volume_uses_0_bytes_per_block" xml:space="preserve">
+    <value>[slateblue1]Volume verwendet [lime]{0}[/] Bytes pro Block[/]</value>
+  </data>
+    <data name="Volume_was_last_written_on_0" xml:space="preserve">
+    <value>[slateblue1]Volume wurde zuletzt geschrieben am[/] [yellow]{0}[/]</value>
+  </data>
+    <data name="Volume_contains_0_partitions" xml:space="preserve">
+    <value>[slateblue1]Volume enthält [teal]{0}[/] Partitionen[/]</value>
+  </data>
+    <data name="Volume_contains_0_files_and_1_directories" xml:space="preserve">
+    <value>[slateblue1]Volume enthält [cyan]{0}[/] Dateien und [darkgreen]{1}[/] Verzeichnisse[/]</value>
+  </data>
+    <data name="Volume_conforms_to_0" xml:space="preserve">
+    <value>[slateblue1]Volume entspricht[/] [fuchsia]{0}[/]</value>
+  </data>
+    <data name="Volume_was_last_written_by_0" xml:space="preserve">
+    <value>[slateblue1]Volume wurde zuletzt geschrieben von:[/] [red]{0}[/]</value>
+  </data>
+    <data name="Volume_requires_UDF_version_0_1_to_be_read" xml:space="preserve">
+    <value>[slateblue1]Volume erfordert [fuchsia]UDF[/] Version [aqua]{0}.{1:X2}[/] zum Lesen[/]</value>
+  </data>
+    <data name="Volume_requires_UDF_version_0_1_to_be_written_to" xml:space="preserve">
+    <value>[slateblue1]Volume erfordert [fuchsia]UDF[/] Version [aqua]{0}.{1:X2}[/] zum Schreiben[/]</value>
+  </data>
+    <data name="Volume_cannot_be_written_by_any_UDF_version_higher_than_0_1" xml:space="preserve">
+    <value>[slateblue1]Volume kann von keiner [fuchsia]UDF[/] Version höher als[/] [aqua]{0}.{1:X2}[/]</value>
+  </data>
+    <data name="UNICOS_Name" xml:space="preserve">
+    <value>UNICOS Dateisystem-Plugin</value>
+  </data>
+    <data name="magic_equals_0_expected_1" xml:space="preserve">
+    <value>magic = 0x{0:X16} (erwartet 0x{1:X16})</value>
+  </data>
+    <data name="UNICOS_filesystem" xml:space="preserve">
+    <value>UNICOS-Dateisystem</value>
+  </data>
+    <data name="Volume_is_secure" xml:space="preserve">
+    <value>Volume ist gesichert</value>
+  </data>
+    <data name="_4096_bytes_per_block" xml:space="preserve">
+    <value>4096 Bytes pro Block</value>
+  </data>
+    <data name="_0_data_blocks_in_volume" xml:space="preserve">
+    <value>{0} Datenblöcke im Volume</value>
+  </data>
+    <data name="Root_resides_on_inode_0" xml:space="preserve">
+    <value>Root befindet sich auf Inode {0}</value>
+  </data>
+    <data name="_0_inodes_in_volume" xml:space="preserve">
+    <value>{0} Inodes im Volume</value>
+  </data>
+    <data name="Volume_last_updated_on_0" xml:space="preserve">
+    <value>Volume zuletzt aktualisiert am {0}</value>
+  </data>
+    <data name="Volume_is_dirty_error_code_equals_0" xml:space="preserve">
+    <value>Volume ist beschädigt, Fehlercode = 0x{0:X16}</value>
+  </data>
+    <data name="BFS_Name" xml:space="preserve">
+    <value>UNIX Boot-Dateisystem</value>
+  </data>
+    <data name="Volume_goes_from_byte_0_to_byte_1_for_2_bytes" xml:space="preserve">
+    <value>Volume reicht von Byte {0} bis Byte {1}, insgesamt {2} Bytes</value>
+  </data>
+    <data name="Filesystem_name_0" xml:space="preserve">
+    <value>Dateisystemname: {0}</value>
+  </data>
+    <data name="UNIX_Boot_Filesystem" xml:space="preserve">
+    <value>UNIX Boot-Dateisystem</value>
+  </data>
+    <data name="VMfs_Name" xml:space="preserve">
+    <value>VMware-Dateisystem</value>
+  </data>
+    <data name="VMware_file_system" xml:space="preserve">
+    <value>VMware-Dateisystem</value>
+  </data>
+    <data name="Volume_size_0_bytes" xml:space="preserve">
+    <value>Volumengröße {0} Bytes</value>
+  </data>
+    <data name="VxFS_Name" xml:space="preserve">
+    <value>Veritas-Dateisystem</value>
+  </data>
+    <data name="Veritas_file_system" xml:space="preserve">
+    <value>Veritas-Dateisystem</value>
+  </data>
+    <data name="Volume_has_0_inodes_per_block" xml:space="preserve">
+    <value>Volume hat {0} Inodes pro Block</value>
+  </data>
+    <data name="Volume_has_0_free_inodes" xml:space="preserve">
+    <value>Volume hat {0} freie Inodes</value>
+  </data>
+    <data name="Volume_has_0_free_blocks" xml:space="preserve">
+    <value>Volume hat {0} freie Blöcke</value>
+  </data>
+    <data name="XFS_Name" xml:space="preserve">
+    <value>XFS-Dateisystem-Plugin</value>
+  </data>
+    <data name="magic_at_0_X3_equals_1_expected_2" xml:space="preserve">
+    <value>Magic bei 0x{0:X3} = 0x{1:X8} (erwartet 0x{2:X8})</value>
+  </data>
+    <data name="magic_at_0_equals_1_expected_2" xml:space="preserve">
+    <value>Magic bei {0} = 0x{1:X8} (erwartet 0x{2:X8})</value>
+  </data>
+    <data name="XFS_filesystem" xml:space="preserve">
+    <value>XFS-Dateisystem</value>
+  </data>
+    <data name="_0_data_blocks_in_volume_1_free" xml:space="preserve">
+    <value>{0} Datenblöcke im Volume, {1} frei</value>
+  </data>
+    <data name="_0_inodes_in_volume_1_free" xml:space="preserve">
+    <value>{0} Inodes im Volume, {1} frei</value>
+  </data>
+    <data name="fsck_in_progress" xml:space="preserve">
+    <value>fsck läuft</value>
+  </data>
+    <data name="XFS_version_has_extended_attributes" xml:space="preserve">
+    <value>Version hat erweiterte Attribute</value>
+  </data>
+    <data name="XFS_version_has_32_bit_link_counts" xml:space="preserve">
+    <value>Version hat 32-Bit-Linkzähler</value>
+  </data>
+    <data name="XFS_version_has_quotas" xml:space="preserve">
+    <value>Version hat Quoten</value>
+  </data>
+    <data name="XFS_version_has_inode_alignment" xml:space="preserve">
+    <value>Version hat Inode-Ausrichtung</value>
+  </data>
+    <data name="XFS_version_has_data_stripe_alignment" xml:space="preserve">
+    <value>Version hat Datenstreifen-Ausrichtung</value>
+  </data>
+    <data name="XFS_version_has_shared_filesystem_support" xml:space="preserve">
+    <value>Version unterstützt geteiltes Dateisystem</value>
+  </data>
+    <data name="XFS_version_has_directory_v2" xml:space="preserve">
+    <value>Version hat Verzeichnis v2</value>
+  </data>
+    <data name="XFS_version_has_directory_v1" xml:space="preserve">
+    <value>Version hat Verzeichnis v1</value>
+  </data>
+    <data name="XFS_version_has_unwritten_extents" xml:space="preserve">
+    <value>Version hat nicht geschriebene Extents</value>
+  </data>
+    <data name="XFS_version_has_log_v2" xml:space="preserve">
+    <value>Version hat Log v2</value>
+  </data>
+    <data name="XFS_version_has_sector_size_override" xml:space="preserve">
+    <value>Version hat nicht-standardmäßige Sektorgröße</value>
+  </data>
+    <data name="Xia_Name" xml:space="preserve">
+    <value>Xia-Dateisystem</value>
+  </data>
+    <data name="_0_bytes_per_zone" xml:space="preserve">
+    <value>{0} Bytes pro Zone</value>
+  </data>
+    <data name="_0_inodes" xml:space="preserve">
+    <value>{0} Inodes</value>
+  </data>
+    <data name="_0_data_zones_1_bytes" xml:space="preserve">
+    <value>{0} Datenzonen ({1} Bytes)</value>
+  </data>
+    <data name="_0_imap_zones_1_bytes" xml:space="preserve">
+    <value>{0} Imap-Zonen ({1} Bytes)</value>
+  </data>
+    <data name="_0_zmap_zones_1_bytes" xml:space="preserve">
+    <value>{0} Zmap-Zonen ({1} Bytes)</value>
+  </data>
+    <data name="Maximum_filesize_is_0_bytes_1_MiB" xml:space="preserve">
+    <value>Maximale Dateigröße ist {0} Bytes ({1} MiB)</value>
+  </data>
+    <data name="_0_zones_reserved_for_kernel_images_1_bytes" xml:space="preserve">
+    <value>{0} Zonen reserviert für Kernel-Images ({1} Bytes)</value>
+  </data>
+    <data name="First_kernel_zone_0" xml:space="preserve">
+    <value>Erste Kernel-Zone: {0}</value>
+  </data>
+    <data name="ZFS_Name" xml:space="preserve">
+    <value>ZFS-Dateisystem-Plugin</value>
+  </data>
+    <data name="ZFS_filesystem" xml:space="preserve">
+    <value>ZFS-Dateisystem</value>
+  </data>
+    <data name="_0_is_not_set" xml:space="preserve">
+    <value>{0} ist nicht gesetzt</value>
+  </data>
+    <data name="_0_equals_1_elements_nvlist_array_unable_to_print" xml:space="preserve">
+    <value>{0} = {1} Elemente nvlist[], Ausgabe nicht möglich</value>
+  </data>
+    <data name="_0_1_equals_unknown_data_type_2" xml:space="preserve">
+    <value>{0}[{1}] = Unbekannter Datentyp {2}</value>
+  </data>
+    <data name="_0_equals_unknown_data_type_1" xml:space="preserve">
+    <value>{0} = Unbekannter Datentyp {1}</value>
+  </data>
+    <data name="CBM_Mount_REL_file_warning" xml:space="preserve">
+        <value>Dieses Medium enthält eine relative Datei. Diese wurden nicht vollständig getestet, bitte öffnen Sie einen Fehlerbericht und fügen Sie dieses Disk-Image bei.</value>
+    </data>
+    <data name="Unhandled_exception_mounting_Lisa_filesystem" xml:space="preserve">
+        <value>Nicht behandelte Ausnahme beim Einbinden des Lisa-Dateisystems</value>
+    </data>
+    <data name="Be_old_filesystem" xml:space="preserve">
+        <value>Be (altes) Dateisystem</value>
+    </data>
+    <data name="First_allocation_bitmap_sector_0" xml:space="preserve">
+        <value>Erster Allokations-Bitmap-Sektor: {0}</value>
+    </data>
+    <data name="Allocation_bitmap_size_0_sectors" xml:space="preserve">
+        <value>Größe der Allokations-Bitmap: {0} Sektoren</value>
+    </data>
+    <data name="Hint_of_first_free_sector_for_a_directory_0" xml:space="preserve">
+        <value>Hinweis auf ersten freien Sektor für ein Verzeichnis: {0}</value>
+    </data>
+    <data name="Hint_of_first_free_sector_for_a_file_0" xml:space="preserve">
+        <value>Hinweis auf ersten freien Sektor für eine Datei: {0}</value>
+    </data>
+    <data name="Volume_is_removable" xml:space="preserve">
+        <value>Datenträger ist entfernbar</value>
+    </data>
+    <data name="Volume_is_not_removable" xml:space="preserve">
+        <value>Datenträger ist nicht entfernbar</value>
+    </data>
+    <data name="Root_reference_0" xml:space="preserve">
+        <value>Wurzelreferenz: {0}</value>
+    </data>
+    <data name="Root_mode_0" xml:space="preserve">
+        <value>Wurzelmodus: {0}</value>
+    </data>
+    <data name="Probable_machine_type_0" xml:space="preserve">
+        <value>Vermutlicher Maschinentyp: {0}</value>
+    </data>
+    <data name="Default_namespace_showing_all_file_versions" xml:space="preserve">
+        <value>Standard-Namensraum zeigt alle Dateiversionen (FILE;1, FILE;2, usw.)</value>
+    </data>
+    <data name="Namespace_showing_only_the_latest_version_without_version_suffix" xml:space="preserve">
+        <value>Namensraum zeigt nur die neueste Version ohne Versionssuffix</value>
+    </data>
+    <data name="PlayStation_FileSystem" xml:space="preserve">
+        <value>PlayStation-Dateisystem</value>
+    </data>
+    <data name="PFS_filesystem" xml:space="preserve">
+        <value>PlayStation-Dateisystem (PFS)</value>
+    </data>
+    <data name="_0_sub_partitions" xml:space="preserve">
+        <value>{0} Unterpartitionen</value>
+    </data>
+    <data name="Last_modified_by_module_version_0_1" xml:space="preserve">
+        <value>Zuletzt geändert von Modulversion {0}.{1}</value>
+    </data>
+    <data name="Filesystem_has_write_errors" xml:space="preserve">
+        <value>Dateisystem hat Schreibfehler</value>
+    </data>
+    <data name="Filesystem_errors_were_fixed" xml:space="preserve">
+        <value>Dateisystem-Fehler wurden behoben</value>
+    </data>
+    <data name="Root_directory_is_at_block_0_sub_partition_1" xml:space="preserve">
+        <value>Wurzelverzeichnis befindet sich bei Block {0}, Unterpartition {1}</value>
+    </data>
+    <data name="Journal_is_at_block_0_sub_partition_1_size_2_blocks" xml:space="preserve">
+        <value>Journal befindet sich bei Block {0}, Unterpartition {1}, Größe {2} Blöcke</value>
+    </data>
+  <data name="Shift_JIS_detected_in_primary_volume_descriptor" xml:space="preserve">
+    <value>Shift-JIS-Zeichen im primären Volume-Descriptor erkannt</value>
+  </data>
+  <data name="MDFS_Name" xml:space="preserve">
+    <value>MiniDisc-Dateisystem</value>
+  </data>
+  <data name="MDFS_Long_names_namespace" xml:space="preserve">
+    <value>Lange Namen, Rückgriff auf 8.3-Namen (Standard)</value>
+  </data>
+  <data name="MDFS_DOS_names_namespace" xml:space="preserve">
+    <value>8.3-Namen</value>
+  </data>
+  <data name="MDFS_0_allocation_units_of_1_sectors_2_bytes" xml:space="preserve">
+    <value>{0} Allokationseinheiten von {1} Sektoren ({2} Bytes)</value>
+  </data>
+  <data name="MDFS_0_free_1_used_2_defective_allocation_units" xml:space="preserve">
+    <value>{0} freie, {1} benutzte und {2} fehlerhafte Zuweisungseinheiten</value>
+  </data>
+  <data name="MDFS_0_directories_and_1_files" xml:space="preserve">
+    <value>{0} Verzeichnisse und {1} Dateien</value>
+  </data>
+  <data name="MDFS_Volume_management_area_at_sector_0_1_bytes" xml:space="preserve">
+    <value>Verwaltungsbereich des Volumens bei Sektor {0}, {1} Bytes lang</value>
+  </data>
+  <data name="MDFS_Volume_management_area_is_mirrored" xml:space="preserve">
+    <value>Verwaltungsbereich des Volumens ist gespiegelt</value>
+  </data>
+  <data name="MDFS_Volume_is_write_protected" xml:space="preserve">
+    <value>Volumen ist schreibgeschützt</value>
+  </data>
+  <data name="MDFS_Volume_uses_32_bit_extent_records" xml:space="preserve">
+    <value>Volumen verwendet 32-Bit-Extent-Datensätze</value>
+  </data>
+  <data name="JXFS_Name" xml:space="preserve">
+    <value>JXFileSystem</value>
+  </data>
+  <data name="Volume_has_an_unfinished_transaction" xml:space="preserve">
+    <value>Volumen hat eine nicht abgeschlossene Transaktion, die nicht angewendet wurde</value>
+  </data>
+  <data name="DTFS_Name" xml:space="preserve">
+    <value>SCO DeskTop File System</value>
+  </data>
+  <data name="DTFS_Compression_saves_0_of_the_space" xml:space="preserve">
+    <value>Kompression spart {0:F1}% des von Dateien genutzten Speicherplatzes</value>
+  </data>
+  <data name="DTFS_Superblock_checksum_0_is_incorrect_should_be_1" xml:space="preserve">
+    <value>Superblock-Prüfsumme 0x{0:X8} ist inkorrekt, sie sollte 0x{1:X8} sein</value>
+  </data>
+  <data name="HTFS_Name" xml:space="preserve">
+    <value>SCO High Throughput File System</value>
+  </data>
+  <data name="HTFS_Inode_list_takes_0_blocks" xml:space="preserve">
+    <value>Inode-Liste belegt {0} Blöcke</value>
+  </data>
+  <data name="HTFS_Intent_log_is_inode_0" xml:space="preserve">
+    <value>Intent-Log ist Inode {0}</value>
+  </data>
+  <data name="HTFS_Sync_log_is_inode_0" xml:space="preserve">
+    <value>Synchrones Schreiblog ist Inode {0}</value>
+  </data>
+  <data name="HTFS_Last_transaction_0" xml:space="preserve">
+    <value>Letzte Transaktions-ID: {0}</value>
+  </data>
+  <data name="HTFS_Root_directory_is_marked_bad" xml:space="preserve">
+    <value>Root-Verzeichnis ist als fehlerhaft markiert</value>
+  </data>
+  <data name="HTFS_Volume_was_damaged_by_a_bad_block" xml:space="preserve">
+    <value>Volumen wurde durch einen fehlerhaften Block beschädigt</value>
+  </data>
+</root>

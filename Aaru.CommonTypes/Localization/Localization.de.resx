@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Unhandled_exception_calling_uname_0" xml:space="preserve">
+    <value>Nicht behandelte Ausnahme beim Aufruf von uname: {0}</value>
+  </data>
+    <data name="Drive_manufacturer_is_SyQuest_media_has_1961069_blocks_of_512_bytes_setting_media_type_to_SparQ"
+          xml:space="preserve">
+    <value>Laufwerkshersteller ist SyQuest, Medium hat 1961069 Blöcke zu je 512 Bytes, setze Medientyp auf SparQ.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_media_has_1_blocks_of_2_bytes_setting_media_type_to_WORM_PD_650"
+          xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf WORM PD-650.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_media_has_1_blocks_of_2_bytes_setting_media_type_to_PD_650" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf PD-650.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_Compact_Disc" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, setze Medientyp auf Compact Disc.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_CD_ROM" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, setze Medientyp auf CD-ROM.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_Compact_Disc_Digital_Audio" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, setze Medientyp auf Compact Disc Digital Audio.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_CD_Plus" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, setze Medientyp auf CD+.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_Photo_CD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, setze Medientyp auf Photo CD.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_CDR" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, setze Medientyp auf CD-R.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_CDRW" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, setze Medientyp auf CD-RW.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_and_device_is_USB_setting_media_type_to_Flash_Drive" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h und Gerät ist USB, setze Medientyp auf Flash-Laufwerk.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_density_code_is_1_drive_starts_with_ult_setting_media_type_to_LTO2"
+          xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerk beginnt mit "ult", setze Medientyp auf LTO-2.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_density_code_is_1_drive_starts_with_ult_setting_media_type_to_LTO3"
+          xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerk beginnt mit "ult", setze Medientyp auf LTO-3.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_density_code_is_1_drive_starts_with_ult_setting_media_type_to_LTO4"
+          xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerk beginnt mit "ult", setze Medientyp auf LTO-4.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_density_code_is_1_drive_starts_with_ult_setting_media_type_to_LTO5"
+          xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerk beginnt mit "ult", setze Medientyp auf LTO-5.</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_unknown_magneto_optical" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, setze Medientyp auf unbekanntes Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA154" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-154 / ISO 10090 konformes 3½-Zoll-Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA201_embossed" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-201 / ISO 13963 konformes 3½-Zoll-geprägtes Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA201" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-201 / ISO 13963 konformes 3½-Zoll-Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA223" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-223 konformes 3½-Zoll-Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA183" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-183 / ISO 13481 konformes 5¼-Zoll-Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ISO15041" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ISO 15041 konformes 3½-Zoll-Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA184" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-184 / ISO 13549 konformes 5¼-Zoll-Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA195" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-195 / ISO 13842 konformes 5¼-Zoll-Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ISO14517" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ISO 14517 konformes 5¼-Zoll-Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Unknown_MO" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf unbekanntes Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ISO10089" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ISO 10089 konformes 5¼-Zoll-Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA238" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-238 / ISO 15486 konformes 5¼-Zoll-Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ISO15286" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ISO 15286 konformes 5¼-Zoll-Magneto-optisches Medium.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA322" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-322 / ISO 22092 konformem 5¼" Magneto-optischen.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA260" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-260 / ISO 15898 konformem 356 mm Magneto-optischen.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA239" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-239 / ISO 15498 konformem 3½" Magneto-optischen.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_GigaMO" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf GigaMO 3½" Magneto-optischen.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_GigaMO2" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf GigaMO 2 3½" Magneto-optischen.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA280" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-280 / ISO 18093 konformem 5¼" Magneto-optischen.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA317" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-317 / ISO 20162 konformem 300 mm Magneto-optischen.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_UDO" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf UDO.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_UDO2" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf WORM UDO2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_UDO2" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf UDO2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA54" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-54 formatierte 8" Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA59" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-59 formatierte 8" Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA69" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-69 formatierte 8" Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Unknown" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf unbekannt.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA66" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-66 formatierte 5¼" Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA70" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-70 formatierte 5¼" Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA78" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-78 formatierte 5¼" Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA99" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-99 formatierte 5¼" Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF2DD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf IBM-formatierte 3½" Double-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_REV120" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf 120 Gb REV.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_REV70" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf 70 Gb REV.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_REV35" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf 35 Gb REV.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_PC98_MF2HD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf PC-98-formatierte 3½" High-Density-Diskette (15 Sektoren).</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF2HD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf IBM-formatierte 3½" High-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Atari_MD1SD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf Atari-formatierte 5¼" Single-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Atari_MD1DD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf Atari-formatierte 5¼" Double-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_33FD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf IBM-formatierte 8" (33FD) Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_43FD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf IBM-formatierte 8" (43FD) Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA56" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Medientyp auf ECMA-56 formatierte 5¼" Double-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MD1SD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Acorn formatierte 5¼" Einzel-Dichte Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_DOS32" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Apple DOS 3.2 formatierte 5¼" Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_DOS33" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Apple DOS 3.3 formatierte 5¼" Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MD1DD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Acorn formatierte 5¼" Doppel-Dichte Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_DOS32_DS" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Apple DOS 3.2 formatierte 5¼" doppelseitige Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_DOS33_DS" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Apple DOS 3.3 formatierte 5¼" doppelseitige Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MetaFloppy" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf MetaFloppy formatierte 5¼" Doppel-Dichte-Einzel-Seiten Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MD1DD_80" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Acorn formatierte 5¼" Doppel-Dichte Diskette mit 80 Spuren.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DEC_RX02" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf DEC RX02 Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_53FD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf IBM formatierte 8" (53FD) Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Bernoulli10" xml:space="preserve">
+    <value>Der Laufwerkshersteller ist IOMEGA, das Medium hat {0} Blöcke zu je 256 Bytes, setze den Medientyp auf 10 Mb Bernoulli-Box.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_23FD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf IBM formatierte 8" (23FD) Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD1DD_8" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf IBM formatierte 5¼" Doppel-Dichte-Einzel-Seiten Diskette (8 Sektoren).</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD1DD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf IBM formatierte 5¼" Doppel-Dichte-Einzel-Seiten Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apricot_MF2DD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Apricot formatierte 3½" Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF1DD_8" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf IBM formatierte 3½" Doppel-Dichte-Einzel-Seiten Diskette (8 Sektoren).</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD2DD_8" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf IBM formatierte 5¼" Doppel-Dichte Diskette (8 Sektoren).</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF1DD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf IBM formatierte 3½" Doppel-Dichte-Einzel-Seiten Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD2DD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf IBM formatierte 5¼" Doppel-Dichte Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_MF1DD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Apple formatierte 3½" Doppel-Dichte-Einzel-Seiten Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF2DD_8" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf IBM formatierte 3½" Doppel-Dichte Diskette (8 Sektoren).</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_FDFORMAT_MF2DD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf FDFORMAT formatierte 3½" Doppel-Dichte Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Amiga_MF2DD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Amiga formatierte 3½" Doppel-Dichte Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD2HD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf IBM formatierte 5¼" Hoch-Dichte Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_FDFORMAT_MD2HD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf FDFORMAT formatierte 5¼" Hoch-Dichte Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DMF_MF2HD" xml:space="preserve">
+    <value>Der SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Microsoft DMF formatierte 3½" Hoch-Dichte Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_FDFORMAT_MF2HD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf FDFORMAT formatiertes 3½" High-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Amiga_MF2HD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Amiga formatiertes 3½" High-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF2ED" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf IBM formatiertes 3½" Extra-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Floptical" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Floptical.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_FD32MB" xml:space="preserve">
+    <value>Laufwerksmodell ist LS (SuperDisk), das Medium hat 65536 Blöcke zu je 512 Bytes, setze den Medientyp auf FD32MB.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_PocketZIP" xml:space="preserve">
+    <value>Laufwerkshersteller ist IOMEGA, das Medium hat 78882 Blöcke zu je 512 Bytes, setze den Medientyp auf PocketZIP.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ400" xml:space="preserve">
+    <value>Laufwerkshersteller ist SyQuest, das Medium hat 86700 Blöcke zu je 512 Bytes, setze den Medientyp auf SQ400.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Bernoulli2_44" xml:space="preserve">
+    <value>Laufwerkshersteller ist IOMEGA, das Medium hat 87040 Blöcke zu je 512 Bytes, setze den Medientyp auf 44 Mb Bernoulli Box II.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ800" xml:space="preserve">
+    <value>Laufwerkshersteller ist SyQuest, das Medium hat 173456 Blöcke zu je 512 Bytes, setze den Medientyp auf SQ800.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Bernoulli2_90" xml:space="preserve">
+    <value>Laufwerkshersteller ist IOMEGA, das Medium hat 175856 Blöcke zu je 512 Bytes, setze den Medientyp auf 90 Mb Bernoulli Box II.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ZIP100" xml:space="preserve">
+    <value>Laufwerkshersteller ist IOMEGA, Laufwerksmodell ist ZIP, das Medium hat 196608 Blöcke zu je 512 Bytes, setze den Medientyp auf 100 Mb ZIP.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ310" xml:space="preserve">
+    <value>Laufwerkshersteller ist SyQuest, das Medium hat 215440 Blöcke zu je 512 Bytes, setze den Medientyp auf SQ310.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LS120" xml:space="preserve">
+    <value>Laufwerksmodell ist LS (SuperDisk), das Medium hat 246528 Blöcke zu je 512 Bytes, setze den Medientyp auf LS-120.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_EZ135" xml:space="preserve">
+    <value>Laufwerkshersteller ist SyQuest, das Medium hat 262144 Blöcke zu je 512 Bytes, setze den Medientyp auf EZ135.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Bernoulli2_150" xml:space="preserve">
+    <value>Laufwerkshersteller ist IOMEGA, das Medium hat 294918 Blöcke zu je 512 Bytes, setze den Medientyp auf 150 Mb Bernoulli Box II.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ2000" xml:space="preserve">
+    <value>Laufwerkshersteller ist SyQuest, das Medium hat 390696 Blöcke zu je 512 Bytes, setze den Medientyp auf SQ2000.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_HiFD" xml:space="preserve">
+    <value>Laufwerksmodell ist HiFD, das Medium hat 393380 Blöcke zu je 512 Bytes, setze den Medientyp auf HiFD.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_EZ230" xml:space="preserve">
+    <value>Laufwerkshersteller ist SyQuest, das Medium hat 450560 Blöcke zu je 512 Bytes, setze den Medientyp auf EZ230.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LS240" xml:space="preserve">
+    <value>Laufwerksmodell ist LS (SuperDisk), das Medium hat 469504 Blöcke zu je 512 Bytes, setze den Medientyp auf LS-240.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ZIP250" xml:space="preserve">
+    <value>Laufwerkshersteller ist IOMEGA, Laufwerksmodell ist ZIP, das Medium hat 489532 Blöcke zu je 512 Bytes, setze den Medientyp auf 250 Mb ZIP.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ327" xml:space="preserve">
+    <value>Laufwerkshersteller ist SyQuest, das Medium hat 524288 Blöcke zu je 512 Bytes, setze den Medientyp auf SQ327.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_JAZ" xml:space="preserve">
+    <value>Laufwerkshersteller ist IOMEGA, Laufwerksmodell ist JAZ, das Medium hat 2091050 Blöcke zu je 512 Bytes, setze den Medientyp auf 1 Gb JAZ.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SyJet" xml:space="preserve">
+    <value>Laufwerkshersteller ist SyQuest, das Medium hat 2929800 Blöcke zu je 512 Bytes, setze den Medientyp auf SyJet.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_JAZ2" xml:space="preserve">
+    <value>Laufwerkshersteller ist IOMEGA, Laufwerksmodell ist JAZ, das Medium hat 3915600 Blöcke zu je 512 Bytes, setze den Medientyp auf 2 Gb JAZ.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Orb" xml:space="preserve">
+    <value>Laufwerksmodell ist Castlewood Orb, das Medium hat 4307184 Blöcke zu je 512 Bytes, setze den Medientyp auf Orb.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_RDX320" xml:space="preserve">
+    <value>Laufwerksmodell ist RDX, das Medium hat {0} Blöcke zu je {1} Bytes, setze den Medientyp auf RDX320.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MF2DD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Acorn formatiertes 3½" Double-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LS_PC98_MF2HD" xml:space="preserve">
+    <value>Laufwerksmodell ist LS (SuperDisk), das Medium hat 2880 Blöcke zu je 512 Bytes, setze den Medientyp auf PC-98 formatiertes 3½" High-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Sharp_MF2HD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf Sharp formatiertes 3½" High-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_PC98_MD2HD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze den Medientyp auf PC-98 formatiertes 5¼" High-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MF2HD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Mediumtyp auf Acorn formatierte 3½" High-Density-Diskette.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD60" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Mediumtyp auf 60-Minute-MiniDisc.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD74" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Mediumtyp auf 74-Minute-MiniDisc.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD80" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Mediumtyp auf 80-Minute-MiniDisc.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_HiMD" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Mediumtyp auf Sony HiMD.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MDDATA" xml:space="preserve">
+    <value>SCSI-Peripherietyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Mediumtyp auf MiniDisc for Data.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD60_MDDATA" xml:space="preserve">
+    <value>SCSI-Peripherietyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Mediumtyp auf 60-Minute-MiniDisc.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD74_MDDATA" xml:space="preserve">
+    <value>SCSI-Peripherietyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Mediumtyp auf 74-Minute-MiniDisc.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD80_MDDATA" xml:space="preserve">
+    <value>SCSI-Peripherietyp ist {0:X2}h, das Medium hat {1} Blöcke zu je {2} Bytes, setze Mediumtyp auf 80-Minute-MiniDisc.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ZBC_Host_Managed" xml:space="preserve">
+    <value>SCSI-Peripherietyp ist {0:X2}h, setze Mediumtyp auf hostverwaltetes zoniertes Blockgerät.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_QIC11" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setze Mediumtyp auf QIC-11.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_QIC24" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setze Mediumtyp auf QIC-24.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM3490" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setze Mediumtyp auf IBM 3490.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_QIC120" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setze Mediumtyp auf QIC-120.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_QIC150" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setze Mediumtyp auf QIC-150.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setze Mediumtyp auf DDS.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS2" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setze Mediumtyp auf DDS-2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS3" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setze Mediumtyp auf DDS-3.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS4" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setze Mediumtyp auf DDS-4.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM3490E" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setze Mediumtyp auf IBM 3490E.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO_ult" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "ult", setze Mediumtyp auf LTO.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SAIT" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "sdz", setze Mediumtyp auf Super AIT.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO2_ult" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "ult", setze Mediumtyp auf LTO-2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9840A" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Hersteller des Laufwerks ist StorageTek, setze Mediumtyp auf T9840A.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9940A" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Hersteller des Laufwerks ist StorageTek, setze Mediumtyp auf T9940A.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO3" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "ult", setze Mediumtyp auf LTO-3.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9940B" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Hersteller des Laufwerks ist StorageTek, setze Mediumtyp auf T9940B.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9940C" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Hersteller des Laufwerks ist StorageTek, setze Mediumtyp auf T9840C.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO4" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "ult", setze Mediumtyp auf LTO-4.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9840D" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Hersteller des Laufwerks ist StorageTek, setze Mediumtyp auf T9840D.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T10000A" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerkshersteller ist StorageTek, setze Medientyp auf T10000A.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T10000B" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerkshersteller ist StorageTek, setze Medientyp auf T10000B.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T10000C" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerkshersteller ist StorageTek, setze Medientyp auf T10000C.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T10000D" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerkshersteller ist StorageTek, setze Medientyp auf T10000D.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO5" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "ult", setze Medientyp auf LTO-5.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO3" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "ult", setze Medientyp auf WORM LTO-3.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO4" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "ult", setze Medientyp auf WORM LTO-4.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO5" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "ult", setze Medientyp auf WORM LTO-5.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setze Medientyp auf LTO.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO2" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setze Medientyp auf LTO-2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS3_dat" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "dat", setze Medientyp auf DDS-3.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS4_alt" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "dat", setze Medientyp auf DDS-4.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DAT72_dat" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "dat", setze Medientyp auf DAT72.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS2_dat" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "dat", setze Medientyp auf DDS-2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO6_ult" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "ult", setze Medientyp auf LTO-6.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO6_ult" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "ult", setze Medientyp auf WORM LTO-6.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO7_ult" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "ult", setze Medientyp auf LTO-7.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO7_ult" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "ult", setze Medientyp auf WORM LTO-7.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_15m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb", setze Medientyp auf 15 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM3592" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerkshersteller ist IBM, setze Medientyp auf IBM 3592.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_VXA" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "vxa", setze Medientyp auf VXA.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_28m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb", setze Medientyp auf 28 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_CompactTape" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "dlt", setze Medientyp auf CompactTape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_CompactTapeII" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "dlt", setze Medientyp auf CompactTape II.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_VXA2" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "vxa", setze Medientyp auf VXA 2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_VXA3" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "vxa", setze Medientyp auf VXA 3.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_54m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb", setze Medientyp auf 54 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DLTtapeIII" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "dlt", setze Medientyp auf DLTtape III.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DLTtapeIIIxt" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "dlt", setze Medientyp auf DLTtape IIIxt.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_106m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb", setze Medientyp auf 106 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DLTtapeIV" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "dlt" und setzt den Medientyp auf DLTtape IV.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Travan5_stt" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "stt" und setzt den Medientyp auf Travan 5.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_160m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 160 m Exatape XL.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SDLT" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "dlt" und setzt den Medientyp auf SuperDLT.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SDLT2" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "dlt" und setzt den Medientyp auf SuperDLT 2.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_VStape" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "dlt" und setzt den Medientyp auf VStape I.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Travan7" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "stt" und setzt den Medientyp auf Travan 7.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Travan4" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setzt den Medientyp auf Travan 4.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Travan5" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, setzt den Medientyp auf Travan 5.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_22m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 22 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_40m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 40 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_76m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 76 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_112m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 112 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_22m_AME" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 22 m Exatape AME.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_170m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 170 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_125m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 125 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_45m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 45 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_225m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 225 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_150m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 150 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_75m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 75 m Exatape.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_80m" xml:space="preserve">
+    <value>SCSI-Mediumtyp ist {0:X2}h, Dichtecode ist {1:X2}h, Laufwerksmodell beginnt mit "exb" und setzt den Medientyp auf 80 m Exatape.</value>
+  </data>
+    <data name="IDENTIFY_response_is_different_than_512_bytes_not_decoding" xml:space="preserve">
+    <value>IDENTIFY-Antwort weicht von 512 Bytes ab, wird nicht dekodiert.</value>
+  </data>
+    <data name="INQUIRY_response_is_0_bytes_less_than_minimum_of_36_bytes" xml:space="preserve">
+    <value>INQUIRY-Antwort ist {0} Bytes, weniger als das Minimum von 36 Bytes; dekodierte Daten können inkorrekt sein, wird nicht dekodiert.</value>
+  </data>
+    <data name="INQUIRY_response_length_0_bytes_is_different_than_specified_in_length_field" xml:space="preserve">
+    <value>INQUIRY-Antwortlänge ({0} Bytes) weicht von der im Längenfeld angegebenen Länge ({1} Bytes) ab; dekodierte Daten können inkorrekt sein, wird nicht dekodiert.</value>
+  </data>
+    <data name="Exception_0" xml:space="preserve">
+    <value>Ausnahme {0}</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_HF12" xml:space="preserve">
+    <value>Medium hat 46956 Blöcke zu je 256 Bytes, setzt den Medientyp auf 12 Mb HyperFlex.</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_HF24" xml:space="preserve">
+    <value>Medium hat 78936 Blöcke zu je 256 Bytes, setzt den Medientyp auf 24 Mb HyperFlex.</value>
+  </data>
+</root>

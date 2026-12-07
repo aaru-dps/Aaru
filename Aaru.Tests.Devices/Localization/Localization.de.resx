@@ -1,0 +1,3549 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Device_0" xml:space="preserve">
+    <value>Gerät: {0}</value>
+  </data>
+    <data name="Send_a_28_bit_ATA_command_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen 28-Bit-ATA-Befehl an das Gerät:</value>
+  </data>
+    <data name="Send_READ_BUFFER_command" xml:space="preserve">
+    <value>1.- Senden Sie den Befehl READ BUFFER.</value>
+  </data>
+    <data name="Send_READ_BUFFER_DMA_command" xml:space="preserve">
+    <value>2.- Senden Sie den Befehl READ BUFFER DMA.</value>
+  </data>
+    <data name="_3_Send_READ_DMA_command" xml:space="preserve">
+    <value>3.- Senden Sie den Befehl READ DMA.</value>
+  </data>
+    <data name="_4_Send_READ_DMA_WITH_RETRIES_command" xml:space="preserve">
+    <value>4.- Senden Sie den Befehl READ DMA WITH RETRIES.</value>
+  </data>
+    <data name="_5_Send_READ_LONG_command" xml:space="preserve">
+    <value>5.- Senden Sie den Befehl READ LONG.</value>
+  </data>
+    <data name="_6_Send_READ_LONG_WITH_RETRIES_command" xml:space="preserve">
+    <value>6.- Senden Sie den Befehl READ LONG WITH RETRIES.</value>
+  </data>
+    <data name="_7_Send_READ_MULTIPLE_command" xml:space="preserve">
+    <value>7.- Senden Sie den Befehl READ MULTIPLE.</value>
+  </data>
+    <data name="Send_READ_NATIVE_MAX_ADDRESS_command" xml:space="preserve">
+    <value>8.- Senden Sie den Befehl READ NATIVE MAX ADDRESS.</value>
+  </data>
+    <data name="_9_Send_READ_SECTORS_command" xml:space="preserve">
+    <value>9.- Senden Sie den Befehl READ SECTORS.</value>
+  </data>
+    <data name="_10_Send_READ_SECTORS_WITH_RETRIES_command" xml:space="preserve">
+    <value>10.- Senden Sie den Befehl READ SECTORS WITH RETRIES.</value>
+  </data>
+    <data name="_11_Send_SEEK_command" xml:space="preserve">
+    <value>11.- Senden Sie den Befehl SEEK.</value>
+  </data>
+    <data name="Return_to_ATA_commands_menu" xml:space="preserve">
+    <value>0.- Zurück zum ATA-Befehlsmenü.</value>
+  </data>
+    <data name="Choose" xml:space="preserve">
+    <value>Auswahl: </value>
+  </data>
+    <data name="Not_a_number_Press_any_key_to_continue" xml:space="preserve">
+    <value>Keine Zahl. Beliebige Taste drücken, um fortzufahren...</value>
+  </data>
+    <data name="Returning_to_ATA_commands_menu" xml:space="preserve">
+    <value>Zurück zum ATA-Befehlsmenü...</value>
+  </data>
+    <data name="Incorrect_option_Press_any_key_to_continue" xml:space="preserve">
+    <value>Ungültige Option. Beliebige Taste drücken, um fortzufahren...</value>
+  </data>
+    <data name="Sending_READ_BUFFER_to_the_device" xml:space="preserve">
+    <value>READ BUFFER wird an das Gerät gesendet:</value>
+  </data>
+    <data name="Command_took_0_ms" xml:space="preserve">
+    <value>Befehl dauerte {0} ms.</value>
+  </data>
+    <data name="Sense_is_0" xml:space="preserve">
+    <value>Sense ist {0}.</value>
+  </data>
+    <data name="Buffer_is_0_bytes" xml:space="preserve">
+    <value>Puffer hat {0} Bytes.</value>
+  </data>
+    <data name="Buffer_is_null_or_empty_0_Q" xml:space="preserve">
+    <value>Ist der Puffer null oder leer? {0}</value>
+  </data>
+    <data name="Choose_what_to_do" xml:space="preserve">
+    <value>Wählen Sie, was zu tun ist:</value>
+  </data>
+    <data name="Print_buffer" xml:space="preserve">
+    <value>1.- Puffer ausgeben.</value>
+  </data>
+    <data name="Decode_error_registers" xml:space="preserve">
+    <value>2.- Fehlerregister dekodieren.</value>
+  </data>
+    <data name="Send_command_again" xml:space="preserve">
+    <value>3.- Befehl erneut senden.</value>
+  </data>
+    <data name="Return_to_28_bit_ATA_commands_menu" xml:space="preserve">
+    <value>0.- Zurück zum 28-Bit-ATA-Befehlsmenü.</value>
+  </data>
+    <data name="Returning_to_28_bit_ATA_commands_menu" xml:space="preserve">
+    <value>Zurück zum 28-Bit-ATA-Befehlsmenü...</value>
+  </data>
+    <data name="READ_BUFFER_response" xml:space="preserve">
+    <value>READ BUFFER Antwort:</value>
+  </data>
+    <data name="Press_any_key_to_continue" xml:space="preserve">
+    <value>Drücken Sie eine beliebige Taste zum Fortfahren...</value>
+  </data>
+    <data name="READ_BUFFER_status_registers" xml:space="preserve">
+    <value>READ BUFFER Statusregister:</value>
+  </data>
+    <data name="null" xml:space="preserve">
+    <value>null</value>
+  </data>
+    <data name="Sending_READ_BUFFER_DMA_to_the_device" xml:space="preserve">
+    <value>Sende READ BUFFER DMA an das Gerät:</value>
+  </data>
+    <data name="READ_BUFFER_DMA_response" xml:space="preserve">
+    <value>READ BUFFER DMA Antwort:</value>
+  </data>
+    <data name="READ_BUFFER_DMA_status_registers" xml:space="preserve">
+    <value>READ BUFFER DMA Statusregister:</value>
+  </data>
+    <data name="Parameters_for_READ_DMA_WITH_RETRIES_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ DMA WITH RETRIES:</value>
+  </data>
+    <data name="Parameters_for_READ_DMA_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ DMA:</value>
+  </data>
+    <data name="LBA_0" xml:space="preserve">
+    <value>LBA: {0}</value>
+  </data>
+    <data name="Count_0" xml:space="preserve">
+    <value>Anzahl: {0}</value>
+  </data>
+    <data name="_1_Change_parameters" xml:space="preserve">
+    <value>1.- Parameter ändern.</value>
+  </data>
+    <data name="What_logical_block_address" xml:space="preserve">
+    <value>Welche logische Blockadresse?: </value>
+  </data>
+    <data name="Logical_block_address_cannot_be_bigger_than_0_Setting_it_to_0" xml:space="preserve">
+    <value>Logische Blockadresse darf nicht größer als {0} sein. Setze sie auf {0}...</value>
+  </data>
+    <data name="How_many_sectors" xml:space="preserve">
+    <value>Wie viele Sektoren?: </value>
+  </data>
+    <data name="Sending_READ_DMA_WITH_RETRIES_to_the_device" xml:space="preserve">
+    <value>Sende READ DMA WITH RETRIES an das Gerät:</value>
+  </data>
+    <data name="Sending_READ_DMA_to_the_device" xml:space="preserve">
+    <value>Sende READ DMA an das Gerät:</value>
+  </data>
+    <data name="_4_Change_parameters" xml:space="preserve">
+    <value>4.- Parameter ändern.</value>
+  </data>
+    <data name="READ_DMA_WITH_RETRIES_response" xml:space="preserve">
+    <value>READ DMA WITH RETRIES Antwort:</value>
+  </data>
+    <data name="READ_DMA_response" xml:space="preserve">
+    <value>READ DMA Antwort:</value>
+  </data>
+    <data name="READ_DMA_WITH_RETRIES_status_registers" xml:space="preserve">
+    <value>READ DMA WITH RETRIES Statusregister:</value>
+  </data>
+    <data name="READ_DMA_status_registers" xml:space="preserve">
+    <value>READ DMA Statusregister:</value>
+  </data>
+    <data name="_2_Send_command_with_these_parameters" xml:space="preserve">
+    <value>2.- Befehl mit diesen Parametern senden.</value>
+  </data>
+    <data name="Parameters_for_READ_LONG_WITH_RETRIES_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ LONG WITH RETRIES:</value>
+  </data>
+    <data name="Parameters_for_READ_LONG_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ LONG:</value>
+  </data>
+    <data name="Block_size_0" xml:space="preserve">
+    <value>Blockgröße: {0}</value>
+  </data>
+    <data name="How_many_bytes_to_expect" xml:space="preserve">
+    <value>Wie viele Bytes werden erwartet?: </value>
+  </data>
+    <data name="Sending_READ_LONG_WITH_RETRIES_to_the_device" xml:space="preserve">
+    <value>Sende READ LONG WITH RETRIES an das Gerät:</value>
+  </data>
+    <data name="Sending_READ_LONG_to_the_device" xml:space="preserve">
+    <value>Sende READ LONG an das Gerät:</value>
+  </data>
+    <data name="READ_LONG_WITH_RETRIES_response" xml:space="preserve">
+    <value>READ LONG WITH RETRIES Antwort:</value>
+  </data>
+    <data name="READ_LONG_response" xml:space="preserve">
+    <value>READ LONG Antwort:</value>
+  </data>
+    <data name="READ_LONG_WITH_RETRIES_status_registers" xml:space="preserve">
+    <value>READ LONG WITH RETRIES Statusregister:</value>
+  </data>
+    <data name="READ_LONG_status_registers" xml:space="preserve">
+    <value>READ LONG Statusregister:</value>
+  </data>
+    <data name="Parameters_for_READ_MULTIPLE_command" xml:space="preserve">
+    <value>Parameter für READ MULTIPLE Befehl:</value>
+  </data>
+    <data name="Sending_READ_MULTIPLE_to_the_device" xml:space="preserve">
+    <value>Sende READ MULTIPLE an das Gerät:</value>
+  </data>
+    <data name="READ_MULTIPLE_response" xml:space="preserve">
+    <value>READ MULTIPLE Antwort:</value>
+  </data>
+    <data name="READ_MULTIPLE_status_registers" xml:space="preserve">
+    <value>READ MULTIPLE Statusregister:</value>
+  </data>
+    <data name="Sending_READ_NATIVE_MAX_ADDRESS_to_the_device" xml:space="preserve">
+    <value>Sende READ NATIVE MAX ADDRESS an das Gerät:</value>
+  </data>
+    <data name="Max_LBA_is_0" xml:space="preserve">
+    <value>Max LBA ist {0}.</value>
+  </data>
+    <data name="_1_Decode_error_registers" xml:space="preserve">
+    <value>1.- Fehlerregister dekodieren.</value>
+  </data>
+    <data name="_2_Send_command_again" xml:space="preserve">
+    <value>2.- Befehl erneut senden.</value>
+  </data>
+    <data name="READ_NATIVE_MAX_ADDRESS_status_registers" xml:space="preserve">
+    <value>READ NATIVE MAX ADDRESS Statusregister:</value>
+  </data>
+    <data name="Parameters_for_READ_SECTORS_WITH_RETRIES_command" xml:space="preserve">
+    <value>Parameter für READ SECTORS WITH RETRIES Befehl:</value>
+  </data>
+    <data name="Parameters_for_READ_SECTORS_command" xml:space="preserve">
+    <value>Parameter für READ SECTORS Befehl:</value>
+  </data>
+    <data name="Sending_READ_SECTORS_WITH_RETRIES_to_the_device" xml:space="preserve">
+    <value>Sende READ SECTORS WITH RETRIES an das Gerät:</value>
+  </data>
+    <data name="Sending_READ_SECTORS_to_the_device" xml:space="preserve">
+    <value>Sende READ SECTORS an das Gerät:</value>
+  </data>
+    <data name="READ_SECTORS_WITH_RETRIES_response" xml:space="preserve">
+    <value>READ SECTORS WITH RETRIES Antwort:</value>
+  </data>
+    <data name="READ_SECTORS_response" xml:space="preserve">
+    <value>READ SECTORS Antwort:</value>
+  </data>
+    <data name="READ_SECTORS_WITH_RETRIES_status_registers" xml:space="preserve">
+    <value>READ SECTORS WITH RETRIES Statusregister:</value>
+  </data>
+    <data name="READ_SECTORS_status_registers" xml:space="preserve">
+    <value>READ SECTORS Statusregister:</value>
+  </data>
+    <data name="Parameters_for_SEEK_command" xml:space="preserve">
+    <value>Parameter für SEEK Befehl:</value>
+  </data>
+    <data name="Sending_SEEK_to_the_device" xml:space="preserve">
+    <value>Sende SEEK an das Gerät:</value>
+  </data>
+    <data name="_3_Change_parameters" xml:space="preserve">
+    <value>3.- Parameter ändern.</value>
+  </data>
+    <data name="SEEK_status_registers" xml:space="preserve">
+    <value>SEEK Statusregister:</value>
+  </data>
+    <data name="Send_a_48_bit_ATA_command_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen 48-Bit ATA Befehl an das Gerät:</value>
+  </data>
+    <data name="Send_GET_NATIVE_MAX_ADDRESS_EXT_command" xml:space="preserve">
+    <value>1.- Senden Sie GET NATIVE MAX ADDRESS EXT Befehl.</value>
+  </data>
+    <data name="Send_READ_DMA_EXT_command" xml:space="preserve">
+    <value>2.- Senden Sie READ DMA EXT Befehl.</value>
+  </data>
+    <data name="Send_READ_LOG_DMA_EXT_command" xml:space="preserve">
+    <value>3.- Senden Sie READ LOG DMA EXT Befehl.</value>
+  </data>
+    <data name="Send_READ_LOG_EXT_command" xml:space="preserve">
+    <value>4.- Senden Sie READ LOG EXT Befehl.</value>
+  </data>
+    <data name="Send_READ_NATIVE_MAX_ADDRESS_EXT_command" xml:space="preserve">
+    <value>5.- Senden Sie READ NATIVE MAX ADDRESS EXT Befehl.</value>
+  </data>
+    <data name="Send_READ_MULTIPLE_EXT_command" xml:space="preserve">
+    <value>6.- Senden Sie READ MULTIPLE EXT Befehl.</value>
+  </data>
+    <data name="Send_READ_SECTORS_EXT_command" xml:space="preserve">
+    <value>7.- READ SECTORS EXT-Befehl senden.</value>
+  </data>
+    <data name="Sending_GET_NATIVE_MAX_ADDRESS_EXT_to_the_device" xml:space="preserve">
+    <value>GET NATIVE MAX ADDRESS EXT an das Gerät senden:</value>
+  </data>
+    <data name="Return_to_48_bit_ATA_commands_menu" xml:space="preserve">
+    <value>0.- Zum Menü der 48-Bit-ATA-Befehle zurückkehren.</value>
+  </data>
+    <data name="Returning_to_48_bit_ATA_commands_menu" xml:space="preserve">
+    <value>Zurück zum Menü der 48-Bit-ATA-Befehle...</value>
+  </data>
+    <data name="GET_NATIVE_MAX_ADDRESS_EXT_status_registers" xml:space="preserve">
+    <value>GET NATIVE MAX ADDRESS EXT Statusregister:</value>
+  </data>
+    <data name="Parameters_for_READ_DMA_EXT_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ DMA EXT:</value>
+  </data>
+    <data name="Sending_READ_DMA_EXT_to_the_device" xml:space="preserve">
+    <value>READ DMA EXT an das Gerät senden:</value>
+  </data>
+    <data name="READ_DMA_EXT_response" xml:space="preserve">
+    <value>READ DMA EXT Antwort:</value>
+  </data>
+    <data name="READ_DMA_EXT_status_registers" xml:space="preserve">
+    <value>READ DMA EXT Statusregister:</value>
+  </data>
+    <data name="Parameters_for_READ_LOG_EXT_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ LOG EXT:</value>
+  </data>
+    <data name="Log_address_0" xml:space="preserve">
+    <value>Logadresse: {0}</value>
+  </data>
+    <data name="Page_number_0" xml:space="preserve">
+    <value>Seitennummer: {0}</value>
+  </data>
+    <data name="What_log_address" xml:space="preserve">
+    <value>Welche Logadresse?: </value>
+  </data>
+    <data name="What_page_number" xml:space="preserve">
+    <value>Welche Seitennummer?: </value>
+  </data>
+    <data name="Sending_READ_LOG_EXT_to_the_device" xml:space="preserve">
+    <value>READ LOG EXT an das Gerät senden:</value>
+  </data>
+    <data name="READ_LOG_EXT_response" xml:space="preserve">
+    <value>READ LOG EXT Antwort:</value>
+  </data>
+    <data name="READ_LOG_EXT_status_registers" xml:space="preserve">
+    <value>READ LOG EXT Statusregister:</value>
+  </data>
+    <data name="Parameters_for_READ_LOG_DMA_EXT_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ LOG DMA EXT:</value>
+  </data>
+    <data name="Sending_READ_LOG_DMA_EXT_to_the_device" xml:space="preserve">
+    <value>READ LOG DMA EXT an das Gerät senden:</value>
+  </data>
+    <data name="READ_LOG_DMA_EXT_response" xml:space="preserve">
+    <value>READ LOG DMA EXT Antwort:</value>
+  </data>
+    <data name="READ_LOG_DMA_EXT_status_registers" xml:space="preserve">
+    <value>READ LOG DMA EXT Statusregister:</value>
+  </data>
+    <data name="Parameters_for_READ_MULTIPLE_EXT_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ MULTIPLE EXT:</value>
+  </data>
+    <data name="Sending_READ_MULTIPLE_EXT_to_the_device" xml:space="preserve">
+    <value>READ MULTIPLE EXT an das Gerät senden:</value>
+  </data>
+    <data name="READ_MULTIPLE_EXT_response" xml:space="preserve">
+    <value>READ MULTIPLE EXT Antwort:</value>
+  </data>
+    <data name="READ_MULTIPLE_EXT_status_registers" xml:space="preserve">
+    <value>READ MULTIPLE EXT Statusregister:</value>
+  </data>
+    <data name="Sending_READ_NATIVE_MAX_ADDRESS_EXT_to_the_device" xml:space="preserve">
+    <value>READ NATIVE MAX ADDRESS EXT an das Gerät senden:</value>
+  </data>
+    <data name="Parameters_for_READ_SECTORS_EXT_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ SECTORS EXT:</value>
+  </data>
+    <data name="Sending_READ_SECTORS_EXT_to_the_device" xml:space="preserve">
+    <value>READ SECTORS EXT an das Gerät senden:</value>
+  </data>
+    <data name="READ_SECTORS_EXT_response" xml:space="preserve">
+    <value>READ SECTORS EXT Antwort:</value>
+  </data>
+    <data name="READ_SECTORS_EXT_status_registers" xml:space="preserve">
+    <value>READ SECTORS EXT Statusregister:</value>
+  </data>
+    <data name="Send_a_CHS_ATA_command_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen CHS-ATA-Befehl an das Gerät:</value>
+  </data>
+    <data name="Send_IDENTIFY_DEVICE_command" xml:space="preserve">
+    <value>1.- Senden Sie den IDENTIFY-DEVICE-Befehl.</value>
+  </data>
+    <data name="_2_Send_READ_DMA_command" xml:space="preserve">
+    <value>2.- Senden Sie den READ-DMA-Befehl.</value>
+  </data>
+    <data name="_3_Send_READ_DMA_WITH_RETRIES_command" xml:space="preserve">
+    <value>3.- Senden Sie den READ-DMA-MIT-RETRIES-Befehl.</value>
+  </data>
+    <data name="_4_Send_READ_LONG_command" xml:space="preserve">
+    <value>4.- Senden Sie den READ-LONG-Befehl.</value>
+  </data>
+    <data name="_5_Send_READ_LONG_WITH_RETRIES_command" xml:space="preserve">
+    <value>5.- Senden Sie den READ-LONG-MIT-RETRIES-Befehl.</value>
+  </data>
+    <data name="_6_Send_READ_MULTIPLE_command" xml:space="preserve">
+    <value>6.- Senden Sie den READ-MULTIPLE-Befehl.</value>
+  </data>
+    <data name="_7_Send_READ_SECTORS_command" xml:space="preserve">
+    <value>7.- Senden Sie den READ-SECTORS-Befehl.</value>
+  </data>
+    <data name="_8_Send_READ_SECTORS_WITH_RETRIES_command" xml:space="preserve">
+    <value>8.- Senden Sie den READ-SECTORS-MIT-RETRIES-Befehl.</value>
+  </data>
+    <data name="_9_Send_SEEK_command" xml:space="preserve">
+    <value>9.- Senden Sie den SEEK-Befehl.</value>
+  </data>
+    <data name="Send_SET_FEATURES_command" xml:space="preserve">
+    <value>10.- Senden Sie den SET-FEATURES-Befehl.</value>
+  </data>
+    <data name="Sending_IDENTIFY_DEVICE_to_the_device" xml:space="preserve">
+    <value>Senden von IDENTIFY DEVICE an das Gerät:</value>
+  </data>
+    <data name="_2_Decode_buffer" xml:space="preserve">
+    <value>2.- Puffer dekodieren.</value>
+  </data>
+    <data name="_3_Decode_error_registers" xml:space="preserve">
+    <value>3.- Fehlerregister dekodieren.</value>
+  </data>
+    <data name="_4_Send_command_again" xml:space="preserve">
+    <value>4.- Befehl erneut senden.</value>
+  </data>
+    <data name="Return_to_CHS_ATA_commands_menu" xml:space="preserve">
+    <value>0.- Zum Menü der CHS-ATA-Befehle zurückkehren.</value>
+  </data>
+    <data name="Returning_to_CHS_ATA_commands_menu" xml:space="preserve">
+    <value>Zurück zum Menü der CHS-ATA-Befehle...</value>
+  </data>
+    <data name="IDENTIFY_DEVICE_response" xml:space="preserve">
+    <value>IDENTIFY-DEVICE-Antwort:</value>
+  </data>
+    <data name="IDENTIFY_DEVICE_decoded_response" xml:space="preserve">
+    <value>Dekodierte IDENTIFY-DEVICE-Antwort:</value>
+  </data>
+    <data name="IDENTIFY_DEVICE_status_registers" xml:space="preserve">
+    <value>STATUSREGISTER von IDENTIFY DEVICE:</value>
+  </data>
+    <data name="Cylinder_0" xml:space="preserve">
+    <value>Zylinder: {0}</value>
+  </data>
+    <data name="Head_0" xml:space="preserve">
+    <value>Kopf: {0}</value>
+  </data>
+    <data name="Sector_0" xml:space="preserve">
+    <value>Sektor: {0}</value>
+  </data>
+    <data name="What_cylinder" xml:space="preserve">
+    <value>Welcher Zylinder?: </value>
+  </data>
+    <data name="What_head" xml:space="preserve">
+    <value>Welcher Kopf?: </value>
+  </data>
+    <data name="Head_cannot_be_bigger_than_15_Setting_it_to_15" xml:space="preserve">
+    <value>Kopf darf nicht größer als 15 sein. Setze ihn auf 15...</value>
+  </data>
+    <data name="What_sector" xml:space="preserve">
+    <value>Welcher Sektor?: </value>
+  </data>
+    <data name="Parameters_for_SET_FEATURES_command" xml:space="preserve">
+    <value>Parameter für den SET-FEATURES-Befehl:</value>
+  </data>
+    <data name="Sector_count_0" xml:space="preserve">
+    <value>Anzahl der Sektoren: {0}</value>
+  </data>
+    <data name="Feature_0_X2" xml:space="preserve">
+    <value>Funktion: 0x{0:X2}</value>
+  </data>
+    <data name="What_sector_count" xml:space="preserve">
+    <value>Wie viele Sektoren?: </value>
+  </data>
+    <data name="What_feature" xml:space="preserve">
+    <value>Welches Feature?: </value>
+  </data>
+    <data name="Sending_SET_FEATURES_to_the_device" xml:space="preserve">
+    <value>Sende SET FEATURES an das Gerät:</value>
+  </data>
+    <data name="SET_FEATURES_status_registers" xml:space="preserve">
+    <value>SET FEATURES Statusregister:</value>
+  </data>
+    <data name="Send_an_ATAPI_command_to_the_device" xml:space="preserve">
+    <value>ATAPI-Befehl an das Gerät senden:</value>
+  </data>
+    <data name="Send_IDENTIFY_PACKET_DEVICE_command" xml:space="preserve">
+    <value>1.- IDENTIFY PACKET DEVICE Befehl senden.</value>
+  </data>
+    <data name="Sending_IDENTIFY_PACKET_DEVICE_to_the_device" xml:space="preserve">
+    <value>Sende IDENTIFY PACKET DEVICE an das Gerät:</value>
+  </data>
+    <data name="Return_to_ATAPI_commands_menu" xml:space="preserve">
+    <value>0.- Zum ATAPI-Befehlsmenü zurückkehren.</value>
+  </data>
+    <data name="Returning_to_ATAPI_commands_menu" xml:space="preserve">
+    <value>Zurück zum ATAPI-Befehlsmenü...</value>
+  </data>
+    <data name="IDENTIFY_PACKET_DEVICE_response" xml:space="preserve">
+    <value>IDENTIFY PACKET DEVICE Antwort:</value>
+  </data>
+    <data name="IDENTIFY_PACKET_DEVICE_decoded_response" xml:space="preserve">
+    <value>DECODIERTE IDENTIFY PACKET DEVICE Antwort:</value>
+  </data>
+    <data name="IDENTIFY_PACKET_DEVICE_status_registers" xml:space="preserve">
+    <value>IDENTIFY PACKET DEVICE Statusregister:</value>
+  </data>
+    <data name="Send_a_CompactFlash_command_to_the_device" xml:space="preserve">
+    <value>CompactFlash-Befehl an das Gerät senden:</value>
+  </data>
+    <data name="Send_REQUEST_EXTENDED_ERROR_CODE_command" xml:space="preserve">
+    <value>1.- REQUEST EXTENDED ERROR CODE Befehl senden.</value>
+  </data>
+    <data name="Send_CHS_TRANSLATE_SECTOR_command" xml:space="preserve">
+    <value>2.- CHS TRANSLATE SECTOR Befehl senden.</value>
+  </data>
+    <data name="Send_LBA_TRANSLATE_SECTOR_command" xml:space="preserve">
+    <value>3.- LBA TRANSLATE SECTOR Befehl senden.</value>
+  </data>
+    <data name="Sending_REQUEST_EXTENDED_ERROR_CODE_to_the_device" xml:space="preserve">
+    <value>Sende REQUEST EXTENDED ERROR CODE an das Gerät:</value>
+  </data>
+    <data name="Error_code_is_0" xml:space="preserve">
+    <value>Fehlercode ist {0}.</value>
+  </data>
+    <data name="Return_to_CompactFlash_commands_menu" xml:space="preserve">
+    <value>0.- Zum CompactFlash-Befehlsmenü zurückkehren.</value>
+  </data>
+    <data name="Returning_to_CompactFlash_commands_menu" xml:space="preserve">
+    <value>Zurück zum CompactFlash-Befehlsmenü...</value>
+  </data>
+    <data name="REQUEST_EXTENDED_ERROR_CODE_status_registers" xml:space="preserve">
+    <value>REQUEST EXTENDED ERROR CODE Statusregister:</value>
+  </data>
+    <data name="Parameters_for_TRANSLATE_SECTOR_command" xml:space="preserve">
+    <value>Parameter für TRANSLATE SECTOR Befehl:</value>
+  </data>
+    <data name="Sending_TRANSLATE_SECTOR_to_the_device" xml:space="preserve">
+    <value>Sende TRANSLATE SECTOR an das Gerät:</value>
+  </data>
+    <data name="TRANSLATE_SECTOR_response" xml:space="preserve">
+    <value>TRANSLATE SECTOR Antwort:</value>
+  </data>
+    <data name="TRANSLATE_SECTOR_status_registers" xml:space="preserve">
+    <value>TRANSLATE SECTOR Statusregister:</value>
+  </data>
+    <data name="Send_a_Media_Card_Pass_Through_command_to_the_device" xml:space="preserve">
+    <value>Media Card Pass Through Befehl an das Gerät senden:</value>
+  </data>
+    <data name="Send_CHECK_MEDIA_CARD_TYPE_command" xml:space="preserve">
+    <value>1.- CHECK MEDIA CARD TYPE Befehl senden.</value>
+  </data>
+    <data name="Parameters_for_CHECK_MEDIA_CARD_TYPE_command" xml:space="preserve">
+    <value>Parameter für CHECK MEDIA CARD TYPE Befehl:</value>
+  </data>
+    <data name="Feature_0" xml:space="preserve">
+    <value>Funktion: {0}</value>
+  </data>
+    <data name="Return_to_Media_Card_Pass_Through_commands_menu" xml:space="preserve">
+    <value>0.- Zum Media Card Pass Through Befehlsmenü zurückkehren.</value>
+  </data>
+    <data name="Returning_to_Media_Card_Pass_Through_commands_menu" xml:space="preserve">
+    <value>Zurück zum Media Card Pass Through Befehlsmenü...</value>
+  </data>
+    <data name="Feature" xml:space="preserve">
+    <value>Funktion?: </value>
+  </data>
+    <data name="Sending_CHECK_MEDIA_CARD_TYPE_to_the_device" xml:space="preserve">
+    <value>Sende CHECK MEDIA CARD TYPE an das Gerät:</value>
+  </data>
+    <data name="CHECK_MEDIA_CARD_TYPE_status_registers" xml:space="preserve">
+    <value>CHECK MEDIA CARD TYPE Statusregister:</value>
+  </data>
+    <data name="_1_Send_command_again" xml:space="preserve">
+    <value>1.- Befehl erneut senden.</value>
+  </data>
+    <data name="_2_Change_parameters" xml:space="preserve">
+    <value>2.- Parameter ändern.</value>
+  </data>
+    <data name="Send_a_SMART_command_to_the_device" xml:space="preserve">
+    <value>Sende einen S.M.A.R.T.-Befehl an das Gerät:</value>
+  </data>
+    <data name="Send_DISABLE_ATTRIBUTE_AUTOSAVE_command" xml:space="preserve">
+    <value>1.- DISABLE ATTRIBUTE AUTOSAVE Befehl senden.</value>
+  </data>
+    <data name="Send_DISABLE_OPERATIONS_command" xml:space="preserve">
+    <value>2.- DISABLE OPERATIONS Befehl senden.</value>
+  </data>
+    <data name="Send_ENABLE_ATTRIBUTE_AUTOSAVE_command" xml:space="preserve">
+    <value>3.- ENABLE ATTRIBUTE AUTOSAVE Befehl senden.</value>
+  </data>
+    <data name="Send_ENABLE_OPERATIONS_command" xml:space="preserve">
+    <value>4.- ENABLE OPERATIONS Befehl senden.</value>
+  </data>
+    <data name="Send_EXECUTE_OFF_LINE_IMMEDIATE_command" xml:space="preserve">
+    <value>5.- EXECUTE OFF-LINE IMMEDIATE Befehl senden.</value>
+  </data>
+    <data name="Send_READ_DATA_command" xml:space="preserve">
+    <value>6.- READ DATA Befehl senden.</value>
+  </data>
+    <data name="Send_READ_LOG_command" xml:space="preserve">
+    <value>7.- READ LOG Befehl senden.</value>
+  </data>
+    <data name="Send_RETURN_STATUS_command" xml:space="preserve">
+    <value>8.- RETURN STATUS Befehl senden.</value>
+  </data>
+    <data name="Sending_DISABLE_ATTRIBUTE_AUTOSAVE_to_the_device" xml:space="preserve">
+    <value>Sende DISABLE ATTRIBUTE AUTOSAVE an das Gerät:</value>
+  </data>
+    <data name="DISABLE_ATTRIBUTE_AUTOSAVE_status_registers" xml:space="preserve">
+    <value>DISABLE ATTRIBUTE AUTOSAVE Statusregister:</value>
+  </data>
+    <data name="Return_to_SMART_commands_menu" xml:space="preserve">
+    <value>0.- Zurück zum S.M.A.R.T.-Befehlsmenü.</value>
+  </data>
+    <data name="Returning_to_SMART_commands_menu" xml:space="preserve">
+    <value>Zurück zum S.M.A.R.T.-Befehlsmenü...</value>
+  </data>
+    <data name="Sending_DISABLE_OPERATIONS_to_the_device" xml:space="preserve">
+    <value>Sende DISABLE OPERATIONS an das Gerät:</value>
+  </data>
+    <data name="DISABLE_OPERATIONS_status_registers" xml:space="preserve">
+    <value>DISABLE OPERATIONS Statusregister:</value>
+  </data>
+    <data name="Sending_ENABLE_ATTRIBUTE_AUTOSAVE_to_the_device" xml:space="preserve">
+    <value>Sende ENABLE ATTRIBUTE AUTOSAVE an das Gerät:</value>
+  </data>
+    <data name="ENABLE_ATTRIBUTE_AUTOSAVE_status_registers" xml:space="preserve">
+    <value>ENABLE ATTRIBUTE AUTOSAVE Statusregister:</value>
+  </data>
+    <data name="Sending_ENABLE_OPERATIONS_to_the_device" xml:space="preserve">
+    <value>Sende ENABLE OPERATIONS an das Gerät:</value>
+  </data>
+    <data name="ENABLE_OPERATIONS_status_registers" xml:space="preserve">
+    <value>ENABLE OPERATIONS Statusregister:</value>
+  </data>
+    <data name="Parameters_for_EXECUTE_OFF_LINE_IMMEDIATE_command" xml:space="preserve">
+    <value>Parameter für EXECUTE OFF-LINE IMMEDIATE Befehl:</value>
+  </data>
+    <data name="Subcommand_0" xml:space="preserve">
+    <value>Unterbefehl: {0}</value>
+  </data>
+    <data name="Subcommand" xml:space="preserve">
+    <value>Unterbefehl?: </value>
+  </data>
+    <data name="Sending_EXECUTE_OFF_LINE_IMMEDIATE_to_the_device" xml:space="preserve">
+    <value>Sende EXECUTE OFF-LINE IMMEDIATE an das Gerät:</value>
+  </data>
+    <data name="EXECUTE_OFF_LINE_IMMEDIATE_status_registers" xml:space="preserve">
+    <value>EXECUTE OFF-LINE IMMEDIATE Statusregister:</value>
+  </data>
+    <data name="Sending_READ_DATA_to_the_device" xml:space="preserve">
+    <value>Sende READ DATA an das Gerät:</value>
+  </data>
+    <data name="READ_DATA_response" xml:space="preserve">
+    <value>READ DATA Antwort:</value>
+  </data>
+    <data name="READ_DATA_status_registers" xml:space="preserve">
+    <value>READ DATA Statusregister:</value>
+  </data>
+    <data name="Parameters_for_READ_LOG_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ LOG:</value>
+  </data>
+    <data name="Log_address" xml:space="preserve">
+    <value>Log-Adresse?: </value>
+  </data>
+    <data name="Sending_READ_LOG_to_the_device" xml:space="preserve">
+    <value>Sende READ LOG an das Gerät:</value>
+  </data>
+    <data name="READ_LOG_response" xml:space="preserve">
+    <value>READ LOG Antwort:</value>
+  </data>
+    <data name="READ_LOG_status_registers" xml:space="preserve">
+    <value>READ LOG Statusregister:</value>
+  </data>
+    <data name="Sending_RETURN_STATUS_to_the_device" xml:space="preserve">
+    <value>Sende RETURN STATUS an das Gerät:</value>
+  </data>
+    <data name="RETURN_STATUS_status_registers" xml:space="preserve">
+    <value>RETURN STATUS Statusregister:</value>
+  </data>
+    <data name="Send_an_Adaptec_vendor_command_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen Adaptec-Herstellerbefehl an das Gerät:</value>
+  </data>
+    <data name="Send_READ_RESET_USAGE_COUNTER_command" xml:space="preserve">
+    <value>1.- Sende READ/RESET USAGE COUNTER Befehl.</value>
+  </data>
+    <data name="Send_READ_DATA_BUFFER_command" xml:space="preserve">
+    <value>2.- Sende READ DATA BUFFER Befehl.</value>
+  </data>
+    <data name="Send_SET_ERROR_THRESHOLD_command" xml:space="preserve">
+    <value>3.- Sende SET ERROR THRESHOLD Befehl.</value>
+  </data>
+    <data name="Send_TRANSLATE_command" xml:space="preserve">
+    <value>4.- Sende TRANSLATE Befehl.</value>
+  </data>
+    <data name="Return_to_SCSI_commands_menu" xml:space="preserve">
+    <value>0.- Zurück zum SCSI-Befehlsmenü.</value>
+  </data>
+    <data name="Returning_to_SCSI_commands_menu" xml:space="preserve">
+    <value>Zurückkehren zum SCSI-Befehlsmenü...</value>
+  </data>
+    <data name="Parameters_for_READ_RESET_USAGE_COUNTER_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ/RESET USAGE COUNTER:</value>
+  </data>
+    <data name="Drive_one_0" xml:space="preserve">
+    <value>Laufwerk 1?: {0}</value>
+  </data>
+    <data name="Return_to_Adaptec_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Zurück zum Adaptec-Herstellerbefehlsmenü.</value>
+  </data>
+    <data name="Returning_to_Adaptec_vendor_commands_menu" xml:space="preserve">
+    <value>Zurückkehren zum Adaptec-Herstellerbefehlsmenü...</value>
+  </data>
+    <data name="Drive_1_Q" xml:space="preserve">
+    <value>Laufwerk 1?: </value>
+  </data>
+    <data name="Not_a_boolean_Press_any_key_to_continue" xml:space="preserve">
+    <value>Kein boolescher Wert. Beliebige Taste drücken, um fortzufahren...</value>
+  </data>
+    <data name="Sending_READ_RESET_USAGE_COUNTER_to_the_device" xml:space="preserve">
+    <value>Sende READ/RESET USAGE COUNTER an das Gerät:</value>
+  </data>
+    <data name="Sense_buffer_is_0_bytes" xml:space="preserve">
+    <value>Sense-Puffer ist {0} Bytes.</value>
+  </data>
+    <data name="Sense_buffer_is_null_or_empty_0" xml:space="preserve">
+    <value>Sense-Puffer ist null oder leer? {0}</value>
+  </data>
+    <data name="_2_Print_sense_buffer" xml:space="preserve">
+    <value>2.- Sense-Puffer ausgeben.</value>
+  </data>
+    <data name="_3_Decode_sense_buffer" xml:space="preserve">
+    <value>3.- Sense-Puffer dekodieren.</value>
+  </data>
+    <data name="_5_Change_parameters" xml:space="preserve">
+    <value>5.- Parameter ändern.</value>
+  </data>
+    <data name="READ_RESET_USAGE_COUNTER_response" xml:space="preserve">
+    <value>READ/RESET USAGE COUNTER Antwort:</value>
+  </data>
+    <data name="READ_RESET_USAGE_COUNTER_sense" xml:space="preserve">
+    <value>READ/RESET USAGE COUNTER Sense:</value>
+  </data>
+    <data name="READ_RESET_USAGE_COUNTER_decoded_sense" xml:space="preserve">
+    <value>READ/RESET USAGE COUNTER decodierter Sense:</value>
+  </data>
+    <data name="Sending_READ_DATA_BUFFER_to_the_device" xml:space="preserve">
+    <value>Sende READ DATA BUFFER an das Gerät:</value>
+  </data>
+    <data name="READ_DATA_BUFFER_response" xml:space="preserve">
+    <value>READ DATA BUFFER Antwort:</value>
+  </data>
+    <data name="READ_DATA_BUFFER_sense" xml:space="preserve">
+    <value>READ DATA BUFFER Sense:</value>
+  </data>
+    <data name="READ_DATA_BUFFER_decoded_sense" xml:space="preserve">
+    <value>READ DATA BUFFER decodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_SET_ERROR_THRESHOLD_command" xml:space="preserve">
+    <value>Parameter für den Befehl SET ERROR THRESHOLD:</value>
+  </data>
+    <data name="Error_threshold_0" xml:space="preserve">
+    <value>Fehlergrenze: {0}</value>
+  </data>
+    <data name="Error_threshold" xml:space="preserve">
+    <value>Fehlergrenze?: </value>
+  </data>
+    <data name="Sending_SET_ERROR_THRESHOLD_to_the_device" xml:space="preserve">
+    <value>Sende SET ERROR THRESHOLD an das Gerät:</value>
+  </data>
+    <data name="SET_ERROR_THRESHOLD_decoded_sense" xml:space="preserve">
+    <value>SET ERROR THRESHOLD decodierter Sense:</value>
+  </data>
+    <data name="_1_Print_sense_buffer" xml:space="preserve">
+    <value>1.- Sense-Puffer ausgeben.</value>
+  </data>
+    <data name="SET_ERROR_THRESHOLD_sense" xml:space="preserve">
+    <value>SET ERROR THRESHOLD Sense:</value>
+  </data>
+    <data name="Parameters_for_TRANSLATE_command" xml:space="preserve">
+    <value>Parameter für den Befehl TRANSLATE:</value>
+  </data>
+    <data name="LBA_Q" xml:space="preserve">
+    <value>LBA?: </value>
+  </data>
+    <data name="Sending_TRANSLATE_to_the_device" xml:space="preserve">
+    <value>Sende TRANSLATE an das Gerät:</value>
+  </data>
+    <data name="TRANSLATE_response" xml:space="preserve">
+    <value>TRANSLATE Antwort:</value>
+  </data>
+    <data name="TRANSLATE_sense" xml:space="preserve">
+    <value>TRANSLATE Sense:</value>
+  </data>
+    <data name="TRANSLATE_decoded_sense" xml:space="preserve">
+    <value>TRANSLATE decodierter Sense:</value>
+  </data>
+    <data name="Send_an_Archive_vendor_command_to_the_device" xml:space="preserve">
+    <value>Sende einen Archive-Herstellerbefehl an das Gerät:</value>
+  </data>
+    <data name="Send_REQUEST_BLOCK_ADDRESS_command" xml:space="preserve">
+    <value>1.- REQUEST BLOCK ADDRESS Befehl senden.</value>
+  </data>
+    <data name="Send_SEEK_BLOCK_command" xml:space="preserve">
+    <value>2.- SEEK BLOCK Befehl senden.</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_Parameters_for_REQUEST_BLOCK_ADDRESS_command" xml:space="preserve">
+    <value>Parameter für den Befehl REQUEST BLOCK ADDRESS:</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_Return_to_Archive_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Zum Menü der Archive-Herstellerbefehle zurückkehren.</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_Returning_to_Archive_vendor_commands_menu" xml:space="preserve">
+    <value>Zurück zum Menü der Archive-Herstellerbefehle...</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_Sending_REQUEST_BLOCK_ADDRESS_to_the_device" xml:space="preserve">
+    <value>Sende REQUEST BLOCK ADDRESS an das Gerät:</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_REQUEST_BLOCK_ADDRESS_response" xml:space="preserve">
+    <value>REQUEST BLOCK ADDRESS Antwort:</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_REQUEST_BLOCK_ADDRESS_sense" xml:space="preserve">
+    <value>REQUEST BLOCK ADDRESS Sense:</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_REQUEST_BLOCK_ADDRESS_decoded_sense" xml:space="preserve">
+    <value>REQUEST BLOCK ADDRESS decodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_SEEK_BLOCK_command" xml:space="preserve">
+    <value>Parameter für den Befehl SEEK BLOCK:</value>
+  </data>
+    <data name="Immediate_0" xml:space="preserve">
+    <value>Sofort?: {0}</value>
+  </data>
+    <data name="Immediate_Q" xml:space="preserve">
+    <value>Sofort?: </value>
+  </data>
+    <data name="Sending_SEEK_BLOCK_to_the_device" xml:space="preserve">
+    <value>SEEK BLOCK an das Gerät senden:</value>
+  </data>
+    <data name="SEEK_BLOCK_decoded_sense" xml:space="preserve">
+    <value>SEEK BLOCK dekodierter Sense:</value>
+  </data>
+    <data name="SEEK_BLOCK_sense" xml:space="preserve">
+    <value>SEEK BLOCK Sense:</value>
+  </data>
+    <data name="Send_a_Certance_vendor_command_to_the_device" xml:space="preserve">
+    <value>Certance-Herstellerbefehl an das Gerät senden:</value>
+  </data>
+    <data name="Send_PARK_command" xml:space="preserve">
+    <value>1.- PARK-Befehl senden.</value>
+  </data>
+    <data name="Send_UNPARK_command" xml:space="preserve">
+    <value>2.- UNPARK-Befehl senden.</value>
+  </data>
+    <data name="Sending_PARK_to_the_device" xml:space="preserve">
+    <value>PARK an das Gerät senden:</value>
+  </data>
+    <data name="PARK_decoded_sense" xml:space="preserve">
+    <value>PARK dekodierter Sense:</value>
+  </data>
+    <data name="Return_to_Certance_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Zum Certance-Herstellerbefehle-Menü zurückkehren.</value>
+  </data>
+    <data name="Returning_to_Certance_vendor_commands_menu" xml:space="preserve">
+    <value>Zurück zum Certance-Herstellerbefehle-Menü...</value>
+  </data>
+    <data name="PARK_sense" xml:space="preserve">
+    <value>PARK Sense:</value>
+  </data>
+    <data name="Sending_UNPARK_to_the_device" xml:space="preserve">
+    <value>UNPARK an das Gerät senden:</value>
+  </data>
+    <data name="UNPARK_decoded_sense" xml:space="preserve">
+    <value>UNPARK dekodierter Sense:</value>
+  </data>
+    <data name="UNPARK_sense" xml:space="preserve">
+    <value>UNPARK Sense:</value>
+  </data>
+    <data name="Send_a_Fujitsu_vendor_command_to_the_device" xml:space="preserve">
+    <value>Fujitsu-Herstellerbefehl an das Gerät senden:</value>
+  </data>
+    <data name="Send_DISPLAY_command" xml:space="preserve">
+    <value>1.- DISPLAY-Befehl senden.</value>
+  </data>
+    <data name="Parameters_for_DISPLAY_command" xml:space="preserve">
+    <value>Parameter für DISPLAY-Befehl:</value>
+  </data>
+    <data name="Descriptor_0" xml:space="preserve">
+    <value>Descriptor: {0}</value>
+  </data>
+    <data name="Return_to_Fujitsu_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Zum Fujitsu-Herstellerbefehle-Menü zurückkehren.</value>
+  </data>
+    <data name="Returning_to_Fujitsu_vendor_commands_menu" xml:space="preserve">
+    <value>Zurück zum Fujitsu-Herstellerbefehle-Menü...</value>
+  </data>
+    <data name="Display_mode" xml:space="preserve">
+    <value>Anzeigemodus</value>
+  </data>
+    <data name="Available_values_0_1_2_3_4" xml:space="preserve">
+    <value>Verfügbare Werte: {0} {1} {2} {3} {4}</value>
+  </data>
+    <data name="Choose_Q" xml:space="preserve">
+    <value>Auswählen?: </value>
+  </data>
+    <data name="Not_a_correct_display_mode_Press_any_key_to_continue" xml:space="preserve">
+    <value>Ungültiger Anzeigemodus. Beliebige Taste drücken, um fortzufahren...</value>
+  </data>
+    <data name="First_display_half_will_be_cut_to_7_bit_ASCII_8_chars" xml:space="preserve">
+    <value>Erste Anzeigehälfte (wird auf 7-Bit-ASCII, 8 Zeichen gekürzt)?: </value>
+  </data>
+    <data name="Second_display_half_will_be_cut_to_7_bit_ASCII_8_chars" xml:space="preserve">
+    <value>Zweite Anzeigehälfte (wird auf 7-Bit-ASCII, 8 Zeichen gekürzt)?: </value>
+  </data>
+    <data name="Sending_DISPLAY_to_the_device" xml:space="preserve">
+    <value>DISPLAY an das Gerät senden:</value>
+  </data>
+    <data name="DISPLAY_decoded_sense" xml:space="preserve">
+    <value>DISPLAY dekodierter Sense:</value>
+  </data>
+    <data name="DISPLAY_sense" xml:space="preserve">
+    <value>DISPLAY Sense:</value>
+  </data>
+    <data name="Send_an_HLDTST_vendor_command_to_the_device" xml:space="preserve">
+    <value>HL-DT-ST Vendor-Befehl an das Gerät senden:</value>
+  </data>
+    <data name="Send_READ_DVD_RAW_command" xml:space="preserve">
+    <value>1.- READ DVD (RAW)-Befehl senden.</value>
+  </data>
+    <data name="Parameters_for_READ_DVD_RAW_command" xml:space="preserve">
+    <value>Parameter für READ DVD (RAW)-Befehl:</value>
+  </data>
+    <data name="Return_to_HLDTST_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Zum HL-DT-ST Vendorbefehle-Menü zurückkehren.</value>
+  </data>
+    <data name="Returning_to_HLDTST_vendor_commands_menu" xml:space="preserve">
+    <value>Zurück zum HL-DT-ST Vendorbefehle-Menü...</value>
+  </data>
+    <data name="Sending_READ_DVD_RAW_to_the_device" xml:space="preserve">
+    <value>READ DVD (RAW) an das Gerät senden:</value>
+  </data>
+    <data name="READ_DVD_RAW_response" xml:space="preserve">
+    <value>READ DVD (RAW)-Antwort:</value>
+  </data>
+    <data name="READ_DVD_RAW_sense" xml:space="preserve">
+    <value>READ DVD (RAW) Sense:</value>
+  </data>
+    <data name="READ_DVD_RAW_decoded_sense" xml:space="preserve">
+    <value>READ DVD (RAW) decodierter Sense:</value>
+  </data>
+    <data name="Send_a_Hewlett_Packard_vendor_command_to_the_device" xml:space="preserve">
+    <value>Hewlett-Packard Vendor-Befehl an das Gerät senden:</value>
+  </data>
+    <data name="_1_Send_READ_LONG_command" xml:space="preserve">
+    <value>1.- READ LONG-Befehl senden.</value>
+  </data>
+    <data name="Physical_Block_Address_0" xml:space="preserve">
+    <value>Physikalische Blockadresse: {0}</value>
+  </data>
+    <data name="Logical_Block_Address_0" xml:space="preserve">
+    <value>Logische Blockadresse: {0}</value>
+  </data>
+    <data name="Relative_0" xml:space="preserve">
+    <value>Relativ?: {0}</value>
+  </data>
+    <data name="Will_transfer_0_sectors" xml:space="preserve">
+    <value>Überträgt {0} Sektoren</value>
+  </data>
+    <data name="Will_transfer_0_bytes" xml:space="preserve">
+    <value>Überträgt {0} Bytes</value>
+  </data>
+    <data name="Expected_sector_size_0_bytes" xml:space="preserve">
+    <value>Erwartete Sektorgröße: {0} Bytes</value>
+  </data>
+    <data name="Return_to_Hewlett_Packard_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Zum Hewlett-Packard Vendorbefehle-Menü zurückkehren.</value>
+  </data>
+    <data name="Returning_to_Hewlett_Packard_vendor_commands_menu" xml:space="preserve">
+    <value>Zurück zum Hewlett-Packard Vendorbefehle-Menü...</value>
+  </data>
+    <data name="Physical_address_Q" xml:space="preserve">
+    <value>Physikalische Adresse?: </value>
+  </data>
+    <data name="Relative_address_Q" xml:space="preserve">
+    <value>Relative Adresse?: </value>
+  </data>
+    <data name="Physical_Block_Address_Q" xml:space="preserve">
+    <value>Physikalische Blockadresse?: </value>
+  </data>
+    <data name="Logical_Block_Address_Q" xml:space="preserve">
+    <value>Logische Blockadresse?: </value>
+  </data>
+    <data name="Transfer_sectors_Q" xml:space="preserve">
+    <value>Sektoren übertragen?: </value>
+  </data>
+    <data name="How_many_sectors_to_transfer_Q" xml:space="preserve">
+    <value>Wie viele Sektoren sollen übertragen werden?: </value>
+  </data>
+    <data name="How_many_bytes_to_transfer_Q" xml:space="preserve">
+    <value>Wie viele Bytes sollen übertragen werden?: </value>
+  </data>
+    <data name="How_many_bytes_to_expect_per_sector_Q" xml:space="preserve">
+    <value>Wie viele Bytes pro Sektor erwartet werden?</value>
+  </data>
+    <data name="READ_LONG_sense" xml:space="preserve">
+    <value>READ LONG Sense:</value>
+  </data>
+    <data name="READ_LONG_decoded_sense" xml:space="preserve">
+    <value>READ LONG decodierter Sense:</value>
+  </data>
+    <data name="Kreon_Menu_Send_a_Kreon_vendor_command_to_the_device" xml:space="preserve">
+    <value>Kreon-Herstellerbefehl an das Gerät senden:</value>
+  </data>
+    <data name="Kreon_Menu_Send_EXTRACT_SS_command" xml:space="preserve">
+    <value>1.- EXTRACT SS-Befehl senden.</value>
+  </data>
+    <data name="Kreon_Menu_Send_GET_FEATURE_LIST_command" xml:space="preserve">
+    <value>2.- GET FEATURE LIST-Befehl senden.</value>
+  </data>
+    <data name="Kreon_Menu_Send_SET_LOCK_STATE_command" xml:space="preserve">
+    <value>3.- SET LOCK STATE-Befehl senden.</value>
+  </data>
+    <data name="Kreon_Menu_Send_UNLOCK_command" xml:space="preserve">
+    <value>4.- UNLOCK-Befehl senden.</value>
+  </data>
+    <data name="Parameters_for_EXTRACT_SS_command" xml:space="preserve">
+    <value>Parameter für EXTRACT SS-Befehl:</value>
+  </data>
+    <data name="Request_number_0" xml:space="preserve">
+    <value>Anforderungsnummer: {0}</value>
+  </data>
+    <data name="Return_to_Kreon_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Zum Kreon-Herstellerbefehlsmenü zurückkehren.</value>
+  </data>
+    <data name="Returning_to_Kreon_vendor_commands_menu" xml:space="preserve">
+    <value>Zurück zum Kreon-Herstellerbefehlsmenü...</value>
+  </data>
+    <data name="Request_number_Q" xml:space="preserve">
+    <value>Anforderungsnummer?: </value>
+  </data>
+    <data name="Sending_EXTRACT_SS_to_the_device" xml:space="preserve">
+    <value>EXTRACT SS an das Gerät senden:</value>
+  </data>
+    <data name="EXTRACT_SS_response" xml:space="preserve">
+    <value>EXTRACT SS-Antwort:</value>
+  </data>
+    <data name="EXTRACT_SS_sense" xml:space="preserve">
+    <value>EXTRACT SS-Sense:</value>
+  </data>
+    <data name="EXTRACT_SS_decoded_sense" xml:space="preserve">
+    <value>EXTRACT SS dekodierter Sense:</value>
+  </data>
+    <data name="Sending_GET_FEATURE_LIST_to_the_device" xml:space="preserve">
+    <value>GET FEATURE LIST an das Gerät senden:</value>
+  </data>
+    <data name="Features_0" xml:space="preserve">
+    <value>Funktionen: {0}.</value>
+  </data>
+    <data name="GET_FEATURE_LIST_decoded_sense" xml:space="preserve">
+    <value>GET FEATURE LIST dekodierter Sense:</value>
+  </data>
+    <data name="GET_FEATURE_LIST_sense" xml:space="preserve">
+    <value>GET FEATURE LIST-Sense:</value>
+  </data>
+    <data name="Parameters_for_SET_LOCK_STATE_command" xml:space="preserve">
+    <value>Parameter für SET LOCK STATE-Befehl:</value>
+  </data>
+    <data name="Lock_state_0" xml:space="preserve">
+    <value>Sperrzustand: {0}</value>
+  </data>
+    <data name="Lock_state" xml:space="preserve">
+    <value>Sperrzustand</value>
+  </data>
+    <data name="Available_values_0_1_2" xml:space="preserve">
+    <value>Verfügbare Werte: {0} {1} {2}</value>
+  </data>
+    <data name="Not_a_correct_lock_state_Press_any_key_to_continue" xml:space="preserve">
+    <value>Kein korrekter Sperrzustand. Beliebige Taste zum Fortfahren drücken...</value>
+  </data>
+    <data name="Sending_SET_LOCK_STATE_to_the_device" xml:space="preserve">
+    <value>SET LOCK STATE an das Gerät senden:</value>
+  </data>
+    <data name="SET_LOCK_STATE_decoded_sense" xml:space="preserve">
+    <value>SET LOCK STATE dekodierter Sense:</value>
+  </data>
+    <data name="Sending_UNLOCK_to_the_device" xml:space="preserve">
+    <value>UNLOCK an das Gerät senden:</value>
+  </data>
+    <data name="UNLOCK_decoded_sense" xml:space="preserve">
+    <value>UNLOCK dekodierter Sense:</value>
+  </data>
+    <data name="UNLOCK_sense" xml:space="preserve">
+    <value>UNLOCK-Sense:</value>
+  </data>
+    <data name="Send_a_MultiMedia_Command_to_the_device" xml:space="preserve">
+    <value>MultiMedia-Befehl an das Gerät senden:</value>
+  </data>
+    <data name="Send_GET_CONFIGURATION_command" xml:space="preserve">
+    <value>1.- GET CONFIGURATION-Befehl senden.</value>
+  </data>
+    <data name="Send_PREVENT_ALLOW_MEDIUM_REMOVAL_command" xml:space="preserve">
+    <value>2.- Sende PREVENT ALLOW MEDIUM REMOVAL-Befehl.</value>
+  </data>
+    <data name="Send_READ_CD_command" xml:space="preserve">
+    <value>3.- Sende READ CD-Befehl.</value>
+  </data>
+    <data name="Send_READ_CD_MSF_command" xml:space="preserve">
+    <value>4.- Sende READ CD MSF-Befehl.</value>
+  </data>
+    <data name="Send_READ_DISC_INFORMATION_command" xml:space="preserve">
+    <value>5.- Sende READ DISC INFORMATION-Befehl.</value>
+  </data>
+    <data name="Send_READ_DISC_STRUCTURE_command" xml:space="preserve">
+    <value>6.- Sende READ DISC STRUCTURE-Befehl.</value>
+  </data>
+    <data name="Send_READ_TOC_PMA_ATIP_command" xml:space="preserve">
+    <value>7.- Sende READ TOC/PMA/ATIP-Befehl.</value>
+  </data>
+    <data name="Send_START_STOP_UNIT_command" xml:space="preserve">
+    <value>8.- Sende START STOP UNIT-Befehl.</value>
+  </data>
+    <data name="Parameters_for_GET_CONFIGURATION_command" xml:space="preserve">
+    <value>Parameter für GET CONFIGURATION Befehl:</value>
+  </data>
+    <data name="RT_0" xml:space="preserve">
+    <value>RT: {0}</value>
+  </data>
+    <data name="Feature_number_0" xml:space="preserve">
+    <value>Funktionsnummer: {0}</value>
+  </data>
+    <data name="Return_to_SCSI_MultiMedia_Commands_menu" xml:space="preserve">
+    <value>0.- Zurück zum Menü SCSI MultiMedia-Befehle.</value>
+  </data>
+    <data name="Returning_to_SCSI_MultiMedia_Commands_menu" xml:space="preserve">
+    <value>Zurück zum Menü SCSI MultiMedia-Befehle...</value>
+  </data>
+    <data name="RT" xml:space="preserve">
+    <value>RT</value>
+  </data>
+    <data name="Available_values_0_1_2_3" xml:space="preserve">
+    <value>Verfügbare Werte: {0} {1} {2} {3}</value>
+  </data>
+    <data name="Not_a_correct_object_type_Press_any_key_to_continue" xml:space="preserve">
+    <value>Kein korrekter Objekttyp. Beliebige Taste drücken, um fortzufahren...</value>
+  </data>
+    <data name="Feature_number" xml:space="preserve">
+    <value>Funktionsnummer</value>
+  </data>
+    <data name="Sending_GET_CONFIGURATION_to_the_device" xml:space="preserve">
+    <value>Sende GET CONFIGURATION an das Gerät:</value>
+  </data>
+    <data name="_3_Print_sense_buffer" xml:space="preserve">
+    <value>3.- Sense-Puffer ausgeben.</value>
+  </data>
+    <data name="_4_Decode_sense_buffer" xml:space="preserve">
+    <value>4.- Sense-Puffer dekodieren.</value>
+  </data>
+    <data name="_5_Send_command_again" xml:space="preserve">
+    <value>5.- Befehl erneut senden.</value>
+  </data>
+    <data name="_6_Change_parameters" xml:space="preserve">
+    <value>6.- Parameter ändern.</value>
+  </data>
+    <data name="GET_CONFIGURATION_buffer" xml:space="preserve">
+    <value>GET CONFIGURATION Puffer:</value>
+  </data>
+    <data name="GET_CONFIGURATION_decoded_buffer" xml:space="preserve">
+    <value>GET CONFIGURATION dekodierter Puffer:</value>
+  </data>
+    <data name="GET_CONFIGURATION_length_is_0_bytes" xml:space="preserve">
+    <value>GET CONFIGURATION Länge ist {0} Bytes</value>
+  </data>
+    <data name="GET_CONFIGURATION_current_profile_is_0_X4" xml:space="preserve">
+    <value>GET CONFIGURATION aktuelles Profil ist {0:X4}h</value>
+  </data>
+    <data name="Feature_0_X4" xml:space="preserve">
+    <value>Funktionalität {0:X4}h</value>
+  </data>
+    <data name="Dont_know_how_to_decode_feature_0" xml:space="preserve">
+    <value>Kann Funktionalität 0x{0:X4} nicht dekodieren</value>
+  </data>
+    <data name="GET_CONFIGURATION_sense" xml:space="preserve">
+    <value>GET CONFIGURATION Sense:</value>
+  </data>
+    <data name="GET_CONFIGURATION_decoded_sense" xml:space="preserve">
+    <value>GET CONFIGURATION dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_PREVENT_ALLOW_MEDIUM_REMOVAL_command" xml:space="preserve">
+    <value>Parameter für PREVENT ALLOW MEDIUM REMOVAL Befehl:</value>
+  </data>
+    <data name="Prevent_removal_0" xml:space="preserve">
+    <value>Entfernung verhindern?: {0}</value>
+  </data>
+    <data name="Persistent_value_0" xml:space="preserve">
+    <value>Persistenter Wert?: {0}</value>
+  </data>
+    <data name="Prevent_removal_Q" xml:space="preserve">
+    <value>Entfernung verhindern?: </value>
+  </data>
+    <data name="Persistent_value_Q" xml:space="preserve">
+    <value>Persistenter Wert?: </value>
+  </data>
+    <data name="Sending_PREVENT_ALLOW_MEDIUM_REMOVAL_to_the_device" xml:space="preserve">
+    <value>Sende PREVENT ALLOW MEDIUM REMOVAL an das Gerät:</value>
+  </data>
+    <data name="PREVENT_ALLOW_MEDIUM_REMOVAL_decoded_sense" xml:space="preserve">
+    <value>PREVENT ALLOW MEDIUM REMOVAL dekodierter Sense:</value>
+  </data>
+    <data name="PREVENT_ALLOW_MEDIUM_REMOVAL_sense" xml:space="preserve">
+    <value>PREVENT ALLOW MEDIUM REMOVAL Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_CD_command" xml:space="preserve">
+    <value>Parameter für READ CD Befehl:</value>
+  </data>
+    <data name="Address_relative_to_current_position_0" xml:space="preserve">
+    <value>Adresse relativ zur aktuellen Position?: {0}</value>
+  </data>
+    <data name="Address_0" xml:space="preserve">
+    <value>Adresse: {0}</value>
+  </data>
+    <data name="Sector_type_0" xml:space="preserve">
+    <value>Sektor-Typ: {0}</value>
+  </data>
+    <data name="Process_audio_0" xml:space="preserve">
+    <value>Audio verarbeiten?: {0}</value>
+  </data>
+    <data name="Retrieve_sync_bytes_0" xml:space="preserve">
+    <value>Synchronisationsbytes abrufen?: {0}</value>
+  </data>
+    <data name="Header_mode_0" xml:space="preserve">
+    <value>Header-Modus: {0}</value>
+  </data>
+    <data name="Retrieve_user_data_0" xml:space="preserve">
+    <value>Benutzerdaten abrufen?: {0}</value>
+  </data>
+    <data name="Retrieve_EDC_ECC_data_0" xml:space="preserve">
+    <value>EDC/ECC-Daten abrufen?: {0}</value>
+  </data>
+    <data name="C2_mode_0" xml:space="preserve">
+    <value>C2-Modus: {0}</value>
+  </data>
+    <data name="Subchannel_mode_0" xml:space="preserve">
+    <value>Subkanal-Modus: {0}</value>
+  </data>
+    <data name="_0_bytes_per_sector" xml:space="preserve">
+    <value>{0} Bytes pro Sektor</value>
+  </data>
+    <data name="Address_is_relative_to_current_position" xml:space="preserve">
+    <value>Adresse relativ zur aktuellen Position?: </value>
+  </data>
+    <data name="Address_Q" xml:space="preserve">
+    <value>Adresse?: </value>
+  </data>
+    <data name="Sector_type" xml:space="preserve">
+    <value>Sektor-Typ</value>
+  </data>
+    <data name="Available_values_0_1_2_3_4_5" xml:space="preserve">
+    <value>Verfügbare Werte: {0} {1} {2} {3} {4} {5}</value>
+  </data>
+    <data name="Not_a_correct_sector_type_Press_any_key_to_continue" xml:space="preserve">
+    <value>Kein korrekter Sektor-Typ. Beliebige Taste drücken, um fortzufahren...</value>
+  </data>
+    <data name="Process_audio_Q" xml:space="preserve">
+    <value>Audio verarbeiten?: </value>
+  </data>
+    <data name="Retrieve_sync_bytes_Q" xml:space="preserve">
+    <value>Synchronisationsbytes abrufen?: </value>
+  </data>
+    <data name="Header_mode" xml:space="preserve">
+    <value>Header-Modus</value>
+  </data>
+    <data name="Not_a_correct_header_mode_Press_any_key_to_continue" xml:space="preserve">
+    <value>Kein korrekter Header-Modus. Beliebige Taste drücken, um fortzufahren...</value>
+  </data>
+    <data name="Retrieve_user_data_Q" xml:space="preserve">
+    <value>Benutzerdaten abrufen?: </value>
+  </data>
+    <data name="Retrieve_EDC_ECC_Q" xml:space="preserve">
+    <value>EDC/ECC abrufen?: </value>
+  </data>
+    <data name="C2_mode" xml:space="preserve">
+    <value>C2-Modus</value>
+  </data>
+    <data name="Not_a_correct_C2_mode_Press_any_key_to_continue" xml:space="preserve">
+    <value>Kein korrekter C2-Modus. Beliebige Taste drücken, um fortzusetzen...</value>
+  </data>
+    <data name="Subchannel_mode" xml:space="preserve">
+    <value>Subkanalmodus</value>
+  </data>
+    <data name="Not_a_correct_subchannel_mode_Press_any_key_to_continue" xml:space="preserve">
+    <value>Kein korrekter Subkanalmodus. Beliebige Taste drücken, um fortzusetzen...</value>
+  </data>
+    <data name="Expected_block_size_Q" xml:space="preserve">
+    <value>Erwartete Blockgröße?: </value>
+  </data>
+    <data name="Sending_READ_CD_to_the_device" xml:space="preserve">
+    <value>Sende READ CD an das Gerät:</value>
+  </data>
+    <data name="READ_CD_response" xml:space="preserve">
+    <value>READ CD-Antwort:</value>
+  </data>
+    <data name="READ_CD_sense" xml:space="preserve">
+    <value>READ CD-Sense:</value>
+  </data>
+    <data name="READ_CD_decoded_sense" xml:space="preserve">
+    <value>READ CD-decodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_CD_MSF_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ CD MSF:</value>
+  </data>
+    <data name="Start_0_1_2" xml:space="preserve">
+    <value>Start: {0:D2}:{1:D2}:{2:D2}</value>
+  </data>
+    <data name="End_0_1_2" xml:space="preserve">
+    <value>Ende: {0:D2}:{1:D2}:{2:D2}</value>
+  </data>
+    <data name="Start_minute_Q" xml:space="preserve">
+    <value>Startminute?: </value>
+  </data>
+    <data name="Start_second_Q" xml:space="preserve">
+    <value>Startsekunde?: </value>
+  </data>
+    <data name="Start_frame_Q" xml:space="preserve">
+    <value>Startframe?: </value>
+  </data>
+    <data name="End_minute_Q" xml:space="preserve">
+    <value>Endminute?: </value>
+  </data>
+    <data name="End_second_Q" xml:space="preserve">
+    <value>Endsekunde?: </value>
+  </data>
+    <data name="End_frame_Q" xml:space="preserve">
+    <value>Endframe?: </value>
+  </data>
+    <data name="Sending_READ_CD_MSF_to_the_device" xml:space="preserve">
+    <value>Sende READ CD MSF an das Gerät:</value>
+  </data>
+    <data name="READ_CD_MSF_response" xml:space="preserve">
+    <value>READ CD MSF-Antwort:</value>
+  </data>
+    <data name="READ_CD_MSF_sense" xml:space="preserve">
+    <value>READ CD MSF-Sense:</value>
+  </data>
+    <data name="READ_CD_MSF_decoded_sense" xml:space="preserve">
+    <value>READ CD MSF-decodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_DISC_INFORMATION_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ DISC INFORMATION:</value>
+  </data>
+    <data name="Information_type_0" xml:space="preserve">
+    <value>Informationstyp: {0}</value>
+  </data>
+    <data name="Information_type" xml:space="preserve">
+    <value>Informationstyp</value>
+  </data>
+    <data name="Not_a_correct_information_type_Press_any_key_to_continue" xml:space="preserve">
+    <value>Kein korrekter Informationstyp. Beliebige Taste drücken, um fortzusetzen...</value>
+  </data>
+    <data name="Sending_READ_DISC_INFORMATION_to_the_device" xml:space="preserve">
+    <value>Sende READ DISC INFORMATION an das Gerät:</value>
+  </data>
+    <data name="READ_DISC_INFORMATION_response" xml:space="preserve">
+    <value>READ DISC INFORMATION-Antwort:</value>
+  </data>
+    <data name="READ_DISC_INFORMATION_decoded_response" xml:space="preserve">
+    <value>READ DISC INFORMATION-decodierte Antwort:</value>
+  </data>
+    <data name="READ_DISC_INFORMATION_sense" xml:space="preserve">
+    <value>READ DISC INFORMATION-Sense:</value>
+  </data>
+    <data name="READ_DISC_INFORMATION_decoded_sense" xml:space="preserve">
+    <value>READ DISC INFORMATION decodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_DISC_STRUCTURE_command" xml:space="preserve">
+    <value>Parameter für READ DISC STRUCTURE Befehl:</value>
+  </data>
+    <data name="Media_type_0" xml:space="preserve">
+    <value>Medientyp: {0}</value>
+  </data>
+    <data name="Format_0" xml:space="preserve">
+    <value>Format: {0}</value>
+  </data>
+    <data name="Layer_0" xml:space="preserve">
+    <value>Schicht: {0}</value>
+  </data>
+    <data name="AGID_0" xml:space="preserve">
+    <value>AGID: {0}</value>
+  </data>
+    <data name="Media_type" xml:space="preserve">
+    <value>Medientyp</value>
+  </data>
+    <data name="Available_values_0_1" xml:space="preserve">
+    <value>Verfügbare Werte: {0} {1}</value>
+  </data>
+    <data name="Not_a_correct_media_type_Press_any_key_to_continue" xml:space="preserve">
+    <value>Kein korrekter Medientyp. Beliebige Taste zum Fortfahren drücken...</value>
+  </data>
+    <data name="Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+    <data name="Available_values" xml:space="preserve">
+    <value>Verfügbare Werte:</value>
+  </data>
+    <data name="Not_a_correct_structure_format_Press_any_key_to_continue" xml:space="preserve">
+    <value>Kein korrektes Strukturformat. Beliebige Taste zum Fortfahren drücken...</value>
+  </data>
+    <data name="Layer_Q" xml:space="preserve">
+    <value>Schicht?: </value>
+  </data>
+    <data name="AGID_Q" xml:space="preserve">
+    <value>AGID?: </value>
+  </data>
+    <data name="Sending_READ_DISC_STRUCTURE_to_the_device" xml:space="preserve">
+    <value>Sende READ DISC STRUCTURE an das Gerät:</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_response" xml:space="preserve">
+    <value>READ DISC STRUCTURE Antwort:</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_decoding_not_yet_implemented" xml:space="preserve">
+    <value>READ DISC STRUCTURE Decodierung noch nicht implementiert:</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_sense" xml:space="preserve">
+    <value>READ DISC STRUCTURE Sense:</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_decoded_sense" xml:space="preserve">
+    <value>READ DISC STRUCTURE decodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_TOC_PMA_ATIP_command" xml:space="preserve">
+    <value>Parameter für READ TOC/PMA/ATIP Befehl:</value>
+  </data>
+    <data name="Return_MSF_values_0" xml:space="preserve">
+    <value>MSF-Werte zurückgeben?: {0}</value>
+  </data>
+    <data name="Format_byte_0" xml:space="preserve">
+    <value>Formatbyte: {0}</value>
+  </data>
+    <data name="Session_0" xml:space="preserve">
+    <value>Session: {0}</value>
+  </data>
+    <data name="Return_MSF_values_Q" xml:space="preserve">
+    <value>MSF-Werte zurückgeben?: </value>
+  </data>
+    <data name="Format_Q" xml:space="preserve">
+    <value>Format?: </value>
+  </data>
+    <data name="Session_Q" xml:space="preserve">
+    <value>Session?: </value>
+  </data>
+    <data name="Sending_READ_TOC_PMA_ATIP_to_the_device" xml:space="preserve">
+    <value>Sende READ TOC/PMA/ATIP an das Gerät:</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_buffer" xml:space="preserve">
+    <value>READ TOC/PMA/ATIP Puffer:</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_decoded_buffer" xml:space="preserve">
+    <value>READ TOC/PMA/ATIP decodierter Puffer:</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_sense" xml:space="preserve">
+    <value>READ TOC/PMA/ATIP Sense:</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_decoded_sense" xml:space="preserve">
+    <value>READ TOC/PMA/ATIP dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_START_STOP_UNIT_command" xml:space="preserve">
+    <value>Parameter für den Befehl START STOP UNIT:</value>
+  </data>
+    <data name="Change_format_layer_0" xml:space="preserve">
+    <value>Format-Schicht ändern?: {0}</value>
+  </data>
+    <data name="Eject_0" xml:space="preserve">
+    <value>Auswerfen?: {0}</value>
+  </data>
+    <data name="Start_0" xml:space="preserve">
+    <value>Starten?: {0}</value>
+  </data>
+    <data name="Format_layer_0" xml:space="preserve">
+    <value>Format-Schicht: {0}</value>
+  </data>
+    <data name="Power_conditions_0" xml:space="preserve">
+    <value>Leistungsbedingungen: {0}</value>
+  </data>
+    <data name="Change_format_layer_Q" xml:space="preserve">
+    <value>Format-Schicht ändern?: </value>
+  </data>
+    <data name="Eject_Q" xml:space="preserve">
+    <value>Auswerfen?: </value>
+  </data>
+    <data name="Start_Q" xml:space="preserve">
+    <value>Starten?: </value>
+  </data>
+    <data name="Format_layer_Q" xml:space="preserve">
+    <value>Format-Schicht?: </value>
+  </data>
+    <data name="Power_conditions_Q" xml:space="preserve">
+    <value>Leistungsbedingungen?: </value>
+  </data>
+    <data name="Sending_START_STOP_UNIT_to_the_device" xml:space="preserve">
+    <value>Sende START STOP UNIT an das Gerät:</value>
+  </data>
+    <data name="START_STOP_UNIT_decoded_sense" xml:space="preserve">
+    <value>START STOP UNIT dekodierter Sense:</value>
+  </data>
+    <data name="START_STOP_UNIT_sense" xml:space="preserve">
+    <value>START STOP UNIT Sense:</value>
+  </data>
+    <data name="Send_a_NEC_vendor_command_to_the_device" xml:space="preserve">
+    <value>NEC-Herstellerbefehl an das Gerät senden:</value>
+  </data>
+    <data name="_1_Send_READ_CD_DA_command" xml:space="preserve">
+    <value>1.- READ CD-DA Befehl senden.</value>
+  </data>
+    <data name="Parameters_for_READ_CD_DA_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ CD-DA:</value>
+  </data>
+    <data name="Return_to_NEC_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Zum Menü der NEC-Herstellerbefehle zurückkehren.</value>
+  </data>
+    <data name="Returning_to_NEC_vendor_commands_menu" xml:space="preserve">
+    <value>Zurück zum Menü der NEC-Herstellerbefehle...</value>
+  </data>
+    <data name="Sending_READ_CD_DA_to_the_device" xml:space="preserve">
+    <value>Sende READ CD-DA an das Gerät:</value>
+  </data>
+    <data name="READ_CD_DA_response" xml:space="preserve">
+    <value>READ CD-DA Antwort:</value>
+  </data>
+    <data name="READ_CD_DA_sense" xml:space="preserve">
+    <value>READ CD-DA Sense:</value>
+  </data>
+    <data name="READ_CD_DA_decoded_sense" xml:space="preserve">
+    <value>READ CD-DA dekodierter Sense:</value>
+  </data>
+    <data name="Send_a_Pioneer_vendor_command_to_the_device" xml:space="preserve">
+    <value>Pioneer-Herstellerbefehl an das Gerät senden:</value>
+  </data>
+    <data name="_2_Send_READ_CD_DA_MSF_command" xml:space="preserve">
+    <value>2.- READ CD-DA MSF Befehl senden.</value>
+  </data>
+    <data name="_3_Send_READ_CD_XA_command" xml:space="preserve">
+    <value>3.- READ CD-XA Befehl senden.</value>
+  </data>
+    <data name="Return_to_Pioneer_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Zum Menü der Pioneer-Herstellerbefehle zurückkehren.</value>
+  </data>
+    <data name="Returning_to_Pioneer_vendor_commands_menu" xml:space="preserve">
+    <value>Zurück zum Menü der Pioneer-Herstellerbefehle...</value>
+  </data>
+    <data name="Parameters_for_READ_CD_DA_MSF_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ CD-DA MSF:</value>
+  </data>
+    <data name="Sending_READ_CD_DA_MSF_to_the_device" xml:space="preserve">
+    <value>SENDEN READ CD-DA MSF an das Gerät:</value>
+  </data>
+    <data name="READ_CD_DA_MSF_response" xml:space="preserve">
+    <value>READ CD-DA MSF Antwort:</value>
+  </data>
+    <data name="READ_CD_DA_MSF_sense" xml:space="preserve">
+    <value>READ CD-DA MSF Sense:</value>
+  </data>
+    <data name="READ_CD_DA_MSF_decoded_sense" xml:space="preserve">
+    <value>READ CD-DA MSF dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_CD_XA_command" xml:space="preserve">
+    <value>Parameter für READ CD-XA Befehl:</value>
+  </data>
+    <data name="Include_error_flags_0" xml:space="preserve">
+    <value>Fehlerflags einbeziehen?: {0}</value>
+  </data>
+    <data name="Whole_sector_0" xml:space="preserve">
+    <value>Ganzer Sektor?: {0}</value>
+  </data>
+    <data name="Include_error_flags_Q" xml:space="preserve">
+    <value>Fehlerflags einbeziehen?: </value>
+  </data>
+    <data name="Read_whole_sector_Q" xml:space="preserve">
+    <value>Ganzes Sektor lesen?: </value>
+  </data>
+    <data name="Sending_READ_CD_XA_to_the_device" xml:space="preserve">
+    <value>SENDEN READ CD-XA an das Gerät:</value>
+  </data>
+    <data name="READ_CD_XA_response" xml:space="preserve">
+    <value>READ CD-XA Antwort:</value>
+  </data>
+    <data name="READ_CD_XA_sense" xml:space="preserve">
+    <value>READ CD-XA Sense:</value>
+  </data>
+    <data name="READ_CD_XA_decoded_sense" xml:space="preserve">
+    <value>READ CD-XA dekodierter Sense:</value>
+  </data>
+    <data name="Send_a_Plasmon_vendor_command_to_the_device" xml:space="preserve">
+    <value>Plasmon Herstellerbefehl an das Gerät senden:</value>
+  </data>
+    <data name="_2_Send_READ_SECTOR_LOCATION_command" xml:space="preserve">
+    <value>2.- READ SECTOR LOCATION Befehl senden.</value>
+  </data>
+    <data name="Return_to_Plasmon_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Zum Plasmon Herstellerbefehle-Menü zurückkehren.</value>
+  </data>
+    <data name="Returning_to_Plasmon_vendor_commands_menu" xml:space="preserve">
+    <value>Zurück zum Plasmon Herstellerbefehle-Menü...</value>
+  </data>
+    <data name="Parameters_for_READ_SECTOR_LOCATION_command" xml:space="preserve">
+    <value>Parameter für READ SECTOR LOCATION Befehl:</value>
+  </data>
+    <data name="Sending_READ_SECTOR_LOCATION_to_the_device" xml:space="preserve">
+    <value>SENDEN READ SECTOR LOCATION an das Gerät:</value>
+  </data>
+    <data name="READ_SECTOR_LOCATION_response" xml:space="preserve">
+    <value>READ SECTOR LOCATION Antwort:</value>
+  </data>
+    <data name="READ_SECTOR_LOCATION_sense" xml:space="preserve">
+    <value>READ SECTOR LOCATION Sense:</value>
+  </data>
+    <data name="READ_SECTOR_LOCATION_decoded_sense" xml:space="preserve">
+    <value>READ SECTOR LOCATION dekodierter Sense:</value>
+  </data>
+    <data name="Send_a_Plextor_vendor_command_to_the_device" xml:space="preserve">
+    <value>Plextor Herstellerbefehl an das Gerät senden:</value>
+  </data>
+    <data name="Send_GET_BOOK_BITSETTING_command" xml:space="preserve">
+    <value>1.- GET BOOK BITSETTING Befehl senden.</value>
+  </data>
+    <data name="Send_GET_GIGAREC_command" xml:space="preserve">
+    <value>2.- GET GIGAREC Befehl senden.</value>
+  </data>
+    <data name="Send_GET_SECUREC_command" xml:space="preserve">
+    <value>3.- GET SECUREC Befehl senden.</value>
+  </data>
+    <data name="Send_GET_SILENT_MODE_command" xml:space="preserve">
+    <value>4.- GET SILENT MODE Befehl senden.</value>
+  </data>
+    <data name="Send_GET_SINGLE_SESSION_HIDE_CD_R_command" xml:space="preserve">
+    <value>5.- GET SINGLE-SESSION / HIDE CD-R Befehl senden.</value>
+  </data>
+    <data name="Send_GET_SPEEDREAD_command" xml:space="preserve">
+    <value>6.- GET SPEEDREAD Befehl senden.</value>
+  </data>
+    <data name="Send_GET_TEST_WRITE_DVD_PLUS_command" xml:space="preserve">
+    <value>7.- GET TEST WRITE DVD+ Befehl senden.</value>
+  </data>
+    <data name="Send_GET_VARIREC_command" xml:space="preserve">
+    <value>8.- Senden GET VARIREC-Befehl.</value>
+  </data>
+    <data name="Send_POWEREC_GET_SPEEDS_command" xml:space="preserve">
+    <value>9.- Senden POWEREC GET SPEEDS-Befehl.</value>
+  </data>
+    <data name="Send_READ_CD_DA_command" xml:space="preserve">
+    <value>10.- Senden READ CD-DA-Befehl.</value>
+  </data>
+    <data name="_11_Send_READ_DVD_RAW_command" xml:space="preserve">
+    <value>11.- Senden READ DVD (RAW)-Befehl.</value>
+  </data>
+    <data name="Send_READ_EEPROM_CD_recorders_command" xml:space="preserve">
+    <value>12.- Senden READ EEPROM (CD recorders)-Befehl.</value>
+  </data>
+    <data name="Send_READ_EEPROM_DVD_recorders_command" xml:space="preserve">
+    <value>13.- Senden READ EEPROM (DVD recorders)-Befehl.</value>
+  </data>
+    <data name="Send_READ_EEPROM_PX_708_and_PX_712_command" xml:space="preserve">
+    <value>14.- Senden READ EEPROM (PX-708 und PX-712)-Befehl.</value>
+  </data>
+    <data name="Parameters_for_GET_BOOK_BITSETTING_command" xml:space="preserve">
+    <value>Parameter für den Befehl GET BOOK BITSETTING:</value>
+  </data>
+    <data name="Dual_layer_0" xml:space="preserve">
+    <value>Doppellayer?: {0}</value>
+  </data>
+    <data name="Return_to_Plextor_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Zurück zum Plextor-Herstellerbefehlsmenü.</value>
+  </data>
+    <data name="Returning_to_Plextor_vendor_commands_menu" xml:space="preserve">
+    <value>Zurückkehren zum Plextor-Herstellerbefehlsmenü...</value>
+  </data>
+    <data name="Dual_layer" xml:space="preserve">
+    <value>Doppellayer?: </value>
+  </data>
+    <data name="Sending_GET_BOOK_BITSETTING_to_the_device" xml:space="preserve">
+    <value>Senden von GET BOOK BITSETTING an das Gerät:</value>
+  </data>
+    <data name="GET_BOOK_BITSETTING_response" xml:space="preserve">
+    <value>GET BOOK BITSETTING-Antwort:</value>
+  </data>
+    <data name="GET_BOOK_BITSETTING_sense" xml:space="preserve">
+    <value>GET BOOK BITSETTING Sense:</value>
+  </data>
+    <data name="GET_BOOK_BITSETTING_decoded_sense" xml:space="preserve">
+    <value>GET BOOK BITSETTING decodierter Sense:</value>
+  </data>
+    <data name="Sending_GET_GIGAREC_to_the_device" xml:space="preserve">
+    <value>Senden von GET GIGAREC an das Gerät:</value>
+  </data>
+    <data name="GET_GIGAREC_response" xml:space="preserve">
+    <value>GET GIGAREC-Antwort:</value>
+  </data>
+    <data name="GET_GIGAREC_sense" xml:space="preserve">
+    <value>GET GIGAREC Sense:</value>
+  </data>
+    <data name="GET_GIGAREC_decoded_sense" xml:space="preserve">
+    <value>GET GIGAREC decodierter Sense:</value>
+  </data>
+    <data name="Sending_GET_SECUREC_to_the_device" xml:space="preserve">
+    <value>Senden von GET SECUREC an das Gerät:</value>
+  </data>
+    <data name="GET_SECUREC_response" xml:space="preserve">
+    <value>GET SECUREC-Antwort:</value>
+  </data>
+    <data name="GET_SECUREC_sense" xml:space="preserve">
+    <value>GET SECUREC Sense:</value>
+  </data>
+    <data name="GET_SECUREC_decoded_sense" xml:space="preserve">
+    <value>GET SECUREC decodierter Sense:</value>
+  </data>
+    <data name="Sending_GET_SILENT_MODE_to_the_device" xml:space="preserve">
+    <value>Senden von GET SILENT MODE an das Gerät:</value>
+  </data>
+    <data name="GET_SILENT_MODE_response" xml:space="preserve">
+    <value>GET SILENT MODE-Antwort:</value>
+  </data>
+    <data name="GET_SILENT_MODE_sense" xml:space="preserve">
+    <value>GET SILENT MODE Sense:</value>
+  </data>
+    <data name="GET_SILENT_MODE_decoded_sense" xml:space="preserve">
+    <value>GET SILENT MODE decodierter Sense:</value>
+  </data>
+    <data name="Sending_GET_SINGLE_SESSION_HIDE_CD_R_to_the_device" xml:space="preserve">
+    <value>Senden von GET SINGLE-SESSION / HIDE CD-R an das Gerät:</value>
+  </data>
+    <data name="GET_SINGLE_SESSION_HIDE_CD_R_response" xml:space="preserve">
+    <value>GET SINGLE-SESSION / HIDE CD-R-Antwort:</value>
+  </data>
+    <data name="GET_SINGLE_SESSION_HIDE_CD_R_sense" xml:space="preserve">
+    <value>GET SINGLE-SESSION / HIDE CD-R Sense:</value>
+  </data>
+    <data name="GET_SINGLE_SESSION_HIDE_CD_R_decoded_sense" xml:space="preserve">
+    <value>GET SINGLE-SESSION / HIDE CD-R decodierter Sense:</value>
+  </data>
+    <data name="Sending_GET_SPEEDREAD_to_the_device" xml:space="preserve">
+    <value>Sende GET SPEEDREAD an das Gerät:</value>
+  </data>
+    <data name="GET_SPEEDREAD_response" xml:space="preserve">
+    <value>GET SPEEDREAD Antwort:</value>
+  </data>
+    <data name="GET_SPEEDREAD_sense" xml:space="preserve">
+    <value>GET SPEEDREAD Sense:</value>
+  </data>
+    <data name="GET_SPEEDREAD_decoded_sense" xml:space="preserve">
+    <value>GET SPEEDREAD decodierter Sense:</value>
+  </data>
+    <data name="Sending_GET_TEST_WRITE_DVD_Plus_to_the_device" xml:space="preserve">
+    <value>Sende GET TEST WRITE DVD+ an das Gerät:</value>
+  </data>
+    <data name="GET_TEST_WRITE_DVD_Plus_response" xml:space="preserve">
+    <value>GET TEST WRITE DVD+ Antwort:</value>
+  </data>
+    <data name="GET_TEST_WRITE_DVD_Plus_sense" xml:space="preserve">
+    <value>GET TEST WRITE DVD+ Sense:</value>
+  </data>
+    <data name="GET_TEST_WRITE_DVD_Plus_decoded_sense" xml:space="preserve">
+    <value>GET TEST WRITE DVD+ decodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_GET_VARIREC_command" xml:space="preserve">
+    <value>Parameter für den Befehl GET VARIREC:</value>
+  </data>
+    <data name="DVD_0" xml:space="preserve">
+    <value>DVD?: {0}</value>
+  </data>
+    <data name="DVD_Q" xml:space="preserve">
+    <value>DVD?: </value>
+  </data>
+    <data name="Sending_GET_VARIREC_to_the_device" xml:space="preserve">
+    <value>Sende GET VARIREC an das Gerät:</value>
+  </data>
+    <data name="GET_VARIREC_response" xml:space="preserve">
+    <value>GET VARIREC Antwort:</value>
+  </data>
+    <data name="GET_VARIREC_sense" xml:space="preserve">
+    <value>GET VARIREC Sense:</value>
+  </data>
+    <data name="GET_VARIREC_decoded_sense" xml:space="preserve">
+    <value>GET VARIREC decodierter Sense:</value>
+  </data>
+    <data name="Sending_POWEREC_GET_SPEEDS_to_the_device" xml:space="preserve">
+    <value>Sende POWEREC GET SPEEDS an das Gerät:</value>
+  </data>
+    <data name="PoweRec_is_enabled" xml:space="preserve">
+    <value>PoweRec ist aktiviert.</value>
+  </data>
+    <data name="PoweRec_is_disabled" xml:space="preserve">
+    <value>PoweRec ist deaktiviert.</value>
+  </data>
+    <data name="Speed_0" xml:space="preserve">
+    <value>Geschwindigkeit: {0}</value>
+  </data>
+    <data name="POWEREC_GET_SPEEDS_decoded_sense" xml:space="preserve">
+    <value>POWEREC GET SPEEDS decodierter Sense:</value>
+  </data>
+    <data name="POWEREC_GET_SPEEDS_sense" xml:space="preserve">
+    <value>POWEREC GET SPEEDS Sense:</value>
+  </data>
+    <data name="Sending_READ_EEPROM_to_the_device" xml:space="preserve">
+    <value>Sende READ EEPROM an das Gerät:</value>
+  </data>
+    <data name="READ_EEPROM_response" xml:space="preserve">
+    <value>READ EEPROM Antwort:</value>
+  </data>
+    <data name="READ_EEPROM_sense" xml:space="preserve">
+    <value>READ EEPROM Sense:</value>
+  </data>
+    <data name="READ_EEPROM_decoded_sense" xml:space="preserve">
+    <value>READ EEPROM decodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_EEPROM_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ EEPROM:</value>
+  </data>
+    <data name="EEPROM_block_to_read_0" xml:space="preserve">
+    <value>EEPROM-Block zu lesen: {0}</value>
+  </data>
+    <data name="EEPROM_block_size_0" xml:space="preserve">
+    <value>EEPROM-Blockgröße: {0}</value>
+  </data>
+    <data name="EEPROM_block_to_read_Q" xml:space="preserve">
+    <value>EEPROM-Block zu lesen?: </value>
+  </data>
+    <data name="EEPROM_block_size_Q" xml:space="preserve">
+    <value>EEPROM-Blockgröße?: </value>
+  </data>
+    <data name="Send_a_SCSI_Block_Command_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen SCSI-Blockbefehl an das Gerät:</value>
+  </data>
+    <data name="_1_Send_READ_6_command" xml:space="preserve">
+    <value>1.- READ (6)-Befehl senden.</value>
+  </data>
+    <data name="_2_Send_READ_10_command" xml:space="preserve">
+    <value>2.- READ (10)-Befehl senden.</value>
+  </data>
+    <data name="_3_Send_READ_12_command" xml:space="preserve">
+    <value>3.- READ (12)-Befehl senden.</value>
+  </data>
+    <data name="_4_Send_READ_16_command" xml:space="preserve">
+    <value>4.- READ (16)-Befehl senden.</value>
+  </data>
+    <data name="_5_Send_READ_LONG_10_command" xml:space="preserve">
+    <value>5.- READ LONG (10)-Befehl senden.</value>
+  </data>
+    <data name="_6_Send_READ_LONG_16_command" xml:space="preserve">
+    <value>6.- READ LONG (16)-Befehl senden.</value>
+  </data>
+    <data name="_7_Send_SEEK_6_command" xml:space="preserve">
+    <value>7.- SEEK (6)-Befehl senden.</value>
+  </data>
+    <data name="_8_Send_SEEK_10_command" xml:space="preserve">
+    <value>8.- SEEK (10)-Befehl senden.</value>
+  </data>
+    <data name="Parameters_for_READ_6_command" xml:space="preserve">
+    <value>Parameter für READ (6)-Befehl:</value>
+  </data>
+    <data name="_0_blocks_to_read" xml:space="preserve">
+    <value>{0} Blöcke zu lesen</value>
+  </data>
+    <data name="_0_bytes_expected_per_block" xml:space="preserve">
+    <value>{0} Bytes pro Block erwartet</value>
+  </data>
+    <data name="Return_to_SCSI_Block_Commands_menu" xml:space="preserve">
+    <value>0.- Zurück zum Menü SCSI-Blockbefehle.</value>
+  </data>
+    <data name="Returning_to_SCSI_Block_Commands_menu" xml:space="preserve">
+    <value>Zurückkehren zum Menü SCSI-Blockbefehle...</value>
+  </data>
+    <data name="Max_LBA_is_0_setting_to_0" xml:space="preserve">
+    <value>Max LBA ist {0}, setze auf {0}</value>
+  </data>
+    <data name="Blocks_to_read_zero_for_256_blocks" xml:space="preserve">
+    <value>Blöcke zu lesen (0 für 256 Blöcke)?: </value>
+  </data>
+    <data name="How_many_bytes_to_expect_per_block_Q" xml:space="preserve">
+    <value>Wie viele Bytes pro Block erwartet werden sollen?: </value>
+  </data>
+    <data name="Sending_READ_6_to_the_device" xml:space="preserve">
+    <value>READ (6) an das Gerät senden:</value>
+  </data>
+    <data name="READ_6_response" xml:space="preserve">
+    <value>READ (6)-Antwort:</value>
+  </data>
+    <data name="READ_6_sense" xml:space="preserve">
+    <value>READ (6)-Sense:</value>
+  </data>
+    <data name="READ_6_decoded_sense" xml:space="preserve">
+    <value>READ (6)-decodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_10_command" xml:space="preserve">
+    <value>Parameter für READ (10)-Befehl:</value>
+  </data>
+    <data name="How_to_check_protection_information_0" xml:space="preserve">
+    <value>Wie Schutzinformationen prüfen: {0}</value>
+  </data>
+    <data name="Give_lowest_cache_priority_0" xml:space="preserve">
+    <value>Niedrigste Cache-Priorität geben?: {0}</value>
+  </data>
+    <data name="Force_bypassing_cache_and_reading_from_medium_0" xml:space="preserve">
+    <value>Cache umgehen und vom Medium lesen erzwingen?: {0}</value>
+  </data>
+    <data name="Force_bypassing_cache_and_reading_from_non_volatile_cache_0" xml:space="preserve">
+    <value>Cache umgehen und aus nichtflüchtigem Cache lesen erzwingen?: {0}</value>
+  </data>
+    <data name="Group_number_0" xml:space="preserve">
+    <value>Gruppennummer: {0}</value>
+  </data>
+    <data name="Address_relative_to_current_position_Q" xml:space="preserve">
+    <value>Adresse relativ zur aktuellen Position?: </value>
+  </data>
+    <data name="How_to_check_protection_information_Q" xml:space="preserve">
+    <value>Wie prüft man die Schutzinformationen?: </value>
+  </data>
+    <data name="Give_lowest_cache_priority_Q" xml:space="preserve">
+    <value>Niedrigste Cache-Priorität vergeben?: </value>
+  </data>
+    <data name="Force_bypassing_cache_and_reading_from_medium_Q" xml:space="preserve">
+    <value>Umgehen des Caches erzwingen und vom Medium lesen?: </value>
+  </data>
+    <data name="Force_bypassing_cache_and_reading_from_non_volatile_cache_Q" xml:space="preserve">
+    <value>Umgehen des Caches erzwingen und aus nichtflüchtigem Cache lesen?: </value>
+  </data>
+    <data name="Group_number_Q" xml:space="preserve">
+    <value>Gruppennummer?: </value>
+  </data>
+    <data name="Sending_READ_10_to_the_device" xml:space="preserve">
+    <value>Sende READ (10) an das Gerät:</value>
+  </data>
+    <data name="READ_10_response" xml:space="preserve">
+    <value>READ (10)-Antwort:</value>
+  </data>
+    <data name="READ_10_sense" xml:space="preserve">
+    <value>READ (10)-Sense:</value>
+  </data>
+    <data name="READ_10_decoded_sense" xml:space="preserve">
+    <value>READ (10) dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_12_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ (12):</value>
+  </data>
+    <data name="Use_streaming_0" xml:space="preserve">
+    <value>Streaming verwenden?: {0}</value>
+  </data>
+    <data name="Use_streaming_Q" xml:space="preserve">
+    <value>Streaming verwenden?: </value>
+  </data>
+    <data name="Sending_READ_12_to_the_device" xml:space="preserve">
+    <value>Sende READ (12) an das Gerät:</value>
+  </data>
+    <data name="READ_12_response" xml:space="preserve">
+    <value>READ (12)-Antwort:</value>
+  </data>
+    <data name="READ_12_sense" xml:space="preserve">
+    <value>READ (12)-Sense:</value>
+  </data>
+    <data name="READ_12_decoded_sense" xml:space="preserve">
+    <value>READ (12) dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_16_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ (16):</value>
+  </data>
+    <data name="Sending_READ_16_to_the_device" xml:space="preserve">
+    <value>Sende READ (16) an das Gerät:</value>
+  </data>
+    <data name="READ_16_response" xml:space="preserve">
+    <value>READ (16)-Antwort:</value>
+  </data>
+    <data name="READ_16_sense" xml:space="preserve">
+    <value>READ (16)-Sense:</value>
+  </data>
+    <data name="READ_16_decoded_sense" xml:space="preserve">
+    <value>READ (16) dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_LONG_10_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ LONG (10):</value>
+  </data>
+    <data name="Try_to_error_correct_block_0" xml:space="preserve">
+    <value>Block fehlerkorrektur versuchen?: {0}</value>
+  </data>
+    <data name="Try_to_error_correct_block_Q" xml:space="preserve">
+    <value>Block fehlerkorrektur versuchen?: </value>
+  </data>
+    <data name="Sending_READ_LONG_10_to_the_device" xml:space="preserve">
+    <value>Sende READ LONG (10) an das Gerät:</value>
+  </data>
+    <data name="READ_LONG_10_response" xml:space="preserve">
+    <value>READ LONG (10)-Antwort:</value>
+  </data>
+    <data name="READ_LONG_10_sense" xml:space="preserve">
+    <value>READ LONG (10)-Sense:</value>
+  </data>
+    <data name="READ_LONG_10_decoded_sense" xml:space="preserve">
+    <value>READ LONG (10) dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_LONG_16_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ LONG (16):</value>
+  </data>
+    <data name="Sending_READ_LONG_16_to_the_device" xml:space="preserve">
+    <value>Sende READ LONG (16) an das Gerät:</value>
+  </data>
+    <data name="READ_LONG_16_response" xml:space="preserve">
+    <value>READ LONG (16)-Antwort:</value>
+  </data>
+    <data name="READ_LONG_16_sense" xml:space="preserve">
+    <value>READ LONG (16)-Sense:</value>
+  </data>
+    <data name="READ_LONG_16_decoded_sense" xml:space="preserve">
+    <value>READ LONG (16) dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_SEEK_6_command" xml:space="preserve">
+    <value>Parameter für den SEEK (6)-Befehl:</value>
+  </data>
+    <data name="Sending_SEEK_6_to_the_device" xml:space="preserve">
+    <value>SEEK (6) wird an das Gerät gesendet:</value>
+  </data>
+    <data name="SEEK_6_decoded_sense" xml:space="preserve">
+    <value>SEEK (6) dekodierter Sense:</value>
+  </data>
+    <data name="SEEK_6_sense" xml:space="preserve">
+    <value>SEEK (6)-Sense:</value>
+  </data>
+    <data name="Parameters_for_SEEK_10_command" xml:space="preserve">
+    <value>Parameter für den SEEK (10)-Befehl:</value>
+  </data>
+    <data name="Descriptor_Q" xml:space="preserve">
+    <value>Descriptor?: </value>
+  </data>
+    <data name="Sending_SEEK_10_to_the_device" xml:space="preserve">
+    <value>SEEK (10) wird an das Gerät gesendet:</value>
+  </data>
+    <data name="SEEK_10_sense" xml:space="preserve">
+    <value>SEEK (10)-Sense:</value>
+  </data>
+    <data name="Send_a_SCSI_Media_Changer_command_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen SCSI Media Changer-Befehl an das Gerät:</value>
+  </data>
+    <data name="_1_Send_READ_ATTRIBUTE_command" xml:space="preserve">
+    <value>1.- READ ATTRIBUTE-Befehl senden.</value>
+  </data>
+    <data name="Parameters_for_READ_ATTRIBUTE_command" xml:space="preserve">
+    <value>Parameter für den READ ATTRIBUTE-Befehl:</value>
+  </data>
+    <data name="Action_0" xml:space="preserve">
+    <value>Aktion: {0}</value>
+  </data>
+    <data name="Element_0" xml:space="preserve">
+    <value>Element: {0}</value>
+  </data>
+    <data name="Element_type_0" xml:space="preserve">
+    <value>Elementtyp: {0}</value>
+  </data>
+    <data name="Volume_0" xml:space="preserve">
+    <value>Medium: {0}</value>
+  </data>
+    <data name="Partition_0" xml:space="preserve">
+    <value>Partition: {0}</value>
+  </data>
+    <data name="First_attribute_0" xml:space="preserve">
+    <value>Erstes Attribut: {0}</value>
+  </data>
+    <data name="Use_cache_0" xml:space="preserve">
+    <value>Cache verwenden?: {0}</value>
+  </data>
+    <data name="Return_to_SCSI_Media_Changer_commands_menu" xml:space="preserve">
+    <value>0.- Zum SCSI Media Changer-Befehlsmenü zurückkehren.</value>
+  </data>
+    <data name="Returning_to_SCSI_Media_Changer_commands_menu" xml:space="preserve">
+    <value>Zurück zum SCSI Media Changer-Befehlsmenü...</value>
+  </data>
+    <data name="Attribute_action" xml:space="preserve">
+    <value>Attributaktion</value>
+  </data>
+    <data name="Not_a_valid_attribute_action_Press_any_key_to_continue" xml:space="preserve">
+    <value>Keine gültige Attributaktion. Beliebige Taste drücken, um fortzufahren...</value>
+  </data>
+    <data name="Element_Q" xml:space="preserve">
+    <value>Element?: </value>
+  </data>
+    <data name="Element_type_Q" xml:space="preserve">
+    <value>Elementtyp?: </value>
+  </data>
+    <data name="Volume_Q" xml:space="preserve">
+    <value>Medium?: </value>
+  </data>
+    <data name="Partition_Q" xml:space="preserve">
+    <value>Partition?: </value>
+  </data>
+    <data name="First_attribute_Q" xml:space="preserve">
+    <value>Erstes Attribut?: </value>
+  </data>
+    <data name="Use_cache_Q" xml:space="preserve">
+    <value>Cache verwenden?: </value>
+  </data>
+    <data name="Sending_READ_ATTRIBUTE_to_the_device" xml:space="preserve">
+    <value>Sende READ ATTRIBUTE an das Gerät:</value>
+  </data>
+    <data name="READ_ATTRIBUTE_response" xml:space="preserve">
+    <value>READ ATTRIBUTE Antwort:</value>
+  </data>
+    <data name="READ_ATTRIBUTE_sense" xml:space="preserve">
+    <value>READ ATTRIBUTE Sense:</value>
+  </data>
+    <data name="READ_ATTRIBUTE_decoded_sense" xml:space="preserve">
+    <value>READ ATTRIBUTE dekodierter Sense:</value>
+  </data>
+    <data name="Send_a_SCSI_Primary_Commands_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen SCSI Primary Command an das Gerät:</value>
+  </data>
+    <data name="_1_Send_INQUIRY_command" xml:space="preserve">
+    <value>1.- INQUIRY-Befehl senden.</value>
+  </data>
+    <data name="_2_Send_INQUIRY_EPVD_command" xml:space="preserve">
+    <value>2.- INQUIRY EVPD-Befehl senden.</value>
+  </data>
+    <data name="_3_Send_MODE_SENSE_6_command" xml:space="preserve">
+    <value>3.- MODE SENSE (6)-Befehl senden.</value>
+  </data>
+    <data name="_4_Send_MODE_SENSE_10_command" xml:space="preserve">
+    <value>4.- MODE SENSE (10)-Befehl senden.</value>
+  </data>
+    <data name="_5_Send_PREVENT_ALLOW_MEDIUM_REMOVAL_command" xml:space="preserve">
+    <value>5.- PREVENT ALLOW MEDIUM REMOVAL-Befehl senden.</value>
+  </data>
+    <data name="_6_SEND_READ_CAPACITY_10_command" xml:space="preserve">
+    <value>6.- READ CAPACITY (10)-Befehl senden.</value>
+  </data>
+    <data name="_7_Send_READ_CAPACITY_16_command" xml:space="preserve">
+    <value>7.- READ CAPACITY (16)-Befehl senden.</value>
+  </data>
+    <data name="_8_Send_READ_MEDIA_SERIAL_NUMBER_command" xml:space="preserve">
+    <value>8.- READ MEDIA SERIAL NUMBER-Befehl senden.</value>
+  </data>
+    <data name="_9_Send_REQUEST_SENSE_command" xml:space="preserve">
+    <value>9.- REQUEST SENSE-Befehl senden.</value>
+  </data>
+    <data name="_10_Send_TEST_UNIT_READY_command" xml:space="preserve">
+    <value>10.- TEST UNIT READY-Befehl senden.</value>
+  </data>
+    <data name="Sending_INQUIRY_to_the_device" xml:space="preserve">
+    <value>Sende INQUIRY an das Gerät:</value>
+  </data>
+    <data name="Return_to_SCSI_Primary_Commands_menu" xml:space="preserve">
+    <value>0.- Zum Menü der SCSI Primary Commands zurückkehren.</value>
+  </data>
+    <data name="Returning_to_SCSI_Primary_Commands_menu" xml:space="preserve">
+    <value>Zurück zum Menü der SCSI Primary Commands...</value>
+  </data>
+    <data name="INQUIRY_response" xml:space="preserve">
+    <value>INQUIRY Antwort:</value>
+  </data>
+    <data name="INQUIRY_decoded_response" xml:space="preserve">
+    <value>INQUIRY dekodierte Antwort:</value>
+  </data>
+    <data name="INQUIRY_sense" xml:space="preserve">
+    <value>INQUIRY Sense:</value>
+  </data>
+    <data name="INQUIRY_decoded_sense" xml:space="preserve">
+    <value>INQUIRY dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_INQUIRY_command" xml:space="preserve">
+    <value>Parameter für INQUIRY-Befehl:</value>
+  </data>
+    <data name="EVPD_page_0" xml:space="preserve">
+    <value>EVPD-Seite: {0}</value>
+  </data>
+    <data name="Page_Q" xml:space="preserve">
+    <value>Seite?: </value>
+  </data>
+    <data name="Parameters_for_MODE_SENSE_6_command" xml:space="preserve">
+    <value>Parameter für MODE SENSE (6)-Befehl:</value>
+  </data>
+    <data name="DBD_0" xml:space="preserve">
+    <value>DBD?: {0}</value>
+  </data>
+    <data name="Page_control_0" xml:space="preserve">
+    <value>Seitensteuerung: {0}</value>
+  </data>
+    <data name="Page_0" xml:space="preserve">
+    <value>Seite: {0}</value>
+  </data>
+    <data name="Subpage_0" xml:space="preserve">
+    <value>Unterseite: {0}</value>
+  </data>
+    <data name="DBD_Q" xml:space="preserve">
+    <value>DBD?: </value>
+  </data>
+    <data name="Page_control" xml:space="preserve">
+    <value>Seitensteuerung</value>
+  </data>
+    <data name="Not_a_correct_page_control_Press_any_key_to_continue" xml:space="preserve">
+    <value>Keine korrekte Seitensteuerung. Beliebige Taste drücken, um fortzusetzen...</value>
+  </data>
+    <data name="Subpage_Q" xml:space="preserve">
+    <value>Unterseite?: </value>
+  </data>
+    <data name="Sending_MODE_SENSE_6_to_the_device" xml:space="preserve">
+    <value>Sende MODE SENSE (6) an das Gerät:</value>
+  </data>
+    <data name="MODE_SENSE_6_response" xml:space="preserve">
+    <value>Antwort von MODE SENSE (6):</value>
+  </data>
+    <data name="MODE_SENSE_6_decoded_response" xml:space="preserve">
+    <value>Dekodierte Antwort von MODE SENSE (6):</value>
+  </data>
+    <data name="MODE_SENSE_6_sense" xml:space="preserve">
+    <value>Sense von MODE SENSE (6):</value>
+  </data>
+    <data name="MODE_SENSE_6_decoded_sense" xml:space="preserve">
+    <value>Dekodierter Sense von MODE SENSE (6):</value>
+  </data>
+    <data name="Parameters_for_MODE_SENSE_10_command" xml:space="preserve">
+    <value>Parameter für den Befehl MODE SENSE (10):</value>
+  </data>
+    <data name="LLBA_0" xml:space="preserve">
+    <value>LLBA?: {0}</value>
+  </data>
+    <data name="LLBA_Q" xml:space="preserve">
+    <value>LLBA?: </value>
+  </data>
+    <data name="Sending_MODE_SENSE_10_to_the_device" xml:space="preserve">
+    <value>Sende MODE SENSE (10) an das Gerät:</value>
+  </data>
+    <data name="MODE_SENSE_10_response" xml:space="preserve">
+    <value>Antwort von MODE SENSE (10):</value>
+  </data>
+    <data name="MODE_SENSE_10_decoded_response" xml:space="preserve">
+    <value>Dekodierte Antwort von MODE SENSE (10):</value>
+  </data>
+    <data name="MODE_SENSE_10_sense" xml:space="preserve">
+    <value>Sense von MODE SENSE (10):</value>
+  </data>
+    <data name="MODE_SENSE_10_decoded_sense" xml:space="preserve">
+    <value>Dekodierter Sense von MODE SENSE (10):</value>
+  </data>
+    <data name="Mode_0" xml:space="preserve">
+    <value>Modus: {0}</value>
+  </data>
+    <data name="Mode" xml:space="preserve">
+    <value>Modus</value>
+  </data>
+    <data name="Not_a_correct_mode_Press_any_key_to_continue" xml:space="preserve">
+    <value>Kein korrekter Modus. Beliebige Taste drücken, um fortzusetzen...</value>
+  </data>
+    <data name="Parameters_for_READ_CAPACITY_10_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ CAPACITY (10):</value>
+  </data>
+    <data name="Relative_address_0" xml:space="preserve">
+    <value>Relative Adresse?: {0}</value>
+  </data>
+    <data name="Partial_capacity_0" xml:space="preserve">
+    <value>Partielle Kapazität?: {0}</value>
+  </data>
+    <data name="Partial_capacity_Q" xml:space="preserve">
+    <value>Partielle Kapazität?: </value>
+  </data>
+    <data name="Sending_READ_CAPACITY_10_to_the_device" xml:space="preserve">
+    <value>Sende READ CAPACITY (10) an das Gerät:</value>
+  </data>
+    <data name="READ_CAPACITY_10_response" xml:space="preserve">
+    <value>Antwort von READ CAPACITY (10):</value>
+  </data>
+    <data name="READ_CAPACITY_10_sense" xml:space="preserve">
+    <value>Sense von READ CAPACITY (10):</value>
+  </data>
+    <data name="READ_CAPACITY_10_decoded_sense" xml:space="preserve">
+    <value>Dekodierter Sense von READ CAPACITY (10):</value>
+  </data>
+    <data name="Parameters_for_READ_CAPACITY_16_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ CAPACITY (16):</value>
+  </data>
+    <data name="Sending_READ_CAPACITY_16_to_the_device" xml:space="preserve">
+    <value>Sende READ CAPACITY (16) an das Gerät:</value>
+  </data>
+    <data name="READ_CAPACITY_16_response" xml:space="preserve">
+    <value>READ CAPACITY (16) Antwort:</value>
+  </data>
+    <data name="READ_CAPACITY_16_sense" xml:space="preserve">
+    <value>READ CAPACITY (16) Sense:</value>
+  </data>
+    <data name="READ_CAPACITY_16_decoded_sense" xml:space="preserve">
+    <value>READ CAPACITY (16) dekodierter Sense:</value>
+  </data>
+    <data name="Sending_READ_MEDIA_SERIAL_NUMBER_to_the_device" xml:space="preserve">
+    <value>Sende READ MEDIA SERIAL NUMBER an das Gerät:</value>
+  </data>
+    <data name="READ_MEDIA_SERIAL_NUMBER_response" xml:space="preserve">
+    <value>READ MEDIA SERIAL NUMBER Antwort:</value>
+  </data>
+    <data name="READ_MEDIA_SERIAL_NUMBER_sense" xml:space="preserve">
+    <value>READ MEDIA SERIAL NUMBER Sense:</value>
+  </data>
+    <data name="READ_MEDIA_SERIAL_NUMBER_decoded_sense" xml:space="preserve">
+    <value>READ MEDIA SERIAL NUMBER dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_REQUEST_SENSE_command" xml:space="preserve">
+    <value>Parameter für den Befehl REQUEST SENSE:</value>
+  </data>
+    <data name="Sending_REQUEST_SENSE_to_the_device" xml:space="preserve">
+    <value>Sende REQUEST SENSE an das Gerät:</value>
+  </data>
+    <data name="REQUEST_SENSE_decoded_sense" xml:space="preserve">
+    <value>REQUEST SENSE dekodierter Sense:</value>
+  </data>
+    <data name="REQUEST_SENSE_sense" xml:space="preserve">
+    <value>REQUEST SENSE Sense:</value>
+  </data>
+    <data name="Sending_TEST_UNIT_READY_to_the_device" xml:space="preserve">
+    <value>Sende TEST UNIT READY an das Gerät:</value>
+  </data>
+    <data name="TEST_UNIT_READY_decoded_sense" xml:space="preserve">
+    <value>TEST UNIT READY dekodierter Sense:</value>
+  </data>
+    <data name="TEST_UNIT_READY_sense" xml:space="preserve">
+    <value>TEST UNIT READY Sense:</value>
+  </data>
+    <data name="Send_a_SCSI_Streaming_Command_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen SCSI-Streaming-Befehl an das Gerät:</value>
+  </data>
+    <data name="_1_Send_LOAD_UNLOAD_command" xml:space="preserve">
+    <value>1.- Sende LOAD UNLOAD Befehl.</value>
+  </data>
+    <data name="_2_Send_LOCATE_10_command" xml:space="preserve">
+    <value>2.- Sende LOCATE (10) Befehl.</value>
+  </data>
+    <data name="_3_Send_LOCATE_16_command" xml:space="preserve">
+    <value>3.- Sende LOCATE (16) Befehl.</value>
+  </data>
+    <data name="_4_Send_READ_6_command" xml:space="preserve">
+    <value>4.- Sende READ (6) Befehl.</value>
+  </data>
+    <data name="_5_Send_READ_16_command" xml:space="preserve">
+    <value>5.- Sende READ (16) Befehl.</value>
+  </data>
+    <data name="_6_Send_READ_BLOCK_LIMITS_command" xml:space="preserve">
+    <value>6.- Sende READ BLOCK LIMITS Befehl.</value>
+  </data>
+    <data name="_7_Send_READ_POSITION_command" xml:space="preserve">
+    <value>7.- Sende READ POSITION Befehl.</value>
+  </data>
+    <data name="_8_Send_READ_REVERSE_6_command" xml:space="preserve">
+    <value>8.- Sende READ REVERSE (6) Befehl.</value>
+  </data>
+    <data name="_9_Send_READ_REVERSE_16_command" xml:space="preserve">
+    <value>9.- Sende READ REVERSE (16) Befehl.</value>
+  </data>
+    <data name="_10_Send_RECOVER_BUFFERED_DATA_command" xml:space="preserve">
+    <value>10.- Sende RECOVER BUFFERED DATA Befehl.</value>
+  </data>
+    <data name="_11_Send_REPORT_DENSITY_SUPPORT_command" xml:space="preserve">
+    <value>11.- Sende REPORT DENSITY SUPPORT Befehl.</value>
+  </data>
+    <data name="_12_Send_REWIND_command" xml:space="preserve">
+    <value>12.- Sende REWIND Befehl.</value>
+  </data>
+    <data name="_13_Send_SPACE_command" xml:space="preserve">
+    <value>13.- Sende SPACE Befehl.</value>
+  </data>
+    <data name="_14_Send_TRACK_SELECT_command" xml:space="preserve">
+    <value>14.- Sende TRACK SELECT Befehl.</value>
+  </data>
+    <data name="Parameters_for_LOAD_UNLOAD_command" xml:space="preserve">
+    <value>Parameter für den Befehl LOAD UNLOAD:</value>
+  </data>
+    <data name="Load_0" xml:space="preserve">
+    <value>Laden?: {0}</value>
+  </data>
+    <data name="Retense_0" xml:space="preserve">
+    <value>Zurückhalten?: {0}</value>
+  </data>
+    <data name="End_of_tape_0" xml:space="preserve">
+    <value>Ende des Bandes?: {0}</value>
+  </data>
+    <data name="Hold_0" xml:space="preserve">
+    <value>Halten?: {0}</value>
+  </data>
+    <data name="Return_to_SCSI_Streaming_Commands_menu" xml:space="preserve">
+    <value>0.- Rückkehr zum Menü SCSI Streaming Befehle.</value>
+  </data>
+    <data name="Returning_to_SCSI_Streaming_Commands_menu" xml:space="preserve">
+    <value>Zurück zum Menü SCSI Streaming Befehle...</value>
+  </data>
+    <data name="Load_Q" xml:space="preserve">
+    <value>Laden?: </value>
+  </data>
+    <data name="Retense_Q" xml:space="preserve">
+    <value>Zurückhalten?: </value>
+  </data>
+    <data name="End_of_tape_Q" xml:space="preserve">
+    <value>Ende des Bandes?: </value>
+  </data>
+    <data name="Hold_Q" xml:space="preserve">
+    <value>Halten?: </value>
+  </data>
+    <data name="Sending_LOAD_UNLOAD_to_the_device" xml:space="preserve">
+    <value>Sende LOAD UNLOAD an das Gerät:</value>
+  </data>
+    <data name="LOAD_UNLOAD_decoded_sense" xml:space="preserve">
+    <value>LOAD UNLOAD dekodierter Sense:</value>
+  </data>
+    <data name="LOAD_UNLOAD_sense" xml:space="preserve">
+    <value>LOAD UNLOAD Sense:</value>
+  </data>
+    <data name="Parameters_for_LOCATE_10_command" xml:space="preserve">
+    <value>Parameter für den Befehl LOCATE (10):</value>
+  </data>
+    <data name="Locate_block_0" xml:space="preserve">
+    <value>Block lokalisieren?: {0}</value>
+  </data>
+    <data name="Change_partition_0" xml:space="preserve">
+    <value>Partition ändern?: {0}</value>
+  </data>
+    <data name="Block_0" xml:space="preserve">
+    <value>Block: {0}</value>
+  </data>
+    <data name="Object_0" xml:space="preserve">
+    <value>Objekt: {0}</value>
+  </data>
+    <data name="Change_partition_Q" xml:space="preserve">
+    <value>Partition ändern?: </value>
+  </data>
+    <data name="Block_Q" xml:space="preserve">
+    <value>Block?: </value>
+  </data>
+    <data name="Object_Q" xml:space="preserve">
+    <value>Objekt?: </value>
+  </data>
+    <data name="Sending_LOCATE_10_to_the_device" xml:space="preserve">
+    <value>Sende LOCATE (10) an das Gerät:</value>
+  </data>
+    <data name="LOCATE_10_decoded_sense" xml:space="preserve">
+    <value>LOCATE (10) dekodierter Sense:</value>
+  </data>
+    <data name="LOCATE_10_sense" xml:space="preserve">
+    <value>LOCATE (10) Sense:</value>
+  </data>
+    <data name="Parameters_for_LOCATE_16_command" xml:space="preserve">
+    <value>Parameter für den Befehl LOCATE (16):</value>
+  </data>
+    <data name="Object_type_0" xml:space="preserve">
+    <value>Objekttyp: {0}</value>
+  </data>
+    <data name="Explicit_identifier_0" xml:space="preserve">
+    <value>Expliziter Bezeichner?: {0}</value>
+  </data>
+    <data name="Object_identifier_0" xml:space="preserve">
+    <value>Objektbezeichner: {0}</value>
+  </data>
+    <data name="Object_type" xml:space="preserve">
+    <value>Objekttyp</value>
+  </data>
+    <data name="Explicit_identifier_Q" xml:space="preserve">
+    <value>Expliziter Bezeichner?: </value>
+  </data>
+    <data name="Identifier" xml:space="preserve">
+    <value>Bezeichner</value>
+  </data>
+    <data name="Sending_LOCATE_16_to_the_device" xml:space="preserve">
+    <value>Sende LOCATE (16) an das Gerät:</value>
+  </data>
+    <data name="LOCATE_16_decoded_sense" xml:space="preserve">
+    <value>LOCATE (16) dekodierter Sense:</value>
+  </data>
+    <data name="LOCATE_16_sense" xml:space="preserve">
+    <value>LOCATE (16) Sense:</value>
+  </data>
+    <data name="Fixed_block_size_0" xml:space="preserve">
+    <value>Feste Blockgröße?: {0}</value>
+  </data>
+    <data name="Will_read_0_blocks" xml:space="preserve">
+    <value>Es werden {0} Blöcke gelesen</value>
+  </data>
+    <data name="Will_read_0_bytes" xml:space="preserve">
+    <value>Es werden {0} Bytes gelesen</value>
+  </data>
+    <data name="Suppress_length_indicator_0" xml:space="preserve">
+    <value>Längenanzeige unterdrücken?: {0}</value>
+  </data>
+    <data name="Fixed_block_size_Q" xml:space="preserve">
+    <value>Feste Blockgröße?: </value>
+  </data>
+    <data name="How_many_blocks_to_read_Q" xml:space="preserve">
+    <value>Wie viele Blöcke sollen gelesen werden?: </value>
+  </data>
+    <data name="How_many_bytes_to_read_Q" xml:space="preserve">
+    <value>Wie viele Bytes sollen gelesen werden?: </value>
+  </data>
+    <data name="Max_number_of_blocks_is_0_setting_to_0" xml:space="preserve">
+    <value>Maximale Anzahl von Blöcken ist {0}, setze auf {0}</value>
+  </data>
+    <data name="Max_number_of_bytes_is_0_setting_to_0" xml:space="preserve">
+    <value>Maximale Anzahl von Bytes ist {0}, setze auf {0}</value>
+  </data>
+    <data name="Suppress_length_indicator_Q" xml:space="preserve">
+    <value>Längenanzeige unterdrücken?: </value>
+  </data>
+    <data name="Will_read_0_objects" xml:space="preserve">
+    <value>Es werden {0} Objekte gelesen</value>
+  </data>
+    <data name="_0_bytes_expected_per_object" xml:space="preserve">
+    <value>{0} Bytes pro Objekt erwartet</value>
+  </data>
+    <data name="Read_object_0_from_partition_1" xml:space="preserve">
+    <value>Objekt {0} aus Partition {1} lesen</value>
+  </data>
+    <data name="How_many_objects_to_read_Q" xml:space="preserve">
+    <value>Wie viele Objekte sollen gelesen werden?: </value>
+  </data>
+    <data name="How_many_bytes_to_expect_per_object_Q" xml:space="preserve">
+    <value>Wie viele Bytes pro Objekt erwartet werden?: </value>
+  </data>
+    <data name="Object_identifier_Q" xml:space="preserve">
+    <value>Objektbezeichner?: </value>
+  </data>
+    <data name="Sending_READ_BLOCK_LIMITS_to_the_device" xml:space="preserve">
+    <value>Sende READ BLOCK LIMITS an das Gerät:</value>
+  </data>
+    <data name="READ_BLOCK_LIMITS_response" xml:space="preserve">
+    <value>READ BLOCK LIMITS Antwort:</value>
+  </data>
+    <data name="READ_BLOCK_LIMITS_decoded_response" xml:space="preserve">
+    <value>READ BLOCK LIMITS dekodierte Antwort:</value>
+  </data>
+    <data name="READ_BLOCK_LIMITS_sense" xml:space="preserve">
+    <value>READ BLOCK LIMITS Sense:</value>
+  </data>
+    <data name="READ_BLOCK_LIMITS_decoded_sense" xml:space="preserve">
+    <value>READ BLOCK LIMITS dekodierter Sense:</value>
+  </data>
+    <data name="Response_form_0" xml:space="preserve">
+    <value>Antwortform: {0}</value>
+  </data>
+    <data name="Response_form" xml:space="preserve">
+    <value>Antwortform</value>
+  </data>
+    <data name="Available_values_0_1_2_3_4_5_6_7_8" xml:space="preserve">
+    <value>Verfügbare Werte: {0} {1} {2} {3} {4} {5} {6} {7} {8}</value>
+  </data>
+    <data name="Not_a_correct_response_form_Press_any_key_to_continue" xml:space="preserve">
+    <value>Keine korrekte Antwortform. Beliebige Taste drücken, um fortzufahren...</value>
+  </data>
+    <data name="Sending_READ_POSITION_to_the_device" xml:space="preserve">
+    <value>Sende READ POSITION an das Gerät:</value>
+  </data>
+    <data name="READ_POSITION_decoded_sense" xml:space="preserve">
+    <value>READ POSITION dekodierter Sense:</value>
+  </data>
+    <data name="READ_POSITION_sense" xml:space="preserve">
+    <value>READ POSITION Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_REVERSE_6_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ REVERSE (6):</value>
+  </data>
+    <data name="Drive_should_unreverse_bytes_0" xml:space="preserve">
+    <value>Soll das Laufwerk Bytes zurückdrehen?: {0}</value>
+  </data>
+    <data name="Drive_should_unreverse_bytes_Q" xml:space="preserve">
+    <value>Soll das Laufwerk Bytes zurückdrehen?: </value>
+  </data>
+    <data name="Sending_READ_REVERSE_6_to_the_device" xml:space="preserve">
+    <value>Sende READ REVERSE (6) an das Gerät:</value>
+  </data>
+    <data name="READ_REVERSE_6_response" xml:space="preserve">
+    <value>READ REVERSE (6) Antwort:</value>
+  </data>
+    <data name="READ_REVERSE_6_sense" xml:space="preserve">
+    <value>READ REVERSE (6) Sense:</value>
+  </data>
+    <data name="READ_REVERSE_6_decoded_sense" xml:space="preserve">
+    <value>READ REVERSE (6) dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_READ_REVERSE_16_command" xml:space="preserve">
+    <value>Parameter für den Befehl READ REVERSE (16):</value>
+  </data>
+    <data name="Sending_READ_REVERSE_16_to_the_device" xml:space="preserve">
+    <value>Sende READ REVERSE (16) an das Gerät:</value>
+  </data>
+    <data name="READ_REVERSE_16_response" xml:space="preserve">
+    <value>READ REVERSE (16) Antwort:</value>
+  </data>
+    <data name="READ_REVERSE_16_sense" xml:space="preserve">
+    <value>READ REVERSE (16) Sense:</value>
+  </data>
+    <data name="READ_REVERSE_16_decoded_sense" xml:space="preserve">
+    <value>READ REVERSE (16) dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_RECOVER_BUFFERED_DATA_command" xml:space="preserve">
+    <value>Parameter für den Befehl RECOVER BUFFERED DATA:</value>
+  </data>
+    <data name="Sending_RECOVER_BUFFERED_DATA_to_the_device" xml:space="preserve">
+    <value>Sende RECOVER BUFFERED DATA an das Gerät:</value>
+  </data>
+    <data name="RECOVER_BUFFERED_DATA_response" xml:space="preserve">
+    <value>RECOVER BUFFERED DATA Antwort:</value>
+  </data>
+    <data name="RECOVER_BUFFERED_DATA_sense" xml:space="preserve">
+    <value>RECOVER BUFFERED DATA Sense:</value>
+  </data>
+    <data name="RECOVER_BUFFERED_DATA_decoded_sense" xml:space="preserve">
+    <value>RECOVER BUFFERED DATA dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_REPORT_DENSITY_SUPPORT_command" xml:space="preserve">
+    <value>Parameter für den Befehl REPORT DENSITY SUPPORT:</value>
+  </data>
+    <data name="Report_about_medium_types_0" xml:space="preserve">
+    <value>Bericht über Medientypen?: {0}</value>
+  </data>
+    <data name="Report_about_current_medium_0" xml:space="preserve">
+    <value>Bericht über aktuelles Medium?: {0}</value>
+  </data>
+    <data name="Report_about_medium_types_Q" xml:space="preserve">
+    <value>Bericht über Medientypen?: </value>
+  </data>
+    <data name="Report_about_current_medium_Q" xml:space="preserve">
+    <value>Bericht über aktuelles Medium?: </value>
+  </data>
+    <data name="Sending_REPORT_DENSITY_SUPPORT_to_the_device" xml:space="preserve">
+    <value>Sende REPORT DENSITY SUPPORT an das Gerät:</value>
+  </data>
+    <data name="REPORT_DENSITY_SUPPORT_response" xml:space="preserve">
+    <value>REPORT DENSITY SUPPORT Antwort:</value>
+  </data>
+    <data name="REPORT_DENSITY_SUPPORT_decoded_buffer" xml:space="preserve">
+    <value>REPORT DENSITY SUPPORT dekodierter Puffer:</value>
+  </data>
+    <data name="REPORT_DENSITY_SUPPORT_sense" xml:space="preserve">
+    <value>REPORT DENSITY SUPPORT Sense:</value>
+  </data>
+    <data name="REPORT_DENSITY_SUPPORT_decoded_sense" xml:space="preserve">
+    <value>REPORT DENSITY SUPPORT dekodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_REWIND_command" xml:space="preserve">
+    <value>Parameter für den REWIND-Befehl:</value>
+  </data>
+    <data name="Sending_REWIND_to_the_device" xml:space="preserve">
+    <value>Sende REWIND an das Gerät:</value>
+  </data>
+    <data name="REWIND_decoded_sense" xml:space="preserve">
+    <value>REWIND dekodierter Sense:</value>
+  </data>
+    <data name="REWIND_sense" xml:space="preserve">
+    <value>REWIND Sense:</value>
+  </data>
+    <data name="Parameters_for_SPACE_command" xml:space="preserve">
+    <value>Parameter für den SPACE-Befehl:</value>
+  </data>
+    <data name="What_to_space_0" xml:space="preserve">
+    <value>Was zu spacen: {0}</value>
+  </data>
+    <data name="How_many_0" xml:space="preserve">
+    <value>Wie viele: {0}</value>
+  </data>
+    <data name="What_to_space" xml:space="preserve">
+    <value>Was zu spacen</value>
+  </data>
+    <data name="Not_a_correct_space_type_Press_any_key_to_continue" xml:space="preserve">
+    <value>Kein korrekter Space-Typ. Beliebige Taste drücken, um fortzufahren...</value>
+  </data>
+    <data name="How_many_negative_for_reverse_Q" xml:space="preserve">
+    <value>Wie viele (negativ für Rückwärtslauf)?: </value>
+  </data>
+    <data name="Sending_SPACE_to_the_device" xml:space="preserve">
+    <value>Sende SPACE an das Gerät:</value>
+  </data>
+    <data name="SPACE_decoded_sense" xml:space="preserve">
+    <value>SPACE dekodierter Sense:</value>
+  </data>
+    <data name="SPACE_sense" xml:space="preserve">
+    <value>SPACE Sense:</value>
+  </data>
+    <data name="Parameters_for_TRACK_SELECT_command" xml:space="preserve">
+    <value>Parameter für den TRACK SELECT-Befehl:</value>
+  </data>
+    <data name="Track_0" xml:space="preserve">
+    <value>Spur: {0}</value>
+  </data>
+    <data name="Track_Q" xml:space="preserve">
+    <value>Spur?: </value>
+  </data>
+    <data name="Sending_TRACK_SELECT_to_the_device" xml:space="preserve">
+    <value>Sende TRACK SELECT an das Gerät:</value>
+  </data>
+    <data name="TRACK_SELECT_decoded_sense" xml:space="preserve">
+    <value>TRACK SELECT dekodierter Sense:</value>
+  </data>
+    <data name="TRACK_SELECT_sense" xml:space="preserve">
+    <value>TRACK SELECT Sense:</value>
+  </data>
+    <data name="Send_a_SyQuest_vendor_command_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen SyQuest-Herstellerbefehl an das Gerät:</value>
+  </data>
+    <data name="_3_Send_READ_LONG_6_command" xml:space="preserve">
+    <value>3.- READ LONG (6) Befehl senden.</value>
+  </data>
+    <data name="_4_Send_READ_LONG_10_command" xml:space="preserve">
+    <value>4.- READ LONG (10) Befehl senden.</value>
+  </data>
+    <data name="_5_Send_READ_RESET_USAGE_COUNTER_command" xml:space="preserve">
+    <value>5.- READ/RESET USAGE COUNTER Befehl senden.</value>
+  </data>
+    <data name="Parameters_for_READ_LONG_6_command" xml:space="preserve">
+    <value>Parameter für den READ LONG (6)-Befehl:</value>
+  </data>
+    <data name="Inhibit_DMA_0" xml:space="preserve">
+    <value>DMA inhibieren?: {0}</value>
+  </data>
+    <data name="Return_to_SyQuest_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Zurück zum SyQuest-Herstellerbefehle-Menü.</value>
+  </data>
+    <data name="Returning_to_SyQuest_vendor_commands_menu" xml:space="preserve">
+    <value>Zurück zum SyQuest-Herstellerbefehle-Menü...</value>
+  </data>
+    <data name="Inhibit_DMA_Q" xml:space="preserve">
+    <value>DMA inhibieren?: </value>
+  </data>
+    <data name="Sending_READ_LONG_6_to_the_device" xml:space="preserve">
+    <value>Sende READ LONG (6) an das Gerät:</value>
+  </data>
+    <data name="READ_LONG_6_response" xml:space="preserve">
+    <value>READ LONG (6) Antwort:</value>
+  </data>
+    <data name="READ_LONG_6_sense" xml:space="preserve">
+    <value>READ LONG (6) Sense:</value>
+  </data>
+    <data name="READ_LONG_6_decoded_sense" xml:space="preserve">
+    <value>READ LONG (6) decodierter Sense:</value>
+  </data>
+    <data name="Ejecting_disc" xml:space="preserve">
+    <value>Disc wird ausgeworfen...</value>
+  </data>
+    <data name="Please_insert_trap_disc_inside" xml:space="preserve">
+    <value>Bitte legen Sie die Trapp-Disc ein...</value>
+  </data>
+    <data name="Sending_READ_FULL_TOC_to_the_device" xml:space="preserve">
+    <value>Sende READ FULL TOC an das Gerät:</value>
+  </data>
+    <data name="READ_FULL_TOC_failed" xml:space="preserve">
+    <value>READ FULL TOC fehlgeschlagen...</value>
+  </data>
+    <data name="Could_not_decode_TOC" xml:space="preserve">
+    <value>TOC konnte nicht decodiert werden...</value>
+  </data>
+    <data name="Cannot_find_lead_out" xml:space="preserve">
+    <value>Lead-out kann nicht gefunden werden...</value>
+  </data>
+    <data name="Trap_disc_shows_0_sectors" xml:space="preserve">
+    <value>Trapp-Disc zeigt {0} Sektoren...</value>
+  </data>
+    <data name="Trap_disc_doesnt_have_enough_sectors" xml:space="preserve">
+    <value>Trapp-Disc hat nicht genug Sektoren...</value>
+  </data>
+    <data name="Stopping_motor" xml:space="preserve">
+    <value>Motor wird gestoppt...</value>
+  </data>
+    <data name="Please_MANUALLY_get_the_trap_disc_out_and_put_the_GD_ROM_disc_inside" xml:space="preserve">
+    <value>Bitte holen Sie die Trapp-Disc MANUELL heraus und legen Sie die GD-ROM-Disc ein...</value>
+  </data>
+    <data name="Waiting_5_seconds" xml:space="preserve">
+    <value>Warte 5 Sekunden...</value>
+  </data>
+    <data name="Lead_out_has_changed_this_drive_does_not_support_hot_swapping_discs" xml:space="preserve">
+    <value>Lead-out hat sich geändert, dieses Laufwerk unterstützt kein Hot-Swapping von Discs...</value>
+  </data>
+    <data name="Reading_LBA_zero" xml:space="preserve">
+    <value>Lese LBA 0... </value>
+  </data>
+    <data name="FAIL" xml:space="preserve">
+    <value>FEHLER!</value>
+  </data>
+    <data name="Success" xml:space="preserve">
+    <value>Erfolg!</value>
+  </data>
+    <data name="Reading_LBA_100000" xml:space="preserve">
+    <value>Lese LBA 100000... </value>
+  </data>
+    <data name="Reading_LBA_zero_as_audio_scrambled" xml:space="preserve">
+    <value>Lese LBA 0 als Audio (verwirrt)... </value>
+  </data>
+    <data name="Reading_LBA_50000" xml:space="preserve">
+    <value>Lese LBA 50000... </value>
+  </data>
+    <data name="Reading_LBA_450000" xml:space="preserve">
+    <value>Lese LBA 450000... </value>
+  </data>
+    <data name="Reading_LBA_400000" xml:space="preserve">
+    <value>Lese LBA 400000... </value>
+  </data>
+    <data name="Reading_LBA_45000" xml:space="preserve">
+    <value>Lese LBA 45000... </value>
+  </data>
+    <data name="Reading_LBA_44990" xml:space="preserve">
+    <value>Lese LBA 44990... </value>
+  </data>
+    <data name="Device_cannot_read_HD_area" xml:space="preserve">
+    <value>Gerät kann HD-Bereich nicht lesen.</value>
+  </data>
+    <data name="Device_can_read_HD_area" xml:space="preserve">
+    <value>Gerät kann HD-Bereich lesen.</value>
+  </data>
+    <data name="LBA_zero_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 0 Sense ist {0}, Puffer ist {1}, Sense-Puffer ist {2}.</value>
+  </data>
+    <data name="empty" xml:space="preserve">
+    <value>leer</value>
+  </data>
+    <data name="_0_bytes" xml:space="preserve">
+    <value>{0} Bytes</value>
+  </data>
+    <data name="LBA_zero_scrambled_sense_is_0_buffer_is_1_sense_buffer_is_2_" xml:space="preserve">
+    <value>LBA 0 (verwirrt) Sense ist {0}, Puffer ist {1}, Sense-Puffer ist {2}.</value>
+  </data>
+    <data name="LBA_44990_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 44990 Sense ist {0}, Puffer ist {1}, Sense-Puffer ist {2}.</value>
+  </data>
+    <data name="LBA_45000_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 45000 Sense ist {0}, Puffer ist {1}, Sense-Puffer ist {2}.</value>
+  </data>
+    <data name="LBA_50000_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 50000 Sense ist {0}, Puffer ist {1}, Sense-Puffer ist {2}.</value>
+  </data>
+    <data name="LBA_100000_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 100000 Sense ist {0}, Puffer ist {1}, Sense-Puffer ist {2}.</value>
+  </data>
+    <data name="LBA_400000_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 400000 Sense ist {0}, Puffer ist {1}, Sense-Puffer ist {2}.</value>
+  </data>
+    <data name="LBA_450000_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 450000 Sense ist {0}, Puffer ist {1}, Sense-Puffer ist {2}.</value>
+  </data>
+    <data name="_1_Print_LBA_zero_buffer" xml:space="preserve">
+    <value>1.- LBA 0-Puffer anzeigen.</value>
+  </data>
+    <data name="_2_Print_LBA_zero_sense_buffer" xml:space="preserve">
+    <value>2.- LBA 0-Sense-Puffer anzeigen.</value>
+  </data>
+    <data name="_3_Decode_LBA_zero_sense_buffer" xml:space="preserve">
+    <value>3.- LBA 0-Sense-Puffer dekodieren.</value>
+  </data>
+    <data name="_4_Print_LBA_zero_scrambled_buffer" xml:space="preserve">
+    <value>4.- LBA 0-(verwirrt)-Puffer anzeigen.</value>
+  </data>
+    <data name="_5_Print_LBA_zero_scrambled_sense_buffer" xml:space="preserve">
+    <value>5.- LBA 0-(verwirrt)-Sense-Puffer anzeigen.</value>
+  </data>
+    <data name="_6_Decode_LBA_zero_scrambled_sense_buffer" xml:space="preserve">
+    <value>6.- LBA 0-(verwirrt)-Sense-Puffer dekodieren.</value>
+  </data>
+    <data name="_7_Print_LBA_44990_buffer" xml:space="preserve">
+    <value>7.- LBA 44990-Puffer anzeigen.</value>
+  </data>
+    <data name="_8_Print_LBA_44990_sense_buffer" xml:space="preserve">
+    <value>8.- LBA 44990-Sense-Puffer anzeigen.</value>
+  </data>
+    <data name="_9_Decode_LBA_44990_sense_buffer" xml:space="preserve">
+    <value>9.- LBA 44990-Sense-Puffer dekodieren.</value>
+  </data>
+    <data name="_10_Print_LBA_45000_buffer" xml:space="preserve">
+    <value>10.- LBA 45000-Puffer anzeigen.</value>
+  </data>
+    <data name="_11_Print_LBA_45000_sense_buffer" xml:space="preserve">
+    <value>11.- LBA 45000-Sense-Puffer anzeigen.</value>
+  </data>
+    <data name="_12_Decode_LBA_45000_sense_buffer" xml:space="preserve">
+    <value>12.- LBA 45000-Sense-Puffer dekodieren.</value>
+  </data>
+    <data name="_13_Print_LBA_50000_buffer" xml:space="preserve">
+    <value>13.- LBA 50000-Puffer anzeigen.</value>
+  </data>
+    <data name="_14_Print_LBA_50000_sense_buffer" xml:space="preserve">
+    <value>14.- LBA 50000-Sense-Puffer anzeigen.</value>
+  </data>
+    <data name="_15_Decode_LBA_50000_sense_buffer" xml:space="preserve">
+    <value>15.- LBA 50000-Sense-Puffer dekodieren.</value>
+  </data>
+    <data name="_16_Print_LBA_100000_buffer" xml:space="preserve">
+    <value>16.- LBA 100000-Puffer anzeigen.</value>
+  </data>
+    <data name="_17_Print_LBA_100000_sense_buffer" xml:space="preserve">
+    <value>17.- LBA 100000-Sense-Puffer anzeigen.</value>
+  </data>
+    <data name="_18_Decode_LBA_100000_sense_buffer" xml:space="preserve">
+    <value>18.- LBA 100000-Sense-Puffer dekodieren.</value>
+  </data>
+    <data name="_19_Print_LBA_400000_buffer" xml:space="preserve">
+    <value>19.- LBA 400000-Puffer anzeigen.</value>
+  </data>
+    <data name="_20_Print_LBA_400000_sense_buffer" xml:space="preserve">
+    <value>20.- LBA 400000-Sense-Puffer anzeigen.</value>
+  </data>
+    <data name="_21_Decode_LBA_400000_sense_buffer" xml:space="preserve">
+    <value>21.- LBA 400000-Sense-Puffer dekodieren.</value>
+  </data>
+    <data name="_22_Print_LBA_450000_buffer" xml:space="preserve">
+    <value>22.- LBA 450000-Puffer anzeigen.</value>
+  </data>
+    <data name="_23_Print_LBA_450000_sense_buffer" xml:space="preserve">
+    <value>23.- LBA 450000-Sense-Puffer anzeigen.</value>
+  </data>
+    <data name="_24_Decode_LBA_450000_sense_buffer" xml:space="preserve">
+    <value>24.- LBA 450000-Sense-Puffer dekodieren.</value>
+  </data>
+    <data name="_25_Send_command_again" xml:space="preserve">
+    <value>25.- Befehl erneut senden.</value>
+  </data>
+    <data name="Return_to_special_SCSI_MultiMedia_Commands_menu" xml:space="preserve">
+    <value>0.- Zum Spezial-SCSI-Multimedia-Befehle-Menü zurückkehren.</value>
+  </data>
+    <data name="Returning_to_special_SCSI_MultiMedia_Commands_menu" xml:space="preserve">
+    <value>Zurück zum Spezial-SCSI-Multimedia-Befehle-Menü...</value>
+  </data>
+    <data name="LBA_zero_response" xml:space="preserve">
+    <value>LBA 0 Antwort:</value>
+  </data>
+    <data name="LBA_zero_sense" xml:space="preserve">
+    <value>LBA 0 Sense:</value>
+  </data>
+    <data name="LBA_zero_decoded_sense" xml:space="preserve">
+    <value>LBA 0 dekodierter Sense:</value>
+  </data>
+    <data name="LBA_zero_scrambled_response" xml:space="preserve">
+    <value>LBA 0 (scrambled) Antwort:</value>
+  </data>
+    <data name="LBA_zero_scrambled_sense" xml:space="preserve">
+    <value>LBA 0 (scrambled) Sense:</value>
+  </data>
+    <data name="LBA_zero_scrambled_decoded_sense" xml:space="preserve">
+    <value>LBA 0 (scrambled) dekodierter Sense:</value>
+  </data>
+    <data name="LBA_44990_response" xml:space="preserve">
+    <value>LBA 44990 Antwort:</value>
+  </data>
+    <data name="LBA_44990_sense" xml:space="preserve">
+    <value>LBA 44990 Sense:</value>
+  </data>
+    <data name="LBA_44990_decoded_sense" xml:space="preserve">
+    <value>LBA 44990 dekodierter Sense:</value>
+  </data>
+    <data name="LBA_45000_response" xml:space="preserve">
+    <value>LBA 45000 Antwort:</value>
+  </data>
+    <data name="LBA_45000_sense" xml:space="preserve">
+    <value>LBA 45000 Sense:</value>
+  </data>
+    <data name="LBA_45000_decoded_sense" xml:space="preserve">
+    <value>LBA 45000 dekodierter Sense:</value>
+  </data>
+    <data name="LBA_50000_response" xml:space="preserve">
+    <value>LBA 50000 Antwort:</value>
+  </data>
+    <data name="LBA_50000_sense" xml:space="preserve">
+    <value>LBA 50000 Sense:</value>
+  </data>
+    <data name="LBA_50000_decoded_sense" xml:space="preserve">
+    <value>LBA 50000 dekodierter Sense:</value>
+  </data>
+    <data name="LBA_100000_response" xml:space="preserve">
+    <value>LBA 100000 Antwort:</value>
+  </data>
+    <data name="LBA_100000_sense" xml:space="preserve">
+    <value>LBA 100000 Sense:</value>
+  </data>
+    <data name="LBA_100000_decoded_sense" xml:space="preserve">
+    <value>LBA 100000 dekodierter Sense:</value>
+  </data>
+    <data name="LBA_400000_response" xml:space="preserve">
+    <value>LBA 400000 Antwort:</value>
+  </data>
+    <data name="LBA_400000_sense" xml:space="preserve">
+    <value>LBA 400000 Sense:</value>
+  </data>
+    <data name="LBA_400000_decoded_sense" xml:space="preserve">
+    <value>LBA 400000 dekodierter Sense:</value>
+  </data>
+    <data name="LBA_450000_response" xml:space="preserve">
+    <value>LBA 450000 Antwort:</value>
+  </data>
+    <data name="LBA_450000_sense" xml:space="preserve">
+    <value>LBA 450000 Sense:</value>
+  </data>
+    <data name="LBA_450000_decoded_sense" xml:space="preserve">
+    <value>LBA 450000 dekodierter Sense:</value>
+  </data>
+    <data name="Please_insert_a_data_only_disc_inside" xml:space="preserve">
+    <value>Bitte legen Sie einen reinen Daten-Disc ein...</value>
+  </data>
+    <data name="Data_disc_shows_0_sectors" xml:space="preserve">
+    <value>Daten-Disc zeigt {0} Sektoren...</value>
+  </data>
+    <data name="Please_MANUALLY_get_the_trap_disc_out_and_put_the_data_disc_back_inside" xml:space="preserve">
+    <value>Bitte holen Sie die Fallen-Disc MANUELL heraus und legen Sie die Daten-Disc wieder ein...</value>
+  </data>
+    <data name="Reading_LBA_0" xml:space="preserve">
+    <value>Lese LBA {0}... </value>
+  </data>
+    <data name="Reading_LBA_0_as_audio_scrambled" xml:space="preserve">
+    <value>Lese LBA {0} als Audio (verwirrt)... </value>
+  </data>
+    <data name="Reading_LBA_0_PQ_subchannel" xml:space="preserve">
+    <value>Lese LBA {0}s PQ-Subkanal... </value>
+  </data>
+    <data name="Reading_LBA_0_RW_subchannel" xml:space="preserve">
+    <value>Lese LBA {0}s RW-Subkanal... </value>
+  </data>
+    <data name="Device_cannot_read_Lead_Out" xml:space="preserve">
+    <value>Gerät kann Lead-Out nicht lesen.</value>
+  </data>
+    <data name="Device_can_read_Lead_Out" xml:space="preserve">
+    <value>Gerät kann Lead-Out lesen.</value>
+  </data>
+    <data name="LBA_0_sense_is_1_buffer_is_2_sense_buffer_is_3" xml:space="preserve">
+    <value>LBA {0} Sense ist {1}, Puffer ist {2}, Sense-Puffer ist {3}.</value>
+  </data>
+    <data name="LBA_0_scrambled_sense_is_1_buffer_is_2_sense_buffer_is_3" xml:space="preserve">
+    <value>LBA {0} (verwirrt) Sense ist {1}, Puffer ist {2}, Sense-Puffer ist {3}.</value>
+  </data>
+    <data name="LBA_0_PQ_sense_is_1_buffer_is_2_sense_buffer_is_3" xml:space="preserve">
+    <value>LBA {0}s PQ Sense ist {1}, Puffer ist {2}, Sense-Puffer ist {3}.</value>
+  </data>
+    <data name="LBA_0_RW_sense_is_1_buffer_is_2_sense_buffer_is_3" xml:space="preserve">
+    <value>LBA {0}s RW Sense ist {1}, Puffer ist {2}, Sense-Puffer ist {3}.</value>
+  </data>
+    <data name="_1_Print_LBA_0_buffer" xml:space="preserve">
+    <value>1.- LBA {0} Puffer ausgeben.</value>
+  </data>
+    <data name="_2_Print_LBA_0_sense_buffer" xml:space="preserve">
+    <value>2.- LBA {0} Sense-Puffer ausgeben.</value>
+  </data>
+    <data name="_3_Decode_LBA_0_sense_buffer" xml:space="preserve">
+    <value>3.- LBA {0} Sense-Puffer dekodieren.</value>
+  </data>
+    <data name="_4_Print_LBA_0_scrambled_buffer" xml:space="preserve">
+    <value>4.- LBA {0} (verwirrt) Puffer ausgeben.</value>
+  </data>
+    <data name="_5_Print_LBA_0_scrambled_sense_buffer" xml:space="preserve">
+    <value>5.- LBA {0} (verwirrt) Sense-Puffer ausgeben.</value>
+  </data>
+    <data name="_6_Decode_LBA_0_scrambled_sense_buffer" xml:space="preserve">
+    <value>6.- LBA {0} (verwirrt) Sense-Puffer dekodieren.</value>
+  </data>
+    <data name="_7_Print_LBA_0_PQ_buffer" xml:space="preserve">
+    <value>7.- PQ-Puffer von LBA {0} ausgeben.</value>
+  </data>
+    <data name="_8_Print_LBA_0_PQ_sense_buffer" xml:space="preserve">
+    <value>8.- PQ Sense-Puffer von LBA {0} ausgeben.</value>
+  </data>
+    <data name="_9_Decode_LBA_0_PQ_sense_buffer" xml:space="preserve">
+    <value>9.- PQ Sense-Puffer von LBA {0} dekodieren.</value>
+  </data>
+    <data name="_10_Print_LBA_0_RW_buffer" xml:space="preserve">
+    <value>10.- RW-Puffer von LBA {0} ausgeben.</value>
+  </data>
+    <data name="_11_Print_LBA_0_RW_sense_buffer" xml:space="preserve">
+    <value>11.- RW Sense-Puffer von LBA {0} ausgeben.</value>
+  </data>
+    <data name="_12_Decode_LBA_0_RW_sense_buffer" xml:space="preserve">
+    <value>12.- RW Sense-Puffer von LBA {0} dekodieren.</value>
+  </data>
+    <data name="_13_Send_command_again" xml:space="preserve">
+    <value>13.- Befehl erneut senden.</value>
+  </data>
+    <data name="LBA_0_response" xml:space="preserve">
+    <value>LBA {0} Antwort:</value>
+  </data>
+    <data name="LBA_0_sense" xml:space="preserve">
+    <value>LBA {0} Sense:</value>
+  </data>
+    <data name="LBA_0_decoded_sense" xml:space="preserve">
+    <value>LBA {0} dekodierter Sense:</value>
+  </data>
+    <data name="LBA_0_scrambled_response" xml:space="preserve">
+    <value>LBA {0} (verwirrt) Antwort:</value>
+  </data>
+    <data name="LBA_0_scrambled_sense" xml:space="preserve">
+    <value>LBA {0} (verwirrt) Sense:</value>
+  </data>
+    <data name="LBA_0_scrambled_decoded_sense" xml:space="preserve">
+    <value>LBA {0} (verwirrt) dekodierter Sense:</value>
+  </data>
+    <data name="LBA_PQ_0_response" xml:space="preserve">
+    <value>LBA-PQ {0} Antwort:</value>
+  </data>
+    <data name="LBA_PQ_0_sense" xml:space="preserve">
+    <value>LBA-PQ {0} Sense:</value>
+  </data>
+    <data name="LBA_PQ_decoded_sense" xml:space="preserve">
+    <value>LBA-PQ {0} decodierter Sense:</value>
+  </data>
+    <data name="LBA_RW_0_response" xml:space="preserve">
+    <value>LBA-RW {0} Antwort:</value>
+  </data>
+    <data name="LBA_RW_0_sense" xml:space="preserve">
+    <value>LBA-RW {0} Sense:</value>
+  </data>
+    <data name="LBA_RW_0_decoded_sense" xml:space="preserve">
+    <value>LBA-RW {0} decodierter Sense:</value>
+  </data>
+    <data name="Parameters_for_MediaTek_READ_CACHE_command" xml:space="preserve">
+    <value>Parameter für den MediaTek READ CACHE Befehl:</value>
+  </data>
+    <data name="READ_CD_failed" xml:space="preserve">
+    <value>READ CD fehlgeschlagen...</value>
+  </data>
+    <data name="Sending_MediaTek_READ_DRAM_to_the_device" xml:space="preserve">
+    <value>Sende MediaTek READ DRAM an das Gerät:</value>
+  </data>
+    <data name="System_error_status_is_0_and_error_number_is_1" xml:space="preserve">
+    <value>Systemfehlerstatus ist {0} und Fehlernummer ist {1}.</value>
+  </data>
+    <data name="MediaTek_READ_CACHE_response" xml:space="preserve">
+    <value>MediaTek READ CACHE Antwort:</value>
+  </data>
+    <data name="MediaTek_READ_CACHE_sense" xml:space="preserve">
+    <value>MediaTek READ CACHE Sense:</value>
+  </data>
+    <data name="MediaTek_READ_CACHE_decoded_sense" xml:space="preserve">
+    <value>MediaTek READ CACHE decodierter Sense:</value>
+  </data>
+    <data name="Send_a_special_SCSI_MultiMedia_command_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen speziellen SCSI MultiMedia-Befehl an das Gerät:</value>
+  </data>
+    <data name="Try_to_read_the_cache_data_from_a_device_with_a_MediaTek_chipset_F1h_command_06h_subcommand"
+          xml:space="preserve">
+    <value>1.- Versuchen Sie, die Cache-Daten von einem Gerät mit MediaTek-Chipsatz zu lesen (Befehl F1h Unterbefehl 06h).</value>
+  </data>
+    <data name="Try_to_read_a_GD_ROM_using_a_trap_disc" xml:space="preserve">
+    <value>2.- Versuchen Sie, ein GD-ROM mit einer Trap-Disc zu lesen.</value>
+  </data>
+    <data name="Try_to_read_Lead_Out_using_a_trap_disc" xml:space="preserve">
+    <value>3.- Versuchen Sie, das Lead-Out mit einer Trap-Disc zu lesen.</value>
+  </data>
+    <data name="Return_to_command_class_menu" xml:space="preserve">
+    <value>0.- Zurück zum Befehlsklassen-Menü.</value>
+  </data>
+    <data name="Send_a_MultiMediaCard_command_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen MultiMediaCard-Befehl an das Gerät:</value>
+  </data>
+    <data name="_1_Send_READ_MULTIPLE_BLOCK_command" xml:space="preserve">
+    <value>1.- READ_MULTIPLE_BLOCK Befehl senden.</value>
+  </data>
+    <data name="_2_Send_READ_SINGLE_BLOCK_command" xml:space="preserve">
+    <value>2.- READ_SINGLE_BLOCK Befehl senden.</value>
+  </data>
+    <data name="_3_Send_SEND_CID_command" xml:space="preserve">
+    <value>3.- SEND_CID Befehl senden.</value>
+  </data>
+    <data name="_4_Send_SEND_CSD_command" xml:space="preserve">
+    <value>4.- SEND_CSD Befehl senden.</value>
+  </data>
+    <data name="_5_Send_SEND_EXT_CSD_command" xml:space="preserve">
+    <value>5.- SEND_EXT_CSD Befehl senden.</value>
+  </data>
+    <data name="_6_Send_SEND_OP_COND_command" xml:space="preserve">
+    <value>6.- SEND_OP_COND Befehl senden.</value>
+  </data>
+    <data name="_7_Send_SEND_STATUS_command" xml:space="preserve">
+    <value>7.- SEND_STATUS Befehl senden.</value>
+  </data>
+    <data name="_8_Send_SET_BLOCKLEN_command" xml:space="preserve">
+    <value>8.- SET_BLOCKLEN Befehl senden.</value>
+  </data>
+    <data name="Return_to_SecureDigital_MultiMediaCard_commands_menu" xml:space="preserve">
+    <value>0.- Zurück zum SecureDigital/MultiMediaCard Befehlsmenü.</value>
+  </data>
+    <data name="Returning_to_SecureDigital_MultiMediaCard_commands_menu" xml:space="preserve">
+    <value>Zurück zum SecureDigital/MultiMediaCard Befehlsmenü...</value>
+  </data>
+    <data name="Parameters_for_READ_MULTIPLE_BLOCK_command" xml:space="preserve">
+    <value>Parameter für den READ_MULTIPLE_BLOCK Befehl:</value>
+  </data>
+    <data name="Parameters_for_READ_SINGLE_BLOCK_command" xml:space="preserve">
+    <value>Parameter für den READ_SINGLE_BLOCK Befehl:</value>
+  </data>
+    <data name="Return_to_MultiMediaCard_commands_menu" xml:space="preserve">
+    <value>0.- Zum Menü der MultiMediaCard-Befehle zurückkehren.</value>
+  </data>
+    <data name="Returning_to_MultiMediaCard_commands_menu" xml:space="preserve">
+    <value>Zurück zum MultiMediaCard-Befehlsmenü...</value>
+  </data>
+    <data name="Use_byte_addressing_Q" xml:space="preserve">
+    <value>Byte-Adressierung verwenden?: </value>
+  </data>
+    <data name="Read_from_byte_Q" xml:space="preserve">
+    <value>Von Byte lesen?: </value>
+  </data>
+    <data name="Read_from_block_Q" xml:space="preserve">
+    <value>Von Block lesen?: </value>
+  </data>
+    <data name="Sending_READ_MULTIPLE_BLOCK_to_the_device" xml:space="preserve">
+    <value>Sende READ_MULTIPLE_BLOCK an das Gerät:</value>
+  </data>
+    <data name="Sending_READ_SINGLE_BLOCK_to_the_device" xml:space="preserve">
+    <value>Sende READ_SINGLE_BLOCK an das Gerät:</value>
+  </data>
+    <data name="Response_has_0_elements" xml:space="preserve">
+    <value>Antwort hat {0} Elemente.</value>
+  </data>
+    <data name="_2_Print_response_buffer" xml:space="preserve">
+    <value>2.- Antwortpuffer ausgeben.</value>
+  </data>
+    <data name="READ_MULTIPLE_BLOCK_buffer" xml:space="preserve">
+    <value>READ_MULTIPLE_BLOCK-Puffer:</value>
+  </data>
+    <data name="READ_SINGLE_BLOCK_buffer" xml:space="preserve">
+    <value>READ_SINGLE_BLOCK-Puffer:</value>
+  </data>
+    <data name="READ_MULTIPLE_BLOCK_response" xml:space="preserve">
+    <value>READ_MULTIPLE_BLOCK-Antwort:</value>
+  </data>
+    <data name="READ_SINGLE_BLOCK_response" xml:space="preserve">
+    <value>READ_SINGLE_BLOCK-Antwort:</value>
+  </data>
+    <data name="Sending_SEND_OP_COND_to_the_device" xml:space="preserve">
+    <value>Sende SEND_OP_COND an das Gerät:</value>
+  </data>
+    <data name="_3_Print_response_buffer" xml:space="preserve">
+    <value>3.- Antwortpuffer ausgeben.</value>
+  </data>
+    <data name="SEND_OP_COND_buffer" xml:space="preserve">
+    <value>SEND_OP_COND-Puffer:</value>
+  </data>
+    <data name="SEND_OP_COND_decoded_buffer" xml:space="preserve">
+    <value>SEND_OP_COND dekodierter Puffer:</value>
+  </data>
+    <data name="SEND_OP_COND_response" xml:space="preserve">
+    <value>SEND_OP_COND-Antwort:</value>
+  </data>
+    <data name="Sending_SEND_STATUS_to_the_device" xml:space="preserve">
+    <value>Sende SEND_STATUS an das Gerät:</value>
+  </data>
+    <data name="SEND_STATUS_buffer" xml:space="preserve">
+    <value>SEND_STATUS-Puffer:</value>
+  </data>
+    <data name="SEND_STATUS_response" xml:space="preserve">
+    <value>SEND_STATUS-Antwort:</value>
+  </data>
+    <data name="Sending_SEND_CID_to_the_device" xml:space="preserve">
+    <value>Sende SEND_CID an das Gerät:</value>
+  </data>
+    <data name="SEND_CID_buffer" xml:space="preserve">
+    <value>SEND_CID-Puffer:</value>
+  </data>
+    <data name="SEND_CID_decoded_buffer" xml:space="preserve">
+    <value>SEND_CID dekodierter Puffer:</value>
+  </data>
+    <data name="SEND_CID_response" xml:space="preserve">
+    <value>SEND_CID-Antwort:</value>
+  </data>
+    <data name="Sending_SEND_CSD_to_the_device" xml:space="preserve">
+    <value>Sende SEND_CSD an das Gerät:</value>
+  </data>
+    <data name="SEND_CSD_buffer" xml:space="preserve">
+    <value>SEND_CSD-Puffer:</value>
+  </data>
+    <data name="SEND_CSD_decoded_buffer" xml:space="preserve">
+    <value>SEND_CSD dekodierter Puffer:</value>
+  </data>
+    <data name="SEND_CSD_response" xml:space="preserve">
+    <value>SEND_CSD-Antwort:</value>
+  </data>
+    <data name="Sending_SEND_EXT_CSD_to_the_device" xml:space="preserve">
+    <value>Sende SEND_EXT_CSD an das Gerät:</value>
+  </data>
+    <data name="SEND_EXT_CSD_buffer" xml:space="preserve">
+    <value>SEND_EXT_CSD Puffer:</value>
+  </data>
+    <data name="SEND_EXT_CSD_decoded_buffer" xml:space="preserve">
+    <value>SEND_EXT_CSD decodierter Puffer:</value>
+  </data>
+    <data name="SEND_EXT_CSD_response" xml:space="preserve">
+    <value>SEND_EXT_CSD Antwort:</value>
+  </data>
+    <data name="Parameters_for_SET_BLOCKLEN_command" xml:space="preserve">
+    <value>Parameter für den Befehl SET_BLOCKLEN:</value>
+  </data>
+    <data name="Set_block_length_to_0_bytes" xml:space="preserve">
+    <value>Blocklänge setzen auf: {0} Bytes</value>
+  </data>
+    <data name="Set_block_length_to_Q" xml:space="preserve">
+    <value>Blocklänge festlegen?</value>
+  </data>
+    <data name="Sending_SET_BLOCKLEN_to_the_device" xml:space="preserve">
+    <value>SET_BLOCKLEN an das Gerät senden:</value>
+  </data>
+    <data name="SET_BLOCKLEN_response" xml:space="preserve">
+    <value>SET_BLOCKLEN Antwort:</value>
+  </data>
+    <data name="Send_a_SecureDigital_command_to_the_device" xml:space="preserve">
+    <value>SecureDigital-Befehl an das Gerät senden:</value>
+  </data>
+    <data name="_3_Send_SD_SEND_OP_COND_command" xml:space="preserve">
+    <value>3.- SD_SEND_OP_COND Befehl senden.</value>
+  </data>
+    <data name="_4_Send_SD_STATUS_command" xml:space="preserve">
+    <value>4.- SD_STATUS Befehl senden.</value>
+  </data>
+    <data name="_5_Send_SEND_CID_command" xml:space="preserve">
+    <value>5.- SEND_CID Befehl senden.</value>
+  </data>
+    <data name="_6_Send_SEND_CSD_command" xml:space="preserve">
+    <value>6.- SEND_CSD Befehl senden.</value>
+  </data>
+    <data name="_7_Send_SEND_SCR_command" xml:space="preserve">
+    <value>7.- SEND_SCR Befehl senden.</value>
+  </data>
+    <data name="Read_from_byte_0" xml:space="preserve">
+    <value>Lese von Byte: {0}</value>
+  </data>
+    <data name="Read_from_block_0" xml:space="preserve">
+    <value>Lese von Block: {0}</value>
+  </data>
+    <data name="Expected_block_size_0_bytes" xml:space="preserve">
+    <value>Erwartete Blockgröße: {0} Bytes</value>
+  </data>
+    <data name="Return_to_SecureDigital_commands_menu" xml:space="preserve">
+    <value>0.- Zurück zum SecureDigital-Befehle-Menü.</value>
+  </data>
+    <data name="Returning_to_SecureDigital_commands_menu" xml:space="preserve">
+    <value>Zurück zum SecureDigital-Befehle-Menü...</value>
+  </data>
+    <data name="Sending_SD_SEND_OP_COND_to_the_device" xml:space="preserve">
+    <value>SD_SEND_OP_COND an das Gerät senden:</value>
+  </data>
+    <data name="SD_SEND_OP_COND_buffer" xml:space="preserve">
+    <value>SD_SEND_OP_COND Puffer:</value>
+  </data>
+    <data name="SD_SEND_OP_COND_decoded_buffer" xml:space="preserve">
+    <value>SD_SEND_OP_COND decodierter Puffer:</value>
+  </data>
+    <data name="SD_SEND_OP_COND_response" xml:space="preserve">
+    <value>SD_SEND_OP_COND Antwort:</value>
+  </data>
+    <data name="Sending_SD_STATUS_to_the_device" xml:space="preserve">
+    <value>SD_STATUS an das Gerät senden:</value>
+  </data>
+    <data name="SD_STATUS_buffer" xml:space="preserve">
+    <value>SD_STATUS Puffer:</value>
+  </data>
+    <data name="SD_STATUS_response" xml:space="preserve">
+    <value>SD_STATUS Antwort:</value>
+  </data>
+    <data name="Sending_SEND_SCR_to_the_device" xml:space="preserve">
+    <value>SEND_SCR an das Gerät senden:</value>
+  </data>
+    <data name="SEND_SCR_buffer" xml:space="preserve">
+    <value>SEND_SCR Puffer:</value>
+  </data>
+    <data name="SEND_SCR_decoded_buffer" xml:space="preserve">
+    <value>SEND_SCR decodierter Puffer:</value>
+  </data>
+    <data name="SEND_SCR_response" xml:space="preserve">
+    <value>SEND_SCR Antwort:</value>
+  </data>
+    <data name="Send_an_ATA_command_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen ATA-Befehl an das Gerät:</value>
+  </data>
+    <data name="_1_Send_a_CHS_ATA_command_to_the_device" xml:space="preserve">
+    <value>1.- Senden Sie einen CHS-ATA-Befehl an das Gerät.</value>
+  </data>
+    <data name="_2_Send_a_28_bit_ATA_command_to_the_device" xml:space="preserve">
+    <value>2.- Senden Sie einen 28-Bit-ATA-Befehl an das Gerät.</value>
+  </data>
+    <data name="_3_Send_a_48_bit_ATA_command_to_the_device" xml:space="preserve">
+    <value>3.- Senden Sie einen 48-Bit-ATA-Befehl an das Gerät.</value>
+  </data>
+    <data name="_4_Send_an_ATAPI_command_to_the_device" xml:space="preserve">
+    <value>4.- Senden Sie einen ATAPI-Befehl an das Gerät.</value>
+  </data>
+    <data name="_5_Send_a_CompactFlash_command_to_the_device" xml:space="preserve">
+    <value>5.- Senden Sie einen CompactFlash-Befehl an das Gerät.</value>
+  </data>
+    <data name="_6_Send_a_Media_Card_Pass_Through_command_to_the_device" xml:space="preserve">
+    <value>6.- Senden Sie einen Media-Card-Pass-Through-Befehl an das Gerät.</value>
+  </data>
+    <data name="_7_Send_a_SMART_command_to_the_device" xml:space="preserve">
+    <value>7.- Senden Sie einen S.M.A.R.T.–Befehl an das Gerät.</value>
+  </data>
+    <data name="Returning_to_command_class_menu" xml:space="preserve">
+    <value>Zurück zum Befehlsklassenmenü...</value>
+  </data>
+    <data name="Send_a_command_to_the_device" xml:space="preserve">
+    <value>Befehl an das Gerät senden:</value>
+  </data>
+    <data name="Send_a_SCSI_command" xml:space="preserve">
+    <value>1.- Senden Sie einen SCSI-Befehl.</value>
+  </data>
+    <data name="Send_an_ATA_command" xml:space="preserve">
+    <value>2.- Senden Sie einen ATA-Befehl.</value>
+  </data>
+    <data name="Send_a_SecureDigital_MultiMediaCard_command" xml:space="preserve">
+    <value>3.- Senden Sie einen SecureDigital-/MultiMediaCard-Befehl.</value>
+  </data>
+    <data name="Send_a_NVMe_command" xml:space="preserve">
+    <value>4.- Senden Sie einen NVMe-Befehl.</value>
+  </data>
+    <data name="Send_a_special_sequence_of_commands_for_SCSI_Multimedia_devices" xml:space="preserve">
+    <value>5.- Senden Sie eine spezielle Befehlssequenz für SCSI-Multimedia-Geräte.</value>
+  </data>
+    <data name="Returning_to_device_menu" xml:space="preserve">
+    <value>Zurück zum Gerätemenü...</value>
+  </data>
+    <data name="Return_to_device_menu" xml:space="preserve">
+    <value>0.- Zum Gerätemenü zurückkehren.</value>
+  </data>
+    <data name="Status_0" xml:space="preserve">
+    <value>Status: {0}</value>
+  </data>
+    <data name="Error_0" xml:space="preserve">
+    <value>Fehler: {0}</value>
+  </data>
+    <data name="LBA_Q_0" xml:space="preserve">
+    <value>LBA?: {0}</value>
+  </data>
+    <data name="Bit_7_set_0" xml:space="preserve">
+    <value>Bit 7 gesetzt?: {0}</value>
+  </data>
+    <data name="Bit_5_set_0" xml:space="preserve">
+    <value>Bit 5 gesetzt?: {0}</value>
+  </data>
+    <data name="Options" xml:space="preserve">
+    <value>Optionen:</value>
+  </data>
+    <data name="Print_USB_descriptors" xml:space="preserve">
+    <value>1.- USB-Deskriptoren ausgeben.</value>
+  </data>
+    <data name="Print_PCMCIA_CIS" xml:space="preserve">
+    <value>2.- PCMCIA-CIS ausgeben.</value>
+  </data>
+    <data name="_3_Send_a_command_to_the_device" xml:space="preserve">
+    <value>3.- Senden Sie einen Befehl an das Gerät.</value>
+  </data>
+    <data name="Return_to_device_selection" xml:space="preserve">
+    <value>0.- Zur Gerätauswahl zurückkehren.</value>
+  </data>
+    <data name="Returning_to_device_selection" xml:space="preserve">
+    <value>Zurück zur Gerätauswahl...</value>
+  </data>
+    <data name="USB_descriptors" xml:space="preserve">
+    <value>USB-Deskriptoren:</value>
+  </data>
+    <data name="PCMCIA_CIS" xml:space="preserve">
+    <value>PCMCIA-CIS:</value>
+  </data>
+    <data name="No_known_devices_attached" xml:space="preserve">
+    <value>Keine bekannten Geräte angeschlossen.</value>
+  </data>
+    <data name="Aaru_device_handling_tests" xml:space="preserve">
+    <value>Aaru-Gerätetests</value>
+  </data>
+    <data name="Path" xml:space="preserve">
+    <value>Pfad</value>
+  </data>
+    <data name="Vendor" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+    <data name="Model" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+    <data name="Serial" xml:space="preserve">
+    <value>Seriennummer</value>
+  </data>
+    <data name="Bus" xml:space="preserve">
+    <value>Bus</value>
+  </data>
+    <data name="Supported" xml:space="preserve">
+    <value>Unterstützt?</value>
+  </data>
+    <data name="Number" xml:space="preserve">
+    <value>Nummer</value>
+  </data>
+    <data name="Please_choose_which_drive_to_test_zero_to_exit" xml:space="preserve">
+    <value>Bitte wählen Sie das zu testende Laufwerk (0 zum Beenden): </value>
+  </data>
+    <data name="Exiting" xml:space="preserve">
+    <value>Beenden...</value>
+  </data>
+    <data name="No_such_device_Press_any_key_to_continue" xml:space="preserve">
+    <value>Gerät nicht gefunden. Beliebige Taste drücken, um fortzufahren...</value>
+  </data>
+    <data name="NVMe_commands_not_yet_implemented_Press_any_key_to_continue" xml:space="preserve">
+    <value>NVMe-Befehle noch nicht implementiert. Beliebige Taste drücken, um fortzufahren...</value>
+  </data>
+    <data name="Send_a_SCSI_command_to_the_device" xml:space="preserve">
+    <value>Senden Sie einen SCSI-Befehl an das Gerät:</value>
+  </data>
+    <data name="_1_Send_an_Adaptec_vendor_command_to_the_device" xml:space="preserve">
+    <value>1.- Einen Adaptec-Herstellerbefehl an das Gerät senden.</value>
+  </data>
+    <data name="_2_Send_an_Archive_vendor_command_to_the_device" xml:space="preserve">
+    <value>2.- Einen Archive-Herstellerbefehl an das Gerät senden.</value>
+  </data>
+    <data name="_3_Send_a_Certance_vendor_command_to_the_device" xml:space="preserve">
+    <value>3.- Einen Certance-Herstellerbefehl an das Gerät senden.</value>
+  </data>
+    <data name="_4_Send_a_Fujitsu_vendor_command_to_the_device" xml:space="preserve">
+    <value>4.- Einen Fujitsu-Herstellerbefehl an das Gerät senden.</value>
+  </data>
+    <data name="_5_Send_an_HLDTST_vendor_command_to_the_device" xml:space="preserve">
+    <value>5.- Einen HL-DT-ST-Herstellerbefehl an das Gerät senden.</value>
+  </data>
+    <data name="_6_Send_a_Hewlett_Packard_vendor_command_to_the_device" xml:space="preserve">
+    <value>6.- Einen Hewlett-Packard-Herstellerbefehl an das Gerät senden.</value>
+  </data>
+    <data name="_7_Send_a_Kreon_vendor_command_to_the_device" xml:space="preserve">
+    <value>7.- Einen Kreon-Herstellerbefehl an das Gerät senden.</value>
+  </data>
+    <data name="_8_Send_a_SCSI_MultiMedia_Command_to_the_device" xml:space="preserve">
+    <value>8.- Einen SCSI-MultiMedia-Befehl an das Gerät senden.</value>
+  </data>
+    <data name="_9_Send_a_NEC_vendor_command_to_the_device" xml:space="preserve">
+    <value>9.- Einen NEC-Herstellerbefehl an das Gerät senden.</value>
+  </data>
+    <data name="_10_Send_a_Pioneer_vendor_command_to_the_device" xml:space="preserve">
+    <value>10.- Einen Pioneer-Herstellerbefehl an das Gerät senden.</value>
+  </data>
+    <data name="_11_Send_a_Plasmon_vendor_command_to_the_device" xml:space="preserve">
+    <value>11.- Einen Plasmon-Herstellerbefehl an das Gerät senden.</value>
+  </data>
+    <data name="_12_Send_a_Plextor_vendor_command_to_the_device" xml:space="preserve">
+    <value>12.- Einen Plextor-Herstellerbefehl an das Gerät senden.</value>
+  </data>
+    <data name="_13_Send_a_SCSI_Block_Command_to_the_device" xml:space="preserve">
+    <value>13.- Einen SCSI-Block-Befehl an das Gerät senden.</value>
+  </data>
+    <data name="_14_Send_a_SCSI_Media_Changer_command_to_the_device" xml:space="preserve">
+    <value>14.- Einen SCSI-Media-Changer-Befehl an das Gerät senden.</value>
+  </data>
+    <data name="_15_Send_a_SCSI_Primary_Command_to_the_device" xml:space="preserve">
+    <value>15.- Einen SCSI-Primary-Befehl an das Gerät senden.</value>
+  </data>
+    <data name="_16_Send_a_SCSI_Streaming_Command_to_the_device" xml:space="preserve">
+    <value>16.- Einen SCSI-Streaming-Befehl an das Gerät senden.</value>
+  </data>
+    <data name="_17_Send_a_SyQuest_vendor_command_to_the_device" xml:space="preserve">
+    <value>17.- SyQuest-Herstellerbefehl an das Gerät senden.</value>
+  </data>
+    <data name="Send_an_SecureDigital_MultiMediaCard_command_to_the_device" xml:space="preserve">
+    <value>SecureDigital-/MultiMediaCard-Befehl an das Gerät senden:</value>
+  </data>
+    <data name="_1_Send_a_SecureDigital_command_to_the_device" xml:space="preserve">
+    <value>1.- SecureDigital-Befehl an das Gerät senden.</value>
+  </data>
+    <data name="_2_Send_a_MultiMediaCard_command_to_the_device" xml:space="preserve">
+    <value>2.- MultiMediaCard-Befehl an das Gerät senden.</value>
+  </data>
+</root>

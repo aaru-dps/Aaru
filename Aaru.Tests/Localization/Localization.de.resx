@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Size_0" xml:space="preserve">
+    <value>Größe - {0}</value>
+  </data>
+    <data name="Decoded_0" xml:space="preserve">
+    <value>Dekodiert - {0}</value>
+  </data>
+    <data name="Manufacturer_0" xml:space="preserve">
+    <value>Hersteller - {0}</value>
+  </data>
+    <data name="Product_name_0" xml:space="preserve">
+    <value>Produktname - {0}</value>
+  </data>
+    <data name="Product_revision_0" xml:space="preserve">
+    <value>Produktrevision - {0}</value>
+  </data>
+    <data name="Serial_number_0" xml:space="preserve">
+    <value>Seriennummer - {0}</value>
+  </data>
+    <data name="Manufacturing_date_0" xml:space="preserve">
+    <value>Herstellungsdatum - {0}</value>
+  </data>
+    <data name="CRC_0" xml:space="preserve">
+    <value>CRC - {0}</value>
+  </data>
+    <data name="Structure_version_0" xml:space="preserve">
+    <value>Strukturversion - {0}</value>
+  </data>
+    <data name="Specification_version_0" xml:space="preserve">
+    <value>Spezifikationsversion - {0}</value>
+  </data>
+    <data name="TAAC_0" xml:space="preserve">
+    <value>TAAC - {0}</value>
+  </data>
+    <data name="NSAC_0" xml:space="preserve">
+    <value>NSAC - {0}</value>
+  </data>
+    <data name="Transfer_speed_0" xml:space="preserve">
+    <value>Übertragungsgeschwindigkeit - {0}</value>
+  </data>
+    <data name="Classes_0" xml:space="preserve">
+    <value>Klassen - {0}</value>
+  </data>
+    <data name="Read_block_length_0" xml:space="preserve">
+    <value>Lese-Blocklänge - {0}</value>
+  </data>
+    <data name="Reads_partial_blocks_0" xml:space="preserve">
+    <value>Liest partielle Blöcke - {0}</value>
+  </data>
+    <data name="Writes_misaligned_blocks_0" xml:space="preserve">
+    <value>Schreibt nicht ausgerichtete Blöcke - {0}</value>
+  </data>
+    <data name="Reads_misaligned_blocks_0" xml:space="preserve">
+    <value>Liest nicht ausgerichtete Blöcke - {0}</value>
+  </data>
+    <data name="DSR_implemented_0" xml:space="preserve">
+    <value>DSR implementiert - {0}</value>
+  </data>
+    <data name="Card_size_0" xml:space="preserve">
+    <value>Kartengröße - {0}</value>
+  </data>
+    <data name="Reading_current_at_minimum_Vdd_0" xml:space="preserve">
+    <value>Lesestrom bei minimalem Vdd - {0}</value>
+  </data>
+    <data name="Reading_current_at_maximum_Vdd_0" xml:space="preserve">
+    <value>Lesestrom bei maximalem Vdd - {0}</value>
+  </data>
+    <data name="Writing_current_at_minimum_Vdd_0" xml:space="preserve">
+    <value>Schreibstrom bei minimalem Vdd - {0}</value>
+  </data>
+    <data name="Writing_current_at_maximum_Vdd_0" xml:space="preserve">
+    <value>Schreibstrom bei maximalem Vdd - {0}</value>
+  </data>
+    <data name="Card_size_multiplier_0" xml:space="preserve">
+    <value>Kartengrößen-Multiplikator - {0}</value>
+  </data>
+    <data name="Erase_sector_size_0" xml:space="preserve">
+    <value>Löschsektorgröße - {0}</value>
+  </data>
+    <data name="Erase_group_size_0" xml:space="preserve">
+    <value>Löschgruppengröße - {0}</value>
+  </data>
+    <data name="Write_protect_group_size_0" xml:space="preserve">
+    <value>Schreibschutzgruppengröße - {0}</value>
+  </data>
+    <data name="Write_protect_group_enable_0" xml:space="preserve">
+    <value>Aktiviere Schreibschutzgruppe - {0}</value>
+  </data>
+    <data name="Default_ECC_0" xml:space="preserve">
+    <value>Standard-ECC - {0}</value>
+  </data>
+    <data name="Read_to_write_factor_0" xml:space="preserve">
+    <value>Lese-zu-Schreib-Faktor - {0}</value>
+  </data>
+    <data name="write_block_length_0" xml:space="preserve">
+    <value>Schreibblocklänge - {0}</value>
+  </data>
+    <data name="Writes_partial_blocks_0" xml:space="preserve">
+    <value>Schreibt partielle Blöcke - {0}</value>
+  </data>
+    <data name="File_format_group_0" xml:space="preserve">
+    <value>Dateiformatgruppe - {0}</value>
+  </data>
+    <data name="Copy_0" xml:space="preserve">
+    <value>Kopie - {0}</value>
+  </data>
+    <data name="Permanent_write_protect_0" xml:space="preserve">
+    <value>Permanenter Schreibschutz - {0}</value>
+  </data>
+    <data name="Temporary_write_protect_0" xml:space="preserve">
+    <value>Temporärer Schreibschutz - {0}</value>
+  </data>
+    <data name="File_format_0" xml:space="preserve">
+    <value>Dateiformat - {0}</value>
+  </data>
+    <data name="ECC_0" xml:space="preserve">
+    <value>ECC - {0}</value>
+  </data>
+    <data name="Not_decoded_0" xml:space="preserve">
+    <value>Nicht dekodiert - {0}</value>
+  </data>
+    <data name="Version_0" xml:space="preserve">
+    <value>Version - {0}</value>
+  </data>
+    <data name="Erase_block_enable_0" xml:space="preserve">
+    <value>Löschblock aktivieren - {0}</value>
+  </data>
+    <data name="Data_stat_after_erase_0" xml:space="preserve">
+    <value>Datenstatus nach Löschen - {0}</value>
+  </data>
+    <data name="Security_0" xml:space="preserve">
+    <value>Sicherheit - {0}</value>
+  </data>
+    <data name="Bus_widths_0" xml:space="preserve">
+    <value>Busbreiten - {0}</value>
+  </data>
+    <data name="Spec_3_0" xml:space="preserve">
+    <value>Spec 3 - {0}</value>
+  </data>
+    <data name="Extended_security_0" xml:space="preserve">
+    <value>Erweiterte Sicherheit - {0}</value>
+  </data>
+    <data name="Spec_4_0" xml:space="preserve">
+    <value>Spec 4 - {0}</value>
+  </data>
+    <data name="Spec_X_0" xml:space="preserve">
+    <value>Spec X - {0}</value>
+  </data>
+    <data name="Command_support_0" xml:space="preserve">
+    <value>Befehlsunterstützung - {0}</value>
+  </data>
+    <data name="Manufacturer_reserved_0" xml:space="preserve">
+    <value>Herstellerreserviert - {0}</value>
+  </data>
+    <data name="Open_0" xml:space="preserve">
+    <value>Öffnen: {0}</value>
+  </data>
+    <data name="Sectors_0" xml:space="preserve">
+    <value>Sektoren: {0}</value>
+  </data>
+    <data name="Sector_size_0" xml:space="preserve">
+    <value>Sektorgröße: {0}</value>
+  </data>
+    <data name="Media_type_0" xml:space="preserve">
+    <value>Medientyp: {0}</value>
+  </data>
+    <data name="_0_not_found" xml:space="preserve">
+    <value>{0} nicht gefunden</value>
+  </data>
+    <data name="Filter_0" xml:space="preserve">
+    <value>Filter: {0}</value>
+  </data>
+    <data name="Image_format_0" xml:space="preserve">
+    <value>Image-Format: {0}</value>
+  </data>
+    <data name="Cannot_open_image_for_0" xml:space="preserve">
+    <value>Kann Image nicht öffnen für {0}</value>
+  </data>
+    <data name="No_partitions_found_for_0" xml:space="preserve">
+    <value>Keine Partitionen gefunden für {0}</value>
+  </data>
+    <data name="Filesystem_not_identified_for_0" xml:space="preserve">
+    <value>Dateisystem nicht identifiziert für {0}</value>
+  </data>
+    <data name="No_filesystems_found_for_0" xml:space="preserve">
+    <value>Keine Dateisysteme gefunden für {0}</value>
+  </data>
+    <data name="Not_identified_for_0" xml:space="preserve">
+    <value>Nicht identifiziert für {0}</value>
+  </data>
+    <data name="Could_not_instantiate_filesystem_for_0" xml:space="preserve">
+    <value>Konnte das Dateisystem für {0} nicht instanziieren</value>
+  </data>
+    <data name="Application_ID_0" xml:space="preserve">
+    <value>Anwendungs-ID: {0}</value>
+  </data>
+    <data name="Bootable_0" xml:space="preserve">
+    <value>Bootfähig: {0}</value>
+  </data>
+    <data name="Clusters_0" xml:space="preserve">
+    <value>Cluster: {0}</value>
+  </data>
+    <data name="Cluster_size_0" xml:space="preserve">
+    <value>Clustergröße: {0}</value>
+  </data>
+    <data name="System_ID_0" xml:space="preserve">
+    <value>System-ID: {0}</value>
+  </data>
+    <data name="Filesystem_type_0" xml:space="preserve">
+    <value>Dateisystemtyp: {0}</value>
+  </data>
+    <data name="Volume_name_0" xml:space="preserve">
+    <value>Volumenname: {0}</value>
+  </data>
+    <data name="Volume_serial_0" xml:space="preserve">
+    <value>Volumeseriennummer: {0}</value>
+  </data>
+    <data name="Unmountable_0" xml:space="preserve">
+    <value>Nicht mountbar: {0}</value>
+  </data>
+    <data name="Unexpected_error_0_when_reading_directory_1_of_2" xml:space="preserve">
+    <value>Unerwarteter Fehler {0} beim Lesen des Verzeichnisses "{1}" von {2}.</value>
+  </data>
+    <data name="Unexpected_error_0_retrieving_stats_for_1_in_2" xml:space="preserve">
+    <value>Unerwarteter Fehler {0} beim Abrufen der Statistiken für "{1}" in {2}</value>
+  </data>
+    <data name="Wrong_info_for_0_in_1" xml:space="preserve">
+    <value>Falsche Information für "{0}" in {1}</value>
+  </data>
+    <data name="Got_wrong_data_for_directory_0_in_1" xml:space="preserve">
+    <value>Falsche Daten für Verzeichnis "{0}" in {1} erhalten</value>
+  </data>
+    <data name="Contents_for_0_in_1_must_be_defined_in_unit_test_declaration" xml:space="preserve">
+    <value>Inhalt für "{0}" in {1} muss in der Unit-Test-Deklaration definiert sein!</value>
+  </data>
+    <data name="Got_wrong_data_for_symbolic_link_0_in_1" xml:space="preserve">
+    <value>Falsche Daten für symbolischen Link "{0}" in {1} erhalten</value>
+  </data>
+    <data name="Invalid_target_for_symbolic_link_0_in_1" xml:space="preserve">
+    <value>Ungültiges Ziel für symbolischen Link "{0}" in {1}</value>
+  </data>
+    <data name="Defined_extended_attributes_for_0_in_1_are_not_supported_by_filesystem" xml:space="preserve">
+    <value>Definierte erweiterte Attribute für "{0}" in {1} werden vom Dateisystem nicht unterstützt.</value>
+  </data>
+    <data name="Unexpected_error_0_when_listing_extended_attributes_for_1_in_2" xml:space="preserve">
+    <value>Unerwarteter Fehler {0} beim Auflisten der erweiterten Attribute für "{1}" in {2}</value>
+  </data>
+    <data name="Extended_attributes_for_0_in_1_must_be_defined_in_unit_test_declaration" xml:space="preserve">
+    <value>Erweiterte Attribute für "{0}" in {1} müssen in der Unit-Test-Deklaration definiert sein!</value>
+  </data>
+    <data name="Could_not_find_the_children_of_0_in_1_2" xml:space="preserve">
+    <value>Konnte die Unterelemente von "{0}" in {1} nicht finden: {2}</value>
+  </data>
+    <data name="Found_the_following_unexpected_children_of_0_in_1_2" xml:space="preserve">
+    <value>Folgende unerwartete Unterelemente von "{0}" in {1} gefunden: {2}</value>
+  </data>
+    <data name="Unexpected_error_0_when_reading_1_in_2" xml:space="preserve">
+    <value>Unerwarteter Fehler {0} beim Lesen von "{1}" in {2}</value>
+  </data>
+    <data name="Unexpected_error_0_retrieving_extended_attributes_for_1_in_2" xml:space="preserve">
+    <value>Unerwarteter Fehler {0} beim Abrufen der erweiterten Attribute für "{1}" in {2}</value>
+  </data>
+    <data name="Got_MD5_0_for_1_of_2_in_3_but_expected_4" xml:space="preserve">
+    <value>MD5 {0} für {1} von "{2}" in {3} erhalten, aber {4} erwartet</value>
+  </data>
+    <data name="Could_not_find_the_following_extended_attributes_of_0_in_1_2" xml:space="preserve">
+    <value>Konnte die folgenden erweiterten Attribute von "{0}" in {1} nicht finden: {2}</value>
+  </data>
+    <data name="Found_the_following_unexpected_extended_attributes_of_0_in_1_2" xml:space="preserve">
+    <value>Folgende unerwartete erweiterte Attribute von "{0}" in {1} gefunden: {2}</value>
+  </data>
+    <data name="Hash_0" xml:space="preserve">
+    <value>Hash: {0}</value>
+  </data>
+    <data name="Expected_0_partitions_in_1_but_found_2" xml:space="preserve">
+    <value>Erwartete {0} Partitionen in {1}, aber gefunden {2}</value>
+  </data>
+    <data name="Expected_partition_0_to_start_at_sector_1_but_found_it_starts_at_2_in_3" xml:space="preserve">
+    <value>Erwartete Partition {0} bei Sektor {1} zu starten, aber sie startet bei {2} in {3}</value>
+  </data>
+    <data name="Expected_partition_0_to_have_1_sectors_but_found_it_has_2_sectors_in_3" xml:space="preserve">
+    <value>Erwartete Partition {0} mit {1} Sektoren, aber gefunden {2} Sektoren in {3}</value>
+  </data>
+    <data name="Could_not_instantiate_filesystem_plugin" xml:space="preserve">
+    <value>Konnte das Dateisystem-Plugin nicht instanziieren</value>
+  </data>
+    <data name="Could_not_instantiate_filesystem_0" xml:space="preserve">
+    <value>Konnte das Dateisystem {0} nicht instanziieren</value>
+  </data>
+    <data name="Could_not_mount_0_in_partition_1" xml:space="preserve">
+    <value>Konnte {0} nicht in Partition {1} einbinden.</value>
+  </data>
+    <data name="Tracks_0" xml:space="preserve">
+    <value>Spuren: {0}</value>
+  </data>
+    <data name="Track_session_0" xml:space="preserve">
+    <value>Spur-Session: {0}</value>
+  </data>
+    <data name="Track_start_0" xml:space="preserve">
+    <value>Spurbeginn: {0}</value>
+  </data>
+    <data name="Track_end_0" xml:space="preserve">
+    <value>Spurende: {0}</value>
+  </data>
+    <data name="Track_pregap_0" xml:space="preserve">
+    <value>Spur-Vorgap: {0}</value>
+  </data>
+    <data name="Track_flags_0" xml:space="preserve">
+    <value>Spurflags: {0}</value>
+  </data>
+    <data name="Last_sector_for_tracks_is_0_but_it_is_1_for_image" xml:space="preserve">
+    <value>Letzter Sektor für Spuren ist {0}, aber er ist {1} für das Image</value>
+  </data>
+    <data name="Expected_0_filesystems_in_1_but_found_2" xml:space="preserve">
+    <value>Erwartete {0} Dateisysteme in {1}, aber gefunden {2}</value>
+  </data>
+    <data name="Could_not_instantiate_filesystem_for_0_track_1_filesystem_2" xml:space="preserve">
+    <value>Konnte das Dateisystem für {0}, Spur {1}, Dateisystem {2} nicht instanziieren</value>
+  </data>
+    <data name="Subchannel_hash_0" xml:space="preserve">
+    <value>Subkanal-Hash: {0}</value>
+  </data>
+    <data name="Is_tape_0" xml:space="preserve">
+    <value>Ist Band?: {0}</value>
+  </data>
+    <data name="Tape_files_0" xml:space="preserve">
+    <value>Banddateien: {0}</value>
+  </data>
+    <data name="Tape_partitions_0" xml:space="preserve">
+    <value>Bandpartitionen: {0}</value>
+  </data>
+    <data name="Cannot_open_specified_file" xml:space="preserve">
+    <value>Kann die angegebene Datei nicht öffnen.</value>
+  </data>
+    <data name="Image_format_not_identified_not_proceeding_with_analysis" xml:space="preserve">
+    <value>Bildformat nicht erkannt, Analyse wird nicht fortgesetzt.</value>
+  </data>
+    <data name="Unable_to_open_image_format" xml:space="preserve">
+    <value>Bildformat kann nicht geöffnet werden</value>
+  </data>
+    <data name="No_partitions_found" xml:space="preserve">
+    <value>Keine Partitionen gefunden</value>
+  </data>
+    <data name="Excepted_0_partitions_but_found_1" xml:space="preserve">
+    <value>Erwartete {0} Partitionen, aber gefunden {1}</value>
+  </data>
+    <data name="Expected_no_filesystems_identified_in_partition_0_but_found_1" xml:space="preserve">
+    <value>Erwartet wurden keine Dateisysteme in Partition {0}, aber gefunden {1}</value>
+  </data>
+    <data name="Expected_0_filesystems_identified_in_partition_1_but_found_2" xml:space="preserve">
+    <value>Erwartete, dass {0} Dateisysteme in Partition {1} identifiziert werden, aber gefunden {2}</value>
+  </data>
+    <data name="Excepted_volume_name_0_for_filesystem_1_in_partition_2_but_found_3" xml:space="preserve">
+    <value>Erwarteter Volume-Name "{0}" für Dateisystem {1} in Partition {2}, aber gefunden "{3}"</value>
+  </data>
+    <data name="Expected_directories_not_found" xml:space="preserve">
+    <value>Erwartete Verzeichnisse nicht gefunden:</value>
+  </data>
+    <data name="Expected_files_not_found" xml:space="preserve">
+    <value>Erwartete Dateien nicht gefunden:</value>
+  </data>
+    <data name="Error_0_reading_root_directory" xml:space="preserve">
+    <value>Fehler {0} beim Lesen des Stammverzeichnisses</value>
+  </data>
+    <data name="Error_getting_stat_for_entry_0" xml:space="preserve">
+    <value>Fehler beim Abrufen der Stat-Informationen für Eintrag {0}</value>
+  </data>
+    <data name="Found_unexpected_directory_0" xml:space="preserve">
+    <value>Unerwartetes Verzeichnis {0} gefunden</value>
+  </data>
+    <data name="Found_unexpected_file_0" xml:space="preserve">
+    <value>Unerwartete Datei {0} gefunden</value>
+  </data>
+    <data name="Error_0_getting_extended_attributes_for_entry_1" xml:space="preserve">
+    <value>Fehler {0} beim Abrufen erweiterter Attribute für Eintrag {1}</value>
+  </data>
+    <data name="Found_unexpected_extended_attribute_0_in_file_1" xml:space="preserve">
+    <value>Unerwartetes erweitertes Attribut {0} in Datei {1} gefunden</value>
+  </data>
+    <data name="Error_0_reading_extended_attributes_for_entry_1" xml:space="preserve">
+    <value>Fehler {0} beim Lesen erweiterter Attribute für Eintrag {1}</value>
+  </data>
+    <data name="Invalid_checksum_for_xattr_0_for_file_1" xml:space="preserve">
+    <value>Ungültige Prüfsumme für erweitertes Attribut {0} der Datei {1}</value>
+  </data>
+    <data name="Expected_extended_attributes_not_found_for_file_0" xml:space="preserve">
+    <value>Erwartete erweiterte Attribute für Datei {0} nicht gefunden:</value>
+  </data>
+    <data name="Error_0_reading_file_1" xml:space="preserve">
+    <value>Fehler {0} beim Lesen der Datei {1}</value>
+  </data>
+    <data name="Invalid_checksum_for_file_0" xml:space="preserve">
+    <value>Ungültige Prüfsumme für Datei {0}</value>
+  </data>
+    <data name="No_filesystems_found" xml:space="preserve">
+    <value>Keine Dateisysteme gefunden.</value>
+  </data>
+    <data name="Test_file_not_found" xml:space="preserve">
+    <value>Testdatei nicht gefunden</value>
+  </data>
+    <data name="Filter_for_test_file_is_not_detected" xml:space="preserve">
+    <value>Filter für Testdatei wurde nicht erkannt</value>
+  </data>
+    <data name="Image_format_for_test_file_is_not_detected" xml:space="preserve">
+    <value>Abbildformat für Testdatei wurde nicht erkannt</value>
+  </data>
+    <data name="Cannot_open_image_for_test_file" xml:space="preserve">
+    <value>Abbild für Testdatei kann nicht geöffnet werden</value>
+  </data>
+    <data name="Output_file_already_exists_not_continuing" xml:space="preserve">
+    <value>Ausgabedatei existiert bereits, Vorgang wird abgebrochen.</value>
+  </data>
+    <data name="Input_image_format_not_identified_not_proceeding_with_conversion" xml:space="preserve">
+    <value>Eingangsabbildformat nicht identifiziert, Konvertierung wird nicht fortgesetzt.</value>
+  </data>
+    <data name="Output_format_does_not_support_media_type_cannot_continue" xml:space="preserve">
+    <value>Ausgabeformat unterstützt Medientyp nicht, Fortsetzung nicht möglich...</value>
+  </data>
+    <data name="Input_image_does_not_support_long_sectors" xml:space="preserve">
+    <value>Eingangsabbild unterstützt keine langen Sektoren.</value>
+  </data>
+    <data name="Could_not_treat_existing_image_as_optical_disc" xml:space="preserve">
+    <value>Vorhandenes Abbild konnte nicht als optischer Disc behandelt werden.</value>
+  </data>
+    <data name="Could_not_treat_new_image_as_optical_disc" xml:space="preserve">
+    <value>Neues Abbild konnte nicht als optischer Disc behandelt werden.</value>
+  </data>
+    <data name="Existing_image_contains_no_tracks" xml:space="preserve">
+    <value>Vorhandenes Abbild enthält keine Spuren.</value>
+  </data>
+    <data name="Error_0_creating_output_image" xml:space="preserve">
+    <value>Fehler {0} beim Erstellen des Ausgabebildes.</value>
+  </data>
+    <data name="Error_0_setting_metadata" xml:space="preserve">
+    <value>Fehler {0} beim Festlegen der Metadaten.</value>
+  </data>
+    <data name="Converting_media_tag_0" xml:space="preserve">
+    <value>Konvertiere Medientag {0}</value>
+  </data>
+    <data name="_0_sectors_to_convert" xml:space="preserve">
+    <value>{0} Sektoren zu konvertieren</value>
+  </data>
+    <data name="Error_0_sending_tracks_list_to_output_image" xml:space="preserve">
+    <value>Fehler {0} beim Senden der Spurliste an das Ausgabebild.</value>
+  </data>
+    <data name="Error_0_writing_sector_1_not_continuing" xml:space="preserve">
+    <value>Fehler {0} beim Schreiben des Sektors {1}, Vorgang wird abgebrochen...</value>
+  </data>
+    <data name="Error_0_reading_tag_not_continuing" xml:space="preserve">
+    <value>Fehler {0} beim Lesen des Tags, Vorgang wird abgebrochen...</value>
+  </data>
+    <data name="Error_0_writing_tag_not_continuing" xml:space="preserve">
+    <value>Fehler {0} beim Schreiben der Tag, nicht fortfahren...</value>
+  </data>
+    <data name="Error_0_writing_tag_for_sector_1_not_continuing" xml:space="preserve">
+    <value>Fehler {0} beim Schreiben der Tag für Sektor {1}, nicht fortfahren...</value>
+  </data>
+    <data name="Error_0_closing_output_image_Contents_are_not_correct" xml:space="preserve">
+    <value>Fehler {0} beim Schließen des Ausgabe-Images... Der Inhalt ist nicht korrekt.</value>
+  </data>
+    <data name="Hashes_are_different" xml:space="preserve">
+    <value>Hashwerte sind unterschiedlich</value>
+  </data>
+    <data name="Image_format_for_test_file_is_not_for_an_optical_disc" xml:space="preserve">
+    <value>Bildformat für Testdatei ist nicht für einen optischen Disc geeignet</value>
+  </data>
+    <data name="Partitions_0" xml:space="preserve">
+    <value>Partitionen: {0}</value>
+  </data>
+    <data name="Could_not_instantiate_input_plugin_for_0" xml:space="preserve">
+    <value>Eingabe-Plugin für {0} konnte nicht instanziiert werden</value>
+  </data>
+    <data name="Could_not_instantiate_output_plugin_for_0" xml:space="preserve">
+    <value>Ausgabe-Plugin für {0} konnte nicht instanziiert werden</value>
+  </data>
+    <data name="Trying_to_convert_unsupported_media_type_0_for_1" xml:space="preserve">
+    <value>Versuche, nicht unterstützten Medientyp {0} für {1} zu konvertieren</value>
+  </data>
+    <data name="Error_0_writing_sector_1" xml:space="preserve">
+    <value>Fehler {0} beim Schreiben von Sektor {1}...</value>
+  </data>
+    <data name="Open_created_0" xml:space="preserve">
+    <value>Öffnen erstellt: {0}</value>
+  </data>
+    <data name="Sectors_output_0" xml:space="preserve">
+    <value>Sektoren (Ausgabe): {0}</value>
+  </data>
+    <data name="Sector_size_output_0" xml:space="preserve">
+    <value>Sektorgröße (Ausgabe): {0}</value>
+  </data>
+    <data name="Tracks_output_0" xml:space="preserve">
+    <value>Spuren (Ausgabe): {0}</value>
+  </data>
+    <data name="Track_session_output_0" xml:space="preserve">
+    <value>Spur-Session (Ausgabe): {0}</value>
+  </data>
+    <data name="Track_start_output_0" xml:space="preserve">
+    <value>Spur-Start (Ausgabe): {0}</value>
+  </data>
+    <data name="Track_end_output_0" xml:space="preserve">
+    <value>Spur-Ende (Ausgabe): {0}</value>
+  </data>
+    <data name="Track_pregap_output_0" xml:space="preserve">
+    <value>Spur-Pregap (Ausgabe): {0}</value>
+  </data>
+    <data name="Track_flags_output_0" xml:space="preserve">
+    <value>Spur-Flags (Ausgabe): {0}</value>
+  </data>
+    <data name="Last_sector_for_tracks_is_0_but_it_is_1_for_image_output" xml:space="preserve">
+    <value>Letzter Sektor für Spuren ist {0}, aber er ist {1} für das Image (Ausgabe)</value>
+  </data>
+    <data name="Long_hash_output" xml:space="preserve">
+    <value>Langer Hash (Ausgabe)</value>
+  </data>
+    <data name="Hash_output" xml:space="preserve">
+    <value>Hash (Ausgabe)</value>
+  </data>
+    <data name="Subchannel_hash_output_0" xml:space="preserve">
+    <value>Subkanal-Hash (Ausgabe): {0}</value>
+  </data>
+    <data name="Got_less_bytes_0_than_expected_1_when_reading_2_in_3" xml:space="preserve">
+    <value>Weniger Bytes ({0}) erhalten als erwartet ({1}) beim Lesen von {2} in {3}</value>
+  </data>
+    <data name="Got_MD5_0_for_1_in_2_but_expected_3" xml:space="preserve">
+    <value>MD5 {0} für "{1}" in {2} erhalten, aber {3} erwartet</value>
+  </data>
+</root>
