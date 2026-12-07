@@ -83,6 +83,22 @@ public sealed partial class Device : Devices.Device
     /// <summary>Remote protocol version</summary>
     public int RemoteProtocolVersion => _remote?.ServerProtocolVersion ?? 0;
 
+    /// <summary>Gets the device path as it is written in the URI</summary>
+    /// <remarks>
+    ///     <see cref="Uri.AbsolutePath" /> turns backslashes into slashes and drops dot segments, so a Windows path
+    ///     such as \\.\PhysicalDrive0 would be sent to the server as //PhysicalDrive0.
+    /// </remarks>
+    /// <param name="aaruUri">AaruRemote URI</param>
+    /// <returns>The device path, starting with the separator that follows the host</returns>
+    static string GetDevicePath(Uri aaruUri)
+    {
+        string uri       = aaruUri.OriginalString;
+        int    schemeEnd = uri.IndexOf("://", StringComparison.Ordinal);
+        int    pathStart = schemeEnd < 0 ? -1 : uri.IndexOfAny(['/', '\\'], schemeEnd + 3);
+
+        return pathStart < 0 ? aaruUri.AbsolutePath : uri[pathStart..];
+    }
+
     /// <summary>Opens the device for sending direct commands</summary>
     /// <param name="aaruUri">AaruRemote URI</param>
     /// <param name="errno">Sets the error if a device cannot be opened</param>
@@ -101,7 +117,7 @@ public sealed partial class Device : Devices.Device
 
         if(aaruUri.Scheme is not ("dic" or "aaru")) return null;
 
-        string devicePath = aaruUri.AbsolutePath;
+        string devicePath = GetDevicePath(aaruUri);
 
         if(devicePath.StartsWith('/')) devicePath = devicePath[1..];
 
