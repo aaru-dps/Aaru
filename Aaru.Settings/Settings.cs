@@ -128,12 +128,6 @@ public static class Settings
     /// <summary>Path of the settings file in use when running in portable mode, <c>null</c> otherwise</summary>
     public static string PortableSettingsPath { get; private set; }
 
-    /// <summary>Global path to save reports</summary>
-    static string ReportsPath { get; set; }
-
-    /// <summary>Global path to save statistics</summary>
-    public static string StatsPath { get; private set; }
-
     /// <summary>Local database path</summary>
     public static string LocalDbPath { get; private set; }
 
@@ -190,14 +184,6 @@ public static class Settings
                     LocalDbPath   = Path.Combine(aaruPath, LocalDbPath);
                     MainDbPath    = Path.Combine(aaruPath, MainDbPath);
                     oldMainDbPath = Path.Combine(aaruPath, oldMainDbPath);
-
-                    ReportsPath = Path.Combine(aaruPath, "Reports");
-
-                    if(!Directory.Exists(ReportsPath)) Directory.CreateDirectory(ReportsPath);
-
-                    StatsPath = Path.Combine(aaruPath, "Statistics");
-
-                    if(!Directory.Exists(StatsPath)) Directory.CreateDirectory(StatsPath);
                 }
 
                     break;
@@ -225,14 +211,6 @@ public static class Settings
                     LocalDbPath   = Path.Combine(aaruPath, LocalDbPath);
                     MainDbPath    = Path.Combine(aaruPath, MainDbPath);
                     oldMainDbPath = Path.Combine(aaruPath, oldMainDbPath);
-
-                    ReportsPath = Path.Combine(aaruPath, "Reports");
-
-                    if(!Directory.Exists(ReportsPath)) Directory.CreateDirectory(ReportsPath);
-
-                    StatsPath = Path.Combine(aaruPath, "Statistics");
-
-                    if(!Directory.Exists(StatsPath)) Directory.CreateDirectory(StatsPath);
                 }
 
                     break;
@@ -259,14 +237,6 @@ public static class Settings
                     LocalDbPath   = Path.Combine(aaruPath, LocalDbPath);
                     MainDbPath    = Path.Combine(aaruPath, MainDbPath);
                     oldMainDbPath = Path.Combine(aaruPath, oldMainDbPath);
-
-                    ReportsPath = Path.Combine(aaruPath, "Reports");
-
-                    if(!Directory.Exists(ReportsPath)) Directory.CreateDirectory(ReportsPath);
-
-                    StatsPath = Path.Combine(aaruPath, "Statistics");
-
-                    if(!Directory.Exists(StatsPath)) Directory.CreateDirectory(StatsPath);
                 }
 
                     break;
@@ -277,8 +247,6 @@ public static class Settings
         catch(Exception ex)
         {
             SentrySdk.CaptureException(ex);
-
-            ReportsPath = null;
         }
 
         FileStream   prefsFs = null;
@@ -622,23 +590,6 @@ public static class Settings
 
         LocalDbPath = Path.Combine(baseDir, "local.db");
         MainDbPath  = Path.Combine(baseDir, "main.db");
-
-        try
-        {
-            ReportsPath = Path.Combine(baseDir, "Reports");
-
-            if(!Directory.Exists(ReportsPath)) Directory.CreateDirectory(ReportsPath);
-
-            StatsPath = Path.Combine(baseDir, "Statistics");
-
-            if(!Directory.Exists(StatsPath)) Directory.CreateDirectory(StatsPath);
-        }
-        catch(Exception ex)
-        {
-            SentrySdk.CaptureException(ex);
-
-            ReportsPath = null;
-        }
 
         if(settings is null)
         {
