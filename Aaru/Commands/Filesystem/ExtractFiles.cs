@@ -1612,12 +1612,12 @@ sealed class ExtractFilesCommand : Command<ExtractFilesCommand.Settings>
         [LocalizedDescription(nameof(UI.Namespace_to_use_for_filenames))]
         [DefaultValue(null)]
         public string Namespace { get; init; }
-        [CommandArgument(1, "<output-dir>")]
-        [LocalizedDescription(nameof(UI.Directory_where_extracted_files_will_be_created))]
-        public string OutputDir { get; init; }
         [CommandArgument(0, "<image-path>")]
         [LocalizedDescription(nameof(UI.Media_image_path))]
         public string ImagePath { get; init; }
+        [CommandArgument(1, "<output-dir>")]
+        [LocalizedDescription(nameof(UI.Directory_where_extracted_files_will_be_created))]
+        public string OutputDir { get; init; }
     }
 
 #endregion
