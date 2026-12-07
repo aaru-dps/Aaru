@@ -88,7 +88,7 @@ All user-facing strings must be localized:
 
 - **Shared strings:** `Aaru.Localization/UI.resx` and `Aaru.Localization/Core.resx`
 - **Project-specific strings:** In each project's `Localization/` folder
-- **Translations:** Currently English (`*.resx`), Spanish (`*.es.resx`), French (`*.fr.resx`) and Japanese (`*.ja.resx`)
+- **Translations:** Currently English (`*.resx`), Spanish (`*.es.resx`), French (`*.fr.resx`), German (`*.de.resx`) and Japanese (`*.ja.resx`)
 - **Resource ID conventions:**
   - `Title_*` - Table/section headers
   - `ButtonLabel_*` - Action buttons (use appropriate verb tense)
