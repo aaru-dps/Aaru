@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Symbian_Name" xml:space="preserve">
+        <value>Symbian インストールファイル</value>
+    </data>
+    <data name="Symbian_Installation_File" xml:space="preserve">
+        <value>[fuchsia]Symbian インストールファイル[/]</value>
+    </data>
+    <data name="Symbian_9_1_or_later" xml:space="preserve">
+        <value>[green]SymbianOS 9.1 以降[/]</value>
+    </data>
+    <data name="Application_ID_0" xml:space="preserve">
+        <value>[bold][slateblue1]アプリケーション ID:[/][/] [teal]0x{0:X8}[/]</value>
+    </data>
+    <data name="UIDs_checksum_0" xml:space="preserve">
+        <value>[bold][slateblue1]UID のチェックサム:[/][/] [teal]0x{0:X8}[/]</value>
+    </data>
+    <data name="Symbian_3_or_later" xml:space="preserve">
+        <value>[green]SymbianOS 3 以降[/]</value>
+    </data>
+    <data name="Symbian_6_or_later" xml:space="preserve">
+        <value>[green]SymbianOS 6 以降[/]</value>
+    </data>
+    <data name="Unknown_EPOC_magic_0" xml:space="preserve">
+        <value>[slateblue1]不明な EPOC マジック [teal]0x{0:X8}[/][/]</value>
+    </data>
+    <data name="CRC16_of_header_0" xml:space="preserve">
+        <value>[bold][slateblue1]ヘッダーの CRC16:[/][/] [teal]0x{0:X4}[/]</value>
+    </data>
+    <data name="SIS_contains_an_application" xml:space="preserve">
+        <value>[slateblue1]SIS はアプリケーションを含みます[/]</value>
+    </data>
+    <data name="File_contains_0_languages" xml:space="preserve">
+        <value>[bold][slateblue1]アーカイブは [teal]{0}[/] 言語を含みます:[/][/]</value>
+    </data>
+    <data name="File_contains_0_files_pointer_1" xml:space="preserve">
+        <value>[bold][slateblue1]アーカイブは [green]{0}[/] ファイルを含みます (ポインタ: [teal]{1}[/])[/][/]</value>
+    </data>
+    <data name="File_contains_0_requisites" xml:space="preserve">
+        <value>[slateblue1]アーカイブは [teal]{0}[/] 必要条件を含みます[/]</value>
+    </data>
+    <data name="Capabilities" xml:space="preserve">
+        <value>[bold][slateblue1]機能:[/][/]</value>
+    </data>
+    <data name="Component_version_0_1" xml:space="preserve">
+        <value>[bold][slateblue1]コンポーネント バージョン:[/][/] [teal]{0}.{1}[/]</value>
+    </data>
+    <data name="Component_name_for_language_with_code_0_1" xml:space="preserve">
+        <value>[bold][slateblue1]コード [rosybrown][italic]{0}[/][/]: の言語用コンポーネント名:[/][/] [green]{1}[/]</value>
+    </data>
+    <data name="Files_for_all_languages" xml:space="preserve">
+        <value>[bold][slateblue1]すべての言語向けファイル:[/][/]</value>
+    </data>
+    <data name="Files_for_0_language" xml:space="preserve">
+        <value>[bold][slateblue1]言語 [rosybrown][italic]`{0}`[/][/] 用ファイル:[/][/]</value>
+    </data>
+    <data name="Requisite_0" xml:space="preserve">
+        <value>[bold][slateblue1]必須項目 [teal]#{0}[/]:[/][/]</value>
+    </data>
+    <data name="Required_UID_0_version_1_2" xml:space="preserve">
+        <value>[bold][slateblue1]必要な [rosybrown]{0}[/] バージョン [teal]{1}.{2}[/][/][/]</value>
+    </data>
+    <data name="Required_variant_0" xml:space="preserve">
+        <value>[bold][slateblue1]必要なバリアント:[/][/] [rosybrown]{0}[/]</value>
+    </data>
+    <data name="Requisite_for_language_0_1" xml:space="preserve">
+        <value>[bold][slateblue1]言語 [italic][rosybrown]{0}[/][/]: の必須項目:[/][/] [green]{1}[/]</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_60_1st_Edition" xml:space="preserve">
+        <value>Series 60 第1版</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_60_1st_Edition_Feature_Pack_1" xml:space="preserve">
+        <value>Series 60 第1版、Feature Pack 1</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_60_2nd_Edition" xml:space="preserve">
+        <value>Series 60 第2版</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_60_2nd_Edition_Feature_Pack_1" xml:space="preserve">
+        <value>Series 60 第2版、Feature Pack 1</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_60_2nd_Edition_Feature_Pack_2" xml:space="preserve">
+        <value>Series 60 第2版、Feature Pack 2</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_60_2nd_Edition_Feature_Pack_3" xml:space="preserve">
+        <value>Series 60 第2版、Feature Pack 3</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_60_3rd_Edition" xml:space="preserve">
+        <value>Series 60 第3版</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_60_3rd_Edition_Feature_Pack_1" xml:space="preserve">
+        <value>Series 60 第3版、Feature Pack 1</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_60_3rd_Edition_Feature_Pack_2" xml:space="preserve">
+        <value>Series 60 第3エディション、Feature Pack 2</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_60_5th_Edition" xml:space="preserve">
+        <value>Series 60 第5エディション</value>
+    </data>
+    <data name="SIS_Platform_UID_Symbian_3" xml:space="preserve">
+        <value>Symbian^3</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_Belle" xml:space="preserve">
+        <value>Nokia Belle</value>
+    </data>
+    <data name="SIS_Platform_UID_0" xml:space="preserve">
+        <value>UID 0x{0:X8}</value>
+    </data>
+    <data name="Archive_options_0" xml:space="preserve">
+        <value>[bold][slateblue1]アーカイブオプション:[/][/] [blue]{0}[/]</value>
+    </data>
+    <data name="SIS_Platform_UID_UIQ_21" xml:space="preserve">
+        <value>UIQ v2.1</value>
+    </data>
+    <data name="SIS_Platform_UID_UIQ_30" xml:space="preserve">
+        <value>UIQ v3.0</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_7650" xml:space="preserve">
+        <value>Nokia 7650</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_60_v1_0" xml:space="preserve">
+        <value>Series 60 v1.0</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_3650" xml:space="preserve">
+        <value>Nokia 3650</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_6600" xml:space="preserve">
+        <value>Nokia 6600</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_6630" xml:space="preserve">
+        <value>Nokia 6630</value>
+    </data>
+    <data name="SIS_Platform_UID_SonyEricsson_P80x" xml:space="preserve">
+        <value>SonyEricsson P80x</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_60_v1_1" xml:space="preserve">
+        <value>Series 60 v1.1</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_N_Gage" xml:space="preserve">
+        <value>Nokia N-Gage</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_9500" xml:space="preserve">
+        <value>Nokia 9500</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_9300" xml:space="preserve">
+        <value>Nokia 9300</value>
+    </data>
+    <data name="SIS_Platform_UID_Series_80_2nd_edition" xml:space="preserve">
+        <value>Series 80 第2エディション</value>
+    </data>
+    <data name="SIS_Platform_UID_Siemens_SX1" xml:space="preserve">
+        <value>Siemens SX1</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_6260" xml:space="preserve">
+        <value>Nokia 6260</value>
+    </data>
+    <data name="SIS_Platform_UID_SonyEricsson_P90x" xml:space="preserve">
+        <value>SonyEricsson P90x</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_7710_Series_90" xml:space="preserve">
+        <value>Nokia 7710 (Series 90)</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_7610" xml:space="preserve">
+        <value>Nokia 7610</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_6670" xml:space="preserve">
+        <value>Nokia 6670</value>
+    </data>
+    <data name="SIS_Platform_UID_UIQ_20" xml:space="preserve">
+        <value>UIQ v2.0</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_3230" xml:space="preserve">
+        <value>Nokia 3230</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_N90" xml:space="preserve">
+        <value>Nokia N90</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_N70" xml:space="preserve">
+        <value>Nokia N70</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_6680" xml:space="preserve">
+        <value>Nokia 6680</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_6620" xml:space="preserve">
+        <value>Nokia 6620</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_6682" xml:space="preserve">
+        <value>Nokia 6682</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_6681" xml:space="preserve">
+        <value>Nokia 6681</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_3250" xml:space="preserve">
+        <value>Nokia 3250</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_N80" xml:space="preserve">
+        <value>Nokia N80</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_N92" xml:space="preserve">
+        <value>Nokia N92</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_N73" xml:space="preserve">
+        <value>Nokia N73</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_N91" xml:space="preserve">
+        <value>Nokia N91</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_N71" xml:space="preserve">
+        <value>Nokia N71</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_E60" xml:space="preserve">
+        <value>Nokia E60</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_E70" xml:space="preserve">
+        <value>Nokia E70</value>
+    </data>
+    <data name="SIS_Platform_UID_Nokia_E61" xml:space="preserve">
+        <value>Nokia E61</value>
+    </data>
+    <data name="Option_0" xml:space="preserve">
+        <value>[bold][slateblue1]オプション [teal]{0}[/]:[/][/]</value>
+    </data>
+    <data name="Name_for_language_0_1" xml:space="preserve">
+        <value>[bold][slateblue1]言語 [italic][rosybrown]{0}[/][/]:[/][/] [green]{1}[/]</value>
+    </data>
+    <data name="This_file_format_is_not_yet_implemented" xml:space="preserve">
+        <value>[red]このファイル形式はまだ実装されておらず、これ以上情報をデコードできません。[/]</value>
+    </data>
+    <data name="Found_component_name_for_language_0_at_1_with_a_length_of_2_bytes" xml:space="preserve">
+        <value>[slateblue1]言語 [italic][rosybrown]{0}[/][/] のコンポーネント名が [teal]{1}[/] に見つかり、長さは [lime]{2}[/] バイトです[/]</value>
+    </data>
+    <data name="Conditions" xml:space="preserve">
+        <value>[bold][slateblue1]条件:[/][/]</value>
+    </data>
+    <data name="Console_package" xml:space="preserve">
+        <value>[bold][blue]コンソール パッケージ:[/][/]</value>
+    </data>
+    <data name="Live_package" xml:space="preserve">
+        <value>[bold][blue]Live! パッケージ:[/][/]</value>
+    </data>
+    <data name="Microsoft_package" xml:space="preserve">
+        <value>[bold][blue]Microsoft パッケージ:[/][/]</value>
+    </data>
+    <data name="Certificate_owner_console_ID_0_1_2_3_4" xml:space="preserve">
+        <value>[bold][slateblue1]証明書所有者コンソール ID:[/][/] [teal]{0:X2}{1:X2}{2:X2}{3:X2}{4:X2}[/]</value>
+    </data>
+    <data name="Certificate_owner_console_part_number_0" xml:space="preserve">
+        <value>[bold][slateblue1]証明書所有者コンソール部品番号:[/][/] [teal]{0}[/]</value>
+    </data>
+    <data name="Certificate_owner_console_type_0" xml:space="preserve">
+        <value>[bold][slateblue1]証明書所有者コンソールタイプ:[/][/] [green]{0}[/]</value>
+    </data>
+    <data name="Certificate_date_of_generation_0" xml:space="preserve">
+        <value>[bold][slateblue1]証明書生成日付:[/][/] [aqua]{0}[/]</value>
+    </data>
+    <data name="Signatures_SHA1_0" xml:space="preserve">
+        <value>[bold][slateblue1]署名の SHA1:[/][/] [teal]{0}[/]</value>
+    </data>
+    <data name="Header_size_0" xml:space="preserve">
+        <value>[bold][slateblue1]ヘッダーサイズ:[/][/] [lime]{0}[/]</value>
+    </data>
+    <data name="Content_type_0" xml:space="preserve">
+        <value>[bold][slateblue1]コンテンツタイプ:[/][/] [green]{0}[/]</value>
+    </data>
+    <data name="Content_size_0" xml:space="preserve">
+        <value>[bold][slateblue1]コンテンツサイズ:[/][/] [lime]{0}[/]</value>
+    </data>
+    <data name="Title_ID_0" xml:space="preserve">
+        <value>[bold][slateblue1]タイトル ID:[/][/] [teal]{0:X8}[/]</value>
+    </data>
+    <data name="Media_ID_0" xml:space="preserve">
+        <value>[bold][slateblue1]メディア ID:[/][/] [teal]{0:X8}[/]</value>
+    </data>
+    <data name="Publisher_name_0" xml:space="preserve">
+        <value>[bold][slateblue1]出版社名:[/][/] [green]{0}[/]</value>
+    </data>
+    <data name="Title_name_0" xml:space="preserve">
+        <value>[bold][slateblue1]タイトル名:[/][/] [green]{0}[/]</value>
+    </data>
+    <data name="Metadata_version_0" xml:space="preserve">
+        <value>[bold][slateblue1]メタデータ バージョン:[/][/] [teal]{0}[/]</value>
+    </data>
+    <data name="Version_0" xml:space="preserve">
+        <value>[bold][slateblue1]バージョン:[/][/] [teal]{0}[/]</value>
+    </data>
+    <data name="Base_version_0" xml:space="preserve">
+        <value>[bold][slateblue1]ベース バージョン:[/][/] [teal]{0}[/]</value>
+    </data>
+    <data name="Descriptor_type_0" xml:space="preserve">
+        <value>[bold][slateblue1]ディスクリプタ タイプ:[/][/] [teal]{0}[/]</value>
+    </data>
+    <data name="Display_name_0" xml:space="preserve">
+        <value>[bold][slateblue1]表示名:[/][/] [green]{0}[/]</value>
+    </data>
+    <data name="Display_description_0" xml:space="preserve">
+        <value>[bold][slateblue1]表示説明:[/][/] [green]{0}[/]</value>
+    </data>
+    <data name="Device_ID_0" xml:space="preserve">
+        <value>[bold][slateblue1]デバイス ID:[/][/] [teal]{0}[/]</value>
+    </data>
+    <data name="Console_ID_0" xml:space="preserve">
+        <value>[bold][slateblue1]コンソール ID:[/][/] [teal]{0}[/]</value>
+    </data>
+    <data name="Profile_ID_0" xml:space="preserve">
+        <value>[bold][slateblue1]プロファイル ID:[/][/] [teal]{0}[/]</value>
+    </data>
+    <data name="ARC_archive" xml:space="preserve">
+        <value>[bold][blue]ARC アーカイブ[/][/]</value>
+    </data>
+    <data name="LHA_archive" xml:space="preserve">
+        <value>[bold][blue]LHA アーカイブ[/][/]</value>
+    </data>
+    <data name="AMG_archive" xml:space="preserve">
+        <value>[bold][blue]AMG アーカイブ[/][/]</value>
+    </data>
+    <data name="AMG_version_0_1" xml:space="preserve">
+        <value>[slateblue1]AMG バージョン [green]{0}.{1}[/] で作成[/]</value>
+    </data>
+    <data name="Archive_contains_0_files_for_1_bytes" xml:space="preserve">
+        <value>[slateblue1]アーカイブには [green]{0}[/] 個のファイルがあり、サイズは [lime]{1}[/] バイトです[/]</value>
+    </data>
+    <data name="Archive_comment" xml:space="preserve">
+        <value>[bold][slateblue1]アーカイブコメント:[/][/]</value>
+    </data>
+    <data name="HA_archive" xml:space="preserve">
+        <value>[bold][blue]HA アーカイブ[/][/]</value>
+    </data>
+    <data name="Created_with_HA_version_0" xml:space="preserve">
+        <value>[slateblue1]HA バージョン [green]{0}[/] で作成[/]</value>
+    </data>
+    <data name="Archive_contains_0_files" xml:space="preserve">
+        <value>[slateblue1]アーカイブには [green]{0}[/] 個のファイルがあります[/]</value>
+    </data>
+    <data name="EwfArchive_Name" xml:space="preserve">
+        <value>Expert Witness Format Logical Evidence (EWF-L)</value>
+    </data>
+    <data name="Ace_Name" xml:space="preserve">
+        <value>ACE アーカイブ</value>
+    </data>
+    <data name="ACE_archive" xml:space="preserve">
+        <value>[bold][blue]ACE アーカイブ[/][/]</value>
+    </data>
+    <data name="ACE_version_created_0_1" xml:space="preserve">
+        <value>[slateblue1]ACE バージョン [green]{0}.{1}[/] で作成[/]</value>
+    </data>
+    <data name="ACE_version_needed_0_1" xml:space="preserve">
+        <value>[slateblue1]抽出するには ACE バージョン [green]{0}.{1}[/] が必要です[/]</value>
+    </data>
+    <data name="ACE_host_os_0" xml:space="preserve">
+        <value>[slateblue1]作成環境: [green]{0}[/][/]</value>
+    </data>
+    <data name="ACE_solid_archive" xml:space="preserve">
+        <value>[slateblue1]アーカイブは [green]solid[/][/]</value>
+    </data>
+    <data name="ACE_multi_volume_archive" xml:space="preserve">
+        <value>[slateblue1]アーカイブは [green]multi-volume[/][/]</value>
+    </data>
+    <data name="ACE_locked_archive" xml:space="preserve">
+        <value>[slateblue1]アーカイブは [green]locked[/][/]</value>
+    </data>
+    <data name="ACE_sfx_archive" xml:space="preserve">
+        <value>[slateblue1]アーカイブは [green]self-extracting[/][/]</value>
+    </data>
+    <data name="ACE_has_recovery_record" xml:space="preserve">
+        <value>[slateblue1]アーカイブに [green]リカバリレコード[/][/]</value>
+    </data>
+    <data name="ACE_volume_number_0" xml:space="preserve">
+        <value>[slateblue1]ボリューム番号: [green]{0}[/][/]</value>
+    </data>
+    <data name="ARJ_archive" xml:space="preserve">
+        <value>[bold][blue]ARJ アーカイブ[/][/]</value>
+    </data>
+    <data name="ARJ_Name" xml:space="preserve">
+        <value>ARJ</value>
+    </data>
+    <data name="Rar_Name" xml:space="preserve">
+        <value>RAR</value>
+    </data>
+    <data name="RAR_archive" xml:space="preserve">
+        <value>[bold][blue]RAR アーカイブ[/][/]</value>
+    </data>
+    <data name="RAR_5_archive" xml:space="preserve">
+        <value>[bold][blue]RAR 5.0 アーカイブ[/][/]</value>
+    </data>
+    <data name="RAR_solid_archive" xml:space="preserve">
+        <value>[slateblue1]アーカイブは [green]ソリッド[/][/]</value>
+    </data>
+    <data name="RAR_multi_volume_archive" xml:space="preserve">
+        <value>[slateblue1]アーカイブは [green]マルチボリューム[/][/]</value>
+    </data>
+    <data name="RAR_locked_archive" xml:space="preserve">
+        <value>[slateblue1]アーカイブは [green]ロック済み[/][/]</value>
+    </data>
+    <data name="RAR_encrypted_archive" xml:space="preserve">
+        <value>[slateblue1]アーカイブは [green]暗号化[/][/]</value>
+    </data>
+    <data name="RAR_has_recovery_record" xml:space="preserve">
+        <value>[slateblue1]アーカイブに [green]リカバリレコード[/][/]</value>
+    </data>
+    <data name="Zip_Name" xml:space="preserve">
+        <value>ZIP</value>
+    </data>
+    <data name="ZIP_archive" xml:space="preserve">
+        <value>[bold][blue]ZIP アーカイブ[/][/]</value>
+    </data>
+    <data name="ZIP_entries_0" xml:space="preserve">
+        <value>[slateblue1]エントリ: [green]{0}[/][/]</value>
+    </data>
+    <data name="ZIP_files_0" xml:space="preserve">
+        <value>[slateblue1]ファイル: [green]{0}[/][/]</value>
+    </data>
+    <data name="ZIP_directories_0" xml:space="preserve">
+        <value>[slateblue1]ディレクトリ: [green]{0}[/][/]</value>
+    </data>
+    <data name="ZIP_encrypted_entries_0" xml:space="preserve">
+        <value>[slateblue1]暗号化されたエントリ: [green]{0}[/][/]</value>
+    </data>
+    <data name="ZIP_comment_0" xml:space="preserve">
+        <value>[slateblue1]アーカイブコメント: [green]{0}[/][/]</value>
+    </data>
+    <data name="CompactPro_archive" xml:space="preserve">
+        <value>[bold][blue]Compact Pro アーカイブ[/][/]</value>
+    </data>
+    <data name="DiskDoubler_Name" xml:space="preserve">
+        <value>DiskDoubler</value>
+    </data>
+    <data name="DiskDoubler_archive" xml:space="preserve">
+        <value>[bold][blue]DiskDoubler アーカイブ[/][/]</value>
+    </data>
+    <data name="StuffIt_archive" xml:space="preserve">
+        <value>[bold][blue]StuffIt アーカイブ[/][/]</value>
+    </data>
+    <data name="StuffIt5_archive" xml:space="preserve">
+        <value>[bold][blue]StuffIt 5 アーカイブ[/][/]</value>
+    </data>
+    <data name="StuffItX_archive" xml:space="preserve">
+        <value>[bold][blue]StuffIt X アーカイブ[/][/]</value>
+    </data>
+</root>

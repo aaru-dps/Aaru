@@ -1,0 +1,3549 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Device_0" xml:space="preserve">
+    <value>デバイス: {0}</value>
+  </data>
+    <data name="Send_a_28_bit_ATA_command_to_the_device" xml:space="preserve">
+    <value>デバイスに 28 ビット ATA コマンドを送信:</value>
+  </data>
+    <data name="Send_READ_BUFFER_command" xml:space="preserve">
+    <value>1.- READ BUFFER コマンドを送信。</value>
+  </data>
+    <data name="Send_READ_BUFFER_DMA_command" xml:space="preserve">
+    <value>2.- READ BUFFER DMA コマンドを送信。</value>
+  </data>
+    <data name="_3_Send_READ_DMA_command" xml:space="preserve">
+    <value>3.- READ DMA コマンドを送信。</value>
+  </data>
+    <data name="_4_Send_READ_DMA_WITH_RETRIES_command" xml:space="preserve">
+    <value>4.- READ DMA WITH RETRIES コマンドを送信。</value>
+  </data>
+    <data name="_5_Send_READ_LONG_command" xml:space="preserve">
+    <value>5.- READ LONG コマンドを送信。</value>
+  </data>
+    <data name="_6_Send_READ_LONG_WITH_RETRIES_command" xml:space="preserve">
+    <value>6.- READ LONG WITH RETRIES コマンドを送信。</value>
+  </data>
+    <data name="_7_Send_READ_MULTIPLE_command" xml:space="preserve">
+    <value>7.- READ MULTIPLE コマンドを送信。</value>
+  </data>
+    <data name="Send_READ_NATIVE_MAX_ADDRESS_command" xml:space="preserve">
+    <value>8.- READ NATIVE MAX ADDRESS コマンドを送信。</value>
+  </data>
+    <data name="_9_Send_READ_SECTORS_command" xml:space="preserve">
+    <value>9.- READ SECTORS コマンドを送信。</value>
+  </data>
+    <data name="_10_Send_READ_SECTORS_WITH_RETRIES_command" xml:space="preserve">
+    <value>10.- READ SECTORS WITH RETRIES コマンドを送信。</value>
+  </data>
+    <data name="_11_Send_SEEK_command" xml:space="preserve">
+    <value>11.- SEEK コマンドを送信。</value>
+  </data>
+    <data name="Return_to_ATA_commands_menu" xml:space="preserve">
+    <value>0.- ATA コマンドメニューに戻る。</value>
+  </data>
+    <data name="Choose" xml:space="preserve">
+    <value>選択してください: </value>
+  </data>
+    <data name="Not_a_number_Press_any_key_to_continue" xml:space="preserve">
+    <value>数字ではありません。任意のキーを押して続行...</value>
+  </data>
+    <data name="Returning_to_ATA_commands_menu" xml:space="preserve">
+    <value>ATA コマンドメニューに戻ります...</value>
+  </data>
+    <data name="Incorrect_option_Press_any_key_to_continue" xml:space="preserve">
+    <value>無効なオプションです。任意のキーを押して続行...</value>
+  </data>
+    <data name="Sending_READ_BUFFER_to_the_device" xml:space="preserve">
+    <value>デバイスへ READ BUFFER を送信:</value>
+  </data>
+    <data name="Command_took_0_ms" xml:space="preserve">
+    <value>コマンドは {0} ミリ秒かかりました。</value>
+  </data>
+    <data name="Sense_is_0" xml:space="preserve">
+    <value>Sense は {0} です。</value>
+  </data>
+    <data name="Buffer_is_0_bytes" xml:space="preserve">
+    <value>バッファは {0} バイトです。</value>
+  </data>
+    <data name="Buffer_is_null_or_empty_0_Q" xml:space="preserve">
+    <value>バッファは null または空ですか？ {0}</value>
+  </data>
+    <data name="Choose_what_to_do" xml:space="preserve">
+    <value>実行する操作を選択してください:</value>
+  </data>
+    <data name="Print_buffer" xml:space="preserve">
+    <value>1.- バッファを表示。</value>
+  </data>
+    <data name="Decode_error_registers" xml:space="preserve">
+    <value>2.- エラー レジスタをデコード。</value>
+  </data>
+    <data name="Send_command_again" xml:space="preserve">
+    <value>3.- コマンドを再送信。</value>
+  </data>
+    <data name="Return_to_28_bit_ATA_commands_menu" xml:space="preserve">
+    <value>0.- 28 ビット ATA コマンドメニューに戻る。</value>
+  </data>
+    <data name="Returning_to_28_bit_ATA_commands_menu" xml:space="preserve">
+    <value>28 ビット ATAコマンドメニューに戻ります...</value>
+  </data>
+    <data name="READ_BUFFER_response" xml:space="preserve">
+    <value>READ BUFFER 応答:</value>
+  </data>
+    <data name="Press_any_key_to_continue" xml:space="preserve">
+    <value>任意のキーを押してください...</value>
+  </data>
+    <data name="READ_BUFFER_status_registers" xml:space="preserve">
+    <value>READ BUFFER ステータスレジスタ:</value>
+  </data>
+    <data name="null" xml:space="preserve">
+    <value>null</value>
+  </data>
+    <data name="Sending_READ_BUFFER_DMA_to_the_device" xml:space="preserve">
+    <value>デバイスに READ BUFFER DMA を送信中:</value>
+  </data>
+    <data name="READ_BUFFER_DMA_response" xml:space="preserve">
+    <value>READ BUFFER DMA 応答:</value>
+  </data>
+    <data name="READ_BUFFER_DMA_status_registers" xml:space="preserve">
+    <value>READ BUFFER DMA ステータスレジスタ:</value>
+  </data>
+    <data name="Parameters_for_READ_DMA_WITH_RETRIES_command" xml:space="preserve">
+    <value>READ DMA WITH RETRIES コマンドのパラメータ:</value>
+  </data>
+    <data name="Parameters_for_READ_DMA_command" xml:space="preserve">
+    <value>READ DMA コマンドのパラメータ:</value>
+  </data>
+    <data name="LBA_0" xml:space="preserve">
+    <value>LBA: {0}</value>
+  </data>
+    <data name="Count_0" xml:space="preserve">
+    <value>カウント: {0}</value>
+  </data>
+    <data name="_1_Change_parameters" xml:space="preserve">
+    <value>1.- パラメータを変更.</value>
+  </data>
+    <data name="What_logical_block_address" xml:space="preserve">
+    <value>論理ブロックアドレスは？: </value>
+  </data>
+    <data name="Logical_block_address_cannot_be_bigger_than_0_Setting_it_to_0" xml:space="preserve">
+    <value>論理ブロックアドレスが {0} を超えることはできません。{0} に設定しています...</value>
+  </data>
+    <data name="How_many_sectors" xml:space="preserve">
+    <value>セクタ数は？: </value>
+  </data>
+    <data name="Sending_READ_DMA_WITH_RETRIES_to_the_device" xml:space="preserve">
+    <value>デバイスに READ DMA WITH RETRIES を送信中:</value>
+  </data>
+    <data name="Sending_READ_DMA_to_the_device" xml:space="preserve">
+    <value>デバイスに READ DMA を送信中:</value>
+  </data>
+    <data name="_4_Change_parameters" xml:space="preserve">
+    <value>4.- パラメータを変更.</value>
+  </data>
+    <data name="READ_DMA_WITH_RETRIES_response" xml:space="preserve">
+    <value>READ DMA WITH RETRIES 応答:</value>
+  </data>
+    <data name="READ_DMA_response" xml:space="preserve">
+    <value>READ DMA 応答:</value>
+  </data>
+    <data name="READ_DMA_WITH_RETRIES_status_registers" xml:space="preserve">
+    <value>READ DMA WITH RETRIES ステータスレジスタ:</value>
+  </data>
+    <data name="READ_DMA_status_registers" xml:space="preserve">
+    <value>READ DMA ステータスレジスタ:</value>
+  </data>
+    <data name="_2_Send_command_with_these_parameters" xml:space="preserve">
+    <value>2.- これらのパラメータでコマンドを送信.</value>
+  </data>
+    <data name="Parameters_for_READ_LONG_WITH_RETRIES_command" xml:space="preserve">
+    <value>READ LONG WITH RETRIES コマンドのパラメータ:</value>
+  </data>
+    <data name="Parameters_for_READ_LONG_command" xml:space="preserve">
+    <value>READ LONG コマンドのパラメータ:</value>
+  </data>
+    <data name="Block_size_0" xml:space="preserve">
+    <value>ブロックサイズ: {0}</value>
+  </data>
+    <data name="How_many_bytes_to_expect" xml:space="preserve">
+    <value>期待するバイト数は？: </value>
+  </data>
+    <data name="Sending_READ_LONG_WITH_RETRIES_to_the_device" xml:space="preserve">
+    <value>デバイスに READ LONG WITH RETRIES を送信中:</value>
+  </data>
+    <data name="Sending_READ_LONG_to_the_device" xml:space="preserve">
+    <value>デバイスに READ LONG を送信中:</value>
+  </data>
+    <data name="READ_LONG_WITH_RETRIES_response" xml:space="preserve">
+    <value>READ LONG WITH RETRIES 応答:</value>
+  </data>
+    <data name="READ_LONG_response" xml:space="preserve">
+    <value>READ LONG 応答:</value>
+  </data>
+    <data name="READ_LONG_WITH_RETRIES_status_registers" xml:space="preserve">
+    <value>READ LONG WITH RETRIES ステータスレジスタ:</value>
+  </data>
+    <data name="READ_LONG_status_registers" xml:space="preserve">
+    <value>READ LONG ステータスレジスタ:</value>
+  </data>
+    <data name="Parameters_for_READ_MULTIPLE_command" xml:space="preserve">
+    <value>READ MULTIPLE コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_READ_MULTIPLE_to_the_device" xml:space="preserve">
+    <value>デバイスに READ MULTIPLE を送信しています:</value>
+  </data>
+    <data name="READ_MULTIPLE_response" xml:space="preserve">
+    <value>READ MULTIPLE 応答:</value>
+  </data>
+    <data name="READ_MULTIPLE_status_registers" xml:space="preserve">
+    <value>READ MULTIPLE ステータスレジスタ:</value>
+  </data>
+    <data name="Sending_READ_NATIVE_MAX_ADDRESS_to_the_device" xml:space="preserve">
+    <value>デバイスに READ NATIVE MAX ADDRESS を送信しています:</value>
+  </data>
+    <data name="Max_LBA_is_0" xml:space="preserve">
+    <value>最大 LBA は {0} です。</value>
+  </data>
+    <data name="_1_Decode_error_registers" xml:space="preserve">
+    <value>1.- エラーレジスタをデコードします。</value>
+  </data>
+    <data name="_2_Send_command_again" xml:space="preserve">
+    <value>2.- コマンドを再送信します。</value>
+  </data>
+    <data name="READ_NATIVE_MAX_ADDRESS_status_registers" xml:space="preserve">
+    <value>READ NATIVE MAX ADDRESS ステータスレジスタ:</value>
+  </data>
+    <data name="Parameters_for_READ_SECTORS_WITH_RETRIES_command" xml:space="preserve">
+    <value>READ SECTORS WITH RETRIES コマンドのパラメータ:</value>
+  </data>
+    <data name="Parameters_for_READ_SECTORS_command" xml:space="preserve">
+    <value>READ SECTORS コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_READ_SECTORS_WITH_RETRIES_to_the_device" xml:space="preserve">
+    <value>デバイスに READ SECTORS WITH RETRIES を送信しています:</value>
+  </data>
+    <data name="Sending_READ_SECTORS_to_the_device" xml:space="preserve">
+    <value>デバイスに READ SECTORS を送信しています:</value>
+  </data>
+    <data name="READ_SECTORS_WITH_RETRIES_response" xml:space="preserve">
+    <value>READ SECTORS WITH RETRIES 応答:</value>
+  </data>
+    <data name="READ_SECTORS_response" xml:space="preserve">
+    <value>READ SECTORS 応答:</value>
+  </data>
+    <data name="READ_SECTORS_WITH_RETRIES_status_registers" xml:space="preserve">
+    <value>READ SECTORS WITH RETRIES ステータスレジスタ:</value>
+  </data>
+    <data name="READ_SECTORS_status_registers" xml:space="preserve">
+    <value>READ SECTORS ステータスレジスタ:</value>
+  </data>
+    <data name="Parameters_for_SEEK_command" xml:space="preserve">
+    <value>SEEK コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_SEEK_to_the_device" xml:space="preserve">
+    <value>デバイスに SEEK を送信しています:</value>
+  </data>
+    <data name="_3_Change_parameters" xml:space="preserve">
+    <value>3.- パラメータを変更します。</value>
+  </data>
+    <data name="SEEK_status_registers" xml:space="preserve">
+    <value>SEEK ステータスレジスタ:</value>
+  </data>
+    <data name="Send_a_48_bit_ATA_command_to_the_device" xml:space="preserve">
+    <value>デバイスに 48 ビット ATA コマンドを送信します:</value>
+  </data>
+    <data name="Send_GET_NATIVE_MAX_ADDRESS_EXT_command" xml:space="preserve">
+    <value>1.- GET NATIVE MAX ADDRESS EXT コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_DMA_EXT_command" xml:space="preserve">
+    <value>2.- READ DMA EXT コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_LOG_DMA_EXT_command" xml:space="preserve">
+    <value>3.- READ LOG DMA EXT コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_LOG_EXT_command" xml:space="preserve">
+    <value>4.- READ LOG EXT コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_NATIVE_MAX_ADDRESS_EXT_command" xml:space="preserve">
+    <value>5.- READ NATIVE MAX ADDRESS EXT コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_MULTIPLE_EXT_command" xml:space="preserve">
+    <value>6.- READ MULTIPLE EXT コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_SECTORS_EXT_command" xml:space="preserve">
+    <value>7.- READ SECTORS EXT コマンドを送信します。</value>
+  </data>
+    <data name="Sending_GET_NATIVE_MAX_ADDRESS_EXT_to_the_device" xml:space="preserve">
+    <value>デバイスに GET NATIVE MAX ADDRESS EXT を送信しています:</value>
+  </data>
+    <data name="Return_to_48_bit_ATA_commands_menu" xml:space="preserve">
+    <value>0.- 48ビット ATA コマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_48_bit_ATA_commands_menu" xml:space="preserve">
+    <value>48ビット ATA コマンドメニューに戻っています...</value>
+  </data>
+    <data name="GET_NATIVE_MAX_ADDRESS_EXT_status_registers" xml:space="preserve">
+    <value>GET NATIVE MAX ADDRESS EXT ステータスレジスタ:</value>
+  </data>
+    <data name="Parameters_for_READ_DMA_EXT_command" xml:space="preserve">
+    <value>READ DMA EXT コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_READ_DMA_EXT_to_the_device" xml:space="preserve">
+    <value>デバイスに READ DMA EXT を送信しています:</value>
+  </data>
+    <data name="READ_DMA_EXT_response" xml:space="preserve">
+    <value>READ DMA EXT の応答:</value>
+  </data>
+    <data name="READ_DMA_EXT_status_registers" xml:space="preserve">
+    <value>READ DMA EXT ステータスレジスタ:</value>
+  </data>
+    <data name="Parameters_for_READ_LOG_EXT_command" xml:space="preserve">
+    <value>READ LOG EXT コマンドのパラメータ:</value>
+  </data>
+    <data name="Log_address_0" xml:space="preserve">
+    <value>ログアドレス: {0}</value>
+  </data>
+    <data name="Page_number_0" xml:space="preserve">
+    <value>ページ番号: {0}</value>
+  </data>
+    <data name="What_log_address" xml:space="preserve">
+    <value>ログアドレスは？: </value>
+  </data>
+    <data name="What_page_number" xml:space="preserve">
+    <value>ページ番号は？: </value>
+  </data>
+    <data name="Sending_READ_LOG_EXT_to_the_device" xml:space="preserve">
+    <value>デバイスに READ LOG EXT を送信しています:</value>
+  </data>
+    <data name="READ_LOG_EXT_response" xml:space="preserve">
+    <value>READ LOG EXT の応答:</value>
+  </data>
+    <data name="READ_LOG_EXT_status_registers" xml:space="preserve">
+    <value>READ LOG EXT ステータスレジスタ:</value>
+  </data>
+    <data name="Parameters_for_READ_LOG_DMA_EXT_command" xml:space="preserve">
+    <value>READ LOG DMA EXT コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_READ_LOG_DMA_EXT_to_the_device" xml:space="preserve">
+    <value>デバイスに READ LOG DMA EXT を送信しています:</value>
+  </data>
+    <data name="READ_LOG_DMA_EXT_response" xml:space="preserve">
+    <value>READ LOG DMA EXT の応答:</value>
+  </data>
+    <data name="READ_LOG_DMA_EXT_status_registers" xml:space="preserve">
+    <value>READ LOG DMA EXT ステータスレジスタ:</value>
+  </data>
+    <data name="Parameters_for_READ_MULTIPLE_EXT_command" xml:space="preserve">
+    <value>READ MULTIPLE EXT コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_READ_MULTIPLE_EXT_to_the_device" xml:space="preserve">
+    <value>デバイスに READ MULTIPLE EXT を送信しています:</value>
+  </data>
+    <data name="READ_MULTIPLE_EXT_response" xml:space="preserve">
+    <value>READ MULTIPLE EXT の応答:</value>
+  </data>
+    <data name="READ_MULTIPLE_EXT_status_registers" xml:space="preserve">
+    <value>READ MULTIPLE EXT ステータスレジスタ:</value>
+  </data>
+    <data name="Sending_READ_NATIVE_MAX_ADDRESS_EXT_to_the_device" xml:space="preserve">
+    <value>デバイスに READ NATIVE MAX ADDRESS EXT を送信しています:</value>
+  </data>
+    <data name="Parameters_for_READ_SECTORS_EXT_command" xml:space="preserve">
+    <value>READ SECTORS EXT コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_READ_SECTORS_EXT_to_the_device" xml:space="preserve">
+    <value>デバイスに READ SECTORS EXT を送信しています:</value>
+  </data>
+    <data name="READ_SECTORS_EXT_response" xml:space="preserve">
+    <value>READ SECTORS EXT の応答:</value>
+  </data>
+    <data name="READ_SECTORS_EXT_status_registers" xml:space="preserve">
+    <value>READ SECTORS EXT ステータスレジスタ:</value>
+  </data>
+    <data name="Send_a_CHS_ATA_command_to_the_device" xml:space="preserve">
+    <value>デバイスに CHS ATA コマンドを送ります:</value>
+  </data>
+    <data name="Send_IDENTIFY_DEVICE_command" xml:space="preserve">
+    <value>1.- IDENTIFY DEVICE コマンドを送ります。</value>
+  </data>
+    <data name="_2_Send_READ_DMA_command" xml:space="preserve">
+    <value>2.- READ DMA コマンドを送ります。</value>
+  </data>
+    <data name="_3_Send_READ_DMA_WITH_RETRIES_command" xml:space="preserve">
+    <value>3.- READ DMA WITH RETRIES コマンドを送ります。</value>
+  </data>
+    <data name="_4_Send_READ_LONG_command" xml:space="preserve">
+    <value>4.- READ LONG コマンドを送ります。</value>
+  </data>
+    <data name="_5_Send_READ_LONG_WITH_RETRIES_command" xml:space="preserve">
+    <value>5.- READ LONG WITH RETRIES コマンドを送ります。</value>
+  </data>
+    <data name="_6_Send_READ_MULTIPLE_command" xml:space="preserve">
+    <value>6.- READ MULTIPLE コマンドを送ります。</value>
+  </data>
+    <data name="_7_Send_READ_SECTORS_command" xml:space="preserve">
+    <value>7.- READ SECTORS コマンドを送ります。</value>
+  </data>
+    <data name="_8_Send_READ_SECTORS_WITH_RETRIES_command" xml:space="preserve">
+    <value>8.- READ SECTORS WITH RETRIES コマンドを送ります。</value>
+  </data>
+    <data name="_9_Send_SEEK_command" xml:space="preserve">
+    <value>9.- SEEK コンドを送ります。</value>
+  </data>
+    <data name="Send_SET_FEATURES_command" xml:space="preserve">
+    <value>10.- SET FEATURES コマンドを送ります。</value>
+  </data>
+    <data name="Sending_IDENTIFY_DEVICE_to_the_device" xml:space="preserve">
+    <value>デバイスに IDENTIFY DEVICE を送信中です:</value>
+  </data>
+    <data name="_2_Decode_buffer" xml:space="preserve">
+    <value>2.- バッファをデコードします。</value>
+  </data>
+    <data name="_3_Decode_error_registers" xml:space="preserve">
+    <value>3.- エラーレジスタをデコードします。</value>
+  </data>
+    <data name="_4_Send_command_again" xml:space="preserve">
+    <value>4.- コマンドを再送信します。</value>
+  </data>
+    <data name="Return_to_CHS_ATA_commands_menu" xml:space="preserve">
+    <value>0.- CHS ATA コマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_CHS_ATA_commands_menu" xml:space="preserve">
+    <value>CHS ATA コマンドメニューに戻っています...</value>
+  </data>
+    <data name="IDENTIFY_DEVICE_response" xml:space="preserve">
+    <value>IDENTIFY DEVICE の応答:</value>
+  </data>
+    <data name="IDENTIFY_DEVICE_decoded_response" xml:space="preserve">
+    <value>IDENTIFY DEVICE のデコード結果:</value>
+  </data>
+    <data name="IDENTIFY_DEVICE_status_registers" xml:space="preserve">
+    <value>IDENTIFY DEVICE ステータスレジスタ:</value>
+  </data>
+    <data name="Cylinder_0" xml:space="preserve">
+    <value>シリンダー: {0}</value>
+  </data>
+    <data name="Head_0" xml:space="preserve">
+    <value>ヘッド: {0}</value>
+  </data>
+    <data name="Sector_0" xml:space="preserve">
+    <value>セクタ: {0}</value>
+  </data>
+    <data name="What_cylinder" xml:space="preserve">
+    <value>シリンダーは？: </value>
+  </data>
+    <data name="What_head" xml:space="preserve">
+    <value>ヘッドは？: </value>
+  </data>
+    <data name="Head_cannot_be_bigger_than_15_Setting_it_to_15" xml:space="preserve">
+    <value>ヘッドは 15 より大きくできません。15 に設定しています...</value>
+  </data>
+    <data name="What_sector" xml:space="preserve">
+    <value>セクタは？: </value>
+  </data>
+    <data name="Parameters_for_SET_FEATURES_command" xml:space="preserve">
+    <value>SET FEATURES コマンドのパラメータ:</value>
+  </data>
+    <data name="Sector_count_0" xml:space="preserve">
+    <value>セクタ数: {0}</value>
+  </data>
+    <data name="Feature_0_X2" xml:space="preserve">
+    <value>機能: 0x{0:X2}</value>
+  </data>
+    <data name="What_sector_count" xml:space="preserve">
+    <value>セクタ数は？: </value>
+  </data>
+    <data name="What_feature" xml:space="preserve">
+    <value>機能は？: </value>
+  </data>
+    <data name="Sending_SET_FEATURES_to_the_device" xml:space="preserve">
+    <value>SET FEATURES をデバイスに送信しています:</value>
+  </data>
+    <data name="SET_FEATURES_status_registers" xml:space="preserve">
+    <value>SET FEATURES のステータスレジスタ:</value>
+  </data>
+    <data name="Send_an_ATAPI_command_to_the_device" xml:space="preserve">
+    <value>ATAPI コマンドをデバイスに送信します:</value>
+  </data>
+    <data name="Send_IDENTIFY_PACKET_DEVICE_command" xml:space="preserve">
+    <value>1.- IDENTIFY PACKET DEVICE コマンドを送ります。</value>
+  </data>
+    <data name="Sending_IDENTIFY_PACKET_DEVICE_to_the_device" xml:space="preserve">
+    <value>IDENTIFY PACKET DEVICE をデバイスに送信しています:</value>
+  </data>
+    <data name="Return_to_ATAPI_commands_menu" xml:space="preserve">
+    <value>0.- ATAPI コマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_ATAPI_commands_menu" xml:space="preserve">
+    <value>ATAPI コマンドメニューに戻っています...</value>
+  </data>
+    <data name="IDENTIFY_PACKET_DEVICE_response" xml:space="preserve">
+    <value>IDENTIFY PACKET DEVICE の応答:</value>
+  </data>
+    <data name="IDENTIFY_PACKET_DEVICE_decoded_response" xml:space="preserve">
+    <value>IDENTIFY PACKET DEVICE のデコード済み応答:</value>
+  </data>
+    <data name="IDENTIFY_PACKET_DEVICE_status_registers" xml:space="preserve">
+    <value>IDENTIFY PACKET DEVICE のステータスレジスタ:</value>
+  </data>
+    <data name="Send_a_CompactFlash_command_to_the_device" xml:space="preserve">
+    <value>CompactFlash コマンドをデバイスに送信します:</value>
+  </data>
+    <data name="Send_REQUEST_EXTENDED_ERROR_CODE_command" xml:space="preserve">
+    <value>1.- REQUEST EXTENDED ERROR CODE コマンドを送ります。</value>
+  </data>
+    <data name="Send_CHS_TRANSLATE_SECTOR_command" xml:space="preserve">
+    <value>2.- CHS TRANSLATE SECTOR コマンドを送ります。</value>
+  </data>
+    <data name="Send_LBA_TRANSLATE_SECTOR_command" xml:space="preserve">
+    <value>3.- LBA TRANSLATE SECTOR コマンドを送ります。</value>
+  </data>
+    <data name="Sending_REQUEST_EXTENDED_ERROR_CODE_to_the_device" xml:space="preserve">
+    <value>REQUEST EXTENDED ERROR CODE をデバイスに送信しています:</value>
+  </data>
+    <data name="Error_code_is_0" xml:space="preserve">
+    <value>エラーコードは {0} です。</value>
+  </data>
+    <data name="Return_to_CompactFlash_commands_menu" xml:space="preserve">
+    <value>0.- CompactFlash コマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_CompactFlash_commands_menu" xml:space="preserve">
+    <value>CompactFlash コマンドメニューに戻っています...</value>
+  </data>
+    <data name="REQUEST_EXTENDED_ERROR_CODE_status_registers" xml:space="preserve">
+    <value>REQUEST EXTENDED ERROR CODE のステータスレジスタ:</value>
+  </data>
+    <data name="Parameters_for_TRANSLATE_SECTOR_command" xml:space="preserve">
+    <value>TRANSLATE SECTOR コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_TRANSLATE_SECTOR_to_the_device" xml:space="preserve">
+    <value>TRANSLATE SECTOR をデバイスに送信しています:</value>
+  </data>
+    <data name="TRANSLATE_SECTOR_response" xml:space="preserve">
+    <value>TRANSLATE SECTOR の応答:</value>
+  </data>
+    <data name="TRANSLATE_SECTOR_status_registers" xml:space="preserve">
+    <value>TRANSLATE SECTOR のステータスレジスタ:</value>
+  </data>
+    <data name="Send_a_Media_Card_Pass_Through_command_to_the_device" xml:space="preserve">
+    <value>Media Card Pass Through コマンドをデバイスに送信します:</value>
+  </data>
+    <data name="Send_CHECK_MEDIA_CARD_TYPE_command" xml:space="preserve">
+    <value>1.- CHECK MEDIA CARD TYPE コマンドを送ります。</value>
+  </data>
+    <data name="Parameters_for_CHECK_MEDIA_CARD_TYPE_command" xml:space="preserve">
+    <value>CHECK MEDIA CARD TYPE コマンドのパラメータ:</value>
+  </data>
+    <data name="Feature_0" xml:space="preserve">
+    <value>機能: {0}</value>
+  </data>
+    <data name="Return_to_Media_Card_Pass_Through_commands_menu" xml:space="preserve">
+    <value>0.- Media Card Pass Through コマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_Media_Card_Pass_Through_commands_menu" xml:space="preserve">
+    <value>メディアカードパススルーコマンドメニューに戻ります...</value>
+  </data>
+    <data name="Feature" xml:space="preserve">
+    <value>機能?: </value>
+  </data>
+    <data name="Sending_CHECK_MEDIA_CARD_TYPE_to_the_device" xml:space="preserve">
+    <value>デバイスへ CHECK MEDIA CARD TYPE を送信中:</value>
+  </data>
+    <data name="CHECK_MEDIA_CARD_TYPE_status_registers" xml:space="preserve">
+    <value>CHECK MEDIA CARD TYPE ステータスレジスタ:</value>
+  </data>
+    <data name="_1_Send_command_again" xml:space="preserve">
+    <value>1.- コマンドを再送信します。</value>
+  </data>
+    <data name="_2_Change_parameters" xml:space="preserve">
+    <value>2.- パラメータを変更します。</value>
+  </data>
+    <data name="Send_a_SMART_command_to_the_device" xml:space="preserve">
+    <value>デバイスへ S.M.A.R.T. コマンドを送信:</value>
+  </data>
+    <data name="Send_DISABLE_ATTRIBUTE_AUTOSAVE_command" xml:space="preserve">
+    <value>1.- DISABLE ATTRIBUTE AUTOSAVE コマンドを送信します。</value>
+  </data>
+    <data name="Send_DISABLE_OPERATIONS_command" xml:space="preserve">
+    <value>2.- DISABLE OPERATIONS コマンドを送信します。</value>
+  </data>
+    <data name="Send_ENABLE_ATTRIBUTE_AUTOSAVE_command" xml:space="preserve">
+    <value>3.- ENABLE ATTRIBUTE AUTOSAVE コマンドを送信します。</value>
+  </data>
+    <data name="Send_ENABLE_OPERATIONS_command" xml:space="preserve">
+    <value>4.- ENABLE OPERATIONS コマンドを送信します。</value>
+  </data>
+    <data name="Send_EXECUTE_OFF_LINE_IMMEDIATE_command" xml:space="preserve">
+    <value>5.- EXECUTE OFF-LINE IMMEDIATE コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_DATA_command" xml:space="preserve">
+    <value>6.- READ DATA コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_LOG_command" xml:space="preserve">
+    <value>7.- READ LOG コマンドを送信します。</value>
+  </data>
+    <data name="Send_RETURN_STATUS_command" xml:space="preserve">
+    <value>8.- RETURN STATUS コマンドを送信します。</value>
+  </data>
+    <data name="Sending_DISABLE_ATTRIBUTE_AUTOSAVE_to_the_device" xml:space="preserve">
+    <value>デバイスへ DISABLE ATTRIBUTE AUTOSAVE を送信中:</value>
+  </data>
+    <data name="DISABLE_ATTRIBUTE_AUTOSAVE_status_registers" xml:space="preserve">
+    <value>DISABLE ATTRIBUTE AUTOSAVE ステータスレジスタ:</value>
+  </data>
+    <data name="Return_to_SMART_commands_menu" xml:space="preserve">
+    <value>0.- S.M.A.R.T. コマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_SMART_commands_menu" xml:space="preserve">
+    <value>S.M.A.R.T. コマンドメニューに戻ります...</value>
+  </data>
+    <data name="Sending_DISABLE_OPERATIONS_to_the_device" xml:space="preserve">
+    <value>デバイスへ DISABLE OPERATIONS を送信中:</value>
+  </data>
+    <data name="DISABLE_OPERATIONS_status_registers" xml:space="preserve">
+    <value>DISABLE OPERATIONS ステータスレジスタ:</value>
+  </data>
+    <data name="Sending_ENABLE_ATTRIBUTE_AUTOSAVE_to_the_device" xml:space="preserve">
+    <value>デバイスへ ENABLE ATTRIBUTE AUTOSAVE を送信中:</value>
+  </data>
+    <data name="ENABLE_ATTRIBUTE_AUTOSAVE_status_registers" xml:space="preserve">
+    <value>ENABLE ATTRIBUTE AUTOSAVE ステータスレジスタ:</value>
+  </data>
+    <data name="Sending_ENABLE_OPERATIONS_to_the_device" xml:space="preserve">
+    <value>デバイスへ ENABLE OPERATIONS を送信中:</value>
+  </data>
+    <data name="ENABLE_OPERATIONS_status_registers" xml:space="preserve">
+    <value>ENABLE OPERATIONS ステータスレジスタ:</value>
+  </data>
+    <data name="Parameters_for_EXECUTE_OFF_LINE_IMMEDIATE_command" xml:space="preserve">
+    <value>EXECUTE OFF-LINE IMMEDIATE コマンドのパラメータ:</value>
+  </data>
+    <data name="Subcommand_0" xml:space="preserve">
+    <value>サブコマンド: {0}</value>
+  </data>
+    <data name="Subcommand" xml:space="preserve">
+    <value>サブコマンド?: </value>
+  </data>
+    <data name="Sending_EXECUTE_OFF_LINE_IMMEDIATE_to_the_device" xml:space="preserve">
+    <value>デバイスへ EXECUTE OFF-LINE IMMEDIATE を送信中:</value>
+  </data>
+    <data name="EXECUTE_OFF_LINE_IMMEDIATE_status_registers" xml:space="preserve">
+    <value>EXECUTE OFF-LINE IMMEDIATE ステータスレジスタ:</value>
+  </data>
+    <data name="Sending_READ_DATA_to_the_device" xml:space="preserve">
+    <value>デバイスに READ DATA を送信しています:</value>
+  </data>
+    <data name="READ_DATA_response" xml:space="preserve">
+    <value>READ DATA の応答:</value>
+  </data>
+    <data name="READ_DATA_status_registers" xml:space="preserve">
+    <value>READ DATA ステータスレジスタ:</value>
+  </data>
+    <data name="Parameters_for_READ_LOG_command" xml:space="preserve">
+    <value>READ LOG コマンドのパラメータ:</value>
+  </data>
+    <data name="Log_address" xml:space="preserve">
+    <value>ログアドレスですか？: </value>
+  </data>
+    <data name="Sending_READ_LOG_to_the_device" xml:space="preserve">
+    <value>デバイスに READ LOG を送信しています:</value>
+  </data>
+    <data name="READ_LOG_response" xml:space="preserve">
+    <value>READ LOG の応答:</value>
+  </data>
+    <data name="READ_LOG_status_registers" xml:space="preserve">
+    <value>READ LOG ステータスレジスタ:</value>
+  </data>
+    <data name="Sending_RETURN_STATUS_to_the_device" xml:space="preserve">
+    <value>デバイスに RETURN STATUS を送信しています:</value>
+  </data>
+    <data name="RETURN_STATUS_status_registers" xml:space="preserve">
+    <value>RETURN STATUS ステータスレジスタ:</value>
+  </data>
+    <data name="Send_an_Adaptec_vendor_command_to_the_device" xml:space="preserve">
+    <value>デバイスに Adaptec ベンダーコマンドを送信してください:</value>
+  </data>
+    <data name="Send_READ_RESET_USAGE_COUNTER_command" xml:space="preserve">
+    <value>1.- READ/RESET USAGE COUNTER コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_DATA_BUFFER_command" xml:space="preserve">
+    <value>2.- READ DATA BUFFER コマンドを送信します。</value>
+  </data>
+    <data name="Send_SET_ERROR_THRESHOLD_command" xml:space="preserve">
+    <value>3.- SET ERROR THRESHOLD コマンドを送信します。</value>
+  </data>
+    <data name="Send_TRANSLATE_command" xml:space="preserve">
+    <value>4.- TRANSLATE コマンドを送信します。</value>
+  </data>
+    <data name="Return_to_SCSI_commands_menu" xml:space="preserve">
+    <value>0.- SCSI コマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_SCSI_commands_menu" xml:space="preserve">
+    <value>SCSI コマンドメニューに戻っています...</value>
+  </data>
+    <data name="Parameters_for_READ_RESET_USAGE_COUNTER_command" xml:space="preserve">
+    <value>READ/RESET USAGE COUNTER コマンドのパラメータ:</value>
+  </data>
+    <data name="Drive_one_0" xml:space="preserve">
+    <value>ドライブ 1ですか？: {0}</value>
+  </data>
+    <data name="Return_to_Adaptec_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Adaptec ベンダーコマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_Adaptec_vendor_commands_menu" xml:space="preserve">
+    <value>Adaptec ベンダーコマンドメニューに戻っています...</value>
+  </data>
+    <data name="Drive_1_Q" xml:space="preserve">
+    <value>ドライブ 1ですか？: </value>
+  </data>
+    <data name="Not_a_boolean_Press_any_key_to_continue" xml:space="preserve">
+    <value>ブール値ではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Sending_READ_RESET_USAGE_COUNTER_to_the_device" xml:space="preserve">
+    <value>デバイスに READ/RESET USAGE COUNTER を送信しています:</value>
+  </data>
+    <data name="Sense_buffer_is_0_bytes" xml:space="preserve">
+    <value>センシングバッファは {0} バイトです。</value>
+  </data>
+    <data name="Sense_buffer_is_null_or_empty_0" xml:space="preserve">
+    <value>センシングバッファが null または空ですか？ {0}</value>
+  </data>
+    <data name="_2_Print_sense_buffer" xml:space="preserve">
+    <value>2.- センシングバッファを表示します。</value>
+  </data>
+    <data name="_3_Decode_sense_buffer" xml:space="preserve">
+    <value>3.- センシングバッファをデコードします。</value>
+  </data>
+    <data name="_5_Change_parameters" xml:space="preserve">
+    <value>5.- パラメータを変更します。</value>
+  </data>
+    <data name="READ_RESET_USAGE_COUNTER_response" xml:space="preserve">
+    <value>READ/RESET USAGE COUNTER の応答:</value>
+  </data>
+    <data name="READ_RESET_USAGE_COUNTER_sense" xml:space="preserve">
+    <value>READ/RESET USAGE COUNTER センス:</value>
+  </data>
+    <data name="READ_RESET_USAGE_COUNTER_decoded_sense" xml:space="preserve">
+    <value>READ/RESET USAGE COUNTER デコードされたセンス:</value>
+  </data>
+    <data name="Sending_READ_DATA_BUFFER_to_the_device" xml:space="preserve">
+    <value>デバイスに READ DATA BUFFER を送信しています:</value>
+  </data>
+    <data name="READ_DATA_BUFFER_response" xml:space="preserve">
+    <value>READ DATA BUFFER 応答:</value>
+  </data>
+    <data name="READ_DATA_BUFFER_sense" xml:space="preserve">
+    <value>READ DATA BUFFER センス:</value>
+  </data>
+    <data name="READ_DATA_BUFFER_decoded_sense" xml:space="preserve">
+    <value>READ DATA BUFFER デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_SET_ERROR_THRESHOLD_command" xml:space="preserve">
+    <value>SET ERROR THRESHOLD コマンドのパラメータ:</value>
+  </data>
+    <data name="Error_threshold_0" xml:space="preserve">
+    <value>エラー閾値: {0}</value>
+  </data>
+    <data name="Error_threshold" xml:space="preserve">
+    <value>エラー閾値ですか？: </value>
+  </data>
+    <data name="Sending_SET_ERROR_THRESHOLD_to_the_device" xml:space="preserve">
+    <value>デバイスに SET ERROR THRESHOLD を送信しています:</value>
+  </data>
+    <data name="SET_ERROR_THRESHOLD_decoded_sense" xml:space="preserve">
+    <value>SET ERROR THRESHOLD デコードされたセンス:</value>
+  </data>
+    <data name="_1_Print_sense_buffer" xml:space="preserve">
+    <value>1.- センスバッファを表示。</value>
+  </data>
+    <data name="SET_ERROR_THRESHOLD_sense" xml:space="preserve">
+    <value>SET ERROR THRESHOLD センス:</value>
+  </data>
+    <data name="Parameters_for_TRANSLATE_command" xml:space="preserve">
+    <value>TRANSLATE コマンドのパラメータ:</value>
+  </data>
+    <data name="LBA_Q" xml:space="preserve">
+    <value>LBAですか？: </value>
+  </data>
+    <data name="Sending_TRANSLATE_to_the_device" xml:space="preserve">
+    <value>デバイスに TRANSLATE を送信しています:</value>
+  </data>
+    <data name="TRANSLATE_response" xml:space="preserve">
+    <value>TRANSLATE 応答:</value>
+  </data>
+    <data name="TRANSLATE_sense" xml:space="preserve">
+    <value>TRANSLATE センス:</value>
+  </data>
+    <data name="TRANSLATE_decoded_sense" xml:space="preserve">
+    <value>TRANSLATE デコードされたセンス:</value>
+  </data>
+    <data name="Send_an_Archive_vendor_command_to_the_device" xml:space="preserve">
+    <value>デバイスに Archive ベンダーコマンドを送信:</value>
+  </data>
+    <data name="Send_REQUEST_BLOCK_ADDRESS_command" xml:space="preserve">
+    <value>1.- REQUEST BLOCK ADDRESS コマンドを送信。</value>
+  </data>
+    <data name="Send_SEEK_BLOCK_command" xml:space="preserve">
+    <value>2.- SEEK BLOCK コマンドを送信。</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_Parameters_for_REQUEST_BLOCK_ADDRESS_command" xml:space="preserve">
+    <value>REQUEST BLOCK ADDRESS コマンドのパラメータ:</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_Return_to_Archive_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Archive ベンダーコマンドメニューに戻ります。</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_Returning_to_Archive_vendor_commands_menu" xml:space="preserve">
+    <value>Archive ベンダーコマンドメニューに戻っています...</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_Sending_REQUEST_BLOCK_ADDRESS_to_the_device" xml:space="preserve">
+    <value>デバイスに REQUEST BLOCK ADDRESS を送信しています:</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_REQUEST_BLOCK_ADDRESS_response" xml:space="preserve">
+    <value>REQUEST BLOCK ADDRESS 応答:</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_REQUEST_BLOCK_ADDRESS_sense" xml:space="preserve">
+    <value>REQUEST BLOCK ADDRESS センス:</value>
+  </data>
+    <data name="ArchiveCorp_RequestBlockAddress_REQUEST_BLOCK_ADDRESS_decoded_sense" xml:space="preserve">
+    <value>REQUEST BLOCK ADDRESS デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_SEEK_BLOCK_command" xml:space="preserve">
+    <value>SEEK BLOCK コマンドのパラメータ:</value>
+  </data>
+    <data name="Immediate_0" xml:space="preserve">
+    <value>即時ですか？: {0}</value>
+  </data>
+    <data name="Immediate_Q" xml:space="preserve">
+    <value>即時ですか？: </value>
+  </data>
+    <data name="Sending_SEEK_BLOCK_to_the_device" xml:space="preserve">
+    <value>デバイスにSEEK BLOCKを送信しています:</value>
+  </data>
+    <data name="SEEK_BLOCK_decoded_sense" xml:space="preserve">
+    <value>SEEK BLOCK デコードされた sense:</value>
+  </data>
+    <data name="SEEK_BLOCK_sense" xml:space="preserve">
+    <value>SEEK BLOCK センス:</value>
+  </data>
+    <data name="Send_a_Certance_vendor_command_to_the_device" xml:space="preserve">
+    <value>デバイスにCertanceベンダーコマンドを送信します:</value>
+  </data>
+    <data name="Send_PARK_command" xml:space="preserve">
+    <value>1.- PARK コマンドを送信。</value>
+  </data>
+    <data name="Send_UNPARK_command" xml:space="preserve">
+    <value>2.- UNPARK コマンドを送信。</value>
+  </data>
+    <data name="Sending_PARK_to_the_device" xml:space="preserve">
+    <value>デバイスにPARKを送信しています:</value>
+  </data>
+    <data name="PARK_decoded_sense" xml:space="preserve">
+    <value>PARK デコードされた sense:</value>
+  </data>
+    <data name="Return_to_Certance_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Certanceベンダーコマンドメニューに戻る。</value>
+  </data>
+    <data name="Returning_to_Certance_vendor_commands_menu" xml:space="preserve">
+    <value>Certanceベンダーコマンドメニューに戻っています...</value>
+  </data>
+    <data name="PARK_sense" xml:space="preserve">
+    <value>PARK センス:</value>
+  </data>
+    <data name="Sending_UNPARK_to_the_device" xml:space="preserve">
+    <value>デバイスにUNPARKを送信しています:</value>
+  </data>
+    <data name="UNPARK_decoded_sense" xml:space="preserve">
+    <value>UNPARK デコードされた sense:</value>
+  </data>
+    <data name="UNPARK_sense" xml:space="preserve">
+    <value>UNPARK センス:</value>
+  </data>
+    <data name="Send_a_Fujitsu_vendor_command_to_the_device" xml:space="preserve">
+    <value>デバイスにFujitsuベンダーコマンドを送信します:</value>
+  </data>
+    <data name="Send_DISPLAY_command" xml:space="preserve">
+    <value>1.- DISPLAY コマンドを送信。</value>
+  </data>
+    <data name="Parameters_for_DISPLAY_command" xml:space="preserve">
+    <value>DISPLAY コマンドのパラメータ:</value>
+  </data>
+    <data name="Descriptor_0" xml:space="preserve">
+    <value>ディスクリプタ: {0}</value>
+  </data>
+    <data name="Return_to_Fujitsu_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Fujitsuベンダーコマンドメニューに戻る。</value>
+  </data>
+    <data name="Returning_to_Fujitsu_vendor_commands_menu" xml:space="preserve">
+    <value>Fujitsuベンダーコマンドメニューに戻っています...</value>
+  </data>
+    <data name="Display_mode" xml:space="preserve">
+    <value>表示モード</value>
+  </data>
+    <data name="Available_values_0_1_2_3_4" xml:space="preserve">
+    <value>利用可能な値: {0} {1} {2} {3} {4}</value>
+  </data>
+    <data name="Choose_Q" xml:space="preserve">
+    <value>選択しますか？: </value>
+  </data>
+    <data name="Not_a_correct_display_mode_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しい表示モードではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="First_display_half_will_be_cut_to_7_bit_ASCII_8_chars" xml:space="preserve">
+    <value>最初の表示半分 (7ビットASCII、8文字に切り詰められます)?: </value>
+  </data>
+    <data name="Second_display_half_will_be_cut_to_7_bit_ASCII_8_chars" xml:space="preserve">
+    <value>2番目の表示半分 (7ビットASCII、8文字に切り詰められます)?: </value>
+  </data>
+    <data name="Sending_DISPLAY_to_the_device" xml:space="preserve">
+    <value>デバイスにDISPLAYを送信しています:</value>
+  </data>
+    <data name="DISPLAY_decoded_sense" xml:space="preserve">
+    <value>DISPLAY デコードされた sense:</value>
+  </data>
+    <data name="DISPLAY_sense" xml:space="preserve">
+    <value>DISPLAY センス:</value>
+  </data>
+    <data name="Send_an_HLDTST_vendor_command_to_the_device" xml:space="preserve">
+    <value>デバイスに HL-DT-ST ベンダーコマンドを送信:</value>
+  </data>
+    <data name="Send_READ_DVD_RAW_command" xml:space="preserve">
+    <value>1.- READ DVD (RAW) コマンドを送信.</value>
+  </data>
+    <data name="Parameters_for_READ_DVD_RAW_command" xml:space="preserve">
+    <value>READ DVD (RAW) コマンドのパラメータ:</value>
+  </data>
+    <data name="Return_to_HLDTST_vendor_commands_menu" xml:space="preserve">
+    <value>0.- HL-DT-ST ベンダーコマンドメニューへ戻ります。</value>
+  </data>
+    <data name="Returning_to_HLDTST_vendor_commands_menu" xml:space="preserve">
+    <value>HL-DT-ST ベンダーコマンドメニューに戻ります...</value>
+  </data>
+    <data name="Sending_READ_DVD_RAW_to_the_device" xml:space="preserve">
+    <value>デバイスへ READ DVD (RAW) を送信中:</value>
+  </data>
+    <data name="READ_DVD_RAW_response" xml:space="preserve">
+    <value>READ DVD (RAW) 応答:</value>
+  </data>
+    <data name="READ_DVD_RAW_sense" xml:space="preserve">
+    <value>READ DVD (RAW) センス:</value>
+  </data>
+    <data name="READ_DVD_RAW_decoded_sense" xml:space="preserve">
+    <value>READ DVD (RAW) デコードされたセンス:</value>
+  </data>
+    <data name="Send_a_Hewlett_Packard_vendor_command_to_the_device" xml:space="preserve">
+    <value>デバイスに Hewlett-Packard ベンダーコマンドを送信:</value>
+  </data>
+    <data name="_1_Send_READ_LONG_command" xml:space="preserve">
+    <value>1.- READ LONG コマンドを送信.</value>
+  </data>
+    <data name="Physical_Block_Address_0" xml:space="preserve">
+    <value>物理ブロックアドレス: {0}</value>
+  </data>
+    <data name="Logical_Block_Address_0" xml:space="preserve">
+    <value>論理ブロックアドレス: {0}</value>
+  </data>
+    <data name="Relative_0" xml:space="preserve">
+    <value>相対?: {0}</value>
+  </data>
+    <data name="Will_transfer_0_sectors" xml:space="preserve">
+    <value>{0} セクタを転送します</value>
+  </data>
+    <data name="Will_transfer_0_bytes" xml:space="preserve">
+    <value>{0} バイトを転送します</value>
+  </data>
+    <data name="Expected_sector_size_0_bytes" xml:space="preserve">
+    <value>予想セクタサイズ: {0} バイト</value>
+  </data>
+    <data name="Return_to_Hewlett_Packard_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Hewlett-Packard ベンダーコマンドメニューへ戻ります。</value>
+  </data>
+    <data name="Returning_to_Hewlett_Packard_vendor_commands_menu" xml:space="preserve">
+    <value>Hewlett-Packard ベンダーコマンドメニューに戻ります...</value>
+  </data>
+    <data name="Physical_address_Q" xml:space="preserve">
+    <value>物理アドレスですか？ </value>
+  </data>
+    <data name="Relative_address_Q" xml:space="preserve">
+    <value>相対アドレスですか？ </value>
+  </data>
+    <data name="Physical_Block_Address_Q" xml:space="preserve">
+    <value>物理ブロックアドレスですか？ </value>
+  </data>
+    <data name="Logical_Block_Address_Q" xml:space="preserve">
+    <value>論理ブロックアドレスですか？ </value>
+  </data>
+    <data name="Transfer_sectors_Q" xml:space="preserve">
+    <value>セクタを転送しますか？ </value>
+  </data>
+    <data name="How_many_sectors_to_transfer_Q" xml:space="preserve">
+    <value>転送するセクタ数は？ </value>
+  </data>
+    <data name="How_many_bytes_to_transfer_Q" xml:space="preserve">
+    <value>転送するバイト数は？ </value>
+  </data>
+    <data name="How_many_bytes_to_expect_per_sector_Q" xml:space="preserve">
+    <value>1 セクタあたりの期待バイト数は？</value>
+  </data>
+    <data name="READ_LONG_sense" xml:space="preserve">
+    <value>READ LONG センス:</value>
+  </data>
+    <data name="READ_LONG_decoded_sense" xml:space="preserve">
+    <value>READ LONG デコードされたセンス:</value>
+  </data>
+    <data name="Kreon_Menu_Send_a_Kreon_vendor_command_to_the_device" xml:space="preserve">
+    <value>デバイスに Kreon ベンダーコマンドを送信:</value>
+  </data>
+    <data name="Kreon_Menu_Send_EXTRACT_SS_command" xml:space="preserve">
+    <value>1.- EXTRACT SS コマンドを送信。</value>
+  </data>
+    <data name="Kreon_Menu_Send_GET_FEATURE_LIST_command" xml:space="preserve">
+    <value>2.- GET FEATURE LIST コマンドを送信。</value>
+  </data>
+    <data name="Kreon_Menu_Send_SET_LOCK_STATE_command" xml:space="preserve">
+    <value>3.- SET LOCK STATE コマンドを送信。</value>
+  </data>
+    <data name="Kreon_Menu_Send_UNLOCK_command" xml:space="preserve">
+    <value>4.- UNLOCK コマンドを送信。</value>
+  </data>
+    <data name="Parameters_for_EXTRACT_SS_command" xml:space="preserve">
+    <value>EXTRACT SS コマンドのパラメータ:</value>
+  </data>
+    <data name="Request_number_0" xml:space="preserve">
+    <value>要求番号: {0}</value>
+  </data>
+    <data name="Return_to_Kreon_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Kreon ベンダーコマンドメニューに戻る。</value>
+  </data>
+    <data name="Returning_to_Kreon_vendor_commands_menu" xml:space="preserve">
+    <value>Kreon ベンダーコマンドメニューに戻っています...</value>
+  </data>
+    <data name="Request_number_Q" xml:space="preserve">
+    <value>要求番号?: </value>
+  </data>
+    <data name="Sending_EXTRACT_SS_to_the_device" xml:space="preserve">
+    <value>デバイスへ EXTRACT SS を送信:</value>
+  </data>
+    <data name="EXTRACT_SS_response" xml:space="preserve">
+    <value>EXTRACT SS 応答:</value>
+  </data>
+    <data name="EXTRACT_SS_sense" xml:space="preserve">
+    <value>EXTRACT SS センス:</value>
+  </data>
+    <data name="EXTRACT_SS_decoded_sense" xml:space="preserve">
+    <value>EXTRACT SS デコード済みセンス:</value>
+  </data>
+    <data name="Sending_GET_FEATURE_LIST_to_the_device" xml:space="preserve">
+    <value>デバイスへ GET FEATURE LIST を送信:</value>
+  </data>
+    <data name="Features_0" xml:space="preserve">
+    <value>機能: {0}.</value>
+  </data>
+    <data name="GET_FEATURE_LIST_decoded_sense" xml:space="preserve">
+    <value>GET FEATURE LIST デコード済みセンス:</value>
+  </data>
+    <data name="GET_FEATURE_LIST_sense" xml:space="preserve">
+    <value>GET FEATURE LIST センス:</value>
+  </data>
+    <data name="Parameters_for_SET_LOCK_STATE_command" xml:space="preserve">
+    <value>SET LOCK STATE コマンドのパラメータ:</value>
+  </data>
+    <data name="Lock_state_0" xml:space="preserve">
+    <value>ロック状態: {0}</value>
+  </data>
+    <data name="Lock_state" xml:space="preserve">
+    <value>ロック状態</value>
+  </data>
+    <data name="Available_values_0_1_2" xml:space="preserve">
+    <value>利用可能な値: {0} {1} {2}</value>
+  </data>
+    <data name="Not_a_correct_lock_state_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しいロック状態ではありません。続行するには任意のキーを押してください...</value>
+  </data>
+    <data name="Sending_SET_LOCK_STATE_to_the_device" xml:space="preserve">
+    <value>デバイスへ SET LOCK STATE を送信:</value>
+  </data>
+    <data name="SET_LOCK_STATE_decoded_sense" xml:space="preserve">
+    <value>SET LOCK STATE デコード済みセンス:</value>
+  </data>
+    <data name="Sending_UNLOCK_to_the_device" xml:space="preserve">
+    <value>デバイスへ UNLOCK を送信:</value>
+  </data>
+    <data name="UNLOCK_decoded_sense" xml:space="preserve">
+    <value>UNLOCK デコード済みセンス:</value>
+  </data>
+    <data name="UNLOCK_sense" xml:space="preserve">
+    <value>UNLOCK センス:</value>
+  </data>
+    <data name="Send_a_MultiMedia_Command_to_the_device" xml:space="preserve">
+    <value>デバイスに MultiMedia コマンドを送信:</value>
+  </data>
+    <data name="Send_GET_CONFIGURATION_command" xml:space="preserve">
+    <value>1.- GET CONFIGURATION コマンドを送信。</value>
+  </data>
+    <data name="Send_PREVENT_ALLOW_MEDIUM_REMOVAL_command" xml:space="preserve">
+    <value>2.- PREVENT ALLOW MEDIUM REMOVAL コマンドを送ります。</value>
+  </data>
+    <data name="Send_READ_CD_command" xml:space="preserve">
+    <value>3.- READ CD コマンドを送ります。</value>
+  </data>
+    <data name="Send_READ_CD_MSF_command" xml:space="preserve">
+    <value>4.- READ CD MSF コマンドを送ります。</value>
+  </data>
+    <data name="Send_READ_DISC_INFORMATION_command" xml:space="preserve">
+    <value>5.- READ DISC INFORMATION コマンドを送ります。</value>
+  </data>
+    <data name="Send_READ_DISC_STRUCTURE_command" xml:space="preserve">
+    <value>6.- READ DISC STRUCTURE コマンドを送ります。</value>
+  </data>
+    <data name="Send_READ_TOC_PMA_ATIP_command" xml:space="preserve">
+    <value>7.- READ TOC/PMA/ATIP コマンドを送ります。</value>
+  </data>
+    <data name="Send_START_STOP_UNIT_command" xml:space="preserve">
+    <value>8.- START STOP UNIT コマンドを送ります。</value>
+  </data>
+    <data name="Parameters_for_GET_CONFIGURATION_command" xml:space="preserve">
+    <value>GET CONFIGURATION コマンドのパラメータ:</value>
+  </data>
+    <data name="RT_0" xml:space="preserve">
+    <value>RT: {0}</value>
+  </data>
+    <data name="Feature_number_0" xml:space="preserve">
+    <value>機能番号: {0}</value>
+  </data>
+    <data name="Return_to_SCSI_MultiMedia_Commands_menu" xml:space="preserve">
+    <value>0.- SCSI マルチメディアコマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_SCSI_MultiMedia_Commands_menu" xml:space="preserve">
+    <value>SCSI マルチメディアコマンドメニューに戻っています...</value>
+  </data>
+    <data name="RT" xml:space="preserve">
+    <value>RT</value>
+  </data>
+    <data name="Available_values_0_1_2_3" xml:space="preserve">
+    <value>利用可能な値: {0} {1} {2} {3}</value>
+  </data>
+    <data name="Not_a_correct_object_type_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しいオブジェクトタイプではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Feature_number" xml:space="preserve">
+    <value>機能番号</value>
+  </data>
+    <data name="Sending_GET_CONFIGURATION_to_the_device" xml:space="preserve">
+    <value>デバイスに GET CONFIGURATION を送信しています:</value>
+  </data>
+    <data name="_3_Print_sense_buffer" xml:space="preserve">
+    <value>3.- センスバッファを表示します。</value>
+  </data>
+    <data name="_4_Decode_sense_buffer" xml:space="preserve">
+    <value>4.- センスバッファをデコードします。</value>
+  </data>
+    <data name="_5_Send_command_again" xml:space="preserve">
+    <value>5.- コマンドを再送信します。</value>
+  </data>
+    <data name="_6_Change_parameters" xml:space="preserve">
+    <value>6.- パラメータを変更します。</value>
+  </data>
+    <data name="GET_CONFIGURATION_buffer" xml:space="preserve">
+    <value>GET CONFIGURATION バッファ:</value>
+  </data>
+    <data name="GET_CONFIGURATION_decoded_buffer" xml:space="preserve">
+    <value>GET CONFIGURATION デコード済みバッファ:</value>
+  </data>
+    <data name="GET_CONFIGURATION_length_is_0_bytes" xml:space="preserve">
+    <value>GET CONFIGURATION の長さは {0} バイトです</value>
+  </data>
+    <data name="GET_CONFIGURATION_current_profile_is_0_X4" xml:space="preserve">
+    <value>GET CONFIGURATION の現在のプロファイルは {0:X4}h です</value>
+  </data>
+    <data name="Feature_0_X4" xml:space="preserve">
+    <value>機能 {0:X4}h</value>
+  </data>
+    <data name="Dont_know_how_to_decode_feature_0" xml:space="preserve">
+    <value>機能 0x{0:X4} のデコード方法がわかりません</value>
+  </data>
+    <data name="GET_CONFIGURATION_sense" xml:space="preserve">
+    <value>GET CONFIGURATION センス:</value>
+  </data>
+    <data name="GET_CONFIGURATION_decoded_sense" xml:space="preserve">
+    <value>GET CONFIGURATION デコード済みセンス:</value>
+  </data>
+    <data name="Parameters_for_PREVENT_ALLOW_MEDIUM_REMOVAL_command" xml:space="preserve">
+    <value>PREVENT ALLOW MEDIUM REMOVAL コマンドのパラメータ:</value>
+  </data>
+    <data name="Prevent_removal_0" xml:space="preserve">
+    <value>取り出しを防止しますか？: {0}</value>
+  </data>
+    <data name="Persistent_value_0" xml:space="preserve">
+    <value>永続的な値ですか？: {0}</value>
+  </data>
+    <data name="Prevent_removal_Q" xml:space="preserve">
+    <value>取り出しを防止しますか？ </value>
+  </data>
+    <data name="Persistent_value_Q" xml:space="preserve">
+    <value>永続的な値ですか？ </value>
+  </data>
+    <data name="Sending_PREVENT_ALLOW_MEDIUM_REMOVAL_to_the_device" xml:space="preserve">
+    <value>デバイスに PREVENT ALLOW MEDIUM REMOVAL を送信しています:</value>
+  </data>
+    <data name="PREVENT_ALLOW_MEDIUM_REMOVAL_decoded_sense" xml:space="preserve">
+    <value>PREVENT ALLOW MEDIUM REMOVAL のデコードされたセンス:</value>
+  </data>
+    <data name="PREVENT_ALLOW_MEDIUM_REMOVAL_sense" xml:space="preserve">
+    <value>PREVENT ALLOW MEDIUM REMOVAL のセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_CD_command" xml:space="preserve">
+    <value>READ CD コマンドのパラメータ:</value>
+  </data>
+    <data name="Address_relative_to_current_position_0" xml:space="preserve">
+    <value>現在位置からの相対アドレスですか？: {0}</value>
+  </data>
+    <data name="Address_0" xml:space="preserve">
+    <value>アドレス: {0}</value>
+  </data>
+    <data name="Sector_type_0" xml:space="preserve">
+    <value>セクタタイプ: {0}</value>
+  </data>
+    <data name="Process_audio_0" xml:space="preserve">
+    <value>オーディオを処理しますか？: {0}</value>
+  </data>
+    <data name="Retrieve_sync_bytes_0" xml:space="preserve">
+    <value>同期バイトを取得しますか？: {0}</value>
+  </data>
+    <data name="Header_mode_0" xml:space="preserve">
+    <value>ヘッダーモード: {0}</value>
+  </data>
+    <data name="Retrieve_user_data_0" xml:space="preserve">
+    <value>ユーザデータを取得しますか？: {0}</value>
+  </data>
+    <data name="Retrieve_EDC_ECC_data_0" xml:space="preserve">
+    <value>EDC/ECC データを取得しますか？: {0}</value>
+  </data>
+    <data name="C2_mode_0" xml:space="preserve">
+    <value>C2 モード: {0}</value>
+  </data>
+    <data name="Subchannel_mode_0" xml:space="preserve">
+    <value>サブチャンネルモード: {0}</value>
+  </data>
+    <data name="_0_bytes_per_sector" xml:space="preserve">
+    <value>{0} バイト/セクタ</value>
+  </data>
+    <data name="Address_is_relative_to_current_position" xml:space="preserve">
+    <value>現在位置からの相対アドレスですか？ </value>
+  </data>
+    <data name="Address_Q" xml:space="preserve">
+    <value>アドレスですか？ </value>
+  </data>
+    <data name="Sector_type" xml:space="preserve">
+    <value>セクタタイプ</value>
+  </data>
+    <data name="Available_values_0_1_2_3_4_5" xml:space="preserve">
+    <value>利用可能な値: {0} {1} {2} {3} {4} {5}</value>
+  </data>
+    <data name="Not_a_correct_sector_type_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しいセクタタイプではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Process_audio_Q" xml:space="preserve">
+    <value>オーディオを処理しますか？ </value>
+  </data>
+    <data name="Retrieve_sync_bytes_Q" xml:space="preserve">
+    <value>同期バイトを取得しますか？ </value>
+  </data>
+    <data name="Header_mode" xml:space="preserve">
+    <value>ヘッダーモード</value>
+  </data>
+    <data name="Not_a_correct_header_mode_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しいヘッダーモードではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Retrieve_user_data_Q" xml:space="preserve">
+    <value>ユーザデータを取得しますか？ </value>
+  </data>
+    <data name="Retrieve_EDC_ECC_Q" xml:space="preserve">
+    <value>EDC/ECC を取得しますか？ </value>
+  </data>
+    <data name="C2_mode" xml:space="preserve">
+    <value>C2 モード</value>
+  </data>
+    <data name="Not_a_correct_C2_mode_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しい C2 モードではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Subchannel_mode" xml:space="preserve">
+    <value>サブチャンネルモード</value>
+  </data>
+    <data name="Not_a_correct_subchannel_mode_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しいサブチャンネルモードではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Expected_block_size_Q" xml:space="preserve">
+    <value>期待されるブロックサイズは？: </value>
+  </data>
+    <data name="Sending_READ_CD_to_the_device" xml:space="preserve">
+    <value>デバイスに READ CD を送信中:</value>
+  </data>
+    <data name="READ_CD_response" xml:space="preserve">
+    <value>READ CD の応答:</value>
+  </data>
+    <data name="READ_CD_sense" xml:space="preserve">
+    <value>READ CD センス:</value>
+  </data>
+    <data name="READ_CD_decoded_sense" xml:space="preserve">
+    <value>READ CD デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_CD_MSF_command" xml:space="preserve">
+    <value>READ CD MSF コマンドのパラメータ:</value>
+  </data>
+    <data name="Start_0_1_2" xml:space="preserve">
+    <value>開始: {0:D2}:{1:D2}:{2:D2}</value>
+  </data>
+    <data name="End_0_1_2" xml:space="preserve">
+    <value>終了: {0:D2}:{1:D2}:{2:D2}</value>
+  </data>
+    <data name="Start_minute_Q" xml:space="preserve">
+    <value>開始分は？: </value>
+  </data>
+    <data name="Start_second_Q" xml:space="preserve">
+    <value>開始秒は？: </value>
+  </data>
+    <data name="Start_frame_Q" xml:space="preserve">
+    <value>開始フレームは？: </value>
+  </data>
+    <data name="End_minute_Q" xml:space="preserve">
+    <value>終了分は？: </value>
+  </data>
+    <data name="End_second_Q" xml:space="preserve">
+    <value>終了秒は？: </value>
+  </data>
+    <data name="End_frame_Q" xml:space="preserve">
+    <value>終了フレームは？: </value>
+  </data>
+    <data name="Sending_READ_CD_MSF_to_the_device" xml:space="preserve">
+    <value>デバイスに READ CD MSF を送信中:</value>
+  </data>
+    <data name="READ_CD_MSF_response" xml:space="preserve">
+    <value>READ CD MSF の応答:</value>
+  </data>
+    <data name="READ_CD_MSF_sense" xml:space="preserve">
+    <value>READ CD MSF センス:</value>
+  </data>
+    <data name="READ_CD_MSF_decoded_sense" xml:space="preserve">
+    <value>READ CD MSF デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_DISC_INFORMATION_command" xml:space="preserve">
+    <value>READ DISC INFORMATION コマンドのパラメータ:</value>
+  </data>
+    <data name="Information_type_0" xml:space="preserve">
+    <value>情報タイプ: {0}</value>
+  </data>
+    <data name="Information_type" xml:space="preserve">
+    <value>情報タイプ</value>
+  </data>
+    <data name="Not_a_correct_information_type_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しい情報タイプではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Sending_READ_DISC_INFORMATION_to_the_device" xml:space="preserve">
+    <value>デバイスに READ DISC INFORMATION を送信中:</value>
+  </data>
+    <data name="READ_DISC_INFORMATION_response" xml:space="preserve">
+    <value>READ DISC INFORMATION の応答:</value>
+  </data>
+    <data name="READ_DISC_INFORMATION_decoded_response" xml:space="preserve">
+    <value>READ DISC INFORMATION デコードされた応答:</value>
+  </data>
+    <data name="READ_DISC_INFORMATION_sense" xml:space="preserve">
+    <value>READ DISC INFORMATION センス:</value>
+  </data>
+    <data name="READ_DISC_INFORMATION_decoded_sense" xml:space="preserve">
+    <value>READ DISC INFORMATION デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_DISC_STRUCTURE_command" xml:space="preserve">
+    <value>READ DISC STRUCTURE コマンドのパラメータ:</value>
+  </data>
+    <data name="Media_type_0" xml:space="preserve">
+    <value>メディアタイプ: {0}</value>
+  </data>
+    <data name="Format_0" xml:space="preserve">
+    <value>フォーマット: {0}</value>
+  </data>
+    <data name="Layer_0" xml:space="preserve">
+    <value>レイヤー: {0}</value>
+  </data>
+    <data name="AGID_0" xml:space="preserve">
+    <value>AGID: {0}</value>
+  </data>
+    <data name="Media_type" xml:space="preserve">
+    <value>メディアタイプ</value>
+  </data>
+    <data name="Available_values_0_1" xml:space="preserve">
+    <value>利用可能な値: {0} {1}</value>
+  </data>
+    <data name="Not_a_correct_media_type_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しいメディアタイプではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Format" xml:space="preserve">
+    <value>フォーマット</value>
+  </data>
+    <data name="Available_values" xml:space="preserve">
+    <value>利用可能な値:</value>
+  </data>
+    <data name="Not_a_correct_structure_format_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しい構造フォーマットではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Layer_Q" xml:space="preserve">
+    <value>レイヤー?: </value>
+  </data>
+    <data name="AGID_Q" xml:space="preserve">
+    <value>AGID?: </value>
+  </data>
+    <data name="Sending_READ_DISC_STRUCTURE_to_the_device" xml:space="preserve">
+    <value>デバイスに READ DISC STRUCTURE を送信中:</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_response" xml:space="preserve">
+    <value>READ DISC STRUCTURE 応答:</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_decoding_not_yet_implemented" xml:space="preserve">
+    <value>READ DISC STRUCTURE のデコードは未実装です:</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_sense" xml:space="preserve">
+    <value>READ DISC STRUCTURE センス:</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_decoded_sense" xml:space="preserve">
+    <value>READ DISC STRUCTURE デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_TOC_PMA_ATIP_command" xml:space="preserve">
+    <value>READ TOC/PMA/ATIP コマンドのパラメータ:</value>
+  </data>
+    <data name="Return_MSF_values_0" xml:space="preserve">
+    <value>MSF 値を返す?: {0}</value>
+  </data>
+    <data name="Format_byte_0" xml:space="preserve">
+    <value>フォーマットバイト: {0}</value>
+  </data>
+    <data name="Session_0" xml:space="preserve">
+    <value>セッション: {0}</value>
+  </data>
+    <data name="Return_MSF_values_Q" xml:space="preserve">
+    <value>MSF 値を返す?: </value>
+  </data>
+    <data name="Format_Q" xml:space="preserve">
+    <value>フォーマット?: </value>
+  </data>
+    <data name="Session_Q" xml:space="preserve">
+    <value>セッション?: </value>
+  </data>
+    <data name="Sending_READ_TOC_PMA_ATIP_to_the_device" xml:space="preserve">
+    <value>デバイスに READ TOC/PMA/ATIP を送信中:</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_buffer" xml:space="preserve">
+    <value>READ TOC/PMA/ATIP バッファ:</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_decoded_buffer" xml:space="preserve">
+    <value>READ TOC/PMA/ATIP デコードされたバッファ:</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_sense" xml:space="preserve">
+    <value>READ TOC/PMA/ATIP センス:</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_decoded_sense" xml:space="preserve">
+    <value>READ TOC/PMA/ATIP デコードされた Sense:</value>
+  </data>
+    <data name="Parameters_for_START_STOP_UNIT_command" xml:space="preserve">
+    <value>START STOP UNIT コマンドのパラメータ:</value>
+  </data>
+    <data name="Change_format_layer_0" xml:space="preserve">
+    <value>フォーマットレイヤーを変更しますか？: {0}</value>
+  </data>
+    <data name="Eject_0" xml:space="preserve">
+    <value>イジェクトしますか？: {0}</value>
+  </data>
+    <data name="Start_0" xml:space="preserve">
+    <value>開始しますか？: {0}</value>
+  </data>
+    <data name="Format_layer_0" xml:space="preserve">
+    <value>フォーマットレイヤー: {0}</value>
+  </data>
+    <data name="Power_conditions_0" xml:space="preserve">
+    <value>電源条件: {0}</value>
+  </data>
+    <data name="Change_format_layer_Q" xml:space="preserve">
+    <value>フォーマットレイヤーを変更しますか？: </value>
+  </data>
+    <data name="Eject_Q" xml:space="preserve">
+    <value>イジェクトしますか？: </value>
+  </data>
+    <data name="Start_Q" xml:space="preserve">
+    <value>開始しますか？: </value>
+  </data>
+    <data name="Format_layer_Q" xml:space="preserve">
+    <value>フォーマットレイヤーを変更しますか？: </value>
+  </data>
+    <data name="Power_conditions_Q" xml:space="preserve">
+    <value>電源条件ですか？: </value>
+  </data>
+    <data name="Sending_START_STOP_UNIT_to_the_device" xml:space="preserve">
+    <value>デバイスに START STOP UNIT を送信しています:</value>
+  </data>
+    <data name="START_STOP_UNIT_decoded_sense" xml:space="preserve">
+    <value>START STOP UNIT デコードされた Sense:</value>
+  </data>
+    <data name="START_STOP_UNIT_sense" xml:space="preserve">
+    <value>START STOP UNIT センス:</value>
+  </data>
+    <data name="Send_a_NEC_vendor_command_to_the_device" xml:space="preserve">
+    <value>デバイスに NEC ベンダーコマンドを送信します:</value>
+  </data>
+    <data name="_1_Send_READ_CD_DA_command" xml:space="preserve">
+    <value>1.- READ CD-DA コマンドを送信。</value>
+  </data>
+    <data name="Parameters_for_READ_CD_DA_command" xml:space="preserve">
+    <value>READ CD-DA コマンドのパラメータ:</value>
+  </data>
+    <data name="Return_to_NEC_vendor_commands_menu" xml:space="preserve">
+    <value>0.- NEC ベンダーコマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_NEC_vendor_commands_menu" xml:space="preserve">
+    <value>NEC ベンダーコマンドメニューに戻っています...</value>
+  </data>
+    <data name="Sending_READ_CD_DA_to_the_device" xml:space="preserve">
+    <value>デバイスに READ CD-DA を送信しています:</value>
+  </data>
+    <data name="READ_CD_DA_response" xml:space="preserve">
+    <value>READ CD-DA 応答:</value>
+  </data>
+    <data name="READ_CD_DA_sense" xml:space="preserve">
+    <value>READ CD-DA Sense:</value>
+  </data>
+    <data name="READ_CD_DA_decoded_sense" xml:space="preserve">
+    <value>READ CD-DA デコードされた Sense:</value>
+  </data>
+    <data name="Send_a_Pioneer_vendor_command_to_the_device" xml:space="preserve">
+    <value>デバイスに Pioneer ベンダーコマンドを送信します:</value>
+  </data>
+    <data name="_2_Send_READ_CD_DA_MSF_command" xml:space="preserve">
+    <value>2.- READ CD-DA MSF コマンドを送信。</value>
+  </data>
+    <data name="_3_Send_READ_CD_XA_command" xml:space="preserve">
+    <value>3.- READ CD-XA コマンドを送信。</value>
+  </data>
+    <data name="Return_to_Pioneer_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Pioneer ベンダーコマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_Pioneer_vendor_commands_menu" xml:space="preserve">
+    <value>Pioneer ベンダーコマンドメニューに戻っています...</value>
+  </data>
+    <data name="Parameters_for_READ_CD_DA_MSF_command" xml:space="preserve">
+    <value>READ CD-DA MSF コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_READ_CD_DA_MSF_to_the_device" xml:space="preserve">
+    <value>READ CD-DA MSF をデバイスに送信:</value>
+  </data>
+    <data name="READ_CD_DA_MSF_response" xml:space="preserve">
+    <value>READ CD-DA MSF の応答:</value>
+  </data>
+    <data name="READ_CD_DA_MSF_sense" xml:space="preserve">
+    <value>READ CD-DA MSF センス:</value>
+  </data>
+    <data name="READ_CD_DA_MSF_decoded_sense" xml:space="preserve">
+    <value>READ CD-DA MSF デコード済みセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_CD_XA_command" xml:space="preserve">
+    <value>READ CD-XA コマンドのパラメータ:</value>
+  </data>
+    <data name="Include_error_flags_0" xml:space="preserve">
+    <value>エラー フラグを含めますか?: {0}</value>
+  </data>
+    <data name="Whole_sector_0" xml:space="preserve">
+    <value>全セクタですか?: {0}</value>
+  </data>
+    <data name="Include_error_flags_Q" xml:space="preserve">
+    <value>エラー フラグを含めますか?: </value>
+  </data>
+    <data name="Read_whole_sector_Q" xml:space="preserve">
+    <value>全セクタを読み取りますか?: </value>
+  </data>
+    <data name="Sending_READ_CD_XA_to_the_device" xml:space="preserve">
+    <value>READ CD-XA をデバイスに送信:</value>
+  </data>
+    <data name="READ_CD_XA_response" xml:space="preserve">
+    <value>READ CD-XA の応答:</value>
+  </data>
+    <data name="READ_CD_XA_sense" xml:space="preserve">
+    <value>READ CD-XA センス:</value>
+  </data>
+    <data name="READ_CD_XA_decoded_sense" xml:space="preserve">
+    <value>READ CD-XA デコード済みセンス:</value>
+  </data>
+    <data name="Send_a_Plasmon_vendor_command_to_the_device" xml:space="preserve">
+    <value>Plasmon ベンダー コマンドをデバイスに送信:</value>
+  </data>
+    <data name="_2_Send_READ_SECTOR_LOCATION_command" xml:space="preserve">
+    <value>2.- READ SECTOR LOCATION コマンドを送信。</value>
+  </data>
+    <data name="Return_to_Plasmon_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Plasmon ベンダー コマンド メニューに戻る。</value>
+  </data>
+    <data name="Returning_to_Plasmon_vendor_commands_menu" xml:space="preserve">
+    <value>Plasmon ベンダー コマンド メニューに戻っています...</value>
+  </data>
+    <data name="Parameters_for_READ_SECTOR_LOCATION_command" xml:space="preserve">
+    <value>READ SECTOR LOCATION コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_READ_SECTOR_LOCATION_to_the_device" xml:space="preserve">
+    <value>READ SECTOR LOCATION をデバイスに送信:</value>
+  </data>
+    <data name="READ_SECTOR_LOCATION_response" xml:space="preserve">
+    <value>READ SECTOR LOCATION の応答:</value>
+  </data>
+    <data name="READ_SECTOR_LOCATION_sense" xml:space="preserve">
+    <value>READ SECTOR LOCATION センス:</value>
+  </data>
+    <data name="READ_SECTOR_LOCATION_decoded_sense" xml:space="preserve">
+    <value>READ SECTOR LOCATION デコード済みセンス:</value>
+  </data>
+    <data name="Send_a_Plextor_vendor_command_to_the_device" xml:space="preserve">
+    <value>Plextor ベンダー コマンドをデバイスに送信:</value>
+  </data>
+    <data name="Send_GET_BOOK_BITSETTING_command" xml:space="preserve">
+    <value>1.- GET BOOK BITSETTING コマンドを送信。</value>
+  </data>
+    <data name="Send_GET_GIGAREC_command" xml:space="preserve">
+    <value>2.- GET GIGAREC コマンドを送信。</value>
+  </data>
+    <data name="Send_GET_SECUREC_command" xml:space="preserve">
+    <value>3.- GET SECUREC コマンドを送信。</value>
+  </data>
+    <data name="Send_GET_SILENT_MODE_command" xml:space="preserve">
+    <value>4.- GET SILENT MODE コマンドを送信。</value>
+  </data>
+    <data name="Send_GET_SINGLE_SESSION_HIDE_CD_R_command" xml:space="preserve">
+    <value>5.- GET SINGLE-SESSION / HIDE CD-R コマンドを送信。</value>
+  </data>
+    <data name="Send_GET_SPEEDREAD_command" xml:space="preserve">
+    <value>6.- GET SPEEDREAD コマンドを送信。</value>
+  </data>
+    <data name="Send_GET_TEST_WRITE_DVD_PLUS_command" xml:space="preserve">
+    <value>7.- GET TEST WRITE DVD+ コマンドを送信。</value>
+  </data>
+    <data name="Send_GET_VARIREC_command" xml:space="preserve">
+    <value>8.- GET VARIREC コマンドを送信します。</value>
+  </data>
+    <data name="Send_POWEREC_GET_SPEEDS_command" xml:space="preserve">
+    <value>9.- POWEREC GET SPEEDS コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_CD_DA_command" xml:space="preserve">
+    <value>10.- READ CD-DA コマンドを送信します。</value>
+  </data>
+    <data name="_11_Send_READ_DVD_RAW_command" xml:space="preserve">
+    <value>11.- READ DVD (RAW) コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_EEPROM_CD_recorders_command" xml:space="preserve">
+    <value>12.- READ EEPROM (CD recorders) コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_EEPROM_DVD_recorders_command" xml:space="preserve">
+    <value>13.- READ EEPROM (DVD recorders) コマンドを送信します。</value>
+  </data>
+    <data name="Send_READ_EEPROM_PX_708_and_PX_712_command" xml:space="preserve">
+    <value>14.- READ EEPROM (PX-708 and PX-712) コマンドを送信します。</value>
+  </data>
+    <data name="Parameters_for_GET_BOOK_BITSETTING_command" xml:space="preserve">
+    <value>GET BOOK BITSETTING コマンドのパラメータ:</value>
+  </data>
+    <data name="Dual_layer_0" xml:space="preserve">
+    <value>デュアルレイヤー？: {0}</value>
+  </data>
+    <data name="Return_to_Plextor_vendor_commands_menu" xml:space="preserve">
+    <value>0.- Plextor ベンダーコマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_Plextor_vendor_commands_menu" xml:space="preserve">
+    <value>Plextor ベンダーコマンドメニューに戻っています...</value>
+  </data>
+    <data name="Dual_layer" xml:space="preserve">
+    <value>デュアルレイヤー？: </value>
+  </data>
+    <data name="Sending_GET_BOOK_BITSETTING_to_the_device" xml:space="preserve">
+    <value>デバイスへ GET BOOK BITSETTING を送信中:</value>
+  </data>
+    <data name="GET_BOOK_BITSETTING_response" xml:space="preserve">
+    <value>GET BOOK BITSETTING 応答:</value>
+  </data>
+    <data name="GET_BOOK_BITSETTING_sense" xml:space="preserve">
+    <value>GET BOOK BITSETTING センス:</value>
+  </data>
+    <data name="GET_BOOK_BITSETTING_decoded_sense" xml:space="preserve">
+    <value>GET BOOK BITSETTING デコードされたセンス:</value>
+  </data>
+    <data name="Sending_GET_GIGAREC_to_the_device" xml:space="preserve">
+    <value>デバイスへ GET GIGAREC を送信中:</value>
+  </data>
+    <data name="GET_GIGAREC_response" xml:space="preserve">
+    <value>GET GIGAREC 応答:</value>
+  </data>
+    <data name="GET_GIGAREC_sense" xml:space="preserve">
+    <value>GET GIGAREC センス:</value>
+  </data>
+    <data name="GET_GIGAREC_decoded_sense" xml:space="preserve">
+    <value>GET GIGAREC デコードされたセンス:</value>
+  </data>
+    <data name="Sending_GET_SECUREC_to_the_device" xml:space="preserve">
+    <value>デバイスへ GET SECUREC を送信中:</value>
+  </data>
+    <data name="GET_SECUREC_response" xml:space="preserve">
+    <value>GET SECUREC 応答:</value>
+  </data>
+    <data name="GET_SECUREC_sense" xml:space="preserve">
+    <value>GET SECUREC センス:</value>
+  </data>
+    <data name="GET_SECUREC_decoded_sense" xml:space="preserve">
+    <value>GET SECUREC デコードされたセンス:</value>
+  </data>
+    <data name="Sending_GET_SILENT_MODE_to_the_device" xml:space="preserve">
+    <value>デバイスへ GET SILENT MODE を送信中:</value>
+  </data>
+    <data name="GET_SILENT_MODE_response" xml:space="preserve">
+    <value>GET SILENT MODE 応答:</value>
+  </data>
+    <data name="GET_SILENT_MODE_sense" xml:space="preserve">
+    <value>GET SILENT MODE センス:</value>
+  </data>
+    <data name="GET_SILENT_MODE_decoded_sense" xml:space="preserve">
+    <value>GET SILENT MODE デコードされたセンス:</value>
+  </data>
+    <data name="Sending_GET_SINGLE_SESSION_HIDE_CD_R_to_the_device" xml:space="preserve">
+    <value>デバイスへ GET SINGLE-SESSION / HIDE CD-R を送信中:</value>
+  </data>
+    <data name="GET_SINGLE_SESSION_HIDE_CD_R_response" xml:space="preserve">
+    <value>GET SINGLE-SESSION / HIDE CD-R 応答:</value>
+  </data>
+    <data name="GET_SINGLE_SESSION_HIDE_CD_R_sense" xml:space="preserve">
+    <value>GET SINGLE-SESSION / HIDE CD-R センス:</value>
+  </data>
+    <data name="GET_SINGLE_SESSION_HIDE_CD_R_decoded_sense" xml:space="preserve">
+    <value>GET SINGLE-SESSION / HIDE CD-R デコードされたセンス:</value>
+  </data>
+    <data name="Sending_GET_SPEEDREAD_to_the_device" xml:space="preserve">
+    <value>デバイスに GET SPEEDREAD を送信:</value>
+  </data>
+    <data name="GET_SPEEDREAD_response" xml:space="preserve">
+    <value>GET SPEEDREAD 応答:</value>
+  </data>
+    <data name="GET_SPEEDREAD_sense" xml:space="preserve">
+    <value>GET SPEEDREAD センス:</value>
+  </data>
+    <data name="GET_SPEEDREAD_decoded_sense" xml:space="preserve">
+    <value>GET SPEEDREAD デコードされたセンス:</value>
+  </data>
+    <data name="Sending_GET_TEST_WRITE_DVD_Plus_to_the_device" xml:space="preserve">
+    <value>デバイスに GET TEST WRITE DVD+ を送信:</value>
+  </data>
+    <data name="GET_TEST_WRITE_DVD_Plus_response" xml:space="preserve">
+    <value>GET TEST WRITE DVD+ 応答:</value>
+  </data>
+    <data name="GET_TEST_WRITE_DVD_Plus_sense" xml:space="preserve">
+    <value>GET TEST WRITE DVD+ センス:</value>
+  </data>
+    <data name="GET_TEST_WRITE_DVD_Plus_decoded_sense" xml:space="preserve">
+    <value>GET TEST WRITE DVD+ デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_GET_VARIREC_command" xml:space="preserve">
+    <value>GET VARIREC コマンドのパラメータ:</value>
+  </data>
+    <data name="DVD_0" xml:space="preserve">
+    <value>DVD?: {0}</value>
+  </data>
+    <data name="DVD_Q" xml:space="preserve">
+    <value>DVD?: </value>
+  </data>
+    <data name="Sending_GET_VARIREC_to_the_device" xml:space="preserve">
+    <value>デバイスに GET VARIREC を送信:</value>
+  </data>
+    <data name="GET_VARIREC_response" xml:space="preserve">
+    <value>GET VARIREC 応答:</value>
+  </data>
+    <data name="GET_VARIREC_sense" xml:space="preserve">
+    <value>GET VARIREC センス:</value>
+  </data>
+    <data name="GET_VARIREC_decoded_sense" xml:space="preserve">
+    <value>GET VARIREC デコードされたセンス:</value>
+  </data>
+    <data name="Sending_POWEREC_GET_SPEEDS_to_the_device" xml:space="preserve">
+    <value>デバイスに POWEREC GET SPEEDS を送信:</value>
+  </data>
+    <data name="PoweRec_is_enabled" xml:space="preserve">
+    <value>PoweRec が有効です。</value>
+  </data>
+    <data name="PoweRec_is_disabled" xml:space="preserve">
+    <value>PoweRec が無効です。</value>
+  </data>
+    <data name="Speed_0" xml:space="preserve">
+    <value>速度: {0}</value>
+  </data>
+    <data name="POWEREC_GET_SPEEDS_decoded_sense" xml:space="preserve">
+    <value>POWEREC GET SPEEDS デコードされたセンス:</value>
+  </data>
+    <data name="POWEREC_GET_SPEEDS_sense" xml:space="preserve">
+    <value>POWEREC GET SPEEDS センス:</value>
+  </data>
+    <data name="Sending_READ_EEPROM_to_the_device" xml:space="preserve">
+    <value>デバイスに READ EEPROM を送信:</value>
+  </data>
+    <data name="READ_EEPROM_response" xml:space="preserve">
+    <value>READ EEPROM 応答:</value>
+  </data>
+    <data name="READ_EEPROM_sense" xml:space="preserve">
+    <value>READ EEPROM センス:</value>
+  </data>
+    <data name="READ_EEPROM_decoded_sense" xml:space="preserve">
+    <value>READ EEPROM デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_EEPROM_command" xml:space="preserve">
+    <value>READ EEPROM コマンドのパラメータ:</value>
+  </data>
+    <data name="EEPROM_block_to_read_0" xml:space="preserve">
+    <value>読み取る EEPROM ブロック: {0}</value>
+  </data>
+    <data name="EEPROM_block_size_0" xml:space="preserve">
+    <value>EEPROM ブロックサイズ: {0}</value>
+  </data>
+    <data name="EEPROM_block_to_read_Q" xml:space="preserve">
+    <value>EEPROMブロックを読む?: </value>
+  </data>
+    <data name="EEPROM_block_size_Q" xml:space="preserve">
+    <value>EEPROM ブロックサイズは？: </value>
+  </data>
+    <data name="Send_a_SCSI_Block_Command_to_the_device" xml:space="preserve">
+    <value>デバイスに SCSI ブロックコマンドを送信:</value>
+  </data>
+    <data name="_1_Send_READ_6_command" xml:space="preserve">
+    <value>1.- READ (6) コマンドを送信.</value>
+  </data>
+    <data name="_2_Send_READ_10_command" xml:space="preserve">
+    <value>2.- READ (10) コマンドを送信.</value>
+  </data>
+    <data name="_3_Send_READ_12_command" xml:space="preserve">
+    <value>3.- READ (12) コマンドを送信.</value>
+  </data>
+    <data name="_4_Send_READ_16_command" xml:space="preserve">
+    <value>4.- READ (16) コマンドを送信.</value>
+  </data>
+    <data name="_5_Send_READ_LONG_10_command" xml:space="preserve">
+    <value>5.- READ LONG (10) コマンドを送信.</value>
+  </data>
+    <data name="_6_Send_READ_LONG_16_command" xml:space="preserve">
+    <value>6.- READ LONG (16) コマンドを送信.</value>
+  </data>
+    <data name="_7_Send_SEEK_6_command" xml:space="preserve">
+    <value>7.- SEEK (6) コマンドを送信.</value>
+  </data>
+    <data name="_8_Send_SEEK_10_command" xml:space="preserve">
+    <value>8.- SEEK (10) コマンドを送信.</value>
+  </data>
+    <data name="Parameters_for_READ_6_command" xml:space="preserve">
+    <value>READ (6) コマンドのパラメータ:</value>
+  </data>
+    <data name="_0_blocks_to_read" xml:space="preserve">
+    <value>{0} ブロック読み取り</value>
+  </data>
+    <data name="_0_bytes_expected_per_block" xml:space="preserve">
+    <value>ブロックあたり {0} バイトが期待されます</value>
+  </data>
+    <data name="Return_to_SCSI_Block_Commands_menu" xml:space="preserve">
+    <value>0.- SCSI ブロックコマンドメニューに戻る.</value>
+  </data>
+    <data name="Returning_to_SCSI_Block_Commands_menu" xml:space="preserve">
+    <value>SCSI ブロックコマンドメニューに戻ります...</value>
+  </data>
+    <data name="Max_LBA_is_0_setting_to_0" xml:space="preserve">
+    <value>最大 LBA は {0} です、{0} に設定します</value>
+  </data>
+    <data name="Blocks_to_read_zero_for_256_blocks" xml:space="preserve">
+    <value>読み取るブロック数 (0=256 ブロック)?: </value>
+  </data>
+    <data name="How_many_bytes_to_expect_per_block_Q" xml:space="preserve">
+    <value>ブロックあたり期待するバイト数は？: </value>
+  </data>
+    <data name="Sending_READ_6_to_the_device" xml:space="preserve">
+    <value>デバイスに READ (6) を送信中:</value>
+  </data>
+    <data name="READ_6_response" xml:space="preserve">
+    <value>READ (6) 応答:</value>
+  </data>
+    <data name="READ_6_sense" xml:space="preserve">
+    <value>READ (6) センス:</value>
+  </data>
+    <data name="READ_6_decoded_sense" xml:space="preserve">
+    <value>READ (6) デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_10_command" xml:space="preserve">
+    <value>READ (10) コマンドのパラメータ:</value>
+  </data>
+    <data name="How_to_check_protection_information_0" xml:space="preserve">
+    <value>保護情報の確認方法: {0}</value>
+  </data>
+    <data name="Give_lowest_cache_priority_0" xml:space="preserve">
+    <value>最低キャッシュ優先度を付与しますか？: {0}</value>
+  </data>
+    <data name="Force_bypassing_cache_and_reading_from_medium_0" xml:space="preserve">
+    <value>キャッシュをバイパスしてメディアから読み取りますか？: {0}</value>
+  </data>
+    <data name="Force_bypassing_cache_and_reading_from_non_volatile_cache_0" xml:space="preserve">
+    <value>キャッシュをバイパスして不揮発性キャッシュから読み取りますか？: {0}</value>
+  </data>
+    <data name="Group_number_0" xml:space="preserve">
+    <value>グループ番号: {0}</value>
+  </data>
+    <data name="Address_relative_to_current_position_Q" xml:space="preserve">
+    <value>現在位置に対するアドレスですか？: </value>
+  </data>
+    <data name="How_to_check_protection_information_Q" xml:space="preserve">
+    <value>保護情報を確認しますか？: </value>
+  </data>
+    <data name="Give_lowest_cache_priority_Q" xml:space="preserve">
+    <value>最低のキャッシュ優先度を付与しますか？: </value>
+  </data>
+    <data name="Force_bypassing_cache_and_reading_from_medium_Q" xml:space="preserve">
+    <value>キャッシュをバイパスしてメディアから読み取りますか？: </value>
+  </data>
+    <data name="Force_bypassing_cache_and_reading_from_non_volatile_cache_Q" xml:space="preserve">
+    <value>キャッシュをバイパスして不揮発性キャッシュから読み取りますか？: </value>
+  </data>
+    <data name="Group_number_Q" xml:space="preserve">
+    <value>グループ番号ですか？: </value>
+  </data>
+    <data name="Sending_READ_10_to_the_device" xml:space="preserve">
+    <value>デバイスに READ (10) を送信中:</value>
+  </data>
+    <data name="READ_10_response" xml:space="preserve">
+    <value>READ (10) の応答:</value>
+  </data>
+    <data name="READ_10_sense" xml:space="preserve">
+    <value>READ (10) センス:</value>
+  </data>
+    <data name="READ_10_decoded_sense" xml:space="preserve">
+    <value>READ (10) デコード済みセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_12_command" xml:space="preserve">
+    <value>READ (12) コマンドのパラメータ:</value>
+  </data>
+    <data name="Use_streaming_0" xml:space="preserve">
+    <value>ストリーミングを使用しますか？: {0}</value>
+  </data>
+    <data name="Use_streaming_Q" xml:space="preserve">
+    <value>ストリーミングを使用しますか？: </value>
+  </data>
+    <data name="Sending_READ_12_to_the_device" xml:space="preserve">
+    <value>デバイスに READ (12) を送信中:</value>
+  </data>
+    <data name="READ_12_response" xml:space="preserve">
+    <value>READ (12) の応答:</value>
+  </data>
+    <data name="READ_12_sense" xml:space="preserve">
+    <value>READ (12) センス:</value>
+  </data>
+    <data name="READ_12_decoded_sense" xml:space="preserve">
+    <value>READ (12) デコード済みセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_16_command" xml:space="preserve">
+    <value>READ (16) コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_READ_16_to_the_device" xml:space="preserve">
+    <value>デバイスに READ (16) を送信中:</value>
+  </data>
+    <data name="READ_16_response" xml:space="preserve">
+    <value>READ (16) の応答:</value>
+  </data>
+    <data name="READ_16_sense" xml:space="preserve">
+    <value>READ (16) センス:</value>
+  </data>
+    <data name="READ_16_decoded_sense" xml:space="preserve">
+    <value>READ (16) デコード済みセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_LONG_10_command" xml:space="preserve">
+    <value>READ LONG (10) コマンドのパラメータ:</value>
+  </data>
+    <data name="Try_to_error_correct_block_0" xml:space="preserve">
+    <value>ブロックのエラー訂正を試みますか？: {0}</value>
+  </data>
+    <data name="Try_to_error_correct_block_Q" xml:space="preserve">
+    <value>ブロックのエラー訂正を試みますか？: </value>
+  </data>
+    <data name="Sending_READ_LONG_10_to_the_device" xml:space="preserve">
+    <value>デバイスに READ LONG (10) を送信中:</value>
+  </data>
+    <data name="READ_LONG_10_response" xml:space="preserve">
+    <value>READ LONG (10) の応答:</value>
+  </data>
+    <data name="READ_LONG_10_sense" xml:space="preserve">
+    <value>READ LONG (10) センス:</value>
+  </data>
+    <data name="READ_LONG_10_decoded_sense" xml:space="preserve">
+    <value>READ LONG (10) デコード済みセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_LONG_16_command" xml:space="preserve">
+    <value>READ LONG (16) コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_READ_LONG_16_to_the_device" xml:space="preserve">
+    <value>デバイスに READ LONG (16) を送信中:</value>
+  </data>
+    <data name="READ_LONG_16_response" xml:space="preserve">
+    <value>READ LONG (16) 応答:</value>
+  </data>
+    <data name="READ_LONG_16_sense" xml:space="preserve">
+    <value>READ LONG (16) センス:</value>
+  </data>
+    <data name="READ_LONG_16_decoded_sense" xml:space="preserve">
+    <value>READ LONG (16) デコード済みセンス:</value>
+  </data>
+    <data name="Parameters_for_SEEK_6_command" xml:space="preserve">
+    <value>SEEK (6) コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_SEEK_6_to_the_device" xml:space="preserve">
+    <value>デバイスに SEEK (6) を送信中:</value>
+  </data>
+    <data name="SEEK_6_decoded_sense" xml:space="preserve">
+    <value>SEEK (6) デコード済みセンス:</value>
+  </data>
+    <data name="SEEK_6_sense" xml:space="preserve">
+    <value>SEEK (6) センス:</value>
+  </data>
+    <data name="Parameters_for_SEEK_10_command" xml:space="preserve">
+    <value>SEEK (10) コマンドのパラメータ:</value>
+  </data>
+    <data name="Descriptor_Q" xml:space="preserve">
+    <value>ディスクリプタ?: </value>
+  </data>
+    <data name="Sending_SEEK_10_to_the_device" xml:space="preserve">
+    <value>デバイスに SEEK (10) を送信中:</value>
+  </data>
+    <data name="SEEK_10_sense" xml:space="preserve">
+    <value>SEEK (10) センス:</value>
+  </data>
+    <data name="Send_a_SCSI_Media_Changer_command_to_the_device" xml:space="preserve">
+    <value>デバイスに SCSI Media Changer コマンドを送信:</value>
+  </data>
+    <data name="_1_Send_READ_ATTRIBUTE_command" xml:space="preserve">
+    <value>1.- READ ATTRIBUTE コマンドを送信。</value>
+  </data>
+    <data name="Parameters_for_READ_ATTRIBUTE_command" xml:space="preserve">
+    <value>READ ATTRIBUTE コマンドのパラメータ:</value>
+  </data>
+    <data name="Action_0" xml:space="preserve">
+    <value>アクション: {0}</value>
+  </data>
+    <data name="Element_0" xml:space="preserve">
+    <value>エレメント: {0}</value>
+  </data>
+    <data name="Element_type_0" xml:space="preserve">
+    <value>エレメントタイプ: {0}</value>
+  </data>
+    <data name="Volume_0" xml:space="preserve">
+    <value>ボリューム: {0}</value>
+  </data>
+    <data name="Partition_0" xml:space="preserve">
+    <value>パーティション: {0}</value>
+  </data>
+    <data name="First_attribute_0" xml:space="preserve">
+    <value>最初の属性: {0}</value>
+  </data>
+    <data name="Use_cache_0" xml:space="preserve">
+    <value>キャッシュ使用?: {0}</value>
+  </data>
+    <data name="Return_to_SCSI_Media_Changer_commands_menu" xml:space="preserve">
+    <value>0.- SCSI Media Changer コマンドメニューに戻る。</value>
+  </data>
+    <data name="Returning_to_SCSI_Media_Changer_commands_menu" xml:space="preserve">
+    <value>SCSI Media Changer コマンドメニューに戻っています...</value>
+  </data>
+    <data name="Attribute_action" xml:space="preserve">
+    <value>属性アクション</value>
+  </data>
+    <data name="Not_a_valid_attribute_action_Press_any_key_to_continue" xml:space="preserve">
+    <value>有効な属性アクションではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Element_Q" xml:space="preserve">
+    <value>エレメント?: </value>
+  </data>
+    <data name="Element_type_Q" xml:space="preserve">
+    <value>エレメントタイプ?: </value>
+  </data>
+    <data name="Volume_Q" xml:space="preserve">
+    <value>ボリューム?: </value>
+  </data>
+    <data name="Partition_Q" xml:space="preserve">
+    <value>パーティション?: </value>
+  </data>
+    <data name="First_attribute_Q" xml:space="preserve">
+    <value>最初の属性?: </value>
+  </data>
+    <data name="Use_cache_Q" xml:space="preserve">
+    <value>キャッシュを使用しますか？: </value>
+  </data>
+    <data name="Sending_READ_ATTRIBUTE_to_the_device" xml:space="preserve">
+    <value>デバイスに READ ATTRIBUTE を送信中:</value>
+  </data>
+    <data name="READ_ATTRIBUTE_response" xml:space="preserve">
+    <value>READ ATTRIBUTE 応答:</value>
+  </data>
+    <data name="READ_ATTRIBUTE_sense" xml:space="preserve">
+    <value>READ ATTRIBUTE センス:</value>
+  </data>
+    <data name="READ_ATTRIBUTE_decoded_sense" xml:space="preserve">
+    <value>READ ATTRIBUTE デコードされたセンス:</value>
+  </data>
+    <data name="Send_a_SCSI_Primary_Commands_to_the_device" xml:space="preserve">
+    <value>デバイスに SCSI プライマリコマンドを送信:</value>
+  </data>
+    <data name="_1_Send_INQUIRY_command" xml:space="preserve">
+    <value>1.- INQUIRY コマンドを送信.</value>
+  </data>
+    <data name="_2_Send_INQUIRY_EPVD_command" xml:space="preserve">
+    <value>2.- INQUIRY EVPD コマンドを送信.</value>
+  </data>
+    <data name="_3_Send_MODE_SENSE_6_command" xml:space="preserve">
+    <value>3.- MODE SENSE (6) コマンドを送信.</value>
+  </data>
+    <data name="_4_Send_MODE_SENSE_10_command" xml:space="preserve">
+    <value>4.- MODE SENSE (10) コマンドを送信.</value>
+  </data>
+    <data name="_5_Send_PREVENT_ALLOW_MEDIUM_REMOVAL_command" xml:space="preserve">
+    <value>5.- PREVENT ALLOW MEDIUM REMOVAL コマンドを送信.</value>
+  </data>
+    <data name="_6_SEND_READ_CAPACITY_10_command" xml:space="preserve">
+    <value>6.- READ CAPACITY (10) コマンドを送信.</value>
+  </data>
+    <data name="_7_Send_READ_CAPACITY_16_command" xml:space="preserve">
+    <value>7.- READ CAPACITY (16) コマンドを送信.</value>
+  </data>
+    <data name="_8_Send_READ_MEDIA_SERIAL_NUMBER_command" xml:space="preserve">
+    <value>8.- READ MEDIA SERIAL NUMBER コマンドを送信.</value>
+  </data>
+    <data name="_9_Send_REQUEST_SENSE_command" xml:space="preserve">
+    <value>9.- REQUEST SENSE コマンドを送信.</value>
+  </data>
+    <data name="_10_Send_TEST_UNIT_READY_command" xml:space="preserve">
+    <value>10.- TEST UNIT READY コマンドを送信.</value>
+  </data>
+    <data name="Sending_INQUIRY_to_the_device" xml:space="preserve">
+    <value>デバイスに INQUIRY を送信中:</value>
+  </data>
+    <data name="Return_to_SCSI_Primary_Commands_menu" xml:space="preserve">
+    <value>0.- SCSI プライマリコマンドメニューに戻る.</value>
+  </data>
+    <data name="Returning_to_SCSI_Primary_Commands_menu" xml:space="preserve">
+    <value>SCSI プライマリコマンドメニューに戻ります...</value>
+  </data>
+    <data name="INQUIRY_response" xml:space="preserve">
+    <value>INQUIRY 応答:</value>
+  </data>
+    <data name="INQUIRY_decoded_response" xml:space="preserve">
+    <value>INQUIRY デコードされた応答:</value>
+  </data>
+    <data name="INQUIRY_sense" xml:space="preserve">
+    <value>INQUIRY センス:</value>
+  </data>
+    <data name="INQUIRY_decoded_sense" xml:space="preserve">
+    <value>INQUIRY デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_INQUIRY_command" xml:space="preserve">
+    <value>INQUIRY コマンドのパラメータ:</value>
+  </data>
+    <data name="EVPD_page_0" xml:space="preserve">
+    <value>EVPD ページ: {0}</value>
+  </data>
+    <data name="Page_Q" xml:space="preserve">
+    <value>ページですか？: </value>
+  </data>
+    <data name="Parameters_for_MODE_SENSE_6_command" xml:space="preserve">
+    <value>MODE SENSE (6) コマンドのパラメータ:</value>
+  </data>
+    <data name="DBD_0" xml:space="preserve">
+    <value>DBDですか？: {0}</value>
+  </data>
+    <data name="Page_control_0" xml:space="preserve">
+    <value>ページ制御: {0}</value>
+  </data>
+    <data name="Page_0" xml:space="preserve">
+    <value>ページ: {0}</value>
+  </data>
+    <data name="Subpage_0" xml:space="preserve">
+    <value>サブページ: {0}</value>
+  </data>
+    <data name="DBD_Q" xml:space="preserve">
+    <value>DBDですか？: </value>
+  </data>
+    <data name="Page_control" xml:space="preserve">
+    <value>ページ制御</value>
+  </data>
+    <data name="Not_a_correct_page_control_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しいページ制御ではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Subpage_Q" xml:space="preserve">
+    <value>サブページですか？: </value>
+  </data>
+    <data name="Sending_MODE_SENSE_6_to_the_device" xml:space="preserve">
+    <value>デバイスに MODE SENSE (6) を送信中:</value>
+  </data>
+    <data name="MODE_SENSE_6_response" xml:space="preserve">
+    <value>MODE SENSE (6) の応答:</value>
+  </data>
+    <data name="MODE_SENSE_6_decoded_response" xml:space="preserve">
+    <value>MODE SENSE (6) デコード済み応答:</value>
+  </data>
+    <data name="MODE_SENSE_6_sense" xml:space="preserve">
+    <value>MODE SENSE (6) センス:</value>
+  </data>
+    <data name="MODE_SENSE_6_decoded_sense" xml:space="preserve">
+    <value>MODE SENSE (6) デコード済みセンス:</value>
+  </data>
+    <data name="Parameters_for_MODE_SENSE_10_command" xml:space="preserve">
+    <value>MODE SENSE (10) コマンドのパラメータ:</value>
+  </data>
+    <data name="LLBA_0" xml:space="preserve">
+    <value>LLBAですか？: {0}</value>
+  </data>
+    <data name="LLBA_Q" xml:space="preserve">
+    <value>LLBAですか？: </value>
+  </data>
+    <data name="Sending_MODE_SENSE_10_to_the_device" xml:space="preserve">
+    <value>デバイスに MODE SENSE (10) を送信中:</value>
+  </data>
+    <data name="MODE_SENSE_10_response" xml:space="preserve">
+    <value>MODE SENSE (10) の応答:</value>
+  </data>
+    <data name="MODE_SENSE_10_decoded_response" xml:space="preserve">
+    <value>MODE SENSE (10) デコード済み応答:</value>
+  </data>
+    <data name="MODE_SENSE_10_sense" xml:space="preserve">
+    <value>MODE SENSE (10) センス:</value>
+  </data>
+    <data name="MODE_SENSE_10_decoded_sense" xml:space="preserve">
+    <value>MODE SENSE (10) デコード済みセンス:</value>
+  </data>
+    <data name="Mode_0" xml:space="preserve">
+    <value>モード: {0}</value>
+  </data>
+    <data name="Mode" xml:space="preserve">
+    <value>モード</value>
+  </data>
+    <data name="Not_a_correct_mode_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しいモードではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Parameters_for_READ_CAPACITY_10_command" xml:space="preserve">
+    <value>READ CAPACITY (10) コマンドのパラメータ:</value>
+  </data>
+    <data name="Relative_address_0" xml:space="preserve">
+    <value>相対アドレスですか？: {0}</value>
+  </data>
+    <data name="Partial_capacity_0" xml:space="preserve">
+    <value>部分容量ですか？: {0}</value>
+  </data>
+    <data name="Partial_capacity_Q" xml:space="preserve">
+    <value>部分容量ですか？: </value>
+  </data>
+    <data name="Sending_READ_CAPACITY_10_to_the_device" xml:space="preserve">
+    <value>デバイスに READ CAPACITY (10) を送信中:</value>
+  </data>
+    <data name="READ_CAPACITY_10_response" xml:space="preserve">
+    <value>READ CAPACITY (10) の応答:</value>
+  </data>
+    <data name="READ_CAPACITY_10_sense" xml:space="preserve">
+    <value>READ CAPACITY (10) センス:</value>
+  </data>
+    <data name="READ_CAPACITY_10_decoded_sense" xml:space="preserve">
+    <value>READ CAPACITY (10) デコード済みセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_CAPACITY_16_command" xml:space="preserve">
+    <value>READ CAPACITY (16) コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_READ_CAPACITY_16_to_the_device" xml:space="preserve">
+    <value>READ CAPACITY (16) をデバイスに送信:</value>
+  </data>
+    <data name="READ_CAPACITY_16_response" xml:space="preserve">
+    <value>READ CAPACITY (16) の応答:</value>
+  </data>
+    <data name="READ_CAPACITY_16_sense" xml:space="preserve">
+    <value>READ CAPACITY (16) センス:</value>
+  </data>
+    <data name="READ_CAPACITY_16_decoded_sense" xml:space="preserve">
+    <value>READ CAPACITY (16) デコードされたセンス:</value>
+  </data>
+    <data name="Sending_READ_MEDIA_SERIAL_NUMBER_to_the_device" xml:space="preserve">
+    <value>READ MEDIA SERIAL NUMBER をデバイスに送信:</value>
+  </data>
+    <data name="READ_MEDIA_SERIAL_NUMBER_response" xml:space="preserve">
+    <value>READ MEDIA SERIAL NUMBER の応答:</value>
+  </data>
+    <data name="READ_MEDIA_SERIAL_NUMBER_sense" xml:space="preserve">
+    <value>READ MEDIA SERIAL NUMBER センス:</value>
+  </data>
+    <data name="READ_MEDIA_SERIAL_NUMBER_decoded_sense" xml:space="preserve">
+    <value>READ MEDIA SERIAL NUMBER デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_REQUEST_SENSE_command" xml:space="preserve">
+    <value>REQUEST SENSE コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_REQUEST_SENSE_to_the_device" xml:space="preserve">
+    <value>REQUEST SENSE をデバイスに送信:</value>
+  </data>
+    <data name="REQUEST_SENSE_decoded_sense" xml:space="preserve">
+    <value>REQUEST SENSE デコードされたセンス:</value>
+  </data>
+    <data name="REQUEST_SENSE_sense" xml:space="preserve">
+    <value>REQUEST SENSE センス:</value>
+  </data>
+    <data name="Sending_TEST_UNIT_READY_to_the_device" xml:space="preserve">
+    <value>TEST UNIT READY をデバイスに送信:</value>
+  </data>
+    <data name="TEST_UNIT_READY_decoded_sense" xml:space="preserve">
+    <value>TEST UNIT READY デコードされたセンス:</value>
+  </data>
+    <data name="TEST_UNIT_READY_sense" xml:space="preserve">
+    <value>TEST UNIT READY センス:</value>
+  </data>
+    <data name="Send_a_SCSI_Streaming_Command_to_the_device" xml:space="preserve">
+    <value>SCSI ストリーミングコマンドをデバイスに送信:</value>
+  </data>
+    <data name="_1_Send_LOAD_UNLOAD_command" xml:space="preserve">
+    <value>1.- LOAD UNLOAD コマンドを送信。</value>
+  </data>
+    <data name="_2_Send_LOCATE_10_command" xml:space="preserve">
+    <value>2.- LOCATE (10) コマンドを送信。</value>
+  </data>
+    <data name="_3_Send_LOCATE_16_command" xml:space="preserve">
+    <value>3.- LOCATE (16) コマンドを送信。</value>
+  </data>
+    <data name="_4_Send_READ_6_command" xml:space="preserve">
+    <value>4.- READ (6) コマンドを送信。</value>
+  </data>
+    <data name="_5_Send_READ_16_command" xml:space="preserve">
+    <value>5.- READ (16) コマンドを送信。</value>
+  </data>
+    <data name="_6_Send_READ_BLOCK_LIMITS_command" xml:space="preserve">
+    <value>6.- READ BLOCK LIMITS コマンドを送信。</value>
+  </data>
+    <data name="_7_Send_READ_POSITION_command" xml:space="preserve">
+    <value>7.- READ POSITION コマンドを送信。</value>
+  </data>
+    <data name="_8_Send_READ_REVERSE_6_command" xml:space="preserve">
+    <value>8.- READ REVERSE (6) コマンドを送信。</value>
+  </data>
+    <data name="_9_Send_READ_REVERSE_16_command" xml:space="preserve">
+    <value>9.- READ REVERSE (16) コマンドを送信。</value>
+  </data>
+    <data name="_10_Send_RECOVER_BUFFERED_DATA_command" xml:space="preserve">
+    <value>10.- RECOVER BUFFERED DATA コマンドを送信。</value>
+  </data>
+    <data name="_11_Send_REPORT_DENSITY_SUPPORT_command" xml:space="preserve">
+    <value>11.- REPORT DENSITY SUPPORT コマンドを送信。</value>
+  </data>
+    <data name="_12_Send_REWIND_command" xml:space="preserve">
+    <value>12.- REWIND コマンドを送信。</value>
+  </data>
+    <data name="_13_Send_SPACE_command" xml:space="preserve">
+    <value>13.- SPACE コマンドを送信。</value>
+  </data>
+    <data name="_14_Send_TRACK_SELECT_command" xml:space="preserve">
+    <value>14.- TRACK SELECT コマンドを送信。</value>
+  </data>
+    <data name="Parameters_for_LOAD_UNLOAD_command" xml:space="preserve">
+    <value>LOAD UNLOAD コマンドのパラメータ:</value>
+  </data>
+    <data name="Load_0" xml:space="preserve">
+    <value>ロードしますか？: {0}</value>
+  </data>
+    <data name="Retense_0" xml:space="preserve">
+    <value>保持しますか？: {0}</value>
+  </data>
+    <data name="End_of_tape_0" xml:space="preserve">
+    <value>テープの終端ですか？: {0}</value>
+  </data>
+    <data name="Hold_0" xml:space="preserve">
+    <value>ホールドしますか？: {0}</value>
+  </data>
+    <data name="Return_to_SCSI_Streaming_Commands_menu" xml:space="preserve">
+    <value>0.- SCSI ストリーミングコマンドメニューに戻る。</value>
+  </data>
+    <data name="Returning_to_SCSI_Streaming_Commands_menu" xml:space="preserve">
+    <value>SCSI ストリーミングコマンドメニューに戻っています...</value>
+  </data>
+    <data name="Load_Q" xml:space="preserve">
+    <value>ロードしますか？ </value>
+  </data>
+    <data name="Retense_Q" xml:space="preserve">
+    <value>保持しますか？ </value>
+  </data>
+    <data name="End_of_tape_Q" xml:space="preserve">
+    <value>テープの終端ですか？ </value>
+  </data>
+    <data name="Hold_Q" xml:space="preserve">
+    <value>ホールドしますか？ </value>
+  </data>
+    <data name="Sending_LOAD_UNLOAD_to_the_device" xml:space="preserve">
+    <value>デバイスに LOAD UNLOAD を送信中:</value>
+  </data>
+    <data name="LOAD_UNLOAD_decoded_sense" xml:space="preserve">
+    <value>LOAD UNLOAD デコードされたセンス:</value>
+  </data>
+    <data name="LOAD_UNLOAD_sense" xml:space="preserve">
+    <value>LOAD UNLOAD センス:</value>
+  </data>
+    <data name="Parameters_for_LOCATE_10_command" xml:space="preserve">
+    <value>LOCATE (10) コマンドのパラメータ:</value>
+  </data>
+    <data name="Locate_block_0" xml:space="preserve">
+    <value>ブロックを検索しますか？: {0}</value>
+  </data>
+    <data name="Change_partition_0" xml:space="preserve">
+    <value>パーティションを変更しますか？: {0}</value>
+  </data>
+    <data name="Block_0" xml:space="preserve">
+    <value>ブロック: {0}</value>
+  </data>
+    <data name="Object_0" xml:space="preserve">
+    <value>オブジェクト: {0}</value>
+  </data>
+    <data name="Change_partition_Q" xml:space="preserve">
+    <value>パーティションを変更しますか？ </value>
+  </data>
+    <data name="Block_Q" xml:space="preserve">
+    <value>ブロックですか？ </value>
+  </data>
+    <data name="Object_Q" xml:space="preserve">
+    <value>オブジェクトですか？ </value>
+  </data>
+    <data name="Sending_LOCATE_10_to_the_device" xml:space="preserve">
+    <value>デバイスに LOCATE (10) を送信中:</value>
+  </data>
+    <data name="LOCATE_10_decoded_sense" xml:space="preserve">
+    <value>LOCATE (10) デコードされたセンス:</value>
+  </data>
+    <data name="LOCATE_10_sense" xml:space="preserve">
+    <value>LOCATE (10) センス:</value>
+  </data>
+    <data name="Parameters_for_LOCATE_16_command" xml:space="preserve">
+    <value>LOCATE (16) コマンドのパラメータ:</value>
+  </data>
+    <data name="Object_type_0" xml:space="preserve">
+    <value>オブジェクトタイプ: {0}</value>
+  </data>
+    <data name="Explicit_identifier_0" xml:space="preserve">
+    <value>明示的識別子ですか？: {0}</value>
+  </data>
+    <data name="Object_identifier_0" xml:space="preserve">
+    <value>オブジェクト識別子: {0}</value>
+  </data>
+    <data name="Object_type" xml:space="preserve">
+    <value>オブジェクトタイプ</value>
+  </data>
+    <data name="Explicit_identifier_Q" xml:space="preserve">
+    <value>明示的な識別子ですか？: </value>
+  </data>
+    <data name="Identifier" xml:space="preserve">
+    <value>識別子</value>
+  </data>
+    <data name="Sending_LOCATE_16_to_the_device" xml:space="preserve">
+    <value>デバイスに LOCATE (16) を送信しています:</value>
+  </data>
+    <data name="LOCATE_16_decoded_sense" xml:space="preserve">
+    <value>LOCATE (16) デコードされた Sense:</value>
+  </data>
+    <data name="LOCATE_16_sense" xml:space="preserve">
+    <value>LOCATE (16) Sense:</value>
+  </data>
+    <data name="Fixed_block_size_0" xml:space="preserve">
+    <value>固定ブロックサイズですか？: {0}</value>
+  </data>
+    <data name="Will_read_0_blocks" xml:space="preserve">
+    <value>{0} ブロックを読み取ります</value>
+  </data>
+    <data name="Will_read_0_bytes" xml:space="preserve">
+    <value>{0} バイトを読み取ります</value>
+  </data>
+    <data name="Suppress_length_indicator_0" xml:space="preserve">
+    <value>長さインジケータを抑制しますか？: {0}</value>
+  </data>
+    <data name="Fixed_block_size_Q" xml:space="preserve">
+    <value>固定ブロックサイズですか？: </value>
+  </data>
+    <data name="How_many_blocks_to_read_Q" xml:space="preserve">
+    <value>読み取るブロック数は？: </value>
+  </data>
+    <data name="How_many_bytes_to_read_Q" xml:space="preserve">
+    <value>読み取るバイト数は？: </value>
+  </data>
+    <data name="Max_number_of_blocks_is_0_setting_to_0" xml:space="preserve">
+    <value>最大ブロック数は {0} です。{0} に設定します</value>
+  </data>
+    <data name="Max_number_of_bytes_is_0_setting_to_0" xml:space="preserve">
+    <value>最大バイト数は {0} です。{0} に設定します</value>
+  </data>
+    <data name="Suppress_length_indicator_Q" xml:space="preserve">
+    <value>長さインジケータを抑制しますか？: </value>
+  </data>
+    <data name="Will_read_0_objects" xml:space="preserve">
+    <value>{0} オブジェクトを読み取ります</value>
+  </data>
+    <data name="_0_bytes_expected_per_object" xml:space="preserve">
+    <value>オブジェクトあたり {0} バイトが期待されます</value>
+  </data>
+    <data name="Read_object_0_from_partition_1" xml:space="preserve">
+    <value>パーティション {1} からオブジェクト {0} を読み取りました</value>
+  </data>
+    <data name="How_many_objects_to_read_Q" xml:space="preserve">
+    <value>読み取るオブジェクト数は？: </value>
+  </data>
+    <data name="How_many_bytes_to_expect_per_object_Q" xml:space="preserve">
+    <value>オブジェクトあたり期待するバイト数は？: </value>
+  </data>
+    <data name="Object_identifier_Q" xml:space="preserve">
+    <value>オブジェクト識別子ですか？: </value>
+  </data>
+    <data name="Sending_READ_BLOCK_LIMITS_to_the_device" xml:space="preserve">
+    <value>デバイスに READ BLOCK LIMITS を送信しています:</value>
+  </data>
+    <data name="READ_BLOCK_LIMITS_response" xml:space="preserve">
+    <value>READ BLOCK LIMITS 応答:</value>
+  </data>
+    <data name="READ_BLOCK_LIMITS_decoded_response" xml:space="preserve">
+    <value>READ BLOCK LIMITS デコードされた応答:</value>
+  </data>
+    <data name="READ_BLOCK_LIMITS_sense" xml:space="preserve">
+    <value>READ BLOCK LIMITS センス:</value>
+  </data>
+    <data name="READ_BLOCK_LIMITS_decoded_sense" xml:space="preserve">
+    <value>READ BLOCK LIMITS デコードされた Sense:</value>
+  </data>
+    <data name="Response_form_0" xml:space="preserve">
+    <value>レスポンス形式: {0}</value>
+  </data>
+    <data name="Response_form" xml:space="preserve">
+    <value>レスポンス形式</value>
+  </data>
+    <data name="Available_values_0_1_2_3_4_5_6_7_8" xml:space="preserve">
+    <value>利用可能な値: {0} {1} {2} {3} {4} {5} {6} {7} {8}</value>
+  </data>
+    <data name="Not_a_correct_response_form_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しいレスポンス形式ではありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Sending_READ_POSITION_to_the_device" xml:space="preserve">
+    <value>デバイスに READ POSITION を送信しています:</value>
+  </data>
+    <data name="READ_POSITION_decoded_sense" xml:space="preserve">
+    <value>READ POSITION デコードされたセンス:</value>
+  </data>
+    <data name="READ_POSITION_sense" xml:space="preserve">
+    <value>READ POSITION センス:</value>
+  </data>
+    <data name="Parameters_for_READ_REVERSE_6_command" xml:space="preserve">
+    <value>READ REVERSE (6) コマンドのパラメータ:</value>
+  </data>
+    <data name="Drive_should_unreverse_bytes_0" xml:space="preserve">
+    <value>ドライブはバイトを逆順解除すべきですか?: {0}</value>
+  </data>
+    <data name="Drive_should_unreverse_bytes_Q" xml:space="preserve">
+    <value>ドライブはバイトを逆順解除すべきですか?: </value>
+  </data>
+    <data name="Sending_READ_REVERSE_6_to_the_device" xml:space="preserve">
+    <value>デバイスに READ REVERSE (6) を送信しています:</value>
+  </data>
+    <data name="READ_REVERSE_6_response" xml:space="preserve">
+    <value>READ REVERSE (6) 応答:</value>
+  </data>
+    <data name="READ_REVERSE_6_sense" xml:space="preserve">
+    <value>READ REVERSE (6) センス:</value>
+  </data>
+    <data name="READ_REVERSE_6_decoded_sense" xml:space="preserve">
+    <value>READ REVERSE (6) デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_READ_REVERSE_16_command" xml:space="preserve">
+    <value>READ REVERSE (16) コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_READ_REVERSE_16_to_the_device" xml:space="preserve">
+    <value>デバイスに READ REVERSE (16) を送信しています:</value>
+  </data>
+    <data name="READ_REVERSE_16_response" xml:space="preserve">
+    <value>READ REVERSE (16) 応答:</value>
+  </data>
+    <data name="READ_REVERSE_16_sense" xml:space="preserve">
+    <value>READ REVERSE (16) センス:</value>
+  </data>
+    <data name="READ_REVERSE_16_decoded_sense" xml:space="preserve">
+    <value>READ REVERSE (16) デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_RECOVER_BUFFERED_DATA_command" xml:space="preserve">
+    <value>RECOVER BUFFERED DATA コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_RECOVER_BUFFERED_DATA_to_the_device" xml:space="preserve">
+    <value>デバイスに RECOVER BUFFERED DATA を送信しています:</value>
+  </data>
+    <data name="RECOVER_BUFFERED_DATA_response" xml:space="preserve">
+    <value>RECOVER BUFFERED DATA 応答:</value>
+  </data>
+    <data name="RECOVER_BUFFERED_DATA_sense" xml:space="preserve">
+    <value>RECOVER BUFFERED DATA センス:</value>
+  </data>
+    <data name="RECOVER_BUFFERED_DATA_decoded_sense" xml:space="preserve">
+    <value>RECOVER BUFFERED DATA デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_REPORT_DENSITY_SUPPORT_command" xml:space="preserve">
+    <value>REPORT DENSITY SUPPORT コマンドのパラメータ:</value>
+  </data>
+    <data name="Report_about_medium_types_0" xml:space="preserve">
+    <value>媒体タイプについて報告しますか?: {0}</value>
+  </data>
+    <data name="Report_about_current_medium_0" xml:space="preserve">
+    <value>現在の媒体について報告しますか?: {0}</value>
+  </data>
+    <data name="Report_about_medium_types_Q" xml:space="preserve">
+    <value>媒体タイプについて報告しますか?: </value>
+  </data>
+    <data name="Report_about_current_medium_Q" xml:space="preserve">
+    <value>現在の媒体について報告しますか?: </value>
+  </data>
+    <data name="Sending_REPORT_DENSITY_SUPPORT_to_the_device" xml:space="preserve">
+    <value>デバイスに REPORT DENSITY SUPPORT を送信しています:</value>
+  </data>
+    <data name="REPORT_DENSITY_SUPPORT_response" xml:space="preserve">
+    <value>REPORT DENSITY SUPPORT 応答:</value>
+  </data>
+    <data name="REPORT_DENSITY_SUPPORT_decoded_buffer" xml:space="preserve">
+    <value>REPORT DENSITY SUPPORT デコードされたバッファ:</value>
+  </data>
+    <data name="REPORT_DENSITY_SUPPORT_sense" xml:space="preserve">
+    <value>REPORT DENSITY SUPPORT センス:</value>
+  </data>
+    <data name="REPORT_DENSITY_SUPPORT_decoded_sense" xml:space="preserve">
+    <value>REPORT DENSITY SUPPORT デコードされたセンス:</value>
+  </data>
+    <data name="Parameters_for_REWIND_command" xml:space="preserve">
+    <value>REWIND コマンドのパラメータ:</value>
+  </data>
+    <data name="Sending_REWIND_to_the_device" xml:space="preserve">
+    <value>デバイスに REWIND を送信中:</value>
+  </data>
+    <data name="REWIND_decoded_sense" xml:space="preserve">
+    <value>REWIND デコードされたセンス:</value>
+  </data>
+    <data name="REWIND_sense" xml:space="preserve">
+    <value>REWIND センス:</value>
+  </data>
+    <data name="Parameters_for_SPACE_command" xml:space="preserve">
+    <value>SPACE コマンドのパラメータ:</value>
+  </data>
+    <data name="What_to_space_0" xml:space="preserve">
+    <value>何をスペースするか: {0}</value>
+  </data>
+    <data name="How_many_0" xml:space="preserve">
+    <value>個数: {0}</value>
+  </data>
+    <data name="What_to_space" xml:space="preserve">
+    <value>何をスペースするか</value>
+  </data>
+    <data name="Not_a_correct_space_type_Press_any_key_to_continue" xml:space="preserve">
+    <value>正しいスペースタイプではありません。任意のキーを押して続行...</value>
+  </data>
+    <data name="How_many_negative_for_reverse_Q" xml:space="preserve">
+    <value>個数 (負の場合は逆方向)?: </value>
+  </data>
+    <data name="Sending_SPACE_to_the_device" xml:space="preserve">
+    <value>デバイスに SPACE を送信中:</value>
+  </data>
+    <data name="SPACE_decoded_sense" xml:space="preserve">
+    <value>SPACE デコードされたセンス:</value>
+  </data>
+    <data name="SPACE_sense" xml:space="preserve">
+    <value>SPACE センス:</value>
+  </data>
+    <data name="Parameters_for_TRACK_SELECT_command" xml:space="preserve">
+    <value>TRACK SELECT コマンドのパラメータ:</value>
+  </data>
+    <data name="Track_0" xml:space="preserve">
+    <value>トラック: {0}</value>
+  </data>
+    <data name="Track_Q" xml:space="preserve">
+    <value>トラック?: </value>
+  </data>
+    <data name="Sending_TRACK_SELECT_to_the_device" xml:space="preserve">
+    <value>デバイスに TRACK SELECT を送信中:</value>
+  </data>
+    <data name="TRACK_SELECT_decoded_sense" xml:space="preserve">
+    <value>TRACK SELECT デコードされたセンス:</value>
+  </data>
+    <data name="TRACK_SELECT_sense" xml:space="preserve">
+    <value>TRACK SELECT センス:</value>
+  </data>
+    <data name="Send_a_SyQuest_vendor_command_to_the_device" xml:space="preserve">
+    <value>デバイスに SyQuest ベンダーコマンドを送信:</value>
+  </data>
+    <data name="_3_Send_READ_LONG_6_command" xml:space="preserve">
+    <value>3.- READ LONG (6) コマンドを送信。</value>
+  </data>
+    <data name="_4_Send_READ_LONG_10_command" xml:space="preserve">
+    <value>4.- READ LONG (10) コマンドを送信。</value>
+  </data>
+    <data name="_5_Send_READ_RESET_USAGE_COUNTER_command" xml:space="preserve">
+    <value>5.- READ/RESET USAGE COUNTER コマンドを送信。</value>
+  </data>
+    <data name="Parameters_for_READ_LONG_6_command" xml:space="preserve">
+    <value>READ LONG (6) コマンドのパラメータ:</value>
+  </data>
+    <data name="Inhibit_DMA_0" xml:space="preserve">
+    <value>DMA を抑制しますか?: {0}</value>
+  </data>
+    <data name="Return_to_SyQuest_vendor_commands_menu" xml:space="preserve">
+    <value>0.- SyQuest ベンダーコマンドメニューに戻る。</value>
+  </data>
+    <data name="Returning_to_SyQuest_vendor_commands_menu" xml:space="preserve">
+    <value>SyQuest ベンダーコマンドメニューに戻っています...</value>
+  </data>
+    <data name="Inhibit_DMA_Q" xml:space="preserve">
+    <value>DMA を抑制しますか?: </value>
+  </data>
+    <data name="Sending_READ_LONG_6_to_the_device" xml:space="preserve">
+    <value>デバイスに READ LONG (6) を送信中:</value>
+  </data>
+    <data name="READ_LONG_6_response" xml:space="preserve">
+    <value>READ LONG (6) の応答:</value>
+  </data>
+    <data name="READ_LONG_6_sense" xml:space="preserve">
+    <value>READ LONG (6) センス:</value>
+  </data>
+    <data name="READ_LONG_6_decoded_sense" xml:space="preserve">
+    <value>READ LONG (6) デコード済みセンス:</value>
+  </data>
+    <data name="Ejecting_disc" xml:space="preserve">
+    <value>ディスクを取り出しています...</value>
+  </data>
+    <data name="Please_insert_trap_disc_inside" xml:space="preserve">
+    <value>トラップディスクを挿入してください...</value>
+  </data>
+    <data name="Sending_READ_FULL_TOC_to_the_device" xml:space="preserve">
+    <value>デバイスに READ FULL TOC を送信中:</value>
+  </data>
+    <data name="READ_FULL_TOC_failed" xml:space="preserve">
+    <value>READ FULL TOC に失敗しました...</value>
+  </data>
+    <data name="Could_not_decode_TOC" xml:space="preserve">
+    <value>TOC をデコードできませんでした...</value>
+  </data>
+    <data name="Cannot_find_lead_out" xml:space="preserve">
+    <value>リードアウトが見つかりません...</value>
+  </data>
+    <data name="Trap_disc_shows_0_sectors" xml:space="preserve">
+    <value>トラップディスクは {0} セクタを示しています...</value>
+  </data>
+    <data name="Trap_disc_doesnt_have_enough_sectors" xml:space="preserve">
+    <value>トラップディスクのセクタ数が不足しています...</value>
+  </data>
+    <data name="Stopping_motor" xml:space="preserve">
+    <value>モーターを停止しています...</value>
+  </data>
+    <data name="Please_MANUALLY_get_the_trap_disc_out_and_put_the_GD_ROM_disc_inside" xml:space="preserve">
+    <value>トラップディスクを手動で取り出し、GD-ROM ディスクを挿入してください...</value>
+  </data>
+    <data name="Waiting_5_seconds" xml:space="preserve">
+    <value>5 秒待っています...</value>
+  </data>
+    <data name="Lead_out_has_changed_this_drive_does_not_support_hot_swapping_discs" xml:space="preserve">
+    <value>リードアウトが変更されました。このドライブはホットスワップに対応していません...</value>
+  </data>
+    <data name="Reading_LBA_zero" xml:space="preserve">
+    <value>LBA 0 を読み取り中... </value>
+  </data>
+    <data name="FAIL" xml:space="preserve">
+    <value>失敗！</value>
+  </data>
+    <data name="Success" xml:space="preserve">
+    <value>成功！</value>
+  </data>
+    <data name="Reading_LBA_100000" xml:space="preserve">
+    <value>LBA 100000 を読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_zero_as_audio_scrambled" xml:space="preserve">
+    <value>LBA 0 をオーディオ（スクランブル）として読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_50000" xml:space="preserve">
+    <value>LBA 50000 を読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_450000" xml:space="preserve">
+    <value>LBA 450000 を読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_400000" xml:space="preserve">
+    <value>LBA 400000 を読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_45000" xml:space="preserve">
+    <value>LBA 45000 を読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_44990" xml:space="preserve">
+    <value>LBA 44990 を読み取り中... </value>
+  </data>
+    <data name="Device_cannot_read_HD_area" xml:space="preserve">
+    <value>デバイスは HD エリアを読み取れません。</value>
+  </data>
+    <data name="Device_can_read_HD_area" xml:space="preserve">
+    <value>デバイスは HD エリアを読み取れます。</value>
+  </data>
+    <data name="LBA_zero_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 0 のセンスは {0}、バッファは {1}、センスバッファは {2}です。</value>
+  </data>
+    <data name="empty" xml:space="preserve">
+    <value>空</value>
+  </data>
+    <data name="_0_bytes" xml:space="preserve">
+    <value>{0} バイト</value>
+  </data>
+    <data name="LBA_zero_scrambled_sense_is_0_buffer_is_1_sense_buffer_is_2_" xml:space="preserve">
+    <value>LBA 0（スクランブル）のセンスは {0}、バッファは {1}、センスバッファは {2}です。</value>
+  </data>
+    <data name="LBA_44990_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 44990 のセンスは {0}、バッファは {1}、センスバッファは {2}です。</value>
+  </data>
+    <data name="LBA_45000_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 45000 のセンスは {0}、バッファは {1}、センスバッファは {2}です。</value>
+  </data>
+    <data name="LBA_50000_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 50000 のセンスは {0}、バッファは {1}、センスバッファは {2}です。</value>
+  </data>
+    <data name="LBA_100000_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 100000 のセンスは {0}、バッファは {1}、センスバッファは {2}です。</value>
+  </data>
+    <data name="LBA_400000_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 400000 のセンスは {0}、バッファは {1}、センスバッファは {2}です。</value>
+  </data>
+    <data name="LBA_450000_sense_is_0_buffer_is_1_sense_buffer_is_2" xml:space="preserve">
+    <value>LBA 450000 のセンスは {0}、バッファは {1}、センスバッファは {2}です。</value>
+  </data>
+    <data name="_1_Print_LBA_zero_buffer" xml:space="preserve">
+    <value>1.- LBA 0 バッファを表示。</value>
+  </data>
+    <data name="_2_Print_LBA_zero_sense_buffer" xml:space="preserve">
+    <value>2.- LBA 0 センスバッファを表示。</value>
+  </data>
+    <data name="_3_Decode_LBA_zero_sense_buffer" xml:space="preserve">
+    <value>3.- LBA 0 センスバッファをデコード。</value>
+  </data>
+    <data name="_4_Print_LBA_zero_scrambled_buffer" xml:space="preserve">
+    <value>4.- LBA 0（スクランブル）バッファを表示。</value>
+  </data>
+    <data name="_5_Print_LBA_zero_scrambled_sense_buffer" xml:space="preserve">
+    <value>5.- LBA 0（スクランブル）センスバッファを表示。</value>
+  </data>
+    <data name="_6_Decode_LBA_zero_scrambled_sense_buffer" xml:space="preserve">
+    <value>6.- LBA 0（スクランブル）センスバッファをデコード。</value>
+  </data>
+    <data name="_7_Print_LBA_44990_buffer" xml:space="preserve">
+    <value>7.- LBA 44990 バッファを表示。</value>
+  </data>
+    <data name="_8_Print_LBA_44990_sense_buffer" xml:space="preserve">
+    <value>8.- LBA 44990 センスバッファを表示。</value>
+  </data>
+    <data name="_9_Decode_LBA_44990_sense_buffer" xml:space="preserve">
+    <value>9.- LBA 44990 センスバッファをデコード。</value>
+  </data>
+    <data name="_10_Print_LBA_45000_buffer" xml:space="preserve">
+    <value>10.- LBA 45000 バッファを表示。</value>
+  </data>
+    <data name="_11_Print_LBA_45000_sense_buffer" xml:space="preserve">
+    <value>11.- LBA 45000 センスバッファを表示。</value>
+  </data>
+    <data name="_12_Decode_LBA_45000_sense_buffer" xml:space="preserve">
+    <value>12.- LBA 45000 センスバッファをデコード。</value>
+  </data>
+    <data name="_13_Print_LBA_50000_buffer" xml:space="preserve">
+    <value>13.- LBA 50000 バッファを表示。</value>
+  </data>
+    <data name="_14_Print_LBA_50000_sense_buffer" xml:space="preserve">
+    <value>14.- LBA 50000 センスバッファを表示。</value>
+  </data>
+    <data name="_15_Decode_LBA_50000_sense_buffer" xml:space="preserve">
+    <value>15.- LBA 50000 センスバッファをデコード。</value>
+  </data>
+    <data name="_16_Print_LBA_100000_buffer" xml:space="preserve">
+    <value>16.- LBA 100000 バッファを表示。</value>
+  </data>
+    <data name="_17_Print_LBA_100000_sense_buffer" xml:space="preserve">
+    <value>17.- LBA 100000 センスバッファを表示。</value>
+  </data>
+    <data name="_18_Decode_LBA_100000_sense_buffer" xml:space="preserve">
+    <value>18.- LBA 100000 センスバッファをデコード。</value>
+  </data>
+    <data name="_19_Print_LBA_400000_buffer" xml:space="preserve">
+    <value>19.- LBA 400000 バッファを表示。</value>
+  </data>
+    <data name="_20_Print_LBA_400000_sense_buffer" xml:space="preserve">
+    <value>20.- LBA 400000 センスバッファを表示。</value>
+  </data>
+    <data name="_21_Decode_LBA_400000_sense_buffer" xml:space="preserve">
+    <value>21.- LBA 400000 センスバッファをデコード。</value>
+  </data>
+    <data name="_22_Print_LBA_450000_buffer" xml:space="preserve">
+    <value>22.- LBA 450000 バッファを表示。</value>
+  </data>
+    <data name="_23_Print_LBA_450000_sense_buffer" xml:space="preserve">
+    <value>23.- LBA 450000 センスバッファを表示。</value>
+  </data>
+    <data name="_24_Decode_LBA_450000_sense_buffer" xml:space="preserve">
+    <value>24.- LBA 450000 センスバッファをデコード。</value>
+  </data>
+    <data name="_25_Send_command_again" xml:space="preserve">
+    <value>25.- コマンドを再送信してください。</value>
+  </data>
+    <data name="Return_to_special_SCSI_MultiMedia_Commands_menu" xml:space="preserve">
+    <value>0.- 特別な SCSI マルチメディア コマンド メニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_special_SCSI_MultiMedia_Commands_menu" xml:space="preserve">
+    <value>特別な SCSI マルチメディア コマンド メニューに戻っています...</value>
+  </data>
+    <data name="LBA_zero_response" xml:space="preserve">
+    <value>LBA 0 の応答:</value>
+  </data>
+    <data name="LBA_zero_sense" xml:space="preserve">
+    <value>LBA 0 sense:</value>
+  </data>
+    <data name="LBA_zero_decoded_sense" xml:space="preserve">
+    <value>LBA 0 デコード済み sense:</value>
+  </data>
+    <data name="LBA_zero_scrambled_response" xml:space="preserve">
+    <value>LBA 0 (scrambled) の応答:</value>
+  </data>
+    <data name="LBA_zero_scrambled_sense" xml:space="preserve">
+    <value>LBA 0 (scrambled) sense:</value>
+  </data>
+    <data name="LBA_zero_scrambled_decoded_sense" xml:space="preserve">
+    <value>LBA 0 (scrambled) デコード済み sense:</value>
+  </data>
+    <data name="LBA_44990_response" xml:space="preserve">
+    <value>LBA 44990 の応答:</value>
+  </data>
+    <data name="LBA_44990_sense" xml:space="preserve">
+    <value>LBA 44990 sense:</value>
+  </data>
+    <data name="LBA_44990_decoded_sense" xml:space="preserve">
+    <value>LBA 44990 デコード済み sense:</value>
+  </data>
+    <data name="LBA_45000_response" xml:space="preserve">
+    <value>LBA 45000 の応答:</value>
+  </data>
+    <data name="LBA_45000_sense" xml:space="preserve">
+    <value>LBA 45000 sense:</value>
+  </data>
+    <data name="LBA_45000_decoded_sense" xml:space="preserve">
+    <value>LBA 45000 デコード済み sense:</value>
+  </data>
+    <data name="LBA_50000_response" xml:space="preserve">
+    <value>LBA 50000 の応答:</value>
+  </data>
+    <data name="LBA_50000_sense" xml:space="preserve">
+    <value>LBA 50000 sense:</value>
+  </data>
+    <data name="LBA_50000_decoded_sense" xml:space="preserve">
+    <value>LBA 50000 デコード済み sense:</value>
+  </data>
+    <data name="LBA_100000_response" xml:space="preserve">
+    <value>LBA 100000 の応答:</value>
+  </data>
+    <data name="LBA_100000_sense" xml:space="preserve">
+    <value>LBA 100000 sense:</value>
+  </data>
+    <data name="LBA_100000_decoded_sense" xml:space="preserve">
+    <value>LBA 100000 デコード済み sense:</value>
+  </data>
+    <data name="LBA_400000_response" xml:space="preserve">
+    <value>LBA 400000 の応答:</value>
+  </data>
+    <data name="LBA_400000_sense" xml:space="preserve">
+    <value>LBA 400000 sense:</value>
+  </data>
+    <data name="LBA_400000_decoded_sense" xml:space="preserve">
+    <value>LBA 400000 デコード済み sense:</value>
+  </data>
+    <data name="LBA_450000_response" xml:space="preserve">
+    <value>LBA 450000 の応答:</value>
+  </data>
+    <data name="LBA_450000_sense" xml:space="preserve">
+    <value>LBA 450000 sense:</value>
+  </data>
+    <data name="LBA_450000_decoded_sense" xml:space="preserve">
+    <value>LBA 450000 デコード済み sense:</value>
+  </data>
+    <data name="Please_insert_a_data_only_disc_inside" xml:space="preserve">
+    <value>データのみのディスクを挿入してください...</value>
+  </data>
+    <data name="Data_disc_shows_0_sectors" xml:space="preserve">
+    <value>データディスクは {0} セクタを示しています...</value>
+  </data>
+    <data name="Please_MANUALLY_get_the_trap_disc_out_and_put_the_data_disc_back_inside" xml:space="preserve">
+    <value>トラップディスクを MANUALLY で取り出し、データディスクを元に戻してください...</value>
+  </data>
+    <data name="Reading_LBA_0" xml:space="preserve">
+    <value>LBA {0} を読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_0_as_audio_scrambled" xml:space="preserve">
+    <value>LBA {0} をオーディオ（スクランブル）として読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_0_PQ_subchannel" xml:space="preserve">
+    <value>LBA {0} の PQ サブチャンネルを読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_0_RW_subchannel" xml:space="preserve">
+    <value>LBA {0} の RW サブチャンネルを読み取り中... </value>
+  </data>
+    <data name="Device_cannot_read_Lead_Out" xml:space="preserve">
+    <value>デバイスはリードアウトを読み取れません。</value>
+  </data>
+    <data name="Device_can_read_Lead_Out" xml:space="preserve">
+    <value>デバイスはリードアウトを読み取れます。</value>
+  </data>
+    <data name="LBA_0_sense_is_1_buffer_is_2_sense_buffer_is_3" xml:space="preserve">
+    <value>LBA {0} のセンスは {1}、バッファは {2}、センスバッファは {3}です。</value>
+  </data>
+    <data name="LBA_0_scrambled_sense_is_1_buffer_is_2_sense_buffer_is_3" xml:space="preserve">
+    <value>LBA {0}（スクランブル）のセンスは {1}、バッファは {2}、センスバッファは {3}です。</value>
+  </data>
+    <data name="LBA_0_PQ_sense_is_1_buffer_is_2_sense_buffer_is_3" xml:space="preserve">
+    <value>LBA {0} の PQ センスは {1}、バッファは {2}、センスバッファは {3}です。</value>
+  </data>
+    <data name="LBA_0_RW_sense_is_1_buffer_is_2_sense_buffer_is_3" xml:space="preserve">
+    <value>LBA {0} の RW センスは {1}、バッファは {2}、センスバッファは {3}です。</value>
+  </data>
+    <data name="_1_Print_LBA_0_buffer" xml:space="preserve">
+    <value>1.- LBA {0} バッファを表示。</value>
+  </data>
+    <data name="_2_Print_LBA_0_sense_buffer" xml:space="preserve">
+    <value>2.- LBA {0} センスバッファを表示。</value>
+  </data>
+    <data name="_3_Decode_LBA_0_sense_buffer" xml:space="preserve">
+    <value>3.- LBA {0} のセンスバッファをデコード。</value>
+  </data>
+    <data name="_4_Print_LBA_0_scrambled_buffer" xml:space="preserve">
+    <value>4.- LBA {0}（スクランブル）バッファを表示。</value>
+  </data>
+    <data name="_5_Print_LBA_0_scrambled_sense_buffer" xml:space="preserve">
+    <value>5.- LBA {0}（スクランブル）センスバッファを表示。</value>
+  </data>
+    <data name="_6_Decode_LBA_0_scrambled_sense_buffer" xml:space="preserve">
+    <value>6.- LBA {0}（スクランブル）のセンスバッファをデコード。</value>
+  </data>
+    <data name="_7_Print_LBA_0_PQ_buffer" xml:space="preserve">
+    <value>7.- LBA {0} の PQ バッファを表示。</value>
+  </data>
+    <data name="_8_Print_LBA_0_PQ_sense_buffer" xml:space="preserve">
+    <value>8.- LBA {0} の PQ センスバッファを表示。</value>
+  </data>
+    <data name="_9_Decode_LBA_0_PQ_sense_buffer" xml:space="preserve">
+    <value>9.- LBA {0} の PQ センスバッファをデコード。</value>
+  </data>
+    <data name="_10_Print_LBA_0_RW_buffer" xml:space="preserve">
+    <value>10.- LBA {0} の RW バッファを表示。</value>
+  </data>
+    <data name="_11_Print_LBA_0_RW_sense_buffer" xml:space="preserve">
+    <value>11.- LBA {0} の RW センスバッファを表示。</value>
+  </data>
+    <data name="_12_Decode_LBA_0_RW_sense_buffer" xml:space="preserve">
+    <value>12.- LBA {0} の RW センスバッファをデコード。</value>
+  </data>
+    <data name="_13_Send_command_again" xml:space="preserve">
+    <value>13.- コマンドを再送信。</value>
+  </data>
+    <data name="LBA_0_response" xml:space="preserve">
+    <value>LBA {0} の応答:</value>
+  </data>
+    <data name="LBA_0_sense" xml:space="preserve">
+    <value>LBA {0} のセンス:</value>
+  </data>
+    <data name="LBA_0_decoded_sense" xml:space="preserve">
+    <value>LBA {0} デコード済みセンス:</value>
+  </data>
+    <data name="LBA_0_scrambled_response" xml:space="preserve">
+    <value>LBA {0}（スクランブル）応答:</value>
+  </data>
+    <data name="LBA_0_scrambled_sense" xml:space="preserve">
+    <value>LBA {0}（スクランブル）センス:</value>
+  </data>
+    <data name="LBA_0_scrambled_decoded_sense" xml:space="preserve">
+    <value>LBA {0}（スクランブル）デコード済みセンス:</value>
+  </data>
+    <data name="LBA_PQ_0_response" xml:space="preserve">
+    <value>LBA の PQ {0} 応答:</value>
+  </data>
+    <data name="LBA_PQ_0_sense" xml:space="preserve">
+    <value>LBA の PQ {0} センス:</value>
+  </data>
+    <data name="LBA_PQ_decoded_sense" xml:space="preserve">
+    <value>LBA の PQ {0} デコード済みセンス:</value>
+  </data>
+    <data name="LBA_RW_0_response" xml:space="preserve">
+    <value>LBA の RW {0} 応答:</value>
+  </data>
+    <data name="LBA_RW_0_sense" xml:space="preserve">
+    <value>LBA の RW {0} センス:</value>
+  </data>
+    <data name="LBA_RW_0_decoded_sense" xml:space="preserve">
+    <value>LBA の RW {0} デコード済みセンス:</value>
+  </data>
+    <data name="Parameters_for_MediaTek_READ_CACHE_command" xml:space="preserve">
+    <value>MediaTek READ CACHE コマンドのパラメータ:</value>
+  </data>
+    <data name="READ_CD_failed" xml:space="preserve">
+    <value>READ CD に失敗しました...</value>
+  </data>
+    <data name="Sending_MediaTek_READ_DRAM_to_the_device" xml:space="preserve">
+    <value>MediaTek READ DRAM をデバイスに送信中:</value>
+  </data>
+    <data name="System_error_status_is_0_and_error_number_is_1" xml:space="preserve">
+    <value>システムエラー状態は {0}、エラー番号は {1} です。</value>
+  </data>
+    <data name="MediaTek_READ_CACHE_response" xml:space="preserve">
+    <value>MediaTek の READ CACHE 応答:</value>
+  </data>
+    <data name="MediaTek_READ_CACHE_sense" xml:space="preserve">
+    <value>MediaTek の READ CACHE センス:</value>
+  </data>
+    <data name="MediaTek_READ_CACHE_decoded_sense" xml:space="preserve">
+    <value>MediaTek の READ CACHE デコード済みセンス:</value>
+  </data>
+    <data name="Send_a_special_SCSI_MultiMedia_command_to_the_device" xml:space="preserve">
+    <value>特別な SCSI MultiMedia コマンドをデバイスに送信:</value>
+  </data>
+    <data name="Try_to_read_the_cache_data_from_a_device_with_a_MediaTek_chipset_F1h_command_06h_subcommand"
+          xml:space="preserve">
+    <value>1.- MediaTek チップセット搭載デバイスからキャッシュデータを読み取る (F1h コマンド 06h サブコマンド)。</value>
+  </data>
+    <data name="Try_to_read_a_GD_ROM_using_a_trap_disc" xml:space="preserve">
+    <value>2.- トラップディスクを使用して GD-ROM を読み取る。</value>
+  </data>
+    <data name="Try_to_read_Lead_Out_using_a_trap_disc" xml:space="preserve">
+    <value>3.- トラップディスクを使用してリードアウトを読み取る。</value>
+  </data>
+    <data name="Return_to_command_class_menu" xml:space="preserve">
+    <value>0.- コマンドクラスメニューに戻る。</value>
+  </data>
+    <data name="Send_a_MultiMediaCard_command_to_the_device" xml:space="preserve">
+    <value>MultiMediaCard コマンドをデバイスに送信:</value>
+  </data>
+    <data name="_1_Send_READ_MULTIPLE_BLOCK_command" xml:space="preserve">
+    <value>1.- READ_MULTIPLE_BLOCK コマンドを送信。</value>
+  </data>
+    <data name="_2_Send_READ_SINGLE_BLOCK_command" xml:space="preserve">
+    <value>2.- READ_SINGLE_BLOCK コマンドを送信。</value>
+  </data>
+    <data name="_3_Send_SEND_CID_command" xml:space="preserve">
+    <value>3.- SEND_CID コマンドを送信。</value>
+  </data>
+    <data name="_4_Send_SEND_CSD_command" xml:space="preserve">
+    <value>4.- SEND_CSD コマンドを送信。</value>
+  </data>
+    <data name="_5_Send_SEND_EXT_CSD_command" xml:space="preserve">
+    <value>5.- SEND_EXT_CSD コマンドを送信。</value>
+  </data>
+    <data name="_6_Send_SEND_OP_COND_command" xml:space="preserve">
+    <value>6.- SEND_OP_COND コマンドを送信。</value>
+  </data>
+    <data name="_7_Send_SEND_STATUS_command" xml:space="preserve">
+    <value>7.- SEND_STATUS コマンドを送信。</value>
+  </data>
+    <data name="_8_Send_SET_BLOCKLEN_command" xml:space="preserve">
+    <value>8.- SET_BLOCKLEN コマンドを送信。</value>
+  </data>
+    <data name="Return_to_SecureDigital_MultiMediaCard_commands_menu" xml:space="preserve">
+    <value>0.- SecureDigital/MultiMediaCard コマンドメニューに戻る。</value>
+  </data>
+    <data name="Returning_to_SecureDigital_MultiMediaCard_commands_menu" xml:space="preserve">
+    <value>SecureDigital/MultiMediaCard コマンドメニューに戻っています...</value>
+  </data>
+    <data name="Parameters_for_READ_MULTIPLE_BLOCK_command" xml:space="preserve">
+    <value>READ_MULTIPLE_BLOCK コマンドのパラメータ:</value>
+  </data>
+    <data name="Parameters_for_READ_SINGLE_BLOCK_command" xml:space="preserve">
+    <value>READ_SINGLE_BLOCK コマンドのパラメータ:</value>
+  </data>
+    <data name="Return_to_MultiMediaCard_commands_menu" xml:space="preserve">
+    <value>0.- MultiMediaCard コマンドメニューに戻ります。</value>
+  </data>
+    <data name="Returning_to_MultiMediaCard_commands_menu" xml:space="preserve">
+    <value>MultiMediaCard コマンドメニューに戻っています...</value>
+  </data>
+    <data name="Use_byte_addressing_Q" xml:space="preserve">
+    <value>バイトアドレッシングを使用しますか？: </value>
+  </data>
+    <data name="Read_from_byte_Q" xml:space="preserve">
+    <value>バイトから読み取りますか？: </value>
+  </data>
+    <data name="Read_from_block_Q" xml:space="preserve">
+    <value>ブロックから読み取りますか？: </value>
+  </data>
+    <data name="Sending_READ_MULTIPLE_BLOCK_to_the_device" xml:space="preserve">
+    <value>デバイスに READ_MULTIPLE_BLOCK を送信しています:</value>
+  </data>
+    <data name="Sending_READ_SINGLE_BLOCK_to_the_device" xml:space="preserve">
+    <value>デバイスに READ_SINGLE_BLOCK を送信しています:</value>
+  </data>
+    <data name="Response_has_0_elements" xml:space="preserve">
+    <value>レスポンスには {0} 要素があります。</value>
+  </data>
+    <data name="_2_Print_response_buffer" xml:space="preserve">
+    <value>2.- レスポンスバッファを表示します。</value>
+  </data>
+    <data name="READ_MULTIPLE_BLOCK_buffer" xml:space="preserve">
+    <value>READ_MULTIPLE_BLOCK バッファ:</value>
+  </data>
+    <data name="READ_SINGLE_BLOCK_buffer" xml:space="preserve">
+    <value>READ_SINGLE_BLOCK バッファ:</value>
+  </data>
+    <data name="READ_MULTIPLE_BLOCK_response" xml:space="preserve">
+    <value>READ_MULTIPLE_BLOCK 応答:</value>
+  </data>
+    <data name="READ_SINGLE_BLOCK_response" xml:space="preserve">
+    <value>READ_SINGLE_BLOCK 応答:</value>
+  </data>
+    <data name="Sending_SEND_OP_COND_to_the_device" xml:space="preserve">
+    <value>デバイスに SEND_OP_COND を送信しています:</value>
+  </data>
+    <data name="_3_Print_response_buffer" xml:space="preserve">
+    <value>3.- レスポンスバッファを表示します。</value>
+  </data>
+    <data name="SEND_OP_COND_buffer" xml:space="preserve">
+    <value>SEND_OP_COND バッファ:</value>
+  </data>
+    <data name="SEND_OP_COND_decoded_buffer" xml:space="preserve">
+    <value>SEND_OP_COND デコード済みバッファ:</value>
+  </data>
+    <data name="SEND_OP_COND_response" xml:space="preserve">
+    <value>SEND_OP_COND 応答:</value>
+  </data>
+    <data name="Sending_SEND_STATUS_to_the_device" xml:space="preserve">
+    <value>デバイスに SEND_STATUS を送信しています:</value>
+  </data>
+    <data name="SEND_STATUS_buffer" xml:space="preserve">
+    <value>SEND_STATUS バッファ:</value>
+  </data>
+    <data name="SEND_STATUS_response" xml:space="preserve">
+    <value>SEND_STATUS 応答:</value>
+  </data>
+    <data name="Sending_SEND_CID_to_the_device" xml:space="preserve">
+    <value>デバイスに SEND_CID を送信しています:</value>
+  </data>
+    <data name="SEND_CID_buffer" xml:space="preserve">
+    <value>SEND_CID バッファ:</value>
+  </data>
+    <data name="SEND_CID_decoded_buffer" xml:space="preserve">
+    <value>SEND_CID デコード済みバッファ:</value>
+  </data>
+    <data name="SEND_CID_response" xml:space="preserve">
+    <value>SEND_CID 応答:</value>
+  </data>
+    <data name="Sending_SEND_CSD_to_the_device" xml:space="preserve">
+    <value>デバイスに SEND_CSD を送信しています:</value>
+  </data>
+    <data name="SEND_CSD_buffer" xml:space="preserve">
+    <value>SEND_CSD バッファ:</value>
+  </data>
+    <data name="SEND_CSD_decoded_buffer" xml:space="preserve">
+    <value>SEND_CSD デコード済みバッファ:</value>
+  </data>
+    <data name="SEND_CSD_response" xml:space="preserve">
+    <value>SEND_CSD 応答:</value>
+  </data>
+    <data name="Sending_SEND_EXT_CSD_to_the_device" xml:space="preserve">
+    <value>デバイスに SEND_EXT_CSD を送信しています:</value>
+  </data>
+    <data name="SEND_EXT_CSD_buffer" xml:space="preserve">
+    <value>SEND_EXT_CSD バッファ:</value>
+  </data>
+    <data name="SEND_EXT_CSD_decoded_buffer" xml:space="preserve">
+    <value>SEND_EXT_CSD デコード済みバッファ:</value>
+  </data>
+    <data name="SEND_EXT_CSD_response" xml:space="preserve">
+    <value>SEND_EXT_CSD 応答:</value>
+  </data>
+    <data name="Parameters_for_SET_BLOCKLEN_command" xml:space="preserve">
+    <value>SET_BLOCKLEN コマンドのパラメータ:</value>
+  </data>
+    <data name="Set_block_length_to_0_bytes" xml:space="preserve">
+    <value>ブロック長を {0} バイトに設定</value>
+  </data>
+    <data name="Set_block_length_to_Q" xml:space="preserve">
+    <value>ブロック長を設定しますか？</value>
+  </data>
+    <data name="Sending_SET_BLOCKLEN_to_the_device" xml:space="preserve">
+    <value>デバイスへ SET_BLOCKLEN を送信中:</value>
+  </data>
+    <data name="SET_BLOCKLEN_response" xml:space="preserve">
+    <value>SET_BLOCKLEN 応答:</value>
+  </data>
+    <data name="Send_a_SecureDigital_command_to_the_device" xml:space="preserve">
+    <value>デバイスに SecureDigital コマンドを送信:</value>
+  </data>
+    <data name="_3_Send_SD_SEND_OP_COND_command" xml:space="preserve">
+    <value>3.- SD_SEND_OP_COND コマンドを送信.</value>
+  </data>
+    <data name="_4_Send_SD_STATUS_command" xml:space="preserve">
+    <value>4.- SD_STATUS コマンドを送信.</value>
+  </data>
+    <data name="_5_Send_SEND_CID_command" xml:space="preserve">
+    <value>5.- SEND_CID コマンドを送信.</value>
+  </data>
+    <data name="_6_Send_SEND_CSD_command" xml:space="preserve">
+    <value>6.- SEND_CSD コマンドを送信.</value>
+  </data>
+    <data name="_7_Send_SEND_SCR_command" xml:space="preserve">
+    <value>7.- SEND_SCR コマンドを送信.</value>
+  </data>
+    <data name="Read_from_byte_0" xml:space="preserve">
+    <value>バイトから読み取り: {0}</value>
+  </data>
+    <data name="Read_from_block_0" xml:space="preserve">
+    <value>ブロックから読み取り: {0}</value>
+  </data>
+    <data name="Expected_block_size_0_bytes" xml:space="preserve">
+    <value>期待されるブロックサイズ: {0} バイト</value>
+  </data>
+    <data name="Return_to_SecureDigital_commands_menu" xml:space="preserve">
+    <value>0.- SecureDigital コマンドメニューに戻る.</value>
+  </data>
+    <data name="Returning_to_SecureDigital_commands_menu" xml:space="preserve">
+    <value>SecureDigital コマンドメニューに戻ります...</value>
+  </data>
+    <data name="Sending_SD_SEND_OP_COND_to_the_device" xml:space="preserve">
+    <value>デバイスへ SD_SEND_OP_COND を送信中:</value>
+  </data>
+    <data name="SD_SEND_OP_COND_buffer" xml:space="preserve">
+    <value>SD_SEND_OP_COND バッファ:</value>
+  </data>
+    <data name="SD_SEND_OP_COND_decoded_buffer" xml:space="preserve">
+    <value>SD_SEND_OP_COND デコード済みバッファ:</value>
+  </data>
+    <data name="SD_SEND_OP_COND_response" xml:space="preserve">
+    <value>SD_SEND_OP_COND 応答:</value>
+  </data>
+    <data name="Sending_SD_STATUS_to_the_device" xml:space="preserve">
+    <value>デバイスへ SD_STATUS を送信中:</value>
+  </data>
+    <data name="SD_STATUS_buffer" xml:space="preserve">
+    <value>SD_STATUS バッファ:</value>
+  </data>
+    <data name="SD_STATUS_response" xml:space="preserve">
+    <value>SD_STATUS 応答:</value>
+  </data>
+    <data name="Sending_SEND_SCR_to_the_device" xml:space="preserve">
+    <value>デバイスへ SEND_SCR を送信中:</value>
+  </data>
+    <data name="SEND_SCR_buffer" xml:space="preserve">
+    <value>SEND_SCR バッファ:</value>
+  </data>
+    <data name="SEND_SCR_decoded_buffer" xml:space="preserve">
+    <value>SEND_SCR デコード済みバッファ:</value>
+  </data>
+    <data name="SEND_SCR_response" xml:space="preserve">
+    <value>SEND_SCR 応答:</value>
+  </data>
+    <data name="Send_an_ATA_command_to_the_device" xml:space="preserve">
+    <value>デバイスに ATA コマンドを送信:</value>
+  </data>
+    <data name="_1_Send_a_CHS_ATA_command_to_the_device" xml:space="preserve">
+    <value>1.- デバイスに CHS ATA コマンドを送信.</value>
+  </data>
+    <data name="_2_Send_a_28_bit_ATA_command_to_the_device" xml:space="preserve">
+    <value>2.- デバイスに 28 ビット ATA コマンドを送信.</value>
+  </data>
+    <data name="_3_Send_a_48_bit_ATA_command_to_the_device" xml:space="preserve">
+    <value>3.- デバイスに 48 ビット ATA コマンドを送信.</value>
+  </data>
+    <data name="_4_Send_an_ATAPI_command_to_the_device" xml:space="preserve">
+    <value>4.- デバイスに ATAPI コマンドを送信.</value>
+  </data>
+    <data name="_5_Send_a_CompactFlash_command_to_the_device" xml:space="preserve">
+    <value>5.- デバイスに CompactFlash コマンドを送信.</value>
+  </data>
+    <data name="_6_Send_a_Media_Card_Pass_Through_command_to_the_device" xml:space="preserve">
+    <value>6.- デバイスに Media Card Pass Through コマンドを送信.</value>
+  </data>
+    <data name="_7_Send_a_SMART_command_to_the_device" xml:space="preserve">
+    <value>7.- デバイスに S.M.A.R.T. コマンドを送信.</value>
+  </data>
+    <data name="Returning_to_command_class_menu" xml:space="preserve">
+    <value>コマンドクラスメニューに戻ります...</value>
+  </data>
+    <data name="Send_a_command_to_the_device" xml:space="preserve">
+    <value>デバイスにコマンドを送信:</value>
+  </data>
+    <data name="Send_a_SCSI_command" xml:space="preserve">
+    <value>1.- SCSI コマンドを送信.</value>
+  </data>
+    <data name="Send_an_ATA_command" xml:space="preserve">
+    <value>2.- ATA コマンドを送信.</value>
+  </data>
+    <data name="Send_a_SecureDigital_MultiMediaCard_command" xml:space="preserve">
+    <value>3.- SecureDigital/MultiMediaCard コマンドを送信.</value>
+  </data>
+    <data name="Send_a_NVMe_command" xml:space="preserve">
+    <value>4.- NVMe コマンドを送信.</value>
+  </data>
+    <data name="Send_a_special_sequence_of_commands_for_SCSI_Multimedia_devices" xml:space="preserve">
+    <value>5.- SCSI マルチメディアデバイス用の特別なコマンドシーケンスを送信.</value>
+  </data>
+    <data name="Returning_to_device_menu" xml:space="preserve">
+    <value>デバイスメニューに戻ります...</value>
+  </data>
+    <data name="Return_to_device_menu" xml:space="preserve">
+    <value>0.- デバイスメニューに戻る.</value>
+  </data>
+    <data name="Status_0" xml:space="preserve">
+    <value>ステータス: {0}</value>
+  </data>
+    <data name="Error_0" xml:space="preserve">
+    <value>エラー: {0}</value>
+  </data>
+    <data name="LBA_Q_0" xml:space="preserve">
+    <value>LBA?: {0}</value>
+  </data>
+    <data name="Bit_7_set_0" xml:space="preserve">
+    <value>ビット 7 設定?: {0}</value>
+  </data>
+    <data name="Bit_5_set_0" xml:space="preserve">
+    <value>ビット 5 設定?: {0}</value>
+  </data>
+    <data name="Options" xml:space="preserve">
+    <value>オプション:</value>
+  </data>
+    <data name="Print_USB_descriptors" xml:space="preserve">
+    <value>1.- USB デスクリプタを表示.</value>
+  </data>
+    <data name="Print_PCMCIA_CIS" xml:space="preserve">
+    <value>2.- PCMCIA CIS を表示.</value>
+  </data>
+    <data name="_3_Send_a_command_to_the_device" xml:space="preserve">
+    <value>3.- デバイスにコマンドを送信.</value>
+  </data>
+    <data name="Return_to_device_selection" xml:space="preserve">
+    <value>0.- デバイス選択に戻る.</value>
+  </data>
+    <data name="Returning_to_device_selection" xml:space="preserve">
+    <value>デバイス選択に戻ります...</value>
+  </data>
+    <data name="USB_descriptors" xml:space="preserve">
+    <value>USB デスクリプタ:</value>
+  </data>
+    <data name="PCMCIA_CIS" xml:space="preserve">
+    <value>PCMCIA CIS:</value>
+  </data>
+    <data name="No_known_devices_attached" xml:space="preserve">
+    <value>既知のデバイスが接続されていません。</value>
+  </data>
+    <data name="Aaru_device_handling_tests" xml:space="preserve">
+    <value>Aaru デバイスハンドリングテスト</value>
+  </data>
+    <data name="Path" xml:space="preserve">
+    <value>パス</value>
+  </data>
+    <data name="Vendor" xml:space="preserve">
+    <value>ベンダー</value>
+  </data>
+    <data name="Model" xml:space="preserve">
+    <value>モデル</value>
+  </data>
+    <data name="Serial" xml:space="preserve">
+    <value>シリアル</value>
+  </data>
+    <data name="Bus" xml:space="preserve">
+    <value>バス</value>
+  </data>
+    <data name="Supported" xml:space="preserve">
+    <value>サポートしていますか？</value>
+  </data>
+    <data name="Number" xml:space="preserve">
+    <value>番号</value>
+  </data>
+    <data name="Please_choose_which_drive_to_test_zero_to_exit" xml:space="preserve">
+    <value>テストするドライブを選択してください（終了は 0）: </value>
+  </data>
+    <data name="Exiting" xml:space="preserve">
+    <value>終了中...</value>
+  </data>
+    <data name="No_such_device_Press_any_key_to_continue" xml:space="preserve">
+    <value>そのようなデバイスはありません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="NVMe_commands_not_yet_implemented_Press_any_key_to_continue" xml:space="preserve">
+    <value>NVMe コマンドはまだ実装されていません。任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Send_a_SCSI_command_to_the_device" xml:space="preserve">
+    <value>デバイスに SCSI コマンドを送信:</value>
+  </data>
+    <data name="_1_Send_an_Adaptec_vendor_command_to_the_device" xml:space="preserve">
+    <value>1.- デバイスに Adaptec ベンダーコマンドを送信.</value>
+  </data>
+    <data name="_2_Send_an_Archive_vendor_command_to_the_device" xml:space="preserve">
+    <value>2.- デバイスに Archive ベンダーコマンドを送信.</value>
+  </data>
+    <data name="_3_Send_a_Certance_vendor_command_to_the_device" xml:space="preserve">
+    <value>3.- デバイスに Certance ベンダーコマンドを送信.</value>
+  </data>
+    <data name="_4_Send_a_Fujitsu_vendor_command_to_the_device" xml:space="preserve">
+    <value>4.- デバイスに Fujitsu ベンダーコマンドを送信.</value>
+  </data>
+    <data name="_5_Send_an_HLDTST_vendor_command_to_the_device" xml:space="preserve">
+    <value>5.- デバイスに HL-DT-ST ベンダーコマンドを送信.</value>
+  </data>
+    <data name="_6_Send_a_Hewlett_Packard_vendor_command_to_the_device" xml:space="preserve">
+    <value>6.- デバイスに Hewlett-Packard ベンダーコマンドを送信.</value>
+  </data>
+    <data name="_7_Send_a_Kreon_vendor_command_to_the_device" xml:space="preserve">
+    <value>7.- デバイスに Kreon ベンダーコマンドを送信.</value>
+  </data>
+    <data name="_8_Send_a_SCSI_MultiMedia_Command_to_the_device" xml:space="preserve">
+    <value>8.- デバイスに SCSI MultiMedia コマンドを送信.</value>
+  </data>
+    <data name="_9_Send_a_NEC_vendor_command_to_the_device" xml:space="preserve">
+    <value>9.- デバイスに NEC ベンダーコマンドを送信.</value>
+  </data>
+    <data name="_10_Send_a_Pioneer_vendor_command_to_the_device" xml:space="preserve">
+    <value>10.- デバイスに Pioneer ベンダーコマンドを送信.</value>
+  </data>
+    <data name="_11_Send_a_Plasmon_vendor_command_to_the_device" xml:space="preserve">
+    <value>11.- デバイスに Plasmon ベンダーコマンドを送信.</value>
+  </data>
+    <data name="_12_Send_a_Plextor_vendor_command_to_the_device" xml:space="preserve">
+    <value>12.- デバイスに Plextor ベンダーコマンドを送信.</value>
+  </data>
+    <data name="_13_Send_a_SCSI_Block_Command_to_the_device" xml:space="preserve">
+    <value>13.- デバイスに SCSI Block コマンドを送信.</value>
+  </data>
+    <data name="_14_Send_a_SCSI_Media_Changer_command_to_the_device" xml:space="preserve">
+    <value>14.- デバイスに SCSI Media Changer コマンドを送信.</value>
+  </data>
+    <data name="_15_Send_a_SCSI_Primary_Command_to_the_device" xml:space="preserve">
+    <value>15.- デバイスに SCSI Primary コマンドを送信.</value>
+  </data>
+    <data name="_16_Send_a_SCSI_Streaming_Command_to_the_device" xml:space="preserve">
+    <value>16.- デバイスに SCSI Streaming コマンドを送信.</value>
+  </data>
+    <data name="_17_Send_a_SyQuest_vendor_command_to_the_device" xml:space="preserve">
+    <value>17.- デバイスに SyQuest ベンダーコマンドを送信します。</value>
+  </data>
+    <data name="Send_an_SecureDigital_MultiMediaCard_command_to_the_device" xml:space="preserve">
+    <value>デバイスに SecureDigital/MultiMediaCard コマンドを送信します:</value>
+  </data>
+    <data name="_1_Send_a_SecureDigital_command_to_the_device" xml:space="preserve">
+    <value>1.- デバイスに SecureDigital コマンドを送信します。</value>
+  </data>
+    <data name="_2_Send_a_MultiMediaCard_command_to_the_device" xml:space="preserve">
+    <value>2.- デバイスに MultiMediaCard コマンドを送信します。</value>
+  </data>
+</root>

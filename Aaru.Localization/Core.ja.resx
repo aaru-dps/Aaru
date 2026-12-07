@@ -1,0 +1,3950 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Querying_ATA_IDENTIFY" xml:space="preserve">
+    <value>ATA IDENTIFY を取得中...</value>
+  </data>
+    <data name="Querying_USB_information" xml:space="preserve">
+    <value>USB 情報を取得中...</value>
+  </data>
+    <data name="Querying_PCMCIA_information" xml:space="preserve">
+    <value>PCMCIA 情報を取得中...</value>
+  </data>
+    <data name="NVMe_devices_not_yet_supported" xml:space="preserve">
+    <value>NVMe デバイスはまだサポートされていません。</value>
+  </data>
+    <data name="Querying_ATAPI_IDENTIFY" xml:space="preserve">
+    <value>ATAPI IDENTIFY を取得中...</value>
+  </data>
+    <data name="Waiting_for_drive_to_become_ready" xml:space="preserve">
+    <value>[olive]ドライブが準備完了になるのを待機しています[/]</value>
+  </data>
+    <data name="Device_not_ready_Sense" xml:space="preserve">
+        <value>[red]デバイスが準備できていません。Sense [green]{0}[/] ASC [teal]{1:X2}h[/] ASCQ [aqua]{2:X2}h[/][/]</value>
+    </data>
+    <data name="Got_sense_status_but_no_sense_buffer" xml:space="preserve">
+    <value>Sense ステータスは取得しましたが、バッファがありません</value>
+  </data>
+    <data name="Try_to_find_SCSI_READ_LONG_size" xml:space="preserve">
+    <value>ドライブは SCSI READ LONG をサポートしていますが、正しいサイズが見つかりません。試しますか？（これには数時間かかることがあります）</value>
+  </data>
+    <data name="Trying_READ_LONG" xml:space="preserve">
+    <value>READ LONG を試行中...</value>
+  </data>
+    <data name="Trying_READ_LONG_with_size_0" xml:space="preserve">
+    <value>サイズ {0} バイトで READ LONG を試行中...</value>
+  </data>
+    <data name="Trying_SCSI_READ_LONG_10" xml:space="preserve">
+    <value>SCSI READ LONG (10) を試行中...</value>
+  </data>
+    <data name="Trying_SCSI_READ_LONG_16" xml:space="preserve">
+    <value>SCSI READ LONG (16) を試行中...</value>
+  </data>
+    <data name="Please_write_media_manufacturer" xml:space="preserve">
+    <value>メディアメーカーを入力し、Enter キーを押してください: </value>
+  </data>
+    <data name="Media_Type_Name_MMD_140A" xml:space="preserve">
+    <value>MD DATA（140Mb データ MiniDisc）</value>
+  </data>
+    <data name="Media_Type_Name_MDW_60" xml:space="preserve">
+    <value>60分 書き換え可能 MiniDisc</value>
+  </data>
+    <data name="Media_Type_Name_MDW_74" xml:space="preserve">
+    <value>74分 書き換え可能 MiniDisc</value>
+  </data>
+    <data name="Media_Type_Name_MDW_80" xml:space="preserve">
+    <value>80分 書き換え可能 MiniDisc</value>
+  </data>
+    <data name="Media_Type_Name_MiniDisc" xml:space="preserve">
+    <value>エンボス音声 MiniDisc</value>
+  </data>
+    <data name="Unknown_device_type" xml:space="preserve">
+    <value>不明なデバイスタイプです。</value>
+  </data>
+    <data name="Device_supports_MCPT_Command_Set" xml:space="preserve">
+    <value>デバイスは Media Card Pass Through コマンドセットをサポートしています</value>
+  </data>
+    <data name="Device_reports_incorrect_media_card_type" xml:space="preserve">
+    <value>デバイスが誤ったメディアカードタイプを報告しています</value>
+  </data>
+    <data name="Device_contains_SD_card" xml:space="preserve">
+    <value>デバイスに Secure Digital カードが含まれています</value>
+  </data>
+    <data name="Device_contains_MMC" xml:space="preserve">
+    <value>デバイスに MultiMediaCard が含まれています</value>
+  </data>
+    <data name="Device_contains_SDIO_card" xml:space="preserve">
+    <value>デバイスに Secure Digital I/O カードが含まれています</value>
+  </data>
+    <data name="Device_contains_SM_card" xml:space="preserve">
+    <value>デバイスに Smart Media カードが含まれています</value>
+  </data>
+    <data name="Device_contains_unknown_media_card_type_0" xml:space="preserve">
+    <value>デバイスに不明なメディアカードタイプ {0} が含まれています</value>
+  </data>
+    <data name="Media_card_is_write_protected" xml:space="preserve">
+    <value>メディアカードは書き込み保護されています</value>
+  </data>
+    <data name="Card_specific_data_0" xml:space="preserve">
+    <value>カード固有データ: 0x{0:X4}</value>
+  </data>
+    <data name="Device_identified_as_0" xml:space="preserve">
+    <value>デバイスが {0} と識別されました</value>
+  </data>
+    <data name="ASCII_Page_0_1" xml:space="preserve">
+        <value>[bold][blue]ASCII ページ[/][/] [italic][teal]{0:X2}h[/][/]: [slateblue1]{1}[/]</value>
+    </data>
+    <data name="Unit_Serial_Number_0" xml:space="preserve">
+    <value>[bold][blue]ユニットシリアル番号:[/][/] [italic][teal]{0}[/][/]</value>
+  </data>
+    <data name="ASCII_implemented_operating_definitions_0" xml:space="preserve">
+    <value>[bold][blue]実装された ASCII 操作定義:[/][/] [slateblue1]{0}[/]</value>
+  </data>
+    <data name="Manufacturer_assigned_Serial_Number_0" xml:space="preserve">
+    <value>[bold][blue]メーカー割り当てシリアル番号:[/][/] [italic][teal]{0}[/][/]</value>
+  </data>
+    <data name="TapeAlert_Supported_Flags_Bitmap_0" xml:space="preserve">
+    <value>[bold][blue]TapeAlert サポートフラグビットマップ:[/][/] [italic][teal]0x{0:X16}[/][/]</value>
+  </data>
+    <data name="Automation_Device_Serial_Number_0" xml:space="preserve">
+    <value>[bold][blue]自動化デバイスシリアル番号:[/][/] [italic][teal]{0}[/][/]</value>
+  </data>
+    <data name="Data_Transfer_Device_Element_Address_0" xml:space="preserve">
+    <value>[bold][blue]データ転送デバイス要素アドレス:[/][/] [italic][teal]0x{0}[/][/]</value>
+  </data>
+    <data name="Found_undecoded_SCSI_VPD_page_0" xml:space="preserve">
+    <value>[bold][blue]未デコードの SCSI VPD ページ[/][/] [italic][teal]0x{0:X2}[/][/]</value>
+  </data>
+    <data name="GET_CONFIGURATION_length_is_0" xml:space="preserve">
+    <value>GET CONFIGURATION の長さは {0} バイトです</value>
+  </data>
+    <data name="GET_CONFIGURATION_current_profile_is_0" xml:space="preserve">
+    <value>GET CONFIGURATION の現在のプロファイルは {0:X4}h です</value>
+  </data>
+    <data name="Feature_0" xml:space="preserve">
+    <value>機能 {0:X4}h</value>
+  </data>
+    <data name="Found_unknown_feature_code_0" xml:space="preserve">
+    <value>不明な機能コード {0:X4}h が見つかりました</value>
+  </data>
+    <data name="GET_CONFIGURATION_returned_no_feature_descriptors" xml:space="preserve">
+    <value>GET CONFIGURATION は機能記述子を返しませんでした</value>
+  </data>
+    <data name="Drive_has_loaded_a_total_of_0_discs" xml:space="preserve">
+    <value>[slateblue1]ドライブは合計 [teal]{0}[/] ディスクをロードしました[/]</value>
+  </data>
+    <data name="Drive_has_spent_0_reading_CDs" xml:space="preserve">
+    <value>[slateblue1]ドライブは CD の読み取りに [aqua]{0}[/] を費やしました[/]</value>
+  </data>
+    <data name="Drive_has_spent_0_writing_CDs" xml:space="preserve">
+    <value>[slateblue1]ドライブは CD の書き込みに [aqua]{0}[/] を費やしました[/]</value>
+  </data>
+    <data name="Drive_has_spent_0_reading_DVDs" xml:space="preserve">
+    <value>[slateblue1]ドライブは DVD の読み取りに [aqua]{0}[/] を費やしました[/]</value>
+  </data>
+    <data name="Drive_has_spent_0_writing_DVDs" xml:space="preserve">
+    <value>[slateblue1]ドライブは DVD の書き込みに [aqua]{0}[/] を費やしました[/]</value>
+  </data>
+    <data name="Drive_supports_PoweRec_is_enabled_and_recommends_0" xml:space="preserve">
+    <value>[slateblue1]ドライブは PoweRec をサポートし、有効で、[lime]{0}[/] KB/秒を推奨します。[/]</value>
+  </data>
+    <data name="Drive_supports_PoweRec_and_has_it_enabled" xml:space="preserve">
+    <value>[slateblue1]ドライブは PoweRec をサポートし、有効にしています。[/]</value>
+  </data>
+    <data name="Selected_PoweRec_speed_for_currently_inserted_media_is_0_1" xml:space="preserve">
+    <value>[slateblue1]現在挿入されているメディアの選択された PoweRec 速度は [lime]{0}[/] KB/秒 ([teal]{1}x[/])[/]</value>
+  </data>
+    <data name="Maximum_PoweRec_speed_for_currently_inserted_media_is_0_1" xml:space="preserve">
+    <value>[slateblue1]現在挿入されているメディアの最大 PoweRec 速度は [lime]{0}[/] KB/秒 ([teal]{1}x[/])[/]</value>
+  </data>
+    <data name="Last_used_PoweRec_was_0_1" xml:space="preserve">
+    <value>[slateblue1]最後に使用した PoweRec は [lime]{0}[/] KB/秒 ([teal]{1}x[/])[/]</value>
+  </data>
+    <data name="Drive_supports_PoweRec_and_has_it_disabled" xml:space="preserve">
+    <value>[slateblue1]ドライブは PoweRec をサポートしていますが、無効です。[/]</value>
+  </data>
+    <data name="Drive_supports_Plextor_SilentMode" xml:space="preserve">
+    <value>[slateblue1]ドライブは Plextor SilentMode をサポートしています[/]</value>
+  </data>
+    <data name="Plextor_SilentMode_is_enabled" xml:space="preserve">
+    <value>[slateblue1]Plextor SilentMode は有効です:[/]</value>
+  </data>
+    <data name="Access_time_is_slow" xml:space="preserve">
+    <value>[slateblue1]アクセス時間が遅い[/]</value>
+  </data>
+    <data name="Access_time_is_fast" xml:space="preserve">
+    <value>[slateblue1]アクセス時間が速い[/]</value>
+  </data>
+    <data name="CD_read_speed_limited_to_0" xml:space="preserve">
+    <value>[slateblue1]CD の読み取り速度は [teal]{0}x[/] に制限されています[/]</value>
+  </data>
+    <data name="DVD_read_speed_limited_to_0" xml:space="preserve">
+    <value>[slateblue1]DVD の読み取り速度は [teal]{0}x[/] に制限されています[/]</value>
+  </data>
+    <data name="CD_write_speed_limited_to_0" xml:space="preserve">
+    <value>[slateblue1]CD 書き込み速度が [teal]{0}x[/] に制限されています[/]</value>
+  </data>
+    <data name="Drive_supports_Plextor_GigaRec" xml:space="preserve">
+    <value>[slateblue1]ドライブは Plextor GigaRec をサポートしています[/]</value>
+  </data>
+    <data name="Drive_supports_Plextor_SecuRec" xml:space="preserve">
+    <value>[slateblue1]ドライブは Plextor SecuRec をサポートしています[/]</value>
+  </data>
+    <data name="Drive_supports_Plextor_SpeedRead" xml:space="preserve">
+    <value>[slateblue1]ドライブは Plextor SpeedRead をサポートしています[/]</value>
+  </data>
+    <data name="Drive_supports_Plextor_SpeedRead_and_has_it_enabled" xml:space="preserve">
+    <value>[green]ドライブは Plextor SpeedRead をサポートし、有効になっています[/]</value>
+  </data>
+    <data name="Drive_supports_hiding_CDRs_and_forcing_single_session" xml:space="preserve">
+    <value>[slateblue1]ドライブは CD-R の隠蔽とシングルセッションの強制をサポートしています[/]</value>
+  </data>
+    <data name="Drive_currently_hides_CDRs" xml:space="preserve">
+    <value>[green]ドライブは現在 CD-R を隠蔽しています[/]</value>
+  </data>
+    <data name="Drive_currently_forces_single_session" xml:space="preserve">
+    <value>[green]ドライブは現在シングルセッションを強制しています[/]</value>
+  </data>
+    <data name="Drive_supports_Plextor_VariRec" xml:space="preserve">
+    <value>[slateblue1]ドライブは Plextor VariRec をサポートしています[/]</value>
+  </data>
+    <data name="Drive_supports_Plextor_VariRec_for_DVDs" xml:space="preserve">
+    <value>[slateblue1]ドライブは DVD 用 Plextor VariRec をサポートしています[/]</value>
+  </data>
+    <data name="Drive_supports_bitsetting_DVD_R_book_type" xml:space="preserve">
+    <value>[slateblue1]ドライブは DVD+R のブックタイプ設定をサポートしています[/]</value>
+  </data>
+    <data name="Drive_supports_bitsetting_DVD_R_DL_book_type" xml:space="preserve">
+    <value>[slateblue1]ドライブは DVD+R DL のブックタイプ設定をサポートしています[/]</value>
+  </data>
+    <data name="Drive_supports_test_writing_DVD_Plus" xml:space="preserve">
+    <value>[slateblue1]ドライブは DVD+ のテスト書き込みをサポートしています[/]</value>
+  </data>
+    <data name="Can_do_challenge_response_with_Xbox_discs" xml:space="preserve">
+    <value>[slateblue1]Xbox ディスクでチャレンジ/レスポンスが可能です[/]</value>
+  </data>
+    <data name="Can_read_and_decrypt_SS_from_Xbox_discs" xml:space="preserve">
+    <value>[slateblue1]Xbox ディスクから SS を読み取り、復号できます[/]</value>
+  </data>
+    <data name="Can_set_xtreme_unlock_state_with_Xbox_discs" xml:space="preserve">
+    <value>[slateblue1]Xbox ディスクで Xtreme アンロック状態を設定できます[/]</value>
+  </data>
+    <data name="Can_set_wxripper_unlock_state_with_Xbox_discs" xml:space="preserve">
+    <value>[slateblue1]Xbox ディスクで wxripper アンロック状態を設定できます[/]</value>
+  </data>
+    <data name="Can_do_challenge_response_with_Xbox_360_discs" xml:space="preserve">
+    <value>[slateblue1]Xbox 360 ディスクでチャレンジ/レスポンスが可能です[/]</value>
+  </data>
+    <data name="Can_read_and_decrypt_SS_from_Xbox_360_discs" xml:space="preserve">
+    <value>[slateblue1]Xbox 360 ディスクから SS を読み取り、復号できます[/]</value>
+  </data>
+    <data name="Can_set_xtreme_unlock_state_with_Xbox_360_discs" xml:space="preserve">
+    <value>[slateblue1]Xbox 360 ディスクで Xtreme アンロック状態を設定できます[/]</value>
+  </data>
+    <data name="Can_set_wxripper_unlock_state_with_Xbox_360_discs" xml:space="preserve">
+    <value>[slateblue1]Xbox 360 ディスクで wxripper アンロック状態を設定できます[/]</value>
+  </data>
+    <data name="Can_set_Kreon_locked_state" xml:space="preserve">
+    <value>[slateblue1]ロック状態を設定できます[/]</value>
+  </data>
+    <data name="Kreon_Can_skip_read_errors" xml:space="preserve">
+    <value>[slateblue1]読み取りエラーをスキップできます[/]</value>
+  </data>
+    <data name="Block_limits_for_device" xml:space="preserve">
+    <value>[bold][blue]デバイスのブロック制限:[/][/]</value>
+  </data>
+    <data name="Generating_subchannels" xml:space="preserve">
+    <value>サブチャンネルを生成中...</value>
+  </data>
+    <data name="Writing_metadata_sidecar" xml:space="preserve">
+        <value>[slateblue1]メタデータ sidecar を書き込み中[/]</value>
+    </data>
+    <data name="Cannot_create_a_sidecar_from_a_directory" xml:space="preserve">
+        <value>[red]ディレクトリから sidecar を作成できません。[/]</value>
+    </data>
+    <data name="Stack_trace_0" xml:space="preserve">
+    <value>スタックトレース: {0}</value>
+  </data>
+    <data name="Media_has_0_blocks_of_1_bytes_each_for_a_total_of_2" xml:space="preserve">
+    <value>[slateblue1]メディアは [violet]{0}[/] ブロック、各 [lime]{1}[/] バイトです。（合計 [lime]{2}[/]）[/]</value>
+  </data>
+    <data name="Xbox_DMI" xml:space="preserve">
+    <value>Xbox DMI</value>
+  </data>
+    <data name="Xbox_360_DMI" xml:space="preserve">
+    <value>Xbox 360 DMI</value>
+  </data>
+    <data name="Lead_In_CMI" xml:space="preserve">
+        <value>[bold][blue]リードイン CMI:[/][/]</value>
+    </data>
+    <data name="Medium_Status" xml:space="preserve">
+    <value>メディアステータス</value>
+  </data>
+    <data name="DVD_RW_Pre_Recorded_Information" xml:space="preserve">
+        <value>[bold][blue]DVD-R(W) 事前録画情報:[/][/]</value>
+    </data>
+    <data name="DVD_RW_PFI" xml:space="preserve">
+        <value>[bold][blue]DVD-R(W) PFI:[/][/]</value>
+    </data>
+    <data name="Bluray_Disc_Information" xml:space="preserve">
+        <value>[bold][blue]Blu-ray ディスク情報:[/][/]</value>
+    </data>
+    <data name="Bluray_Burst_Cutting_Area" xml:space="preserve">
+        <value>[bold][blue]Blu-ray バーストカッティングエリア:[/][/]</value>
+    </data>
+    <data name="Bluray_Disc_Definition_Structure" xml:space="preserve">
+        <value>[bold][blue]Blu-ray ディスク定義構造体:[/][/]</value>
+    </data>
+    <data name="Bluray_Cartridge_Status" xml:space="preserve">
+        <value>[bold][blue]Blu-ray カートリッジステータス:[/][/]</value>
+    </data>
+    <data name="Bluray_Spare_Area_Information" xml:space="preserve">
+        <value>[bold][blue]Blu-ray 予備領域情報:[/][/]</value>
+    </data>
+    <data name="Track_Resources_Information" xml:space="preserve">
+    <value>トラックリソース情報</value>
+  </data>
+    <data name="POW_Resources_Information" xml:space="preserve">
+    <value>POW リソース情報</value>
+  </data>
+    <data name="Standard_Disc_Information" xml:space="preserve">
+        <value>[bold][blue]標準ディスク情報:[/][/]</value>
+    </data>
+    <data name="Session_information" xml:space="preserve">
+        <value>[bold][blue]セッション情報:[/][/]</value>
+    </data>
+    <data name="Raw_TOC" xml:space="preserve">
+        <value>[bold][blue]生 TOC:[/][/]</value>
+    </data>
+    <data name="PMA" xml:space="preserve">
+    <value>PMA</value>
+  </data>
+    <data name="CD_TEXT_on_Lead_In" xml:space="preserve">
+    <value>リードイン上の CD-TEXT</value>
+  </data>
+    <data name="MCN" xml:space="preserve">
+    <value>MCN</value>
+  </data>
+    <data name="Tracks_0_ISRC" xml:space="preserve">
+    <value>トラック {0} の ISRC</value>
+  </data>
+    <data name="Xbox_Security_Sector" xml:space="preserve">
+    <value>Xbox セキュリティセクタ</value>
+  </data>
+    <data name="Video_layer_zero_size" xml:space="preserve">
+    <value>ビデオレイヤー 0 サイズ</value>
+  </data>
+    <data name="Video_layer_one_size" xml:space="preserve">
+    <value>ビデオレイヤー 1 サイズ</value>
+  </data>
+    <data name="Middle_zone_size" xml:space="preserve">
+    <value>ミドルゾーンサイズ</value>
+  </data>
+    <data name="Game_data_size" xml:space="preserve">
+    <value>ゲームデータサイズ</value>
+  </data>
+    <data name="Total_size" xml:space="preserve">
+    <value>合計サイズ</value>
+  </data>
+    <data name="Real_layer_break" xml:space="preserve">
+    <value>実際のレイヤーブレーク</value>
+  </data>
+    <data name="Media_Serial_Number" xml:space="preserve">
+        <value>[bold][blue]メディアシリアル番号:[/][/]</value>
+    </data>
+    <data name="Track_calculations" xml:space="preserve">
+        <value>[bold][blue]トラック計算結果:[/][/]</value>
+    </data>
+    <data name="Offsets" xml:space="preserve">
+        <value>[bold][blue]オフセット:[/][/]</value>
+    </data>
+    <data name="Drive_reading_offset_not_found_in_database" xml:space="preserve">
+        <value>[red]データベースにドライブの読み取りオフセットが見つかりません。[/]</value>
+    </data>
+    <data name="Disc_offset_cannot_be_calculated" xml:space="preserve">
+        <value>[red]ディスクのオフセットを計算できませんでした。[/]</value>
+    </data>
+    <data name="Drive_reading_offset_is_0_bytes_1_samples" xml:space="preserve">
+        <value>[slateblue1]ドライブの読み取りオフセットは [lime]{0}[/] バイト ([teal]{1}[/] サンプル)。[/]</value>
+    </data>
+    <data name="Disc_write_offset_is_unknown" xml:space="preserve">
+        <value>[olive]ディスクの書き込みオフセットは不明です。[/]</value>
+    </data>
+    <data name="Combined_offset_is_0_bytes_1_samples" xml:space="preserve">
+        <value>[slateblue1]合計オフセットは [lime]{0}[/] バイト ([teal]{1}[/] サンプル)。[/]</value>
+    </data>
+    <data name="Took_a_total_of_0_1_processing_commands" xml:space="preserve">
+    <value>[slateblue1]合計で [teal]{0}[/] （[teal]{1}[/] 処理コマンド）。[/]</value>
+  </data>
+    <data name="Average_speed_0" xml:space="preserve">
+    <value>[slateblue1]平均速度: [aqua]{0}[/].[/]</value>
+  </data>
+    <data name="Fastest_speed_burst_0" xml:space="preserve">
+    <value>[slateblue1]最高速度バースト: [aqua]{0}[/].[/]</value>
+  </data>
+    <data name="Slowest_speed_burst_0" xml:space="preserve">
+    <value>[slateblue1]最低速度バースト: [aqua]{0}[/].[/]</value>
+  </data>
+    <data name="Summary" xml:space="preserve">
+    <value>[bold][blue]概要[/][/]</value>
+  </data>
+    <data name="_0_sectors_took_less_than_3_ms" xml:space="preserve">
+    <value>[lime]{0} セクタが 3 ms 未満で完了しました。[/]</value>
+  </data>
+    <data name="_0_sectors_took_less_than_10_ms_but_more_than_3_ms" xml:space="preserve">
+    <value>[green]{0} セクタが 3 ms 超、10 ms 未満でした。[/]</value>
+  </data>
+    <data name="_0_sectors_took_less_than_50_ms_but_more_than_10_ms" xml:space="preserve">
+    <value>[darkorange]{0} セクタが 10 ms 超、50 ms 未満でした。[/]</value>
+  </data>
+    <data name="_0_sectors_took_less_than_150_ms_but_more_than_50_ms" xml:space="preserve">
+    <value>[olive]{0} セクタが 50 ms 超、150 ms 未満でした。[/]</value>
+  </data>
+    <data name="_0_sectors_took_less_than_500_ms_but_more_than_150_ms" xml:space="preserve">
+    <value>[orange3]{0} セクタが 150 ms 超、500 ms 未満でした。[/]</value>
+  </data>
+    <data name="_0_sectors_took_more_than_500_ms" xml:space="preserve">
+    <value>[red]{0} セクタが 500 ms 超でした。[/]</value>
+  </data>
+    <data name="_0_sectors_could_not_be_read" xml:space="preserve">
+        <value>[maroon][teal]{0}[/] セクタを読み取れませんでした。[/]</value>
+    </data>
+    <data name="Testing_0_seeks_longest_seek_took_1_ms_fastest_one_took_2_ms_3_ms_average" xml:space="preserve">
+    <value>[slateblue1]テスト [teal]{0}[/] 回のシーク、最長は [aqua]{1:F3}[/] ms、最速は [aqua]{2:F3}[/] ms。（平均 [aqua]{3:F3}[/] ms）[/]</value>
+  </data>
+    <data name="Whole_device" xml:space="preserve">
+        <value>[slateblue1]全デバイス[/]</value>
+    </data>
+    <data name="Device_block_size_is_fixed_at_0_bytes" xml:space="preserve">
+    <value>デバイスのブロックサイズは {0} バイトに固定されています</value>
+  </data>
+    <data name="Device_maximum_block_size_is_0_bytes" xml:space="preserve">
+    <value>デバイスの最大ブロックサイズは {0} バイトです</value>
+  </data>
+    <data name="Device_does_not_specify_a_maximum_block_size" xml:space="preserve">
+    <value>デバイスは最大ブロックサイズを指定していません</value>
+  </data>
+    <data name="Device_minimum_block_size_is_0_bytes" xml:space="preserve">
+    <value>デバイスの最小ブロックサイズは {0} バイトです</value>
+  </data>
+    <data name="Device_needs_a_block_size_granularity_of_pow_0_1_bytes" xml:space="preserve">
+    <value>デバイスは 2^{0} ({1} バイト) のブロックサイズ粒度が必要です</value>
+  </data>
+    <data name="Filesystem_type_0" xml:space="preserve">
+    <value>[bold][slateblue1]ファイルシステムタイプ:[/][/] [green]{0}[/]</value>
+  </data>
+    <data name="Volume_name_0" xml:space="preserve">
+    <value>[bold][slateblue1]ボリューム名:[/][/] [rosybrown]{0}[/]</value>
+  </data>
+    <data name="Volume_serial_0" xml:space="preserve">
+    <value>[bold][slateblue1]ボリュームシリアル:[/][/] [fuchsia]{0}[/]</value>
+  </data>
+    <data name="Application_identifier_0" xml:space="preserve">
+    <value>[bold][slateblue1]アプリケーション識別子:[/][/] [blue]{0}[/]</value>
+  </data>
+    <data name="System_identifier_0" xml:space="preserve">
+    <value>[bold][slateblue1]システム識別子:[/][/] [blue]{0}[/]</value>
+  </data>
+    <data name="Volume_set_identifier_0" xml:space="preserve">
+    <value>[bold][slateblue1]ボリュームセット識別子:[/][/] [blue]{0}[/]</value>
+  </data>
+    <data name="Data_preparer_identifier_0" xml:space="preserve">
+    <value>[bold][slateblue1]データ準備者識別子:[/][/] [blue]{0}[/]</value>
+  </data>
+    <data name="Publisher_identifier_0" xml:space="preserve">
+    <value>[bold][slateblue1]出版者識別子:[/][/] [blue]{0}[/]</value>
+  </data>
+    <data name="Volume_created_on_0" xml:space="preserve">
+    <value>[slateblue1]ボリューム作成日[/] [yellow3]{0:F}[/]</value>
+        <comment>{0} is date and time</comment>
+  </data>
+    <data name="Volume_effective_from_0" xml:space="preserve">
+    <value>[slateblue1]ボリューム有効開始日[/] [yellow3]{0:F}[/]</value>
+        <comment>{0} is date and time</comment>
+  </data>
+    <data name="Volume_last_modified_on_0" xml:space="preserve">
+    <value>[slateblue1]ボリューム最終更新日[/] [yellow3]{0:F}[/]</value>
+        <comment>{0} is date and time</comment>
+  </data>
+    <data name="Volume_expired_on_0" xml:space="preserve">
+    <value>[slateblue1]ボリューム期限切れ日[/] [yellow3]{0:F}[/]</value>
+        <comment>{0} is date and time</comment>
+  </data>
+    <data name="Volume_last_backed_up_on_0" xml:space="preserve">
+    <value>[slateblue1]ボリューム最終バックアップ日[/] [yellow3]{0:F}[/]</value>
+        <comment>{0} is date and time</comment>
+  </data>
+    <data name="Volume_has_0_clusters_of_1_bytes_each_total_of_2_bytes" xml:space="preserve">
+    <value>[slateblue1]ボリュームは [lime]{0}[/] クラスタ、各サイズ [teal]{1}[/] バイト (合計 [aqua]{2}[/] バイト)[/]</value>
+  </data>
+    <data name="Volume_has_0_clusters_free_1" xml:space="preserve">
+    <value>[slateblue1]ボリュームは空きクラスタ [lime]{0}[/] ([aqua]{1:P}[/])[/]</value>
+        <comment>{1} is a percentage</comment>
+  </data>
+    <data name="Volume_contains_0_files" xml:space="preserve">
+    <value>[slateblue1]ボリュームは [violet]{0}[/] ファイルを含みます[/]</value>
+  </data>
+    <data name="Filesystem_contains_boot_code" xml:space="preserve">
+    <value>[slateblue1]ファイルシステムにブートコードが含まれています[/]</value>
+  </data>
+    <data name="Filesystem_has_not_been_unmounted_correctly_or_contains_errors" xml:space="preserve">
+    <value>[slateblue1]ファイルシステムは正しくアンマウントされていないか、エラーが含まれます[/]</value>
+  </data>
+    <data name="Image_without_headers_is_0_bytes_long" xml:space="preserve">
+    <value>[slateblue1]ヘッダーなしイメージのサイズは [lime]{0}[/] バイトです[/]</value>
+  </data>
+    <data name="Contains_a_media_of_0_sectors_with_a_maximum_sector_size_of_1_bytes_etc" xml:space="preserve">
+    <value>[slateblue1]メディアは [lime]{0}[/] セクタ、最大セクタサイズは [teal]{1}[/] バイト (すべて同一サイズの場合は合計 [aqua]{2}[/] バイト)です[/]</value>
+  </data>
+    <data name="Image_has_0_leadin_and_1_leadout_sectors_WithMarkup" xml:space="preserve">
+    <value>[slateblue1]リードインセクタが [lime]{0}[/]、リードアウトセクタが最大で [lime]{1}[/] あります。[/]</value>
+  </data>
+    <data name="Contains_a_media_of_type_0_and_XML_type_1" xml:space="preserve">
+    <value>タイプ {0} のメディアと XML タイプ {1} を含みます</value>
+  </data>
+    <data name="Was_created_with_0_version_1" xml:space="preserve">
+    <value>{0} バージョン {1} で作成されました</value>
+  </data>
+    <data name="Was_created_with_0" xml:space="preserve">
+    <value>{0} で作成されました</value>
+  </data>
+    <data name="Created_by_0" xml:space="preserve">
+    <value>作成者: {0}</value>
+        <comment>{0} is a person's name</comment>
+  </data>
+    <data name="Created_on_0" xml:space="preserve">
+    <value>[slateblue1]作成日[/] [yellow3]{0}[/]</value>
+  </data>
+    <data name="Last_modified_on_0" xml:space="preserve">
+    <value>[slateblue1]最終更新日[/] [yellow3]{0}[/]</value>
+  </data>
+    <data name="Media_is_number_0_on_a_set_of_1_medias" xml:space="preserve">
+    <value>[slateblue1]メディアはセットの中で番号 [teal]{0}[/]、全体は [teal]{1}[/] メディアです[/]</value>
+  </data>
+    <data name="Media_manufacturer_0" xml:space="preserve">
+    <value>メディア製造元: {0}</value>
+  </data>
+    <data name="Media_serial_number_0" xml:space="preserve">
+    <value>メディアシリアル番号: {0}</value>
+  </data>
+    <data name="Drive_serial_number_0" xml:space="preserve">
+    <value>ドライブシリアル番号: {0}</value>
+  </data>
+    <data name="Title_Session" xml:space="preserve">
+    <value>[bold][navy]セッション[/][/]</value>
+  </data>
+    <data name="Title_Start" xml:space="preserve">
+    <value>[bold][lime]開始[/][/]</value>
+  </data>
+    <data name="Title_First_track" xml:space="preserve">
+    <value>[bold][purple]最初のトラック[/][/]</value>
+  </data>
+    <data name="Title_Last_track" xml:space="preserve">
+    <value>[bold][purple]最後のトラック[/][/]</value>
+  </data>
+    <data name="Title_End" xml:space="preserve">
+    <value>[bold][lime]終了[/][/]</value>
+  </data>
+    <data name="Title_Track" xml:space="preserve">
+    <value>[bold][teal]トラック[/][/]</value>
+  </data>
+    <data name="Title_Bps" xml:space="preserve">
+    <value>[bold][aqua]Bps[/][/]</value>
+        <comment>Bytes per sector</comment>
+  </data>
+    <data name="Title_Raw_bps" xml:space="preserve">
+    <value>[bold][aqua]生 bps[/][/]</value>
+        <comment>Bytes per sector</comment>
+  </data>
+    <data name="Title_Subchannel" xml:space="preserve">
+    <value>[bold][fuchsia]サブチャンネル[/][/]</value>
+  </data>
+    <data name="Title_Pregap" xml:space="preserve">
+    <value>[bold][darkgreen]プレギャップ[/][/]</value>
+  </data>
+    <data name="Title_CompactDisc" xml:space="preserve">
+    <value>CompactDisc</value>
+  </data>
+    <data name="Title_DVD_HD_DVD" xml:space="preserve">
+    <value>DVD / HD DVD</value>
+  </data>
+    <data name="Title_DVD_Plus_Dash_R_W" xml:space="preserve">
+    <value>DVD±R(W)</value>
+  </data>
+    <data name="Title_Blu_ray" xml:space="preserve">
+    <value>Blu-ray</value>
+  </data>
+    <data name="Title_Xbox" xml:space="preserve">
+    <value>Xbox</value>
+  </data>
+    <data name="Title_MMC" xml:space="preserve">
+    <value>MMC</value>
+  </data>
+    <data name="Title_SSC" xml:space="preserve">
+    <value>SSC</value>
+  </data>
+    <data name="Title_DVD" xml:space="preserve">
+    <value>DVD</value>
+  </data>
+    <data name="GD_ROM_dump_support_is_not_yet_implemented" xml:space="preserve">
+    <value>GD-ROM のダンプサポートはまだ実装されていません。</value>
+  </data>
+    <data name="GD_ROM_scan_support_is_not_yet_implemented" xml:space="preserve">
+    <value>GD-ROM のスキャンサポートはまだ実装されていません。</value>
+  </data>
+    <data name="Scanning_Xbox_discs_is_not_yet_supported" xml:space="preserve">
+    <value>Xbox ディスクのスキャンはまだサポートされていません。</value>
+  </data>
+    <data name="Partition_name_0" xml:space="preserve">
+    <value>[bold][slateblue1]パーティション名:[/][/] [green]{0}[/]</value>
+  </data>
+    <data name="Partition_type_0" xml:space="preserve">
+    <value>[bold][slateblue1]パーティションタイプ:[/][/] [yellow]{0}[/]</value>
+  </data>
+    <data name="Partition_start_sector_0_byte_1" xml:space="preserve">
+    <value>[slateblue1][bold]パーティション開始:[/] セクタ [lime]{0}[/], バイト [aqua]{1}[/][/]</value>
+  </data>
+    <data name="Partition_length_0_sectors_1_bytes" xml:space="preserve">
+    <value>[slateblue1][bold]パーティション長さ:[/] [violet]{0}[/] セクタ、[teal]{1}[/] バイト[/]</value>
+  </data>
+    <data name="Title_Partition_description" xml:space="preserve">
+    <value>[bold][slateblue1]パーティションの説明:[/][/]</value>
+  </data>
+    <data name="Drive_identifies_as_Apple_OEM_drive" xml:space="preserve">
+    <value>ドライブは Apple OEM ドライブとして識別されます。</value>
+  </data>
+    <data name="_0_sectors" xml:space="preserve">
+    <value>{0} セクタ</value>
+  </data>
+    <data name="Aborting" xml:space="preserve">
+        <value>[red]中止中...[/]</value>
+    </data>
+    <data name="Setting_speed_to_8x_for_CD_i_Ready_reading_as_audio" xml:space="preserve">
+        <value>[slateblue1]速度を [teal]8x[/] に設定し、[green]CD-i Ready[/] をオーディオとして読み取ります。[/]</value>
+    </data>
+    <data name="Aborted" xml:space="preserve">
+        <value>[red]中止しました！[/]</value>
+    </data>
+    <data name="Operation_aborted_by_user" xml:space="preserve">
+        <value>[red]ユーザーにより操作が中止されました。[/]</value>
+    </data>
+    <data name="Dump_aborted_due_to_fatal_error" xml:space="preserve">
+        <value>[red]致命的なエラーのためダンプが中止されました。上記メッセージを参照してください。[/]</value>
+    </data>
+    <data name="Dump_aborted_after_0" xml:space="preserve">
+        <value>[red]ダンプは[aqua]{0}[/] 後に中止されました。[/]</value>
+    </data>
+    <data name="Scan_aborted_partial_results" xml:space="preserve">
+        <value>[red]スキャンが中止されました；以下の結果は部分的です。[/]</value>
+    </data>
+    <data name="Sidecar_aborted_partial_metadata" xml:space="preserve">
+        <value>[red]サイドカーファイルの生成が中止されました；メタデータが不完全です。[/]</value>
+    </data>
+    <data name="Reading_sector_0_of_1_2" xml:space="preserve">
+    <value>[slateblue1]セクタ [lime]{0}[/] を [violet]{1}[/] から読取中 ([aqua]{2}[/])[/]</value>
+  </data>
+    <data name="Adding_CD_i_Ready_hole_from_LBA_0_to_1_inclusive" xml:space="preserve">
+    <value>[slateblue1][green]CD-i Ready[/] ホールを LBA [lime]{0}[/] から [violet]{1}[/] まで（含む）追加します。[/]</value>
+  </data>
+    <data name="Setting_speed_to_8x_for_audio_reading" xml:space="preserve">
+        <value>[slateblue1]オーディオ読み取りの速度を [teal]8x[/] に設定しています。[/]</value>
+    </data>
+    <data name="Setting_speed_to_MAX_for_data_reading" xml:space="preserve">
+        <value>[slateblue1]データ読み取りの速度を [teal]MAX[/] に設定しています[/]</value>
+    </data>
+    <data name="Setting_speed_to_0_x_for_data_reading" xml:space="preserve">
+        <value>[slateblue1]データ読み取りの速度を [teal]{0}x[/] に設定しています。[/]</value>
+    </data>
+    <data name="READ_error_0" xml:space="preserve">
+    <value>READ エラー:
+{0}</value>
+  </data>
+    <data name="Skipping_0_blocks_from_errored_block_1" xml:space="preserve">
+        <value>[slateblue1][violet]{0}[/] ブロックをエラーブロック [lime]{1}[/] からスキップしています。[/]</value>
+    </data>
+    <data name="Failed_crossing_into_Lead_Out" xml:space="preserve">
+        <value>[olive]リードアウトへのクロスに失敗しました、ダンプが正しくない可能性があります。[/]</value>
+    </data>
+    <data name="Raw_CD_dumping_requires_OmniDrive_or_Plextor" xml:space="preserve">
+    <value>[red]RAW CD ダンピングには OmniDrive ファームウェア搭載ドライブ、または Plextor の READ CD-DA コマンドでデータセクタがスクランブルされるか、READ CD でオーディオとして読むドライブが必要です。[/]</value>
+  </data>
+    <data name="Raw_CD_dumping_using_READ_CD" xml:space="preserve">
+    <value>[slateblue1]READ CD を使用してオーディオとして読み取り、スクランブルされたセクタをダンプしています。[/]</value>
+  </data>
+    <data name="Sectors_from_0_returned_from_cache_evicting" xml:space="preserve">
+    <value>[olive]{0} からのセクタがドライブキャッシュから復号されて返されました。キャッシュをクリアし再度読み取ります。[/]</value>
+  </data>
+    <data name="Raw_CD_dumping_using_Plextor_READ_CD_DA" xml:space="preserve">
+    <value>[slateblue1]Plextor の READ CD-DA コマンドを使用してスクランブルされたセクタをダンプしています。[/]</value>
+  </data>
+    <data name="Raw_CD_dumping_not_needed_no_data_tracks" xml:space="preserve">
+    <value>[olive]ディスクにデータトラックがなく、RAW ダンピングは不要です。[/]</value>
+  </data>
+    <data name="Could_not_get_tracks" xml:space="preserve">
+        <value>[red]トラックを取得できませんでした！[/]</value>
+    </data>
+    <data name="Drive_does_not_support_the_requested_subchannel_format_not_continuing" xml:space="preserve">
+        <value>[red]ドライブは要求されたサブチャンネル形式をサポートしていないため、続行しません...[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_subchannels_continuing" xml:space="preserve">
+        <value>[olive]出力フォーマットはサブチャンネルをサポートしていませんが、続行します...[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_subchannels_not_continuing" xml:space="preserve">
+        <value>[red]出力フォーマットはサブチャンネルをサポートしていないため、続行しません...[/]</value>
+    </data>
+    <data name="Checking_if_drive_supports_reading_without_subchannel" xml:space="preserve">
+        <value>[slateblue1]ドライブがサブチャンネルなしでの読み取りをサポートしているか確認中...[/]</value>
+    </data>
+    <data name="Drive_does_not_support_READ_CD_trying_SCSI_READ_commands" xml:space="preserve">
+        <value>[slateblue1]ドライブは [fuchsia]READ CD[/] をサポートしていません、[fuchsia]SCSI READ[/] コマンドを試みます...[/]</value>
+    </data>
+    <data name="Checking_if_drive_supports_READ_6" xml:space="preserve">
+        <value>[slateblue1][fuchsia]READ(6)[/] のサポートを確認中...[/]</value>
+    </data>
+    <data name="Checking_if_drive_supports_READ_10" xml:space="preserve">
+        <value>[slateblue1][fuchsia]READ(10)[/] のサポートを確認中...[/]</value>
+    </data>
+    <data name="Checking_if_drive_supports_READ_12" xml:space="preserve">
+        <value>[slateblue1][fuchsia]READ(12)[/] のサポートを確認中...[/]</value>
+    </data>
+    <data name="Checking_if_drive_supports_READ_16" xml:space="preserve">
+        <value>[slateblue1][fuchsia]READ(16)[/] のサポートを確認中...[/]</value>
+    </data>
+    <data name="Cannot_read_from_disc_not_continuing" xml:space="preserve">
+        <value>[red]ディスクから読み取れません、続行しません...[/]</value>
+    </data>
+    <data name="Drive_supports_READ_6" xml:space="preserve">
+        <value>[slateblue1][fuchsia]READ(6)[/] をサポートしています...[/]</value>
+    </data>
+    <data name="Drive_supports_READ_10" xml:space="preserve">
+        <value>[slateblue1][fuchsia]READ(10)[/] をサポートしています...[/]</value>
+    </data>
+    <data name="Drive_supports_READ_12" xml:space="preserve">
+        <value>[slateblue1][fuchsia]READ(12)[/] をサポートしています...[/]</value>
+    </data>
+    <data name="Drive_supports_READ_16" xml:space="preserve">
+        <value>[slateblue1][fuchsia]READ(16)[/] をサポートしています...[/]</value>
+    </data>
+    <data name="Drive_can_read_without_subchannel" xml:space="preserve">
+        <value>[slateblue1]ドライブはサブチャンネルなしで読み取れます...[/]</value>
+    </data>
+    <data name="Full_raw_subchannel_reading_supported" xml:space="preserve">
+        <value>[slateblue1]フル RAW サブチャンネル読み取りがサポートされています...[/]</value>
+    </data>
+    <data name="PQ_subchannel_reading_supported" xml:space="preserve">
+        <value>[slateblue1]PQサブチャンネルの読み取りがサポートされています...[/]</value>
+    </data>
+    <data name="WARNING_If_disc_says_CDG_CDEG_CDMIDI_dump_will_be_incorrect" xml:space="preserve">
+        <value>[olive][bold]警告:[/] If disc says [red]CD+G[/], [red]CD+EG[/], [red]CD-MIDI[/], [red]CD Graphics[/] or [red]CD Enhanced Graphics[/], dump will be incorrect![/]</value>
+    </data>
+    <data name="Drive_returns_subchannel_in_BCD" xml:space="preserve">
+        <value>[slateblue1]ドライブはサブチャンネルを[rosybrown]BCD[/]で返します...[/]</value>
+    </data>
+    <data name="Drive_does_not_returns_subchannel_in_BCD" xml:space="preserve">
+        <value>[slateblue1]ドライブはサブチャンネルを[rosybrown]BCD[/]で返しません...[/]</value>
+    </data>
+    <data name="Calculating_pregaps__can_take_some_time" xml:space="preserve">
+        <value>[slateblue1][italic]プレギャップ[/]を計算中です、[italic]時間がかかる場合があります[/]...[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_storing_raw_data_not_continuing" xml:space="preserve">
+        <value>[red]出力形式は生データの保存をサポートしていません。これによりデータが失われる可能性があります。続行しません...[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_storing_raw_data_continuing" xml:space="preserve">
+        <value>[olive]出力形式は生データの保存をサポートしていません。これによりデータが失われる可能性があります。続行します...[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_audio_tracks_cannot_continue" xml:space="preserve">
+        <value>[red]出力形式はオーディオトラックをサポートしていません、続行できません...[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_pregaps_not_continuing" xml:space="preserve">
+        <value>[red]出力形式はプレギャップをサポートしていません、これによりデータが失われる可能性があります、続行しません...[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_pregaps_continuing" xml:space="preserve">
+        <value>[olive]出力形式はプレギャップをサポートしていません、これによりデータが失われる可能性があります、続行します...[/]</value>
+    </data>
+    <data name="Cannot_dump_blank_media" xml:space="preserve">
+        <value>[red]空白メディアをダンプできません。[/]</value>
+    </data>
+    <data name="Could_not_process_resume_file_not_continuing" xml:space="preserve">
+        <value>[red]再開ファイルの処理に失敗しました、続行しません...[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_0_continuing" xml:space="preserve">
+        <value>[red]出力形式は[orange3]{0}[/]をサポートしていません、続行します...[/]</value>
+        <comment>{0} is media tag name</comment>
+    </data>
+    <data name="Output_format_does_not_support_0_not_continuing" xml:space="preserve">
+        <value>[red]出力形式は[orange3]{0}[/]をサポートしていません、続行しません...[/]</value>
+    </data>
+    <data name="Solving_lead_outs" xml:space="preserve">
+        <value>[slateblue1][italic]リードアウト[/]を解決中です...[/]</value>
+    </data>
+    <data name="Detecting_disc_type" xml:space="preserve">
+        <value>[slateblue1]ディスクタイプを検出しています...[/]</value>
+    </data>
+    <data name="Disc_contains_a_hidden_track" xml:space="preserve">
+        <value>[olive]ディスクに隠しトラックが含まれています...[/]</value>
+    </data>
+    <data name="Checking_mode_for_track_0" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] のモードをチェックしています...[/]</value>
+    </data>
+    <data name="Unable_to_guess_mode_for_track_0_continuing" xml:space="preserve">
+        <value>[olive]トラック [teal]{0}[/] のモードを推測できません、続行します...[/]</value>
+    </data>
+    <data name="Track_0_is_MODE1" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] は [green]MODE1[/]です[/]</value>
+    </data>
+    <data name="Track_0_is_MODE2" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] は [green]MODE2[/]です[/]</value>
+    </data>
+    <data name="Track_0_is_MODE2_FORM_2" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] は [green]MODE2 FORM 2[/]です[/]</value>
+    </data>
+    <data name="Track_0_is_MODE2_FORM_1" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] は [green]MODE2 FORM 1[/]です[/]</value>
+    </data>
+    <data name="Track_0_is_unknown_mode_1" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] は未知のモード [teal]{1}[/]です[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_more_than_1_track_not_continuing" xml:space="preserve">
+        <value>[red]出力形式は1つ以上のトラックをサポートしていません、続行しません...[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_audio_tracks_not_continuing" xml:space="preserve">
+        <value>[red]出力形式はオーディオトラックをサポートしていません、続行しません...[/]</value>
+    </data>
+    <data name="Output_format_only_supports_MODE_1_tracks_not_continuing" xml:space="preserve">
+        <value>[red]出力形式はMODE 1 トラックのみをサポートしています、続行しません...[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_CD_first_track_pregap_continuing" xml:space="preserve">
+        <value>[olive]出力形式はCDの最初のトラックのプレギャップをサポートしていません、続行します...[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_CD_first_track_pregap_not_continuing" xml:space="preserve">
+        <value>[red]出力形式はCDの最初のトラックのプレギャップをサポートしていません、続行しません..[/]</value>
+    </data>
+    <data name="Device_error_0_trying_to_guess_ideal_transfer_length" xml:space="preserve">
+    <value>デバイスエラー {0}:理想的な転送長さを推測しています。</value>
+  </data>
+    <data name="Block_0_is_unreadable_probing_with_block_1" xml:space="preserve">
+    <value>ブロック {0} は読み取れません。代わりにブロック {1} を使用してメディアをプローブします。</value>
+  </data>
+    <data name="Reading_0_sectors_at_a_time" xml:space="preserve">
+    <value>[slateblue1]一度に [violet]{0}[/] セクタを読み取ります。[/]</value>
+  </data>
+    <data name="Device_reports_0_blocks_1_bytes" xml:space="preserve">
+        <value>[slateblue1]デバイスは [violet]{0}[/] ブロック（[lime]{1}[/] バイト）と報告します。[/]</value>
+    </data>
+    <data name="Device_can_read_0_blocks_at_a_time" xml:space="preserve">
+        <value>[slateblue1]デバイスは一度に [violet]{0}[/] ブロックを読み取れます。[/]</value>
+    </data>
+    <data name="Device_reports_0_bytes_per_logical_block" xml:space="preserve">
+        <value>[slateblue1]デバイスは論理ブロックあたり [lime]{0}[/] バイトと報告します。[/]</value>
+    </data>
+    <data name="SCSI_device_type_0" xml:space="preserve">
+        <value>[slateblue1]SCSI デバイスタイプ: [italic][rosybrown]{0}[/][/].[/]</value>
+    </data>
+    <data name="Media_identified_as_0" xml:space="preserve">
+        <value>[slateblue1]メディアは [fuchsia]{0}[/] と識別されました。[/]</value>
+    </data>
+    <data name="Error_creating_output_image_not_continuing" xml:space="preserve">
+        <value>[red]出力イメージの作成エラー、続行しません。[/]</value>
+    </data>
+    <data name="Error_sending_tracks_to_output_image_not_continuing" xml:space="preserve">
+        <value>[red]トラックを出力イメージに送信する際のエラー、続行しません。[/]</value>
+    </data>
+    <data name="Creating_subchannel_log_in_0" xml:space="preserve">
+        <value>[slateblue1]サブチャンネルログを作成中[/] [green]{0}[/]</value>
+    </data>
+    <data name="Setting_flags_for_track_0" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] のフラグを設定しています...[/]</value>
+    </data>
+    <data name="Found_Media_Catalogue_Number_0" xml:space="preserve">
+        <value>[slateblue1]メディアカタログ番号が見つかりました:[/] [italic][teal]{0}[/][/]</value>
+    </data>
+    <data name="Found_ISRC_for_track_0_1" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] の ISRC が見つかりました:[/] [italic][navy]{1}[/][/]</value>
+    </data>
+    <data name="Resuming_from_block_0" xml:space="preserve">
+        <value>[slateblue1]ブロック [lime]{0}[/] から再開します。[/]</value>
+    </data>
+    <data name="Track_0_starts_at_LBA_1_and_ends_at_LBA_2" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] は LBA [lime]{1}[/] で開始し、LBA [lime]{2}[/] で終了します。[/]</value>
+    </data>
+    <data name="No_audio_tracks_disabling_offset_fix" xml:space="preserve">
+        <value>[green]オーディオトラックがありません。オフセット補正を無効にします。[/]</value>
+    </data>
+    <data name="READ_CD_command_is_not_supported_disabling_offset_fix_Dump_may_not_be_correct" xml:space="preserve">
+        <value>[olive]READ CD コマンドはサポートされていません。オフセット補正を無効にします。ダンプが正しくない可能性があります。[/]</value>
+    </data>
+    <data name="There_are_audio_tracks_and_offset_fixing_is_disabled_dump_may_not_be_correct" xml:space="preserve">
+        <value>[olive]オーディオトラックがあり、オフセット補正が無効です。ダンプが正しくない可能性があります。[/]</value>
+    </data>
+    <data name="Dump_may_not_be_correct" xml:space="preserve">
+        <value>[olive]ダンプが正しくない可能性があります。[/]</value>
+    </data>
+    <data name="Disc_write_offset_is_unknown_dump_may_not_be_correct" xml:space="preserve">
+        <value>[olive]ディスク書き込みオフセットが不明です。ダンプが正しくない可能性があります。[/]</value>
+    </data>
+    <data name="Combined_disc_and_drive_offset_are_0_bytes_1_samples" xml:space="preserve">
+        <value>[slateblue1]ディスクとドライブの合計オフセットは [lime]{0}[/] バイト（[teal]{1}[/] サンプル）です。[/]</value>
+    </data>
+    <data name="Disc_offset_is_0_bytes_1_samples" xml:space="preserve">
+        <value>[slateblue1]ディスクオフセットは [lime]{0}[/] バイト（[teal]{1}[/] サンプル）です。[/]</value>
+    </data>
+    <data name="Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors" xml:space="preserve">
+        <value>[red]ダンプするには [green]CD-i Ready[/] が出力イメージ形式でロングセクタをサポートしている必要があります。[/]</value>
+    </data>
+    <data name="Dumping_CD_i_Ready_requires_the_drive_to_support_the_READ_CD_command" xml:space="preserve">
+        <value>[red]ダンプするには [green]CD-i Ready[/] がドライブで [fuchsia]READ CD[/] コマンドをサポートしている必要があります。[/]</value>
+    </data>
+    <data name="Enabling_skipping_CD_i_Ready_hole_because_drive_returns_data_as_audio" xml:space="preserve">
+        <value>[olive]ドライブがデータをオーディオとして返すため、CD-i Ready のホールスキップを有効にしています。[/]</value>
+    </data>
+    <data name="There_will_be_thousand_of_errors_between_track_0_and_track_1_that_is_normal_and_you_can_ignore_them"
+          xml:space="preserve">
+        <value>[olive]トラック0とトラック1の間に千件程度のエラーが発生しますが、これは正常で無視して構いません。[/]</value>
+    </data>
+    <data name="Dump_finished_in_0" xml:space="preserve">
+        <value>[slateblue1]ダンプが [aqua]{0}[/] で完了しました。[/]</value>
+    </data>
+    <data name="Average_dump_speed_0" xml:space="preserve">
+        <value>[slateblue1]平均ダンプ速度: [aqua]{0}[/][/]</value>
+    </data>
+    <data name="Average_write_speed_0" xml:space="preserve">
+        <value>[slateblue1]平均書き込み速度: [aqua]{0}[/][/]</value>
+    </data>
+    <data name="Error_Tag_type_0_is_null_skipping" xml:space="preserve">
+    <value>エラー: タグタイプ {0} が null です。スキップします...</value>
+  </data>
+    <data name="Cannot_write_tag_0" xml:space="preserve">
+    <value>タグ {0} を書き込めません。</value>
+  </data>
+    <data name="Sector_0_could_not_be_read" xml:space="preserve">
+    <value>[red]セクタ [teal]{0}[/] を読み取れませんでした。[/]</value>
+  </data>
+    <data name="Setting_ISRC_for_track_0_to_1" xml:space="preserve">
+        <value>[slateblue1][italic]ISRC[/] をトラック [teal]{0}[/] に設定、[italic][navy]{1}[/][/][/]</value>
+    </data>
+    <data name="Setting_disc_Media_Catalogue_Number_to_0" xml:space="preserve">
+        <value>[slateblue1]ディスク メディア カタログ番号を [teal]{0}[/] に設定しました。[/]</value>
+    </data>
+    <data name="Closing_output_file" xml:space="preserve">
+        <value>[slateblue1]出力ファイルを閉じています。[/]</value>
+    </data>
+    <data name="Closed_in_0" xml:space="preserve">
+        <value>[slateblue1][aqua]{0}[/] にて閉じました。[/]</value>
+    </data>
+    <data name="Took_a_total_of_0_1_processing_commands_2_checksumming_3_writing_4_closing" xml:space="preserve">
+        <value>[slateblue1]合計 [aqua]{0}[/] (コマンド処理 [aqua]{1}[/]、チェックサム計算 [aqua]{2}[/]、書き込み [aqua]{3}[/]、閉鎖 [aqua]{4}[/]) にかかりました。[/]</value>
+    </data>
+    <data name="_0_subchannels_could_not_be_read" xml:space="preserve">
+        <value>[maroon][teal]{0}[/] サブチャンネルを読み取れませんでした。[/]</value>
+    </data>
+    <data name="Sending_MODE_SELECT_to_drive_return_damaged_blocks" xml:space="preserve">
+        <value>[slateblue1][fuchsia]MODE SELECT[/] をドライブに送信（損傷ブロックを返す）。[/]</value>
+    </data>
+    <data name="Drive_did_not_accept_MODE_SELECT_command_for_persistent_error_reading" xml:space="preserve">
+        <value>[olive]ドライブが永続エラー読み取り用の [fuchsia]MODE SELECT[/] コマンドを受け付けませんでした。別のドライブをお試しください。[/]</value>
+    </data>
+    <data name="Retrying_sector_0_pass_1_recovering_partial_data_forward" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] を再試行、パス [teal]{1}[/]、部分データを復元中、[italic]forward[/][/]</value>
+    </data>
+    <data name="Retrying_sector_0_pass_1_forward" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] を再試行、パス [teal]{1}[/]、[italic]forward[/][/]</value>
+    </data>
+    <data name="Retrying_sector_0_pass_1_recovering_partial_data_reverse" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] を再試行、パス [teal]{1}[/]、部分データを復元中、[italic]reverse[/][/]</value>
+    </data>
+    <data name="Retrying_sector_0_pass_1_reverse" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] を再試行、パス [teal]{1}[/]、[italic]reverse[/][/]</value>
+    </data>
+    <data name="Correctly_retried_sector_0_in_pass_1" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] の再試行に成功（パス [teal]{1}[/]）。[/]</value>
+    </data>
+    <data name="Sending_MODE_SELECT_to_drive_ignore_error_correction" xml:space="preserve">
+    <value>MODE SELECT をドライブに送信（エラー訂正を無視）。</value>
+  </data>
+    <data name="Trying_to_get_partial_data_for_sector_0" xml:space="preserve">
+    <value>セクタ {0} の部分データ取得を試行中</value>
+  </data>
+    <data name="Got_partial_data_for_sector_0_in_pass_1" xml:space="preserve">
+    <value>セクタ {0} の部分データをパス {1} で取得しました。</value>
+  </data>
+    <data name="Sending_MODE_SELECT_to_drive_return_device_to_previous_status" xml:space="preserve">
+        <value>[slateblue1][fuchsia]MODE SELECT[/] をドライブに送信（デバイスを以前の状態に戻す）。[/]</value>
+    </data>
+    <data name="Retrying_sector_0_subchannel_pass_1_forward" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] のサブチャンネルを再試行、パス [teal]{1}[/]、[italic]forward[/][/]</value>
+    </data>
+    <data name="Retrying_sector_0_subchannel_pass_1_reverse" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] のサブチャンネルを再試行、パス [teal]{1}[/]、[italic]reverse[/][/]</value>
+    </data>
+    <data name="Correctly_retried_sector_0_subchannel_in_pass_1" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] のサブチャンネルの再試行に成功（パス [teal]{1}[/]）。[/]</value>
+    </data>
+    <data name="Reading_lead_outs" xml:space="preserve">
+    <value>[slateblue1]リードアウトを読み取っています。[/]</value>
+  </data>
+    <data name="Reading_sector_0_at_lead_out_1" xml:space="preserve">
+    <value>[slateblue1]リードアウトでセクタ [lime]{0}[/] を読み取り中（[aqua]{1}[/]）。[/]</value>
+  </data>
+    <data name="Reading_first_track_pregap" xml:space="preserve">
+        <value>[slateblue1]最初のトラックのプレギャップを読み取っています。[/]</value>
+    </data>
+    <data name="Trying_to_read_first_track_pregap_sector_0_1" xml:space="preserve">
+        <value>[slateblue1]最初のトラックプレギャップセクタ [lime]{0}[/] を読み取り中（[aqua]{1}[/]）。[/]</value>
+    </data>
+    <data name="Got_0_first_track_pregap_sectors" xml:space="preserve">
+        <value>[slateblue1][violet]{0}[/] 個の最初のトラックプレギャップセクタを取得しました。[/]</value>
+    </data>
+    <data name="Subchannel_is_BCD" xml:space="preserve">
+    <value>サブチャンネルは BCD です</value>
+  </data>
+    <data name="Subchannel_is_not_BCD" xml:space="preserve">
+    <value>サブチャンネルは BCD ではありません</value>
+  </data>
+    <data name="Could_not_detect_drive_subchannel_BCD" xml:space="preserve">
+    <value>ドライブのサブチャンネル BCD を検出できませんでした</value>
+  </data>
+    <data name="Could_not_detect_if_drive_subchannel_is_BCD_or_not_pregaps_could_not_be_calculated_dump_may_be_incorrect"
+          xml:space="preserve">
+    <value>ドライブのサブチャンネルがBCDかどうか検出できず、プレギャップを計算できませんでした。ダンプが正しくない可能性があります...</value>
+  </data>
+    <data name="Skipping_track_0" xml:space="preserve">
+    <value>トラック {0} をスキップします</value>
+  </data>
+    <data name="Skipping_track_0_due_to_Plextor_firmware_bug" xml:space="preserve">
+    <value>Plextor ファームウェアのバグによりトラック {0} をスキップします</value>
+  </data>
+    <data name="Track_0" xml:space="preserve">
+    <value>トラック {0}</value>
+  </data>
+    <data name="LBA_0_Try_1_Sense_2" xml:space="preserve">
+    <value>LBA: {0}, 試行 {1}, センス {2}</value>
+        <comment>{0} is LBA number, {1} is try number, {2} is error message</comment>
+  </data>
+    <data name="LBA_0_Try_1_Sense_2_Q_3_4_5_6_7_8_9_10_11_12_CRC_13_14_Calculated_CRC_15_16" xml:space="preserve">
+    <value>LBA: {0}, 試行 {1}, センス {2}, Q: {3:X2} {4:X2} {5:X2} {6:X2} {7:X2} {8:X2} {9:X2} {10:X2} {11:X2} {12:X2} CRC 0x{13:X2}{14:X2}, Calculated CRC: 0x{15:X2}{16:X2}</value>
+        <comment>0 is LBA number, 1 is try number, 2 is sense message, 3 to 12 are Q subchannel hex values, 13 to 16 are CRC hex values</comment>
+  </data>
+    <data name="LBA_0_Try_1_Sense_2_Q_FIXED_3_4_5_6_7_8_9_10_11_12_CRC_13_14_Calculated_CRC_15_16" xml:space="preserve">
+    <value>LBA: {0}, 試行 {1}, センス {2}, Q（FIXED）: {3:X2} {4:X2} {5:X2} {6:X2} {7:X2} {8:X2} {9:X2} {10:X2} {11:X2} {12:X2} CRC 0x{13:X2}{14:X2}, Calculated CRC: 0x{15:X2}{16:X2}</value>
+        <comment>0 is LBA number, 1 is try number, 2 is sense message, 3 to 12 are Q subchannel hex values, 13 to 16 are CRC hex values</comment>
+  </data>
+    <data name="Could_not_read_subchannel_for_this_track_supposing_hundred_fifty_sectors" xml:space="preserve">
+    <value>このトラックのサブチャンネルを読み取れませんでした。150 セクタと仮定します。</value>
+  </data>
+    <data name="Could_not_read_subchannel_for_this_track_supposing_0_sectors" xml:space="preserve">
+    <value>このトラックのサブチャンネルを読み取れませんでした。{0} セクタと仮定します。</value>
+  </data>
+    <data name="Could_not_read_subchannel_for_sector_0" xml:space="preserve">
+    <value>セクタ {0} のサブチャンネルを読み取れませんでした</value>
+  </data>
+    <data name="Could_not_get_correct_subchannel_for_sector_0" xml:space="preserve">
+    <value>セクタ {0} の正しいサブチャンネルを取得できませんでした</value>
+  </data>
+    <data name="All_Q_empty_for_LBA_0" xml:space="preserve">
+    <value>LBA {0} のすべての Q が空です</value>
+  </data>
+    <data name="Invalid_Q_position_for_LBA_0_got_1" xml:space="preserve">
+    <value>LBA {0} の Q 位置が無効です。取得値は {1}</value>
+  </data>
+    <data name="Pregap_for_track_0_1" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] のプレギャップ: [violet]{1}[/][/]</value>
+    </data>
+    <data name="Track_0_pregap_is_1_sectors" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] のプレギャップは [violet]{1}[/] セクタです[/]</value>
+    </data>
+    <data name="_0_sectors_at_the_end_of_the_disc_are_unreadable" xml:space="preserve">
+        <value>[olive][green]{0}[/] セクタがディスクの末尾で読み取れません。これは CD-R(W) ディスクでは通常で、これらのセクタは録音ソフトウェアにより記録プロセスの一部として作成されます。空のセクタは生成されイメージに保存されます。[/]</value>
+    </data>
+    <data name="Checking_if_drive_supports_full_raw_subchannel_reading" xml:space="preserve">
+        <value>[slateblue1]ドライブがフル RAW サブチャンネル読み取りをサポートしているか確認しています...[/]</value>
+    </data>
+    <data name="Checking_if_drive_supports_PQ_subchannel_reading" xml:space="preserve">
+        <value>[slateblue1]ドライブが PQ サブチャンネル読み取りをサポートしているか確認しています...[/]</value>
+    </data>
+    <data name="Reading_ATIP" xml:space="preserve">
+        <value>[slateblue1][italic]ATIP[/] を読み取っています[/]</value>
+    </data>
+    <data name="Reading_Disc_Information" xml:space="preserve">
+        <value>[slateblue1][italic]Disc Information[/] を読み取っています。[/]</value>
+    </data>
+    <data name="Reading_PMA" xml:space="preserve">
+        <value>[slateblue1][italic]PMA[/] を読み取っています[/]</value>
+    </data>
+    <data name="Reading_Session_Information" xml:space="preserve">
+        <value>[slateblue1][italic]Session Information[/] を読み取っています[/]</value>
+    </data>
+    <data name="Reading_CD_Text_from_Lead_In" xml:space="preserve">
+        <value>[slateblue1][italic]CD-Text from Lead-In[/] を読み取っています[/]</value>
+    </data>
+    <data name="Reading_full_TOC" xml:space="preserve">
+        <value>[slateblue1][italic]full TOC[/] を読み取っています[/]</value>
+    </data>
+    <data name="Building_track_map" xml:space="preserve">
+        <value>[slateblue1]トラックマップを構築しています...[/]</value>
+    </data>
+    <data name="Cannot_read_RAW_TOC_requesting_processed_one" xml:space="preserve">
+        <value>[red][italic]RAW TOC[/] を読み取れません、処理済みのものを要求しています...[/]</value>
+    </data>
+    <data name="Could_not_read_TOC_if_you_want_to_continue_use_force_and_will_try_from_LBA_0_to_360000"
+          xml:space="preserve">
+        <value>[red]TOC を読み取れませんでした。続行する場合は force オプションを使用してください。LBA [lime]0[/] から [lime]360000[/] まで試みます...[/]</value>
+    </data>
+    <data name="No_tracks_found_adding_a_single_track_from_zero_to_Lead_Out" xml:space="preserve">
+        <value>[red]トラックが見つかりません。トラックを一つ、[lime]0[/] から [italic]Lead-Out[/] まで追加します[/]</value>
+    </data>
+    <data name="Could_not_find_Lead_Out_if_you_want_to_continue_use_force_option" xml:space="preserve">
+        <value>[red][italic]Lead-Out[/] が見つかりませんでした。続行する場合は force オプションを使用し、[lime]360000[/] セクタまで続行します...[/]</value>
+    </data>
+    <data name="WARNING_Could_not_find_Lead_Out_start_will_try_to_read_up_to" xml:space="preserve">
+        <value>[olive][bold]WARNING:[/] [italic]Lead-Out[/] の開始位置が見つかりませんでした。最大 [violet]360000[/] セクタまで読み取りますが、途中で失敗する可能性があります...[/]</value>
+    </data>
+    <data name="Trimming_skipped_sectors" xml:space="preserve">
+        <value>[slateblue1]スキップされたセクタをトリミング[/]</value>
+    </data>
+    <data name="Trimming_sector_0" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] をトリミング[/]</value>
+    </data>
+    <data name="Trimming_finished_in_0" xml:space="preserve">
+        <value>[slateblue1]トリミング完了 時間 [aqua]{0}[/].[/]</value>
+    </data>
+    <data name="Could_not_read" xml:space="preserve">
+        <value>[red]読み取りできませんでした..[/].</value>
+    </data>
+    <data name="Retrode_partition_not_recognized_not_dumping" xml:space="preserve">
+        <value>[red]Retrode パーティションが認識されず、ダンプしません...[/]</value>
+    </data>
+    <data name="Reading_root_directory_in_sector_0" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] のルートディレクトリを読み取り中...[/]</value>
+    </data>
+    <data name="No_cartridge_found_not_dumping" xml:space="preserve">
+        <value>[red]カートリッジが見つかりません、ダンプしません...[/]</value>
+    </data>
+    <data name="The_specified_format_does_not_support_the_inserted_cartridge" xml:space="preserve">
+        <value>[red]指定されたフォーマットは挿入されたカートリッジをサポートしていません...[/]</value>
+    </data>
+    <data name="Error_0_creating_output_image_not_continuing" xml:space="preserve">
+    <value>エラー {0} 出力イメージ作成中、続行できません。</value>
+  </data>
+    <data name="Reading_byte_0_of_1_2" xml:space="preserve">
+        <value>[slateblue1]バイト [lime]{0}[/] / [violet]{1}[/] ([aqua]{2}[/]) を読み取り中[/]</value>
+    </data>
+    <data name="Skipping_0_bytes_from_errored_byte_1" xml:space="preserve">
+        <value>[slateblue1][violet]{0}[/] バイトをエラーが発生したバイト [lime]{1}[/] からスキップしました。[/]</value>
+    </data>
+    <data name="Image_is_not_writable_aborting" xml:space="preserve">
+        <value>[red]イメージは書き込み不可です、終了します...[/]</value>
+    </data>
+    <data name="Cannot_write_retried_sector_0_no_writable_output_image" xml:space="preserve">
+        <value>[red]リトライしたセクタ [lime]{0}[/] に書き込めません: 出力が書き込み可能なイメージではありません。[/]</value>
+    </data>
+    <data name="Could_not_detect_capacity" xml:space="preserve">
+        <value>[red]容量を検出できませんでした...[/]</value>
+    </data>
+    <data name="ERROR_Unable_to_read_medium_or_empty_medium_present" xml:space="preserve">
+        <value>[red]ERROR: メディアの読み取りに失敗するか、空のメディアが挿入されています...[/]</value>
+    </data>
+    <data name="Unable_to_read_medium_or_empty_medium_present" xml:space="preserve">
+        <value>[red]メディアを読み取れないか、空のメディアが存在します...[/]</value>
+    </data>
+    <data name="Media_detected_as_MemoryStick_Pro_Duo" xml:space="preserve">
+        <value>[slateblue1]メディア検出: [fuchsia]MemoryStick Pro Duo[/]...[/]</value>
+    </data>
+    <data name="Media_detected_as_MemoryStick_Duo" xml:space="preserve">
+        <value>[slateblue1]メディア検出: [fuchsia]MemoryStick Duo[/]...[/]</value>
+    </data>
+    <data name="Correctly_retried_block_0_in_pass_1" xml:space="preserve">
+        <value>[slateblue1]ブロック [lime]{0}[/] をパス [teal]{1}[/] で正しくリトライしました。[/]</value>
+    </data>
+    <data name="Creating_sidecar" xml:space="preserve">
+        <value>[slateblue1]サイドカーを作成中。[/]</value>
+    </data>
+    <data name="Error_0_opening_created_image" xml:space="preserve">
+        <value>[red]エラー [orange3]{0}[/] 作成されたイメージのオープン中。[/]</value>
+    </data>
+    <data name="Sidecar_created_in_0" xml:space="preserve">
+        <value>[slateblue1]サイドカーが [aqua]{0}[/] に作成されました。[/]</value>
+    </data>
+    <data name="Average_checksum_speed_0" xml:space="preserve">
+        <value>[slateblue1]平均チェックサム速度: [aqua]{0}[/][/]</value>
+    </data>
+    <data name="Found_filesystem_0_at_sector_1" xml:space="preserve">
+        <value>[slateblue1]ファイルシステム [green]{0}[/] をセクタ [lime]{1}[/] で検出[/]</value>
+    </data>
+    <data name="Selected_output_format_does_not_support_MemoryStick_Duo_or_UMD_cannot_dump" xml:space="preserve">
+        <value>[red]選択された出力フォーマットは MemoryStick Duo または UMD をサポートしていません、ダンプできません...[/]</value>
+    </data>
+    <data name="Checking_if_media_is_UMD_or_MemoryStick" xml:space="preserve">
+        <value>[slateblue1]メディアが UMD か MemoryStick かを確認中...[/]</value>
+    </data>
+    <data name="Could_not_get_MODE_SENSE" xml:space="preserve">
+        <value>[red]MODE SENSE を取得できませんでした...[/]</value>
+    </data>
+    <data name="Could_not_decode_MODE_SENSE" xml:space="preserve">
+        <value>[red]MODE SENSE のデコードに失敗しました...[/]</value>
+    </data>
+    <data name="FAT_starts_at_sector_0_and_runs_for_1_sectors" xml:space="preserve">
+        <value>[slateblue1]FAT はセクタ [lime]{0}[/] で開始し、[violet]{1}[/] セクタ続きます...[/]</value>
+    </data>
+    <data name="Reading_FAT" xml:space="preserve">
+        <value>[slateblue1]FAT を読み取り中...[/]</value>
+    </data>
+    <data name="Traversing_FAT" xml:space="preserve">
+        <value>[slateblue1]FAT を走査中...[/]</value>
+    </data>
+    <data name="The_specified_image_format_cannot_represent_optical_discs" xml:space="preserve">
+        <value>[red]指定されたイメージ形式は光学ディスクを表現できません。[/]</value>
+    </data>
+    <data name="Device_reports_0_bytes_per_physical_block" xml:space="preserve">
+        <value>[slateblue1]デバイスは物理ブロックあたり [lime]{0}[/] バイトと報告しています。[/]</value>
+    </data>
+    <data name="Media_part_number_is_0" xml:space="preserve">
+        <value>[slateblue1]メディアのパート番号は [green]{0}[/] です。[/]</value>
+    </data>
+    <data name="Error_retrieving_CMI_for_sector_0" xml:space="preserve">
+    <value>セクタ {0} の CMI 取得エラー</value>
+  </data>
+    <data name="Error_retrieving_title_key_for_sector_0" xml:space="preserve">
+    <value>セクタ {0} のタイトルキー取得エラー</value>
+  </data>
+    <data name="INSITE_floptical_drives_get_crazy_on_the_SCSI_bus_when_an_error_is_found" xml:space="preserve">
+    <value>エラーが検出されると INSITE フロプティカルドライブは SCSI バス上で異常動作し、コンピュータを再起動するか SCSI バスを適切にリセットできるよう停止します。</value>
+  </data>
+    <data name="Initializing_reader" xml:space="preserve">
+        <value>[slateblue1]リーダーを初期化しています。[/]</value>
+    </data>
+    <data name="Requesting_MODE_SENSE_10" xml:space="preserve">
+        <value>[slateblue1][fuchsia]MODE SENSE (10)[/] を要求しています。[/]</value>
+    </data>
+    <data name="Requesting_MODE_SENSE_6" xml:space="preserve">
+        <value>[slateblue1][fuchsia]MODE SENSE (6)[/] を要求しています。[/]</value>
+    </data>
+    <data name="MiniDisc_albums_NetMD_discs_or_user_written_audio_MiniDisc_cannot_be_dumped" xml:space="preserve">
+        <value>[red]MiniDisc アルバム、NetMD ディスク、またはユーザーが書き込んだオーディオ MiniDisc はダンプできません。[/]</value>
+    </data>
+    <data name="ERROR_Cannot_find_correct_read_command_0" xml:space="preserve">
+        <value>[red]エラー: 正しい読み取りコマンドが見つかりません: {0}。[/]</value>
+    </data>
+    <data name="Unable_to_read_medium" xml:space="preserve">
+    <value>メディアを読み取れません。</value>
+  </data>
+    <data name="ERROR_Cannot_get_blocks_to_read_0" xml:space="preserve">
+        <value>[red]エラー: 読み取るブロック数を取得できません: {0}。[/]</value>
+    </data>
+    <data name="SCSI_medium_type_0" xml:space="preserve">
+        <value>[slateblue1]SCSI メディアタイプ: [teal]{0}[/]。[/]</value>
+    </data>
+    <data name="SCSI_density_type_0" xml:space="preserve">
+        <value>[slateblue1]SCSI 密度タイプ: [teal]{0}[/]。[/]</value>
+    </data>
+    <data name="SCSI_floppy_mode_page_present_0" xml:space="preserve">
+        <value>[slateblue1]SCSI フロッピーモードページの有無: [rosybrown]{0}[/]。[/]</value>
+    </data>
+    <data name="Device_doesnt_seem_capable_of_reading_raw_data_from_media" xml:space="preserve">
+        <value>[red]デバイスはメディアから生データを読み取る能力がないようです。[/]</value>
+    </data>
+    <data name="Device_is_capable_of_reading_raw_data_but_Ive_been_unable_to_guess_correct_sector_size"
+          xml:space="preserve">
+    <value>デバイスは生データの読み取りが可能ですが、正しいセクタサイズを推測できませんでした。</value>
+  </data>
+    <data name="If_you_want_to_continue_reading_cooked_data_when_raw_is_not_available_use_the_force_option"
+          xml:space="preserve">
+    <value>続行しません。生データが利用不可の場合に加工済みデータの読み取りを継続したい場合は force オプションを使用してください。</value>
+  </data>
+    <data name="Continuing_dumping_cooked_data" xml:space="preserve">
+    <value>加工済みデータのダンプを継続します。</value>
+  </data>
+    <data name="Reading_0_raw_bytes_1_cooked_bytes_per_sector" xml:space="preserve">
+        <value>[slateblue1][lime]{0}[/] バイトの生データ ([lime]{1}[/] バイトの加工済みデータ) をセクタごとに読み取っています。[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_0" xml:space="preserve">
+        <value>[red]出力形式は [orange3]{0}[/] をサポートしていません。[/]</value>
+    </data>
+    <data name="Several_media_tags_not_supported_continuing" xml:space="preserve">
+        <value>[olive]いくつかのメディアタグがサポートされていません、続行します...[/]</value>
+    </data>
+    <data name="Several_media_tags_not_supported_not_continuing" xml:space="preserve">
+        <value>[red]いくつかのメディアタグがサポートされていないため、続行しません...[/]</value>
+    </data>
+    <data name="Image_does_not_support_multiple_sessions_in_non_Compact_Disc_dumps_continuing" xml:space="preserve">
+        <value>[olive]イメージは非 Compact Disc ダンプで複数セッションをサポートしていません、続行します...[/]</value>
+    </data>
+    <data name="Image_does_not_support_multiple_sessions_in_non_Compact_Disc_dumps_not_continuing" xml:space="preserve">
+        <value>[red]イメージは非 Compact Disc ダンプで複数セッションをサポートしていないため、続行しません...[/]</value>
+    </data>
+    <data name="Image_does_not_support_multiple_tracks_in_non_Compact_Disc_dumps_continuing" xml:space="preserve">
+        <value>[olive]イメージは非 Compact Disc ダンプで複数トラックをサポートしていません、続行します...[/]</value>
+    </data>
+    <data name="Image_does_not_support_multiple_tracks_in_non_Compact_Disc_dumps_not_continuing" xml:space="preserve">
+        <value>[red]イメージは非 Compact Disc ダンプで複数トラックをサポートしていないため、続行しません...[/]</value>
+    </data>
+    <data name="Setting_geometry_to_0_cylinders_1_heads_2_sectors_per_track" xml:space="preserve">
+        <value>[slateblue1]ジオメトリをシリンダー [lime]{0}[/] 本、ヘッド [lime]{1}[/] 本、トラックあたりセクタ [lime]{2}[/] に設定しています。[/]</value>
+    </data>
+    <data name="Creating_single_track_as_could_not_retrieve_track_list_from_drive" xml:space="preserve">
+        <value>[olive]ドライブからトラックリストを取得できなかったため、単一のトラックを作成しています。[/]</value>
+    </data>
+    <data name="Setting_speed_to_MAX" xml:space="preserve">
+        <value>[slateblue1]速度を[teal]MAX[/]に設定しています。[/]</value>
+    </data>
+    <data name="Setting_speed_to_0_x" xml:space="preserve">
+        <value>[slateblue1]速度を[teal]{0}x[/]に設定しています。[/]</value>
+    </data>
+    <data name="Title_keys_dumping_is_enabled_This_will_be_very_slow" xml:space="preserve">
+        <value>[olive]タイトルキーのダンプが有効です。これには非常に時間がかかります。[/]</value>
+    </data>
+    <data name="Reading_USB_descriptors" xml:space="preserve">
+        <value>[slateblue1]USBデスクリプタを読み取っています。[/]</value>
+    </data>
+    <data name="Cannot_write_USB_descriptors" xml:space="preserve">
+    <value>USBデスクリプタを書き込むことができません。</value>
+  </data>
+    <data name="Requesting_ATAPI_IDENTIFY_PACKET_DEVICE" xml:space="preserve">
+        <value>[slateblue1][fuchsia]ATAPI IDENTIFY PACKET DEVICE[/]を要求しています。[/]</value>
+    </data>
+    <data name="Cannot_write_ATAPI_IDENTIFY_PACKET_DEVICE" xml:space="preserve">
+    <value>ATAPI IDENTIFY PACKET DEVICEを書き込むことができません。</value>
+  </data>
+    <data name="Requesting_SCSI_INQUIRY" xml:space="preserve">
+        <value>[slateblue1][fuchsia]SCSI INQUIRY[/]を要求しています。[/]</value>
+    </data>
+    <data name="Cannot_write_SCSI_INQUIRY" xml:space="preserve">
+    <value>SCSI INQUIRYを書き込むことができません。</value>
+  </data>
+    <data name="Cannot_write_SCSI_MODE_SENSE_10" xml:space="preserve">
+    <value>SCSI MODE SENSE (10)を書き込むことができません。</value>
+  </data>
+    <data name="Cannot_write_SCSI_MODE_SENSE_6" xml:space="preserve">
+    <value>SCSI MODE SENSE (6)を書き込むことができません。</value>
+  </data>
+    <data name="Found_blank_block_0_in_pass_1" xml:space="preserve">
+    <value>パス{1}で空白ブロック{0}が見つかりました。</value>
+  </data>
+    <data name="Retrying_title_key_0_pass_1_forward" xml:space="preserve">
+        <value>[slateblue1]タイトルキー [lime]{0}[/] を再試行、パス [teal]{1}[/]、[italic]前方[/][/]</value>
+    </data>
+    <data name="Retrying_title_key_0_pass_1_reverse" xml:space="preserve">
+        <value>[slateblue1]タイトルキー [lime]{0}[/] を再試行、パス [teal]{1}[/]、[italic]逆方向[/][/]</value>
+    </data>
+    <data name="Correctly_retried_title_key_0_in_pass_1" xml:space="preserve">
+        <value>[slateblue1]タイトルキー [lime]{0}[/] をパス [teal]{1}[/] で正しく再試行しました。[/]</value>
+    </data>
+    <data name="The_current_environment_doesn_t_support_the_medium_scan_command" xml:space="preserve">
+    <value>現在の環境は MEDIUM SCAN コマンドをサポートしていません。ダンプには通常よりかなり時間がかかります。</value>
+  </data>
+    <data name="MEDIUM_SCAN_github_plead_message" xml:space="preserve">
+    <value>Github でこのデバイスのメーカーとモデル、使用している OS の名前とバージョン、および以下のメッセージを添えてバグレポートを作成してください: This environment correctly supports MEDIUM SCAN command.</value>
+  </data>
+    <data name="Scanning_for_0_written_blocks_starting_in_block_1" xml:space="preserve">
+    <value>ブロック{1}から開始し、書き込まれたブロック{0}をスキャンしています</value>
+  </data>
+    <data name="Scanning_for_0_blank_blocks_starting_in_block_1" xml:space="preserve">
+    <value>ブロック{1}から開始し、空白ブロック{0}をスキャンしています</value>
+  </data>
+    <data name="Cannot_dump_empty_media" xml:space="preserve">
+        <value>[red]空のメディアはダンプできません！[/]</value>
+    </data>
+    <data name="Found_blank_block_0" xml:space="preserve">
+    <value>空白ブロック{0}が見つかりました。</value>
+  </data>
+    <data name="Raw_dumping_not_yet_supported_in_ATA_devices_continuing" xml:space="preserve">
+    <value>[olive]ATA デバイスでの RAW ダンプはまだサポートされていません、続行します...[/]</value>
+  </data>
+    <data name="Raw_dumping_not_yet_supported_in_ATA_devices_aborting" xml:space="preserve">
+    <value>[red]ATA デバイスでの RAW ダンプはまだサポートされていません、中止します...[/]</value>
+  </data>
+    <data name="Requesting_ATA_IDENTIFY_DEVICE" xml:space="preserve">
+        <value>[slateblue1][fuchsia]ATA IDENTIFY DEVICE[/]を要求しています。[/]</value>
+    </data>
+    <data name="ERROR_Cannot_get_block_size_0" xml:space="preserve">
+    <value>エラー: ブロックサイズを取得できません: {0}。</value>
+  </data>
+    <data name="Device_reports_0_cylinders_1_heads_2_sectors_per_track" xml:space="preserve">
+        <value>[slateblue1]デバイスはシリンダー[lime]{0}[/]、ヘッド[lime]{1}[/]、トラックあたりセクタ[lime]{2}[/]を報告しています。[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_USB_descriptors" xml:space="preserve">
+    <value>出力フォーマットは USB デスクリプタをサポートしていません。</value>
+  </data>
+    <data name="Output_format_does_not_support_PCMCIA_CIS_descriptors" xml:space="preserve">
+    <value>出力フォーマットは PCMCIA CIS デスクリプタをサポートしていません。</value>
+  </data>
+    <data name="Dump_Ata_Output_format_does_not_support_ATA_IDENTIFY_" xml:space="preserve">
+    <value>出力フォーマットは ATA IDENTIFY をサポートしていません。</value>
+  </data>
+    <data name="Reading_cylinder_0_head_1_sector_2_3" xml:space="preserve">
+    <value>[slateblue1]シリンダー [lime]{0}[/] ヘッド [lime]{1}[/] セクタ [lime]{2}[/] ([aqua]{3}[/])[/]</value>
+  </data>
+    <data name="Error_reading_cylinder_0_head_1_sector_2" xml:space="preserve">
+    <value>シリンダー {0} ヘッド {1} セクタ {2} の読み取りエラーです。</value>
+  </data>
+    <data name="Reading_PCMCIA_CIS" xml:space="preserve">
+        <value>[slateblue1]PCMCIA CIS を読み取っています。[/]</value>
+    </data>
+    <data name="Decoding_PCMCIA_CIS" xml:space="preserve">
+        <value>[slateblue1]PCMCIA CIS をデコードしています。[/]</value>
+    </data>
+    <data name="Unable_to_communicate_with_ATA_device" xml:space="preserve">
+    <value>ATA デバイスと通信できません。</value>
+  </data>
+    <data name="Device_not_in_database" xml:space="preserve">
+    <value>[red]データベースにデバイスがありません。デバイスレポートを作成し、GitHub の issue に添付してください。[/]</value>
+  </data>
+    <data name="Device_in_database_since_0" xml:space="preserve">
+    <value>[slateblue1]データベースに登録された日時: [yellow3]{0}[/]。[/]</value>
+  </data>
+    <data name="Could_not_detect_image_format" xml:space="preserve">
+        <value>[red]イメージ形式を検出できませんでした。[/]</value>
+    </data>
+    <data name="Device_reports_current_profile_is_0" xml:space="preserve">
+        <value>[slateblue1]デバイスは現在のプロファイルが [teal]0x{0:X4}[/] であると報告しています。[/]</value>
+    </data>
+    <data name="Device_reports_disc_has_0_blocks" xml:space="preserve">
+        <value>[slateblue1]デバイスはディスクに [violet]{0}[/] ブロックがあると報告しています。[/]</value>
+    </data>
+    <data name="Reading_Physical_Format_Information" xml:space="preserve">
+        <value>[slateblue1]読み取り中 [italic]物理フォーマット情報[/][/]</value>
+    </data>
+    <data name="Dumping_Nintendo_GameCube_or_Wii_discs_is_not_yet_implemented" xml:space="preserve">
+        <value>[red]Nintendo GameCube または Wii ディスクのダンプはまだ実装されていません。[/]</value>
+    </data>
+    <data name="Nintendo_OmniDrive_dump_requires_Aaru_format" xml:space="preserve">
+        <value>[red]OmniDrive で Nintendo GameCube または Wii ディスクをダンプするには Aaru 出力形式が必要です。[/]</value>
+    </data>
+    <data name="OmniDrive_detected_with_Nintendo_disc_enabling_raw_dumping" xml:space="preserve">
+        <value>[slateblue1]Nintendo GameCube/Wii ディスクで OmniDrive が検出されました。自動的にロー ダンプを有効にします。[/]</value>
+    </data>
+    <data name="Ngcw_dump_parsing_partition_table" xml:space="preserve">
+        <value>[slateblue1]Wii パーティションテーブルを解析中...[/]</value>
+    </data>
+    <data name="Ngcw_dump_wrote_partition_key_map" xml:space="preserve">
+        <value>[slateblue1]Wii パーティションキー マップを保存しました。[/]</value>
+    </data>
+    <data name="Ngcw_dump_wrote_junk_map_0_entries" xml:space="preserve">
+        <value>[slateblue1][lime]{0}[/] エントリの Nintendo ジャンクマップを保存しました。[/]</value>
+    </data>
+    <data name="Reading_Disc_Manufacturing_Information" xml:space="preserve">
+        <value>[slateblue1]読み取り中 [italic]ディスク製造情報[/][/]</value>
+    </data>
+    <data name="Dumping_Xbox_Game_Discs_requires_a_drive_with_Kreon_firmware" xml:space="preserve">
+        <value>[red]Xbox ゲームディスクのダンプには Kreon ファームウェア搭載ドライブが必要です。[/]</value>
+    </data>
+    <data name="Reading_Lead_in_Copyright_Information" xml:space="preserve">
+        <value>[slateblue1][italic]リードイン著作権情報[/] を読み取っています。[/]</value>
+    </data>
+    <data name="Drive_reports_no_copy_protection_on_disc" xml:space="preserve">
+        <value>[green]ドライブはディスクにコピー保護がないと報告しています。[/]</value>
+    </data>
+    <data name="Drive_reports_the_disc_uses_copy_protection_The_dump_will_be_incorrect_unless_decryption_is_enabled"
+          xml:space="preserve">
+        <value>[olive]ドライブはディスクがコピー保護を使用していると報告しています。復号化が有効でない限り、ダンプは正しくありません。[/]</value>
+    </data>
+    <data name="Drive_reports_disc_uses_CSS_copy_protection" xml:space="preserve">
+        <value>[olive]ドライブはディスクが CSS コピー保護を使用していると報告しています。[/]</value>
+    </data>
+    <data name="Reading_disc_key" xml:space="preserve">
+    <value>[slateblue1][italic]ディスクキー[/] を読み取っています。[/]</value>
+  </data>
+    <data name="Disc_and_drive_authentication_succeeded" xml:space="preserve">
+        <value>[green]ディスクとドライブの認証に成功しました。[/]</value>
+    </data>
+    <data name="Disc_and_drive_regions_match" xml:space="preserve">
+        <value>[green]ディスクとドライブのリージョンが一致します。[/]</value>
+    </data>
+    <data name="Disc_and_drive_regions_do_not_match_The_dump_will_be_incorrect" xml:space="preserve">
+        <value>[red]ディスクとドライブのリージョンが一致しません。ダンプは正しくありません。[/]</value>
+    </data>
+    <data name="Decrypting_disc_key" xml:space="preserve">
+        <value>[green]ディスクキーを復号化しています。[/]</value>
+    </data>
+    <data name="Decryption_of_disc_key_succeeded" xml:space="preserve">
+        <value>[green]ディスクキーの復号化に成功しました。[/]</value>
+    </data>
+    <data name="Decryption_of_disc_key_failed" xml:space="preserve">
+        <value>[red]ディスクキーの復号化に失敗しました。[/]</value>
+    </data>
+    <data name="Drive_reports_0_copy_protection_not_yet_supported_dump_incorrect" xml:space="preserve">
+        <value>[red]ドライブはディスクが[darkorange]{0}[/]コピー保護を使用していると報告しています。これはまだサポートされておらず、ダンプは正しくありません。[/]</value>
+    </data>
+    <data name="Reading_Burst_Cutting_Area" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]Burst Cutting Area[/]。[/]</value>
+    </data>
+    <data name="Reading_Disc_Description_Structure" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]Disc Description Structure[/]。[/]</value>
+    </data>
+    <data name="Reading_Spare_Area_Information" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]Spare Area Information[/]。[/]</value>
+    </data>
+    <data name="Reading_Pre_Recorded_Information" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]Pre-Recorded Information[/]。[/]</value>
+    </data>
+    <data name="Reading_Media_Identifier" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]Media Identifier[/]。[/]</value>
+    </data>
+    <data name="Reading_Recordable_Physical_Information" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]Recordable Physical Information[/]。[/]</value>
+    </data>
+    <data name="Reading_Layer_Capacity" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]Layer Capacity[/]。[/]</value>
+    </data>
+    <data name="Reading_Middle_Zone_Start" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]Middle Zone Start[/]。[/]</value>
+    </data>
+    <data name="Reading_Jump_Interval_Size" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]Jump Interval Size[/]。[/]</value>
+    </data>
+    <data name="Reading_Manual_Layer_Jump_Start_LBA" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]Manual Layer Jump Start LBA[/]。[/]</value>
+    </data>
+    <data name="Reading_ADdress_In_Pregroove" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]ADdress In Pregroove[/]。[/]</value>
+    </data>
+    <data name="Reading_Disc_Control_Blocks" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]Disc Control Blocks[/]。[/]</value>
+    </data>
+    <data name="Reading_Disc_Definition_Structure" xml:space="preserve">
+        <value>[slateblue1]読み取り [italic]Disc Definition Structure[/]。[/]</value>
+    </data>
+    <data name="Resuming_CHS_devices_is_currently_not_supported" xml:space="preserve">
+    <value>CHS デバイスの再開は現在サポートされていません。</value>
+  </data>
+    <data name="Resume_specifies_tape_but_device_is_not_tape" xml:space="preserve">
+    <value>リジュームファイルはテープデバイスを指定していますが、テープではないデバイスのダンプを要求したため、続行しません...</value>
+  </data>
+    <data name="Resume_specifies_not_tape_but_device_is_tape" xml:space="preserve">
+    <value>リジュームファイルはテープでないデバイスを指定していますが、テープデバイスのダンプを要求したため、続行しません...</value>
+  </data>
+    <data name="Resume_specifies_removable_but_device_is_non_removable" xml:space="preserve">
+    <value>リジュームファイルは取り外し可能なデバイスを指定していますが、取り外し不可能なデバイスのダンプを要求したため、続行しません...</value>
+  </data>
+    <data name="Resume_specifies_non_removable_but_device_is_removable" xml:space="preserve">
+    <value>リジュームファイルは取り外し不可能なデバイスを指定していますが、取り外し可能なデバイスのダンプを要求したため、続行しません...</value>
+  </data>
+    <data name="Resume_file_different_number_of_blocks_not_continuing" xml:space="preserve">
+    <value>リジュームファイルは {0} ブロックのデバイスを指定していますが、{1} ブロックのデバイスのダンプを要求したため、続行しません...</value>
+  </data>
+    <data name="Resume_file_different_manufacturer_not_continuing" xml:space="preserve">
+    <value>リジュームファイルは製造元が {0} のデバイスを指定していますが、{1} 製のデバイスのダンプを要求したため、続行しません...</value>
+  </data>
+    <data name="Resume_file_different_model_not_continuing" xml:space="preserve">
+    <value>リジュームファイルはモデル {0} のデバイスを指定していますが、モデル {1} のデバイスのダンプを要求したため、続行しません...</value>
+  </data>
+    <data name="Resume_file_different_serial_number_not_continuing" xml:space="preserve">
+    <value>リジュームファイルはシリアル番号 {0} のデバイスを指定していますが、シリアル番号 {1} のデバイスのダンプを要求したため、続行しません...</value>
+  </data>
+    <data name="Resume_file_different_firmware_revision_not_continuing" xml:space="preserve">
+    <value>リジュームファイルはファームウェア バージョン {0} のデバイスを指定していますが、ファームウェア バージョン {1} のデバイスのダンプを要求したため、続行しません...</value>
+  </data>
+    <data name="Found_corrupt_resume_file_cannot_continue" xml:space="preserve">
+    <value>破損したリジュームファイルが見つかりました。続行できません...</value>
+  </data>
+    <data name="Please_insert_media_in_drive" xml:space="preserve">
+        <value>[bold][red]メディアをドライブに挿入してください[/][/]</value>
+    </data>
+    <data name="Error_testing_unit_was_ready_0" xml:space="preserve">
+    <value>ユニットの準備状態テスト中にエラーが発生しました:
+{0}</value>
+  </data>
+    <data name="Unknown_sense_testing_unit_was_ready" xml:space="preserve">
+    <value>ユニットの準備状態テストで不明なセンスです。</value>
+  </data>
+    <data name="Tapes_cannot_be_dumped_raw" xml:space="preserve">
+    <value>テープは RAW でダンプできません。</value>
+  </data>
+    <data name="The_specified_image_format_cannot_represent_streaming_tapes" xml:space="preserve">
+    <value>指定されたイメージ形式ではストリーミングテープを表現できません。</value>
+  </data>
+    <data name="Raw_dumping_is_not_supported_in_MMC_or_SD_devices_Continuing" xml:space="preserve">
+    <value>[olive]MultiMediaCard または SecureDigital デバイスでは生のダンプはサポートされていません。続行中...[/]</value>
+  </data>
+    <data name="Raw_dumping_is_not_supported_in_MMC_or_SD_devices_Aborting" xml:space="preserve">
+    <value>[red]MultiMediaCard または SecureDigital デバイスでは生のダンプはサポートされていません。中止しています...[/]</value>
+  </data>
+    <data name="Reading_CSD" xml:space="preserve">
+        <value>[slateblue1]CSD を読み取り中[/]</value>
+    </data>
+    <data name="Reading_Extended_CSD" xml:space="preserve">
+        <value>[slateblue1]拡張 CSD を読み取り中[/]</value>
+    </data>
+    <data name="Reading_OCR" xml:space="preserve">
+        <value>[slateblue1]OCR を読み取り中[/]</value>
+    </data>
+    <data name="Reading_SCR" xml:space="preserve">
+        <value>[slateblue1]SCR を読み取り中[/]</value>
+    </data>
+    <data name="Reading_CID" xml:space="preserve">
+        <value>[slateblue1]CID を読み取り中[/]</value>
+    </data>
+    <data name="Unable_to_get_device_size" xml:space="preserve">
+    <value>デバイスのサイズを取得できません。</value>
+  </data>
+    <data name="Device_reports_0_blocks" xml:space="preserve">
+        <value>[slateblue1]デバイスは [violet]{0}[/] ブロックを報告しています。[/]</value>
+    </data>
+    <data name="Error_0_reopening_device" xml:space="preserve">
+    <value>エラー {0} デバイスを再オープン中です。</value>
+  </data>
+    <data name="ERROR_Cannot_get_blocks_to_read_device_error_0" xml:space="preserve">
+    <value>ERROR: 読み取りブロック数を取得できません、デバイスエラー {0}。</value>
+  </data>
+    <data name="DumBuffered_OS_reads_are_not_working_trying_direct_commands" xml:space="preserve">
+        <value>[olive]OS バッファ付きの読み取りが機能しないため、直接コマンドを試行しています。[/]</value>
+    </data>
+    <data name="ERROR_Could_not_read_from_device_device_error_0" xml:space="preserve">
+    <value>ERROR: デバイスから読み取れません、デバイスエラー {0}。</value>
+  </data>
+    <data name="Device_error_0_trying_to_read_from_device" xml:space="preserve">
+    <value>デバイスエラー {0} が発生し、デバイスの読み取りを試みました。</value>
+  </data>
+    <data name="Device_can_read_0_blocks_at_a_time_using_OS_buffered_reads" xml:space="preserve">
+        <value>[slateblue1]デバイスは OS バッファ付き読み取りで一度に [violet]{0}[/] ブロック読めます。[/]</value>
+    </data>
+    <data name="Device_can_read_0_blocks_using_sequential_commands" xml:space="preserve">
+        <value>[slateblue1]デバイスはシーケンシャルコマンドで [violet]{0}[/] ブロック読めます。[/]</value>
+    </data>
+    <data name="Cannot_write_CID_to_output_image" xml:space="preserve">
+    <value>CID を出力イメージに書き込めません。</value>
+  </data>
+    <data name="Cannot_write_CSD_to_output_image" xml:space="preserve">
+    <value>CSD を出力イメージに書き込めません。</value>
+  </data>
+    <data name="Cannot_write_Extended_CSD_to_output_image" xml:space="preserve">
+    <value>拡張 CSD を出力イメージに書き込めません。</value>
+  </data>
+    <data name="Cannot_write_OCR_to_output_image" xml:space="preserve">
+    <value>OCR を出力イメージに書き込めません。</value>
+  </data>
+    <data name="Cannot_write_SCR_to_output_image" xml:space="preserve">
+    <value>SCR を出力イメージに書き込めません。</value>
+  </data>
+    <data name="Drive_has_status_error_please_correct_Sense_follows" xml:space="preserve">
+        <value>[red]ドライブにステータスエラーがあります、修正してください。Sense が続きます...[/]</value>
+    </data>
+    <data name="Rewinding_please_wait" xml:space="preserve">
+        <value>[blue]巻き戻し中、[italic]お待ちください[/]...[/]</value>
+    </data>
+    <data name="Drive_could_not_rewind_please_correct_Sense_follows" xml:space="preserve">
+        <value>[red]ドライブを巻き戻せません、修正してください。Sense が続きます...[/]</value>
+    </data>
+    <data name="Could_not_get_position_Sense_follows" xml:space="preserve">
+        <value>[red]位置を取得できませんでした。Sense が続きます...[/]</value>
+    </data>
+    <data name="Drive_not_in_partition_0_Rewinding_please_wait" xml:space="preserve">
+        <value>[blue]ドライブはパーティション [teal]0[/] にありません。巻き戻し中、[italic]お待ちください[/]...[/]</value>
+    </data>
+    <data name="Drive_could_not_rewind_to_partition_0_but_no_error_occurred" xml:space="preserve">
+    <value>ドライブはパーティション 0 に巻き戻せませんでしたが、エラーは発生しませんでした...</value>
+  </data>
+    <data name="Drive_could_not_return_back_Sense_follows" xml:space="preserve">
+        <value>[red]ドライブを元に戻せません。Sense が続きます...[/]</value>
+    </data>
+    <data name="Drive_could_not_read_Sense_follows" xml:space="preserve">
+        <value>[red]ドライブの読み取りに失敗しました。Sense が続きます...[/]</value>
+    </data>
+    <data name="Blocksize_changed_to_0_bytes_at_block_1" xml:space="preserve">
+        <value>[slateblue1]ブロックサイズが [green]{0}[/] バイトに変更されました（ブロック [lime]{1}[/]）。[/]</value>
+    </data>
+    <data name="Drive_could_not_go_back_one_block_Sense_follows" xml:space="preserve">
+        <value>[red]ドライブは 1 ブロック戻れませんでした。Sense が続きます...[/]</value>
+    </data>
+    <data name="Cannot_read_device_dont_know_why_exiting" xml:space="preserve">
+        <value>[red]デバイスを読み取れません、原因不明です。終了します...[/]</value>
+    </data>
+    <data name="Positioning_tape_to_block_1" xml:space="preserve">
+        <value>[slateblue1]テープをブロック [lime]1[/] に位置付けています。[/]</value>
+    </data>
+    <data name="LOCATE_LONG_works" xml:space="preserve">
+        <value>[fuchsia]LOCATE LONG[/] [slateblue1]動作します。[/]</value>
+    </data>
+    <data name="LOCATE_works" xml:space="preserve">
+        <value>[fuchsia]LOCATE[/] [slateblue1]動作します。[/]</value>
+    </data>
+    <data name="Positioning_tape_to_block_0" xml:space="preserve">
+        <value>[slateblue1]テープをブロック [lime]{0}[/] に位置付けています。[/]</value>
+    </data>
+    <data name="Could_not_check_current_position_unable_to_resume_If_you_want_to_continue_use_force"
+          xml:space="preserve">
+        <value>[red]現在の位置を確認できません、再開できません。続行する場合は force を使用してください。[/]</value>
+    </data>
+    <data name="Could_not_check_current_position_unable_to_resume_Dumping_from_the_start" xml:space="preserve">
+        <value>[olive]現在の位置を確認できません、再開できません。最初からダンプします。[/]</value>
+    </data>
+    <data name="Current_position_is_not_as_expected_unable_to_resume_If_you_want_to_continue_use_force"
+          xml:space="preserve">
+        <value>[red]現在の位置が期待と異なります、再開できません。続行する場合は force を使用してください。[/]</value>
+    </data>
+    <data name="Current_position_is_not_as_expected_unable_to_resume_Dumping_from_the_start" xml:space="preserve">
+        <value>[olive]現在の位置が期待と異なります、再開できません。最初からダンプします。[/]</value>
+    </data>
+    <data name="Cannot_reposition_tape_unable_to_resume_If_you_want_to_continue_use_force" xml:space="preserve">
+        <value>[red]テープを再定位できません、再開できません。続行する場合は force を使用してください。[/]</value>
+    </data>
+    <data name="Cannot_reposition_tape_unable_to_resume_Dumping_from_the_start" xml:space="preserve">
+        <value>[olive]テープを再定位できません、再開できません。最初からダンプします。[/]</value>
+    </data>
+    <data name="Error_setting_output_image_in_tape_mode_not_continuing" xml:space="preserve">
+        <value>[red]テープモードで出力イメージの設定中にエラーが発生しました。続行しません。[/]</value>
+    </data>
+    <data name="Finished_partition_0" xml:space="preserve">
+        <value>[slateblue1]パーティション [teal]{0}[/] が完了しました[/]</value>
+    </data>
+    <data name="Seeking_to_partition_0" xml:space="preserve">
+        <value>[slateblue1]パーティション [teal]{0}[/] にシークしています[/]</value>
+    </data>
+    <data name="Reading_block_0_1" xml:space="preserve">
+    <value>ブロック {0} を読み取り中 ({1})</value>
+  </data>
+    <data name="Cannot_dump_a_blank_tape" xml:space="preserve">
+        <value>[red]空のテープをダンプできません...[/]</value>
+    </data>
+    <data name="Found_end_of_tape_partition" xml:space="preserve">
+        <value>[olive]テープ/パーティションの終端が見つかりました...[/]</value>
+    </data>
+    <data name="Blank_block_found_end_of_tape" xml:space="preserve">
+        <value>[olive]空ブロックが検出されました、テープの終端ですか?...[/]</value>
+    </data>
+    <data name="Changed_to_file_0_at_block_1" xml:space="preserve">
+        <value>[slateblue1]ファイル [teal]{0}[/] に変更しました（ブロック [violet]{1}[/]）[/]</value>
+    </data>
+    <data name="Drive_could_not_read_block_0_Sense_cannot_be_decoded_look_at_log_for_dump" xml:space="preserve">
+        <value>[red]ドライブはブロック [lime]{0}[/] を読み取れませんでした。Sense がデコードできません、ダンプ用ログを確認してください...[/]</value>
+    </data>
+    <data name="Drive_could_not_read_block_0_Sense_bytes_follow" xml:space="preserve">
+        <value>[red]ドライブはブロック [lime]{0}[/] を読み取れませんでした。Sense バイトが続きます...[/]</value>
+    </data>
+    <data name="Drive_could_not_read_block_0_Sense_follow_1_2" xml:space="preserve">
+        <value>[red]ドライブはブロック [lime]{0}[/] を読み取れませんでした。Sense が続きます...
+[green]{1}[/] [navy]{2}[/][/]</value>
+    </data>
+    <data name="Drive_could_not_read_block_0_Sense_follows" xml:space="preserve">
+        <value>[red]ドライブはブロック [lime]{0}[/] を読み取れませんでした。Sense が続きます...[/]</value>
+    </data>
+    <data name="Could_not_check_current_position_continuing" xml:space="preserve">
+        <value>[olive]現在の位置を確認できません、継続します。[/]</value>
+    </data>
+    <data name="Current_position_is_not_as_expected_continuing" xml:space="preserve">
+        <value>[olive]現在の位置が期待と異なります、継続します。[/]</value>
+    </data>
+    <data name="Cannot_position_tape_to_block_0" xml:space="preserve">
+        <value>[red]テープをブロック [lime]{0}[/] に位置付けできません。[/]</value>
+    </data>
+    <data name="Block_0_could_not_be_read" xml:space="preserve">
+    <value>ブロック {0} を読み取れませんでした。</value>
+  </data>
+    <data name="Because_of_commands_sent_dumping_XGD_must_be_administrative_Cannot_continue" xml:space="preserve">
+        <value>[red]デバイスに送信されたコマンドのため、XGD のダンプは管理者権限で実行する必要があります。続行できません。[/]</value>
+    </data>
+    <data name="Cannot_dump_XGD_without_administrative_privileges" xml:space="preserve">
+        <value>[red]管理者権限なしでは XGD をダンプできません。[/]</value>
+    </data>
+    <data name="Cannot_get_disc_capacity" xml:space="preserve">
+        <value>[red]ディスクの容量を取得できません。[/]</value>
+    </data>
+    <data name="Cannot_get_PFI" xml:space="preserve">
+        <value>[red]PFI を取得できません。[/]</value>
+    </data>
+    <data name="Reading_Xbox_Security_Sector" xml:space="preserve">
+        <value>[slateblue1]Xbox セキュリティセクタを読み取り中。[/]</value>
+    </data>
+    <data name="Cannot_get_Xbox_Security_Sector_not_continuing" xml:space="preserve">
+        <value>[red]Xbox セキュリティセクタを取得できません、続行しません。[/]</value>
+    </data>
+    <data name="Decoding_Xbox_Security_Sector" xml:space="preserve">
+        <value>[slateblue1]Xbox セキュリティセクタをデコード中。[/]</value>
+    </data>
+    <data name="Cannot_decode_Xbox_Security_Sector_not_continuing" xml:space="preserve">
+        <value>[red]Xbox セキュリティセクタをデコードできません、続行しません。[/]</value>
+    </data>
+    <data name="Getting_video_partition_size" xml:space="preserve">
+        <value>[slateblue1]ビデオパーティションサイズを取得中[/]</value>
+    </data>
+    <data name="Locking_drive" xml:space="preserve">
+    <value>[slateblue1]ドライブをロック中。[/]</value>
+  </data>
+    <data name="Cannot_lock_drive_not_continuing" xml:space="preserve">
+        <value>[red]ドライブのロックに失敗しました、続行しません。[/]</value>
+    </data>
+    <data name="Video_partition_total_size_0_sectors" xml:space="preserve">
+        <value>[slateblue1]ビデオパーティション総サイズ: [violet]{0}[/] セクタ[/]</value>
+    </data>
+    <data name="Cannot_get_DMI" xml:space="preserve">
+        <value>[red]DMI を取得できません。[/]</value>
+    </data>
+    <data name="Video_partition_is_too_big_did_lock_work_Trying_cold_values" xml:space="preserve">
+        <value>[red]ビデオパーティションが大きすぎます、ロックは機能しましたか？既知の値で再試行します。[/]</value>
+    </data>
+    <data name="Cannot_get_video_partition_size_not_continuing" xml:space="preserve">
+        <value>[red]ビデオパーティションサイズを取得できません、続行しません。ディスクを取り出して再挿入してください。問題が解決しない場合はサポートにお問い合わせください。[/]</value>
+    </data>
+    <data name="Getting_game_partition_size" xml:space="preserve">
+        <value>[slateblue1]ゲームパーティションサイズを取得中。[/]</value>
+    </data>
+    <data name="Unlocking_drive_Xtreme_" xml:space="preserve">
+        <value>[slateblue1]ドライブのロック解除中 (Xtreme)。[/]</value>
+    </data>
+    <data name="Cannot_unlock_drive_not_continuing" xml:space="preserve">
+        <value>[red]ドライブのロック解除に失敗しました、続行しません。[/]</value>
+    </data>
+    <data name="Game_partition_total_size_0_sectors" xml:space="preserve">
+        <value>[slateblue1]ゲームパーティション総サイズ: [violet]{0}[/] セクタ[/]</value>
+    </data>
+    <data name="Getting_middle_zone_size" xml:space="preserve">
+        <value>[slateblue1]ミドルゾーンサイズを取得中[/]</value>
+    </data>
+    <data name="Unlocking_drive_Wxripper" xml:space="preserve">
+        <value>[slateblue1]ドライブのロック解除中 (Wxripper)。[/]</value>
+    </data>
+    <data name="Getting_disc_size" xml:space="preserve">
+        <value>[slateblue1]ディスクサイズを取得中。[/]</value>
+    </data>
+    <data name="Unlocked_total_size_0_sectors" xml:space="preserve">
+        <value>[slateblue1]ロック解除後総サイズ: [violet]{0}[/] セクタ[/]</value>
+    </data>
+    <data name="Cannot_decode_PFI" xml:space="preserve">
+        <value>[red]PFI をデコードできません。[/]</value>
+    </data>
+    <data name="WxRipper_PFI_Data_Area_Start_PSN_0_sectors" xml:space="preserve">
+        <value>[slateblue1][italic]WxRipper[/] PFI のデータ領域開始 PSN: [lime]{0}[/] セクタ[/]</value>
+    </data>
+    <data name="WxRipper_PFI_Layer_0_End_PSN_0_sectors" xml:space="preserve">
+        <value>[slateblue1][italic]WxRipper[/] PFI のレイヤー [teal]0[/] 終了 PSN: [lime]{0}[/] セクタ[/]</value>
+    </data>
+    <data name="Video_layer_0_size_0_sectors" xml:space="preserve">
+        <value>[slateblue1]ビデオレイヤー [teal]0[/] サイズ: [violet]{0}[/] セクタ[/]</value>
+    </data>
+    <data name="Video_layer_1_size_0_sectors" xml:space="preserve">
+        <value>[slateblue1]ビデオレイヤー [teal]1[/] サイズ: [violet]{0}[/] セクタ[/]</value>
+    </data>
+    <data name="Middle_zone_size_0_sectors" xml:space="preserve">
+        <value>[slateblue1]ミドルゾーンサイズ: [violet]{0}[/] セクタ[/]</value>
+    </data>
+    <data name="Game_data_size_0_sectors" xml:space="preserve">
+        <value>[slateblue1]ゲームデータサイズ: [violet]{0}[/] セクタ[/]</value>
+    </data>
+    <data name="Total_size_0_sectors" xml:space="preserve">
+        <value>[slateblue1]総サイズ: [violet]{0}[/] セクタ[/]</value>
+    </data>
+    <data name="Real_layer_break_0" xml:space="preserve">
+        <value>[slateblue1]実際のレイヤーブレーク: [lime]{0}[/][/]</value>
+    </data>
+    <data name="Cannot_read_medium_aborting_scan" xml:space="preserve">
+        <value>[red]メディアを読み取れません、スキャンを中止しています...[/]</value>
+    </data>
+    <data name="Using_SCSI_READ_12_command" xml:space="preserve">
+        <value>[slateblue1][fuchsia]SCSI READ (12)[/] を使用しています。[/]</value>
+    </data>
+    <data name="Reading_game_partition" xml:space="preserve">
+        <value>[slateblue1]ゲームパーティションを読み取っています。[/]</value>
+    </data>
+    <data name="Writing_Middle_Zone_D_empty" xml:space="preserve">
+        <value>[slateblue1]ミドルゾーン D（空）を書き込んでいます。[/]</value>
+    </data>
+    <data name="Reading_Video_Layer_1" xml:space="preserve">
+        <value>[slateblue1]ビデオレイヤー 1 を読み取っています。[/]</value>
+    </data>
+    <data name="Error_code_equals_0" xml:space="preserve">
+    <value>エラーコード = {0}</value>
+  </data>
+    <data name="Error_0_querying_ATA_IDENTIFY" xml:space="preserve">
+    <value>エラー {0}:ATA IDENTIFY の問い合わせ中</value>
+  </data>
+    <data name="Error_0_querying_ATA_PACKET_IDENTIFY" xml:space="preserve">
+    <value>エラー {0}:ATA PACKET IDENTIFY の問い合わせ中</value>
+  </data>
+    <data name="SCSI_error_0" xml:space="preserve">
+    <value>SCSI エラー:
+{0}</value>
+  </data>
+    <data name="Unknown_device_type_0_cannot_get_information" xml:space="preserve">
+    <value>デバイスタイプ {0} は不明です、情報を取得できません。</value>
+  </data>
+    <data name="Trying_READ_SECTORS_in_CHS_mode" xml:space="preserve">
+    <value>CHS モードで READ SECTOR(S) を試しています...</value>
+  </data>
+    <data name="Sense_0_Status_1_Error_2_Length_3" xml:space="preserve">
+    <value>Sense = {0}, Status = 0x{1:X2}, Error = 0x{2:X2}, Length = {3}</value>
+  </data>
+    <data name="Trying_READ_SECTORS_RETRY_in_CHS_mode" xml:space="preserve">
+    <value>CHS モードで READ SECTOR(S) RETRY を試しています...</value>
+  </data>
+    <data name="Trying_READ_DMA_in_CHS_mode" xml:space="preserve">
+    <value>CHS モードで READ DMA を試しています...</value>
+  </data>
+    <data name="Trying_READ_DMA_RETRY_in_CHS_mode" xml:space="preserve">
+    <value>CHS モードで READ DMA RETRY を試しています...</value>
+  </data>
+    <data name="Trying_SEEK_in_CHS_mode" xml:space="preserve">
+    <value>CHS モードで SEEK を試しています...</value>
+  </data>
+    <data name="Sense_0_Status_1_Error_2" xml:space="preserve">
+    <value>Sense = {0}, Status = 0x{1:X2}, Error = 0x{2:X2}</value>
+  </data>
+    <data name="Trying_READ_SECTORS_in_LBA_mode" xml:space="preserve">
+    <value>LBA モードで READ SECTOR(S) を試しています...</value>
+  </data>
+    <data name="Trying_READ_SECTORS_RETRY_in_LBA_mode" xml:space="preserve">
+    <value>LBA モードで READ SECTOR(S) RETRY を試しています...</value>
+  </data>
+    <data name="Trying_READ_DMA_in_LBA_mode" xml:space="preserve">
+    <value>LBA モードで READ DMA を試しています...</value>
+  </data>
+    <data name="Trying_READ_DMA_RETRY_in_LBA_mode" xml:space="preserve">
+    <value>LBA モードで READ DMA RETRY を試しています...</value>
+  </data>
+    <data name="Trying_SEEK_in_LBA_mode" xml:space="preserve">
+    <value>LBA モードで SEEK を試しています...</value>
+  </data>
+    <data name="Trying_READ_SECTORS_in_LBA48_mode" xml:space="preserve">
+    <value>LBA48 モードで READ SECTOR(S) を試しています...</value>
+  </data>
+    <data name="Trying_READ_DMA_in_LBA48_mode" xml:space="preserve">
+    <value>LBA48 モードで READ DMA を試しています...</value>
+  </data>
+    <data name="Trying_READ_LONG_in_CHS_mode" xml:space="preserve">
+    <value>CHS モードで READ LONG を試しています...</value>
+  </data>
+    <data name="Trying_READ_LONG_RETRY_in_CHS_mode" xml:space="preserve">
+    <value>CHS モードで READ LONG RETRY を試しています...</value>
+  </data>
+    <data name="Trying_READ_LONG_in_LBA_mode" xml:space="preserve">
+    <value>LBA モードで READ LONG を試しています...</value>
+  </data>
+    <data name="Trying_READ_LONG_RETRY_in_LBA_mode" xml:space="preserve">
+    <value>LBA モードで READ LONG RETRY を試しています...</value>
+  </data>
+    <data name="Have_you_previously_tried_with_a_GD_ROM_disc_and_did_the_computer_hang_or_crash_Q" xml:space="preserve">
+    <value>以前に GD-ROM ディスクで試し、コンピュータがハングまたはクラッシュしましたか？ (Y/N): </value>
+  </data>
+    <data name="Ejecting_disc" xml:space="preserve">
+        <value>[green]ディスクを取り出しています...[/]</value>
+    </data>
+    <data name="Please_insert_trap_disc_inside" xml:space="preserve">
+    <value>トラップディスクを挿入してください...</value>
+  </data>
+    <data name="Press_any_key_to_continue" xml:space="preserve">
+    <value>任意のキーを押して続行してください...</value>
+  </data>
+    <data name="Sending_READ_FULL_TOC_to_the_device" xml:space="preserve">
+    <value>デバイスに READ FULL TOC を送信しています...</value>
+  </data>
+    <data name="READ_FULL_TOC_failed" xml:space="preserve">
+    <value>READ FULL TOC が失敗しました...</value>
+  </data>
+    <data name="Could_not_decode_TOC" xml:space="preserve">
+    <value>TOC をデコードできませんでした...</value>
+  </data>
+    <data name="Cannot_find_lead_out" xml:space="preserve">
+        <value>[red]リードアウトが見つかりません...[/]</value>
+    </data>
+    <data name="Trap_disc_shows_0_sectors" xml:space="preserve">
+    <value>トラップディスクは {0} セクタを示しています...</value>
+  </data>
+    <data name="Trap_disc_doesnt_have_enough_sectors" xml:space="preserve">
+    <value>トラップディスクのセクタ数が不足しています...</value>
+  </data>
+    <data name="Stopping_motor" xml:space="preserve">
+    <value>モーターを停止しています...</value>
+  </data>
+    <data name="Please_MANUALLY_get_the_trap_disc_out_and_put_the_GD_ROM_disc_inside" xml:space="preserve">
+    <value>トラップディスクを手動で取り出し、GD-ROM ディスクを挿入してください...</value>
+  </data>
+    <data name="Waiting_5_seconds" xml:space="preserve">
+    <value>5 秒待機中...</value>
+  </data>
+    <data name="Lead_out_has_changed_this_drive_does_not_support_hot_swapping_discs" xml:space="preserve">
+    <value>リードアウトが変わりました。このドライブはホットスワップに対応していません...</value>
+  </data>
+    <data name="Reading_LBA_zero" xml:space="preserve">
+    <value>LBA 0 を読み取り中... </value>
+  </data>
+    <data name="Success" xml:space="preserve">
+    <value>成功！</value>
+  </data>
+    <data name="FAIL" xml:space="preserve">
+    <value>失敗！</value>
+  </data>
+    <data name="Reading_LBA_zero_as_audio_scrambled" xml:space="preserve">
+    <value>LBA 0 をオーディオ（スクランブル）として読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_100000_as_audio" xml:space="preserve">
+    <value>LBA 100000 をオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_50000_as_audio" xml:space="preserve">
+    <value>LBA 50000 をオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_450000_as_audio" xml:space="preserve">
+    <value>LBA 450000 をオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_400000_as_audio" xml:space="preserve">
+    <value>LBA 400000 をオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_45000_as_audio" xml:space="preserve">
+    <value>LBA 45000 をオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_44990_as_audio" xml:space="preserve">
+    <value>LBA 44990 をオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_100000_as_audio_with_PQ_subchannel" xml:space="preserve">
+    <value>LBA 100000 を PQ サブチャンネル付きオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_50000_as_audio_with_PQ_subchannel" xml:space="preserve">
+    <value>LBA 50000 を PQ サブチャンネル付きオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_450000_as_audio_with_PQ_subchannel" xml:space="preserve">
+    <value>LBA 450000 を PQ サブチャンネル付きオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_400000_as_audio_with_PQ_subchannel" xml:space="preserve">
+    <value>LBA 400000 を PQ サブチャンネル付きオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_45000_as_audio_with_PQ_subchannel" xml:space="preserve">
+    <value>LBA 45000 を PQ サブチャンネル付きオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_44990_as_audio_with_PQ_subchannel" xml:space="preserve">
+    <value>LBA 44990 を PQ サブチャンネル付きオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_100000_as_audio_with_RW_subchannel" xml:space="preserve">
+    <value>LBA 100000 を RW サブチャンネル付きオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_50000_as_audio_with_RW_subchannel" xml:space="preserve">
+    <value>LBA 50000 を RW サブチャンネル付きオーディオとして読み取り中... </value>
+  </data>
+    <data name="Reading_LBA_450000_as_audio_with_RW_subchannel" xml:space="preserve">
+    <value>LBA 450000 をオーディオとして RW サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_400000_as_audio_with_RW_subchannel" xml:space="preserve">
+    <value>LBA 400000 をオーディオとして RW サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_45000_as_audio_with_RW_subchannel" xml:space="preserve">
+    <value>LBA 45000 をオーディオとして RW サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_44990_as_audio_with_RW_subchannel" xml:space="preserve">
+    <value>LBA 44990 をオーディオとして RW サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_100000" xml:space="preserve">
+    <value>LBA 100000 を読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_50000" xml:space="preserve">
+    <value>LBA 50000 を読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_450000" xml:space="preserve">
+    <value>LBA 450000 を読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_400000" xml:space="preserve">
+    <value>LBA 400000 を読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_45000" xml:space="preserve">
+    <value>LBA 45000 を読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_44990" xml:space="preserve">
+    <value>LBA 44990 を読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_100000_with_PQ_subchannel" xml:space="preserve">
+    <value>LBA 100000 を PQ サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_50000_with_PQ_subchannel" xml:space="preserve">
+    <value>LBA 50000 を PQ サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_450000_with_PQ_subchannel" xml:space="preserve">
+    <value>LBA 450000 を PQ サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_400000_with_PQ_subchannel" xml:space="preserve">
+    <value>LBA 400000 を PQ サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_45000_with_PQ_subchannel" xml:space="preserve">
+    <value>LBA 45000 を PQ サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_44990_with_PQ_subchannel" xml:space="preserve">
+    <value>LBA 44990 を PQ サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_100000_with_RW_subchannel" xml:space="preserve">
+    <value>LBA 100000 を RW サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_50000_with_RW_subchannel" xml:space="preserve">
+    <value>LBA 50000 を RW サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_450000_with_RW_subchannel" xml:space="preserve">
+    <value>LBA 450000 を RW サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_400000_with_RW_subchannel" xml:space="preserve">
+    <value>LBA 400000 を RW サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_45000_with_RW_subchannel" xml:space="preserve">
+    <value>LBA 45000 を RW サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Reading_LBA_44990_with_RW_subchannel" xml:space="preserve">
+    <value>LBA 44990 を RW サブチャンネルで読み取っています... </value>
+  </data>
+    <data name="Test_read_whole_high_density_area_proceed_Q" xml:space="preserve">
+    <value>テストの次の部分では、GD-ROM の高密度領域全体を最小既知可読セクタから最初のエラーが発生するまで読み取ります。
+続行しますか？ (Y/N): </value>
+  </data>
+    <data name="Reading_LBA_0_of_1" xml:space="preserve">
+    <value>LBA {0}/{1} を読み取り中</value>
+  </data>
+    <data name="Querying_MMC_GET_CONFIGURATION" xml:space="preserve">
+    <value>MMC GET CONFIGURATION を問い合わせています...</value>
+  </data>
+    <data name="Querying_SCSI_READ_CAPACITY" xml:space="preserve">
+    <value>SCSI READ CAPACITY を問い合わせています...</value>
+  </data>
+    <data name="Querying_SCSI_READ_CAPACITY_16" xml:space="preserve">
+    <value>SCSI READ CAPACITY (16) を問い合わせています...</value>
+  </data>
+    <data name="Querying_SCSI_MODE_SENSE_10" xml:space="preserve">
+    <value>SCSI MODE SENSE (10) を問い合わせています...</value>
+  </data>
+    <data name="Querying_SCSI_MODE_SENSE" xml:space="preserve">
+    <value>SCSI MODE SENSE を問い合わせています...</value>
+  </data>
+    <data name="Querying_CD_TOC" xml:space="preserve">
+    <value>CD TOC を取得しています...</value>
+  </data>
+    <data name="Querying_CD_Full_TOC" xml:space="preserve">
+    <value>CD フル TOC を取得中...</value>
+  </data>
+    <data name="Querying_CD_ATIP" xml:space="preserve">
+    <value>CD ATIP を取得中...</value>
+  </data>
+    <data name="Querying_CD_PMA" xml:space="preserve">
+    <value>CD PMA を取得中...</value>
+  </data>
+    <data name="Sense_equals_0" xml:space="preserve">
+    <value>Sense = {0}</value>
+  </data>
+    <data name="Querying_DVD_PFI" xml:space="preserve">
+    <value>DVD PFI を取得中...</value>
+  </data>
+    <data name="Querying_DVD_DMI" xml:space="preserve">
+    <value>DVD DMI を取得中...</value>
+  </data>
+    <data name="Querying_DVD_CMI" xml:space="preserve">
+    <value>DVD CMI を取得中...</value>
+  </data>
+    <data name="Querying_DVD_BCA" xml:space="preserve">
+    <value>DVD BCA を取得中...</value>
+  </data>
+    <data name="Querying_DVD_AACS" xml:space="preserve">
+    <value>DVD AACS を取得中...</value>
+  </data>
+    <data name="Querying_BD_BCA" xml:space="preserve">
+    <value>Blu-ray BCA を取得中...</value>
+  </data>
+    <data name="Querying_Disc_Definition_Structure" xml:space="preserve">
+    <value>ディスク定義構造を取得中...</value>
+  </data>
+    <data name="Querying_Spare_Area_Information" xml:space="preserve">
+    <value>予備領域情報を取得中...</value>
+  </data>
+    <data name="Querying_BD_DDS" xml:space="preserve">
+    <value>Blu-ray DDS を取得中...</value>
+  </data>
+    <data name="Querying_BD_SAI" xml:space="preserve">
+    <value>Blu-ray SAI を取得中...</value>
+  </data>
+    <data name="Querying_DVD_PRI" xml:space="preserve">
+    <value>DVD PRI を取得中...</value>
+  </data>
+    <data name="Querying_DVD_Media_ID" xml:space="preserve">
+    <value>DVD メディア ID を取得中...</value>
+  </data>
+    <data name="Querying_DVD_Embossed_PFI" xml:space="preserve">
+    <value>DVD エンボス PFI を取得中...</value>
+  </data>
+    <data name="Querying_DVD_ADIP" xml:space="preserve">
+    <value>DVD ADIP を取得中...</value>
+  </data>
+    <data name="Querying_DVD_DCB" xml:space="preserve">
+    <value>DVD DCB を取得中...</value>
+  </data>
+    <data name="Querying_HD_DVD_CMI" xml:space="preserve">
+    <value>HD DVD CMI を取得中...</value>
+  </data>
+    <data name="Querying_DVD_Layer_Capacity" xml:space="preserve">
+    <value>DVD レイヤ容量を取得中...</value>
+  </data>
+    <data name="Querying_BD_Disc_Information" xml:space="preserve">
+    <value>Blu-ray ディスク情報を取得中...</value>
+  </data>
+    <data name="Querying_BD_PAC" xml:space="preserve">
+    <value>Blu-ray PAC を取得中...</value>
+  </data>
+    <data name="Trying_SCSI_READ_CD_scrambled" xml:space="preserve">
+    <value>SCSI READ CD (スクランブル) を試行中...</value>
+  </data>
+    <data name="Trying_SCSI_READ_6" xml:space="preserve">
+    <value>SCSI READ (6) を試行中...</value>
+  </data>
+    <data name="Trying_SCSI_READ_10" xml:space="preserve">
+    <value>SCSI READ (10) を試行中...</value>
+  </data>
+    <data name="Trying_SCSI_READ_12" xml:space="preserve">
+    <value>SCSI READ (12) を試行中...</value>
+  </data>
+    <data name="Trying_SCSI_READ_16" xml:space="preserve">
+    <value>SCSI READ (16) を試行中...</value>
+  </data>
+    <data name="Trying_SCSI_READ_CD" xml:space="preserve">
+    <value>SCSI READ CD を試行中...</value>
+  </data>
+    <data name="Trying_SCSI_READ_CD_MSF" xml:space="preserve">
+    <value>SCSI READ CD MSF を試行中...</value>
+  </data>
+    <data name="Trying_SCSI_READ_CD_full_sector" xml:space="preserve">
+    <value>SCSI READ CD フルセクタを試行中...</value>
+  </data>
+    <data name="Trying_SCSI_READ_CD_MSF_full_sector" xml:space="preserve">
+    <value>SCSI READ CD MSF フルセクタを試行中...</value>
+  </data>
+    <data name="Trying_to_read_CD_Track_1_pre_gap" xml:space="preserve">
+    <value>CD トラック 1 のプリギャップを読み取り中...</value>
+  </data>
+    <data name="Trying_to_read_CD_Lead_In" xml:space="preserve">
+    <value>CD リードインを読み取り中...</value>
+  </data>
+    <data name="Trying_to_read_CD_Lead_Out" xml:space="preserve">
+    <value>CD リードアウトを読み取り中...</value>
+  </data>
+    <data name="Using_TOC_lead_out_0_as_media_size" xml:space="preserve">
+    <value>READ CAPACITY がメディアサイズを返さなかったため、TOC のリードアウト (LBA {0}) を使用します。</value>
+  </data>
+    <data name="Cannot_test_lead_out_without_media_size" xml:space="preserve">
+    <value>メディアサイズが不明なため、リードアウトはテストしません。</value>
+  </data>
+    <data name="Trying_to_read_C2_Pointers" xml:space="preserve">
+    <value>C2 ポインタを読み取り中...</value>
+  </data>
+    <data name="Trying_to_read_subchannels" xml:space="preserve">
+    <value>サブチャンネルを読み取り中...</value>
+  </data>
+    <data name="Trying_to_read_subchannels_with_C2_Pointers" xml:space="preserve">
+    <value>C2 ポインタ付きサブチャンネルを読み取り中...</value>
+  </data>
+    <data name="Plextor_READ_CD_DA" xml:space="preserve">
+    <value>Plextor READ CD-DA を試行中...</value>
+  </data>
+    <data name="Trying_Pioneer_READ_CD_DA" xml:space="preserve">
+    <value>Pioneer READ CD-DA を試行中...</value>
+  </data>
+    <data name="Trying_Pioneer_READ_CD_DA_MSF" xml:space="preserve">
+    <value>Pioneer READ CD-DA MSF を試行中...</value>
+  </data>
+    <data name="Trying_NEC_READ_CD_DA" xml:space="preserve">
+    <value>NEC READ CD-DA を試行中...</value>
+  </data>
+    <data name="Trying_Plextor_trick_to_raw_read_DVDs" xml:space="preserve">
+    <value>Plextor のトリックで DVD をロウ読み取り中...</value>
+  </data>
+    <data name="Trying_HL_DT_ST_aka_LG_trick_to_raw_read_DVDs" xml:space="preserve">
+    <value>HL-DT-ST（LG）トリックで DVD をロウ読み取り中...</value>
+  </data>
+    <data name="Trying_Lite_On_trick_to_raw_read_DVDs" xml:space="preserve">
+    <value>Lite-On のトリックで DVD をロウ読み取り中...</value>
+  </data>
+    <data name="Trying_ReadBuffer_3C_trick_to_raw_read_DVDs" xml:space="preserve">
+    <value>ReadBuffer 3C トリックで DVD をロウ読み取り中...</value>
+  </data>
+    <data name="Trying_MediaTek_READ_DRAM_command" xml:space="preserve">
+    <value>MediaTek READ DRAM コマンドを試行中...</value>
+  </data>
+    <data name="Trying_MediaTek_READ_DRAM_command_for_Lead_Out" xml:space="preserve">
+    <value>リードアウト用 MediaTek READ DRAM コマンドを試行中...</value>
+  </data>
+    <data name="Could_not_find_second_session_Have_you_inserted_the_correct_type_of_disc" xml:space="preserve">
+    <value>第2セッションが見つかりません。正しいタイプのディスクを挿入しましたか？</value>
+  </data>
+    <data name="First_session_Lead_Out_starts_at_0_1_2" xml:space="preserve">
+    <value>第1セッションのリードアウトは {0:D2}:{1:D2}:{2:D2} に開始します</value>
+  </data>
+    <data name="Second_session_starts_at_0_1_2" xml:space="preserve">
+    <value>第2セッションは {0:D2}:{1:D2}:{2:D2} に開始します</value>
+  </data>
+    <data name="Trying_SCSI_READ_CD_in_first_session_Lead_Out" xml:space="preserve">
+    <value>第1セッションのリードアウトで SCSI READ CD を試行中...</value>
+  </data>
+    <data name="Trying_SCSI_READ_CD_in_second_session_Lead_In" xml:space="preserve">
+    <value>第2セッションのリードインで SCSI READ CD を試行中...</value>
+  </data>
+    <data name="Querying_SCSI_INQUIRY" xml:space="preserve">
+    <value>SCSI INQUIRY を問い合わせ中...</value>
+  </data>
+    <data name="Querying_list_of_SCSI_EVPDs" xml:space="preserve">
+    <value>SCSI EVPD の一覧を取得中...</value>
+  </data>
+    <data name="Querying_SCSI_EVPD_pages" xml:space="preserve">
+    <value>SCSI EVPD ページを取得中...</value>
+  </data>
+    <data name="Querying_SCSI_EVPD_0" xml:space="preserve">
+    <value>SCSI EVPD {0:X2}h を取得中...</value>
+  </data>
+    <data name="Querying_all_mode_pages_and_subpages_using_SCSI_MODE_SENSE_10" xml:space="preserve">
+    <value>SCSI MODE SENSE (10) で全モードページとサブページを取得中...</value>
+  </data>
+    <data name="Querying_all_mode_pages_and_subpages_using_SCSI_MODE_SENSE_6" xml:space="preserve">
+    <value>SCSI MODE SENSE (6) を使用してすべてのモードページとサブページを取得しています...</value>
+  </data>
+    <data name="Trying_SCSI_READ_MEDIA_SERIAL_NUMBER" xml:space="preserve">
+    <value>SCSI READ MEDIA SERIAL NUMBER を試行しています...</value>
+  </data>
+    <data name="Trying_to_get_CID" xml:space="preserve">
+    <value>CID の取得を試みています...</value>
+  </data>
+    <data name="CID_obtained_correctly" xml:space="preserve">
+    <value>CID が正しく取得されました...</value>
+  </data>
+    <data name="Could_not_read_CID" xml:space="preserve">
+    <value>CID を読み取れませんでした...</value>
+  </data>
+    <data name="Trying_to_get_CSD" xml:space="preserve">
+    <value>CSD の取得を試みています...</value>
+  </data>
+    <data name="CSD_obtained_correctly" xml:space="preserve">
+    <value>CSD が正しく取得されました...</value>
+  </data>
+    <data name="Could_not_read_CSD" xml:space="preserve">
+    <value>CSD を読み取れませんでした...</value>
+  </data>
+    <data name="Trying_to_get_OCR" xml:space="preserve">
+    <value>OCR の取得を試みています...</value>
+  </data>
+    <data name="OCR_obtained_correctly" xml:space="preserve">
+    <value>OCR が正しく取得されました...</value>
+  </data>
+    <data name="Could_not_read_OCR" xml:space="preserve">
+    <value>OCR を読み取れませんでした...</value>
+  </data>
+    <data name="Trying_to_get_Extended_CSD" xml:space="preserve">
+    <value>拡張 CSD の取得を試みています...</value>
+  </data>
+    <data name="Extended_CSD_obtained_correctly" xml:space="preserve">
+    <value>拡張 CSD が正しく取得されました...</value>
+  </data>
+    <data name="Could_not_read_Extended_CSD" xml:space="preserve">
+    <value>拡張 CSD を読み取れませんでした...</value>
+  </data>
+    <data name="Trying_to_get_SCR" xml:space="preserve">
+    <value>SCR の取得を試みています...</value>
+  </data>
+    <data name="SCR_obtained_correctly" xml:space="preserve">
+    <value>SCR が正しく取得されました</value>
+  </data>
+    <data name="Could_not_read_SCR" xml:space="preserve">
+    <value>SCR を読み取れませんでした...</value>
+  </data>
+    <data name="Querying_SCSI_READ_BLOCK_LIMITS" xml:space="preserve">
+    <value>SCSI READ BLOCK LIMITS を問い合わせています...</value>
+  </data>
+    <data name="Querying_SCSI_REPORT_DENSITY_SUPPORT" xml:space="preserve">
+    <value>SCSI REPORT DENSITY SUPPORT を問い合わせています...</value>
+  </data>
+    <data name="Querying_SCSI_REPORT_DENSITY_SUPPORT_for_medium_types" xml:space="preserve">
+    <value>メディアタイプ用の SCSI REPORT DENSITY SUPPORT を問い合わせています...</value>
+  </data>
+    <data name="Querying_SCSI_REPORT_DENSITY_SUPPORT_for_current_media" xml:space="preserve">
+    <value>現在のメディア用の SCSI REPORT DENSITY SUPPORT を問い合わせています...</value>
+  </data>
+    <data name="Querying_SCSI_REPORT_DENSITY_SUPPORT_for_medium_types_for_current_media" xml:space="preserve">
+    <value>現在のメディアのメディアタイプ用 SCSI REPORT DENSITY SUPPORT を問い合わせています...</value>
+  </data>
+    <data name="Seeking_to_sector_0" xml:space="preserve">
+    <value>[slateblue1]セクタ [lime]{0}[/] にシークしています...[/]</value>
+  </data>
+    <data name="Seeking_to_cylinder_0_head_1_sector_2" xml:space="preserve">
+    <value>[slateblue1]シリンダ [lime]{0}[/], ヘッド [lime]{1}[/], セクタ [lime]{2}[/] にシークしています...[/]</value>
+  </data>
+    <data name="Scanning_never_supported_in_SSC" xml:space="preserve">
+    <value>スキャンは SCSI ストリーミングデバイスではサポートされません。
+テープに過度の負荷がかかるため、実行する意味もありません。</value>
+  </data>
+    <data name="Error_trying_to_decode_TOC" xml:space="preserve">
+    <value>TOC のデコード中にエラーが発生しました...</value>
+  </data>
+    <data name="Using_MMC_READ_CD_command" xml:space="preserve">
+    <value>[slateblue1][fuchsia]MMC READ CD[/] コマンドを使用しています。[/]</value>
+  </data>
+    <data name="READ_CD_error_0" xml:space="preserve">
+    <value>READ CD エラー:
+{0}</value>
+  </data>
+    <data name="Environment_does_not_support_setting_block_count_downgrading_to_OS_reading" xml:space="preserve">
+    <value>[slateblue1]環境がブロック数設定に対応していないため、OS 読み取りにダウングレードします。[/]</value>
+  </data>
+    <data name="Reading_0_sectors_at_a_time_using_OS_buffered_reads" xml:space="preserve">
+    <value>[slateblue1]OS バッファ付き読み取りで一度に [violet]{0}[/] セクタを読み取ります。[/]</value>
+  </data>
+    <data name="Reading_0_sectors_using_sequential_single_commands" xml:space="preserve">
+    <value>[slateblue1]シーケンシャル単一コマンドで[violet]{0}[/] セクタを読み取ります。[/]</value>
+  </data>
+    <data name="Unknown_device_type_0" xml:space="preserve">
+    <value>不明なデバイスタイプ {0}です。</value>
+  </data>
+    <data name="Device_needs_48_bit_LBA_commands_but_I_cant_issue_them_Aborting" xml:space="preserve">
+        <value>[red]デバイスは48ビットLBAコマンドが必要ですが、発行できません... 中止します。[/]</value>
+    </data>
+    <data name="Device_needs_28_bit_LBA_commands_but_I_cant_issue_them_Aborting" xml:space="preserve">
+        <value>[red]デバイスは28ビットLBAコマンドが必要ですが、発行できません... 中止します。[/]</value>
+    </data>
+    <data name="Device_needs_CHS_commands_but_I_cant_issue_them_Aborting" xml:space="preserve">
+        <value>[red]デバイスはCHSコマンドが必要ですが、発行できません... 中止します。[/]</value>
+    </data>
+    <data name="Using_ATA_READ_DMA_EXT_command" xml:space="preserve">
+        <value>[slateblue1][fuchsia]ATA READ DMA EXT[/] コマンドを使用しています。[/]</value>
+    </data>
+    <data name="Using_ATA_READ_EXT_command" xml:space="preserve">
+        <value>[slateblue1][fuchsia]ATA READ EXT[/] コマンドを使用しています。[/]</value>
+    </data>
+    <data name="Using_ATA_READ_DMA_command_with_retries_LBA" xml:space="preserve">
+        <value>[slateblue1][fuchsia]ATA READ DMA[/] コマンドをリトライ付きで使用します (LBA)。[/]</value>
+    </data>
+    <data name="Using_ATA_READ_DMA_command_LBA" xml:space="preserve">
+        <value>[slateblue1][fuchsia]ATA READ DMA[/] コマンドを使用しています (LBA)。[/]</value>
+    </data>
+    <data name="Using_ATA_READ_command_with_retries_LBA" xml:space="preserve">
+        <value>[slateblue1][fuchsia]ATA READ[/] コマンドをリトライ付きで使用します (LBA)。[/]</value>
+    </data>
+    <data name="Using_ATA_READ_command_LBA" xml:space="preserve">
+        <value>[slateblue1][fuchsia]ATA READ[/] コマンドを使用しています (LBA)。[/]</value>
+    </data>
+    <data name="Using_ATA_READ_DMA_command_with_retries_CHS" xml:space="preserve">
+        <value>[slateblue1][fuchsia]ATA READ DMA[/] コマンドをリトライ付きで使用します (CHS)。[/]</value>
+    </data>
+    <data name="Using_ATA_READ_DMA_command_CHS" xml:space="preserve">
+        <value>[slateblue1][fuchsia]ATA READ DMA[/] コマンドを使用しています (CHS)。[/]</value>
+    </data>
+    <data name="Using_ATA_READ_command_with_retries_CHS" xml:space="preserve">
+        <value>[slateblue1][fuchsia]ATA READ[/] コマンドをリトライ付きで使用します (CHS)。[/]</value>
+    </data>
+    <data name="Using_ATA_READ_command_CHS" xml:space="preserve">
+        <value>[slateblue1][fuchsia]ATA READ[/] コマンドを使用しています (CHS)。[/]</value>
+    </data>
+    <data name="Could_not_get_a_working_read_command" xml:space="preserve">
+        <value>[red]有効な読み取りコマンドが取得できませんでした！[/]</value>
+    </data>
+    <data name="ATA_ERROR_0_STATUS_1" xml:space="preserve">
+    <value>ATA エラー: {0} ステータス: {1}</value>
+  </data>
+    <data name="Device_only_supports_SCSI_READ_6_but_has_more_than_0_blocks_1_blocks_total" xml:space="preserve">
+    <value>デバイスは SCSI READ (6) のみサポートしていますが、{0} ブロックを超えています（合計 {1} ブロック）。</value>
+  </data>
+    <data name="Device_only_supports_SCSI_READ_10_but_has_more_than_0_blocks_1_blocks_total" xml:space="preserve">
+    <value>デバイスは SCSI READ (10) のみサポートしていますが、{0} ブロックを超えています（合計 {1} ブロック）。</value>
+  </data>
+    <data name="Using_SCSI_READ_LONG_16_command" xml:space="preserve">
+        <value>[slateblue1][fuchsia]SCSI READ LONG (16)[/] コマンドを使用しています。[/]</value>
+    </data>
+    <data name="Using_SCSI_READ_LONG_10_command" xml:space="preserve">
+        <value>[slateblue1][fuchsia]SCSI READ LONG (10)[/] コマンドを使用しています。[/]</value>
+    </data>
+    <data name="Using_SyQuest_READ_LONG_10_command" xml:space="preserve">
+        <value>[slateblue1][fuchsia]SyQuest READ LONG (10)[/] コマンドを使用しています。[/]</value>
+    </data>
+    <data name="Using_SyQuest_READ_LONG_6_command" xml:space="preserve">
+        <value>[slateblue1][fuchsia]SyQuest READ LONG (6)[/] コマンドを使用しています。[/]</value>
+    </data>
+    <data name="Using_HL_DT_ST_raw_DVD_reading" xml:space="preserve">
+        <value>[slateblue1][fuchsia]HL-DT-ST raw DVD[/] 読み取りを使用しています。[/]</value>
+    </data>
+    <data name="Using_Plextor_raw_DVD_reading" xml:space="preserve">
+        <value>[slateblue1][fuchsia]Plextor raw DVD[/] 読み取りを使用しています。[/]</value>
+    </data>
+    <data name="Using_SCSI_READ_6_command" xml:space="preserve">
+        <value>[slateblue1][fuchsia]SCSI READ (6)[/] コマンドを使用しています。[/]</value>
+    </data>
+    <data name="Using_SCSI_READ_10_command" xml:space="preserve">
+        <value>[slateblue1][fuchsia]SCSI READ (10)[/] コマンドを使用しています。[/]</value>
+    </data>
+    <data name="Using_SCSI_READ_16_command" xml:space="preserve">
+        <value>[slateblue1][fuchsia]SCSI READ (16)[/] コマンドを使用しています。[/]</value>
+    </data>
+    <data name="Unable_to_get_media_capacity" xml:space="preserve">
+    <value>メディア容量を取得できませんでした
+{0}</value>
+  </data>
+    <data name="Start_logging_at_0" xml:space="preserve">
+    <value>{0} からログを開始します</value>
+  </data>
+    <data name="Running_as_superuser_Yes" xml:space="preserve">
+    <value>スーパーユーザーとして実行中: はい</value>
+  </data>
+    <data name="Running_as_superuser_No" xml:space="preserve">
+    <value>スーパーユーザーとして実行中: いいえ</value>
+  </data>
+    <data name="Remote_information" xml:space="preserve">
+    <value>################# リモート情報 #################</value>
+  </data>
+    <data name="Server_0" xml:space="preserve">
+    <value>サーバー: {0}</value>
+  </data>
+    <data name="Version_0" xml:space="preserve">
+    <value>バージョン: {0}</value>
+  </data>
+    <data name="Operating_system_0_1" xml:space="preserve">
+    <value>オペレーティングシステム: {0} {1}</value>
+  </data>
+    <data name="Architecture_0" xml:space="preserve">
+    <value>アーキテクチャ: {0}</value>
+  </data>
+    <data name="Protocol_version_0" xml:space="preserve">
+    <value>プロトコルバージョン: {0}</value>
+  </data>
+    <data name="Log_section_separator" xml:space="preserve">
+    <value>######################################################</value>
+  </data>
+    <data name="Device_information" xml:space="preserve">
+    <value>################# デバイス情報 #################</value>
+  </data>
+    <data name="Manufacturer_0" xml:space="preserve">
+    <value>メーカー: {0}</value>
+  </data>
+    <data name="Model_0" xml:space="preserve">
+    <value>モデル: {0}</value>
+  </data>
+    <data name="Firmware_revision_0" xml:space="preserve">
+    <value>ファームウェアリビジョン: {0}</value>
+  </data>
+    <data name="Serial_number_0" xml:space="preserve">
+    <value>シリアル番号: {0}</value>
+  </data>
+    <data name="Removable_device_0" xml:space="preserve">
+    <value>取り外し可能デバイス: {0}</value>
+  </data>
+    <data name="Device_type_0" xml:space="preserve">
+    <value>デバイス種別: {0}</value>
+  </data>
+    <data name="CompactFlash_device_0" xml:space="preserve">
+    <value>コンパクトフラッシュデバイス: {0}</value>
+  </data>
+    <data name="PCMCIA_device_0" xml:space="preserve">
+    <value>PCMCIA デバイス: {0}</value>
+  </data>
+    <data name="USB_device_0" xml:space="preserve">
+    <value>USB デバイス: {0}</value>
+  </data>
+    <data name="USB_manufacturer_0" xml:space="preserve">
+    <value>USB メーカー: {0}</value>
+  </data>
+    <data name="USB_product_0" xml:space="preserve">
+    <value>USB 製品: {0}</value>
+  </data>
+    <data name="USB_serial_0" xml:space="preserve">
+    <value>USB シリアル: {0}</value>
+  </data>
+    <data name="USB_vendor_ID_0" xml:space="preserve">
+    <value>USB ベンダーID: {0:X4}h</value>
+  </data>
+    <data name="USB_product_ID_0" xml:space="preserve">
+    <value>USB 製品ID: {0:X4}h</value>
+  </data>
+    <data name="FireWire_device_0" xml:space="preserve">
+    <value>FireWire デバイス: {0}</value>
+  </data>
+    <data name="FireWire_vendor_0" xml:space="preserve">
+    <value>FireWire ベンダー: {0}</value>
+  </data>
+    <data name="FireWire_model_0" xml:space="preserve">
+    <value>FireWire モデル: {0}</value>
+  </data>
+    <data name="FireWire_GUID_0" xml:space="preserve">
+    <value>FireWire GUID: 0x{0:X16}</value>
+  </data>
+    <data name="FireWire_vendor_ID_0" xml:space="preserve">
+    <value>FireWire ベンダーID: 0x{0:X8}</value>
+  </data>
+    <data name="FireWire_product_ID_0" xml:space="preserve">
+    <value>FireWire 製品ID: 0x{0:X8}</value>
+  </data>
+    <data name="Dumping_progress_log" xml:space="preserve">
+    <value>################ ダンプ進行ログ ################</value>
+  </data>
+    <data name="End_logging_on_0" xml:space="preserve">
+    <value>{0} のログを終了しました</value>
+  </data>
+    <data name="Start_error_logging_on_0" xml:space="preserve">
+    <value>{0} のエラーログを開始しました</value>
+  </data>
+    <data name="ATA_command_0_operating_system_error_1" xml:space="preserve">
+    <value>ATA コマンド {0} の OS エラー: {1}。</value>
+  </data>
+    <data name="ATA_command_0_error_status_1_error_2" xml:space="preserve">
+    <value>ATA コマンド {0} エラー: ステータス = {1}, エラー = {2}。</value>
+  </data>
+    <data name="ATA_reading_CHS_0_1_2_operating_system_error_3" xml:space="preserve">
+    <value>ATA 読み取り C/H/S {0}/{1}/{2} の OS エラー: {3}。</value>
+  </data>
+    <data name="ATA_reading_CHS_0_1_2_error_status_3_error_4" xml:space="preserve">
+    <value>ATA 読み取り C/H/S {0}/{1}/{2} エラー: ステータス = {3}, エラー = {4}。</value>
+  </data>
+    <data name="ATA_reading_LBA_0_operating_system_error_1" xml:space="preserve">
+    <value>ATA 読み取り LBA {0} の OS エラー: {1}。</value>
+  </data>
+    <data name="ATA_reading_LBA_0_error_status_1_error_2" xml:space="preserve">
+    <value>ATA 読み取り LBA {0} エラー: ステータス = {1}, エラー = {2}。</value>
+  </data>
+    <data name="SCSI_command_0_operating_system_error_1" xml:space="preserve">
+    <value>SCSI コマンド {0} の OS エラー: {1}。</value>
+  </data>
+    <data name="SCSI_command_0_error_SENSE_1_ASC_2_ASCQ_3_4_5" xml:space="preserve">
+    <value>SCSI コマンド {0} エラー: SENSE {1} ASC {2:X2}h ASCQ {3:X2}h, {4}, {5}。</value>
+  </data>
+    <data name="SCSI_command_0_error_SENSE_1_ASC_2_ASCQ_3_4" xml:space="preserve">
+    <value>SCSI コマンド {0} エラー: SENSE {1} ASC {2:X2}h ASCQ {3:X2}h, {4}。</value>
+  </data>
+    <data name="SCSI_command_0_error_1_2" xml:space="preserve">
+    <value>SCSI コマンド {0} エラー: {1}, {2}。</value>
+  </data>
+    <data name="SCSI_command_0_error_1" xml:space="preserve">
+    <value>SCSI コマンド {0} エラー: {1}</value>
+  </data>
+    <data name="SCSI_reading_LBA_0_operating_system_error_1" xml:space="preserve">
+    <value>SCSI 読み取り LBA {0} の OS エラー: {1}。</value>
+  </data>
+    <data name="SCSI_reading_LBA_0_error_SENSE_1_ASC_2_ASCQ_3_4_5" xml:space="preserve">
+    <value>SCSI 読み取り LBA {0} エラー: SENSE {1} ASC {2:X2}h ASCQ {3:X2}h, {4}, {5}。</value>
+  </data>
+    <data name="SCSI_reading_LBA_0_error_SENSE_1_ASC_2_ASCQ_3_4" xml:space="preserve">
+    <value>SCSI 読み取り LBA {0} エラー: SENSE {1} ASC {2:X2}h ASCQ {3:X2}h, {4}。</value>
+  </data>
+    <data name="SCSI_reading_LBA_0_error_1_2" xml:space="preserve">
+    <value>SCSI 読み取り LBA {0} エラー: {1}, {2}。</value>
+  </data>
+    <data name="SCSI_reading_LBA_0_error_1" xml:space="preserve">
+    <value>SCSI 読み取り LBA {0} エラー: {1}</value>
+  </data>
+    <data name="Sector_0_marked_as_errored_1" xml:space="preserve">
+    <value>セクタ {0} がエラーとしてマークされました: {1}。</value>
+  </data>
+    <data name="Reason_ECC_EDC_could_not_be_fixed" xml:space="preserve">
+    <value>セクタは修正できませんでした (ECC/EDC の不可逆エラー)</value>
+  </data>
+    <data name="Reason_scrambled_but_not_data" xml:space="preserve">
+    <value>セクタはデータらしき内容に復号されましたが、同期/モード/形式の検証に失敗しました</value>
+  </data>
+    <data name="Reason_expected_data_not_scrambled" xml:space="preserve">
+    <value>セクタはデータを含むと期待されましたが、スクランブルされていない／データ形状ではありませんでした</value>
+  </data>
+    <data name="Reason_pregap_track_type_mismatch" xml:space="preserve">
+    <value>プレギャップセクタのトラックタイプがサブチャンネル再インデックス後に前のトラックと異なります</value>
+  </data>
+    <data name="Reason_EDC_mismatch" xml:space="preserve">
+    <value>EDC 不一致</value>
+  </data>
+    <data name="Reason_ECC_P_mismatch" xml:space="preserve">
+    <value>ECC P 不一致</value>
+  </data>
+    <data name="Reason_ECC_Q_mismatch" xml:space="preserve">
+    <value>ECC Q 不一致</value>
+  </data>
+    <data name="SD_MMC_command_0_operating_system_error_1" xml:space="preserve">
+    <value>SD/MMC コマンド {0} の OS エラー: {1}。</value>
+  </data>
+    <data name="SD_MMC_command_0_error_1" xml:space="preserve">
+    <value>SD/MMC コマンド {0} エラー: {1}</value>
+  </data>
+    <data name="SD_MMC_reading_LBA_0_byte_addressed_operating_system_error_1" xml:space="preserve">
+    <value>SD/MMC 読み取り LBA {0} (バイトアドレス) の OS エラー: {1}。</value>
+  </data>
+    <data name="SD_MMC_reading_LBA_0_byte_addressed_error_1" xml:space="preserve">
+    <value>SD/MMC 読み取り LBA {0} (バイトアドレス) エラー: {1}</value>
+  </data>
+    <data name="SD_MMC_reading_LBA_0_block_addressed_operating_system_error_1" xml:space="preserve">
+    <value>SD/MMC 読み取り LBA {0} (block-addressed) オペレーティングシステムエラー: {1}.</value>
+  </data>
+    <data name="SD_MMC_reading_LBA_0_block_addressed_error_1" xml:space="preserve">
+    <value>SD/MMC 読み取り LBA {0} (block-addressed) エラー: {1}</value>
+  </data>
+    <data name="Start_subchannel_logging_at_0" xml:space="preserve">
+    <value>サブチャンネルのロギングを {0} で開始</value>
+  </data>
+    <data name="Data_length_is_invalid" xml:space="preserve">
+    <value>データ長が無効です！</value>
+  </data>
+    <data name="_GENERATED" xml:space="preserve">
+    <value> (GENERATED)</value>
+        <comment>A space must be before the parenthesis</comment>
+  </data>
+    <data name="_FIXED" xml:space="preserve">
+    <value> (FIXED)</value>
+        <comment>A space must be before the parenthesis</comment>
+  </data>
+    <data name="fixed_P_subchannel_using_weight_average" xml:space="preserve">
+    <value>重み平均で P サブチャンネルを修正しました。</value>
+  </data>
+    <data name="fixed_R_W_subchannels_writing_empty_data" xml:space="preserve">
+    <value>空データを書き込むことで R-W サブチャンネルを修正しました。</value>
+  </data>
+    <data name="fixed_R_W_subchannels_correcting_0_1_packs_sectors_2_3" xml:space="preserve">
+    <value>セクタ {2}〜{3} のサブチャンネルで、{0}{1} パックを修正しました。</value>
+  </data>
+    <data name="Correcting_subchannel_packs_of_sector_0" xml:space="preserve">
+    <value>セクタ {0} のサブチャンネルで CD+G、CD+EG、CD+MIDI パックを修正しています</value>
+  </data>
+    <data name="Correcting_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels" xml:space="preserve">
+    <value>[slateblue1]サブチャンネルで CD+G、CD+EG、CD+MIDI パックを修正しています...[/]</value>
+  </data>
+    <data name="Corrected_0_CD_G_CD_EG_and_CD_MIDI_packs_in_subchannels" xml:space="preserve">
+    <value>[slateblue1]サブチャンネルで [teal]{0}[/] 個の CD+G、CD+EG、CD+MIDI パックを修正しました。[/]</value>
+  </data>
+    <data name="fixed_Q_subchannel_with_correct_ADR" xml:space="preserve">
+    <value>ADR が正しい Q サブチャンネルを修正しました。</value>
+  </data>
+    <data name="fixed_Q_subchannel_with_correct_CONTROL" xml:space="preserve">
+    <value>CONTROL が正しい Q サブチャンネルを修正しました。</value>
+  </data>
+    <data name="fixed_Q_subchannel_with_correct_ZERO" xml:space="preserve">
+    <value>ZERO が正しい Q サブチャンネルを修正しました。</value>
+  </data>
+    <data name="fixed_Q_subchannel_with_correct_TNO" xml:space="preserve">
+    <value>TNO が正しい Q サブチャンネルを修正しました。</value>
+  </data>
+    <data name="fixed_Q_subchannel_with_correct_INDEX" xml:space="preserve">
+    <value>INDEX が正しい Q サブチャンネルを修正しました。</value>
+  </data>
+    <data name="fixed_Q_subchannel_with_correct_RELATIVE_POSITION" xml:space="preserve">
+    <value>RELATIVE POSITION が正しい Q サブチャンネルを修正しました。</value>
+  </data>
+    <data name="fixed_Q_subchannel_with_correct_ABSOLUTE_POSITION" xml:space="preserve">
+    <value>ABSOLUTE POSITION が正しい Q サブチャンネルを修正しました。</value>
+  </data>
+    <data name="fixed_Q_subchannel_with_correct_CRC" xml:space="preserve">
+    <value>CRC が正しい Q サブチャンネルを修正しました。</value>
+  </data>
+    <data name="fixed_Q_subchannel_with_known_good_MCN" xml:space="preserve">
+    <value>良好な MCN を持つ Q サブチャンネルを修正しました。</value>
+  </data>
+    <data name="fixed_Q_subchannel_with_known_good_ISRC" xml:space="preserve">
+    <value>良好な ISRC を持つ Q サブチャンネルを修正しました。</value>
+  </data>
+    <data name="Lead_In" xml:space="preserve">
+    <value>リードイン</value>
+  </data>
+    <data name="Program" xml:space="preserve">
+    <value>プログラム</value>
+  </data>
+    <data name="_0_1_2_LBA_3_4_area_5" xml:space="preserve">
+    <value>{0:D2}:{1:D2}:{2:D2} - LBA {3,6}: {4} エリア、{5}</value>
+  </data>
+    <data name="TOC_says_disc_type_is_CD_i" xml:space="preserve">
+    <value>TOC はディスクタイプが CD-i であると示しています。</value>
+  </data>
+    <data name="TOC_says_disc_type_is_CD_ROM_XA" xml:space="preserve">
+    <value>TOC はディスクタイプが CD-ROM XA であると示しています。</value>
+  </data>
+    <data name="Disc_has_audio_and_data_two_sessions_all_data_second_CD_Plus" xml:space="preserve">
+    <value>ディスクはオーディオトラックとデータトラックを持ち、2 セッションで、すべてのデータトラックが第 2 セッションにあるため、CD+ と設定します。</value>
+  </data>
+    <data name="Disc_has_only_audio_in_a_session_CD_Digital_Audio" xml:space="preserve">
+    <value>ディスクは単一セッションでオーディオトラックのみを含むため、CD デジタルオーディオと設定します。</value>
+  </data>
+    <data name="Disc_has_only_data_in_a_session_CD_ROM" xml:space="preserve">
+    <value>ディスクは単一セッションでデータのみを含むため、CD-ROM と設定します。</value>
+  </data>
+    <data name="Disc_has_video_tracks_CD_Video" xml:space="preserve">
+    <value>ディスクに単一セッションのビデオトラックがあり、CD Video に設定します。</value>
+  </data>
+    <data name="Disc_has_a_mode_two_data_track_CD_ROM_XA" xml:space="preserve">
+    <value>ディスクにモード2データトラックがあり、CD-ROM XA に設定します。</value>
+  </data>
+    <data name="Disc_has_hidden_CD_i_pregap_CD_i_Ready" xml:space="preserve">
+    <value>ディスクにトラック1のプリギャップに隠しCD-iトラックがあり、CD-i Ready に設定します。</value>
+  </data>
+    <data name="Found_Photo_CD_description_file" xml:space="preserve">
+    <value>Photo CD 記述ファイルが見つかり、ディスクタイプを Photo CD に設定します。</value>
+  </data>
+    <data name="Found_Mega_Sega_CD_IP_BIN" xml:space="preserve">
+    <value>Mega/Sega CD の IP.BIN が見つかり、ディスクタイプを Mega CD に設定します。</value>
+  </data>
+    <data name="Found_Sega_Saturn_IP_BIN" xml:space="preserve">
+    <value>Sega Saturn の IP.BIN が見つかり、ディスクタイプを Saturn CD に設定します。</value>
+  </data>
+    <data name="Found_Sega_Dreamcast_IP_BIN" xml:space="preserve">
+    <value>Sega Dreamcast の IP.BIN が見つかり、ディスクタイプを GD-ROM に設定します。</value>
+  </data>
+    <data name="PlayStation_2_boot_sectors_SHA256_0" xml:space="preserve">
+    <value>PlayStation 2 ブートセクタの SHA256: {0}</value>
+  </data>
+    <data name="Found_Sony_PlayStation_2_boot_sectors" xml:space="preserve">
+    <value>Sony PlayStation 2 のブートセクタが見つかり、ディスクタイプを PS2 CD に設定します。</value>
+  </data>
+    <data name="Found_Opera_filesystem" xml:space="preserve">
+    <value>Opera ファイルシステムが見つかり、ディスクタイプを 3DO に設定します。</value>
+  </data>
+    <data name="Found_FM_Towns_boot" xml:space="preserve">
+    <value>FM-Towns のブートが見つかり、ディスクタイプを FM-Towns に設定します。</value>
+  </data>
+    <data name="Found_Playdia_copyright" xml:space="preserve">
+    <value>Playdia の著作権情報が見つかり、ディスクタイプを Playdia に設定します。</value>
+  </data>
+    <data name="Found_PC_Engine_CD_signature" xml:space="preserve">
+    <value>PC-Engine CD のシグネチャが見つかり、ディスクタイプを Super CD-ROM² に設定します。</value>
+  </data>
+    <data name="Found_PC_FX_copyright" xml:space="preserve">
+    <value>PC-FX の著作権情報が見つかり、ディスクタイプを PC-FX に設定します。</value>
+  </data>
+    <data name="Found_Atari_signature" xml:space="preserve">
+    <value>Atari のシグネチャが見つかり、ディスクタイプを Jaguar CD に設定します。</value>
+  </data>
+    <data name="Found_Sega_Dreamcast_IP_BIN_on_second_session" xml:space="preserve">
+    <value>第2セッションに Sega Dreamcast の IP.BIN が見つかり、ディスクタイプを MilCD に設定します。</value>
+  </data>
+    <data name="Found_VideoNow_Color_frame" xml:space="preserve">
+    <value>VideoNow! Color フレームが見つかり、ディスクタイプを VideoNow Color に設定します。</value>
+  </data>
+    <data name="Found_VideoNow_frame" xml:space="preserve">
+    <value>VideoNow! フレームが見つかり、ディスクタイプを VideoNow に設定します。</value>
+  </data>
+    <data name="Found_enhanced_graphics_RW_packet" xml:space="preserve">
+    <value>拡張グラフィックス RW パケットが見つかり、ディスクタイプを CD+EG に設定します。</value>
+  </data>
+    <data name="Found_graphics_RW_packet" xml:space="preserve">
+    <value>グラフィックス RW パケットが見つかり、ディスクタイプを CD+G に設定します。</value>
+  </data>
+    <data name="Found_MIDI_RW_packet" xml:space="preserve">
+    <value>MIDI RW パケットが見つかり、ディスクタイプを CD+MIDI に設定します。</value>
+  </data>
+    <data name="Found_CD32_TM_file_in_root" xml:space="preserve">
+    <value>ルートに CD32.TM ファイルが見つかり、ディスクタイプを Amiga CD32 に設定します。</value>
+  </data>
+    <data name="Found_CDTV_TM_file_in_root" xml:space="preserve">
+    <value>ルートに CDTV.TM ファイルが見つかり、ディスクタイプを Commodore CDTV に設定します。</value>
+  </data>
+    <data name="Found_correct_IPL_TXT_file_in_root" xml:space="preserve">
+    <value>ルートに正しい IPL.TXT ファイルが見つかり、ディスクタイプを Neo Geo CD に設定します。</value>
+  </data>
+    <data name="Found_Video_CD_description_file" xml:space="preserve">
+    <value>Video CD 記述ファイルが見つかり、ディスクタイプを Video CD に設定します。</value>
+  </data>
+    <data name="Found_Super_Video_CD_description_file" xml:space="preserve">
+    <value>Super Video CD 記述ファイルが見つかり、ディスクタイプを Super Video CD に設定します。</value>
+  </data>
+    <data name="Found_China_Video_Disc_description_file" xml:space="preserve">
+    <value>China Video Disc 記述ファイルが見つかり、ディスクタイプを China Video Disc に設定します。</value>
+  </data>
+    <data name="Found_correct_SYSTEM_CNF_file_in_root_PS1" xml:space="preserve">
+    <value>ルートに正しい SYSTEM.CNF ファイルが見つかり、既存のファイルを指しているため、ディスクタイプを PlayStation CD に設定します。</value>
+  </data>
+    <data name="Found_correct_SYSTEM_CNF_file_in_root_PS2" xml:space="preserve">
+    <value>ルートに正しい SYSTEM.CNF ファイルが見つかり、既存のファイルを指しているため、ディスクタイプを PlayStation 2 CD に設定します。</value>
+  </data>
+    <data name="Found_Sony_PlayStation_2_boot_sectors_DVD" xml:space="preserve">
+    <value>Sony PlayStation 2 のブートセクタが見つかり、ディスクタイプを PS2 DVD に設定します。</value>
+  </data>
+    <data name="Found_Sony_PlayStation_3_boot_sectors" xml:space="preserve">
+    <value>Sony PlayStation 3 のブートセクタが見つかりました。ディスクタイプを PS3 Blu-ray に設定します。</value>
+  </data>
+    <data name="Found_Sony_PlayStation_3_boot_sectors_DVD" xml:space="preserve">
+    <value>Sony PlayStation 3 のブートセクタが見つかりました。ディスクタイプを PS3 DVD に設定します。</value>
+  </data>
+    <data name="Found_Sony_PlayStation_4_boot_sectors" xml:space="preserve">
+    <value>Sony PlayStation 4 のブートセクタが見つかりました。ディスクタイプを PS4 Blu-ray に設定します。</value>
+  </data>
+    <data name="Blu_ray_type_XG4_setting_disc_type_XGD4" xml:space="preserve">
+    <value>Blu-ray タイプを "XG4" に設定し、ディスクタイプを Xbox One Disc (XGD4) に設定します。</value>
+  </data>
+    <data name="Found_Sony_PlayStation_5_boot_sectors" xml:space="preserve">
+    <value>Sony PlayStation 5 のブートセクタが見つかりました。ディスクタイプを PS5 Ultra HD Blu-ray に設定します。</value>
+  </data>
+    <data name="Blu_ray_type_BDU_setting_disc_type_UHD" xml:space="preserve">
+    <value>Blu-ray タイプを "BDU" に設定し、ディスクタイプを Ultra HD Blu-ray に設定します。</value>
+  </data>
+    <data name="Could_not_find_VideoNow_Color_frame_offset" xml:space="preserve">
+        <value>[olive]VideoNow Color のフレームオフセットが見つかりませんでした。ダンプが正しくない可能性があります。[/]</value>
+    </data>
+    <data name="VideoNow_Color_frame_is_offset_0_bytes" xml:space="preserve">
+    <value>[slateblue1]VideoNow Color フレームは [lime]{0}[/] バイトオフセットです。[/]</value>
+  </data>
+    <data name="Could_not_find_VideoNow_frame_offset" xml:space="preserve">
+        <value>[olive]VideoNow のフレームオフセットが見つかりませんでした。ダンプが正しくない可能性があります。[/]</value>
+    </data>
+    <data name="VideoNow_frame_is_offset_0_bytes" xml:space="preserve">
+    <value>[slateblue1]VideoNow フレームは [lime]{0}[/] バイトオフセットです。[/]</value>
+  </data>
+    <data name="Could_not_find_Atari_Jaguar_CD_header_offset" xml:space="preserve">
+        <value>[olive]Atari Jaguar CD ヘッダーのオフセットが見つかりませんでした。ダンプが正しくない可能性があります。[/]</value>
+    </data>
+    <data name="Atari_Jaguar_CD_header_is_offset_0_bytes" xml:space="preserve">
+        <value>[slateblue1]Atari Jaguar CD ヘッダーは [lime]{0}[/] バイトオフセットです。[/]</value>
+    </data>
+    <data name="READ_DISC_STRUCTURE_Recognized_Format_Layers_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: 認識されたフォーマットレイヤー
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Write_Protection_Status_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: 書き込み保護ステータス
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_PFI_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: PFI
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_second_layer_PFI_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: 第2層の PFI
+{0}</value>
+  </data>
+    <data name="Title_PFI_second_layer" xml:space="preserve">
+    <value>第2層の PFI</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_DMI_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: DMI
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_CMI_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: CMI
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_BCA_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: BCA
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_DVD_AACS_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: DVD AACS
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_DDS_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: DDS
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Medium_Status_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: メディアステータス
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_SAI_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: SAI
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Last_Out_Border_RMD_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: Last-Out Border RMD
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Disc_Key_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: ディスクキー
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Sector_CMI_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: セクタ CMI
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Pre_Recorded_Info_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: 事前録画情報
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_DVD_R_Media_ID_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: DVD-R メディア ID
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_DVD_R_PFI_0" xml:space="preserve">
+    <value>READ DISC STRUCTURE: DVD-R PFI
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_ADIP_0" xml:space="preserve">
+    <value>ディスク構造読み取り: ADIP
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_DCB_0" xml:space="preserve">
+    <value>ディスク構造読み取り: DCB
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_HD_DVD_CMI_0" xml:space="preserve">
+    <value>ディスク構造読み取り: HD DVD CMI
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_HD_DVD_R_Medium_Status" xml:space="preserve">
+    <value>ディスク構造読み取り: HD DVD-R メディアステータス
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Last_RMD_0" xml:space="preserve">
+    <value>ディスク構造読み取り: 最後の RMD
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Layer_Capacity_0" xml:space="preserve">
+    <value>ディスク構造読み取り: レイヤー容量
+{0}</value>
+  </data>
+    <data name="READ_MEDIA_SERIAL_NUMBER_0" xml:space="preserve">
+    <value>メディアシリアル番号読み取り
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Middle_Zone_Start_0" xml:space="preserve">
+    <value>ディスク構造読み取り: 中間ゾーン開始位置
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Jump_Interval_Size_0" xml:space="preserve">
+    <value>ディスク構造読み取り: ジャンプ間隔サイズ
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Manual_Layer_Jump_Start_LBA_0" xml:space="preserve">
+    <value>ディスク構造読み取り: 手動レイヤージャンプ開始 LBA
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Remap_Anchor_Point_0" xml:space="preserve">
+    <value>ディスク構造読み取り: リマップアンカーポイント
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_DI_0" xml:space="preserve">
+    <value>ディスク構造読み取り: DI
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_PAC_0" xml:space="preserve">
+    <value>ディスク構造読み取り: PAC
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Cartridge_Status_0" xml:space="preserve">
+    <value>ディスク構造読み取り: カートリッジステータス
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_Raw_DFL_0" xml:space="preserve">
+    <value>ディスク構造読み取り: 生 DFL
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_001b_0" xml:space="preserve">
+    <value>ディスク情報読み取り 001b
+{0}</value>
+  </data>
+    <data name="READ_DISC_STRUCTURE_010b_0" xml:space="preserve">
+    <value>ディスク情報読み取り 010b
+{0}</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_TOC_0" xml:space="preserve">
+    <value>TOC/PMA/ATIP 読み取り: TOC
+{0}</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_ATIP_0" xml:space="preserve">
+    <value>TOC/PMA/ATIP 読み取り: ATIP
+{0}</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_Session_Info_0" xml:space="preserve">
+    <value>TOC/PMA/ATIP 読み取り: セッション情報
+{0}</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_Raw_TOC_0" xml:space="preserve">
+    <value>TOC/PMA/ATIP 読み取り: 生 TOC
+{0}</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_PMA_0" xml:space="preserve">
+    <value>TOC/PMA/ATIP 読み取り: PMA
+{0}</value>
+  </data>
+    <data name="READ_TOC_PMA_ATIP_CD_TEXT_0" xml:space="preserve">
+    <value>TOC/PMA/ATIP 読み取り: CD-TEXT
+{0}</value>
+  </data>
+    <data name="KREON_EXTRACT_SS_0" xml:space="preserve">
+    <value>KREON EXTRACT SS:
+{0}</value>
+  </data>
+    <data name="READ_DISC_INFORMATION_000b_0" xml:space="preserve">
+    <value>ディスク情報読み取り 000b
+{0}</value>
+  </data>
+    <data name="Found_new_ISRC_0_for_track_1" xml:space="preserve">
+        <value>[slateblue1]新しい [italic]ISRC[/] [italic][navy]{0}[/][/] がトラック [teal]{1}[/] 用に見つかりました。[/]</value>
+    </data>
+    <data name="ISRC_for_track_0_changed_from_1_to_2" xml:space="preserve">
+    <value>[yellow][italic]ISRC[/] トラック [teal]{0}[/] の ISRC が [italic][navy]{1}[/][/] から [italic][navy]{2}[/][/] に変更されました。[/]</value>
+  </data>
+    <data name="Found_new_MCN_0" xml:space="preserve">
+        <value>[slateblue1]新しい [italic]MCN[/] [italic][teal]{0}[/][/] が見つかりました。[/]</value>
+    </data>
+    <data name="MCN_changed_from_0_to_1" xml:space="preserve">
+    <value>[yellow][italic]MCN[/] が [italic][teal]{0}[/][/] から [italic][teal]{1}[/][/] に変更されました。[/]</value>
+  </data>
+    <data name="Pregap_for_track_0_set_to_1_sectors" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] のプレギャップを [violet]{1}[/] セクタに設定しました。[/]</value>
+    </data>
+    <data name="Setting_index_0_for_track_1_to_LBA_2" xml:space="preserve">
+        <value>[slateblue1]インデックス [green]{0}[/] をトラック [teal]{1}[/] の LBA [lime]{2}[/] に設定します。[/]</value>
+    </data>
+    <data name="Generating_subchannel_for_sector_0" xml:space="preserve">
+        <value>[olive]セクタ [violet]{0}[/] のサブチャンネルを生成中...[/]</value>
+    </data>
+    <data name="Hashing_media_tags" xml:space="preserve">
+        <value>[slateblue1]メディアタグをハッシュしています...[/]</value>
+    </data>
+    <data name="Error_0_reading_sector_1" xml:space="preserve">
+        <value>[red]エラー [orange3]{0}[/] セクタ [lime]{1}[/] の読み取り中[/]</value>
+    </data>
+    <data name="Hashing_sector_0_of_1" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] の [violet]{1}[/] に対してハッシュしています[/]</value>
+    </data>
+    <data name="Hashing_partition_0" xml:space="preserve">
+    <value>パーティション {0} をハッシュしています...</value>
+  </data>
+    <data name="Hashing_blocks_0_of_1" xml:space="preserve">
+        <value>[slateblue1]ブロック [lime]{0}[/] の [violet]{1}[/] に対してハッシュしています[/]</value>
+    </data>
+    <data name="Hashing_file_0" xml:space="preserve">
+        <value>[slateblue1]ファイル [green]{0}[/] をハッシュしています...[/]</value>
+    </data>
+    <data name="Checking_filesystems" xml:space="preserve">
+        <value>[slateblue1]ファイルシステムをチェックしています...[/]</value>
+    </data>
+    <data name="Mounting_0" xml:space="preserve">
+        <value>[slateblue1][fuchsia]{0}[/] をマウントしています[/]</value>
+    </data>
+    <data name="Saving_metadata" xml:space="preserve">
+        <value>[slateblue1]メタデータを保存しています...[/]</value>
+    </data>
+    <data name="Hashing_SuperCardPro_image" xml:space="preserve">
+    <value>SuperCardPro イメージをハッシュしています...</value>
+  </data>
+    <data name="SCP_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
+    <value>SuperCardProイメージはトラック数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
+  </data>
+    <data name="SCP_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
+    <value>SuperCardProイメージはヘッド数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
+  </data>
+    <data name="Hashing_KryoFlux_images" xml:space="preserve">
+    <value>KryoFlux イメージをハッシュしています...</value>
+  </data>
+    <data name="KryoFlux_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
+    <value>KryoFluxイメージはトラック数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
+  </data>
+    <data name="KryoFlux_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
+    <value>KryoFluxイメージはヘッド数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
+  </data>
+    <data name="Hashing_DiscFerret_image" xml:space="preserve">
+    <value>DiscFerret イメージをハッシュしています...</value>
+  </data>
+    <data name="DiscFerret_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
+    <value>DiscFerretイメージはトラック数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
+  </data>
+    <data name="DiscFerret_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
+    <value>DiscFerretイメージはヘッド数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
+  </data>
+    <data name="Cannot_stat_0" xml:space="preserve">
+    <value>{0} の情報取得に失敗しました</value>
+  </data>
+    <data name="Hashing_file_0_1" xml:space="preserve">
+        <value>[slateblue1]ファイル [teal]{0}/{1}[/] をハッシュしています...[/]</value>
+    </data>
+    <data name="Hashing_file_byte_0_of_1" xml:space="preserve">
+        <value>[slateblue1]ファイルバイト [lime]{0}[/] の [violet]{1}[/] に対してハッシュしています[/]</value>
+    </data>
+    <data name="Track_0_of_1" xml:space="preserve">
+        <value>[slateblue1]トラック [teal]{0}[/] の [aqua]{1}[/][/]</value>
+    </data>
+    <data name="Hashing_subchannel_sector_0_of_1" xml:space="preserve">
+        <value>[slateblue1]サブチャンネルセクタ [lime]{0}[/] の [violet]{1}[/] をハッシュしています[/]</value>
+    </data>
+    <data name="Hashing_image_file" xml:space="preserve">
+        <value>[slateblue1]イメージファイルをハッシュしています...[/]</value>
+    </data>
+    <data name="Hashing_image_file_byte_0_of_1" xml:space="preserve">
+        <value>[slateblue1]イメージファイルバイト [lime]{0}[/] の [green]{1}[/] に対してハッシュしています[/]</value>
+    </data>
+    <data name="The_specified_image_says_it_contains_an_optical_media_but_at_the_same_time_says_it_does_not_support_them"
+          xml:space="preserve">
+    <value>指定されたイメージは光学メディアを含むと述べていますが、同時にそれらをサポートしないとも述べています。</value>
+  </data>
+    <data name="The_specified_image_says_it_contains_a_block_addressable_media_but_at_the_same_time_says_it_does_not_support_them"
+          xml:space="preserve">
+    <value>指定されたイメージはブロックアドレス可能なメディアを含むと述べていますが、同時にそれらをサポートしないとも述べています。</value>
+  </data>
+    <data name="Please_open_an_issue_at_Github" xml:space="preserve">
+    <value>Githubで問題を報告してください。</value>
+  </data>
+    <data name="The_specified_image_says_it_contains_a_byte_addressable_media_but_at_the_same_time_says_it_does_not_support_them"
+          xml:space="preserve">
+    <value>指定されたイメージはバイトアドレス可能なメディアを含むと述べていますが、同時にそれらをサポートしないとも述べています。</value>
+  </data>
+    <data name="Not_overwriting_file_0" xml:space="preserve">
+    <value>ファイル {0} を上書きしません</value>
+  </data>
+    <data name="Writing_0_to_1" xml:space="preserve">
+    <value>{0} を {1} に書き込み中</value>
+  </data>
+    <data name="Unable_to_write_file_0" xml:space="preserve">
+    <value>ファイル {0} の書き込みに失敗しました</value>
+  </data>
+    <data name="Sectors_0" xml:space="preserve">
+    <value>[slateblue1]セクタ [lime]{0}[/][/]</value>
+  </data>
+    <data name="Entropying_sector_0" xml:space="preserve">
+    <value>[slateblue1]セクタ [lime]{0}[/] のエントロピー計算中[/]</value>
+  </data>
+    <data name="Error_0_while_reading_sector_1_continuing" xml:space="preserve">
+    <value>エラー {0} がセクタ {1} の読み取り中に発生しました、続行します...</value>
+  </data>
+    <data name="_0_bytes" xml:space="preserve">
+    <value>{0} バイト</value>
+  </data>
+    <data name="The_selected_image_does_not_support_tracks" xml:space="preserve">
+    <value>選択されたイメージ形式はトラックをサポートしていません。</value>
+  </data>
+    <data name="Entropying_track_0_of_1" xml:space="preserve">
+        <value>[slateblue1]トラック [lime]{0}[/] のエントロピー計算中（[teal]{1}[/]）[/]</value>
+    </data>
+    <data name="Track_0_has_1_sectors" xml:space="preserve">
+    <value>トラック {0} には {1} セクタがあります</value>
+  </data>
+    <data name="Entropying_sector_0_of_track_1" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] のエントロピー計算中（トラック [teal]{1}[/]）[/]</value>
+    </data>
+    <data name="Unable_to_get_separate_tracks_not_calculating_their_entropy" xml:space="preserve">
+    <value>個別のトラックを取得できませんでした、エントロピーは計算しません</value>
+  </data>
+    <data name="Error_0_while_reading_data__not_continuing" xml:space="preserve">
+    <value>エラー {0} がデータ読み取り中に発生しました、続行しません...</value>
+  </data>
+    <data name="error_code_0" xml:space="preserve">
+    <value>不明なエラーコード {0}</value>
+  </data>
+    <data name="The_specified_device_cannot_be_found" xml:space="preserve">
+    <value>指定されたデバイスが見つかりません。</value>
+  </data>
+    <data name="Not_enough_permissions_to_open_the_device" xml:space="preserve">
+    <value>デバイスを開く権限が不足しています。</value>
+  </data>
+    <data name="The_specified_device_is_in_use_by_another_process" xml:space="preserve">
+    <value>指定されたデバイスは他のプロセスで使用中です。</value>
+  </data>
+    <data name="Cannot_open_the_device_in_writable_mode_as_needed_by_some_commands" xml:space="preserve">
+        <value>[red]一部のコマンドに必要な書き込みモードでデバイスを開くことができません。[/]</value>
+    </data>
+    <data name="Tried_to_open_a_file_instead_of_a_device" xml:space="preserve">
+    <value>デバイスではなくファイルを開こうとしました。</value>
+  </data>
+    <data name="Trying_plugin_0" xml:space="preserve">
+    <value>プラグイン {0} を試行中</value>
+  </data>
+    <data name="Title_Index" xml:space="preserve">
+    <value>[bold][darkgreen]インデックス[/][/]</value>
+  </data>
+    <data name="Title_Image_indexes" xml:space="preserve">
+    <value>[bold][blue]イメージ インデックス[/][/]</value>
+  </data>
+    <data name="Found_0_at_1" xml:space="preserve">
+    <value>{0} が {1} に見つかりました</value>
+  </data>
+    <data name="Found_0_at_zero" xml:space="preserve">
+    <value>{0} が 0 に見つかりました</value>
+  </data>
+    <data name="Trying_0_at_1" xml:space="preserve">
+    <value>{0} を {1} で試行中</value>
+  </data>
+    <data name="Got_0_children" xml:space="preserve">
+    <value>{0} 個の子要素を取得しました</value>
+  </data>
+    <data name="Got_0_parents" xml:space="preserve">
+    <value>{0} 個の親要素を取得しました</value>
+  </data>
+    <data name="Got_0_partitions" xml:space="preserve">
+    <value>{0} 個のパーティションを取得しました</value>
+  </data>
+    <data name="Found_unknown_vendor_mode_page_0_subpage_1" xml:space="preserve">
+    <value>不明なベンダーモードページ {0:X2}h サブページ {1:X2}h が見つかりました</value>
+  </data>
+    <data name="Found_unknown_vendor_mode_page_0" xml:space="preserve">
+    <value>不明なベンダーモードページ {0:X2}h が見つかりました</value>
+  </data>
+    <data name="Found_unknown_mode_page_0_subpage_1" xml:space="preserve">
+    <value>不明なモードページ {0:X2}h のサブページ {1:X2}h が見つかりました</value>
+  </data>
+    <data name="Found_unknown_mode_page_0" xml:space="preserve">
+    <value>不明なモードページ {0:X2}h が見つかりました</value>
+  </data>
+    <data name="Uploading_device_report" xml:space="preserve">
+    <value>デバイスレポートをアップロードしています</value>
+  </data>
+    <data name="Creating_main_database" xml:space="preserve">
+        <value>[slateblue1]メインデータベースを作成中[/]</value>
+    </data>
+    <data name="Updating_main_database" xml:space="preserve">
+    <value>メインデータベースを更新しています</value>
+  </data>
+    <data name="Last_update_0" xml:space="preserve">
+    <value>最終更新: {0}</value>
+  </data>
+    <data name="Error_0_when_trying_to_get_updated_entities" xml:space="preserve">
+    <value>エンティティを取得しようとした際にエラー {0} が発生しました。</value>
+  </data>
+    <data name="Adding_USB_vendors" xml:space="preserve">
+        <value>[slateblue1]USB ベンダーを追加しています[/]</value>
+    </data>
+    <data name="Added_0_usb_vendors" xml:space="preserve">
+        <value>[slateblue1][green]{0}[/] 件の USB ベンダーを追加しました[/]</value>
+    </data>
+    <data name="Adding_USB_products" xml:space="preserve">
+        <value>[slateblue1]USB 製品を追加しています[/]</value>
+    </data>
+    <data name="Added_0_usb_products" xml:space="preserve">
+        <value>[slateblue1][green]{0}[/] 件の USB 製品を追加しました[/]</value>
+    </data>
+    <data name="Adding_CompactDisc_read_offsets" xml:space="preserve">
+        <value>[slateblue1]CompactDisc の読み取りオフセットを追加しています[/]</value>
+    </data>
+    <data name="Added_0_CompactDisc_read_offsets" xml:space="preserve">
+        <value>[slateblue1][green]{0}[/] 件の CompactDisc 読み取りオフセットを追加しました[/]</value>
+    </data>
+    <data name="Adding_known_devices" xml:space="preserve">
+        <value>[slateblue1]既知のデバイスを追加しています[/]</value>
+    </data>
+    <data name="Added_0_known_devices" xml:space="preserve">
+        <value>[slateblue1][green]{0}[/] 件の既知のデバイスを追加しました[/]</value>
+    </data>
+    <data name="Adding_known_iNES_NES_2_0_headers" xml:space="preserve">
+        <value>[slateblue1]既知の iNES/NES 2.0 ヘッダーを追加しています[/]</value>
+    </data>
+    <data name="Added_0_known_iNES_NES_2_0_headers" xml:space="preserve">
+        <value>[slateblue1][green]{0}[/] 件の既知の iNES/NES 2.0 ヘッダーを追加しました[/]</value>
+    </data>
+    <data name="Updating_USB_vendors" xml:space="preserve">
+    <value>USB ベンダーを更新しています</value>
+  </data>
+    <data name="Modified_0_USB_vendors" xml:space="preserve">
+    <value>{0} 件の USB ベンダーを変更しました</value>
+  </data>
+    <data name="Updating_USB_products" xml:space="preserve">
+    <value>USB 製品を更新しています</value>
+  </data>
+    <data name="Modified_0_USB_products" xml:space="preserve">
+    <value>{0} 件の USB 製品を変更しました</value>
+  </data>
+    <data name="Updating_CompactDisc_read_offsets" xml:space="preserve">
+    <value>CompactDisc の読み取りオフセットを更新しています</value>
+  </data>
+    <data name="Modified_0_CompactDisc_read_offsets" xml:space="preserve">
+    <value>{0} 件の CompactDisc 読み取りオフセットを変更しました</value>
+  </data>
+    <data name="Updating_known_devices" xml:space="preserve">
+    <value>既知のデバイスを更新しています</value>
+  </data>
+    <data name="Modified_0_known_devices" xml:space="preserve">
+    <value>{0} 件の既知のデバイスを変更しました</value>
+  </data>
+    <data name="Updating_known_iNES_NES_2_0_headers" xml:space="preserve">
+    <value>既知の iNES/NES 2.0 ヘッダーを更新しています</value>
+  </data>
+    <data name="Modified_0_known_iNES_NES_2_0_headers" xml:space="preserve">
+    <value>{0} 件の既知の iNES/NES 2.0 ヘッダーを変更しました</value>
+  </data>
+    <data name="Exception_0_when_updating_database" xml:space="preserve">
+    <value>データベース更新時に例外 {0} が発生しました。</value>
+  </data>
+    <data name="Saving_changes" xml:space="preserve">
+    <value>変更を保存しています...</value>
+  </data>
+    <data name="Exception_while_trying_to_save_statistics" xml:space="preserve">
+    <value>統計情報の保存中に例外が発生しました:</value>
+  </data>
+    <data name="Uploading_statistics" xml:space="preserve">
+    <value>統計情報をアップロード中</value>
+  </data>
+    <data name="Uploading_partial_statistics_file_0" xml:space="preserve">
+    <value>部分統計ファイル {0} をアップロード中</value>
+  </data>
+    <data name="Was_created_with_0_version_1_WithMarkup" xml:space="preserve">
+    <value>[slateblue1]作成に使用された [italic][rosybrown]{0}[/][/] バージョン [italic][rosybrown]{1}[/][/][/]</value>
+  </data>
+    <data name="Created_by_0_WithMarkup" xml:space="preserve">
+    <value>[slateblue1][bold]作成者:[/][/] [green]{0}[/]</value>
+  </data>
+    <data name="Has_partitions" xml:space="preserve">
+    <value>[green]パーティションあり[/]</value>
+  </data>
+    <data name="Doesnt_have_partitions" xml:space="preserve">
+        <value>[red]パーティションなし[/]</value>
+    </data>
+    <data name="Has_sessions" xml:space="preserve">
+    <value>[green]セッションあり[/]</value>
+  </data>
+    <data name="Doesnt_have_sessions" xml:space="preserve">
+        <value>[red]セッションなし[/]</value>
+    </data>
+    <data name="Comments_0_WithMarkup" xml:space="preserve">
+    <value>[slateblue1][bold]コメント:[/][/] {0}</value>
+  </data>
+    <data name="Media_title_0_WithMarkup" xml:space="preserve">
+    <value>[bold][slateblue1]メディアタイトル:[/][/] [italic]{0}[/]</value>
+  </data>
+    <data name="Media_manufacturer_0_WithMarkup" xml:space="preserve">
+    <value>[bold][slateblue1]メディア製造元:[/][/] [italic]{0}[/]</value>
+  </data>
+    <data name="Media_model_0_WithMarkup" xml:space="preserve">
+    <value>[bold][slateblue1]メディアモデル:[/][/] [italic]{0}[/]</value>
+  </data>
+    <data name="Media_serial_number_0_WithMarkup" xml:space="preserve">
+    <value>[bold][slateblue1]メディアシリアル番号:[/][/] [italic]{0}[/]</value>
+  </data>
+    <data name="Media_barcode_0_WithMarkup" xml:space="preserve">
+    <value>[bold][slateblue1]メディアバーコード:[/][/] [italic]{0}[/]</value>
+  </data>
+    <data name="Media_part_number_0_WithMarkup" xml:space="preserve">
+    <value>[bold][slateblue1]メディア部品番号:[/][/] [italic]{0}[/]</value>
+  </data>
+    <data name="Drive_manufacturer_0_WithMarkup" xml:space="preserve">
+    <value>[bold][slateblue1]ドライブ製造元:[/][/] [italic]{0}[/]</value>
+  </data>
+    <data name="Drive_model_0_WithMarkup" xml:space="preserve">
+    <value>[bold][slateblue1]ドライブモデル:[/][/] [italic]{0}[/]</value>
+  </data>
+    <data name="Drive_firmware_info_0_WithMarkup" xml:space="preserve">
+    <value>[bold][slateblue1]ドライブファームウェア情報:[/][/] [italic]{0}[/]</value>
+  </data>
+    <data name="Media_geometry_0_cylinders_1_heads_2_sectors_per_track_WithMarkup" xml:space="preserve">
+    <value>[bold][slateblue1]メディアジオメトリ:[/] [italic][teal]{0}[/] シリンダー, [teal]{1}[/] ヘッド, [teal]{2}[/] トラックあたりのセクタ[/][/]</value>
+  </data>
+    <data name="Contains_0_readable_media_tags_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]読み取り可能なメディアタグが [teal]{0}[/] 件あります:[/][/]</value>
+  </data>
+    <data name="Contains_0_readable_sector_tags_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]読み取り可能なセクタタグが [teal]{0}[/] 件あります:[/][/]</value>
+  </data>
+    <data name="Title_Manufacturer" xml:space="preserve">
+    <value>[bold][navy]製造元[/][/]</value>
+  </data>
+    <data name="Title_Model" xml:space="preserve">
+    <value>[bold][navy]モデル[/][/]</value>
+  </data>
+    <data name="Title_Serial" xml:space="preserve">
+    <value>[bold][fuchsia]シリアル[/][/]</value>
+        <comment>As in serial number</comment>
+  </data>
+    <data name="Title_Software" xml:space="preserve">
+    <value>[bold][red3]ソフトウェア[/][/]</value>
+  </data>
+    <data name="Title_Version" xml:space="preserve">
+    <value>[bold][red3]バージョン[/][/]</value>
+  </data>
+    <data name="Title_Operating_system" xml:space="preserve">
+    <value>[bold][red3]オペレーティングシステム[/][/]</value>
+  </data>
+    <data name="Title_Dump_hardware_information" xml:space="preserve">
+    <value>[bold][blue]ハードウェア情報をダンプ[/][/]</value>
+  </data>
+    <data name="Mapping_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]マッピング:[/][/]</value>
+  </data>
+    <data name="SCSI_INQUIRY_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる SCSI INQUIRY:[/][/]</value>
+  </data>
+    <data name="ATA_IDENTIFY_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる ATA IDENTIFY:[/][/]</value>
+  </data>
+    <data name="ATAPI_IDENTIFY_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる ATAPI IDENTIFY:[/][/]</value>
+  </data>
+    <data name="SCSI_MODE_SENSE_10_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる SCSI MODE SENSE (10):[/][/]</value>
+  </data>
+    <data name="SCSI_MODE_SENSE_6_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる SCSI MODE SENSE (6):[/][/]</value>
+  </data>
+    <data name="CompactDisc_Table_of_Contents_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる CompactDisc Table of Contents:[/][/]</value>
+  </data>
+    <data name="CompactDisc_Absolute_Time_In_Pregroove_ATIP_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる CompactDisc Absolute Time In Pregroove (ATIP):[/][/]</value>
+  </data>
+    <data name="CompactDisc_Lead_in_CD_Text_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる CompactDisc Lead-in の CD-Text:[/][/]</value>
+  </data>
+    <data name="CompactDisc_Media_Catalogue_Number_contained_in_image_0_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる CompactDisc Media Catalogue Number:[/][/] [teal]{0}[/]</value>
+  </data>
+    <data name="DVD_RW_Pre_Recorded_Information_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]DVD-R(W) の事前記録情報:[/][/]</value>
+  </data>
+    <data name="DVD_Physical_Format_Information_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる DVD Physical Format Information:[/][/]</value>
+  </data>
+    <data name="DVD_RAM_Disc_Definition_Structure_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる DVD-RAM Disc Definition Structure:[/][/]</value>
+  </data>
+    <data name="DVD_R_Physical_Format_Information_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる DVD-R Physical Format Information:[/][/]</value>
+  </data>
+    <data name="Bluray_Disc_Information_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる Blu-ray Disc Information:[/][/]</value>
+  </data>
+    <data name="Bluray_Disc_Definition_Structure_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる Blu-ray Disc Definition Structure:[/][/]</value>
+  </data>
+    <data name="PCMCIA_CIS_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]PCMCIA CIS:[/][/]</value>
+  </data>
+    <data name="SecureDigital_CID_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる SecureDigital CID:[/][/]</value>
+  </data>
+    <data name="SecureDigital_CSD_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる SecureDigital CSD:[/][/]</value>
+  </data>
+    <data name="SecureDigital_SCR_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる SecureDigital SCR:[/][/]</value>
+  </data>
+    <data name="SecureDigital_OCR_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる SecureDigital OCR:[/][/]</value>
+  </data>
+    <data name="MultiMediaCard_CID_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる MultiMediaCard CID:[/][/]</value>
+  </data>
+    <data name="MultiMediaCard_CSD_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる MultiMediaCard CSD:[/][/]</value>
+  </data>
+    <data name="MultiMediaCard_Extended_CSD_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる MultiMediaCard Extended CSD:[/][/]</value>
+  </data>
+    <data name="MultiMediaCard_OCR_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる MultiMediaCard OCR:[/][/]</value>
+  </data>
+    <data name="Xbox_Physical_Format_Information_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる Xbox Physical Format Information:[/][/]</value>
+  </data>
+    <data name="Xbox_DMI_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる Xbox DMI:[/][/]</value>
+  </data>
+    <data name="Xbox_360_DMI_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる Xbox 360 DMI:[/][/]</value>
+  </data>
+    <data name="Xbox_Security_Sectors_contained_in_image_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージに含まれる Xbox Security Sectors:[/][/]</value>
+  </data>
+    <data name="Title_Image_tracks" xml:space="preserve">
+    <value>[bold][blue]イメージのトラック[/][/]</value>
+  </data>
+    <data name="Title_Image_sessions" xml:space="preserve">
+    <value>[bold][blue]イメージのセッション[/][/]</value>
+  </data>
+    <data name="Please_write_description_of_media_type" xml:space="preserve">
+    <value>メディアタイプの説明を書いて、Enterキーを押してください: </value>
+  </data>
+    <data name="Please_write_media_model" xml:space="preserve">
+    <value>メディアモデルを書いて、Enterキーを押してください: </value>
+  </data>
+    <data name="Error_0" xml:space="preserve">
+    <value>エラー: {0}</value>
+  </data>
+    <data name="The_drive_has_returned_incorrect_Q_positioning_calculating_pregaps" xml:space="preserve">
+        <value>[olive][bold]WARNING:[/] ドライブがプレギャップ計算時に Q の位置情報を誤って返しました。最善を尽くしましたが、正しくない可能性があります。[/]</value>
+    </data>
+    <data name="Output_format_does_not_support_sessions" xml:space="preserve">
+        <value>[red]出力フォーマットはセッションをサポートしていません。データが失われるため、続行しません...[/]</value>
+    </data>
+    <data name="Error_0_setting_metadata" xml:space="preserve">
+        <value>[red]Error [orange3]{0}[/] メタデータ設定中にエラーが発生しました、継続します...[/]</value>
+    </data>
+    <data name="Could_not_read_subchannel_for_this_track_supposing_zero_sectors" xml:space="preserve">
+    <value>このトラックのサブチャンネルを読み取れませんでした。0 セクタとみなします。</value>
+  </data>
+    <data name="System_information" xml:space="preserve">
+    <value>################# システム情報 #################</value>
+  </data>
+    <data name="Program_information" xml:space="preserve">
+    <value>################# プログラム情報 ################</value>
+  </data>
+    <data name="Running_in_0_bit" xml:space="preserve">
+    <value>{0}-ビットで実行中</value>
+  </data>
+    <data name="DEBUG_version" xml:space="preserve">
+    <value>DEBUG バージョン</value>
+  </data>
+    <data name="Command_line_0" xml:space="preserve">
+    <value>コマンドライン: {0}</value>
+  </data>
+    <data name="Hashing_sectors" xml:space="preserve">
+        <value>[slateblue1]セクタをハッシュ化しています...[/]</value>
+    </data>
+    <data name="Hashing_files" xml:space="preserve">
+        <value>[slateblue1]ファイルをハッシュ化しています...[/]</value>
+    </data>
+    <data name="Hashing_tracks" xml:space="preserve">
+        <value>[slateblue1]トラックをハッシュ化しています...[/]</value>
+    </data>
+    <data name="Could_not_get_tracks_because_0" xml:space="preserve">
+    <value>トラックを取得できませんでした。理由: {0}</value>
+        <comment>{0} is exception message</comment>
+  </data>
+    <data name="Invoke_Found_undecoded_tuple_ID_0" xml:space="preserve">
+    <value>未デコードのタプル ID {0} が見つかりました</value>
+  </data>
+    <data name="Found_unknown_tuple_ID_0" xml:space="preserve">
+    <value>不明なタプル ID 0x{0:X2} を検出しました</value>
+  </data>
+    <data name="Could_not_get_tuples" xml:space="preserve">
+    <value>タプルを取得できませんでした</value>
+  </data>
+    <data name="Title_Type_for_media" xml:space="preserve">
+    <value>[bold][orange3]タイプ[/][/]</value>
+  </data>
+    <data name="Image_information_WithMarkup" xml:space="preserve">
+    <value>[bold][blue]イメージ情報:[/][/]</value>
+  </data>
+    <data name="Format_0_version_1_WithMarkup" xml:space="preserve">
+    <value>[bold][slateblue1]フォーマット:[/][/] [italic][rosybrown]{0}[/][/] [slateblue1]バージョン[/] [rosybrown]{1}[/]</value>
+  </data>
+    <data name="Format_0_WithMarkup" xml:space="preserve">
+    <value>[bold][slateblue1]フォーマット:[/][/] [italic][rosybrown]{0}[/][/]</value>
+  </data>
+    <data name="Was_created_with_0_WithMarkup" xml:space="preserve">
+    <value>[slateblue1]作成ツール: [italic][rosybrown]{0}[/][/][/]</value>
+  </data>
+    <data name="Contains_a_media_of_type_0_and_XML_type_1_WithMarkup" xml:space="preserve">
+    <value>[slateblue1]タイプ [italic][fuchsia]{0}[/][/] のメディアを含み、XML タイプ [italic][rosybrown]{1}[/][/][/]</value>
+  </data>
+    <data name="Drive_serial_number_0_WithMarkup" xml:space="preserve">
+    <value>[bold]ドライブシリアル番号:[/] [italic]{0}[/]</value>
+  </data>
+    <data name="CompactDisc_Program_Memory_Area_contained_in_image_WithMarkup" xml:space="preserve">
+        <value>[bold][blue]イメージに含まれる CompactDisc プログラムメモリ領域:[/][/]</value>
+    </data>
+    <data name="Output_format_does_not_support_hidden_tracks" xml:space="preserve">
+        <value>[red]出力フォーマットは隠しトラックの保存を適切にサポートしていません。データが失われるため、続行しません...[/]</value>
+    </data>
+    <data name="Image_flux_captures" xml:space="preserve">
+    <value>このイメージには低レベルフラックスキャプチャが含まれています。</value>
+  </data>
+    <data name="Archive_Information_With_Markup" xml:space="preserve">
+        <value>[bold][blue]アーカイブ情報:[/][/]</value>
+    </data>
+    <data name="Using_Lite-On_raw_DVD_reading" xml:space="preserve">
+        <value>[slateblue1]使用中 [fuchsia]Lite-On 生 DVD[/] 読み取り[/]</value>
+    </data>
+    <data name="Using_OmniDrive_raw_DVD_reading" xml:space="preserve">
+        <value>[slateblue1]使用中 [fuchsia]OmniDrive[/] 生 DVD 読み取り[/]</value>
+    </data>
+    <data name="Using_OmniDrive_raw_BD_reading" xml:space="preserve">
+        <value>[slateblue1]使用中 [fuchsia]OmniDrive[/] 生 Blu-ray 読み取り[/]</value>
+    </data>
+    <data name="Using_ReadBuffer_3C_raw_DVD_reading" xml:space="preserve">
+        <value>[slateblue1]使用中 [fuchsia]ReadBuffer 3C 生 DVD[/] 読み取り[/]</value>
+    </data>
+    <data name="Filesystems_Identify_Error" xml:space="preserve">
+        <value>ファイルシステム {0} の識別エラーです。Github の issue に以下の行を添えて報告してください。</value>
+    </data>
+    <data name="Blu_ray_type_BDR_setting_disc_type_BDR" xml:space="preserve">
+        <value>Blu-ray タイプを "BDR" に設定し、ディスクタイプを BD-R に設定しています。</value>
+    </data>
+    <data name="Running_in_0_architecture" xml:space="preserve">
+        <value>{0} アーキテクチャで実行中です</value>
+    </data>
+    <data name="Cartridge_has_0_bytes_1" xml:space="preserve">
+        <value>[slateblue1]カートリッジのサイズは [lime]{0} バイト[/]（[lime]{1}[/]）です。[/]</value>
+    </data>
+    <data name="Contains_a_media_of_0_sectors" xml:space="preserve">
+        <value>[slateblue1]メディアは合計 [lime]{0}[/] セクタを含みます[/]</value>
+    </data>
+    <data name="Maximum_sector_size_of_0_bytes" xml:space="preserve">
+        <value>[slateblue1]最大セクタサイズは [teal]{0}[/] バイトです[/]</value>
+    </data>
+    <data name="Would_be_0_humanized" xml:space="preserve">
+        <value>[slateblue1]結果は [aqua]{0}[/] になります[/]</value>
+    </data>
+    <data name="Contains_a_media_of_type_0" xml:space="preserve">
+        <value>[slateblue1]メディアタイプは[/] [italic][fuchsia]{0}[/][/]</value>
+    </data>
+    <data name="XML_type_0" xml:space="preserve">
+        <value>[slateblue1]XML タイプ:[/] [italic][rosybrown]{0}[/][/]</value>
+    </data>
+    <data name="Media_identified_as" xml:space="preserve">
+        <value>メディアは次として識別されました</value>
+    </data>
+    <data name="DVD_2nd_layer_Physical_Format_Information_contained_in_image_WithMarkup" xml:space="preserve">
+        <value>[bold][blue]画像に含まれる DVD 第2層の物理フォーマット情報:[/][/]</value>
+    </data>
+    <data name="Media_tag_0_present_in_primary_image_will_be_lost" xml:space="preserve">
+        <value>[red]プライマリ画像に存在するメディアタグ {0} は出力形式で失われます。続行しません...[/]</value>
+    </data>
+    <data name="Reading_lead_in_sectors" xml:space="preserve">
+      <value>[slateblue1]リードインセクタを読み取り中...[/]</value>
+    </data>
+    <data name="Reading_lead_out_sectors" xml:space="preserve">
+      <value>[slateblue1]リードアウトセクタを読み取り中...[/]</value>
+    </data>
+    <data name="Reading_data_sectors" xml:space="preserve">
+      <value>[slateblue1]データセクタを読み取り中...[/]</value>
+    </data>
+    <data name="Output_format_not_initialized" xml:space="preserve">
+      <value>[red]出力形式が初期化されていません。[/]</value>
+    </data>
+    <data name="Aacs_missing_volume_unique_key" xml:space="preserve">
+        <value>Blu-ray の AACS 復号には AACS_VolumeUniqueKey メディアタグ、または AACS_MediaKey と AACS_VolumeIdentifier の両方が必要です。</value>
+    </data>
+    <data name="Aacs_missing_unit_keys" xml:space="preserve">
+        <value>Blu-ray の AACS 復号には CPS ユニットキーが必要です:マウントされた UDF/ISO パーティション上の AACS/Unit_Key_RO.inf、または AACS_DataKeys メディアタグ。</value>
+    </data>
+    <data name="Aacs_unit_key_inf_invalid" xml:space="preserve">
+        <value>AACS/Unit_Key_RO.inf を解析できませんでした。</value>
+    </data>
+    <data name="Aacs_encrypted_unit_key_invalid_length" xml:space="preserve">
+        <value>暗号化された CPS ユニットキーの長さが無効です（16 バイトが期待されます）。</value>
+    </data>
+    <data name="Aacs2_unit_keys_not_supported" xml:space="preserve">
+        <value>このバージョンでは AACS2（Ultra HD Blu-ray）ユニットキーはサポートされていません。</value>
+    </data>
+    <data name="Aacs_hddvd_not_supported" xml:space="preserve">
+        <value>HD DVD の AACS 操作に失敗しました。</value>
+    </data>
+    <data name="Aacs_incomplete_cps_unit_at_track_end" xml:space="preserve">
+        <value>トラック末尾で不完全な AACS CPS ユニットがあります（{0} セクタが保留中、LBA {1} から開始）。</value>
+    </data>
+    <data name="Aacs_incomplete_cps_unit_at_track_end_continuing" xml:space="preserve">
+        <value>不完全な AACS CPS ユニットがあります（{0} セクタが保留中、LBA {1} から開始）；保留中のセクタをそのまま書き込み続行します。</value>
+    </data>
+    <data name="Aacs_incomplete_cps_unit_pending_before_read_error" xml:space="preserve">
+        <value>不完全な AACS CPS ユニットが保留中（LBA {0} で開始）なのでセクタの読み取りはできません。</value>
+    </data>
+    <data name="Aacs_incomplete_cps_unit_after_read_error_continuing" xml:space="preserve">
+        <value>読み取り失敗:保留中の不完全な AACS CPS ユニットがあります（{0} セクタ、LBA {1} から）。保留中のセクタをそのまま書き込み続行します。</value>
+    </data>
+    <data name="Aacs_could_not_decrypt_cps_unit_starting_at_0" xml:space="preserve">
+        <value>LBA {0} から開始する AACS CPS ユニットを復号できませんでした。</value>
+    </data>
+    <data name="Aacs_could_not_decrypt_cps_unit_starting_at_0_continuing" xml:space="preserve">
+        <value>LBA {0} から開始する AACS CPS ユニットを復号できませんでした；暗号文を書き込み、処理を続行します。</value>
+    </data>
+    <data name="Aacs_bd_decrypt_requires_0_byte_sectors" xml:space="preserve">
+        <value>Blu-ray AACS 復号には {0} バイトのユーザーセクタが必要です。このイメージは異なるセクタサイズを報告しています。</value>
+    </data>
+    <data name="Aacs_hddvd_missing_unit_keys" xml:space="preserve">
+        <value>HD DVD AACS 復号にはタイトルキーが必要です: AACS/VTKF*.AACS または AACS/ATKF*.AACS (または AACS_DataKeys メディアタグ)。</value>
+    </data>
+    <data name="Aacs_hddvd_unit_keys_invalid" xml:space="preserve">
+        <value>HD DVD AACS タイトルキーファイルを解析できませんでした。</value>
+    </data>
+    <data name="Aacs_hddvd_udf_mount_failed" xml:space="preserve">
+        <value>HD DVD EVO エクステント検出のための UDF をマウントできませんでした。</value>
+    </data>
+    <data name="Aacs_hddvd_no_evo_extents" xml:space="preserve">
+        <value>/HVDVD_TS 配下に .EVO ストリームファイルが見つからず、HD DVD AACS エクステント検出を行えませんでした。</value>
+    </data>
+    <data name="Aacs_hddvd_decrypt_requires_2048_byte_sectors" xml:space="preserve">
+        <value>HD DVD AACS 復号には 2048 バイトのユーザーセクタが必要です。このイメージは {0} バイトのセクタを報告しています。</value>
+    </data>
+    <data name="Aacs_hddvd_broad_decrypt_scope_continuing" xml:space="preserve">
+        <value>すべての LBA を対象とした広範な HD DVD AACS 復号スコープで続行します。</value>
+    </data>
+    <data name="Aacs_hddvd_no_cpi_for_encrypted_pack_at_lba_0" xml:space="preserve">
+        <value>HD DVD AACS: LBA {0} の暗号化パックですが、まだナビゲーションパック CPI が検出されていません。</value>
+    </data>
+    <data name="Aacs_hddvd_no_cpi_for_encrypted_pack_at_lba_0_continuing" xml:space="preserve">
+        <value>HD DVD AACS: LBA {0} の暗号化パックですが、CPI が利用できません — 暗号化セクタを書き込みます。</value>
+    </data>
+    <data name="Aacs_hddvd_no_title_key_for_pack_at_lba_0" xml:space="preserve">
+        <value>HD DVD AACS: LBA {0} の暗号化パックに対して有効なタイトルキーがありません。</value>
+    </data>
+    <data name="Aacs_hddvd_no_title_key_for_pack_at_lba_0_continuing" xml:space="preserve">
+        <value>HD DVD AACS: LBA {0} のパックに有効なタイトルキーがないため — 暗号化セクタを書き込みます。</value>
+    </data>
+    <data name="C2_secure_audio_enabled_OmniDrive" xml:space="preserve">
+        <value>[slateblue1]C2 セキュアオーディオ有効: OmniDrive ネイティブレイアウトデータ + C2 + サブチャンネル。[/]</value>
+    </data>
+    <data name="C2_secure_audio_enabled_OmniDrive_details_0" xml:space="preserve">
+        <value>[slateblue1]C2 セキュアオーディオ有効 (OmniDrive)。 ブロックサイズ [teal]{0}[/] バイト、レイアウトデータ + C2 + サブチャンネル。[/]</value>
+    </data>
+    <data name="C2_secure_audio_not_probed_requires_READ_CD" xml:space="preserve">
+        <value>[olive]C2 セキュアオーディオ: 未検出 (READ CD が必要)。[/]</value>
+    </data>
+    <data name="C2_secure_audio_disabled_requires_raw_subchannel" xml:space="preserve">
+        <value>[olive]C2 セキュアオーディオ無効: 生サブチャンネルの読み取りが必要です。[/]</value>
+    </data>
+    <data name="C2_secure_audio_disabled_no_raw_subchannel_0" xml:space="preserve">
+        <value>[olive]C2 セキュアオーディオ無効: ドライブは生 ([teal]{0}[/] バイト) サブチャンネルを提供しません。[/]</value>
+    </data>
+    <data name="C2_secure_audio_disabled_no_C2_and_subchannel" xml:space="preserve">
+        <value>[olive]C2 セキュアオーディオ無効: ドライブは C2 とサブチャンネルを同時に返せません。[/]</value>
+    </data>
+    <data name="C2_secure_audio_disabled_READ_CD_C2_failed" xml:space="preserve">
+        <value>[olive]C2 セキュアオーディオ無効: C2 ポインタ + サブチャンネルでの READ CD が失敗しました。[/]</value>
+    </data>
+    <data name="C2_secure_audio_disabled_unknown_byte_order" xml:space="preserve">
+        <value>[olive]C2 セキュアオーディオ無効: C2/サブチャンネルのバイト順序を判定できませんでした。[/]</value>
+    </data>
+    <data name="C2_secure_audio_disabled_no_valid_Q_CRC" xml:space="preserve">
+        <value>[olive]C2 セキュアオーディオ無効: テストセクタで有効な Q CRC を生成した候補サブチャンネル領域がありませんでした。[/]</value>
+    </data>
+    <data name="C2_secure_audio_enabled_layout_0" xml:space="preserve">
+        <value>[slateblue1]C2 セキュアオーディオ有効: レイアウト {0}。[/]</value>
+    </data>
+    <data name="C2_secure_audio_enabled_details" xml:space="preserve">
+        <value>[slateblue1]C2 セキュアオーディオ有効。 ブロックサイズ [teal]{0}[/] バイト、レイアウト {1}。 テストセクタ [lime]{2}[/]: オフセット [teal]{3}[/] で Q CRC が有効、オフセット [teal]{4}[/] の C2 領域は [lime]{5}[/]/[lime]{6}[/] バイトの非ゼロがありました。[/]</value>
+    </data>
+    <data name="Converging_0_concealed_audio_sectors" xml:space="preserve">
+        <value>[slateblue1]バイト単位の C2 マージを使用して、隠蔽オーディオセクタ [lime]{0}[/] を収束中...[/]</value>
+    </data>
+    <data name="Converging_concealed_audio_sector_0_attempt_1" xml:space="preserve">
+        <value>[slateblue1]隠蔽オーディオセクタ [lime]{0}[/] を収束中 (試行回数 [teal]{1}[/])[/]</value>
+    </data>
+    <data name="C2_convergence_result_0_1_2" xml:space="preserve">
+        <value>[slateblue1]C2 収束結果: 完全に収束したセクタ [lime]{0}[/]、部分的にマージされたセクタ [lime]{1}[/]、読み取れないセクタ [lime]{2}[/]。[/]</value>
+    </data>
+    <data name="C2_audio_convergence_complete_0_1_2" xml:space="preserve">
+        <value>[slateblue1]C2 オーディオ収束完了: 完全に収束したセクタ [lime]{0}[/]、部分的にマージされたセクタ [lime]{1}[/]、再読込できなかったセクタ [lime]{2}[/]。[/]</value>
+    </data>
+    <data name="C2_audio_check_no_concealed" xml:space="preserve">
+        <value>[slateblue1]C2 オーディオチェック: 隠蔽オーディオセクタは検出されませんでした。[/]</value>
+    </data>
+    <data name="C2_audio_check_0_concealed_samples" xml:space="preserve">
+        <value>[slateblue1]C2 オーディオチェック: [lime]{0}[/] のオーディオセクタに隠蔽サンプルが含まれていました。[/]</value>
+    </data>
+    <data name="C2_audio_check_0_flagged" xml:space="preserve">
+        <value>[slateblue1]C2 audio check: [lime]{0}[/] オーディオセクタが隠蔽としてフラグ付けされました (C2 ポインタ設定).[/]</value>
+    </data>
+    <data name="Reason_audio_concealed_C2" xml:space="preserve">
+        <value>オーディオセクタが隠蔽されています (C2 エラーポインタ設定)</value>
+    </data>
+    <data name="Reason_audio_converged_C2" xml:space="preserve">
+        <value>オーディオセクタはバイト単位の C2 マージによりクリーンに収束しました</value>
+    </data>
+    <data name="Reason_audio_merged_0_1" xml:space="preserve">
+        <value>オーディオセクタがマージされました, {0}/{1} バイト がクリーンと確認されました</value>
+    </data>
+    <data name="Reason_audio_not_rereadable_C2" xml:space="preserve">
+        <value>C2 収束のためにオーディオセクタを再読できませんでした</value>
+    </data>
+    <data name="C2_layout_data_C2_subchannel" xml:space="preserve">
+        <value>データ + C2 + サブチャンネル (MMC 仕様順)</value>
+    </data>
+    <data name="C2_layout_data_subchannel_C2" xml:space="preserve">
+        <value>data + subchannel + C2</value>
+    </data>
+    <data name="DPM_0_entries_every_1_sectors_from_2_to_3_4_turns_WithMarkup" xml:space="preserve">
+        <value>[bold][slateblue1]Data Position Measurement:[/][/] [rosybrown]{0}[/] エントリが各 [rosybrown]{1}[/] セクタごとに、セクタ [lime]{2}[/] から [lime]{3}[/] まで、[rosybrown]{4:F2}[/] 回転で記録されました</value>
+    </data>
+    <data name="DPM_measured_with_0_calibrations_1_layers_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]測定は [rosybrown]{0}[/] 回の回転較正を [rosybrown]{1}[/] 層で実施しました。[/]</value>
+    </data>
+    <data name="Measuring_DPM_at_sector_0" xml:space="preserve">
+        <value>[slateblue1]スパイラル上のセクタ [lime]{0}[/] を定位中[/]</value>
+    </data>
+    <data name="Re_measuring_0_DPM_bins_pass_1_of_2" xml:space="preserve">
+        <value>[slateblue1]再計測 [teal]{0}[/] が失敗または外れたエントリ (パス [teal]{1}[/] / [violet]{2}[/])...[/]</value>
+    </data>
+    <data name="DPM_needs_a_high_resolution_timer" xml:space="preserve">
+        <value>[red]Data Position Measurement は高分解能タイマーを必要としますが、このシステムにはありません。[/]</value>
+    </data>
+    <data name="DPM_cannot_be_measured_on_this_medium" xml:space="preserve">
+        <value>[olive]このメディアでは Data Position Measurement を実行できません。[/]</value>
+    </data>
+    <data name="DPM_cannot_lock_the_drive_speed" xml:space="preserve">
+        <value>[red]Data Position Measurement に必要なドライブ速度のロックができません。[/]</value>
+    </data>
+    <data name="Calibrating_disc_rotation" xml:space="preserve">
+        <value>[slateblue1]ディスク回転を較正中...[/]</value>
+    </data>
+    <data name="DPM_calibration_failed_at_sector_0" xml:space="preserve">
+        <value>[red]Data Position Measurement の較正がセクタ [lime]{0}[/] で失敗しました。[/]</value>
+    </data>
+    <data name="Disc_turns_every_0_ms_1_RPM" xml:space="preserve">
+        <value>[slateblue1]ディスクは毎 [aqua]{0:F3} ms[/] に回転します ([teal]{1:F0} RPM[/])。[/]</value>
+    </data>
+    <data name="DPM_measurement_failed" xml:space="preserve">
+        <value>[red]Data Position Measurement が失敗しました。[/]</value>
+    </data>
+    <data name="DPM_not_measured_on_remote_devices" xml:space="preserve">
+        <value>[olive]リモートデバイスでは Data Position Measurement をスキップします。[/]</value>
+    </data>
+    <data name="Measuring_Data_Position_Measurement" xml:space="preserve">
+        <value>[slateblue1]Data Position Measurement のためにセクタ位置をマッピング中...[/]</value>
+    </data>
+    <data name="Error_0_writing_DPM_to_image" xml:space="preserve">
+        <value>[red]エラー [teal]{0}[/] Data Position Measurement をイメージへ書き込み中。[/]</value>
+    </data>
+    <data name="Measured_DPM_with_0_entries" xml:space="preserve">
+        <value>[slateblue1]Data Position Measurement 完了、[teal]{0}[/] エントリが記録されました。[/]</value>
+    </data>
+    <data name="Calibrating_disc_rotation_at_sector_0" xml:space="preserve">
+        <value>[slateblue1]セクタ [lime]{0}[/] でディスク回転を較正中[/]</value>
+    </data>
+    <data name="Cannot_unlock_drive_DPM_not_measured" xml:space="preserve">
+        <value>[olive]ドライブのロック解除ができません、Data Position Measurement はスキップされました。[/]</value>
+    </data>
+    <data name="Took_a_total_of_0_1_processing_commands_2_checksumming_3_writing_4_closing_5_DPM" xml:space="preserve">
+        <value>[slateblue1]合計 [aqua]{0}[/] (処理コマンド [aqua]{1}[/], チェックサム計算 [aqua]{2}[/], 書き込み [aqua]{3}[/], クローズ [aqua]{4}[/], Data Position Measurement 中のその他 [aqua]{5}[/]) がかかりました。[/]</value>
+    </data>
+    <data name="DPM_took_0" xml:space="preserve">
+        <value>[slateblue1]Data Position Measurement に要した時間: [aqua]{0}[/]。[/]</value>
+    </data>
+    <data name="DPM_calibration_failed_retrying_at_0x" xml:space="preserve">
+        <value>[olive]この速度でのディスク回転較正が失敗しました、[teal]{0}x[/] で再試行します。[/]</value>
+    </data>
+    <data name="DPM_already_in_resumed_image_not_measuring_again" xml:space="preserve">
+        <value>[olive]再開イメージに既に Data Position Measurement が含まれているため、再測定は行いません。[/]</value>
+    </data>
+    <data name="Not_trimming_or_retrying_sectors_0" xml:space="preserve">
+        <value>[slateblue1]セクタ [teal]{0}[/] のトリミングもリトライも行いません。[/]</value>
+    </data>
+    <data name="Drive_firmware_crashed_reading_sector_0_cycling_tray" xml:space="preserve">
+        <value>[red]ドライブのファームウェアがセクタ [teal]{0}[/] 読み取り中にクラッシュし、トレイをサイクルさせて復旧させます。[/]</value>
+    </data>
+    <data name="Close_drive_tray_with_same_disc_to_continue" xml:space="preserve">
+        <value>[olive]同じディスクを入れたまま、ドライブトレイを閉じてください。ダンプを続行します。[/]</value>
+    </data>
+    <data name="Drive_recovered_reading_sector_again" xml:space="preserve">
+        <value>[slateblue1]ドライブが復活しました。セクタを再度読み取ります。[/]</value>
+    </data>
+    <data name="Sector_0_crashed_drive_again_treating_as_read_error" xml:space="preserve">
+        <value>[olive]セクタ [teal]{0}[/] が再びドライブをクラッシュさせました。読み取りエラーとして扱います。[/]</value>
+    </data>
+    <data name="Drive_firmware_crashed_cycle_tray_and_resume_dump" xml:space="preserve">
+        <value>ドライブのファームウェアがクラッシュし、すべてのコマンドに無効なフィールドエラーで応答します。また、イジェクトしても復活しません。トレイを開閉して、ダンプを再開してください。</value>
+    </data>
+    <data name="Connection_to_remote_lost_operation_aborted" xml:space="preserve">
+        <value>リモートへの接続が失われ、操作は中止されました。</value>
+    </data>
+    <data name="Retries_stopped_expected_to_recover_only_0_sectors" xml:space="preserve">
+        <value>[slateblue1]再試行を停止しました。次のパスでは[teal]{0}[/] セクタのみ回復できると予想されます。[/]</value>
+    </data>
+    <data name="Retries_stopped_0_minutes_per_sector_above_limit_of_1" xml:space="preserve">
+        <value>[slateblue1]再試行を停止しました。次のパスで回復できる各セクタは約[teal]{0}[/] 分のドライブ時間がかかり、上限の[teal]{1}[/] を超えます。[/]</value>
+    </data>
+    <data name="Retry_pass_0_retrying_1_items_2_left_for_later_passes" xml:space="preserve">
+        <value>[slateblue1]再試行パス[teal]{0}[/]:再試行中のセクタは[teal]{1}[/]、回復が見込めない[teal]{2}[/] は後続のパスに残します。[/]</value>
+    </data>
+    <data name="Retries_stopped_maximum_of_0_automatic_passes_reached" xml:space="preserve">
+        <value>[slateblue1]再試行を停止しました。自動再試行パスの最大数[teal]{0}[/] に達しました。[/]</value>
+    </data>
+    <data name="Reread_verify_starting" xml:space="preserve">
+        <value>[slateblue1]イメージ検証のためにソースを再読込しています。[/]</value>
+    </data>
+    <data name="Reread_verifying_sector_0_of_1" xml:space="preserve">
+        <value>[slateblue1]セクタ[lime]{0}[/] / [violet]{1}[/] を検証中[/]</value>
+    </data>
+    <data name="Reread_verify_finished_in_0" xml:space="preserve">
+        <value>[slateblue1]再読込検証が[aqua]{0}[/]で完了しました。[/]</value>
+    </data>
+    <data name="Reread_verify_mismatched_sectors_0_1" xml:space="preserve">
+        <value>[slateblue1]不一致セクタ([lime]{0}[/]):[teal]{1}[/][/]</value>
+    </data>
+    <data name="Reread_verify_unreadable_sectors_0_1" xml:space="preserve">
+        <value>[slateblue1]再読込できなかったセクタ([lime]{0}[/]):[teal]{1}[/][/]</value>
+    </data>
+    <data name="Reread_verify_unverifiable_sectors_0_1" xml:space="preserve">
+        <value>[slateblue1]検証できないセクタ、正しくダンプされていません([lime]{0}[/]):[teal]{1}[/][/]</value>
+    </data>
+    <data name="Reread_verify_none" xml:space="preserve">
+        <value>なし</value>
+    </data>
+    <data name="Reread_verify_not_supported_for_this_media" xml:space="preserve">
+        <value>[yellow]このメディアでは再読込検証はサポートされていません。[/]</value>
+    </data>
+    <data name="Reread_verify_image_is_not_a_block_image" xml:space="preserve">
+        <value>[red]イメージをセクタとして読み戻すことができず、検証できません。[/]</value>
+    </data>
+    <data name="Reread_verify_image_is_not_a_byte_image" xml:space="preserve">
+        <value>[red]イメージをバイトとして読み戻すことができず、検証できません。[/]</value>
+    </data>
+    <data name="Not_enough_free_space_0_needed_1_available_not_continuing" xml:space="preserve">
+        <value>[red]このメディアをダンプするのに十分な空きディスク容量がありません:最大で[italic]{0}[/] が必要ですが、利用可能なのは[italic]{1}[/] だけです。続行しません。強制オプションを使用すると無理やりダンプできます。[/]</value>
+    </data>
+    <data name="Not_enough_free_space_0_needed_1_available_continuing" xml:space="preserve">
+        <value>[olive]このメディアをダンプするのに十分な空きディスク容量がありません:最大で[italic]{0}[/] が必要ですが、利用可能なのは[italic]{1}[/] だけです。続行します...[/]</value>
+    </data>
+</root>

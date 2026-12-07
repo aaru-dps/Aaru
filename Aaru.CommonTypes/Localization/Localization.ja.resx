@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Unhandled_exception_calling_uname_0" xml:space="preserve">
+    <value>uname の呼び出しでハンドルされない例外が発生しました: {0}</value>
+  </data>
+    <data name="Drive_manufacturer_is_SyQuest_media_has_1961069_blocks_of_512_bytes_setting_media_type_to_SparQ"
+          xml:space="preserve">
+    <value>ドライブメーカーは SyQuest で、メディアは 1961069 ブロック（各 512 バイト）を持ちます。メディアタイプを SparQ に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_media_has_1_blocks_of_2_bytes_setting_media_type_to_WORM_PD_650"
+          xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを WORM PD-650 に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_media_has_1_blocks_of_2_bytes_setting_media_type_to_PD_650" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを PD-650 に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_Compact_Disc" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアタイプを Compact Disc に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_CD_ROM" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアタイプを CD-ROM に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_Compact_Disc_Digital_Audio" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアタイプを Compact Disc Digital Audio に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_CD_Plus" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアタイプを CD+ に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_Photo_CD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアタイプを Photo CD に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_CDR" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアタイプを CD-R に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_CDRW" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアタイプを CD-RW に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_and_device_is_USB_setting_media_type_to_Flash_Drive" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h でデバイスが USB のため、メディアタイプを Flash Drive に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_density_code_is_1_drive_starts_with_ult_setting_media_type_to_LTO2"
+          xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブが "ult" で始まるため、メディアタイプを LTO-2 に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_density_code_is_1_drive_starts_with_ult_setting_media_type_to_LTO3"
+          xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブが "ult" で始まるため、メディアタイプを LTO-3 に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_density_code_is_1_drive_starts_with_ult_setting_media_type_to_LTO4"
+          xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブが "ult" で始まるため、メディアタイプを LTO-4 に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_density_code_is_1_drive_starts_with_ult_setting_media_type_to_LTO5"
+          xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブが "ult" で始まるため、メディアタイプを LTO-5 に設定します。</value>
+  </data>
+    <data name="SCSI_medium_type_is_0_setting_media_type_to_unknown_magneto_optical" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアタイプを不明な磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA154" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを ECMA-154 / ISO 10090 準拠の 3½" 磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA201_embossed" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを ECMA-201 / ISO 13963 準拠の 3½" エンボス磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA201" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを ECMA-201 / ISO 13963 準拠の 3½" 磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA223" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを ECMA-223 準拠の 3½" 磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA183" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを ECMA-183 / ISO 13481 準拠の 5¼" 磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ISO15041" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを ISO 15041 準拠の 3½" 磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA184" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを ECMA-184 / ISO 13549 準拠の 5¼" 磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA195" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを ECMA-195 / ISO 13842 準拠の 5¼" 磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ISO14517" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを ISO 14517 準拠の 5¼" 磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Unknown_MO" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを不明な磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ISO10089" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを ISO 10089 準拠の 5¼" 磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA238" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを ECMA-238 / ISO 15486 準拠の 5¼" 磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ISO15286" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（各 {2} バイト）を持ちます。メディアタイプを ISO 15286 準拠の 5¼" 磁気光学に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA322" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h で、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-322 / ISO 22092 準拠の5¼" マグネト光学に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA260" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h で、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-260 / ISO 15898 準拠の356mm マグネト光学に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA239" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h で、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-239 / ISO 15498 準拠の3½" マグネト光学に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_GigaMO" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h で、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを GigaMO 3½" マグネト光学に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_GigaMO2" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを GigaMO 2 3½" マグネト光学に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA280" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-280 / ISO 18093 準拠の5¼" マグネト光学に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA317" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-317 / ISO 20162 準拠の300mm マグネト光学に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_UDO" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを UDO に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_UDO2" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを WORM UDO2 に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_UDO2" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを UDO2 に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA54" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-54 形式の8" フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA59" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-59 形式の8" フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA69" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-69 形式の8" フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Unknown" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを不明に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA66" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-66 形式の5¼" フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA70" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-70 形式の5¼" フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA78" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-78 形式の5¼" フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA99" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-99 形式の5¼" フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF2DD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを IBM 形式の3½" ダブルデンシティ フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_REV120" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを 120Gb REV に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_REV70" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを 70Gb REV に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_REV35" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを 35Gb REV に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_PC98_MF2HD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを PC-98 形式の3½" ハイデンシティ フロッピー（15 セクタ）に設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF2HD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを IBM 形式の3½" ハイデンシティ フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Atari_MD1SD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを Atari 形式の5¼" シングルデンシティ フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Atari_MD1DD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを Atari 形式の5¼" ダブルデンシティ フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_33FD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを IBM 形式の8"（33FD）フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_43FD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを IBM 形式の8"（43FD）フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ECMA56" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}hで、メディアには {1} ブロックの {2} バイトがあります。メディアタイプを ECMA-56 形式の5¼" ダブルデンシティ フロッピーに設定しています。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MD1SD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを Acorn フォーマットの 5¼" シングルデンスティフローに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_DOS32" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを Apple DOS 3.2 フォーマットの 5¼" フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_DOS33" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを Apple DOS 3.3 フォーマットの 5¼" フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MD1DD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを Acorn フォーマットの 5¼" ダブルデンスティフローに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_DOS32_DS" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを Apple DOS 3.2 フォーマットの 5¼" ダブルサイドフロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_DOS33_DS" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを Apple DOS 3.3 フォーマットの 5¼" ダブルサイドフロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MetaFloppy" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを MetaFloppy フォーマットの 5¼" ダブルデンスティングルサイドフロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MD1DD_80" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを Acorn フォーマットの 5¼" ダブルデンスティフロー（80 トラック）に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DEC_RX02" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを DEC RX02 フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_53FD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを IBM フォーマットの 8" (53FD) フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Bernoulli10" xml:space="preserve">
+    <value>ドライブメーカーは IOMEGA で、メディアは {0} ブロック（256 バイト）で、メディアタイプを 10Mb Bernoulli Box に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_23FD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを IBM フォーマットの 8" (23FD) フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD1DD_8" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを IBM フォーマットの 5¼" ダブルデンスティングルサイドフロッピー（8 セクタ）に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD1DD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを IBM フォーマットの 5¼" ダブルデンスティングルサイドフロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apricot_MF2DD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを Apricot フォーマットの 3½" フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF1DD_8" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを IBM フォーマットの 3½" ダブルデンスティングルサイドフロッピー（8 セクタ）に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD2DD_8" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを IBM フォーマットの 5¼" ダブルデンスティフロー（8 セクタ）に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF1DD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを IBM フォーマットの 3½" ダブルデンスティングルサイドフロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD2DD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを IBM フォーマットの 5¼" ダブルデンスティフローに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Apple_MF1DD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを Apple フォーマットの 3½" ダブルデンスティングルサイドフロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF2DD_8" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを IBM フォーマットの 3½" ダブルデンスティフロー（8 セクタ）に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_FDFORMAT_MF2DD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを FDFORMAT フォーマットの 3½" ダブルデンスティフローに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Amiga_MF2DD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを Amiga フォーマットの 3½" ダブルデンスティフローに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MD2HD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを IBM フォーマットの 5¼" ハイデンスティフローに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_FDFORMAT_MD2HD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを FDFORMAT フォーマットの 5¼" ハイデンスティフローに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DMF_MF2HD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロック（{2} バイト）で、メディアタイプを Microsoft DMF フォーマットの 3½" ハイデンスティフローに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_FDFORMAT_MF2HD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h で、メディアは {1} ブロックの {2} バイトを持ちます。メディアタイプを FDFORMAT 形式の 3½" 高密度フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Amiga_MF2HD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h で、メディアは {1} ブロックの {2} バイトを持ちます。メディアタイプを Amiga 形式の 3½" 高密度フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM_MF2ED" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h で、メディアは {1} ブロックの {2} バイトを持ちます。メディアタイプを IBM 形式の 3½" エクストラ密度フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Floptical" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h で、メディアは {1} ブロックの {2} バイトを持ちます。メディアタイプを Floptical に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_FD32MB" xml:space="preserve">
+    <value>ドライブモデルは LS (SuperDisk) で、メディアは 65536 ブロックの 512 バイトを持ちます。メディアタイプを FD32MB に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_PocketZIP" xml:space="preserve">
+    <value>ドライブメーカーは IOMEGA で、メディアは 78882 ブロックの 512 バイトを持ちます。メディアタイプを PocketZIP に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ400" xml:space="preserve">
+    <value>ドライブメーカーは SyQuest で、メディアは 86700 ブロックの 512 バイトを持ちます。メディアタイプを SQ400 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Bernoulli2_44" xml:space="preserve">
+    <value>ドライブメーカーは IOMEGA で、メディアは 87040 ブロックの 512 バイトを持ちます。メディアタイプを 44Mb Bernoulli Box II に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ800" xml:space="preserve">
+    <value>ドライブメーカーは SyQuest で、メディアは 173456 ブロックの 512 バイトを持ちます。メディアタイプを SQ800 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Bernoulli2_90" xml:space="preserve">
+    <value>ドライブメーカーは IOMEGA で、メディアは 175856 ブロックの 512 バイトを持ちます。メディアタイプを 90Mb Bernoulli Box II に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ZIP100" xml:space="preserve">
+    <value>ドライブメーカーは IOMEGA で、ドライブモデルは ZIP です。メディアは 196608 ブロックの 512 バイトを持ちます。メディアタイプを 100Mb ZIP に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ310" xml:space="preserve">
+    <value>ドライブメーカーは SyQuest で、メディアは 215440 ブロックの 512 バイトを持ちます。メディアタイプを SQ310 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LS120" xml:space="preserve">
+    <value>ドライブモデルは LS (SuperDisk) で、メディアは 246528 ブロックの 512 バイトを持ちます。メディアタイプを LS-120 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_EZ135" xml:space="preserve">
+    <value>ドライブメーカーは SyQuest で、メディアは 262144 ブロックの 512 バイトを持ちます。メディアタイプを EZ135 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Bernoulli2_150" xml:space="preserve">
+    <value>ドライブメーカーは IOMEGA で、メディアは 294918 ブロックの 512 バイトを持ちます。メディアタイプを 150Mb Bernoulli Box II に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ2000" xml:space="preserve">
+    <value>ドライブメーカーは SyQuest で、メディアは 390696 ブロックの 512 バイトを持ちます。メディアタイプを SQ2000 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_HiFD" xml:space="preserve">
+    <value>ドライブモデルは HiFD で、メディアは 393380 ブロックの 512 バイトを持ちます。メディアタイプを HiFD に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_EZ230" xml:space="preserve">
+    <value>ドライブメーカーは SyQuest で、メディアは 450560 ブロックの 512 バイトを持ちます。メディアタイプを EZ230 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LS240" xml:space="preserve">
+    <value>ドライブモデルは LS (SuperDisk) で、メディアは 469504 ブロックの 512 バイトを持ちます。メディアタイプを LS-240 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ZIP250" xml:space="preserve">
+    <value>ドライブメーカーは IOMEGA で、ドライブモデルは ZIP です。メディアは 489532 ブロックの 512 バイトを持ちます。メディアタイプを 250Mb ZIP に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SQ327" xml:space="preserve">
+    <value>ドライブメーカーは SyQuest で、メディアは 524288 ブロックの 512 バイトを持ちます。メディアタイプを SQ327 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_JAZ" xml:space="preserve">
+    <value>ドライブメーカーは IOMEGA で、ドライブモデルは JAZ です。メディアは 2091050 ブロックの 512 バイトを持ちます。メディアタイプを 1Gb JAZ に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SyJet" xml:space="preserve">
+    <value>ドライブメーカーは SyQuest で、メディアは 2929800 ブロックの 512 バイトを持ちます。メディアタイプを SyJet に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_JAZ2" xml:space="preserve">
+    <value>ドライブメーカーは IOMEGA で、ドライブモデルは JAZ です。メディアは 3915600 ブロックの 512 バイトを持ちます。メディアタイプを 2Gb JAZ に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Orb" xml:space="preserve">
+    <value>ドライブモデルは Castlewood Orb で、メディアは 4307184 ブロックの 512 バイトを持ちます。メディアタイプを Orb に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_RDX320" xml:space="preserve">
+    <value>ドライブモデルは RDX で、メディアは {0} ブロックの {1} バイトを持ちます。メディアタイプを RDX320 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MF2DD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h で、メディアは {1} ブロックの {2} バイトを持ちます。メディアタイプを Acorn 形式の 3½" ダブル密度フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LS_PC98_MF2HD" xml:space="preserve">
+    <value>ドライブモデルは LS (SuperDisk) で、メディアは 2880 ブロックの 512 バイトを持ちます。メディアタイプを PC-98 形式の 3½" 高密度フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Sharp_MF2HD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h で、メディアは {1} ブロックの {2} バイトを持ちます。メディアタイプを Sharp 形式の 3½" 高密度フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_PC98_MD2HD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h で、メディアは {1} ブロックの {2} バイトを持ちます。メディアタイプを PC-98 形式の 5¼" 高密度フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Acorn_MF2HD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロックの {2} バイトを持ち、メディアタイプを Acorn フォーマットの 3½" 高密度フロッピーに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD60" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロックの {2} バイトを持ち、メディアタイプを 60 分ミニディスクに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD74" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロックの {2} バイトを持ち、メディアタイプを 74 分ミニディスクに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD80" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロックの {2} バイトを持ち、メディアタイプを 80 分ミニディスクに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_HiMD" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、メディアは {1} ブロックの {2} バイトを持ち、メディアタイプを Sony HiMD に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MDDATA" xml:space="preserve">
+    <value>SCSI 周辺機器タイプは {0:X2}h、メディアは {1} ブロックの {2} バイトを持ち、メディアタイプを データ用ミニディスク に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD60_MDDATA" xml:space="preserve">
+    <value>SCSI 周辺機器タイプは {0:X2}h、メディアは {1} ブロックの {2} バイトを持ち、メディアタイプを 60 分ミニディスクに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD74_MDDATA" xml:space="preserve">
+    <value>SCSI 周辺機器タイプは {0:X2}h、メディアは {1} ブロックの {2} バイトを持ち、メディアタイプを 74 分ミニディスクに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_MD80_MDDATA" xml:space="preserve">
+    <value>SCSI 周辺機器タイプは {0:X2}h、メディアは {1} ブロックの {2} バイトを持ち、メディアタイプを 80 分ミニディスクに設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_ZBC_Host_Managed" xml:space="preserve">
+    <value>SCSI 周辺機器タイプは {0:X2}h、メディアタイプを ホスト管理ゾーンブロックデバイス に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_QIC11" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、メディアタイプを QIC-11 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_QIC24" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、メディアタイプを QIC-24 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM3490" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、メディアタイプを IBM 3490 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_QIC120" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、メディアタイプを QIC-120 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_QIC150" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、メディアタイプを QIC-150 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、メディアタイプを DDS に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS2" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、メディアタイプを DDS-2 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS3" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、メディアタイプを DDS-3 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS4" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、メディアタイプを DDS-4 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM3490E" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、メディアタイプを IBM 3490E に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO_ult" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "ult" で始まるためメディアタイプを LTO に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SAIT" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "sdz" で始まるためメディアタイプを Super AIT に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO2_ult" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "ult" で始まるためメディアタイプを LTO-2 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9840A" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブメーカーが StorageTek のためメディアタイプを T9840A に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9940A" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブメーカーが StorageTek のためメディアタイプを T9940A に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO3" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "ult" で始まるためメディアタイプを LTO-3 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9940B" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブメーカーが StorageTek のためメディアタイプを T9940B に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9940C" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブメーカーが StorageTek のためメディアタイプを T9840C に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO4" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "ult" で始まるためメディアタイプを LTO-4 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T9840D" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブメーカーが StorageTek のためメディアタイプを T9840D に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T10000A" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブメーカーは StorageTek で、メディアタイプを T10000A に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T10000B" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブメーカーは StorageTek で、メディアタイプを T10000B に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T10000C" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブメーカーは StorageTek で、メディアタイプを T10000C に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_T10000D" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブメーカーは StorageTek で、メディアタイプを T10000D に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO5" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "ult" で始まる場合、メディアタイプを LTO-5 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO3" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "ult" で始まる場合、メディアタイプを WORM LTO-3 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO4" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "ult" で始まる場合、メディアタイプを WORM LTO-4 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO5" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "ult" で始まる場合、メディアタイプを WORM LTO-5 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、メディアタイプを LTO に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO2" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、メディアタイプを LTO-2 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS3_dat" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "dat" で始まる場合、メディアタイプを DDS-3 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS4_alt" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "dat" で始まる場合、メディアタイプを DDS-4 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DAT72_dat" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "dat" で始まる場合、メディアタイプを DAT72 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DDS2_dat" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "dat" で始まる場合、メディアタイプを DDS-2 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO6_ult" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "ult" で始まる場合、メディアタイプを LTO-6 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO6_ult" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "ult" で始まる場合、メディアタイプを WORM LTO-6 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_LTO7_ult" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "ult" で始まる場合、メディアタイプを LTO-7 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_WORM_LTO7_ult" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "ult" で始まる場合、メディアタイプを WORM LTO-7 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_15m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "exb" で始まる場合、メディアタイプを 15m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_IBM3592" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブメーカーは IBM で、メディアタイプを IBM 3592 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_VXA" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "vxa" で始まる場合、メディアタイプを VXA に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_28m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "exb" で始まる場合、メディアタイプを 28m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_CompactTape" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "dlt" で始まる場合、メディアタイプを CompactTape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_CompactTapeII" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "dlt" で始まる場合、メディアタイプを CompactTape II に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_VXA2" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "vxa" で始まる場合、メディアタイプを VXA 2 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_VXA3" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "vxa" で始まる場合、メディアタイプを VXA 3 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_54m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "exb" で始まる場合、メディアタイプを 54m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DLTtapeIII" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "dlt" で始まる場合、メディアタイプを DLTtape III に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DLTtapeIIIxt" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "dlt" で始まる場合、メディアタイプを DLTtape IIIxt に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_106m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h、ドライブモデルが "exb" で始まる場合、メディアタイプを 106m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_DLTtapeIV" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "dlt" で始まるためメディアタイプを DLTtape IV に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Travan5_stt" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "stt" で始まるためメディアタイプを Travan 5 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_160m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 160m Exatape XL に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SDLT" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "dlt" で始まるためメディアタイプを SuperDLT に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_SDLT2" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "dlt" で始まるためメディアタイプを SuperDLT 2 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_VStape" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "dlt" で始まるためメディアタイプを VStape I に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Travan7" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "stt" で始まるためメディアタイプを Travan 7 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Travan4" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、メディアタイプを Travan 4 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Travan5" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、メディアタイプを Travan 5 に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_22m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 22m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_40m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 40m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_76m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 76m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_112m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 112m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_22m_AME" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 22m Exatape AME に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_170m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 170m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_125m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 125m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_45m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 45m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_225m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 225m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_150m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 150m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_75m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 75m Exatape に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_Exatape_80m" xml:space="preserve">
+    <value>SCSI メディアタイプは {0:X2}h、密度コードは {1:X2}h で、ドライブモデルが "exb" で始まるためメディアタイプを 80m Exatape に設定します。</value>
+  </data>
+    <data name="IDENTIFY_response_is_different_than_512_bytes_not_decoding" xml:space="preserve">
+    <value>IDENTIFY 応答が 512 バイトと異なるため、デコードしません。</value>
+  </data>
+    <data name="INQUIRY_response_is_0_bytes_less_than_minimum_of_36_bytes" xml:space="preserve">
+    <value>INQUIRY 応答は {0} バイトで、最小の 36 バイト未満です。デコードされたデータが正しくない可能性があります。デコードしません。</value>
+  </data>
+    <data name="INQUIRY_response_length_0_bytes_is_different_than_specified_in_length_field" xml:space="preserve">
+    <value>INQUIRY 応答長 ({0} バイト) が長さフィールドで指定された {1} バイトと異なります。デコードされたデータが正しくない可能性があります。デコードしません。</value>
+  </data>
+    <data name="Exception_0" xml:space="preserve">
+    <value>例外 {0}</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_HF12" xml:space="preserve">
+    <value>メディアは 46956 ブロック、各ブロック 256 バイトで、メディアタイプを 12Mb HyperFlex に設定します。</value>
+  </data>
+    <data name="SCSI_Media_Type_Description_HF24" xml:space="preserve">
+    <value>メディアは 78936 ブロック、各ブロック 256 バイトで、メディアタイプを 24Mb HyperFlex に設定します。</value>
+  </data>
+</root>

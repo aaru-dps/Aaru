@@ -1,0 +1,3391 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Took_0_ms_to_deinterleave_subchannel" xml:space="preserve">
+    <value>サブチャンネルをデインタリーブするのに {0}ms かかりました。</value>
+  </data>
+    <data name="Took_0_ms_to_sequentialize_subchannel" xml:space="preserve">
+    <value>サブチャンネルをシーケンシャライズするのに {0}ms かかりました。</value>
+  </data>
+    <data name="Took_0_ms_to_transform_subchannel" xml:space="preserve">
+    <value>サブチャンネルを変換するのに {0}ms かかりました。</value>
+  </data>
+    <data name="Took_0_ms_to_desequentialize_subchannel" xml:space="preserve">
+    <value>サブチャンネルをデシーケンシャライズするのに {0}ms かかりました。</value>
+  </data>
+    <data name="Took_0_ms_to_interleave_subchannel" xml:space="preserve">
+    <value>サブチャンネルをインタリーブするのに {0}ms かかりました。</value>
+  </data>
+    <data name="Took_0_ms_to_untransform_subchannel" xml:space="preserve">
+    <value>サブチャンネルの逆変換に {0}ms かかりました。</value>
+  </data>
+    <data name="AaruFormat_Name" xml:space="preserve">
+    <value>Aaru フォーマット</value>
+  </data>
+    <data name="How_many_sectors_to_store_per_block_will_be_rounded_to_next_power_of_two" xml:space="preserve">
+    <value>ブロックあたりに保存するセクタ数（次の2のべき乗に丸められます）</value>
+  </data>
+    <data name="Size_in_bytes_of_the_LZMA_dictionary" xml:space="preserve">
+    <value>LZMA辞書のサイズ（バイト）</value>
+  </data>
+    <data name="Maximum_size_in_mebibytes_for_in_memory_DDT_If_image_needs_a_bigger_one_it_will_be_on_disk"
+          xml:space="preserve">
+    <value>メモリ内DDTの最大サイズ（MiB）。イメージがより大きいものを必要とする場合、ディスク上に置かれます。</value>
+  </data>
+    <data name="Calculate_and_store_MD5_of_image_user_data" xml:space="preserve">
+    <value>イメージのユーザーデータのMD5を計算して保存します</value>
+  </data>
+    <data name="Calculate_and_store_SHA1_of_image_user_data" xml:space="preserve">
+    <value>イメージのユーザーデータのSHA1を計算して保存します</value>
+  </data>
+    <data name="Calculate_and_store_SHA256_of_image_user_data" xml:space="preserve">
+    <value>イメージのユーザーデータのSHA256を計算して保存します</value>
+  </data>
+    <data name="Calculate_and_store_SpamSum_of_image_user_data" xml:space="preserve">
+    <value>イメージのユーザーデータのSpamSumを計算して保存します</value>
+  </data>
+    <data name="Store_only_unique_sectors_This_consumes_more_memory_and_is_slower_but_its_enabled_by_default"
+          xml:space="preserve">
+    <value>ユニークなセクタのみを保存します。これによりメモリ使用量が増え、速度は遅くなりますが、デフォルトで有効です</value>
+  </data>
+    <data name="Compress_user_data_blocks_Other_blocks_will_always_be_compressed" xml:space="preserve">
+    <value>ユーザーデータブロックを圧縮します。他のブロックは常に圧縮されます</value>
+  </data>
+    <data name="Memory_snapshot_0_bytes" xml:space="preserve">
+    <value>メモリスナップショット: {0} バイト</value>
+  </data>
+    <data name="Image_version_0_not_recognized" xml:space="preserve">
+    <value>イメージバージョン{0}が認識できません。</value>
+  </data>
+    <data name="Index_not_found" xml:space="preserve">
+    <value>インデックスが見つかりません！</value>
+  </data>
+    <data name="Index_at_0_contains_1_entries" xml:space="preserve">
+    <value>{0} のインデックスには {1} 件のエントリがあります</value>
+  </data>
+    <data name="Block_type_0_with_data_type_1_is_indexed_to_be_at_2" xml:space="preserve">
+    <value>ブロックタイプ{0}（データタイプ{1}）は位置{2}にインデックス付けされています</value>
+  </data>
+    <data name="Incorrect_identifier_for_data_block_at_position_0" xml:space="preserve">
+    <value>位置{0}のデータブロックの識別子が正しくありません</value>
+  </data>
+    <data name="Expected_block_with_data_type_0_at_position_1_but_found_data_type_2" xml:space="preserve">
+    <value>位置{1}にデータタイプ{0}のブロックを期待しましたが、データタイプ{2}が見つかりました</value>
+  </data>
+    <data name="Found_data_block_type_0_at_position_1" xml:space="preserve">
+    <value>位置{1}でデータブロックタイプ{0}を検出しました</value>
+  </data>
+    <data name="Invalid_compression_type_0_for_block_with_data_type_1_continuing" xml:space="preserve">
+    <value>データタイプ{1}のブロックに対する圧縮タイプ{0}は無効です。続行します...</value>
+  </data>
+    <data name="Error_decompressing_block_should_be_0_bytes_but_got_1_bytes" xml:space="preserve">
+    <value>ブロックの解凍エラー:サイズは{0}バイトであるべきですが、実際は{1}バイトでした。</value>
+  </data>
+    <data name="Took_0_seconds_to_decompress_block" xml:space="preserve">
+    <value>ブロックの解凍に{0}秒かかりました</value>
+  </data>
+    <data name="Found_unknown_compression_type_0_continuing" xml:space="preserve">
+    <value>不明な圧縮タイプ{0}が見つかりました。続行します...</value>
+  </data>
+    <data name="Incorrect_CRC_found_0_X16_found_expected_1_X16_continuing" xml:space="preserve">
+    <value>CRCが正しくありません:0x{0:X16} が見つかり、期待値は0x{1:X16}です。続行します...</value>
+  </data>
+    <data name="Media_tag_type_0_duplicated_removing_previous_entry" xml:space="preserve">
+    <value>メディアタグタイプ{0}が重複しています。前のエントリを削除します...</value>
+  </data>
+    <data name="Decompressing_DDT" xml:space="preserve">
+    <value>DDT を展開中...</value>
+  </data>
+    <data name="Error_decompressing_DDT_should_be_0_bytes_but_got_1_bytes" xml:space="preserve">
+    <value>DDT の展開エラー、{0} バイトであるべきところが {1} バイトありました。</value>
+  </data>
+    <data name="Took_0_seconds_to_decompress_DDT" xml:space="preserve">
+    <value>DDT の展開に {0} 秒かかりました</value>
+  </data>
+    <data name="Found_unsupported_compression_algorithm_0" xml:space="preserve">
+    <value>サポートされていない圧縮アルゴリズム {0} が見つかりました</value>
+  </data>
+    <data name="Geometry_set_to_0_cylinders_1_heads_2_sectors_per_track" xml:space="preserve">
+    <value>ジオメトリをシリンダー {0}、ヘッド {1}、トラックあたりセクタ {2} に設定しました</value>
+  </data>
+    <data name="Found_metadata_block_at_position_0" xml:space="preserve">
+    <value>位置 {0} にメタデータブロックが見つかりました</value>
+  </data>
+    <data name="Setting_media_sequence_as_0_of_1" xml:space="preserve">
+    <value>メディアシーケンスを全 {1} のうち {0} に設定しています</value>
+  </data>
+    <data name="Setting_creator_0" xml:space="preserve">
+    <value>作成者を設定: {0}</value>
+  </data>
+    <data name="Setting_comments_0" xml:space="preserve">
+    <value>コメントを設定: {0}</value>
+  </data>
+    <data name="Setting_media_title_0" xml:space="preserve">
+    <value>メディアタイトルを設定: {0}</value>
+  </data>
+    <data name="Setting_media_manufacturer_0" xml:space="preserve">
+    <value>メディアメーカーを設定: {0}</value>
+  </data>
+    <data name="Setting_media_model_0" xml:space="preserve">
+    <value>メディアモデルを設定: {0}</value>
+  </data>
+    <data name="Setting_media_serial_number_0" xml:space="preserve">
+    <value>メディアシリアル番号を設定: {0}</value>
+  </data>
+    <data name="Setting_media_barcode_0" xml:space="preserve">
+    <value>メディアバーコードを設定: {0}</value>
+  </data>
+    <data name="Setting_media_part_number_0" xml:space="preserve">
+    <value>メディア部品番号を設定: {0}</value>
+  </data>
+    <data name="Setting_drive_manufacturer_0" xml:space="preserve">
+    <value>ドライブメーカーを設定: {0}</value>
+  </data>
+    <data name="Setting_drive_model_0" xml:space="preserve">
+    <value>ドライブモデルを設定: {0}</value>
+  </data>
+    <data name="Setting_drive_serial_number_0" xml:space="preserve">
+    <value>ドライブシリアル番号を設定: {0}</value>
+  </data>
+    <data name="Setting_drive_firmware_revision_0" xml:space="preserve">
+    <value>ドライブファームウェアリビジョンを設定: {0}</value>
+  </data>
+    <data name="Incorrect_identifier_for_tracks_block_at_position_0" xml:space="preserve">
+    <value>位置 {0} のトラックブロックの識別子が不正です</value>
+  </data>
+    <data name="Found_0_tracks_at_position_1" xml:space="preserve">
+    <value>位置 {1} にトラック {0} が見つかりました</value>
+  </data>
+    <data name="Found_CICM_XML_metadata_block_at_position_0" xml:space="preserve">
+    <value>位置 {0} にCICM XMLメタデータブロックが見つかりました</value>
+  </data>
+    <data name="Exception_0_processing_CICM_XML_metadata_block" xml:space="preserve">
+    <value>CICM XMLメタデータブロックの処理中に例外 {0} が発生しました</value>
+  </data>
+    <data name="Found_dump_hardware_block_at_position_0" xml:space="preserve">
+    <value>位置 {0} にダンプハードウェアブロックが見つかりました</value>
+  </data>
+    <data name="Found_tape_partition_block_at_position_0" xml:space="preserve">
+    <value>位置 {0} にテープパーティションブロックが見つかりました</value>
+  </data>
+    <data name="Found_tape_file_block_at_position_0" xml:space="preserve">
+    <value>位置 {0} にテープファイルブロックが見つかりました</value>
+  </data>
+    <data name="Incorrect_identifier_for_compact_disc_indexes_block_at_position_0" xml:space="preserve">
+    <value>位置 {0} のコンパクトディスクインデックスブロックの識別子が不正です</value>
+  </data>
+    <data name="Found_0_compact_disc_indexes_at_position_1" xml:space="preserve">
+    <value>位置 {1} にコンパクトディスクインデックス {0} が見つかりました</value>
+  </data>
+    <data name="Could_not_find_user_data_deduplication_table" xml:space="preserve">
+    <value>ユーザーデータ重複排除テーブルが見つかりませんでした。</value>
+  </data>
+    <data name="Image_created_on_0" xml:space="preserve">
+    <value>イメージ作成日: {0}</value>
+  </data>
+    <data name="Image_last_written_on_0" xml:space="preserve">
+    <value>イメージは{0}に最後に書き込まれました</value>
+  </data>
+    <data name="This_image_has_a_corrupted_track_list_convert_will_fix_it" xml:space="preserve">
+    <value>このイメージのトラックリストが破損しています、変換で修正します。</value>
+  </data>
+    <data
+        name="This_image_has_a_corrupted_track_list_a_best_effort_has_been_tried_but_may_require_manual_editing_or_redump"
+        xml:space="preserve">
+    <value>このイメージのトラックリストが破損しています。ベストエフォートで試みましたが、手動で編集するか再ダンプが必要になる場合があります。</value>
+  </data>
+    <data name="Optical_disc_track" xml:space="preserve">
+    <value>光学ディスクトラック</value>
+  </data>
+    <data name="Checking_index_integrity_at_0" xml:space="preserve">
+    <value>{0}でインデックスの整合性をチェックしています</value>
+  </data>
+    <data name="Incorrect_index_identifier" xml:space="preserve">
+    <value>インデックス識別子が正しくありません</value>
+  </data>
+    <data name="Expected_index_CRC_0_X16_but_got_1_X16" xml:space="preserve">
+    <value>期待されたインデックスCRCは{0:X16}ですが、取得したのは{1:X16}です</value>
+  </data>
+    <data name="Verifying_data_block_type_0_at_position_1" xml:space="preserve">
+    <value>位置{1}でデータブロックタイプ{0}を検証しています</value>
+  </data>
+    <data name="Expected_block_CRC_0_X16_but_got_1_X16" xml:space="preserve">
+    <value>期待されたブロックCRCは{0:X16}ですが、取得したのは{1:X16}です</value>
+  </data>
+    <data name="Verifying_deduplication_table_type_0_at_position_1" xml:space="preserve">
+    <value>位置{1}で重複排除テーブルタイプ{0}を検証しています</value>
+  </data>
+    <data name="Expected_DDT_CRC_0_but_got_1" xml:space="preserve">
+    <value>期待されたDDT CRCは{0:X16}ですが、取得したのは{1:X16}です</value>
+  </data>
+    <data name="Track_block_at_0_contains_1_entries" xml:space="preserve">
+    <value>{0}のトラックブロックには{1}エントリがあります</value>
+  </data>
+    <data name="Ignored_field_type_0" xml:space="preserve">
+    <value>フィールドタイプ{0}を無視しました</value>
+  </data>
+    <data name="Invalid_value_for_sectors_per_block_option" xml:space="preserve">
+    <value>sectors_per_blockオプションの値が無効です</value>
+  </data>
+    <data name="Invalid_value_for_dictionary_option" xml:space="preserve">
+    <value>dictionaryオプションの値が無効です</value>
+  </data>
+    <data name="Invalid_value_for_max_ddt_size_option" xml:space="preserve">
+    <value>max_ddt_sizeオプションの値が無効です</value>
+  </data>
+    <data name="Invalid_value_for_md5_option" xml:space="preserve">
+    <value>md5オプションの値が無効です</value>
+  </data>
+    <data name="Invalid_value_for_sha1_option" xml:space="preserve">
+    <value>sha1オプションの値が無効です</value>
+  </data>
+    <data name="Invalid_value_for_sha256_option" xml:space="preserve">
+    <value>sha256オプションの値が無効です</value>
+  </data>
+    <data name="Invalid_value_for_spamsum_option" xml:space="preserve">
+    <value>spamsumオプションの値が無効です</value>
+  </data>
+    <data name="Invalid_value_for_deduplicate_option" xml:space="preserve">
+    <value>deduplicateオプションの値が無効です</value>
+  </data>
+    <data name="Invalid_value_for_compress_option" xml:space="preserve">
+    <value>compressオプションの値が無効です</value>
+  </data>
+    <data name="Unsupported_media_format_0" xml:space="preserve">
+    <value>サポートされていないメディア形式{0}</value>
+  </data>
+    <data name="Got_a_shift_of_0_for_1_sectors_per_block" xml:space="preserve">
+    <value>{1}セクタ/ブロックに対してシフト{0}が得られました</value>
+  </data>
+    <data name="Could_not_create_new_image_file_exception_0" xml:space="preserve">
+    <value>新しいイメージファイルを作成できませんでした。例外: {0}</value>
+  </data>
+    <data name="Cannot_append_to_a_non_Aaru_Format_image" xml:space="preserve">
+    <value>Aaru形式でないイメージに追記できません</value>
+  </data>
+    <data name="Cannot_append_to_an_unknown_image_version_0" xml:space="preserve">
+    <value>不明なイメージバージョン{0}に追記できません</value>
+  </data>
+    <data name="Cannot_write_a_media_with_type_0_to_an_image_with_type_1" xml:space="preserve">
+    <value>タイプ{0}のメディアをタイプ{1}のイメージに書き込めません</value>
+  </data>
+    <data name="Index_not_found_in_existing_image_cannot_continue" xml:space="preserve">
+    <value>既存イメージにインデックスが見つかりません。続行できません</value>
+  </data>
+    <data name="Trying_to_write_a_media_with_0_sectors_to_an_image_with_1_sectors_not_continuing" xml:space="preserve">
+    <value>{0}セクタのメディアを{1}セクタのイメージに書き込もうとしました。続行しません...</value>
+  </data>
+    <data name="In_memory_DDT_0" xml:space="preserve">
+    <value>メモリ内DDTですか?: {0}</value>
+  </data>
+    <data name="Tried_to_write_on_a_non_writable_image" xml:space="preserve">
+    <value>書き込み不可のイメージに書き込もうとしました</value>
+  </data>
+    <data name="A2R_could_not_scale_index_signals_to_data_resolution" xml:space="preserve">
+    <value>インデックス信号タイミングをフラックス取得解像度に合わせられません（無効な解像度またはオーバーフロー）。</value>
+  </data>
+    <data name="A2R_cannot_index_align_without_index_signals" xml:space="preserve">
+    <value>A2Rキャプチャを書き込めません: インデックス信号が提供されていません。インデックス揃えフラックスには少なくとも1つのインデックスポルスが必要です。</value>
+  </data>
+    <data name="A2R_index_alignment_trim_removed_entire_capture" xml:space="preserve">
+    <value>A2Rキャプチャを書き込めません: 最初のインデックスポルスに合わせてフラックスを揃えると全ストリームが削除されます（インデックスとフラックスのタイミングが不整合）。</value>
+  </data>
+    <data name="Tried_to_write_past_image_size" xml:space="preserve">
+    <value>イメージサイズを超えて書き込もうとしました</value>
+  </data>
+    <data name="Track_not_found" xml:space="preserve">
+    <value>トラックが見つかりません</value>
+  </data>
+    <data name="Incorrect_data_size" xml:space="preserve">
+    <value>データサイズが正しくありません</value>
+  </data>
+    <data name="Unknown_long_sector_type_cannot_write" xml:space="preserve">
+    <value>不明なロングセクタタイプです。書き込みできません。</value>
+  </data>
+    <data name="Unsupported_feature" xml:space="preserve">
+    <value>サポートされていない機能です</value>
+  </data>
+    <data name="Image_is_not_opened_for_writing" xml:space="preserve">
+    <value>イメージが書き込み用に開かれていません</value>
+  </data>
+    <data name="Of_0_sectors_written_1_are_unique_2" xml:space="preserve">
+    <value>{0} セクタを書き込みましたが、{1} はユニークです（{2:P}）</value>
+  </data>
+    <data name="Tag_type_0_is_null_skipping" xml:space="preserve">
+    <value>タグタイプ {0} が null です。スキップします...</value>
+  </data>
+    <data name="Writing_tag_type_0_to_position_1" xml:space="preserve">
+    <value>タグタイプ {0} を位置 {1} に書き込み中</value>
+  </data>
+    <data name="Writing_geometry_block_to_position_0" xml:space="preserve">
+    <value>ジオメトリブロックを位置 {0} に書き込み中</value>
+  </data>
+    <data name="Writing_dump_hardware_block_to_position_0" xml:space="preserve">
+    <value>ダンプハードウェアブロックを位置 {0} に書き込み中</value>
+  </data>
+    <data name="Writing_CICM_XML_block_to_position_0" xml:space="preserve">
+    <value>CICM XML ブロックを位置 {0} に書き込み中</value>
+  </data>
+    <data name="Writing_checksum_block_to_position_0" xml:space="preserve">
+    <value>チェックサムブロックを位置 {0} に書き込み中</value>
+  </data>
+    <data name="Writing_tape_partitions_to_position_0" xml:space="preserve">
+    <value>テープパーティションを位置 {0} に書き込み中</value>
+  </data>
+    <data name="Writing_tape_files_to_position_0" xml:space="preserve">
+    <value>テープファイルを位置 {0} に書き込み中</value>
+  </data>
+    <data name="Writing_user_data_DDT_to_position_0" xml:space="preserve">
+    <value>ユーザーデータDDTを位置 {0} に書き込み中</value>
+  </data>
+    <data name="Writing_CD_sector_prefix_block_to_position_0" xml:space="preserve">
+    <value>CDセクタプレフィックスブロックを位置 {0} に書き込み中</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_prefix" xml:space="preserve">
+    <value>プレフィックスの圧縮に {0} 秒かかりました</value>
+  </data>
+    <data name="Writing_CD_sector_suffix_block_to_position_0" xml:space="preserve">
+    <value>CDセクタサフィックスブロックを位置 {0} に書き込み中</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_suffix" xml:space="preserve">
+    <value>サフィックスの圧縮に {0} 秒かかりました</value>
+  </data>
+    <data name="_0_1_prefixes_are_correct_2_3_prefixes_have_not_been_dumped_4_5_prefixes_have_been_written_to_image"
+          xml:space="preserve">
+    <value>{0} ({1:P}%) のプレフィックスは正しく、{2} ({3:P}%) はダンプされておらず、{4} ({5:P}%) がイメージに書き込まれました</value>
+  </data>
+    <data name="_0_1_suffixes_are_correct_2_3_suffixes_have_not_been_dumped_4_5_suffixes_have_been_written_to_image"
+          xml:space="preserve">
+    <value>{0} ({1:P}%) のサフィックスは正しく、{2} ({3:P}%) はダンプされておらず、{4} ({5:P}%) がイメージに書き込まれました</value>
+  </data>
+    <data name="_0_1_MODE_2_Form_1_are_correct_2_3_MODE_2_Form_2_are_correct_4_5_MODE_2_Form_2_have_empty_CRC"
+          xml:space="preserve">
+    <value>{0} ({1:P}%) の MODE 2 Form 1 は正しく、{2} ({3:P}%) の MODE 2 Form 2 は正しく、{4} ({5:P}%) の MODE 2 Form 2 は CRC が空です</value>
+  </data>
+    <data name="Writing_CompactDisc_sector_prefix_DDT_to_position_0" xml:space="preserve">
+    <value>コンパクトディスクセクタプレフィックスDDTを位置 {0} に書き込み中</value>
+  </data>
+    <data name="Writing_CompactDisc_sector_suffix_DDT_to_position_0" xml:space="preserve">
+    <value>コンパクトディスクセクタサフィックスDDTを位置 {0} に書き込み中</value>
+  </data>
+    <data name="Writing_CD_sector_corrected_prefix_block_to_position_0" xml:space="preserve">
+    <value>位置 {0} に CD セクタ修正プレフィックスブロックを書き込んでいます</value>
+  </data>
+    <data name="Writing_CD_sector_corrected_suffix_block_to_position_0" xml:space="preserve">
+    <value>位置 {0} に CD セクタ修正サフィックスブロックを書き込んでいます</value>
+  </data>
+    <data name="Writing_CD_MODE2_subheaders_block_to_position_0" xml:space="preserve">
+    <value>位置 {0} に CD MODE2 サブヘッダーブロックを書き込んでいます</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_MODE2_subheaders" xml:space="preserve">
+    <value>{0} 秒かけて MODE2 サブヘッダーを圧縮しました</value>
+  </data>
+    <data name="Writing_CD_subchannel_block_to_position_0" xml:space="preserve">
+    <value>位置 {0} に CD サブチャンネルブロックを書き込んでいます</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_subchannel" xml:space="preserve">
+    <value>{0} 秒かけてサブチャンネルを圧縮しました</value>
+  </data>
+    <data name="Writing_DVD_CPR_MAI_block_to_position_0" xml:space="preserve">
+    <value>位置 {0} に DVD CPR_MAI ブロックを書き込んでいます</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_CPR_MAI" xml:space="preserve">
+    <value>{0} 秒かけて CPR_MAI を圧縮しました</value>
+  </data>
+    <data name="Writing_DVD_ID_block_to_position_0" xml:space="preserve">
+    <value>位置 {0} に DVD ID ブロックを書き込んでいます</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_ID" xml:space="preserve">
+    <value>{0} 秒かけて ID を圧縮しました</value>
+  </data>
+    <data name="Writing_DVD_IED_block_to_position_0" xml:space="preserve">
+    <value>位置 {0} に DVD IED ブロックを書き込んでいます</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_IED" xml:space="preserve">
+    <value>{0} 秒かけて IED を圧縮しました</value>
+  </data>
+    <data name="Writing_DVD_EDC_block_to_position_0" xml:space="preserve">
+    <value>位置 {0} に DVD EDC ブロックを書き込んでいます</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_EDC" xml:space="preserve">
+    <value>{0} 秒かけて EDC を圧縮しました</value>
+  </data>
+    <data name="Writing_decrypted_DVD_title_key_block_to_position_0" xml:space="preserve">
+    <value>位置 {0} に 復号化された DVD タイトルキー ブロックを書き込んでいます</value>
+  </data>
+    <data name="Took_0_seconds_to_compress_decrypted_DVD_title_keys" xml:space="preserve">
+    <value>{0} 秒かけて復号化された DVD タイトルキーを圧縮しました</value>
+  </data>
+    <data name="Writing_tracks_to_position_0" xml:space="preserve">
+    <value>位置 {0} にトラックを書き込んでいます</value>
+  </data>
+    <data name="Writing_compact_disc_indexes_to_position_0" xml:space="preserve">
+    <value>位置 {0} にコンパクトディスクインデックスを書き込んでいます</value>
+  </data>
+    <data name="Writing_apple_sector_tag_block_to_position_0" xml:space="preserve">
+    <value>位置 {0} に Apple セクタタグブロックを書き込んでいます</value>
+  </data>
+    <data name="Writing_metadata_to_position_0" xml:space="preserve">
+    <value>位置 {0} にメタデータを書き込んでいます</value>
+  </data>
+    <data name="Writing_index_to_position_0" xml:space="preserve">
+    <value>位置 {0} にインデックスを書き込んでいます</value>
+  </data>
+    <data name="Writing_header" xml:space="preserve">
+    <value>ヘッダーを書き込み中</value>
+  </data>
+    <data name="Tried_to_set_geometry_on_a_media_that_doesnt_support_it" xml:space="preserve">
+    <value>サポートされていないメディアにジオメトリを設定しようとしました</value>
+  </data>
+    <data name="Incorrect_tag_for_disk_type" xml:space="preserve">
+    <value>ディスクタイプのタグが正しくありません</value>
+  </data>
+    <data name="Cant_find_track_0" xml:space="preserve">
+    <value>トラック {0} が見つかりません</value>
+  </data>
+    <data name="Incorrect_data_size_for_track_flags" xml:space="preserve">
+    <value>トラックフラグのデータサイズが正しくありません</value>
+  </data>
+    <data name="Incorrect_data_size_for_subchannel" xml:space="preserve">
+    <value>サブチャンネルのデータサイズが正しくありません</value>
+  </data>
+    <data name="Incorrect_data_size_for_CMI" xml:space="preserve">
+    <value>CMI のデータサイズが正しくありません</value>
+  </data>
+    <data name="Incorrect_data_size_for_title_key" xml:space="preserve">
+    <value>タイトルキーのデータサイズが正しくありません</value>
+  </data>
+    <data name="Incorrect_data_size_for_dvd_id_information" xml:space="preserve">
+    <value>DVD ID 情報のデータサイズが正しくありません</value>
+  </data>
+    <data name="Incorrect_data_size_for_dvd_id_number" xml:space="preserve">
+    <value>DVD ID 番号のデータサイズが不正です</value>
+  </data>
+    <data name="Incorrect_data_size_for_ied" xml:space="preserve">
+    <value>IED のデータサイズが不正です</value>
+  </data>
+    <data name="Incorrect_data_size_for_edc" xml:space="preserve">
+    <value>EDC のデータサイズが不正です</value>
+  </data>
+    <data name="Incorrect_data_size_for_decrypted_title_key" xml:space="preserve">
+    <value>復号化されたタイトルキーのデータサイズが不正です</value>
+  </data>
+    <data name="Dont_know_how_to_write_sector_tag_type_0" xml:space="preserve">
+    <value>セクタタグタイプ {0} の書き込み方法が分かりません</value>
+  </data>
+    <data name="Tried_to_write_more_data_than_possible" xml:space="preserve">
+    <value>可能な量を超えてデータを書き込もうとしました</value>
+  </data>
+    <data name="Alcohol120_Name" xml:space="preserve">
+    <value>Alcohol 120% メディア記述子構造体</value>
+  </data>
+    <data
+        name="The_disc_this_image_represents_contained_a_hidden_track_in_the_first_pregap_that_this_image_format_cannot_store_This_dump_is_therefore_incorrect"
+        xml:space="preserve">
+    <value>このイメージが表すディスクには、最初のプレギャップに隠しトラックが含まれていましたが、このイメージ形式では保存できません。そのためダンプは不正です。</value>
+  </data>
+    <data name="Track_0" xml:space="preserve">
+    <value>トラック {0}。</value>
+  </data>
+    <data name="printing_partition_map" xml:space="preserve">
+    <value>パーティションマップを表示中</value>
+  </data>
+    <data name="Partition_sequence_0" xml:space="preserve">
+    <value>パーティションシーケンス: {0}</value>
+  </data>
+    <data name="Partition_name_0" xml:space="preserve">
+    <value>パーティション名: {0}</value>
+  </data>
+    <data name="Partition_description_0" xml:space="preserve">
+    <value>パーティションの説明: {0}</value>
+  </data>
+    <data name="Partition_type_0" xml:space="preserve">
+    <value>パーティションタイプ: {0}</value>
+  </data>
+    <data name="Partition_starting_sector_0" xml:space="preserve">
+    <value>パーティション開始セクタ: {0}</value>
+  </data>
+    <data name="Partition_sectors_0" xml:space="preserve">
+    <value>パーティションセクタ数: {0}</value>
+  </data>
+    <data name="Partition_starting_offset_0" xml:space="preserve">
+    <value>パーティション開始オフセット: {0}</value>
+  </data>
+    <data name="Partition_size_in_bytes_0" xml:space="preserve">
+    <value>パーティションサイズ (バイト): {0}</value>
+  </data>
+    <data name="Data_filename_0" xml:space="preserve">
+    <value>データファイル名: {0}</value>
+  </data>
+    <data name="Cannot_open_data_file" xml:space="preserve">
+    <value>データファイルを開くことができません</value>
+  </data>
+    <data name="Rebuilding_TOC" xml:space="preserve">
+    <value>TOC を再構築中</value>
+  </data>
+    <data name="Alcohol_120_image_describes_a_disc_of_type_0" xml:space="preserve">
+    <value>Alcohol 120% イメージはタイプ {0} のディスクを記述しています</value>
+  </data>
+    <data name="Incorrect_Alcohol_120_image_created_by_an_old_version_of_Aaru_Convert_image_to_correct_it"
+          xml:space="preserve">
+    <value>古いバージョンの Aaru が作成した不正な Alcohol 120% イメージです。イメージを変換して修正してください。</value>
+  </data>
+    <data name="Unsupported_media_tag_0_for_medium_type_1" xml:space="preserve">
+    <value>メディアタイプ {1} に対してサポートされていないメディアタグ {0}</value>
+  </data>
+    <data name="Cannot_write_non_long_sectors_to_CD_images" xml:space="preserve">
+    <value>CD イメージへロング以外のセクタを書き込むことはできません。</value>
+  </data>
+    <data name="Cant_find_track_containing_0" xml:space="preserve">
+    <value>{0} を含むトラックが見つかりません</value>
+  </data>
+    <data name="Invalid_write_mode_for_this_sector" xml:space="preserve">
+    <value>このセクタに対する書き込みモードが無効です</value>
+  </data>
+    <data name="Cant_cross_tracks" xml:space="preserve">
+    <value>トラックを跨ぐことはできません</value>
+  </data>
+    <data name="Invalid_subchannel_mode_for_this_sector" xml:space="preserve">
+    <value>このセクタに対するサブチャンネルモードが無効です</value>
+  </data>
+    <data name="Unsupported_subchannel_type_0" xml:space="preserve">
+    <value>サブチャンネルタイプ {0} はサポートされていません</value>
+  </data>
+    <data name="Trying_to_write_subchannel_to_track_0_that_does_not_have_subchannel" xml:space="preserve">
+    <value>トラック {0} にサブチャンネルを書き込もうとしましたが、サブチャンネルがありません</value>
+  </data>
+    <data name="Unsupported_tag_type_0" xml:space="preserve">
+    <value>タグタイプ {0} はサポートされていません</value>
+  </data>
+    <data name="Anex86_Name" xml:space="preserve">
+    <value>Anex86 ディスクイメージ</value>
+  </data>
+    <data name="MediaType_0" xml:space="preserve">
+    <value>MediaType: {0}</value>
+  </data>
+    <data name="Unsupported_sector_size" xml:space="preserve">
+    <value>サポートされていないセクタサイズ</value>
+  </data>
+    <data name="Too_many_sectors" xml:space="preserve">
+    <value>セクタが多すぎます</value>
+  </data>
+    <data name="Writing_media_tags_is_not_supported" xml:space="preserve">
+    <value>メディアタグの書き込みはサポートされていません。</value>
+  </data>
+    <data name="Writing_sectors_with_tags_is_not_supported" xml:space="preserve">
+    <value>タグ付きセクタの書き込みはサポートされていません。</value>
+  </data>
+    <data name="Too_many_cylinders" xml:space="preserve">
+    <value>シリンダが多すぎます。</value>
+  </data>
+    <data name="Too_many_heads" xml:space="preserve">
+    <value>ヘッドが多すぎります。</value>
+  </data>
+    <data name="Too_many_sectors_per_track" xml:space="preserve">
+    <value>トラックあたりのセクタが多すぎます。</value>
+  </data>
+    <data name="Apple2Mg_Name" xml:space="preserve">
+    <value>Apple 2IMG</value>
+  </data>
+    <data name="Detected_incorrect_endian_on_data_size_field_correcting" xml:space="preserve">
+    <value>データサイズフィールドのエンディアンが不正であることを検出し、修正しています。</value>
+  </data>
+    <data name="Unknown_creator_code_0" xml:space="preserve">
+    <value>不明なクリエイターコード "{0}"</value>
+  </data>
+    <data name="_2MG_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>2MG イメージはタイプ {0} のディスクを含みます</value>
+  </data>
+    <data name="_2MG_comments_0" xml:space="preserve">
+    <value>2MG コメント: {0}</value>
+  </data>
+    <data name="AppleDos_Name" xml:space="preserve">
+    <value>Apple ][ インタリーブディスクイメージ</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_media" xml:space="preserve">
+    <value>メディアのセクタ数が正しくありません</value>
+  </data>
+    <data name="AppleNib_Name" xml:space="preserve">
+    <value>Apple NIB</value>
+  </data>
+    <data name="Decoding_whole_image" xml:space="preserve">
+    <value>全体イメージをデコードしています</value>
+  </data>
+    <data name="Got_0_tracks" xml:space="preserve">
+    <value>{0} トラック取得しました</value>
+  </data>
+    <data name="Using_DOS_skewing" xml:space="preserve">
+    <value>DOS スキューを使用しています</value>
+  </data>
+    <data name="Using_ProDOS_skewing" xml:space="preserve">
+    <value>ProDOS スキューを使用しています</value>
+  </data>
+    <data name="Hardware_sector_0_of_track_1_goes_to_logical_sector_2" xml:space="preserve">
+    <value>トラック {1} のハードウェアセクタ {0} が論理セクタ {2} に対応します</value>
+  </data>
+    <data name="Got_0_sectors" xml:space="preserve">
+    <value>{0} セクタ取得しました</value>
+  </data>
+    <data name="Cooking_sectors" xml:space="preserve">
+    <value>セクタを処理しています</value>
+  </data>
+    <data name="Apridisk_Name" xml:space="preserve">
+    <value>ACT アプリコット ディスクイメージ</value>
+  </data>
+    <data name="Enable_Apridisk_compression" xml:space="preserve">
+    <value>Apridisk 圧縮を有効にします。</value>
+  </data>
+    <data name="Found_deleted_record_at_0" xml:space="preserve">
+    <value>{0} に削除されたレコードが見つかりました</value>
+  </data>
+    <data name="Found_comment_record_at_0" xml:space="preserve">
+    <value>{0} にコメントレコードが見つかりました</value>
+  </data>
+    <data name="Comment_0" xml:space="preserve">
+    <value>コメント: "{0}"</value>
+  </data>
+    <data name="Found_creator_record_at_0" xml:space="preserve">
+    <value>{0} にクリエイターレコードが見つかりました</value>
+  </data>
+    <data name="Creator_0" xml:space="preserve">
+    <value>クリエイター: "{0}"</value>
+  </data>
+    <data name="Found_compressed_sector_record_at_0_for_cylinder_1_head_2_sector_3" xml:space="preserve">
+    <value>シリンダー {1} ヘッド {2} セクタ {3} の圧縮セクタレコードが {0} に見つかりました</value>
+  </data>
+    <data name="Found_uncompressed_sector_record_at_0_for_cylinder_1_head_2_sector_3" xml:space="preserve">
+    <value>シリンダー {1} ヘッド {2} セクタ {3} の非圧縮セクタレコードが {0} に見つかりました</value>
+  </data>
+    <data name="Found_0_cylinders_and_1_heads_with_a_maximum_sector_number_of_2" xml:space="preserve">
+    <value>最大セクタ番号 {2} のシリンダー {0} 本、ヘッド {1} 本が見つかりました</value>
+  </data>
+    <data name="Found_a_minimum_of_0_bytes_per_sector" xml:space="preserve">
+    <value>セクタあたり最小バイト数は {0} バイトです</value>
+  </data>
+    <data name="Found_a_minimum_of_0_sectors_per_track" xml:space="preserve">
+    <value>トラックあたり最小セクタ数は {0} セクタです</value>
+  </data>
+    <data name="Sector_address_not_found" xml:space="preserve">
+    <value>セクタアドレスが見つかりません</value>
+  </data>
+    <data name="BlindWrite4_Name" xml:space="preserve">
+    <value>BlindWrite 4</value>
+  </data>
+    <data name="Data_file_0_not_found" xml:space="preserve">
+    <value>データファイル {0} が見つかりません</value>
+  </data>
+    <data name="Unable_to_find_data_file" xml:space="preserve">
+    <value>データファイルが見つかりません</value>
+  </data>
+    <data name="BlindWrite_image_describes_a_disc_of_type_0" xml:space="preserve">
+    <value>BlindWrite イメージはタイプ {0} のディスクを記述しています</value>
+  </data>
+    <data name="BlindWrite_comments_0" xml:space="preserve">
+    <value>BlindWrite コメント: {0}</value>
+  </data>
+    <data name="BlindWrite5_Name" xml:space="preserve">
+    <value>BlindWrite 5</value>
+  </data>
+    <data name="mode_page_2A_0" xml:space="preserve">
+    <value>モードページ 2A: {0}</value>
+  </data>
+    <data name="PMA_0" xml:space="preserve">
+    <value>PMA: {0}</value>
+  </data>
+    <data name="PFI_0" xml:space="preserve">
+    <value>PFI: {0}</value>
+  </data>
+    <data name="Disc_information_0" xml:space="preserve">
+    <value>ディスク情報: {0}</value>
+  </data>
+    <data name="Data_path_0" xml:space="preserve">
+    <value>データパス: {0}</value>
+  </data>
+    <data name="Correctly_arrived_end_of_image" xml:space="preserve">
+    <value>イメージの末尾に正しく到達しました</value>
+  </data>
+    <data name="BlindWrite5_image_ends_after_expected_position_Probably_new_version_with_different_data_Errors_may_occur"
+          xml:space="preserve">
+    <value>BlindWrite5 イメージが予期された位置より後で終了しました。おそらくデータが異なる新バージョンです。エラーが発生する可能性があります。</value>
+  </data>
+    <data name="Cannot_find_data_file_0" xml:space="preserve">
+    <value>データファイル {0} が見つかりません</value>
+  </data>
+    <data name="BW5_track_0_user_data_only_file_unsupported_type_1" xml:space="preserve">
+    <value>BlindWrite5 トラック {0} はユーザーデータのみのデータファイルを使用していますが、タイプ {1} のトラックはサポートされていません</value>
+  </data>
+    <data name="BlindWrite5_found_unknown_subchannel_size_0" xml:space="preserve">
+    <value>BlindWrite5 が不明なサブチャンネルサイズを検出しました: {0}</value>
+  </data>
+    <data name="Building_maps" xml:space="preserve">
+    <value>マップを構築中</value>
+  </data>
+    <data name="Could_not_find_image_for_track_0" xml:space="preserve">
+    <value>トラック {0} のイメージが見つかりませんでした</value>
+  </data>
+    <data name="Partition_ending_sector_0" xml:space="preserve">
+    <value>パーティション終了セクタ: {0}</value>
+  </data>
+    <data name="printing_track_map" xml:space="preserve">
+    <value>トラックマップを表示中</value>
+  </data>
+    <data name="Track_description_0" xml:space="preserve">
+    <value>トラック説明: {0}</value>
+  </data>
+    <data name="Track_type_0" xml:space="preserve">
+    <value>トラックタイプ: {0}</value>
+  </data>
+    <data name="Track_starting_sector_0" xml:space="preserve">
+    <value>トラック開始セクタ: {0}</value>
+  </data>
+    <data name="Track_ending_sector_0" xml:space="preserve">
+    <value>トラック終了セクタ: {0}</value>
+  </data>
+    <data name="TOC_len_0" xml:space="preserve">
+    <value>TOC 長さ {0}</value>
+  </data>
+    <data name="Blu_Name" xml:space="preserve">
+    <value>Basic Lisa Utility</value>
+  </data>
+    <data name="BLU_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>BLU イメージはタイプ {0} のディスクを含みます</value>
+  </data>
+    <data name="AtariLynx_Name" xml:space="preserve">
+    <value>Atari Lynx</value>
+  </data>
+    <data name="Name_0" xml:space="preserve">
+    <value>名前: {0}</value>
+  </data>
+    <data name="Manufacturer_0" xml:space="preserve">
+    <value>製造元: {0}</value>
+  </data>
+    <data name="Bank_zero_size_0_pages_1_bytes" xml:space="preserve">
+    <value>バンク 0 サイズ: {0} ページ ({1} バイト)</value>
+  </data>
+    <data name="Bank_one_size_0_pages_1_bytes" xml:space="preserve">
+    <value>バンク 1 サイズ: {0} ページ ({1} バイト)</value>
+  </data>
+    <data name="Rotation_0" xml:space="preserve">
+    <value>回転: {0}</value>
+  </data>
+    <data name="No_image_has_been_opened" xml:space="preserve">
+    <value>イメージが開かれていません。</value>
+  </data>
+    <data name="Cannot_create_an_opened_image" xml:space="preserve">
+    <value>開いたイメージを作成できません</value>
+  </data>
+    <data name="The_requested_position_is_out_of_range" xml:space="preserve">
+    <value>要求された位置は範囲外です。</value>
+  </data>
+    <data name="Buffer_must_not_be_null" xml:space="preserve">
+    <value>バッファは null であってはいけません。</value>
+  </data>
+    <data name="GameBoy_Name" xml:space="preserve">
+    <value>Nintendo Game Boy</value>
+  </data>
+    <data name="Requires_Game_Boy_Color" xml:space="preserve">
+    <value>Game Boy Color が必要です</value>
+  </data>
+    <data name="Contains_features_for_Game_Boy_Color" xml:space="preserve">
+    <value>Game Boy Color 用機能を含みます</value>
+  </data>
+    <data name="Contains_features_for_Super_Game_Boy" xml:space="preserve">
+    <value>Super Game Boy 用機能を含みます</value>
+  </data>
+    <data name="Region_0" xml:space="preserve">
+    <value>地域: {0}</value>
+  </data>
+    <data name="Japan" xml:space="preserve">
+    <value>日本</value>
+  </data>
+    <data name="World" xml:space="preserve">
+    <value>全世界</value>
+  </data>
+    <data name="Cartridge_type_0" xml:space="preserve">
+    <value>カートリッジタイプ: {0}</value>
+  </data>
+    <data name="ROM_size_0_bytes" xml:space="preserve">
+    <value>ROM サイズ: {0} バイト</value>
+  </data>
+    <data name="Save_RAM_size_0_bytes" xml:space="preserve">
+    <value>セーブ RAM サイズ: {0} バイト</value>
+  </data>
+    <data name="Licensee_0" xml:space="preserve">
+    <value>ライセンシー: {0}</value>
+  </data>
+    <data name="Revision_0" xml:space="preserve">
+    <value>リビジョン: {0}</value>
+  </data>
+    <data name="Header_checksum_0" xml:space="preserve">
+    <value>ヘッダー checksum: 0x{0:X2}</value>
+  </data>
+    <data name="Checksum_0_X4" xml:space="preserve">
+    <value>チェックサム: 0://{0:X4}</value>
+  </data>
+    <data name="none_licensee" xml:space="preserve">
+    <value>なし</value>
+  </data>
+    <data name="Unknown_licensee" xml:space="preserve">
+    <value>不明</value>
+  </data>
+    <data name="GBC_see_above" xml:space="preserve">
+    <value>'''GBC - 上記参照'''</value>
+  </data>
+    <data name="ROM_only" xml:space="preserve">
+    <value>ROM のみ</value>
+  </data>
+    <data name="ROM_and_MBC1" xml:space="preserve">
+    <value>ROM と MBC1</value>
+  </data>
+    <data name="ROM_MBC1_and_RAM" xml:space="preserve">
+    <value>ROM、MBC1 と RAM</value>
+  </data>
+    <data name="ROM_MBC1_RAM_and_battery" xml:space="preserve">
+    <value>ROM、MBC1、RAM とバッテリー</value>
+  </data>
+    <data name="ROM_and_MBC2" xml:space="preserve">
+    <value>ROM と MBC2</value>
+  </data>
+    <data name="ROM_MBC2_and_battery" xml:space="preserve">
+    <value>ROM、MBC2 とバッテリー</value>
+  </data>
+    <data name="ROM_and_RAM" xml:space="preserve">
+    <value>ROM と RAM</value>
+  </data>
+    <data name="ROM_RAM_and_battery" xml:space="preserve">
+    <value>ROM、RAM とバッテリー</value>
+  </data>
+    <data name="ROM_and_MMM01" xml:space="preserve">
+    <value>ROM と MMM01</value>
+  </data>
+    <data name="ROM_MMM01_and_RAM" xml:space="preserve">
+    <value>ROM、MMM01 と RAM</value>
+  </data>
+    <data name="ROM_MMM01_RAM_and_battery" xml:space="preserve">
+    <value>ROM、MMM01、RAM とバッテリー</value>
+  </data>
+    <data name="ROM_MBC3_timer_and_battery" xml:space="preserve">
+    <value>ROM、MBC3、タイマー とバッテリー</value>
+  </data>
+    <data name="ROM_MBC3_RAM_timer_and_battery" xml:space="preserve">
+    <value>ROM、MBC3、RAM、タイマー とバッテリー</value>
+  </data>
+    <data name="ROM_and_MBC3" xml:space="preserve">
+    <value>ROM と MBC3</value>
+  </data>
+    <data name="ROM_MBC3_and_RAM" xml:space="preserve">
+    <value>ROM、MBC3 と RAM</value>
+  </data>
+    <data name="ROM_MBC3_RAM_and_battery" xml:space="preserve">
+    <value>ROM、MBC3、RAM とバッテリー</value>
+  </data>
+    <data name="ROM_and_MBC5" xml:space="preserve">
+    <value>ROM と MBC5</value>
+  </data>
+    <data name="ROM_MBC5_and_RAM" xml:space="preserve">
+    <value>ROM、MBC5 と RAM</value>
+  </data>
+    <data name="ROM_MBC5_RAM_and_battery" xml:space="preserve">
+    <value>ROM、MBC5、RAM とバッテリー</value>
+  </data>
+    <data name="ROM_MBC5_and_vibration_motor" xml:space="preserve">
+    <value>ROM、MBC5 と振動モーター</value>
+  </data>
+    <data name="ROM_MBC5_RAM_and_vibration_motor" xml:space="preserve">
+    <value>ROM、MBC5、RAM と振動モーター</value>
+  </data>
+    <data name="ROM_MBC5_RAM_battery_and_vibration_motor" xml:space="preserve">
+    <value>ROM、MBC5、RAM、バッテリー と振動モーター</value>
+  </data>
+    <data name="ROM_and_MBC6" xml:space="preserve">
+    <value>ROM と MBC6</value>
+  </data>
+    <data name="ROM_MBC7_RAM_battery_light_sensor_and_vibration_motor" xml:space="preserve">
+    <value>ROM、MBC7、RAM、バッテリー、光センサー と振動モーター</value>
+  </data>
+    <data name="Pocket_Camera" xml:space="preserve">
+    <value>ポケットカメラ</value>
+  </data>
+    <data name="ROM_and_TAMA5" xml:space="preserve">
+    <value>ROM と TAMA5</value>
+  </data>
+    <data name="ROM_and_HuC_3" xml:space="preserve">
+    <value>ROM と HuC-3</value>
+  </data>
+    <data name="ROM_and_HuC_1" xml:space="preserve">
+    <value>ROM と HuC-1</value>
+  </data>
+    <data name="Unknown_cartridge_type" xml:space="preserve">
+    <value>不明</value>
+  </data>
+    <data name="GameBoyAdvance_Name" xml:space="preserve">
+    <value>Nintendo ゲームボーイ アドバンス</value>
+  </data>
+    <data name="Device_type_0" xml:space="preserve">
+    <value>デバイスタイプ: {0}</value>
+  </data>
+    <data name="Console_type_0" xml:space="preserve">
+    <value>コンソールタイプ: {0}</value>
+  </data>
+    <data name="Product_code_AGB_0" xml:space="preserve">
+    <value>製品コード: AGB-{0}</value>
+  </data>
+    <data name="Maker_code_0" xml:space="preserve">
+    <value>メーカーコード: {0}</value>
+  </data>
+    <data name="MasterSystem_Name" xml:space="preserve">
+    <value>Sega ゲームギア / マスターシステム</value>
+  </data>
+    <data name="Product_code_0" xml:space="preserve">
+    <value>製品コード: {0}</value>
+  </data>
+    <data name="Master_System" xml:space="preserve">
+    <value>マスターシステム</value>
+  </data>
+    <data name="Export" xml:space="preserve">
+    <value>エクスポート</value>
+  </data>
+    <data name="Game_Gear" xml:space="preserve">
+    <value>ゲームギア</value>
+  </data>
+    <data name="International" xml:space="preserve">
+    <value>インターナショナル</value>
+  </data>
+    <data name="Unknown_region" xml:space="preserve">
+    <value>不明</value>
+  </data>
+    <data name="Nes_Name" xml:space="preserve">
+    <value>iNES</value>
+  </data>
+    <data name="PRG_ROM_size_0_bytes" xml:space="preserve">
+    <value>PRG ROM サイズ: {0} バイト</value>
+  </data>
+    <data name="CHR_ROM_size_0_bytes" xml:space="preserve">
+    <value>CHR ROM サイズ: {0} バイト</value>
+  </data>
+    <data name="Trainer_size_0_bytes" xml:space="preserve">
+    <value>トレーナーサイズ: {0} バイト</value>
+  </data>
+    <data name="Mapper_0" xml:space="preserve">
+    <value>マッパー: {0}</value>
+  </data>
+    <data name="Has_battery_backed_RAM" xml:space="preserve">
+    <value>バッテリーバックアップ RAM あり</value>
+  </data>
+    <data name="Uses_four_screen_VRAM" xml:space="preserve">
+    <value>4画面 VRAM を使用</value>
+  </data>
+    <data name="Uses_vertical_mirroring" xml:space="preserve">
+    <value>垂直ミラーリングを使用</value>
+  </data>
+    <data name="Uses_horizontal_mirroring" xml:space="preserve">
+    <value>水平ミラーリングを使用</value>
+  </data>
+    <data name="VS_Unisystem_game" xml:space="preserve">
+    <value>VS ユニシステム ゲーム</value>
+  </data>
+    <data name="PlayChoice_10_game" xml:space="preserve">
+    <value>PlayChoice-10 ゲーム</value>
+  </data>
+    <data name="INST_ROM_size_0_bytes" xml:space="preserve">
+    <value>INST-ROM サイズ: {0} バイト</value>
+  </data>
+    <data name="PROM_size_0_bytes" xml:space="preserve">
+    <value>PROM サイズ: 0x{0} バイト</value>
+  </data>
+    <data name="VR_Technology_VT01" xml:space="preserve">
+    <value>V.R. Technology VT01</value>
+  </data>
+    <data name="VR_Technology_VT02" xml:space="preserve">
+    <value>V.R. Technology VT02</value>
+  </data>
+    <data name="VR_Technology_VT03" xml:space="preserve">
+    <value>V.R. Technology VT03</value>
+  </data>
+    <data name="VR_Technology_VT09" xml:space="preserve">
+    <value>V.R. Technology VT09</value>
+  </data>
+    <data name="VR_Technology_VT32" xml:space="preserve">
+    <value>V.R. Technology VT32</value>
+  </data>
+    <data name="VR_Technology_VT369" xml:space="preserve">
+    <value>V.R. Technology VT369</value>
+  </data>
+    <data name="Nintendo64_Name" xml:space="preserve">
+    <value>Nintendo 64</value>
+  </data>
+    <data name="Cartridge_ID_0" xml:space="preserve">
+    <value>カートリッジ ID: {0}</value>
+  </data>
+    <data name="Version_0_1" xml:space="preserve">
+    <value>バージョン: {0}.{1}</value>
+  </data>
+    <data name="CRC1_0" xml:space="preserve">
+    <value>CRC1: 0x{0:X8}</value>
+  </data>
+    <data name="CRC2_0" xml:space="preserve">
+    <value>CRC2: 0x{0:X8}</value>
+  </data>
+    <data name="Beta" xml:space="preserve">
+    <value>ベータ</value>
+  </data>
+    <data name="Asia_NTSC" xml:space="preserve">
+    <value>アジア (NTSC)</value>
+  </data>
+    <data name="Brazil" xml:space="preserve">
+    <value>ブラジル</value>
+  </data>
+    <data name="China" xml:space="preserve">
+    <value>中国</value>
+  </data>
+    <data name="Germany" xml:space="preserve">
+    <value>ドイツ</value>
+  </data>
+    <data name="North_America" xml:space="preserve">
+    <value>北米</value>
+  </data>
+    <data name="France" xml:space="preserve">
+    <value>フランス</value>
+  </data>
+    <data name="Gateway_64_NTSC" xml:space="preserve">
+    <value>Gateway 64 (NTSC)</value>
+  </data>
+    <data name="Netherlands" xml:space="preserve">
+    <value>オランダ</value>
+  </data>
+    <data name="Italy" xml:space="preserve">
+    <value>イタリア</value>
+  </data>
+    <data name="Korea" xml:space="preserve">
+    <value>韓国</value>
+  </data>
+    <data name="Gateway_64_PAL" xml:space="preserve">
+    <value>Gateway 64 (PAL)</value>
+  </data>
+    <data name="Canada" xml:space="preserve">
+    <value>カナダ</value>
+  </data>
+    <data name="Europe" xml:space="preserve">
+    <value>ヨーロッパ</value>
+  </data>
+    <data name="Spain" xml:space="preserve">
+    <value>スペイン</value>
+  </data>
+    <data name="Australia" xml:space="preserve">
+    <value>オーストラリア</value>
+  </data>
+    <data name="Scandinavia" xml:space="preserve">
+    <value>スカンジナビア</value>
+  </data>
+    <data name="Unknown_country" xml:space="preserve">
+    <value>不明</value>
+  </data>
+    <data name="SegaMegaDrive_Name" xml:space="preserve">
+    <value>Sega Mega Drive / 32X / Pico</value>
+  </data>
+    <data name="System_type_0" xml:space="preserve">
+    <value>システムタイプ: {0}</value>
+  </data>
+    <data name="Copyright_string_0" xml:space="preserve">
+    <value>著作権文字列: {0}</value>
+  </data>
+    <data name="Domestic_title_0" xml:space="preserve">
+    <value>国内タイトル: {0}</value>
+  </data>
+    <data name="Overseas_title_0" xml:space="preserve">
+    <value>海外タイトル: {0}</value>
+  </data>
+    <data name="Serial_number_0" xml:space="preserve">
+    <value>シリアル番号: {0}</value>
+  </data>
+    <data name="Devices_supported_0" xml:space="preserve">
+    <value>対応デバイス: {0}</value>
+  </data>
+    <data name="ROM_starts_at_0_and_ends_at_1_2_bytes" xml:space="preserve">
+    <value>ROM は 0x{0:X8} に開始し、0x{1:X8} で終了します ({2} バイト)</value>
+  </data>
+    <data name="RAM_starts_at_0_and_ends_at_1_2_bytes" xml:space="preserve">
+    <value>RAM は 0x{0:X8} に開始し、0x{1:X8} で終了します ({2} バイト)</value>
+  </data>
+    <data name="Extra_RAM_present" xml:space="preserve">
+    <value>追加 RAM が検出されました。</value>
+  </data>
+    <data name="Extra_RAM_uses_16_bit_access" xml:space="preserve">
+    <value>追加 RAM は 16 ビットアクセスを使用します。</value>
+  </data>
+    <data name="Extra_RAM_uses_8_bit_access_even_addresses" xml:space="preserve">
+    <value>追加 RAM は 8 ビットアクセス（偶数アドレス）を使用します。</value>
+  </data>
+    <data name="Extra_RAM_uses_8_bit_access_odd_addresses" xml:space="preserve">
+    <value>追加 RAM は 8 ビットアクセス（奇数アドレス）を使用します。</value>
+  </data>
+    <data name="Extra_RAM_uses_16_bit_access_and_persists_when_powered_off" xml:space="preserve">
+    <value>追加 RAM は 16 ビットアクセスを使用し、電源オフ時も保持されます。</value>
+  </data>
+    <data name="Extra_RAM_uses_8_bit_access_even_addresses_and_persists_when_powered_off" xml:space="preserve">
+    <value>追加 RAM は 8 ビットアクセス（偶数アドレス）を使用し、電源オフ時も保持されます。</value>
+  </data>
+    <data name="Extra_RAM_uses_8_bit_access_odd_addresses_and_persists_when_powered_off" xml:space="preserve">
+    <value>追加 RAM は 8 ビットアクセス（奇数アドレス）を使用し、電源オフ時も保持されます。</value>
+  </data>
+    <data name="Extra_RAM_is_of_unknown_type_0" xml:space="preserve">
+    <value>追加 RAM のタイプが不明です (0x{0:X2})</value>
+  </data>
+    <data name="Extra_RAM_starts_at_0_and_ends_at_1_2_bytes" xml:space="preserve">
+    <value>追加 RAM は 0x{0:X8} に開始し、0x{1:X8} で終了します ({2} バイト)</value>
+  </data>
+    <data name="Extra_RAM_not_present" xml:space="preserve">
+    <value>追加 RAM はありません。</value>
+  </data>
+    <data name="Modem_support_0" xml:space="preserve">
+    <value>モデムサポート: {0}</value>
+  </data>
+    <data name="Region_support_0" xml:space="preserve">
+    <value>リージョンサポート: {0}</value>
+  </data>
+    <data name="SuperNintendo_Name" xml:space="preserve">
+    <value>スーパーファミコン</value>
+  </data>
+    <data name="Game_code_0" xml:space="preserve">
+    <value>ゲームコード: {0}</value>
+  </data>
+    <data name="Special_revision_0" xml:space="preserve">
+    <value>特別リビジョン: {0}</value>
+  </data>
+    <data name="Header_checksum_0_X4" xml:space="preserve">
+    <value>ヘッダーのチェックサム: 0x{0:X4}</value>
+  </data>
+    <data name="Header_checksum_complement_0" xml:space="preserve">
+    <value>ヘッダーのチェックサム補数: 0x{0:X4}</value>
+  </data>
+    <data name="RAM_size_0_bytes" xml:space="preserve">
+    <value>RAM サイズ: {0} バイト</value>
+  </data>
+    <data name="Flash_size_0_bytes" xml:space="preserve">
+    <value>フラッシュサイズ: {0} バイト</value>
+  </data>
+    <data name="Expansion_RAM_size_0_bytes" xml:space="preserve">
+    <value>拡張 RAM サイズ: {0} バイト</value>
+  </data>
+    <data name="ROM_speed_0" xml:space="preserve">
+    <value>ROM 速度: {0}</value>
+  </data>
+    <data name="Bank_size_0_bytes" xml:space="preserve">
+    <value>バンクサイズ: {0} バイト</value>
+  </data>
+    <data name="Cartridge_chip_set_0" xml:space="preserve">
+    <value>カートリッジチップセット: {0}</value>
+  </data>
+    <data name="Coprocessor_0" xml:space="preserve">
+    <value>コプロセッサ: {0}</value>
+  </data>
+    <data name="None_coprocessor" xml:space="preserve">
+    <value>なし</value>
+  </data>
+    <data name="Unknown_coprocessor" xml:space="preserve">
+    <value>不明</value>
+  </data>
+    <data name="Other_coprocessor" xml:space="preserve">
+    <value>その他</value>
+  </data>
+    <data name="ROM" xml:space="preserve">
+    <value>ROM</value>
+  </data>
+    <data name="ROM_and_coprocessor" xml:space="preserve">
+    <value>ROM と コプロセッサ</value>
+  </data>
+    <data name="ROM_RAM_and_coprocessor" xml:space="preserve">
+    <value>ROM、RAM と コプロセッサ</value>
+  </data>
+    <data name="ROM_RAM_battery_and_coprocessor" xml:space="preserve">
+    <value>ROM、RAM、バッテリ と コプロセッサ</value>
+  </data>
+    <data name="ROM_battery_and_coprocessor" xml:space="preserve">
+    <value>ROM、バッテリ と コプロセッサ</value>
+  </data>
+    <data name="ROM_RAM_battery_coprocessor_and_RTC" xml:space="preserve">
+    <value>ROM、RAM、バッテリ、コプロセッサ と RTC</value>
+  </data>
+    <data name="Unknown_chipset" xml:space="preserve">
+    <value>不明</value>
+  </data>
+    <data name="USA_and_Canada" xml:space="preserve">
+    <value>米国 と カナダ</value>
+  </data>
+    <data name="Europe_Oceania_Asia" xml:space="preserve">
+    <value>ヨーロッパ、オセアニア、アジア</value>
+  </data>
+    <data name="Sweden_Scandinavia" xml:space="preserve">
+    <value>スウェーデン/スカンジナビア</value>
+  </data>
+    <data name="Finland" xml:space="preserve">
+    <value>フィンランド</value>
+  </data>
+    <data name="Denmark" xml:space="preserve">
+    <value>デンマーク</value>
+  </data>
+    <data name="Germany_Austria_Switzerland" xml:space="preserve">
+    <value>ドイツ、オーストリア、スイス</value>
+  </data>
+    <data name="China_Hong_Kong" xml:space="preserve">
+    <value>中国、香港</value>
+  </data>
+    <data name="Indonesia" xml:space="preserve">
+    <value>インドネシア</value>
+  </data>
+    <data name="South_Korea" xml:space="preserve">
+    <value>韓国</value>
+  </data>
+    <data name="Unknown_manufacturer" xml:space="preserve">
+    <value>不明</value>
+  </data>
+    <data name="Cdrdao_Name" xml:space="preserve">
+    <value>CDRDAO tocファイル</value>
+  </data>
+    <data name="Exception_trying_to_identify_image_file_0" xml:space="preserve">
+    <value>画像ファイル {0} の識別中に例外が発生しました</value>
+  </data>
+    <data name="Exception_0" xml:space="preserve">
+    <value>例外: {0}</value>
+  </data>
+    <data name="Stack_trace_0" xml:space="preserve">
+    <value>スタックトレース: {0}</value>
+  </data>
+    <data name="Not_a_CDRDAO_TOC_or_TOC_type_not_in_line_0" xml:space="preserve">
+    <value>CDRDAO TOC ではないか、行 {0} に TOC タイプがありません。</value>
+  </data>
+    <data name="Found_comment_1_at_line_0" xml:space="preserve">
+    <value>行 {0} でコメント "{1}" を検出しました</value>
+  </data>
+    <data name="Found_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で {1} を検出しました</value>
+  </data>
+    <data name="Found_CATALOG_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で CATALOG "{1}" を検出しました</value>
+  </data>
+    <data name="Found_TRACK_type_1_with_no_subchannel_at_line_0" xml:space="preserve">
+    <value>行 {0} でサブチャンネルなしの TRACK タイプ "{1}" を検出しました</value>
+  </data>
+    <data name="Found_TRACK_type_1_subchannel_2_at_line_0" xml:space="preserve">
+    <value>行 {0} で TRACK タイプ "{1}" のサブチャンネル {2} を検出しました</value>
+  </data>
+    <data name="Track_mode_0_is_unsupported" xml:space="preserve">
+    <value>トラックモード {0} はサポートされていません</value>
+  </data>
+    <data name="Track_subchannel_mode_0_is_unsupported" xml:space="preserve">
+    <value>トラックサブチャンネルモード {0} はサポートされていません</value>
+  </data>
+    <data name="Found_1_COPY_at_line_0" xml:space="preserve">
+    <value>行 {0} で {1} COPY が見つかりました</value>
+  </data>
+    <data name="Found_1_PRE_EMPHASIS_at_line_0" xml:space="preserve">
+    <value>行 {0} で {1} PRE_EMPHASIS が見つかりました</value>
+  </data>
+    <data name="Found_1_CHANNEL_AUDIO_at_line_0" xml:space="preserve">
+    <value>行 {0} で {1}_CHANNEL_AUDIO が見つかりました</value>
+  </data>
+    <data name="Found_ISRC_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で ISRC "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_INDEX_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で INDEX "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_START_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で START "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_PREGAP_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で PREGAP "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_ZERO_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で ZERO "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_SILENCE_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で SILENCE "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_AUDIOFILE_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で AUDIOFILE "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_DATAFILE_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で DATAFILE "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_TITLE_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で TITLE "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_PERFORMER_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で PERFORMER "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_SONGWRITER_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で SONGWRITER "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_COMPOSER_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で COMPOSER "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_ARRANGER_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で ARRANGER "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_MESSAGE_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で MESSAGE "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_DISC_ID_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で DISC_ID "{1}" が見つかりました</value>
+  </data>
+    <data name="Found_UPC_EAN_1_at_line_0" xml:space="preserve">
+    <value>行 {0} で UPC_EAN "{1}" が見つかりました</value>
+  </data>
+    <data name="Disc_image_parsing_results" xml:space="preserve">
+    <value>ディスクイメージ解析結果</value>
+  </data>
+    <data name="Disc_CD_TEXT" xml:space="preserve">
+    <value>ディスク CD-TEXT:</value>
+  </data>
+    <data name="Arranger_is_not_set" xml:space="preserve">
+    <value>アレンジャーが設定されていません。</value>
+  </data>
+    <data name="Arranger_0" xml:space="preserve">
+    <value>アレンジャー: {0}</value>
+  </data>
+    <data name="Composer_is_not_set" xml:space="preserve">
+    <value>作曲者が設定されていません。</value>
+  </data>
+    <data name="Composer_0" xml:space="preserve">
+    <value>作曲者: {0}</value>
+  </data>
+    <data name="Performer_is_not_set" xml:space="preserve">
+    <value>演奏者が設定されていません。</value>
+  </data>
+    <data name="Performer_0" xml:space="preserve">
+    <value>演奏者: {0}</value>
+  </data>
+    <data name="Songwriter_is_not_set" xml:space="preserve">
+    <value>作詞者が設定されていません。</value>
+  </data>
+    <data name="Songwriter_0" xml:space="preserve">
+    <value>作詞者: {0}</value>
+  </data>
+    <data name="Title_is_not_set" xml:space="preserve">
+    <value>タイトルが設定されていません。</value>
+  </data>
+    <data name="Title_0" xml:space="preserve">
+    <value>タイトル: {0}</value>
+  </data>
+    <data name="Disc_information" xml:space="preserve">
+    <value>ディスク情報:</value>
+  </data>
+    <data name="Guessed_disk_type_0" xml:space="preserve">
+    <value>推測されたディスクタイプ: {0}</value>
+  </data>
+    <data name="Barcode_not_set" xml:space="preserve">
+    <value>バーコードが設定されていません。</value>
+  </data>
+    <data name="Barcode_0" xml:space="preserve">
+    <value>バーコード: {0}</value>
+  </data>
+    <data name="Disc_ID_not_set" xml:space="preserve">
+    <value>Disc ID が設定されていません。</value>
+  </data>
+    <data name="Disc_ID_0" xml:space="preserve">
+    <value>Disc ID: {0}</value>
+  </data>
+    <data name="MCN_not_set" xml:space="preserve">
+    <value>MCN が設定されていません。</value>
+  </data>
+    <data name="MCN_0" xml:space="preserve">
+    <value>MCN: {0}</value>
+  </data>
+    <data name="Comment_not_set" xml:space="preserve">
+    <value>コメントが設定されていません。</value>
+  </data>
+    <data name="Track_information" xml:space="preserve">
+    <value>トラック情報:</value>
+  </data>
+    <data name="Disc_contains_0_tracks" xml:space="preserve">
+    <value>ディスクには {0} トラックがあります</value>
+  </data>
+    <data name="Track_0_information" xml:space="preserve">
+    <value>トラック {0} の情報:</value>
+  </data>
+    <data name="_0_bytes_per_sector" xml:space="preserve">
+    <value>{0} バイト/セクタ</value>
+  </data>
+    <data name="Pregap_0_sectors" xml:space="preserve">
+    <value>プレギャップ: {0} セクタ</value>
+  </data>
+    <data name="Data_0_sectors_starting_at_sector_1" xml:space="preserve">
+    <value>データ: {0} セクタ、開始セクタ {1}</value>
+  </data>
+    <data name="Postgap_0_sectors" xml:space="preserve">
+    <value>ポストギャップ: {0} セクタ</value>
+  </data>
+    <data name="Track_is_flagged_as_quadraphonic" xml:space="preserve">
+    <value>トラックは四チャンネルとしてフラグが付けられています</value>
+  </data>
+    <data name="Track_allows_digital_copy" xml:space="preserve">
+    <value>トラックはデジタルコピーを許可しています</value>
+  </data>
+    <data name="Track_has_pre_emphasis_applied" xml:space="preserve">
+    <value>トラックはプリアンプリ強調が適用されています</value>
+  </data>
+    <data name="Track_resides_in_file_0_type_defined_as_1_starting_at_byte_2" xml:space="preserve">
+    <value>トラックはファイル {0} にあり、タイプは {1} と定義され、バイト {2} から開始します</value>
+  </data>
+    <data name="Indexes" xml:space="preserve">
+    <value>インデックス:</value>
+  </data>
+    <data name="Index_0_starts_at_sector_1" xml:space="preserve">
+    <value>インデックス {0} はセクタ {1} で開始</value>
+  </data>
+    <data name="ISRC_is_not_set" xml:space="preserve">
+    <value>ISRC が設定されていません。</value>
+  </data>
+    <data name="ISRC_0" xml:space="preserve">
+    <value>ISRC: {0}</value>
+  </data>
+    <data name="Building_offset_map" xml:space="preserve">
+    <value>オフセットマップを構築中</value>
+  </data>
+    <data name="Unordered_tracks" xml:space="preserve">
+    <value>順序が不明なトラック</value>
+  </data>
+    <data name="CDRDAO_image_describes_a_disc_of_type_0" xml:space="preserve">
+    <value>CDRDAO イメージはタイプ {0} のディスクを記述しています</value>
+  </data>
+    <data name="CDRDAO_comments_0" xml:space="preserve">
+    <value>CDRDAO コメント: {0}</value>
+  </data>
+    <data name="Invalid_value_for_split_option" xml:space="preserve">
+    <value>split オプションの値が無効です</value>
+  </data>
+    <data name="Separate_tracks_not_yet_implemented" xml:space="preserve">
+    <value>個別トラックはまだ実装されていません</value>
+  </data>
+    <data name="Cant_find_file_containing_0" xml:space="preserve">
+    <value>{0} を含むファイルが見つかりません</value>
+  </data>
+    <data name="Invalid_tracks_sent" xml:space="preserve">
+    <value>無効なトラックが送信されました</value>
+  </data>
+    <data name="Unsupported_subchannel_type_0_for_track_1" xml:space="preserve">
+    <value>トラック {1} のサブチャンネルタイプ {0} はサポートされていません</value>
+  </data>
+    <data name="CdrWin_Name" xml:space="preserve">
+    <value>CDRWin キューシート</value>
+  </data>
+    <data name="Write_each_track_to_a_separate_file" xml:space="preserve">
+    <value>各トラックを個別のファイルに書き込みます。</value>
+  </data>
+    <data name="Found_TRACK_0_out_of_order_in_line_1" xml:space="preserve">
+    <value>行 {1} で TRACK {0} が順序外です</value>
+  </data>
+    <data name="No_tracks_found" xml:space="preserve">
+    <value>トラックが見つかりません</value>
+  </data>
+    <data name="Found_REM_CRC32_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM CRC32 が見つかりました</value>
+  </data>
+    <data name="Found_REM_MD5_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM MD5 が見つかりました</value>
+  </data>
+    <data name="Found_REM_SHA1_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM SHA1 が見つかりました</value>
+  </data>
+    <data name="Found_CRC32_for_1_2_at_line_0" xml:space="preserve">
+    <value>行 {0} に {1} {2} の CRC32 が見つかりました</value>
+  </data>
+    <data name="track" xml:space="preserve">
+    <value>トラック</value>
+  </data>
+    <data name="Found_MD5_for_1_2_at_line_0" xml:space="preserve">
+    <value>行 {0} に {1} {2} の MD5 が見つかりました</value>
+  </data>
+    <data name="gap" xml:space="preserve">
+    <value>ギャップ</value>
+  </data>
+    <data name="Found_SHA1_for_1_2_at_line_0" xml:space="preserve">
+    <value>行 {0} に {1} {2} の SHA1 が見つかりました</value>
+  </data>
+    <data name="Found_unknown_hash_for_1_2_at_line_0_Please_report_this_disc_image" xml:space="preserve">
+    <value>行 {0} に {1} {2} の不明なハッシュが見つかりました。このディスクイメージを報告してください。</value>
+  </data>
+    <data name="Found_REM_METADATA_DUMP_EXTENT_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM METADATA DUMP EXTENT が見つかりました</value>
+  </data>
+    <data name="Found_REM_METADATA_DIC_MEDIA_TYPE_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM METADATA DIC MEDIA-TYPE が見つかりました</value>
+  </data>
+    <data name="Found_REM_METADATA_AARU_MEDIA_TYPE_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM METADATA AARU MEDIA-TYPE が見つかりました</value>
+  </data>
+    <data name="Found_REM_ORIGINAL_MEDIA_TYPE_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM ORIGINAL MEDIA TYPE が見つかりました</value>
+  </data>
+    <data name="Found_REM_SESSION_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM SESSION が見つかりました</value>
+  </data>
+    <data name="Found_REM_SINGLE_DENSITY_AREA_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM SINGLE-DENSITY AREA が見つかりました</value>
+  </data>
+    <data name="Found_REM_HIGH_DENSITY_AREA_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM HIGH-DENSITY AREA が見つかりました</value>
+  </data>
+    <data name="Found_REM_MSF_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM MSF が見つかりました</value>
+  </data>
+    <data name="Found_REM_LEAD_OUT_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM LEAD-OUT が見つかりました</value>
+  </data>
+    <data name="Found_REM_Ripping_Tool_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM Ripping Tool が見つかりました</value>
+  </data>
+    <data name="Found_REM_Ripping_Tool_Version_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM Ripping Tool Version が見つかりました</value>
+  </data>
+    <data name="Found_REM_DISC_HASHES_at_line_0" xml:space="preserve">
+    <value>行 {0} に REM DISC HASHES が見つかりました</value>
+  </data>
+    <data name="Found_REM_Gap_Append_Method_1_2_HASHES_at_line_0" xml:space="preserve">
+    <value>REM Gap Append Method が見つかりました: {1} [{2}] HASHES 行 {0}</value>
+  </data>
+    <data name="Found_REM_at_line_0" xml:space="preserve">
+    <value>REM が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_ARRANGER_at_line_0" xml:space="preserve">
+    <value>ARRANGER が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_UPC_EAN_at_line_0" xml:space="preserve">
+    <value>UPC_EAN が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_barcode_field_in_incorrect_place_at_line_0" xml:space="preserve">
+    <value>バーコードフィールドが不正な位置に行 {0} で見つかりました</value>
+  </data>
+    <data name="Found_CDTEXTFILE_at_line_0" xml:space="preserve">
+    <value>CDTEXTFILE が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_CD_Text_file_field_in_incorrect_place_at_line_0" xml:space="preserve">
+    <value>CD-Text ファイルフィールドが不正な位置に行 {0} で見つかりました</value>
+  </data>
+    <data name="Found_COMPOSER_at_line_0" xml:space="preserve">
+    <value>COMPOSER が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_DISC_ID_at_line_0" xml:space="preserve">
+    <value>DISC_ID が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_CDDB_ID_field_in_incorrect_place_at_line_0" xml:space="preserve">
+    <value>CDDB ID フィールドが不正な位置に行 {0} で見つかりました</value>
+  </data>
+    <data name="Found_FILE_at_line_0" xml:space="preserve">
+    <value>FILE が行 {0} に見つかりました</value>
+  </data>
+    <data name="File_0_not_found" xml:space="preserve">
+    <value>ファイル "{0}" が見つかりません。</value>
+  </data>
+    <data name="File_0_found" xml:space="preserve">
+    <value>ファイル "{0}" が見つかりました</value>
+  </data>
+    <data name="Unsupported_file_type_0" xml:space="preserve">
+    <value>サポートされていないファイルタイプ {0}</value>
+  </data>
+    <data name="Unknown_file_type_0" xml:space="preserve">
+    <value>不明なファイルタイプ {0}</value>
+  </data>
+    <data name="Found_FLAGS_at_line_0" xml:space="preserve">
+    <value>FLAGS が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_FLAGS_field_in_incorrect_place_at_line_0" xml:space="preserve">
+    <value>FLAGS フィールドが不正な位置に行 {0} で見つかりました</value>
+  </data>
+    <data name="Found_GENRE_at_line_0" xml:space="preserve">
+    <value>GENRE が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_INDEX_at_line_0" xml:space="preserve">
+    <value>INDEX が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_INDEX_before_a_track_0" xml:space="preserve">
+    <value>トラックの前に INDEX が行 {0} で見つかりました</value>
+  </data>
+    <data name="Found_INDEX_0_before_INDEX_00_or_INDEX_01" xml:space="preserve">
+    <value>INDEX {0} が INDEX 00 または INDEX 01 の前に見つかりました</value>
+  </data>
+    <data name="Sets_currentFile_offset_to_0" xml:space="preserve">
+    <value>currentFile.offset を {0} に設定します</value>
+  </data>
+    <data name="Found_ISRC_at_line_0" xml:space="preserve">
+    <value>ISRC が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_ISRC_before_a_track_0" xml:space="preserve">
+    <value>トラックの前に ISRC が行 {0} で見つかりました</value>
+  </data>
+    <data name="Found_CATALOG_at_line_0" xml:space="preserve">
+    <value>CATALOG が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_CATALOG_field_in_incorrect_place_at_line_0" xml:space="preserve">
+    <value>CATALOG フィールドが不正な位置に行 {0} で見つかりました</value>
+  </data>
+    <data name="Found_PERFORMER_at_line_0" xml:space="preserve">
+    <value>PERFORMER が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_POSTGAP_at_line_0" xml:space="preserve">
+    <value>POSTGAP が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_POSTGAP_field_before_a_track_at_line_0" xml:space="preserve">
+    <value>トラックの前に POSTGAP フィールドが行 {0} で見つかりました</value>
+  </data>
+    <data name="Found_PREGAP_at_line_0" xml:space="preserve">
+    <value>PREGAP が行 {0} に見つかりました</value>
+  </data>
+    <data name="Found_SONGWRITER_at_line_0" xml:space="preserve">
+    <value>行 {0} に SONGWRITER が見つかりました</value>
+  </data>
+    <data name="Found_PREGAP_field_before_a_track_at_line_0" xml:space="preserve">
+    <value>行 {0} にトラックの前の PREGAP フィールドが見つかりました</value>
+  </data>
+    <data name="Found_TITLE_at_line_0" xml:space="preserve">
+    <value>行 {0} に TITLE が見つかりました</value>
+  </data>
+    <data name="Found_TRACK_at_line_0" xml:space="preserve">
+    <value>行 {0} に TRACK が見つかりました</value>
+  </data>
+    <data name="Found_TRACK_field_before_a_file_is_defined_at_line_0" xml:space="preserve">
+    <value>行 {0} にファイルが定義される前の TRACK フィールドが見つかりました</value>
+  </data>
+    <data name="Setting_currentTrack_sequence_to_0" xml:space="preserve">
+    <value>currentTrack.sequence を {0} に設定しています</value>
+  </data>
+    <data name="This_image_from_PowerISO_is_damaged_beyond_possible_recovery_Will_not_open" xml:space="preserve">
+    <value>PowerISO のこのイメージは修復不可能なほど破損しているため、開きません。</value>
+  </data>
+    <data name="Found_unknown_field_defined_at_line_0_1" xml:space="preserve">
+    <value>行 {0} に未知のフィールド "{1}" が定義されています</value>
+  </data>
+    <data name="The_data_files_are_not_correct_according_to_the_cuesheet_file_cannot_continue_with_this_file"
+          xml:space="preserve">
+    <value>データファイルが cuesheet に合致していないため、このファイルでは続行できません。</value>
+  </data>
+    <data
+        name="The_data_files_are_missing_a_pregap_or_hidden_track_contents_will_do_best_effort_to_make_the_rest_of_the_image_readable"
+        xml:space="preserve">
+    <value>データファイルに pregap または隠しトラックの内容がありません。残りのイメージを読み取り可能にするため最善を尽くします。</value>
+  </data>
+    <data
+        name="This_image_is_most_probably_corrupted_beyond_repair_It_is_highly_recommended_to_dump_it_with_another_software"
+        xml:space="preserve">
+    <value>このイメージは修復不可能なほど破損している可能性が高いです。別のソフトウェアでダンプすることを強く推奨します。</value>
+  </data>
+    <data name="Genre_is_not_set" xml:space="preserve">
+    <value>ジャンルが設定されていません。</value>
+  </data>
+    <data name="Genre_0" xml:space="preserve">
+    <value>ジャンル: {0}</value>
+  </data>
+    <data name="CD_TEXT_binary_file_not_set" xml:space="preserve">
+    <value>CD-TEXT バイナリファイルが設定されていません。</value>
+  </data>
+    <data name="CD_TEXT_binary_file_0" xml:space="preserve">
+    <value>CD-TEXT バイナリファイル: {0}</value>
+  </data>
+    <data name="ISOBuster_disc_type_not_set" xml:space="preserve">
+    <value>ISOBuster のディスクタイプが設定されていません。</value>
+  </data>
+    <data name="ISOBuster_disc_type_0" xml:space="preserve">
+    <value>ISOBuster ディスクタイプ: {0}</value>
+  </data>
+    <data name="Data_0_sectors" xml:space="preserve">
+    <value>データ: {0} セクタ</value>
+  </data>
+    <data name="Track_has_SCMS" xml:space="preserve">
+    <value>トラックに SCMS が含まれています</value>
+  </data>
+    <data name="Session_information" xml:space="preserve">
+    <value>セッション情報:</value>
+  </data>
+    <data name="Disc_contains_0_sessions" xml:space="preserve">
+    <value>ディスクは {0} セッションを含みます</value>
+  </data>
+    <data name="Session_0_information" xml:space="preserve">
+    <value>セッション {0} の情報:</value>
+  </data>
+    <data name="Starting_track_0" xml:space="preserve">
+    <value>開始トラック: {0}</value>
+  </data>
+    <data name="Starting_sector_0" xml:space="preserve">
+    <value>開始セクタ: {0}</value>
+  </data>
+    <data name="Ending_track_0" xml:space="preserve">
+    <value>終了トラック: {0}</value>
+  </data>
+    <data name="Ending_sector_0" xml:space="preserve">
+    <value>終了セクタ: {0}</value>
+  </data>
+    <data name="Track_0_lacks_index_01" xml:space="preserve">
+    <value>トラック {0} にインデックス 01 がありません</value>
+  </data>
+    <data name="CDRWIN_image_describes_a_disc_of_type_0" xml:space="preserve">
+    <value>CDRWIN イメージはタイプ {0} のディスクを記述しています</value>
+  </data>
+    <data name="CDRWIN_comments_0" xml:space="preserve">
+    <value>CDRWIN コメント: {0}</value>
+  </data>
+    <data name="This_image_is_missing_vital_multi_session_data_and_cannot_be_read_correctly" xml:space="preserve">
+    <value>このイメージは重要なマルチセッションデータが欠如しており、正しく読み取れません。</value>
+  </data>
+    <data name="Calculated_SHA1_0" xml:space="preserve">
+    <value>計算されたSHA1: {0}</value>
+  </data>
+    <data name="Expected_SHA1_0" xml:space="preserve">
+    <value>期待されるSHA1: {0}</value>
+  </data>
+    <data name="Calculated_MD5_0" xml:space="preserve">
+    <value>計算されたMD5: {0}</value>
+  </data>
+    <data name="Expected_MD5_0" xml:space="preserve">
+    <value>期待されるMD5: {0}</value>
+  </data>
+    <data name="Calculated_CRC32_0" xml:space="preserve">
+    <value>計算されたCRC32: {0}</value>
+  </data>
+    <data name="Expected_CRC32_0" xml:space="preserve">
+    <value>期待されるCRC32: {0}</value>
+  </data>
+    <data name="Found_unsupported_hash_0" xml:space="preserve">
+    <value>サポートされていないハッシュ{0}が見つかりました</value>
+  </data>
+    <data name="Unsupported_compression_0" xml:space="preserve">
+    <value>サポートされていない圧縮形式{0}</value>
+  </data>
+    <data name="Unable_to_decompress_hunk_correctly_got_0_bytes_expected_1" xml:space="preserve">
+    <value>ハンクを正しく解凍できませんでした。取得したバイト数は{0}、期待値は{1}</value>
+  </data>
+    <data name="Invalid_hunk_found" xml:space="preserve">
+    <value>無効なハンクが見つかりました。</value>
+  </data>
+    <data name="Compressed_CD_GD_ROM_hunks_are_not_yet_supported" xml:space="preserve">
+    <value>圧縮されたCD/GD-ROMハンクはまだサポートされていません</value>
+  </data>
+    <data name="Parent_images_are_not_supported" xml:space="preserve">
+    <value>親イメージはサポートされていません</value>
+  </data>
+    <data name="FLAC_is_not_supported" xml:space="preserve">
+    <value>FLACはサポートされていません</value>
+  </data>
+    <data name="Hunk_type_0_is_not_supported" xml:space="preserve">
+    <value>ハンクタイプ{0}はサポートされていません</value>
+  </data>
+    <data name="Compressed_v5_hunks_not_yet_supported" xml:space="preserve">
+    <value>圧縮されたv5ハンクはまだサポートされていません</value>
+  </data>
+    <data name="Unsupported_hunk_map_version_0" xml:space="preserve">
+    <value>サポートされていないハンクマップバージョン{0}</value>
+  </data>
+    <data name="Chd_Name" xml:space="preserve">
+    <value>MAME 圧縮データハンク</value>
+  </data>
+    <data name="Reading_Hunk_map" xml:space="preserve">
+    <value>ハンクマップを読み込み中。</value>
+  </data>
+    <data name="Took_0_seconds" xml:space="preserve">
+    <value>{0} 秒かかりました</value>
+  </data>
+    <data name="CHD_version_5_is_not_yet_supported" xml:space="preserve">
+    <value>CHDバージョン5はまだサポートされていません。</value>
+  </data>
+    <data name="Cannot_read_compressed_CHD_version_5" xml:space="preserve">
+    <value>圧縮されたCHDバージョン5を読み取れません</value>
+  </data>
+    <data name="Unsupported_CHD_version_0" xml:space="preserve">
+    <value>サポートされていないCHDバージョン{0}</value>
+  </data>
+    <data name="Reading_metadata" xml:space="preserve">
+    <value>メタデータを読み込み中。</value>
+  </data>
+    <data name="Found_metadata_0_" xml:space="preserve">
+    <value>メタデータ"{0}"が見つかりました</value>
+  </data>
+    <data name="Image_cannot_be_a_hard_disk_and_a_CGD_ROM_at_the_same_time_aborting" xml:space="preserve">
+    <value>イメージはハードディスクとC/GD-ROMを同時に持てません。中止します。</value>
+  </data>
+    <data name="Image_cannot_be_a_hard_disk_and_a_CD_ROM_at_the_same_time_aborting" xml:space="preserve">
+    <value>イメージはハードディスクとCD-ROMを同時に持てません。中止します。</value>
+  </data>
+    <data name="Image_cannot_be_a_GD_ROM_and_a_CD_ROM_at_the_same_time_aborting" xml:space="preserve">
+    <value>イメージはGD-ROMとCD-ROMを同時に持てません。中止します。</value>
+  </data>
+    <data name="Unsupported_track_type_0" xml:space="preserve">
+    <value>サポートされていないトラックタイプ{0}</value>
+  </data>
+    <data name="Unsorted_tracks_cannot_proceed" xml:space="preserve">
+    <value>トラックが未ソートのため、続行できません。</value>
+  </data>
+    <data name="Image_cannot_be_a_hard_disk_and_a_GD_ROM_at_the_same_time_aborting" xml:space="preserve">
+    <value>イメージはハードディスクとGD-ROMを同時に持てません。中止します。</value>
+  </data>
+    <data name="Image_cannot_be_a_CD_ROM_and_a_GD_ROM_at_the_same_time_aborting" xml:space="preserve">
+    <value>イメージは CD-ROM と GD-ROM を同時に指定できません。中止します。</value>
+  </data>
+    <data name="Image_does_not_represent_a_known_media_aborting" xml:space="preserve">
+    <value>イメージは既知のメディアを表していません。中止します</value>
+  </data>
+    <data name="CisCopy_Name" xml:space="preserve">
+    <value>CisCopy ディスクイメージ（DC-File）</value>
+  </data>
+    <data name="CrunchDisk_Name" xml:space="preserve">
+    <value>CrunchDisk ディスクイメージ</value>
+  </data>
+    <data name="CrunchDisk_image_is_password_protected" xml:space="preserve">
+    <value>CrunchDisk イメージはパスワードで保護されています。</value>
+  </data>
+    <data name="CrunchDisk_unsupported_packer_type_0" xml:space="preserve">
+    <value>CrunchDisk イメージはサポートされていないパッカータイプ {0} を使用しています。</value>
+  </data>
+    <data name="CrunchDisk_0_cylinders_1_heads_2_sectors_per_track_3_bytes_per_sector" xml:space="preserve">
+    <value>CrunchDisk イメージ: シリンダー {0}, ヘッド {1}, 1 トラックあたりセクタ {2}, セクタあたりバイト数 {3}。</value>
+  </data>
+    <data name="CrunchDisk_unexpected_cylinder_magic_0" xml:space="preserve">
+    <value>CrunchDisk イメージに予期しないシリンダーマジック 0x{0:X8} が含まれています。</value>
+  </data>
+    <data name="CrunchDisk_unknown_media_type" xml:space="preserve">
+    <value>CrunchDisk イメージのジオメトリは既知のメディアタイプに対応していません。</value>
+  </data>
+    <data name="Incorrect_disk_type_0" xml:space="preserve">
+    <value>ディスクタイプ {0} が正しくありません</value>
+  </data>
+    <data name="Compressed_images_are_not_supported" xml:space="preserve">
+    <value>圧縮イメージはサポートされていません。</value>
+  </data>
+    <data name="CisCopy_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>CisCopy イメージにはタイプ {0} のディスクが含まれています</value>
+  </data>
+    <data name="CloneCd_Name" xml:space="preserve">
+    <value>CloneCD</value>
+  </data>
+    <data name="Found_CloneCD_out_of_order_in_line_0" xml:space="preserve">
+    <value>行 {0} で [[CloneCD]] が順序外に見つかりました</value>
+  </data>
+    <data name="Found_Version_at_line_0" xml:space="preserve">
+    <value>行 {0} で Version が見つかりました</value>
+  </data>
+    <data name="CloneCD_plugin_Warning_Unknown_CCD_image_version_0_may_not_work" xml:space="preserve">
+    <value>(CloneCD プラグイン): 警告！未知の CCD イメージバージョン {0} です。動作しない可能性があります！</value>
+  </data>
+    <data name="Found_TocEntries_at_line_0" xml:space="preserve">
+    <value>行 {0} で TocEntries が見つかりました</value>
+  </data>
+    <data name="Found_Sessions_at_line_0" xml:space="preserve">
+    <value>行 {0} で Sessions が見つかりました</value>
+  </data>
+    <data name="Found_DataTracksScrambled_at_line_0" xml:space="preserve">
+    <value>行 {0} で DataTracksScrambled が見つかりました</value>
+  </data>
+    <data name="Found_CDTextLength_at_line_0" xml:space="preserve">
+    <value>行 {0} で CDTextLength が見つかりました</value>
+  </data>
+    <data name="Found_Catalog_at_line_0_smallcase" xml:space="preserve">
+    <value>行 {0} で Catalog が見つかりました</value>
+  </data>
+    <data name="Found_CD_Text_Entries_at_line_0" xml:space="preserve">
+    <value>行 {0} で CD-Text エントリが見つかりました</value>
+  </data>
+    <data name="Found_CD_Text_Entry_at_line_0" xml:space="preserve">
+    <value>行 {0} で CD-Text エントリが見つかりました</value>
+  </data>
+    <data name="Found_PreGapMode_at_line_0" xml:space="preserve">
+    <value>行 {0} で PreGapMode が見つかりました</value>
+  </data>
+    <data name="Found_PreGapSubC_at_line_0" xml:space="preserve">
+    <value>行 {0} で PreGapSubC が見つかりました</value>
+  </data>
+    <data name="Found_Session_at_line_0" xml:space="preserve">
+    <value>行 {0} で Session が見つかりました</value>
+  </data>
+    <data name="Found_Point_at_line_0" xml:space="preserve">
+    <value>行 {0} で Point が見つかりました</value>
+  </data>
+    <data name="Found_ADR_at_line_0" xml:space="preserve">
+    <value>行 {0} で ADR が見つかりました</value>
+  </data>
+    <data name="Found_Control_at_line_0" xml:space="preserve">
+    <value>行 {0} で Control が見つかりました</value>
+  </data>
+    <data name="Found_TrackNo_at_line_0" xml:space="preserve">
+    <value>行 {0} で TrackNo が見つかりました</value>
+  </data>
+    <data name="Found_AMin_at_line_0" xml:space="preserve">
+    <value>行 {0} に AMin が見つかりました</value>
+  </data>
+    <data name="Found_ASec_at_line_0" xml:space="preserve">
+    <value>行 {0} に ASec が見つかりました</value>
+  </data>
+    <data name="Found_AFrame_at_line_0" xml:space="preserve">
+    <value>行 {0} に AFrame が見つかりました</value>
+  </data>
+    <data name="Found_ALBA_at_line_0" xml:space="preserve">
+    <value>行 {0} に ALBA が見つかりました</value>
+  </data>
+    <data name="Found_Zero_at_line_0" xml:space="preserve">
+    <value>行 {0} に Zero が見つかりました</value>
+  </data>
+    <data name="Found_PMin_at_line_0" xml:space="preserve">
+    <value>行 {0} に PMin が見つかりました</value>
+  </data>
+    <data name="Found_PSec_at_line_0" xml:space="preserve">
+    <value>行 {0} に PSec が見つかりました</value>
+  </data>
+    <data name="Found_PFrame_at_line_0" xml:space="preserve">
+    <value>行 {0} に PFrame が見つかりました</value>
+  </data>
+    <data name="Found_PLBA_at_line_0" xml:space="preserve">
+    <value>行 {0} に PLBA が見つかりました</value>
+  </data>
+    <data name="Did_not_find_any_track" xml:space="preserve">
+    <value>トラックが見つかりませんでした。</value>
+  </data>
+    <data name="Disc_Type_0" xml:space="preserve">
+    <value>ディスクタイプ: {0}</value>
+  </data>
+    <data name="Disc_manufactured_by_0" xml:space="preserve">
+    <value>製造元: {0}</value>
+  </data>
+    <data name="Disc_ID_0_X6" xml:space="preserve">
+    <value>ディスク ID: {0:X6}</value>
+  </data>
+    <data name="This_format_requires_sectors_to_be_raw_Generating_ECC_is_not_yet_implemented" xml:space="preserve">
+    <value>このフォーマットはセクタをローデータである必要があります。ECC の生成はまだ実装されていません</value>
+  </data>
+    <data name="Unexpected_first_session_track_type_0" xml:space="preserve">
+    <value>最初のセッションのトラックタイプ {0} が予期されていません</value>
+  </data>
+    <data name="Could_not_create_subchannel_file_exception_0" xml:space="preserve">
+    <value>サブチャンネルファイルを作成できませんでした。例外: {0}</value>
+  </data>
+    <data name="CopyQm_Name" xml:space="preserve">
+    <value>Sydex CopyQM</value>
+  </data>
+    <data name="Dxp_Name" xml:space="preserve">
+    <value>Disk eXPress</value>
+  </data>
+    <data name="Dxp_header_CRC_does_not_match_any_known_seed" xml:space="preserve">
+    <value>DXP ヘッダー CRC が既知のシードと一致しません。イメージが破損している可能性があります。</value>
+  </data>
+    <data name="Dxp_image_is_password_protected_and_unsupported" xml:space="preserve">
+    <value>DXP イメージはパスワードで保護されています。復号はサポートされていません。</value>
+  </data>
+    <data name="Dxp_invalid_track_count" xml:space="preserve">
+    <value>DXP イメージのトラック数が無効です。</value>
+  </data>
+    <data name="Dxp_unknown_compression_type_0" xml:space="preserve">
+    <value>DXP イメージは不明な圧縮タイプ {0} を使用しています。</value>
+  </data>
+    <data name="Dxp_track_decompression_failed_0" xml:space="preserve">
+    <value>DXP トラック {0} の伸長に失敗しました。</value>
+  </data>
+    <data name="Dxp_invalid_compressed_track_length_0" xml:space="preserve">
+    <value>DXP トラックの圧縮長さ {0} が無効です。</value>
+  </data>
+    <data name="Dxp_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>DXP イメージはタイプ {0} のディスクを含んでいます</value>
+  </data>
+    <data name="Dxp_comments_0" xml:space="preserve">
+    <value>DXP コメント: {0}</value>
+  </data>
+    <data name="Sxd_Name" xml:space="preserve">
+    <value>Sydex CopyQM+ Self-eXtracting Disk</value>
+  </data>
+    <data name="Sxd_header_CRC_mismatch" xml:space="preserve">
+    <value>SXD ヘッダー CRC が一致しません。イメージが破損しているか、SXD イメージではありません。</value>
+  </data>
+    <data name="Sxd_image_is_password_protected_and_unsupported" xml:space="preserve">
+    <value>SXD イメージはパスワードで保護されています。復号はサポートされていません。</value>
+  </data>
+    <data name="Sxd_image_has_invalid_geometry" xml:space="preserve">
+    <value>SXD イメージのディスクジオメトリが無効です。</value>
+  </data>
+    <data name="Sxd_inconsistent_track_length" xml:space="preserve">
+    <value>SXD ヘッダーのトラック長が、1 トラックあたりのセクタ数と一致しません。</value>
+  </data>
+    <data name="Sxd_comment_CRC_mismatch_discarded" xml:space="preserve">
+    <value>SXD コメントの CRC が不一致です；コメントは破棄されました。</value>
+  </data>
+    <data name="Sxd_track_decompression_failed_0" xml:space="preserve">
+    <value>SXD トラック {0} のデコンプレッションに失敗しました。</value>
+  </data>
+    <data name="Sxd_track_compressed_length_out_of_range_0" xml:space="preserve">
+    <value>SXD トラックの圧縮長が範囲外です {0}。</value>
+  </data>
+    <data name="Sxd_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>SXD イメージにはタイプ {0} のディスクが含まれています</value>
+  </data>
+    <data name="Sxd_comments_0" xml:space="preserve">
+    <value>SXD コメント: {0}</value>
+  </data>
+    <data name="Sxd_all_track_CRCs_match_0" xml:space="preserve">
+    <value>すべての SXD トラック CRC が検証されました = {0}</value>
+  </data>
+    <data name="Calculated_header_checksum_equals_0_X2_1" xml:space="preserve">
+    <value>計算されたヘッダーのチェックサム = 0x{0:X2}, {1}</value>
+  </data>
+    <data name="Calculated_data_CRC_equals_0_X8_1" xml:space="preserve">
+    <value>計算されたデータ CRC = 0x{0:X8}, {1}</value>
+  </data>
+    <data name="CopyQM_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>CopyQM イメージにはタイプ {0} のディスクが含まれています</value>
+  </data>
+    <data name="CopyQM_comments_0" xml:space="preserve">
+    <value>CopyQM コメント: {0}</value>
+  </data>
+    <data name="CopyTape_Name" xml:space="preserve">
+    <value>CopyTape</value>
+  </data>
+    <data name="Found_unhandled_header_cannot_open" xml:space="preserve">
+    <value>未対応のヘッダーが見つかりました、開くことができません。</value>
+  </data>
+    <data name="Cannot_decode_block_header_cannot_open" xml:space="preserve">
+    <value>ブロックヘッダーをデコードできません、開くことができません。</value>
+  </data>
+    <data name="Cannot_write_unwritten_blocks" xml:space="preserve">
+    <value>書き込まれていないブロックを書き込めません</value>
+  </data>
+    <data name="Cannot_skip_blocks" xml:space="preserve">
+    <value>ブロックをスキップできません</value>
+  </data>
+    <data name="magic_equals_0_quoted" xml:space="preserve">
+    <value>magic = "{0}"</value>
+  </data>
+    <data name="Cpcdsk_Name" xml:space="preserve">
+    <value>CPCEMU ディスクファイルおよび拡張 CPC ディスクファイル</value>
+  </data>
+    <data name="Extended_equals_0" xml:space="preserve">
+    <value>Extended = {0}</value>
+  </data>
+    <data name="Track_0_Side_1_size_equals_2" xml:space="preserve">
+    <value>トラック {0} サイド {1} サイズ = {2}</value>
+  </data>
+    <data name="Not_the_expected_track_info" xml:space="preserve">
+    <value>期待されたトラック情報ではありません。</value>
+  </data>
+    <data name="Read_0_sectors" xml:space="preserve">
+    <value>{0} セクタを読み取りました</value>
+  </data>
+    <data name="Read_0_tracks" xml:space="preserve">
+    <value>{0} トラックを読み取りました</value>
+  </data>
+    <data name="All_tracks_are_same_size_0" xml:space="preserve">
+    <value>すべてのトラックは同じサイズですか？ {0}</value>
+  </data>
+    <data name="_0_tracks" xml:space="preserve">
+    <value>{0} トラック</value>
+  </data>
+    <data name="D88_Name" xml:space="preserve">
+    <value>D88 ディスクイメージ</value>
+  </data>
+    <data name="Disk_tracks_are_not_same_size" xml:space="preserve">
+    <value>ディスクトラックのサイズが揃っていません。spt = {0}（期待値 {1}）、bps = {2}（期待値 {3}） トラック {4} セクタ {5}</value>
+  </data>
+    <data name="_0_sectors" xml:space="preserve">
+    <value>{0} セクタ</value>
+  </data>
+    <data name="Dart_Name" xml:space="preserve">
+    <value>Apple ディスクアーカイブ/リトリーバルツール</value>
+  </data>
+    <data name="LZH_Compressed_images_not_yet_supported" xml:space="preserve">
+    <value>LZH 圧縮イメージはまだサポートされていません</value>
+  </data>
+    <data name="Image_application_0_version_1" xml:space="preserve">
+    <value>イメージアプリケーション = {0} バージョン {1}</value>
+  </data>
+    <data name="Dim_Name" xml:space="preserve">
+    <value>DIM ディスクイメージ</value>
+  </data>
+    <data name="DIM_shows_unknown_image_with_0_tracks" xml:space="preserve">
+    <value>DIM は不明なイメージを {0} トラックで表示しています</value>
+  </data>
+    <data name="DIM_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>DIM イメージはタイプ {0} のディスクを含みます</value>
+  </data>
+    <data name="DIM_comments_0" xml:space="preserve">
+    <value>DIM コメント: {0}</value>
+  </data>
+    <data name="DiscFerret_Name" xml:space="preserve">
+    <value>DiscFerret</value>
+  </data>
+    <data name="Invalid_track_block_found_at_0" xml:space="preserve">
+    <value>無効なトラックブロックが {0} に見つかりました</value>
+  </data>
+    <data name="Flux_decoding_is_not_yet_implemented" xml:space="preserve">
+    <value>フラックスのデコードはまだ実装されていません。</value>
+  </data>
+    <data name="DiscJuggler_Name" xml:space="preserve">
+    <value>DiscJuggler</value>
+  </data>
+    <data name="Track_title_0" xml:space="preserve">
+    <value>トラックタイトル = {0}</value>
+  </data>
+    <data name="Unknown_read_mode_0" xml:space="preserve">
+    <value>不明な読み取りモード {0}</value>
+  </data>
+    <data name="Invalid_read_mode_0_for_this_track" xml:space="preserve">
+    <value>このトラックの読み取りモード {0} は無効です</value>
+  </data>
+    <data name="Unknown_track_mode_0" xml:space="preserve">
+    <value>不明なトラックモード {0}</value>
+  </data>
+    <data name="Current_position_equals_0" xml:space="preserve">
+    <value>現在位置 = {0}</value>
+  </data>
+    <data name="End_position_equals_0" xml:space="preserve">
+    <value>終了位置 = {0}</value>
+  </data>
+    <data name="Unknown_tmp_header_format_equals_0_value" xml:space="preserve">
+    <value>不明な tmp_header.format の値 = 0x{0:X2}</value>
+  </data>
+    <data name="Unknown_tmp_header_fmtByte_equals_0_value" xml:space="preserve">
+    <value>不明な tmp_header.fmtByte の値 = 0x{0:X2}</value>
+  </data>
+    <data name="Image_says_its_unformatted" xml:space="preserve">
+    <value>イメージは未フォーマットと報告しています</value>
+  </data>
+    <data name="DiskCopy42_Name" xml:space="preserve">
+    <value>Apple DiskCopy 4.2</value>
+  </data>
+    <data name="Use_Mac_OS_X_format_byte" xml:space="preserve">
+    <value>Mac OS X フォーマットバイトを使用してください</value>
+  </data>
+    <data name="Unknown_header_format_equals_0_value" xml:space="preserve">
+    <value>不明な header.format の値 = 0x{0:X2}</value>
+  </data>
+    <data name="Unknown_tag_size" xml:space="preserve">
+    <value>不明なタグサイズ</value>
+  </data>
+    <data name="Macintosh_Twiggy_detected_reversing_disk_sides" xml:space="preserve">
+    <value>Macintosh Twiggy が検出されました。ディスク側を反転します</value>
+  </data>
+    <data name="Lisa_Twiggy_detected_reversing_second_half_of_disk" xml:space="preserve">
+    <value>Lisa Twiggy が検出されました。ディスクの後半を反転します</value>
+  </data>
+    <data name="DiskCopy_4_2_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>DiskCopy 4.2 イメージはタイプ {0} のディスクを含みます</value>
+  </data>
+    <data name="Reading_data" xml:space="preserve">
+    <value>データを読み取り中</value>
+  </data>
+    <data name="Calculating_data_checksum" xml:space="preserve">
+    <value>データチェックサムを計算中</value>
+  </data>
+    <data name="Calculated_data_checksum_equals_0_X8" xml:space="preserve">
+    <value>計算されたデータチェックサム = 0x{0:X8}</value>
+  </data>
+    <data name="Stored_data_checksum_equals_0_X8" xml:space="preserve">
+    <value>保存されたデータチェックサム = 0x{0:X8}</value>
+  </data>
+    <data name="Reading_tags" xml:space="preserve">
+    <value>タグを読み取り中</value>
+  </data>
+    <data name="Calculating_tag_checksum" xml:space="preserve">
+    <value>タグのチェックサムを計算しています</value>
+  </data>
+    <data name="Calculated_tag_checksum_equals_0_X8" xml:space="preserve">
+    <value>計算されたタグのチェックサム = 0x{0:X8}</value>
+  </data>
+    <data name="Stored_tag_checksum_equals_0_X8" xml:space="preserve">
+    <value>保存されたタグのチェックサム = 0x{0:X8}</value>
+  </data>
+    <data name="Twiggy_write_support_not_yet_implemented" xml:space="preserve">
+    <value>Twiggy の書き込みサポートはまだ実装されていません</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_Apple_HD20_image" xml:space="preserve">
+    <value>Apple HD20 イメージのセクタ数が正しくありません</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_Apple_Profile_image" xml:space="preserve">
+    <value>Apple Profile イメージのセクタ数が正しくありません</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_Apple_MF2DD_image" xml:space="preserve">
+    <value>Apple MF2DD イメージのセクタ数が正しくありません</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_Apple_MF1DD_image" xml:space="preserve">
+    <value>Apple MF1DD イメージのセクタ数が正しくありません</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_Apple_Widget_image" xml:space="preserve">
+    <value>Apple Widget イメージのセクタ数が正しくありません</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_MF2DD_image" xml:space="preserve">
+    <value>MF2DD イメージのセクタ数が正しくありません</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_MF2HD_image" xml:space="preserve">
+    <value>MF2HD イメージのセクタ数が正しくありません</value>
+  </data>
+    <data name="Incorrect_number_of_sectors_for_DMF_image" xml:space="preserve">
+    <value>DMF イメージのセクタ数が正しくありません</value>
+  </data>
+    <data name="Identified_image_with_CHS_equals_0_1_2" xml:space="preserve">
+    <value>C/H/S = {0}/{1}/{2} のイメージを特定しました</value>
+  </data>
+    <data name="DiskDupe_Name" xml:space="preserve">
+    <value>DiskDupe DDI ディスクイメージ</value>
+  </data>
+    <data name="Detected_DiskDupe_DDI_image_with_0_tracks_and_1_sectors_per_track" xml:space="preserve">
+    <value>{0} トラック、各トラックあたり {1} セクタの DiskDupe DDI イメージを検出しました。</value>
+  </data>
+    <data name="DriDiskCopy_Name" xml:space="preserve">
+    <value>Digital Research DiskCopy</value>
+  </data>
+    <data name="Digital_Research_DiskCopy_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>Digital Research DiskCopy イメージはタイプ {0} のディスクを含みます</value>
+  </data>
+    <data name="Gdi_Name" xml:space="preserve">
+    <value>Dreamcast GDI イメージ</value>
+  </data>
+    <data name="Not_a_correct_Dreamcast_GDI_image" xml:space="preserve">
+    <value>正しい Dreamcast GDI イメージではありません</value>
+  </data>
+    <data name="Unknown_line_0_at_line_1" xml:space="preserve">
+    <value>不明な行 "{0}" が行 {1} にあります</value>
+  </data>
+    <data name="Found_track_0_starts_at_1_flags_2_type_3_file_4_offset_5_at_line_6" xml:space="preserve">
+    <value>トラック {0} が開始位置 {1}、フラグ {2}、タイプ {3}、ファイル {4}、オフセット {5} にあり、行 {6} で検出されました</value>
+  </data>
+    <data name="Track_size_not_a_multiple_of_sector_size" xml:space="preserve">
+    <value>トラックサイズがセクタサイズの倍数ではありません</value>
+  </data>
+    <data name="Track_is_data" xml:space="preserve">
+    <value>トラックはデータです</value>
+  </data>
+    <data name="GDI_image_describes_a_disc_of_type_0" xml:space="preserve">
+    <value>GDI イメージはタイプ {0} のディスクを記述しています</value>
+  </data>
+    <data name="Tried_reading_a_track_that_is_not_present_in_image" xml:space="preserve">
+    <value>イメージに存在しないトラックの読み取りを試みました</value>
+  </data>
+    <data name="Track_decompression_yielded_incomplete_data" xml:space="preserve">
+    <value>トラックのデコンプレッションで不完全なデータが得られました</value>
+  </data>
+    <data name="HdCopy_Name" xml:space="preserve">
+    <value>HD-Copy ディスクイメージ</value>
+  </data>
+    <data name="Detected_HD_Copy_image_with_0_tracks_and_1_sectors_per_track" xml:space="preserve">
+    <value>{0} トラック、各トラックあたり {1} セクタの HD-Copy イメージを検出しました。</value>
+  </data>
+    <data name="Track_0_offset_1_size_equals_2" xml:space="preserve">
+    <value>トラック {0} のオフセット 0x{1:x8}, サイズ={2:x4}</value>
+  </data>
+    <data name="Imd_Name" xml:space="preserve">
+    <value>Dunfield の IMD</value>
+  </data>
+    <data name="Invalid_sector_type_0" xml:space="preserve">
+    <value>無効なセクタタイプ {0}</value>
+  </data>
+    <data name="IMD_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>IMDイメージにタイプ{0}のディスクが含まれています</value>
+  </data>
+    <data name="IMD_comments_0" xml:space="preserve">
+    <value>IMDコメント: {0}</value>
+  </data>
+    <data name="KryoFlux_Name" xml:space="preserve">
+    <value>KryoFlux ストリーム</value>
+  </data>
+    <data name="Cannot_find_cyl_0_hd_0_supposing_only_top_head_was_dumped" xml:space="preserve">
+    <value>cyl 0 hd 0 が見つかりません、上部ヘッドだけがダンプされたと想定しています</value>
+  </data>
+    <data name="Cannot_find_cyl_0_hd_1_supposing_only_bottom_head_was_dumped" xml:space="preserve">
+    <value>cyl 0 hd 1 が見つかりません、下部ヘッドだけがダンプされたと想定しています</value>
+  </data>
+    <data name="Cannot_find_cyl_1_supposing_double_stepping" xml:space="preserve">
+    <value>cyl 1 が見つかりません、ダブルステッピングと仮定します</value>
+  </data>
+    <data name="Arrived_end_of_disk_at_cylinder_0" xml:space="preserve">
+    <value>シリンダ {0} でディスクの終端に到達しました</value>
+  </data>
+    <data name="Found_timestamp_0" xml:space="preserve">
+    <value>タイムスタンプを検出: {0}</value>
+  </data>
+    <data name="MaxiDisk_Name" xml:space="preserve">
+    <value>MAXI ディスクイメージ</value>
+  </data>
+    <data name="Ndif_Name" xml:space="preserve">
+    <value>Apple 新規ディスクイメージ形式</value>
+  </data>
+    <data name="Exception_trying_to_open_image_file_0" xml:space="preserve">
+    <value>イメージファイル {0} を開く際に例外が発生しました</value>
+  </data>
+    <data name="Chunks_compressed_with_KenCode_are_not_yet_supported" xml:space="preserve">
+    <value>KenCodeで圧縮されたチャンクはまだサポートされていません。</value>
+  </data>
+    <data name="Chunks_compressed_with_LZH_are_not_yet_supported" xml:space="preserve">
+    <value>LZHで圧縮されたチャンクはまだサポートされていません。</value>
+  </data>
+    <data name="Chunks_compressed_with_StuffIt_are_not_yet_supported" xml:space="preserve">
+    <value>StuffIt!で圧縮されたチャンクはまだサポートされていません。</value>
+  </data>
+    <data name="Unsupported_chunk_type_0_found" xml:space="preserve">
+    <value>未対応のチャンクタイプ 0x{0:X8} が見つかりました</value>
+  </data>
+    <data name="Segmented_images_are_not_yet_supported" xml:space="preserve">
+    <value>セグメント化されたイメージはまだサポートされていません。</value>
+  </data>
+    <data name="Encrypted_images_are_not_yet_supported" xml:space="preserve">
+    <value>暗号化されたイメージはまだサポートされていません。</value>
+  </data>
+    <data name="Nero_Name" xml:space="preserve">
+    <value>Nero Burning ROM イメージ</value>
+  </data>
+    <data name="Nero_version_not_recognized" xml:space="preserve">
+    <value>Nero のバージョンが認識できません。</value>
+  </data>
+    <data name="Found_CUES_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"CUES" チャンクを検出、{0} バイトを解析中</value>
+  </data>
+    <data name="Cuesheet_entry_0" xml:space="preserve">
+    <value>キューシートエントリ {0}</value>
+  </data>
+    <data name="Found_CUEX_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"CUEX" チャンクを検出、{0} バイトを解析中</value>
+  </data>
+    <data name="Found_DAOI_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"DAOI" チャンクを検出、{0} バイトを解析中</value>
+  </data>
+    <data name="Disc_At_Once_entry_0" xml:space="preserve">
+    <value>Disc-At-Once エントリ {0}</value>
+  </data>
+    <data name="Found_DAOX_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"DAOX" チャンクを検出、{0} バイトを解析中</value>
+  </data>
+    <data name="Found_CDTX_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"CDTX" チャンクを検出、{0} バイトを解析中</value>
+  </data>
+    <data name="CD_TEXT_entry_0" xml:space="preserve">
+    <value>CD-TEXT エントリ {0}</value>
+  </data>
+    <data name="Found_TINF_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"TINF" チャンクを検出、{0} バイトを解析中</value>
+  </data>
+    <data name="Track_at_Once_entry_0" xml:space="preserve">
+    <value>Track-at-Once エントリ {0}</value>
+  </data>
+    <data name="Found_ETNF_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"ETNF" チャンクが見つかりました、{0} バイトを解析中</value>
+  </data>
+    <data name="Found_ETN2_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"ETN2" チャンクが見つかりました、{0} バイトを解析中</value>
+  </data>
+    <data name="Found_SINF_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"SINF" チャンクが見つかりました、{0} バイトを解析中</value>
+  </data>
+    <data name="Session_0_has_1_tracks" xml:space="preserve">
+    <value>セッション {0} には {1} トラックがあります</value>
+  </data>
+    <data name="Found_MTYP_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"MTYP" チャンクが見つかりました、{0} バイトを解析中</value>
+  </data>
+    <data name="Media_type_is_0_1" xml:space="preserve">
+    <value>メディアタイプは {0}（{1}）です</value>
+  </data>
+    <data name="Found_DINF_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"DINF" チャンクが見つかりました、{0} バイトを解析中</value>
+  </data>
+    <data name="Found_RELO_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"RELO" チャンクが見つかりました、{0} バイトを解析中</value>
+  </data>
+    <data name="Found_TOCT_chunk_parsing_0_bytes" xml:space="preserve">
+    <value>"TOCT" チャンクが見つかりました、{0} バイトを解析中</value>
+  </data>
+    <data name="Found_END_chunk_finishing_parse" xml:space="preserve">
+    <value>"END!" チャンクが見つかりました、解析を終了します</value>
+  </data>
+    <data name="Unknown_chunk_ID_0_skipping" xml:space="preserve">
+    <value>不明なチャンク ID "{0}"、スキップしています...</value>
+  </data>
+    <data name="Inconsistent_track_mode_and_track_sector_size_found" xml:space="preserve">
+    <value>トラックモードとセクタサイズが一致しません。修正を試みましたが、別のソフトウェアでディスクをダンプすることを推奨します。</value>
+  </data>
+    <data name="Building_offset_track_and_session_maps" xml:space="preserve">
+    <value>オフセット、トラック、セッションマップを構築中</value>
+  </data>
+    <data name="This_image_contains_a_track_that_is_set_to_start_outside_the_file" xml:space="preserve">
+    <value>このイメージには、ファイル外から開始するよう設定されたトラックが含まれています。</value>
+  </data>
+    <data name="Breaking_track_processing_and_trying_recovery_of_information" xml:space="preserve">
+    <value>トラック処理を中断し、情報の復旧を試みます。</value>
+  </data>
+    <data name="Image_corrupted_beyond_recovery_cannot_open" xml:space="preserve">
+    <value>イメージは回復不能なほど破損しており、開くことができません。</value>
+  </data>
+    <data name="Warning_This_image_is_missing_the_last_150_sectors" xml:space="preserve">
+    <value>警告！このイメージは最後の 150 セクタが欠落しています。</value>
+  </data>
+    <data name="Nero_image_contains_a_disc_of_type_0" xml:space="preserve">
+    <value>Nero イメージにはタイプ {0} のディスクが含まれています</value>
+  </data>
+    <data name="Exception_occurred_opening_file" xml:space="preserve">
+    <value>ファイルを開く際に例外が発生しました。</value>
+  </data>
+    <data name="Nhdr0_Name" xml:space="preserve">
+    <value>T98-Next NHD r0 ディスクイメージ</value>
+  </data>
+    <data name="Parallels_Name" xml:space="preserve">
+    <value>Parallels ディスクイメージ</value>
+  </data>
+    <data name="Reading_BAT" xml:space="preserve">
+    <value>BAT を読み取り中</value>
+  </data>
+    <data name="Too_many_sectors_for_selected_cluster_size" xml:space="preserve">
+    <value>選択されたクラスターサイズに対してセクタが多すぎます</value>
+  </data>
+    <data name="PartClone_Name" xml:space="preserve">
+    <value>PartClone ディスクイメージ</value>
+  </data>
+    <data name="Reading_bytemap_0_bytes" xml:space="preserve">
+    <value>バイトマップ {0} バイトを読み取り中</value>
+  </data>
+    <data name="Could_not_find_partclone_BiTmAgIc_not_continuing" xml:space="preserve">
+    <value>partclone の BiTmAgIc が見つからないため、続行しません...</value>
+  </data>
+    <data name="Filling_extents" xml:space="preserve">
+    <value>エクステントを埋め込み中</value>
+  </data>
+    <data name="Took_0_seconds_to_fill_extents" xml:space="preserve">
+    <value>エクステントの埋め込みに {0} 秒かかりました</value>
+  </data>
+    <data name="PartClone_v2_invalid_header_checksum_0_1" xml:space="preserve">
+    <value>partclone v0002 ヘッダーのチェックサムが無効です:保存された 0x{0:X8}、計算結果 0x{1:X8}</value>
+  </data>
+    <data name="PartClone_v2_unsupported_endianness_0" xml:space="preserve">
+    <value>サポートされていない partclone v0002 エンディアンマーカー 0x{0:X4}</value>
+  </data>
+    <data name="PartClone_v2_unexpected_cpu_bits_0" xml:space="preserve">
+    <value>予期しない partclone v0002 cpu_bits 値 {0}、続行します</value>
+  </data>
+    <data name="PartClone_v2_invalid_block_size_0" xml:space="preserve">
+    <value>無効な partclone v0002 ブロックサイズ {0}</value>
+  </data>
+    <data name="PartClone_v2_unknown_checksum_mode_0" xml:space="preserve">
+    <value>不明な partclone v0002 チェックサムモード 0x{0:X2}</value>
+  </data>
+    <data name="PartClone_v2_checksum_size_mismatch_0_1" xml:space="preserve">
+    <value>partclone v0002 のチェックサムサイズ {0} がモード 0x{1:X2} と一致しません</value>
+  </data>
+    <data name="PartClone_v2_blocks_per_checksum_zero" xml:space="preserve">
+    <value>チェックサムが有効な場合、partclone v0002 の blocks_per_checksum はゼロにできません</value>
+  </data>
+    <data name="PartClone_v2_unknown_bitmap_mode_0" xml:space="preserve">
+    <value>不明な partclone v0002 ビットマップモード 0x{0:X2}</value>
+  </data>
+    <data name="PartClone_v2_bitmap_too_large_0" xml:space="preserve">
+    <value>partclone v0002 のビットマップが大きすぎて読み込めません: {0} バイト</value>
+  </data>
+    <data name="PartClone_v2_short_read_bitmap" xml:space="preserve">
+    <value>partclone v0002 ビットマップの読み取りが短縮されました</value>
+  </data>
+    <data name="PartClone_v2_short_read_bitmap_crc" xml:space="preserve">
+    <value>partclone v0002 ビットマップ CRC の読み取りが短縮されました</value>
+  </data>
+    <data name="PartClone_v2_bitmap_crc_mismatch_0_1" xml:space="preserve">
+    <value>partclone v0002 ビットマップ CRC が一致しません: 保存された 0x{0:X8}、計算結果 0x{1:X8}</value>
+  </data>
+    <data name="Partimage_Name" xml:space="preserve">
+    <value>Partimage ディスクイメージ</value>
+  </data>
+    <data name="Support_for_multiple_volumes_not_supported" xml:space="preserve">
+    <value>複数ボリュームはサポートされていません</value>
+  </data>
+    <data name="Cannot_find_MBRs" xml:space="preserve">
+    <value>MBR が見つかりません</value>
+  </data>
+    <data name="Cannot_find_local_header" xml:space="preserve">
+    <value>ローカルヘッダーが見つかりません</value>
+  </data>
+    <data name="Cannot_find_bitmap" xml:space="preserve">
+    <value>ビットマップが見つかりません</value>
+  </data>
+    <data name="Cannot_find_info_block" xml:space="preserve">
+    <value>情報ブロックが見つかりません</value>
+  </data>
+    <data name="Cannot_find_data_blocks" xml:space="preserve">
+    <value>データブロックが見つかりません</value>
+  </data>
+    <data name="Cannot_find_tail_Multiple_volumes_are_not_supported_or_image_is_corrupt" xml:space="preserve">
+    <value>テイルが見つかりません。複数ボリュームはサポートされていないか、イメージが破損しています。</value>
+  </data>
+    <data name="Qcow_Name" xml:space="preserve">
+    <value>QEMU Copy-On-Write ディスクイメージ</value>
+  </data>
+    <data name="Image_size_is_too_small" xml:space="preserve">
+    <value>イメージサイズが小さすぎます</value>
+  </data>
+    <data name="Cluster_size_must_be_between_512_bytes_and_64_Kbytes" xml:space="preserve">
+    <value>クラスターサイズは 512 バイトから 64 Kバイトの間である必要があります</value>
+  </data>
+    <data name="L2_size_must_be_between_512_bytes_and_64_Kbytes" xml:space="preserve">
+    <value>L2 サイズは 512 バイトから 64 Kバイトの間である必要があります</value>
+  </data>
+    <data name="Invalid_encryption_method" xml:space="preserve">
+    <value>無効な暗号化方式です</value>
+  </data>
+    <data name="AES_encrypted_images_not_yet_supported" xml:space="preserve">
+    <value>AES 暗号化イメージはまだサポートされていません</value>
+  </data>
+    <data name="Image_is_too_large" xml:space="preserve">
+    <value>イメージが大きすぎます</value>
+  </data>
+    <data name="Reading_L1_table" xml:space="preserve">
+    <value>L1 テーブルを読み込み中</value>
+  </data>
+    <data name="Trying_to_read_past_L1_table_position_0_of_a_max_1" xml:space="preserve">
+    <value>L1 テーブルの範囲外を読み取ろうとしました、位置 {0}（最大 {1}）</value>
+  </data>
+    <data name="Reading_L2_table_0" xml:space="preserve">
+    <value>L2 テーブル #{0} を読み込み中</value>
+  </data>
+    <data name="Trying_to_write_past_L1_table_position_0_of_a_max_1" xml:space="preserve">
+    <value>L1 テーブルの範囲外を書き込もうとしました、位置 {0}（最大 {1}）</value>
+  </data>
+    <data name="Qcow2_Name" xml:space="preserve">
+    <value>QEMU Copy-On-Write ディスクイメージ v2</value>
+  </data>
+    <data name="Unknown_incompatible_features_0_enabled_not_proceeding" xml:space="preserve">
+    <value>不明な互換性のない機能 {0:X} が有効です。処理を中止します。</value>
+  </data>
+    <data name="Qed_Name" xml:space="preserve">
+    <value>QEMU 拡張ディスクイメージ</value>
+  </data>
+    <data name="Cluster_size_must_be_a_power_of_2" xml:space="preserve">
+    <value>クラスターサイズは 2 のべき乗である必要があります</value>
+  </data>
+    <data name="Cluster_size_must_be_between_4_Kbytes_and_64_Mbytes" xml:space="preserve">
+    <value>クラスターサイズは 4 KiB から 64 MiB の間である必要があります</value>
+  </data>
+    <data name="Table_size_must_be_a_power_of_2" xml:space="preserve">
+    <value>テーブルサイズは 2 のべき乗である必要があります</value>
+  </data>
+    <data name="Table_size_must_be_between_1_and_16_clusters" xml:space="preserve">
+    <value>テーブルサイズは 1 から 16 クラスタの間である必要があります</value>
+  </data>
+    <data name="Image_uses_unknown_incompatible_features_0" xml:space="preserve">
+    <value>イメージが不明な互換性のない機能 {0:X} を使用しています</value>
+  </data>
+    <data name="RsIde_Name" xml:space="preserve">
+    <value>RS-IDE ハードディスクイメージ</value>
+  </data>
+    <data name="Unsupported_media_tag_0" xml:space="preserve">
+    <value>サポートされていないメディアタグ {0}。</value>
+  </data>
+    <data name="SaveDskF_Name" xml:space="preserve">
+    <value>IBM SaveDskF</value>
+  </data>
+    <data name="Calculated_checksum_equals_0_X8_1" xml:space="preserve">
+    <value>計算されたチェックサム = 0x{0:X8}, {1}</value>
+  </data>
+    <data name="SaveDskF_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>SaveDskF イメージはタイプ {0} のディスクを含みます</value>
+  </data>
+    <data name="SaveDskF_comments_0" xml:space="preserve">
+    <value>SaveDskF コメント: {0}</value>
+  </data>
+    <data name="Compressed_SaveDskF_images_are_not_supported" xml:space="preserve">
+    <value>圧縮された SaveDskF イメージはサポートされていません。</value>
+  </data>
+    <data name="SnatchIt_Name" xml:space="preserve">
+    <value>Software Pirates SNATCH-IT</value>
+  </data>
+    <data name="SnatchIt_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>SNATCH-IT イメージはタイプ {0} のディスクを含みます</value>
+  </data>
+    <data name="SuperCardPro_Name" xml:space="preserve">
+    <value>SuperCardPro</value>
+  </data>
+    <data name="Track_header_at_0_contains_incorrect_signature" xml:space="preserve">
+    <value>トラックヘッダー ({0}) に不正なシグネチャがあります。</value>
+  </data>
+    <data name="Track_number_at_0_should_be_1_but_is_2" xml:space="preserve">
+    <value>トラック番号 ({0}) は {1} のはずですが、実際は {2} です。</value>
+  </data>
+    <data name="Found_track_0_at_1" xml:space="preserve">
+    <value>トラック {0} を {1} に検出しました。</value>
+  </data>
+    <data name="Found_footer_at_0" xml:space="preserve">
+    <value>{0} にフッターを検出しました</value>
+  </data>
+    <data name="cylinders_equal_0" xml:space="preserve">
+    <value>シリンダー = {0}</value>
+  </data>
+    <data name="T98_Name" xml:space="preserve">
+    <value>T98 ハードディスクイメージ</value>
+  </data>
+    <data name="Sector_size_0_is_incorrect" xml:space="preserve">
+    <value>セクタサイズ {0} が正しくありません。</value>
+  </data>
+    <data name="Block_pattern_decoder_Input_data_size_0_bytes" xml:space="preserve">
+    <value>(ブロックパターンデコーダ): 入力データサイズ: {0} バイト</value>
+  </data>
+    <data name="Block_pattern_decoder_Processed_input_0_bytes" xml:space="preserve">
+    <value>(ブロックパターンデコーダ): 処理済み入力: {0} バイト</value>
+  </data>
+    <data name="Block_pattern_decoder_Output_data_size_0_bytes" xml:space="preserve">
+    <value>(ブロックパターンデコーダ): 出力データサイズ: {0} バイト</value>
+  </data>
+    <data name="Block_pattern_decoder_Processed_Output_0_bytes" xml:space="preserve">
+    <value>(ブロックパターンデコーダ): 処理済み出力: {0} バイト</value>
+  </data>
+    <data name="RLE_decoder_Input_data_size_0_bytes" xml:space="preserve">
+    <value>(RLE デコーダ): 入力データサイズ: {0} バイト</value>
+  </data>
+    <data name="RLE_decoder_Processed_input_0_bytes" xml:space="preserve">
+    <value>(RLE デコーダ): 処理済み入力: {0} バイト</value>
+  </data>
+    <data name="RLE_decoder_Output_data_size_0_bytes" xml:space="preserve">
+    <value>(RLE デコーダ): 出力データサイズ: {0} バイト</value>
+  </data>
+    <data name="RLE_decoder_Processed_Output_0_bytes" xml:space="preserve">
+    <value>(RLE デコーダ): 処理済み出力: {0} バイト</value>
+  </data>
+    <data name="Data_encoding_0_is_incorrect" xml:space="preserve">
+    <value>データエンコーディング {0} が正しくありません。</value>
+  </data>
+    <data name="calculated_header_crc_equals_0_X4" xml:space="preserve">
+    <value>計算されたヘッダー CRC = 0x{0:X4}</value>
+  </data>
+    <data name="TeleDisk_Name" xml:space="preserve">
+    <value>Sydex TeleDisk</value>
+  </data>
+    <data name="Calculated_CRC_does_not_coincide_with_stored_one" xml:space="preserve">
+    <value>計算された CRC が保存されているものと一致しません。</value>
+  </data>
+    <data name="Comment_header" xml:space="preserve">
+    <value>コメントヘッダー</value>
+  </data>
+    <data name="Calculated_CRC_equals_0_X4" xml:space="preserve">
+    <value>計算された CRC = 0x{0:X4}</value>
+  </data>
+    <data name="Comment" xml:space="preserve">
+    <value>コメント</value>
+  </data>
+    <data name="Image_modified_on_0" xml:space="preserve">
+    <value>イメージの最終更新日: {0}</value>
+  </data>
+    <data name="Parsing_image" xml:space="preserve">
+    <value>イメージを解析中</value>
+  </data>
+    <data name="No_cylinders_or_heads_found" xml:space="preserve">
+    <value>シリンダまたはヘッドが見つかりません</value>
+  </data>
+    <data name="Track_follows" xml:space="preserve">
+    <value>トラックが続きます</value>
+  </data>
+    <data name="Track_cylinder_0" xml:space="preserve">
+    <value>トラックシリンダ: {0}</value>
+  </data>
+    <data name="Track_head_0" xml:space="preserve">
+    <value>トラックヘッド: {0}</value>
+  </data>
+    <data name="Sectors_in_track_0" xml:space="preserve">
+    <value>トラック内セクタ数: {0}</value>
+  </data>
+    <data name="Track_header_CRC_0_X2_calculated_1_X2" xml:space="preserve">
+    <value>トラックヘッダー CRC: 0x{0:X2} (計算値 0x{1:X2})</value>
+  </data>
+    <data name="End_of_disk_image_arrived" xml:space="preserve">
+    <value>ディスクイメージの終端に到達しました</value>
+  </data>
+    <data name="Total_of_0_data_sectors_for_1_bytes" xml:space="preserve">
+    <value>データセクタ合計 {0} 個、総バイト数 {1}</value>
+  </data>
+    <data name="Sector_follows" xml:space="preserve">
+    <value>セクタが続きます</value>
+  </data>
+    <data name="AddressMark_cylinder_0" xml:space="preserve">
+    <value>アドレスマークシリンダ: {0}</value>
+  </data>
+    <data name="AddressMark_head_0" xml:space="preserve">
+    <value>アドレスマークヘッド: {0}</value>
+  </data>
+    <data name="AddressMark_sector_number_0" xml:space="preserve">
+    <value>アドレスマークセクタ番号: {0}</value>
+  </data>
+    <data name="Sector_size_0" xml:space="preserve">
+    <value>セクタサイズ: {0}</value>
+  </data>
+    <data name="Sector_flags_0_X2" xml:space="preserve">
+    <value>セクタフラグ: 0x{0:X2}</value>
+  </data>
+    <data name="Sector_CRC_plus_headers_0_X2" xml:space="preserve">
+    <value>セクタ CRC (ヘッダー含む): 0x{0:X2}</value>
+  </data>
+    <data name="Data_size_in_image_0" xml:space="preserve">
+    <value>イメージ内データサイズ: {0}</value>
+  </data>
+    <data name="Data_encoding_0_X2" xml:space="preserve">
+    <value>データエンコーディング: 0x{0:X2}</value>
+  </data>
+    <data name="Sector_0_3_4_calculated_CRC_1_X2_differs_from_stored_CRC_2_X2" xml:space="preserve">
+    <value>セクタ {0}:{3}:{4} の計算 CRC 0x{1:X2} が保存されている CRC 0x{2:X2} と異なります</value>
+  </data>
+    <data name="LBA_0" xml:space="preserve">
+    <value>LBA: {0}</value>
+  </data>
+    <data name="Sector_0_on_cylinder_1_head_2_is_duplicate_and_marked_so" xml:space="preserve">
+    <value>セクタ {0} のシリンダー {1} ヘッド {2} は重複しており、マークされています</value>
+  </data>
+    <data name="Sector_0_on_cylinder_1_head_2_is_duplicate_but_is_not_marked_so" xml:space="preserve">
+    <value>セクタ {0} のシリンダー {1} ヘッド {2} は重複していますが、マークされていません</value>
+  </data>
+    <data name="TeleDisk_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>TeleDisk イメージはタイプ {0} のディスクを含んでいます</value>
+  </data>
+    <data name="TeleDisk_comments_0" xml:space="preserve">
+    <value>TeleDisk コメント: {0}</value>
+  </data>
+    <data name="Udif_Name" xml:space="preserve">
+    <value>Apple Universal Disk Image Format</value>
+  </data>
+    <data name="Unable_to_find_UDIF_signature" xml:space="preserve">
+    <value>UDIF 署名が見つかりません。</value>
+  </data>
+    <data name="Found_obsolete_UDIF_format" xml:space="preserve">
+    <value>古い UDIF フォーマットが検出されました。</value>
+  </data>
+    <data name="Reading_resource_fork" xml:space="preserve">
+    <value>リソースフォークを読み取っています。</value>
+  </data>
+    <data name="Image_resource_fork_doesnt_contain_UDIF_block_chunks" xml:space="preserve">
+    <value>イメージのリソースフォークに UDIF ブロックチャンクが含まれていません。issue を作成してご送付ください。</value>
+  </data>
+    <data name="Reading_property_list" xml:space="preserve">
+    <value>プロパティリストを読み取っています。</value>
+  </data>
+    <data name="Could_not_parse_property_list" xml:space="preserve">
+    <value>プロパティリストを解析できませんでした。</value>
+  </data>
+    <data name="Parsing_property_list" xml:space="preserve">
+    <value>プロパティリストを解析しています。</value>
+  </data>
+    <data name="Could_not_retrieve_resource_fork" xml:space="preserve">
+    <value>リソースフォークを取得できませんでした。</value>
+  </data>
+    <data name="Could_not_retrieve_block_chunks_array" xml:space="preserve">
+    <value>ブロックチャンク配列を取得できませんでした。</value>
+  </data>
+    <data name="Could_not_retrieve_Name" xml:space="preserve">
+    <value>名前を取得できませんでした</value>
+  </data>
+    <data name="Could_not_retrieve_Data" xml:space="preserve">
+    <value>データを取得できませんでした</value>
+  </data>
+    <data name="This_image_needs_the_resource_fork_to_work" xml:space="preserve">
+    <value>このイメージは動作にリソースフォークが必要です。</value>
+  </data>
+    <data name="Could_not_retrieve_block_chunks" xml:space="preserve">
+    <value>ブロックチャンクを取得できませんでした。issue を作成してご送付ください。</value>
+  </data>
+    <data name="Chunks_compressed_with_lzfse_are_not_yet_supported" xml:space="preserve">
+    <value>lzfse で圧縮されたチャンクはまだサポートされていません。</value>
+  </data>
+    <data name="zlib_exception_on_chunk_starting_at_sector_0" xml:space="preserve">
+    <value>セクタ {0} から開始するチャンクで zlib 例外が発生しました</value>
+  </data>
+    <data name="Tried_to_rewind_this_format_not_supported" xml:space="preserve">
+    <value>書き込み中にリワインドしようとしましたが、このフォーマットはサポートしていません。</value>
+  </data>
+    <data name="UkvFdi_Name" xml:space="preserve">
+    <value>Spectrum Floppy Disk Image</value>
+  </data>
+    <data name="Vdi_Name" xml:space="preserve">
+    <value>VirtualBox Disk Image</value>
+  </data>
+    <data name="Support_for_image_type_0_not_yet_implemented" xml:space="preserve">
+    <value>イメージタイプ {0} のサポートはまだ実装されていません</value>
+  </data>
+    <data name="Reading_Image_Block_Map" xml:space="preserve">
+    <value>イメージブロックマップを読み取っています</value>
+  </data>
+    <data name="Reading_Image_Block_Map_took_0_ms" xml:space="preserve">
+    <value>イメージブロックマップの読み取りに {0} ms かかりました</value>
+  </data>
+    <data name="Vhd_Name" xml:space="preserve">
+    <value>Virtual PC</value>
+  </data>
+    <data name="Header_checksum_equals_0_X8_calculated_equals_1_X8" xml:space="preserve">
+    <value>ヘッダチェックサム = 0x{0:X8}, 計算結果 = 0x{1:X8}</value>
+  </data>
+    <data name="VirtualPC_plugin_Both_header_and_footer_are_corrupt_image_cannot_be_opened" xml:space="preserve">
+    <value>(Virtual PC プラグイン):ヘッダとフッタの両方が破損しており、イメージを開くことができません。</value>
+  </data>
+    <data name="VirtualPC_plugin_Unknown_image_type_0_found" xml:space="preserve">
+    <value>(Virtual PC プラグイン):未知のイメージタイプ {0} が見つかりました。サンプル画像とともにバグを報告してください。</value>
+  </data>
+    <data name="VirtualBox_for_unknown_OS_0" xml:space="preserve">
+    <value>不明な OS "{0}" 用 VirtualBox</value>
+  </data>
+    <data name="Unknown_version_0_X8" xml:space="preserve">
+    <value>バージョン 0x{0:X8} は不明です</value>
+  </data>
+    <data name="_5_6_or_7" xml:space="preserve">
+    <value>5、6 または 7</value>
+  </data>
+    <data name="Virtual_PC_for_unknown_OS_0" xml:space="preserve">
+    <value>不明な OS "{0}" 用 Virtual PC</value>
+  </data>
+    <data name="Unknown_application_0" xml:space="preserve">
+    <value>アプリケーション "{0}" が不明です</value>
+  </data>
+    <data name="Dynamic_header_checksum_equals_0_X8_calculated_1_X8" xml:space="preserve">
+    <value>動的ヘッダーのチェックサム = 0x{0:X8}、計算結果 = 0x{1:X8}</value>
+  </data>
+    <data name="Filling_the_BAT_took_0_seconds" xml:space="preserve">
+    <value>BAT の作成に {0} 秒かかりました</value>
+  </data>
+    <data name="Bitmap_is_0_sectors" xml:space="preserve">
+    <value>ビットマップは {0} セクタです</value>
+  </data>
+    <data name="Unsupported_protocol_classified_found_in_URI_parent_path_0" xml:space="preserve">
+    <value>URI 親パスでサポートされていないプロトコル「{0}」が見つかりました</value>
+  </data>
+    <data name="Possible_parent_path_0" xml:space="preserve">
+    <value>考えられる親パス: "{0}"</value>
+  </data>
+    <data name="VirtualPC_plugin_Cannot_find_parent_file_for_differencing_disk_image" xml:space="preserve">
+    <value>(Virtual PC プラグイン): 差分ディスクイメージの親ファイルが見つかりません</value>
+  </data>
+    <data name="VirtualPC_plugin_Cannot_find_parent_image_filter" xml:space="preserve">
+    <value>(Virtual PC プラグイン): 親イメージフィルタが見つかりません</value>
+  </data>
+    <data name="VirtualPC_plugin_Parent_image_is_not_a_Virtual_PC_disk_image" xml:space="preserve">
+    <value>(Virtual PC プラグイン): 親イメージは Virtual PC ディスクイメージではありません</value>
+  </data>
+    <data name="VirtualPC_plugin_Error_0_opening_parent_disk_image" xml:space="preserve">
+    <value>(Virtual PC プラグイン): エラー {0} が発生し、親ディスクイメージを開けませんでした</value>
+  </data>
+    <data name="VirtualPC_plugin_Parent_image_is_of_different_size" xml:space="preserve">
+    <value>(Virtual PC プラグイン): 親イメージのサイズが異なります</value>
+  </data>
+    <data name="VirtualPC_plugin_Deprecated_image_type_found" xml:space="preserve">
+    <value>(Virtual PC プラグイン): 廃止された画像タイプが見つかりました。サンプル画像とともにバグを報告してください。</value>
+  </data>
+    <data name="VirtualPC_plugin_Invalid_dynamic_disk_header_magic" xml:space="preserve">
+    <value>(Virtual PC プラグイン): 動的ディスクヘッダーのマジックが無効です。イメージを開けません。</value>
+  </data>
+    <data name="VirtualPC_plugin_Invalid_block_size_0" xml:space="preserve">
+    <value>(Virtual PC プラグイン): ブロックサイズ {0} が無効です。</value>
+  </data>
+    <data name="VirtualPC_plugin_Block_allocation_table_is_too_small_for_disk_size" xml:space="preserve">
+    <value>(Virtual PC プラグイン): ブロック割り当てテーブルがディスクサイズに対して小さすぎます。</value>
+  </data>
+    <data name="Vhdx_Name" xml:space="preserve">
+    <value>Microsoft VHDX</value>
+  </data>
+    <data name="VHDX_header_not_found" xml:space="preserve">
+    <value>VHDX ヘッダーが見つかりません</value>
+  </data>
+    <data name="Parallels_unsupported_version_0" xml:space="preserve">
+    <value>Parallels イメージバージョン {0} はサポートされていません。</value>
+  </data>
+    <data name="Parallels_invalid_cluster_size_0" xml:space="preserve">
+    <value>{0} セクタのクラスタサイズが無効です。</value>
+  </data>
+    <data name="Parallels_BAT_is_too_small_for_the_disk_size" xml:space="preserve">
+    <value>ブロック割り当てテーブルがディスクサイズに対して小さすぎます。</value>
+  </data>
+    <data name="Vhdx_Block_size_option" xml:space="preserve">
+    <value>ブロックサイズは 1 MiB〜256 MiB の 2 のべき乗です。0 を指定すると QEMU と同様にディスクサイズから自動選択します。</value>
+  </data>
+    <data name="Parent_candidate_0_is_not_the_parent" xml:space="preserve">
+    <value>親候補 {0} は親ではありません。データ書き込み GUID が一致しません。</value>
+  </data>
+    <data name="Parent_candidate_0_has_a_different_sector_size" xml:space="preserve">
+    <value>親候補 {0} の論理セクタサイズが異なります。</value>
+  </data>
+    <data name="VHDX_unsupported_version_0" xml:space="preserve">
+    <value>VHDX バージョン {0} はサポートされていません。</value>
+  </data>
+    <data name="VHDX_invalid_block_size_0" xml:space="preserve">
+    <value>ブロックサイズ {0} が無効です。1 MiB〜256 MiB の 2 のべき乗である必要があります。</value>
+  </data>
+    <data name="VHDX_invalid_sector_sizes_logical_0_physical_1" xml:space="preserve">
+    <value>セクタサイズが無効です。論理 {0}、物理 {1} はいずれも 512 または 4096 である必要があります。</value>
+  </data>
+    <data name="VHDX_invalid_virtual_disk_size_0" xml:space="preserve">
+    <value>仮想ディスクサイズ {0} が無効です。</value>
+  </data>
+    <data name="VHDX_block_0_has_reserved_bits_set_1" xml:space="preserve">
+    <value>ブロック {0} に予約ビットが設定されています (0x{1:X16})。</value>
+  </data>
+    <data name="VHDX_block_0_has_reserved_state_1" xml:space="preserve">
+    <value>ブロック {0} の予約状態は {1} です。</value>
+  </data>
+    <data name="VHDX_log_is_invalid_offset_0_length_1_version_2" xml:space="preserve">
+    <value>イメージログが無効です（オフセット {0}, 長さ {1}, バージョン {2}）、再生できません。</value>
+  </data>
+    <data name="VHDX_log_has_no_valid_entries_nothing_to_replay" xml:space="preserve">
+    <value>イメージログに有効なエントリがなく、再生するものはありません。</value>
+  </data>
+    <data name="VHDX_file_is_shorter_than_its_log_says_it_has_been_truncated" xml:space="preserve">
+    <value>イメージファイルはログの示す長さより短く、切り詰められました。</value>
+  </data>
+    <data name="Replayed_0_VHDX_log_entries_up_to_sequence_1" xml:space="preserve">
+    <value>シーケンス {1} まで、{0} 件のログエントリを再生しました。</value>
+  </data>
+    <data name="VHDX_region_table_not_found" xml:space="preserve">
+    <value>VHDX リージョンテーブルが見つかりません</value>
+  </data>
+    <data name="Found_unsupported_and_required_region_Guid_0_not_proceeding_with_image" xml:space="preserve">
+    <value>サポートされていない必須リージョングuid {0} が見つかりました。イメージの処理を中止します。</value>
+  </data>
+    <data name="BAT_not_found_cannot_continue" xml:space="preserve">
+    <value>BAT が見つかりません、続行できません。</value>
+  </data>
+    <data name="Metadata_not_found_cannot_continue" xml:space="preserve">
+    <value>メタデータが見つかりません、続行できません。</value>
+  </data>
+    <data name="Found_unsupported_and_required_metadata_Guid_0_not_proceeding_with_image" xml:space="preserve">
+    <value>サポートされていない必須メタデータ GUID {0} が見つかりました。イメージの処理を中止します。</value>
+  </data>
+    <data name="File_parameters_not_found" xml:space="preserve">
+    <value>ファイルパラメータが見つかりません。</value>
+  </data>
+    <data name="Virtual_disk_size_not_found" xml:space="preserve">
+    <value>仮想ディスクサイズが見つかりません。</value>
+  </data>
+    <data name="Logical_sector_size_not_found" xml:space="preserve">
+    <value>論理セクタサイズが見つかりません。</value>
+  </data>
+    <data name="Physical_sector_size_not_found" xml:space="preserve">
+    <value>物理セクタサイズが見つかりません。</value>
+  </data>
+    <data name="Found_unsupported_and_required_parent_locator_type_0_not_proceeding_with_image" xml:space="preserve">
+    <value>サポートされていない必須親ロケータタイプ {0} が見つかりました。イメージの処理を中止します。</value>
+  </data>
+    <data name="Parent_locator_not_found" xml:space="preserve">
+    <value>親ロケータが見つかりません。</value>
+  </data>
+    <data name="Image_is_differential_but_parent_cannot_be_opened" xml:space="preserve">
+    <value>イメージは差分ですが、親を開くことができません。</value>
+  </data>
+    <data name="Reading_Sector_Bitmap" xml:space="preserve">
+    <value>セクタビットマップを読み取り中</value>
+  </data>
+    <data name="Unsupported_sector_bitmap_block_flags_0_found_not_proceeding" xml:space="preserve">
+    <value>サポートされていないセクタビットマップブロックフラグ (0x{0:X16}) が見つかりました。処理を中止します。</value>
+  </data>
+    <data name="Virtual98_Name" xml:space="preserve">
+    <value>Virtual98 ディスクイメージ</value>
+  </data>
+    <data name="VMware_Name" xml:space="preserve">
+    <value>VMware ディスクイメージ</value>
+  </data>
+    <data name="Name_of_adapter_type" xml:space="preserve">
+    <value>アダプタタイプの名前。可能な値: ide, lsilogic, buslogic, legacyESX.</value>
+  </data>
+    <data name="VDMK_hardware_version" xml:space="preserve">
+    <value>VMDK ハードウェアバージョン。</value>
+  </data>
+    <data name="VMware_SupportedOptions_Use_sparse_extents" xml:space="preserve">
+    <value>スパースエクステントを使用します。</value>
+  </data>
+    <data name="Split_data_file_at_2GiB" xml:space="preserve">
+    <value>データファイルを 2GiB ごとに分割します。</value>
+  </data>
+    <data name="Please_open_VMDK_descriptor" xml:space="preserve">
+    <value>VMDK ディスクリプタを開いてください。</value>
+  </data>
+    <data name="Not_a_descriptor" xml:space="preserve">
+    <value>ディスクリプタではありません。</value>
+  </data>
+    <data name="Did_not_find_any_extent" xml:space="preserve">
+    <value>エクステントが見つかりませんでした</value>
+  </data>
+    <data name="Raw_device_image_files_are_not_supported" xml:space="preserve">
+    <value>RAW デバイスイメージファイルはサポートされていません。デバイスに直接アクセスしてください。</value>
+  </data>
+    <data name="Dunno_how_to_handle_0_extents" xml:space="preserve">
+    <value>"{0}" エクステントの処理方法が不明です。</value>
+  </data>
+    <data name="Extent_file_0_not_found" xml:space="preserve">
+    <value>エクステントファイル {0} が見つかりません。</value>
+  </data>
+    <data name="Cannot_access_NOACCESS_extents" xml:space="preserve">
+    <value>NOACCESS エクステントにアクセスできません 😉。</value>
+  </data>
+    <data name="Extent_0_is_too_small" xml:space="preserve">
+    <value>エクステント {0} が小さすぎます。</value>
+  </data>
+    <data name="_0_is_not_an_VMware_extent" xml:space="preserve">
+    <value>{0} は VMware エクステントではありません。</value>
+  </data>
+    <data name="Extent_contains_incorrect_number_of_sectors_0_1_were_expected" xml:space="preserve">
+    <value>エクステントのセクタ数が正しくありません、{0}。期待される数は {1} です。</value>
+  </data>
+    <data name="Compressed_extents_are_not_yet_supported" xml:space="preserve">
+    <value>圧縮エクステントはまだサポートされていません。</value>
+  </data>
+    <data name="Invalid_stream_optimized_footer" xml:space="preserve">
+    <value>ストリーム最適化エクステントのフッターが無効です。</value>
+  </data>
+    <data name="Error_decompressing_grain_at_sector_0" xml:space="preserve">
+    <value>セクタ {0} のグレイン展開中にエラーが発生しました。</value>
+  </data>
+    <data name="Unsupported_SESPARSE_extent_parameters" xml:space="preserve">
+    <value>SESPARSE エクステントのパラメータはサポートされていません。</value>
+  </data>
+    <data name="SESPARSE_extent_is_dirty_journal_replay_is_not_supported" xml:space="preserve">
+    <value>SESPARSE エクステントが汚染されています。そのジャーナルのリプレイはサポートされていません。</value>
+  </data>
+    <data name="Invalid_grain_table_entry_0" xml:space="preserve">
+    <value>グレインテーブルエントリ 0x{0:X16} が無効です。</value>
+  </data>
+    <data name="There_are_sparse_extents_but_there_is_no_header_to_find_the_grain_tables_cannot_proceed"
+          xml:space="preserve">
+    <value>スパースエクステントがありますが、グレインテーブルを見つけるヘッダーがなく、続行できません。</value>
+  </data>
+    <data name="Some_error_occurred_setting_GD_sizes" xml:space="preserve">
+    <value>GD サイズ設定中にエラーが発生しました。</value>
+  </data>
+    <data name="_0_sectors_in_1_grains_in_2_tables" xml:space="preserve">
+    <value>{0} セクタ、{1} グレイン、{2} テーブル</value>
+  </data>
+    <data name="Reading_grain_directory" xml:space="preserve">
+    <value>グレインディレクトリを読み取り中</value>
+  </data>
+    <data name="Reading_grain_tables" xml:space="preserve">
+    <value>グレインテーブルを読み取り中</value>
+  </data>
+    <data name="Cannot_find_parent_0" xml:space="preserve">
+    <value>親 "{0}" が見つかりません。</value>
+  </data>
+    <data name="Error_0_opening_parent_1" xml:space="preserve">
+    <value>エラー {0}: 親 "{1}" のオープンに失敗しました。</value>
+  </data>
+    <data name="Invalid_adapter_type_0" xml:space="preserve">
+    <value>アダプタタイプ {0} が無効です。</value>
+  </data>
+    <data name="Invalid_value_for_hwversion_option" xml:space="preserve">
+    <value>hwversion オプションの値が無効です。</value>
+  </data>
+    <data name="Splitted_images_not_yet_implemented" xml:space="preserve">
+    <value>分割イメージはまだ実装されていません。</value>
+  </data>
+    <data name="Invalid_value_for_sparse_option" xml:space="preserve">
+    <value>sparse オプションの値が無効です。</value>
+  </data>
+    <data name="Sparse_images_not_yet_implemented" xml:space="preserve">
+    <value>スパースイメージはまだ実装されていません。</value>
+  </data>
+    <data name="WCDiskImage_Name" xml:space="preserve">
+    <value>d2f ディスクイメージ</value>
+  </data>
+    <data name="Detected_WC_DISK_IMAGE_with_0_heads_1_tracks_and_2_sectors_per_track" xml:space="preserve">
+    <value>WC ディスクイメージを検出しました:ヘッド {0}、トラック {1}、トラックあたりセクタ {2}。</value>
+  </data>
+    <data name="Extra_track_1_head_0_present_reading" xml:space="preserve">
+    <value>余分なトラック 1（ヘッド 0）があります。読み取り中</value>
+  </data>
+    <data name="Extra_track_1_head_1_present_reading" xml:space="preserve">
+    <value>余分なトラック 1（ヘッド 1）があります。読み取り中</value>
+  </data>
+    <data name="Extra_track_2_head_0_present_reading" xml:space="preserve">
+    <value>余分なトラック 2（ヘッド 0）があります。読み取り中</value>
+  </data>
+    <data name="Extra_track_2_head_1_present_reading" xml:space="preserve">
+    <value>トラック 2（ヘッド 1）が存在、読み取り</value>
+  </data>
+    <data name="Comment_present_reading" xml:space="preserve">
+    <value>コメントが存在、読み取り</value>
+  </data>
+    <data name="Invalid_sector_type_0_encountered" xml:space="preserve">
+    <value>無効なセクタタイプ '{0}' が検出されました</value>
+  </data>
+    <data name="Directory_listing_present_reading" xml:space="preserve">
+    <value>ディレクトリ一覧が存在、読み取り</value>
+  </data>
+    <data name="reading_bad_sector_0_1_2_3" xml:space="preserve">
+    <value>不良セクタ {0} を読み取り中 ({1},{2},{3})</value>
+  </data>
+    <data name="Unexpected_sector_encountered_Found_CHS_0_1_2_but_expected_3_4_5" xml:space="preserve">
+    <value>予期しないセクタが検出されました。CHS {0},{1},{2} が見つかりましたが、期待されたのは {3},{4},{5} です</value>
+  </data>
+    <data name="CHS_0_1_2_CRC_mismatch_stored_CRC_3_X4_calculated_CRC_4_X4" xml:space="preserve">
+    <value>CHS {0},{1},{2}: CRC 不一致: 保存された CRC=0x{3:x4}, 計算された CRC=0x{4:x4}</value>
+  </data>
+    <data name="ZZZRawImage_Name" xml:space="preserve">
+    <value>RAW ディスクイメージ</value>
+  </data>
+    <data name="Found_media_tag_0" xml:space="preserve">
+    <value>メディアタグ {0} が見つかりました</value>
+  </data>
+    <data name="Raw_disk_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>RAW ディスクイメージにタイプ {0} のディスクが含まれています</value>
+  </data>
+    <data name="The_specified_sector_size_does_not_correspond_with_the_requested_image_extension" xml:space="preserve">
+    <value>指定されたセクタサイズは要求されたイメージ拡張子と一致しません。</value>
+  </data>
+    <data name="Cannot_write_a_Mode_2_sector_to_an_ISO_image" xml:space="preserve">
+    <value>ISO イメージにモード 2 セクタを書き込むことはできません。</value>
+  </data>
+    <data name="Found_Aaru_Metadata_block_at_position_0" xml:space="preserve">
+    <value>位置 {0} に Aaru メタデータブロックが見つかりました</value>
+  </data>
+    <data name="Exception_0_processing_Aaru_Metadata_block" xml:space="preserve">
+    <value>Aaru メタデータブロックの処理中に例外 {0} が発生しました</value>
+  </data>
+    <data name="Writing_Aaru_Metadata_block_to_position_0" xml:space="preserve">
+    <value>位置 {0} に Aaru メタデータブロックを書き込み中</value>
+  </data>
+    <data name="A2R_Name" xml:space="preserve">
+    <value>A2R</value>
+  </data>
+    <data name="Invalid_block_size" xml:space="preserve">
+        <value>ブロックサイズが無効です。</value>
+    </data>
+    <data name="Invalid_value_for_dynamic_option" xml:space="preserve">
+        <value>動的オプションの値が無効です。</value>
+    </data>
+    <data name="Block_size_too_small_for_number_of_sectors" xml:space="preserve">
+        <value>セクタ数に対してブロックサイズが小さすぎます、より大きな値を試してください。</value>
+    </data>
+    <data name="Create_a_dynamic_image" xml:space="preserve">
+        <value>動的イメージを作成します（空のセクタは無視されます）</value>
+    </data>
+    <data name="Vhd_Block_size_Must_be_a_power_of_2" xml:space="preserve">
+        <value>ブロックサイズ: 2 のべき乗である必要があります。VirtualPC がサポートするのは 2MiB と 512KiB のみです</value>
+    </data>
+    <data name="Negative_sectors_are_not_supported" xml:space="preserve">
+        <value>負のセクタはサポートされていません。</value>
+    </data>
+    <data name="Overflow_sectors_are_not_supported" xml:space="preserve">
+        <value>オーバーフローセクタはサポートされていません。</value>
+    </data>
+    <data name="HxCStream_Name" xml:space="preserve">
+        <value>HxCStream</value>
+    </data>
+    <data name="UltraISO_disc_image" xml:space="preserve">
+        <value>UltraISO ディスクイメージ</value>
+    </data>
+    <data name="PowerISO_disc_image" xml:space="preserve">
+        <value>PowerISO ディスクイメージ</value>
+    </data>
+    <data name="Easy_CD_Creator_disc_image" xml:space="preserve">
+        <value>Easy CD Creator ディスクイメージ</value>
+    </data>
+    <data name="WinOnCD_disc_image" xml:space="preserve">
+        <value>WinOnCD ディスクイメージ</value>
+    </data>
+    <data name="Redumper_Name" xml:space="preserve">
+        <value>Redumper 生DVDダンプ</value>
+    </data>
+    <data name="Redumper_disc_image" xml:space="preserve">
+        <value>Redumper 生DVDディスクイメージ</value>
+    </data>
+    <data name="Ewf_Name" xml:space="preserve">
+        <value>Expert Witness Format（EWF）</value>
+    </data>
+    <data name="Ewf_Identify_Signature_0" xml:space="preserve">
+        <value>署名: {0}</value>
+    </data>
+    <data name="MagicIso_disc_image" xml:space="preserve">
+        <value>MagicISO UIF ディスクイメージ</value>
+    </data>
+    <data name="MagicIso_bbis_signature_not_found" xml:space="preserve">
+        <value>MagicISO UIF フッター署名が見つかりません。</value>
+    </data>
+    <data name="MagicIso_blhr_signature_not_found" xml:space="preserve">
+        <value>MagicISO UIF BLHR ブロックリストヘッダーが見つかりません。</value>
+    </data>
+    <data name="MagicIso_password_protected_images_are_not_supported" xml:space="preserve">
+        <value>パスワードで保護された MagicISO UIF イメージはサポートされていません。</value>
+    </data>
+    <data name="MagicIso_unsupported_image_type_0" xml:space="preserve">
+        <value>MagicISO UIF イメージタイプ {0} はサポートされていません。</value>
+    </data>
+    <data name="MagicIso_unsupported_block_type_0" xml:space="preserve">
+        <value>MagicISO UIF ブロックタイプ {0} はサポートされていません。</value>
+    </data>
+    <data name="MagicIso_NRG_trailer_not_found" xml:space="preserve">
+        <value>MagicISO UIF イメージ内に NRG トレーラーアンカーが見つかりませんでした。</value>
+    </data>
+    <data name="MagicIso_NRG_trailer_has_no_tracks" xml:space="preserve">
+        <value>MagicISO UIF イメージに埋め込まれた NRG トレーラーにはトラックがありません。</value>
+    </data>
+    <data name="Verifying_NDIF_image_CRC" xml:space="preserve">
+        <value>[slateblue1]NDIF イメージの CRC を検証しています…[/]</value>
+    </data>
+    <data name="NDIF_CRC_mismatch_expected_0_got_1" xml:space="preserve">
+        <value>NDIF イメージの CRC が一致しません: 期待値 0x{0:X7}, 実際 0x{1:X7}</value>
+    </data>
+    <data name="TheDuplicator_Name" xml:space="preserve">
+        <value>The Duplicator ディスクイメージ</value>
+    </data>
+    <data name="Detected_TheDuplicator_image_with_CHS_equals_0_1_2" xml:space="preserve">
+        <value>C/H/S = {0}/{1}/{2} の The Duplicator イメージを検出しました。</value>
+    </data>
+    <data name="TheDuplicator_header_version_0_media_1_unknown_2" xml:space="preserve">
+        <value>The Duplicator ヘッダー: バージョン={0}, メディア={1}, 不明={2}。</value>
+    </data>
+    <data name="TheDuplicator_cylinder_0_flags_1_start_2_cksum_3_filler_4" xml:space="preserve">
+        <value>The Duplicator シリンダー {0}: フラグ=0x{1:X4}, 開始=0x{2:X4}, チェックサム=0x{3:X4}, フィラー=0x{4:X2}。</value>
+    </data>
+    <data name="Qrst_Name" xml:space="preserve">
+        <value>Quick Release Sector Transfer ディスクイメージ</value>
+    </data>
+    <data name="Detected_QRST_image_with_CHS_equals_0_1_2" xml:space="preserve">
+        <value>C/H/S = {0}/{1}/{2} の QRST イメージを検出しました。</value>
+    </data>
+    <data name="Qrst_V5_images_are_not_supported" xml:space="preserve">
+        <value>QRST V5（PKWARE 圧縮）イメージはサポートされていません。</value>
+    </data>
+    <data name="Qrst_V5_requires_native_decompressor" xml:space="preserve">
+        <value>QRST V5（PKWARE 圧縮）イメージにはネイティブのデコンプレッションライブラリが必要です。</value>
+    </data>
+    <data name="Qrst_V5_decompression_yielded_incomplete_data" xml:space="preserve">
+        <value>QRST V5 のデコンプレッションで不完全なデータが生成されました。</value>
+    </data>
+    <data name="Qrst_track_decompression_yielded_incomplete_data" xml:space="preserve">
+        <value>QRST トラックのデコンプレッションで不完全なデータが生成されました。</value>
+    </data>
+    <data name="Invalid_DPM" xml:space="preserve">
+        <value>データ位置測定が無効です。</value>
+    </data>
+    <data name="CSO_ZSO_Name" xml:space="preserve">
+        <value>CSO/ZSO 圧縮ディスクイメージ</value>
+    </data>
+    <data name="CSO_Name" xml:space="preserve">
+        <value>Deflate 圧縮 ISO9660（CSO）</value>
+    </data>
+    <data name="CSO_Format" xml:space="preserve">
+        <value>BOOSTER の圧縮 ISO（CSO）</value>
+    </data>
+    <data name="ZSO_Name" xml:space="preserve">
+        <value>Lz4 圧縮 ISO9660（ZSO）</value>
+    </data>
+    <data name="ZSO_Format" xml:space="preserve">
+        <value>codestation の圧縮 ISO（ZSO）</value>
+    </data>
+    <data name="Hidden_track_must_be_same_type_as_first_track" xml:space="preserve">
+    <value>隠しトラックは、CUEシートに保存する最初のトラックと同じタイプでなければなりません</value>
+  </data>
+    <data name="Hidden_track_must_be_followed_by_first_track" xml:space="preserve">
+    <value>隠しトラックは、最初のセッションの最初のトラックにすぐ続かなければなりません</value>
+  </data>
+  <data name="Hidden_track_must_start_at_first_sector" xml:space="preserve">
+    <value>隠しトラックはディスクの最初のセクタで開始する必要があります</value>
+  </data>
+    <data name="Found_hidden_track_of_0_sectors_before_first_track" xml:space="preserve">
+    <value>最初のトラックの前に{0}セクタの隠しトラックが見つかりました</value>
+  </data>
+    <data name="Backing_filename_is_outside_the_header" xml:space="preserve">
+    <value>バックアップファイル名がイメージヘッダーの外です</value>
+  </data>
+    <data name="Backing_filename_is_too_long" xml:space="preserve">
+    <value>バックアップファイル名が長すぎます</value>
+  </data>
+    <data name="Cannot_find_backing_file_0" xml:space="preserve">
+    <value>バックアップファイル {0} が見つかりません</value>
+  </data>
+    <data name="Error_0_opening_backing_file_1" xml:space="preserve">
+    <value>エラー{0} バックアップファイル {1} を開く際に発生しました</value>
+  </data>
+    <data name="Too_many_nested_backing_files" xml:space="preserve">
+    <value>バックアップファイルが多すぎて入れ子になっており、ループしている可能性があります</value>
+  </data>
+    <data name="Backing_file_0" xml:space="preserve">
+    <value>バックアップファイル: {0}</value>
+  </data>
+    <data name="Backing_file_format_not_recognized_reading_as_raw" xml:space="preserve">
+    <value>バックアップファイル形式が認識できません。RAWとして読み取ります</value>
+  </data>
+    <data name="Header_extension_too_large" xml:space="preserve">
+    <value>ヘッダー拡張が大きすぎます</value>
+  </data>
+    <data name="Backing_format_name_too_long" xml:space="preserve">
+    <value>バックアップ形式名が長すぎます</value>
+  </data>
+    <data name="Backing_format_0" xml:space="preserve">
+    <value>バックアップ形式: {0}</value>
+  </data>
+    <data name="Track_0_starts_at_1_after_the_lead_out_at_2" xml:space="preserve">
+    <value>トラック{0}はセクタ{1}で開始し、リードアウト後のセクタ{2}です。ディスクがCD仕様に従っていないため、可能な限りデータを復元します</value>
+  </data>
+    <data name="Track_0_has_no_data_in_the_image_ignoring_it" xml:space="preserve">
+    <value>トラック{0}にはイメージ内にデータがなく、無視します。</value>
+  </data>
+    <data name="Track_0_goes_past_the_end_of_the_image_truncating_it_to_1" xml:space="preserve">
+    <value>トラック{0}がイメージの末端を超えているため、{1}セクタに切り詰めます。</value>
+  </data>
+    <data name="Session_0_repeats_track_1_ignoring_it" xml:space="preserve">
+    <value>セッション{0}がトラック{1}を繰り返しています。ディスクがCD仕様に従っていないため、繰り返しのトラックを無視します。</value>
+  </data>
+    <data name="Track_0_is_shorter_than_its_indexes_image_only_holds_1_sectors" xml:space="preserve">
+    <value>トラック{0}はインデックスより短く、イメージには{1}セクタしか含まれていません。ディスクがCD仕様に従っていません。</value>
+  </data>
+    <data name="Track_0_goes_past_the_lead_out_extending_it_to_1" xml:space="preserve">
+    <value>トラック{0}がリードアウトを超えているため、{1}セクタに拡張します。</value>
+  </data>
+    <data name="Data_files_are_shorter_than_the_header_says" xml:space="preserve">
+    <value>データファイルはヘッダーが示す長さより短いです。</value>
+  </data>
+    <data name="Aff_Name" xml:space="preserve">
+    <value>Advanced Forensic Format (AFF)</value>
+  </data>
+    <data name="Aff_Image_does_not_declare_a_page_size" xml:space="preserve">
+    <value>イメージにページサイズが宣言されていません。</value>
+  </data>
+    <data name="Aff_Cannot_decompress_page" xml:space="preserve">
+    <value>ページを解凍できません。</value>
+  </data>
+    <data name="Aff_Unknown_page_compression_0" xml:space="preserve">
+    <value>不明なページ圧縮アルゴリズム 0x{0:X2}です。</value>
+  </data>
+    <data name="Aff_Cannot_find_raw_data_file_0" xml:space="preserve">
+    <value>生データファイル {0} が見つかりません。</value>
+  </data>
+    <data name="Forensic_case_number_0" xml:space="preserve">
+    <value>ケース番号: {0}</value>
+  </data>
+    <data name="Aff4_Name" xml:space="preserve">
+    <value>Advanced Forensic Format 4 (AFF4)</value>
+  </data>
+    <data name="Aff4_Cannot_decompress_chunk" xml:space="preserve">
+    <value>チャンクを解凍できません。</value>
+  </data>
+    <data name="Aff4_Cannot_read_chunk_0" xml:space="preserve">
+    <value>チャンク {0} を読み取れません。</value>
+  </data>
+    <data name="Aff4_Cannot_parse_metadata" xml:space="preserve">
+    <value>コンテナのメタデータを解析できません。</value>
+  </data>
+    <data name="Aff4_Container_does_not_hold_a_disk_image" xml:space="preserve">
+    <value>コンテナにディスクイメージが含まれていません。</value>
+  </data>
+    <data name="Aff4_Cannot_read_map_0" xml:space="preserve">
+    <value>マップ {0} を読み取れません。</value>
+  </data>
+    <data name="Aff4_Stream_0_is_not_in_this_container" xml:space="preserve">
+    <value>ストリーム {0} はこのコンテナにありません, 複数のコンテナにまたがるイメージはサポートされていません。</value>
+  </data>
+    <data name="Aff4_Unknown_compression_method_0" xml:space="preserve">
+    <value>不明な圧縮方式 {0}。</value>
+  </data>
+    <data name="Forensic_case_name_0" xml:space="preserve">
+    <value>ケース名: {0}</value>
+  </data>
+    <data name="Forensic_examiner_0" xml:space="preserve">
+    <value>検査官: {0}</value>
+  </data>
+    <data name="Forensic_evidence_number_0" xml:space="preserve">
+    <value>証拠番号: {0}</value>
+  </data>
+</root>

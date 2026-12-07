@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Button.Save" xml:space="preserve">
+        <value>保存</value>
+    </data>
+    <data name="Button.Cancel" xml:space="preserve">
+        <value>キャンセル</value>
+    </data>
+    <data name="Header.Basic_Information" xml:space="preserve">
+        <value>基本情報</value>
+    </data>
+    <data name="Header.General_Information" xml:space="preserve">
+        <value>一般情報</value>
+    </data>
+    <data name="Label.Name" xml:space="preserve">
+        <value>名前:</value>
+    </data>
+    <data name="Watermark.Enter_name" xml:space="preserve">
+        <value>名前を入力...</value>
+    </data>
+    <data name="Label.Version" xml:space="preserve">
+        <value>バージョン:</value>
+    </data>
+    <data name="Watermark.Enter_version" xml:space="preserve">
+        <value>バージョンを入力...</value>
+    </data>
+    <data name="Label.Release_type" xml:space="preserve">
+        <value>リリースタイプ:</value>
+    </data>
+    <data name="Placeholder.Select_release_type" xml:space="preserve">
+        <value>リリースタイプを選択...</value>
+    </data>
+    <data name="Label.Release_Date" xml:space="preserve">
+        <value>発売日:</value>
+    </data>
+    <data name="Label.Part_Number" xml:space="preserve">
+        <value>部品番号:</value>
+    </data>
+    <data name="Watermark.Enter_part_number" xml:space="preserve">
+        <value>部品番号を入力...</value>
+    </data>
+    <data name="Label.Serial_Number" xml:space="preserve">
+        <value>シリアル番号:</value>
+    </data>
+    <data name="Watermark.Enter_serial_number" xml:space="preserve">
+        <value>シリアル番号を入力...</value>
+    </data>
+    <data name="Header.People_and_Organizations" xml:space="preserve">
+        <value>人物と組織</value>
+    </data>
+    <data name="Header.Developers" xml:space="preserve">
+        <value>開発者</value>
+    </data>
+    <data name="Button.Add_Developer" xml:space="preserve">
+        <value>+ 開発者を追加</value>
+    </data>
+    <data name="Button.Remove" xml:space="preserve">
+        <value>削除</value>
+    </data>
+    <data name="Watermark.Enter_developer_name" xml:space="preserve">
+        <value>開発者名を入力...</value>
+    </data>
+    <data name="Header.Publishers" xml:space="preserve">
+        <value>出版社</value>
+    </data>
+    <data name="Button.Add_Publisher" xml:space="preserve">
+        <value>+ 出版社を追加</value>
+    </data>
+    <data name="Watermark.Enter_publisher_name" xml:space="preserve">
+        <value>出版社名を入力...</value>
+    </data>
+    <data name="Header.Authors" xml:space="preserve">
+        <value>作者</value>
+    </data>
+    <data name="Button.Add_Author" xml:space="preserve">
+        <value>+ 作者を追加</value>
+    </data>
+    <data name="Watermark.Enter_author_name" xml:space="preserve">
+        <value>作者名を入力...</value>
+    </data>
+    <data name="Header.Performers" xml:space="preserve">
+        <value>パフォーマー</value>
+    </data>
+    <data name="Button.Add_Performer" xml:space="preserve">
+        <value>+ パフォーマーを追加</value>
+    </data>
+    <data name="Watermark.Enter_performer_name" xml:space="preserve">
+        <value>パフォーマー名を入力...</value>
+    </data>
+    <data name="Header.Classification" xml:space="preserve">
+        <value>分類</value>
+    </data>
+    <data name="Header.Keywords" xml:space="preserve">
+        <value>キーワード</value>
+    </data>
+    <data name="Button.Add_Keyword" xml:space="preserve">
+        <value>+ キーワードを追加</value>
+    </data>
+    <data name="Watermark.Enter_keyword" xml:space="preserve">
+        <value>キーワードを入力...</value>
+    </data>
+    <data name="Header.Categories" xml:space="preserve">
+        <value>カテゴリ</value>
+    </data>
+    <data name="Button.Add_Category" xml:space="preserve">
+        <value>+ カテゴリを追加</value>
+    </data>
+    <data name="Watermark.Enter_category" xml:space="preserve">
+        <value>カテゴリを入力...</value>
+    </data>
+    <data name="Header.Subcategories" xml:space="preserve">
+        <value>サブカテゴリ</value>
+    </data>
+    <data name="Button.Add_Subcategory" xml:space="preserve">
+        <value>+ サブカテゴリを追加</value>
+    </data>
+    <data name="Watermark.Enter_subcategory" xml:space="preserve">
+        <value>サブカテゴリを入力...</value>
+    </data>
+    <data name="Header.Systems" xml:space="preserve">
+        <value>システム</value>
+    </data>
+    <data name="Button.Add_System" xml:space="preserve">
+        <value>+ システムを追加</value>
+    </data>
+    <data name="Watermark.Enter_system" xml:space="preserve">
+        <value>システムを入力...</value>
+    </data>
+    <data name="Header.Technical_Details" xml:space="preserve">
+        <value>技術的詳細</value>
+    </data>
+    <data name="Header.Languages" xml:space="preserve">
+        <value>言語</value>
+    </data>
+    <data name="Button.Add" xml:space="preserve">
+        <value>追加</value>
+    </data>
+    <data name="Placeholder.Select_language_to_add" xml:space="preserve">
+        <value>追加する言語を選択...</value>
+    </data>
+    <data name="Header.Architectures" xml:space="preserve">
+        <value>アーキテクチャ</value>
+    </data>
+    <data name="Placeholder.Select_architecture_to_add" xml:space="preserve">
+        <value>追加するアーキテクチャを選択...</value>
+    </data>
+    <data name="Header.Required_Operating_Systems" xml:space="preserve">
+        <value>必要なオペレーティングシステム</value>
+    </data>
+    <data name="Button.Add_Operating_System" xml:space="preserve">
+        <value>+ オペレーティングシステムを追加</value>
+    </data>
+    <data name="Label.OS_Name" xml:space="preserve">
+        <value>OS名:</value>
+    </data>
+    <data name="Watermark.Enter_OS_name" xml:space="preserve">
+        <value>OS名を入力...</value>
+    </data>
+    <data name="Label.OS_Versions" xml:space="preserve">
+        <value>バージョン:</value>
+    </data>
+    <data name="Button.Add_Version" xml:space="preserve">
+        <value>+ バージョンを追加</value>
+    </data>
+    <data name="Watermark.Enter_OS_version" xml:space="preserve">
+        <value>OSのバージョンを入力...</value>
+    </data>
+    <data name="Header.Barcodes" xml:space="preserve">
+        <value>バーコード</value>
+    </data>
+    <data name="Button.Add_Barcode" xml:space="preserve">
+        <value>+ バーコードを追加</value>
+    </data>
+    <data name="Button.Remove_Barcode" xml:space="preserve">
+        <value>バーコードを削除</value>
+    </data>
+    <data name="Label.Barcode_Type" xml:space="preserve">
+        <value>バーコードタイプ:</value>
+    </data>
+    <data name="Label.Value" xml:space="preserve">
+        <value>値:</value>
+    </data>
+    <data name="Watermark.Enter_barcode_value" xml:space="preserve">
+        <value>バーコードの値を入力してください...</value>
+    </data>
+    <data name="Header.Publications" xml:space="preserve">
+        <value>出版物</value>
+    </data>
+    <data name="Header.Magazines" xml:space="preserve">
+        <value>雑誌</value>
+    </data>
+    <data name="Button.Add_Magazine" xml:space="preserve">
+        <value>+ 雑誌を追加</value>
+    </data>
+    <data name="Label.Editorial" xml:space="preserve">
+        <value>編集者:</value>
+    </data>
+    <data name="Label.Number" xml:space="preserve">
+        <value>番号:</value>
+    </data>
+    <data name="Label.Pages" xml:space="preserve">
+        <value>ページ数:</value>
+    </data>
+    <data name="Header.Books" xml:space="preserve">
+        <value>書籍</value>
+    </data>
+    <data name="Button.Add_Book" xml:space="preserve">
+        <value>+ 書籍を追加</value>
+    </data>
+    <data name="Label.Author" xml:space="preserve">
+        <value>著者:</value>
+    </data>
+    <data name="Header.User_Manuals" xml:space="preserve">
+        <value>ユーザーマニュアル</value>
+    </data>
+    <data name="Button.Add_User_Manual" xml:space="preserve">
+        <value>+ ユーザーマニュアルを追加</value>
+    </data>
+    <data name="Label.Page_Size" xml:space="preserve">
+        <value>ページサイズ:</value>
+    </data>
+    <data name="Header.Media" xml:space="preserve">
+        <value>メディア</value>
+    </data>
+    <data name="Header.Optical_Discs" xml:space="preserve">
+        <value>光学ディスク</value>
+    </data>
+    <data name="Button.Add_Optical_Disc" xml:space="preserve">
+        <value>+ 光学ディスクを追加</value>
+    </data>
+    <data name="Label.Disc_Type" xml:space="preserve">
+        <value>ディスクタイプ:</value>
+    </data>
+    <data name="Label.Disc_SubType" xml:space="preserve">
+        <value>ディスクサブタイプ:</value>
+    </data>
+    <data name="Header.Block_Media" xml:space="preserve">
+        <value>ブロックメディア</value>
+    </data>
+    <data name="Button.Add_Block_Media" xml:space="preserve">
+        <value>+ ブロックメディアを追加</value>
+    </data>
+    <data name="Label.Manufacturer" xml:space="preserve">
+        <value>メーカー:</value>
+    </data>
+    <data name="Label.Serial" xml:space="preserve">
+        <value>シリアル番号:</value>
+    </data>
+    <data name="Label.Model" xml:space="preserve">
+        <value>モデル:</value>
+    </data>
+    <data name="Label.Firmware" xml:space="preserve">
+        <value>ファームウェア:</value>
+    </data>
+    <data name="Header.Linear_Media" xml:space="preserve">
+        <value>リニアメディア</value>
+    </data>
+    <data name="Button.Add_Linear_Media" xml:space="preserve">
+        <value>+ リニアメディアを追加</value>
+    </data>
+    <data name="Header.Audio_Media" xml:space="preserve">
+        <value>オーディオメディア</value>
+    </data>
+    <data name="Button.Add_Audio_Media" xml:space="preserve">
+        <value>+ オーディオメディアを追加</value>
+    </data>
+    <data name="Header.Hardware" xml:space="preserve">
+        <value>ハードウェア</value>
+    </data>
+    <data name="Header.PCI_Cards" xml:space="preserve">
+        <value>PCIカード</value>
+    </data>
+    <data name="Button.Add_PCI_Card" xml:space="preserve">
+        <value>+ PCI カードを追加</value>
+    </data>
+    <data name="Label.Vendor_ID" xml:space="preserve">
+        <value>ベンダー ID:</value>
+    </data>
+    <data name="Label.Device_ID" xml:space="preserve">
+        <value>デバイス ID:</value>
+    </data>
+    <data name="Header.Advertisements" xml:space="preserve">
+        <value>広告</value>
+    </data>
+    <data name="Button.Add_Advertisement" xml:space="preserve">
+        <value>+ 広告を追加</value>
+    </data>
+    <data name="Label.Product" xml:space="preserve">
+        <value>製品:</value>
+    </data>
+    <data name="Title.Create_Metadata" xml:space="preserve">
+        <value>メタデータ作成</value>
+    </data>
+    <data name="Title.Edit_Metadata" xml:space="preserve">
+        <value>メタデータ編集</value>
+    </data>
+    <data name="Error.Loading_metadata" xml:space="preserve">
+        <value>メタデータのロード中にエラーが発生しました: {0}</value>
+    </data>
+    <data name="Dialog.Save_Metadata_File" xml:space="preserve">
+        <value>メタデータファイルを保存</value>
+    </data>
+    <data name="FileType.JSON" xml:space="preserve">
+        <value>JSON</value>
+    </data>
+    <data name="Title.Success" xml:space="preserve">
+        <value>成功</value>
+    </data>
+    <data name="Message.Metadata_saved_successfully" xml:space="preserve">
+        <value>メタデータが正常に保存されました</value>
+    </data>
+    <data name="Error.Saving_metadata" xml:space="preserve">
+        <value>メタデータの保存中にエラーが発生しました: {0}</value>
+    </data>
+</root>

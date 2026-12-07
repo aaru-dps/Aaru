@@ -1,0 +1,4064 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Boot_Block" xml:space="preserve">
+    <value>ブートブロック:</value>
+  </data>
+    <data name="Boot_block_is_in_new_format" xml:space="preserve">
+    <value>ブートブロックは新しい形式です。</value>
+  </data>
+    <data name="Boot_block_should_be_executed" xml:space="preserve">
+    <value>ブートブロックを実行する必要があります。</value>
+  </data>
+    <data name="System_heap_will_be_extended_by_0_bytes_and_a_1_fraction_of_the_available_RAM" xml:space="preserve">
+    <value>システムヒープは {0} バイトと、利用可能な RAM の {1} 部分で拡張されます</value>
+  </data>
+    <data name="Allocate_secondary_sound_buffer_at_boot" xml:space="preserve">
+    <value>起動時にセカンダリサウンドバッファを割り当てる。</value>
+  </data>
+    <data name="Allocate_secondary_sound_and_video_buffers_at_boot" xml:space="preserve">
+    <value>起動時にセカンダリのサウンドおよびビデオバッファを割り当てる。</value>
+  </data>
+    <data name="System_filename_0" xml:space="preserve">
+    <value>システムファイル名: {0}</value>
+  </data>
+    <data name="Finder_filename_0" xml:space="preserve">
+    <value>Finder ファイル名: {0}</value>
+  </data>
+    <data name="Debugger_filename_0" xml:space="preserve">
+    <value>デバッガー ファイル名: {0}</value>
+  </data>
+    <data name="Disassembler_filename_0" xml:space="preserve">
+    <value>逆アセンブラ ファイル名: {0}</value>
+  </data>
+    <data name="Startup_screen_filename_0" xml:space="preserve">
+    <value>スタートアップ画面ファイル名: {0}</value>
+  </data>
+    <data name="First_program_to_execute_at_boot_0" xml:space="preserve">
+    <value>起動時に実行する最初のプログラム: {0}</value>
+  </data>
+    <data name="Clipboard_filename_0" xml:space="preserve">
+    <value>クリップボード ファイル名: {0}</value>
+  </data>
+    <data name="Maximum_opened_files_0" xml:space="preserve">
+    <value>最大オープンファイル数: {0}</value>
+  </data>
+    <data name="Event_queue_size_0" xml:space="preserve">
+    <value>イベントキューサイズ: {0}</value>
+  </data>
+    <data name="Heap_size_with_128KiB_of_RAM_0_bytes" xml:space="preserve">
+    <value>128 KiB の RAM 時のヒープサイズ: {0} バイト</value>
+  </data>
+    <data name="Heap_size_with_256KiB_of_RAM_0_bytes" xml:space="preserve">
+    <value>256 KiB の RAM 時のヒープサイズ: {0} バイト</value>
+  </data>
+    <data name="Heap_size_with_512KiB_of_RAM_or_more_0_bytes" xml:space="preserve">
+    <value>512 KiB 以上の RAM 時のヒープサイズ: {0} バイト</value>
+  </data>
+    <data name="AppleDOS_Name" xml:space="preserve">
+    <value>Apple DOS ファイルシステム</value>
+  </data>
+    <data name="Catalog_starts_at_sector_0_of_track_1" xml:space="preserve">
+    <value>カタログはトラック {1} のセクタ {0} に開始します</value>
+  </data>
+    <data name="File_system_initialized_by_DOS_release_0" xml:space="preserve">
+    <value>ファイルシステムは DOS リリース {0} で初期化されました</value>
+  </data>
+    <data name="Disk_volume_number_0" xml:space="preserve">
+    <value>ディスクボリューム番号 {0}</value>
+  </data>
+    <data name="Sectors_allocated_at_most_in_track_0" xml:space="preserve">
+    <value>トラック {0} に最大割り当てられるセクタ数</value>
+  </data>
+    <data name="_0_tracks_in_volume" xml:space="preserve">
+    <value>{0} トラックがボリュームにあります</value>
+  </data>
+    <data name="_0_sectors_per_track" xml:space="preserve">
+    <value>トラックあたり {0} セクタ。</value>
+  </data>
+    <data name="_0_bytes_per_sector" xml:space="preserve">
+    <value>セクタあたり {0} バイト。</value>
+  </data>
+    <data name="Track_allocation_is_forward" xml:space="preserve">
+    <value>トラック割り当ては前方です</value>
+  </data>
+    <data name="Track_allocation_is_reverse" xml:space="preserve">
+    <value>トラック割り当ては逆方向です</value>
+  </data>
+    <data name="Incorrect_device_size" xml:space="preserve">
+    <value>デバイスサイズが正しくありません。</value>
+  </data>
+    <data name="Partitions_are_not_supported" xml:space="preserve">
+    <value>パーティションはサポートされていません。</value>
+  </data>
+    <data name="Incorrect_sector_size" xml:space="preserve">
+    <value>セクタサイズが正しくありません。</value>
+  </data>
+    <data name="Unable_to_read_catalog" xml:space="preserve">
+    <value>カタログを読み取れません。</value>
+  </data>
+    <data name="Unable_cache_all_files" xml:space="preserve">
+    <value>すべてのファイルをキャッシュできません。</value>
+  </data>
+    <data name="Name_Apple_Hierarchical_File_System" xml:space="preserve">
+    <value>Apple 階層型ファイルシステム</value>
+  </data>
+    <data name="HFS_uses_512_bytes_sector_while_device_uses_2048_bytes_sector" xml:space="preserve">
+    <value>HFS は 1 セクタあたり 512 バイトを使用しますが、デバイスは 1 セクタあたり 2048 バイトを使用しています。</value>
+  </data>
+    <data name="Master_Directory_Block" xml:space="preserve">
+    <value>マスターディレクトリブロック:</value>
+  </data>
+    <data name="Creation_date_0" xml:space="preserve">
+    <value>作成日: {0}</value>
+  </data>
+    <data name="Last_modification_date_0" xml:space="preserve">
+    <value>最終更新日: {0}</value>
+  </data>
+    <data name="Last_backup_date_0" xml:space="preserve">
+    <value>最終バックアップ日: {0}</value>
+  </data>
+    <data name="Backup_sequence_number_0" xml:space="preserve">
+    <value>バックアップシーケンス番号: {0}</value>
+  </data>
+    <data name="Volume_has_never_been_backed_up" xml:space="preserve">
+    <value>ボリュームは一度もバックアップされていません</value>
+  </data>
+    <data name="Volume_is_locked_by_hardware" xml:space="preserve">
+    <value>ボリュームがハードウェアにロックされています。</value>
+  </data>
+    <data name="Volume_was_unmonted" xml:space="preserve">
+    <value>ボリュームがアンマウントされました。</value>
+  </data>
+    <data name="Volume_is_mounted" xml:space="preserve">
+    <value>ボリュームはマウントされています。</value>
+  </data>
+    <data name="Volume_has_spared_bad_blocks" xml:space="preserve">
+    <value>ボリュームには予備の不良ブロックがあります。</value>
+  </data>
+    <data name="Volume_does_not_need_cache" xml:space="preserve">
+    <value>ボリュームはキャッシュを必要としません。</value>
+  </data>
+    <data name="Boot_volume_is_inconsistent" xml:space="preserve">
+    <value>起動ボリュームに矛盾があります。</value>
+  </data>
+    <data name="There_are_reused_CNIDs" xml:space="preserve">
+    <value>再利用された CNID が存在します。</value>
+  </data>
+    <data name="Volume_is_journaled" xml:space="preserve">
+    <value>ボリュームはジャーナリングされています。</value>
+  </data>
+    <data name="Volume_is_seriously_inconsistent" xml:space="preserve">
+    <value>ボリュームに深刻な不整合があります。</value>
+  </data>
+    <data name="Volume_is_locked_by_software" xml:space="preserve">
+    <value>ボリュームがソフトウェアにロックされています。</value>
+  </data>
+    <data name="_0_directories_in_root_directory" xml:space="preserve">
+    <value>ルートディレクトリに {0} 個のディレクトリ</value>
+  </data>
+    <data name="_0_directories_in_volume" xml:space="preserve">
+    <value>ボリューム内に {0} 個のディレクトリ</value>
+  </data>
+    <data name="Volume_write_count_0" xml:space="preserve">
+    <value>ボリューム書き込み回数: {0}</value>
+  </data>
+    <data name="Volume_bitmap_starting_sector_in_512_bytes_0" xml:space="preserve">
+    <value>ボリュームビットマップ開始セクタ（512 バイト単位）: {0}</value>
+  </data>
+    <data name="Next_allocation_block_0" xml:space="preserve">
+    <value>次の割り当てブロック: {0}。</value>
+  </data>
+    <data name="_0_volume_allocation_blocks" xml:space="preserve">
+    <value>{0} ボリューム割り当てブロック。</value>
+  </data>
+    <data name="_0_bytes_per_allocation_block" xml:space="preserve">
+    <value>1 割り当てブロックあたり {0} バイト。</value>
+  </data>
+    <data name="_0_bytes_to_allocate_when_extending_a_file" xml:space="preserve">
+    <value>ファイルを拡張する際に割り当てるバイト数: {0}。</value>
+  </data>
+    <data name="_0_bytes_to_allocate_when_extending_a_Extents_B_Tree" xml:space="preserve">
+    <value>Extents B-Tree を拡張する際に割り当てるバイト数: {0}。</value>
+  </data>
+    <data name="_0_bytes_to_allocate_when_extending_a_Catalog_B_Tree" xml:space="preserve">
+    <value>{0} バイトを割り当てる (Catalog B-Tree 拡張時)。</value>
+  </data>
+    <data name="Sector_of_first_allocation_block_0" xml:space="preserve">
+    <value>最初の割り当てブロックのセクタ: {0}</value>
+  </data>
+    <data name="Next_unused_CNID_0" xml:space="preserve">
+    <value>次の未使用 CNID: {0}</value>
+  </data>
+    <data name="_0_unused_allocation_blocks" xml:space="preserve">
+    <value>{0} 個の未使用割り当てブロック。</value>
+  </data>
+    <data name="_0_bytes_in_the_Extents_B_Tree" xml:space="preserve">
+    <value>Extents B-Tree に {0} バイト</value>
+  </data>
+    <data name="_0_bytes_in_the_Catalog_B_Tree" xml:space="preserve">
+    <value>Catalog B-Tree に {0} バイト</value>
+  </data>
+    <data name="Volume_name_0" xml:space="preserve">
+    <value>[slateblue1]ボリューム名:[/] [rosybrown]{0}[/]</value>
+  </data>
+    <data name="Finder_info" xml:space="preserve">
+    <value>Finder 情報:</value>
+  </data>
+    <data name="CNID_of_bootable_system_directory_0" xml:space="preserve">
+    <value>起動可能システムディレクトリの CNID: {0}</value>
+  </data>
+    <data name="CNID_of_first_run_application_directory_0" xml:space="preserve">
+    <value>最初に実行されるアプリケーションディレクトリの CNID: {0}</value>
+  </data>
+    <data name="CNID_of_previously_opened_directory_0" xml:space="preserve">
+    <value>以前に開いたディレクトリの CNID: {0}</value>
+  </data>
+    <data name="CNID_of_bootable_Mac_OS_8_or_9_directory_0" xml:space="preserve">
+    <value>起動可能な Mac OS 8 または 9 ディレクトリの CNID: {0}</value>
+  </data>
+    <data name="CNID_of_bootable_Mac_OS_X_directory_0" xml:space="preserve">
+    <value>起動可能な Mac OS X ディレクトリの CNID: {0}</value>
+  </data>
+    <data name="Mac_OS_X_Volume_ID_0_1" xml:space="preserve">
+    <value>Mac OS X ボリューム ID: {0:X8}{1:X8}</value>
+  </data>
+    <data name="Volume_wraps_a_HFS_Plus_volume" xml:space="preserve">
+    <value>ボリュームは HFS+ ボリュームをラップしています。</value>
+  </data>
+    <data name="Starting_block_of_the_HFS_Plus_volume_0" xml:space="preserve">
+    <value>HFS+ ボリュームの開始ブロック: {0}</value>
+  </data>
+    <data name="Allocations_blocks_of_the_HFS_Plus_volume_0" xml:space="preserve">
+    <value>HFS+ ボリュームの割り当てブロック数: {0}</value>
+  </data>
+    <data name="_0_blocks_in_volume_cache" xml:space="preserve">
+    <value>ボリュームキャッシュ内に {0} ブロック</value>
+  </data>
+    <data name="_0_blocks_in_volume_bitmap_cache" xml:space="preserve">
+    <value>ボリュームビットマップキャッシュ内に {0} ブロック</value>
+  </data>
+    <data name="_0_blocks_in_volume_common_cache" xml:space="preserve">
+    <value>ボリューム共通キャッシュ内に {0} ブロック</value>
+  </data>
+    <data name="Volume_is_bootable" xml:space="preserve">
+    <value>ボリュームは起動可能です。</value>
+  </data>
+    <data name="Volume_is_not_bootable" xml:space="preserve">
+    <value>ボリュームは起動不可能です。</value>
+  </data>
+    <data name="File_truncated_at_block_0" xml:space="preserve">
+    <value>ブロック {0} でファイルが切り詰められました</value>
+  </data>
+    <data name="AppleMFS_Name" xml:space="preserve">
+    <value>Apple Macintosh ファイルシステム</value>
+  </data>
+    <data name="First_directory_sector_0" xml:space="preserve">
+    <value>最初のディレクトリセクタ: {0}</value>
+  </data>
+    <data name="_0_sectors_in_directory" xml:space="preserve">
+    <value>ディレクトリ内に {0} セクタがあります。</value>
+  </data>
+    <data name="Size_of_allocation_blocks_0_bytes" xml:space="preserve">
+    <value>割り当てブロックのサイズ: {0} バイト</value>
+  </data>
+    <data name="_0_bytes_to_allocate" xml:space="preserve">
+    <value>{0} バイトを割り当てます。</value>
+  </data>
+    <data name="First_allocation_block_number_two_starts_in_sector_0" xml:space="preserve">
+    <value>最初の割り当てブロック(#2)はセクタ {0} から開始します。</value>
+  </data>
+    <data name="Next_unused_file_number_0" xml:space="preserve">
+    <value>次の未使用ファイル番号: {0}</value>
+  </data>
+    <data name="CPM_Name" xml:space="preserve">
+    <value>CP/M ファイルシステム</value>
+  </data>
+    <data name="Found_Amstrad_superblock" xml:space="preserve">
+    <value>Amstrad のスーパーブロックが見つかりました。</value>
+  </data>
+    <data name="Found_CPM_86_hard_disk_superblock" xml:space="preserve">
+    <value>CP/M-86 ハードディスクのスーパーブロックが見つかりました。</value>
+  </data>
+    <data name="Found_CPM_86_floppy_identifier" xml:space="preserve">
+    <value>CP/M-86 フロッピー識別子が見つかりました。</value>
+  </data>
+    <data name="First_directory_block_seems_correct" xml:space="preserve">
+    <value>最初のディレクトリブロックは正しいようです。</value>
+  </data>
+    <data name="Trying_to_load_definitions" xml:space="preserve">
+    <value>定義を読み込んでいます。</value>
+  </data>
+    <data name="Trying_all_known_definitions" xml:space="preserve">
+    <value>既知のすべての定義を試しています。</value>
+  </data>
+    <data name="Trying_definition_0" xml:space="preserve">
+    <value>定義「{0}」を試しています</value>
+  </data>
+    <data name="Dont_know_how_to_handle_COLUMBIA_ordering_not_proceeding_with_this_definition" xml:space="preserve">
+    <value>COLUMBIA の順序処理方法が不明なため、この定義は進めません。</value>
+  </data>
+    <data name="Don_know_how_to_handle_EAGLE_ordering_not_proceeding_with_this_definition" xml:space="preserve">
+    <value>EAGLE の順序処理方法が不明なため、この定義は進めません。</value>
+  </data>
+    <data name="Unknown_order_type_0_not_proceeding_with_this_definition" xml:space="preserve">
+    <value>不明な順序タイプ「{0}」です。この定義は進めません。</value>
+  </data>
+    <data name="Definition_contains_EVEN_ODD_field_with_unknown_meaning_detection_may_be_wrong" xml:space="preserve">
+    <value>定義に EVEN-ODD フィールドが含まれていますが、意味が不明なため検出が誤っている可能性があります。</value>
+  </data>
+    <data name="Definition_0_has_a_correct_directory" xml:space="preserve">
+    <value>定義「{0}」は正しいディレクトリを持ちます</value>
+  </data>
+    <data name="Identified_as_0" xml:space="preserve">
+    <value>{0} と識別されました</value>
+  </data>
+    <data name="Volume_block_is_0_bytes" xml:space="preserve">
+    <value>ボリュームブロックは {0} バイトです</value>
+  </data>
+    <data name="Volume_contains_0_blocks_1_bytes" xml:space="preserve">
+    <value>ボリュームは {0} ブロック（{1} バイト）を含みます</value>
+  </data>
+    <data name="CPM_filesystem" xml:space="preserve">
+    <value>CP/M ファイルシステム</value>
+  </data>
+    <data name="Volume_contains_0_directory_entries" xml:space="preserve">
+    <value>ボリュームは {0} 個のディレクトリエントリを含みます</value>
+  </data>
+    <data name="Volume_reserves_0_sectors_for_system" xml:space="preserve">
+    <value>ボリュームはシステム用に {0} セクタを予約します</value>
+  </data>
+    <data name="Volume_reserves_1_tracks_0_sectors_for_system" xml:space="preserve">
+    <value>ボリュームはシステム用に {1} トラック（{0} セクタ）を予約します</value>
+  </data>
+    <data name="Side_zero_uses_0_one_software_interleaving" xml:space="preserve">
+    <value>サイド 0 はソフトウェアで {0}:1 のインタリーブを使用します</value>
+  </data>
+    <data name="Side_one_uses_0_one_software_interleaving" xml:space="preserve">
+    <value>サイド 1 はソフトウェアで {0}:1 のインタリーブを使用します</value>
+  </data>
+    <data name="Head_changes_after_each_whole_track" xml:space="preserve">
+    <value>ヘッドは各トラック全体の後に切り替わります</value>
+  </data>
+    <data name="Head_changes_after_whole_side" xml:space="preserve">
+    <value>ヘッドは側面全体の後に切り替わります</value>
+  </data>
+    <data name="Unknown_how_0_side_ordering_works" xml:space="preserve">
+    <value>{0} 側の順序がどのように機能するか不明です</value>
+  </data>
+    <data name="Device_uses_0_one_hardware_interleaving" xml:space="preserve">
+    <value>デバイスはハードウェアで {0}:1 のインタリーブを使用します</value>
+  </data>
+    <data name="Volume_label_0" xml:space="preserve">
+    <value>ボリュームラベル: {0}</value>
+  </data>
+    <data name="Volume_uses_standard_CPM_timestamps" xml:space="preserve">
+    <value>ボリュームは標準の CP/M タイムスタンプを使用しています</value>
+  </data>
+    <data name="Volume_uses_third_party_timestamps" xml:space="preserve">
+    <value>ボリュームはサードパーティ製タイムスタンプを使用しています</value>
+  </data>
+    <data name="Volume_created_on_0" xml:space="preserve">
+    <value>ボリュームは {0} に作成されました</value>
+  </data>
+    <data name="Volume_updated_on_0" xml:space="preserve">
+    <value>{0} にボリュームが更新されました</value>
+  </data>
+    <data name="CYLINDERS_ordering_not_yet_implemented" xml:space="preserve">
+    <value>シリンダ順序はまだ実装されていません。</value>
+  </data>
+    <data name="Deinterleaving_whole_volume" xml:space="preserve">
+    <value>全ボリュームをデインターレーブしています。</value>
+  </data>
+    <data name="Creating_allocation_blocks" xml:space="preserve">
+    <value>割り当てブロックを作成しています。</value>
+  </data>
+    <data name="Reading_directory" xml:space="preserve">
+    <value>ディレクトリを読み取っています。</value>
+  </data>
+    <data name="Traversing_directory" xml:space="preserve">
+    <value>ディレクトリを走査しています。</value>
+  </data>
+    <data name="Using_Human68k_BPB" xml:space="preserve">
+    <value>Human68k BPB を使用しています</value>
+  </data>
+    <data name="Using_FAT32_BPB" xml:space="preserve">
+    <value>FAT32 BPB を使用しています</value>
+  </data>
+    <data name="Using_short_FAT32_BPB" xml:space="preserve">
+    <value>短い FAT32 BPB を使用しています</value>
+  </data>
+    <data name="Using_MSX_BPB" xml:space="preserve">
+    <value>MSX BPB を使用しています</value>
+  </data>
+    <data name="Using_Apricot_BPB" xml:space="preserve">
+    <value>Apricot BPB を使用しています</value>
+  </data>
+    <data name="Using_DOS_4_0_BPB" xml:space="preserve">
+    <value>DOS 4.0 BPB を使用しています</value>
+  </data>
+    <data name="Using_DOS_3_4_BPB" xml:space="preserve">
+    <value>DOS 3.4 BPB を使用しています</value>
+  </data>
+    <data name="Using_DOS_3_3_BPB" xml:space="preserve">
+    <value>DOS 3.3 BPB を使用しています</value>
+  </data>
+    <data name="Using_Atari_BPB" xml:space="preserve">
+    <value>Atari BPB を使用しています</value>
+  </data>
+    <data name="Using_DOS_3_2_BPB" xml:space="preserve">
+    <value>DOS 3.2 BPB を使用しています</value>
+  </data>
+    <data name="Using_DOS_3_0_BPB" xml:space="preserve">
+    <value>DOS 3.0 BPB を使用しています</value>
+  </data>
+    <data name="Using_DOS_2_0_BPB" xml:space="preserve">
+    <value>DOS 2.0 BPB を使用しています</value>
+  </data>
+    <data name="Using_DEC_Rainbow_hardcoded_BPB" xml:space="preserve">
+    <value>DEC Rainbow のハードコードされたBPBを使用しています。</value>
+  </data>
+    <data name="Using_hardcoded_BPB" xml:space="preserve">
+    <value>ハードコードされたBPBを使用しています。</value>
+  </data>
+    <data name="Using_hardcoded_BPB_for_5_25_SSDD" xml:space="preserve">
+    <value>5.25" SSDD 用のハードコードされたBPBを使用しています。</value>
+  </data>
+    <data name="Using_hardcoded_BPB_for_5_25_DSDD" xml:space="preserve">
+    <value>5.25" DSDD 用のハードコードされたBPBを使用しています。</value>
+  </data>
+    <data name="Found_empty_filename_in_0" xml:space="preserve">
+    <value>{0} に空のファイル名が見つかりました</value>
+  </data>
+    <data name="FAT_Name" xml:space="preserve">
+    <value>Microsoft ファイル割り当てテーブル</value>
+  </data>
+    <data name="DOS_8_3_all_uppercase" xml:space="preserve">
+    <value>DOS（8.3 全て大文字）</value>
+  </data>
+    <data name="Windows_NT_8_3_mixed_case" xml:space="preserve">
+    <value>Windows NT（8.3 大小混在）</value>
+  </data>
+    <data name="OS2_LONGNAME_extended_attribute" xml:space="preserve">
+    <value>OS/2 の .LONGNAME 拡張属性</value>
+  </data>
+    <data name="Use_LFN_when_available_with_fallback_to_LONGNAME_default" xml:space="preserve">
+    <value>利用可能な場合はLFNを使用し、利用できない場合は .LONGNAME にフォールバックします（デフォルト）</value>
+  </data>
+    <data name="Long_file_names" xml:space="preserve">
+    <value>長いファイル名</value>
+  </data>
+    <data name="Second_fat_starts_at_0" xml:space="preserve">
+    <value>第2 FAT の開始位置 = {0}</value>
+  </data>
+    <data name="FAT_Plus" xml:space="preserve">
+    <value>FAT+</value>
+  </data>
+    <data name="Microsoft_FAT32" xml:space="preserve">
+    <value>Microsoft FAT32</value>
+  </data>
+    <data name="Volume_has_been_modified_by_Windows_9x_Me_Volume_Tracker" xml:space="preserve">
+    <value>ボリュームは Windows 9x/Me ボリュームトラッカーによって変更されました。</value>
+  </data>
+    <data name="_0_sectors_per_cluster" xml:space="preserve">
+    <value>{0} セクタ/クラスタ。</value>
+  </data>
+    <data name="_0_sectors_reserved_between_BPB_and_FAT" xml:space="preserve">
+    <value>{0} セクタが BPB と FAT の間で予約されています。</value>
+  </data>
+    <data name="_0_sectors_on_volume_1_bytes" xml:space="preserve">
+    <value>ボリューム上のセクタ数は {0}（{1} バイト）。</value>
+  </data>
+    <data name="_0_clusters_on_volume" xml:space="preserve">
+    <value>ボリューム上に {0} クラスタがあります。</value>
+  </data>
+    <data name="Media_descriptor_0" xml:space="preserve">
+    <value>メディア記述子: 0x{0:X2}</value>
+  </data>
+    <data name="_0_sectors_per_FAT" xml:space="preserve">
+    <value>FAT あたり {0} セクタ。</value>
+  </data>
+    <data name="_0_heads" xml:space="preserve">
+    <value>{0} ヘッド。</value>
+  </data>
+    <data name="_0_hidden_sectors_before_BPB" xml:space="preserve">
+    <value>BPB の前に隠しセクタが {0} 個あります。</value>
+  </data>
+    <data name="Cluster_of_root_directory_0" xml:space="preserve">
+    <value>ルートディレクトリのクラスタ: {0}</value>
+  </data>
+    <data name="Sector_of_FSINFO_structure_0" xml:space="preserve">
+    <value>FSINFO 構造体のセクタ: {0}</value>
+  </data>
+    <data name="Sector_of_backup_FAT32_parameter_block_0" xml:space="preserve">
+    <value>バックアップ FAT32 パラメータブロックのセクタ: {0}</value>
+  </data>
+    <data name="Drive_number_0" xml:space="preserve">
+    <value>ドライブ番号: 0x{0:X2}</value>
+  </data>
+    <data name="Volume_should_be_checked_on_next_mount" xml:space="preserve">
+    <value>次回マウント時にボリュームをチェックすべきです。</value>
+  </data>
+    <data name="Disk_surface_should_be_checked_on_next_mount" xml:space="preserve">
+    <value>次回マウント時にディスク表面をチェックすべきです。</value>
+  </data>
+    <data name="FATs_are_out_of_sync_FAT_0_is_in_use" xml:space="preserve">
+    <value>FAT が同期していません。FAT #{0} が使用中です。</value>
+  </data>
+    <data name="All_copies_of_FAT_are_the_same" xml:space="preserve">
+    <value>すべての FAT のコピーは同一です。</value>
+  </data>
+    <data name="DR_DOS_will_boot_this_FAT32_using_CHS" xml:space="preserve">
+    <value>DR-DOS は CHS を使用してこの FAT32 をブートします。</value>
+  </data>
+    <data name="DR_DOS_will_boot_this_FAT32_using_LBA" xml:space="preserve">
+    <value>DR-DOS は LBA を使用してこの FAT32 をブートします。</value>
+  </data>
+    <data name="Filesystem_type_0" xml:space="preserve">
+    <value>ファイルシステムタイプ: {0}</value>
+  </data>
+    <data name="_0_free_clusters" xml:space="preserve">
+    <value>{0} 空きクラスタ</value>
+  </data>
+    <data name="Last_allocated_cluster_0" xml:space="preserve">
+    <value>最後に割り当てられたクラスタ: {0}</value>
+  </data>
+    <data name="cmdload_will_be_loaded_with_value_0" xml:space="preserve">
+    <value>cmdload は値 {0:X4}h でロードされます。</value>
+  </data>
+    <data name="Boot_program_will_be_loaded_at_address_0" xml:space="preserve">
+    <value>ブートプログラムはアドレス {0:X4}h にロードされます。</value>
+  </data>
+    <data name="FAT_and_directory_will_be_cached_at_address_0" xml:space="preserve">
+    <value>FAT とディレクトリはアドレス {0:X4}h にキャッシュされます。</value>
+  </data>
+    <data name="Boot_program_resides_in_file_0" xml:space="preserve">
+    <value>ブートプログラムはファイル "{0}" にあります。</value>
+  </data>
+    <data name="Boot_program_starts_in_sector_0_and_is_1_sectors_long_2_bytes" xml:space="preserve">
+    <value>ブートプログラムはセクタ {0} で開始し、長さは {1} セクタ（{2} バイト）です。</value>
+  </data>
+    <data name="Atari_FAT12" xml:space="preserve">
+    <value>Atari FAT12</value>
+  </data>
+    <data name="Apricot_FAT12" xml:space="preserve">
+    <value>Apricot FAT12</value>
+  </data>
+    <data name="Human68k_FAT12" xml:space="preserve">
+    <value>Human68k FAT12</value>
+  </data>
+    <data name="Microsoft_FAT12" xml:space="preserve">
+    <value>Microsoft FAT12</value>
+  </data>
+    <data name="Atari_FAT16" xml:space="preserve">
+    <value>Atari FAT16</value>
+  </data>
+    <data name="Human68k_FAT16" xml:space="preserve">
+    <value>Human68k FAT16</value>
+  </data>
+    <data name="Microsoft_FAT16" xml:space="preserve">
+    <value>Microsoft FAT16</value>
+  </data>
+    <data name="_0_FATs" xml:space="preserve">
+    <value>{0} FATです。</value>
+  </data>
+    <data name="_0_entries_in_root_directory" xml:space="preserve">
+    <value>ルートディレクトリに{0} 個のエントリがあります。</value>
+  </data>
+    <data name="Volume_Serial_Number_0" xml:space="preserve">
+    <value>ボリューム シリアル番号: {0}</value>
+  </data>
+    <data name="Volume_last_modified_on_0" xml:space="preserve">
+    <value>ボリューム最終更新日: {0}</value>
+  </data>
+    <data name="Volume_last_accessed_on_0_d" xml:space="preserve">
+    <value>ボリューム最終アクセス日: {0:d}</value>
+  </data>
+    <data name="Boot_code_SHA1_0" xml:space="preserve">
+    <value>ブートコードのSHA1: {0}</value>
+  </data>
+    <data name="Unknown_boot_code" xml:space="preserve">
+    <value>不明なブートコードです。</value>
+  </data>
+    <data name="Boot_code_corresponds_to_0" xml:space="preserve">
+    <value>ブートコードは{0}に対応しています</value>
+  </data>
+    <data name="Reading_BPB" xml:space="preserve">
+    <value>BPB を読み取り中</value>
+  </data>
+    <data name="Found_empty_filename_in_root_directory" xml:space="preserve">
+    <value>ルートディレクトリで空のファイル名が見つかりました</value>
+  </data>
+    <data name="Reading_FAT12" xml:space="preserve">
+    <value>FAT12 を読み取り中</value>
+  </data>
+    <data name="Reading_FAT16" xml:space="preserve">
+    <value>FAT16 を読み取り中</value>
+  </data>
+    <data name="Casting_FAT" xml:space="preserve">
+    <value>FAT をキャスト中</value>
+  </data>
+    <data name="XboxFatPlugin_Name" xml:space="preserve">
+    <value>FATX ファイルシステム プラグイン</value>
+  </data>
+    <data name="FATX_filesystem" xml:space="preserve">
+    <value>FATX ファイルシステム</value>
+  </data>
+    <data name="_0_logical_sectors_1_bytes_per_physical_sector" xml:space="preserve">
+    <value>物理セクタごとに {0} 論理セクタ（{1} バイト）</value>
+  </data>
+    <data name="_0_sectors_1_bytes_per_cluster" xml:space="preserve">
+    <value>クラスタあたり {0} セクタ（{1} バイト）</value>
+  </data>
+    <data name="Volume_serial_0_X8" xml:space="preserve">
+    <value>ボリュームシリアル: {0:X8}</value>
+  </data>
+    <data name="Reading_superblock" xml:space="preserve">
+    <value>スーパーブロックを読み取り中</value>
+  </data>
+    <data name="Filesystem_is_little_endian" xml:space="preserve">
+    <value>ファイルシステムはリトルエンディアンです</value>
+  </data>
+    <data name="Filesystem_is_big_endian" xml:space="preserve">
+    <value>ファイルシステムはビッグエンディアンです</value>
+  </data>
+    <data name="Reading_FAT32" xml:space="preserve">
+    <value>FAT32 を読み取り中</value>
+  </data>
+    <data name="FAT_is_0_sectors" xml:space="preserve">
+    <value>FAT は {0} セクタです</value>
+  </data>
+    <data name="Reading_root_directory" xml:space="preserve">
+    <value>ルートディレクトリを読み取り中</value>
+  </data>
+    <data name="HPOFS_Name" xml:space="preserve">
+    <value>ハイパフォーマンス光学ファイルシステム</value>
+  </data>
+    <data name="HPOFS_WORM_volume" xml:space="preserve">
+    <value>ボリュームは書き込み一次（WORM）ファイルシステムとしてフォーマットされています。</value>
+  </data>
+    <data name="HPOFS_rewritable_volume" xml:space="preserve">
+    <value>ボリュームは再書込可能なファイルシステムとしてフォーマットされています。</value>
+  </data>
+    <data name="OEM_name_0" xml:space="preserve">
+    <value>OEM 名称: {0}</value>
+  </data>
+    <data name="_0_sectors_hidden_before_BPB" xml:space="preserve">
+    <value>{0} セクタが BPB の前に隠されています</value>
+  </data>
+    <data name="Serial_number_0" xml:space="preserve">
+    <value>シリアル番号: 0x{0:X8}</value>
+  </data>
+    <data name="Volume_comment_0" xml:space="preserve">
+    <value>ボリュームコメント: {0}</value>
+  </data>
+    <data name="Volume_owner_0" xml:space="preserve">
+    <value>ボリューム所有者: {0}</value>
+  </data>
+    <data name="Volume_uses_0_codepage_1" xml:space="preserve">
+    <value>ボリュームはコードページ {1}（{0}）を使用しています</value>
+  </data>
+    <data name="EBCDIC" xml:space="preserve">
+    <value>EBCDIC</value>
+  </data>
+    <data name="ASCII" xml:space="preserve">
+    <value>ASCII</value>
+  </data>
+    <data name="Unknown_codepage" xml:space="preserve">
+    <value>不明</value>
+  </data>
+    <data name="RPS_level_0" xml:space="preserve">
+    <value>RPS レベル: {0}</value>
+  </data>
+    <data name="Filesystem_version_0_1" xml:space="preserve">
+    <value>ファイルシステムバージョン: {0}.{1}</value>
+  </data>
+    <data name="Volume_can_be_filled_up_to_0" xml:space="preserve">
+    <value>ボリュームは最大 {0}% まで埋めることができます</value>
+  </data>
+    <data name="Exception_reading_CD_i_audio_file" xml:space="preserve">
+    <value>CD-i オーディオファイルの読み取り中に例外が発生しました</value>
+  </data>
+    <data name="Processing_VD_loop_no_0" xml:space="preserve">
+    <value>VD ループ番号 {0} を処理しています</value>
+  </data>
+    <data name="Reading_sector_0" xml:space="preserve">
+    <value>セクタ {0} を読み取っています</value>
+  </data>
+    <data name="Unknown_specification" xml:space="preserve">
+    <value>[yellow]不明[/]</value>
+  </data>
+    <data name="Found_unknown_supplementary_volume_descriptor" xml:space="preserve">
+    <value>未知の補助ボリューム記述子が見つかりました</value>
+  </data>
+    <data name="ERROR_Could_not_find_primary_volume_descriptor" xml:space="preserve">
+    <value>[red]エラー: プライマリボリューム記述子が見つかりませんでした[/]</value>
+  </data>
+    <data name="SYSTEM_USE_SHARING_PROTOCOL_INFORMATION" xml:space="preserve">
+    <value>[slateblue1]システム使用共有プロトコル情報:[/]</value>
+  </data>
+    <data name="SYSTEM_USE_SHARING_PROTOCOL_INFORMATION_border" xml:space="preserve">
+    <value>[slateblue1]----------------------------------------[/]</value>
+  </data>
+    <data name="Extension_0" xml:space="preserve">
+    <value>[slateblue1]拡張子:[/] [green]{0}[/]</value>
+  </data>
+    <data name="ID_0_version_1" xml:space="preserve">
+    <value>[slateblue1]ID: [lime]{0}[/], バージョン [blue]{1}[/][/]</value>
+  </data>
+    <data name="Description_0" xml:space="preserve">
+    <value>[slateblue1]説明:[/] [navy]{0}[/]</value>
+  </data>
+    <data name="Source_0" xml:space="preserve">
+    <value>[slateblue1]ソース:[/] [red]{0}[/]</value>
+  </data>
+    <data name="High_Sierra_Format_file_system" xml:space="preserve">
+    <value>[bold][fuchsia]ハイシエラフォーマットファイルシステム[/][/]</value>
+  </data>
+    <data name="CD_i_file_system" xml:space="preserve">
+    <value>[bold][fuchsia]CD-i ファイルシステム[/][/]</value>
+  </data>
+    <data name="ISO9660_file_system" xml:space="preserve">
+    <value>[bold][fuchsia]ISO9660 ファイルシステム[/][/]</value>
+  </data>
+    <data name="CD_ROM_XA_extensions_present" xml:space="preserve">
+    <value>[fuchsia]CD-ROM XA 拡張が存在します。[/]</value>
+  </data>
+    <data name="Acorn_RISC_OS_extensions_present" xml:space="preserve">
+    <value>[fuchsia]Acorn RISC OS 拡張が存在します。[/]</value>
+  </data>
+    <data name="Amiga_extensions_present" xml:space="preserve">
+    <value>[fuchsia]Amiga 拡張が存在します。[/]</value>
+  </data>
+    <data name="Apple_extensions_present" xml:space="preserve">
+    <value>[fuchsia]Apple 拡張が存在します。[/]</value>
+  </data>
+    <data name="Apple_extensions_protocol_version_0" xml:space="preserve">
+    <value>[fuchsia]ボリュームは Apple 拡張（ISO 9660 用）のバージョン [teal]{0}[/] を宣言しています。[/]</value>
+  </data>
+    <data name="ProDOS_filenames_transformed_to_ISO9660" xml:space="preserve">
+    <value>[fuchsia]ProDOS のファイル名は ISO 9660 ファイル名に変換されました。[/]</value>
+  </data>
+    <data name="Joliet_extensions_present" xml:space="preserve">
+    <value>[fuchsia]Joliet 拡張が存在します。[/]</value>
+  </data>
+    <data name="System_Use_Sharing_Protocol_present" xml:space="preserve">
+    <value>[fuchsia]システム使用共有プロトコルが存在します。[/]</value>
+  </data>
+    <data name="Rock_Ridge_Interchange_Protocol_present" xml:space="preserve">
+    <value>[fuchsia]Rock Ridge インターチェンジプロトコルが存在します。[/]</value>
+  </data>
+    <data name="Rock_Ridge_Interchange_Protocol_0_present" xml:space="preserve">
+    <value>[fuchsia]Rock Ridge インターチェンジプロトコル [teal]{0}[/] が存在します。[/]</value>
+  </data>
+    <data name="Arbitrary_Attribute_Interchange_Protocol_present" xml:space="preserve">
+    <value>[fuchsia]任意属性インターチェンジプロトコルが存在します。[/]</value>
+  </data>
+    <data name="zisofs_compression_present" xml:space="preserve">
+    <value>[fuchsia]zisofs 圧縮が存在します。[/]</value>
+  </data>
+    <data name="Contains_Enhanced_Volume_Descriptor" xml:space="preserve">
+    <value>[fuchsia]拡張ボリューム記述子を含みます。[/]</value>
+  </data>
+    <data name="Contains_Volume_Partition_Descriptor" xml:space="preserve">
+    <value>[fuchsia]ボリュームパーティション記述子を含みます。[/]</value>
+  </data>
+    <data name="Disc_bootable_following_0_specifications" xml:space="preserve">
+    <value>[fuchsia]ディスクは {0} の仕様に従ってブート可能です。[/]</value>
+  </data>
+    <data name="This_is_a_SegaCD_MegaCD_disc" xml:space="preserve">
+    <value>[fuchsia]これは SegaCD / MegaCD ディスクです。[/]</value>
+  </data>
+    <data name="This_is_a_Sega_Saturn_disc" xml:space="preserve">
+    <value>[fuchsia]これは Sega Saturn ディスクです。[/]</value>
+  </data>
+    <data name="This_is_a_Sega_Dreamcast_disc" xml:space="preserve">
+    <value>[fuchsia]これは Sega Dreamcast ディスクです。[/]</value>
+  </data>
+    <data name="FILE_STRUCTURE_VOLUME_DESCRIPTOR_INFORMATION" xml:space="preserve">
+    <value>[slateblue1]ファイル構造ボリューム記述子情報:[/]</value>
+  </data>
+    <data name="FILE_STRUCTURE_VOLUME_DESCRIPTOR_INFORMATION_border" xml:space="preserve">
+    <value>[slateblue1]---------------------------------------------[/]</value>
+  </data>
+    <data name="VOLUME_DESCRIPTOR_INFORMATION" xml:space="preserve">
+    <value>[slateblue1]ボリューム記述子情報:[/]</value>
+  </data>
+    <data name="VOLUME_DESCRIPTOR_INFORMATION_border" xml:space="preserve">
+    <value>[slateblue1]------------------------------[/]</value>
+  </data>
+    <data name="System_identifier_0" xml:space="preserve">
+    <value>[slateblue1]システム識別子:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Volume_identifier_0" xml:space="preserve">
+    <value>[slateblue1]ボリューム識別子:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Volume_set_identifier_0" xml:space="preserve">
+    <value>[slateblue1]ボリュームセット識別子:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Publisher_identifier_0" xml:space="preserve">
+    <value>[slateblue1]出版社識別子:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Data_preparer_identifier_0" xml:space="preserve">
+    <value>[slateblue1]データ作成者識別子:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Application_identifier_0" xml:space="preserve">
+    <value>[slateblue1]アプリケーション識別子:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Volume_creation_date_0" xml:space="preserve">
+    <value>[slateblue1]ボリューム作成日:[/] [yellow]{0}[/]</value>
+  </data>
+    <data name="Volume_modification_date_0" xml:space="preserve">
+    <value>[slateblue1]ボリューム更新日:[/] [yellow]{0}[/]</value>
+  </data>
+    <data name="Volume_has_not_been_modified" xml:space="preserve">
+    <value>[slateblue1]ボリュームは変更されていません。[/]</value>
+  </data>
+    <data name="Volume_expiration_date_0" xml:space="preserve">
+    <value>[slateblue1]ボリューム有効期限日:[/] [yellow]{0}[/]</value>
+  </data>
+    <data name="Volume_does_not_expire" xml:space="preserve">
+    <value>[slateblue1]ボリュームに有効期限はありません。[/]</value>
+  </data>
+    <data name="Volume_effective_date_0" xml:space="preserve">
+    <value>[slateblue1]ボリューム有効日:[/] [yellow]{0}[/]</value>
+  </data>
+    <data name="Volume_has_always_been_effective" xml:space="preserve">
+    <value>[slateblue1]ボリュームは常に有効です。[/]</value>
+  </data>
+    <data name="Volume_has_0_blocks_of_1_bytes_each" xml:space="preserve">
+    <value>[slateblue1]ボリュームは [violet]{0}[/] ブロック、各 [lime]{1}[/] バイトです[/]</value>
+  </data>
+    <data name="JOLIET_VOLUME_DESCRIPTOR_INFORMATION" xml:space="preserve">
+    <value>[slateblue1]JOLIET ボリューム記述子情報:[/]</value>
+  </data>
+    <data name="JOLIET_VOLUME_DESCRIPTOR_INFORMATION_border" xml:space="preserve">
+    <value>[slateblue1]-------------------------------------[/]</value>
+  </data>
+    <data name="EL_TORITO_INFORMATION" xml:space="preserve">
+    <value>[slateblue1]El Torito 情報:[/]</value>
+  </data>
+    <data name="EL_TORITO_INFORMATION_border" xml:space="preserve">
+    <value>[slateblue1]----------------------[/]</value>
+  </data>
+    <data name="Initial_entry" xml:space="preserve">
+    <value>[slateblue1]初期エントリ:[/]</value>
+  </data>
+    <data name="Developer_ID_0" xml:space="preserve">
+    <value>[slateblue1]開発者 ID:[/] [green]{0}[/]</value>
+  </data>
+    <data name="Bootable_on_0" xml:space="preserve">
+    <value>[slateblue1]ブート可能な[/] [rosybrown]{0}[/]</value>
+  </data>
+    <data name="Bootable_image_starts_at_sector_0_and_runs_for_1_sectors" xml:space="preserve">
+    <value>[slateblue1]ブートイメージはセクタ [violet]{0}[/] で開始し、[lime]{1}[/] セクタ実行します[/]</value>
+  </data>
+    <data name="Bootable_image_will_be_loaded_at_segment_0" xml:space="preserve">
+    <value>[slateblue1]ブートイメージはセグメント[/] [aqua]{0:X4}h[/]</value>
+  </data>
+    <data name="Bootable_image_will_be_loaded_at_0" xml:space="preserve">
+    <value>[slateblue1]ブートイメージはロードされます[/] [aqua]0x{0:X8}[/]</value>
+  </data>
+    <data name="Image_uses_no_emulation" xml:space="preserve">
+    <value>[slateblue1]イメージはエミュレーションを使用しません[/]</value>
+  </data>
+    <data name="Image_emulates_a_high_density_MD2HD_floppy" xml:space="preserve">
+    <value>[slateblue1]イメージは 5.25" 高密度 (MD2HD, 1.2Mb) フロッピー をエミュレートします[/]</value>
+  </data>
+    <data name="Image_emulates_a_high_density_MF2HD_floppy" xml:space="preserve">
+    <value>[slateblue1]イメージは 3.5" 高密度 (MF2HD, 1.44Mb) フロッピー をエミュレートします[/]</value>
+  </data>
+    <data name="Image_emulates_a_extra_density_MF2ED_floppy" xml:space="preserve">
+    <value>[slateblue1]イメージは 3.5" エクストラ密度 (MF2ED, 2.88Mb) フロッピー をエミュレートします[/]</value>
+  </data>
+    <data name="Image_uses_unknown_emulation_type_0" xml:space="preserve">
+    <value>[slateblue1]イメージは不明なエミュレーションタイプを使用しています[/] [yellow]{0}[/]</value>
+  </data>
+    <data name="System_type_0" xml:space="preserve">
+    <value>[slateblue1]システムタイプ:[/] [red]0x{0:X2}[/]</value>
+  </data>
+    <data name="Bootable_image_SHA1_0" xml:space="preserve">
+    <value>[slateblue1]ブートイメージの SHA1:[/] [purple]{0}[/]</value>
+  </data>
+    <data name="Not_bootable" xml:space="preserve">
+    <value>[red]ブート不可[/]</value>
+  </data>
+    <data name="Boot_section_0" xml:space="preserve">
+    <value>[slateblue1]ブートセクション [fuchsia]{0}[/]:[/]</value>
+  </data>
+    <data name="Section_ID_0" xml:space="preserve">
+    <value>[slateblue1]セクション ID:[/] [darkgreen]{0}[/]</value>
+  </data>
+    <data name="Entry_0" xml:space="preserve">
+    <value>[slateblue1]エントリ [cyan]{0}[/]:[/]</value>
+  </data>
+    <data name="Selection_criteria_type_0" xml:space="preserve">
+    <value>[slateblue1]選択基準タイプ:[/] [gold3]{0}[/]</value>
+  </data>
+    <data name="Image_contains_ATAPI_drivers" xml:space="preserve">
+    <value>[slateblue1]イメージは ATAPI ドライバを含みます[/]</value>
+  </data>
+    <data name="Image_contains_SCSI_drivers" xml:space="preserve">
+    <value>[slateblue1]イメージは SCSI ドライバを含みます[/]</value>
+  </data>
+    <data name="tor_Sector_0_Cooked_Mode_zero_one_Mode_two_Form_one" xml:space="preserve">
+    <value>セクタ {0}、処理済み、モード 0/1 / モード 2 フォーム 1</value>
+  </data>
+    <data name="tor_Sector_0_Cooked_Mode_two_Form_two" xml:space="preserve">
+    <value>セクタ {0}、処理済み、モード 2 フォーム 2</value>
+  </data>
+    <data name="tor_Sector_0_Cooked_Mode_two_Form_1_File_Number_2_Channel_Number_3_Submode_4_Coding_Information_5"
+          xml:space="preserve">
+    <value>セクタ {0}、処理済み、モード 2 フォーム {1}、ファイル番号 {2}、チャネル番号 {3}、サブモード {4}、符号情報 {5}</value>
+  </data>
+    <data name="tor_Sector_0_Raw_Audio" xml:space="preserve">
+    <value>セクタ {0}、未処理、オーディオ</value>
+  </data>
+    <data name="tor_Sector_0_1_2_3_Raw_Mode_4" xml:space="preserve">
+    <value>セクタ {0} ({1:X2}:{2:X2}:{3:X2})、未処理、モード {4}</value>
+  </data>
+    <data name="tor_Sector_0_1_2_3_Raw_Mode_two_Form_4_File_Number_5_Channel_Number_6_Submode_7_Coding_Information_8"
+          xml:space="preserve">
+    <value>セクタ {0} ({1:X2}:{2:X2}:{3:X2}), Raw, モード 2 フォーム {4}, ファイル番号 {5}, チャンネル番号 {6}, サブモード {7}, コーディング情報 {8}</value>
+  </data>
+    <data name="Path_table_and_PVD_do_not_point_to_the_same_location_for_the_root_directory" xml:space="preserve">
+    <value>パステーブルとPVDがルートディレクトリの同じ場所を指していません！</value>
+  </data>
+    <data name="PVD_does_not_point_to_correct_root_directory_checking_path_table" xml:space="preserve">
+    <value>PVDが正しいルートディレクトリを指していません、パステーブルを確認中...</value>
+  </data>
+    <data name="Cannot_find_root_directory" xml:space="preserve">
+    <value>ルートディレクトリが見つかりません...</value>
+  </data>
+    <data name="File_0_gets_truncated" xml:space="preserve">
+    <value>ファイル {0} が切り詰められました。</value>
+  </data>
+    <data name="Sector_0_file_ID_1" xml:space="preserve">
+    <value>セクタ {0}, ファイルID 0x{1:X4}</value>
+  </data>
+    <data name="Current_sector_0" xml:space="preserve">
+    <value>現在のセクタ = {0}</value>
+  </data>
+    <data name="Unknown_LisaFS_version_0" xml:space="preserve">
+    <value>不明なLisaFSバージョン {0}</value>
+  </data>
+    <data name="Volume_password_0" xml:space="preserve">
+    <value>ボリュームパスワード: "{0}"</value>
+  </data>
+    <data name="Volume_ID_0_X16" xml:space="preserve">
+    <value>ボリュームID: 0x{0:X16}</value>
+  </data>
+    <data name="Backup_volume_ID_0" xml:space="preserve">
+    <value>バックアップボリュームID: 0x{0:X16}</value>
+  </data>
+    <data name="Master_copy_ID_0" xml:space="preserve">
+    <value>マスターコピーID: 0x{0:X8}</value>
+  </data>
+    <data name="Volume_is_number_0_of_1" xml:space="preserve">
+    <value>[slateblue1]ボリュームは番号 [aqua]{0}[/] の [teal]{1}[/][/]</value>
+  </data>
+    <data name="Serial_number_of_Lisa_computer_that_created_this_volume_0" xml:space="preserve">
+    <value>このボリュームを作成したLisaコンピュータのシリアル番号: {0}</value>
+  </data>
+    <data name="Serial_number_of_Lisa_computer_that_can_use_this_volume_software_0" xml:space="preserve">
+    <value>このボリュームのソフトウェアを使用できるLisaコンピュータのシリアル番号 {0}</value>
+  </data>
+    <data name="Volume_catalog_created_on_0" xml:space="preserve">
+    <value>ボリュームのカタログ作成日: {0}</value>
+  </data>
+    <data name="Volume_backed_up_on_0" xml:space="preserve">
+    <value>ボリュームは{0}にバックアップされました</value>
+  </data>
+    <data name="Volume_scavenged_on_0" xml:space="preserve">
+    <value>ボリュームは{0}にスカベンジされました</value>
+  </data>
+    <data name="MDDF_is_in_block_0" xml:space="preserve">
+    <value>MDDFはブロック {0} にあります</value>
+  </data>
+    <data name="There_are_0_reserved_blocks_before_volume" xml:space="preserve">
+    <value>ボリュームの前に予約ブロックが {0} 個あります</value>
+  </data>
+    <data name="_0_blocks_minus_one" xml:space="preserve">
+    <value>{0} ブロックマイナス1</value>
+  </data>
+    <data name="_0_blocks_minus_one_minus_MDDF_offset" xml:space="preserve">
+    <value>{0} ブロックマイナス1マイナスMDDFオフセット</value>
+  </data>
+    <data name="_0_blocks_in_volume" xml:space="preserve">
+    <value>ボリューム内のブロック数 {0}</value>
+  </data>
+    <data name="_0_bytes_per_sector_uncooked" xml:space="preserve">
+    <value>セクタあたり{0}バイト（未加工）</value>
+  </data>
+    <data name="_0_blocks_per_cluster" xml:space="preserve">
+    <value>クラスタあたり{0}ブロック</value>
+  </data>
+    <data name="_0_blocks_in_filesystem" xml:space="preserve">
+    <value>ファイルシステム内のブロック数 {0}</value>
+  </data>
+    <data name="_0_files_in_volume" xml:space="preserve">
+    <value>ボリューム内のファイル数 {0}</value>
+  </data>
+    <data name="_0_blocks_free" xml:space="preserve">
+    <value>空きブロック数 {0}</value>
+  </data>
+    <data name="_0_bytes_in_LisaInfo" xml:space="preserve">
+    <value>LisaInfo のバイト数 {0}</value>
+  </data>
+    <data name="Filesystem_overhead_0" xml:space="preserve">
+    <value>ファイルシステムオーバーヘッド: {0}</value>
+  </data>
+    <data name="Scavenger_result_code_0" xml:space="preserve">
+    <value>Scavenger 結果コード: 0x{0:X8}</value>
+  </data>
+    <data name="Boot_code_0" xml:space="preserve">
+    <value>ブートコード: 0x{0:X8}</value>
+  </data>
+    <data name="Boot_environment_0" xml:space="preserve">
+    <value>ブート環境: 0x{0:X8}</value>
+  </data>
+    <data name="Overmount_stamp_0" xml:space="preserve">
+    <value>オーバーマウントスタンプ: 0x{0:X16}</value>
+  </data>
+    <data name="S_Records_start_at_0_and_spans_for_1_blocks" xml:space="preserve">
+    <value>S-レコードは {0} に開始し、{1} ブロックにわたります</value>
+  </data>
+    <data name="Volume_is_clean" xml:space="preserve">
+    <value>ボリュームはクリーンです</value>
+  </data>
+    <data name="Volume_is_dirty" xml:space="preserve">
+    <value>ボリュームはダーティです</value>
+  </data>
+    <data name="Underlying_device_does_not_support_Lisa_tags" xml:space="preserve">
+    <value>基盤デバイスは Lisa タグをサポートしていません</value>
+  </data>
+    <data name="Device_is_too_small" xml:space="preserve">
+    <value>デバイスが小さすぎます</value>
+  </data>
+    <data name="Incorrect_MDDF_found" xml:space="preserve">
+    <value>MDDF が正しくありません</value>
+  </data>
+    <data name="Mounting_LisaFS_v1" xml:space="preserve">
+    <value>LisaFS v1 をマウントしています</value>
+  </data>
+    <data name="Mounting_LisaFS_v2" xml:space="preserve">
+    <value>LisaFS v2 をマウントしています</value>
+  </data>
+    <data name="Mounting_LisaFS_v3" xml:space="preserve">
+    <value>LisaFS v3 をマウントしています</value>
+  </data>
+    <data name="Cannot_mount_LisaFS_version_0" xml:space="preserve">
+    <value>LisaFS バージョン {0} をマウントできません</value>
+  </data>
+    <data name="Error_0_reading_S_Records_file" xml:space="preserve">
+    <value>エラー {0}: S-レコードファイルの読み取り中です。</value>
+  </data>
+    <data name="Cannot_read_Catalog_File_error_0" xml:space="preserve">
+    <value>カタログファイルを読み取れません、エラー {0}</value>
+  </data>
+    <data name="Unable_to_read_boot_blocks" xml:space="preserve">
+    <value>ブートブロックを読み取れません</value>
+  </data>
+    <data name="Unable_to_read_boot_loader" xml:space="preserve">
+    <value>ブートローダーを読み取れません</value>
+  </data>
+    <data name="Unable_to_read_MDDF" xml:space="preserve">
+    <value>MDDF を読み取れません</value>
+  </data>
+    <data name="Unable_to_read_volume_bitmap" xml:space="preserve">
+    <value>ボリュームビットマップを読み取れません</value>
+  </data>
+    <data name="Unable_to_read_S_Records_file" xml:space="preserve">
+    <value>S-レコードファイルを読み取れません</value>
+  </data>
+    <data name="Not_a_Lisa_filesystem" xml:space="preserve">
+    <value>Lisa ファイルシステムではありません</value>
+  </data>
+    <data name="Exception_0_1_2" xml:space="preserve">
+    <value>例外 {0}, {1}, {2}</value>
+  </data>
+    <data name="OperaFS_Name" xml:space="preserve">
+    <value>Opera ファイルシステムプラグイン</value>
+  </data>
+    <data name="Opera_filesystem_disc" xml:space="preserve">
+    <value>Opera ファイルシステムディスクです。</value>
+  </data>
+    <data name="Volume_identifier_0_X8" xml:space="preserve">
+    <value>ボリューム識別子: 0x{0:X8}</value>
+  </data>
+    <data name="Block_size_0_bytes" xml:space="preserve">
+    <value>ブロックサイズ: {0} バイト</value>
+  </data>
+    <data name="WARNING_Filesystem_indicates_0_bytes_block_while_device_indicates_1_bytes_block" xml:space="preserve">
+    <value>警告: ファイルシステムは {0} バイト/ブロック と示していますが、デバイスは {1} バイト/ブロック と示しています</value>
+  </data>
+    <data name="Volume_size_0_blocks_1_bytes" xml:space="preserve">
+    <value>ボリュームサイズ: {0} ブロック, {1} バイト</value>
+  </data>
+    <data name="WARNING__Filesystem_indicates_0_blocks_while_device_indicates_1_blocks" xml:space="preserve">
+    <value>警告: ファイルシステムは {0} ブロック と示していますが、デバイスは {1} ブロック と示しています</value>
+  </data>
+    <data name="Root_directory_identifier_0" xml:space="preserve">
+    <value>ルートディレクトリ識別子: 0x{0:X8}</value>
+  </data>
+    <data name="Root_directory_block_size_0_bytes" xml:space="preserve">
+    <value>ルートディレクトリブロックサイズ: {0} バイト</value>
+  </data>
+    <data name="Root_directory_size_0_blocks_1_bytes" xml:space="preserve">
+    <value>ルートディレクトリサイズ: {0} ブロック, {1} バイト</value>
+  </data>
+    <data name="Last_root_directory_copy_0" xml:space="preserve">
+    <value>最後のルートディレクトリコピー: {0}</value>
+  </data>
+    <data name="PascalPlugin_Name" xml:space="preserve">
+    <value>U.C.S.D. Pascal ファイルシステム</value>
+  </data>
+    <data name="Volume_record_spans_from_block_0_to_block_1" xml:space="preserve">
+    <value>ボリュームレコードはブロック {0} からブロック {1} までです</value>
+  </data>
+    <data name="Volume_has_0_blocks" xml:space="preserve">
+    <value>ボリュームは {0} ブロックあります</value>
+  </data>
+    <data name="Volume_has_0_files" xml:space="preserve">
+    <value>ボリュームは {0} ファイルがあります</value>
+  </data>
+    <data name="Volume_last_booted_on_0" xml:space="preserve">
+    <value>ボリュームの最終起動日時: {0}</value>
+  </data>
+    <data name="Volume_is_big_endian" xml:space="preserve">
+    <value>ボリュームはビッグエンディアンです</value>
+  </data>
+    <data name="Volume_is_little_endian" xml:space="preserve">
+    <value>ボリュームはリトルエンディアンです</value>
+  </data>
+    <data name="AcornADFS_Name" xml:space="preserve">
+    <value>Acorn アドバンスド ディスク ファイリング システム</value>
+  </data>
+    <data name="Acorn_Advanced_Disc_Filing_System" xml:space="preserve">
+    <value>Acorn アドバンスド ディスク ファイリング システム</value>
+  </data>
+    <data name="Format_0" xml:space="preserve">
+    <value>フォーマット: {0}</value>
+  </data>
+    <data name="Format_version_0" xml:space="preserve">
+    <value>フォーマットバージョン: {0}</value>
+  </data>
+    <data name="Volume_has_0_bytes" xml:space="preserve">
+    <value>ボリュームは {0} バイトです</value>
+  </data>
+    <data name="Volume_ID_0_X4" xml:space="preserve">
+    <value>ボリュームID: {0:X4}</value>
+  </data>
+    <data name="Version_0" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+    <data name="Density_code_0" xml:space="preserve">
+    <value>密度コード: {0}</value>
+  </data>
+    <data name="Skew_0" xml:space="preserve">
+    <value>スキュー: {0}</value>
+  </data>
+    <data name="Boot_option_0" xml:space="preserve">
+    <value>ブートオプション: {0}</value>
+  </data>
+    <data name="Root_starts_at_frag_0" xml:space="preserve">
+    <value>ルートはフラグメント {0} から開始</value>
+  </data>
+    <data name="Volume_has_0_bytes_in_1_zones" xml:space="preserve">
+    <value>ボリュームは {1} ゾーンに合計 {0} バイトあります</value>
+  </data>
+    <data name="Volume_flags_0_X4" xml:space="preserve">
+    <value>ボリュームフラグ: 0x{0:X4}</value>
+  </data>
+    <data name="AmigaDOSPlugin_Name" xml:space="preserve">
+    <value>Amiga DOS ファイルシステム</value>
+  </data>
+    <data name="Bootblock_points_to_0_as_Rootblock" xml:space="preserve">
+    <value>ブートブロックは {0} をルートブロックとして指します</value>
+  </data>
+    <data name="Searching_for_Rootblock_in_sector_0" xml:space="preserve">
+    <value>セクタ {0} でルートブロックを検索中</value>
+  </data>
+    <data name="Amiga_Original_File_System" xml:space="preserve">
+    <value>Amiga オリジナルファイルシステム</value>
+  </data>
+    <data name="Amiga_Fast_File_System" xml:space="preserve">
+    <value>Amiga ファストファイルシステム</value>
+  </data>
+    <data name="Amiga_Original_File_System_with_international_characters" xml:space="preserve">
+    <value>国際文字対応の Amiga オリジナルファイルシステム</value>
+  </data>
+    <data name="Amiga_Fast_File_System_with_international_characters" xml:space="preserve">
+    <value>国際文字対応 Amiga Fast File System</value>
+  </data>
+    <data name="Amiga_Original_File_System_with_directory_cache" xml:space="preserve">
+    <value>ディレクトリキャッシュ付き Amiga Original File System</value>
+  </data>
+    <data name="Amiga_Fast_File_System_with_directory_cache" xml:space="preserve">
+    <value>ディレクトリキャッシュ付き Amiga Fast File System</value>
+  </data>
+    <data name="Amiga_Original_File_System_with_long_filenames" xml:space="preserve">
+    <value>長いファイル名対応 Amiga Original File System</value>
+  </data>
+    <data name="Amiga_Fast_File_System_with_long_filenames" xml:space="preserve">
+    <value>長いファイル名対応 Amiga Fast File System</value>
+  </data>
+    <data name="with_multi_user_patches" xml:space="preserve">
+    <value>, マルチユーザーパッチ付き</value>
+  </data>
+    <data name="Volume_bitmap_is_valid" xml:space="preserve">
+    <value>ボリュームビットマップが有効です</value>
+  </data>
+    <data name="Bitmap_extension_at_block_0" xml:space="preserve">
+    <value>ブロック {0} のビットマップ拡張</value>
+  </data>
+    <data name="Directory_cache_starts_at_block_0" xml:space="preserve">
+    <value>ディレクトリキャッシュはブロック {0} から開始します</value>
+  </data>
+    <data name="Volume_block_size_is_0_bytes" xml:space="preserve">
+    <value>ボリュームのブロックサイズは {0} バイトです</value>
+  </data>
+    <data name="Volume_root_directory_last_modified_on_0" xml:space="preserve">
+    <value>ボリュームのルートディレクトリが最終更新された日時: {0}</value>
+  </data>
+    <data name="Root_block_checksum_is_0" xml:space="preserve">
+    <value>ルートブロックのチェックサムは 0x{0:X8} です</value>
+  </data>
+    <data name="AODOS_Name" xml:space="preserve">
+    <value>Alexander Osipov DOS ファイルシステム</value>
+  </data>
+    <data name="Alexander_Osipov_DOS_file_system" xml:space="preserve">
+    <value>Alexander Osipov DOS ファイルシステム</value>
+  </data>
+    <data name="_0_used_sectors_on_volume" xml:space="preserve">
+    <value>ボリューム上で使用されているセクタは {0} 個です</value>
+  </data>
+    <data name="Disk_name_0" xml:space="preserve">
+    <value>ディスク名: {0}</value>
+  </data>
+    <data name="APFS_Name" xml:space="preserve">
+    <value>Apple ファイルシステム (APFS)</value>
+  </data>
+    <data name="Apple_File_System" xml:space="preserve">
+    <value>Apple ファイルシステム (APFS)</value>
+  </data>
+    <data name="_0_bytes_per_block" xml:space="preserve">
+    <value>ブロックあたり {0} バイト</value>
+  </data>
+    <data name="Container_has_0_bytes_in_1_blocks" xml:space="preserve">
+    <value>コンテナは {1} ブロックで合計 {0} バイトです</value>
+  </data>
+    <data name="AppleHFSPlus_Name" xml:space="preserve">
+    <value>Apple HFS+ ファイルシステム</value>
+  </data>
+    <data name="HFS_filesystem" xml:space="preserve">
+    <value>HFS+ ファイルシステム。</value>
+  </data>
+    <data name="HFSX_filesystem" xml:space="preserve">
+    <value>HFSX ファイルシステム。</value>
+  </data>
+    <data name="Volume_is_wrapped_inside_an_HFS_volume" xml:space="preserve">
+    <value>ボリュームは HFS ボリューム内にラップされています。</value>
+  </data>
+    <data name="Filesystem_version_is_0" xml:space="preserve">
+    <value>ファイルシステムバージョンは {0} です。</value>
+  </data>
+    <data name="Volume_is_unmounted" xml:space="preserve">
+    <value>ボリュームはアンマウントされています。</value>
+  </data>
+    <data name="There_are_bad_blocks_in_the_extents_file" xml:space="preserve">
+    <value>エクステントファイルに不良ブロックがあります。</value>
+  </data>
+    <data name="Volume_state_is_inconsistent" xml:space="preserve">
+    <value>ボリューム状態が一貫していません。</value>
+  </data>
+    <data name="Implementation_that_last_mounted_the_volume_0" xml:space="preserve">
+    <value>最後にボリュームをマウントした実装: "{0}"。</value>
+  </data>
+    <data name="Journal_starts_at_allocation_block_0" xml:space="preserve">
+    <value>ジャーナルは割り当てブロック {0} から開始します。</value>
+  </data>
+    <data name="Last_check_date_0" xml:space="preserve">
+    <value>最終チェック日時: {0}</value>
+  </data>
+    <data name="Volume_has_never_been_checked_up" xml:space="preserve">
+    <value>ボリュームは一度もチェックされていません</value>
+  </data>
+    <data name="_0_allocation_blocks" xml:space="preserve">
+    <value>{0} アロケーションブロック。</value>
+  </data>
+    <data name="_0_free_blocks" xml:space="preserve">
+    <value>{0} 空きブロック。</value>
+  </data>
+    <data name="Resource_fork_clump_size_0_bytes" xml:space="preserve">
+    <value>リソースフォークのクランプサイズ: {0} バイト。</value>
+  </data>
+    <data name="Data_fork_clump_size_0_bytes" xml:space="preserve">
+    <value>データフォークのクランプサイズ: {0} バイト。</value>
+  </data>
+    <data name="Volume_has_been_mounted_writable_0_times" xml:space="preserve">
+    <value>ボリュームは書き込み可能に {0} 回マウントされました。</value>
+  </data>
+    <data name="Allocation_File_is_0_bytes" xml:space="preserve">
+    <value>アロケーションファイルは {0} バイトです。</value>
+  </data>
+    <data name="Extents_File_is_0_bytes" xml:space="preserve">
+    <value>エクステントファイルは {0} バイトです。</value>
+  </data>
+    <data name="Catalog_File_is_0_bytes" xml:space="preserve">
+    <value>カタログファイルは {0} バイトです。</value>
+  </data>
+    <data name="Attributes_File_is_0_bytes" xml:space="preserve">
+    <value>属性ファイルは {0} バイトです。</value>
+  </data>
+    <data name="Startup_File_is_0_bytes" xml:space="preserve">
+    <value>スタートアップファイルは {0} バイトです。</value>
+  </data>
+    <data name="This_version_is_not_supported_yet" xml:space="preserve">
+    <value>このバージョンはまだサポートされていません。</value>
+  </data>
+    <data name="AtheOS_Name" xml:space="preserve">
+    <value>AtheOS ファイルシステム</value>
+  </data>
+    <data name="Atheos_filesystem" xml:space="preserve">
+    <value>AtheOS ファイルシステム</value>
+  </data>
+    <data name="Filesystem_is_read_only" xml:space="preserve">
+    <value>ファイルシステムは読み取り専用です</value>
+  </data>
+    <data name="_0_blocks_in_volume_1_bytes" xml:space="preserve">
+    <value>ボリューム内のブロック数 {0}（{1} バイト）</value>
+  </data>
+    <data name="_0_used_blocks_1_bytes" xml:space="preserve">
+    <value>使用済みブロック {0}（{1} バイト）</value>
+  </data>
+    <data name="_0_bytes_per_i_node" xml:space="preserve">
+    <value>i-ノードあたり {0} バイト</value>
+  </data>
+    <data name="_0_blocks_per_allocation_group_1_bytes" xml:space="preserve">
+    <value>アロケーショングループあたりのブロック数 {0}（{1} バイト）</value>
+  </data>
+    <data name="_0_allocation_groups_in_volume" xml:space="preserve">
+    <value>ボリューム内のアロケーショングループ数 {0}</value>
+  </data>
+    <data name="Journal_resides_in_block_0_of_allocation_group_1_and_runs_for_2_blocks_3_bytes" xml:space="preserve">
+    <value>ジャーナルはアロケーショングループ {1} のブロック {0} にあり、{2} ブロック（{3} バイト）です</value>
+  </data>
+    <data name="Journal_starts_in_byte_0_and_has_1_bytes_in_2_blocks" xml:space="preserve">
+    <value>ジャーナルはバイト {0} から開始し、{2} ブロックで {1} バイトです</value>
+  </data>
+    <data name="Root_folder_s_i_node_resides_in_block_0_of_allocation_group_1_and_runs_for_2_blocks_3_bytes"
+          xml:space="preserve">
+    <value>ルートフォルダーの i-ノードはアロケーショングループ {1} のブロック {0} にあり、{2} ブロック（{3} バイト）です</value>
+  </data>
+    <data
+        name="Directory_containing_files_scheduled_for_deletion_i_node_resides_in_block_0_of_allocation_group_1_and_runs_for_2_blocks_3_bytes"
+        xml:space="preserve">
+    <value>削除予定ファイルを含むディレクトリの i-ノードはアロケーショングループ {1} のブロック {0} にあり、{2} ブロック（{3} バイト）です</value>
+  </data>
+    <data name="Indices_i_node_resides_in_block_0_of_allocation_group_1_and_runs_for_2_blocks_3_bytes"
+          xml:space="preserve">
+    <value>インデックスの i-ノードはアロケーショングループ {1} のブロック {0} にあり、{2} ブロック（{3} バイト）です</value>
+  </data>
+    <data name="_0_blocks_for_bootloader_1_bytes" xml:space="preserve">
+    <value>ブートローダ用ブロック {0}（{1} バイト）</value>
+  </data>
+    <data name="BeFS_Name" xml:space="preserve">
+    <value>Be ファイルシステム</value>
+  </data>
+    <data name="Little_endian_BeFS" xml:space="preserve">
+    <value>リトルエンディアン BeFS</value>
+  </data>
+    <data name="Big_endian_BeFS" xml:space="preserve">
+    <value>ビッグエンディアン BeFS</value>
+  </data>
+    <data name="Superblock_seems_corrupt_following_information_may_be_incorrect" xml:space="preserve">
+    <value>スーパーブロックが破損している可能性があります。以下の情報は正しくないかもしれません</value>
+  </data>
+    <data name="Magic_one_0_Should_be_0x42465331" xml:space="preserve">
+    <value>マジック 1: 0x{0:X8} (0x42465331 であるべきです)</value>
+  </data>
+    <data name="Magic_two_0_Should_be_0xDD121031" xml:space="preserve">
+    <value>マジック 2: 0x{0:X8} (0xDD121031 であるべきです)</value>
+  </data>
+    <data name="Magic_three_0_Should_be_0x15B6830E" xml:space="preserve">
+    <value>マジック 3: 0x{0:X8} (0x15B6830E であるべきです)</value>
+  </data>
+    <data name="Filesystem_endianness_0_Should_be_0x42494745" xml:space="preserve">
+    <value>ファイルシステムのエンディアン: 0x{0:X8} (0x42494745 であるべきです)</value>
+  </data>
+    <data name="Root_folder_i_node_size_0_blocks_Should_be_one" xml:space="preserve">
+    <value>ルートフォルダーの i ノードサイズ: {0} ブロック (1 である必要があります)</value>
+  </data>
+    <data name="Indices_i_node_size_0_blocks_Should_be_one" xml:space="preserve">
+    <value>インデックスの i ノードサイズ: {0} ブロック (1 である必要があります)</value>
+  </data>
+    <data name="blockshift_0_1_should_be_2" xml:space="preserve">
+    <value>1 &lt;&lt; block_shift == block_size =&gt; 1 &lt;&lt; {0} == {1} ({2} であるべきです)</value>
+  </data>
+    <data name="Unknown_flags_0_X8" xml:space="preserve">
+    <value>不明なフラグ: {0:X8}</value>
+  </data>
+    <data name="Journal_starts_in_byte_0_and_ends_in_byte_1" xml:space="preserve">
+    <value>ジャーナルはバイト {0} から開始し、バイト {1} で終了します</value>
+  </data>
+    <data name="BTRFS_Name" xml:space="preserve">
+    <value>B-ツリー ファイルシステム</value>
+  </data>
+    <data name="B_tree_filesystem" xml:space="preserve">
+    <value>B-ツリーファイルシステム</value>
+  </data>
+    <data name="UUID_0" xml:space="preserve">
+    <value>UUID: {0}</value>
+  </data>
+    <data name="This_superblock_resides_on_physical_block_0" xml:space="preserve">
+    <value>このスーパーブロックは物理ブロック {0} にあります</value>
+  </data>
+    <data name="Root_tree_starts_at_LBA_0" xml:space="preserve">
+    <value>ルートツリーは LBA {0} から開始します</value>
+  </data>
+    <data name="Chunk_tree_starts_at_LBA_0" xml:space="preserve">
+    <value>チャンクツリーは LBA {0} から開始します</value>
+  </data>
+    <data name="Log_tree_starts_at_LBA_0" xml:space="preserve">
+    <value>ログツリーは LBA {0} から開始します</value>
+  </data>
+    <data name="Volume_has_0_bytes_spanned_in_1_devices" xml:space="preserve">
+    <value>ボリュームは {1} 台のデバイスにまたがって {0} バイトあります</value>
+  </data>
+    <data name="Volume_has_0_bytes_used" xml:space="preserve">
+    <value>ボリュームは {0} バイト使用しています</value>
+  </data>
+    <data name="_0_bytes_sector" xml:space="preserve">
+    <value>{0} バイト/セクタ</value>
+  </data>
+    <data name="_0_bytes_node" xml:space="preserve">
+    <value>{0} バイト/ノード</value>
+  </data>
+    <data name="_0_bytes_leaf" xml:space="preserve">
+    <value>{0} バイト/リーフ</value>
+  </data>
+    <data name="_0_bytes_stripe" xml:space="preserve">
+    <value>{0} バイト/ストライプ</value>
+  </data>
+    <data name="Flags_0" xml:space="preserve">
+    <value>フラグ: 0x{0:X}</value>
+  </data>
+    <data name="Compatible_flags_0" xml:space="preserve">
+    <value>互換フラグ: 0x{0:X}</value>
+  </data>
+    <data name="Read_only_compatible_flags_0" xml:space="preserve">
+    <value>読み取り専用互換フラグ: 0x{0:X}</value>
+  </data>
+    <data name="Incompatible_flags_0" xml:space="preserve">
+    <value>非互換フラグ: 0x{0:X}</value>
+  </data>
+    <data name="Device_UUID_0" xml:space="preserve">
+    <value>デバイスの UUID: {0}</value>
+  </data>
+    <data name="CBM_Name" xml:space="preserve">
+    <value>Commodore ファイルシステム</value>
+  </data>
+    <data name="Commodore_file_system" xml:space="preserve">
+    <value>Commodore ファイルシステム</value>
+  </data>
+    <data name="Directory_starts_at_track_0_sector_1" xml:space="preserve">
+    <value>ディレクトリはトラック {0} セクタ {1} から開始</value>
+  </data>
+    <data name="Disk_DOS_Version_0" xml:space="preserve">
+    <value>ディスク DOS バージョン: {0}</value>
+  </data>
+    <data name="DOS_Version_0" xml:space="preserve">
+    <value>DOS バージョン: {0}</value>
+  </data>
+    <data name="Disk_Version_0" xml:space="preserve">
+    <value>ディスク バージョン: {0}</value>
+  </data>
+    <data name="Disk_ID_0" xml:space="preserve">
+    <value>ディスク ID: {0}</value>
+  </data>
+    <data name="Disk_DOS_type_0" xml:space="preserve">
+    <value>ディスク DOS タイプ: {0}</value>
+  </data>
+    <data name="Cram_Name" xml:space="preserve">
+    <value>Cram ファイルシステム</value>
+  </data>
+    <data name="Cram_file_system" xml:space="preserve">
+    <value>Cram ファイルシステム</value>
+  </data>
+    <data name="Cram_CRC_0" xml:space="preserve">
+    <value>CRC: 0x{0:X8}</value>
+  </data>
+    <data name="Cram_Flags_0" xml:space="preserve">
+    <value>フラグ: 0x{0:X8}</value>
+  </data>
+    <data name="Cram_Flag_FsIdVersion2" xml:space="preserve">
+    <value>  - FSID バージョン 2</value>
+  </data>
+    <data name="Cram_Flag_SortedDirs" xml:space="preserve">
+    <value>  - ソートされたディレクトリ</value>
+  </data>
+    <data name="Cram_Flag_Holes" xml:space="preserve">
+    <value>  - スパースファイルのサポート（ホール）</value>
+  </data>
+    <data name="Cram_Flag_ShiftedRootOffset" xml:space="preserve">
+    <value>  - シフトされたルートオフセット</value>
+  </data>
+    <data name="Cram_Flag_ExtBlockPointers" xml:space="preserve">
+    <value>  - 拡張ブロックポインタ</value>
+  </data>
+    <data name="Cram_Root_directory_mode_0" xml:space="preserve">
+    <value>ルートディレクトリモード: 0{0}</value>
+  </data>
+    <data name="Cram_Root_directory_size_0_bytes" xml:space="preserve">
+    <value>ルートディレクトリサイズ: {0} バイト</value>
+  </data>
+    <data name="Little_endian" xml:space="preserve">
+    <value>Little-endian</value>
+  </data>
+    <data name="Big_endian" xml:space="preserve">
+    <value>Big-endian</value>
+  </data>
+    <data name="Volume_edition_0" xml:space="preserve">
+    <value>ボリュームエディション {0}</value>
+  </data>
+    <data name="dump_Name" xml:space="preserve">
+    <value>dump(8) プラグイン</value>
+  </data>
+    <data name="Could_not_read_dump_8_header_block" xml:space="preserve">
+    <value>dump(8) ヘッダブロックを読み取れませんでした</value>
+  </data>
+    <data name="Old_16_bit_dump_8" xml:space="preserve">
+    <value>古い 16 ビット dump(8)</value>
+  </data>
+    <data name="Dump_created_on_0" xml:space="preserve">
+    <value>ダンプ作成日: {0}</value>
+  </data>
+    <data name="Previous_dump_created_on_0" xml:space="preserve">
+    <value>前回のダンプ作成日: {0}</value>
+  </data>
+    <data name="Dump_volume_number_0" xml:space="preserve">
+    <value>ダンプボリューム番号: {0}</value>
+  </data>
+    <data name="Dump_level_0" xml:space="preserve">
+    <value>ダンプレベル: {0}</value>
+  </data>
+    <data name="Dump_label_0" xml:space="preserve">
+    <value>ダンプラベル: {0}</value>
+  </data>
+    <data name="Dumped_filesystem_name_0" xml:space="preserve">
+    <value>ダンプされたファイルシステム名: {0}</value>
+  </data>
+    <data name="Dumped_device_0" xml:space="preserve">
+    <value>ダンプされたデバイス: {0}</value>
+  </data>
+    <data name="Dump_hostname_0" xml:space="preserve">
+    <value>ダンプホスト名: {0}</value>
+  </data>
+    <data name="ECMA67_Name" xml:space="preserve">
+    <value>ECMA-67</value>
+  </data>
+    <data name="ECMA_67" xml:space="preserve">
+    <value>ECMA-67</value>
+  </data>
+    <data name="EFS_Name" xml:space="preserve">
+    <value>エクステントファイルシステムプラグイン</value>
+  </data>
+    <data name="magic_at_0_X3_equals_1_expected_2_or_3" xml:space="preserve">
+    <value>マジック値 0x{0:X3} = 0x{1:X8}（期待値は 0x{2:X8} または 0x{3:X8}）</value>
+  </data>
+    <data name="magic_at_0_equals_1_expected_2_or_3" xml:space="preserve">
+    <value>マジック値 {0} = 0x{1:X8}（期待値は 0x{2:X8} または 0x{3:X8}）</value>
+  </data>
+    <data name="SGI_extent_filesystem" xml:space="preserve">
+    <value>SGI エクステントファイルシステム</value>
+  </data>
+    <data name="Grown_filesystem" xml:space="preserve">
+    <value>拡張されたファイルシステム</value>
+  </data>
+    <data name="Filesystem_size_0_basic_blocks" xml:space="preserve">
+    <value>ファイルシステムサイズ: {0} 基本ブロック</value>
+  </data>
+    <data name="First_cylinder_group_starts_at_block_0" xml:space="preserve">
+    <value>最初のシリンダーグループはブロック {0} から開始します</value>
+  </data>
+    <data name="Cylinder_group_size_0_basic_blocks" xml:space="preserve">
+    <value>シリンダーグループサイズ: {0} 基本ブロック</value>
+  </data>
+    <data name="_0_inodes_per_cylinder_group" xml:space="preserve">
+    <value>シリンダーグループあたり {0} inode</value>
+  </data>
+    <data name="_0_heads_per_cylinder" xml:space="preserve">
+    <value>シリンダーあたり {0} ヘッド</value>
+  </data>
+    <data name="_0_cylinder_groups" xml:space="preserve">
+    <value>{0} シリンダーグループ</value>
+  </data>
+    <data name="_0_bytes_on_bitmap" xml:space="preserve">
+    <value>ビットマップ上のバイト数: {0}</value>
+  </data>
+    <data name="_0_free_inodes" xml:space="preserve">
+    <value>空き inode 数: {0}</value>
+  </data>
+    <data name="Bitmap_resides_at_block_0" xml:space="preserve">
+    <value>ビットマップはブロック {0} にあります</value>
+  </data>
+    <data name="Replacement_superblock_resides_at_block_0" xml:space="preserve">
+    <value>代替スーパーブロックはブロック {0} にあります</value>
+  </data>
+    <data name="Last_inode_allocated_0" xml:space="preserve">
+    <value>最後に割り当てられた inode: {0}</value>
+  </data>
+    <data name="Checksum_0_X8" xml:space="preserve">
+    <value>チェックサム: 0x{0:X8}</value>
+  </data>
+    <data name="Volume_pack_0" xml:space="preserve">
+    <value>ボリュームパック: {0}</value>
+  </data>
+    <data name="exFAT_Name" xml:space="preserve">
+    <value>Microsoft 拡張ファイル割り当てテーブル</value>
+  </data>
+    <data name="Microsoft_exFAT" xml:space="preserve">
+    <value>Microsoft exFAT</value>
+  </data>
+    <data name="Partition_offset_0" xml:space="preserve">
+    <value>パーティションオフセット: {0}</value>
+  </data>
+    <data name="Volume_has_0_sectors_of_1_bytes_each_for_a_total_of_2_bytes" xml:space="preserve">
+    <value>ボリュームは {0} セクタ（各 {1} バイト）で、合計 {2} バイトです</value>
+  </data>
+    <data name="Volume_uses_clusters_of_0_sectors_1_bytes_each" xml:space="preserve">
+    <value>ボリュームは各 {0} セクタ（{1} バイト）のクラスタを使用します</value>
+  </data>
+    <data name="First_FAT_starts_at_sector_0_and_runs_for_1_sectors" xml:space="preserve">
+    <value>最初の FAT はセクタ {0} から開始し、{1} セクタ続きます</value>
+  </data>
+    <data name="Volume_uses_0_FATs" xml:space="preserve">
+    <value>ボリュームは {0} 個の FAT を使用します</value>
+  </data>
+    <data name="Cluster_heap_starts_at_sector_0_contains_1_clusters_and_is_2_used" xml:space="preserve">
+    <value>クラスタヒープはセクタ {0} から開始し、{1} クラスタを含み、使用率は {2}% です</value>
+  </data>
+    <data name="Root_directory_starts_at_cluster_0" xml:space="preserve">
+    <value>ルートディレクトリはクラスタ {0} から開始します</value>
+  </data>
+    <data name="Filesystem_revision_is_0_1" xml:space="preserve">
+    <value>ファイルシステムのリビジョンは {0}.{1:D2}</value>
+  </data>
+    <data name="Volume_serial_number_0_X8" xml:space="preserve">
+    <value>ボリューム シリアル番号: {0:X8}</value>
+  </data>
+    <data name="BIOS_drive_is_0" xml:space="preserve">
+    <value>BIOS ドライブは {0:X2}h</value>
+  </data>
+    <data name="Second_FAT_is_in_use" xml:space="preserve">
+    <value>第2 FAT が使用中</value>
+  </data>
+    <data name="Underlying_media_presented_errors" xml:space="preserve">
+    <value>基礎メディアにエラーが発生しました</value>
+  </data>
+    <data name="OEM_Parameters_0" xml:space="preserve">
+    <value>OEM パラメータ: {0}</value>
+  </data>
+    <data name="_0_bytes_in_erase_block" xml:space="preserve">
+    <value>{0} バイトの消去ブロック</value>
+  </data>
+    <data name="_0_bytes_per_page" xml:space="preserve">
+    <value>ページあたり {0} バイト</value>
+  </data>
+    <data name="_0_spare_blocks" xml:space="preserve">
+    <value>{0} 予備ブロック</value>
+  </data>
+    <data name="_0_nanoseconds_random_access_time" xml:space="preserve">
+    <value>ランダムアクセス時間 {0} ナノ秒</value>
+  </data>
+    <data name="_0_nanoseconds_program_time" xml:space="preserve">
+    <value>プログラム時間 {0} ナノ秒</value>
+  </data>
+    <data name="_0_nanoseconds_read_cycle_time" xml:space="preserve">
+    <value>読取りサイクル時間 {0} ナノ秒</value>
+  </data>
+    <data name="_0_nanoseconds_write_cycle_time" xml:space="preserve">
+    <value>書き込みサイクル時間 {0} ナノ秒</value>
+  </data>
+    <data name="Found_unknown_parameter_type_0" xml:space="preserve">
+    <value>不明なパラメータタイプ {0} が見つかりました</value>
+  </data>
+    <data name="ext2FS_Name_Linux_extended_Filesystem_2_3_and_4" xml:space="preserve">
+    <value>Linux 拡張ファイルシステム 2、3、4</value>
+  </data>
+    <data name="ext2_old_filesystem" xml:space="preserve">
+    <value>ext2（旧）ファイルシステム</value>
+  </data>
+    <data name="ext2_filesystem" xml:space="preserve">
+    <value>ext2 ファイルシステム</value>
+  </data>
+    <data name="ext3_filesystem" xml:space="preserve">
+    <value>ext3 ファイルシステム</value>
+  </data>
+    <data name="ext4_filesystem" xml:space="preserve">
+    <value>ext4 ファイルシステム</value>
+  </data>
+    <data name="Not_an_ext2_3_4_filesystem" xml:space="preserve">
+    <value>ext2/3/4 ファイルシステムではありません</value>
+  </data>
+    <data name="Unknown_OS_0" xml:space="preserve">
+    <value>不明な OS（{0}）</value>
+  </data>
+    <data name="Volume_was_created_on_0_for_1" xml:space="preserve">
+    <value>ボリュームは {0} に作成され、対象は {1}</value>
+  </data>
+    <data name="Volume_was_created_for_0" xml:space="preserve">
+    <value>ボリュームは {0} 用に作成されました</value>
+  </data>
+    <data name="Volume_has_0_blocks_of_1_bytes_for_a_total_of_2_bytes" xml:space="preserve">
+    <value>ボリュームは {0} ブロック（各 {1} バイト）で、合計 {2} バイトです</value>
+  </data>
+    <data name="Last_mounted_on_0" xml:space="preserve">
+    <value>最終マウント日: {0}</value>
+  </data>
+    <data name="Volume_has_been_mounted_0_times_of_a_maximum_of_1_mounts_before_checking" xml:space="preserve">
+    <value>チェック前に最大 {1} 回のうち、ボリュームは {0} 回マウントされました</value>
+  </data>
+    <data name="Volume_has_been_mounted_0_times_with_no_maximum_no_of_mounts_before_checking" xml:space="preserve">
+    <value>チェック前に最大回数なしで、ボリュームは {0} 回マウントされました</value>
+  </data>
+    <data name="Last_mounted_at_0" xml:space="preserve">
+    <value>最終マウント時刻: "{0}"</value>
+  </data>
+    <data name="Last_used_mount_options_were_0" xml:space="preserve">
+    <value>最後に使用したマウントオプション: {0}</value>
+  </data>
+    <data name="Volume_has_never_been_mounted" xml:space="preserve">
+    <value>ボリュームは一度もマウントされていません</value>
+  </data>
+    <data name="Volume_can_be_mounted_0_times_before_checking" xml:space="preserve">
+    <value>ボリュームはチェック前に{0}回マウントできます</value>
+  </data>
+    <data name="Volume_has_no_maximum_no_of_mounts_before_checking" xml:space="preserve">
+    <value>ボリュームにはチェック前の最大マウント回数がありません</value>
+  </data>
+    <data name="Last_checked_on_0_should_check_every_1_seconds" xml:space="preserve">
+    <value>最終チェック日時: {0}（{1}秒ごとにチェックすべきです）</value>
+  </data>
+    <data name="Last_checked_on_0" xml:space="preserve">
+    <value>最終チェック日時: {0}</value>
+  </data>
+    <data name="Volume_has_never_been_checked_should_check_every_0_" xml:space="preserve">
+    <value>ボリュームは未チェックです（{0}ごとにチェックすべきです）</value>
+  </data>
+    <data name="Volume_has_never_been_checked" xml:space="preserve">
+    <value>ボリュームは未チェックです</value>
+  </data>
+    <data name="Last_written_on_0" xml:space="preserve">
+    <value>最終書き込み日時: {0}</value>
+  </data>
+    <data name="Volume_is_recovering_orphan_files" xml:space="preserve">
+    <value>ボリュームは孤児ファイルを復元しています</value>
+  </data>
+    <data name="Volume_is_in_an_unknown_state_0" xml:space="preserve">
+    <value>ボリュームは不明な状態です（{0}）</value>
+  </data>
+    <data name="On_errors_filesystem_should_continue" xml:space="preserve">
+    <value>エラー時、ファイルシステムは継続すべきです</value>
+  </data>
+    <data name="On_errors_filesystem_should_remount_read_only" xml:space="preserve">
+    <value>エラー時、ファイルシステムは読み取り専用で再マウントすべきです</value>
+  </data>
+    <data name="On_errors_filesystem_should_panic" xml:space="preserve">
+    <value>エラー時、ファイルシステムはパニックすべきです</value>
+  </data>
+    <data name="On_errors_filesystem_will_do_an_unknown_thing_0" xml:space="preserve">
+    <value>エラー時、ファイルシステムは不明な動作を行います（{0}）</value>
+  </data>
+    <data name="Filesystem_revision_0_1" xml:space="preserve">
+    <value>ファイルシステムリビジョン: {0}.{1}</value>
+  </data>
+    <data name="Volume_UUID_0" xml:space="preserve">
+    <value>ボリュームUUID: {0}</value>
+  </data>
+    <data name="_0_KiB_has_been_written_on_volume" xml:space="preserve">
+    <value>ボリュームに{0} KiB書き込まれました</value>
+  </data>
+    <data name="_0_reserved_and_1_free_blocks" xml:space="preserve">
+    <value>予約ブロック{0}、空きブロック{1}</value>
+  </data>
+    <data name="_0_inodes_with_1_free_inodes_2" xml:space="preserve">
+    <value>inode{0}個、空きinode{1}個（{2}%）</value>
+  </data>
+    <data name="First_inode_is_0" xml:space="preserve">
+    <value>最初のinodeは{0}</value>
+  </data>
+    <data name="_0_bytes_per_fragment" xml:space="preserve">
+    <value>フラグメントあたり{0}バイト</value>
+  </data>
+    <data name="_0_blocks_1_flags_and_2_inodes_per_group" xml:space="preserve">
+    <value>グループあたりブロック{0}、フラグ{1}、inode{2}</value>
+  </data>
+    <data name="_0_is_first_data_block" xml:space="preserve">
+    <value>{0}は最初のデータブロックです</value>
+  </data>
+    <data name="Default_UID_0_GID_1" xml:space="preserve">
+    <value>デフォルトUID:{0}, GID:{1}</value>
+  </data>
+    <data name="Block_group_number_is_0" xml:space="preserve">
+    <value>ブロックグループ番号は{0}</value>
+  </data>
+    <data name="Group_descriptor_size_is_0_bytes" xml:space="preserve">
+    <value>グループ記述子サイズは{0}バイト</value>
+  </data>
+    <data name="First_metablock_group_is_0" xml:space="preserve">
+    <value>最初のメタブロックグループは{0}</value>
+  </data>
+    <data name="RAID_stride_0" xml:space="preserve">
+    <value>RAIDストライド:{0}</value>
+  </data>
+    <data name="_0_blocks_on_all_data_disks" xml:space="preserve">
+    <value>すべてのデータディスクに{0}ブロック</value>
+  </data>
+    <data name="_0_seconds_for_multi_mount_protection_wait_on_block_1" xml:space="preserve">
+    <value>ブロック{1}でマルチマウント保護待機時間は{0}秒</value>
+  </data>
+    <data name="_0_Flexible_block_group_size" xml:space="preserve">
+    <value>FLEX_BGグループサイズ:{0}</value>
+  </data>
+    <data name="Hash_seed_0_1_2_3_version_4" xml:space="preserve">
+    <value>ハッシュシード: {0:X8}{1:X8}{2:X8}{3:X8}, バージョン {4}</value>
+  </data>
+    <data name="Journal_UUID_0" xml:space="preserve">
+    <value>ジャーナル UUID: {0}</value>
+  </data>
+    <data name="Journal_has_inode_0" xml:space="preserve">
+    <value>ジャーナルは inode {0} を持ちます</value>
+  </data>
+    <data name="Journal_is_on_device_0" xml:space="preserve">
+    <value>ジャーナルはデバイス {0} 上にあります</value>
+  </data>
+    <data name="Journal_backup_type_0" xml:space="preserve">
+    <value>ジャーナルバックアップタイプ: {0}</value>
+  </data>
+    <data name="Last_orphaned_inode_is_0" xml:space="preserve">
+    <value>最後の孤立 inode は {0} です</value>
+  </data>
+    <data name="There_are_no_orphaned_inodes" xml:space="preserve">
+    <value>孤立した inode はありません</value>
+  </data>
+    <data name="Active_snapshot_has_ID_0_on_inode_1_with_2_blocks_reserved_list_starting_on_block_3"
+          xml:space="preserve">
+    <value>アクティブスナップショットは ID {0}、inode {1} 上にあり、{2} ブロックが予約され、リストはブロック {3} から開始します</value>
+  </data>
+    <data name="_0_errors_registered" xml:space="preserve">
+    <value>{0} エラーが登録されています</value>
+  </data>
+    <data name="First_error_occurred_on_0_last_on_1" xml:space="preserve">
+    <value>最初のエラーは {0} に発生し、最後は {1} に発生しました</value>
+  </data>
+    <data name="First_error_inode_is_0_last_is_1" xml:space="preserve">
+    <value>最初のエラー inode は {0}、最後は {1} です</value>
+  </data>
+    <data name="First_error_block_is_0_last_is_1" xml:space="preserve">
+    <value>最初のエラーブロックは {0}、最後は {1} です</value>
+  </data>
+    <data name="First_error_function_is_0_last_is_1" xml:space="preserve">
+    <value>最初のエラー関数は "{0}"、最後は "{1}" です</value>
+  </data>
+    <data name="Flags_ellipsis" xml:space="preserve">
+    <value>フラグ…:</value>
+  </data>
+    <data name="Signed_directory_hash_is_in_use" xml:space="preserve">
+    <value>署名済みディレクトリハッシュが使用中です</value>
+  </data>
+    <data name="Unsigned_directory_hash_is_in_use" xml:space="preserve">
+    <value>未署名ディレクトリハッシュが使用中です</value>
+  </data>
+    <data name="Volume_is_testing_development_code" xml:space="preserve">
+    <value>ボリュームは開発コードをテストしています</value>
+  </data>
+    <data name="Unknown_set_flags_0" xml:space="preserve">
+    <value>不明な設定フラグ: {0:X8}</value>
+  </data>
+    <data name="Default_mount_options" xml:space="preserve">
+    <value>デフォルトのマウントオプション…:</value>
+  </data>
+    <data name="debug_Enable_debugging_code" xml:space="preserve">
+    <value>(debug): デバッグコードを有効にする</value>
+  </data>
+    <data name="bsdgroups_Emulate_BSD_behaviour_when_creating_new_files" xml:space="preserve">
+    <value>(bsdgroups): 新規ファイル作成時に BSD 動作をエミュレートする</value>
+  </data>
+    <data name="user_xattr_Enable_user_specified_extended_attributes" xml:space="preserve">
+    <value>(user_xattr): ユーザー指定の拡張属性を有効にする</value>
+  </data>
+    <data name="acl_Enable_POSIX_ACLs" xml:space="preserve">
+    <value>(acl): POSIX ACL を有効にする</value>
+  </data>
+    <data name="uid16_Disable_32bit_UIDs_and_GIDs" xml:space="preserve">
+    <value>(uid16): 32ビット UID と GID を無効にする</value>
+  </data>
+    <data name="journal_data_Journal_data_and_metadata" xml:space="preserve">
+    <value>(journal_data): ジャーナルデータとメタデータ</value>
+  </data>
+    <data name="journal_data_ordered_Write_data_before_journaling_metadata" xml:space="preserve">
+    <value>(journal_data_ordered): メタデータのジャーナリング前にデータを書き込む</value>
+  </data>
+    <data name="journal_data_writeback_Write_journal_before_data" xml:space="preserve">
+    <value>(journal_data_writeback): データより先にジャーナルを書く</value>
+  </data>
+    <data name="Unknown_set_default_mount_options_0" xml:space="preserve">
+    <value>不明なデフォルトマウントオプション設定: {0:X8}</value>
+  </data>
+    <data name="Compatible_features" xml:space="preserve">
+    <value>互換機能…:</value>
+  </data>
+    <data name="Pre_allocate_directories" xml:space="preserve">
+    <value>ディレクトリを事前割り当てする</value>
+  </data>
+    <data name="imagic_inodes__" xml:space="preserve">
+    <value>inode と AFS のマッピングがあります (imagic inode テーブル)</value>
+  </data>
+    <data name="Has_journal_ext3" xml:space="preserve">
+    <value>ジャーナルがあります (ext3)</value>
+  </data>
+    <data name="Has_extended_attribute_blocks" xml:space="preserve">
+    <value>拡張属性ブロックがあります</value>
+  </data>
+    <data name="Has_online_filesystem_resize_reservations" xml:space="preserve">
+    <value>オンラインファイルシステムのリサイズ予約があります</value>
+  </data>
+    <data name="Can_use_hashed_indexes_on_directories" xml:space="preserve">
+    <value>ディレクトリでハッシュインデックスを使用できます</value>
+  </data>
+    <data name="Unknown_compatible_features_0" xml:space="preserve">
+    <value>不明な互換機能: {0:X8}</value>
+  </data>
+    <data name="Compatible_features_if_read_only" xml:space="preserve">
+    <value>読み取り専用時の互換機能…:</value>
+  </data>
+    <data name="Reduced_number_of_superblocks" xml:space="preserve">
+    <value>スーパーブロック数が削減されています</value>
+  </data>
+    <data name="Can_have_files_bigger_than_2GiB" xml:space="preserve">
+    <value>2 GiB を超えるファイルを保持できます</value>
+  </data>
+    <data name="Uses_B_Tree_for_directories" xml:space="preserve">
+    <value>ディレクトリに B 木を使用します</value>
+  </data>
+    <data name="Can_have_files_bigger_than_2TiB_ext4" xml:space="preserve">
+    <value>2 TiB を超えるファイルを保持できます (ext4)</value>
+  </data>
+    <data name="Group_descriptor_checksums_and_sparse_inode_table_ext4" xml:space="preserve">
+    <value>グループディスクリプタのチェックサムとスパース inode テーブル (ext4)</value>
+  </data>
+    <data name="More_than_32000_directory_entries_ext4" xml:space="preserve">
+    <value>32 000 件以上のディレクトリエントリがあります (ext4)</value>
+  </data>
+    <data name="Supports_nanosecond_timestamps_and_creation_time_ext4" xml:space="preserve">
+    <value>ナノ秒単位のタイムスタンプと作成時刻をサポートします (ext4)</value>
+  </data>
+    <data name="Unknown_read_only_compatible_features_0" xml:space="preserve">
+    <value>不明な読み取り専用互換機能: {0:X8}</value>
+  </data>
+    <data name="Incompatible_features" xml:space="preserve">
+    <value>非互換機能…:</value>
+  </data>
+    <data name="Uses_compression" xml:space="preserve">
+    <value>圧縮を使用します</value>
+  </data>
+    <data name="Filetype_in_directory_entries" xml:space="preserve">
+    <value>ディレクトリエントリにファイルタイプがあります</value>
+  </data>
+    <data name="Journal_needs_recovery_ext3" xml:space="preserve">
+    <value>ジャーナルのリカバリが必要です (ext3)</value>
+  </data>
+    <data name="Has_journal_on_another_device_ext3" xml:space="preserve">
+    <value>別デバイス上にジャーナルがあります (ext3)</value>
+  </data>
+    <data name="Reduced_block_group_backups" xml:space="preserve">
+    <value>ブロックグループバックアップが削減されています</value>
+  </data>
+    <data name="Volume_use_extents_ext4" xml:space="preserve">
+    <value>ボリュームはエクステントを使用します (ext4)</value>
+  </data>
+    <data name="Supports_volumes_bigger_than_2_32_blocks_ext4" xml:space="preserve">
+    <value>2^32 ブロックを超えるボリュームをサポートします (ext4)</value>
+  </data>
+    <data name="Multi_mount_protection_ext4" xml:space="preserve">
+    <value>マルチマウント保護があります (ext4)</value>
+  </data>
+    <data name="Flexible_block_group_metadata_location_ext4" xml:space="preserve">
+    <value>ブロックグループメタデータの位置が柔軟です (ext4)</value>
+  </data>
+    <data name="Extended_attributes_can_reside_in_inode_ext4" xml:space="preserve">
+    <value>拡張属性は inode に格納できます (ext4)</value>
+  </data>
+    <data name="Data_can_reside_in_directory_entry_ext4" xml:space="preserve">
+    <value>データはディレクトリエントリに格納できます (ext4)</value>
+  </data>
+    <data name="Unknown_incompatible_features_0" xml:space="preserve">
+    <value>不明な非互換機能: {0:X8}</value>
+  </data>
+    <data name="extFS_Name" xml:space="preserve">
+    <value>Linux 拡張ファイルシステム</value>
+  </data>
+    <data name="ext_filesystem" xml:space="preserve">
+    <value>ext ファイルシステム</value>
+  </data>
+    <data name="_0_zones_in_volume" xml:space="preserve">
+    <value>{0} 個のゾーンがボリュームにあります</value>
+  </data>
+    <data name="_0_free_blocks_1_bytes" xml:space="preserve">
+    <value>{0} 個の空きブロック ({1} バイト)</value>
+  </data>
+    <data name="_0_inodes_in_volume_1_free_2" xml:space="preserve">
+    <value>ボリューム内に {0} 個の iノード、{1} 個が空き ({2}%)</value>
+  </data>
+    <data name="First_free_inode_is_0" xml:space="preserve">
+    <value>最初の空き iノードは {0}</value>
+  </data>
+    <data name="First_free_block_is_0" xml:space="preserve">
+    <value>最初の空きブロックは {0}</value>
+  </data>
+    <data name="First_data_zone_is_0" xml:space="preserve">
+    <value>最初のデータゾーンは {0}</value>
+  </data>
+    <data name="Log_zone_size_0" xml:space="preserve">
+    <value>ログゾーンサイズ: {0}</value>
+  </data>
+    <data name="Max_zone_size_0" xml:space="preserve">
+    <value>最大ゾーンサイズ: {0}</value>
+  </data>
+    <data name="F2FS_Name" xml:space="preserve">
+    <value>F2FS プラグイン</value>
+  </data>
+    <data name="F2FS_filesystem" xml:space="preserve">
+    <value>F2FS ファイルシステム</value>
+  </data>
+    <data name="Version_0_1" xml:space="preserve">
+    <value>バージョン {0}.{1}</value>
+  </data>
+    <data name="_0_sectors_1_bytes_per_block" xml:space="preserve">
+    <value>{0} セクタ ({1} バイト) / ブロック</value>
+  </data>
+    <data name="_0_blocks_per_segment" xml:space="preserve">
+    <value>セグメントあたり {0} 個のブロック</value>
+  </data>
+    <data name="_0_segments_per_section" xml:space="preserve">
+    <value>セクションあたり {0} 個のセグメント</value>
+  </data>
+    <data name="_0_sections_per_zone" xml:space="preserve">
+    <value>ゾーンあたり {0} 個のセクション</value>
+  </data>
+    <data name="_0_sections" xml:space="preserve">
+    <value>{0} 個のセクション</value>
+  </data>
+    <data name="_0_segments" xml:space="preserve">
+    <value>{0} 個のセグメント</value>
+  </data>
+    <data name="Root_directory_resides_on_inode_0" xml:space="preserve">
+    <value>ルートディレクトリは iノード {0} にあります</value>
+  </data>
+    <data name="Volume_last_mounted_on_kernel_version_0" xml:space="preserve">
+    <value>ボリュームが最後にマウントされたカーネルバージョン: {0}</value>
+  </data>
+    <data name="Volume_created_on_kernel_version_0" xml:space="preserve">
+    <value>ボリュームが作成されたカーネルバージョン: {0}</value>
+  </data>
+    <data name="UFSPlugin_Name" xml:space="preserve">
+    <value>BSD UNIX ファイルシステム</value>
+  </data>
+    <data name="Not_a_UFS_filesystem_I_shouldnt_have_arrived_here" xml:space="preserve">
+    <value>UFS ファイルシステムではありません。ここに来るはずがありません！</value>
+  </data>
+    <data name="UFS_filesystem" xml:space="preserve">
+    <value>UFS ファイルシステム</value>
+  </data>
+    <data name="Big_endian_UFS_filesystem" xml:space="preserve">
+    <value>ビッグエンディアン UFS ファイルシステム</value>
+  </data>
+    <data name="BorderWare_UFS_filesystem" xml:space="preserve">
+    <value>BorderWare UFS ファイルシステム</value>
+  </data>
+    <data name="Big_endian_BorderWare_UFS_filesystem" xml:space="preserve">
+    <value>ビッグエンディアン BorderWare UFS ファイルシステム</value>
+  </data>
+    <data name="UFS2_filesystem" xml:space="preserve">
+    <value>UFS2 ファイルシステム</value>
+  </data>
+    <data name="Big_endian_UFS2_filesystem" xml:space="preserve">
+    <value>ビッグエンディアン UFS2 ファイルシステム</value>
+  </data>
+    <data name="Incompletely_initialized_UFS_filesystem" xml:space="preserve">
+    <value>初期化が不完全な UFS ファイルシステム</value>
+  </data>
+    <data name="BEWARE_Following_information_may_be_completely_wrong" xml:space="preserve">
+    <value>注意!!! 以下の情報は全く間違っている可能性があります！</value>
+  </data>
+    <data name="Incompletely_initialized_big_endian_UFS_filesystem" xml:space="preserve">
+    <value>初期化が不完全なビッグエンディアンUFSファイルシステム</value>
+  </data>
+    <data name="There_are_a_lot_of_variants_of_UFS_using_overlapped_values_on_same_fields" xml:space="preserve">
+    <value>同じフィールドに重複した値を使用するUFSのバリエーションが多数あります</value>
+  </data>
+    <data name="I_will_try_to_guess_which_one_it_is_but_unless_its_UFS2_I_may_be_surely_wrong" xml:space="preserve">
+    <value>どれか推測してみますが、UFS2でない限り確実に間違っている可能性があります</value>
+  </data>
+    <data name="Guessed_as_42BSD_FFS" xml:space="preserve">
+    <value>42BSD FFS と推測</value>
+  </data>
+    <data name="Guessed_as_43BSD_FFS" xml:space="preserve">
+    <value>43BSD FFS と推測</value>
+  </data>
+    <data name="Guessed_as_44BSD_FFS" xml:space="preserve">
+    <value>44BSD FFS と推測</value>
+  </data>
+    <data name="Guessed_as_SunOS_FFS" xml:space="preserve">
+    <value>SunOS FFS と推測</value>
+  </data>
+    <data name="Guessed_as_SunOS_x86_FFS" xml:space="preserve">
+    <value>SunOS/x86 FFS と推測</value>
+  </data>
+    <data name="Guessed_as_UFS" xml:space="preserve">
+    <value>UFS と推測</value>
+  </data>
+    <data name="Guessed_as_HPUX_UFS" xml:space="preserve">
+    <value>HP-UX UFS と推測</value>
+  </data>
+    <data name="Guessed_as_SVR4_UFS" xml:space="preserve">
+    <value>SVR4 UFS と推測</value>
+  </data>
+    <data name="Guessed_as_AUX_UFS" xml:space="preserve">
+    <value>A/UX UFS と推測</value>
+  </data>
+    <data name="Guessed_as_Ultrix_UFS" xml:space="preserve">
+    <value>Ultrix UFS と推測</value>
+  </data>
+    <data name="Guessed_as_386BSD_FFS" xml:space="preserve">
+    <value>386BSD FFS と推測</value>
+  </data>
+    <data name="Guessed_as_Solaris_UFS" xml:space="preserve">
+    <value>Solaris UFS と推測</value>
+  </data>
+    <data name="Guessed_as_OSF1_UFS" xml:space="preserve">
+    <value>OSF/1 UFS と推測</value>
+  </data>
+    <data name="HPUX_UFS_filesystem_long_file_names" xml:space="preserve">
+    <value>HP-UX UFS ファイルシステム（長いファイル名）</value>
+  </data>
+    <data name="HPUX_UFS_filesystem_feature_bits" xml:space="preserve">
+    <value>HP-UX UFS ファイルシステム（機能ビット）</value>
+  </data>
+    <data name="OSF1_secure_UFS_filesystem" xml:space="preserve">
+    <value>OSF/1 セキュア UFS ファイルシステム</value>
+  </data>
+    <data name="Big_endian_OSF1_secure_UFS_filesystem" xml:space="preserve">
+    <value>ビッグエンディアン OSF/1 セキュア UFS ファイルシステム</value>
+  </data>
+    <data name="Solaris_multi_terabyte_UFS_filesystem" xml:space="preserve">
+    <value>Solaris マルチテラバイト UFS ファイルシステム</value>
+  </data>
+    <data name="Big_endian_Solaris_multi_terabyte_UFS_filesystem" xml:space="preserve">
+    <value>ビッグエンディアン Solaris マルチテラバイト UFS ファイルシステム</value>
+  </data>
+    <data name="File_system_name_0" xml:space="preserve">
+    <value>ファイルシステム名: {0}</value>
+  </data>
+    <data name="File_system_pack_name_0" xml:space="preserve">
+    <value>ファイルシステムパック名: {0}</value>
+  </data>
+    <data name="Last_fsck_on_0" xml:space="preserve">
+    <value>最終 fsck 実行日: {0}</value>
+  </data>
+    <data name="File_system_generation_number_0" xml:space="preserve">
+    <value>ファイルシステム世代番号: {0}</value>
+  </data>
+    <data name="Solaris_UFS_version_0" xml:space="preserve">
+    <value>Solaris UFS バージョン: {0}</value>
+  </data>
+    <data name="Log_block_number_0" xml:space="preserve">
+    <value>ログブロック番号: {0}</value>
+  </data>
+    <data name="File_system_state_0_X8" xml:space="preserve">
+    <value>ファイルシステム状態: 0x{0:X8}</value>
+  </data>
+    <data name="Feature_bits_0_X8" xml:space="preserve">
+    <value>機能ビット: 0x{0:X8}</value>
+  </data>
+    <data name="Unique_file_system_id_0" xml:space="preserve">
+    <value>ユニークなファイルシステム ID: {0}</value>
+  </data>
+    <data name="Linked_list_of_filesystems_0" xml:space="preserve">
+    <value>ファイルシステムのリンクリスト: 0x{0:X8}</value>
+  </data>
+    <data name="Superblock_LBA_0" xml:space="preserve">
+    <value>スーパーブロック LBA: {0}</value>
+  </data>
+    <data name="Cylinder_block_LBA_0" xml:space="preserve">
+    <value>シリンダーブロック LBA: {0}</value>
+  </data>
+    <data name="inode_block_LBA_0" xml:space="preserve">
+    <value>inode ブロック LBA: {0}</value>
+  </data>
+    <data name="First_data_block_LBA_0" xml:space="preserve">
+    <value>最初のデータブロック LBA: {0}</value>
+  </data>
+    <data name="Cylinder_group_offset_in_cylinder_0" xml:space="preserve">
+    <value>シリンダー内のシリンダーグループオフセット: {0}</value>
+  </data>
+    <data name="Volume_last_written_on_0" xml:space="preserve">
+    <value>ボリューム最終書き込み日: {0}</value>
+  </data>
+    <data name="_0_data_blocks_in_volume_1_bytes" xml:space="preserve">
+    <value>{0} データブロック（{1} バイト）</value>
+  </data>
+    <data name="_0_cylinder_groups_in_volume" xml:space="preserve">
+    <value>ボリューム内 {0} シリンダーグループ</value>
+  </data>
+    <data name="_0_bytes_in_a_basic_block" xml:space="preserve">
+    <value>基本ブロックのサイズは {0} バイト</value>
+  </data>
+    <data name="_0_bytes_in_a_frag_block" xml:space="preserve">
+    <value>フラグメントブロックのサイズは {0} バイト</value>
+  </data>
+    <data name="_0_frags_in_a_block" xml:space="preserve">
+    <value>ブロックあたり {0} フラグ</value>
+  </data>
+    <data name="_0_of_blocks_must_be_free" xml:space="preserve">
+    <value>ブロックの {0}% は空きである必要があります</value>
+  </data>
+    <data name="_0_ms_for_optimal_next_block" xml:space="preserve">
+    <value>次の最適ブロックまで {0} ms</value>
+  </data>
+    <data name="Disk_rotates_0_times_per_second_1_rpm" xml:space="preserve">
+    <value>ディスクは 1 秒間に {0} 回回転します（{1} rpm）</value>
+  </data>
+    <data name="_0_contiguous_blocks_at_maximum" xml:space="preserve">
+    <value>最大で連続ブロック数は {0}</value>
+  </data>
+    <data name="_0_blocks_per_cylinder_group_at_maximum" xml:space="preserve">
+    <value>シリンダーグループあたりの最大ブロック数は {0}</value>
+  </data>
+    <data name="Superblock_is_0_bytes" xml:space="preserve">
+    <value>スーパーブロックは {0} バイトです</value>
+  </data>
+    <data name="NINDIR_0" xml:space="preserve">
+    <value>NINDIR: 0x{0:X8}</value>
+  </data>
+    <data name="INOPB_0" xml:space="preserve">
+    <value>INOPB: 0x{0:X8}</value>
+  </data>
+    <data name="NSPF_0" xml:space="preserve">
+    <value>NSPF: 0x{0:X8}</value>
+  </data>
+    <data name="Filesystem_will_minimize_allocation_time" xml:space="preserve">
+    <value>ファイルシステムは割り当て時間を最小化します</value>
+  </data>
+    <data name="Filesystem_will_minimize_volume_fragmentation" xml:space="preserve">
+    <value>ファイルシステムはボリュームの断片化を最小化します</value>
+  </data>
+    <data name="Unknown_optimization_value_0" xml:space="preserve">
+    <value>不明な最適化値: 0x{0:X8}</value>
+  </data>
+    <data name="_0_sectors_track" xml:space="preserve">
+    <value>{0} セクタ/トラック</value>
+  </data>
+    <data name="Volume_state_on_0" xml:space="preserve">
+    <value>ボリューム状態（{0}）</value>
+  </data>
+    <data name="Hardware_sector_interleave_0" xml:space="preserve">
+    <value>ハードウェアセクタインターリーブ: {0}</value>
+  </data>
+    <data name="Sector_zero_skew_0_track" xml:space="preserve">
+    <value>セクタ 0 スキュー: {0}/トラック</value>
+  </data>
+    <data name="Volume_ID_0_X8_1_X8" xml:space="preserve">
+    <value>ボリューム ID: 0x{0:X8}{1:X8}</value>
+  </data>
+    <data name="_0_µsec_for_head_switch" xml:space="preserve">
+    <value>{0} µ秒でヘッド切替</value>
+  </data>
+    <data name="_0_µsec_for_track_to_track_seek" xml:space="preserve">
+    <value>{0} µ秒でトラック間シーク</value>
+  </data>
+    <data name="Cylinder_group_summary_LBA_0" xml:space="preserve">
+    <value>シリンダーグループサマリー LBA: {0}</value>
+  </data>
+    <data name="_0_bytes_in_cylinder_group_summary" xml:space="preserve">
+    <value>シリンダーグループサマリー内のバイト数: {0}</value>
+  </data>
+    <data name="_0_bytes_in_cylinder_group" xml:space="preserve">
+    <value>シリンダーグループ内のバイト数: {0}</value>
+  </data>
+    <data name="_0_tracks_cylinder" xml:space="preserve">
+    <value>{0} トラック/シリンダー</value>
+  </data>
+    <data name="_0_sectors_cylinder" xml:space="preserve">
+    <value>{0} セクタ/シリンダー</value>
+  </data>
+    <data name="_0_cylinders_in_volume" xml:space="preserve">
+    <value>ボリュームに含まれるシリンダー: {0}</value>
+  </data>
+    <data name="_0_cylinders_group" xml:space="preserve">
+    <value>{0} シリンダー/グループ</value>
+  </data>
+    <data name="_0_blocks_per_group" xml:space="preserve">
+    <value>{0} ブロック/グループ</value>
+  </data>
+    <data name="_0_directories" xml:space="preserve">
+    <value>{0} ディレクトリ</value>
+  </data>
+    <data name="_0_free_frags" xml:space="preserve">
+    <value>{0} 空きフラグメント</value>
+  </data>
+    <data name="Volume_is_read_only" xml:space="preserve">
+    <value>ボリュームは読み取り専用です</value>
+  </data>
+    <data name="Volume_flags_0_X2" xml:space="preserve">
+    <value>ボリュームフラグ: 0x{0:X2}</value>
+  </data>
+    <data name="Volume_last_mounted_at_0" xml:space="preserve">
+    <value>ボリュームの最終マウント時刻: "{0}"</value>
+  </data>
+    <data name="Last_searched_cylinder_group_0" xml:space="preserve">
+    <value>最後に検索したシリンダーグループ: {0}</value>
+  </data>
+    <data name="_0_contiguously_allocated_directories" xml:space="preserve">
+    <value>{0} 連続割り当てディレクトリ</value>
+  </data>
+    <data name="Standard_superblock_LBA_0" xml:space="preserve">
+    <value>標準スーパーブロック LBA: {0}</value>
+  </data>
+    <data name="_0_blocks_1_bytes" xml:space="preserve">
+    <value>{0} ブロック（{1} バイト）</value>
+  </data>
+    <data name="_0_data_blocks_1_bytes" xml:space="preserve">
+    <value>{0} データブロック（{1} バイト）</value>
+  </data>
+    <data name="Cylinder_group_summary_area_LBA_0" xml:space="preserve">
+    <value>シリンダーグループサマリー領域 LBA: {0}</value>
+  </data>
+    <data name="_0_blocks_pending_of_being_freed" xml:space="preserve">
+    <value>{0} 解放待ちブロック</value>
+  </data>
+    <data name="_0_inodes_pending_of_being_freed" xml:space="preserve">
+    <value>{0} 解放待ち iノード</value>
+  </data>
+    <data name="_0_blocks_on_cluster_summary_array" xml:space="preserve">
+    <value>{0} クラスタサマリー配列上のブロック</value>
+  </data>
+    <data name="Maximum_length_of_a_symbolic_link_0" xml:space="preserve">
+    <value>シンボリックリンクの最大長さ: {0}</value>
+  </data>
+    <data name="A_file_can_be_0_bytes_at_max" xml:space="preserve">
+    <value>ファイルは最大で {0} バイトです</value>
+  </data>
+    <data name="_0_rotational_positions" xml:space="preserve">
+    <value>{0} 回転位置</value>
+  </data>
+    <data name="_0_blocks_per_rotation" xml:space="preserve">
+    <value>{0} ブロック/回転</value>
+  </data>
+    <data name="Fossil_Name" xml:space="preserve">
+    <value>Fossil ファイルシステムプラグイン</value>
+  </data>
+    <data name="magic_at_0_expected_1" xml:space="preserve">
+    <value>マジック 0x{0:X8}（期待値 0x{1:X8}）</value>
+  </data>
+    <data name="Fossil_filesystem" xml:space="preserve">
+    <value>Fossil ファイルシステム</value>
+  </data>
+    <data name="Filesystem_version_0" xml:space="preserve">
+    <value>ファイルシステム バージョン {0}</value>
+  </data>
+    <data name="Superblock_resides_in_block_0" xml:space="preserve">
+    <value>スーパーブロックはブロック {0} にあります</value>
+  </data>
+    <data name="Labels_resides_in_block_0" xml:space="preserve">
+    <value>ラベルはブロック {0} にあります</value>
+  </data>
+    <data name="Data_starts_at_block_0" xml:space="preserve">
+    <value>データはブロック {0} から開始します</value>
+  </data>
+    <data name="magic_0_expected_1" xml:space="preserve">
+    <value>マジック 0x{0:X8}（期待値 0x{1:X8}）</value>
+  </data>
+    <data name="Epoch_low_0" xml:space="preserve">
+    <value>エポック低位 {0}</value>
+  </data>
+    <data name="Epoch_high_0" xml:space="preserve">
+    <value>エポック高位 {0}</value>
+  </data>
+    <data name="Next_QID_0" xml:space="preserve">
+    <value>次の QID {0}</value>
+  </data>
+    <data name="Active_root_block_0" xml:space="preserve">
+    <value>アクティブ ルートブロック {0}</value>
+  </data>
+    <data name="Next_root_block_0" xml:space="preserve">
+    <value>次のルートブロック {0}</value>
+  </data>
+    <data name="Current_root_block_0" xml:space="preserve">
+    <value>現在のルートブロック {0}</value>
+  </data>
+    <data name="HAMMER_Name" xml:space="preserve">
+    <value>HAMMER ファイルシステム</value>
+  </data>
+    <data name="HAMMER_filesystem" xml:space="preserve">
+    <value>HAMMER ファイルシステム</value>
+  </data>
+    <data name="Volume_0_of_1_on_this_filesystem" xml:space="preserve">
+    <value>このファイルシステム上のボリューム {0}/{1}</value>
+  </data>
+    <data name="Volume_serial_0" xml:space="preserve">
+    <value>ボリューム シリアル: {0}</value>
+  </data>
+    <data name="Boot_area_starts_at_0" xml:space="preserve">
+    <value>ブート領域は {0} から開始します</value>
+  </data>
+    <data name="Memory_log_starts_at_0" xml:space="preserve">
+    <value>メモリログは {0} に開始します</value>
+  </data>
+    <data name="First_volume_buffer_starts_at_0" xml:space="preserve">
+    <value>最初のボリュームバッファは {0} に開始します</value>
+  </data>
+    <data name="Volume_ends_at_0" xml:space="preserve">
+    <value>ボリュームは {0} で終了します</value>
+  </data>
+    <data name="Filesystem_contains_0_big_blocks_1_bytes" xml:space="preserve">
+    <value>ファイルシステムは {0} 個の「ビッグブロック」（{1} バイト）を含みます</value>
+  </data>
+    <data name="Filesystem_has_0_big_blocks_free_1_bytes" xml:space="preserve">
+    <value>ファイルシステムには {0} 個の「ビッグブロック」空き（{1} バイト）があります</value>
+  </data>
+    <data name="Filesystem_has_0_inodes_used" xml:space="preserve">
+    <value>ファイルシステムは {0} の iノードを使用しています</value>
+  </data>
+    <data name="HPFS_Name" xml:space="preserve">
+    <value>OS/2 高性能ファイルシステム</value>
+  </data>
+    <data name="This_may_not_be_HPFS_following_information_may_be_not_correct" xml:space="preserve">
+    <value>これは HPFS ではない可能性があり、以下の情報は正しくない場合があります。</value>
+  </data>
+    <data name="File_system_type_0_Should_be_HPFS" xml:space="preserve">
+    <value>ファイルシステムタイプ: "{0}"（"HPFS    " が期待されます）</value>
+  </data>
+    <data name="Superblock_magic1_0_Should_be_0xF995E849" xml:space="preserve">
+    <value>スーパーブロック magic1: 0x{0:X8}（0xF995E849 が期待値）</value>
+  </data>
+    <data name="Superblock_magic2_0_Should_be_0xFA53E9C5" xml:space="preserve">
+    <value>スーパーブロック magic2: 0x{0:X8}（0xFA53E9C5 が期待値）</value>
+  </data>
+    <data name="Spareblock_magic1_0_Should_be_0xF9911849" xml:space="preserve">
+    <value>スペアブロック magic1: 0x{0:X8}（0xF9911849 が期待値）</value>
+  </data>
+    <data name="Spareblock_magic2_0_Should_be_0xFA5229C5" xml:space="preserve">
+    <value>スペアブロック magic2: 0x{0:X8}（0xFA5229C5 が期待値）</value>
+  </data>
+    <data name="NT_Flags_0" xml:space="preserve">
+    <value>NT フラグ: 0x{0:X2}</value>
+  </data>
+    <data name="Signature_0" xml:space="preserve">
+    <value>シグネチャ: 0x{0:X2}</value>
+  </data>
+    <data name="HPFS_version_0" xml:space="preserve">
+    <value>HPFS バージョン: {0}</value>
+  </data>
+    <data name="Functional_version_0" xml:space="preserve">
+    <value>機能バージョン: {0}</value>
+  </data>
+    <data name="Sector_of_root_directory_FNode_0" xml:space="preserve">
+    <value>ルートディレクトリFNodeのセクタ: {0}</value>
+  </data>
+    <data name="_0_sectors_are_marked_bad" xml:space="preserve">
+    <value>{0} セクタが不良としてマークされています</value>
+  </data>
+    <data name="Sector_of_free_space_bitmaps_0" xml:space="preserve">
+    <value>空き領域ビットマップのセクタ: {0}</value>
+  </data>
+    <data name="Sector_of_bad_blocks_list_0" xml:space="preserve">
+    <value>不良ブロックリストのセクタ: {0}</value>
+  </data>
+    <data name="Date_of_last_integrity_check_0" xml:space="preserve">
+    <value>最終整合性チェックの日付: {0}</value>
+  </data>
+    <data name="Filesystem_integrity_has_never_been_checked" xml:space="preserve">
+    <value>ファイルシステムの整合性は一度もチェックされていません</value>
+  </data>
+    <data name="Date_of_last_optimization_0" xml:space="preserve">
+    <value>最終最適化の日付 {0}</value>
+  </data>
+    <data name="Filesystem_has_never_been_optimized" xml:space="preserve">
+    <value>ファイルシステムは一度も最適化されていません</value>
+  </data>
+    <data name="Directory_band_has_0_sectors" xml:space="preserve">
+    <value>ディレクトリバンドは{0} セクタです</value>
+  </data>
+    <data name="Directory_band_starts_at_sector_0" xml:space="preserve">
+    <value>ディレクトリバンドはセクタ {0} から開始します</value>
+  </data>
+    <data name="Directory_band_ends_at_sector_0" xml:space="preserve">
+    <value>ディレクトリバンドはセクタ {0} で終了します</value>
+  </data>
+    <data name="Sector_of_directory_band_bitmap_0" xml:space="preserve">
+    <value>ディレクトリバンドビットマップのセクタ: {0}</value>
+  </data>
+    <data name="Sector_of_ACL_directory_0" xml:space="preserve">
+    <value>ACL ディレクトリのセクタ: {0}</value>
+  </data>
+    <data name="Sector_of_Hotfix_directory_0" xml:space="preserve">
+    <value>Hotfix ディレクトリのセクタ: {0}</value>
+  </data>
+    <data name="_0_used_Hotfix_entries" xml:space="preserve">
+    <value>{0} 使用中の Hotfix エントリ</value>
+  </data>
+    <data name="_0_total_Hotfix_entries" xml:space="preserve">
+    <value>{0} 合計 Hotfix エントリ</value>
+  </data>
+    <data name="_0_free_spare_DNodes" xml:space="preserve">
+    <value>{0} 空き予備 DNode</value>
+  </data>
+    <data name="_0_total_spare_DNodes" xml:space="preserve">
+    <value>{0} 合計予備 DNode</value>
+  </data>
+    <data name="Sector_of_codepage_directory_0" xml:space="preserve">
+    <value>コードページディレクトリのセクタ: {0}</value>
+  </data>
+    <data name="_0_codepages_used_in_the_volume" xml:space="preserve">
+    <value>ボリュームで使用されているコードページは{0} 件です</value>
+  </data>
+    <data name="SuperBlock_CRC32_0" xml:space="preserve">
+    <value>スーパーブロック CRC32: {0:X8}</value>
+  </data>
+    <data name="SpareBlock_CRC32_0" xml:space="preserve">
+    <value>スペアブロック CRC32: {0:X8}</value>
+  </data>
+    <data name="Flags" xml:space="preserve">
+    <value>フラグ:</value>
+  </data>
+    <data name="Filesystem_is_dirty" xml:space="preserve">
+    <value>ファイルシステムが汚れています。</value>
+  </data>
+    <data name="Filesystem_is_clean" xml:space="preserve">
+    <value>ファイルシステムはクリーンです。</value>
+  </data>
+    <data name="Spare_directory_blocks_are_in_use" xml:space="preserve">
+    <value>予備ディレクトリブロックが使用中です</value>
+  </data>
+    <data name="Hotfixes_are_in_use" xml:space="preserve">
+    <value>ホットフィックスが使用中です</value>
+  </data>
+    <data name="Disk_contains_bad_sectors" xml:space="preserve">
+    <value>ディスクに不良セクタがあります</value>
+  </data>
+    <data name="Disk_has_a_bad_bitmap" xml:space="preserve">
+    <value>ディスクのビットマップが破損しています</value>
+  </data>
+    <data name="Filesystem_was_formatted_fast" xml:space="preserve">
+    <value>ファイルシステムを高速でフォーマットしました</value>
+  </data>
+    <data name="Unknown_flag_0x40_on_flags1_is_active" xml:space="preserve">
+    <value>flags1 の不明なフラグ 0x40 が有効です</value>
+  </data>
+    <data name="Filesystem_has_been_mounted_by_an_old_IFS" xml:space="preserve">
+    <value>古い IFS によりファイルシステムがマウントされました</value>
+  </data>
+    <data name="Install_DASD_limits" xml:space="preserve">
+    <value>DASD 制限をインストールします</value>
+  </data>
+    <data name="Resync_DASD_limits" xml:space="preserve">
+    <value>DASD 制限を再同期します</value>
+  </data>
+    <data name="DASD_limits_are_operational" xml:space="preserve">
+    <value>DASD 制限は動作しています</value>
+  </data>
+    <data name="Multimedia_is_active" xml:space="preserve">
+    <value>マルチメディアが有効です</value>
+  </data>
+    <data name="DCE_ACLs_are_active" xml:space="preserve">
+    <value>DCE ACL が有効です</value>
+  </data>
+    <data name="DASD_limits_are_dirty" xml:space="preserve">
+    <value>DASD 制限は未保存状態です</value>
+  </data>
+    <data name="Unknown_flag_0x40_on_flags2_is_active" xml:space="preserve">
+    <value>flags2 の不明なフラグ 0x40 が有効です</value>
+  </data>
+    <data name="Unknown_flag_0x80_on_flags2_is_active" xml:space="preserve">
+    <value>flags2 の不明なフラグ 0x80 が有効です</value>
+  </data>
+    <data name="JFS_Name" xml:space="preserve">
+    <value>JFS プラグイン</value>
+  </data>
+    <data name="JFS_filesystem" xml:space="preserve">
+    <value>JFS ファイルシステム</value>
+  </data>
+    <data name="_0_blocks_of_1_bytes" xml:space="preserve">
+    <value>{0} ブロック ({1} バイト)</value>
+  </data>
+    <data name="_0_blocks_per_allocation_group" xml:space="preserve">
+    <value>割り当てグループあたり {0} ブロック</value>
+  </data>
+    <data name="Volume_uses_Unicode_for_directory_entries" xml:space="preserve">
+    <value>ボリュームはディレクトリエントリに Unicode を使用します</value>
+  </data>
+    <data name="Volume_remounts_read_only_on_error" xml:space="preserve">
+    <value>エラー時にボリュームを読み取り専用で再マウントします</value>
+  </data>
+    <data name="Volume_continues_on_error" xml:space="preserve">
+    <value>エラーが発生しても処理を続行します</value>
+  </data>
+    <data name="Volume_panics_on_error" xml:space="preserve">
+    <value>エラー時にボリュームがパニックになります</value>
+  </data>
+    <data name="Volume_has_user_quotas_enabled" xml:space="preserve">
+    <value>ユーザークォータが有効です</value>
+  </data>
+    <data name="Volume_has_group_quotas_enabled" xml:space="preserve">
+    <value>グループクォータが有効です</value>
+  </data>
+    <data name="Volume_is_not_using_any_journal" xml:space="preserve">
+    <value>ジャーナルは使用していません</value>
+  </data>
+    <data name="Volume_sends_TRIM_UNMAP_commands_to_underlying_device" xml:space="preserve">
+    <value>基盤デバイスに TRIM/UNMAP コマンドを送信します</value>
+  </data>
+    <data name="Volume_commits_in_groups_of_1" xml:space="preserve">
+    <value>ボリュームは 1 件ずつコミットします</value>
+  </data>
+    <data name="Volume_commits_lazy" xml:space="preserve">
+    <value>ボリュームは遅延コミットします</value>
+  </data>
+    <data name="Volume_does_not_commit_to_log" xml:space="preserve">
+    <value>ログへのコミットを行いません</value>
+  </data>
+    <data name="Volume_has_log_within_itself" xml:space="preserve">
+    <value>ボリューム内にログがあります</value>
+  </data>
+    <data name="Volume_has_log_within_itself_and_is_moving_it_out" xml:space="preserve">
+    <value>ボリュームにログが含まれており、外部へ移動しています</value>
+  </data>
+    <data name="Volume_supports_sparse_files" xml:space="preserve">
+    <value>ボリュームはスパースファイルをサポートします</value>
+  </data>
+    <data name="Volume_has_bad_current_secondary_ait" xml:space="preserve">
+    <value>ボリュームの現在のセカンダリ AIT が破損しています</value>
+  </data>
+    <data name="Volume_has_DASD_limits_enabled" xml:space="preserve">
+    <value>ボリュームで DASD 制限が有効になっています</value>
+  </data>
+    <data name="Volume_primes_DASD_on_boot" xml:space="preserve">
+    <value>ボリュームは起動時に DASD をプライムします</value>
+  </data>
+    <data name="Volume_is_in_a_big_endian_system" xml:space="preserve">
+    <value>ボリュームはビッグエンディアンシステムです</value>
+  </data>
+    <data name="Volume_has_persistent_indexes" xml:space="preserve">
+    <value>ボリュームには永続インデックスがあります</value>
+  </data>
+    <data name="Volume_supports_Linux" xml:space="preserve">
+    <value>ボリュームは Linux をサポートします</value>
+  </data>
+    <data name="Volume_supports_DCE_DFS_LFS" xml:space="preserve">
+    <value>ボリュームは DCE DFS LFS をサポートします</value>
+  </data>
+    <data name="Volume_supports_OS2_and_is_case_insensitive" xml:space="preserve">
+    <value>ボリュームは OS/2 をサポートし、大小文字を区別しません</value>
+  </data>
+    <data name="Volume_supports_AIX" xml:space="preserve">
+    <value>ボリュームは AIX をサポートします</value>
+  </data>
+    <data name="Volume_was_last_updated_on_0_" xml:space="preserve">
+    <value>ボリュームは最終更新日が {0} です</value>
+  </data>
+    <data name="GDFX_Name" xml:space="preserve">
+    <value>Xbox DVD ファイルシステム</value>
+  </data>
+    <data name="Xbox_DVD_File_System" xml:space="preserve">
+    <value>Xbox DVD ファイルシステム</value>
+  </data>
+    <data name="Disc_type_0" xml:space="preserve">
+    <value>ディスクタイプ: {0}</value>
+  </data>
+    <data name="Root_directory_sector_0" xml:space="preserve">
+    <value>ルートディレクトリセクタ: {0}</value>
+  </data>
+    <data name="Rebuilt_XISO" xml:space="preserve">
+    <value>XISO を再構築しました</value>
+  </data>
+    <data name="XGD1" xml:space="preserve">
+    <value>XGD1</value>
+  </data>
+    <data name="XGD2" xml:space="preserve">
+    <value>XGD2</value>
+  </data>
+    <data name="XGD3" xml:space="preserve">
+    <value>XGD3</value>
+  </data>
+    <data name="Standard_Xbox_image" xml:space="preserve">
+    <value>標準 Xbox イメージ</value>
+  </data>
+    <data name="LIF_Name" xml:space="preserve">
+    <value>HP 論理交換フォーマット プラグイン</value>
+  </data>
+    <data name="HP_Logical_Interchange_Format" xml:space="preserve">
+    <value>HP 論理交換フォーマット</value>
+  </data>
+    <data name="Directory_starts_at_cluster_0" xml:space="preserve">
+    <value>ディレクトリはクラスター {0} から開始します</value>
+  </data>
+    <data name="LIF_identifier_0" xml:space="preserve">
+    <value>LIF 識別子: {0}</value>
+  </data>
+    <data name="Directory_size_0_clusters" xml:space="preserve">
+    <value>ディレクトリサイズ: {0} クラスタ</value>
+  </data>
+    <data name="LIF_version_0" xml:space="preserve">
+    <value>LIF バージョン: {0}</value>
+  </data>
+    <data name="_0_tracks" xml:space="preserve">
+    <value>{0} トラック</value>
+  </data>
+    <data name="_0_sectors" xml:space="preserve">
+    <value>{0} セクタ</value>
+  </data>
+    <data name="Locus_Name" xml:space="preserve">
+    <value>Locus ファイルシステム プラグイン</value>
+  </data>
+    <data name="magic_at_1_equals_0" xml:space="preserve">
+    <value>マジック at {1} = 0x{0:X8}</value>
+  </data>
+    <data name="Locus_filesystem_old" xml:space="preserve">
+    <value>Locus ファイルシステム（旧）</value>
+  </data>
+    <data name="Locus_filesystem" xml:space="preserve">
+    <value>Locus ファイルシステム</value>
+  </data>
+    <data name="Superblock_last_modified_on_0" xml:space="preserve">
+    <value>スーパーブロック 最終更新日 {0}</value>
+  </data>
+    <data name="Volume_has_0_blocks_of_1_bytes_each_total_2_bytes" xml:space="preserve">
+    <value>ボリュームは{0}ブロック、各{1}バイト（合計{2}バイト）</value>
+  </data>
+    <data name="_0_blocks_free_1_bytes" xml:space="preserve">
+    <value>{0} ブロック空き ({1} バイト)</value>
+  </data>
+    <data name="Inode_list_uses_0_blocks" xml:space="preserve">
+    <value>I-node リストは{0}ブロック使用</value>
+  </data>
+    <data name="Next_free_inode_search_will_start_at_inode_0" xml:space="preserve">
+    <value>次の未使用 i-node の検索は i-node {0} から開始します</value>
+  </data>
+    <data name="There_are_an_estimate_of_0_free_inodes_before_next_search_start" xml:space="preserve">
+    <value>次回検索開始前に推定される空き i-node は{0}です</value>
+  </data>
+    <data name="Read_only_volume" xml:space="preserve">
+    <value>読み取り専用ボリューム</value>
+  </data>
+    <data name="Clean_volume" xml:space="preserve">
+    <value>クリーンボリューム</value>
+  </data>
+    <data name="Dirty_volume" xml:space="preserve">
+    <value>ダーティボリューム</value>
+  </data>
+    <data name="Removable_volume" xml:space="preserve">
+    <value>リムーバブルボリューム</value>
+  </data>
+    <data name="This_is_the_primary_pack" xml:space="preserve">
+    <value>これはプライマリパックです</value>
+  </data>
+    <data name="Replicated_volume" xml:space="preserve">
+    <value>レプリケートボリューム</value>
+  </data>
+    <data name="User_replicated_volume" xml:space="preserve">
+    <value>ユーザーレプリケートボリューム</value>
+  </data>
+    <data name="Backbone_volume" xml:space="preserve">
+    <value>バックボーンボリューム</value>
+  </data>
+    <data name="NFS_volume" xml:space="preserve">
+    <value>NFS ボリューム</value>
+  </data>
+    <data name="Volume_inhibits_automatic_fsck" xml:space="preserve">
+    <value>ボリュームは自動 fsck を抑制します</value>
+  </data>
+    <data name="Set_uid_set_gid_is_disabled" xml:space="preserve">
+    <value>set-uid/set-gid は無効です</value>
+  </data>
+    <data name="Volume_uses_synchronous_writes" xml:space="preserve">
+    <value>ボリュームは同期書き込みを使用します</value>
+  </data>
+    <data name="Physical_volume_name_0" xml:space="preserve">
+    <value>物理ボリューム名: {0}</value>
+  </data>
+    <data name="Global_File_System_number_0" xml:space="preserve">
+    <value>グローバルファイルシステム番号: {0}</value>
+  </data>
+    <data name="Global_File_System_pack_number_0" xml:space="preserve">
+    <value>グローバルファイルシステムパック番号 {0}</value>
+  </data>
+    <data name="MicroDOS_Name" xml:space="preserve">
+    <value>MicroDOS ファイルシステム</value>
+  </data>
+    <data name="MicroDOS_filesystem" xml:space="preserve">
+    <value>MicroDOS ファイルシステム</value>
+  </data>
+    <data name="Volume_has_0_blocks_1_bytes" xml:space="preserve">
+    <value>ボリュームは{0}ブロック（{1} バイト）です</value>
+  </data>
+    <data name="Volume_has_0_blocks_used_1_bytes" xml:space="preserve">
+    <value>ボリュームは使用済み {0} ブロック（{1} バイト）です</value>
+  </data>
+    <data name="Volume_contains_0_files" xml:space="preserve">
+    <value>ボリュームには{0}ファイルが含まれます</value>
+  </data>
+    <data name="First_used_block_is_0" xml:space="preserve">
+    <value>最初に使用されたブロックは {0} です</value>
+  </data>
+    <data name="MinixFS_Name" xml:space="preserve">
+    <value>Minix ファイルシステム</value>
+  </data>
+    <data name="Minix_v3_filesystem" xml:space="preserve">
+    <value>Minix v3 ファイルシステム</value>
+  </data>
+    <data name="Minix_3_v2_filesystem" xml:space="preserve">
+    <value>Minix 3 v2 ファイルシステム</value>
+  </data>
+    <data name="Minix_3_v1_filesystem" xml:space="preserve">
+    <value>Minix 3 v1 ファイルシステム</value>
+  </data>
+    <data name="Minix_v1_filesystem" xml:space="preserve">
+    <value>Minix v1 ファイルシステム</value>
+  </data>
+    <data name="Minix_v2_filesystem" xml:space="preserve">
+    <value>Minix v2 ファイルシステム</value>
+  </data>
+    <data name="_0_chars_in_filename" xml:space="preserve">
+    <value>{0} 文字のファイル名</value>
+  </data>
+    <data name="_0_zones_in_volume_1_bytes" xml:space="preserve">
+    <value>ボリューム内 {0} ゾーン ({1} バイト)</value>
+  </data>
+    <data name="_0_bytes_block" xml:space="preserve">
+    <value>{0} バイト/ブロック</value>
+  </data>
+    <data name="_0_blocks_on_inode_map_1_bytes" xml:space="preserve">
+    <value>iノードマップ上の {0} ブロック ({1} バイト)</value>
+  </data>
+    <data name="_0_blocks_on_zone_map_1_bytes" xml:space="preserve">
+    <value>ゾーンマップ上の {0} ブロック ({1} バイト)</value>
+  </data>
+    <data name="First_data_zone_0" xml:space="preserve">
+    <value>最初のデータゾーン: {0}</value>
+  </data>
+    <data name="_0_bytes_maximum_per_file" xml:space="preserve">
+    <value>ファイルあたり最大 {0} バイト</value>
+  </data>
+    <data name="On_disk_filesystem_version_0" xml:space="preserve">
+    <value>ディスク上のファイルシステムバージョン: {0}</value>
+  </data>
+    <data name="Filesystem_state_0" xml:space="preserve">
+    <value>ファイルシステム状態: {0:X4}</value>
+  </data>
+    <data name="NILFS2_Name" xml:space="preserve">
+    <value>NILFS2 プラグイン</value>
+  </data>
+    <data name="NILFS2_filesystem" xml:space="preserve">
+    <value>NILFS2 ファイルシステム</value>
+  </data>
+    <data name="_0_bytes_in_volume" xml:space="preserve">
+    <value>ボリューム内 {0} バイト</value>
+  </data>
+    <data name="Filesystem_created_on_Linux" xml:space="preserve">
+    <value>Linux 上で作成されたファイルシステム</value>
+  </data>
+    <data name="Creator_OS_code_0" xml:space="preserve">
+    <value>作成者OSコード: {0}</value>
+  </data>
+    <data name="_0_bytes_per_inode" xml:space="preserve">
+    <value>iノードあたり {0} バイト</value>
+  </data>
+    <data name="Volume_last_mounted_on_0" xml:space="preserve">
+    <value>ボリュームの最終マウント日時: {0}</value>
+  </data>
+    <data name="NintendoPlugin_Name" xml:space="preserve">
+    <value>任天堂光学ファイルシステム</value>
+  </data>
+    <data name="Nintendo_optical_filesystem" xml:space="preserve">
+    <value>任天堂光学ファイルシステム</value>
+  </data>
+    <data name="Nintendo_Wii_Optical_Disc" xml:space="preserve">
+    <value>任天堂 Wii 光学ディスク</value>
+  </data>
+    <data name="Nintendo_GameCube_Optical_Disc" xml:space="preserve">
+    <value>任天堂 GameCube 光学ディスク</value>
+  </data>
+    <data name="Disc_ID_is_0" xml:space="preserve">
+    <value>ディスクIDは {0}</value>
+  </data>
+    <data name="Disc_is_a_0_disc" xml:space="preserve">
+    <value>ディスクは {0} ディスクです</value>
+  </data>
+    <data name="Disc_region_is_0" xml:space="preserve">
+    <value>ディスク領域は {0}</value>
+  </data>
+    <data name="Published_by_0" xml:space="preserve">
+    <value>{0} 発行</value>
+  </data>
+    <data name="Disc_number_0_of_a_multi_disc_set" xml:space="preserve">
+    <value>マルチディスクセットのディスク番号 {0}</value>
+  </data>
+    <data name="Disc_is_prepared_for_audio_streaming" xml:space="preserve">
+    <value>ディスクはオーディオストリーミング用に準備されています</value>
+  </data>
+    <data name="Audio_streaming_buffer_size_is_0_bytes" xml:space="preserve">
+    <value>オーディオストリーミングバッファサイズは{0}バイトです</value>
+  </data>
+    <data name="Title_0" xml:space="preserve">
+    <value>タイトル: {0}</value>
+  </data>
+    <data name="First_0_partition_starts_at_sector_1" xml:space="preserve">
+    <value>最初の{0}パーティションはセクタ{1}から始まります</value>
+  </data>
+    <data name="Second_0_partition_starts_at_sector_1" xml:space="preserve">
+    <value>2番目の{0}パーティションはセクタ{1}から始まります</value>
+  </data>
+    <data name="Third_0_partition_starts_at_sector_1" xml:space="preserve">
+    <value>3番目の{0}パーティションはセクタ{1}から始まります</value>
+  </data>
+    <data name="Fourth_0_partition_starts_at_sector_1" xml:space="preserve">
+    <value>4番目の{0}パーティションはセクタ{1}から始まります</value>
+  </data>
+    <data name="Japan_age_rating_is_0" xml:space="preserve">
+    <value>日本の年齢指定は{0}</value>
+  </data>
+    <data name="ESRB_age_rating_is_0" xml:space="preserve">
+    <value>ESRB の年齢指定は{0}</value>
+  </data>
+    <data name="German_age_rating_is_0" xml:space="preserve">
+    <value>ドイツの年齢指定は{0}</value>
+  </data>
+    <data name="PEGI_age_rating_is_0" xml:space="preserve">
+    <value>PEGI の年齢指定は{0}</value>
+  </data>
+    <data name="Finland_age_rating_is_0" xml:space="preserve">
+    <value>フィンランドの年齢指定は{0}</value>
+  </data>
+    <data name="Portugal_age_rating_is_0" xml:space="preserve">
+    <value>ポルトガルの年齢指定は{0}</value>
+  </data>
+    <data name="UK_age_rating_is_0" xml:space="preserve">
+    <value>英国の年齢指定は{0}</value>
+  </data>
+    <data name="Australia_age_rating_is_0" xml:space="preserve">
+    <value>オーストラリアの年齢指定は{0}</value>
+  </data>
+    <data name="Korea_age_rating_is_0" xml:space="preserve">
+    <value>韓国の年齢指定は{0}</value>
+  </data>
+    <data name="FST_starts_at_0_and_has_1_bytes" xml:space="preserve">
+    <value>FST は{0}から開始し、{1}バイトです</value>
+  </data>
+    <data name="Commodore_64_Virtual_Console" xml:space="preserve">
+    <value>Commodore 64 Virtual Console</value>
+  </data>
+    <data name="Demo" xml:space="preserve">
+    <value>デモ</value>
+  </data>
+    <data name="Neo_Geo_Virtual_Console" xml:space="preserve">
+    <value>Neo-Geo Virtual Console</value>
+  </data>
+    <data name="NES_Virtual_Console" xml:space="preserve">
+    <value>NES Virtual Console</value>
+  </data>
+    <data name="Gamecube" xml:space="preserve">
+    <value>Gamecube</value>
+  </data>
+    <data name="Wii_channel" xml:space="preserve">
+    <value>Wii チャンネル</value>
+  </data>
+    <data name="Super_Nintendo_Virtual_Console" xml:space="preserve">
+    <value>Super Nintendo Virtual Console</value>
+  </data>
+    <data name="Master_System_Virtual_Console" xml:space="preserve">
+    <value>Master System Virtual Console</value>
+  </data>
+    <data name="Megadrive_Virtual_Console" xml:space="preserve">
+    <value>Mega Drive Virtual Console</value>
+  </data>
+    <data name="Nintendo_64_Virtual_Console" xml:space="preserve">
+    <value>Nintendo 64 Virtual Console</value>
+  </data>
+    <data name="Promotional_or_TurboGrafx_Virtual_Console" xml:space="preserve">
+    <value>Promotional or TurboGrafx Virtual Console</value>
+  </data>
+    <data name="TurboGrafx_CD_Virtual_Console" xml:space="preserve">
+    <value>TurboGrafx CD Virtual Console</value>
+  </data>
+    <data name="Wii" xml:space="preserve">
+    <value>Wii</value>
+  </data>
+    <data name="Utility" xml:space="preserve">
+    <value>ユーティリティ</value>
+  </data>
+    <data name="WiiWare" xml:space="preserve">
+    <value>WiiWare</value>
+  </data>
+    <data name="MSX_Virtual_Console_or_WiiWare_demo" xml:space="preserve">
+    <value>MSX バーチャルコンソールまたは WiiWare デモ</value>
+  </data>
+    <data name="Diagnostic" xml:space="preserve">
+    <value>診断</value>
+  </data>
+    <data name="Wii_Backup" xml:space="preserve">
+    <value>Wii バックアップ</value>
+  </data>
+    <data name="WiiFit" xml:space="preserve">
+    <value>WiiFit</value>
+  </data>
+    <data name="unknown_type_0" xml:space="preserve">
+    <value>不明なタイプ '{0}'</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_any_region" xml:space="preserve">
+    <value>すべての地域</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Germany" xml:space="preserve">
+    <value>ドイツ</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_USA" xml:space="preserve">
+    <value>米国</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_France" xml:space="preserve">
+    <value>フランス</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Italy" xml:space="preserve">
+    <value>イタリア</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Japan" xml:space="preserve">
+    <value>日本</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Korea" xml:space="preserve">
+    <value>韓国</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_PAL" xml:space="preserve">
+    <value>PAL</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Russia" xml:space="preserve">
+    <value>ロシア</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Spain" xml:space="preserve">
+    <value>スペイン</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Taiwan" xml:space="preserve">
+    <value>台湾</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_Australia" xml:space="preserve">
+    <value>オーストラリア</value>
+  </data>
+    <data name="NintendoPlugin_RegionCodeToString_unknown_region_code_0" xml:space="preserve">
+    <value>不明な地域コード '{0}'</value>
+  </data>
+    <data name="Unknown_publisher_0" xml:space="preserve">
+    <value>不明な出版社 '{0}'</value>
+  </data>
+    <data name="data" xml:space="preserve">
+    <value>データ</value>
+  </data>
+    <data name="update" xml:space="preserve">
+    <value>アップデート</value>
+  </data>
+    <data name="channel" xml:space="preserve">
+    <value>チャンネル</value>
+  </data>
+    <data name="unknown_partition_type_0" xml:space="preserve">
+    <value>不明なパーティションタイプ {0}</value>
+  </data>
+    <data name="NTFS_Name" xml:space="preserve">
+    <value>New Technology File System (NTFS)</value>
+  </data>
+    <data name="_0_sectors_per_cluster_1_bytes" xml:space="preserve">
+    <value>{0} セクタ/クラスター ({1} バイト)</value>
+  </data>
+    <data name="_0_hidden_sectors_before_filesystem" xml:space="preserve">
+    <value>ファイルシステム前の隠しセクタ {0}</value>
+  </data>
+    <data name="BIOS_drive_number_0" xml:space="preserve">
+    <value>BIOS ドライブ番号: 0x{0:X2}</value>
+  </data>
+    <data name="Cluster_where_MFT_starts_0" xml:space="preserve">
+    <value>$MFT が開始するクラスター: {0}</value>
+  </data>
+    <data name="Cluster_where_MFTMirr_starts_0" xml:space="preserve">
+    <value>$MFTMirr が開始するクラスター: {0}</value>
+  </data>
+    <data name="_0_clusters_per_MFT_record_1_bytes" xml:space="preserve">
+    <value>MFT レコードあたり {0} クラスター（{1} バイト）</value>
+  </data>
+    <data name="_0_bytes_per_MFT_record" xml:space="preserve">
+    <value>MFT レコードあたり {0} バイト</value>
+  </data>
+    <data name="_0_clusters_per_Index_block_1_bytes" xml:space="preserve">
+    <value>インデックスブロックあたり {0} クラスター（{1} バイト）</value>
+  </data>
+    <data name="_0_bytes_per_Index_block" xml:space="preserve">
+    <value>インデックスブロックあたり {0} バイト</value>
+  </data>
+    <data name="Volume_serial_number_0_X16" xml:space="preserve">
+    <value>ボリュームシリアル番号: {0:X16}</value>
+  </data>
+    <data name="ODS_Name" xml:space="preserve">
+    <value>Files-11 オンディスク構造</value>
+  </data>
+    <data name="magic_0" xml:space="preserve">
+    <value>magic: "{0}"</value>
+  </data>
+    <data name="unaligned_magic_0" xml:space="preserve">
+    <value>未整列マジック: "{0}"</value>
+  </data>
+    <data name="The_following_information_may_be_incorrect_for_this_volume" xml:space="preserve">
+    <value>このボリュームの情報は正しくない可能性があります。</value>
+  </data>
+    <data name="This_volume_may_be_corrupted" xml:space="preserve">
+    <value>このボリュームは破損している可能性があります。</value>
+  </data>
+    <data name="Homeblock_checksum1_invalid_expected_0_X4_calculated_1_X4" xml:space="preserve">
+    <value>ホームブロックのチェックサム 1 が無効です（期待値 {0:X4}、計算結果 {1:X4}）</value>
+  </data>
+    <data name="Homeblock_checksum2_invalid_expected_0_X4_calculated_1_X4" xml:space="preserve">
+    <value>ホームブロックのチェックサム 2 が無効です（期待値 {0:X4}、計算結果 {1:X4}）</value>
+  </data>
+    <data name="Volume_format_is_0" xml:space="preserve">
+    <value>ボリューム形式は {0}</value>
+  </data>
+    <data name="Volume_is_Level_0_revision_1" xml:space="preserve">
+    <value>ボリュームはレベル {0} リビジョン {1}</value>
+  </data>
+    <data name="Lowest_structure_in_the_volume_is_Level_0_revision_1" xml:space="preserve">
+    <value>ボリューム内の最下位構造はレベル {0}、リビジョン {1}</value>
+  </data>
+    <data name="Highest_structure_in_the_volume_is_Level_0_revision_1" xml:space="preserve">
+    <value>ボリューム内の最高位構造はレベル {0}、リビジョン {1}</value>
+  </data>
+    <data name="This_home_block_is_on_sector_0_VBN_1" xml:space="preserve">
+    <value>このホームブロックはセクタ {0}（VBN {1}）にあります</value>
+  </data>
+    <data name="Secondary_home_block_is_on_sector_0_VBN_1" xml:space="preserve">
+    <value>二次ホームブロックはセクタ {0}（VBN {1}）にあります</value>
+  </data>
+    <data name="Volume_bitmap_starts_in_sector_0_VBN_1" xml:space="preserve">
+    <value>ボリュームビットマップはセクタ {0}（VBN {1}）から開始します</value>
+  </data>
+    <data name="Volume_bitmap_runs_for_0_sectors_1_bytes" xml:space="preserve">
+    <value>ボリュームビットマップは {0} セクタ（{1} バイト）です</value>
+  </data>
+    <data name="Backup_INDEXF_SYS_is_in_sector_0_VBN_1" xml:space="preserve">
+    <value>バックアップ INDEXF.SYS;1 はセクタ {0}（VBN {1}）にあります</value>
+  </data>
+    <data name="_0_maximum_files_on_the_volume" xml:space="preserve">
+    <value>ボリューム上の最大ファイル数は {0}</value>
+  </data>
+    <data name="_0_reserved_files" xml:space="preserve">
+    <value>予約済みファイル数: {0}</value>
+  </data>
+    <data name="Volume_is_0_of_1_in_set_2" xml:space="preserve">
+    <value>ボリュームはセット「{2}」内で {0}/{1} です。</value>
+  </data>
+    <data name="Volume_owner_is_0_ID_1" xml:space="preserve">
+    <value>ボリューム所有者は "{0}"（ID 0x{1:X8}）です</value>
+  </data>
+    <data name="Drive_serial_number_0" xml:space="preserve">
+    <value>ドライブシリアル番号: 0x{0:X8}</value>
+  </data>
+    <data name="Volume_was_created_on_0" xml:space="preserve">
+    <value>ボリュームは {0} に作成されました</value>
+  </data>
+    <data name="Volume_was_last_modified_on_0" xml:space="preserve">
+    <value>ボリュームは最終更新が {0}</value>
+  </data>
+    <data name="Volume_copied_on_0" xml:space="preserve">
+    <value>ボリュームは{0}にコピーされました</value>
+  </data>
+    <data name="Checksums_0_and_1" xml:space="preserve">
+    <value>チェックサム: 0x{0:X4} と 0x{1:X4}</value>
+  </data>
+    <data name="Window_0" xml:space="preserve">
+    <value>ウィンドウ: {0}</value>
+  </data>
+    <data name="Cached_directories_0" xml:space="preserve">
+    <value>キャッシュされたディレクトリ: {0}</value>
+  </data>
+    <data name="Default_allocation_0_blocks" xml:space="preserve">
+    <value>デフォルト割り当て: {0} ブロック</value>
+  </data>
+    <data name="Readings_should_be_verified" xml:space="preserve">
+    <value>読み取りは検証する必要があります</value>
+  </data>
+    <data name="Writings_should_be_verified" xml:space="preserve">
+    <value>書き込みは検証する必要があります</value>
+  </data>
+    <data name="Files_should_be_erased_or_overwritten_when_deleted" xml:space="preserve">
+    <value>削除されたとき、ファイルは消去または上書きされるべきです</value>
+  </data>
+    <data name="Highwater_mark_is_to_be_disabled" xml:space="preserve">
+    <value>ハイウォーターマークは無効にする必要があります</value>
+  </data>
+    <data name="Classification_checks_are_enabled" xml:space="preserve">
+    <value>分類チェックが有効です</value>
+  </data>
+    <data name="Volume_permissions_r_read_w_write_c_create_d_delete" xml:space="preserve">
+    <value>ボリュームの権限 (r = 読み取り, w = 書き込み, c = 作成, d = 削除)</value>
+        <comment>Do not translate r, w, c or d letters</comment>
+  </data>
+    <data name="System_owner_group_world" xml:space="preserve">
+    <value>システム、所有者、グループ、全員</value>
+  </data>
+    <data name="Unknown_structures" xml:space="preserve">
+    <value>不明な構造:</value>
+  </data>
+    <data name="Security_mask_0" xml:space="preserve">
+    <value>セキュリティマスク: 0x{0:X8}</value>
+  </data>
+    <data name="File_protection_0" xml:space="preserve">
+    <value>ファイル保護: 0x{0:X4}</value>
+  </data>
+    <data name="Record_protection_0" xml:space="preserve">
+    <value>レコード保護: 0x{0:X4}</value>
+  </data>
+    <data name="PCEnginePlugin_Name" xml:space="preserve">
+    <value>PCエンジン CD プラグイン</value>
+  </data>
+    <data name="PCFX_Name" xml:space="preserve">
+    <value>PC-FX プラグイン</value>
+  </data>
+    <data name="PC_FX_executable" xml:space="preserve">
+    <value>PC-FX 実行ファイル:</value>
+  </data>
+    <data name="Identifier_0" xml:space="preserve">
+    <value>識別子: {0}</value>
+  </data>
+    <data name="Copyright_0" xml:space="preserve">
+    <value>著作権: {0}</value>
+  </data>
+    <data name="Maker_ID_0" xml:space="preserve">
+    <value>メーカーID: {0}</value>
+  </data>
+    <data name="Maker_name_0" xml:space="preserve">
+    <value>メーカー名: {0}</value>
+  </data>
+    <data name="Volume_number_0" xml:space="preserve">
+    <value>ボリューム番号: {0}</value>
+  </data>
+    <data name="Country_code_0" xml:space="preserve">
+    <value>国コード: {0}</value>
+  </data>
+    <data name="Dated_0" xml:space="preserve">
+    <value>日付: {0}</value>
+  </data>
+    <data name="Load_0_sectors_from_sector_1" xml:space="preserve">
+    <value>セクタ{1}から{0}セクタを読み込む</value>
+  </data>
+    <data name="Load_at_0_and_jump_to_1" xml:space="preserve">
+    <value>0x{0:X8}にロードし、0x{1:X8}へジャンプ</value>
+  </data>
+    <data name="PFS_Name" xml:space="preserve">
+    <value>Professional ファイルシステム</value>
+  </data>
+    <data name="Professional_File_System_v1" xml:space="preserve">
+    <value>Professional ファイルシステム v1</value>
+  </data>
+    <data name="Professional_File_System_v2" xml:space="preserve">
+    <value>プロフェッショナル ファイルシステム v2</value>
+  </data>
+    <data name="Professional_File_System_v3" xml:space="preserve">
+    <value>プロフェッショナル ファイルシステム v3</value>
+  </data>
+    <data name="with_multi_user_support" xml:space="preserve">
+    <value>, マルチユーザーサポートあり</value>
+  </data>
+    <data name="Volume_has_0_free_sectors_of_1" xml:space="preserve">
+    <value>ボリュームは {0} セクタの空きがあり、合計は {1} セクタです</value>
+  </data>
+    <data name="Root_block_extension_resides_at_block_0" xml:space="preserve">
+    <value>ルートブロック拡張はブロック {0} にあります</value>
+  </data>
+    <data name="ProDOSPlugin_Name" xml:space="preserve">
+    <value>Apple ProDOS ファイルシステム</value>
+  </data>
+    <data name="Datetime_field_year_0_month_1_day_2_hour_3_minute_4" xml:space="preserve">
+    <value>日時フィールド 年 {0}、月 {1}、日 {2}、時 {3}、分 {4}。</value>
+  </data>
+    <data name="ProDOS_uses_512_bytes_sector_while_device_uses_2048_bytes_sector" xml:space="preserve">
+    <value>ProDOS は 512 バイト/セクタを使用し、デバイスは 2048 バイト/セクタを使用します。</value>
+  </data>
+    <data name="Warning_Detected_unknown_ProDOS_version_ProDOS_filesystem" xml:space="preserve">
+    <value>警告！不明な ProDOS バージョンの ProDOS ファイルシステムが検出されました。</value>
+  </data>
+    <data name="All_of_the_following_information_may_be_incorrect" xml:space="preserve">
+    <value>以下の情報はすべて正しくない可能性があります</value>
+  </data>
+    <data name="ProDOS_version_one_used_to_create_this_volume" xml:space="preserve">
+    <value>このボリュームは ProDOS バージョン 1 で作成されました。</value>
+  </data>
+    <data name="Unknown_ProDOS_version_with_field_0_used_to_create_this_volume" xml:space="preserve">
+    <value>フィールド {0} を持つ不明な ProDOS バージョンでこのボリュームが作成されました。</value>
+  </data>
+    <data name="ProDOS_version_one_at_least_required_for_reading_this_volume" xml:space="preserve">
+    <value>このボリュームを読むには少なくとも ProDOS バージョン 1 が必要です。</value>
+  </data>
+    <data name="Unknown_ProDOS_version_with_field_0_is_at_least_required_for_reading_this_volume" xml:space="preserve">
+    <value>このボリュームを読むにはフィールド {0} を持つ不明な ProDOS バージョンが少なくとも必要です。</value>
+  </data>
+    <data name="Volume_name_is_0" xml:space="preserve">
+    <value>ボリューム名は {0} です</value>
+  </data>
+    <data name="_0_bytes_per_directory_entry" xml:space="preserve">
+    <value>ディレクトリエントリあたり {0} バイト</value>
+  </data>
+    <data name="_0_entries_per_directory_block" xml:space="preserve">
+    <value>ディレクトリブロックあたり {0} エントリ</value>
+  </data>
+    <data name="_0_files_in_root_directory" xml:space="preserve">
+    <value>ルートディレクトリに {0} ファイル</value>
+  </data>
+    <data name="Bitmap_starts_at_block_0" xml:space="preserve">
+    <value>ビットマップはブロック {0} から開始します</value>
+  </data>
+    <data name="Volume_can_be_read" xml:space="preserve">
+    <value>ボリュームを読み取れます</value>
+  </data>
+    <data name="Volume_can_be_written" xml:space="preserve">
+    <value>ボリュームに書き込めます</value>
+  </data>
+    <data name="Volume_can_be_renamed" xml:space="preserve">
+    <value>ボリュームの名前変更が可能です</value>
+  </data>
+    <data name="Volume_can_be_destroyed" xml:space="preserve">
+    <value>ボリュームは削除できます</value>
+  </data>
+    <data name="Volume_must_be_backed_up" xml:space="preserve">
+    <value>ボリュームはバックアップが必要です</value>
+  </data>
+    <data name="Reserved_attributes_are_set_0" xml:space="preserve">
+    <value>予約属性が設定されています: {0:X2}</value>
+  </data>
+    <data name="QNX4_Name" xml:space="preserve">
+    <value>QNX4 プラグイン</value>
+  </data>
+    <data name="QNX4_filesystem" xml:space="preserve">
+    <value>QNX4 ファイルシステム</value>
+  </data>
+    <data name="Root_directory_size_0_bytes" xml:space="preserve">
+    <value>ルートディレクトリサイズ: {0} バイト</value>
+  </data>
+    <data name="Root_directory_extents_0" xml:space="preserve">
+    <value>ルートディレクトリのエクステント: {0}</value>
+  </data>
+    <data name="Root_directory_starts_at_block_0" xml:space="preserve">
+    <value>ルートディレクトリはブロック {0} から開始します</value>
+  </data>
+    <data name="Inode_bitmap_size_0_bytes" xml:space="preserve">
+    <value>Inode ビットマップサイズ: {0} バイト</value>
+  </data>
+    <data name="Inode_bitmap_starts_at_block_0" xml:space="preserve">
+    <value>Inode ビットマップはブロック {0} から開始します</value>
+  </data>
+    <data name="Boot_image_size_0_bytes" xml:space="preserve">
+    <value>ブートイメージサイズ: {0} バイト</value>
+  </data>
+    <data name="Boot_image_starts_at_block_0" xml:space="preserve">
+    <value>ブートイメージはブロック {0} から開始します</value>
+  </data>
+    <data name="Alternate_boot_image_size_0_bytes" xml:space="preserve">
+    <value>代替ブートイメージサイズ: {0} バイト</value>
+  </data>
+    <data name="Alternate_boot_image_starts_at_block_0" xml:space="preserve">
+    <value>代替ブートイメージはブロック {0} から開始します</value>
+  </data>
+    <data name="Last_modified_on_0" xml:space="preserve">
+    <value>最終更新日: {0}</value>
+  </data>
+    <data name="Last_accessed_on_0" xml:space="preserve">
+    <value>最終アクセス日時: {0}</value>
+  </data>
+    <data name="Created_on_0" xml:space="preserve">
+    <value>作成日: {0}</value>
+  </data>
+    <data name="QNX6_Name" xml:space="preserve">
+    <value>QNX6 プラグイン</value>
+  </data>
+    <data name="QNX6_Audi_filesystem" xml:space="preserve">
+    <value>QNX6 (Audi) ファイルシステム</value>
+  </data>
+    <data name="Serial_0_X16" xml:space="preserve">
+    <value>シリアル: 0x{0:X16}</value>
+  </data>
+    <data name="_0_inodes_free_of_1" xml:space="preserve">
+    <value>{0} inode が {1} 空き</value>
+  </data>
+    <data name="_0_blocks_1_bytes_free_of_2_3_bytes" xml:space="preserve">
+    <value>{0} ブロック ({1} バイト) が {2} ({3} バイト) 空き</value>
+  </data>
+    <data name="QNX6_filesystem" xml:space="preserve">
+    <value>QNX6 ファイルシステム</value>
+  </data>
+    <data name="Flags_0_X8" xml:space="preserve">
+    <value>フラグ: 0x{0:X8}</value>
+  </data>
+    <data name="Version1_0_X4" xml:space="preserve">
+    <value>バージョン1: 0x{0:X4}</value>
+  </data>
+    <data name="Version2_0_X4" xml:space="preserve">
+    <value>バージョン2: 0x{0:X4}</value>
+  </data>
+    <data name="RBF_Name" xml:space="preserve">
+    <value>OS-9 ランダムブロックファイル プラグイン</value>
+  </data>
+    <data name="magic_at_0_equals_1_or_2_expected_3_or_4" xml:space="preserve">
+    <value>{0} のマジック = 0x{1:X8} または 0x{2:X8} (期待値: 0x{3:X8} または 0x{4:X8})</value>
+  </data>
+    <data name="OS_9_Random_Block_File" xml:space="preserve">
+    <value>OS-9 ランダムブロックファイル</value>
+  </data>
+    <data name="Volume_ID_0_X8" xml:space="preserve">
+    <value>ボリューム ID: {0:X8}</value>
+  </data>
+    <data name="_0_cylinders" xml:space="preserve">
+    <value>{0} シリンダー</value>
+  </data>
+    <data name="_0_blocks_in_cylinder_zero" xml:space="preserve">
+    <value>シリンダ 0 に {0} ブロック</value>
+  </data>
+    <data name="_0_blocks_per_cylinder" xml:space="preserve">
+    <value>シリンダあたり {0} ブロック</value>
+  </data>
+    <data name="Disk_is_double_sided" xml:space="preserve">
+    <value>ディスクは両面です</value>
+  </data>
+    <data name="Disk_is_single_sided" xml:space="preserve">
+    <value>ディスクは片面です</value>
+  </data>
+    <data name="Disk_is_double_density" xml:space="preserve">
+    <value>ディスクは二重密度です</value>
+  </data>
+    <data name="Disk_is_single_density" xml:space="preserve">
+    <value>ディスクは単密度です</value>
+  </data>
+    <data name="Disk_is_384_TPI" xml:space="preserve">
+    <value>ディスクは384 TPIです</value>
+  </data>
+    <data name="Disk_is_192_TPI" xml:space="preserve">
+    <value>ディスクは 192 TPI</value>
+  </data>
+    <data name="Disk_is_96_TPI_or_135_TPI" xml:space="preserve">
+    <value>ディスクは 96 TPI または 135 TPI</value>
+  </data>
+    <data name="Disk_is_48_TPI" xml:space="preserve">
+    <value>ディスクは 48 TPI</value>
+  </data>
+    <data name="Allocation_bitmap_descriptor_starts_at_block_0" xml:space="preserve">
+    <value>割り当てビットマップ記述子はブロック {0} に開始します</value>
+  </data>
+    <data name="Debugger_descriptor_starts_at_block_0" xml:space="preserve">
+    <value>デバッガー記述子はブロック {0} に開始します</value>
+  </data>
+    <data name="Boot_file_descriptor_starts_at_block_0" xml:space="preserve">
+    <value>ブートファイル記述子はブロック {0} に開始します</value>
+  </data>
+    <data name="Root_directory_descriptor_starts_at_block_0" xml:space="preserve">
+    <value>ルートディレクトリ記述子はブロック {0} に開始します</value>
+  </data>
+    <data name="Disk_is_owned_by_group_0_user_1" xml:space="preserve">
+    <value>ディスクはグループ {0} ユーザー {1} が所有しています</value>
+  </data>
+    <data name="Volume_identification_block_was_last_written_on_0" xml:space="preserve">
+    <value>ボリュームの識別ブロックは最終的に {0} に書き込まれました</value>
+  </data>
+    <data name="_0_bytes_in_allocation_bitmap" xml:space="preserve">
+    <value>{0} バイトが割り当てビットマップ内にあります</value>
+  </data>
+    <data name="Boot_file_starts_at_block_0_and_has_1_bytes" xml:space="preserve">
+    <value>ブートファイルはブロック {0} に開始し、{1} バイトです</value>
+  </data>
+    <data name="Disk_is_owned_by_user_0" xml:space="preserve">
+    <value>ディスクはユーザー {0} が所有しています</value>
+  </data>
+    <data name="Volume_attributes_0" xml:space="preserve">
+    <value>ボリューム属性: {0:X2}</value>
+  </data>
+    <data name="Path_descriptor_options_0" xml:space="preserve">
+    <value>パス記述子オプション: {0}</value>
+  </data>
+    <data name="ReFS_Name" xml:space="preserve">
+    <value>Resilient File System プラグイン</value>
+  </data>
+    <data name="Microsoft_Resilient_File_System" xml:space="preserve">
+    <value>Microsoft Resilient File System</value>
+  </data>
+    <data name="Volume_uses_0_bytes_per_sector" xml:space="preserve">
+    <value>ボリュームはセクタあたり {0} バイトを使用します</value>
+  </data>
+    <data name="Volume_uses_0_sectors_per_cluster_1_bytes" xml:space="preserve">
+    <value>ボリュームはクラスタあたり {0} セクタ ({1} バイト) を使用します</value>
+  </data>
+    <data name="Volume_has_0_sectors_1_bytes" xml:space="preserve">
+    <value>ボリュームは {0} セクタ (合計 {1} バイト) あります</value>
+  </data>
+    <data name="Reiser_Name" xml:space="preserve">
+    <value>Reiser ファイルシステム プラグイン</value>
+  </data>
+    <data name="Reiser_3_5_filesystem" xml:space="preserve">
+    <value>Reiser 3.5 ファイルシステム</value>
+  </data>
+    <data name="Reiser_3_6_filesystem" xml:space="preserve">
+    <value>Reiser 3.6 ファイルシステム</value>
+  </data>
+    <data name="Reiser_Jr_filesystem" xml:space="preserve">
+    <value>Reiser Jr. ファイルシステム</value>
+  </data>
+    <data name="Volume_has_0_blocks_with_1_blocks_free" xml:space="preserve">
+    <value>ボリュームは {0} ブロックあり、そのうち {1} ブロックが空きです</value>
+  </data>
+    <data name="Root_directory_resides_on_block_0" xml:space="preserve">
+    <value>ルートディレクトリはブロック {0} にあります</value>
+  </data>
+    <data name="Volume_has_not_been_cleanly_umounted" xml:space="preserve">
+    <value>ボリュームは正常にアンマウントされていません</value>
+  </data>
+    <data name="Volume_last_checked_on_0" xml:space="preserve">
+    <value>ボリュームは最終チェックが {0} に行われました</value>
+  </data>
+    <data name="Reiser4_Name" xml:space="preserve">
+    <value>Reiser4 ファイルシステム プラグイン</value>
+  </data>
+    <data name="Reiser_4_filesystem" xml:space="preserve">
+    <value>Reiser 4 ファイルシステム</value>
+  </data>
+    <data name="Volume_disk_format_0" xml:space="preserve">
+    <value>ボリュームディスク形式: {0}</value>
+  </data>
+    <data name="RT11_Name" xml:space="preserve">
+    <value>RT-11 ファイルシステム</value>
+  </data>
+    <data name="First_directory_segment_starts_at_block_0" xml:space="preserve">
+    <value>最初のディレクトリセグメントはブロック {0} に開始します</value>
+  </data>
+    <data name="Volume_owner_is_0" xml:space="preserve">
+    <value>ボリューム所有者は "{0}" です</value>
+  </data>
+    <data name="Checksum_0_calculated_1" xml:space="preserve">
+    <value>チェックサム: 0x{0:X4} (計算結果 0x{1:X4})</value>
+  </data>
+    <data name="SFS_Name" xml:space="preserve">
+    <value>SmartFileSystem</value>
+  </data>
+    <data name="SmartFileSystem" xml:space="preserve">
+    <value>SmartFileSystem</value>
+  </data>
+    <data name="Volume_version_0" xml:space="preserve">
+    <value>ボリュームバージョン {0}</value>
+  </data>
+    <data name="Volume_starts_on_device_byte_0_and_ends_on_byte_1" xml:space="preserve">
+    <value>ボリュームはデバイスバイト {0} で開始し、バイト {1} で終了します</value>
+  </data>
+    <data name="Admin_space_container_starts_in_block_0" xml:space="preserve">
+    <value>管理領域コンテナはブロック {0} に開始します</value>
+  </data>
+    <data name="Root_object_container_starts_in_block_0" xml:space="preserve">
+    <value>ルートオブジェクトコンテナはブロック {0} に開始します</value>
+  </data>
+    <data name="Root_node_of_the_extent_B_tree_resides_in_block_0" xml:space="preserve">
+    <value>エクステント B ツリーのルートノードはブロック {0} にあります</value>
+  </data>
+    <data name="Root_node_of_the_object_B_tree_resides_in_block_0" xml:space="preserve">
+    <value>オブジェクト B ツリーのルートノードはブロック {0} にあります</value>
+  </data>
+    <data name="Volume_is_case_sensitive" xml:space="preserve">
+    <value>ボリュームは大文字小文字を区別します</value>
+  </data>
+    <data name="Volume_moves_deleted_files_to_a_recycled_folder" xml:space="preserve">
+    <value>ボリュームは削除されたファイルをリサイクルフォルダーに移動します</value>
+  </data>
+    <data name="SolarFS_Name" xml:space="preserve">
+    <value>Solar_OS ファイルシステム</value>
+  </data>
+    <data name="Solar_OS_filesystem" xml:space="preserve">
+    <value>Solar_OS ファイルシステム</value>
+  </data>
+    <data name="WARNING_Filesystem_describes_a_0_bytes_sector_while_device_describes_a_1_bytes_sector"
+          xml:space="preserve">
+    <value>WARNING: ファイルシステムは {0} バイト/セクタ と記述していますが、デバイスは {1} バイト/セクタ と記述しています</value>
+  </data>
+    <data name="WARNING_Filesystem_describes_a_0_sectors_volume_bigger_than_device_1_sectors" xml:space="preserve">
+    <value>WARNING: ファイルシステムは {0} セクタのボリュームと記述していますが、デバイス ({1} セクタ) より大きいです</value>
+  </data>
+    <data name="Squash_Name" xml:space="preserve">
+    <value>Squash ファイルシステム</value>
+  </data>
+    <data name="Squash_file_system" xml:space="preserve">
+    <value>Squash ファイルシステム</value>
+  </data>
+    <data name="Volume_version_0_1" xml:space="preserve">
+    <value>ボリュームバージョン {0}.{1}</value>
+  </data>
+    <data name="Volume_has_0_bytes_per_block" xml:space="preserve">
+    <value>ボリュームはブロックあたり {0} バイトです</value>
+  </data>
+    <data name="Volume_has_0_inodes" xml:space="preserve">
+    <value>ボリュームは {0} 個の iノードがあります</value>
+  </data>
+    <data name="Volume_is_compressed_using_LZ4" xml:space="preserve">
+    <value>ボリュームは LZ4 で圧縮されています</value>
+  </data>
+    <data name="Volume_is_compressed_using_LZO" xml:space="preserve">
+    <value>ボリュームは LZO で圧縮されています</value>
+  </data>
+    <data name="Volume_is_compressed_using_LZMA" xml:space="preserve">
+    <value>ボリュームは LZMA で圧縮されています</value>
+  </data>
+    <data name="Volume_is_compressed_using_XZ" xml:space="preserve">
+    <value>ボリュームは XZ で圧縮されています</value>
+  </data>
+    <data name="Volume_is_compressed_using_GZIP" xml:space="preserve">
+    <value>ボリュームは GZIP で圧縮されています</value>
+  </data>
+    <data name="Volume_is_compressed_using_Zstandard" xml:space="preserve">
+    <value>ボリュームは Zstandard で圧縮されています</value>
+  </data>
+    <data name="Volume_is_compressed_using_unknown_algorithm_0" xml:space="preserve">
+    <value>ボリュームは不明なアルゴリズム {0} で圧縮されています</value>
+  </data>
+    <data name="SysVfs_Name" xml:space="preserve">
+    <value>UNIX System V ファイルシステム</value>
+  </data>
+    <data name="XENIX_filesystem" xml:space="preserve">
+    <value>XENIX ファイルシステム</value>
+  </data>
+    <data name="_512_bytes_per_block" xml:space="preserve">
+    <value>ブロックあたり 512 バイト</value>
+  </data>
+    <data name="_1024_bytes_per_block" xml:space="preserve">
+    <value>ブロックあたり 1024 バイト</value>
+  </data>
+    <data name="_2048_bytes_per_block" xml:space="preserve">
+    <value>ブロックあたり 2048 バイト</value>
+  </data>
+    <data name="Unknown_s_type_value_0" xml:space="preserve">
+    <value>不明な s_type 値: 0x{0:X8}</value>
+  </data>
+    <data name="_0_free_zones_on_volume_1_bytes" xml:space="preserve">
+    <value>ボリューム上の空きゾーン {0} 個 ({1} バイト)</value>
+  </data>
+    <data name="_0_free_blocks_on_list_1_bytes" xml:space="preserve">
+    <value>リスト上の空きブロック {0} 個 ({1} バイト)</value>
+  </data>
+    <data name="_0_blocks_per_cylinder_1_bytes" xml:space="preserve">
+    <value>シリンダーごとに {0} ブロック ({1} バイト)</value>
+  </data>
+    <data name="_0_blocks_per_gap_1_bytes" xml:space="preserve">
+    <value>ギャップあたり {0} ブロック ({1} バイト)</value>
+  </data>
+    <data name="_0_free_inodes_on_volume" xml:space="preserve">
+    <value>ボリューム上の空き inode {0} 個</value>
+  </data>
+    <data name="_0_free_inodes_on_list" xml:space="preserve">
+    <value>リスト上の空き inode {0} 個</value>
+  </data>
+    <data name="Free_block_list_is_locked" xml:space="preserve">
+    <value>空きブロックリストがロックされています</value>
+  </data>
+    <data name="inode_cache_is_locked" xml:space="preserve">
+    <value>inode キャッシュがロックされています</value>
+  </data>
+    <data name="Superblock_is_being_modified" xml:space="preserve">
+    <value>スーパーブロックは現在変更中です</value>
+  </data>
+    <data name="Volume_is_mounted_read_only" xml:space="preserve">
+    <value>ボリュームは読み取り専用でマウントされています</value>
+  </data>
+    <data name="Superblock_last_updated_on_0" xml:space="preserve">
+    <value>スーパーブロックは {0} に最終更新されました</value>
+  </data>
+    <data name="Pack_name_0" xml:space="preserve">
+    <value>パック名: {0}</value>
+  </data>
+    <data name="System_V_Release_4_filesystem" xml:space="preserve">
+    <value>System V Release 4 ファイルシステム</value>
+  </data>
+    <data name="System_V_Release_2_filesystem" xml:space="preserve">
+    <value>System V Release 2 ファイルシステム</value>
+  </data>
+    <data name="Coherent_UNIX_filesystem" xml:space="preserve">
+    <value>Coherent UNIX ファイルシステム</value>
+  </data>
+    <data name="UNIX_7th_Edition_filesystem" xml:space="preserve">
+    <value>UNIX 7th Edition ファイルシステム</value>
+  </data>
+    <data name="SCO_AFS_filesystem" xml:space="preserve">
+    <value>Acer File System (AFS)</value>
+  </data>
+    <data name="EAFS_filesystem" xml:space="preserve">
+    <value>Extended Acer File System (EAFS)</value>
+  </data>
+    <data name="ISC_long_filenames_detected" xml:space="preserve">
+    <value>ISC の長いファイル名が検出されました</value>
+  </data>
+    <data name="_8192_bytes_per_block" xml:space="preserve">
+    <value>ブロックあたり 8192 バイト</value>
+  </data>
+    <data name="UDF_Name" xml:space="preserve">
+    <value>ユニバーサル ディスク フォーマット</value>
+  </data>
+    <data name="Raw_MRW_layout_detected" xml:space="preserve">
+    <value>RAW（非互換モード）MRW レイアウトが検出され、セクタアドレスを変換中です</value>
+  </data>
+    <data name="Universal_Disk_Format" xml:space="preserve">
+    <value>[bold][fuchsia]ユニバーサル ディスク フォーマット[/][/]</value>
+  </data>
+    <data name="Volume_uses_0_bytes_per_block" xml:space="preserve">
+    <value>[slateblue1]ボリュームはブロックあたり [lime]{0}[/] バイトを使用します[/]</value>
+  </data>
+    <data name="Volume_was_last_written_on_0" xml:space="preserve">
+    <value>[slateblue1]ボリュームは最終書き込み日時[/] [yellow]{0}[/]</value>
+  </data>
+    <data name="Volume_contains_0_partitions" xml:space="preserve">
+    <value>[slateblue1]ボリュームは[teal]{0}[/] パーティションを含みます[/]</value>
+  </data>
+    <data name="Volume_contains_0_files_and_1_directories" xml:space="preserve">
+    <value>[slateblue1]ボリュームは[cyan]{0}[/] ファイルと[darkgreen]{1}[/] ディレクトリを含みます[/]</value>
+  </data>
+    <data name="Volume_conforms_to_0" xml:space="preserve">
+    <value>[slateblue1]ボリュームは[/] [fuchsia]{0}[/] に準拠しています</value>
+  </data>
+    <data name="Volume_was_last_written_by_0" xml:space="preserve">
+    <value>[slateblue1]ボリュームは最後に書き込んだユーザー:[/] [red]{0}[/]</value>
+  </data>
+    <data name="Volume_requires_UDF_version_0_1_to_be_read" xml:space="preserve">
+    <value>[slateblue1]ボリュームは [fuchsia]UDF[/] バージョン [aqua]{0}.{1:X2}[/] を読み取る必要があります[/]</value>
+  </data>
+    <data name="Volume_requires_UDF_version_0_1_to_be_written_to" xml:space="preserve">
+    <value>[slateblue1]ボリュームを書き込むには [fuchsia]UDF[/] バージョン [aqua]{0}.{1:X2}[/] が必要です[/]</value>
+  </data>
+    <data name="Volume_cannot_be_written_by_any_UDF_version_higher_than_0_1" xml:space="preserve">
+    <value>[slateblue1]ボリュームは任意の [fuchsia]UDF[/] バージョンがより新しいものでは書き込めません[/] [aqua]{0}.{1:X2}[/]</value>
+  </data>
+    <data name="UNICOS_Name" xml:space="preserve">
+    <value>UNICOS ファイルシステムプラグイン</value>
+  </data>
+    <data name="magic_equals_0_expected_1" xml:space="preserve">
+    <value>マジック = 0x{0:X16} (期待値 0x{1:X16})</value>
+  </data>
+    <data name="UNICOS_filesystem" xml:space="preserve">
+    <value>UNICOS ファイルシステム</value>
+  </data>
+    <data name="Volume_is_secure" xml:space="preserve">
+    <value>ボリュームはセキュアです</value>
+  </data>
+    <data name="_4096_bytes_per_block" xml:space="preserve">
+    <value>ブロックあたり 4096 バイト</value>
+  </data>
+    <data name="_0_data_blocks_in_volume" xml:space="preserve">
+    <value>{0} データブロックがボリュームにあります</value>
+  </data>
+    <data name="Root_resides_on_inode_0" xml:space="preserve">
+    <value>ルートは inode {0} に存在します</value>
+  </data>
+    <data name="_0_inodes_in_volume" xml:space="preserve">
+    <value>ボリュームに {0} 個の inode があります</value>
+  </data>
+    <data name="Volume_last_updated_on_0" xml:space="preserve">
+    <value>ボリュームは最終更新日 {0}</value>
+  </data>
+    <data name="Volume_is_dirty_error_code_equals_0" xml:space="preserve">
+    <value>ボリュームはダーティです、エラーコード = 0x{0:X16}</value>
+  </data>
+    <data name="BFS_Name" xml:space="preserve">
+    <value>UNIX ブート ファイルシステム</value>
+  </data>
+    <data name="Volume_goes_from_byte_0_to_byte_1_for_2_bytes" xml:space="preserve">
+    <value>ボリュームはバイト {0} からバイト {1} まで、合計 {2} バイトです</value>
+  </data>
+    <data name="Filesystem_name_0" xml:space="preserve">
+    <value>ファイルシステム名: {0}</value>
+  </data>
+    <data name="UNIX_Boot_Filesystem" xml:space="preserve">
+    <value>UNIX ブート ファイルシステム</value>
+  </data>
+    <data name="VMfs_Name" xml:space="preserve">
+    <value>VMware ファイルシステム</value>
+  </data>
+    <data name="VMware_file_system" xml:space="preserve">
+    <value>VMware ファイルシステム</value>
+  </data>
+    <data name="Volume_size_0_bytes" xml:space="preserve">
+    <value>ボリュームサイズ {0} バイト</value>
+  </data>
+    <data name="VxFS_Name" xml:space="preserve">
+    <value>Veritas ファイルシステム</value>
+  </data>
+    <data name="Veritas_file_system" xml:space="preserve">
+    <value>Veritas ファイルシステム</value>
+  </data>
+    <data name="Volume_has_0_inodes_per_block" xml:space="preserve">
+    <value>ボリュームはブロックあたり {0} 個の inode を持ちます</value>
+  </data>
+    <data name="Volume_has_0_free_inodes" xml:space="preserve">
+    <value>ボリュームは空き inode が {0} 個あります</value>
+  </data>
+    <data name="Volume_has_0_free_blocks" xml:space="preserve">
+    <value>ボリュームは空きブロックが {0} 個あります</value>
+  </data>
+    <data name="XFS_Name" xml:space="preserve">
+    <value>XFS ファイルシステム プラグイン</value>
+  </data>
+    <data name="magic_at_0_X3_equals_1_expected_2" xml:space="preserve">
+    <value>マジック 0x{0:X3} = 0x{1:X8} (期待値 0x{2:X8})</value>
+  </data>
+    <data name="magic_at_0_equals_1_expected_2" xml:space="preserve">
+    <value>マジック {0} = 0x{1:X8} (期待値 0x{2:X8})</value>
+  </data>
+    <data name="XFS_filesystem" xml:space="preserve">
+    <value>XFS ファイルシステム</value>
+  </data>
+    <data name="_0_data_blocks_in_volume_1_free" xml:space="preserve">
+    <value>{0} データブロック ボリューム内、{1} 空き</value>
+  </data>
+    <data name="_0_inodes_in_volume_1_free" xml:space="preserve">
+    <value>{0} inode ボリューム内、{1} 空き</value>
+  </data>
+    <data name="fsck_in_progress" xml:space="preserve">
+    <value>fsck 実行中</value>
+  </data>
+    <data name="XFS_version_has_extended_attributes" xml:space="preserve">
+    <value>バージョンは拡張属性を持っています</value>
+  </data>
+    <data name="XFS_version_has_32_bit_link_counts" xml:space="preserve">
+    <value>バージョンは 32 ビットリンクカウントを持っています</value>
+  </data>
+    <data name="XFS_version_has_quotas" xml:space="preserve">
+    <value>バージョンはクォータを持っています</value>
+  </data>
+    <data name="XFS_version_has_inode_alignment" xml:space="preserve">
+    <value>バージョンは inode アラインメントを持っています</value>
+  </data>
+    <data name="XFS_version_has_data_stripe_alignment" xml:space="preserve">
+    <value>バージョンはデータストライプアラインメントを持っています</value>
+  </data>
+    <data name="XFS_version_has_shared_filesystem_support" xml:space="preserve">
+    <value>バージョンは共有ファイルシステムサポートを持っています</value>
+  </data>
+    <data name="XFS_version_has_directory_v2" xml:space="preserve">
+    <value>バージョンはディレクトリ v2 を持っています</value>
+  </data>
+    <data name="XFS_version_has_directory_v1" xml:space="preserve">
+    <value>バージョンはディレクトリ v1 を持っています</value>
+  </data>
+    <data name="XFS_version_has_unwritten_extents" xml:space="preserve">
+    <value>バージョンは未書き込みエクステントを持っています</value>
+  </data>
+    <data name="XFS_version_has_log_v2" xml:space="preserve">
+    <value>バージョンはログ v2 を持っています</value>
+  </data>
+    <data name="XFS_version_has_sector_size_override" xml:space="preserve">
+    <value>バージョンはデフォルト以外のセクタサイズを持っています</value>
+  </data>
+    <data name="Xia_Name" xml:space="preserve">
+    <value>Xia ファイルシステム</value>
+  </data>
+    <data name="_0_bytes_per_zone" xml:space="preserve">
+    <value>{0} バイト/ゾーン</value>
+  </data>
+    <data name="_0_inodes" xml:space="preserve">
+    <value>{0} inode</value>
+  </data>
+    <data name="_0_data_zones_1_bytes" xml:space="preserve">
+    <value>{0} データゾーン ({1} バイト)</value>
+  </data>
+    <data name="_0_imap_zones_1_bytes" xml:space="preserve">
+    <value>{0} imap ゾーン ({1} バイト)</value>
+  </data>
+    <data name="_0_zmap_zones_1_bytes" xml:space="preserve">
+    <value>{0} zmap ゾーン ({1} バイト)</value>
+  </data>
+    <data name="Maximum_filesize_is_0_bytes_1_MiB" xml:space="preserve">
+    <value>最大ファイルサイズは {0} バイト（{1} MiB）</value>
+  </data>
+    <data name="_0_zones_reserved_for_kernel_images_1_bytes" xml:space="preserve">
+    <value>{0} カーネルイメージ用に予約されたゾーン（{1} バイト）</value>
+  </data>
+    <data name="First_kernel_zone_0" xml:space="preserve">
+    <value>最初のカーネルゾーン: {0}</value>
+  </data>
+    <data name="ZFS_Name" xml:space="preserve">
+    <value>ZFS ファイルシステム プラグイン</value>
+  </data>
+    <data name="ZFS_filesystem" xml:space="preserve">
+    <value>ZFS ファイルシステム</value>
+  </data>
+    <data name="_0_is_not_set" xml:space="preserve">
+    <value>{0} が設定されていません</value>
+  </data>
+    <data name="_0_equals_1_elements_nvlist_array_unable_to_print" xml:space="preserve">
+    <value>{0} = {1} 要素の nvlist[]、表示できません</value>
+  </data>
+    <data name="_0_1_equals_unknown_data_type_2" xml:space="preserve">
+    <value>{0}[{1}] = 不明なデータ型 {2}</value>
+  </data>
+    <data name="_0_equals_unknown_data_type_1" xml:space="preserve">
+    <value>{0} = 不明なデータ型 {1}</value>
+  </data>
+    <data name="CBM_Mount_REL_file_warning" xml:space="preserve">
+        <value>このディスクには相対ファイルが含まれています。完全にテストされていないため、バグレポートを作成し、このディスクイメージを添付してください。</value>
+    </data>
+    <data name="Unhandled_exception_mounting_Lisa_filesystem" xml:space="preserve">
+        <value>Lisa ファイルシステムのマウント中にハンドルされていない例外が発生しました</value>
+    </data>
+    <data name="Be_old_filesystem" xml:space="preserve">
+        <value>Be（旧）ファイルシステム</value>
+    </data>
+    <data name="First_allocation_bitmap_sector_0" xml:space="preserve">
+        <value>最初の割り当てビットマップセクタ: {0}</value>
+    </data>
+    <data name="Allocation_bitmap_size_0_sectors" xml:space="preserve">
+        <value>割り当てビットマップサイズ: {0} セクタ</value>
+    </data>
+    <data name="Hint_of_first_free_sector_for_a_directory_0" xml:space="preserve">
+        <value>ディレクトリの最初の空きセクタのヒント: {0}</value>
+    </data>
+    <data name="Hint_of_first_free_sector_for_a_file_0" xml:space="preserve">
+        <value>ファイルの最初の空きセクタのヒント: {0}</value>
+    </data>
+    <data name="Volume_is_removable" xml:space="preserve">
+        <value>ボリュームは取り外し可能です</value>
+    </data>
+    <data name="Volume_is_not_removable" xml:space="preserve">
+        <value>ボリュームは取り外し不可能です</value>
+    </data>
+    <data name="Root_reference_0" xml:space="preserve">
+        <value>ルート参照: {0}</value>
+    </data>
+    <data name="Root_mode_0" xml:space="preserve">
+        <value>ルートモード: {0}</value>
+    </data>
+    <data name="Probable_machine_type_0" xml:space="preserve">
+        <value>推定マシンタイプ: {0}</value>
+    </data>
+    <data name="Default_namespace_showing_all_file_versions" xml:space="preserve">
+        <value>デフォルト名前空間はすべてのファイルバージョンを表示します（FILE;1、FILE;2 など）</value>
+    </data>
+    <data name="Namespace_showing_only_the_latest_version_without_version_suffix" xml:space="preserve">
+        <value>名前空間はバージョンサフィックスなしで最新バージョンのみを表示します</value>
+    </data>
+    <data name="PlayStation_FileSystem" xml:space="preserve">
+        <value>PlayStation ファイルシステム</value>
+    </data>
+    <data name="PFS_filesystem" xml:space="preserve">
+        <value>PlayStation ファイルシステム (PFS)</value>
+    </data>
+    <data name="_0_sub_partitions" xml:space="preserve">
+        <value>{0} サブパーティション</value>
+    </data>
+    <data name="Last_modified_by_module_version_0_1" xml:space="preserve">
+        <value>最終更新モジュールバージョン {0}.{1}</value>
+    </data>
+    <data name="Filesystem_has_write_errors" xml:space="preserve">
+        <value>ファイルシステムに書き込みエラーがあります</value>
+    </data>
+    <data name="Filesystem_errors_were_fixed" xml:space="preserve">
+        <value>ファイルシステムのエラーは修正されました</value>
+    </data>
+    <data name="Root_directory_is_at_block_0_sub_partition_1" xml:space="preserve">
+        <value>ルートディレクトリはブロック {0}、サブパーティション {1} にあります</value>
+    </data>
+    <data name="Journal_is_at_block_0_sub_partition_1_size_2_blocks" xml:space="preserve">
+        <value>ジャーナルはブロック {0}、サブパーティション {1}、サイズ {2} ブロックにあります</value>
+    </data>
+  <data name="Shift_JIS_detected_in_primary_volume_descriptor" xml:space="preserve">
+    <value>プライマリボリュームディスクリプタの識別子で Shift-JIS 文字が検出されました</value>
+  </data>
+  <data name="MDFS_Name" xml:space="preserve">
+    <value>MiniDisc ファイルシステム</value>
+  </data>
+  <data name="MDFS_Long_names_namespace" xml:space="preserve">
+    <value>長い名前、デフォルトで 8.3 名にフォールバック</value>
+  </data>
+  <data name="MDFS_DOS_names_namespace" xml:space="preserve">
+    <value>8.3 名</value>
+  </data>
+  <data name="MDFS_0_allocation_units_of_1_sectors_2_bytes" xml:space="preserve">
+    <value>{0} 割り当てユニット（{1} セクタ、{2} バイト）</value>
+  </data>
+  <data name="MDFS_0_free_1_used_2_defective_allocation_units" xml:space="preserve">
+    <value>{0} 空き, {1} 使用中, {2} 不良の割り当て単位</value>
+  </data>
+  <data name="MDFS_0_directories_and_1_files" xml:space="preserve">
+    <value>{0} ディレクトリ と {1} ファイル</value>
+  </data>
+  <data name="MDFS_Volume_management_area_at_sector_0_1_bytes" xml:space="preserve">
+    <value>セクタ {0} のボリューム管理領域、{1} バイト長</value>
+  </data>
+  <data name="MDFS_Volume_management_area_is_mirrored" xml:space="preserve">
+    <value>ボリューム管理領域はミラーリングされています</value>
+  </data>
+  <data name="MDFS_Volume_is_write_protected" xml:space="preserve">
+    <value>ボリュームは書き込み保護されています</value>
+  </data>
+  <data name="MDFS_Volume_uses_32_bit_extent_records" xml:space="preserve">
+    <value>ボリュームは 32 ビットエクステントレコードを使用しています</value>
+  </data>
+  <data name="JXFS_Name" xml:space="preserve">
+    <value>JXFileSystem</value>
+  </data>
+  <data name="Volume_has_an_unfinished_transaction" xml:space="preserve">
+    <value>ボリュームには適用されていない未完了のトランザクションがあります</value>
+  </data>
+  <data name="DTFS_Name" xml:space="preserve">
+    <value>SCO DeskTop File System</value>
+  </data>
+  <data name="DTFS_Compression_saves_0_of_the_space" xml:space="preserve">
+    <value>圧縮によりファイルが使用する領域の {0:F1}% が節約されます</value>
+  </data>
+  <data name="DTFS_Superblock_checksum_0_is_incorrect_should_be_1" xml:space="preserve">
+    <value>スーパーブロックのチェックサム 0x{0:X8} が不正です、正しい値は 0x{1:X8} です</value>
+  </data>
+  <data name="HTFS_Name" xml:space="preserve">
+    <value>SCO High Throughput File System</value>
+  </data>
+  <data name="HTFS_Inode_list_takes_0_blocks" xml:space="preserve">
+    <value>inode リストは {0} ブロックを使用します</value>
+  </data>
+  <data name="HTFS_Intent_log_is_inode_0" xml:space="preserve">
+    <value>インテントログは inode {0}</value>
+  </data>
+  <data name="HTFS_Sync_log_is_inode_0" xml:space="preserve">
+    <value>同期書き込みログは inode {0}</value>
+  </data>
+  <data name="HTFS_Last_transaction_0" xml:space="preserve">
+    <value>最終トランザクションID: {0}</value>
+  </data>
+  <data name="HTFS_Root_directory_is_marked_bad" xml:space="preserve">
+    <value>ルートディレクトリは不良としてマークされています</value>
+  </data>
+  <data name="HTFS_Volume_was_damaged_by_a_bad_block" xml:space="preserve">
+    <value>ボリュームは不良ブロックにより損傷しました</value>
+  </data>
+</root>

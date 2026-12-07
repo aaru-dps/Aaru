@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true"></xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Size_0" xml:space="preserve">
+    <value>サイズ - {0}</value>
+  </data>
+    <data name="Decoded_0" xml:space="preserve">
+    <value>デコード済み - {0}</value>
+  </data>
+    <data name="Manufacturer_0" xml:space="preserve">
+    <value>メーカー - {0}</value>
+  </data>
+    <data name="Product_name_0" xml:space="preserve">
+    <value>製品名 - {0}</value>
+  </data>
+    <data name="Product_revision_0" xml:space="preserve">
+    <value>製品リビジョン - {0}</value>
+  </data>
+    <data name="Serial_number_0" xml:space="preserve">
+    <value>シリアル番号 - {0}</value>
+  </data>
+    <data name="Manufacturing_date_0" xml:space="preserve">
+    <value>製造日 - {0}</value>
+  </data>
+    <data name="CRC_0" xml:space="preserve">
+    <value>CRC - {0}</value>
+  </data>
+    <data name="Structure_version_0" xml:space="preserve">
+    <value>構造バージョン - {0}</value>
+  </data>
+    <data name="Specification_version_0" xml:space="preserve">
+    <value>仕様バージョン - {0}</value>
+  </data>
+    <data name="TAAC_0" xml:space="preserve">
+    <value>TAAC - {0}</value>
+  </data>
+    <data name="NSAC_0" xml:space="preserve">
+    <value>NSAC - {0}</value>
+  </data>
+    <data name="Transfer_speed_0" xml:space="preserve">
+    <value>転送速度 - {0}</value>
+  </data>
+    <data name="Classes_0" xml:space="preserve">
+    <value>クラス - {0}</value>
+  </data>
+    <data name="Read_block_length_0" xml:space="preserve">
+    <value>読み取りブロック長 - {0}</value>
+  </data>
+    <data name="Reads_partial_blocks_0" xml:space="preserve">
+    <value>部分ブロックの読み取り - {0}</value>
+  </data>
+    <data name="Writes_misaligned_blocks_0" xml:space="preserve">
+    <value>非アラインブロックの書き込み - {0}</value>
+  </data>
+    <data name="Reads_misaligned_blocks_0" xml:space="preserve">
+    <value>非アラインブロックの読み取り - {0}</value>
+  </data>
+    <data name="DSR_implemented_0" xml:space="preserve">
+    <value>DSR 実装 - {0}</value>
+  </data>
+    <data name="Card_size_0" xml:space="preserve">
+    <value>カードサイズ - {0}</value>
+  </data>
+    <data name="Reading_current_at_minimum_Vdd_0" xml:space="preserve">
+    <value>最小 Vdd 時の読取電流 - {0}</value>
+  </data>
+    <data name="Reading_current_at_maximum_Vdd_0" xml:space="preserve">
+    <value>最大 Vdd 時の読取電流 - {0}</value>
+  </data>
+    <data name="Writing_current_at_minimum_Vdd_0" xml:space="preserve">
+    <value>最小 Vdd 時の書込電流 - {0}</value>
+  </data>
+    <data name="Writing_current_at_maximum_Vdd_0" xml:space="preserve">
+    <value>最大 Vdd 時の書込電流 - {0}</value>
+  </data>
+    <data name="Card_size_multiplier_0" xml:space="preserve">
+    <value>カードサイズ乗数 - {0}</value>
+  </data>
+    <data name="Erase_sector_size_0" xml:space="preserve">
+    <value>消去セクタサイズ - {0}</value>
+  </data>
+    <data name="Erase_group_size_0" xml:space="preserve">
+    <value>消去グループサイズ - {0}</value>
+  </data>
+    <data name="Write_protect_group_size_0" xml:space="preserve">
+    <value>書き込み保護グループサイズ - {0}</value>
+  </data>
+    <data name="Write_protect_group_enable_0" xml:space="preserve">
+    <value>書き込み保護グループ有効化 - {0}</value>
+  </data>
+    <data name="Default_ECC_0" xml:space="preserve">
+    <value>デフォルト ECC - {0}</value>
+  </data>
+    <data name="Read_to_write_factor_0" xml:space="preserve">
+    <value>読取→書込係数 - {0}</value>
+  </data>
+    <data name="write_block_length_0" xml:space="preserve">
+    <value>書き込みブロック長さ - {0}</value>
+  </data>
+    <data name="Writes_partial_blocks_0" xml:space="preserve">
+    <value>部分ブロックの書き込み - {0}</value>
+  </data>
+    <data name="File_format_group_0" xml:space="preserve">
+    <value>ファイル形式グループ - {0}</value>
+  </data>
+    <data name="Copy_0" xml:space="preserve">
+    <value>コピー - {0}</value>
+  </data>
+    <data name="Permanent_write_protect_0" xml:space="preserve">
+    <value>永久書き込み保護 - {0}</value>
+  </data>
+    <data name="Temporary_write_protect_0" xml:space="preserve">
+    <value>一時的書き込み保護 - {0}</value>
+  </data>
+    <data name="File_format_0" xml:space="preserve">
+    <value>ファイル形式 - {0}</value>
+  </data>
+    <data name="ECC_0" xml:space="preserve">
+    <value>ECC - {0}</value>
+  </data>
+    <data name="Not_decoded_0" xml:space="preserve">
+    <value>未デコード - {0}</value>
+  </data>
+    <data name="Version_0" xml:space="preserve">
+    <value>バージョン - {0}</value>
+  </data>
+    <data name="Erase_block_enable_0" xml:space="preserve">
+    <value>消去ブロック有効化 - {0}</value>
+  </data>
+    <data name="Data_stat_after_erase_0" xml:space="preserve">
+    <value>消去後のデータ状態 - {0}</value>
+  </data>
+    <data name="Security_0" xml:space="preserve">
+    <value>セキュリティ - {0}</value>
+  </data>
+    <data name="Bus_widths_0" xml:space="preserve">
+    <value>バス幅 - {0}</value>
+  </data>
+    <data name="Spec_3_0" xml:space="preserve">
+    <value>仕様 3 - {0}</value>
+  </data>
+    <data name="Extended_security_0" xml:space="preserve">
+    <value>拡張セキュリティ - {0}</value>
+  </data>
+    <data name="Spec_4_0" xml:space="preserve">
+    <value>仕様 4 - {0}</value>
+  </data>
+    <data name="Spec_X_0" xml:space="preserve">
+    <value>仕様 X - {0}</value>
+  </data>
+    <data name="Command_support_0" xml:space="preserve">
+    <value>コマンドサポート - {0}</value>
+  </data>
+    <data name="Manufacturer_reserved_0" xml:space="preserve">
+    <value>メーカー予約領域 - {0}</value>
+  </data>
+    <data name="Open_0" xml:space="preserve">
+    <value>開く: {0}</value>
+  </data>
+    <data name="Sectors_0" xml:space="preserve">
+    <value>セクタ: {0}</value>
+  </data>
+    <data name="Sector_size_0" xml:space="preserve">
+    <value>セクタサイズ: {0}</value>
+  </data>
+    <data name="Media_type_0" xml:space="preserve">
+    <value>メディアタイプ: {0}</value>
+  </data>
+    <data name="_0_not_found" xml:space="preserve">
+    <value>{0} が見つかりません</value>
+  </data>
+    <data name="Filter_0" xml:space="preserve">
+    <value>フィルタ: {0}</value>
+  </data>
+    <data name="Image_format_0" xml:space="preserve">
+    <value>イメージ形式: {0}</value>
+  </data>
+    <data name="Cannot_open_image_for_0" xml:space="preserve">
+    <value>{0} のイメージを開けません</value>
+  </data>
+    <data name="No_partitions_found_for_0" xml:space="preserve">
+    <value>{0} のパーティションが見つかりません</value>
+  </data>
+    <data name="Filesystem_not_identified_for_0" xml:space="preserve">
+    <value>{0} のファイルシステムが識別されていません</value>
+  </data>
+    <data name="No_filesystems_found_for_0" xml:space="preserve">
+    <value>{0} にファイルシステムは見つかりませんでした</value>
+  </data>
+    <data name="Not_identified_for_0" xml:space="preserve">
+    <value>{0} が特定できません</value>
+  </data>
+    <data name="Could_not_instantiate_filesystem_for_0" xml:space="preserve">
+    <value>{0} のファイルシステムをインスタンス化できませんでした</value>
+  </data>
+    <data name="Application_ID_0" xml:space="preserve">
+    <value>アプリケーション ID: {0}</value>
+  </data>
+    <data name="Bootable_0" xml:space="preserve">
+    <value>ブート可能: {0}</value>
+  </data>
+    <data name="Clusters_0" xml:space="preserve">
+    <value>クラスター数: {0}</value>
+  </data>
+    <data name="Cluster_size_0" xml:space="preserve">
+    <value>クラスターサイズ: {0}</value>
+  </data>
+    <data name="System_ID_0" xml:space="preserve">
+    <value>システム ID: {0}</value>
+  </data>
+    <data name="Filesystem_type_0" xml:space="preserve">
+    <value>ファイルシステムタイプ: {0}</value>
+  </data>
+    <data name="Volume_name_0" xml:space="preserve">
+    <value>ボリューム名: {0}</value>
+  </data>
+    <data name="Volume_serial_0" xml:space="preserve">
+    <value>ボリュームシリアル: {0}</value>
+  </data>
+    <data name="Unmountable_0" xml:space="preserve">
+    <value>アンマウント不可: {0}</value>
+  </data>
+    <data name="Unexpected_error_0_when_reading_directory_1_of_2" xml:space="preserve">
+    <value>ディレクトリ "{1}" ({2}) の読み取り中に予期しないエラー {0} が発生しました。</value>
+  </data>
+    <data name="Unexpected_error_0_retrieving_stats_for_1_in_2" xml:space="preserve">
+    <value>"{1}" の情報取得中に予期しないエラー {0} が発生しました（{2}）。</value>
+  </data>
+    <data name="Wrong_info_for_0_in_1" xml:space="preserve">
+    <value>"{0}" の情報が正しくありません（{1}）。</value>
+  </data>
+    <data name="Got_wrong_data_for_directory_0_in_1" xml:space="preserve">
+    <value>ディレクトリ "{0}" のデータが不正です（{1}）。</value>
+  </data>
+    <data name="Contents_for_0_in_1_must_be_defined_in_unit_test_declaration" xml:space="preserve">
+    <value>"{0}"（{1}）の内容はユニットテスト宣言で定義する必要があります！</value>
+  </data>
+    <data name="Got_wrong_data_for_symbolic_link_0_in_1" xml:space="preserve">
+    <value>シンボリックリンク "{0}" のデータが不正です（{1}）。</value>
+  </data>
+    <data name="Invalid_target_for_symbolic_link_0_in_1" xml:space="preserve">
+    <value>シンボリックリンク "{0}" のターゲットが無効です（{1}）。</value>
+  </data>
+    <data name="Defined_extended_attributes_for_0_in_1_are_not_supported_by_filesystem" xml:space="preserve">
+    <value>"{0}"（{1}）に定義された拡張属性はファイルシステムでサポートされていません。</value>
+  </data>
+    <data name="Unexpected_error_0_when_listing_extended_attributes_for_1_in_2" xml:space="preserve">
+    <value>"{1}" の拡張属性一覧取得中に予期しないエラー {0} が発生しました（{2}）。</value>
+  </data>
+    <data name="Extended_attributes_for_0_in_1_must_be_defined_in_unit_test_declaration" xml:space="preserve">
+    <value>"{0}"（{1}）の拡張属性はユニットテスト宣言で定義する必要があります！</value>
+  </data>
+    <data name="Could_not_find_the_children_of_0_in_1_2" xml:space="preserve">
+    <value>"{0}" の子要素が見つかりませんでした（{1}: {2}）。</value>
+  </data>
+    <data name="Found_the_following_unexpected_children_of_0_in_1_2" xml:space="preserve">
+    <value>"{0}" に予期しない子要素が見つかりました（{1}: {2}）。</value>
+  </data>
+    <data name="Unexpected_error_0_when_reading_1_in_2" xml:space="preserve">
+    <value>"{1}" の読み取り中に予期しないエラー {0} が発生しました（{2}）。</value>
+  </data>
+    <data name="Unexpected_error_0_retrieving_extended_attributes_for_1_in_2" xml:space="preserve">
+    <value>"{1}" の拡張属性取得中に予期しないエラー {0} が発生しました（{2}）。</value>
+  </data>
+    <data name="Got_MD5_0_for_1_of_2_in_3_but_expected_4" xml:space="preserve">
+    <value>"{2}" の {1} に対する MD5 {0} を取得しましたが、期待値は {4} です（{3}）。</value>
+  </data>
+    <data name="Could_not_find_the_following_extended_attributes_of_0_in_1_2" xml:space="preserve">
+    <value>"{0}" の以下の拡張属性が見つかりませんでした（{1}: {2}）。</value>
+  </data>
+    <data name="Found_the_following_unexpected_extended_attributes_of_0_in_1_2" xml:space="preserve">
+    <value>"{0}" に予期しない拡張属性が見つかりました（{1}: {2}）。</value>
+  </data>
+    <data name="Hash_0" xml:space="preserve">
+    <value>ハッシュ: {0}</value>
+  </data>
+    <data name="Expected_0_partitions_in_1_but_found_2" xml:space="preserve">
+    <value>{1}に{0}パーティションがあるはずですが、実際には{2}が見つかりました</value>
+  </data>
+    <data name="Expected_partition_0_to_start_at_sector_1_but_found_it_starts_at_2_in_3" xml:space="preserve">
+    <value>パーティション{0}はセクタ{1}で開始するはずでしたが、{3}では{2}で開始しています</value>
+  </data>
+    <data name="Expected_partition_0_to_have_1_sectors_but_found_it_has_2_sectors_in_3" xml:space="preserve">
+    <value>パーティション{0}は{1}セクタを持つはずでしたが、{3}では実際に{2}セクタです</value>
+  </data>
+    <data name="Could_not_instantiate_filesystem_plugin" xml:space="preserve">
+    <value>ファイルシステムプラグインをインスタンス化できませんでした</value>
+  </data>
+    <data name="Could_not_instantiate_filesystem_0" xml:space="preserve">
+    <value>ファイルシステム{0}をインスタンス化できませんでした</value>
+  </data>
+    <data name="Could_not_mount_0_in_partition_1" xml:space="preserve">
+    <value>パーティション{1}に{0}をマウントできませんでした。</value>
+  </data>
+    <data name="Tracks_0" xml:space="preserve">
+    <value>トラック: {0}</value>
+  </data>
+    <data name="Track_session_0" xml:space="preserve">
+    <value>トラックセッション: {0}</value>
+  </data>
+    <data name="Track_start_0" xml:space="preserve">
+    <value>トラック開始位置: {0}</value>
+  </data>
+    <data name="Track_end_0" xml:space="preserve">
+    <value>トラック終了位置: {0}</value>
+  </data>
+    <data name="Track_pregap_0" xml:space="preserve">
+    <value>トラックプレギャップ: {0}</value>
+  </data>
+    <data name="Track_flags_0" xml:space="preserve">
+    <value>トラックフラグ: {0}</value>
+  </data>
+    <data name="Last_sector_for_tracks_is_0_but_it_is_1_for_image" xml:space="preserve">
+    <value>トラックの最終セクタは{0}ですが、イメージでは{1}です</value>
+  </data>
+    <data name="Expected_0_filesystems_in_1_but_found_2" xml:space="preserve">
+    <value>{1}に{0}ファイルシステムがあるはずですが、実際には{2}見つかりました</value>
+  </data>
+    <data name="Could_not_instantiate_filesystem_for_0_track_1_filesystem_2" xml:space="preserve">
+    <value>{0}のファイルシステムをインスタンス化できませんでした（トラック{1}、ファイルシステム{2}）</value>
+  </data>
+    <data name="Subchannel_hash_0" xml:space="preserve">
+    <value>サブチャンネルハッシュ: {0}</value>
+  </data>
+    <data name="Is_tape_0" xml:space="preserve">
+    <value>テープですか？: {0}</value>
+  </data>
+    <data name="Tape_files_0" xml:space="preserve">
+    <value>テープファイル: {0}</value>
+  </data>
+    <data name="Tape_partitions_0" xml:space="preserve">
+    <value>テープパーティション: {0}</value>
+  </data>
+    <data name="Cannot_open_specified_file" xml:space="preserve">
+    <value>指定されたファイルを開くことができません。</value>
+  </data>
+    <data name="Image_format_not_identified_not_proceeding_with_analysis" xml:space="preserve">
+    <value>イメージ形式が特定できなかったため、解析を続行しません。</value>
+  </data>
+    <data name="Unable_to_open_image_format" xml:space="preserve">
+    <value>イメージ形式を開くことができません</value>
+  </data>
+    <data name="No_partitions_found" xml:space="preserve">
+    <value>パーティションが見つかりませんでした</value>
+  </data>
+    <data name="Excepted_0_partitions_but_found_1" xml:space="preserve">
+    <value>期待されたパーティションは{0}ですが、実際には{1}が見つかりました</value>
+  </data>
+    <data name="Expected_no_filesystems_identified_in_partition_0_but_found_1" xml:space="preserve">
+    <value>パーティション{0}でファイルシステムが検出されないはずでしたが、{1}が検出されました</value>
+  </data>
+    <data name="Expected_0_filesystems_identified_in_partition_1_but_found_2" xml:space="preserve">
+    <value>パーティション{1}で{0}個のファイルシステムが検出されるはずですが、実際には{2}個検出されました</value>
+  </data>
+    <data name="Excepted_volume_name_0_for_filesystem_1_in_partition_2_but_found_3" xml:space="preserve">
+    <value>パーティション{2}のファイルシステム{1}に対するボリューム名"{0}"が期待されましたが、実際には"{3}"でした</value>
+  </data>
+    <data name="Expected_directories_not_found" xml:space="preserve">
+    <value>期待されたディレクトリが見つかりません:</value>
+  </data>
+    <data name="Expected_files_not_found" xml:space="preserve">
+    <value>期待されたファイルが見つかりません:</value>
+  </data>
+    <data name="Error_0_reading_root_directory" xml:space="preserve">
+    <value>エラー {0} がルートディレクトリの読み取り中に発生しました</value>
+  </data>
+    <data name="Error_getting_stat_for_entry_0" xml:space="preserve">
+    <value>エントリ {0} の情報取得時にエラーが発生しました</value>
+  </data>
+    <data name="Found_unexpected_directory_0" xml:space="preserve">
+    <value>予期しないディレクトリ {0} が見つかりました</value>
+  </data>
+    <data name="Found_unexpected_file_0" xml:space="preserve">
+    <value>予期しないファイル {0} が見つかりました</value>
+  </data>
+    <data name="Error_0_getting_extended_attributes_for_entry_1" xml:space="preserve">
+    <value>エラー {0} がエントリ {1} の拡張属性取得時に発生しました</value>
+  </data>
+    <data name="Found_unexpected_extended_attribute_0_in_file_1" xml:space="preserve">
+    <value>ファイル {1} に予期しない拡張属性 {0} が見つかりました</value>
+  </data>
+    <data name="Error_0_reading_extended_attributes_for_entry_1" xml:space="preserve">
+    <value>エラー {0} がエントリ {1} の拡張属性読み取り時に発生しました</value>
+  </data>
+    <data name="Invalid_checksum_for_xattr_0_for_file_1" xml:space="preserve">
+    <value>ファイル {1} の拡張属性 {0} のチェックサムが無効です</value>
+  </data>
+    <data name="Expected_extended_attributes_not_found_for_file_0" xml:space="preserve">
+    <value>ファイル {0} に期待された拡張属性が見つかりません:</value>
+  </data>
+    <data name="Error_0_reading_file_1" xml:space="preserve">
+    <value>エラー {0} がファイル {1} の読み取り時に発生しました</value>
+  </data>
+    <data name="Invalid_checksum_for_file_0" xml:space="preserve">
+    <value>ファイル {0} のチェックサムが無効です</value>
+  </data>
+    <data name="No_filesystems_found" xml:space="preserve">
+    <value>ファイルシステムが見つかりません。</value>
+  </data>
+    <data name="Test_file_not_found" xml:space="preserve">
+    <value>テストファイルが見つかりません</value>
+  </data>
+    <data name="Filter_for_test_file_is_not_detected" xml:space="preserve">
+    <value>テストファイル用フィルタが検出されませんでした</value>
+  </data>
+    <data name="Image_format_for_test_file_is_not_detected" xml:space="preserve">
+    <value>テストファイルのイメージ形式が検出されませんでした</value>
+  </data>
+    <data name="Cannot_open_image_for_test_file" xml:space="preserve">
+    <value>テストファイルのイメージを開くことができません</value>
+  </data>
+    <data name="Output_file_already_exists_not_continuing" xml:space="preserve">
+    <value>出力ファイルは既に存在します。続行しません。</value>
+  </data>
+    <data name="Input_image_format_not_identified_not_proceeding_with_conversion" xml:space="preserve">
+    <value>入力イメージ形式が特定できないため、変換を実行しません。</value>
+  </data>
+    <data name="Output_format_does_not_support_media_type_cannot_continue" xml:space="preserve">
+    <value>出力形式はメディアタイプに対応していません。続行できません...</value>
+  </data>
+    <data name="Input_image_does_not_support_long_sectors" xml:space="preserve">
+    <value>入力イメージはロングセクタに対応していません。</value>
+  </data>
+    <data name="Could_not_treat_existing_image_as_optical_disc" xml:space="preserve">
+    <value>既存のイメージを光学ディスクとして扱えませんでした。</value>
+  </data>
+    <data name="Could_not_treat_new_image_as_optical_disc" xml:space="preserve">
+    <value>新規イメージを光学ディスクとして扱えませんでした。</value>
+  </data>
+    <data name="Existing_image_contains_no_tracks" xml:space="preserve">
+    <value>既存のイメージにトラックが含まれていません。</value>
+  </data>
+    <data name="Error_0_creating_output_image" xml:space="preserve">
+    <value>エラー {0} が出力イメージ作成時に発生しました。</value>
+  </data>
+    <data name="Error_0_setting_metadata" xml:space="preserve">
+    <value>エラー {0} がメタデータ設定時に発生しました。</value>
+  </data>
+    <data name="Converting_media_tag_0" xml:space="preserve">
+    <value>メディアタグ {0} を変換中</value>
+  </data>
+    <data name="_0_sectors_to_convert" xml:space="preserve">
+    <value>{0} セクタを変換します</value>
+  </data>
+    <data name="Error_0_sending_tracks_list_to_output_image" xml:space="preserve">
+    <value>エラー {0} がトラックリストの出力イメージへの送信時に発生しました。</value>
+  </data>
+    <data name="Error_0_writing_sector_1_not_continuing" xml:space="preserve">
+    <value>エラー {0} がセクタ {1} の書き込み中に発生し、続行しません...</value>
+  </data>
+    <data name="Error_0_reading_tag_not_continuing" xml:space="preserve">
+    <value>エラー {0} がタグの読み取り中に発生し、続行しません...</value>
+  </data>
+    <data name="Error_0_writing_tag_not_continuing" xml:space="preserve">
+    <value>エラー {0} タグの書き込み中、続行しません...</value>
+  </data>
+    <data name="Error_0_writing_tag_for_sector_1_not_continuing" xml:space="preserve">
+    <value>エラー {0} セクタ {1} のタグを書き込む際に、続行しません...</value>
+  </data>
+    <data name="Error_0_closing_output_image_Contents_are_not_correct" xml:space="preserve">
+    <value>エラー {0} 出力イメージを閉じています... 内容が正しくありません。</value>
+  </data>
+    <data name="Hashes_are_different" xml:space="preserve">
+    <value>ハッシュが異なります</value>
+  </data>
+    <data name="Image_format_for_test_file_is_not_for_an_optical_disc" xml:space="preserve">
+    <value>テストファイルのイメージ形式は光学ディスク用ではありません</value>
+  </data>
+    <data name="Partitions_0" xml:space="preserve">
+    <value>パーティション: {0}</value>
+  </data>
+    <data name="Could_not_instantiate_input_plugin_for_0" xml:space="preserve">
+    <value>{0} 用の入力プラグインをインスタンス化できませんでした</value>
+  </data>
+    <data name="Could_not_instantiate_output_plugin_for_0" xml:space="preserve">
+    <value>{0} 用の出力プラグインをインスタンス化できませんでした</value>
+  </data>
+    <data name="Trying_to_convert_unsupported_media_type_0_for_1" xml:space="preserve">
+    <value>サポートされていないメディアタイプ {0} を {1} に変換しようとしています</value>
+  </data>
+    <data name="Error_0_writing_sector_1" xml:space="preserve">
+    <value>エラー {0} セクタ {1} の書き込み中...</value>
+  </data>
+    <data name="Open_created_0" xml:space="preserve">
+    <value>作成されたオープン: {0}</value>
+  </data>
+    <data name="Sectors_output_0" xml:space="preserve">
+    <value>セクタ (出力): {0}</value>
+  </data>
+    <data name="Sector_size_output_0" xml:space="preserve">
+    <value>セクタサイズ (出力): {0}</value>
+  </data>
+    <data name="Tracks_output_0" xml:space="preserve">
+    <value>トラック (出力): {0}</value>
+  </data>
+    <data name="Track_session_output_0" xml:space="preserve">
+    <value>トラック セッション (出力): {0}</value>
+  </data>
+    <data name="Track_start_output_0" xml:space="preserve">
+    <value>トラック 開始位置 (出力): {0}</value>
+  </data>
+    <data name="Track_end_output_0" xml:space="preserve">
+    <value>トラック 終了位置 (出力): {0}</value>
+  </data>
+    <data name="Track_pregap_output_0" xml:space="preserve">
+    <value>トラック プリギャップ (出力): {0}</value>
+  </data>
+    <data name="Track_flags_output_0" xml:space="preserve">
+    <value>トラック フラグ (出力): {0}</value>
+  </data>
+    <data name="Last_sector_for_tracks_is_0_but_it_is_1_for_image_output" xml:space="preserve">
+    <value>トラックの最終セクタは {0} ですが、イメージ (出力) の場合は {1} です</value>
+  </data>
+    <data name="Long_hash_output" xml:space="preserve">
+    <value>長いハッシュ (出力)</value>
+  </data>
+    <data name="Hash_output" xml:space="preserve">
+    <value>ハッシュ (出力)</value>
+  </data>
+    <data name="Subchannel_hash_output_0" xml:space="preserve">
+    <value>サブチャンネル ハッシュ (出力): {0}</value>
+  </data>
+    <data name="Got_less_bytes_0_than_expected_1_when_reading_2_in_3" xml:space="preserve">
+    <value>{3} で {2} を読み取る際、期待されたバイト数 ({1}) より少ないバイト数 ({0}) が取得されました</value>
+  </data>
+    <data name="Got_MD5_0_for_1_in_2_but_expected_3" xml:space="preserve">
+    <value>{2} の "{1}" に対して MD5 {0} が得られましたが、期待されたのは {3} です</value>
+  </data>
+</root>
