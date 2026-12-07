@@ -355,9 +355,9 @@ sealed partial class Reader
                 }
             }
 
-            if(error) BlocksToRead /= 2;
-
             if(!error || BlocksToRead == 1) break;
+
+            BlocksToRead /= 2;
         }
 
         if(!error || !IsLba) return false;

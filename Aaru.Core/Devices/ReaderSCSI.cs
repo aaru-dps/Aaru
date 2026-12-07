@@ -775,11 +775,7 @@ sealed partial class Reader
                 return false;
             }
             else if(_read6)
-            {
                 _dev.Read6(out _, out _, (uint)ProbeBlock, LogicalBlockSize, (byte)BlocksToRead, _timeout, out _);
-
-                if(_dev.Error) BlocksToRead /= 2;
-            }
             else if(_read10)
             {
                 _dev.Read10(out _,
@@ -795,8 +791,6 @@ sealed partial class Reader
                             (ushort)BlocksToRead,
                             _timeout,
                             out _);
-
-                if(_dev.Error) BlocksToRead /= 2;
             }
             else if(_read12)
             {
@@ -814,8 +808,6 @@ sealed partial class Reader
                             false,
                             _timeout,
                             out _);
-
-                if(_dev.Error) BlocksToRead /= 2;
             }
             else if(_read16)
             {
@@ -832,11 +824,11 @@ sealed partial class Reader
                             false,
                             _timeout,
                             out _);
-
-                if(_dev.Error) BlocksToRead /= 2;
             }
 
             if(!_dev.Error || BlocksToRead == 1) break;
+
+            BlocksToRead /= 2;
         }
 
         if(!_dev.Error) return false;
