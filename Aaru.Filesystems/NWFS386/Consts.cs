@@ -113,6 +113,18 @@ public sealed partial class NWFS386
     /// <summary>"UNIX", signature of the rest of an NFS name in the extended directory</summary>
     const uint NFS_NAME_SIGNATURE = 0x554E4958;
 
+    /// <summary>Offset of the number of extended attributes in the list of extended attributes of a file</summary>
+    const int EA_LIST_COUNT_OFFSET = 36;
+
+    /// <summary>Offset of the number of free slots in the list of extended attributes of a file</summary>
+    const int EA_LIST_FREE_OFFSET = 40;
+
+    /// <summary>Offset of the first slot in the list of extended attributes of a file</summary>
+    const int EA_LIST_SLOTS_OFFSET = 56;
+
+    /// <summary>Size of a slot in the list of extended attributes of a file</summary>
+    const int EA_LIST_SLOT_SIZE = 32;
+
     /// <summary>Offset of the name in an extended attribute record</summary>
     const int EA_NAME_OFFSET = 28;
 

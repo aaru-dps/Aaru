@@ -252,38 +252,59 @@ public sealed partial class NWFS386
             return eas;
         }
 
-        uint count  = BitConverter.ToUInt32(_extendedDirectory, listOffset + 36);
-        uint record = BitConverter.ToUInt32(_extendedDirectory, listOffset + 60);
+        // The list has a slot per extended attribute, used or free, after its header
+        uint used = BitConverter.ToUInt32(_extendedDirectory, listOffset + 4);
 
-        for(uint i = 0; i < count && record != 0 && record < records; i++)
+        uint slots = BitConverter.ToUInt32(_extendedDirectory, listOffset + EA_LIST_COUNT_OFFSET) +
+                     BitConverter.ToUInt32(_extendedDirectory, listOffset + EA_LIST_FREE_OFFSET);
+
+        long listEnd = Math.Min((long)listOffset + (long)used * RECORD_SIZE, _extendedDirectory.Length);
+
+        for(uint slot = 0; slot < slots; slot++)
         {
+            long slotOffset = listOffset + EA_LIST_SLOTS_OFFSET + (long)slot * EA_LIST_SLOT_SIZE;
+
+            if(slotOffset + EA_LIST_SLOT_SIZE > listEnd) break;
+
+            // A free slot has no record
+            uint record = BitConverter.ToUInt32(_extendedDirectory, (int)slotOffset + 4);
+
+            if(record == 0) continue;
+
+            if(record >= records) break;
+
             int offset = (int)(record * RECORD_SIZE);
 
             if(BitConverter.ToUInt32(_extendedDirectory, offset)     != EA_SIGNATURE ||
                BitConverter.ToUInt32(_extendedDirectory, offset + 8) != dirNo)
-                break;
+            {
+                AaruLogging.Debug(MODULE_NAME,
+                                  "Extended directory record {0} is not an extended attribute of {1}",
+                                  record,
+                                  dirNo);
 
-            uint used        = BitConverter.ToUInt32(_extendedDirectory, offset + 4);
+                continue;
+            }
+
+            uint recordsUsed = BitConverter.ToUInt32(_extendedDirectory, offset + 4);
             int  nameLength  = (int)Math.Min(BitConverter.ToUInt32(_extendedDirectory, offset + 16), MAX_NAME_LENGTH);
             uint valueLength = BitConverter.ToUInt32(_extendedDirectory, offset + 20);
 
-            // The value starts in the record after the name
-            int valueOffset = offset + (EA_NAME_OFFSET + nameLength + RECORD_SIZE - 1) / RECORD_SIZE * RECORD_SIZE;
+            // The value starts in the record after the header and the name with its terminator
+            int valueOffset = offset + (EA_NAME_OFFSET + nameLength + 1 + RECORD_SIZE - 1) / RECORD_SIZE * RECORD_SIZE;
 
             if(offset             + EA_NAME_OFFSET + nameLength > _extendedDirectory.Length        ||
                (ulong)valueOffset + valueLength                 > (ulong)_extendedDirectory.Length ||
-               (ulong)valueOffset + valueLength                 > (ulong)offset + (ulong)used * RECORD_SIZE)
+               (ulong)valueOffset + valueLength                 > (ulong)offset + (ulong)recordsUsed * RECORD_SIZE)
             {
                 AaruLogging.Debug(MODULE_NAME, "Extended attribute in record {0} does not fit", record);
 
-                break;
+                continue;
             }
 
             string name = _encoding.GetString(_extendedDirectory, offset + EA_NAME_OFFSET, nameLength);
 
             eas.Add((name, valueOffset, (int)valueLength));
-
-            record = BitConverter.ToUInt32(_extendedDirectory, offset + 24);
         }
 
         return eas;
