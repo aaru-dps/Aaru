@@ -102,6 +102,16 @@ public class MBR() : ReadOnlyFilesystemTest("nwfs386")
             Clusters    = 32691,
             ClusterSize = 65536,
             VolumeName  = "FSSETTER"
+        },
+        new()
+        {
+            TestFile    = "netware-5.1sp8-fssetter-compressed.aif",
+            MediaType   = MediaType.GENERIC_HDD,
+            Sectors     = 4194304,
+            SectorSize  = 512,
+            Clusters    = 32691,
+            ClusterSize = 65536,
+            VolumeName  = "FSSETTER"
         }
     ];
 }
