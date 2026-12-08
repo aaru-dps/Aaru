@@ -57,6 +57,8 @@ public sealed partial class HTFS
     const uint ROOT_INODE = 2;
     /// <summary>Bytes in an inode</summary>
     const uint INODE_SIZE = 128;
+    /// <summary>Offset in an inode of its block addresses</summary>
+    const uint INODE_ADDRESSES_OFFSET = 0x14;
     /// <summary>Block addresses in an inode</summary>
     const int ADDRESSES = 13;
     /// <summary>Direct block addresses in an inode</summary>
