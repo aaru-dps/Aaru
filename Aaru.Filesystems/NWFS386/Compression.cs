@@ -81,7 +81,8 @@ public sealed partial class NWFS386
     /// <remarks>
     ///     The stream is LZ77 with an 8 KiB window, its literals, match lengths and match offsets coded with three
     ///     Huffman trees stored in the stream. Its bits are read from 32-bit words, least significant first, skipping
-    ///     the checksum that ends every 4 KiB block.
+    ///     the checksum that ends every 4 KiB block. Holes of sparse files are listed after the header and are not
+    ///     coded, the window holds the data without them.
     /// </remarks>
     /// <param name="compressed">Compressed stream, starting with its header</param>
     /// <param name="output">The expanded stream</param>
@@ -103,17 +104,39 @@ public sealed partial class NWFS386
         uint literalNodes  = BitConverter.ToUInt32(compressed, 12);
         uint lengthNodes   = BitConverter.ToUInt32(compressed, 16);
         uint distanceNodes = BitConverter.ToUInt32(compressed, 20);
+        uint holeCount     = BitConverter.ToUInt32(compressed, 24);
 
         if(expandedSize > int.MaxValue) return ErrorNumber.InvalidArgument;
 
-        BitReader reader = new(compressed, COMPRESSED_HEADER_SIZE);
+        // The list of holes follows the header, inside the first block before its checksum
+        if(holeCount > (COMPRESSED_BLOCK_SIZE - 4 - COMPRESSED_HEADER_SIZE) / 8 ||
+           COMPRESSED_HEADER_SIZE + holeCount * 8 > compressed.Length)
+            return ErrorNumber.InvalidArgument;
+
+        (long offset, long length)[] holes = new (long offset, long length)[holeCount];
+        long                         end   = 0;
+        long                         holed = 0;
+
+        for(int i = 0; i < holeCount; i++)
+        {
+            long offset = BitConverter.ToUInt32(compressed, COMPRESSED_HEADER_SIZE + i * 8);
+            long length = BitConverter.ToUInt32(compressed, COMPRESSED_HEADER_SIZE + i * 8 + 4);
+
+            if(offset < end || offset + length > expandedSize) return ErrorNumber.InvalidArgument;
+
+            holes[i] =  (offset, length);
+            end      =  offset + length;
+            holed    += length;
+        }
+
+        BitReader reader = new(compressed, COMPRESSED_HEADER_SIZE + (int)holeCount * 8);
 
         if(!ReadTree(ref reader, literalNodes,  out HuffmanTree literals) ||
            !ReadTree(ref reader, lengthNodes,   out HuffmanTree lengths)  ||
            !ReadTree(ref reader, distanceNodes, out HuffmanTree distances))
             return ErrorNumber.InvalidArgument;
 
-        output = new byte[expandedSize];
+        output = new byte[expandedSize - holed];
 
         int position = 0;
 
@@ -144,7 +167,27 @@ public sealed partial class NWFS386
             for(int i = 0; i < length; i++, position++) output[position] = output[position - distance];
         }
 
-        return reader.Overrun ? ErrorNumber.InvalidArgument : ErrorNumber.NoError;
+        if(reader.Overrun) return ErrorNumber.InvalidArgument;
+
+        if(holeCount == 0) return ErrorNumber.NoError;
+
+        // Put the data around the holes, which read as zeroes
+        byte[] data = new byte[expandedSize];
+        long   read = 0;
+        long   at   = 0;
+
+        foreach((long offset, long length) in holes)
+        {
+            Array.Copy(output, read, data, at, offset - at);
+            read += offset - at;
+            at   =  offset + length;
+        }
+
+        Array.Copy(output, read, data, at, expandedSize - at);
+
+        output = data;
+
+        return ErrorNumber.NoError;
     }
 
     /// <summary>
