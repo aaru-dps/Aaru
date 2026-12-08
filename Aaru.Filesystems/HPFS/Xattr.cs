@@ -37,8 +37,6 @@ namespace Aaru.Filesystems;
 /// <inheritdoc />
 public sealed partial class HPFS
 {
-    const string EA_PREFIX_OS2 = "com.microsoft.os2";
-
     /// <inheritdoc />
     public ErrorNumber ListXAttr(string path, out List<string> xattrs)
     {
@@ -128,7 +126,7 @@ public sealed partial class HPFS
         if(fnodeErr != ErrorNumber.NoError) return fnodeErr;
 
         // Convert xattr name back to OS/2 EA name
-        string eaName = ConvertXattrToEaName(xattr);
+        string eaName = Os2Ea.FromXattr(xattr);
 
         // Search fnode-resident EAs
         // The offset into the ea array is acl_size_s (to skip past ACL data)
@@ -147,40 +145,6 @@ public sealed partial class HPFS
             return FindExternalEa(fnodeStruct.ea_secno, fnodeStruct.EaInAnode, fnodeStruct.ea_size_l, eaName, ref buf);
 
         return ErrorNumber.NoSuchExtendedAttribute;
-    }
-
-    /// <summary>Converts an OS/2 EA name to an xattr name.</summary>
-    /// <param name="eaName">The OS/2 EA name.</param>
-    /// <returns>The xattr name.</returns>
-    static string ConvertEaNameToXattr(string eaName)
-    {
-        if(string.IsNullOrEmpty(eaName)) return eaName;
-
-        // .CLASSINFO becomes the workplace shell class info xattr
-        if(eaName.Equals(".CLASSINFO", StringComparison.OrdinalIgnoreCase)) return Xattrs.XATTR_WORKPLACE_CLASSINFO;
-
-        // EAs starting with "." get prefixed with com.microsoft.os2
-        if(eaName.StartsWith(".", StringComparison.Ordinal)) return $"{EA_PREFIX_OS2}{eaName}";
-
-        // Other EA names are left untouched
-        return eaName;
-    }
-
-    /// <summary>Converts an xattr name back to an OS/2 EA name.</summary>
-    /// <param name="xattr">The xattr name.</param>
-    /// <returns>The OS/2 EA name.</returns>
-    static string ConvertXattrToEaName(string xattr)
-    {
-        if(string.IsNullOrEmpty(xattr)) return xattr;
-
-        // Workplace shell class info becomes .CLASSINFO
-        if(xattr.Equals(Xattrs.XATTR_WORKPLACE_CLASSINFO, StringComparison.Ordinal)) return ".CLASSINFO";
-
-        // Remove com.microsoft.os2 prefix if present
-        if(xattr.StartsWith(EA_PREFIX_OS2 + ".", StringComparison.Ordinal)) return xattr[EA_PREFIX_OS2.Length..];
-
-        // Other xattr names are left untouched
-        return xattr;
     }
 
     /// <summary>Parses EA list from a buffer and adds names to the list.</summary>
@@ -208,7 +172,7 @@ public sealed partial class HPFS
 
             string eaName = Encoding.ASCII.GetString(buffer, offset + pos + 4, ea.namelen);
 
-            xattrs.Add(ConvertEaNameToXattr(eaName));
+            xattrs.Add(Os2Ea.ToXattr(eaName));
 
             // Move to next EA: header (4) + name + null terminator (1) + value
             pos += 4 + ea.namelen + 1 + ea.ValueLength;
