@@ -146,8 +146,8 @@ public sealed partial class NWFS286
     /// <summary>Size of the ProDOS information</summary>
     const int PRODOS_INFO_SIZE = 6;
 
-    /// <summary>Longest Macintosh name</summary>
-    const int MAC_NAME_LENGTH = 31;
+    /// <summary>Size of the Macintosh name, NUL-terminated when shorter</summary>
+    const int MAC_NAME_LENGTH = 32;
 
     /// <summary>Longest name a file can have</summary>
     const ushort MAX_NAME_LENGTH = MAC_NAME_LENGTH;

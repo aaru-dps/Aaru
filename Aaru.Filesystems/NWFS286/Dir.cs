@@ -253,12 +253,15 @@ public sealed partial class NWFS286
 
         if(companionRecord is null) return;
 
-        byte length = companionRecord[0x20];
+        // The name fills the rest of the record, terminated with a NUL only when it is shorter
+        int length = Array.IndexOf(companionRecord, (byte)0, 0x20, MAC_NAME_LENGTH);
 
-        if(length is 0 or > MAC_NAME_LENGTH) return;
+        length = length < 0 ? MAC_NAME_LENGTH : length - 0x20;
+
+        if(length == 0) return;
 
         // The path separator is valid in Macintosh names
-        entry.MacName = _macEncoding.GetString(companionRecord, 0x21, length).Replace('/', ':');
+        entry.MacName = _macEncoding.GetString(companionRecord, 0x20, length).Replace('/', ':');
     }
 
     /// <summary>Gets the entries of a directory, by name</summary>
