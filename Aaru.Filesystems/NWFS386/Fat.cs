@@ -154,6 +154,18 @@ public sealed partial class NWFS386
     /// <returns>Error number</returns>
     ErrorNumber ReadStreamCluster(DataStream stream, uint index, out byte[] data)
     {
+        if(stream.Expanded is not null)
+        {
+            data = new byte[_volume.ClusterSize];
+
+            long start = (long)index * _volume.ClusterSize;
+
+            if(start < stream.Expanded.Length)
+                Array.Copy(stream.Expanded, start, data, 0, Math.Min(data.Length, stream.Expanded.Length - start));
+
+            return ErrorNumber.NoError;
+        }
+
         if(stream.Clusters.TryGetValue(index, out uint cluster)) return ReadCluster(cluster, out data);
 
         if(stream.Tail != 0 && index == stream.TailIndex)

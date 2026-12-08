@@ -249,15 +249,36 @@ public sealed partial class NWFS386
 
         DosFileRecord file = GetRecord<DosFileRecord>(entry.DirNo);
 
-        // TODO: Decompress compressed data streams
-        if(file.FileAttributes.HasFlag(NetWareAttributes.DataStreamIsCompressed))
+        return GetStream(file.FirstBlock,
+                         file.FileSize,
+                         file.FileAttributes.HasFlag(NetWareAttributes.DataStreamIsCompressed),
+                         out stream);
+    }
+
+    /// <summary>Gets a data stream, expanding it when compressed</summary>
+    /// <param name="head">First cluster of the stream</param>
+    /// <param name="length">Size of the stream, expanded</param>
+    /// <param name="compressed">Whether the stream is compressed</param>
+    /// <param name="stream">The data stream</param>
+    /// <returns>Error number</returns>
+    ErrorNumber GetStream(uint head, long length, bool compressed, out DataStream stream)
+    {
+        stream = null;
+
+        if(!compressed || head == END_OF_CHAIN) return GetStream(head, length, out stream);
+
+        ErrorNumber errno = ReadCompressedStream(head, length, out byte[] expanded);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        stream = new DataStream
         {
-            AaruLogging.Debug(MODULE_NAME, "File {0} is compressed", entry.DirNo);
+            Length   = expanded.Length,
+            Clusters = [],
+            Expanded = expanded
+        };
 
-            return ErrorNumber.NotSupported;
-        }
-
-        return GetStream(file.FirstBlock, file.FileSize, out stream);
+        return ErrorNumber.NoError;
     }
 
     /// <summary>Checks if an NFS record is the one of a symbolic link</summary>

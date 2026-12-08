@@ -176,7 +176,12 @@ public sealed partial class NWFS386
 
         xattrs[Xattrs.XATTR_APPLE_RESOURCE_FORK] = () =>
         {
-            if(GetStream(mac.ResourceFork, mac.ResourceForkSize, out DataStream stream) != ErrorNumber.NoError)
+            // The compressed attribute of the Macintosh record is the one of the resource fork
+            if(GetStream(mac.ResourceFork,
+                         mac.ResourceForkSize,
+                         mac.FileAttributes.HasFlag(NetWareAttributes.DataStreamIsCompressed),
+                         out DataStream stream) !=
+               ErrorNumber.NoError)
                 return null;
 
             return ReadStream(stream, out byte[] data) == ErrorNumber.NoError ? data : null;

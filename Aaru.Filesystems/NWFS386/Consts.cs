@@ -146,6 +146,27 @@ public sealed partial class NWFS386
     /// <summary>How a question mark is stored in long names</summary>
     const byte AUGMENTED_QUESTION_MARK = 0xBF;
 
+    /// <summary>Size of the header of a compressed data stream</summary>
+    const int COMPRESSED_HEADER_SIZE = 32;
+
+    /// <summary>Major version of the compressed data stream format</summary>
+    const byte COMPRESSION_MAJOR_VERSION = 1;
+
+    /// <summary>Minor version of the compressed data stream format</summary>
+    const byte COMPRESSION_MINOR_VERSION = 1;
+
+    /// <summary>Compressed data streams are written in blocks of this size, each ending with a checksum</summary>
+    const int COMPRESSED_BLOCK_SIZE = 4096;
+
+    /// <summary>Match length symbol followed by the length of a long match</summary>
+    const int LONG_MATCH_ESCAPE = 0xFE;
+
+    /// <summary>Bits of the length of a long match</summary>
+    const int LONG_MATCH_BITS = 13;
+
+    /// <summary>Bits of a match distance stored as is, below the symbol of the distance</summary>
+    const int DISTANCE_LOW_BITS = 5;
+
     /// <summary>Longest name a file can have</summary>
     const ushort MAX_NAME_LENGTH = 255;
 
