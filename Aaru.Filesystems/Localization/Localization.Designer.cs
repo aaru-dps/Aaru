@@ -8109,5 +8109,114 @@ namespace Aaru.Filesystems {
                 return ResourceManager.GetString("Journal_is_at_block_0_sub_partition_1_size_2_blocks", resourceCulture);
             }
         }
+        
+        internal static string NWFS386_Name {
+            get {
+                return ResourceManager.GetString("NWFS386_Name", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Volume_option {
+            get {
+                return ResourceManager.GetString("NWFS386_Volume_option", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Namespace_best {
+            get {
+                return ResourceManager.GetString("NWFS386_Namespace_best", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Namespace_dos {
+            get {
+                return ResourceManager.GetString("NWFS386_Namespace_dos", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Namespace_mac {
+            get {
+                return ResourceManager.GetString("NWFS386_Namespace_mac", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Namespace_nfs {
+            get {
+                return ResourceManager.GetString("NWFS386_Namespace_nfs", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Namespace_long {
+            get {
+                return ResourceManager.GetString("NWFS386_Namespace_long", resourceCulture);
+            }
+        }
+
+        
+        internal static string NWFS386_Partition_was_created_by_NetWare_4_or_later {
+            get {
+                return ResourceManager.GetString("NWFS386_Partition_was_created_by_NetWare_4_or_later", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Partition_ID_0 {
+            get {
+                return ResourceManager.GetString("NWFS386_Partition_ID_0", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Hotfix_area_has_0_sectors_data_area_has_1 {
+            get {
+                return ResourceManager.GetString("NWFS386_Hotfix_area_has_0_sectors_data_area_has_1", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Volume_0_has_1_clusters_of_2_bytes {
+            get {
+                return ResourceManager.GetString("NWFS386_Volume_0_has_1_clusters_of_2_bytes", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Volume_has_0_segments_1_in_this_partition {
+            get {
+                return ResourceManager.GetString("NWFS386_Volume_has_0_segments_1_in_this_partition", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Mounted_volume_0 {
+            get {
+                return ResourceManager.GetString("NWFS386_Mounted_volume_0", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Name_spaces_0 {
+            get {
+                return ResourceManager.GetString("NWFS386_Name_spaces_0", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Volume_has_block_suballocation {
+            get {
+                return ResourceManager.GetString("NWFS386_Volume_has_block_suballocation", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Volume_has_file_compression {
+            get {
+                return ResourceManager.GetString("NWFS386_Volume_has_file_compression", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Volume_has_data_migration {
+            get {
+                return ResourceManager.GetString("NWFS386_Volume_has_data_migration", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS386_Volume_has_auditing {
+            get {
+                return ResourceManager.GetString("NWFS386_Volume_has_auditing", resourceCulture);
+            }
+        }
     }
 }

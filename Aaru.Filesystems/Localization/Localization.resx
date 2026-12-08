@@ -4061,4 +4061,58 @@
   <data name="HTFS_Volume_was_damaged_by_a_bad_block" xml:space="preserve">
     <value>Volume was damaged by a bad block</value>
   </data>
+  <data name="NWFS386_Name" xml:space="preserve">
+    <value>NetWare 386 File System</value>
+  </data>
+  <data name="NWFS386_Volume_option" xml:space="preserve">
+    <value>Name of the volume to mount, the first one if not given</value>
+  </data>
+  <data name="NWFS386_Namespace_best" xml:space="preserve">
+    <value>Name in the name space the entry was created in, or else the long, NFS, Macintosh or DOS name, the first available (default)</value>
+  </data>
+  <data name="NWFS386_Namespace_dos" xml:space="preserve">
+    <value>DOS 8.3 names</value>
+  </data>
+  <data name="NWFS386_Namespace_mac" xml:space="preserve">
+    <value>Macintosh name space</value>
+  </data>
+  <data name="NWFS386_Namespace_nfs" xml:space="preserve">
+    <value>NFS name space</value>
+  </data>
+  <data name="NWFS386_Namespace_long" xml:space="preserve">
+    <value>Long name space (OS/2 and Windows)</value>
+  </data>
+  <data name="NWFS386_Partition_was_created_by_NetWare_4_or_later" xml:space="preserve">
+    <value>Partition was created by NetWare 4 or later</value>
+  </data>
+  <data name="NWFS386_Partition_ID_0" xml:space="preserve">
+    <value>Partition ID: 0x{0:X8}</value>
+  </data>
+  <data name="NWFS386_Hotfix_area_has_0_sectors_data_area_has_1" xml:space="preserve">
+    <value>Hotfix area has {0} sectors, data area has {1} sectors</value>
+  </data>
+  <data name="NWFS386_Volume_0_has_1_clusters_of_2_bytes" xml:space="preserve">
+    <value>Volume {0} has {1} clusters of {2} bytes each</value>
+  </data>
+  <data name="NWFS386_Volume_has_0_segments_1_in_this_partition" xml:space="preserve">
+    <value>Volume has {0} segments, {1} of them in this partition</value>
+  </data>
+  <data name="NWFS386_Mounted_volume_0" xml:space="preserve">
+    <value>Information of volume {0}:</value>
+  </data>
+  <data name="NWFS386_Name_spaces_0" xml:space="preserve">
+    <value>Name spaces: {0}</value>
+  </data>
+  <data name="NWFS386_Volume_has_block_suballocation" xml:space="preserve">
+    <value>Volume has block suballocation</value>
+  </data>
+  <data name="NWFS386_Volume_has_file_compression" xml:space="preserve">
+    <value>Volume has file compression</value>
+  </data>
+  <data name="NWFS386_Volume_has_data_migration" xml:space="preserve">
+    <value>Volume has data migration</value>
+  </data>
+  <data name="NWFS386_Volume_has_auditing" xml:space="preserve">
+    <value>Volume has auditing</value>
+  </data>
 </root>
