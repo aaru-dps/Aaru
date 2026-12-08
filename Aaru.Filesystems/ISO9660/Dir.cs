@@ -328,8 +328,9 @@ public sealed partial class ISO9660
             {
                 if(entries.TryGetValue(entry.Filename, out DecodedDirectoryEntry existing))
                 {
-                    // Only an associated file came before, the attributes of the file are in this record
-                    if(existing.Extents is null)
+                    // Only an associated file came before, the attributes of the file are in this record. The owner made
+                    // for it has no extents, as an empty list
+                    if(existing.Extents is null or { Count: 0 })
                     {
                         entry.ResourceFork      = existing.ResourceFork;
                         entry.AssociatedFile    = existing.AssociatedFile;
