@@ -377,7 +377,9 @@ public sealed partial class NSS
 
                     if(offset + length > end) return;
 
-                    beast.CompressionZid = BitConverter.ToUInt64(data, offset + 4);
+                    beast.CompressionZid     = BitConverter.ToUInt64(data, offset + 4);
+                    beast.UncompressedCopies = BitConverter.ToUInt32(data, offset + 0x10);
+                    beast.CompressedCopies   = BitConverter.ToUInt32(data, offset + 0x14);
 
                     break;
                 default:

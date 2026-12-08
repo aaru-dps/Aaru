@@ -182,7 +182,7 @@ public sealed partial class NSS
         Beast data = beast;
 
         // Compressed data is in its own beast, and all of it is needed to expand any part
-        if(beast.CompressionZid != 0 && GetBeast(beast.CompressionZid, out Beast compressed) == ErrorNumber.NoError)
+        if(IsCompressed(beast) && GetBeast(beast.CompressionZid, out Beast compressed) == ErrorNumber.NoError)
             data = compressed;
 
         if(data.Size == 0) return;

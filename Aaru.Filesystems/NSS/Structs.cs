@@ -454,6 +454,10 @@ public sealed partial class NSS
         public uint UnixGid;
         /// <summary>Zid of the beast with the compressed data, 0 if it is not compressed</summary>
         public ulong CompressionZid;
+        /// <summary>Valid uncompressed copies of the data, the beast's own data is valid if not 0</summary>
+        public uint UncompressedCopies;
+        /// <summary>Valid compressed copies of the data</summary>
+        public uint CompressedCopies;
         /// <summary>Raw packed beast</summary>
         public byte[] Raw;
         /// <summary>Offset of the class data in <see cref="Raw" /></summary>
@@ -555,6 +559,8 @@ public sealed partial class NSS
     {
         /// <summary>Beast with the data</summary>
         internal Beast Beast;
+        /// <summary>Expanded data of a compressed file, <c>null</c> if it is not compressed</summary>
+        internal byte[] Expanded;
         /// <summary>Contents of the block in <see cref="CachedBlock" /></summary>
         internal byte[] BlockData;
         /// <summary>File block cached in <see cref="BlockData" />, -1 if none</summary>

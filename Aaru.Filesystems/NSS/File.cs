@@ -102,12 +102,23 @@ public sealed partial class NSS
 
         if(errno != ErrorNumber.NoError) return errno;
 
+        byte[] expanded = null;
+
+        // Compressed data is expanded whole, the stream cannot be decoded from the middle
+        if(IsCompressed(beast))
+        {
+            errno = ReadCompressed(beast, out expanded);
+
+            if(errno != ErrorNumber.NoError) return errno;
+        }
+
         node = new NssFileNode
         {
             Path        = path,
             Length      = (long)Math.Min(beast.Size, long.MaxValue),
             Offset      = 0,
             Beast       = beast,
+            Expanded    = expanded,
             CachedBlock = -1
         };
 
@@ -120,6 +131,7 @@ public sealed partial class NSS
         if(node is not NssFileNode fileNode) return ErrorNumber.InvalidArgument;
 
         fileNode.BlockData   = null;
+        fileNode.Expanded    = null;
         fileNode.CachedBlock = -1;
 
         return ErrorNumber.NoError;
@@ -139,6 +151,20 @@ public sealed partial class NSS
         if(fileNode.Offset >= fileNode.Length) return ErrorNumber.NoError;
 
         if(length > fileNode.Length - fileNode.Offset) length = fileNode.Length - fileNode.Offset;
+
+        if(fileNode.Expanded is not null)
+        {
+            length = Math.Min(length, fileNode.Expanded.Length - fileNode.Offset);
+
+            if(length <= 0) return ErrorNumber.NoError;
+
+            Array.Copy(fileNode.Expanded, fileNode.Offset, buffer, 0, length);
+
+            read            =  length;
+            fileNode.Offset += length;
+
+            return ErrorNumber.NoError;
+        }
 
         while(read < length)
         {
@@ -187,11 +213,60 @@ public sealed partial class NSS
             return ErrorNumber.NotSupported;
         }
 
-        if(beast.CompressionZid == 0) return ErrorNumber.NoError;
+        return ErrorNumber.NoError;
+    }
 
-        AaruLogging.Debug(MODULE_NAME, "Beast {0} is compressed, not supported", beast.Zid);
+    /// <summary>Tells if the data of a beast must be read from its compressed copy</summary>
+    /// <param name="beast">Beast</param>
+    /// <returns><c>true</c> if only the compressed copy is valid</returns>
+    static bool IsCompressed(Beast beast) =>
+        beast.CompressionZid != 0 && beast.CompressedCopies != 0 && beast.UncompressedCopies == 0;
 
-        return ErrorNumber.NotSupported;
+    /// <summary>Reads and expands the compressed copy of the data of a beast</summary>
+    /// <param name="beast">Beast</param>
+    /// <param name="data">The expanded data</param>
+    /// <returns>Error number</returns>
+    ErrorNumber ReadCompressed(Beast beast, out byte[] data)
+    {
+        data = null;
+
+        ErrorNumber errno = GetBeast(beast.CompressionZid, out Beast compressed);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        errno = ReadRawStream(compressed, out byte[] stream);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        // The default layout is a NetWare compressed stream, the same NWFS uses; the chunked layout is not supported
+        if(stream.Length < 4 || stream[1] != 1)
+        {
+            AaruLogging.Debug(MODULE_NAME, "Beast {0} has an unsupported compressed layout", beast.Zid);
+
+            return ErrorNumber.NotSupported;
+        }
+
+        errno = NWFS386.Decompress(stream, out data);
+
+        if(errno != ErrorNumber.NoError)
+        {
+            AaruLogging.Debug(MODULE_NAME, "Error expanding the compressed data of beast {0}: {1}", beast.Zid, errno);
+
+            return errno;
+        }
+
+        if((ulong)data.Length != beast.Size)
+        {
+            AaruLogging.Debug(MODULE_NAME,
+                              "Compressed data of beast {0} expands to {1} bytes instead of {2}",
+                              beast.Zid,
+                              data.Length,
+                              beast.Size);
+
+            Array.Resize(ref data, (int)Math.Min(beast.Size, int.MaxValue));
+        }
+
+        return ErrorNumber.NoError;
     }
 
     /// <summary>Reads a block of the data of a beast</summary>
@@ -214,11 +289,18 @@ public sealed partial class NSS
         return ErrorNumber.NoError;
     }
 
-    /// <summary>Reads all the data of a beast</summary>
+    /// <summary>Reads all the data of a beast, expanding it if it is compressed</summary>
     /// <param name="beast">Beast</param>
     /// <param name="data">The data</param>
     /// <returns>Error number</returns>
-    ErrorNumber ReadStream(Beast beast, out byte[] data)
+    ErrorNumber ReadStream(Beast beast, out byte[] data) =>
+        IsCompressed(beast) ? ReadCompressed(beast, out data) : ReadRawStream(beast, out data);
+
+    /// <summary>Reads all the data a beast stores, without expanding it</summary>
+    /// <param name="beast">Beast</param>
+    /// <param name="data">The data</param>
+    /// <returns>Error number</returns>
+    ErrorNumber ReadRawStream(Beast beast, out byte[] data)
     {
         data = null;
 
@@ -282,7 +364,8 @@ public sealed partial class NSS
 
         if(beast.Attributes.HasFlag(Attributes.Migrated)) stat.Attributes |= FileAttributes.Offline;
 
-        if(beast.CompressionZid != 0) stat.Attributes |= FileAttributes.Compressed;
+        if(IsCompressed(beast) || beast.Attributes.HasFlag(Attributes.Compressed))
+            stat.Attributes |= FileAttributes.Compressed;
 
         if(beast.Extents.Any(e => e.Block == 0)) stat.Attributes |= FileAttributes.Sparse;
 
