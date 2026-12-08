@@ -170,6 +170,28 @@ static partial class Usb
     [LibraryImport("setupapi.dll", EntryPoint = "CM_Get_Device_IDW")]
     private static partial int CM_Get_Device_ID(uint dnDevInst, IntPtr buffer, int bufferLen, int ulFlags);
 
+    /// <summary>Gets the parent of a device node</summary>
+    /// <param name="devInst">Device node</param>
+    /// <param name="parent">Parent device node</param>
+    /// <returns><c>true</c> if the device node has a parent, <c>false</c> otherwise</returns>
+    internal static bool GetParent(uint devInst, out uint parent) => CM_Get_Parent(out parent, devInst, 0) == 0;
+
+    /// <summary>Gets the device instance ID of a device node</summary>
+    /// <param name="devInst">Device node</param>
+    /// <returns>Device instance ID, or <c>null</c> if it could not be retrieved</returns>
+    internal static string GetDeviceId(uint devInst)
+    {
+        nint ptrInstanceBuf = Marshal.AllocHGlobal(BUFFER_SIZE);
+
+        // Buffer length is in characters
+        int    ret        = CM_Get_Device_ID(devInst, ptrInstanceBuf, BUFFER_SIZE / 2, 0);
+        string instanceId = ret == 0 ? Marshal.PtrToStringUni(ptrInstanceBuf) : null;
+
+        Marshal.FreeHGlobal(ptrInstanceBuf);
+
+        return instanceId;
+    }
+
     /// <summary>Find a device based upon a Drive Letter</summary>
     /// <param name="driveLetter">Drive letter</param>
     /// <param name="deviceGuid">Device GUID</param>
@@ -204,82 +226,87 @@ static partial class Usb
     /// <returns>USB device</returns>
     static UsbDevice FindDeviceNumber(int devNum, string deviceGuid)
     {
-        UsbDevice foundDevice = null;
-        var       instanceId  = "";
+        if(!FindDevInst(devNum, deviceGuid, out uint devInst)) return null;
 
-        var diskGuid = new Guid(deviceGuid);
+        // current InstanceID is at the "USBSTOR" level, so we
+        // need up "move up" one level to get to the "USB" level
+        if(!GetParent(devInst, out uint parent)) return null;
+
+        // Now we get the InstanceID of the USB level device
+        string instanceId = GetDeviceId(parent);
+
+        // Did we find an InterfaceID of a USB device?
+        return instanceId?.StartsWith("USB\\", StringComparison.Ordinal) == true
+                   ? FindDeviceByInstanceId(instanceId)
+                   : null;
+    }
+
+    /// <summary>Finds the device node that exposes the given device number on the given device interface</summary>
+    /// <param name="devNum">Device number, as returned by <see cref="GetDeviceNumber" /></param>
+    /// <param name="deviceGuid">Device interface GUID</param>
+    /// <param name="devInst">Device node</param>
+    /// <returns><c>true</c> if the device node was found, <c>false</c> otherwise</returns>
+    internal static bool FindDevInst(int devNum, string deviceGuid, out uint devInst)
+    {
+        devInst = 0;
+        bool found    = false;
+        Guid diskGuid = new Guid(deviceGuid);
 
         // We start at the "root" of the device tree and look for all
         // devices that match the interface GUID of a disk
         IntPtr h = SetupDiGetClassDevs(ref diskGuid, 0, IntPtr.Zero, DIGCF_PRESENT | DIGCF_DEVICEINTERFACE);
 
-        if(h != _invalidHandleValue)
+        if(h == _invalidHandleValue) return false;
+
+        bool success;
+        var  i = 0;
+
+        do
         {
-            bool success;
-            var  i = 0;
+            // create a Device Interface Data structure
+            var dia = new SpDeviceInterfaceData();
+            dia.cbSize = Marshal.SizeOf(dia);
 
-            do
+            // start the enumeration
+            success = SetupDiEnumDeviceInterfaces(h, IntPtr.Zero, ref diskGuid, i, ref dia);
+
+            if(success)
             {
-                // create a Device Interface Data structure
-                var dia = new SpDeviceInterfaceData();
-                dia.cbSize = Marshal.SizeOf(dia);
+                // build a DevInfo Data structure
+                var da = new SpDevinfoData();
+                da.cbSize = Marshal.SizeOf(da);
 
-                // start the enumeration
-                success = SetupDiEnumDeviceInterfaces(h, IntPtr.Zero, ref diskGuid, i, ref dia);
-
-                if(success)
+                // build a Device Interface Detail Data structure
+                var didd = new SpDeviceInterfaceDetailData
                 {
-                    // build a DevInfo Data structure
-                    var da = new SpDevinfoData();
-                    da.cbSize = Marshal.SizeOf(da);
+                    cbSize = IntPtr.Size == 8 ? 8 : 4 + Marshal.SystemDefaultCharSize
+                };
 
-                    // build a Device Interface Detail Data structure
-                    var didd = new SpDeviceInterfaceDetailData
-                    {
-                        cbSize = IntPtr.Size == 8 ? 8 : 4 + Marshal.SystemDefaultCharSize
-                    };
+                // now we can get some more detailed information
+                var nRequiredSize = 0;
 
-                    // now we can get some more detailed information
-                    var nRequiredSize = 0;
+                if(SetupDiGetDeviceInterfaceDetail(h, ref dia, ref didd, BUFFER_SIZE, ref nRequiredSize, ref da) &&
+                   GetDeviceNumber(didd.DevicePath) == devNum)
+                {
+                    devInst = da.DevInst;
+                    found   = true;
 
-                    if(SetupDiGetDeviceInterfaceDetail(h, ref dia, ref didd, BUFFER_SIZE, ref nRequiredSize, ref da))
-                    {
-                        if(GetDeviceNumber(didd.DevicePath) == devNum)
-                        {
-                            // current InstanceID is at the "USBSTOR" level, so we
-                            // need up "move up" one level to get to the "USB" level
-                            CM_Get_Parent(out uint ptrPrevious, da.DevInst, 0);
-
-                            // Now we get the InstanceID of the USB level device
-                            nint ptrInstanceBuf = Marshal.AllocHGlobal(BUFFER_SIZE);
-                            CM_Get_Device_ID(ptrPrevious, ptrInstanceBuf, BUFFER_SIZE, 0);
-                            instanceId = Marshal.PtrToStringAuto(ptrInstanceBuf);
-
-                            Marshal.FreeHGlobal(ptrInstanceBuf);
-
-                            //System.Console.WriteLine("InstanceId: {0}", instanceId);
-                            //break;
-                        }
-                    }
+                    break;
                 }
+            }
 
-                i++;
-            } while(success);
+            i++;
+        } while(success);
 
-            SetupDiDestroyDeviceInfoList(h);
-        }
+        SetupDiDestroyDeviceInfoList(h);
 
-        // Did we find an InterfaceID of a USB device?
-        if(instanceId?.StartsWith("USB\\", StringComparison.Ordinal) == true)
-            foundDevice = FindDeviceByInstanceId(instanceId);
-
-        return foundDevice;
+        return found;
     }
 
     /// <summary>return a unique device number for the given device path</summary>
     /// <param name="devicePath">Device path</param>
     /// <returns>Device number</returns>
-    static int GetDeviceNumber(string devicePath)
+    internal static int GetDeviceNumber(string devicePath)
     {
         int ans = -1;
 

@@ -397,13 +397,14 @@ partial class Device : Devices.Device, IDisposable
         }
 
 
-        // TODO: Implement
+        if(FireWire.FindDrivePath(devicePath) is not {} fireWireDevice) return dev;
 
-        dev.IsFireWire = false;
-
-
-        // TODO: Implement
-
+        dev.FirewireGuid       = fireWireDevice.Guid;
+        dev.FirewireVendor     = fireWireDevice.Vendor;
+        dev.FirewireModel      = fireWireDevice.Model;
+        dev.FireWireVendorName = fireWireDevice.VendorName;
+        dev.FireWireModelName  = fireWireDevice.ModelName;
+        dev.IsFireWire         = true;
 
         return dev;
     }
