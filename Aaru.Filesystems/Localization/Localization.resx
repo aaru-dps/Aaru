@@ -4145,4 +4145,61 @@
   <data name="NWFS286_Volume_has_no_DIRSTAMP_SYS" xml:space="preserve">
     <value>Volume has no DIRSTAMP.SYS, owners and Macintosh information are not available</value>
   </data>
+  <data name="NSS_Name" xml:space="preserve">
+    <value>Novell Storage Services</value>
+  </data>
+  <data name="NSS_Volume_option" xml:space="preserve">
+    <value>Name of the volume of the pool to mount</value>
+  </data>
+  <data name="NSS_Namespace_best" xml:space="preserve">
+    <value>Name in the name space the entry was created in, or else the long, NFS, Macintosh or DOS name, the first available (default)</value>
+  </data>
+  <data name="NSS_Namespace_dos" xml:space="preserve">
+    <value>DOS name, 8.3 in upper case</value>
+  </data>
+  <data name="NSS_Namespace_mac" xml:space="preserve">
+    <value>Macintosh name</value>
+  </data>
+  <data name="NSS_Namespace_nfs" xml:space="preserve">
+    <value>NFS name</value>
+  </data>
+  <data name="NSS_Namespace_long" xml:space="preserve">
+    <value>Long name</value>
+  </data>
+  <data name="NSS_Pool_0" xml:space="preserve">
+    <value>Pool: {0}</value>
+  </data>
+  <data name="NSS_Pool_GUID_0" xml:space="preserve">
+    <value>Pool GUID: {0}</value>
+  </data>
+  <data name="NSS_Media_format_version_0_1" xml:space="preserve">
+    <value>Media format version {0}.{1}</value>
+  </data>
+  <data name="NSS_Pool_created_on_0" xml:space="preserve">
+    <value>Pool created on {0}</value>
+  </data>
+  <data name="NSS_Pool_has_0_blocks_of_1_bytes_2_in_use" xml:space="preserve">
+    <value>Pool has {0} blocks of {1} bytes, {2} in use</value>
+  </data>
+  <data name="NSS_Pool_was_not_deactivated_cleanly" xml:space="preserve">
+    <value>Pool was not deactivated cleanly, changes in its journal are not replayed</value>
+  </data>
+  <data name="NSS_Volume_0_GUID_1" xml:space="preserve">
+    <value>Volume {0}, GUID {1}</value>
+  </data>
+  <data name="NSS_Internal_volume_0_GUID_1" xml:space="preserve">
+    <value>Internal volume of the pool {0}, GUID {1}</value>
+  </data>
+  <data name="NSS_Mounted_volume_0" xml:space="preserve">
+    <value>Mounted volume: {0}</value>
+  </data>
+  <data name="NSS_Volume_has_0_files_and_1_objects_in_2_blocks" xml:space="preserve">
+    <value>Volume has {0} files and {1} objects in {2} blocks</value>
+  </data>
+  <data name="NSS_Volume_has_0_deleted_files" xml:space="preserve">
+    <value>Volume has {0} deleted files that can be salvaged</value>
+  </data>
+  <data name="NSS_Name_spaces_0" xml:space="preserve">
+    <value>Name spaces: {0}</value>
+  </data>
 </root>

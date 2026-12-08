@@ -4145,4 +4145,61 @@
   <data name="NWFS286_Volume_has_no_DIRSTAMP_SYS" xml:space="preserve">
     <value>ボリュームに DIRSTAMP.SYS がないため、所有者と Macintosh の情報は使用できません</value>
   </data>
+  <data name="NSS_Name" xml:space="preserve">
+    <value>Novell Storage Services</value>
+  </data>
+  <data name="NSS_Volume_option" xml:space="preserve">
+    <value>マウントするプールのボリューム名</value>
+  </data>
+  <data name="NSS_Namespace_best" xml:space="preserve">
+    <value>エントリが作成された名前空間の名前。なければロング名、NFS 名、Macintosh 名、DOS 名の順で最初に存在するもの（既定）</value>
+  </data>
+  <data name="NSS_Namespace_dos" xml:space="preserve">
+    <value>DOS 名（8.3 形式、大文字）</value>
+  </data>
+  <data name="NSS_Namespace_mac" xml:space="preserve">
+    <value>Macintosh 名</value>
+  </data>
+  <data name="NSS_Namespace_nfs" xml:space="preserve">
+    <value>NFS 名</value>
+  </data>
+  <data name="NSS_Namespace_long" xml:space="preserve">
+    <value>ロング名</value>
+  </data>
+  <data name="NSS_Pool_0" xml:space="preserve">
+    <value>プール: {0}</value>
+  </data>
+  <data name="NSS_Pool_GUID_0" xml:space="preserve">
+    <value>プールの GUID: {0}</value>
+  </data>
+  <data name="NSS_Media_format_version_0_1" xml:space="preserve">
+    <value>メディア形式のバージョン {0}.{1}</value>
+  </data>
+  <data name="NSS_Pool_created_on_0" xml:space="preserve">
+    <value>プールの作成日時: {0}</value>
+  </data>
+  <data name="NSS_Pool_has_0_blocks_of_1_bytes_2_in_use" xml:space="preserve">
+    <value>プールには {1} バイトのブロックが {0} 個あり、{2} 個が使用中</value>
+  </data>
+  <data name="NSS_Pool_was_not_deactivated_cleanly" xml:space="preserve">
+    <value>プールは正常に非アクティブ化されていません。ジャーナルの変更は再生されません</value>
+  </data>
+  <data name="NSS_Volume_0_GUID_1" xml:space="preserve">
+    <value>ボリューム {0}、GUID {1}</value>
+  </data>
+  <data name="NSS_Internal_volume_0_GUID_1" xml:space="preserve">
+    <value>プールの内部ボリューム {0}、GUID {1}</value>
+  </data>
+  <data name="NSS_Mounted_volume_0" xml:space="preserve">
+    <value>マウントしたボリューム: {0}</value>
+  </data>
+  <data name="NSS_Volume_has_0_files_and_1_objects_in_2_blocks" xml:space="preserve">
+    <value>ボリュームには {2} ブロックにファイル {0} 個、オブジェクト {1} 個があります</value>
+  </data>
+  <data name="NSS_Volume_has_0_deleted_files" xml:space="preserve">
+    <value>ボリュームには復元可能な削除済みファイルが {0} 個あります</value>
+  </data>
+  <data name="NSS_Name_spaces_0" xml:space="preserve">
+    <value>名前空間: {0}</value>
+  </data>
 </root>

@@ -4145,4 +4145,61 @@
   <data name="NWFS286_Volume_has_no_DIRSTAMP_SYS" xml:space="preserve">
     <value>Le volume n'a pas de DIRSTAMP.SYS, les propriétaires et les informations Macintosh ne sont pas disponibles</value>
   </data>
+  <data name="NSS_Name" xml:space="preserve">
+    <value>Novell Storage Services</value>
+  </data>
+  <data name="NSS_Volume_option" xml:space="preserve">
+    <value>Nom du volume du pool à monter</value>
+  </data>
+  <data name="NSS_Namespace_best" xml:space="preserve">
+    <value>Nom dans l'espace de noms dans lequel l'entrée a été créée, ou sinon le nom long, NFS, Macintosh ou DOS, le premier disponible (par défaut)</value>
+  </data>
+  <data name="NSS_Namespace_dos" xml:space="preserve">
+    <value>Nom DOS, 8.3 en majuscules</value>
+  </data>
+  <data name="NSS_Namespace_mac" xml:space="preserve">
+    <value>Nom Macintosh</value>
+  </data>
+  <data name="NSS_Namespace_nfs" xml:space="preserve">
+    <value>Nom NFS</value>
+  </data>
+  <data name="NSS_Namespace_long" xml:space="preserve">
+    <value>Nom long</value>
+  </data>
+  <data name="NSS_Pool_0" xml:space="preserve">
+    <value>Pool : {0}</value>
+  </data>
+  <data name="NSS_Pool_GUID_0" xml:space="preserve">
+    <value>GUID du pool : {0}</value>
+  </data>
+  <data name="NSS_Media_format_version_0_1" xml:space="preserve">
+    <value>Version du format du support {0}.{1}</value>
+  </data>
+  <data name="NSS_Pool_created_on_0" xml:space="preserve">
+    <value>Pool créé le {0}</value>
+  </data>
+  <data name="NSS_Pool_has_0_blocks_of_1_bytes_2_in_use" xml:space="preserve">
+    <value>Le pool a {0} blocs de {1} octets, dont {2} utilisés</value>
+  </data>
+  <data name="NSS_Pool_was_not_deactivated_cleanly" xml:space="preserve">
+    <value>Le pool n'a pas été désactivé proprement, les modifications de son journal ne sont pas rejouées</value>
+  </data>
+  <data name="NSS_Volume_0_GUID_1" xml:space="preserve">
+    <value>Volume {0}, GUID {1}</value>
+  </data>
+  <data name="NSS_Internal_volume_0_GUID_1" xml:space="preserve">
+    <value>Volume interne du pool {0}, GUID {1}</value>
+  </data>
+  <data name="NSS_Mounted_volume_0" xml:space="preserve">
+    <value>Volume monté : {0}</value>
+  </data>
+  <data name="NSS_Volume_has_0_files_and_1_objects_in_2_blocks" xml:space="preserve">
+    <value>Le volume a {0} fichiers et {1} objets dans {2} blocs</value>
+  </data>
+  <data name="NSS_Volume_has_0_deleted_files" xml:space="preserve">
+    <value>Le volume a {0} fichiers supprimés récupérables</value>
+  </data>
+  <data name="NSS_Name_spaces_0" xml:space="preserve">
+    <value>Espaces de noms : {0}</value>
+  </data>
 </root>

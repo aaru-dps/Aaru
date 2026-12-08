@@ -280,6 +280,7 @@ Fully supported file-systems (identify and extraction)
 * Nintendo optical filesystems (GameCube and Wii)
 * Novell NetWare 286 file system
 * Novell NetWare 386 file system
+* Novell Storage Services (NSS)
 * OS-9 Random Block File
 * PlayStation File System
 * Professional File System

@@ -8278,5 +8278,119 @@ namespace Aaru.Filesystems {
                 return ResourceManager.GetString("NWFS286_Volume_has_no_DIRSTAMP_SYS", resourceCulture);
             }
         }
+        internal static string NSS_Name {
+            get {
+                return ResourceManager.GetString("NSS_Name", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Volume_option {
+            get {
+                return ResourceManager.GetString("NSS_Volume_option", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Namespace_best {
+            get {
+                return ResourceManager.GetString("NSS_Namespace_best", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Namespace_dos {
+            get {
+                return ResourceManager.GetString("NSS_Namespace_dos", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Namespace_mac {
+            get {
+                return ResourceManager.GetString("NSS_Namespace_mac", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Namespace_nfs {
+            get {
+                return ResourceManager.GetString("NSS_Namespace_nfs", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Namespace_long {
+            get {
+                return ResourceManager.GetString("NSS_Namespace_long", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Pool_0 {
+            get {
+                return ResourceManager.GetString("NSS_Pool_0", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Pool_GUID_0 {
+            get {
+                return ResourceManager.GetString("NSS_Pool_GUID_0", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Media_format_version_0_1 {
+            get {
+                return ResourceManager.GetString("NSS_Media_format_version_0_1", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Pool_created_on_0 {
+            get {
+                return ResourceManager.GetString("NSS_Pool_created_on_0", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Pool_has_0_blocks_of_1_bytes_2_in_use {
+            get {
+                return ResourceManager.GetString("NSS_Pool_has_0_blocks_of_1_bytes_2_in_use", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Pool_was_not_deactivated_cleanly {
+            get {
+                return ResourceManager.GetString("NSS_Pool_was_not_deactivated_cleanly", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Volume_0_GUID_1 {
+            get {
+                return ResourceManager.GetString("NSS_Volume_0_GUID_1", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Internal_volume_0_GUID_1 {
+            get {
+                return ResourceManager.GetString("NSS_Internal_volume_0_GUID_1", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Mounted_volume_0 {
+            get {
+                return ResourceManager.GetString("NSS_Mounted_volume_0", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Volume_has_0_files_and_1_objects_in_2_blocks {
+            get {
+                return ResourceManager.GetString("NSS_Volume_has_0_files_and_1_objects_in_2_blocks", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Volume_has_0_deleted_files {
+            get {
+                return ResourceManager.GetString("NSS_Volume_has_0_deleted_files", resourceCulture);
+            }
+        }
+        
+        internal static string NSS_Name_spaces_0 {
+            get {
+                return ResourceManager.GetString("NSS_Name_spaces_0", resourceCulture);
+            }
+        }
+        
     }
 }
