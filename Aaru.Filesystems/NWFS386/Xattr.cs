@@ -163,6 +163,17 @@ public sealed partial class NWFS386
             byte[] finderInfo = mac.FinderInfo;
 
             xattrs[Xattrs.XATTR_APPLE_FINDER_INFO] = () => finderInfo;
+
+            // Files start their Finder information with their type and creator, as stored by the Macintosh
+            if(!entry.IsDirectory)
+            {
+                byte[] type    = finderInfo[..4];
+                byte[] creator = finderInfo[4..8];
+
+                if(type.Any(b => b != 0)) xattrs[Xattrs.XATTR_APPLE_HFS_OSTYPE] = () => type;
+
+                if(creator.Any(b => b != 0)) xattrs[Xattrs.XATTR_APPLE_HFS_CREATOR] = () => creator;
+            }
         }
 
         if(mac.ProDosInfo.Any(b => b != 0))
