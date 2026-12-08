@@ -8218,5 +8218,65 @@ namespace Aaru.Filesystems {
                 return ResourceManager.GetString("NWFS386_Volume_has_auditing", resourceCulture);
             }
         }
+        
+        internal static string NWFS286_Name {
+            get {
+                return ResourceManager.GetString("NWFS286_Name", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS286_Volume_option {
+            get {
+                return ResourceManager.GetString("NWFS286_Volume_option", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS286_Namespace_best {
+            get {
+                return ResourceManager.GetString("NWFS286_Namespace_best", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS286_Namespace_dos {
+            get {
+                return ResourceManager.GetString("NWFS286_Namespace_dos", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS286_Namespace_mac {
+            get {
+                return ResourceManager.GetString("NWFS286_Namespace_mac", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS286_Disk_has_no_drive_stamp {
+            get {
+                return ResourceManager.GetString("NWFS286_Disk_has_no_drive_stamp", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS286_Hot_fix_area_of_0_blocks_starts_at_block_1_2_blocks_redirected {
+            get {
+                return ResourceManager.GetString("NWFS286_Hot_fix_area_of_0_blocks_starts_at_block_1_2_blocks_redirected", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS286_Volume_0_has_1_blocks_from_block_2 {
+            get {
+                return ResourceManager.GetString("NWFS286_Volume_0_has_1_blocks_from_block_2", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS286_Volume_0_has_1_free_blocks_and_2_files_and_directories {
+            get {
+                return ResourceManager.GetString("NWFS286_Volume_0_has_1_free_blocks_and_2_files_and_directories", resourceCulture);
+            }
+        }
+        
+        internal static string NWFS286_Volume_has_no_DIRSTAMP_SYS {
+            get {
+                return ResourceManager.GetString("NWFS286_Volume_has_no_DIRSTAMP_SYS", resourceCulture);
+            }
+        }
     }
 }

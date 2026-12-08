@@ -4079,4 +4079,34 @@
   <data name="NWFS386_Volume_has_auditing" xml:space="preserve">
     <value>El volumen tiene auditoría</value>
   </data>
+  <data name="NWFS286_Name" xml:space="preserve">
+    <value>Sistema de archivos de NetWare 286</value>
+  </data>
+  <data name="NWFS286_Volume_option" xml:space="preserve">
+    <value>Nombre del volumen a montar, el primero si no se indica</value>
+  </data>
+  <data name="NWFS286_Namespace_best" xml:space="preserve">
+    <value>Nombre Macintosh si está disponible, si no el nombre DOS (predeterminado)</value>
+  </data>
+  <data name="NWFS286_Namespace_dos" xml:space="preserve">
+    <value>Nombres DOS 8.3</value>
+  </data>
+  <data name="NWFS286_Namespace_mac" xml:space="preserve">
+    <value>Nombres Macintosh</value>
+  </data>
+  <data name="NWFS286_Disk_has_no_drive_stamp" xml:space="preserve">
+    <value>El disco no tiene la marca de unidad en su sector de control</value>
+  </data>
+  <data name="NWFS286_Hot_fix_area_of_0_blocks_starts_at_block_1_2_blocks_redirected" xml:space="preserve">
+    <value>El área de hotfix de {0} bloques empieza en el bloque {1}, {2} bloques redirigidos</value>
+  </data>
+  <data name="NWFS286_Volume_0_has_1_blocks_from_block_2" xml:space="preserve">
+    <value>El volumen {0} tiene {1} bloques de 4096 bytes desde el bloque {2}</value>
+  </data>
+  <data name="NWFS286_Volume_0_has_1_free_blocks_and_2_files_and_directories" xml:space="preserve">
+    <value>El volumen {0} tiene {1} bloques libres y {2} archivos y directorios</value>
+  </data>
+  <data name="NWFS286_Volume_has_no_DIRSTAMP_SYS" xml:space="preserve">
+    <value>El volumen no tiene DIRSTAMP.SYS, los propietarios y la información Macintosh no están disponibles</value>
+  </data>
 </root>

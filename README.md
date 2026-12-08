@@ -278,6 +278,7 @@ Fully supported file-systems (identify and extraction)
 * Minix v1/v2/v3 file systems
 * NILFS2
 * Nintendo optical filesystems (GameCube and Wii)
+* Novell NetWare 286 file system
 * Novell NetWare 386 file system
 * OS-9 Random Block File
 * PlayStation File System

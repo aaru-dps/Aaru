@@ -4115,4 +4115,34 @@
   <data name="NWFS386_Volume_has_auditing" xml:space="preserve">
     <value>ボリュームは監査を使用しています</value>
   </data>
+  <data name="NWFS286_Name" xml:space="preserve">
+    <value>NetWare 286 ファイルシステム</value>
+  </data>
+  <data name="NWFS286_Volume_option" xml:space="preserve">
+    <value>マウントするボリュームの名前。省略時は最初のボリューム</value>
+  </data>
+  <data name="NWFS286_Namespace_best" xml:space="preserve">
+    <value>Macintosh 名があればそれを、なければ DOS 名を使用（既定）</value>
+  </data>
+  <data name="NWFS286_Namespace_dos" xml:space="preserve">
+    <value>DOS 8.3 形式の名前</value>
+  </data>
+  <data name="NWFS286_Namespace_mac" xml:space="preserve">
+    <value>Macintosh 名</value>
+  </data>
+  <data name="NWFS286_Disk_has_no_drive_stamp" xml:space="preserve">
+    <value>ディスクの制御セクターにドライブスタンプがありません</value>
+  </data>
+  <data name="NWFS286_Hot_fix_area_of_0_blocks_starts_at_block_1_2_blocks_redirected" xml:space="preserve">
+    <value>{0} ブロックのホットフィックス領域はブロック {1} から始まり、{2} ブロックがリダイレクトされています</value>
+  </data>
+  <data name="NWFS286_Volume_0_has_1_blocks_from_block_2" xml:space="preserve">
+    <value>ボリューム {0} はブロック {2} から 4096 バイトのブロックを {1} 個持っています</value>
+  </data>
+  <data name="NWFS286_Volume_0_has_1_free_blocks_and_2_files_and_directories" xml:space="preserve">
+    <value>ボリューム {0} には {1} 個の空きブロックと {2} 個のファイルおよびディレクトリがあります</value>
+  </data>
+  <data name="NWFS286_Volume_has_no_DIRSTAMP_SYS" xml:space="preserve">
+    <value>ボリュームに DIRSTAMP.SYS がないため、所有者と Macintosh の情報は使用できません</value>
+  </data>
 </root>
