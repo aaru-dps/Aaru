@@ -36,16 +36,16 @@ using Aaru.CommonTypes.Structs;
 
 namespace Aaru.Images;
 
-// TODO: Checksum sectors
-/// <inheritdoc />
+/// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IMediaImage" />
 /// <summary>Implements reading nibbelized Apple II disk images</summary>
-public sealed partial class AppleNib : IMediaImage
+public sealed partial class AppleNib : IMediaImage, IVerifiableSectorsImage
 {
     const string              MODULE_NAME = "Apple NIB Plugin";
     Dictionary<ulong, byte[]> _addressFields;
     Dictionary<ulong, byte[]> _cookedSectors;
     ImageInfo                 _imageInfo;
     Dictionary<ulong, byte[]> _longSectors;
+    Dictionary<ulong, bool?>  _sectorChecksums;
 
     public AppleNib() => _imageInfo = new ImageInfo
     {

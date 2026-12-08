@@ -247,6 +247,93 @@ public static class Apple2
         // Not Apple ][ GCR?
     }
 
+    /// <summary>Decodes a 4and4 encoded byte</summary>
+    /// <param name="data">Two bytes, odd bits first then even bits</param>
+    static byte Decode4and4(byte[] data) => (byte)(((data[0] & 0x55) << 1 | data[1] & 0x55) & 0xFF);
+
+    /// <summary>Verifies the running XOR checksum of a GCR encoded data field</summary>
+    /// <param name="data">Encoded nibbles</param>
+    /// <param name="checksum">Encoded checksum nibble that follows the data</param>
+    /// <param name="table">Table to translate the nibbles</param>
+    /// <param name="length">Expected number of nibbles</param>
+    /// <returns><c>true</c> if the checksum matches, <c>false</c> otherwise</returns>
+    static bool VerifyGcrData(byte[] data, byte checksum, byte[] table, int length)
+    {
+        if(data is null || data.Length != length) return false;
+
+        byte carry = 0;
+
+        foreach(byte nibble in data)
+        {
+            byte value = table[nibble];
+
+            if(value == 0xFF) return false;
+
+            carry ^= value;
+        }
+
+        byte expected = table[checksum];
+
+        return expected != 0xFF && carry == expected;
+    }
+
+    /// <summary>Verifies the checksum of an address field</summary>
+    /// <param name="addressField">Address field</param>
+    /// <returns><c>true</c> if the checksum matches the volume, track and sector, <c>false</c> otherwise</returns>
+    public static bool VerifyAddressField(RawAddressField addressField)
+    {
+        if(addressField?.volume is not { Length : 2 } ||
+           addressField.track is not { Length   : 2 } ||
+           addressField.sector is not { Length  : 2 } ||
+           addressField.checksum is not { Length: 2 })
+            return false;
+
+        byte volume   = Decode4and4(addressField.volume);
+        byte track    = Decode4and4(addressField.track);
+        byte sector   = Decode4and4(addressField.sector);
+        byte checksum = Decode4and4(addressField.checksum);
+
+        return (byte)(volume ^ track ^ sector) == checksum;
+    }
+
+    /// <summary>Verifies the address field and data field checksums of a sector</summary>
+    /// <param name="sector">Sector</param>
+    /// <returns>
+    ///     <c>true</c> if both checksums are correct, <c>false</c> if any of them is incorrect, <c>null</c> if the
+    ///     sector encoding is not known
+    /// </returns>
+    public static bool? VerifySector(RawSector sector)
+    {
+        if(sector?.addressField?.prologue is not { Length: 3 } || sector.dataField is null) return null;
+
+        if(sector.addressField.prologue[0] != 0xD5 || sector.addressField.prologue[1] != 0xAA) return null;
+
+        byte[] table;
+        int    length;
+
+        switch(sector.addressField.prologue[2])
+        {
+            // Pre DOS 3.3
+            case 0xB5:
+                table  = ReadTable5and3;
+                length = 410;
+
+                break;
+
+            // DOS 3.3
+            case 0x96:
+                table  = ReadTable6and2;
+                length = 342;
+
+                break;
+            default:
+                return null;
+        }
+
+        return VerifyAddressField(sector.addressField) &&
+               VerifyGcrData(sector.dataField.data, sector.dataField.checksum, table, length);
+    }
+
     public static RawSector MarshalSector(byte[] data, int offset = 0) => MarshalSector(data, out _, offset);
 
     public static RawSector MarshalSector(byte[] data, out int endOffset, int offset = 0)

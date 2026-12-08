@@ -136,9 +136,10 @@ public sealed partial class AppleNib
 
         AaruLogging.Debug(MODULE_NAME, Localization.Cooking_sectors);
 
-        _longSectors   = new Dictionary<ulong, byte[]>();
-        _cookedSectors = new Dictionary<ulong, byte[]>();
-        _addressFields = new Dictionary<ulong, byte[]>();
+        _longSectors     = new Dictionary<ulong, byte[]>();
+        _cookedSectors   = new Dictionary<ulong, byte[]>();
+        _addressFields   = new Dictionary<ulong, byte[]>();
+        _sectorChecksums = new Dictionary<ulong, bool?>();
 
         foreach(KeyValuePair<ulong, Apple2.RawSector> kvp in rawSectors)
         {
@@ -148,6 +149,7 @@ public sealed partial class AppleNib
             _longSectors.Add(kvp.Key, raw);
             _cookedSectors.Add(kvp.Key, cooked);
             _addressFields.Add(kvp.Key, addr);
+            _sectorChecksums.Add(kvp.Key, Apple2.VerifySector(kvp.Value));
         }
 
         _imageInfo.ImageSize            = (ulong)imageFilter.DataForkLength;
