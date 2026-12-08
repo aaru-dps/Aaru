@@ -397,6 +397,12 @@ partial class Device : Devices.Device, IDisposable
         }
 
 
+        if(Pcmcia.FindDrivePath(devicePath, out byte[] cis))
+        {
+            dev.IsPcmcia = true;
+            dev.Cis      = cis;
+        }
+
         if(FireWire.FindDrivePath(devicePath) is not {} fireWireDevice) return dev;
 
         dev.FirewireGuid       = fireWireDevice.Guid;

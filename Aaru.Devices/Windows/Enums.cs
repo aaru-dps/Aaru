@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -249,7 +249,13 @@ enum WindowsIoctl : uint
     IoctlIdePassThrough             = 0x4D028,
     IoctlStorageGetDeviceNumber     = 0x2D1080,
     IoctlSffdiskQueryDeviceProtocol = 0x71E80,
-    IoctlSffdiskDeviceCommand       = 0x79E84
+    IoctlSffdiskDeviceCommand       = 0x79E84,
+
+    /// <summary>IOCTL_GET_TUPLE_DATA</summary>
+    IoctlPcmciaGetTupleData = 0x42EE0,
+
+    /// <summary>IOCTL_SOCKET_INFORMATION</summary>
+    IoctlPcmciaSocketInformation = 0x42EF0
 }
 
 [Flags]
