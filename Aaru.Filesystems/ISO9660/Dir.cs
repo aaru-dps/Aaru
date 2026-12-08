@@ -592,8 +592,9 @@ public sealed partial class ISO9660
         int skipEnd       = start + suspSkip;
         hasResourceFork = false;
 
-        // Check for Acorn RISC OS system area (exactly 32 bytes starting with "ARCHIMEDES")
-        if(end - start == ACORN_SYSTEM_AREA_SIZE && end <= data.Length && start + 10 <= data.Length)
+        // Check for Acorn RISC OS system area (32 bytes starting with "ARCHIMEDES"), which is at the start of the System
+        // Use Area, before any SUSP entries, that the "SP" entry tells to skip it
+        if(end - start >= ACORN_SYSTEM_AREA_SIZE && end <= data.Length && start + 10 <= data.Length)
         {
             if(data[start]     == _acornMagic[0] &&
                data[start + 1] == _acornMagic[1] &&
@@ -609,7 +610,8 @@ public sealed partial class ISO9660
                 entry.AcornSystemArea =
                     Marshal.ByteArrayToStructureLittleEndian<AcornSystemArea>(data, start, ACORN_SYSTEM_AREA_SIZE);
 
-                return;
+                // Any SUSP entries come after it
+                systemAreaOff = start + ACORN_SYSTEM_AREA_SIZE;
             }
         }
 
