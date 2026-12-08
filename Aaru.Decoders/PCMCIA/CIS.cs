@@ -58,9 +58,18 @@ public static class CIS
                 Code = (TupleCodes)data[position]
             };
 
-            if(tuple.Code == TupleCodes.CISTPL_NULL) continue;
+            // Null tuples are a single byte, with no link field
+            if(tuple.Code == TupleCodes.CISTPL_NULL)
+            {
+                position++;
+
+                continue;
+            }
 
             if(tuple.Code == TupleCodes.CISTPL_END) break;
+
+            // Truncated tuple, there is no room for the link field
+            if(position + 1 >= data.Length) break;
 
             tuple.Link = data[position + 1];
 
