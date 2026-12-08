@@ -192,8 +192,8 @@ public sealed partial class NWFS386
     const string XATTR_NETWARE_OWNER = "com.novell.netware.owner";
 
     /// <summary>
-    ///     Extended attribute with the trustees of a file, pairs of a little-endian 32-bit object ID and a little-endian
-    ///     16-bit rights mask
+    ///     Extended attribute with the trustees of a file, pairs of a little-endian 32-bit object ID and a
+    ///     little-endian 16-bit rights mask
     /// </summary>
     const string XATTR_NETWARE_TRUSTEES = "com.novell.netware.trustees";
 

@@ -80,8 +80,8 @@ public sealed partial class NWFS386
     /// <summary>Expands a compressed data stream</summary>
     /// <remarks>
     ///     The stream is LZ77 with an 8 KiB window, its literals, match lengths and match offsets coded with three
-    ///     Huffman trees stored in the stream, and its bits read from 32-bit words, least significant first, skipping the
-    ///     checksum that ends every 4 KiB block.
+    ///     Huffman trees stored in the stream. Its bits are read from 32-bit words, least significant first, skipping
+    ///     the checksum that ends every 4 KiB block.
     /// </remarks>
     /// <param name="compressed">Compressed stream, starting with its header</param>
     /// <param name="output">The expanded stream</param>

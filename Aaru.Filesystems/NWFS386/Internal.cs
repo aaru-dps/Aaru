@@ -56,7 +56,7 @@ public sealed partial class NWFS386
         /// <summary>Index in the stream of <see cref="Tail" /></summary>
         public uint TailIndex { get; init; }
 
-        /// <summary>Contents of a compressed stream once expanded, <c>null</c> for streams that are not compressed</summary>
+        /// <summary>Contents of a compressed stream once expanded, <c>null</c> if it is not compressed</summary>
         public byte[] Expanded { get; init; }
     }
 

@@ -404,8 +404,8 @@ public sealed partial class NWFS386
         /// <summary>0x0B, name spaces the volume has</summary>
         public readonly byte              NameSpaceCount;
         /// <summary>
-        ///     0x0C, on NetWare 3.x the name spaces, one per byte. On NetWare 4.x the Directory Services object ID followed
-        ///     by the name spaces, one per nibble, low nibble first
+        ///     0x0C, on NetWare 3.x the name spaces, one per byte. On NetWare 4.x the Directory Services object ID
+        ///     followed by the name spaces, one per nibble, low nibble first
         /// </summary>
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 10)]
         public readonly byte[] NameSpaceTable;
@@ -527,7 +527,7 @@ public sealed partial class NWFS386
         public readonly byte[] VolumeName;
         /// <summary>0x10, segments in the volume minus one</summary>
         public readonly uint LastVolumeSegment;
-        /// <summary>0x14, cluster size code in bits 0-7, segments in bits 8-15 and segment number in bits 16-23</summary>
+        /// <summary>0x14, cluster size code in bits 0-7, segments in bits 8-15, segment number in bits 16-23</summary>
         public readonly uint VolumeSignature;
         /// <summary>0x18, first sector of the segment, relative to the data area</summary>
         public readonly uint VolumeRoot;
