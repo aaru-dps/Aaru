@@ -196,22 +196,4 @@ public sealed partial class NWFS386
 
     /// <summary>Size of the ProDOS information</summary>
     const int PRODOS_INFO_SIZE = 6;
-
-    /// <summary>Extended attribute with the NetWare attributes of a file, a little-endian 32-bit word</summary>
-    const string XATTR_NETWARE_ATTRIBUTES = "com.novell.netware.attributes";
-
-    /// <summary>Extended attribute with the object ID of the owner, a little-endian 32-bit word</summary>
-    const string XATTR_NETWARE_OWNER = "com.novell.netware.owner";
-
-    /// <summary>
-    ///     Extended attribute with the trustees of a file, pairs of a little-endian 32-bit object ID and a
-    ///     little-endian 16-bit rights mask
-    /// </summary>
-    const string XATTR_NETWARE_TRUSTEES = "com.novell.netware.trustees";
-
-    /// <summary>Extended attribute with the inherited rights mask, a little-endian 16-bit word</summary>
-    const string XATTR_NETWARE_INHERITED_RIGHTS = "com.novell.netware.inherited_rights";
-
-    /// <summary>Extended attribute with the ProDOS information of the Macintosh name space</summary>
-    const string XATTR_NETWARE_PRODOS_INFO = "com.novell.netware.prodos_info";
 }

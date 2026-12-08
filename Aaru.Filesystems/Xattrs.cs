@@ -88,6 +88,24 @@ static class Xattrs
     /// <summary>Extended attribute name for ECMA-167 information timestamps</summary>
     public const string XATTR_ECMA_INFO_TIMES = "ch.ecma.info_times";
 
+    /// <summary>Extended attribute name for the NetWare attributes of a file, a little-endian 32-bit word</summary>
+    public const string XATTR_NETWARE_ATTRIBUTES = "com.novell.netware.attributes";
+
+    /// <summary>Extended attribute name for the inherited rights mask of NetWare, a little-endian 16-bit word</summary>
+    public const string XATTR_NETWARE_INHERITED_RIGHTS = "com.novell.netware.inherited_rights";
+
+    /// <summary>Extended attribute name for the NetWare bindery or Directory Services object ID of the owner</summary>
+    public const string XATTR_NETWARE_OWNER = "com.novell.netware.owner";
+
+    /// <summary>Extended attribute name for the ProDOS information of the NetWare Macintosh name space</summary>
+    public const string XATTR_NETWARE_PRODOS_INFO = "com.novell.netware.prodos_info";
+
+    /// <summary>
+    ///     Extended attribute name for the NetWare trustees, pairs of a little-endian 32-bit object ID and a
+    ///     little-endian 16-bit rights mask
+    /// </summary>
+    public const string XATTR_NETWARE_TRUSTEES = "com.novell.netware.trustees";
+
     /// <summary>Extended attribute name for IBM OS/400 directory information</summary>
     public const string XATTR_IBM_OS400_DIR_INFO = "com.ibm.os400.dirinfo";
 

@@ -126,15 +126,15 @@ public sealed partial class NWFS386
 
         uint attributes = (uint)entry.Attributes;
 
-        xattrs[XATTR_NETWARE_ATTRIBUTES] = () => BitConverter.GetBytes(attributes);
+        xattrs[Xattrs.XATTR_NETWARE_ATTRIBUTES] = () => BitConverter.GetBytes(attributes);
 
-        if(owner != 0) xattrs[XATTR_NETWARE_OWNER] = () => BitConverter.GetBytes(owner);
+        if(owner != 0) xattrs[Xattrs.XATTR_NETWARE_OWNER] = () => BitConverter.GetBytes(owner);
 
-        if(inheritedRights != 0) xattrs[XATTR_NETWARE_INHERITED_RIGHTS] = () => BitConverter.GetBytes(inheritedRights);
+        if(inheritedRights != 0) xattrs[Xattrs.XATTR_NETWARE_INHERITED_RIGHTS] = () => BitConverter.GetBytes(inheritedRights);
 
         byte[] trusteeList = GetTrustees(entry.DirNo, trustees, trusteeMasks, nextTrustee);
 
-        if(trusteeList.Length > 0) xattrs[XATTR_NETWARE_TRUSTEES] = () => trusteeList;
+        if(trusteeList.Length > 0) xattrs[Xattrs.XATTR_NETWARE_TRUSTEES] = () => trusteeList;
 
         if(entry.Records.TryGetValue(NameSpace.Mac, out uint macRecord)) AddMacXattrs(entry, macRecord, xattrs);
 
@@ -180,7 +180,7 @@ public sealed partial class NWFS386
         {
             byte[] proDosInfo = mac.ProDosInfo;
 
-            xattrs[XATTR_NETWARE_PRODOS_INFO] = () => proDosInfo;
+            xattrs[Xattrs.XATTR_NETWARE_PRODOS_INFO] = () => proDosInfo;
         }
 
         if(entry.IsDirectory || mac.ResourceFork == END_OF_CHAIN || mac.ResourceForkSize == 0) return;
