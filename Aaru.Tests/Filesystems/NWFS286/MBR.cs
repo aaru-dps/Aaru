@@ -55,6 +55,16 @@ public class MBR() : ReadOnlyFilesystemTest("nwfs286")
         },
         new()
         {
+            TestFile    = "netware-2.2-macos761-fssetter.aif",
+            MediaType   = MediaType.GENERIC_HDD,
+            Sectors     = 241920,
+            SectorSize  = 512,
+            Clusters    = 29507,
+            ClusterSize = 4096,
+            VolumeName  = "FSSETTER"
+        },
+        new()
+        {
             TestFile    = "netware-2.2-win95-fssetter.aif",
             MediaType   = MediaType.GENERIC_HDD,
             Sectors     = 241920,
