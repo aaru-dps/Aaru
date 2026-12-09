@@ -6540,6 +6540,24 @@ Möchten Sie fortfahren?</value>
     <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
         <value>[olive]Ausgabeformat kann keine Sektoren speichern, nur Flux-Aufnahmen werden konvertiert.[/]</value>
     </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_merged" xml:space="preserve">
+        <value>[olive]Ausgabeformat kann keine Sektoren speichern, nur Flux-Aufnahmen werden zusammengeführt.[/]</value>
+    </data>
+    <data name="Only_one_image_has_sectors_only_flux_captures_will_be_merged" xml:space="preserve">
+        <value>[olive]Nur eines der Images enthält Sektoren, daher können sie nicht zusammengeführt werden, nur Flux-Aufnahmen werden zusammengeführt.[/]</value>
+    </data>
+    <data name="Image_only_has_flux_captures_output_format_cannot_store_them_cannot_merge" xml:space="preserve">
+        <value>[red]Ein Eingabe-Image enthält nur Flux-Aufnahmen und das Ausgabeformat kann sie nicht speichern, kann nicht zusammengeführt werden.[/]</value>
+    </data>
+    <data name="Output_format_can_store_nothing_from_images_cannot_merge" xml:space="preserve">
+        <value>[red]Ausgabeformat kann weder die Sektoren noch die Flux-Aufnahmen der Images speichern, kann nicht zusammengeführt werden.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing" xml:space="preserve">
+        <value>[red]Ausgabeformat kann keine Flux-Aufnahmen speichern, {0} Aufnahmen würden verloren gehen, Fortsetzung wird abgebrochen.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_continuing" xml:space="preserve">
+        <value>[olive]Ausgabeformat kann keine Flux-Aufnahmen speichern, {0} Aufnahmen gehen verloren, Fortsetzung wegen der Option "force".[/]</value>
+    </data>
     <data name="Conversion_loss_metadata" xml:space="preserve">
         <value>Aaru-Metadaten</value>
     </data>

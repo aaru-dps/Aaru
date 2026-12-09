@@ -10,11 +10,18 @@ public sealed partial class Merger
 {
     ErrorNumber MergeFlux(IFluxImage primaryFlux, IFluxImage secondaryFlux, IWritableFluxImage outputFlux)
     {
-        ErrorNumber error = primaryFlux.GetAllFluxCaptures(out List<FluxCapture> primaryCaptures);
+        ErrorNumber       error;
+        List<FluxCapture> primaryCaptures = [];
 
-        if(error != ErrorNumber.NoError) return error;
+        // The primary image may have only sectors, then all the flux captures come from the secondary
+        if(primaryFlux != null)
+        {
+            error = primaryFlux.GetAllFluxCaptures(out primaryCaptures);
 
-        if(primaryCaptures is null) primaryCaptures = new List<FluxCapture>();
+            if(error != ErrorNumber.NoError) return error;
+
+            primaryCaptures ??= [];
+        }
 
         List<FluxCapture> secondaryCaptures = new List<FluxCapture>();
 

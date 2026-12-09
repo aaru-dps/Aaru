@@ -13,7 +13,7 @@ namespace Aaru.Core.Image;
 
 public sealed partial class Merger
 {
-    (ErrorNumber error, IMediaImage inputFormat) GetInputImage(string imagePath)
+    (ErrorNumber error, IBaseImage inputFormat) GetInputImage(string imagePath)
     {
         // Identify input file filter (determines file type handler)
 
@@ -37,24 +37,15 @@ public sealed partial class Merger
         InitProgress?.Invoke();
         PulseProgress?.Invoke(UI.Identifying_image_format);
 
-        IBaseImage baseImage   = ImageFormat.Detect(inputFilter);
-        var        inputFormat = baseImage as IMediaImage;
+        IBaseImage inputFormat = ImageFormat.Detect(inputFilter);
 
         EndProgress?.Invoke();
 
-
-        if(baseImage == null)
+        if(inputFormat == null)
         {
             StoppingErrorMessage?.Invoke(UI.Input_image_format_not_identified);
 
             return (ErrorNumber.UnrecognizedFormat, null);
-        }
-
-        if(inputFormat == null)
-        {
-            StoppingErrorMessage?.Invoke(UI.Command_not_yet_supported_for_this_image_type);
-
-            return (ErrorNumber.InvalidArgument, null);
         }
 
         UpdateStatus?.Invoke(string.Format(UI.Input_image_format_identified_by_0, inputFormat.Name));
@@ -120,7 +111,7 @@ public sealed partial class Merger
         }
     }
 
-    private IWritableImage FindOutputFormat(PluginRegister plugins, string format, string outputPath)
+    private IBaseWritableImage FindOutputFormat(PluginRegister plugins, string format, string outputPath)
     {
         // Discovers output format plugin by extension, GUID, or name
         // Searches writable format plugins matching any of three methods:
@@ -170,6 +161,6 @@ public sealed partial class Merger
                 return null;
         }
 
-        return candidates[0] as IWritableImage;
+        return candidates[0];
     }
 }

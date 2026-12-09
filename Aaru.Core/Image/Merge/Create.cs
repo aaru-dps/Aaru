@@ -8,8 +8,8 @@ namespace Aaru.Core.Image;
 
 public sealed partial class Merger
 {
-    private ErrorNumber CreateOutputImage(IMediaImage primaryImage,    MediaType mediaType, IWritableImage outputImage,
-                                          uint        negativeSectors, uint      overflowSectors)
+    private ErrorNumber CreateOutputImage(IBaseImage primaryImage, MediaType mediaType,
+                                          IBaseWritableImage outputImage, uint negativeSectors, uint overflowSectors)
     {
         if(_aborted) return ErrorNumber.NoError;
 

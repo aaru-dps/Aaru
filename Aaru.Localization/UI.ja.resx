@@ -6532,6 +6532,24 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
         <value>[olive]出力フォーマットはセクターを保存できません。フラックスキャプチャのみ変換します。[/]</value>
     </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_merged" xml:space="preserve">
+        <value>[olive]出力フォーマットはセクターを保存できません。フラックスキャプチャのみ結合します。[/]</value>
+    </data>
+    <data name="Only_one_image_has_sectors_only_flux_captures_will_be_merged" xml:space="preserve">
+        <value>[olive]セクターを持つのは片方のイメージのみのため結合できません。フラックスキャプチャのみ結合します。[/]</value>
+    </data>
+    <data name="Image_only_has_flux_captures_output_format_cannot_store_them_cannot_merge" xml:space="preserve">
+        <value>[red]入力イメージにはフラックスキャプチャしかなく、出力フォーマットはそれを保存できないため、結合できません。[/]</value>
+    </data>
+    <data name="Output_format_can_store_nothing_from_images_cannot_merge" xml:space="preserve">
+        <value>[red]出力フォーマットはイメージのセクターもフラックスキャプチャも保存できないため、結合できません。[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing" xml:space="preserve">
+        <value>[red]出力フォーマットはフラックスキャプチャを保存できません。{0} 個のキャプチャが失われます。続行しません。[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_continuing" xml:space="preserve">
+        <value>[olive]出力フォーマットはフラックスキャプチャを保存できません。{0} 個のキャプチャが失われます。force オプションのため続行します。[/]</value>
+    </data>
     <data name="Conversion_loss_metadata" xml:space="preserve">
         <value>Aaru メタデータ</value>
     </data>

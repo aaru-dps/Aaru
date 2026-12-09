@@ -6542,6 +6542,24 @@ Voulez-vous continuer ?</value>
     <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
         <value>[olive]Le format de sortie ne peut pas stocker de secteurs, seules les captures de flux seront converties.[/]</value>
     </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_merged" xml:space="preserve">
+        <value>[olive]Le format de sortie ne peut pas stocker de secteurs, seules les captures de flux seront fusionnées.[/]</value>
+    </data>
+    <data name="Only_one_image_has_sectors_only_flux_captures_will_be_merged" xml:space="preserve">
+        <value>[olive]Une seule des images contient des secteurs, ils ne peuvent donc pas être fusionnés, seules les captures de flux seront fusionnées.[/]</value>
+    </data>
+    <data name="Image_only_has_flux_captures_output_format_cannot_store_them_cannot_merge" xml:space="preserve">
+        <value>[red]Une image d'entrée ne contient que des captures de flux et le format de sortie ne peut pas les stocker, impossible de fusionner.[/]</value>
+    </data>
+    <data name="Output_format_can_store_nothing_from_images_cannot_merge" xml:space="preserve">
+        <value>[red]Le format de sortie ne peut stocker ni les secteurs ni les captures de flux des images, impossible de fusionner.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing" xml:space="preserve">
+        <value>[red]Le format de sortie ne peut pas stocker de captures de flux, {0} captures seraient perdues, aucune continuation.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_continuing" xml:space="preserve">
+        <value>[olive]Le format de sortie ne peut pas stocker de captures de flux, {0} captures seront perdues, continuation grâce à l'option force.[/]</value>
+    </data>
     <data name="Conversion_loss_metadata" xml:space="preserve">
         <value>Métadonnées Aaru</value>
     </data>

@@ -6542,6 +6542,24 @@ Do you want to continue?</value>
     <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
         <value>[olive]Output format cannot store sectors, only flux captures will be converted.[/]</value>
     </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_merged" xml:space="preserve">
+        <value>[olive]Output format cannot store sectors, only flux captures will be merged.[/]</value>
+    </data>
+    <data name="Only_one_image_has_sectors_only_flux_captures_will_be_merged" xml:space="preserve">
+        <value>[olive]Only one of the images has sectors so they cannot be merged, only flux captures will be merged.[/]</value>
+    </data>
+    <data name="Image_only_has_flux_captures_output_format_cannot_store_them_cannot_merge" xml:space="preserve">
+        <value>[red]An input image only contains flux captures and the output format cannot store them, cannot merge.[/]</value>
+    </data>
+    <data name="Output_format_can_store_nothing_from_images_cannot_merge" xml:space="preserve">
+        <value>[red]Output format can store neither the sectors nor the flux captures of the images, cannot merge.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing" xml:space="preserve">
+        <value>[red]Output format cannot store flux captures, {0} captures would be lost, not continuing.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_continuing" xml:space="preserve">
+        <value>[olive]Output format cannot store flux captures, {0} captures will be lost, continuing because of the force option.[/]</value>
+    </data>
     <data name="Conversion_loss_metadata" xml:space="preserve">
         <value>Aaru Metadata</value>
     </data>

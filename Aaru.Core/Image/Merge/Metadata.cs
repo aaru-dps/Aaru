@@ -86,7 +86,7 @@ public sealed partial class Merger
         return (true, resume);
     }
 
-    ErrorNumber SetImageMetadata(IMediaImage primaryImage, IMediaImage secondaryImage, IWritableImage outputImage)
+    ErrorNumber SetImageMetadata(IBaseImage primaryImage, IBaseImage secondaryImage, IBaseWritableImage outputImage)
     {
         if(_aborted) return ErrorNumber.NoError;
 

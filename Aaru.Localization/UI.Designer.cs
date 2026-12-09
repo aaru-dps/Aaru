@@ -12918,6 +12918,42 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Output_format_cannot_store_sectors_only_flux_captures_will_be_merged {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_sectors_only_flux_captures_will_be_merged", resourceCulture);
+            }
+        }
+        
+        public static string Only_one_image_has_sectors_only_flux_captures_will_be_merged {
+            get {
+                return ResourceManager.GetString("Only_one_image_has_sectors_only_flux_captures_will_be_merged", resourceCulture);
+            }
+        }
+        
+        public static string Image_only_has_flux_captures_output_format_cannot_store_them_cannot_merge {
+            get {
+                return ResourceManager.GetString("Image_only_has_flux_captures_output_format_cannot_store_them_cannot_merge", resourceCulture);
+            }
+        }
+        
+        public static string Output_format_can_store_nothing_from_images_cannot_merge {
+            get {
+                return ResourceManager.GetString("Output_format_can_store_nothing_from_images_cannot_merge", resourceCulture);
+            }
+        }
+        
+        public static string Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing", resourceCulture);
+            }
+        }
+        
+        public static string Output_format_cannot_store_flux_0_captures_will_be_lost_continuing {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_flux_0_captures_will_be_lost_continuing", resourceCulture);
+            }
+        }
+        
         public static string Conversion_loss_metadata {
             get {
                 return ResourceManager.GetString("Conversion_loss_metadata", resourceCulture);

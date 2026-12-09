@@ -6455,6 +6455,24 @@ Probadores:
     <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
         <value>[olive]El formato de salida no puede almacenar sectores, sólo se convertirán las capturas de flujo.[/]</value>
     </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_merged" xml:space="preserve">
+        <value>[olive]El formato de salida no puede almacenar sectores, sólo se combinarán las capturas de flujo.[/]</value>
+    </data>
+    <data name="Only_one_image_has_sectors_only_flux_captures_will_be_merged" xml:space="preserve">
+        <value>[olive]Sólo una de las imágenes tiene sectores así que no se pueden combinar, sólo se combinarán las capturas de flujo.[/]</value>
+    </data>
+    <data name="Image_only_has_flux_captures_output_format_cannot_store_them_cannot_merge" xml:space="preserve">
+        <value>[red]Una imagen de entrada sólo contiene capturas de flujo y el formato de salida no puede almacenarlas, no se pueden combinar.[/]</value>
+    </data>
+    <data name="Output_format_can_store_nothing_from_images_cannot_merge" xml:space="preserve">
+        <value>[red]El formato de salida no puede almacenar ni los sectores ni las capturas de flujo de las imágenes, no se pueden combinar.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing" xml:space="preserve">
+        <value>[red]El formato de salida no puede almacenar capturas de flujo, se perderían {0} capturas, no se continuará.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_continuing" xml:space="preserve">
+        <value>[olive]El formato de salida no puede almacenar capturas de flujo, se perderán {0} capturas, continuando por la opción "force".[/]</value>
+    </data>
     <data name="Conversion_loss_metadata" xml:space="preserve">
         <value>Metadatos de Aaru</value>
     </data>

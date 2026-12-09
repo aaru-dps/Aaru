@@ -143,16 +143,19 @@ public sealed partial class Merger
             return ErrorNumber.FileExists;
         }
 
-        (ErrorNumber errno, IMediaImage primaryImage) = GetInputImage(primaryImagePath);
+        (ErrorNumber errno, IBaseImage primaryBase) = GetInputImage(primaryImagePath);
 
-        if(primaryImage is null) return errno;
+        if(primaryBase is null) return errno;
 
-        (errno, IMediaImage secondaryImage) = GetInputImage(secondaryImagePath);
+        (errno, IBaseImage secondaryBase) = GetInputImage(secondaryImagePath);
 
-        if(secondaryImage is null) return errno;
+        if(secondaryBase is null) return errno;
+
+        IMediaImage primaryImage   = primaryBase as IMediaImage;
+        IMediaImage secondaryImage = secondaryBase as IMediaImage;
 
         // Get media type and handle obsolete type mappings for backwards compatibility
-        MediaType primaryMediaType = primaryImage.Info.MediaType;
+        MediaType primaryMediaType = primaryBase.Info.MediaType;
 
         // Obsolete types
 #pragma warning disable 612
@@ -161,11 +164,11 @@ public sealed partial class Merger
                                MediaType.SQ1500     => MediaType.SyJet,
                                MediaType.Bernoulli  => MediaType.Bernoulli10,
                                MediaType.Bernoulli2 => MediaType.BernoulliBox2_20,
-                               _                    => primaryImage.Info.MediaType
+                               _                    => primaryBase.Info.MediaType
                            };
 #pragma warning restore 612
 
-        MediaType secondaryMediaType = secondaryImage.Info.MediaType;
+        MediaType secondaryMediaType = secondaryBase.Info.MediaType;
 
         // Obsolete types
 #pragma warning disable 612
@@ -174,7 +177,7 @@ public sealed partial class Merger
                                  MediaType.SQ1500     => MediaType.SyJet,
                                  MediaType.Bernoulli  => MediaType.Bernoulli10,
                                  MediaType.Bernoulli2 => MediaType.BernoulliBox2_20,
-                                 _                    => secondaryImage.Info.MediaType
+                                 _                    => secondaryBase.Info.MediaType
                              };
 #pragma warning restore 612
 
@@ -186,15 +189,17 @@ public sealed partial class Merger
         }
 
         // Discover and load output format plugin
-        IWritableImage outputFormat = FindOutputFormat(PluginRegister.Singleton, format, outputImagePath);
+        IBaseWritableImage outputBase = FindOutputFormat(PluginRegister.Singleton, format, outputImagePath);
 
-        if(outputFormat == null) return ErrorNumber.FormatNotFound;
+        if(outputBase == null) return ErrorNumber.FormatNotFound;
 
-        UpdateStatus?.Invoke(string.Format(UI.Output_image_format_0, outputFormat.Name));
+        IWritableImage outputFormat = outputBase as IWritableImage;
+
+        UpdateStatus?.Invoke(string.Format(UI.Output_image_format_0, outputBase.Name));
 
         if(errorRecovery > 0)
         {
-            if(outputFormat is not AaruFormat)
+            if(outputBase is not AaruFormat)
             {
                 StoppingErrorMessage?.Invoke(UI.Error_recovery_is_only_supported_in_AaruFormat);
 
@@ -209,356 +214,444 @@ public sealed partial class Merger
             }
         }
 
-        if(primaryImage.Info.Sectors != secondaryImage.Info.Sectors)
+        // Sectors are only merged between sector images, and flux captures only between flux images
+        int fluxCaptures = ConversionLoss.CountFluxCaptures(primaryBase) +
+                           ConversionLoss.CountFluxCaptures(secondaryBase);
+
+        bool mergeSectors = primaryImage != null && secondaryImage != null && outputFormat != null;
+        bool mergeFlux    = ConversionLoss.ConvertsFlux(fluxCaptures, outputBase);
+
+        // An image with nothing but flux captures cannot become anything else
+        if((ConversionLoss.IsFluxOnly(primaryBase) || ConversionLoss.IsFluxOnly(secondaryBase)) &&
+           outputBase is not IWritableFluxImage)
         {
-            if(!ignoreSectorCount)
-            {
-                StoppingErrorMessage?.Invoke(UI.Images_have_different_number_of_sectors_cannot_merge);
-
-                return ErrorNumber.InvalidArgument;
-            }
-
-            ErrorMessage?.Invoke(string.Format(UI.Images_have_different_number_of_sectors_merging_up_to_0,
-                                               Math.Min(primaryImage.Info.Sectors, secondaryImage.Info.Sectors)));
-        }
-
-        errno = ValidateMediaCapabilities(primaryImage, secondaryImage, outputFormat, primaryMediaType);
-
-        if(errno != ErrorNumber.NoError) return errno;
-
-        // Validate sector tags compatibility between formats
-        errno = ValidateSectorTags(primaryImage, outputFormat, out bool useLong);
-
-        if(errno != ErrorNumber.NoError) return errno;
-
-        // Twin sectors are only kept when the output format can store them
-        errno = GetTwinSectors(primaryImage, primaryImagePath, outputFormat, out List<TwinSectorInfo> primaryTwins);
-
-        if(errno != ErrorNumber.NoError) return errno;
-
-        errno = GetTwinSectors(secondaryImage,
-                               secondaryImagePath,
-                               outputFormat,
-                               out List<TwinSectorInfo> secondaryTwins);
-
-        if(errno != ErrorNumber.NoError) return errno;
-
-        // Check and setup tape image support if needed
-        var primaryTape   = primaryImage as ITapeImage;
-        var secondaryTape = secondaryImage as ITapeImage;
-        var outputTape    = outputFormat as IWritableTapeImage;
-
-        errno = ValidateTapeImage(primaryTape, secondaryTape, outputTape);
-
-        if(errno != ErrorNumber.NoError) return errno;
-
-        InitProgress?.Invoke();
-        PulseProgress?.Invoke(UI.Parsing_sectors_file);
-
-        (List<ulong> overrideSectorsList, List<uint> overrideNegativeSectorsList) =
-            ParseOverrideSectorsList(sectorsFile);
-
-        EndProgress?.Invoke();
-
-        if(overrideNegativeSectorsList.Contains(0))
-        {
-            StoppingErrorMessage?.Invoke(UI.Sectors_file_contains_invalid_sector_number_0_not_continuing);
-
-            return ErrorNumber.InvalidArgument;
-        }
-
-        uint nominalNegativeSectors = 0;
-        uint nominalOverflowSectors = 0;
-
-        if(!ignoreNegativeSectors)
-        {
-            nominalNegativeSectors = primaryImage.Info.NegativeSectors;
-
-            if(secondaryImage.Info.NegativeSectors > nominalNegativeSectors)
-                nominalNegativeSectors = secondaryImage.Info.NegativeSectors;
-        }
-
-        if(!ignoreOverflowSectors)
-        {
-            nominalOverflowSectors = primaryImage.Info.OverflowSectors;
-
-            if(secondaryImage.Info.OverflowSectors > nominalOverflowSectors)
-                nominalOverflowSectors = secondaryImage.Info.OverflowSectors;
-        }
-
-        // Check if any override sectors is bigger than the biggest overflow sector
-        ulong maxAllowedSector = primaryImage.Info.Sectors - 1 + nominalOverflowSectors;
-
-        if(overrideSectorsList.Count > 0 && overrideSectorsList.Max() > maxAllowedSector)
-        {
-            StoppingErrorMessage
-              ?.Invoke(string.Format(UI
-                                        .Sectors_file_contains_sector_0_which_exceeds_the_maximum_allowed_sector_1_not_continuing,
-                                     overrideSectorsList.Max(),
-                                     maxAllowedSector));
-
-            return ErrorNumber.InvalidArgument;
-        }
-
-        InitProgress?.Invoke();
-        PulseProgress?.Invoke(UI.Calculating_sectors_to_merge);
-
-        List<ulong> sectorsToCopyFromSecondImage =
-            CalculateSectorsToCopy(primaryImage, secondaryImage, primaryResume, secondaryResume, overrideSectorsList);
-
-        // Clamp once, here, so the reported count and every copy loop agree on what will actually be written.
-        // A sector past the end of either image can neither be read from the secondary nor stored in the output.
-        ulong mergeableSectors = Math.Min(primaryImage.Info.Sectors, secondaryImage.Info.Sectors);
-
-        sectorsToCopyFromSecondImage.RemoveAll(s => s >= mergeableSectors);
-
-        EndProgress?.Invoke();
-
-        // Flux images might contain no decoded data, which results in a sector count of 0. We allow this if the image contains flux.
-        bool containsFlux = primaryImage is IFluxImage || secondaryImage is IFluxImage;
-
-        if(sectorsToCopyFromSecondImage.Count == 0 && !containsFlux)
-        {
-            StoppingErrorMessage
-              ?.Invoke(UI.No_sectors_to_merge__output_image_will_be_identical_to_primary_image_not_continuing);
-
-            return ErrorNumber.InvalidArgument;
-        }
-
-        errno = SetupTapeImage(primaryTape, secondaryTape, outputTape);
-
-        if(errno != ErrorNumber.NoError) return errno;
-
-        // Validate optical media capabilities (sessions, hidden tracks, etc.)
-        if((outputFormat as IWritableOpticalImage)?.OpticalCapabilities.HasFlag(OpticalImageCapabilities
-                                                                                   .CanStoreSessions) !=
-           true &&
-           (primaryImage as IOpticalMediaImage)?.Sessions?.Count > 1)
-        {
-            StoppingErrorMessage?.Invoke(Localization.Core.Output_format_does_not_support_sessions);
+            StoppingErrorMessage?.Invoke(UI.Image_only_has_flux_captures_output_format_cannot_store_them_cannot_merge);
 
             return ErrorNumber.UnsupportedMedia;
         }
 
-        // Check for hidden tracks support in optical media
-        if((outputFormat as IWritableOpticalImage)?.OpticalCapabilities.HasFlag(OpticalImageCapabilities
-                                                                                   .CanStoreHiddenTracks) !=
-           true &&
-           (primaryImage as IOpticalMediaImage)?.Tracks?.Any(static t => t.Sequence == 0) == true)
+        if(!mergeSectors && !mergeFlux)
         {
-            StoppingErrorMessage?.Invoke(Localization.Core.Output_format_does_not_support_hidden_tracks);
+            StoppingErrorMessage?.Invoke(UI.Output_format_can_store_nothing_from_images_cannot_merge);
+
+            return ErrorNumber.UnsupportedMedia;
+        }
+
+        if(fluxCaptures > 0 && !mergeFlux)
+        {
+            if(!force)
+            {
+                string fluxLost =
+                    string.Format(UI.Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing,
+                                  fluxCaptures);
+
+                StoppingErrorMessage?.Invoke(fluxLost + Environment.NewLine + UI.If_you_dont_care_use_force_option);
+
+                return ErrorNumber.DataWillBeLost;
+            }
+
+            ErrorMessage?.Invoke(string.Format(UI.Output_format_cannot_store_flux_0_captures_will_be_lost_continuing,
+                                               fluxCaptures));
+        }
+
+        if(!mergeSectors && (primaryImage != null || secondaryImage != null))
+        {
+            ErrorMessage?.Invoke(outputFormat == null
+                                     ? UI.Output_format_cannot_store_sectors_only_flux_captures_will_be_merged
+                                     : UI.Only_one_image_has_sectors_only_flux_captures_will_be_merged);
+        }
+
+        bool                 useLong                      = false;
+        List<TwinSectorInfo> primaryTwins                 = [];
+        List<TwinSectorInfo> secondaryTwins               = [];
+        ITapeImage           primaryTape                  = null;
+        IWritableTapeImage   outputTape                   = null;
+        List<ulong>          overrideSectorsList          = [];
+        List<uint>           overrideNegativeSectorsList  = [];
+        uint                 nominalNegativeSectors       = 0;
+        uint                 nominalOverflowSectors       = 0;
+        List<ulong>          sectorsToCopyFromSecondImage = [];
+
+        if(mergeSectors)
+        {
+            if(primaryImage.Info.Sectors != secondaryImage.Info.Sectors)
+            {
+                if(!ignoreSectorCount)
+                {
+                    StoppingErrorMessage?.Invoke(UI.Images_have_different_number_of_sectors_cannot_merge);
+
+                    return ErrorNumber.InvalidArgument;
+                }
+
+                ErrorMessage?.Invoke(string.Format(UI.Images_have_different_number_of_sectors_merging_up_to_0,
+                                                   Math.Min(primaryImage.Info.Sectors, secondaryImage.Info.Sectors)));
+            }
+
+            errno = ValidateMediaCapabilities(primaryImage, secondaryImage, outputFormat, primaryMediaType);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            // Validate sector tags compatibility between formats
+            errno = ValidateSectorTags(primaryImage, outputFormat, out useLong);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            // Twin sectors are only kept when the output format can store them
+            errno = GetTwinSectors(primaryImage, primaryImagePath, outputFormat, out primaryTwins);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            errno = GetTwinSectors(secondaryImage, secondaryImagePath, outputFormat, out secondaryTwins);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            // Check and setup tape image support if needed
+            primaryTape = primaryImage as ITapeImage;
+            outputTape  = outputFormat as IWritableTapeImage;
+
+            ITapeImage secondaryTape = secondaryImage as ITapeImage;
+
+            errno = ValidateTapeImage(primaryTape, secondaryTape, outputTape);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            InitProgress?.Invoke();
+            PulseProgress?.Invoke(UI.Parsing_sectors_file);
+
+            (overrideSectorsList, overrideNegativeSectorsList) = ParseOverrideSectorsList(sectorsFile);
+
+            EndProgress?.Invoke();
+
+            if(overrideNegativeSectorsList.Contains(0))
+            {
+                StoppingErrorMessage?.Invoke(UI.Sectors_file_contains_invalid_sector_number_0_not_continuing);
+
+                return ErrorNumber.InvalidArgument;
+            }
+
+            if(!ignoreNegativeSectors)
+            {
+                nominalNegativeSectors = primaryImage.Info.NegativeSectors;
+
+                if(secondaryImage.Info.NegativeSectors > nominalNegativeSectors)
+                    nominalNegativeSectors = secondaryImage.Info.NegativeSectors;
+            }
+
+            if(!ignoreOverflowSectors)
+            {
+                nominalOverflowSectors = primaryImage.Info.OverflowSectors;
+
+                if(secondaryImage.Info.OverflowSectors > nominalOverflowSectors)
+                    nominalOverflowSectors = secondaryImage.Info.OverflowSectors;
+            }
+
+            // Check if any override sectors is bigger than the biggest overflow sector
+            ulong maxAllowedSector = primaryImage.Info.Sectors - 1 + nominalOverflowSectors;
+
+            if(overrideSectorsList.Count > 0 && overrideSectorsList.Max() > maxAllowedSector)
+            {
+                StoppingErrorMessage
+                  ?.Invoke(string.Format(UI
+                                            .Sectors_file_contains_sector_0_which_exceeds_the_maximum_allowed_sector_1_not_continuing,
+                                         overrideSectorsList.Max(),
+                                         maxAllowedSector));
+
+                return ErrorNumber.InvalidArgument;
+            }
+
+            InitProgress?.Invoke();
+            PulseProgress?.Invoke(UI.Calculating_sectors_to_merge);
+
+            sectorsToCopyFromSecondImage = CalculateSectorsToCopy(primaryImage,
+                                                                  secondaryImage,
+                                                                  primaryResume,
+                                                                  secondaryResume,
+                                                                  overrideSectorsList);
+
+            // Clamp once, here, so the reported count and every copy loop agree on what will actually be written.
+            // A sector past the end of either image can neither be read from the secondary nor stored in the output.
+            ulong mergeableSectors = Math.Min(primaryImage.Info.Sectors, secondaryImage.Info.Sectors);
+
+            sectorsToCopyFromSecondImage.RemoveAll(s => s >= mergeableSectors);
+
+            EndProgress?.Invoke();
+
+            // Nothing to merge from the sectors is fine as long as flux captures are merged
+            if(sectorsToCopyFromSecondImage.Count == 0 && !mergeFlux)
+            {
+                StoppingErrorMessage
+                  ?.Invoke(UI.No_sectors_to_merge__output_image_will_be_identical_to_primary_image_not_continuing);
+
+                return ErrorNumber.InvalidArgument;
+            }
+
+            errno = SetupTapeImage(primaryTape, secondaryTape, outputTape);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            // Validate optical media capabilities (sessions, hidden tracks, etc.)
+            if((outputFormat as IWritableOpticalImage)?.OpticalCapabilities.HasFlag(OpticalImageCapabilities
+                                                                                       .CanStoreSessions) !=
+               true &&
+               (primaryImage as IOpticalMediaImage)?.Sessions?.Count > 1)
+            {
+                StoppingErrorMessage?.Invoke(Localization.Core.Output_format_does_not_support_sessions);
+
+                return ErrorNumber.UnsupportedMedia;
+            }
+
+            // Check for hidden tracks support in optical media
+            if((outputFormat as IWritableOpticalImage)?.OpticalCapabilities.HasFlag(OpticalImageCapabilities
+                                                                                       .CanStoreHiddenTracks) !=
+               true &&
+               (primaryImage as IOpticalMediaImage)?.Tracks?.Any(static t => t.Sequence == 0) == true)
+            {
+                StoppingErrorMessage?.Invoke(Localization.Core.Output_format_does_not_support_hidden_tracks);
+
+                return ErrorNumber.UnsupportedMedia;
+            }
+        }
+
+        // When merging sectors this was already checked with the rest of the media capabilities
+        else if(outputBase.SupportedMediaTypes?.Contains(primaryMediaType) != true)
+        {
+            StoppingErrorMessage?.Invoke(UI.Output_format_does_not_support_media_type);
 
             return ErrorNumber.UnsupportedMedia;
         }
 
         // Create the output image file with appropriate settings
-        errno = CreateOutputImage(primaryImage,
+        errno = CreateOutputImage(primaryBase,
                                   primaryMediaType,
-                                  outputFormat,
+                                  outputBase,
                                   nominalNegativeSectors,
                                   nominalOverflowSectors);
 
         if(errno != ErrorNumber.NoError) return errno;
 
         // Set image metadata in the output file
-        errno = SetImageMetadata(primaryImage, secondaryImage, outputFormat);
+        errno = SetImageMetadata(primaryBase, secondaryBase, outputBase);
 
         if(errno != ErrorNumber.NoError) return errno;
 
         // Prepare metadata and dump hardware information
-        Metadata metadata = primaryImage.AaruMetadata;
+        Metadata metadata = primaryBase.AaruMetadata;
 
-        List<DumpHardware> dumpHardware =
-            CalculateMergedDumpHardware(primaryImage,
-                                        secondaryImage,
-                                        primaryResume,
-                                        secondaryResume,
-                                        sectorsToCopyFromSecondImage);
+        List<DumpHardware> dumpHardware;
 
-        // Convert media tags from input to output format
-        errno = CopyMediaTags(primaryImage, secondaryImage, outputFormat);
-
-        if(errno != ErrorNumber.NoError) return errno;
-
-        UpdateStatus?.Invoke(string.Format(UI.Will_copy_0_sectors_from_primary_image_and_1_sectors_from_secondary,
-                                           primaryImage.Info.Sectors - (ulong)sectorsToCopyFromSecondImage.Count,
-                                           sectorsToCopyFromSecondImage.Count));
-
-        UpdateStatus?.Invoke(string.Format(UI.Copying_0_sectors_from_primary_image, primaryImage.Info.Sectors));
-
-        // Perform the actual data conversion from input to output image
-        if(primaryImage is IOpticalMediaImage primaryOptical     &&
-           secondaryImage is IOpticalMediaImage secondaryOptical &&
-           outputFormat is IWritableOpticalImage outputOptical   &&
-           primaryOptical.Tracks != null)
+        if(mergeSectors)
         {
-            errno = CopyOptical(primaryOptical, secondaryOptical, outputOptical, useLong, sectorsToCopyFromSecondImage);
-
-            if(errno != ErrorNumber.NoError) return errno;
+            dumpHardware = CalculateMergedDumpHardware(primaryImage,
+                                                       secondaryImage,
+                                                       primaryResume,
+                                                       secondaryResume,
+                                                       sectorsToCopyFromSecondImage);
         }
         else
         {
-            if(primaryTape == null || outputTape == null || !primaryTape.IsTape)
-            {
-                (uint cylinders, uint heads, uint sectors) chs =
-                    geometryValues != null
-                        ? (geometryValues.Value.cylinders, geometryValues.Value.heads, geometryValues.Value.sectors)
-                        : (primaryImage.Info.Cylinders, primaryImage.Info.Heads, primaryImage.Info.SectorsPerTrack);
+            // Without sectors there are no extents to merge, both dumps took part
+            dumpHardware = [..primaryBase.DumpHardware ?? [], ..secondaryBase.DumpHardware ?? []];
 
-                UpdateStatus?.Invoke(string.Format(UI.Setting_geometry_to_0_cylinders_1_heads_and_2_sectors_per_track,
-                                                   chs.cylinders,
-                                                   chs.heads,
-                                                   chs.sectors));
+            if(dumpHardware.Count == 0) dumpHardware = null;
+        }
 
-                if(!outputFormat.SetGeometry(chs.cylinders, chs.heads, chs.sectors))
-                {
-                    ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_geometry_image_may_be_incorrect_continuing,
-                                                       outputFormat.ErrorMessage));
-                }
-            }
-
-            errno = CopySectorsPrimary(useLong, primaryTape?.IsTape == true, primaryImage, outputFormat);
+        if(mergeSectors)
+        {
+            // Convert media tags from input to output format
+            errno = CopyMediaTags(primaryImage, secondaryImage, outputFormat);
 
             if(errno != ErrorNumber.NoError) return errno;
 
-            errno = CopySectorsTagPrimary(useLong, primaryImage, outputFormat);
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            UpdateStatus?.Invoke(string.Format(UI.Will_copy_0_sectors_from_secondary_image,
+            UpdateStatus?.Invoke(string.Format(UI.Will_copy_0_sectors_from_primary_image_and_1_sectors_from_secondary,
+                                               primaryImage.Info.Sectors - (ulong)sectorsToCopyFromSecondImage.Count,
                                                sectorsToCopyFromSecondImage.Count));
 
-            errno = CopySectorsSecondary(useLong,
-                                         primaryTape?.IsTape == true,
-                                         secondaryImage,
-                                         outputFormat,
-                                         sectorsToCopyFromSecondImage);
+            UpdateStatus?.Invoke(string.Format(UI.Copying_0_sectors_from_primary_image, primaryImage.Info.Sectors));
 
-            if(errno != ErrorNumber.NoError) return errno;
-
-            errno = CopySectorsTagSecondary(useLong, secondaryImage, outputFormat, sectorsToCopyFromSecondImage);
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            if(primaryImage is IFluxImage primaryFlux && outputFormat is IWritableFluxImage outputFlux)
+            // Perform the actual data conversion from input to output image
+            if(primaryImage is IOpticalMediaImage primaryOptical     &&
+               secondaryImage is IOpticalMediaImage secondaryOptical &&
+               outputFormat is IWritableOpticalImage outputOptical   &&
+               primaryOptical.Tracks != null)
             {
-                var secondaryFlux = secondaryImage as IFluxImage;
-
-                UpdateStatus?.Invoke(secondaryFlux != null
-                                         ? UI.Flux_merge_primary_then_secondary_appended
-                                         : UI.Flux_merge_primary_flux_only_secondary_not_flux_image);
-
-                errno = MergeFlux(primaryFlux, secondaryFlux, outputFlux);
+                errno = CopyOptical(primaryOptical,
+                                    secondaryOptical,
+                                    outputOptical,
+                                    useLong,
+                                    sectorsToCopyFromSecondImage);
 
                 if(errno != ErrorNumber.NoError) return errno;
             }
-
-            if(primaryTape != null && outputTape != null && primaryTape.IsTape)
+            else
             {
-                InitProgress?.Invoke();
-                var currentFile = 0;
-
-                foreach(TapeFile tapeFile in primaryTape.Files)
+                if(primaryTape == null || outputTape == null || !primaryTape.IsTape)
                 {
-                    if(_aborted) break;
+                    (uint cylinders, uint heads, uint sectors) chs =
+                        geometryValues != null
+                            ? (geometryValues.Value.cylinders, geometryValues.Value.heads, geometryValues.Value.sectors)
+                            : (primaryImage.Info.Cylinders, primaryImage.Info.Heads, primaryImage.Info.SectorsPerTrack);
 
-                    UpdateProgress?.Invoke(string.Format(UI.Copying_file_0_of_partition_1,
-                                                         tapeFile.File,
-                                                         tapeFile.Partition),
-                                           currentFile + 1,
-                                           primaryTape.Files.Count);
+                    UpdateStatus?.Invoke(string.Format(UI
+                                                          .Setting_geometry_to_0_cylinders_1_heads_and_2_sectors_per_track,
+                                                       chs.cylinders,
+                                                       chs.heads,
+                                                       chs.sectors));
 
-                    outputTape.AddFile(tapeFile);
-                    currentFile++;
+                    if(!outputFormat.SetGeometry(chs.cylinders, chs.heads, chs.sectors))
+                    {
+                        ErrorMessage?.Invoke(string.Format(UI
+                                                              .Error_0_setting_geometry_image_may_be_incorrect_continuing,
+                                                           outputFormat.ErrorMessage));
+                    }
                 }
 
-                EndProgress?.Invoke();
+                errno = CopySectorsPrimary(useLong, primaryTape?.IsTape == true, primaryImage, outputFormat);
 
-                InitProgress?.Invoke();
-                var currentPartition = 0;
+                if(errno != ErrorNumber.NoError) return errno;
 
-                foreach(TapePartition tapePartition in primaryTape.TapePartitions)
+                errno = CopySectorsTagPrimary(useLong, primaryImage, outputFormat);
+
+                if(errno != ErrorNumber.NoError) return errno;
+
+                UpdateStatus?.Invoke(string.Format(UI.Will_copy_0_sectors_from_secondary_image,
+                                                   sectorsToCopyFromSecondImage.Count));
+
+                errno = CopySectorsSecondary(useLong,
+                                             primaryTape?.IsTape == true,
+                                             secondaryImage,
+                                             outputFormat,
+                                             sectorsToCopyFromSecondImage);
+
+                if(errno != ErrorNumber.NoError) return errno;
+
+                errno = CopySectorsTagSecondary(useLong, secondaryImage, outputFormat, sectorsToCopyFromSecondImage);
+
+                if(errno != ErrorNumber.NoError) return errno;
+
+                if(primaryTape != null && outputTape != null && primaryTape.IsTape)
                 {
-                    if(_aborted) break;
+                    InitProgress?.Invoke();
+                    var currentFile = 0;
 
-                    UpdateProgress?.Invoke(string.Format(UI.Copying_tape_partition_0, tapePartition.Number),
-                                           currentPartition + 1,
-                                           primaryTape.TapePartitions.Count);
+                    foreach(TapeFile tapeFile in primaryTape.Files)
+                    {
+                        if(_aborted) break;
 
-                    outputTape.AddPartition(tapePartition);
-                    currentPartition++;
+                        UpdateProgress?.Invoke(string.Format(UI.Copying_file_0_of_partition_1,
+                                                             tapeFile.File,
+                                                             tapeFile.Partition),
+                                               currentFile + 1,
+                                               primaryTape.Files.Count);
+
+                        outputTape.AddFile(tapeFile);
+                        currentFile++;
+                    }
+
+                    EndProgress?.Invoke();
+
+                    InitProgress?.Invoke();
+                    var currentPartition = 0;
+
+                    foreach(TapePartition tapePartition in primaryTape.TapePartitions)
+                    {
+                        if(_aborted) break;
+
+                        UpdateProgress?.Invoke(string.Format(UI.Copying_tape_partition_0, tapePartition.Number),
+                                               currentPartition + 1,
+                                               primaryTape.TapePartitions.Count);
+
+                        outputTape.AddPartition(tapePartition);
+                        currentPartition++;
+                    }
+
+                    EndProgress?.Invoke();
+                }
+            }
+
+            if(nominalNegativeSectors > 0)
+            {
+                errno = CopyNegativeSectorsPrimary(useLong,
+                                                   primaryImage,
+                                                   outputFormat,
+                                                   nominalNegativeSectors,
+                                                   overrideNegativeSectorsList);
+
+                if(errno != ErrorNumber.NoError) return errno;
+
+                if(secondaryImage.Info.NegativeSectors > 0)
+                    CopyNegativeSectorsSecondary(useLong, secondaryImage, outputFormat, overrideNegativeSectorsList);
+            }
+
+            if(nominalOverflowSectors > 0)
+            {
+                var overrideOverflowSectorsList = overrideSectorsList
+                                                 .Where(sector => sector >= primaryImage.Info.Sectors)
+                                                 .ToList();
+
+                errno = CopyOverflowSectorsPrimary(useLong,
+                                                   primaryImage,
+                                                   outputFormat,
+                                                   nominalOverflowSectors,
+                                                   overrideOverflowSectorsList);
+
+                if(errno != ErrorNumber.NoError) return errno;
+
+                if(secondaryImage.Info.OverflowSectors > 0)
+                    CopyOverflowSectorsSecondary(useLong, secondaryImage, outputFormat, overrideOverflowSectorsList);
+            }
+
+            if(outputFormat is ITwinSectorsImage)
+            {
+                HashSet<ulong> secondarySectors = sectorsToCopyFromSecondImage
+                                                 .Where(s => !_skippedSecondarySectors.Contains(s))
+                                                 .ToHashSet();
+
+                // Twins of a sector come from the same image its contents were written from
+                bool FromSecondary(TwinSectorInfo twin)
+                {
+                    if(_secondaryEdgeSectors.Contains((twin.sectorAddress, twin.negative))) return true;
+
+                    return !twin.negative && secondarySectors.Contains(twin.sectorAddress);
                 }
 
-                EndProgress?.Invoke();
+                bool FromPrimary(TwinSectorInfo twin)
+                {
+                    if(FromSecondary(twin)) return false;
+
+                    return twin.negative
+                               ? twin.sectorAddress <= nominalNegativeSectors
+                               : twin.sectorAddress < primaryImage.Info.Sectors + nominalOverflowSectors;
+                }
+
+                errno = CopyTwinSectors(useLong,
+                                        primaryImage,
+                                        outputFormat,
+                                        primaryTwins.Where(FromPrimary).ToList());
+
+                if(errno != ErrorNumber.NoError) return errno;
+
+                errno = CopyTwinSectors(useLong,
+                                        secondaryImage,
+                                        outputFormat,
+                                        secondaryTwins.Where(FromSecondary).ToList());
+
+                if(errno != ErrorNumber.NoError) return errno;
             }
         }
 
-        if(nominalNegativeSectors > 0)
+        if(mergeFlux && !_aborted)
         {
-            errno = CopyNegativeSectorsPrimary(useLong,
-                                               primaryImage,
-                                               outputFormat,
-                                               nominalNegativeSectors,
-                                               overrideNegativeSectorsList);
+            IFluxImage primaryFlux   = primaryBase as IFluxImage;
+            IFluxImage secondaryFlux = secondaryBase as IFluxImage;
 
-            if(errno != ErrorNumber.NoError) return errno;
-
-            if(secondaryImage.Info.NegativeSectors > 0)
-                CopyNegativeSectorsSecondary(useLong, secondaryImage, outputFormat, overrideNegativeSectorsList);
-        }
-
-        if(nominalOverflowSectors > 0)
-        {
-            var overrideOverflowSectorsList = overrideSectorsList
-                                             .Where(sector => sector >= primaryImage.Info.Sectors)
-                                             .ToList();
-
-            errno = CopyOverflowSectorsPrimary(useLong,
-                                               primaryImage,
-                                               outputFormat,
-                                               nominalOverflowSectors,
-                                               overrideOverflowSectorsList);
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            if(secondaryImage.Info.OverflowSectors > 0)
-                CopyOverflowSectorsSecondary(useLong, secondaryImage, outputFormat, overrideOverflowSectorsList);
-        }
-
-        if(outputFormat is ITwinSectorsImage)
-        {
-            HashSet<ulong> secondarySectors = sectorsToCopyFromSecondImage
-                                             .Where(s => !_skippedSecondarySectors.Contains(s))
-                                             .ToHashSet();
-
-            // Twins of a sector come from the same image its contents were written from
-            bool FromSecondary(TwinSectorInfo twin)
+            if(primaryFlux != null)
             {
-                if(_secondaryEdgeSectors.Contains((twin.sectorAddress, twin.negative))) return true;
-
-                return !twin.negative && secondarySectors.Contains(twin.sectorAddress);
+                UpdateStatus?.Invoke(secondaryFlux != null
+                                         ? UI.Flux_merge_primary_then_secondary_appended
+                                         : UI.Flux_merge_primary_flux_only_secondary_not_flux_image);
             }
 
-            bool FromPrimary(TwinSectorInfo twin)
-            {
-                if(FromSecondary(twin)) return false;
-
-                return twin.negative
-                           ? twin.sectorAddress <= nominalNegativeSectors
-                           : twin.sectorAddress < primaryImage.Info.Sectors + nominalOverflowSectors;
-            }
-
-            errno = CopyTwinSectors(useLong,
-                                    primaryImage,
-                                    outputFormat,
-                                    primaryTwins.Where(FromPrimary).ToList());
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            errno = CopyTwinSectors(useLong,
-                                    secondaryImage,
-                                    outputFormat,
-                                    secondaryTwins.Where(FromSecondary).ToList());
+            errno = MergeFlux(primaryFlux, secondaryFlux, (IWritableFluxImage)outputBase);
 
             if(errno != ErrorNumber.NoError) return errno;
         }
@@ -571,7 +664,7 @@ public sealed partial class Merger
 
             PulseProgress?.Invoke(UI.Writing_dump_hardware_list);
 
-            ret = outputFormat.SetDumpHardware(dumpHardware);
+            ret = outputBase.SetDumpHardware(dumpHardware);
 
             if(ret) UpdateStatus?.Invoke(UI.Written_dump_hardware_list_to_output_image);
 
@@ -583,7 +676,7 @@ public sealed partial class Merger
             InitProgress?.Invoke();
             PulseProgress?.Invoke(UI.Writing_metadata);
 
-            ret = outputFormat.SetMetadata(metadata);
+            ret = outputBase.SetMetadata(metadata);
 
             if(ret) UpdateStatus?.Invoke(UI.Written_Aaru_Metadata_to_output_image);
 
@@ -600,13 +693,13 @@ public sealed partial class Merger
 
         InitProgress?.Invoke();
         PulseProgress?.Invoke(UI.Closing_output_image);
-        bool closed = outputFormat.Close();
+        bool closed = outputBase.Close();
         EndProgress?.Invoke();
 
         if(!closed)
         {
             StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_closing_output_image_Contents_are_not_correct,
-                                                       outputFormat.ErrorMessage));
+                                                       outputBase.ErrorMessage));
 
             return ErrorNumber.WriteError;
         }
@@ -614,14 +707,18 @@ public sealed partial class Merger
         // Leave a resume sidecar describing the merged image, so it can be merged, analyzed or converted again
         // without losing which sectors are still bad. A sector that could not be read from the secondary kept the
         // primary's contents, so it keeps the primary's state too.
-        WriteMergedResume(CalculateMergedResume(primaryResume,
-                                                secondaryResume,
-                                                primaryImage.Info.Sectors,
-                                                primaryTape?.IsTape == true,
-                                                sectorsToCopyFromSecondImage
-                                                   .Where(s => !_skippedSecondarySectors.Contains(s))
-                                                   .ToList(),
-                                                dumpHardware));
+        // Only sectors have a resume, flux captures have no bad blocks to track
+        if(mergeSectors)
+        {
+            WriteMergedResume(CalculateMergedResume(primaryResume,
+                                                    secondaryResume,
+                                                    primaryImage.Info.Sectors,
+                                                    primaryTape?.IsTape == true,
+                                                    sectorsToCopyFromSecondImage
+                                                       .Where(s => !_skippedSecondarySectors.Contains(s))
+                                                       .ToList(),
+                                                    dumpHardware));
+        }
 
         UpdateStatus?.Invoke(UI.Merge_completed_successfully);
 
