@@ -261,7 +261,7 @@ public partial class Crc16Context : IChecksum
 
         IntPtr nativeContext = IntPtr.Zero;
 
-        var fileStream = new FileStream(filename, FileMode.Open);
+        var fileStream = new FileStream(filename, FileMode.Open, FileAccess.Read);
 
         ushort localHashInt = seed;
 

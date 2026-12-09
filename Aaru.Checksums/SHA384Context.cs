@@ -102,7 +102,7 @@ public sealed class Sha384Context : IChecksum
     public static byte[] File(string filename)
     {
         var    localSha384Provider = SHA384.Create();
-        var    fileStream          = new FileStream(filename, FileMode.Open);
+        var    fileStream          = new FileStream(filename, FileMode.Open, FileAccess.Read);
         byte[] result              = localSha384Provider.ComputeHash(fileStream);
         fileStream.Close();
 
@@ -115,7 +115,7 @@ public sealed class Sha384Context : IChecksum
     public static string File(string filename, out byte[] hash)
     {
         var localSha384Provider = SHA384.Create();
-        var fileStream          = new FileStream(filename, FileMode.Open);
+        var fileStream          = new FileStream(filename, FileMode.Open, FileAccess.Read);
         hash = localSha384Provider.ComputeHash(fileStream);
         fileStream.Close();
 

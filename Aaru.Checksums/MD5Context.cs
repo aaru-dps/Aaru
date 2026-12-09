@@ -51,7 +51,7 @@ public sealed class Md5Context : IChecksum
     public static byte[] File(string filename)
     {
         var    localMd5Provider = MD5.Create();
-        var    fileStream       = new FileStream(filename, FileMode.Open);
+        var    fileStream       = new FileStream(filename, FileMode.Open, FileAccess.Read);
         byte[] result           = localMd5Provider.ComputeHash(fileStream);
         fileStream.Close();
 
@@ -64,7 +64,7 @@ public sealed class Md5Context : IChecksum
     public static string File(string filename, out byte[] hash)
     {
         var localMd5Provider = MD5.Create();
-        var fileStream       = new FileStream(filename, FileMode.Open);
+        var fileStream       = new FileStream(filename, FileMode.Open, FileAccess.Read);
         hash = localMd5Provider.ComputeHash(fileStream);
         fileStream.Close();
 

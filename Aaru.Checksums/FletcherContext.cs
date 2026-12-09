@@ -338,7 +338,7 @@ public sealed partial class Fletcher32Context : IChecksum
             if(nativeContext == IntPtr.Zero) useNative = false;
         }
 
-        var fileStream = new FileStream(filename, FileMode.Open);
+        var fileStream = new FileStream(filename, FileMode.Open, FileAccess.Read);
 
         ushort localSum1 = 0xFFFF;
         ushort localSum2 = 0xFFFF;
@@ -673,7 +673,7 @@ public sealed partial class Fletcher16Context : IChecksum
             if(nativeContext == IntPtr.Zero) useNative = false;
         }
 
-        var fileStream = new FileStream(filename, FileMode.Open);
+        var fileStream = new FileStream(filename, FileMode.Open, FileAccess.Read);
 
         byte localSum1 = 0xFF;
         byte localSum2 = 0xFF;

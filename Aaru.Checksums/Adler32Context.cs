@@ -337,7 +337,7 @@ public sealed partial class Adler32Context : IChecksum
             if(nativeContext == IntPtr.Zero) useNative = false;
         }
 
-        var fileStream = new FileStream(filename, FileMode.Open);
+        var fileStream = new FileStream(filename, FileMode.Open, FileAccess.Read);
 
         ushort localSum1 = 1;
         ushort localSum2 = 0;

@@ -577,7 +577,7 @@ public sealed partial class Crc32Context : IChecksum
             useNative     = nativeContext != IntPtr.Zero;
         }
 
-        var fileStream = new FileStream(filename, FileMode.Open);
+        var fileStream = new FileStream(filename, FileMode.Open, FileAccess.Read);
 
         uint localHashInt = seed;
 
