@@ -45,7 +45,7 @@ public sealed class ImageModel : RootModel
     public string                          FileName                      { get; set; }
     public IImage                          Icon                          { get; set; }
     public ObservableCollection<RootModel> PartitionSchemesOrFileSystems { get; }
-    public IMediaImage                     Image                         { get; set; }
+    public IBaseImage                      Image                         { get; set; }
     public ImageInfoViewModel              ViewModel                     { get; set; }
     public IFilter                         Filter                        { get; set; }
 }

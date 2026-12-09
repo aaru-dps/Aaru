@@ -55,7 +55,7 @@ namespace Aaru.Gui.ViewModels.Windows;
 
 public sealed partial class ImageVerifyViewModel : ViewModelBase
 {
-    readonly IMediaImage _inputFormat;
+    readonly IBaseImage _inputFormat;
     readonly Window      _view;
     volatile bool        _cancel;
     [ObservableProperty]
@@ -133,7 +133,7 @@ public sealed partial class ImageVerifyViewModel : ViewModelBase
     [ObservableProperty]
     bool _verifySectorsVisible;
 
-    public ImageVerifyViewModel(IMediaImage inputFormat, Window view)
+    public ImageVerifyViewModel(IBaseImage inputFormat, Window view)
     {
         _view                 = view;
         StartCommand          = new RelayCommand(Start);

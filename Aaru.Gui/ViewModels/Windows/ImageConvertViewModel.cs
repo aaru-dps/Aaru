@@ -64,7 +64,7 @@ namespace Aaru.Gui.ViewModels.Windows;
 [SuppressMessage("ReSharper", "AsyncVoidLambda", Justification = "Event handler lambdas must be async void.")]
 public sealed partial class ImageConvertViewModel : ViewModelBase
 {
-    readonly IMediaImage _inputFormat;
+    readonly IBaseImage _inputFormat;
     readonly Window      _view;
     Metadata             _aaruMetadata;
     [ObservableProperty]
@@ -183,7 +183,7 @@ public sealed partial class ImageConvertViewModel : ViewModelBase
     Resume  _resume;
     Convert _converter;
 
-    public ImageConvertViewModel([JetBrains.Annotations.NotNull] IMediaImage inputFormat, string imageSource,
+    public ImageConvertViewModel([JetBrains.Annotations.NotNull] IBaseImage inputFormat, string imageSource,
                                  Window                                      view)
     {
         _view                        = view;

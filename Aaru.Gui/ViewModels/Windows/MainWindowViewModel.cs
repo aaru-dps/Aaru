@@ -115,13 +115,14 @@ public partial class MainWindowViewModel : ViewModelBase
         SettingsCommand             = new AsyncRelayCommand(SettingsAsync);
         ConsoleCommand              = new RelayCommand(Console);
         OpenCommand                 = new AsyncRelayCommand(OpenAsync);
-        CalculateEntropyCommand     = new RelayCommand(CalculateEntropy,     () => ImageLoaded);
-        VerifyImageCommand          = new RelayCommand(VerifyImage,          () => ImageLoaded);
-        ChecksumImageCommand        = new RelayCommand(ChecksumImage,        () => ImageLoaded);
+        // Images with only flux captures can only be converted, and verified if their format supports it
+        CalculateEntropyCommand     = new RelayCommand(CalculateEntropy,     () => ImageLoaded && !IsFluxOnly);
+        VerifyImageCommand          = new RelayCommand(VerifyImage,          () => ImageLoaded && CanVerify);
+        ChecksumImageCommand        = new RelayCommand(ChecksumImage,        () => ImageLoaded && !IsFluxOnly);
         ConvertImageCommand         = new RelayCommand(ConvertImage,         () => ImageLoaded);
-        CreateSidecarCommand        = new RelayCommand(CreateSidecar,        () => ImageLoaded);
-        ViewImageSectorsCommand     = new RelayCommand(ViewImageSectors,     () => ImageLoaded);
-        DecodeImageMediaTagsCommand = new RelayCommand(DecodeImageMediaTags, () => ImageLoaded);
+        CreateSidecarCommand        = new RelayCommand(CreateSidecar,        () => ImageLoaded && !IsFluxOnly);
+        ViewImageSectorsCommand     = new RelayCommand(ViewImageSectors,     () => ImageLoaded && !IsFluxOnly);
+        DecodeImageMediaTagsCommand = new RelayCommand(DecodeImageMediaTags, () => ImageLoaded && !IsFluxOnly);
         OpenMhddLogCommand          = new AsyncRelayCommand(OpenMhddLogAsync);
         OpenIbgLogCommand           = new AsyncRelayCommand(OpenIbgLogAsync);
         ConnectToRemoteCommand      = new AsyncRelayCommand(ConnectToRemoteAsync);
@@ -216,7 +217,8 @@ public partial class MainWindowViewModel : ViewModelBase
 
             ContentPanel = value switch
                            {
-                               ImageModel imageModel => new ImageInfo
+                               // Flux images have no information panel yet
+                               ImageModel { ViewModel: not null } imageModel => new ImageInfo
                                {
                                    DataContext = imageModel.ViewModel
                                },
@@ -416,7 +418,16 @@ public partial class MainWindowViewModel : ViewModelBase
         try
         {
             // Detect the image format of the selected file
-            if(ImageFormat.Detect(inputFilter) is not IMediaImage imageFormat)
+            IBaseImage baseImage = ImageFormat.Detect(inputFilter);
+
+            if(baseImage is IFluxImage and not IMediaImage)
+            {
+                await OpenFluxImageAsync(baseImage, inputFilter, result[0].Path.LocalPath);
+
+                return;
+            }
+
+            if(baseImage is not IMediaImage imageFormat)
             {
                 // Try archive format as fallback
                 IArchive archiveFormat = ArchiveFormat.Detect(inputFilter);
@@ -460,36 +471,10 @@ public partial class MainWindowViewModel : ViewModelBase
                     return;
                 }
 
-                // Check if we're using dark theme
-                bool isDarkTheme = _view.ActualThemeVariant == ThemeVariant.Dark;
-
-                // Build the appropriate SVG path based on theme
-                string svgPath = isDarkTheme
-                                     ? $"avares://Aaru.Gui/Assets/Logos/Media/Dark/{imageFormat.Info.MediaType}.svg"
-                                     : $"avares://Aaru.Gui/Assets/Logos/Media/{imageFormat.Info.MediaType}.svg";
-
-                // Create image model with appropriate icon based on media type
-                var mediaResource = new Uri(svgPath);
-
-                // Fallback to light theme version if dark version doesn't exist
-                if(isDarkTheme && !AssetLoader.Exists(mediaResource))
-                    mediaResource = new Uri($"avares://Aaru.Gui/Assets/Logos/Media/{imageFormat.Info.MediaType}.svg");
-
                 var imageModel = new ImageModel
                 {
-                    Path = result[0].Path.LocalPath,
-                    Icon = AssetLoader.Exists(mediaResource)
-                               ? new SvgImage
-                               {
-                                   Source = SvgSource.Load(AssetLoader.Open(mediaResource))
-                               }
-                               : imageFormat.Info.MetadataMediaType switch
-                                 {
-                                     MetadataMediaType.BlockMedia  => _genericHddIcon,
-                                     MetadataMediaType.OpticalDisc => _genericOpticalIcon,
-                                     MetadataMediaType.LinearMedia => _genericTapeIcon,
-                                     _                             => _genericFolderIcon
-                                 },
+                    Path      = result[0].Path.LocalPath,
+                    Icon      = GetMediaIcon(imageFormat.Info),
                     FileName  = Path.GetFileName(result[0].Path.LocalPath),
                     Image     = imageFormat,
                     ViewModel = new ImageInfoViewModel(result[0].Path.LocalPath, inputFilter, imageFormat, _view),
@@ -623,8 +608,9 @@ public partial class MainWindowViewModel : ViewModelBase
                 TreeRoot.Clear();
                 TreeRoot.Add(imageModel);
                 Title       = $"Aaru - {imageModel.FileName}";
-                ImageLoaded = true;
                 _image      = imageModel;
+                ImageLoaded = true;
+                UpdateImageCommands();
             }
             catch(Exception ex)
             {
@@ -654,6 +640,111 @@ public partial class MainWindowViewModel : ViewModelBase
         }
 
         Statistics.AddCommand("image-info");
+    }
+
+    /// <summary>Gets the icon for the media an image contains</summary>
+    /// <param name="info">Image information</param>
+    /// <returns>Icon for the media type, or a generic one for its kind of media if there is none</returns>
+    Avalonia.Media.IImage GetMediaIcon(CommonTypes.Structs.ImageInfo info)
+    {
+        // Check if we're using dark theme
+        bool isDarkTheme = _view.ActualThemeVariant == ThemeVariant.Dark;
+
+        // Build the appropriate SVG path based on theme
+        string svgPath = isDarkTheme
+                             ? $"avares://Aaru.Gui/Assets/Logos/Media/Dark/{info.MediaType}.svg"
+                             : $"avares://Aaru.Gui/Assets/Logos/Media/{info.MediaType}.svg";
+
+        var mediaResource = new Uri(svgPath);
+
+        // Fallback to light theme version if dark version doesn't exist
+        if(isDarkTheme && !AssetLoader.Exists(mediaResource))
+            mediaResource = new Uri($"avares://Aaru.Gui/Assets/Logos/Media/{info.MediaType}.svg");
+
+        if(AssetLoader.Exists(mediaResource))
+        {
+            return new SvgImage
+            {
+                Source = SvgSource.Load(AssetLoader.Open(mediaResource))
+            };
+        }
+
+        return info.MetadataMediaType switch
+               {
+                   MetadataMediaType.BlockMedia  => _genericHddIcon,
+                   MetadataMediaType.OpticalDisc => _genericOpticalIcon,
+                   MetadataMediaType.LinearMedia => _genericTapeIcon,
+                   _                             => _genericFolderIcon
+               };
+    }
+
+    /// <summary>Opens an image that only contains flux captures, showing only its name in the tree for now</summary>
+    /// <param name="fluxImage">Detected flux image plugin</param>
+    /// <param name="inputFilter">Filter to open the image with</param>
+    /// <param name="path">Path to the image</param>
+    async Task OpenFluxImageAsync(IBaseImage fluxImage, IFilter inputFilter, string path)
+    {
+        AaruLogging.WriteLine(UI.Image_format_identified_by_0_1, Markup.Escape(fluxImage.Name), fluxImage.Id);
+
+        try
+        {
+            ErrorNumber opened = fluxImage.Open(inputFilter);
+
+            if(opened != ErrorNumber.NoError)
+            {
+                IMsBox<ButtonResult> msbox = MessageBoxManager.GetMessageBoxStandard(UI.Title_Error,
+                    string.Format(UI.Error_0_opening_image_format, opened),
+                    ButtonEnum.Ok,
+                    Icon.Error);
+
+                await msbox.ShowAsync();
+
+                AaruLogging.Error(UI.Unable_to_open_image_format);
+                AaruLogging.Error(UI.No_error_given);
+
+                return;
+            }
+
+            var imageModel = new ImageModel
+            {
+                Path     = path,
+                Icon     = GetMediaIcon(fluxImage.Info),
+                FileName = Path.GetFileName(path),
+                Image    = fluxImage,
+                Filter   = inputFilter
+            };
+
+            Statistics.AddMediaFormat(fluxImage.Format);
+            Statistics.AddMedia(fluxImage.Info.MediaType, false);
+            Statistics.AddFilter(inputFilter.Name);
+
+            // Close any previously opened image or archive before replacing the tree
+            _image?.Filter?.Close();
+            _archive?.Archive?.Close();
+            _archive      = null;
+            ArchiveLoaded = false;
+
+            TreeRoot.Clear();
+            TreeRoot.Add(imageModel);
+            Title = $"Aaru - {imageModel.FileName}";
+
+            _image      = imageModel;
+            ImageLoaded = true;
+            UpdateImageCommands();
+        }
+        catch(Exception ex)
+        {
+            IMsBox<ButtonResult> msbox = MessageBoxManager.GetMessageBoxStandard(UI.Title_Error,
+                UI.Unable_to_open_image_format,
+                ButtonEnum.Ok,
+                Icon.Error);
+
+            await msbox.ShowAsync();
+
+            AaruLogging.Error(UI.Unable_to_open_image_format);
+            AaruLogging.Error(Aaru.Localization.Core.Error_0, ex.Message);
+            AaruLogging.Exception(ex, Aaru.Localization.Core.Error_0, ex.Message);
+        }
     }
 
     /// <summary>Gets the information of a filesystem, mounts it if possible and creates its tree model</summary>
@@ -1189,7 +1280,16 @@ public partial class MainWindowViewModel : ViewModelBase
         (Application.Current?.ApplicationLifetime as ClassicDesktopStyleApplicationLifetime)?.Shutdown();
     }
 
-    partial void OnImageLoadedChanged(bool value)
+    /// <summary>Whether the opened image only contains flux captures</summary>
+    bool IsFluxOnly => _image?.Image is IFluxImage and not IMediaImage;
+
+    /// <summary>Whether the opened image can be verified, flux only images only if their format supports it</summary>
+    bool CanVerify => !IsFluxOnly || _image?.Image is IVerifiableImage or IVerifiableSectorsImage;
+
+    partial void OnImageLoadedChanged(bool value) => UpdateImageCommands();
+
+    /// <summary>Enables or disables the image commands for the opened image</summary>
+    void UpdateImageCommands()
     {
         (CalculateEntropyCommand as IRelayCommand)?.NotifyCanExecuteChanged();
         (VerifyImageCommand as IRelayCommand)?.NotifyCanExecuteChanged();
@@ -1216,7 +1316,7 @@ public partial class MainWindowViewModel : ViewModelBase
         if(_image is not {} imageModel) return;
 
         var imageEntropyWindow = new ImageEntropy();
-        imageEntropyWindow.DataContext = new ImageEntropyViewModel(imageModel.Image, imageEntropyWindow);
+        imageEntropyWindow.DataContext = new ImageEntropyViewModel((IMediaImage)imageModel.Image, imageEntropyWindow);
 
         imageEntropyWindow.Show();
     }
@@ -1236,7 +1336,8 @@ public partial class MainWindowViewModel : ViewModelBase
         if(_image is not {} imageModel) return;
 
         var imageChecksumWindow = new ImageChecksum();
-        imageChecksumWindow.DataContext = new ImageChecksumViewModel(imageModel.Image, imageChecksumWindow);
+        imageChecksumWindow.DataContext =
+            new ImageChecksumViewModel((IMediaImage)imageModel.Image, imageChecksumWindow);
 
         imageChecksumWindow.Show();
     }
@@ -1261,7 +1362,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
         // TODO: Pass thru chosen default encoding
         imageSidecarWindow.DataContext =
-            new ImageSidecarViewModel(imageModel.Image,
+            new ImageSidecarViewModel((IMediaImage)imageModel.Image,
                                       imageModel.Path,
                                       imageModel.Filter.Id,
                                       null,
@@ -1276,7 +1377,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
         new ViewSector
         {
-            DataContext = new ViewSectorViewModel(imageModel.Image)
+            DataContext = new ViewSectorViewModel((IMediaImage)imageModel.Image)
         }.Show();
     }
 
@@ -1286,7 +1387,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
         new DecodeMediaTags
         {
-            DataContext = new DecodeMediaTagsViewModel(imageModel.Image)
+            DataContext = new DecodeMediaTagsViewModel((IMediaImage)imageModel.Image)
         }.Show();
     }
 }
