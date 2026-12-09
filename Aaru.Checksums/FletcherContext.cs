@@ -143,6 +143,9 @@ public sealed partial class Fletcher32Context : IChecksum
     static void Step(ref ushort previousSum1, ref ushort previousSum2, byte[] data, uint len, bool useNative,
                      IntPtr     nativeContext)
     {
+        // An empty update must leave the sums untouched, whatever implementation is in use
+        if(len == 0) return;
+
         if(useNative)
         {
             fletcher32_update(nativeContext, data, len);
@@ -512,6 +515,9 @@ public sealed partial class Fletcher16Context : IChecksum
     static void Step(ref byte previousSum1, ref byte previousSum2, byte[] data, uint len, bool useNative,
                      IntPtr   nativeContext)
     {
+        // An empty update must leave the sums untouched, whatever implementation is in use
+        if(len == 0) return;
+
         if(useNative)
         {
             fletcher16_update(nativeContext, data, len);
