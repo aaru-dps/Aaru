@@ -57,13 +57,13 @@ public enum SectorFixResult
 public static class CdChecksums
 {
     const  string MODULE_NAME = "CD checksums";
-    static byte[] _eccFTable;
-    static byte[] _eccBTable;
-    static uint[] _edcTable;
-    static byte[] _gfExp;       // α^k for k=0..254, length 256 (_gfExp[255] wraps to _gfExp[0])
-    static byte[] _gfLog;       // log_α(v) for v=1..255; _gfLog[0] unused
-    static byte[] _eccPWeights; // H_P column weights: α^(25−pos) for pos=0..25
-    static byte[] _eccQWeights; // H_Q column weights: α^(44−pos) for pos=0..44
+    static readonly byte[] _eccFTable;
+    static readonly byte[] _eccBTable;
+    static readonly uint[] _edcTable;
+    static readonly byte[] _gfExp;       // α^k for k=0..254, length 256 (_gfExp[255] wraps to _gfExp[0])
+    static readonly byte[] _gfLog;       // log_α(v) for v=1..255; _gfLog[0] unused
+    static readonly byte[] _eccPWeights; // H_P column weights: α^(25−pos) for pos=0..25
+    static readonly byte[] _eccQWeights; // H_Q column weights: α^(44−pos) for pos=0..44
 
     /// <summary>Checks the EDC and ECC of a CD sector</summary>
     /// <param name="buffer">CD sector</param>
@@ -128,10 +128,9 @@ public static class CdChecksums
         }
     }
 
-    static void EccInit()
+    // Built in the static constructor so sectors can be checked from several threads at once
+    static CdChecksums()
     {
-        if(_eccFTable != null && _eccBTable != null && _edcTable != null && _gfExp != null) return;
-
         _eccFTable = new byte[256];
         _eccBTable = new byte[256];
         _edcTable  = new uint[256];
@@ -207,8 +206,6 @@ public static class CdChecksums
     static bool? CheckCdSectorChannel(ReadOnlySpan<byte> channel, out bool? correctEccP, out bool? correctEccQ,
                                       out bool?          correctEdc)
     {
-        EccInit();
-
         correctEccP = null;
         correctEccQ = null;
         correctEdc  = null;
@@ -494,8 +491,6 @@ public static class CdChecksums
     static SectorFixResult FixSector(byte[] buffer, bool[] erasureMap)
     {
         if(buffer is not { Length: 2352 }) return SectorFixResult.NotApplicable;
-
-        EccInit();
 
         if(buffer[0x000] != 0x00 ||
            buffer[0x001] != 0xFF ||
