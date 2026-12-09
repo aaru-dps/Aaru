@@ -6759,5 +6759,53 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("Forensic_evidence_number_0", resourceCulture);
             }
         }
+
+        internal static string Xpack_Name {
+            get {
+                return ResourceManager.GetString("Xpack_Name", resourceCulture);
+            }
+        }
+
+        internal static string Xpack_invalid_system_area {
+            get {
+                return ResourceManager.GetString("Xpack_invalid_system_area", resourceCulture);
+            }
+        }
+
+        internal static string Xpack_image_ends_at_cluster_0 {
+            get {
+                return ResourceManager.GetString("Xpack_image_ends_at_cluster_0", resourceCulture);
+            }
+        }
+
+        internal static string Xpack_block_is_not_whole_sectors {
+            get {
+                return ResourceManager.GetString("Xpack_block_is_not_whole_sectors", resourceCulture);
+            }
+        }
+
+        internal static string Xpack_block_goes_beyond_end_of_file {
+            get {
+                return ResourceManager.GetString("Xpack_block_goes_beyond_end_of_file", resourceCulture);
+            }
+        }
+
+        internal static string Xpack_data_integrity_error {
+            get {
+                return ResourceManager.GetString("Xpack_data_integrity_error", resourceCulture);
+            }
+        }
+
+        internal static string Xpack_block_could_not_be_decompressed {
+            get {
+                return ResourceManager.GetString("Xpack_block_could_not_be_decompressed", resourceCulture);
+            }
+        }
+
+        internal static string Xpack_image_contains_a_disk_of_type_0 {
+            get {
+                return ResourceManager.GetString("Xpack_image_contains_a_disk_of_type_0", resourceCulture);
+            }
+        }
     }
 }

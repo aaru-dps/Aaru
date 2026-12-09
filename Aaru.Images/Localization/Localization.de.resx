@@ -3391,4 +3391,28 @@
     <data name="Forensic_evidence_number_0" xml:space="preserve">
     <value>Beweisnummer: {0}</value>
   </data>
+    <data name="Xpack_Name" xml:space="preserve">
+    <value>XPACK-komprimiertes Diskettenabbild</value>
+  </data>
+    <data name="Xpack_invalid_system_area" xml:space="preserve">
+    <value>XPACK-Abbild hat einen ungültigen Systembereich.</value>
+  </data>
+    <data name="Xpack_image_ends_at_cluster_0" xml:space="preserve">
+    <value>XPACK-Abbild endet bei Cluster {0}, die übrigen Cluster sind nicht gespeichert.</value>
+  </data>
+    <data name="Xpack_block_is_not_whole_sectors" xml:space="preserve">
+    <value>XPACK-Block besteht nicht aus ganzen Sektoren.</value>
+  </data>
+    <data name="Xpack_block_goes_beyond_end_of_file" xml:space="preserve">
+    <value>XPACK-Block reicht über das Dateiende hinaus.</value>
+  </data>
+    <data name="Xpack_data_integrity_error" xml:space="preserve">
+    <value>Datenintegritätsfehler im XPACK-Block.</value>
+  </data>
+    <data name="Xpack_block_could_not_be_decompressed" xml:space="preserve">
+    <value>XPACK-Block konnte nicht dekomprimiert werden.</value>
+  </data>
+    <data name="Xpack_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>XPACK-Abbild enthält eine Diskette vom Typ {0}</value>
+  </data>
 </root>

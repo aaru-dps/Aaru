@@ -3391,4 +3391,28 @@
     <data name="Forensic_evidence_number_0" xml:space="preserve">
     <value>証拠番号: {0}</value>
   </data>
+    <data name="Xpack_Name" xml:space="preserve">
+    <value>XPACK 圧縮フロッピーディスクイメージ</value>
+  </data>
+    <data name="Xpack_invalid_system_area" xml:space="preserve">
+    <value>XPACK イメージのシステム領域が無効です。</value>
+  </data>
+    <data name="Xpack_image_ends_at_cluster_0" xml:space="preserve">
+    <value>XPACK イメージはクラスタ {0} で終わっています。残りのクラスタは保存されていません。</value>
+  </data>
+    <data name="Xpack_block_is_not_whole_sectors" xml:space="preserve">
+    <value>XPACK ブロックが完全なセクタで構成されていません。</value>
+  </data>
+    <data name="Xpack_block_goes_beyond_end_of_file" xml:space="preserve">
+    <value>XPACK ブロックがファイルの終端を超えています。</value>
+  </data>
+    <data name="Xpack_data_integrity_error" xml:space="preserve">
+    <value>XPACK ブロックのデータ整合性エラー。</value>
+  </data>
+    <data name="Xpack_block_could_not_be_decompressed" xml:space="preserve">
+    <value>XPACK ブロックを展開できませんでした。</value>
+  </data>
+    <data name="Xpack_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>XPACK イメージには種類 {0} のディスクが含まれています</value>
+  </data>
 </root>

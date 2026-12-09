@@ -124,6 +124,7 @@ Media image formats we can read
 * WinOnCD (.C2D)
 * WUX
 * Xbox 360 Secure Virtual Optical Disc (SVOD), as used by Games on Demand
+* XPACK compressed diskette images (.XDI)
 * X68k DIM disk image files (.DIM)
 
 Media image formats we can write to
