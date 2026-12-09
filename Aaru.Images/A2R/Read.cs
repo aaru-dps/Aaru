@@ -177,9 +177,9 @@ public sealed partial class A2R
 
                 _imageInfo.Creator = Encoding.ASCII.GetString(_infoChunkV3.creator).TrimEnd();
 
-                // Drive type is actually only used to denote the drive that was used to create the image, 
-                // and not the media type. I.e if an 80-track drive is being used to image a double-sided 40-track disk, 
-                // but the user is only reading every other cylinder, the Drive Type should still be 3 and the Location 
+                // Drive type is actually only used to denote the drive that was used to create the image,
+                // and not the media type. I.e if an 80-track drive is being used to image a double-sided 40-track disk,
+                // but the user is only reading every other cylinder, the Drive Type should still be 3 and the Location
                 // fields in the capture should be using the actual cylinder number that the head is physically on.
                 switch(_infoChunkV3.driveType)
                 {
@@ -297,8 +297,9 @@ public sealed partial class A2R
                             var index = new byte[4];
                             _a2RStream.EnsureRead(index, 0, 4);
                             capture.indexSignals[i] = BitConverter.ToUInt32(index);
-                            // TODO: Soft sectored disks are not required to have more than one index signal, 
-                            // even for captures that were multiple rotations. If we encounter a capture with only 
+
+                            // TODO: Soft sectored disks are not required to have more than one index signal,
+                            // even for captures that were multiple rotations. If we encounter a capture with only
                             // one index signal but multiple rotations, we should repeat index signals.
                         }
 
@@ -363,7 +364,7 @@ public sealed partial class A2R
                                       "SLVD chunk encountered but not yet supported. Only RWCP chunk data will be processed.");
 
                     _a2RStream.Seek(Marshal.SizeOf<ChunkHeader>(), SeekOrigin.Current);
-                    _a2RStream.Seek(chunkHeader.chunkSize, SeekOrigin.Current);
+                    _a2RStream.Seek(chunkHeader.chunkSize,         SeekOrigin.Current);
 
                     break;
                 case var strm when strm.SequenceEqual(_strmChunkSignature):
@@ -593,31 +594,6 @@ public sealed partial class A2R
         return buffer == null ? ErrorNumber.NoData : ErrorNumber.NoError;
     }
 
-    /// <inheritdoc />
-    public ErrorNumber
-        ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
-        throw new NotImplementedException();
-
-    /// <inheritdoc />
-    public ErrorNumber ReadSectorLong(ulong            sectorAddress, bool negative, out byte[] buffer,
-                                      out SectorStatus sectorStatus) => throw new NotImplementedException();
-
-    /// <inheritdoc />
-    public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus) => throw new NotImplementedException();
-
-    /// <inheritdoc />
-    public ErrorNumber ReadSectorsLong(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                       out SectorStatus[] sectorStatus) => throw new NotImplementedException();
-
-    /// <inheritdoc />
-    public ErrorNumber ReadSectorsTag(ulong      sectorAddress, bool negative, uint length, SectorTagType tag,
-                                      out byte[] buffer) => throw new NotImplementedException();
-
-    /// <inheritdoc />
-    public ErrorNumber ReadSectorTag(ulong sectorAddress, bool negative, SectorTagType tag, out byte[] buffer) =>
-        throw new NotImplementedException();
-
 #endregion
 
     StreamCapture StreamCaptureAtIndex(uint head, ushort track, byte subTrack, uint captureIndex)
@@ -635,7 +611,12 @@ public sealed partial class A2R
         if(_a2RCaptures is { Count: > 0 })
         {
             // Group captures by head/track/subtrack to assign capture indices
-            var grouped = _a2RCaptures.GroupBy(c => new { c.head, c.track, c.subTrack })
+            var grouped = _a2RCaptures.GroupBy(c => new
+                                       {
+                                           c.head,
+                                           c.track,
+                                           c.subTrack
+                                       })
                                       .ToList();
 
             foreach(var group in grouped)

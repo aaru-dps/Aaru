@@ -353,62 +353,10 @@ public sealed partial class A2R
     }
 
     /// <inheritdoc />
-    public bool SetGeometry(uint cylinders, uint heads, uint sectorsPerTrack) => true;
-
-    /// <inheritdoc />
-    public bool WriteSectorTag(byte[] data, ulong sectorAddress, bool negative, SectorTagType tag) => false;
-
-    /// <inheritdoc />
-    public bool WriteSectorsTag(byte[] data, ulong sectorAddress, bool negative, uint length, SectorTagType tag) =>
-        false;
-
-    /// <inheritdoc />
     public bool SetDumpHardware(List<DumpHardware> dumpHardware) => false;
 
     /// <inheritdoc />
     public bool SetMetadata(Metadata metadata) => false;
-
-    /// <inheritdoc />
-    public bool WriteMediaTag(byte[] data, MediaTagType tag)
-    {
-        if(!SupportedMediaTags.Contains(tag))
-        {
-            ErrorMessage = $"Tried to write unsupported media tag {tag}.";
-
-            return false;
-        }
-
-        _mediaTags ??= [];
-
-        if(_mediaTags.ContainsKey(tag)) _mediaTags.Remove(tag);
-
-        _mediaTags.Add(tag, data);
-
-        // If this is the write protection tag, update the INFO chunk value
-        if(tag == MediaTagType.Floppy_WriteProtection)
-        {
-            // Boolean value: non-zero byte = true (write protected), 0 = false (not write protected)
-            _infoChunkV3.writeProtected = data is { Length: > 0 } && data[0] != 0 ? (byte)1 : (byte)0;
-        }
-
-        return true;
-    }
-
-    /// <inheritdoc />
-    public bool WriteSector(byte[] data, ulong sectorAddress, bool negative, SectorStatus sectorStatus) =>
-        throw new NotImplementedException();
-
-    /// <inheritdoc />
-    public bool WriteSectorLong(byte[] data, ulong sectorAddress, bool negative, SectorStatus sectorStatus) =>
-        throw new NotImplementedException();
-
-    /// <inheritdoc />
-    public bool WriteSectors(byte[]         data, ulong sectorAddress, bool negative, uint length,
-                             SectorStatus[] sectorStatus) => throw new NotImplementedException();
-
-    /// <inheritdoc />
-    public bool WriteSectorsLong(byte[]         data, ulong sectorAddress, bool negative, uint length,
-                                 SectorStatus[] sectorStatus) => throw new NotImplementedException();
 
 #endregion
 
