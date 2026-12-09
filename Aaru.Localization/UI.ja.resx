@@ -6523,6 +6523,15 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Conversion_loss_0_flux_captures" xml:space="preserve">
         <value>{0} フラックスキャプチャ</value>
     </data>
+    <data name="Conversion_loss_0_flux_captures_only_contents" xml:space="preserve">
+        <value>{0} フラックスキャプチャ (入力イメージの全内容)</value>
+    </data>
+    <data name="Conversion_loss_all_contents" xml:space="preserve">
+        <value>イメージの全内容 (出力フォーマットはセクターもフラックスキャプチャも保存できません)</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
+        <value>[olive]出力フォーマットはセクターを保存できません。フラックスキャプチャのみ変換します。[/]</value>
+    </data>
     <data name="Conversion_loss_metadata" xml:space="preserve">
         <value>Aaru メタデータ</value>
     </data>

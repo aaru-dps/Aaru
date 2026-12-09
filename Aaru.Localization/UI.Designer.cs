@@ -12900,6 +12900,24 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Conversion_loss_0_flux_captures_only_contents {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_flux_captures_only_contents", resourceCulture);
+            }
+        }
+        
+        public static string Conversion_loss_all_contents {
+            get {
+                return ResourceManager.GetString("Conversion_loss_all_contents", resourceCulture);
+            }
+        }
+        
+        public static string Output_format_cannot_store_sectors_only_flux_captures_will_be_converted {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_sectors_only_flux_captures_will_be_converted", resourceCulture);
+            }
+        }
+        
         public static string Conversion_loss_metadata {
             get {
                 return ResourceManager.GetString("Conversion_loss_metadata", resourceCulture);

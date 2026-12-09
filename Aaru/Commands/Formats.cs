@@ -428,12 +428,12 @@ sealed class FormatsCommand : Command<FormatsCommand.Settings>
             return (int)ErrorNumber.CannotOpenFile;
         }
 
-        IMediaImage inputFormat = null;
+        IBaseImage inputFormat = null;
 
         Core.Spectre.ProgressSingleSpinner(ctx =>
         {
             ctx.AddTask(UI.Identifying_image_format).IsIndeterminate();
-            inputFormat = ImageFormat.Detect(inputFilter) as IMediaImage;
+            inputFormat = ImageFormat.Detect(inputFilter);
         });
 
         if(inputFormat == null)

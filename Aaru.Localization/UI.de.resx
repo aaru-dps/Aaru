@@ -6531,6 +6531,15 @@ Möchten Sie fortfahren?</value>
     <data name="Conversion_loss_0_flux_captures" xml:space="preserve">
         <value>{0} Flux-Aufnahmen</value>
     </data>
+    <data name="Conversion_loss_0_flux_captures_only_contents" xml:space="preserve">
+        <value>{0} Flux-Aufnahmen, der gesamte Inhalt des Eingabe-Images</value>
+    </data>
+    <data name="Conversion_loss_all_contents" xml:space="preserve">
+        <value>Der gesamte Inhalt des Images, das Ausgabeformat kann weder seine Sektoren noch seine Flux-Aufnahmen speichern</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
+        <value>[olive]Ausgabeformat kann keine Sektoren speichern, nur Flux-Aufnahmen werden konvertiert.[/]</value>
+    </data>
     <data name="Conversion_loss_metadata" xml:space="preserve">
         <value>Aaru-Metadaten</value>
     </data>

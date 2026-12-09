@@ -6533,6 +6533,15 @@ Voulez-vous continuer ?</value>
     <data name="Conversion_loss_0_flux_captures" xml:space="preserve">
         <value>{0} captures de flux</value>
     </data>
+    <data name="Conversion_loss_0_flux_captures_only_contents" xml:space="preserve">
+        <value>{0} captures de flux, tout ce que contient l'image d'entrée</value>
+    </data>
+    <data name="Conversion_loss_all_contents" xml:space="preserve">
+        <value>Tout le contenu de l'image, le format de sortie ne peut stocker ni ses secteurs ni ses captures de flux</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
+        <value>[olive]Le format de sortie ne peut pas stocker de secteurs, seules les captures de flux seront converties.[/]</value>
+    </data>
     <data name="Conversion_loss_metadata" xml:space="preserve">
         <value>Métadonnées Aaru</value>
     </data>

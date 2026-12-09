@@ -6446,6 +6446,15 @@ Probadores:
     <data name="Conversion_loss_0_flux_captures" xml:space="preserve">
         <value>{0} capturas de flujo</value>
     </data>
+    <data name="Conversion_loss_0_flux_captures_only_contents" xml:space="preserve">
+        <value>{0} capturas de flujo, todo lo que contiene la imagen de entrada</value>
+    </data>
+    <data name="Conversion_loss_all_contents" xml:space="preserve">
+        <value>Todo el contenido de la imagen, el formato de salida no puede almacenar ni sus sectores ni sus capturas de flujo</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
+        <value>[olive]El formato de salida no puede almacenar sectores, sólo se convertirán las capturas de flujo.[/]</value>
+    </data>
     <data name="Conversion_loss_metadata" xml:space="preserve">
         <value>Metadatos de Aaru</value>
     </data>

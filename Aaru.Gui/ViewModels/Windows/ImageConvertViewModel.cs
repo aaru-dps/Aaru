@@ -305,7 +305,7 @@ public sealed partial class ImageConvertViewModel : ViewModelBase
         var warning = false;
         bool stopped = false;
 
-        if(plugin is not IWritableImage outputFormat)
+        if(plugin is not IBaseWritableImage outputFormat)
         {
             await MessageBoxManager
                  .GetMessageBoxStandard(UI.Title_Error, UI.Error_trying_to_find_selected_plugin, icon: Icon.Error)

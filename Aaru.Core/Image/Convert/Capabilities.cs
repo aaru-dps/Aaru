@@ -19,14 +19,14 @@ public partial class Convert
     {
         if(_aborted) return ErrorNumber.NoError;
 
-        List<ConversionLossItem> losses = ConversionLoss.Analyze(_inputImage,
-                                                                 _outputImage,
+        List<ConversionLossItem> losses = ConversionLoss.Analyze(_inputBase,
+                                                                 _outputBase,
                                                                  _mediaType,
                                                                  _negativeSectors,
                                                                  _overflowSectors,
-                                                                 _sidecar != null || _inputImage.AaruMetadata != null,
+                                                                 _sidecar != null || _inputBase.AaruMetadata != null,
                                                                  _resume                         != null ||
-                                                                 _inputImage.DumpHardware?.Count > 0);
+                                                                 _inputBase.DumpHardware?.Count > 0);
 
         if(losses.Count == 0) return ErrorNumber.NoError;
 

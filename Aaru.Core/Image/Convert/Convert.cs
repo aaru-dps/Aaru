@@ -35,6 +35,8 @@ public partial class Convert
     readonly bool                                        _force;
     readonly bool                                        _generateSubchannels;
     readonly (uint cylinders, uint heads, uint sectors)? _geometryValues;
+    readonly IBaseImage                                  _inputBase;
+    readonly IFluxImage                                  _inputFlux;
     readonly IMediaImage                                 _inputImage;
     readonly string                                      _inputPath;
     readonly int                                         _lastMediaSequence;
@@ -47,6 +49,8 @@ public partial class Convert
     readonly string                                      _mediaTitle;
     readonly MediaType                                   _mediaType;
     uint                                                 _negativeSectors;
+    readonly IBaseWritableImage                          _outputBase;
+    readonly IWritableFluxImage                          _outputFlux;
     readonly IWritableImage                              _outputImage;
     readonly string                                      _outputPath;
     uint                                                 _overflowSectors;
@@ -58,7 +62,7 @@ public partial class Convert
     volatile bool                                        _aborted;
 
     // TODO: Abort
-    public Convert(IMediaImage inputImage, IWritableImage outputImage, MediaType mediaType, bool force,
+    public Convert(IBaseImage inputImage, IBaseWritableImage outputImage, MediaType mediaType, bool force,
                    string outputPath, Dictionary<string, string> parsedOptions, uint negativeSectors,
                    uint overflowSectors, string comments, string creator, string driveFirmwareRevision,
                    string driveManufacturer, string driveModel, string driveSerialNumber, int lastMediaSequence,
@@ -69,8 +73,12 @@ public partial class Convert
                    Metadata sidecar, bool bypassPs3Decryption, bool bypassWiiuDecryption, bool bypassWiiDecryption,
                    string inputPath, int errorRecovery)
     {
-        _inputImage            = inputImage;
-        _outputImage           = outputImage;
+        _inputBase             = inputImage;
+        _inputImage            = inputImage as IMediaImage;
+        _inputFlux             = inputImage as IFluxImage;
+        _outputBase            = outputImage;
+        _outputImage           = outputImage as IWritableImage;
+        _outputFlux            = outputImage as IWritableFluxImage;
         _mediaType             = mediaType;
         _force                 = force;
         _outputPath            = outputPath;
@@ -116,42 +124,65 @@ public partial class Convert
 
     public ErrorNumber Start()
     {
-        // Find everything the conversion would lose, stopping unless forced
+        // Find everything the conversion would lose, stopping unless forced.
+        // This also stops when nothing in the input image can be stored in the output format.
         ErrorNumber errno = ValidateConversionLosses();
 
         if(errno != ErrorNumber.NoError) return errno;
 
-        // Decide if sectors are converted with their tags
-        ChooseSectorForm(out bool useLong);
+        // Sectors are only converted between sector images, and flux captures only between flux images
+        bool convertSectors = ConversionLoss.ConvertsSectors(_inputBase, _outputBase);
+        bool convertFlux    = ConversionLoss.ConvertsFlux(ConversionLoss.CountFluxCaptures(_inputBase), _outputBase);
 
-        // Setup tape image support if needed
-        var inputTape  = _inputImage as ITapeImage;
-        var outputTape = _outputImage as IWritableTapeImage;
+        if(_inputImage != null && !convertSectors)
+        {
+            ErrorMessage?.Invoke(UI.Output_format_cannot_store_sectors_only_flux_captures_will_be_converted);
 
-        var ret = false;
+            _negativeSectors = 0;
+            _overflowSectors = 0;
+        }
 
-        errno = SetupTapeImage(inputTape, outputTape);
+        bool                 useLong          = false;
+        ITapeImage           inputTape        = null;
+        IWritableTapeImage   outputTape       = null;
+        bool                 isPs3Conversion  = false;
+        bool                 isWiiuConversion = false;
+        bool                 isNgcwConversion = false;
+        List<TwinSectorInfo> twinSectors      = [];
 
-        if(errno != ErrorNumber.NoError) return errno;
+        bool ret = false;
 
-        // Determine if PS3 conversion path should be active
-        bool isPs3Conversion = _outputImage is AaruFormat                        &&
-                               _mediaType is MediaType.PS3BD or MediaType.PS3DVD &&
-                               !_bypassPs3Decryption;
+        if(convertSectors)
+        {
+            // Decide if sectors are converted with their tags
+            ChooseSectorForm(out useLong);
 
-        // Determine if Wii U conversion path should be active
-        bool isWiiuConversion = _outputImage is AaruFormat && _mediaType == MediaType.WUOD && !_bypassWiiuDecryption;
+            // Setup tape image support if needed
+            inputTape  = _inputImage as ITapeImage;
+            outputTape = _outputImage as IWritableTapeImage;
 
-        // Determine if GameCube/Wii conversion path should be active
-        bool isNgcwConversion = _outputImage is AaruFormat                   &&
-                                _mediaType is MediaType.GOD or MediaType.WOD &&
-                                !(_mediaType == MediaType.WOD && _bypassWiiDecryption);
+            errno = SetupTapeImage(inputTape, outputTape);
 
-        // Twin sectors are only kept when the output format can store them and the sectors are copied as they are
-        errno = GetTwinSectors(!isPs3Conversion && !isWiiuConversion && !isNgcwConversion,
-                               out List<TwinSectorInfo> twinSectors);
+            if(errno != ErrorNumber.NoError) return errno;
 
-        if(errno != ErrorNumber.NoError) return errno;
+            // Determine if PS3 conversion path should be active
+            isPs3Conversion = _outputImage is AaruFormat                        &&
+                              _mediaType is MediaType.PS3BD or MediaType.PS3DVD &&
+                              !_bypassPs3Decryption;
+
+            // Determine if Wii U conversion path should be active
+            isWiiuConversion = _outputImage is AaruFormat && _mediaType == MediaType.WUOD && !_bypassWiiuDecryption;
+
+            // Determine if GameCube/Wii conversion path should be active
+            isNgcwConversion = _outputImage is AaruFormat                   &&
+                               _mediaType is MediaType.GOD or MediaType.WOD &&
+                               !(_mediaType == MediaType.WOD && _bypassWiiDecryption);
+
+            // Twin sectors are only kept when the output format can store them and the sectors are copied as they are
+            errno = GetTwinSectors(!isPs3Conversion && !isWiiuConversion && !isNgcwConversion, out twinSectors);
+
+            if(errno != ErrorNumber.NoError) return errno;
+        }
 
         // Create the output image file with appropriate settings
         errno = CreateOutputImage();
@@ -164,8 +195,150 @@ public partial class Convert
         if(errno != ErrorNumber.NoError) return errno;
 
         // Prepare metadata and dump hardware information
-        Metadata           metadata     = _inputImage.AaruMetadata;
-        List<DumpHardware> dumpHardware = _inputImage.DumpHardware;
+        Metadata           metadata     = _inputBase.AaruMetadata;
+        List<DumpHardware> dumpHardware = _inputBase.DumpHardware;
+
+        if(convertSectors)
+        {
+            errno = ConvertSectorContents(useLong,
+                                          inputTape,
+                                          outputTape,
+                                          isPs3Conversion,
+                                          isWiiuConversion,
+                                          isNgcwConversion,
+                                          twinSectors);
+
+            if(errno != ErrorNumber.NoError) return errno;
+        }
+
+        if(convertFlux && !_aborted)
+        {
+            errno = ConvertFlux(_inputFlux, _outputFlux);
+
+            if(errno != ErrorNumber.NoError) return errno;
+        }
+
+        if((_resume != null || dumpHardware != null) && !_aborted)
+        {
+            InitProgress?.Invoke();
+
+            PulseProgress?.Invoke(UI.Writing_dump_hardware_list);
+
+            if(_resume != null)
+                ret                           = _outputBase.SetDumpHardware(_resume.Tries);
+            else if(dumpHardware != null) ret = _outputBase.SetDumpHardware(dumpHardware);
+
+            if(ret)
+                UpdateStatus?.Invoke(UI.Written_dump_hardware_list_to_output_image);
+            else if(_outputBase.Capabilities.HasFlag(WritableImageCapabilities.CanStoreDumpHardware))
+                ErrorMessage?.Invoke(UI.Output_format_did_not_store_dump_hardware_list);
+
+            EndProgress?.Invoke();
+        }
+
+        ret = false;
+
+        if((_sidecar != null || metadata != null) && !_aborted)
+        {
+            InitProgress?.Invoke();
+            PulseProgress?.Invoke(UI.Writing_metadata);
+
+            if(_sidecar != null)
+                ret                       = _outputBase.SetMetadata(_sidecar);
+            else if(metadata != null) ret = _outputBase.SetMetadata(metadata);
+
+            if(ret)
+                UpdateStatus?.Invoke(UI.Written_Aaru_Metadata_to_output_image);
+            else if(_outputBase.Capabilities.HasFlag(WritableImageCapabilities.CanStoreAaruMetadata))
+                ErrorMessage?.Invoke(UI.Output_format_did_not_store_Aaru_Metadata);
+
+            EndProgress?.Invoke();
+        }
+
+        if(_aborted)
+        {
+            UpdateStatus?.Invoke(Localization.Core.Operation_aborted_by_user);
+            UpdateStatus?.Invoke(UI.Operation_canceled_the_output_file_is_not_correct);
+
+            return ErrorNumber.Canceled;
+        }
+
+        // After all metadata has been copied, enrich title/part number from PS3 sources if still missing
+        if(isPs3Conversion) EnrichPs3TitleAndPartNumber();
+
+        // After all metadata has been copied, enrich product code and disc number from Wii U disc header
+        if(isWiiuConversion) EnrichWiiuMetadata();
+
+        // After all metadata has been copied, enrich title/part number from GameCube/Wii disc header
+        if(isNgcwConversion) EnrichNgcwMetadata();
+
+        var closed = false;
+
+        InitProgress?.Invoke();
+        PulseProgress?.Invoke(UI.Closing_output_image);
+        closed = _outputBase.Close();
+        EndProgress?.Invoke();
+
+        if(!closed)
+        {
+            StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_closing_output_image_Contents_are_not_correct,
+                                                       _outputBase.ErrorMessage));
+
+            return ErrorNumber.WriteError;
+        }
+
+        UpdateStatus?.Invoke(UI.Conversion_done);
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>Event raised when the progress bar is no longer needed</summary>
+    public event EndProgressHandler EndProgress;
+
+    /// <summary>Event raised when a progress bar is needed</summary>
+    public event InitProgressHandler InitProgress;
+
+    /// <summary>Event raised to report status updates</summary>
+    public event UpdateStatusHandler UpdateStatus;
+
+    /// <summary>Event raised to report a non-fatal error</summary>
+    public event ErrorMessageHandler ErrorMessage;
+
+    /// <summary>Event raised to report a fatal error that stops the dumping operation and should call user's attention</summary>
+    public event ErrorMessageHandler StoppingErrorMessage;
+
+    /// <summary>Event raised to update the values of a determinate progress bar</summary>
+    public event UpdateProgressHandler UpdateProgress;
+
+    /// <summary>Event raised to update the status of an indeterminate progress bar</summary>
+    public event PulseProgressHandler PulseProgress;
+
+    /// <summary>Event raised when the progress bar is no longer needed</summary>
+    public event EndProgressHandler2 EndProgress2;
+
+    /// <summary>Event raised when a progress bar is needed</summary>
+    public event InitProgressHandler2 InitProgress2;
+
+    /// <summary>Event raised to update the values of a determinate progress bar</summary>
+    public event UpdateProgressHandler2 UpdateProgress2;
+
+    /// <summary>
+    ///     Converts the sectors of the input image, with their media tags, sector tags, tape layout, negative, overflow
+    ///     and twin sectors
+    /// </summary>
+    /// <param name="useLong">Convert sectors in long form</param>
+    /// <param name="inputTape">Input image as a tape image, if it is one</param>
+    /// <param name="outputTape">Output image as a writable tape image, if it is one</param>
+    /// <param name="isPs3Conversion">Sectors are decrypted as a PlayStation 3 disc</param>
+    /// <param name="isWiiuConversion">Sectors are decrypted as a Wii U disc</param>
+    /// <param name="isNgcwConversion">Sectors are decrypted as a GameCube or Wii disc</param>
+    /// <param name="twinSectors">Twin sectors to convert</param>
+    /// <returns>Error if the conversion cannot continue</returns>
+    ErrorNumber ConvertSectorContents(bool useLong, ITapeImage inputTape, IWritableTapeImage outputTape,
+                                      bool isPs3Conversion, bool isWiiuConversion, bool isNgcwConversion,
+                                      List<TwinSectorInfo> twinSectors)
+    {
+        ErrorNumber errno;
 
         // Inject PS3-specific media tags before copying normal media tags
         if(isPs3Conversion)
@@ -296,13 +469,6 @@ public partial class Convert
 
             if(errno != ErrorNumber.NoError) return errno;
 
-            if(_inputImage is IFluxImage inputFlux && _outputImage is IWritableFluxImage outputFlux)
-            {
-                errno = ConvertFlux(inputFlux, outputFlux);
-
-                if(errno != ErrorNumber.NoError) return errno;
-            }
-
             if(inputTape != null && outputTape != null && inputTape.IsTape)
             {
                 InitProgress?.Invoke();
@@ -364,111 +530,8 @@ public partial class Convert
                                                                 _inputImage.Info.Sectors + _overflowSectors)
                                               .ToList());
 
-        if(errno != ErrorNumber.NoError) return errno;
-
-        if((_resume != null || dumpHardware != null) && !_aborted)
-        {
-            InitProgress?.Invoke();
-
-            PulseProgress?.Invoke(UI.Writing_dump_hardware_list);
-
-            if(_resume != null)
-                ret                           = _outputImage.SetDumpHardware(_resume.Tries);
-            else if(dumpHardware != null) ret = _outputImage.SetDumpHardware(dumpHardware);
-
-            if(ret)
-                UpdateStatus?.Invoke(UI.Written_dump_hardware_list_to_output_image);
-            else if(_outputImage.Capabilities.HasFlag(WritableImageCapabilities.CanStoreDumpHardware))
-                ErrorMessage?.Invoke(UI.Output_format_did_not_store_dump_hardware_list);
-
-            EndProgress?.Invoke();
-        }
-
-        ret = false;
-
-        if((_sidecar != null || metadata != null) && !_aborted)
-        {
-            InitProgress?.Invoke();
-            PulseProgress?.Invoke(UI.Writing_metadata);
-
-            if(_sidecar != null)
-                ret                       = _outputImage.SetMetadata(_sidecar);
-            else if(metadata != null) ret = _outputImage.SetMetadata(metadata);
-
-            if(ret)
-                UpdateStatus?.Invoke(UI.Written_Aaru_Metadata_to_output_image);
-            else if(_outputImage.Capabilities.HasFlag(WritableImageCapabilities.CanStoreAaruMetadata))
-                ErrorMessage?.Invoke(UI.Output_format_did_not_store_Aaru_Metadata);
-
-            EndProgress?.Invoke();
-        }
-
-        if(_aborted)
-        {
-            UpdateStatus?.Invoke(Localization.Core.Operation_aborted_by_user);
-            UpdateStatus?.Invoke(UI.Operation_canceled_the_output_file_is_not_correct);
-
-            return ErrorNumber.Canceled;
-        }
-
-        // After all metadata has been copied, enrich title/part number from PS3 sources if still missing
-        if(isPs3Conversion) EnrichPs3TitleAndPartNumber();
-
-        // After all metadata has been copied, enrich product code and disc number from Wii U disc header
-        if(isWiiuConversion) EnrichWiiuMetadata();
-
-        // After all metadata has been copied, enrich title/part number from GameCube/Wii disc header
-        if(isNgcwConversion) EnrichNgcwMetadata();
-
-        var closed = false;
-
-        InitProgress?.Invoke();
-        PulseProgress?.Invoke(UI.Closing_output_image);
-        closed = _outputImage.Close();
-        EndProgress?.Invoke();
-
-        if(!closed)
-        {
-            StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_closing_output_image_Contents_are_not_correct,
-                                                       _outputImage.ErrorMessage));
-
-            return ErrorNumber.WriteError;
-        }
-
-        UpdateStatus?.Invoke(UI.Conversion_done);
-
-        return ErrorNumber.NoError;
+        return errno;
     }
-
-    /// <summary>Event raised when the progress bar is no longer needed</summary>
-    public event EndProgressHandler EndProgress;
-
-    /// <summary>Event raised when a progress bar is needed</summary>
-    public event InitProgressHandler InitProgress;
-
-    /// <summary>Event raised to report status updates</summary>
-    public event UpdateStatusHandler UpdateStatus;
-
-    /// <summary>Event raised to report a non-fatal error</summary>
-    public event ErrorMessageHandler ErrorMessage;
-
-    /// <summary>Event raised to report a fatal error that stops the dumping operation and should call user's attention</summary>
-    public event ErrorMessageHandler StoppingErrorMessage;
-
-    /// <summary>Event raised to update the values of a determinate progress bar</summary>
-    public event UpdateProgressHandler UpdateProgress;
-
-    /// <summary>Event raised to update the status of an indeterminate progress bar</summary>
-    public event PulseProgressHandler PulseProgress;
-
-    /// <summary>Event raised when the progress bar is no longer needed</summary>
-    public event EndProgressHandler2 EndProgress2;
-
-    /// <summary>Event raised when a progress bar is needed</summary>
-    public event InitProgressHandler2 InitProgress2;
-
-    /// <summary>Event raised to update the values of a determinate progress bar</summary>
-    public event UpdateProgressHandler2 UpdateProgress2;
 
     public void Abort()
     {

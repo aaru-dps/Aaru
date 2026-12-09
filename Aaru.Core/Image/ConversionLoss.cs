@@ -73,6 +73,8 @@ public enum ConversionLossKind
     Tape,
     /// <summary>Flux captures</summary>
     Flux,
+    /// <summary>All the image contents, the output format can store neither its sectors nor its flux captures</summary>
+    Contents,
     /// <summary>Aaru Metadata</summary>
     AaruMetadata,
     /// <summary>List of hardware used to dump the media</summary>
@@ -104,6 +106,44 @@ public readonly struct ConversionLossItem
 /// <summary>Finds what information would be lost converting an image to a format</summary>
 public static class ConversionLoss
 {
+    /// <summary>Gets how many flux captures an image contains</summary>
+    /// <param name="image">Opened image</param>
+    /// <returns>Number of flux captures, 0 if the image is not a flux image or has none</returns>
+    public static int CountFluxCaptures(IBaseImage image)
+    {
+        if(image is not IFluxImage flux) return 0;
+
+        if(flux.GetAllFluxCaptures(out List<FluxCapture> captures) != ErrorNumber.NoError) return 0;
+
+        return captures?.Count ?? 0;
+    }
+
+    /// <summary>Whether an image only contains flux captures, without any sectors</summary>
+    /// <param name="image">Image</param>
+    /// <returns><c>true</c> if the image is a flux image and not a sector image</returns>
+    public static bool IsFluxOnly(IBaseImage image)
+    {
+        return image is IFluxImage and not IMediaImage;
+    }
+
+    /// <summary>Whether sectors are converted, as the input has them and the output format can store them</summary>
+    /// <param name="input">Input image</param>
+    /// <param name="output">Output format</param>
+    /// <returns><c>true</c> if sectors are converted</returns>
+    public static bool ConvertsSectors(IBaseImage input, IBaseWritableImage output)
+    {
+        return input is IMediaImage && output is IWritableImage;
+    }
+
+    /// <summary>Whether flux captures are converted, as the input has them and the output can store them</summary>
+    /// <param name="fluxCaptures">Number of flux captures in the input image</param>
+    /// <param name="output">Output format</param>
+    /// <returns><c>true</c> if flux captures are converted</returns>
+    public static bool ConvertsFlux(int fluxCaptures, IBaseWritableImage output)
+    {
+        return fluxCaptures > 0 && output is IWritableFluxImage;
+    }
+
     /// <summary>Gets everything that would be lost converting an image to the given format</summary>
     /// <param name="input">Opened input image</param>
     /// <param name="output">Output format, does not need to be opened</param>
@@ -113,17 +153,63 @@ public static class ConversionLoss
     /// <param name="hasMetadata">Aaru Metadata will be written, from the input image or given by the user</param>
     /// <param name="hasDumpHardware">Dump hardware will be written, from the input image or given by the user</param>
     /// <returns>Everything that would be lost, empty if nothing</returns>
-    public static List<ConversionLossItem> Analyze(IMediaImage input, IBaseWritableImage output, MediaType mediaType,
+    public static List<ConversionLossItem> Analyze(IBaseImage input, IBaseWritableImage output, MediaType mediaType,
                                                    uint negativeSectors, uint overflowSectors, bool hasMetadata,
                                                    bool hasDumpHardware)
     {
         List<ConversionLossItem> losses = [];
+
+        int fluxCaptures = CountFluxCaptures(input);
+
+        // An image with nothing but flux captures cannot become anything else
+        if(IsFluxOnly(input) && output is not IWritableFluxImage)
+        {
+            losses.Add(new ConversionLossItem(ConversionLossKind.Flux,
+                                              string.Format(UI.Conversion_loss_0_flux_captures_only_contents,
+                                                            fluxCaptures),
+                                              true));
+
+            return losses;
+        }
+
+        bool convertsSectors = ConvertsSectors(input, output);
+
+        if(!convertsSectors && !ConvertsFlux(fluxCaptures, output))
+        {
+            losses.Add(new ConversionLossItem(ConversionLossKind.Contents, UI.Conversion_loss_all_contents, true));
+
+            return losses;
+        }
 
         if(output.SupportedMediaTypes?.Contains(mediaType) != true)
             losses.Add(new ConversionLossItem(ConversionLossKind.MediaType,
                                               string.Format(UI.Conversion_loss_media_type_0, mediaType),
                                               true));
 
+        // Sectors the output format cannot store are reported once by the caller, not as losses
+        if(convertsSectors)
+            AnalyzeSectors((IMediaImage)input, output, mediaType, negativeSectors, overflowSectors, losses);
+
+        if(fluxCaptures > 0 && output is not IWritableFluxImage)
+            losses.Add(new ConversionLossItem(ConversionLossKind.Flux,
+                                              string.Format(UI.Conversion_loss_0_flux_captures, fluxCaptures),
+                                              false));
+
+        if(hasMetadata && !output.Capabilities.HasFlag(WritableImageCapabilities.CanStoreAaruMetadata))
+            losses.Add(new ConversionLossItem(ConversionLossKind.AaruMetadata, UI.Conversion_loss_metadata, false));
+
+        if(hasDumpHardware && !output.Capabilities.HasFlag(WritableImageCapabilities.CanStoreDumpHardware))
+            losses.Add(new ConversionLossItem(ConversionLossKind.DumpHardware,
+                                              UI.Conversion_loss_dump_hardware,
+                                              false));
+
+        return losses;
+    }
+
+    /// <summary>Gets what would be lost from the sectors of an image, when they are converted</summary>
+    static void AnalyzeSectors(IMediaImage input, IBaseWritableImage output, MediaType mediaType, uint negativeSectors,
+                               uint overflowSectors, List<ConversionLossItem> losses)
+    {
         List<MediaTagType>  supportedMediaTags  = output.SupportedMediaTags?.ToList()  ?? [];
         List<SectorTagType> supportedSectorTags = output.SupportedSectorTags?.ToList() ?? [];
 
@@ -171,24 +257,6 @@ public static class ConversionLoss
             losses.Add(new ConversionLossItem(ConversionLossKind.TwinSectors,
                                               string.Format(UI.Conversion_loss_0_twin_sectors, twins.Count),
                                               false));
-
-        if(input is IFluxImage inputFlux                                                     &&
-           output is not IWritableFluxImage                                                  &&
-           inputFlux.GetAllFluxCaptures(out List<FluxCapture> captures) == ErrorNumber.NoError &&
-           captures?.Count > 0)
-            losses.Add(new ConversionLossItem(ConversionLossKind.Flux,
-                                              string.Format(UI.Conversion_loss_0_flux_captures, captures.Count),
-                                              false));
-
-        if(hasMetadata && !output.Capabilities.HasFlag(WritableImageCapabilities.CanStoreAaruMetadata))
-            losses.Add(new ConversionLossItem(ConversionLossKind.AaruMetadata, UI.Conversion_loss_metadata, false));
-
-        if(hasDumpHardware && !output.Capabilities.HasFlag(WritableImageCapabilities.CanStoreDumpHardware))
-            losses.Add(new ConversionLossItem(ConversionLossKind.DumpHardware,
-                                              UI.Conversion_loss_dump_hardware,
-                                              false));
-
-        return losses;
     }
 
     /// <summary>Gets what would be lost from the tracks and sessions of an optical image</summary>

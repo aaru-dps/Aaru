@@ -19,15 +19,15 @@ public partial class Convert
         InitProgress?.Invoke();
         PulseProgress?.Invoke(UI.Invoke_Opening_image_file);
 
-        bool created = _outputImage.Create(_outputPath,
-                                           _mediaType,
-                                           _parsedOptions,
-                                           _inputImage.Info.Sectors,
-                                           _negativeSectors,
-                                           _overflowSectors,
-                                           _inputImage.Info.SectorSize);
+        bool created = _outputBase.Create(_outputPath,
+                                          _mediaType,
+                                          _parsedOptions,
+                                          _inputBase.Info.Sectors,
+                                          _negativeSectors,
+                                          _overflowSectors,
+                                          _inputBase.Info.SectorSize);
 
-        if(_outputImage is AaruFormat aif && _errorRecovery > 0) aif.SetErasureCodingAuto((byte)_errorRecovery);
+        if(_outputBase is AaruFormat aif && _errorRecovery > 0) aif.SetErasureCodingAuto((byte)_errorRecovery);
 
         EndProgress?.Invoke();
 
@@ -38,7 +38,7 @@ public partial class Convert
             return ErrorNumber.NoError;
         }
 
-        StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_creating_output_image, _outputImage.ErrorMessage));
+        StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_creating_output_image, _outputBase.ErrorMessage));
 
         return ErrorNumber.CannotCreateFormat;
     }

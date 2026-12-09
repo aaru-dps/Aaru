@@ -139,29 +139,19 @@ sealed class ConvertImageCommand : Command<ConvertImageCommand.Settings>
 
         // Identify input image format
         PluginRegister plugins     = PluginRegister.Singleton;
-        IMediaImage    inputFormat = null;
-        IBaseImage     baseImage   = null;
+        IBaseImage     inputFormat = null;
 
         Core.Spectre.ProgressSingleSpinner(ctx =>
         {
             ctx.AddTask(UI.Identifying_image_format).IsIndeterminate();
-            baseImage   = ImageFormat.Detect(inputFilter);
-            inputFormat = baseImage as IMediaImage;
+            inputFormat = ImageFormat.Detect(inputFilter);
         });
 
-        if(baseImage == null)
+        if(inputFormat == null)
         {
             AaruLogging.WriteLine(UI.Input_image_format_not_identified);
 
             return (int)ErrorNumber.UnrecognizedFormat;
-        }
-
-        // TODO: Implement
-        if(inputFormat == null)
-        {
-            AaruLogging.WriteLine(UI.Command_not_yet_supported_for_this_image_type);
-
-            return (int)ErrorNumber.InvalidArgument;
         }
 
         if(settings.Verbose)
@@ -258,7 +248,7 @@ sealed class ConvertImageCommand : Command<ConvertImageCommand.Settings>
             AaruLogging.WriteLine(UI.Output_image_format_0, outputFormat.Name);
 
         var converter = new Convert(inputFormat,
-                                    outputFormat as IWritableImage,
+                                    outputFormat,
                                     mediaType,
                                     settings.Force,
                                     settings.OutputPath,
