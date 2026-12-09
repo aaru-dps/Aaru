@@ -307,8 +307,9 @@ public sealed partial class Crc64Context : IChecksum
             _nativeContext = crc64_init();
             _useNative     = _nativeContext != IntPtr.Zero;
         }
-        else
-            _table = GenerateTable(polynomial);
+
+        // Also needed when the native context could not be created
+        if(!_useNative) _table = GenerateTable(polynomial);
     }
 
 #region IChecksum Members
