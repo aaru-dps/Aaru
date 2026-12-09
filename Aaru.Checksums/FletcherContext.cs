@@ -528,13 +528,11 @@ public sealed partial class Fletcher16Context : IChecksum
             /* in case user likes doing a byte at a time, keep it fast */
             case 1:
             {
+                // Both sums can reach twice the modulus, so a single subtraction is not enough
                 sum1 += data[dataOff];
-
-                if(sum1 >= FLETCHER_MODULE) sum1 -= FLETCHER_MODULE;
-
+                sum1 %= FLETCHER_MODULE;
                 sum2 += sum1;
-
-                if(sum2 >= FLETCHER_MODULE) sum2 -= FLETCHER_MODULE;
+                sum2 %= FLETCHER_MODULE;
 
                 previousSum1 = (byte)(sum1 & 0xFF);
                 previousSum2 = (byte)(sum2 & 0xFF);
@@ -550,9 +548,8 @@ public sealed partial class Fletcher16Context : IChecksum
                     sum2 += sum1;
                 }
 
-                if(sum1 >= FLETCHER_MODULE) sum1 -= FLETCHER_MODULE;
-
-                sum2         %= FLETCHER_MODULE; /* only added so many FLETCHER_MODULE's */
+                sum1         %= FLETCHER_MODULE;
+                sum2         %= FLETCHER_MODULE;
                 previousSum1 =  (byte)(sum1 & 0xFF);
                 previousSum2 =  (byte)(sum2 & 0xFF);
 
