@@ -228,9 +228,14 @@ public sealed class CRC16CcittContext : Crc16Context
     /// <inheritdoc />
     public CRC16CcittContext() : base(CRC16CcittPoly, CRC16CcittSeed, _ccittCrc16Table, true) {}
 
-    public new string Name   => Localization.CRC16_CCITT_Name;
-    public new Guid   Id     => new("4C3BD0D5-24BD-4D45-BC19-A90A5AA5CC9D");
-    public new string Author => Authors.NataliaPortillo;
+    /// <inheritdoc />
+    public override string Name => Localization.CRC16_CCITT_Name;
+
+    /// <inheritdoc />
+    public override Guid Id => new("4C3BD0D5-24BD-4D45-BC19-A90A5AA5CC9D");
+
+    /// <inheritdoc />
+    public override string Author => Authors.NataliaPortillo;
 
     /// <summary>Gets the hash of a file</summary>
     /// <param name="filename">File path.</param>

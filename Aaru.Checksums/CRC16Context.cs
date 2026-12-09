@@ -512,13 +512,13 @@ public partial class Crc16Context : IChecksum
 #region IChecksum Members
 
     /// <inheritdoc />
-    public string Name => "Adler-32";
+    public virtual string Name => "CRC-16";
 
     /// <inheritdoc />
-    public Guid Id => new("D69CF1E7-4A7B-4605-9291-3A1BE4C2951F");
+    public virtual Guid Id => new("2C621F44-3483-46F1-825E-B83351B1C806");
 
     /// <inheritdoc />
-    public string Author => Authors.NataliaPortillo;
+    public virtual string Author => Authors.NataliaPortillo;
 
     /// <inheritdoc />
     /// <summary>Updates the hash with data.</summary>

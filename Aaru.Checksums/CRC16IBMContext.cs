@@ -229,9 +229,14 @@ public sealed class CRC16IbmContext : Crc16Context
     /// <inheritdoc />
     public CRC16IbmContext() : base(CRC16IbmPoly, CRC16IbmSeed, _ibmCrc16Table, false) {}
 
-    public new string Name   => Localization.CRC16_IBM_Name;
-    public new Guid   Id     => new("0470433E-0C78-4C37-8C9F-BD8E72340E78");
-    public new string Author => Authors.NataliaPortillo;
+    /// <inheritdoc />
+    public override string Name => Localization.CRC16_IBM_Name;
+
+    /// <inheritdoc />
+    public override Guid Id => new("0470433E-0C78-4C37-8C9F-BD8E72340E78");
+
+    /// <inheritdoc />
+    public override string Author => Authors.NataliaPortillo;
 
     /// <summary>Gets the hash of a file</summary>
     /// <param name="filename">File path.</param>
