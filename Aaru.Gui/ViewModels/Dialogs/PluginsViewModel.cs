@@ -56,6 +56,8 @@ public sealed class PluginsViewModel : ViewModelBase
         WritableImages       = [];
         FloppyImages         = [];
         WritableFloppyImages = [];
+        FluxImages           = [];
+        WritableFluxImages   = [];
         CloseCommand         = new RelayCommand(Close);
 
         // TODO: Takes too much time
@@ -152,7 +154,8 @@ public sealed class PluginsViewModel : ViewModelBase
 
         foreach(IBaseWritableImage writableImage in PluginRegister.Singleton.WritableImages.Values)
         {
-            if(writableImage is null) continue;
+            // Writable plugins that only write flux have their own section
+            if(writableImage is null || writableImage is IWritableFluxImage and not IWritableImage) continue;
 
             WritableImages.Add(new PluginModel
             {
@@ -160,6 +163,32 @@ public sealed class PluginsViewModel : ViewModelBase
                 Uuid    = writableImage.Id,
                 Version = Assembly.GetAssembly(writableImage.GetType())?.GetName().Version?.ToString(),
                 Author  = writableImage.Author
+            });
+        }
+
+        foreach(IFluxImage fluxImage in PluginRegister.Singleton.FluxImages.Values)
+        {
+            if(fluxImage is null or IWritableFluxImage) continue;
+
+            FluxImages.Add(new PluginModel
+            {
+                Name    = fluxImage.Name,
+                Uuid    = fluxImage.Id,
+                Version = Assembly.GetAssembly(fluxImage.GetType())?.GetName().Version?.ToString(),
+                Author  = fluxImage.Author
+            });
+        }
+
+        foreach(IWritableFluxImage writableFluxImage in PluginRegister.Singleton.WritableFluxImages.Values)
+        {
+            if(writableFluxImage is null) continue;
+
+            WritableFluxImages.Add(new PluginModel
+            {
+                Name    = writableFluxImage.Name,
+                Uuid    = writableFluxImage.Id,
+                Version = Assembly.GetAssembly(writableFluxImage.GetType())?.GetName().Version?.ToString(),
+                Author  = writableFluxImage.Author
             });
         }
     }
@@ -173,6 +202,8 @@ public sealed class PluginsViewModel : ViewModelBase
     public ObservableCollection<PluginModel> WritableImages       { get; }
     public ObservableCollection<PluginModel> FloppyImages         { get; }
     public ObservableCollection<PluginModel> WritableFloppyImages { get; }
+    public ObservableCollection<PluginModel> FluxImages           { get; }
+    public ObservableCollection<PluginModel> WritableFluxImages   { get; }
 
     void Close() => _view.Close();
 }

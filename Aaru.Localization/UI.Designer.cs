@@ -3741,6 +3741,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Title_Flux_images {
+            get {
+                return ResourceManager.GetString("Title_Flux_images", resourceCulture);
+            }
+        }
+        
         public static string Title_Floppy_images {
             get {
                 return ResourceManager.GetString("Title_Floppy_images", resourceCulture);

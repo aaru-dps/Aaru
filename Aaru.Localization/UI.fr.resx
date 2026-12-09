@@ -1929,6 +1929,9 @@ Testers:
     <data name="Title_Media_images" xml:space="preserve">
     <value>Images de médias</value>
   </data>
+    <data name="Title_Flux_images" xml:space="preserve">
+        <value>Images de flux</value>
+    </data>
     <data name="Title_Floppy_images" xml:space="preserve">
     <value>Images de disquette</value>
   </data>

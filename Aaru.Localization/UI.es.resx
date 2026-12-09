@@ -2595,6 +2595,9 @@ Probadores:
     <data name="Title_Media_images" xml:space="preserve">
     <value>Imágenes de medios</value>
   </data>
+    <data name="Title_Flux_images" xml:space="preserve">
+        <value>Imágenes de flujo</value>
+    </data>
     <data name="Title_Media_image_format" xml:space="preserve">
         <value>[slateblue1]Formato de imagen[/]</value>
     </data>

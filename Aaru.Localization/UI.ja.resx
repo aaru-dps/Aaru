@@ -1919,6 +1919,9 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Title_Media_images" xml:space="preserve">
     <value>メディアイメージ</value>
   </data>
+    <data name="Title_Flux_images" xml:space="preserve">
+        <value>フラックスイメージ</value>
+    </data>
     <data name="Title_Floppy_images" xml:space="preserve">
     <value>フロッピーイメージ</value>
   </data>
