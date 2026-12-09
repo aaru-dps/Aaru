@@ -79,7 +79,40 @@ public static class ImageFormat
                 }
             }
 
-            if(imageFormat != null) return imageFormat;
+            if(imageFormat != null)
+            {
+                transaction.Finish();
+
+                return imageFormat;
+            }
+
+            // Check flux plugins, those that also contain sectors have already been checked
+            foreach(IFluxImage imagePlugin in plugins.FluxImages.Values)
+            {
+                if(imagePlugin is null or IMediaImage) continue;
+
+                try
+                {
+                    AaruLogging.Debug(MODULE_NAME, Localization.Core.Trying_plugin_0, imagePlugin.Name);
+
+                    if(!imagePlugin.Identify(imageFilter)) continue;
+
+                    imageFormat = imagePlugin;
+
+                    break;
+                }
+                catch(Exception ex)
+                {
+                    SentrySdk.CaptureException(ex);
+                }
+            }
+
+            if(imageFormat != null)
+            {
+                transaction.Finish();
+
+                return imageFormat;
+            }
 
             // Check all but RAW plugin
             foreach(IByteAddressableImage imagePlugin in plugins.ByteAddressableImages.Values)
