@@ -1496,4 +1496,49 @@
     <data name="Uniplus_whole_disk" xml:space="preserve">
     <value>Filesystem using the entire disk</value>
   </data>
+    <data name="IBM_Boot_Manager" xml:space="preserve">
+    <value>IBM Boot Manager</value>
+  </data>
+    <data name="IBM_Boot_Manager_menu_entry_0" xml:space="preserve">
+    <value>IBM Boot Manager menu entry: {0}</value>
+  </data>
+    <data name="On_Boot_Manager_menu" xml:space="preserve">
+    <value>Partition is on the IBM Boot Manager menu.</value>
+  </data>
+    <data name="LVM_volume_0" xml:space="preserve">
+    <value>OS/2 LVM volume: {0}</value>
+  </data>
+    <data name="LVM_partition_0" xml:space="preserve">
+    <value>OS/2 LVM partition: {0}</value>
+  </data>
+    <data name="LVM_disk_name_0" xml:space="preserve">
+    <value>OS/2 LVM disk name: {0}</value>
+  </data>
+    <data name="Drive_letter_0" xml:space="preserve">
+    <value>Drive letter: {0}:</value>
+  </data>
+    <data name="Installable_volume" xml:space="preserve">
+    <value>Volume is marked as installable.</value>
+  </data>
+    <data name="Boot_Manager_version_0" xml:space="preserve">
+    <value>IBM Boot Manager version {0}</value>
+  </data>
+    <data name="Boot_Manager_timeout_0_seconds" xml:space="preserve">
+    <value>Boot Manager timeout: {0} seconds</value>
+  </data>
+    <data name="Boot_Manager_timer_disabled" xml:space="preserve">
+    <value>Boot Manager timer is disabled.</value>
+  </data>
+    <data name="Boot_Manager_advanced_mode" xml:space="preserve">
+    <value>Boot Manager menu is in advanced mode.</value>
+  </data>
+    <data name="Boot_Manager_normal_mode" xml:space="preserve">
+    <value>Boot Manager menu is in normal mode.</value>
+  </data>
+    <data name="Boot_Manager_default_entry_0" xml:space="preserve">
+    <value>Boot Manager default entry: {0}</value>
+  </data>
+    <data name="Boot_Manager_last_booted_0" xml:space="preserve">
+    <value>Boot Manager last booted entry: {0}</value>
+  </data>
 </root>

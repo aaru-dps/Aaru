@@ -46,7 +46,7 @@ namespace Aaru.Partitions;
 // TODO: Support AAP extensions
 /// <inheritdoc />
 /// <summary>Implements decoding of Intel/Microsoft Master Boot Record and extensions</summary>
-public sealed class MBR : IPartition
+public sealed partial class MBR : IPartition
 {
     const ulong GPT_MAGIC = 0x5452415020494645;
 
@@ -406,6 +406,10 @@ public sealed class MBR : IPartition
 
     static string DecodeMbrType(byte type) => _mbrTypes[type];
 
+    /// <summary>Checks if a partition type is an extended partition, containing a chain of EBRs</summary>
+    static bool IsExtended(byte type) =>
+        type is 0x05 or 0x0F or 0x15 or 0x1F or 0x85 or 0x91 or 0x9B or 0xC5 or 0xCF or 0xD5;
+
 #region Nested type: DiskManagerMasterBootRecord
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -431,7 +435,6 @@ public sealed class MBR : IPartition
 
 #region Nested type: ExtendedBootRecord
 
-    // TODO: IBM Boot Manager
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     readonly struct ExtendedBootRecord
     {
@@ -695,6 +698,28 @@ public sealed class MBR : IPartition
         else
             entries = mbr.entries;
 
+        var              annotations = new List<Os2Annotation>();
+        BootManagerData? bootManager = null;
+        LvmData?         mbrDlat     = null;
+
+        // IBM Boot Manager and OS/2 LVM only exist on 512 bytes per sector hard disks
+        bool decodeOs2 = imagePlugin.Info.MetadataMediaType != MetadataMediaType.OpticalDisc &&
+                         imagePlugin.Info.SectorSize        == OS2_SECTOR_SIZE;
+
+        if(decodeOs2)
+        {
+            ulong firstData = 0;
+
+            foreach(PartitionEntry e in entries)
+            {
+                if(e.type == 0 || e.lba_start == 0) continue;
+
+                if(firstData == 0 || e.lba_start < firstData) firstData = e.lba_start;
+            }
+
+            mbrDlat = FindDlat(imagePlugin, sectorOffset, firstData == 0 ? 0 : firstData + sectorOffset);
+        }
+
         foreach(PartitionEntry entry in entries)
         {
             var   startSector   = (byte)(entry.start_sector & 0x3F);
@@ -720,7 +745,7 @@ public sealed class MBR : IPartition
 
             valid &= entry.type != 0x00;
 
-            if(entry.type is 0x05 or 0x0F or 0x15 or 0x1F or 0x85 or 0x91 or 0x9B or 0xC5 or 0xCF or 0xD5)
+            if(IsExtended(entry.type))
             {
                 valid    = false;
                 extended = true; // Extended partition
@@ -819,6 +844,33 @@ public sealed class MBR : IPartition
                     counter++;
 
                     partitions.Add(part);
+
+                    if(decodeOs2)
+                    {
+                        var annotation = new Os2Annotation
+                        {
+                            Index       = partitions.Count - 1,
+                            Primary     = true,
+                            Head        = entry.start_head,
+                            Sector      = entry.start_sector,
+                            Cylinder    = entry.start_cylinder,
+                            Lvm         = FindLvmEntry(mbrDlat, lbaStart),
+                            LvmDiskName = mbrDlat?.DiskName
+                        };
+
+                        if(entry.type == BOOT_MANAGER_TYPE)
+                        {
+                            BootManagerData? bm = ReadBootManager(imagePlugin, part.Start);
+
+                            if(bm is not null)
+                            {
+                                bootManager              ??= bm;
+                                annotation.IsBootManager =   true;
+                            }
+                        }
+
+                        annotations.Add(annotation);
+                    }
                 }
             }
 
@@ -841,7 +893,29 @@ public sealed class MBR : IPartition
 
                 if(ebr.magic != MBR_MAGIC) break;
 
-                ulong nextStart = 0;
+                ulong    nextStart        = 0;
+                LvmData? ebrDlat          = null;
+                string   ebrAlias         = null;
+                var      ebrBootCodeEmpty = false;
+
+                if(decodeOs2)
+                {
+                    ebrAlias         = DecodeEbrAlias(sector);
+                    ebrBootCodeEmpty = IsEbrBootCodeEmpty(sector);
+
+                    ulong firstData = 0;
+
+                    foreach(PartitionEntry e in ebr.entries)
+                    {
+                        if(e.type == 0 || IsExtended(e.type) || e.lba_start == 0) continue;
+
+                        firstData = lbaStart + e.lba_start + sectorOffset;
+
+                        break;
+                    }
+
+                    ebrDlat = FindDlat(imagePlugin, lbaStart + sectorOffset, firstData);
+                }
 
                 foreach(PartitionEntry ebrEntry in ebr.entries)
                 {
@@ -903,7 +977,7 @@ public sealed class MBR : IPartition
                     AaruLogging.Debug(MODULE_NAME, "ext_start {0}",   extStart);
                     AaruLogging.Debug(MODULE_NAME, "ext_sectors {0}", extSectors);
 
-                    if(ebrEntry.type is 0x05 or 0x0F or 0x15 or 0x1F or 0x85 or 0x91 or 0x9B or 0xC5 or 0xCF or 0xD5)
+                    if(IsExtended(ebrEntry.type))
                     {
                         extValid  = false;
                         nextStart = chainStart + extStart;
@@ -953,6 +1027,17 @@ public sealed class MBR : IPartition
                     counter++;
 
                     partitions.Add(part);
+
+                    if(!decodeOs2) continue;
+
+                    annotations.Add(new Os2Annotation
+                    {
+                        Index            = partitions.Count - 1,
+                        EbrAlias         = ebrAlias,
+                        EbrBootCodeEmpty = ebrBootCodeEmpty,
+                        Lvm              = FindLvmEntry(ebrDlat, extStart),
+                        LvmDiskName      = ebrDlat?.DiskName
+                    });
                 }
 
                 AaruLogging.Debug(MODULE_NAME, "next_start {0}", nextStart);
@@ -961,6 +1046,8 @@ public sealed class MBR : IPartition
                 lbaStart           =  nextStart;
             }
         }
+
+        ApplyOs2Annotations(partitions, annotations, bootManager);
 
         // An empty MBR may exist, NeXT creates one and then hardcodes its disklabel
         return partitions.Count != 0;

@@ -1489,4 +1489,49 @@
     <data name="Uniplus_whole_disk" xml:space="preserve">
     <value>Sistema de archivos que usa el disco entero</value>
   </data>
+    <data name="IBM_Boot_Manager" xml:space="preserve">
+    <value>Gestor de arranque de IBM</value>
+  </data>
+    <data name="IBM_Boot_Manager_menu_entry_0" xml:space="preserve">
+    <value>Entrada en el menú del gestor de arranque de IBM: {0}</value>
+  </data>
+    <data name="On_Boot_Manager_menu" xml:space="preserve">
+    <value>La partición está en el menú del gestor de arranque de IBM.</value>
+  </data>
+    <data name="LVM_volume_0" xml:space="preserve">
+    <value>Volumen LVM de OS/2: {0}</value>
+  </data>
+    <data name="LVM_partition_0" xml:space="preserve">
+    <value>Partición LVM de OS/2: {0}</value>
+  </data>
+    <data name="LVM_disk_name_0" xml:space="preserve">
+    <value>Nombre del disco LVM de OS/2: {0}</value>
+  </data>
+    <data name="Drive_letter_0" xml:space="preserve">
+    <value>Letra de unidad: {0}:</value>
+  </data>
+    <data name="Installable_volume" xml:space="preserve">
+    <value>El volumen está marcado como instalable.</value>
+  </data>
+    <data name="Boot_Manager_version_0" xml:space="preserve">
+    <value>Gestor de arranque de IBM versión {0}</value>
+  </data>
+    <data name="Boot_Manager_timeout_0_seconds" xml:space="preserve">
+    <value>Tiempo de espera del gestor de arranque: {0} segundos</value>
+  </data>
+    <data name="Boot_Manager_timer_disabled" xml:space="preserve">
+    <value>El temporizador del gestor de arranque está desactivado.</value>
+  </data>
+    <data name="Boot_Manager_advanced_mode" xml:space="preserve">
+    <value>El menú del gestor de arranque está en modo avanzado.</value>
+  </data>
+    <data name="Boot_Manager_normal_mode" xml:space="preserve">
+    <value>El menú del gestor de arranque está en modo normal.</value>
+  </data>
+    <data name="Boot_Manager_default_entry_0" xml:space="preserve">
+    <value>Entrada predeterminada del gestor de arranque: {0}</value>
+  </data>
+    <data name="Boot_Manager_last_booted_0" xml:space="preserve">
+    <value>Última entrada arrancada por el gestor de arranque: {0}</value>
+  </data>
 </root>

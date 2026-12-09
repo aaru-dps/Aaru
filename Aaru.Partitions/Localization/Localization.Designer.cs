@@ -2990,5 +2990,95 @@ namespace Aaru.Partitions {
                 return ResourceManager.GetString("Uniplus_whole_disk", resourceCulture);
             }
         }
+        
+        internal static string IBM_Boot_Manager {
+            get {
+                return ResourceManager.GetString("IBM_Boot_Manager", resourceCulture);
+            }
+        }
+        
+        internal static string IBM_Boot_Manager_menu_entry_0 {
+            get {
+                return ResourceManager.GetString("IBM_Boot_Manager_menu_entry_0", resourceCulture);
+            }
+        }
+        
+        internal static string On_Boot_Manager_menu {
+            get {
+                return ResourceManager.GetString("On_Boot_Manager_menu", resourceCulture);
+            }
+        }
+        
+        internal static string LVM_volume_0 {
+            get {
+                return ResourceManager.GetString("LVM_volume_0", resourceCulture);
+            }
+        }
+        
+        internal static string LVM_partition_0 {
+            get {
+                return ResourceManager.GetString("LVM_partition_0", resourceCulture);
+            }
+        }
+        
+        internal static string LVM_disk_name_0 {
+            get {
+                return ResourceManager.GetString("LVM_disk_name_0", resourceCulture);
+            }
+        }
+        
+        internal static string Drive_letter_0 {
+            get {
+                return ResourceManager.GetString("Drive_letter_0", resourceCulture);
+            }
+        }
+        
+        internal static string Installable_volume {
+            get {
+                return ResourceManager.GetString("Installable_volume", resourceCulture);
+            }
+        }
+        
+        internal static string Boot_Manager_version_0 {
+            get {
+                return ResourceManager.GetString("Boot_Manager_version_0", resourceCulture);
+            }
+        }
+        
+        internal static string Boot_Manager_timeout_0_seconds {
+            get {
+                return ResourceManager.GetString("Boot_Manager_timeout_0_seconds", resourceCulture);
+            }
+        }
+        
+        internal static string Boot_Manager_timer_disabled {
+            get {
+                return ResourceManager.GetString("Boot_Manager_timer_disabled", resourceCulture);
+            }
+        }
+        
+        internal static string Boot_Manager_advanced_mode {
+            get {
+                return ResourceManager.GetString("Boot_Manager_advanced_mode", resourceCulture);
+            }
+        }
+        
+        internal static string Boot_Manager_normal_mode {
+            get {
+                return ResourceManager.GetString("Boot_Manager_normal_mode", resourceCulture);
+            }
+        }
+        
+        internal static string Boot_Manager_default_entry_0 {
+            get {
+                return ResourceManager.GetString("Boot_Manager_default_entry_0", resourceCulture);
+            }
+        }
+        
+        internal static string Boot_Manager_last_booted_0 {
+            get {
+                return ResourceManager.GetString("Boot_Manager_last_booted_0", resourceCulture);
+            }
+        }
     }
 }

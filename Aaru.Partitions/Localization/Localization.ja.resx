@@ -1496,4 +1496,49 @@
     <data name="Uniplus_whole_disk" xml:space="preserve">
     <value>ディスク全体を使用するファイルシステム</value>
   </data>
+    <data name="IBM_Boot_Manager" xml:space="preserve">
+    <value>IBM ブートマネージャー</value>
+  </data>
+    <data name="IBM_Boot_Manager_menu_entry_0" xml:space="preserve">
+    <value>IBM ブートマネージャーのメニュー項目: {0}</value>
+  </data>
+    <data name="On_Boot_Manager_menu" xml:space="preserve">
+    <value>パーティションは IBM ブートマネージャーのメニューにあります。</value>
+  </data>
+    <data name="LVM_volume_0" xml:space="preserve">
+    <value>OS/2 LVM ボリューム: {0}</value>
+  </data>
+    <data name="LVM_partition_0" xml:space="preserve">
+    <value>OS/2 LVM パーティション: {0}</value>
+  </data>
+    <data name="LVM_disk_name_0" xml:space="preserve">
+    <value>OS/2 LVM ディスク名: {0}</value>
+  </data>
+    <data name="Drive_letter_0" xml:space="preserve">
+    <value>ドライブ文字: {0}:</value>
+  </data>
+    <data name="Installable_volume" xml:space="preserve">
+    <value>ボリュームはインストール可能としてマークされています。</value>
+  </data>
+    <data name="Boot_Manager_version_0" xml:space="preserve">
+    <value>IBM ブートマネージャー バージョン {0}</value>
+  </data>
+    <data name="Boot_Manager_timeout_0_seconds" xml:space="preserve">
+    <value>ブートマネージャーのタイムアウト: {0} 秒</value>
+  </data>
+    <data name="Boot_Manager_timer_disabled" xml:space="preserve">
+    <value>ブートマネージャーのタイマーは無効です。</value>
+  </data>
+    <data name="Boot_Manager_advanced_mode" xml:space="preserve">
+    <value>ブートマネージャーのメニューは詳細モードです。</value>
+  </data>
+    <data name="Boot_Manager_normal_mode" xml:space="preserve">
+    <value>ブートマネージャーのメニューは通常モードです。</value>
+  </data>
+    <data name="Boot_Manager_default_entry_0" xml:space="preserve">
+    <value>ブートマネージャーの既定の項目: {0}</value>
+  </data>
+    <data name="Boot_Manager_last_booted_0" xml:space="preserve">
+    <value>ブートマネージャーで最後に起動した項目: {0}</value>
+  </data>
 </root>
