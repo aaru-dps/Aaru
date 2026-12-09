@@ -40,9 +40,11 @@ using NUnit.Framework;
 
 namespace Aaru.Tests.Images;
 
-public abstract class FluxMediaImageTest : BaseMediaImageTest
+public abstract class FluxMediaImageTest
 {
-    public abstract FluxImageTestExpected[] Tests { get; }
+    public abstract string                  DataFolder { get; }
+    public abstract IFluxImage              Plugin     { get; }
+    public abstract FluxImageTestExpected[] Tests      { get; }
 
     [OneTimeSetUp]
     public void InitTest() => PluginBase.Init();
@@ -68,7 +70,7 @@ public abstract class FluxMediaImageTest : BaseMediaImageTest
                 IFilter filter = PluginRegister.Singleton.GetFilter(testFile);
                 filter.Open(testFile);
 
-                var image = Activator.CreateInstance(Plugin.GetType()) as IMediaImage;
+                var image = Activator.CreateInstance(Plugin.GetType()) as IFluxImage;
 
                 image.Should().NotBeNull(Localization.Could_not_instantiate_filesystem_for_0, testFile);
 
@@ -124,7 +126,7 @@ public abstract class FluxMediaImageTest : BaseMediaImageTest
                 IFilter filter = PluginRegister.Singleton.GetFilter(testFile);
                 filter.Open(testFile);
 
-                var image = Activator.CreateInstance(Plugin.GetType()) as IMediaImage;
+                var image = Activator.CreateInstance(Plugin.GetType()) as IFluxImage;
 
                 image.Should().NotBeNull(Localization.Could_not_instantiate_filesystem_for_0, testFile);
 

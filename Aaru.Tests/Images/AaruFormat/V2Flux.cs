@@ -36,7 +36,7 @@ namespace Aaru.Tests.Images.AaruFormat;
 public class V2Flux : FluxMediaImageTest
 {
     public override string DataFolder => Path.Combine(Consts.TestFilesRoot, "Media image formats", "AaruFormat", "V2", "Flux");
-    public override IMediaImage Plugin => new Aaru.Images.AaruFormat();
+    public override IFluxImage Plugin => new Aaru.Images.AaruFormat();
 
     public override FluxImageTestExpected[] Tests =>
     [

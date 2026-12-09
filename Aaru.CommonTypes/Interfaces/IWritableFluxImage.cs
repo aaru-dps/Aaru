@@ -46,7 +46,7 @@ namespace Aaru.CommonTypes.Interfaces;
 [SuppressMessage("ReSharper", "UnusedMember.Global")]
 [SuppressMessage("ReSharper", "UnusedParameter.Global")]
 [SuppressMessage("ReSharper", "UnusedMethodReturnValue.Global")]
-public interface IWritableFluxImage : IFluxImage, IWritableImage
+public interface IWritableFluxImage : IFluxImage, IBaseWritableImage
 {
     /// <summary>Writes a flux capture.</summary>
     /// <returns>Error number</returns>

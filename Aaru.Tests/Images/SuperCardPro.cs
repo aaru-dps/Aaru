@@ -36,7 +36,7 @@ namespace Aaru.Tests.Images;
 public class SuperCardPro : FluxMediaImageTest
 {
     public override string DataFolder => Path.Combine(Consts.TestFilesRoot, "Media image formats", "SuperCardPro");
-    public override IMediaImage Plugin => new Aaru.Images.SuperCardPro();
+    public override IFluxImage Plugin => new Aaru.Images.SuperCardPro();
 
     public override FluxImageTestExpected[] Tests =>
     [
