@@ -111,6 +111,9 @@ partial class Dump
                     break;
                 }
 
+                // Skip the sectors after the last session lead-out start already dumped in a previous run
+                if(i > (ulong)_cdLastSector && DumpedOverflowExtents.Contains(i)) continue;
+
                 double cmdDuration = 0;
 
                 PulseProgress?.Invoke(string.Format(Localization.Core.Reading_sector_0_at_lead_out_1,
@@ -323,6 +326,8 @@ partial class Dump
 
                 _writeStopwatch.Stop();
                 speedMeter.Update(blockSize, ref leadOutSpeed);
+
+                if(i > (ulong)_cdLastSector) DumpedOverflowExtents.Add(i);
 
                 _resume.NextBlock = i + 1;
             }

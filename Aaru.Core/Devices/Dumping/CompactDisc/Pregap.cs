@@ -86,6 +86,15 @@ partial class Dump
                            _                  => 16
                        };
 
+        bool storesNegative =
+            outputOptical.OpticalCapabilities.HasFlag(OpticalImageCapabilities.CanStoreNegativeSectors);
+
+        // Nothing to do if the whole pregap was dumped in a previous run. Images that cannot store negative sectors
+        // keep it as a media tag, that is only written when starting the dump.
+        if(storesNegative ? NextUndumpedRunDescending(DumpedNegativeExtents, 150, 1, 150, out _) == 0
+                          : _resume.NextBlock > 0)
+            return;
+
         // Scrambled reads must always be offset fixed to find the sector boundaries
         bool needsOffsetCorrection = (_fixOffset || ScrambledReads) && offsetBytes != 0;
 
@@ -103,9 +112,7 @@ partial class Dump
         UpdateStatus?.Invoke(Localization.Core.Reading_first_track_pregap);
         InitProgress?.Invoke();
 
-        for(int firstTrackPregapBlock = startLba;
-            firstTrackPregapBlock <= endLba && _resume.NextBlock == 0;
-            firstTrackPregapBlock++)
+        for(int firstTrackPregapBlock = startLba; firstTrackPregapBlock <= endLba; firstTrackPregapBlock++)
         {
             if(_aborted)
             {
@@ -230,8 +237,11 @@ partial class Dump
 
             bool success = originalIndex < readSuccess.Length && readSuccess[originalIndex];
 
-            if(outputOptical.OpticalCapabilities.HasFlag(OpticalImageCapabilities.CanStoreNegativeSectors))
+            if(storesNegative)
             {
+                // Do not overwrite the sectors correctly dumped in a previous run
+                if(DumpedNegativeExtents.Contains((ulong)-firstTrackPregapBlock)) continue;
+
                 var data = new byte[2352];
                 Array.Copy(allSectorsBuffer, bufferIndex * (int)blockSize, data, 0, 2352);
 
@@ -256,6 +266,8 @@ partial class Dump
                                               (ulong)-firstTrackPregapBlock,
                                               true,
                                               success ? SectorStatus.Dumped : SectorStatus.Errored);
+
+                if(success) DumpedNegativeExtents.Add((ulong)-firstTrackPregapBlock);
 
                 if(supportedSubchannel != MmcSubchannel.None && desiredSubchannel != MmcSubchannel.None)
                 {
@@ -347,8 +359,7 @@ partial class Dump
             }
         }
 
-        if(firstTrackPregapSectorsGood > 0 &&
-           !outputOptical.OpticalCapabilities.HasFlag(OpticalImageCapabilities.CanStoreNegativeSectors))
+        if(firstTrackPregapSectorsGood > 0 && !storesNegative)
             mediaTags.Add(MediaTagType.CD_FirstTrackPregap, firstTrackPregapMs.ToArray());
 
         EndProgress?.Invoke();

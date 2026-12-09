@@ -114,7 +114,14 @@ partial class Dump
                     break;
                 }
 
-                uint toRead = (uint)Math.Min(sectorAddress, blocksToRead);
+                // Skip the lead-in sectors already dumped in a previous run
+                uint toRead = NextUndumpedRunDescending(DumpedNegativeExtents,
+                                                        sectorAddress,
+                                                        1,
+                                                        (uint)Math.Min(sectorAddress, blocksToRead),
+                                                        out sectorAddress);
+
+                if(toRead == 0) break;
 
                 UpdateProgress?.Invoke(string.Format(Localization.Core.Reading_sector_0_of_1_2,
                                                      sectorAddress,
@@ -162,6 +169,8 @@ partial class Dump
 
                     imageWriteDuration += _writeStopwatch.Elapsed.TotalSeconds;
                     _writeStopwatch.Stop();
+
+                    DumpedNegativeExtents.Add(sectorAddress - toRead + 1, sectorAddress);
                 }
                 else
                 {
@@ -359,7 +368,7 @@ partial class Dump
 
             blocksToRead = maxBlocksToRead;
 
-            for(ulong lba = blocks; lba < blocks + overflowSectors; lba += blocksToRead)
+            for(ulong lba = blocks; lba < blocks + overflowSectors;)
             {
                 if(_aborted)
                 {
@@ -369,8 +378,14 @@ partial class Dump
                     break;
                 }
 
-                uint toRead                      = (uint)(blocks + overflowSectors - lba);
-                if(toRead > blocksToRead) toRead = blocksToRead;
+                // Skip the lead-out sectors already dumped in a previous run
+                uint toRead = NextUndumpedRunAscending(DumpedOverflowExtents,
+                                                       lba,
+                                                       blocks + overflowSectors - 1,
+                                                       blocksToRead,
+                                                       out lba);
+
+                if(toRead == 0) break;
 
                 UpdateProgress?.Invoke(string.Format(Localization.Core.Reading_sector_0_of_1_2,
                                                      lba,
@@ -398,6 +413,8 @@ partial class Dump
                                                   Enumerable.Repeat(SectorStatus.Dumped, (int)toRead).ToArray());
 
                     imageWriteDuration += _writeStopwatch.Elapsed.TotalSeconds;
+
+                    DumpedOverflowExtents.Add(lba, toRead, true);
                 }
                 else
                 {
@@ -417,6 +434,8 @@ partial class Dump
                 _writeStopwatch.Stop();
 
                 leadOutMeter.Update(toRead * blockSize, ref leadOutSpeed);
+
+                lba += toRead;
             }
         }
 

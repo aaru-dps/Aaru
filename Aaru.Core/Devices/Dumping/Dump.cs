@@ -602,6 +602,7 @@ public partial class Dump
 
         _resume.LastWriteDate = DateTime.UtcNow;
         SyncMissingTitleKeysToResume();
+        SyncLeadSectorsToResume();
         _resume.BadBlocks.Sort();
 
         if(_createGraph && _mediaGraph is not null)

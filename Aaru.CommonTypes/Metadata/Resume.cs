@@ -78,6 +78,17 @@ public class Resume
     /// <summary>Date/time this resume file was created</summary>
     [XmlElement(DataType = "dateTime")]
     public DateTime CreationDate;
+    /// <summary>
+    ///     Extents of negative sectors (lead-in, first track pregap) that have been correctly dumped, addressed as the
+    ///     distance before sector 0 (1 is the sector right before sector 0)
+    /// </summary>
+    [XmlArrayItem("Extent")]
+    public List<Extent> DumpedNegativeExtents;
+    /// <summary>
+    ///     Extents of overflow sectors (lead-out) that have been correctly dumped, addressed by their sector number
+    /// </summary>
+    [XmlArrayItem("Extent")]
+    public List<Extent> DumpedOverflowExtents;
     /// <summary>Last block on media</summary>
     public ulong LastBlock;
     /// <summary>Date/time this resume file was last written to</summary>
@@ -89,9 +100,9 @@ public class Resume
     /// <summary>Next block to read</summary>
     public ulong NextBlock;
     /// <summary>Is media removable?</summary>
-    public bool Removable;
+    public bool  Removable;
     /// <summary>Is media a tape?</summary>
-    public bool Tape;
+    public bool  Tape;
     /// <summary>List of dump tries</summary>
     [XmlArrayItem("DumpTry")]
     public List<DumpHardware> Tries;
