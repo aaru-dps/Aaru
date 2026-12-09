@@ -299,6 +299,8 @@ public class PluginRegisterGenerator : ISourceGenerator
         else
             sb.AppendLine("    public void RegisterByteAddressablePlugins(IServiceCollection services) {}");
 
+        sb.AppendLine();
+
         if(fluxImagePlugins?.Count > 0)
         {
             sb.AppendLine("    public void RegisterFluxImagePlugins(IServiceCollection services)");
@@ -311,6 +313,8 @@ public class PluginRegisterGenerator : ISourceGenerator
         }
         else
             sb.AppendLine("    public void RegisterFluxImagePlugins(IServiceCollection services) {}");
+
+        sb.AppendLine();
 
         if(writableFluxImagePlugins?.Count > 0)
         {
@@ -411,8 +415,7 @@ public class PluginRegisterGenerator : ISourceGenerator
                                              .ValueText is "IMediaImage"
                                                         or "IOpticalMediaImage"
                                                         or "IFloppyImage"
-                                                        or "ITapeImage"
-                                                        or "IFluxImage") ==
+                                                        or "ITapeImage") ==
                true)
                 if(!MediaImagePlugins.Contains(plugin.Identifier.Text))
                     MediaImagePlugins.Add(plugin.Identifier.Text);
@@ -451,6 +454,8 @@ public class PluginRegisterGenerator : ISourceGenerator
             {
                 if(!WritableFluxImagePlugins.Contains(plugin.Identifier.Text))
                     WritableFluxImagePlugins.Add(plugin.Identifier.Text);
+
+                if(!FluxImagePlugins.Contains(plugin.Identifier.Text)) FluxImagePlugins.Add(plugin.Identifier.Text);
             }
 
             if(plugin.BaseList?.Types.Any(static t =>
@@ -476,7 +481,9 @@ public class PluginRegisterGenerator : ISourceGenerator
                     ByteAddressableImagePlugins.Add(plugin.Identifier.Text);
             }
 
-            MediaImagePlugins.AddRange(WritableImagePlugins.Where(t => !ByteAddressableImagePlugins.Contains(t)));
+            MediaImagePlugins.AddRange(WritableImagePlugins.Where(t => !ByteAddressableImagePlugins.Contains(t) &&
+                                                                       !WritableFluxImagePlugins.Contains(t)));
+
             FileSystems.AddRange(ReadOnlyFileSystems);
         }
 

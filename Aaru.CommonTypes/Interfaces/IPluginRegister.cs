@@ -110,4 +110,16 @@ public interface IPluginRegister
     /// </summary>
     /// <param name="services">Service collection</param>
     void RegisterByteAddressablePlugins(IServiceCollection services);
+
+    /// <summary>
+    ///     Registers all flux image plugins in the provided service collection
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    void RegisterFluxImagePlugins(IServiceCollection services);
+
+    /// <summary>
+    ///     Registers all writable flux image plugins in the provided service collection
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    void RegisterWritableFluxImagePlugins(IServiceCollection services);
 }

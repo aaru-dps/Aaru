@@ -107,6 +107,34 @@ public class PluginRegister
         }
     }
 
+    /// <summary>List of flux image plugins</summary>
+    public SortedDictionary<string, IFluxImage> FluxImages
+    {
+        get
+        {
+            SortedDictionary<string, IFluxImage> fluxImages = new(StringComparer.Ordinal);
+
+            foreach(IFluxImage plugin in _serviceProvider.GetServices<IFluxImage>())
+                fluxImages[plugin.Name.ToLower()] = plugin;
+
+            return fluxImages;
+        }
+    }
+
+    /// <summary>List of writable flux image plugins</summary>
+    public SortedDictionary<string, IWritableFluxImage> WritableFluxImages
+    {
+        get
+        {
+            SortedDictionary<string, IWritableFluxImage> fluxImages = new(StringComparer.Ordinal);
+
+            foreach(IWritableFluxImage plugin in _serviceProvider.GetServices<IWritableFluxImage>())
+                fluxImages[plugin.Name.ToLower()] = plugin;
+
+            return fluxImages;
+        }
+    }
+
     /// <summary>List of all media image plugins</summary>
     public SortedDictionary<string, IMediaImage> MediaImages
     {
@@ -251,6 +279,8 @@ public class PluginRegister
         pluginRegister.RegisterWritableImagePlugins(_services);
         pluginRegister.RegisterArchivePlugins(_services);
         pluginRegister.RegisterByteAddressablePlugins(_services);
+        pluginRegister.RegisterFluxImagePlugins(_services);
+        pluginRegister.RegisterWritableFluxImagePlugins(_services);
     }
 
     /// <summary>Gets the filter that allows to read the specified path</summary>
