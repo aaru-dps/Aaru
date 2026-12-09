@@ -704,6 +704,21 @@ public sealed partial class MBR : IPartition
             }
         }
 
+        var ezDrive = false;
+
+        // EZ-Drive moves the real MBR to sector 1, partitions stay where they are
+        if(hardDisk && mbr.entries[0].type == EZ_DRIVE_TYPE)
+        {
+            byte[] ezSector = ReadRelocatedMbr(imagePlugin, sectorOffset + 1);
+
+            if(ezSector is not null)
+            {
+                sector  = ezSector;
+                mbr     = Marshal.ByteArrayToStructureLittleEndian<MasterBootRecord>(sector);
+                ezDrive = true;
+            }
+        }
+
         TimedMasterBootRecord mbrTime = Marshal.ByteArrayToStructureLittleEndian<TimedMasterBootRecord>(sector);
 
         SerializedMasterBootRecord mbrSerial =
@@ -1083,6 +1098,8 @@ public sealed partial class MBR : IPartition
            mbrNec.nec_magic                   != NEC_MAGIC &&
            imagePlugin.Info.MetadataMediaType != MetadataMediaType.OpticalDisc)
             ApplyAap(imagePlugin, mbrAap.aap, partitions, sectorOffset, sectorSize, ref counter);
+
+        if(ezDrive) AppendDescription(partitions, Localization.Partition_table_relocated_by_EZ_Drive);
 
         // An empty MBR may exist, NeXT creates one and then hardcodes its disklabel
         return partitions.Count != 0;

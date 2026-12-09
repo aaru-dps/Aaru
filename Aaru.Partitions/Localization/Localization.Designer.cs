@@ -3098,5 +3098,11 @@ namespace Aaru.Partitions {
                 return ResourceManager.GetString("Partition_is_behind_Disk_Manager_overlay", resourceCulture);
             }
         }
+        
+        internal static string Partition_table_relocated_by_EZ_Drive {
+            get {
+                return ResourceManager.GetString("Partition_table_relocated_by_EZ_Drive", resourceCulture);
+            }
+        }
     }
 }

@@ -1550,4 +1550,7 @@
     <data name="Partition_is_behind_Disk_Manager_overlay" xml:space="preserve">
     <value>このパーティションは Ontrack Disk Manager の Dynamic Drive Overlay の背後にあります。</value>
   </data>
+    <data name="Partition_table_relocated_by_EZ_Drive" xml:space="preserve">
+    <value>パーティションテーブルは EZ-Drive によってセクター 1 に移動されました。</value>
+  </data>
 </root>

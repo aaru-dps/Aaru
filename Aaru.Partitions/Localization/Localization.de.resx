@@ -1550,4 +1550,7 @@
     <data name="Partition_is_behind_Disk_Manager_overlay" xml:space="preserve">
     <value>Die Partition liegt hinter dem Dynamic Drive Overlay von Ontrack Disk Manager.</value>
   </data>
+    <data name="Partition_table_relocated_by_EZ_Drive" xml:space="preserve">
+    <value>Die Partitionstabelle wurde von EZ-Drive in Sektor 1 verschoben.</value>
+  </data>
 </root>

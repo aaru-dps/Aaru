@@ -9,7 +9,7 @@
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Decodes the Ontrack Disk Manager extensions to the MBR.
+//     Decodes the Ontrack Disk Manager and EZ-Drive extensions to the MBR.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -42,6 +42,8 @@ public sealed partial class MBR
 {
     /// <summary>Partition type of the Ontrack Disk Manager 6 Dynamic Drive Overlay</summary>
     const byte DM6_DDO_TYPE = 0x54;
+    /// <summary>Partition type of the EZ-Drive overlay</summary>
+    const byte EZ_DRIVE_TYPE = 0x55;
     /// <summary>Sectors the Dynamic Drive Overlay shifts the whole disk, one track</summary>
     const ulong DDO_OFFSET = 63;
     /// <summary>Entries in the main partition table of a Disk Manager MBR</summary>
