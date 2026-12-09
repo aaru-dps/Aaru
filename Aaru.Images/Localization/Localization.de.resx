@@ -63,6 +63,27 @@
     <data name="Calculate_and_store_SHA256_of_image_user_data" xml:space="preserve">
     <value>SHA-256 der Benutzerdaten des Images berechnen und speichern</value>
   </data>
+    <data name="Calculate_and_store_BLAKE3_of_image_user_data" xml:space="preserve">
+    <value>BLAKE3 der Benutzerdaten des Images berechnen und speichern</value>
+  </data>
+    <data name="Shift_value_of_how_many_sectors_are_stored_per_primary_table_entry" xml:space="preserve">
+    <value>Shift-Wert für die Anzahl der Sektoren pro Eintrag der Primärtabelle. -1 für automatisch, 0 für eine einzige Tabellenebene.</value>
+  </data>
+    <data name="Shift_value_of_how_many_sectors_are_stored_per_data_block" xml:space="preserve">
+    <value>Shift-Wert für die Anzahl der Sektoren pro Datenblock.</value>
+  </data>
+    <data name="Shift_value_of_alignment_of_blocks_in_the_image" xml:space="preserve">
+    <value>Shift-Wert für die Ausrichtung der Blöcke im Image</value>
+  </data>
+    <data name="Use_Zstandard_instead_of_LZMA_to_compress_data_blocks" xml:space="preserve">
+    <value>Zstandard statt LZMA zum Komprimieren der Datenblöcke verwenden</value>
+  </data>
+    <data name="Zstandard_compression_level_from_1_to_22" xml:space="preserve">
+    <value>Zstandard-Kompressionsstufe, von 1 bis 22</value>
+  </data>
+    <data name="Number_of_threads_used_for_compression" xml:space="preserve">
+    <value>Anzahl der für die Komprimierung verwendeten Threads</value>
+  </data>
     <data name="Calculate_and_store_SpamSum_of_image_user_data" xml:space="preserve">
     <value>SpamSum der Benutzerdaten des Images berechnen und speichern</value>
   </data>

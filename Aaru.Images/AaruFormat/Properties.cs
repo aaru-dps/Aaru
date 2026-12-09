@@ -121,17 +121,19 @@ public sealed partial class AaruFormat
         ("sha1", typeof(bool), Localization.Calculate_and_store_SHA1_of_image_user_data, false),
         ("sha256", typeof(bool), Localization.Calculate_and_store_SHA256_of_image_user_data, false),
         ("spamsum", typeof(bool), Localization.Calculate_and_store_SpamSum_of_image_user_data, false),
-        ("blake3", typeof(bool), "Calculate and store BLAKE3 of image's user data", false),
+        ("blake3", typeof(bool), Localization.Calculate_and_store_BLAKE3_of_image_user_data, false),
         ("deduplicate", typeof(bool),
          Localization.Store_only_unique_sectors_This_consumes_more_memory_and_is_slower_but_its_enabled_by_default,
          true),
         ("compress", typeof(bool), Localization.Compress_user_data_blocks_Other_blocks_will_always_be_compressed,
          true),
+        ("zstd", typeof(bool), Localization.Use_Zstandard_instead_of_LZMA_to_compress_data_blocks, false),
+        ("zstd_level", typeof(int), Localization.Zstandard_compression_level_from_1_to_22, 19),
+        ("threads", typeof(int), Localization.Number_of_threads_used_for_compression, 1),
         ("table_shift", typeof(int),
-         "Shift value of how many sectors are stored per primary table entry. -1 for automatic, 0 to use a single table level.",
-         -1),
-        ("data_shift", typeof(int), "Shift value of how many sectors are stored per data block.", 12),
-        ("block_alignment", typeof(uint), "Shift value of alignment of blocks in the image", 9)
+         Localization.Shift_value_of_how_many_sectors_are_stored_per_primary_table_entry, -1),
+        ("data_shift", typeof(int), Localization.Shift_value_of_how_many_sectors_are_stored_per_data_block, 12),
+        ("block_alignment", typeof(uint), Localization.Shift_value_of_alignment_of_blocks_in_the_image, 9)
     ];
 
     /// <inheritdoc />

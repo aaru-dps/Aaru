@@ -124,6 +124,48 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string Calculate_and_store_BLAKE3_of_image_user_data {
+            get {
+                return ResourceManager.GetString("Calculate_and_store_BLAKE3_of_image_user_data", resourceCulture);
+            }
+        }
+
+        internal static string Shift_value_of_how_many_sectors_are_stored_per_primary_table_entry {
+            get {
+                return ResourceManager.GetString("Shift_value_of_how_many_sectors_are_stored_per_primary_table_entry", resourceCulture);
+            }
+        }
+
+        internal static string Shift_value_of_how_many_sectors_are_stored_per_data_block {
+            get {
+                return ResourceManager.GetString("Shift_value_of_how_many_sectors_are_stored_per_data_block", resourceCulture);
+            }
+        }
+
+        internal static string Shift_value_of_alignment_of_blocks_in_the_image {
+            get {
+                return ResourceManager.GetString("Shift_value_of_alignment_of_blocks_in_the_image", resourceCulture);
+            }
+        }
+
+        internal static string Use_Zstandard_instead_of_LZMA_to_compress_data_blocks {
+            get {
+                return ResourceManager.GetString("Use_Zstandard_instead_of_LZMA_to_compress_data_blocks", resourceCulture);
+            }
+        }
+
+        internal static string Zstandard_compression_level_from_1_to_22 {
+            get {
+                return ResourceManager.GetString("Zstandard_compression_level_from_1_to_22", resourceCulture);
+            }
+        }
+
+        internal static string Number_of_threads_used_for_compression {
+            get {
+                return ResourceManager.GetString("Number_of_threads_used_for_compression", resourceCulture);
+            }
+        }
+
         internal static string Calculate_and_store_SpamSum_of_image_user_data {
             get {
                 return ResourceManager.GetString("Calculate_and_store_SpamSum_of_image_user_data", resourceCulture);

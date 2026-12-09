@@ -63,6 +63,27 @@
     <data name="Calculate_and_store_SHA256_of_image_user_data" xml:space="preserve">
     <value>Calculate and store SHA256 of image's user data</value>
   </data>
+    <data name="Calculate_and_store_BLAKE3_of_image_user_data" xml:space="preserve">
+    <value>Calculate and store BLAKE3 of image's user data</value>
+  </data>
+    <data name="Shift_value_of_how_many_sectors_are_stored_per_primary_table_entry" xml:space="preserve">
+    <value>Shift value of how many sectors are stored per primary table entry. -1 for automatic, 0 to use a single table level.</value>
+  </data>
+    <data name="Shift_value_of_how_many_sectors_are_stored_per_data_block" xml:space="preserve">
+    <value>Shift value of how many sectors are stored per data block.</value>
+  </data>
+    <data name="Shift_value_of_alignment_of_blocks_in_the_image" xml:space="preserve">
+    <value>Shift value of alignment of blocks in the image</value>
+  </data>
+    <data name="Use_Zstandard_instead_of_LZMA_to_compress_data_blocks" xml:space="preserve">
+    <value>Use Zstandard instead of LZMA to compress data blocks</value>
+  </data>
+    <data name="Zstandard_compression_level_from_1_to_22" xml:space="preserve">
+    <value>Zstandard compression level, from 1 to 22</value>
+  </data>
+    <data name="Number_of_threads_used_for_compression" xml:space="preserve">
+    <value>Number of threads used for compression</value>
+  </data>
     <data name="Calculate_and_store_SpamSum_of_image_user_data" xml:space="preserve">
     <value>Calculate and store SpamSum of image's user data</value>
   </data>
