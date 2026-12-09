@@ -53,6 +53,39 @@ public class MBR() : ReadOnlyFilesystemTest("nss")
             ClusterSize = 4096,
             VolumeName  = "FSSETTER",
             VolumeSerial = "c16ec560-f354-01f1-8001-e46b813a306a"
+        },
+        new()
+        {
+            TestFile     = "netware-6.0sp5-fssetter.aif",
+            MediaType    = MediaType.GENERIC_HDD,
+            Sectors      = 4194304,
+            SectorSize   = 512,
+            Clusters     = 524032,
+            ClusterSize  = 4096,
+            VolumeName   = "FSSETTER",
+            VolumeSerial = "48bbcba6-f35c-01f1-8000-16fc69f03c5b"
+        },
+        new()
+        {
+            TestFile     = "netware-6.5sp8-fssetter-compressed.aif",
+            MediaType    = MediaType.GENERIC_HDD,
+            Sectors      = 4194304,
+            SectorSize   = 512,
+            Clusters     = 523776,
+            ClusterSize  = 4096,
+            VolumeName   = "FSSETTER",
+            VolumeSerial = "ab1783a4-f360-01f1-8000-5184694e8e0e"
+        },
+        new()
+        {
+            TestFile     = "netware-6.5sp8-fssetter-multivolume.aif",
+            MediaType    = MediaType.GENERIC_HDD,
+            Sectors      = 4194304,
+            SectorSize   = 512,
+            Clusters     = 523776,
+            ClusterSize  = 4096,
+            VolumeName   = "FSSETTER",
+            VolumeSerial = "ae9b894c-f362-01f1-8000-ac42e32d3296"
         }
     ];
 }
