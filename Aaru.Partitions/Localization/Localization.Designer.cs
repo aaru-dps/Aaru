@@ -3080,5 +3080,17 @@ namespace Aaru.Partitions {
                 return ResourceManager.GetString("Boot_Manager_last_booted_0", resourceCulture);
             }
         }
+        
+        internal static string Advanced_Active_Partition {
+            get {
+                return ResourceManager.GetString("Advanced_Active_Partition", resourceCulture);
+            }
+        }
+        
+        internal static string Partition_is_AAP {
+            get {
+                return ResourceManager.GetString("Partition_is_AAP", resourceCulture);
+            }
+        }
     }
 }

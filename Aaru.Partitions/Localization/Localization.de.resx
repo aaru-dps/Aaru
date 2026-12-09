@@ -1541,4 +1541,10 @@
     <data name="Boot_Manager_last_booted_0" xml:space="preserve">
     <value>Zuletzt vom Boot-Manager gestarteter Eintrag: {0}</value>
   </data>
+    <data name="Advanced_Active_Partition" xml:space="preserve">
+    <value>Erweiterte aktive Partition (AAP)</value>
+  </data>
+    <data name="Partition_is_AAP" xml:space="preserve">
+    <value>Die Partition ist die erweiterte aktive Partition (AAP).</value>
+  </data>
 </root>

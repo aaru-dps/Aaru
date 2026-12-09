@@ -1541,4 +1541,10 @@
     <data name="Boot_Manager_last_booted_0" xml:space="preserve">
     <value>Dernière entrée démarrée par le gestionnaire d'amorçage : {0}</value>
   </data>
+    <data name="Advanced_Active_Partition" xml:space="preserve">
+    <value>Partition active avancée (AAP)</value>
+  </data>
+    <data name="Partition_is_AAP" xml:space="preserve">
+    <value>La partition est la partition active avancée (AAP).</value>
+  </data>
 </root>

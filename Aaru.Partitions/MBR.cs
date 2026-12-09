@@ -43,7 +43,6 @@ using Marshal = Aaru.Helpers.Marshal;
 
 namespace Aaru.Partitions;
 
-// TODO: Support AAP extensions
 /// <inheritdoc />
 /// <summary>Implements decoding of Intel/Microsoft Master Boot Record and extensions</summary>
 public sealed partial class MBR : IPartition
@@ -662,6 +661,8 @@ public sealed partial class MBR : IPartition
         DiskManagerMasterBootRecord mbrOntrack =
             Marshal.ByteArrayToStructureLittleEndian<DiskManagerMasterBootRecord>(sector);
 
+        AapMasterBootRecord mbrAap = Marshal.ByteArrayToStructureLittleEndian<AapMasterBootRecord>(sector);
+
         AaruLogging.Debug(MODULE_NAME, "xmlmedia = {0}",     imagePlugin.Info.MetadataMediaType);
         AaruLogging.Debug(MODULE_NAME, "mbr.magic = {0:X4}", mbr.magic);
 
@@ -1048,6 +1049,13 @@ public sealed partial class MBR : IPartition
         }
 
         ApplyOs2Annotations(partitions, annotations, bootManager);
+
+        // Advanced Active Partition only exists in standard MBRs of hard disks
+        if(mbrAap.aap_magic                   == AAP_MAGIC &&
+           mbrOntrack.dm_magic                != DM_MAGIC  &&
+           mbrNec.nec_magic                   != NEC_MAGIC &&
+           imagePlugin.Info.MetadataMediaType != MetadataMediaType.OpticalDisc)
+            ApplyAap(imagePlugin, mbrAap.aap, partitions, sectorOffset, sectorSize, ref counter);
 
         // An empty MBR may exist, NeXT creates one and then hardcodes its disklabel
         return partitions.Count != 0;
