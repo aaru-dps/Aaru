@@ -13,7 +13,7 @@
 #
 
 Name:           aaru
-Version:        6.0.0~beta.4
+Version:        6.0.0
 Release:        1%{?dist}
 Summary:        Disc image management and creation tool
 
@@ -188,6 +188,33 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/icons/hicolor/512x512/apps/aaru.png
 
 %changelog
+* Thu Dec 24 2026 Natalia Portillo <claunia@claunia.com> - 6.0.0-1
+- New upstream release 6.0.0
+- Added AaruFormat 2 through libaaruformat 1.0.0, with flux captures,
+  lead-in and lead-out sectors, twin sectors, Data Position Measurement
+  and erasure coding
+- Added file reading for more than 50 filesystems, and the image analyze
+  command finding files affected by unreadable sectors
+- Added listing and extraction of more than 20 archive formats
+- Added raw dumping with OmniDrive units, raw CD dumping on drives
+  returning scrambled sectors, and raw DVD dumping on HL-DT-ST and
+  Lite-On drives
+- Added cartridge dumping with Retrode and other supported hardware, and
+  PS3, Wii U, GameCube, Wii and HD DVD disc dumping and decryption
+- Added automatic retry passes, C2 audio repair, paranoia mode, re-read
+  verification, free space checks and recovery from lost remote
+  connections and crashed MediaTek drives
+- Added Data Position Measurement, its analysis, graphs and comparison
+- Added a new graphical interface, a terminal interface and colored
+  command line output
+- Added CHD, AFF, AFF4, EWF, PowerISO, UltraISO, MagicISO, CSO/ZSO,
+  Redumper and flux image formats, and VHDX writing
+- Changed virtual disks written by Aaru to open in QEMU and VirtualBox
+- Changed metadata sidecars and resume files to JSON
+- Removed FreeBSD support
+- Changed to .NET 10, libaaruformat 1.0.0, Aaru.Checksums.Native 6.0.0 and
+  Aaru.Compression.Native 6.0.0
+
 * Thu Dec 03 2026 Natalia Portillo <claunia@claunia.com> - 6.0.0~beta.4-1
 - New upstream beta release 6.0.0-beta.4
 - Added raw Compact Disc dumping on drives returning scrambled data
