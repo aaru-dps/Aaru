@@ -419,7 +419,12 @@ public sealed partial class DpmViewerViewModel : ViewModelBase
 
             if(filter == null) return (UI.Cannot_open_specified_file, null);
 
-            if(ImageFormat.Detect(filter) is not IMediaImage image) return (UI.Image_format_not_identified, null);
+            IBaseImage baseImage = ImageFormat.Detect(filter);
+
+            // Flux images have no DPM, no need to open them
+            if(baseImage is IFluxImage and not IMediaImage) return (UI.Image_has_no_DPM, null);
+
+            if(baseImage is not IMediaImage image) return (UI.Image_format_not_identified, null);
 
             ErrorNumber opened = image.Open(filter);
 
