@@ -166,12 +166,6 @@ namespace Aaru.Images {
             }
         }
 
-        internal static string Calculate_and_store_SpamSum_of_image_user_data {
-            get {
-                return ResourceManager.GetString("Calculate_and_store_SpamSum_of_image_user_data", resourceCulture);
-            }
-        }
-
         internal static string Store_only_unique_sectors_This_consumes_more_memory_and_is_slower_but_its_enabled_by_default {
             get {
                 return ResourceManager.GetString("Store_only_unique_sectors_This_consumes_more_memory_and_is_slower_but_its_enabled" +
@@ -561,12 +555,6 @@ namespace Aaru.Images {
         internal static string Invalid_value_for_sha256_option {
             get {
                 return ResourceManager.GetString("Invalid_value_for_sha256_option", resourceCulture);
-            }
-        }
-
-        internal static string Invalid_value_for_spamsum_option {
-            get {
-                return ResourceManager.GetString("Invalid_value_for_spamsum_option", resourceCulture);
             }
         }
 

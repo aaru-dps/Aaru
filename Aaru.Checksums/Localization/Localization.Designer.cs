@@ -69,15 +69,6 @@ namespace Aaru.Checksums {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Assertion failed.
-        /// </summary>
-        internal static string Assertion_failed {
-            get {
-                return ResourceManager.GetString("Assertion_failed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to CD-Text Pack 4 CRC 0x{0:X4}, expected 0x{1:X4}.
         /// </summary>
         internal static string CD_Text_Pack_four_CRC_0_expected_1 {
@@ -328,15 +319,6 @@ namespace Aaru.Checksums {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Not yet implemented..
-        /// </summary>
-        internal static string Not_yet_implemented {
-            get {
-                return ResourceManager.GetString("Not_yet_implemented", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Q subchannel CRC 0x{0:X4}, expected 0x{1:X4}.
         /// </summary>
         internal static string Q_subchannel_CRC_0_expected_1 {
@@ -378,33 +360,6 @@ namespace Aaru.Checksums {
         internal static string SHA512_Name {
             get {
                 return ResourceManager.GetString("SHA512_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to SpamSum does not have a binary representation..
-        /// </summary>
-        internal static string SpamSum_does_not_have_a_binary_representation {
-            get {
-                return ResourceManager.GetString("SpamSum_does_not_have_a_binary_representation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to SpamSum.
-        /// </summary>
-        internal static string SpamSum_Name {
-            get {
-                return ResourceManager.GetString("SpamSum_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The input exceeds data types..
-        /// </summary>
-        internal static string The_input_exceeds_data_types {
-            get {
-                return ResourceManager.GetString("The_input_exceeds_data_types", resourceCulture);
             }
         }
         

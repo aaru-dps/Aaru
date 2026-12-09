@@ -377,8 +377,7 @@ public sealed partial class Sidecar
         {
             UpdateStatus(Localization.Core.Hashing_sectors);
 
-            Checksum contentChkWorker =
-                _enableSpamsum ? new Checksum() : new Checksum(EnableChecksum.All & ~EnableChecksum.SpamSum);
+            Checksum contentChkWorker = new Checksum();
 
             // For fast debugging, skip checksum
             //goto skipImageChecksum;
@@ -477,9 +476,7 @@ public sealed partial class Sidecar
 
                     if(_aborted) return;
 
-                    Checksum tapePartitionChk = _enableSpamsum
-                                                    ? new Checksum()
-                                                    : new Checksum(EnableChecksum.All & ~EnableChecksum.SpamSum);
+                    Checksum tapePartitionChk = new Checksum();
 
                     // For fast debugging, skip checksum
                     //goto skipImageChecksum;
@@ -585,9 +582,7 @@ public sealed partial class Sidecar
 
                         if(_aborted) return;
 
-                        Checksum tapeFileChk = _enableSpamsum
-                                                   ? new Checksum()
-                                                   : new Checksum(EnableChecksum.All & ~EnableChecksum.SpamSum);
+                        Checksum tapeFileChk = new Checksum();
 
                         // For fast debugging, skip checksum
                         //goto skipImageChecksum;

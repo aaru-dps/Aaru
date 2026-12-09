@@ -85,8 +85,7 @@ public sealed partial class Sidecar
         ulong currentBlock = 0;
         ulong totalSize    = 0;
 
-        Checksum tapeWorker =
-            _enableSpamsum ? new Checksum() : new Checksum(EnableChecksum.All & ~EnableChecksum.SpamSum);
+        Checksum tapeWorker = new Checksum();
 
         List<TapeFile> tapeFiles = [];
 
@@ -98,8 +97,7 @@ public sealed partial class Sidecar
 
             _fs = new FileStream(files[i], FileMode.Open, FileAccess.Read);
 
-            Checksum fileWorker =
-                _enableSpamsum ? new Checksum() : new Checksum(EnableChecksum.All & ~EnableChecksum.SpamSum);
+            Checksum fileWorker = new Checksum();
 
             var tapeFile = new TapeFile
             {

@@ -16,9 +16,6 @@
             PublicKeyToken=b77a5c561934e089
         </value>
     </resheader>
-    <data name="Assertion_failed" xml:space="preserve">
-    <value>Error de aserción</value>
-  </data>
     <data name="CD_Text_Pack_four_CRC_0_expected_1" xml:space="preserve">
     <value>CRC del paquete 4 de CD-Text es 0x{0:X4} se esperaba 0x{1:X4}</value>
   </data>
@@ -79,17 +76,8 @@
     <data name="m_must_be_between_2_and_16_inclusive" xml:space="preserve">
     <value>m debe estar entre 2 y 16 inclusivos</value>
   </data>
-    <data name="Not_yet_implemented" xml:space="preserve">
-    <value>Aún no implementado.</value>
-  </data>
     <data name="Q_subchannel_CRC_0_expected_1" xml:space="preserve">
     <value>CRC del subcanal Q es 0x{0:X4}, se esperaba 0x{1:X4}</value>
-  </data>
-    <data name="SpamSum_does_not_have_a_binary_representation" xml:space="preserve">
-    <value>SpamSum no posee una representación binaria.</value>
-  </data>
-    <data name="The_input_exceeds_data_types" xml:space="preserve">
-    <value>La entrada excede los tipos de datos</value>
   </data>
     <data name="Trying_to_calculate_RS_without_initializing" xml:space="preserve">
     <value>¡Intentando calcular RS sin inicializar!</value>
@@ -129,8 +117,5 @@
     </data>
     <data name="SHA512_Name" xml:space="preserve">
         <value>SHA512</value>
-    </data>
-    <data name="SpamSum_Name" xml:space="preserve">
-        <value>SpamSum</value>
     </data>
 </root>

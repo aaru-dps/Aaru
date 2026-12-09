@@ -84,9 +84,6 @@
     <data name="Number_of_threads_used_for_compression" xml:space="preserve">
     <value>圧縮に使用するスレッド数</value>
   </data>
-    <data name="Calculate_and_store_SpamSum_of_image_user_data" xml:space="preserve">
-    <value>イメージのユーザーデータのSpamSumを計算して保存します</value>
-  </data>
     <data name="Store_only_unique_sectors_This_consumes_more_memory_and_is_slower_but_its_enabled_by_default"
           xml:space="preserve">
     <value>ユニークなセクタのみを保存します。これによりメモリ使用量が増え、速度は遅くなりますが、デフォルトで有効です</value>
@@ -284,9 +281,6 @@
   </data>
     <data name="Invalid_value_for_sha256_option" xml:space="preserve">
     <value>sha256オプションの値が無効です</value>
-  </data>
-    <data name="Invalid_value_for_spamsum_option" xml:space="preserve">
-    <value>spamsumオプションの値が無効です</value>
   </data>
     <data name="Invalid_value_for_deduplicate_option" xml:space="preserve">
     <value>deduplicateオプションの値が無効です</value>

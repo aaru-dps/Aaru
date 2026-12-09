@@ -1299,12 +1299,6 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Calculates_SpamSum_fuzzy_hash {
-            get {
-                return ResourceManager.GetString("Calculates_SpamSum_fuzzy_hash", resourceCulture);
-            }
-        }
-        
         public static string Checksums_the_whole_disc {
             get {
                 return ResourceManager.GetString("Checksums_the_whole_disc", resourceCulture);
@@ -11258,12 +11252,6 @@ namespace Aaru.Localization {
         public static string Processing_extent_sector_0 {
             get {
                 return ResourceManager.GetString("Processing_extent_sector_0", resourceCulture);
-            }
-        }
-        
-        public static string Enables_calculation_of_Spamsum_fuzzy_hashes {
-            get {
-                return ResourceManager.GetString("Enables_calculation_of_Spamsum_fuzzy_hashes", resourceCulture);
             }
         }
         

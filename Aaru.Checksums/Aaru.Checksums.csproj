@@ -7,7 +7,7 @@
     <RootNamespace>Aaru.Checksums</RootNamespace>
     <AssemblyName>Aaru.Checksums</AssemblyName>
     <Title>Aaru.Checksums</Title>
-    <Description>C# implementation of CRC16, CRC32, CRC64, Fletcher, MD5, SHA1, SHA2 and SpamSum.</Description>
+    <Description>C# implementation of CRC16, CRC32, CRC64, Fletcher, MD5, SHA1 and SHA2.</Description>
     <PackageProjectUrl>https://github.com/aaru-dps/</PackageProjectUrl>
     <PackageLicenseExpression>LGPL-2.1-only</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/aaru-dps/Aaru.Checksums</RepositoryUrl>

@@ -221,9 +221,6 @@
     <data name="Number_of_threads_used_for_compression" xml:space="preserve">
     <value>Número de hilos usados para la compresión</value>
   </data>
-    <data name="Calculate_and_store_SpamSum_of_image_user_data" xml:space="preserve">
-    <value>Calcula y almacena el SpamSum de los datos de usuario de la imagen</value>
-  </data>
     <data name="Calculating_data_checksum" xml:space="preserve">
     <value>Calculando suma de comprobación de datos</value>
   </data>
@@ -1694,9 +1691,6 @@
   </data>
     <data name="Invalid_value_for_sha256_option" xml:space="preserve">
     <value>Valor no válido para la opción 'sha256'</value>
-  </data>
-    <data name="Invalid_value_for_spamsum_option" xml:space="preserve">
-    <value>Valor no válido para la opción 'spamsum'</value>
   </data>
     <data name="Invalid_value_for_sparse_option" xml:space="preserve">
     <value>Valor no válido para la opción 'sparse'</value>

@@ -62,10 +62,8 @@ public sealed partial class Sidecar
     /// <param name="imgChecksums">List of image checksums</param>
     /// <param name="sidecar">Metadata sidecar</param>
     /// <param name="encoding">Encoding to be used for filesystem plugins</param>
-    /// <param name="enableSpamsum">Whether to enable spamsum checksum calculation</param>
     void OpticalDisc(IOpticalMediaImage image, Guid filterId, string imagePath, FileInfo fi, PluginRegister plugins,
-                     List<CommonTypes.AaruMetadata.Checksum> imgChecksums, Metadata sidecar, Encoding encoding,
-                     bool enableSpamsum)
+                     List<CommonTypes.AaruMetadata.Checksum> imgChecksums, Metadata sidecar, Encoding encoding)
     {
         if(_aborted) return;
 
@@ -342,9 +340,7 @@ public sealed partial class Sidecar
                 // For fast debugging, skip checksum
                 //goto skipChecksum;
 
-                Checksum trkChkWorker = enableSpamsum
-                                            ? new Checksum()
-                                            : new Checksum(EnableChecksum.All & ~EnableChecksum.SpamSum);
+                Checksum trkChkWorker = new Checksum();
 
                 InitProgress2();
 
@@ -439,9 +435,7 @@ public sealed partial class Sidecar
 
                 if(trk.FileOffset > 0) xmlTrk.SubChannel.Image.Offset = trk.SubchannelOffset;
 
-                Checksum subChkWorker = enableSpamsum
-                                            ? new Checksum()
-                                            : new Checksum(EnableChecksum.All & ~EnableChecksum.SpamSum);
+                Checksum subChkWorker = new Checksum();
 
                 sectors     = xmlTrk.EndSector - xmlTrk.StartSector + 1;
                 doneSectors = 0;

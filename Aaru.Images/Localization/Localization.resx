@@ -84,9 +84,6 @@
     <data name="Number_of_threads_used_for_compression" xml:space="preserve">
     <value>Number of threads used for compression</value>
   </data>
-    <data name="Calculate_and_store_SpamSum_of_image_user_data" xml:space="preserve">
-    <value>Calculate and store SpamSum of image's user data</value>
-  </data>
     <data name="Store_only_unique_sectors_This_consumes_more_memory_and_is_slower_but_its_enabled_by_default"
           xml:space="preserve">
     <value>Store only unique sectors. This consumes more memory and is slower, but it's enabled by default</value>
@@ -284,9 +281,6 @@
   </data>
     <data name="Invalid_value_for_sha256_option" xml:space="preserve">
     <value>Invalid value for sha256 option</value>
-  </data>
-    <data name="Invalid_value_for_spamsum_option" xml:space="preserve">
-    <value>Invalid value for spamsum option</value>
   </data>
     <data name="Invalid_value_for_deduplicate_option" xml:space="preserve">
     <value>Invalid value for deduplicate option</value>

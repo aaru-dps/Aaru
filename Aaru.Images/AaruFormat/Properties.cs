@@ -120,7 +120,6 @@ public sealed partial class AaruFormat
         ("md5", typeof(bool), Localization.Calculate_and_store_MD5_of_image_user_data, false),
         ("sha1", typeof(bool), Localization.Calculate_and_store_SHA1_of_image_user_data, false),
         ("sha256", typeof(bool), Localization.Calculate_and_store_SHA256_of_image_user_data, false),
-        ("spamsum", typeof(bool), Localization.Calculate_and_store_SpamSum_of_image_user_data, false),
         ("blake3", typeof(bool), Localization.Calculate_and_store_BLAKE3_of_image_user_data, false),
         ("deduplicate", typeof(bool),
          Localization.Store_only_unique_sectors_This_consumes_more_memory_and_is_slower_but_its_enabled_by_default,

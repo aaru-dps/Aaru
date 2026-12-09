@@ -175,8 +175,7 @@ public sealed partial class Sidecar
 
     ContentsFile SidecarFile(IReadOnlyFilesystem filesystem, string path, string filename, FileEntryInfo stat)
     {
-        Checksum fileChkWorker =
-            _enableSpamsum ? new Checksum() : new Checksum(EnableChecksum.All & ~EnableChecksum.SpamSum);
+        Checksum fileChkWorker = new Checksum();
 
         var file = new ContentsFile
         {
@@ -259,8 +258,7 @@ public sealed partial class Sidecar
 
             if(ret != ErrorNumber.NoError) continue;
 
-            Checksum xattrChkWorker =
-                _enableSpamsum ? new Checksum() : new Checksum(EnableChecksum.All & ~EnableChecksum.SpamSum);
+            Checksum xattrChkWorker = new Checksum();
 
             xattrChkWorker.Update(data);
 

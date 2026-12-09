@@ -655,9 +655,6 @@
     <data name="Calculates_SHA512" xml:space="preserve">
     <value>SHA512 を計算します。</value>
   </data>
-    <data name="Calculates_SpamSum_fuzzy_hash" xml:space="preserve">
-    <value>SpamSum ファジーハッシュを計算します。</value>
-  </data>
     <data name="Checksums_the_whole_disc" xml:space="preserve">
     <value>ディスク全体のチェックサムを計算します。</value>
   </data>
@@ -5703,9 +5700,6 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     </data>
     <data name="Processing_extent_sector_0" xml:space="preserve">
         <value>[slateblue1]エクステントセクタ [violet]{0}[/] を処理中[/]</value>
-    </data>
-    <data name="Enables_calculation_of_Spamsum_fuzzy_hashes" xml:space="preserve">
-        <value>Spamsum ファジーハッシュの計算を有効にします。</value>
     </data>
     <data name="Output_is_required" xml:space="preserve">
         <value>[red]出力が必要です[/]</value>

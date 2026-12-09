@@ -310,9 +310,6 @@
     <data name="Calculates_SHA512" xml:space="preserve">
     <value>Calcula el SHA512.</value>
   </data>
-    <data name="Calculates_SpamSum_fuzzy_hash" xml:space="preserve">
-    <value>Calcula el SpamSum.</value>
-  </data>
     <data name="Calculating_disc_entropy_of_multisession_images_is_not_yet_implemented" xml:space="preserve">
     <value>Calcular la entropía del disco entero en imágenes multisesión no está implementado todavía.</value>
   </data>
@@ -5626,9 +5623,6 @@ Probadores:
     </data>
     <data name="Processing_extent_sector_0" xml:space="preserve">
         <value>[slateblue1]Procesando sector de extensión [violet]{0}[/][/]</value>
-    </data>
-    <data name="Enables_calculation_of_Spamsum_fuzzy_hashes" xml:space="preserve">
-        <value>Activa calcular los hashes Spamsum.</value>
     </data>
     <data name="Output_is_required" xml:space="preserve">
         <value>[red]Se requiere una salida[/]</value>

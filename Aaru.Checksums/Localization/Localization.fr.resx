@@ -96,18 +96,6 @@
  ERREUR : dénominateur = 0
 </value>
   </data>
-    <data name="SpamSum_does_not_have_a_binary_representation" xml:space="preserve">
-    <value>SpamSum n'a pas de représentation binaire.</value>
-  </data>
-    <data name="Assertion_failed" xml:space="preserve">
-    <value>Échec de l'assertion</value>
-  </data>
-    <data name="The_input_exceeds_data_types" xml:space="preserve">
-    <value>L'entrée dépasse les types de données.</value>
-  </data>
-    <data name="Not_yet_implemented" xml:space="preserve">
-    <value>Pas encore implémenté.</value>
-  </data>
     <data name="Adler32_Name" xml:space="preserve">
         <value>Adler-32</value>
     </data>
@@ -143,8 +131,5 @@
     </data>
     <data name="SHA512_Name" xml:space="preserve">
         <value>SHA512</value>
-    </data>
-    <data name="SpamSum_Name" xml:space="preserve">
-        <value>SpamSum</value>
     </data>
 </root>

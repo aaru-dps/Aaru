@@ -26,7 +26,6 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
-using System.Text.RegularExpressions;
 using Aaru.Checksums;
 using FluentAssertions;
 using NUnit.Framework;
@@ -39,7 +38,7 @@ namespace Aaru.Tests.Unit.Checksums;
 /// </summary>
 [TestFixture]
 [Category("Unit")]
-public partial class KnownVectorChecksumTests
+public class KnownVectorChecksumTests
 {
     static readonly byte[] _check = "123456789"u8.ToArray();
 
@@ -108,15 +107,4 @@ public partial class KnownVectorChecksumTests
         // Aaru's Fletcher-32 is the byte-oriented variant (sums every byte modulo 65535, starting at 0),
         // not the RFC 1146 16-bit-word variant, so the check value differs from the Wikipedia one.
         Fletcher32Context.Data(_check, out _).Should().Be("091501dd");
-
-    [Test]
-    public void SpamSumFormatIsStable()
-    {
-        string result = SpamSumContext.Data(DeterministicBuffer(8192), out _);
-
-        SpamSumRegex().IsMatch(result).Should().BeTrue("SpamSum output should be blocksize:hash:hash, got {0}", result);
-    }
-
-    [GeneratedRegex(@"^\d+:[0-9A-Za-z+/]+:[0-9A-Za-z+/]*$")]
-    private static partial Regex SpamSumRegex();
 }

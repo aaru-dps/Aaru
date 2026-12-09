@@ -128,10 +128,6 @@
                           IsChecked="{Binding Sha512Checked, Mode=TwoWay}">
                     <TextBlock Text="{x:Static localization:UI.Calculates_SHA512}" />
                 </CheckBox>
-                <CheckBox IsEnabled="{Binding OptionsEnabled, Mode=OneWay}"
-                          IsChecked="{Binding SpamsumChecked, Mode=TwoWay}">
-                    <TextBlock Text="{x:Static localization:UI.Calculates_SpamSum_fuzzy_hash}" />
-                </CheckBox>
             </StackPanel>
         </ScrollViewer>
         <Grid Grid.Row="1"

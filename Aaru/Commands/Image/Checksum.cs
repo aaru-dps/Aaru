@@ -76,7 +76,6 @@ sealed class ChecksumCommand : Command<ChecksumCommand.Settings>
         AaruLogging.Debug(MODULE_NAME, "--sha256={0}",           settings.Sha256);
         AaruLogging.Debug(MODULE_NAME, "--sha384={0}",           settings.Sha384);
         AaruLogging.Debug(MODULE_NAME, "--sha512={0}",           settings.Sha512);
-        AaruLogging.Debug(MODULE_NAME, "--spamsum={0}",          settings.SpamSum);
         AaruLogging.Debug(MODULE_NAME, "--verbose={0}",          settings.Verbose);
         AaruLogging.Debug(MODULE_NAME, "--whole-disc={0}",       settings.WholeDisc);
 
@@ -155,8 +154,6 @@ sealed class ChecksumCommand : Command<ChecksumCommand.Settings>
         if(settings.Sha384) enabledChecksums |= EnableChecksum.Sha384;
 
         if(settings.Sha512) enabledChecksums |= EnableChecksum.Sha512;
-
-        if(settings.SpamSum) enabledChecksums |= EnableChecksum.SpamSum;
 
         if(settings.Fletcher16) enabledChecksums |= EnableChecksum.Fletcher16;
 
@@ -780,10 +777,6 @@ sealed class ChecksumCommand : Command<ChecksumCommand.Settings>
         [CommandOption("--sha512")]
         [DefaultValue(true)]
         public bool Sha512 { get; init; }
-        [LocalizedDescription(nameof(UI.Calculates_SpamSum_fuzzy_hash))]
-        [CommandOption("-f|--spamsum")]
-        [DefaultValue(true)]
-        public bool SpamSum { get; init; }
         [LocalizedDescription(nameof(UI.Checksums_the_whole_disc))]
         [CommandOption("-w|--whole-disc")]
         [DefaultValue(true)]

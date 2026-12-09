@@ -116,8 +116,6 @@ public sealed partial class ImageChecksumViewModel : ViewModelBase
     [ObservableProperty]
     bool _sha512Checked;
     [ObservableProperty]
-    bool _spamsumChecked;
-    [ObservableProperty]
     bool _startCommandEnabled;
     [ObservableProperty]
     bool _startCommandVisible;
@@ -145,7 +143,6 @@ public sealed partial class ImageChecksumViewModel : ViewModelBase
         Crc32Checked          = true;
         Md5Checked            = true;
         Sha1Checked           = true;
-        SpamsumChecked        = true;
         TrackChecksums        = [];
         MediaChecksums        = [];
         StartCommand          = new RelayCommand(Start);
@@ -252,8 +249,6 @@ public sealed partial class ImageChecksumViewModel : ViewModelBase
         if(Sha384Checked) enabledChecksums |= EnableChecksum.Sha384;
 
         if(Sha512Checked) enabledChecksums |= EnableChecksum.Sha512;
-
-        if(SpamsumChecked) enabledChecksums |= EnableChecksum.SpamSum;
 
         if(Fletcher16Checked) enabledChecksums |= EnableChecksum.Fletcher16;
 

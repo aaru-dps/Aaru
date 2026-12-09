@@ -96,18 +96,6 @@
  ERROR: denominator = 0
 </value>
   </data>
-    <data name="SpamSum_does_not_have_a_binary_representation" xml:space="preserve">
-    <value>SpamSum does not have a binary representation.</value>
-  </data>
-    <data name="Assertion_failed" xml:space="preserve">
-    <value>Assertion failed</value>
-  </data>
-    <data name="The_input_exceeds_data_types" xml:space="preserve">
-    <value>The input exceeds data types.</value>
-  </data>
-    <data name="Not_yet_implemented" xml:space="preserve">
-    <value>Not yet implemented.</value>
-  </data>
     <data name="Adler32_Name" xml:space="preserve">
         <value>Adler-32</value>
     </data>
@@ -143,8 +131,5 @@
     </data>
     <data name="SHA512_Name" xml:space="preserve">
         <value>SHA512</value>
-    </data>
-    <data name="SpamSum_Name" xml:space="preserve">
-        <value>SpamSum</value>
     </data>
 </root>

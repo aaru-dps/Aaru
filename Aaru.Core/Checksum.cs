@@ -61,14 +61,12 @@ public enum EnableChecksum
     Sha384 = 256,
     /// <summary>Enables SHA2-512</summary>
     Sha512 = 512,
-    /// <summary>Enables SpamSum</summary>
-    SpamSum = 1024,
     /// <summary>Enables Fletcher-16</summary>
     Fletcher16 = 2048,
     /// <summary>Enables Fletcher-32</summary>
     Fletcher32 = 4096,
     /// <summary>Enables all known checksums</summary>
-    All = Adler32 | Crc16 | Crc32 | Crc64 | Md5 | Sha1 | Sha256 | Sha384 | Sha512 | SpamSum | Fletcher16 | Fletcher32
+    All = Adler32 | Crc16 | Crc32 | Crc64 | Md5 | Sha1 | Sha256 | Sha384 | Sha512 | Fletcher16 | Fletcher32
 }
 
 /// <summary>Checksums and hashes data, with different algorithms, multithreaded</summary>
@@ -86,7 +84,6 @@ public sealed class Checksum
     readonly IChecksum      _sha256Ctx;
     readonly IChecksum      _sha384Ctx;
     readonly IChecksum      _sha512Ctx;
-    readonly IChecksum      _ssCtx;
     HashPacket              _adlerPkt;
     HashPacket              _crc16Pkt;
     HashPacket              _crc32Pkt;
@@ -98,7 +95,6 @@ public sealed class Checksum
     HashPacket              _sha256Pkt;
     HashPacket              _sha384Pkt;
     HashPacket              _sha512Pkt;
-    HashPacket              _spamsumPkt;
 
     /// <summary>Initializes an instance of the checksum operations</summary>
     /// <param name="enabled">Enabled checksums</param>
@@ -196,16 +192,6 @@ public sealed class Checksum
             };
         }
 
-        if(enabled.HasFlag(EnableChecksum.SpamSum))
-        {
-            _ssCtx = new SpamSumContext();
-
-            _spamsumPkt = new HashPacket
-            {
-                Context = _ssCtx
-            };
-        }
-
         if(enabled.HasFlag(EnableChecksum.Fletcher16))
         {
             _f16Ctx = new Fletcher16Context();
@@ -292,13 +278,6 @@ public sealed class Checksum
         {
             _sha512Pkt.Data = data;
             HashPacket pkt = _sha512Pkt;
-            tasks.Add(Task.Run(() => UpdateHash(pkt)));
-        }
-
-        if(_enabled.HasFlag(EnableChecksum.SpamSum))
-        {
-            _spamsumPkt.Data = data;
-            HashPacket pkt = _spamsumPkt;
             tasks.Add(Task.Run(() => UpdateHash(pkt)));
         }
 
@@ -408,15 +387,6 @@ public sealed class Checksum
             });
         }
 
-        if(_enabled.HasFlag(EnableChecksum.SpamSum))
-        {
-            chks.Add(new CommonTypes.AaruMetadata.Checksum
-            {
-                Type  = ChecksumType.SpamSum,
-                Value = _ssCtx.End()
-            });
-        }
-
         if(_enabled.HasFlag(EnableChecksum.Fletcher16))
         {
             chks.Add(new CommonTypes.AaruMetadata.Checksum
@@ -449,7 +419,6 @@ public sealed class Checksum
         IChecksum sha256CtxData  = null;
         IChecksum sha384CtxData  = null;
         IChecksum sha512CtxData  = null;
-        IChecksum ssctxData      = null;
         IChecksum f16CtxData     = null;
         IChecksum f32CtxData     = null;
 
@@ -572,19 +541,6 @@ public sealed class Checksum
             tasks.Add(Task.Run(() => UpdateHash(sha512PktData)));
         }
 
-        if(enabled.HasFlag(EnableChecksum.SpamSum))
-        {
-            ssctxData = new SpamSumContext();
-
-            var spamsumPktData = new HashPacket
-            {
-                Context = ssctxData,
-                Data    = data
-            };
-
-            tasks.Add(Task.Run(() => UpdateHash(spamsumPktData)));
-        }
-
         if(enabled.HasFlag(EnableChecksum.Fletcher16))
         {
             f16CtxData = new Fletcher16Context();
@@ -695,15 +651,6 @@ public sealed class Checksum
             {
                 Type  = ChecksumType.Sha512,
                 Value = sha512CtxData.End()
-            });
-        }
-
-        if(enabled.HasFlag(EnableChecksum.SpamSum))
-        {
-            dataChecksums.Add(new CommonTypes.AaruMetadata.Checksum
-            {
-                Type  = ChecksumType.SpamSum,
-                Value = ssctxData.End()
             });
         }
 
