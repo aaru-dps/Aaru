@@ -3092,5 +3092,11 @@ namespace Aaru.Partitions {
                 return ResourceManager.GetString("Partition_is_AAP", resourceCulture);
             }
         }
+        
+        internal static string Partition_is_behind_Disk_Manager_overlay {
+            get {
+                return ResourceManager.GetString("Partition_is_behind_Disk_Manager_overlay", resourceCulture);
+            }
+        }
     }
 }

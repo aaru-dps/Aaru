@@ -625,8 +625,19 @@ public sealed partial class MBR : IPartition
     public string Author => Authors.NATALIA_PORTILLO;
 
     /// <inheritdoc />
+    public bool GetInformation(IMediaImage imagePlugin, out List<Partition> partitions, ulong sectorOffset) =>
+        GetInformation(imagePlugin, out partitions, sectorOffset, false);
+
+#endregion
+
+    /// <summary>Gets the partitions of a MBR</summary>
+    /// <param name="imagePlugin">Media image</param>
+    /// <param name="partitions">Partitions found</param>
+    /// <param name="sectorOffset">Sector where the MBR is</param>
+    /// <param name="inOverlay">Already behind a Disk Manager Dynamic Drive Overlay, do not follow another one</param>
+    /// <returns><c>true</c> if partitions were found</returns>
     [SuppressMessage("ReSharper", "UnusedVariable", Justification = "Decoded fields aid debugging")]
-    public bool GetInformation(IMediaImage imagePlugin, out List<Partition> partitions, ulong sectorOffset)
+    bool GetInformation(IMediaImage imagePlugin, out List<Partition> partitions, ulong sectorOffset, bool inOverlay)
     {
         ulong counter = 0;
 
@@ -649,19 +660,7 @@ public sealed partial class MBR : IPartition
 
         if(errno != ErrorNumber.NoError) return false;
 
-        MasterBootRecord      mbr     = Marshal.ByteArrayToStructureLittleEndian<MasterBootRecord>(sector);
-        TimedMasterBootRecord mbrTime = Marshal.ByteArrayToStructureLittleEndian<TimedMasterBootRecord>(sector);
-
-        SerializedMasterBootRecord mbrSerial =
-            Marshal.ByteArrayToStructureLittleEndian<SerializedMasterBootRecord>(sector);
-
-        ModernMasterBootRecord mbrModern = Marshal.ByteArrayToStructureLittleEndian<ModernMasterBootRecord>(sector);
-        NecMasterBootRecord    mbrNec    = Marshal.ByteArrayToStructureLittleEndian<NecMasterBootRecord>(sector);
-
-        DiskManagerMasterBootRecord mbrOntrack =
-            Marshal.ByteArrayToStructureLittleEndian<DiskManagerMasterBootRecord>(sector);
-
-        AapMasterBootRecord mbrAap = Marshal.ByteArrayToStructureLittleEndian<AapMasterBootRecord>(sector);
+        MasterBootRecord mbr = Marshal.ByteArrayToStructureLittleEndian<MasterBootRecord>(sector);
 
         AaruLogging.Debug(MODULE_NAME, "xmlmedia = {0}",     imagePlugin.Info.MetadataMediaType);
         AaruLogging.Debug(MODULE_NAME, "mbr.magic = {0:X4}", mbr.magic);
@@ -689,6 +688,34 @@ public sealed partial class MBR : IPartition
 
             if(signature == GPT_MAGIC) return false;
         }
+
+        bool hardDisk = imagePlugin.Info.MetadataMediaType != MetadataMediaType.OpticalDisc;
+
+        // Ontrack Disk Manager Dynamic Drive Overlay, everything is 63 sectors further, including the real MBR
+        if(hardDisk && !inOverlay && mbr.entries[0].type == DM6_DDO_TYPE)
+        {
+            List<Partition> ddoPartitions = GetDdoPartitions(imagePlugin, sectorOffset);
+
+            if(ddoPartitions is not null)
+            {
+                partitions = ddoPartitions;
+
+                return true;
+            }
+        }
+
+        TimedMasterBootRecord mbrTime = Marshal.ByteArrayToStructureLittleEndian<TimedMasterBootRecord>(sector);
+
+        SerializedMasterBootRecord mbrSerial =
+            Marshal.ByteArrayToStructureLittleEndian<SerializedMasterBootRecord>(sector);
+
+        ModernMasterBootRecord mbrModern = Marshal.ByteArrayToStructureLittleEndian<ModernMasterBootRecord>(sector);
+        NecMasterBootRecord    mbrNec    = Marshal.ByteArrayToStructureLittleEndian<NecMasterBootRecord>(sector);
+
+        DiskManagerMasterBootRecord mbrOntrack =
+            Marshal.ByteArrayToStructureLittleEndian<DiskManagerMasterBootRecord>(sector);
+
+        AapMasterBootRecord mbrAap = Marshal.ByteArrayToStructureLittleEndian<AapMasterBootRecord>(sector);
 
         PartitionEntry[] entries;
 
@@ -1060,6 +1087,4 @@ public sealed partial class MBR : IPartition
         // An empty MBR may exist, NeXT creates one and then hardcodes its disklabel
         return partitions.Count != 0;
     }
-
-#endregion
 }

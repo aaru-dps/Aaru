@@ -1547,4 +1547,7 @@
     <data name="Partition_is_AAP" xml:space="preserve">
     <value>Partition is the Advanced Active Partition (AAP).</value>
   </data>
+    <data name="Partition_is_behind_Disk_Manager_overlay" xml:space="preserve">
+    <value>Partition is behind the Ontrack Disk Manager Dynamic Drive Overlay.</value>
+  </data>
 </root>
