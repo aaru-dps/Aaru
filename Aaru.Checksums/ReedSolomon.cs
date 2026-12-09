@@ -153,7 +153,8 @@ public class ReedSolomon
         for(ci = n - 1; ci >= 0; ci--) a[ci] = b[ci];
     }
 
-    static void Copydown(int[] a, int[] b, int n)
+    /// <summary>Multiplies a polynomial by x, moving its first n coefficients one position up</summary>
+    static void ShiftUp(int[] a, int n)
     {
         int ci;
 
@@ -488,7 +489,7 @@ public class ReedSolomon
             if(discrR == _a0)
             {
                 /* 2 lines below: B(x) <-- x*B(x) */
-                Copydown(b, b, _nn - _kk);
+                ShiftUp(b, _nn - _kk);
                 b[0] = _a0;
             }
             else
@@ -518,7 +519,7 @@ public class ReedSolomon
                 else
                 {
                     /* 2 lines below: B(x) <-- x*B(x) */
-                    Copydown(b, b, _nn - _kk);
+                    ShiftUp(b, _nn - _kk);
                     b[0] = _a0;
                 }
 
