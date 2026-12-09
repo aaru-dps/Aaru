@@ -107,18 +107,13 @@ public static class CdChecksums
                                                            out correctEdc);
 
                 bool? subchannelStatus = CheckCdSectorSubChannel(buffer.AsSpan(2352, 96));
-                bool? status           = null;
 
-                if(channelStatus == false || subchannelStatus == false) status = false;
+                // Wrong if any of them is wrong, correct if any of them is correct and the other is not wrong
+                if(channelStatus == false || subchannelStatus == false) return false;
 
-                status = channelStatus switch
-                         {
-                             null when subchannelStatus == true => true,
-                             true when subchannelStatus == null => true,
-                             _                                  => status
-                         };
+                if(channelStatus == true || subchannelStatus == true) return true;
 
-                return status;
+                return null;
             }
 
             case 2352:
