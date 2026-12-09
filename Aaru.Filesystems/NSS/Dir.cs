@@ -185,6 +185,35 @@ public sealed partial class NSS
         return names[0].Name;
     }
 
+        /// <summary>Gets a beast, or the beast a hard link points to</summary>
+    /// <param name="zid">Zid</param>
+    /// <param name="beast">The beast, the primary one if it is a hard link</param>
+    /// <returns>Error number</returns>
+    ErrorNumber GetLinkedBeast(ulong zid, out Beast beast)
+    {
+        ErrorNumber errno = GetBeast(zid, out beast);
+
+        if(errno != ErrorNumber.NoError || beast.Class != BeastClass.HardLink) return errno;
+
+        // The data, size and times are in the primary beast, whose zid follows the file part of the link
+        if(beast.ClassData + HARDLINK_PRIMARY_OFFSET + 8 > beast.Raw.Length) return ErrorNumber.InvalidArgument;
+
+        ulong primary = BitConverter.ToUInt64(beast.Raw, beast.ClassData + HARDLINK_PRIMARY_OFFSET);
+
+        errno = GetBeast(primary, out Beast target);
+
+        if(errno != ErrorNumber.NoError)
+        {
+            AaruLogging.Debug(MODULE_NAME, "Hard link {0} points to missing beast {1}", zid, primary);
+
+            return errno;
+        }
+
+        beast = target;
+
+        return ErrorNumber.NoError;
+    }
+
     /// <summary>Finds the beast of a path</summary>
     /// <param name="path">Path, with '/' separators</param>
     /// <param name="beast">The beast</param>
@@ -209,7 +238,7 @@ public sealed partial class NSS
 
             if(!entries.TryGetValue(component, out ulong zid)) return ErrorNumber.NoSuchFile;
 
-            errno = GetBeast(zid, out beast);
+                        errno = GetLinkedBeast(zid, out beast);
 
             if(errno != ErrorNumber.NoError) return errno;
         }

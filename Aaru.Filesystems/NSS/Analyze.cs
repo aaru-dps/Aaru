@@ -109,7 +109,7 @@ public sealed partial class NSS
             updateProgress?.Invoke(childPath, i + 1, children.Length);
 
             // A broken entry is skipped, so the rest of the volume can still be analyzed
-            if(GetBeast(children[i].Value, out Beast child) != ErrorNumber.NoError)
+            if(GetLinkedBeast(children[i].Value, out Beast child) != ErrorNumber.NoError)
             {
                 AaruLogging.Debug(MODULE_NAME, "Error reading the beast of \"{0}\"", childPath);
 
