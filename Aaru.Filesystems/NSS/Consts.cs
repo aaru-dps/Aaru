@@ -47,6 +47,13 @@ public sealed partial class NSS
     /// <summary>Most partition stamps followed in a chain</summary>
     const int    MAX_STAMPS            = 64;
 
+    /// <summary>"HOTFIX00", signature of the hotfix sector of NetWare 6.0 NSS partitions</summary>
+    const ulong HOTFIX_SIGNATURE = 0x3030584946544F48;
+    /// <summary>"MIRROR00", signature of the mirror sector that follows the hotfix sector</summary>
+    const ulong MIRROR_SIGNATURE = 0x3030524F5252494D;
+    /// <summary>Offset of the sectors before the data area in the hotfix sector</summary>
+    const int HOTFIX_SIZE_OFFSET = 0x18;
+
     /// <summary>Signature of the ZLSS configuration information</summary>
     const string CONFIG_INFO_SIGNATURE = "ZLSS_CONFIG_INFO";
     /// <summary>Second signature of the ZLSS configuration information, "SICZ"</summary>

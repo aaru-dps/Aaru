@@ -185,7 +185,7 @@ public sealed partial class NSS
             if((partitionStamp.Type & 0xFF) == STAMP_TYPE_NSS &&
                CheckConfigInfo(imagePlugin, partition, stamp + CONFIG_INFO_SECTOR * MM_SECTOR_SIZE))
             {
-                ulong offset = stamp + STAMP_PRIVATE_SECTORS * MM_SECTOR_SIZE;
+                ulong offset = stamp + GetDataAreaStart(imagePlugin, partition, stamp) * MM_SECTOR_SIZE;
 
                 if(ReadSuperBlock(imagePlugin, partition, offset, out superBlock) == ErrorNumber.NoError)
                 {
@@ -211,6 +211,36 @@ public sealed partial class NSS
         poolOffset = STAMP_PRIVATE_SECTORS * MM_SECTOR_SIZE;
 
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>Gets where the pool data area of an NSS partition starts</summary>
+    /// <remarks>
+    ///     NetWare 6.0 keeps the hotfix and mirror areas of traditional NetWare partitions after the private area,
+    ///     and the pool starts after the hotfix area. Later versions start the pool right after the private area.
+    /// </remarks>
+    /// <param name="imagePlugin">Image to read from</param>
+    /// <param name="partition">Partition</param>
+    /// <param name="stamp">Offset in bytes of the partition stamp from the start of the partition</param>
+    /// <returns>Sectors from the stamp to the pool data area</returns>
+    static ulong GetDataAreaStart(IMediaImage imagePlugin, Partition partition, ulong stamp)
+    {
+        if(ReadBytes(imagePlugin,
+                     partition,
+                     stamp + STAMP_PRIVATE_SECTORS * MM_SECTOR_SIZE,
+                     2 * MM_SECTOR_SIZE,
+                     out byte[] sectors) !=
+           ErrorNumber.NoError)
+            return STAMP_PRIVATE_SECTORS;
+
+        if(BitConverter.ToUInt64(sectors, 0)             != HOTFIX_SIGNATURE ||
+           BitConverter.ToUInt64(sectors, MM_SECTOR_SIZE) != MIRROR_SIGNATURE)
+            return STAMP_PRIVATE_SECTORS;
+
+        uint hotFixSize = BitConverter.ToUInt32(sectors, HOTFIX_SIZE_OFFSET);
+
+        AaruLogging.Debug(MODULE_NAME, "Partition has a hotfix area, pool starts at sector {0}", hotFixSize);
+
+        return hotFixSize > STAMP_PRIVATE_SECTORS ? hotFixSize : STAMP_PRIVATE_SECTORS;
     }
 
     /// <summary>Checks the ZLSS configuration information of an NSS partition</summary>
