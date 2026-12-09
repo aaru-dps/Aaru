@@ -161,11 +161,14 @@ public sealed partial class NWFS386
     /// <summary>Size of the header of a compressed data stream</summary>
     const int COMPRESSED_HEADER_SIZE = 32;
 
+    /// <summary>Byte order code of little-endian compressed data streams, big-endian ones have 2</summary>
+    const byte COMPRESSION_LITTLE_ENDIAN = 1;
+
     /// <summary>Major version of the compressed data stream format</summary>
     const byte COMPRESSION_MAJOR_VERSION = 1;
 
     /// <summary>Minor version of the compressed data stream format</summary>
-    const byte COMPRESSION_MINOR_VERSION = 1;
+    const byte COMPRESSION_MINOR_VERSION = 0;
 
     /// <summary>Compressed data streams are written in blocks of this size, each ending with a checksum</summary>
     const int COMPRESSED_BLOCK_SIZE = 4096;

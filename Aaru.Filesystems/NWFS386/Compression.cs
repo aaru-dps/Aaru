@@ -93,9 +93,15 @@ public sealed partial class NWFS386
 
         if(compressed.Length < COMPRESSED_HEADER_SIZE) return ErrorNumber.InvalidArgument;
 
-        if(compressed[0] != COMPRESSION_MAJOR_VERSION || compressed[1] != COMPRESSION_MINOR_VERSION)
+        // The header starts with the byte order of the stream, then the version of the format, 1.0
+        if(compressed[0] > COMPRESSION_LITTLE_ENDIAN || compressed[1] != COMPRESSION_MAJOR_VERSION ||
+           compressed[2] != COMPRESSION_MINOR_VERSION)
         {
-            AaruLogging.Debug(MODULE_NAME, "Unknown compression format {0}.{1}", compressed[0], compressed[1]);
+            AaruLogging.Debug(MODULE_NAME,
+                              "Unsupported compression format {0}.{1}, byte order {2}",
+                              compressed[1],
+                              compressed[2],
+                              compressed[0]);
 
             return ErrorNumber.NotSupported;
         }
