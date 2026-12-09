@@ -97,6 +97,13 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
             return (int)ErrorNumber.UnrecognizedFormat;
         }
 
+        if(baseImage is IFluxImage and not IMediaImage)
+        {
+            AaruLogging.Error(UI.Command_does_not_support_flux_images);
+
+            return (int)ErrorNumber.NotSupported;
+        }
+
         if(inputFormat == null)
         {
             AaruLogging.WriteLine(UI.Command_not_supported_for_this_image_type);

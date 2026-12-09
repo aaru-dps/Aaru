@@ -133,6 +133,13 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
             return (int)ErrorNumber.UnrecognizedFormat;
         }
 
+        if(input1Format is IFluxImage and not IMediaImage)
+        {
+            AaruLogging.Error(UI.Command_does_not_support_flux_images);
+
+            return (int)ErrorNumber.NotSupported;
+        }
+
         if(settings.Verbose)
             AaruLogging.Verbose(UI.First_input_file_format_identified_by_0_1, input1Format.Name, input1Format.Id);
         else
@@ -143,6 +150,13 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
             AaruLogging.Error(UI.Second_input_file_format_not_identified);
 
             return (int)ErrorNumber.UnrecognizedFormat;
+        }
+
+        if(input2Format is IFluxImage and not IMediaImage)
+        {
+            AaruLogging.Error(UI.Command_does_not_support_flux_images);
+
+            return (int)ErrorNumber.NotSupported;
         }
 
         if(settings.Verbose)

@@ -445,6 +445,9 @@
     <data name="Command_not_supported_for_this_image_type" xml:space="preserve">
         <value>[red]Orden no soportada para este tipo de imagen.[/]</value>
     </data>
+    <data name="Command_does_not_support_flux_images" xml:space="preserve">
+        <value>[red]Este comando no admite imágenes de flujo.[/]</value>
+    </data>
     <data name="Command_not_yet_supported_for_this_image_type" xml:space="preserve">
         <value>[red]Orden aún no soportada para este tipo de imagen.[/]</value>
     </data>

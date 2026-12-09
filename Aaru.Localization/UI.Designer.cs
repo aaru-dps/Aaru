@@ -855,6 +855,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Command_does_not_support_flux_images {
+            get {
+                return ResourceManager.GetString("Command_does_not_support_flux_images", resourceCulture);
+            }
+        }
+        
         public static string Image_format_identified_by_0_1 {
             get {
                 return ResourceManager.GetString("Image_format_identified_by_0_1", resourceCulture);

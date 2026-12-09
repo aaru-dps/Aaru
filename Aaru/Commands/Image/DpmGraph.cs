@@ -102,6 +102,13 @@ sealed class DpmGraphCommand : Command<DpmGraphCommand.Settings>
             return (int)ErrorNumber.UnrecognizedFormat;
         }
 
+        if(inputFormat is IFluxImage and not IMediaImage)
+        {
+            AaruLogging.Error(UI.Command_does_not_support_flux_images);
+
+            return (int)ErrorNumber.NotSupported;
+        }
+
         ErrorNumber opened = ErrorNumber.NoData;
 
         Core.Spectre.ProgressSingleSpinner(ctx =>

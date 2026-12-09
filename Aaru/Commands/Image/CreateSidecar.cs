@@ -130,6 +130,13 @@ sealed class CreateSidecarCommand : Command<CreateSidecarCommand.Settings>
                     return (int)ErrorNumber.UnrecognizedFormat;
                 }
 
+                if(imageFormat is IFluxImage and not IMediaImage)
+                {
+                    AaruLogging.Error(UI.Command_does_not_support_flux_images);
+
+                    return (int)ErrorNumber.NotSupported;
+                }
+
                 if(settings.Verbose)
                 {
                     AaruLogging.Verbose(UI.Image_format_identified_by_0_1,

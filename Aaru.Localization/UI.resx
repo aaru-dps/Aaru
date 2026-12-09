@@ -431,6 +431,9 @@ In you are unsure, please press N to not continue.</value>
     <data name="Command_not_supported_for_this_image_type" xml:space="preserve">
         <value>[red]Command not supported for this image type.[/]</value>
     </data>
+    <data name="Command_does_not_support_flux_images" xml:space="preserve">
+        <value>[red]This command does not support flux images.[/]</value>
+    </data>
     <data name="Image_format_identified_by_0_1" xml:space="preserve">
     <value>[slateblue1]Image format identified by [green]{0}[/] ([italic][red]{1}[/][/]).[/]</value>
   </data>
