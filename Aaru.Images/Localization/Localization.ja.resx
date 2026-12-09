@@ -1869,8 +1869,11 @@
     <data name="Incorrect_disk_type_0" xml:space="preserve">
     <value>ディスクタイプ {0} が正しくありません</value>
   </data>
-    <data name="Compressed_images_are_not_supported" xml:space="preserve">
-    <value>圧縮イメージはサポートされていません。</value>
+    <data name="Unknown_CisCopy_compression_0" xml:space="preserve">
+    <value>不明な CisCopy 圧縮 {0}。</value>
+  </data>
+    <data name="CisCopy_track_0_could_not_be_decompressed" xml:space="preserve">
+    <value>CisCopy トラック {0} を展開できませんでした。</value>
   </data>
     <data name="CisCopy_image_contains_a_disk_of_type_0" xml:space="preserve">
     <value>CisCopy イメージにはタイプ {0} のディスクが含まれています</value>

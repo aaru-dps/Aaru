@@ -1869,8 +1869,11 @@
     <data name="Incorrect_disk_type_0" xml:space="preserve">
     <value>Falscher Disktyp {0}</value>
   </data>
-    <data name="Compressed_images_are_not_supported" xml:space="preserve">
-    <value>Komprimierte Images werden nicht unterstützt.</value>
+    <data name="Unknown_CisCopy_compression_0" xml:space="preserve">
+    <value>Unbekannte CisCopy-Komprimierung {0}.</value>
+  </data>
+    <data name="CisCopy_track_0_could_not_be_decompressed" xml:space="preserve">
+    <value>CisCopy-Spur {0} konnte nicht dekomprimiert werden.</value>
   </data>
     <data name="CisCopy_image_contains_a_disk_of_type_0" xml:space="preserve">
     <value>CisCopy-Image enthält einen Datenträger vom Typ {0}</value>

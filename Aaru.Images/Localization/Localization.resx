@@ -1869,8 +1869,11 @@
     <data name="Incorrect_disk_type_0" xml:space="preserve">
     <value>Incorrect disk type {0}</value>
   </data>
-    <data name="Compressed_images_are_not_supported" xml:space="preserve">
-    <value>Compressed images are not supported.</value>
+    <data name="Unknown_CisCopy_compression_0" xml:space="preserve">
+    <value>Unknown CisCopy compression {0}.</value>
+  </data>
+    <data name="CisCopy_track_0_could_not_be_decompressed" xml:space="preserve">
+    <value>CisCopy track {0} could not be decompressed.</value>
   </data>
     <data name="CisCopy_image_contains_a_disk_of_type_0" xml:space="preserve">
     <value>CisCopy image contains a disk of type {0}</value>

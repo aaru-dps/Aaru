@@ -35,6 +35,7 @@ using System.IO;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.Compression;
 using Aaru.Helpers;
 using Aaru.Logging;
 
@@ -79,11 +80,23 @@ public sealed partial class CisCopy
 
         var cmpr = (Compression)stream.ReadByte();
 
+        if(cmpr != Compression.None && cmpr != Compression.Normal && cmpr != Compression.High)
+        {
+            AaruLogging.Error(string.Format(Localization.Unknown_CisCopy_compression_0, (byte)cmpr));
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        // Compressed images have the compressed size of each track, 0 for omitted ones
+        ushort[] compressedSizes = null;
+
         if(cmpr != Compression.None)
         {
-            AaruLogging.Error(Localization.Compressed_images_are_not_supported);
+            byte[] sizesBytes = new byte[tracks * 2];
+            stream.EnsureRead(sizesBytes, 0, sizesBytes.Length);
+            compressedSizes = new ushort[tracks];
 
-            return ErrorNumber.NotImplemented;
+            for(int i = 0; i < tracks; i++) compressedSizes[i] = BitConverter.ToUInt16(sizesBytes, i * 2);
         }
 
         int trackSize = type switch
@@ -105,10 +118,21 @@ public sealed partial class CisCopy
         {
             var track = new byte[trackSize];
 
-            if((TrackType)trackBytes[i] == TrackType.Copied)
+            if((TrackType)trackBytes[i] != TrackType.Copied)
+                ArrayHelpers.ArrayFill(track, (byte)0xF6);
+            else if(compressedSizes is null)
                 stream.EnsureRead(track, 0, trackSize);
             else
-                ArrayHelpers.ArrayFill(track, (byte)0xF6);
+            {
+                ErrorNumber errno = DecompressTrack(stream, compressedSizes[i], cmpr, track);
+
+                if(errno != ErrorNumber.NoError)
+                {
+                    AaruLogging.Error(string.Format(Localization.CisCopy_track_0_could_not_be_decompressed, i));
+
+                    return errno;
+                }
+            }
 
             decodedImage.Write(track, 0, trackSize);
         }
@@ -117,7 +141,7 @@ public sealed partial class CisCopy
         _imageInfo.CreationTime         = imageFilter.CreationTime;
         _imageInfo.LastModificationTime = imageFilter.LastWriteTime;
         _imageInfo.MediaTitle           = imageFilter.Filename;
-        _imageInfo.ImageSize            = (ulong)(stream.Length - 2 - trackBytes.Length);
+        _imageInfo.ImageSize = (ulong)(stream.Length - 2 - trackBytes.Length - (compressedSizes?.Length ?? 0) * 2);
         _imageInfo.SectorSize           = 512;
 
         switch(type)
@@ -188,6 +212,39 @@ public sealed partial class CisCopy
         AaruLogging.Verbose(Localization.CisCopy_image_contains_a_disk_of_type_0, _imageInfo.MediaType);
 
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>Decompresses one track</summary>
+    /// <param name="stream">Image stream, positioned at the compressed track</param>
+    /// <param name="compressedSize">Size of the compressed track</param>
+    /// <param name="cmpr">Compression algorithm</param>
+    /// <param name="track">Buffer for the decompressed track</param>
+    /// <returns>Error number</returns>
+    static ErrorNumber DecompressTrack(Stream stream, ushort compressedSize, Compression cmpr, byte[] track)
+    {
+        if(compressedSize == 0 || stream.Position + compressedSize > stream.Length) return ErrorNumber.InvalidArgument;
+
+        byte[] compressed = new byte[compressedSize];
+        stream.EnsureRead(compressed, 0, compressedSize);
+
+        if(cmpr == Compression.Normal)
+        {
+            int decoded = CisCopyLzw.DecodeBuffer(compressed, compressedSize, track);
+
+            return decoded == track.Length ? ErrorNumber.NoError : ErrorNumber.InvalidArgument;
+        }
+
+        // High compression is Okumura's LZHUF, the same as LHA -lh1-
+        try
+        {
+            using LhaStream lzh = new LhaStream(new MemoryStream(compressed), track.Length, 1);
+
+            return lzh.Read(track, 0, track.Length) == track.Length ? ErrorNumber.NoError : ErrorNumber.InvalidArgument;
+        }
+        catch(InvalidOperationException)
+        {
+            return ErrorNumber.InvalidArgument;
+        }
     }
 
     /// <inheritdoc />

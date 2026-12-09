@@ -3723,9 +3723,15 @@ namespace Aaru.Images {
             }
         }
 
-        internal static string Compressed_images_are_not_supported {
+        internal static string Unknown_CisCopy_compression_0 {
             get {
-                return ResourceManager.GetString("Compressed_images_are_not_supported", resourceCulture);
+                return ResourceManager.GetString("Unknown_CisCopy_compression_0", resourceCulture);
+            }
+        }
+
+        internal static string CisCopy_track_0_could_not_be_decompressed {
+            get {
+                return ResourceManager.GetString("CisCopy_track_0_could_not_be_decompressed", resourceCulture);
             }
         }
 

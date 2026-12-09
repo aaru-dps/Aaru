@@ -1869,8 +1869,11 @@
     <data name="Incorrect_disk_type_0" xml:space="preserve">
     <value>Type de disque incorrect {0}</value>
   </data>
-    <data name="Compressed_images_are_not_supported" xml:space="preserve">
-    <value>Les images compressées ne sont pas prises en charge.</value>
+    <data name="Unknown_CisCopy_compression_0" xml:space="preserve">
+    <value>Compression CisCopy {0} inconnue.</value>
+  </data>
+    <data name="CisCopy_track_0_could_not_be_decompressed" xml:space="preserve">
+    <value>La piste CisCopy {0} n'a pas pu être décompressée.</value>
   </data>
     <data name="CisCopy_image_contains_a_disk_of_type_0" xml:space="preserve">
     <value>L'image CisCopy contient un disque de type {0}</value>

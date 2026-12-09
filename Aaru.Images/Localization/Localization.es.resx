@@ -443,8 +443,11 @@
     <data name="Invalid_grain_table_entry_0" xml:space="preserve">
     <value>Entrada de tabla de granos 0x{0:X16} no válida.</value>
   </data>
-    <data name="Compressed_images_are_not_supported" xml:space="preserve">
-    <value>Las imágenes comprimidas no están soportadas.</value>
+    <data name="Unknown_CisCopy_compression_0" xml:space="preserve">
+    <value>Compresión de CisCopy {0} desconocida.</value>
+  </data>
+    <data name="CisCopy_track_0_could_not_be_decompressed" xml:space="preserve">
+    <value>No se pudo descomprimir la pista {0} de CisCopy.</value>
   </data>
     <data name="Compressed_SaveDskF_images_are_not_supported" xml:space="preserve">
     <value>Las imágenes de SaveDskF comprimidas no están soportadas.</value>
