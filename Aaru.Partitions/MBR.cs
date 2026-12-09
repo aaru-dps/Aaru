@@ -693,7 +693,7 @@ public sealed partial class MBR : IPartition
         PartitionEntry[] entries;
 
         if(mbrOntrack.dm_magic == DM_MAGIC)
-            entries = mbrOntrack.entries;
+            entries = GetDiskManagerEntries(mbrOntrack);
         else if(mbrNec.nec_magic == NEC_MAGIC)
             entries = mbrNec.entries;
         else
