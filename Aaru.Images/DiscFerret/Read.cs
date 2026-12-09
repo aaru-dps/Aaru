@@ -35,6 +35,7 @@ using System.Collections.Generic;
 using System.IO;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Structs;
 using Aaru.Helpers;
 using Aaru.Logging;
 
@@ -42,8 +43,6 @@ namespace Aaru.Images;
 
 public sealed partial class DiscFerret
 {
-#region IMediaImage Members
-
     /// <inheritdoc />
     public ErrorNumber Open(IFilter imageFilter)
     {
@@ -128,66 +127,31 @@ public sealed partial class DiscFerret
     }
 
     /// <inheritdoc />
-    public ErrorNumber ReadMediaTag(MediaTagType tag, out byte[] buffer)
-    {
-        buffer = null;
-
-        return ErrorNumber.NotImplemented;
-    }
+    public ErrorNumber CapturesLength(uint head, ushort track, byte subTrack, out uint length) => throw new NotImplementedException();
 
     /// <inheritdoc />
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
-    {
-        sectorStatus = SectorStatus.NotDumped;
-
-        return ReadSectors(sectorAddress, negative, 1, out buffer, out _);
-    }
+    public ErrorNumber ReadFluxIndexResolution(uint head, ushort track, byte subTrack, uint captureIndex, out ulong resolution) => throw new NotImplementedException();
 
     /// <inheritdoc />
-    public ErrorNumber ReadSectorTag(ulong sectorAddress, bool negative, SectorTagType tag, out byte[] buffer)
-    {
-        buffer = null;
-
-        return ErrorNumber.NotImplemented;
-    }
+    public ErrorNumber ReadFluxDataResolution(uint head, ushort track, byte subTrack, uint captureIndex, out ulong resolution) => throw new NotImplementedException();
 
     /// <inheritdoc />
-    public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        return ErrorNumber.NotImplemented;
-    }
+    public ErrorNumber ReadFluxResolution(uint      head, ushort track, byte subTrack, uint captureIndex, out ulong indexResolution,
+                                          out ulong dataResolution) => throw new NotImplementedException();
 
     /// <inheritdoc />
-    public ErrorNumber ReadSectorsTag(ulong      sectorAddress, bool negative, uint length, SectorTagType tag,
-                                      out byte[] buffer)
-    {
-        buffer = null;
-
-        return ErrorNumber.NotImplemented;
-    }
+    public ErrorNumber ReadFluxCapture(uint      head,           ushort     track,       byte       subTrack, uint captureIndex, out ulong indexResolution,
+                                       out ulong dataResolution, out byte[] indexBuffer, out byte[] dataBuffer) => throw new NotImplementedException();
 
     /// <inheritdoc />
-    public ErrorNumber ReadSectorLong(ulong            sectorAddress, bool negative, out byte[] buffer,
-                                      out SectorStatus sectorStatus)
-    {
-        sectorStatus = SectorStatus.NotDumped;
-
-        return ReadSectorsLong(sectorAddress, negative, 1, out buffer, out _);
-    }
+    public ErrorNumber ReadFluxIndexCapture(uint head, ushort track, byte subTrack, uint captureIndex, out byte[] buffer) => throw new NotImplementedException();
 
     /// <inheritdoc />
-    public ErrorNumber ReadSectorsLong(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                       out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
+    public ErrorNumber ReadFluxDataCapture(uint head, ushort track, byte subTrack, uint captureIndex, out byte[] buffer) => throw new NotImplementedException();
 
-        return ErrorNumber.NotImplemented;
-    }
+    /// <inheritdoc />
+    public ErrorNumber SubTrackLength(uint head, ushort track, out byte length) => throw new NotImplementedException();
 
-#endregion
+    /// <inheritdoc />
+    public ErrorNumber GetAllFluxCaptures(out List<FluxCapture> captures) => throw new NotImplementedException();
 }

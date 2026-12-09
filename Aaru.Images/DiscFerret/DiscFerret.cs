@@ -38,7 +38,7 @@ namespace Aaru.Images;
 
 /// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IMediaImage" />
 /// <summary>Implements reading DiscFerret flux images</summary>
-public sealed partial class DiscFerret : IMediaImage, IVerifiableSectorsImage
+public sealed partial class DiscFerret : IFluxImage
 {
     const string MODULE_NAME = "DiscFerret plugin";
     ImageInfo    _imageInfo;
