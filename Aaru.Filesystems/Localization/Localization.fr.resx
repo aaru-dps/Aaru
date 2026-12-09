@@ -4202,4 +4202,7 @@
   <data name="NSS_Name_spaces_0" xml:space="preserve">
     <value>Espaces de noms : {0}</value>
   </data>
+  <data name="NSS_Pool_has_64_bit_block_numbers" xml:space="preserve">
+    <value>Le pool a des numéros de bloc de 64 bits</value>
+  </data>
 </root>

@@ -74,6 +74,10 @@ public sealed partial class NSS
     const int    SUPERBLOCK_GROUPS           = 4;
     /// <summary>Superblock header signature, "SPB5"</summary>
     const uint   SUPERBLOCK_MAGIC            = 0x35425053;
+    /// <summary>Superblock header signature of pools with 64-bit block numbers, "SB64"</summary>
+    const uint SUPERBLOCK64_MAGIC = 0x34364253;
+    /// <summary>Only major version of the superblock header of pools with 64-bit block numbers</summary>
+    const ushort SUPERBLOCK64_VERSION = 4;
     /// <summary>Only major version of the superblock header</summary>
     const ushort SUPERBLOCK_VERSION          = 3;
     /// <summary>Checkpoint signature, "CKP7"</summary>
@@ -111,6 +115,8 @@ public sealed partial class NSS
 
     /// <summary>Beast tree leaf signature, "LEAF"</summary>
     const uint   LEAF_MAGIC        = 0x4641454C;
+    /// <summary>Beast tree leaf signature in pools with 64-bit block numbers, "BtqZ"</summary>
+    const uint LEAF64_MAGIC = 0x5A717442;
     /// <summary>Beast tree branch signature, "BRCH"</summary>
     const uint   BRANCH_MAGIC      = 0x48435242;
     /// <summary>Name tree node signature, "DirH"</summary>
@@ -136,6 +142,22 @@ public sealed partial class NSS
     const int  BRANCH_ENTRY_SIZE    = 12;
     /// <summary>Offset of the leftmost child of a name tree branch</summary>
     const int  NAME_BRANCH_LEFTMOST = 0x24;
+    /// <summary>Offset of the records of a beast tree leaf in pools with 64-bit block numbers</summary>
+    const int LEAF64_RECORDS = 0x2C;
+    /// <summary>Size of an entry of a beast tree branch in pools with 64-bit block numbers</summary>
+    const int BRANCH64_ENTRY_SIZE = 16;
+    /// <summary>Offset of the leftmost child of a name tree branch in pools with 64-bit block numbers</summary>
+    const int NAME64_BRANCH_LEFTMOST = 0x28;
+    /// <summary>Offset the record offsets of a name tree node are relative to in pools with 64-bit block numbers</summary>
+    const int NAME64_RECORDS = 0x38;
+    /// <summary>Offset of the start block of the first entry of a file map tree node in pools with 64-bit block numbers</summary>
+    const int FMAP64_NODE_START = 0x20;
+    /// <summary>Offset of the entries of a file map tree node in pools with 64-bit block numbers</summary>
+    const int FMAP64_NODE_ENTRIES = 0x30;
+    /// <summary>Size of the packed root of beast layouts 2 and 3 in pools with 64-bit block numbers</summary>
+    const int PACKED_ROOT64_SIZE = 0x54;
+    /// <summary>Size of the packed root of beast layout 1 in pools with 64-bit block numbers</summary>
+    const int PACKED_ROOT64_V1_SIZE = 0x44;
     /// <summary>Offset the record offsets of a name tree node are relative to</summary>
     const int  NAME_RECORDS         = 0x30;
     /// <summary>Offset of the start block of the first entry of a file map tree node</summary>
@@ -145,7 +167,11 @@ public sealed partial class NSS
     /// <summary>Most levels followed in a tree</summary>
     const int  MAX_TREE_DEPTH       = 16;
     /// <summary>Block number meaning no block</summary>
-    const uint NO_BLOCK             = 0x80000000;
+    const uint NO_BLOCK32 = 0x80000000;
+    /// <summary>Block number meaning no block in pools with 64-bit block numbers</summary>
+    const ulong NO_BLOCK64 = 0x8000000000000000;
+    /// <summary>Block number meaning no block, as the driver keeps it for both kinds of pools</summary>
+    const ulong NO_BLOCK = ulong.MaxValue;
 
     /// <summary>Size of the packed root of beast layouts 2 and 3</summary>
     const int PACKED_ROOT_SIZE      = 0x48;

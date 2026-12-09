@@ -50,7 +50,7 @@ public sealed partial class NSS : IReadOnlyFilesystem
     readonly Dictionary<ulong, Beast> _systemBeasts = new();
 
     /// <summary>Root block of the beast tree of the volume</summary>
-    uint _beastTreeRoot;
+    ulong _beastTreeRoot;
 
     /// <summary>Whether the pool was deactivated cleanly</summary>
     bool _clean;
@@ -62,7 +62,10 @@ public sealed partial class NSS : IReadOnlyFilesystem
     bool _mounted;
 
     /// <summary>Root block of the name tree of the volume</summary>
-    uint _nameTreeRoot;
+    ulong _nameTreeRoot;
+
+    /// <summary>Whether the pool stores 64-bit block numbers, as pools made by OES 2015 and later can</summary>
+    bool _wide;
 
     /// <summary>Name space whose names are shown, <c>null</c> to show the best one each entry has</summary>
     NameSpace? _namespace;

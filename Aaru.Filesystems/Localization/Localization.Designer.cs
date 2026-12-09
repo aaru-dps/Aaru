@@ -8392,5 +8392,11 @@ namespace Aaru.Filesystems {
             }
         }
         
+        internal static string NSS_Pool_has_64_bit_block_numbers {
+            get {
+                return ResourceManager.GetString("NSS_Pool_has_64_bit_block_numbers", resourceCulture);
+            }
+        }
+        
     }
 }

@@ -111,6 +111,8 @@ public sealed partial class NSS
 
         if(errno != ErrorNumber.NoError) return errno;
 
+        _wide = _superBlock.Signature == SUPERBLOCK64_MAGIC;
+
         AaruLogging.Debug(MODULE_NAME,
                           "Pool {0} at byte {1}, {2} blocks",
                           GetName(_superBlock.Name, 0, VOLUME_NAME_SIZE),

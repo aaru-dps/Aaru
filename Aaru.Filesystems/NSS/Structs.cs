@@ -417,7 +417,7 @@ public sealed partial class NSS
         /// <summary>Extents of the data in the beast, in file block order</summary>
         public Extent[] Extents;
         /// <summary>Root of the file map tree with the rest of the extents, 0 if none</summary>
-        public uint FileMapRoot;
+        public ulong FileMapRoot;
         /// <summary>Whether it has a named part</summary>
         public bool IsNamed;
         /// <summary>Attributes</summary>
@@ -469,14 +469,14 @@ public sealed partial class NSS
 #region Nested type: Extent
 
     /// <summary>A run of file blocks stored in consecutive pool blocks</summary>
-    readonly struct Extent(ulong start, ulong end, uint block)
+    readonly struct Extent(ulong start, ulong end, ulong block)
     {
         /// <summary>First file block</summary>
         public readonly ulong Start = start;
         /// <summary>File block after the last one</summary>
         public readonly ulong End = end;
         /// <summary>Pool block of the first file block, 0 for a hole</summary>
-        public readonly uint Block = block;
+        public readonly ulong Block = block;
     }
 
 #endregion

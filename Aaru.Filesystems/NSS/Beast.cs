@@ -52,25 +52,25 @@ public sealed partial class NSS
 
         if(errno != ErrorNumber.NoError) return errno;
 
-        if(BitConverter.ToUInt32(data, 0) != LEAF_MAGIC) return ErrorNumber.InvalidArgument;
+        if(BitConverter.ToUInt32(data, 0) != (_wide ? LEAF64_MAGIC : LEAF_MAGIC)) return ErrorNumber.InvalidArgument;
 
         // The system beasts are not in the beast tree, they are packed in their own leaf
         foreach(byte[] record in GetLeafRecords(data))
         {
-            if(ParseBeast(record, out Beast beast) != ErrorNumber.NoError) continue;
+            if(ParseBeast(record, _wide, out Beast beast) != ErrorNumber.NoError) continue;
 
             _systemBeasts[beast.Zid] = beast;
 
-            if(beast.ClassData + 4 > beast.Raw.Length) continue;
+            if(beast.ClassData + (_wide ? 8 : 4) > beast.Raw.Length) continue;
 
             switch(beast.Class)
             {
                 case BeastClass.BeastTree:
-                    _beastTreeRoot = BitConverter.ToUInt32(beast.Raw, beast.ClassData);
+                    _beastTreeRoot = ReadBlockNumber(beast.Raw, beast.ClassData);
 
                     break;
                 case BeastClass.NameTree:
-                    _nameTreeRoot = BitConverter.ToUInt32(beast.Raw, beast.ClassData);
+                    _nameTreeRoot = ReadBlockNumber(beast.Raw, beast.ClassData);
 
                     break;
             }
@@ -86,17 +86,45 @@ public sealed partial class NSS
                                                                         : ErrorNumber.NoError;
     }
 
+    /// <summary>Reads a block number, 32-bit or 64-bit depending on the pool</summary>
+    /// <param name="data">Data</param>
+    /// <param name="offset">Offset of the block number</param>
+    /// <returns>The block number, <see cref="NO_BLOCK" /> for no block</returns>
+    ulong ReadBlockNumber(byte[] data, int offset) => ReadBlockNumber(data, offset, _wide);
+
+    /// <summary>Reads a block number, 32-bit or 64-bit</summary>
+    /// <param name="data">Data</param>
+    /// <param name="offset">Offset of the block number</param>
+    /// <param name="wide">Whether block numbers are 64-bit</param>
+    /// <returns>The block number, <see cref="NO_BLOCK" /> for no block</returns>
+    static ulong ReadBlockNumber(byte[] data, int offset, bool wide)
+    {
+        if(wide)
+        {
+            ulong block = BitConverter.ToUInt64(data, offset);
+
+            return block == NO_BLOCK64 ? NO_BLOCK : block;
+        }
+
+        uint block32 = BitConverter.ToUInt32(data, offset);
+
+        return block32 == NO_BLOCK32 ? NO_BLOCK : block32;
+    }
+
     /// <summary>Gets the packed beasts of a beast tree leaf</summary>
     /// <param name="data">Leaf</param>
     /// <returns>The packed beasts</returns>
-    static IEnumerable<byte[]> GetLeafRecords(byte[] data)
+    IEnumerable<byte[]> GetLeafRecords(byte[] data)
     {
+        // Pools with 64-bit block numbers have a 64-bit next leaf, which moves the records
+        int recordsOffset = _wide ? LEAF64_RECORDS : LEAF_RECORDS;
+
         ushort records = BitConverter.ToUInt16(data, 6);
 
         // The offsets of the records grow down from the end of the block
-        for(int i = 0; i < records && LEAF_OFFSETS - 2 * i >= LEAF_RECORDS; i++)
+        for(int i = 0; i < records && LEAF_OFFSETS - 2 * i >= recordsOffset; i++)
         {
-            int offset = BitConverter.ToUInt16(data, LEAF_OFFSETS - 2 * i) + LEAF_RECORDS;
+            int offset = BitConverter.ToUInt16(data, LEAF_OFFSETS - 2 * i) + recordsOffset;
 
             if(offset + 0x10 > data.Length) continue;
 
@@ -119,7 +147,7 @@ public sealed partial class NSS
         if(_beastCache.TryGetValue(zid, out beast) || _systemBeasts.TryGetValue(zid, out beast))
             return ErrorNumber.NoError;
 
-        uint node = _beastTreeRoot;
+        ulong node = _beastTreeRoot;
 
         for(int depth = 0; depth < MAX_TREE_DEPTH; depth++)
         {
@@ -130,13 +158,13 @@ public sealed partial class NSS
             uint   magic   = BitConverter.ToUInt32(data, 0);
             ushort records = BitConverter.ToUInt16(data, 6);
 
-            if(magic == LEAF_MAGIC)
+            if(magic == (_wide ? LEAF64_MAGIC : LEAF_MAGIC))
             {
                 foreach(byte[] record in GetLeafRecords(data))
                 {
                     if(BitConverter.ToUInt64(record, 8) != zid) continue;
 
-                    errno = ParseBeast(record, out beast);
+                    errno = ParseBeast(record, _wide, out beast);
 
                     if(errno != ErrorNumber.NoError) return errno;
 
@@ -151,17 +179,18 @@ public sealed partial class NSS
             if(magic != BRANCH_MAGIC) return ErrorNumber.InvalidArgument;
 
             // Each child holds the zids from its key to the key of the next one
-            uint child = NO_BLOCK;
+            ulong child     = NO_BLOCK;
+            int   entrySize = _wide ? BRANCH64_ENTRY_SIZE : BRANCH_ENTRY_SIZE;
 
             for(int i = 0; i < records; i++)
             {
-                int entry = BRANCH_ENTRIES + i * BRANCH_ENTRY_SIZE;
+                int entry = BRANCH_ENTRIES + i * entrySize;
 
-                if(entry + BRANCH_ENTRY_SIZE > data.Length) break;
+                if(entry + entrySize > data.Length) break;
 
                 if(BitConverter.ToUInt64(data, entry) > zid) break;
 
-                child = BitConverter.ToUInt32(data, entry + 8);
+                child = ReadBlockNumber(data, entry + 8);
             }
 
             if(child == NO_BLOCK) return ErrorNumber.NoSuchFile;
@@ -174,9 +203,10 @@ public sealed partial class NSS
 
     /// <summary>Unpacks a beast</summary>
     /// <param name="data">Packed beast</param>
+    /// <param name="wide">Whether the pool stores 64-bit block numbers</param>
     /// <param name="beast">The beast</param>
     /// <returns>Error number</returns>
-    static ErrorNumber ParseBeast(byte[] data, out Beast beast)
+    static ErrorNumber ParseBeast(byte[] data, bool wide, out Beast beast)
     {
         beast = new Beast
         {
@@ -194,7 +224,7 @@ public sealed partial class NSS
 
         bool v1         = beast.Layout == 1;
         int  fmapSize   = BitConverter.ToUInt16(data, 0x12);
-        int  offset     = v1 ? PACKED_ROOT_V1_SIZE : PACKED_ROOT_SIZE;
+        int offset = wide ? v1 ? PACKED_ROOT64_V1_SIZE : PACKED_ROOT64_SIZE : v1 ? PACKED_ROOT_V1_SIZE : PACKED_ROOT_SIZE;
         int  varSize    = BitConverter.ToUInt16(data, offset - 2);
         int  variable   = offset;
         int  fileMap    = variable + varSize;
@@ -205,7 +235,7 @@ public sealed partial class NSS
         if(!v1) beast.Owner = data.AsSpan(0x20, 16).ToArray();
 
         ParseVariableData(data, variable, varSize, ref beast);
-        ParseFileMap(data, fileMap, fmapSize, ref beast);
+        ParseFileMap(data, fileMap, fmapSize, wide, ref beast);
 
         beast.ClassData = classParts;
 
@@ -399,14 +429,19 @@ public sealed partial class NSS
     /// <param name="data">Packed beast</param>
     /// <param name="offset">Offset of the file map</param>
     /// <param name="size">Size of the file map</param>
+    /// <param name="wide">Whether the pool stores 64-bit block numbers</param>
     /// <param name="beast">The beast</param>
-    static void ParseFileMap(byte[] data, int offset, int size, ref Beast beast)
+    static void ParseFileMap(byte[] data, int offset, int size, bool wide, ref Beast beast)
     {
-        if(size < 8) return;
+        // The record count is followed by the root of the file map tree, then the extents
+        int header    = wide ? 12 : 8;
+        int entrySize = wide ? 16 : 8;
+
+        if(size < header) return;
 
         uint records = BitConverter.ToUInt32(data, offset);
 
-        beast.FileMapRoot = BitConverter.ToUInt32(data, offset + 4);
+        beast.FileMapRoot = ReadBlockNumber(data, offset + 4, wide);
 
         if(beast.FileMapRoot == NO_BLOCK) beast.FileMapRoot = 0;
 
@@ -414,10 +449,13 @@ public sealed partial class NSS
         List<Extent> extents = [];
         ulong        start   = 0;
 
-        for(uint i = 0; i < records && 8 + (i + 1) * 8 <= size; i++)
+        for(uint i = 0; i < records && header + (i + 1) * entrySize <= size; i++)
         {
-            uint end   = BitConverter.ToUInt32(data, offset + 8 + (int)i * 8);
-            uint block = BitConverter.ToUInt32(data, offset + 12 + (int)i * 8);
+            int   entry = offset + header + (int)i * entrySize;
+            ulong end   = wide ? BitConverter.ToUInt64(data, entry) : BitConverter.ToUInt32(data, entry);
+            ulong block = ReadBlockNumber(data, entry + entrySize / 2, wide);
+
+            if(block == NO_BLOCK) block = 0;
 
             if(i > 0 && end > start) extents.Add(new Extent(start, end, block));
 
@@ -432,7 +470,7 @@ public sealed partial class NSS
     /// <param name="fileBlock">Block of its data</param>
     /// <param name="poolBlock">Pool block, 0 for a hole</param>
     /// <returns>Error number</returns>
-    ErrorNumber MapBlock(Beast beast, ulong fileBlock, out uint poolBlock)
+    ErrorNumber MapBlock(Beast beast, ulong fileBlock, out ulong poolBlock)
     {
         poolBlock = 0;
 
@@ -440,7 +478,7 @@ public sealed partial class NSS
         {
             if(fileBlock < extent.Start || fileBlock >= extent.End) continue;
 
-            poolBlock = extent.Block == 0 ? 0 : (uint)(extent.Block + (fileBlock - extent.Start));
+            poolBlock = extent.Block == 0 ? 0 : extent.Block + (fileBlock - extent.Start);
 
             return ErrorNumber.NoError;
         }
@@ -448,49 +486,31 @@ public sealed partial class NSS
         if(beast.FileMapRoot == 0) return ErrorNumber.NoError;
 
         // The rest of the extents are in the file map tree
-        uint node = beast.FileMapRoot;
+        ulong node = beast.FileMapRoot;
 
         for(int depth = 0; depth < MAX_TREE_DEPTH; depth++)
         {
-            ErrorNumber errno = ReadBlock(node, out byte[] data);
+            ErrorNumber errno = ReadFileMapNode(node, out bool leaf, out List<Extent> entries);
 
             if(errno != ErrorNumber.NoError) return errno;
 
-            uint magic = BitConverter.ToUInt32(data, 0);
+            bool found = false;
 
-            if(magic != FMAP_ROOT_MAGIC && magic != FMAP_BRANCH_MAGIC && magic != FMAP_LEAF_MAGIC)
-                return ErrorNumber.InvalidArgument;
-
-            bool   leaf    = (BitConverter.ToUInt16(data, 4) & 1) != 0;
-            ushort records = BitConverter.ToUInt16(data, 6);
-            ulong  start   = BitConverter.ToUInt32(data, FMAP_NODE_START);
-            bool   found   = false;
-
-            for(int i = 0; i < records; i++)
+            foreach(Extent entry in entries)
             {
-                int entry = FMAP_NODE_ENTRIES + i * 8;
+                if(fileBlock < entry.Start || fileBlock >= entry.End) continue;
 
-                if(entry + 8 > data.Length) break;
-
-                uint end   = BitConverter.ToUInt32(data, entry);
-                uint block = BitConverter.ToUInt32(data, entry + 4);
-
-                if(fileBlock >= start && fileBlock < end)
+                if(leaf)
                 {
-                    if(leaf)
-                    {
-                        poolBlock = block == 0 ? 0 : (uint)(block + (fileBlock - start));
+                    poolBlock = entry.Block == 0 ? 0 : entry.Block + (fileBlock - entry.Start);
 
-                        return ErrorNumber.NoError;
-                    }
-
-                    node  = block;
-                    found = true;
-
-                    break;
+                    return ErrorNumber.NoError;
                 }
 
-                start = end;
+                node  = entry.Block;
+                found = true;
+
+                break;
             }
 
             // Blocks no extent maps are holes
@@ -500,13 +520,64 @@ public sealed partial class NSS
         return ErrorNumber.InvalidArgument;
     }
 
+    /// <summary>Reads a node of a file map tree</summary>
+    /// <param name="node">Pool block of the node</param>
+    /// <param name="leaf">Whether it is a leaf</param>
+    /// <param name="entries">
+    ///     Its entries, with the file blocks each covers and, in a leaf, the pool block of the first one (0 for a hole),
+    ///     or in a branch, the child with them
+    /// </param>
+    /// <returns>Error number</returns>
+    ErrorNumber ReadFileMapNode(ulong node, out bool leaf, out List<Extent> entries)
+    {
+        leaf    = false;
+        entries = [];
+
+        ErrorNumber errno = ReadBlock(node, out byte[] data);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        uint magic = BitConverter.ToUInt32(data, 0);
+
+        if(magic != FMAP_ROOT_MAGIC && magic != FMAP_BRANCH_MAGIC && magic != FMAP_LEAF_MAGIC)
+            return ErrorNumber.InvalidArgument;
+
+        leaf = (BitConverter.ToUInt16(data, 4) & 1) != 0;
+
+        ushort records   = BitConverter.ToUInt16(data, 6);
+        int    entrySize = _wide ? 16 : 8;
+        int    first     = _wide ? FMAP64_NODE_ENTRIES : FMAP_NODE_ENTRIES;
+
+        // Each entry gives the end of what it covers, it starts where the one before ends
+        ulong start = _wide ? BitConverter.ToUInt64(data, FMAP64_NODE_START)
+                            : BitConverter.ToUInt32(data, FMAP_NODE_START);
+
+        for(int i = 0; i < records; i++)
+        {
+            int entry = first + i * entrySize;
+
+            if(entry + entrySize > data.Length) break;
+
+            ulong end   = _wide ? BitConverter.ToUInt64(data, entry) : BitConverter.ToUInt32(data, entry);
+            ulong block = ReadBlockNumber(data, entry + entrySize / 2);
+
+            if(block == NO_BLOCK) block = 0;
+
+            if(end > start) entries.Add(new Extent(start, end, block));
+
+            start = end;
+        }
+
+        return ErrorNumber.NoError;
+    }
+
     /// <summary>Gets the name tree entries of the children of a beast</summary>
     /// <param name="parentZid">Zid of the parent</param>
     /// <returns>The entries, in key order</returns>
     List<NameRecord> GetNames(ulong parentZid)
     {
         List<NameRecord> names = [];
-        uint             node  = _nameTreeRoot;
+        ulong node = _nameTreeRoot;
 
         // Descend to the leaf where the names of the parent start
         for(int depth = 0; depth < MAX_TREE_DEPTH; depth++)
@@ -518,7 +589,7 @@ public sealed partial class NSS
             if((BitConverter.ToUInt16(data, 4) & 1) != 0) break;
 
             ushort records = BitConverter.ToUInt16(data, 6);
-            uint   child   = BitConverter.ToUInt32(data, NAME_BRANCH_LEFTMOST);
+            ulong child = ReadBlockNumber(data, _wide ? NAME64_BRANCH_LEFTMOST : NAME_BRANCH_LEFTMOST);
 
             for(int i = 0; i < records; i++)
             {
@@ -526,16 +597,16 @@ public sealed partial class NSS
 
                 if(record < 0 || record + 0x10 > data.Length) break;
 
-                // The key of the child starts with the zid of the parent
-                if(BitConverter.ToUInt64(data, record + 8) >= parentZid) break;
+                // The key of the child, after its block, starts with the zid of the parent
+                if(BitConverter.ToUInt64(data, record + (_wide ? 0x0C : 8)) >= parentZid) break;
 
-                child = BitConverter.ToUInt32(data, record + 4);
+                child = ReadBlockNumber(data, record + 4);
             }
 
             node = child;
         }
 
-        HashSet<uint> visited = [];
+        HashSet<ulong> visited = [];
 
         while(node != NO_BLOCK && node != 0 && visited.Add(node))
         {
@@ -569,7 +640,7 @@ public sealed partial class NSS
                 ParseNameRecord(data, record, names);
             }
 
-            node = BitConverter.ToUInt32(data, NODE_NEXT_LEAF);
+            node = ReadBlockNumber(data, NODE_NEXT_LEAF);
         }
 
         return names;
@@ -580,14 +651,17 @@ public sealed partial class NSS
     /// <param name="records">Records in the node</param>
     /// <param name="index">Record</param>
     /// <returns>Offset of the record, -1 if it is out of the node</returns>
-    static int GetNameRecordOffset(byte[] data, int records, int index)
+        int GetNameRecordOffset(byte[] data, int records, int index)
     {
+        // Pools with 64-bit block numbers have 64-bit links in the header, which moves the records
+        int recordsOffset = _wide ? NAME64_RECORDS : NAME_RECORDS;
+
         // The offsets are at the end of the block, in key order
         int table = BLOCK_SIZE - 4 * records + 4 * index;
 
-        if(table < NAME_RECORDS || table + 4 > data.Length) return -1;
+        if(table < recordsOffset || table + 4 > data.Length) return -1;
 
-        long offset = BitConverter.ToUInt32(data, table) + (long)NAME_RECORDS;
+        long offset = BitConverter.ToUInt32(data, table) + (long)recordsOffset;
 
         return offset < data.Length ? (int)offset : -1;
     }

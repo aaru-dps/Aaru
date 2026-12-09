@@ -4202,4 +4202,7 @@
   <data name="NSS_Name_spaces_0" xml:space="preserve">
     <value>名前空間: {0}</value>
   </data>
+  <data name="NSS_Pool_has_64_bit_block_numbers" xml:space="preserve">
+    <value>プールは 64 ビットのブロック番号を使用します</value>
+  </data>
 </root>

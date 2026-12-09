@@ -76,6 +76,9 @@ public sealed partial class NSS
         _partition   = partition;
         _poolOffset  = poolOffset;
         _superBlock  = superBlock;
+        _wide        = superBlock.Signature == SUPERBLOCK64_MAGIC;
+
+        if(_wide) sb.AppendLine(Localization.NSS_Pool_has_64_bit_block_numbers);
 
         GetPoolBlocksInUse(out ulong inUse);
 

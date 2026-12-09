@@ -278,7 +278,7 @@ public sealed partial class NSS
     {
         data = null;
 
-        ErrorNumber errno = MapBlock(beast, block, out uint poolBlock);
+        ErrorNumber errno = MapBlock(beast, block, out ulong poolBlock);
 
         if(errno != ErrorNumber.NoError) return errno;
 

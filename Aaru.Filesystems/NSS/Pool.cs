@@ -281,7 +281,10 @@ public sealed partial class NSS
 
             SuperBlockHeader header = Marshal.ByteArrayToStructureLittleEndian<SuperBlockHeader>(data);
 
-            if(header.Signature != SUPERBLOCK_MAGIC || header.VersionMajor != SUPERBLOCK_VERSION) continue;
+            // Pools with 64-bit block numbers have their own signature and version, with the same header
+            if(!(header.Signature == SUPERBLOCK_MAGIC   && header.VersionMajor == SUPERBLOCK_VERSION) &&
+               !(header.Signature == SUPERBLOCK64_MAGIC && header.VersionMajor == SUPERBLOCK64_VERSION))
+                continue;
 
             if(!ChecksumIsValid(data, (int)Math.Min(header.PackedSize, BLOCK_SIZE)))
             {

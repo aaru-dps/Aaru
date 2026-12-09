@@ -236,44 +236,26 @@ public sealed partial class NSS
     /// <param name="depth">Depth of the node</param>
     /// <param name="visited">Nodes already read, to stop on loops</param>
     /// <returns>Error number</returns>
-    ErrorNumber AddTreeRuns(uint node, List<Extent> runs, int depth, HashSet<uint> visited)
+    ErrorNumber AddTreeRuns(ulong node, List<Extent> runs, int depth, HashSet<ulong> visited)
     {
         if(depth >= MAX_TREE_DEPTH || !visited.Add(node)) return ErrorNumber.InvalidArgument;
 
-        ErrorNumber errno = ReadBlock(node, out byte[] data);
+        ErrorNumber errno = ReadFileMapNode(node, out bool leaf, out List<Extent> entries);
 
         if(errno != ErrorNumber.NoError) return errno;
 
-        uint magic = BitConverter.ToUInt32(data, 0);
-
-        if(magic != FMAP_ROOT_MAGIC && magic != FMAP_BRANCH_MAGIC && magic != FMAP_LEAF_MAGIC)
-            return ErrorNumber.InvalidArgument;
-
-        bool   leaf    = (BitConverter.ToUInt16(data, 4) & 1) != 0;
-        ushort records = BitConverter.ToUInt16(data, 6);
-        ulong  start   = BitConverter.ToUInt32(data, FMAP_NODE_START);
-
-        for(int i = 0; i < records; i++)
+        if(leaf)
         {
-            int entry = FMAP_NODE_ENTRIES + i * 8;
+            runs.AddRange(entries);
 
-            if(entry + 8 > data.Length) break;
+            return ErrorNumber.NoError;
+        }
 
-            uint end   = BitConverter.ToUInt32(data, entry);
-            uint block = BitConverter.ToUInt32(data, entry + 4);
+        foreach(Extent entry in entries)
+        {
+            errno = AddTreeRuns(entry.Block, runs, depth + 1, visited);
 
-            if(leaf)
-            {
-                if(end > start) runs.Add(new Extent(start, end, block));
-            }
-            else
-            {
-                errno = AddTreeRuns(block, runs, depth + 1, visited);
-
-                if(errno != ErrorNumber.NoError) return errno;
-            }
-
-            start = end;
+            if(errno != ErrorNumber.NoError) return errno;
         }
 
         return ErrorNumber.NoError;
