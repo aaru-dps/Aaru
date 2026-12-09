@@ -234,6 +234,9 @@ public sealed partial class FileViewViewModel : ViewModelBase
 
                 if(opened != ErrorNumber.NoError) continue;
 
+                // Images with only flux captures have no sectors, partitions or sessions to show
+                bool fluxOnly = imageFormat is IFluxImage and not IMediaImage;
+
                 StringBuilder sb = new();
 
                 if(!string.IsNullOrWhiteSpace(imageFormat.Info.Version))
@@ -270,15 +273,20 @@ public sealed partial class FileViewViewModel : ViewModelBase
                                 imageFormat.Info.ImageSize)
                   .AppendLine();
 
-                sb.AppendFormat(Aaru.Localization.Core.Contains_a_media_of_0_sectors, imageFormat.Info.Sectors)
-                  .AppendLine();
+                if(!fluxOnly)
+                {
+                    sb.AppendFormat(Aaru.Localization.Core.Contains_a_media_of_0_sectors, imageFormat.Info.Sectors)
+                      .AppendLine();
 
-                sb.AppendFormat(Aaru.Localization.Core.Maximum_sector_size_of_0_bytes, imageFormat.Info.SectorSize)
-                  .AppendLine();
+                    sb.AppendFormat(Aaru.Localization.Core.Maximum_sector_size_of_0_bytes,
+                                    imageFormat.Info.SectorSize)
+                      .AppendLine();
 
-                sb.AppendFormat(Aaru.Localization.Core.Would_be_0_humanized,
-                                ByteSize.FromBytes(imageFormat.Info.Sectors * imageFormat.Info.SectorSize).Humanize())
-                  .AppendLine();
+                    sb.AppendFormat(Aaru.Localization.Core.Would_be_0_humanized,
+                                    ByteSize.FromBytes(imageFormat.Info.Sectors * imageFormat.Info.SectorSize)
+                                            .Humanize())
+                      .AppendLine();
+                }
 
                 if(!string.IsNullOrWhiteSpace(imageFormat.Info.Creator))
                 {
@@ -302,13 +310,16 @@ public sealed partial class FileViewViewModel : ViewModelBase
 
                 sb.AppendFormat(Aaru.Localization.Core.XML_type_0, imageFormat.Info.MetadataMediaType).AppendLine();
 
-                sb.AppendLine(imageFormat.Info.HasPartitions
-                                  ? Aaru.Localization.Core.Has_partitions
-                                  : Aaru.Localization.Core.Doesnt_have_partitions);
+                if(!fluxOnly)
+                {
+                    sb.AppendLine(imageFormat.Info.HasPartitions
+                                      ? Aaru.Localization.Core.Has_partitions
+                                      : Aaru.Localization.Core.Doesnt_have_partitions);
 
-                sb.AppendLine(imageFormat.Info.HasSessions
-                                  ? Aaru.Localization.Core.Has_sessions
-                                  : Aaru.Localization.Core.Doesnt_have_sessions);
+                    sb.AppendLine(imageFormat.Info.HasSessions
+                                      ? Aaru.Localization.Core.Has_sessions
+                                      : Aaru.Localization.Core.Doesnt_have_sessions);
+                }
 
                 if(!string.IsNullOrWhiteSpace(imageFormat.Info.Comments))
                 {
@@ -395,7 +406,8 @@ public sealed partial class FileViewViewModel : ViewModelBase
                       .AppendLine();
                 }
 
-                if(imageFormat.Info.Cylinders > 0                                      &&
+                if(!fluxOnly                                                           &&
+                   imageFormat.Info.Cylinders > 0                                      &&
                    imageFormat.Info is { Heads: > 0, SectorsPerTrack: > 0 }            &&
                    imageFormat.Info.MetadataMediaType != MetadataMediaType.OpticalDisc &&
                    imageFormat is not ITapeImage { IsTape: true })
@@ -420,7 +432,7 @@ public sealed partial class FileViewViewModel : ViewModelBase
                     sb.AppendLine();
                 }
 
-                if(imageFormat.Info.ReadableSectorTags is { Count: > 0 })
+                if(!fluxOnly && imageFormat.Info.ReadableSectorTags is { Count: > 0 })
                 {
                     sb.AppendFormat(Aaru.Localization.Core.Contains_0_readable_sector_tags_WithMarkup,
                                     imageFormat.Info.ReadableSectorTags.Count)
@@ -431,6 +443,9 @@ public sealed partial class FileViewViewModel : ViewModelBase
 
                     sb.AppendLine();
                 }
+
+                if(Aaru.Core.Image.ConversionLoss.CountFluxCaptures(imageFormat) > 0)
+                    sb.AppendLine(Aaru.Localization.Core.Image_flux_captures);
 
                 file.Information = sb.ToString();
 
