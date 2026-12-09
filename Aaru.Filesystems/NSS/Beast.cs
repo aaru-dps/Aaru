@@ -564,11 +564,13 @@ public sealed partial class NSS
         int    entrySize = _wide ? 16 : 8;
         int    first     = _wide ? FMAP64_NODE_ENTRIES : FMAP_NODE_ENTRIES;
 
-        // Each entry gives the end of what it covers, it starts where the one before ends
-        ulong start = _wide ? BitConverter.ToUInt64(data, FMAP64_NODE_START)
-                            : BitConverter.ToUInt32(data, FMAP_NODE_START);
+        // Each entry gives the end of what it covers, it starts where the one before ends, and the first entry only
+        // gives where the node starts
+        if(records == 0 || first + entrySize > data.Length) return ErrorNumber.NoError;
 
-        for(int i = 0; i < records; i++)
+        ulong start = _wide ? BitConverter.ToUInt64(data, first) : BitConverter.ToUInt32(data, first);
+
+        for(int i = 1; i < records; i++)
         {
             int entry = first + i * entrySize;
 

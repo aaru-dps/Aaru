@@ -154,8 +154,6 @@ public sealed partial class NSS
     const int NAME64_BRANCH_LEFTMOST = 0x28;
     /// <summary>Offset the record offsets of a name tree node are relative to in pools with 64-bit block numbers</summary>
     const int NAME64_RECORDS = 0x38;
-    /// <summary>Offset of the start block of the first entry of a file map tree node in pools with 64-bit block numbers</summary>
-    const int FMAP64_NODE_START = 0x20;
     /// <summary>Offset of the entries of a file map tree node in pools with 64-bit block numbers</summary>
     const int FMAP64_NODE_ENTRIES = 0x30;
     /// <summary>Size of the packed root of beast layouts 2 and 3 in pools with 64-bit block numbers</summary>
@@ -164,8 +162,6 @@ public sealed partial class NSS
     const int PACKED_ROOT64_V1_SIZE = 0x44;
     /// <summary>Offset the record offsets of a name tree node are relative to</summary>
     const int  NAME_RECORDS         = 0x30;
-    /// <summary>Offset of the start block of the first entry of a file map tree node</summary>
-    const int  FMAP_NODE_START      = 0x24;
     /// <summary>Offset of the entries of a file map tree node</summary>
     const int  FMAP_NODE_ENTRIES    = 0x2C;
     /// <summary>Most levels followed in a tree</summary>
