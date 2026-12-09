@@ -86,6 +86,17 @@ public class MBR() : ReadOnlyFilesystemTest("nss")
             ClusterSize  = 4096,
             VolumeName   = "FSSETTER",
             VolumeSerial = "ae9b894c-f362-01f1-8000-ac42e32d3296"
+        },
+        new()
+        {
+            TestFile     = "oes-2-fssetter.aif",
+            MediaType    = MediaType.GENERIC_HDD,
+            Sectors      = 4194304,
+            SectorSize   = 512,
+            Clusters     = 523776,
+            ClusterSize  = 4096,
+            VolumeName   = "FSSETTER",
+            VolumeSerial = "70511c00-f377-01f1-8000-3dcb9593ef80"
         }
     ];
 }
