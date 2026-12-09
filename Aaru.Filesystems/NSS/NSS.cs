@@ -67,6 +67,9 @@ public sealed partial class NSS : IReadOnlyFilesystem
     /// <summary>Whether the pool stores 64-bit block numbers, as pools made by OES 2015 and later can</summary>
     bool _wide;
 
+    /// <summary>Whether the volume uses the UNIX authorization model instead of trustees</summary>
+    bool _unixAuth;
+
     /// <summary>Name space whose names are shown, <c>null</c> to show the best one each entry has</summary>
     NameSpace? _namespace;
 

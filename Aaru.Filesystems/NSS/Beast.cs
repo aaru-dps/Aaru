@@ -45,10 +45,17 @@ public sealed partial class NSS
         _beastCache.Clear();
         _systemBeasts.Clear();
         _directoryCache.Clear();
-        _beastTreeRoot = NO_BLOCK;
+                _beastTreeRoot = NO_BLOCK;
         _nameTreeRoot  = NO_BLOCK;
 
-        ErrorNumber errno = ReadBlock(volume.SystemBeastBlock, out byte[] data);
+        // The authorization model decides how beasts are packed
+        ErrorNumber errno = ReadVolumeData(volume.VolumeDataBlock, out VolumeDataBlock volumeData, out _);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        _unixAuth = volumeData.AuthModel == AUTH_MODEL_UNIX;
+
+        errno = ReadBlock(volume.SystemBeastBlock, out byte[] data);
 
         if(errno != ErrorNumber.NoError) return errno;
 
@@ -57,7 +64,7 @@ public sealed partial class NSS
         // The system beasts are not in the beast tree, they are packed in their own leaf
         foreach(byte[] record in GetLeafRecords(data))
         {
-            if(ParseBeast(record, _wide, out Beast beast) != ErrorNumber.NoError) continue;
+            if(ParseBeast(record, _wide, _unixAuth, out Beast beast) != ErrorNumber.NoError) continue;
 
             _systemBeasts[beast.Zid] = beast;
 
@@ -164,7 +171,7 @@ public sealed partial class NSS
                 {
                     if(BitConverter.ToUInt64(record, 8) != zid) continue;
 
-                    errno = ParseBeast(record, _wide, out beast);
+                    errno = ParseBeast(record, _wide, _unixAuth, out beast);
 
                     if(errno != ErrorNumber.NoError) return errno;
 
@@ -204,9 +211,10 @@ public sealed partial class NSS
     /// <summary>Unpacks a beast</summary>
     /// <param name="data">Packed beast</param>
     /// <param name="wide">Whether the pool stores 64-bit block numbers</param>
+    /// <param name="unixAuth">Whether the volume uses the UNIX authorization model</param>
     /// <param name="beast">The beast</param>
     /// <returns>Error number</returns>
-    static ErrorNumber ParseBeast(byte[] data, bool wide, out Beast beast)
+    static ErrorNumber ParseBeast(byte[] data, bool wide, bool unixAuth, out Beast beast)
     {
         beast = new Beast
         {
@@ -306,32 +314,40 @@ public sealed partial class NSS
 
         if(beast.Class is BeastClass.Named or BeastClass.ExtendedAttribute) return ErrorNumber.NoError;
 
-        // Authorization information, with the trustees and the visibility list
-        if(offset + AUTH_INFO_SIZE > data.Length) return ErrorNumber.InvalidArgument;
-
-        int trustees   = BitConverter.ToUInt16(data, offset + 0x28);
-        int visibility = BitConverter.ToUInt16(data, offset + 0x2A);
-        int entrySize  = v1 ? AUTH_ENTRY_V1_SIZE : AUTH_ENTRY_SIZE;
-
-        if(offset + AUTH_INFO_SIZE + (trustees + visibility) * entrySize > data.Length)
-            return ErrorNumber.InvalidArgument;
-
-        if(!v1)
+        // Volumes with UNIX authorization have a fixed record instead of trustees
+        if(unixAuth)
         {
-            beast.InheritedRights = BitConverter.ToUInt32(data, offset + 0x14);
+            if(offset + UNIX_AUTH_INFO_SIZE > data.Length) return ErrorNumber.InvalidArgument;
 
-            // Each trustee is a 16-byte user ID and 16-bit rights
-            byte[] list = new byte[trustees * 18];
+            offset += UNIX_AUTH_INFO_SIZE;
+        }
+        else
+        {
+            // Authorization information, with the trustees and the visibility list
+            if(offset + AUTH_INFO_SIZE > data.Length) return ErrorNumber.InvalidArgument;
 
-            for(int i = 0; i < trustees; i++)
+            int trustees   = BitConverter.ToUInt16(data, offset + 0x28);
+            int visibility = BitConverter.ToUInt16(data, offset + 0x2A);
+            int entrySize  = v1 ? AUTH_ENTRY_V1_SIZE : AUTH_ENTRY_SIZE;
+
+            if(offset + AUTH_INFO_SIZE + (trustees + visibility) * entrySize > data.Length)
+                return ErrorNumber.InvalidArgument;
+
+            if(!v1)
             {
-                Array.Copy(data, offset + AUTH_INFO_SIZE + i * AUTH_ENTRY_SIZE, list, i * 18, 18);
+                beast.InheritedRights = BitConverter.ToUInt32(data, offset + 0x14);
+
+                // Each trustee is a 16-byte user ID and 16-bit rights
+                byte[] list = new byte[trustees * 18];
+
+                for(int i = 0; i < trustees; i++)
+                    Array.Copy(data, offset + AUTH_INFO_SIZE + i * AUTH_ENTRY_SIZE, list, i * 18, 18);
+
+                beast.Trustees = list;
             }
 
-            beast.Trustees = list;
+            offset += AUTH_INFO_SIZE + (trustees + visibility) * entrySize;
         }
-
-        offset += AUTH_INFO_SIZE + (trustees + visibility) * entrySize;
 
         beast.ClassData = offset;
 

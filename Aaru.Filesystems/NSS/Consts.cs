@@ -193,6 +193,10 @@ public sealed partial class NSS
     const int DELETED_ENTRY_V1_SIZE = 8;
     /// <summary>Size of the header of the authorization information of a beast</summary>
     const int AUTH_INFO_SIZE        = 0x2C;
+    /// <summary>Authorization model of volumes with UNIX permissions instead of trustees</summary>
+    const uint AUTH_MODEL_UNIX = 22;
+    /// <summary>Size of the authorization information of a beast in volumes with the UNIX authorization model</summary>
+    const int UNIX_AUTH_INFO_SIZE = 0x38;
     /// <summary>Size of a trustee or visibility entry</summary>
     const int AUTH_ENTRY_SIZE       = 0x14;
     /// <summary>Size of a trustee or visibility entry of beast layout 1</summary>
