@@ -110,6 +110,8 @@ public sealed partial class NSS
     const int  VOLUME_DATA_NAME_OFFSET     = 0x180;
     /// <summary>Volume locator signature, "ZVL "</summary>
     const uint VOLUME_LOCATOR_MAGIC        = 0x204C565A;
+    /// <summary>Enabled attribute of encrypted volumes</summary>
+    const ulong VOLUME_ENCRYPTED = 0x80000000;
     /// <summary>State of a volume locator of a live volume</summary>
     const uint VOLUME_STATE_CREATED = 2;
     /// <summary>Size of a name of a pool or volume, UTF-16</summary>

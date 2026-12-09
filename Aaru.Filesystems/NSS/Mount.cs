@@ -163,6 +163,14 @@ public sealed partial class NSS
             return ErrorNumber.NotSupported;
         }
 
+        // The data of encrypted volumes cannot be read without their key
+        if((_volumeData.EnabledAttributes & VOLUME_ENCRYPTED) != 0)
+        {
+            AaruLogging.Debug(MODULE_NAME, "Volume {0} is encrypted", _volume.Name);
+
+            return ErrorNumber.NotSupported;
+        }
+
         errno = OpenVolume(_volume);
 
         if(errno != ErrorNumber.NoError) return errno;
