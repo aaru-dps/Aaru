@@ -259,6 +259,7 @@ public sealed partial class Arj
             byte arjFlags     = headerData[pos + 4];
             byte method       = headerData[pos + 5];
             byte fileType     = headerData[pos + 6];
+            byte passwordMod  = headerData[pos + 7];
             pos += 8;
             var  timestamp    = BitConverter.ToUInt32(headerData, pos);
             pos += 4;
@@ -339,6 +340,7 @@ public sealed partial class Arj
                 FileMode           = fileMode,
                 ArjFlags           = arjFlags,
                 ArjxNbr            = arjxNbr,
+                PasswordModifier   = passwordMod,
                 Comment            = comment,
                 ExtendedAttributes = eaData,
                 IsDirectory        = (FileType)fileType == FileType.Directory

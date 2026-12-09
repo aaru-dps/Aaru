@@ -23,6 +23,7 @@ public sealed partial class Arj
         public ushort   FileMode;
         public byte     ArjFlags;
         public byte     ArjxNbr;
+        public byte     PasswordModifier;
         public string   Comment;
         public byte[]   ExtendedAttributes;
         public bool     IsDirectory;

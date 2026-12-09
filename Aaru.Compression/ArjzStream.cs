@@ -12,7 +12,15 @@ public partial class ArjzStream : Stream
     readonly long   _length;
     long            _position;
 
-    public ArjzStream(Stream compressedStream, long decompressedLength, int method)
+    /// <summary>Decompresses an ARJZ compressed stream</summary>
+    /// <param name="compressedStream">Stream with the compressed data</param>
+    /// <param name="decompressedLength">Size of the decompressed data</param>
+    /// <param name="method">1 to 3 for the ARJ compatible methods, 5 for the extended DEFLATE</param>
+    /// <param name="executable32">
+    ///     For method 5, <c>true</c> if the file header flags the file as a 32-bit executable, whose CALL and JMP targets
+    ///     ARJZ stores as absolute addresses
+    /// </param>
+    public ArjzStream(Stream compressedStream, long decompressedLength, int method, bool executable32 = false)
     {
         if(compressedStream == null) throw new ArgumentNullException(nameof(compressedStream));
         if(!compressedStream.CanRead) throw new ArgumentException("Stream must be readable", nameof(compressedStream));
@@ -33,6 +41,11 @@ public partial class ArjzStream : Stream
                       1 => arjz_decompress_method1(inBuf, (nuint)inBuf.Length, _decoded, ref outLen),
                       2 => arjz_decompress_method2(inBuf, (nuint)inBuf.Length, _decoded, ref outLen),
                       3 => arjz_decompress_method3(inBuf, (nuint)inBuf.Length, _decoded, ref outLen),
+                      5 when executable32 => arjz_decompress_buffer_exe32(inBuf,
+                                                                           (nuint)inBuf.Length,
+                                                                           _decoded,
+                                                                           ref outLen,
+                                                                           (nuint)decompressedLength),
                       5 => arjz_decompress_buffer(inBuf,
                                                    (nuint)inBuf.Length,
                                                    _decoded,
@@ -71,6 +84,10 @@ public partial class ArjzStream : Stream
     [LibraryImport("libAaru.Compression.Native")]
     public static partial int arjz_decompress_buffer(byte[] in_buf, nuint in_len, byte[] out_buf, ref nuint out_len,
                                                      nuint orig_size);
+
+    [LibraryImport("libAaru.Compression.Native")]
+    public static partial int arjz_decompress_buffer_exe32(byte[] in_buf, nuint in_len, byte[] out_buf,
+                                                           ref nuint out_len, nuint orig_size);
 
     public override void Flush()
     {

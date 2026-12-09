@@ -26,6 +26,10 @@ public sealed partial class Arj
     const byte OWNER_NUM_TAG = (byte)'o';
     /// <summary>ARJZ minimum version that uses extended DEFLATE (deflatez)</summary>
     const byte ARJZ_DEFLATEZ_VERSION = 55;
+    /// <summary>
+    ///     ARJZ flag in the password modifier byte: 32-bit executable, CALL and JMP targets are stored as absolute addresses
+    /// </summary>
+    const byte ARJZ_32BIT_EXECUTABLE = 0x20;
     /// <summary>ARJZ minimum version that uses ArjzStream method 1</summary>
     const byte ARJZ_METHOD1_VERSION = 51;
     /// <summary>ARJZ minimum version that uses ArjzStream method 2</summary>

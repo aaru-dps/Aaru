@@ -172,7 +172,10 @@ public sealed partial class Arj
 
                     break;
                 case ARJZ_DEFLATEZ_VERSION:
-                    stream = new ArjzStream(stream, entry.UncompressedSize, 5);
+                    stream = new ArjzStream(stream,
+                                            entry.UncompressedSize,
+                                            5,
+                                            (entry.PasswordModifier & ARJZ_32BIT_EXECUTABLE) != 0);
 
                     break;
                 default:
