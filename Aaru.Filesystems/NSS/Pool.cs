@@ -453,9 +453,10 @@ public sealed partial class NSS
 
                 string name = GetName(locator.Name, 0, VOLUME_NAME_SIZE);
 
-                if(locator.DeleteState != 0)
+                // Volumes being created, being deleted or deleted and waiting to be purged are not live
+                if(locator.State != VOLUME_STATE_CREATED)
                 {
-                    AaruLogging.Debug(MODULE_NAME, "Skipping deleted volume {0}", name);
+                    AaruLogging.Debug(MODULE_NAME, "Skipping volume {0} in state {1}", name, locator.State);
 
                     continue;
                 }
