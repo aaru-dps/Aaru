@@ -410,6 +410,9 @@ public sealed partial class Crc64Context : IChecksum
     static void Step(ref ulong previousCrc, ulong[][] table, byte[] data, uint len, bool useEcma, bool useNative,
                      IntPtr    nativeContext)
     {
+        // The folding implementations need at least one byte
+        if(len == 0) return;
+
         if(useNative && useEcma)
         {
             crc64_update(nativeContext, data, len);
