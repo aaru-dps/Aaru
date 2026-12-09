@@ -153,7 +153,10 @@ public sealed partial class CPM
 
         for(var d = 0; d < dirSectors; d++)
         {
-            deinterleavedSectors.TryGetValue((ulong)(d + dirOff), out byte[] sector);
+            // The definition does not map all the directory sectors to this image
+            if(!deinterleavedSectors.TryGetValue((ulong)(d + dirOff), out byte[] sector) || sector is null)
+                return ErrorNumber.InvalidArgument;
+
             dirMs.Write(sector, 0, sector.Length);
         }
 
