@@ -80,6 +80,7 @@
     <Compile Include="Pak\DistillStream.cs"/>
     <Compile Include="PmarcStream.cs"/>
     <Compile Include="RarStream.cs"/>
+    <Compile Include="Sixpack.cs"/>
     <Compile Include="Snappy.cs"/>
     <Compile Include="StuffItX\BlendStream.cs"/>
     <Compile Include="StuffItX\BrimstoneStream.cs"/>
