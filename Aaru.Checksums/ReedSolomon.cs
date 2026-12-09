@@ -163,7 +163,7 @@ public class ReedSolomon
     {
         int ci;
 
-        for(ci = n - 1; ci >= 0; ci--) a[ci] = b[ci];
+        for(ci = n - 1; ci >= 0; ci--) a[ci + 1] = a[ci];
     }
 
     /* generate GF(2**m) from the irreducible polynomial p(X) in p[0]..p[m]
@@ -304,9 +304,6 @@ public class ReedSolomon
 
         for(i = _kk - 1; i >= 0; i--)
         {
-            if(_mm != 8)
-                if(data[i] > _nn)
-                    return -1;
             /* Illegal symbol */
             if(data[i] < 0 || data[i] > _nn) return -1;
 
@@ -354,14 +351,34 @@ public class ReedSolomon
     /// <summary>Decodes the RS. If decoding is successful outputs corrected data symbols.</summary>
     /// <returns>Returns corrected symbols, -1 if illegal or uncorrectable</returns>
     /// <param name="data">Data symbols.</param>
-    /// <param name="erasPos">Position of erasures.</param>
-    /// <param name="noEras">Number of erasures.</param>
+    /// <param name="erasPos">Positions of the corrected symbols.</param>
+    /// <param name="noEras">Number of erasures, must be 0 as this overload cannot be told where they are.</param>
     public int eras_dec_rs(int[] data, out int[] erasPos, int noEras)
+    {
+        if(noEras != 0) throw new ArgumentOutOfRangeException(nameof(noEras));
+
+        erasPos = new int[_nn - _kk];
+
+        return eras_dec_rs(data, erasPos, 0);
+    }
+
+    /// <summary>Decodes the RS. If decoding is successful outputs corrected data symbols.</summary>
+    /// <returns>Returns corrected symbols, -1 if illegal or uncorrectable</returns>
+    /// <param name="data">Data symbols.</param>
+    /// <param name="erasPos">
+    ///     On input, positions of the erasures. On output, positions of the corrected symbols. Must have room for as many
+    ///     positions as parity symbols.
+    /// </param>
+    /// <param name="noEras">Number of erasures.</param>
+    public int eras_dec_rs(int[] data, int[] erasPos, int noEras)
     {
         if(!_initialized)
             throw new UnauthorizedAccessException(Localization.Trying_to_calculate_RS_without_initializing);
 
-        erasPos = new int[_nn - _kk];
+        if(noEras < 0 || noEras > _nn - _kk) throw new ArgumentOutOfRangeException(nameof(noEras));
+
+        if(erasPos is null || erasPos.Length < _nn - _kk) throw new ArgumentOutOfRangeException(nameof(erasPos));
+
         int i, j;
         int q, tmp;
         var recd   = new int[_nn];
@@ -378,9 +395,6 @@ public class ReedSolomon
         /* data[] is in polynomial form, copy and convert to index form */
         for(i = _nn - 1; i >= 0; i--)
         {
-            if(_mm != 8)
-                if(data[i] > _nn)
-                    return -1;
             /* Illegal symbol */
             if(data[i] < 0 || data[i] > _nn) return -1;
 
@@ -634,6 +648,8 @@ public class ReedSolomon
             /* Apply error to data */
             if(num1 != 0) data[loc[j]] ^= _alphaTo[Modnn(_indexOf[num1] + _indexOf[num2] + _nn - _indexOf[den])];
         }
+
+        for(i = 0; i < count; i++) erasPos[i] = loc[i];
 
         return count;
     }
