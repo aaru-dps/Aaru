@@ -82,6 +82,9 @@ public sealed partial class NSS
 
         dest = Encoding.UTF8.GetString(data).TrimEnd('\0');
 
+        // Links to other volumes keep the target under a prefix
+        if(dest.StartsWith(SYMLINK_PREFIX, StringComparison.Ordinal)) dest = dest[SYMLINK_PREFIX.Length..];
+
         return ErrorNumber.NoError;
     }
 
@@ -327,9 +330,9 @@ public sealed partial class NSS
     /// <summary>Tells if a beast is a symbolic link</summary>
     /// <param name="beast">Beast</param>
     /// <returns><c>true</c> if it is a symbolic link</returns>
-    static bool IsSymlink(Beast beast) => beast.HasUnixInfo                                &&
-                                          (beast.UnixMode & S_IFMT) == S_IFLNK             &&
-                                          !beast.Attributes.HasFlag(Attributes.Directory);
+    static bool IsSymlink(Beast beast) => !beast.Attributes.HasFlag(Attributes.Directory) &&
+                                          (beast.Attributes.HasFlag(Attributes.Link) ||
+                                           beast.HasUnixInfo && (beast.UnixMode & S_IFMT) == S_IFLNK);
 
     /// <summary>Converts a beast to file entry information</summary>
     /// <param name="beast">Beast</param>

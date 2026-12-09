@@ -67,6 +67,8 @@ public sealed partial class NSS
         DeleteInhibit = 0x00040000,
         /// <summary>Cannot be copied by Macintosh clients</summary>
         CopyInhibit = 0x00080000,
+        /// <summary>Symbolic link, its data is the target</summary>
+        Link = 0x00200000,
         /// <summary>Migrated to secondary storage</summary>
         Migrated = 0x00400000,
         /// <summary>Do not migrate</summary>

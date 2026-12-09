@@ -213,6 +213,8 @@ public sealed partial class NSS
     /// <summary>Zid of the root directory of a volume</summary>
     const ulong ZID_ROOT       = 0x7F;
 
+    /// <summary>Prefix of the targets of some symbolic links</summary>
+    const string SYMLINK_PREFIX = "/../symlink/";
     /// <summary>Name of the data stream that holds the Macintosh resource fork</summary>
     const string RESOURCE_FORK_STREAM   = "MAC_RF";
     /// <summary>Prefix of the extended attributes that expose the other data streams</summary>
