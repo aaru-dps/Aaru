@@ -541,9 +541,8 @@ public class ReedSolomon
          * Find roots of the error+erasure locator polynomial. By Chien
          * Search
          */
-        int temp = reg[0];
-        Copy(reg, lambda, _nn - _kk);
-        reg[0] = temp;
+        for(i = 1; i <= _nn - _kk; i++) reg[i] = lambda[i];
+
         count  = 0; /* Number of roots of lambda(x) */
 
         for(i = 1; i <= _nn; i++)
