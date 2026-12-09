@@ -793,6 +793,9 @@ En cas de doute, appuyez sur N pour ne pas continuer.</value>
     <data name="Title_Media_image_format" xml:space="preserve">
     <value>[slateblue1]Format de l'image du support[/]</value>
   </data>
+    <data name="Title_Flux_image_format" xml:space="preserve">
+        <value>[slateblue1]Format de l'image de flux[/]</value>
+    </data>
     <data name="Has_partitions_Question" xml:space="preserve">
     <value>[slateblue1]Contient-il des partitions ?[/]</value>
   </data>
@@ -1783,6 +1786,14 @@ piscine sans moyen de les utiliser pour vous identifier.</value>
     <value>[bold][blue]Formats d'image de support en lecture/écriture ([teal]{0}[/]):[/][/]</value>
         <comment>{0} is the number of read/write media image formats</comment>
   </data>
+    <data name="Read_only_flux_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Formats d'image de flux en lecture-seule ([teal]{0}[/]):[/][/]</value>
+        <comment>{0} is the number of read only flux image formats</comment>
+    </data>
+    <data name="Read_write_flux_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Formats d'image de flux en lecture/écriture ([teal]{0}[/]):[/][/]</value>
+        <comment>{0} is the number of read/write flux image formats</comment>
+    </data>
     <data name="Supported_filesystems_for_identification_and_information_only_0" xml:space="preserve">
     <value>[bold][blue]Systèmes de fichiers pris en charge uniquement pour l'identification et les informations ([teal]{0}[/]):[/][/]</value>
         <comment>{0} is the number of supported filesystems only for identification</comment>

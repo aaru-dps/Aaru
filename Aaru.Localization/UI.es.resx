@@ -1957,6 +1957,14 @@
     <data name="Read_write_media_image_formats_0" xml:space="preserve">
         <value>[bold][blue][teal]{0}[/] formatos de imagen de lectura escritura:[/][/]</value>
     </data>
+    <data name="Read_only_flux_image_formats_0" xml:space="preserve">
+        <value>[bold][blue][teal]{0}[/] formatos de imagen de flujo de sólo lectura:[/][/]</value>
+        <comment>{0} is the number of read only flux image formats</comment>
+    </data>
+    <data name="Read_write_flux_image_formats_0" xml:space="preserve">
+        <value>[bold][blue][teal]{0}[/] formatos de imagen de flujo de lectura escritura:[/][/]</value>
+        <comment>{0} is the number of read/write flux image formats</comment>
+    </data>
     <data name="Recommended_speed" xml:space="preserve">
     <value>Velocidad recomendada</value>
   </data>
@@ -2589,6 +2597,9 @@ Probadores:
   </data>
     <data name="Title_Media_image_format" xml:space="preserve">
         <value>[slateblue1]Formato de imagen[/]</value>
+    </data>
+    <data name="Title_Flux_image_format" xml:space="preserve">
+        <value>[slateblue1]Formato de imagen de flujo[/]</value>
     </data>
     <data name="Title_Media_information" xml:space="preserve">
     <value>Información del medio</value>

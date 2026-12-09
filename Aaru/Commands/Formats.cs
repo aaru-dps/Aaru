@@ -137,21 +137,104 @@ sealed class FormatsCommand : Command<FormatsCommand.Settings>
 
         AaruLogging.WriteLine();
 
+        // Writable plugins that only write flux go to their own table
+        List<IBaseWritableImage> writableMediaImages = plugins.WritableImages.Values
+                                                              .Where(static t => t is not null &&
+                                                                                     (t is not IWritableFluxImage ||
+                                                                                      t is IWritableImage))
+                                                              .ToList();
+
         table = new Table
         {
-            Title = new TableTitle(string.Format(UI.Read_write_media_image_formats_0, plugins.WritableImages.Count))
+            Title = new TableTitle(string.Format(UI.Read_write_media_image_formats_0, writableMediaImages.Count))
         };
 
         table.Border(TableBorder.Rounded);
         table.BorderColor(Color.Yellow);
 
-        AaruLogging.Information(UI.Read_write_media_image_formats_0, plugins.WritableImages.Count);
+        AaruLogging.Information(UI.Read_write_media_image_formats_0, writableMediaImages.Count);
 
         if(settings.Verbose) table.AddColumn(new TableColumn(new Markup(UI.Title_GUID).Centered()));
 
         table.AddColumn(new TableColumn(new Markup(UI.Title_Media_image_format).Centered()));
 
-        foreach(IBaseWritableImage plugin in plugins.WritableImages.Values)
+        foreach(IBaseWritableImage plugin in writableMediaImages)
+        {
+
+            if(settings.Verbose)
+            {
+                table.AddRow($"[italic][slateblue1]{plugin.Id.ToString()}[/][/]",
+                             $"[italic][slateblue1]{Markup.Escape(plugin.Name)}[/][/]");
+
+                AaruLogging.Information("({Id}) {Name}", plugin.Id, plugin.Name);
+            }
+            else
+            {
+                table.AddRow($"[italic][slateblue1]{Markup.Escape(plugin.Name)}[/][/]");
+                AaruLogging.Information("{Name}", plugin.Name);
+            }
+        }
+
+        AnsiConsole.Write(table);
+
+        AaruLogging.WriteLine();
+
+        SortedDictionary<string, IWritableFluxImage> writableFluxImages = plugins.WritableFluxImages;
+
+        List<IFluxImage> readOnlyFluxImages = plugins.FluxImages.Where(t => !writableFluxImages.ContainsKey(t.Key))
+                                                     .Select(static t => t.Value)
+                                                     .Where(static t => t is not null)
+                                                     .ToList();
+
+        table = new Table
+        {
+            Title = new TableTitle(string.Format(UI.Read_only_flux_image_formats_0, readOnlyFluxImages.Count))
+        };
+
+        table.Border(TableBorder.Rounded);
+        table.BorderColor(Color.Yellow);
+
+        AaruLogging.Information(UI.Read_only_flux_image_formats_0, readOnlyFluxImages.Count);
+
+        if(settings.Verbose) table.AddColumn(new TableColumn(new Markup(UI.Title_GUID).Centered()));
+
+        table.AddColumn(new TableColumn(new Markup(UI.Title_Flux_image_format).Centered()));
+
+        foreach(IFluxImage plugin in readOnlyFluxImages)
+        {
+            if(settings.Verbose)
+            {
+                table.AddRow($"[italic][slateblue1]{plugin.Id.ToString()}[/][/]",
+                             $"[italic][slateblue1]{Markup.Escape(plugin.Name)}[/][/]");
+
+                AaruLogging.Information("({Id}) {Name}", plugin.Id, plugin.Name);
+            }
+            else
+            {
+                table.AddRow($"[italic][slateblue1]{Markup.Escape(plugin.Name)}[/][/]");
+                AaruLogging.Information("{Name}", plugin.Name);
+            }
+        }
+
+        AnsiConsole.Write(table);
+
+        AaruLogging.WriteLine();
+
+        table = new Table
+        {
+            Title = new TableTitle(string.Format(UI.Read_write_flux_image_formats_0, writableFluxImages.Count))
+        };
+
+        table.Border(TableBorder.Rounded);
+        table.BorderColor(Color.Yellow);
+
+        AaruLogging.Information(UI.Read_write_flux_image_formats_0, writableFluxImages.Count);
+
+        if(settings.Verbose) table.AddColumn(new TableColumn(new Markup(UI.Title_GUID).Centered()));
+
+        table.AddColumn(new TableColumn(new Markup(UI.Title_Flux_image_format).Centered()));
+
+        foreach(IWritableFluxImage plugin in writableFluxImages.Values)
         {
             if(plugin is null) continue;
 

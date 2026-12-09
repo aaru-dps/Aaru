@@ -793,6 +793,9 @@ In you are unsure, please press N to not continue.</value>
     <data name="Title_Media_image_format" xml:space="preserve">
     <value>[slateblue1]Media image format[/]</value>
   </data>
+    <data name="Title_Flux_image_format" xml:space="preserve">
+        <value>[slateblue1]Flux image format[/]</value>
+    </data>
     <data name="Has_partitions_Question" xml:space="preserve">
     <value>[slateblue1]Has partitions?[/]</value>
   </data>
@@ -1783,6 +1786,14 @@ pool with no way of using them to identify you.</value>
     <value>[bold][blue]Read/write media image formats ([teal]{0}[/]):[/][/]</value>
         <comment>{0} is the number of read/write media image formats</comment>
   </data>
+    <data name="Read_only_flux_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Read-only flux image formats ([teal]{0}[/]):[/][/]</value>
+        <comment>{0} is the number of read only flux image formats</comment>
+    </data>
+    <data name="Read_write_flux_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Read/write flux image formats ([teal]{0}[/]):[/][/]</value>
+        <comment>{0} is the number of read/write flux image formats</comment>
+    </data>
     <data name="Supported_filesystems_for_identification_and_information_only_0" xml:space="preserve">
     <value>[bold][blue]Supported filesystems for identification and information only ([teal]{0}[/]):[/][/]</value>
         <comment>{0} is the number of supported filesystems only for identification</comment>

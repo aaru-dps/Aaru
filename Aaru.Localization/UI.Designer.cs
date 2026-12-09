@@ -1563,6 +1563,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Title_Flux_image_format {
+            get {
+                return ResourceManager.GetString("Title_Flux_image_format", resourceCulture);
+            }
+        }
+        
         public static string Has_partitions_Question {
             get {
                 return ResourceManager.GetString("Has_partitions_Question", resourceCulture);
@@ -3474,6 +3480,18 @@ namespace Aaru.Localization {
         public static string Read_write_media_image_formats_0 {
             get {
                 return ResourceManager.GetString("Read_write_media_image_formats_0", resourceCulture);
+            }
+        }
+        
+        public static string Read_only_flux_image_formats_0 {
+            get {
+                return ResourceManager.GetString("Read_only_flux_image_formats_0", resourceCulture);
+            }
+        }
+        
+        public static string Read_write_flux_image_formats_0 {
+            get {
+                return ResourceManager.GetString("Read_write_flux_image_formats_0", resourceCulture);
             }
         }
         

@@ -793,6 +793,9 @@
     <data name="Title_Media_image_format" xml:space="preserve">
     <value>[slateblue1]メディアイメージ形式[/]</value>
   </data>
+    <data name="Title_Flux_image_format" xml:space="preserve">
+        <value>[slateblue1]フラックスイメージ形式[/]</value>
+    </data>
     <data name="Has_partitions_Question" xml:space="preserve">
     <value>[slateblue1]パーティションがありますか？[/]</value>
   </data>
@@ -1773,6 +1776,14 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <value>[bold][blue]読み書き可能メディアイメージ形式 ([teal]{0}[/]):[/][/]</value>
         <comment>{0} is the number of read/write media image formats</comment>
   </data>
+    <data name="Read_only_flux_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]読み取り専用フラックスイメージ形式 ([teal]{0}[/]):[/][/]</value>
+        <comment>{0} is the number of read only flux image formats</comment>
+    </data>
+    <data name="Read_write_flux_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]読み書き可能フラックスイメージ形式 ([teal]{0}[/]):[/][/]</value>
+        <comment>{0} is the number of read/write flux image formats</comment>
+    </data>
     <data name="Supported_filesystems_for_identification_and_information_only_0" xml:space="preserve">
     <value>[bold][blue]識別および情報取得のみ対象のサポートファイルシステム ([teal]{0}[/]):[/][/]</value>
         <comment>{0} is the number of supported filesystems only for identification</comment>
