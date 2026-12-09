@@ -511,6 +511,9 @@ public static class CdChecksums
            buffer[0x00B] != 0x00)
             return SectorFixResult.NotApplicable;
 
+        var original = new byte[buffer.Length];
+        Array.Copy(buffer, original, buffer.Length);
+
         SectorFixResult result = (buffer[0x00F] & 0x03) switch
                                  {
                                      0x01 => FixMode1Sector(buffer, erasureMap),
@@ -518,6 +521,9 @@ public static class CdChecksums
                                      0x02 => FixMode2Form1Sector(buffer, erasureMap),
                                      _ => SectorFixResult.NotApplicable
                                  };
+
+        // A failed attempt leaves partial and possibly wrong corrections behind, give back what was read
+        if(result == SectorFixResult.CouldNotFix) Array.Copy(original, buffer, buffer.Length);
 
         return result;
     }
