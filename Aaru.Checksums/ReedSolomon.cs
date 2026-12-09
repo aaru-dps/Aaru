@@ -111,6 +111,11 @@ public class ReedSolomon
                                                              Localization.m_must_be_between_2_and_16_inclusive)
               };
 
+        // The arithmetic only works for the natural length of the field
+        if(n != (1 << m) - 1) throw new ArgumentOutOfRangeException(nameof(n));
+
+        if(k <= 0 || k >= n) throw new ArgumentOutOfRangeException(nameof(k));
+
         _mm      = m;
         _kk      = k;
         _nn      = n;
@@ -303,6 +308,7 @@ public class ReedSolomon
                 if(data[i] > _nn)
                     return -1;
             /* Illegal symbol */
+            if(data[i] < 0 || data[i] > _nn) return -1;
 
             int feedback = _indexOf[data[i] ^ bb[_nn - _kk - 1]];
 
@@ -376,6 +382,7 @@ public class ReedSolomon
                 if(data[i] > _nn)
                     return -1;
             /* Illegal symbol */
+            if(data[i] < 0 || data[i] > _nn) return -1;
 
             recd[i] = _indexOf[data[i]];
         }
