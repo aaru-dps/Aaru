@@ -234,10 +234,24 @@ public static class ImageInfo
 
         AaruLogging.WriteLine();
 
-        if(imageFormat.Info.MetadataMediaType == MetadataMediaType.LinearMedia)
-            PrintByteAddressableImageInfo(imageFormat as IByteAddressableImage);
-        else
-            PrintBlockImageInfo(imageFormat as IMediaImage);
+        switch(imageFormat)
+        {
+            case IByteAddressableImage byteAddressableImage
+                when imageFormat.Info.MetadataMediaType == MetadataMediaType.LinearMedia:
+                PrintByteAddressableImageInfo(byteAddressableImage);
+
+                break;
+            case IMediaImage mediaImage:
+                PrintBlockImageInfo(mediaImage);
+
+                break;
+
+            // Images that only contain flux captures, without sectors
+            case IFluxImage fluxImage:
+                PrintFluxImageInfo(fluxImage);
+
+                break;
+        }
 
         if(imageFormat.DumpHardware == null) return;
 
@@ -329,6 +343,15 @@ public static class ImageInfo
                                                              .Collapse()
                                                              .RoundedBorder()
                                                              .BorderColor(Color.Yellow));
+    }
+
+    /// <summary>Prints the information about the flux captures of an image</summary>
+    /// <param name="fluxImage">Flux image</param>
+    static void PrintFluxImageInfo(IFluxImage fluxImage)
+    {
+        if(fluxImage.GetAllFluxCaptures(out List<FluxCapture> captures) == ErrorNumber.NoError &&
+           captures is { Count: > 0 })
+            AaruLogging.WriteLine(Localization.Core.Image_flux_captures);
     }
 
     static void PrintBlockImageInfo(IMediaImage imageFormat)
@@ -853,10 +876,7 @@ public static class ImageInfo
             }
         }
 
-        if(imageFormat is IFluxImage fluxImage                                                 &&
-           fluxImage.GetAllFluxCaptures(out List<FluxCapture> captures) == ErrorNumber.NoError &&
-           captures is { Count: > 0 })
-            AaruLogging.WriteLine(Localization.Core.Image_flux_captures);
+        if(imageFormat is IFluxImage fluxImage) PrintFluxImageInfo(fluxImage);
 
         if(imageFormat is not IOpticalMediaImage opticalImage) return;
 
