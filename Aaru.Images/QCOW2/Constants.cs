@@ -46,7 +46,16 @@ public sealed partial class Qcow2
 
     const ulong QCOW_FEATURE_DIRTY   = 0x01;
     const ulong QCOW_FEATURE_CORRUPT = 0x02;
-    const ulong QCOW_FEATURE_MASK    = 0xFFFFFFFFFFFFFFFC;
+    /// <summary>Compressed clusters use the algorithm in the header's compression type byte instead of zlib</summary>
+    const ulong QCOW_FEATURE_COMPRESSION_TYPE = 0x08;
+    const ulong QCOW_FEATURE_MASK             = 0xFFFFFFFFFFFFFFF4;
+
+    /// <summary>Offset of the compression type byte, right after the version 3 header</summary>
+    const uint QCOW_COMPRESSION_TYPE_OFFSET = 104;
+    const byte QCOW_COMPRESSION_ZLIB         = 0;
+    const byte QCOW_COMPRESSION_ZSTD         = 1;
+    /// <summary>Magic number at the start of a zstd frame, little-endian</summary>
+    const uint ZSTD_FRAME_MAGIC = 0xFD2FB528;
 
     const ulong QCOW_COMPAT_FEATURE_LAZY_REFCOUNTS = 0x01;
     const ulong QCOW_AUTO_CLEAR_FEATURE_BITMAP     = 0x01;

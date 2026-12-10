@@ -37,6 +37,7 @@ using System.Runtime.InteropServices;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.Compression;
 using Aaru.Helpers;
 using Aaru.Logging;
 using SharpCompress.Compressors;
@@ -91,6 +92,33 @@ public sealed partial class Qcow2
                                                 _qHdr.features & QCOW_FEATURE_MASK));
 
                 return ErrorNumber.InvalidArgument;
+            }
+        }
+
+        _compressionType = QCOW_COMPRESSION_ZLIB;
+
+        // As QEMU, the compression type is only honoured when its incompatible feature bit is set
+        if(_qHdr.version >= QCOW_VERSION3 && (_qHdr.features & QCOW_FEATURE_COMPRESSION_TYPE) != 0)
+        {
+            if(_qHdr.header_length <= QCOW_COMPRESSION_TYPE_OFFSET)
+            {
+                AaruLogging.Error(string.Format(Localization.Unknown_incompatible_features_0_enabled_not_proceeding,
+                                                QCOW_FEATURE_COMPRESSION_TYPE));
+
+                return ErrorNumber.InvalidArgument;
+            }
+
+            stream.Seek(QCOW_COMPRESSION_TYPE_OFFSET, SeekOrigin.Begin);
+            _compressionType = (byte)stream.ReadByte();
+
+            AaruLogging.Debug(MODULE_NAME, "qHdr.compression_type = {0}", _compressionType);
+
+            if(_compressionType is not (QCOW_COMPRESSION_ZLIB or QCOW_COMPRESSION_ZSTD))
+            {
+                AaruLogging.Error(string.Format(Localization.Found_unsupported_compression_algorithm_0,
+                                                _compressionType));
+
+                return ErrorNumber.NotImplemented;
             }
         }
 
@@ -293,9 +321,23 @@ public sealed partial class Qcow2
                     _imageStream.Seek((long)realOff, SeekOrigin.Begin);
                     _imageStream.EnsureRead(zCluster, 0, (int)compSize);
 
-                    var zStream = new DeflateStream(new MemoryStream(zCluster), CompressionMode.Decompress);
                     cluster = new byte[_clusterSize];
-                    int read = zStream.EnsureRead(cluster, 0, _clusterSize);
+                    int read;
+
+                    if(_compressionType == QCOW_COMPRESSION_ZSTD)
+                    {
+                        // QEMU packs compressed clusters, so the frame is followed by the next cluster's data
+                        int frameSize = ZstdFrameSize(zCluster);
+
+                        if(frameSize < 0) return ErrorNumber.InOutError;
+
+                        read = ZSTD.DecodeBuffer(zCluster[..frameSize], cluster);
+                    }
+                    else
+                    {
+                        using DeflateStream zStream = new(new MemoryStream(zCluster), CompressionMode.Decompress);
+                        read = zStream.EnsureRead(cluster, 0, _clusterSize);
+                    }
 
                     if(read != _clusterSize) return ErrorNumber.InOutError;
                 }
@@ -349,6 +391,62 @@ public sealed partial class Qcow2
     }
 
 #endregion
+
+    /// <summary>Gets the size of the zstd frame at the start of a buffer, walking its header and blocks</summary>
+    /// <param name="data">Buffer starting with a zstd frame</param>
+    /// <returns>Size of the frame in bytes, or -1 if it is not a valid frame or does not fit in the buffer</returns>
+    static int ZstdFrameSize(byte[] data)
+    {
+        if(data.Length < 6 || BitConverter.ToUInt32(data, 0) != ZSTD_FRAME_MAGIC) return -1;
+
+        byte descriptor    = data[4];
+        int  fcsFlag       = descriptor >> 6;
+        bool singleSegment = (descriptor & 0x20) != 0;
+        bool checksum      = (descriptor & 0x04) != 0;
+        int  dictIdFlag    = descriptor & 0x03;
+
+        int pos = 5;
+
+        if(!singleSegment) pos++;
+
+        pos += dictIdFlag switch
+               {
+                   0 => 0,
+                   1 => 1,
+                   2 => 2,
+                   _ => 4
+               };
+
+        pos += fcsFlag switch
+               {
+                   0 => singleSegment ? 1 : 0,
+                   1 => 2,
+                   2 => 4,
+                   _ => 8
+               };
+
+        bool lastBlock;
+
+        do
+        {
+            if(pos + 3 > data.Length) return -1;
+
+            int blockHeader = data[pos] | data[pos + 1] << 8 | data[pos + 2] << 16;
+            lastBlock = (blockHeader & 1) != 0;
+            int blockType = blockHeader >> 1 & 3;
+            int blockSize = blockHeader >> 3;
+
+            // Reserved block type
+            if(blockType == 3) return -1;
+
+            // RLE blocks store a single byte
+            pos += 3 + (blockType == 1 ? 1 : blockSize);
+        } while(!lastBlock);
+
+        if(checksum) pos += 4;
+
+        return pos <= data.Length ? pos : -1;
+    }
 
     /// <summary>Caches a read sector, emptying the cache when full</summary>
     void CacheSector(ulong sectorAddress, byte[] buffer)

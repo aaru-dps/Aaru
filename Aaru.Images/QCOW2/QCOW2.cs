@@ -45,6 +45,7 @@ public sealed partial class Qcow2 : IWritableImage
     /// <summary>Backing file of differencing images</summary>
     QemuBackingFile            _backing;
     Dictionary<ulong, byte[]>  _clusterCache;
+    byte                       _compressionType;
     int                        _clusterSectors;
     int                        _clusterSize;
     ImageInfo                  _imageInfo;
