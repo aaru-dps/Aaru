@@ -253,6 +253,16 @@ public sealed partial class AaruFormat
         ///     &lt;remarks&gt;AARUF_ERROR_TWIN_INDEX_OUT_OF_RANGE&lt;/remarks&gt;
         /// </summary>
         TwinIndexOutOfRange    = -38,
+        /// <summary>
+        ///     The sector does not exist on a floppy track whose sectors are all listed.
+        ///     &lt;remarks&gt;AARUF_ERROR_SECTOR_NOT_FOUND&lt;/remarks&gt;
+        /// </summary>
+        SectorNotFound         = -39,
+        /// <summary>
+        ///     Floppy address mappings are invalid or can no longer be changed.
+        ///     &lt;remarks&gt;AARUF_ERROR_INVALID_FLOPPY_MAPPING&lt;/remarks&gt;
+        /// </summary>
+        InvalidFloppyMapping   = -40,
     }
 
 #endregion

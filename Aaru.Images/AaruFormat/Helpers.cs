@@ -56,6 +56,8 @@ public sealed partial class AaruFormat
                    Status.MissingEncryptionKey   => ErrorNumber.NoData,
                    Status.UserDataNotPresent     => ErrorNumber.NoData,
                    Status.TwinIndexOutOfRange    => ErrorNumber.OutOfRange,
+                   Status.SectorNotFound         => ErrorNumber.SectorNotFound,
+                   Status.InvalidFloppyMapping   => ErrorNumber.InvalidArgument,
                    _                             => ErrorNumber.InvalidArgument
                };
     }
@@ -108,6 +110,8 @@ public sealed partial class AaruFormat
                    Status.CannotDecryptSector    => "Sector decryption failed.",
                    Status.MissingEncryptionKey   => "Required encryption key is not present in the image.",
                    Status.UserDataNotPresent     => "Image has no user data, only flux captures.",
+                   Status.SectorNotFound         => "Sector not found in the track.",
+                   Status.InvalidFloppyMapping   => "Invalid floppy address mappings.",
                    _                             => "Unknown error occurred."
                };
     }
