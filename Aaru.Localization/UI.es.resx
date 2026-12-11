@@ -6587,4 +6587,31 @@ Probadores:
     <data name="Title_Floppy_image_format" xml:space="preserve">
         <value>[slateblue1]Formato de imagen de disquete[/]</value>
     </data>
+    <data name="Setting_floppy_address_mappings" xml:space="preserve">
+        <value>Estableciendo las asignaciones de direcciones del disquete</value>
+    </data>
+    <data name="Error_0_setting_floppy_address_mappings_not_continuing" xml:space="preserve">
+        <value>Error {0} estableciendo las asignaciones de direcciones del disquete, no se continuará...</value>
+    </data>
+    <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
+        <value>Error {0} estableciendo la tabla de sesgo {1} del disquete, no se continuará...</value>
+    </data>
+    <data name="Converting_track_0_of_head_1" xml:space="preserve">
+        <value>Convirtiendo la pista {0} de la cabeza {1}</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_continuing" xml:space="preserve">
+        <value>Error {0} leyendo la pista {1} de la cabeza {2}, continuando...</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>Error {0} leyendo la pista {1} de la cabeza {2}, no se continuará...</value>
+    </data>
+    <data name="Error_0_writing_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>Error {0} escribiendo la pista {1} de la cabeza {2}, no se continuará...</value>
+    </data>
+    <data name="Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing" xml:space="preserve">
+        <value>Error {0} escribiendo la etiqueta {1} del sector {2} de la pista {3} de la cabeza {4}, continuando...</value>
+    </data>
+    <data name="Conversion_loss_0_floppy_tracks" xml:space="preserve">
+        <value>La disposición física de {0} pistas de disquete: el orden de sus sectores, sus ID tal como se grabaron y los sectores fuera de la geometría</value>
+    </data>
 </root>

@@ -6674,4 +6674,31 @@ Voulez-vous continuer ?</value>
     <data name="Title_Floppy_image_format" xml:space="preserve">
         <value>[slateblue1]Format d'image de disquette[/]</value>
     </data>
+    <data name="Setting_floppy_address_mappings" xml:space="preserve">
+        <value>Définition des correspondances d'adresses de la disquette</value>
+    </data>
+    <data name="Error_0_setting_floppy_address_mappings_not_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de la définition des correspondances d'adresses de la disquette, abandon...</value>
+    </data>
+    <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de la définition de la table de décalage {1} de la disquette, abandon...</value>
+    </data>
+    <data name="Converting_track_0_of_head_1" xml:space="preserve">
+        <value>Conversion de la piste {0} de la tête {1}</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de la lecture de la piste {1} de la tête {2}, poursuite...</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de la lecture de la piste {1} de la tête {2}, abandon...</value>
+    </data>
+    <data name="Error_0_writing_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de l'écriture de la piste {1} de la tête {2}, abandon...</value>
+    </data>
+    <data name="Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de l'écriture de l'étiquette {1} du secteur {2} de la piste {3} de la tête {4}, poursuite...</value>
+    </data>
+    <data name="Conversion_loss_0_floppy_tracks" xml:space="preserve">
+        <value>La disposition physique de {0} pistes de disquette : l'ordre de leurs secteurs, leurs ID tels qu'enregistrés et les secteurs hors de la géométrie</value>
+    </data>
 </root>

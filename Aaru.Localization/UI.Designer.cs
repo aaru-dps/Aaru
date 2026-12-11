@@ -13181,5 +13181,59 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Title_Floppy_image_format", resourceCulture);
             }
         }
+
+        public static string Setting_floppy_address_mappings {
+            get {
+                return ResourceManager.GetString("Setting_floppy_address_mappings", resourceCulture);
+            }
+        }
+
+        public static string Error_0_setting_floppy_address_mappings_not_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_setting_floppy_address_mappings_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Error_0_setting_floppy_skew_table_1_not_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_setting_floppy_skew_table_1_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Converting_track_0_of_head_1 {
+            get {
+                return ResourceManager.GetString("Converting_track_0_of_head_1", resourceCulture);
+            }
+        }
+
+        public static string Error_0_reading_track_1_of_head_2_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_reading_track_1_of_head_2_continuing", resourceCulture);
+            }
+        }
+
+        public static string Error_0_reading_track_1_of_head_2_not_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_reading_track_1_of_head_2_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Error_0_writing_track_1_of_head_2_not_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_writing_track_1_of_head_2_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_0_floppy_tracks {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_floppy_tracks", resourceCulture);
+            }
+        }
     }
 }

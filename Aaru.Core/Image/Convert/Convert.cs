@@ -440,6 +440,15 @@ public partial class Convert
 
             if(errno != ErrorNumber.NoError) return errno;
         }
+        else if(ConvertsFloppyLayout)
+        {
+            errno = ConvertFloppy((IFloppyImage)_inputImage, (IWritableFloppyImage)_outputImage, useLong);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            // Sectors outside the geometry and twins are in the tracks
+            return ErrorNumber.NoError;
+        }
         else
         {
             if(inputTape == null || outputTape == null || !inputTape.IsTape)

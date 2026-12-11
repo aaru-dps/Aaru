@@ -6674,4 +6674,31 @@ Do you want to continue?</value>
     <data name="Title_Floppy_image_format" xml:space="preserve">
         <value>[slateblue1]Floppy image format[/]</value>
     </data>
+    <data name="Setting_floppy_address_mappings" xml:space="preserve">
+        <value>Setting the floppy address mappings</value>
+    </data>
+    <data name="Error_0_setting_floppy_address_mappings_not_continuing" xml:space="preserve">
+        <value>Error {0} setting the floppy address mappings, not continuing...</value>
+    </data>
+    <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
+        <value>Error {0} setting floppy skew table {1}, not continuing...</value>
+    </data>
+    <data name="Converting_track_0_of_head_1" xml:space="preserve">
+        <value>Converting track {0} of head {1}</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_continuing" xml:space="preserve">
+        <value>Error {0} reading track {1} of head {2}, continuing...</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>Error {0} reading track {1} of head {2}, not continuing...</value>
+    </data>
+    <data name="Error_0_writing_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>Error {0} writing track {1} of head {2}, not continuing...</value>
+    </data>
+    <data name="Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing" xml:space="preserve">
+        <value>Error {0} writing tag {1} of sector {2} of track {3} of head {4}, continuing...</value>
+    </data>
+    <data name="Conversion_loss_0_floppy_tracks" xml:space="preserve">
+        <value>The physical layout of {0} floppy tracks: the order of their sectors, their IDs as recorded and the sectors outside the geometry</value>
+    </data>
 </root>

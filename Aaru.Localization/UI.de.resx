@@ -6672,4 +6672,31 @@ Möchten Sie fortfahren?</value>
     <data name="Title_Floppy_image_format" xml:space="preserve">
         <value>[slateblue1]Diskettenabbildformat[/]</value>
     </data>
+    <data name="Setting_floppy_address_mappings" xml:space="preserve">
+        <value>Lege die Adresszuordnungen der Diskette fest</value>
+    </data>
+    <data name="Error_0_setting_floppy_address_mappings_not_continuing" xml:space="preserve">
+        <value>Fehler {0} beim Festlegen der Adresszuordnungen der Diskette, wird nicht fortgesetzt...</value>
+    </data>
+    <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
+        <value>Fehler {0} beim Festlegen der Versatztabelle {1} der Diskette, wird nicht fortgesetzt...</value>
+    </data>
+    <data name="Converting_track_0_of_head_1" xml:space="preserve">
+        <value>Konvertiere Spur {0} von Kopf {1}</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_continuing" xml:space="preserve">
+        <value>Fehler {0} beim Lesen von Spur {1} von Kopf {2}, wird fortgesetzt...</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>Fehler {0} beim Lesen von Spur {1} von Kopf {2}, wird nicht fortgesetzt...</value>
+    </data>
+    <data name="Error_0_writing_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>Fehler {0} beim Schreiben von Spur {1} von Kopf {2}, wird nicht fortgesetzt...</value>
+    </data>
+    <data name="Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing" xml:space="preserve">
+        <value>Fehler {0} beim Schreiben von Tag {1} von Sektor {2} von Spur {3} von Kopf {4}, wird fortgesetzt...</value>
+    </data>
+    <data name="Conversion_loss_0_floppy_tracks" xml:space="preserve">
+        <value>Das physische Layout von {0} Diskettenspuren: die Reihenfolge ihrer Sektoren, ihre IDs wie aufgezeichnet und die Sektoren außerhalb der Geometrie</value>
+    </data>
 </root>

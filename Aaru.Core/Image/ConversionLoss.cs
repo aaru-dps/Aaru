@@ -78,7 +78,9 @@ public enum ConversionLossKind
     /// <summary>Aaru Metadata</summary>
     AaruMetadata,
     /// <summary>List of hardware used to dump the media</summary>
-    DumpHardware
+    DumpHardware,
+    /// <summary>The physical layout of a floppy: its tracks, their sectors in physical order and their ID fields</summary>
+    TrackLayout
 }
 
 /// <summary>Information that would be lost converting an image</summary>
@@ -249,6 +251,12 @@ public static class ConversionLoss
            !opticalCapabilities.HasFlag(OpticalImageCapabilities.CanStoreDpm)                  &&
            inputOptical.ReadDpm(out DataPositionMeasurement _) == ErrorNumber.NoError)
             losses.Add(new ConversionLossItem(ConversionLossKind.Dpm, UI.Conversion_loss_dpm, false));
+
+        if(input is IFloppyImage { FloppyTracks.Count: > 0 } floppy && output is not IWritableFloppyImage)
+            losses.Add(new ConversionLossItem(ConversionLossKind.TrackLayout,
+                                              string.Format(UI.Conversion_loss_0_floppy_tracks,
+                                                            floppy.FloppyTracks.Count),
+                                              false));
 
         if(input is ITwinSectorsImage inputTwins                                         &&
            output is not ITwinSectorsImage                                               &&

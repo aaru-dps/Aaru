@@ -6664,4 +6664,31 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Title_Floppy_image_format" xml:space="preserve">
         <value>[slateblue1]フロッピーイメージ形式[/]</value>
     </data>
+    <data name="Setting_floppy_address_mappings" xml:space="preserve">
+        <value>フロッピーのアドレス割り当てを設定中</value>
+    </data>
+    <data name="Error_0_setting_floppy_address_mappings_not_continuing" xml:space="preserve">
+        <value>フロッピーのアドレス割り当ての設定中にエラー {0}、続行しません...</value>
+    </data>
+    <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
+        <value>フロッピーのスキューテーブル {1} の設定中にエラー {0}、続行しません...</value>
+    </data>
+    <data name="Converting_track_0_of_head_1" xml:space="preserve">
+        <value>ヘッド {1} のトラック {0} を変換中</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_continuing" xml:space="preserve">
+        <value>ヘッド {2} のトラック {1} の読み取り中にエラー {0}、続行します...</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>ヘッド {2} のトラック {1} の読み取り中にエラー {0}、続行しません...</value>
+    </data>
+    <data name="Error_0_writing_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>ヘッド {2} のトラック {1} の書き込み中にエラー {0}、続行しません...</value>
+    </data>
+    <data name="Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing" xml:space="preserve">
+        <value>ヘッド {4} のトラック {3} のセクター {2} のタグ {1} の書き込み中にエラー {0}、続行します...</value>
+    </data>
+    <data name="Conversion_loss_0_floppy_tracks" xml:space="preserve">
+        <value>{0} 個のフロッピートラックの物理レイアウト：セクターの順序、記録されたID、ジオメトリ外のセクター</value>
+    </data>
 </root>
