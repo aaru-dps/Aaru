@@ -30,10 +30,12 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System.Collections.Generic;
 using System.IO;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Structs;
 using Aaru.Helpers;
 using Aaru.Logging;
 
@@ -130,8 +132,6 @@ public sealed partial class Apridisk
 
         if(totalCylinders <= 0 || totalHeads <= 0) return ErrorNumber.NotSupported;
 
-        _sectorsData = new byte[totalCylinders][][][];
-
         // Total sectors per track
         var spts = new uint[totalCylinders][];
 
@@ -144,18 +144,14 @@ public sealed partial class Apridisk
                           totalHeads,
                           maxSector);
 
-        // Create heads
-        for(var i = 0; i < totalCylinders; i++)
-        {
-            _sectorsData[i] = new byte[totalHeads][][];
-            spts[i]         = new uint[totalHeads];
-
-            for(var j = 0; j < totalHeads; j++) _sectorsData[i][j] = new byte[maxSector + 1][];
-        }
+        for(var i = 0; i < totalCylinders; i++) spts[i] = new uint[totalHeads];
 
         _imageInfo.SectorSize = uint.MaxValue;
 
         ulong headerSizes = 0;
+
+        // Sector records in the order they are in the file
+        List<(Record record, byte[] data)> sectors = [];
 
         // Read sectors
         stream.Seek(_signature.Length, SeekOrigin.Begin);
@@ -188,13 +184,11 @@ public sealed partial class Apridisk
                     spts[record.cylinder][record.head]++;
                     uint realLength = record.dataSize;
 
-                    if(record.compression == CompressType.Compressed)
-                        realLength = Decompress(data, out _sectorsData[record.cylinder][record.head][record.sector]);
-                    else
-                        _sectorsData[record.cylinder][record.head][record.sector] = data;
+                    if(record.compression == CompressType.Compressed) realLength = Decompress(data, out data);
 
                     if(realLength < _imageInfo.SectorSize) _imageInfo.SectorSize = realLength;
 
+                    sectors.Add((record, data));
                     headerSizes += record.headerSize;
 
                     break;
@@ -217,6 +211,8 @@ public sealed partial class Apridisk
 
         AaruLogging.Debug(MODULE_NAME, Localization.Found_a_minimum_of_0_sectors_per_track, _imageInfo.SectorsPerTrack);
 
+        BuildLayout(sectors);
+
         _imageInfo.MediaType = Geometry.GetMediaType(((ushort)_imageInfo.Cylinders, (byte)_imageInfo.Heads,
                                                       (ushort)_imageInfo.SectorsPerTrack, 512, MediaEncoding.MFM,
                                                       false));
@@ -225,69 +221,90 @@ public sealed partial class Apridisk
         _imageInfo.CreationTime         = imageFilter.CreationTime;
         _imageInfo.LastModificationTime = imageFilter.LastWriteTime;
         _imageInfo.MediaTitle           = Path.GetFileNameWithoutExtension(imageFilter.Filename);
-        _imageInfo.Sectors              = _imageInfo.Cylinders * _imageInfo.Heads * _imageInfo.SectorsPerTrack;
+        _imageInfo.Sectors              = _layout.UserSectors;
+        _imageInfo.OverflowSectors      = (uint)_layout.OverflowSectors;
         _imageInfo.MetadataMediaType    = MetadataMediaType.BlockMedia;
 
         return ErrorNumber.NoError;
     }
 
     /// <inheritdoc />
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
-    {
-        buffer                                    = null;
-        (ushort cylinder, byte head, byte sector) = LbaToChs(sectorAddress);
-        sectorStatus                              = SectorStatus.NotDumped;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(cylinder >= _sectorsData.Length           ||
-           head     >= _sectorsData[cylinder].Length ||
-           sector   >= _sectorsData[cylinder][head].Length)
-            return ErrorNumber.SectorNotFound;
-
-        buffer = _sectorsData[cylinder][head][sector];
-
-        if(buffer is null) return ErrorNumber.SectorNotFound;
-
-        sectorStatus = SectorStatus.Dumped;
-
-        return ErrorNumber.NoError;
-    }
+    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
+        Layout.ReadSector(sectorAddress, negative, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        var ms = new MemoryStream();
-        sectorStatus = new SectorStatus[length];
-
-        for(uint i = 0; i < length; i++)
-        {
-            ErrorNumber errno = ReadSector(sectorAddress + i,
-                                           false,
-                                           out byte[] sector,
-                                           out SectorStatus singleSectorStatus);
-
-            sectorStatus[i] = singleSectorStatus;
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            ms.Write(sector, 0, sector.Length);
-        }
-
-        buffer = ms.ToArray();
-
-        return ErrorNumber.NoError;
-    }
+                                   out SectorStatus[] sectorStatus) =>
+        Layout.ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
 
 #endregion
+
+    /// <summary>
+    ///     Builds the layout of the disk from its sector records, in the order they are in the file, which is not known
+    ///     to be the physical one. Sectors 1 to the sectors per track of every track have their usual addresses, any
+    ///     other sector an overflow address, and a sector stored more than once is a twin.
+    /// </summary>
+    /// <param name="sectors">Sector records and their data</param>
+    void BuildLayout(List<(Record record, byte[] data)> sectors)
+    {
+        byte sizeCode = 0;
+
+        while(sizeCode < 7 && 128u << sizeCode < _imageInfo.SectorSize) sizeCode++;
+
+        _layout = new FloppyLayout();
+
+        _layout.SetMappings([
+            new FloppyMapping
+            {
+                FirstLba        = 0,
+                Region          = FloppyMappingRegion.User,
+                FirstCylinder   = 0,
+                LastCylinder    = (ushort)(_imageInfo.Cylinders - 1),
+                FirstHead       = 0,
+                LastHead        = (byte)(_imageInfo.Heads - 1),
+                SectorsPerTrack = (ushort)_imageInfo.SectorsPerTrack,
+                FirstSectorId   = 1,
+                SectorSize      = _imageInfo.SectorSize,
+                SizeCode        = sizeCode,
+                Order           = FloppyTrackOrder.Interleaved
+            }
+        ]);
+
+        for(ushort cylinder = 0; cylinder < _imageInfo.Cylinders; cylinder++)
+        {
+            for(byte head = 0; head < _imageInfo.Heads; head++)
+            {
+                _layout.AddTrack(new FloppyTrackInfo
+                {
+                    Head     = head,
+                    Track    = cylinder,
+                    Encoding = FloppyEncoding.Mfm,
+                    Flags    = FloppyTrackFlags.LogicalOrder
+                });
+            }
+        }
+
+        foreach((Record record, byte[] data) in sectors)
+        {
+            byte idSizeCode = 0;
+
+            while(idSizeCode < 7 && 128 << idSizeCode < data.Length) idSizeCode++;
+
+            _layout.AddSector(record.head,
+                              record.cylinder,
+                              0,
+                              new FloppySectorInfo
+                              {
+                                  IdCylinder = record.cylinder,
+                                  IdHead     = record.head,
+                                  IdSector   = record.sector,
+                                  IdSizeCode = idSizeCode,
+                                  Status     = SectorStatus.Dumped
+                              },
+                              data);
+        }
+
+        _layout.Complete();
+    }
+
 }

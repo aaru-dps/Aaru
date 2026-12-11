@@ -130,6 +130,7 @@ the sectors that do not fit the standard geometry.
 * Apple Disk Archival/Retrieval Tool (DART)
 * Apple DiskCopy 4.2
 * Apple II nibble images (NIB)
+* Apridisk disk image formats (for ACT Apricot disks)
 * CisCopy disk image (aka DC-File, .DCF)
 * CopyQM
 * DiskDupe (DDI)
