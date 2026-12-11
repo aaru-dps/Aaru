@@ -718,6 +718,10 @@ public sealed class FloppyLayout
             ushort first = usable.Min(static s => s.IdSector);
             ushort last  = usable.Max(static s => s.IdSector);
 
+            // Only a track whose IDs leave no gap gives a geometry: one with scattered IDs, as a copy protection or a
+            // track read only in part, would give a geometry of mostly missing sectors
+            if(usable.Select(static s => s.IdSector).Distinct().Count() != last - first + 1) continue;
+
             byte sizeCode = usable.GroupBy(static s => s.IdSizeCode).OrderByDescending(static g => g.Count()).First().Key;
 
             uint size = usable.Where(static s => s.Length > 0).

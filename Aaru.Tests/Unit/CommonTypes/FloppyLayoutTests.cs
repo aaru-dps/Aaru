@@ -249,6 +249,29 @@ public class FloppyLayoutTests
     }
 
     [Test]
+    public void InfersNothingFromTracksWithGapsInTheirIds()
+    {
+        var tracks = new List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)>();
+
+        // An XDF disk read in part: track 0 side 0 mixes two runs of IDs, every other track has four scattered IDs
+        for(ushort cylinder = 0; cylinder < 80; cylinder++)
+        for(byte head = 0; head < 2; head++)
+        {
+            int[] ids = cylinder == 0 && head == 0
+                            ? [1, 2, 129, 136, 130, 3, 131, 4, 132, 5, 133, 6, 134, 7, 135, 8]
+                            : [0, 131, 130, 134];
+
+            tracks.Add((new FloppyTrackInfo
+            {
+                Head  = head,
+                Track = cylinder
+            }, ids.Select(r => Sector(cylinder, head, (ushort)r)).ToArray()));
+        }
+
+        FloppyLayout.InferMappings(tracks).Should().BeEmpty();
+    }
+
+    [Test]
     public void InfersPerHeadZonesWhenHeadsDisagree()
     {
         var tracks = new List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)>();
