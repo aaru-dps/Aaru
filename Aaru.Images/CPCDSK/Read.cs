@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -39,6 +39,7 @@ using Aaru.Checksums;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Structs;
 using Aaru.Decoders.Floppy;
 using Aaru.Helpers;
 using Aaru.Logging;
@@ -116,9 +117,8 @@ public sealed partial class Cpcdsk
             }
         }
 
-        ulong currentSector = 0;
-        _sectors      = new Dictionary<ulong, byte[]>();
-        _addressMarks = new Dictionary<ulong, byte[]>();
+        ulong sectorCount = 0;
+        _layout = new FloppyLayout();
         ulong readtracks        = 0;
         var   allTracksSameSize = true;
         ulong sectorsPerTrack   = 0;
@@ -187,91 +187,113 @@ public sealed partial class Cpcdsk
                         allTracksSameSize = false;
                 }
 
-                Dictionary<int, byte[]> thisTrackSectors      = new();
-                Dictionary<int, byte[]> thisTrackAddressMarks = new();
+                _layout.AddTrack(new FloppyTrackInfo
+                {
+                    Head     = (uint)j,
+                    Track    = (ushort)i,
+                    Encoding = trackInfo.recordingMode == 1 ? FloppyEncoding.Fm : FloppyEncoding.Mfm,
+                    DataRateKbps = trackInfo.dataRate switch
+                                   {
+                                       1 => 250,
+                                       2 => 500,
+                                       3 => 1000,
+                                       _ => 0
+                                   }
+                });
 
+                // In the order they are stored, which is the order they were found in the track
                 for(var k = 1; k <= trackInfo.sectors; k++)
                 {
+                    SectorInfo sectorInfo = trackInfo.sectorsInfo[k - 1];
+
                     AaruLogging.Debug(MODULE_NAME,
                                       "trackInfo[{1}:{2}].sector[{3}].id = 0x{0:X2}",
-                                      trackInfo.sectorsInfo[k - 1].id,
+                                      sectorInfo.id,
                                       i,
                                       j,
                                       k);
 
                     AaruLogging.Debug(MODULE_NAME,
                                       "trackInfo[{1}:{2}].sector[{3}].len = {0}",
-                                      trackInfo.sectorsInfo[k - 1].len,
+                                      sectorInfo.len,
                                       i,
                                       j,
                                       k);
 
                     AaruLogging.Debug(MODULE_NAME,
                                       "trackInfo[{1}:{2}].sector[{3}].side = {0}",
-                                      trackInfo.sectorsInfo[k - 1].side,
+                                      sectorInfo.side,
                                       i,
                                       j,
                                       k);
 
                     AaruLogging.Debug(MODULE_NAME,
                                       "trackInfo[{1}:{2}].sector[{3}].size = {0}",
-                                      SizeCodeToBytes(trackInfo.sectorsInfo[k - 1].size),
+                                      SizeCodeToBytes(sectorInfo.size),
                                       i,
                                       j,
                                       k);
 
                     AaruLogging.Debug(MODULE_NAME,
                                       "trackInfo[{1}:{2}].sector[{3}].st1 = 0x{0:X2}",
-                                      trackInfo.sectorsInfo[k - 1].st1,
+                                      sectorInfo.st1,
                                       i,
                                       j,
                                       k);
 
                     AaruLogging.Debug(MODULE_NAME,
                                       "trackInfo[{1}:{2}].sector[{3}].st2 = 0x{0:X2}",
-                                      trackInfo.sectorsInfo[k - 1].st2,
+                                      sectorInfo.st2,
                                       i,
                                       j,
                                       k);
 
                     AaruLogging.Debug(MODULE_NAME,
                                       "trackInfo[{1}:{2}].sector[{3}].track = {0}",
-                                      trackInfo.sectorsInfo[k - 1].track,
+                                      sectorInfo.track,
                                       i,
                                       j,
                                       k);
 
-                    int sectLen = _extended
-                                      ? trackInfo.sectorsInfo[k - 1].len
-                                      : SizeCodeToBytes(trackInfo.sectorsInfo[k - 1].size);
+                    int sizeBytes = SizeCodeToBytes(sectorInfo.size);
+                    int sectLen   = _extended ? sectorInfo.len : sizeBytes;
 
-                    var sector = new byte[sectLen];
-                    stream.EnsureRead(sector, 0, sectLen);
+                    var stored = new byte[sectLen];
+                    stream.EnsureRead(stored, 0, sectLen);
 
-                    if(sectLen < SizeCodeToBytes(trackInfo.sectorsInfo[k - 1].size))
+                    // Extended images store every copy read of a weak sector, one after the other
+                    int copies = sizeBytes > 0 && sectLen > sizeBytes && sectLen % sizeBytes == 0
+                                     ? sectLen / sizeBytes
+                                     : 1;
+
+                    FloppySectorFlags flags  = FloppySectorFlags.None;
+                    SectorStatus      status = SectorStatus.Dumped;
+
+                    // ST1 DE (CRC error) with ST2 DD is a data field CRC error, without it an ID field CRC error
+                    if((sectorInfo.st1 & ST1_DATA_ERROR) != 0)
                     {
-                        var temp = new byte[SizeCodeToBytes(trackInfo.sectorsInfo[k - 1].size)];
-                        Array.Copy(sector, 0, temp, 0, sector.Length);
-                        sector = temp;
-                    }
-                    else if(sectLen > SizeCodeToBytes(trackInfo.sectorsInfo[k - 1].size))
-                    {
-                        var temp = new byte[SizeCodeToBytes(trackInfo.sectorsInfo[k - 1].size)];
-                        Array.Copy(sector, 0, temp, 0, temp.Length);
-                        sector = temp;
+                        flags |= (sectorInfo.st2 & ST2_DATA_ERROR_IN_DATA_FIELD) != 0
+                                     ? FloppySectorFlags.DataCrcError
+                                     : FloppySectorFlags.IdCrcError;
+
+                        status = SectorStatus.Errored;
                     }
 
-                    thisTrackSectors[(trackInfo.sectorsInfo[k - 1].id & 0x3F) - 1] = sector;
+                    if((sectorInfo.st2 & ST2_MISSING_DATA_ADDRESS_MARK) != 0) flags |= FloppySectorFlags.NoDataField;
+
+                    if((sectorInfo.st2 & ST2_CONTROL_MARK) != 0) flags |= FloppySectorFlags.DeletedMark;
+
+                    if(copies > 1) flags |= FloppySectorFlags.Weak;
 
                     var amForCrc = new byte[8];
                     amForCrc[0] = 0xA1;
                     amForCrc[1] = 0xA1;
                     amForCrc[2] = 0xA1;
                     amForCrc[3] = (byte)IBMIdType.AddressMark;
-                    amForCrc[4] = trackInfo.sectorsInfo[k - 1].track;
-                    amForCrc[5] = trackInfo.sectorsInfo[k - 1].side;
-                    amForCrc[6] = trackInfo.sectorsInfo[k - 1].id;
-                    amForCrc[7] = (byte)trackInfo.sectorsInfo[k - 1].size;
+                    amForCrc[4] = sectorInfo.track;
+                    amForCrc[5] = sectorInfo.side;
+                    amForCrc[6] = sectorInfo.id;
+                    amForCrc[7] = (byte)sectorInfo.size;
 
                     CRC16IbmContext.Data(amForCrc, 8, out byte[] amCrc);
 
@@ -279,16 +301,40 @@ public sealed partial class Cpcdsk
                     Array.Copy(amForCrc, 0, addressMark, 12, 8);
                     Array.Copy(amCrc,    0, addressMark, 20, 2);
 
-                    thisTrackAddressMarks[(trackInfo.sectorsInfo[k - 1].id & 0x3F) - 1] = addressMark;
-                }
+                    for(var copy = 0; copy < copies; copy++)
+                    {
+                        byte[] sector = null;
 
-                foreach(KeyValuePair<int, byte[]> s in thisTrackSectors.OrderBy(static k => k.Key))
-                {
-                    _sectors.Add(currentSector, s.Value);
-                    _addressMarks.Add(currentSector, thisTrackAddressMarks[s.Key]);
-                    currentSector++;
+                        // Stored data shorter than the sector is padded, longer is cut to the sector size
+                        if(sectLen > 0 && sizeBytes > 0)
+                        {
+                            sector = new byte[sizeBytes];
+                            Array.Copy(stored, copy * sizeBytes, sector, 0, Math.Min(sizeBytes, sectLen));
+                        }
 
-                    if(s.Value.Length > _imageInfo.SectorSize) _imageInfo.SectorSize = (uint)s.Value.Length;
+                        _layout.AddSector((uint)j,
+                                          (ushort)i,
+                                          0,
+                                          new FloppySectorInfo
+                                          {
+                                              IdCylinder = sectorInfo.track,
+                                              IdHead     = sectorInfo.side,
+                                              IdSector   = sectorInfo.id,
+                                              IdSizeCode = (byte)sectorInfo.size,
+                                              Flags      = flags,
+                                              Status     = status
+                                          },
+                                          sector,
+                                          null,
+                                          new Dictionary<SectorTagType, byte[]>
+                                          {
+                                              [SectorTagType.FloppyAddressMark] = addressMark
+                                          });
+
+                        if(sector?.Length > _imageInfo.SectorSize) _imageInfo.SectorSize = (uint)sector.Length;
+                    }
+
+                    sectorCount++;
                 }
 
                 stream.Seek(trackPos, SeekOrigin.Begin);
@@ -308,7 +354,10 @@ public sealed partial class Cpcdsk
             }
         }
 
-        AaruLogging.Debug(MODULE_NAME, Localization.Read_0_sectors,             _sectors.Count);
+        // Sectors whose IDs fit the geometry the tracks have get its addresses, any other an overflow address
+        _layout.Complete();
+
+        AaruLogging.Debug(MODULE_NAME, Localization.Read_0_sectors,             sectorCount);
         AaruLogging.Debug(MODULE_NAME, Localization.Read_0_tracks,              readtracks);
         AaruLogging.Debug(MODULE_NAME, Localization.All_tracks_are_same_size_0, allTracksSameSize);
 
@@ -316,110 +365,36 @@ public sealed partial class Cpcdsk
         _imageInfo.CreationTime         = imageFilter.CreationTime;
         _imageInfo.LastModificationTime = imageFilter.LastWriteTime;
         _imageInfo.MediaTitle           = Path.GetFileNameWithoutExtension(imageFilter.Filename);
-        _imageInfo.Sectors              = (ulong)_sectors.Count;
+        _imageInfo.Sectors              = _layout.UserSectors;
+        _imageInfo.OverflowSectors      = (uint)_layout.OverflowSectors;
         _imageInfo.MetadataMediaType    = MetadataMediaType.BlockMedia;
         _imageInfo.MediaType            = MediaType.CompactFloppy;
         _imageInfo.ReadableSectorTags.Add(SectorTagType.FloppyAddressMark);
 
         _imageInfo.Cylinders       = header.tracks;
         _imageInfo.Heads           = header.sides;
-        _imageInfo.SectorsPerTrack = (uint)(_imageInfo.Sectors / (_imageInfo.Cylinders * _imageInfo.Heads));
+        _imageInfo.SectorsPerTrack = _layout.Geometry.sectorsPerTrack;
 
         return ErrorNumber.NoError;
     }
 
     /// <inheritdoc />
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = SectorStatus.NotDumped;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(_sectors.TryGetValue(sectorAddress, out buffer))
-        {
-            sectorStatus = SectorStatus.Dumped;
-
-            return ErrorNumber.NoError;
-        }
-
-        sectorStatus = SectorStatus.NotDumped;
-
-        return ErrorNumber.SectorNotFound;
-    }
+    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
+        _layout.ReadSector(sectorAddress, negative, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        var ms = new MemoryStream();
-        sectorStatus = new SectorStatus[length];
-
-        for(uint i = 0; i < length; i++)
-        {
-            ErrorNumber errno = ReadSector(sectorAddress + i, false, out byte[] sector, out SectorStatus status);
-            sectorStatus[i] = status;
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            ms.Write(sector, 0, sector.Length);
-        }
-
-        buffer = ms.ToArray();
-
-        return ErrorNumber.NoError;
-    }
+                                   out SectorStatus[] sectorStatus) =>
+        _layout.ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
 
     /// <inheritdoc />
-    public ErrorNumber ReadSectorTag(ulong sectorAddress, bool negative, SectorTagType tag, out byte[] buffer)
-    {
-        buffer = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(tag != SectorTagType.FloppyAddressMark) return ErrorNumber.NotSupported;
-
-        return _addressMarks.TryGetValue(sectorAddress, out buffer) ? ErrorNumber.NoError : ErrorNumber.SectorNotFound;
-    }
+    public ErrorNumber ReadSectorTag(ulong sectorAddress, bool negative, SectorTagType tag, out byte[] buffer) =>
+        _layout.ReadSectorTag(sectorAddress, negative, tag, out buffer);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectorsTag(ulong      sectorAddress, bool negative, uint length, SectorTagType tag,
-                                      out byte[] buffer)
-    {
-        buffer = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(tag != SectorTagType.FloppyAddressMark) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        var ms = new MemoryStream();
-
-        for(uint i = 0; i < length; i++)
-        {
-            ErrorNumber errno = ReadSectorTag(sectorAddress + i, false, tag, out byte[] addressMark);
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            ms.Write(addressMark, 0, addressMark.Length);
-        }
-
-        buffer = ms.ToArray();
-
-        return ErrorNumber.NoError;
-    }
+                                      out byte[] buffer) =>
+        _layout.ReadSectorsTag(sectorAddress, negative, length, tag, out buffer);
 
 #endregion
 }

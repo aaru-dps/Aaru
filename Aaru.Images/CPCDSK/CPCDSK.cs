@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System.Collections.Generic;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -38,13 +39,12 @@ namespace Aaru.Images;
 
 /// <inheritdoc />
 /// <summary>Implements reading CPCDSK disk images</summary>
-public sealed partial class Cpcdsk : IMediaImage
+public sealed partial class Cpcdsk : IFloppyImage, ITwinSectorsImage
 {
-    const string              MODULE_NAME = "CPCDSK plugin";
-    Dictionary<ulong, byte[]> _addressMarks;
-    bool                      _extended;
-    ImageInfo                 _imageInfo;
-    Dictionary<ulong, byte[]> _sectors;
+    const string MODULE_NAME = "CPCDSK plugin";
+    bool         _extended;
+    ImageInfo    _imageInfo;
+    FloppyLayout _layout;
 
     public Cpcdsk() => _imageInfo = new ImageInfo
     {

@@ -92,7 +92,6 @@ Media image formats we can read
 * Advanced Forensic Format 4 (AFF4), both standard and pre-standard containers
 * BlindWrite 4 TOC files (.BWT/.BWI/.BWS)
 * BlindWrite 5/6 TOC files (.B5T/.B5I and .B6T/.B6I)
-* CPCEMU Disk file and Extended Disk File
 * Crunchdisk
 * CSO/ZSO Compressed ISO9660 (.CSO/.ZSO)
 * Dave Dunfield IMD
@@ -131,6 +130,7 @@ the sectors that do not fit the standard geometry.
 * Apridisk disk image formats (for ACT Apricot disks)
 * CisCopy disk image (aka DC-File, .DCF)
 * CopyQM
+* CPCEMU Disk file and Extended Disk File
 * DiskDupe (DDI)
 * HD-Copy disk images
 * Quasi88 disk images (.D77/.D88)

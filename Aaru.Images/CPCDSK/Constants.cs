@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -34,6 +34,15 @@ namespace Aaru.Images;
 
 public sealed partial class Cpcdsk
 {
+    /// <summary>ST1 DE: CRC error in the ID or the data field</summary>
+    const byte ST1_DATA_ERROR = 0x20;
+    /// <summary>ST2 MD: data address mark not found</summary>
+    const byte ST2_MISSING_DATA_ADDRESS_MARK = 0x01;
+    /// <summary>ST2 DD: CRC error in the data field</summary>
+    const byte ST2_DATA_ERROR_IN_DATA_FIELD = 0x20;
+    /// <summary>ST2 CM: deleted data address mark found</summary>
+    const byte ST2_CONTROL_MARK = 0x40;
+
     /// <summary>Identifier for CPCEMU disk images, "MV - CPC" + usually : "EMU Disk-File\r\nDisk-Info\r\n" but not required</summary>
     const string CPCDSK_ID = "MV - CPCEMU Disk-File";
 

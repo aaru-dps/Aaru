@@ -121,15 +121,15 @@ public class CPCDSK : BlockMediaImageTest
         {
             TestFile   = "3D Construction Kit (1991)(Domark)[Objects Disk].dsk.lz",
             MediaType  = MediaType.CompactFloppy,
-            Sectors    = 387,
+            Sectors    = 360,
             SectorSize = 512,
-            Md5        = "82007217a3aa6bb91468b71a6dc4bfe5",
+            Md5        = "f4b7569def563e8cc7cb23ca34cea018",
             Partitions =
             [
                 new BlockPartitionVolumes
                 {
                     Start  = 0,
-                    Length = 387
+                    Length = 360
                 }
             ]
         },
