@@ -129,6 +129,7 @@ These also give the tracks of the floppy, each one's sectors in physical order w
 the sectors that do not fit the standard geometry.
 
 * Apple Disk Archival/Retrieval Tool (DART)
+* Apple DiskCopy 4.2
 * CisCopy disk image (aka DC-File, .DCF)
 * CopyQM
 * DiskDupe (DDI)

@@ -32,6 +32,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
@@ -42,7 +43,7 @@ namespace Aaru.Images;
 /// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IWritableImage" />
 /// <summary>Implements reading and writing Apple DiskCopy 4.2 disk images</summary>
 [SuppressMessage("ReSharper", "InconsistentNaming")]
-public sealed partial class DiskCopy42 : IWritableImage, IVerifiableImage
+public sealed partial class DiskCopy42 : IWritableImage, IVerifiableImage, IFloppyImage
 {
     enum TwiggyMode
     {
@@ -61,6 +62,8 @@ public sealed partial class DiskCopy42 : IWritableImage, IVerifiableImage
     /// <summary>Header of opened image</summary>
     Header header;
     ImageInfo imageInfo;
+    /// <summary>Physical layout of the floppy, after the image has been opened</summary>
+    FloppyLayout _layout;
     /// <summary>Start of tags in disk image, after data sectors</summary>
     uint tagOffset;
     /// <summary>Type the tags are reported as: Widget headers on Widgets, Profile tags on ProFiles, Sony tags otherwise</summary>
