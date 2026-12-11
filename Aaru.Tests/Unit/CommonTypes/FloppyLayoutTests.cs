@@ -308,4 +308,32 @@ public class FloppyLayoutTests
                      Should().
                      BeFalse("the last sector ID past 65535");
     }
+
+    [Test]
+    public void LinearImageKeepsItsAddresses()
+    {
+        var layout = new FloppyLayout();
+
+        // DOS 720K, with sector 20 not stored
+        layout.AddLinearImage(80, 2, 9, 1, 512, FloppyEncoding.Mfm, 250, a => a == 20 ? null : Pattern(512, (byte)a));
+        layout.Complete();
+
+        layout.UserSectors.Should().Be(1440);
+        layout.OverflowSectors.Should().Be(0);
+        layout.Geometry.Should().Be(((ushort)80, (byte)2, (ushort)9));
+        layout.SectorSize.Should().Be(512);
+
+        layout.ReadSector(1439, false, out byte[] last, out SectorStatus status).Should().Be(ErrorNumber.NoError);
+        last.Should().Equal(Pattern(512, 1439 & 0xFF));
+        status.Should().Be(SectorStatus.Dumped);
+
+        layout.ReadSector(20, false, out byte[] missing, out status).Should().Be(ErrorNumber.NoError);
+        status.Should().Be(SectorStatus.NotDumped);
+        missing.Should().HaveCount(512);
+
+        layout.GetFloppyTrackLayout(1, 1, 0, out FloppyTrackInfo info, out FloppySectorInfo[] sectors);
+        info.Flags.Should().Be(FloppyTrackFlags.Complete | FloppyTrackFlags.LogicalOrder | FloppyTrackFlags.Mapped);
+        sectors.Select(static s => s.IdSector).Should().Equal(1, 2, 3, 4, 5, 6, 7, 8, 9);
+        sectors[0].SectorAddress.Should().Be(3 * 9);
+    }
 }

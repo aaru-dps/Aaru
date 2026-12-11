@@ -159,6 +159,76 @@ public sealed class FloppyLayout
         return (uint)(entry.Sectors.Count - 1);
     }
 
+    /// <summary>
+    ///     Builds the layout of an image that stores its sectors linearly, with no physical information: one mapping
+    ///     for the whole geometry, and tracks whose sectors are in ID order (<see cref="FloppyTrackFlags.LogicalOrder" />)
+    ///     with the data the plugin reads for each address.
+    /// </summary>
+    /// <param name="cylinders">Cylinders</param>
+    /// <param name="heads">Heads</param>
+    /// <param name="sectorsPerTrack">Sectors per track</param>
+    /// <param name="firstSectorId">Sector ID of the first sector of each track</param>
+    /// <param name="sectorSize">Bytes per sector</param>
+    /// <param name="encoding">Encoding of the tracks</param>
+    /// <param name="dataRateKbps">Data rate of the tracks in kbit/s, 0 if unknown</param>
+    /// <param name="readSector">Reads the data of an address; <c>null</c> if the image does not have it</param>
+    public void AddLinearImage(ushort cylinders, byte heads, ushort sectorsPerTrack, ushort firstSectorId,
+                               uint sectorSize, FloppyEncoding encoding, ushort dataRateKbps,
+                               Func<ulong, byte[]> readSector)
+    {
+        byte sizeCode = 0;
+
+        while(sizeCode < 7 && 128u << sizeCode < sectorSize) sizeCode++;
+
+        SetMappings([
+            new FloppyMapping
+            {
+                FirstLba        = 0,
+                Region          = FloppyMappingRegion.User,
+                FirstCylinder   = 0,
+                LastCylinder    = (ushort)(cylinders - 1),
+                FirstHead       = 0,
+                LastHead        = (byte)(heads - 1),
+                SectorsPerTrack = sectorsPerTrack,
+                FirstSectorId   = firstSectorId,
+                SectorSize      = sectorSize,
+                SizeCode        = sizeCode,
+                Order           = FloppyTrackOrder.Interleaved
+            }
+        ]);
+
+        ulong address = 0;
+
+        for(ushort cylinder = 0; cylinder < cylinders; cylinder++)
+        {
+            for(byte head = 0; head < heads; head++)
+            {
+                AddTrack(new FloppyTrackInfo
+                {
+                    Head         = head,
+                    Track        = cylinder,
+                    Encoding     = encoding,
+                    Flags        = FloppyTrackFlags.Complete | FloppyTrackFlags.LogicalOrder,
+                    DataRateKbps = dataRateKbps
+                });
+
+                for(ushort sector = 0; sector < sectorsPerTrack; sector++)
+                {
+                    byte[] data = readSector(address++);
+
+                    AddSector(head, cylinder, 0, new FloppySectorInfo
+                    {
+                        IdCylinder = cylinder,
+                        IdHead     = head,
+                        IdSector   = (ushort)(firstSectorId + sector),
+                        IdSizeCode = sizeCode,
+                        Status     = data == null ? SectorStatus.NotDumped : SectorStatus.Dumped
+                    }, data);
+                }
+            }
+        }
+    }
+
     /// <summary>Sets the address mappings. Without them, <see cref="Complete" /> infers them.</summary>
     /// <param name="mappings">The mappings</param>
     /// <exception cref="ArgumentException">The mappings are not a valid set (see <see cref="ValidateMappings" />)</exception>
