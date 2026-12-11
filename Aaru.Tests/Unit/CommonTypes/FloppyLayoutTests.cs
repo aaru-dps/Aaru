@@ -370,6 +370,56 @@ public class FloppyLayoutTests
     }
 
     [Test]
+    public void InfersZonesThroughRunsOfTracksMissingTheirFirstSector()
+    {
+        // Rule 4: a CoCo disk (35 tracks of 18 sectors of 256 bytes from 1) imaged without sector 1 of tracks 1 to 13
+        // and 20 to 34
+        var tracks = new List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)>();
+
+        for(ushort cylinder = 0; cylinder < 35; cylinder++)
+        {
+            int first = cylinder is >= 1 and <= 13 or >= 20 ? 2 : 1;
+
+            tracks.Add((new FloppyTrackInfo
+            {
+                Track = cylinder
+            }, Enumerable.Range(first, 19 - first).Select(r => Sector(cylinder, 0, (ushort)r, 1)).ToArray()));
+        }
+
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
+
+        mappings.Should().HaveCount(1);
+        mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 34, 0, 0, 18, 1, 256, 1));
+    }
+
+    [Test]
+    public void InfersADiskImagedOneTrackOff()
+    {
+        // Rule 1: an 8" disk of 77 cylinders of 26 sectors of 128 bytes imaged one track off: track 0 is cylinder 0 read
+        // again, tracks 1 to 77 are cylinders 0 to 76, and tracks 78 and 79 are cylinder 76 read again
+        var tracks = new List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)>();
+
+        for(ushort track = 0; track < 80; track++)
+        {
+            var cylinder = (ushort)Math.Clamp(track - 1, 0, 76);
+
+            tracks.Add((new FloppyTrackInfo
+            {
+                Track = track
+            }, Enumerable.Range(1, 26).Select(r => Sector(cylinder, 0, (ushort)r, 0)).ToArray()));
+        }
+
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
+
+        mappings.Should().HaveCount(1);
+
+        mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 1, 77, 0, 0, 26, 1, 128, 0) with
+        {
+            Flags = FloppyMappingFlags.AnyIdCylinder
+        });
+    }
+
+    [Test]
     public void InfersTrailingTracksOfAnotherGeometryAsOverflow()
     {
         // Rule 6: 77 cylinders of 8 sectors of 1024 bytes, then a cylinder of 26 sectors of 256 bytes

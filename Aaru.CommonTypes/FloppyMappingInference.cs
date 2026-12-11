@@ -66,7 +66,9 @@ public static class FloppyMappingInference
         var tables = new Dictionary<byte, ushort[]>();
         skewTables = tables;
 
-        Dictionary<(ushort cylinder, byte head), TrackCandidates> candidates = Candidates(tracks);
+        int offset = CylinderOffset(tracks);
+
+        Dictionary<(ushort cylinder, byte head), TrackCandidates> candidates = Candidates(tracks, offset);
 
         HashSet<(ushort cylinder, byte head)> otherHead = HeadNumbering(candidates);
 
@@ -89,11 +91,11 @@ public static class FloppyMappingInference
         var    geometryFound = false;
         ushort splitCylinder = 0;
 
-        if(zones.Count > 0 && zones[0].First == 0 && zones[0].FirstHead == 0 && zones[0].LastHead == heads - 1)
+        if(zones.Count > 0 && zones[0].First == offset && zones[0].FirstHead == 0 && zones[0].LastHead == heads - 1)
         {
             Zone zone      = zones[0];
-            int  cylinders = zone.Last + 1;
-            int  geometry  = GeometryCylinders(zone, heads, cylinders, BootSector(candidates));
+            int  cylinders = zone.Last - offset + 1;
+            int  geometry  = GeometryCylinders(zone, heads, cylinders, BootSector(candidates, offset));
 
             if(geometry > 0)
             {
@@ -102,12 +104,14 @@ public static class FloppyMappingInference
                 // Cylinders the image lacks extend the zone, unless another zone spans them with the same sector IDs
                 if(geometry > cylinders &&
                    zones.Skip(1).
-                         All(z => z.Last < cylinders || z.First >= geometry || !IdsOverlap(z.Signature, zone.Signature)))
+                         All(z => z.Last  <  offset + cylinders ||
+                                  z.First >= offset + geometry  ||
+                                  !IdsOverlap(z.Signature, zone.Signature)))
                     zones[0] = zone with
                     {
-                        Last = (ushort)(geometry - 1)
+                        Last = (ushort)(offset + geometry - 1)
                     };
-                else if(geometry < cylinders) splitCylinder = (ushort)geometry;
+                else if(geometry < cylinders) splitCylinder = (ushort)(offset + geometry);
             }
         }
 
@@ -154,12 +158,13 @@ public static class FloppyMappingInference
                 SizeCode        = Math.Min(zone.Signature.SizeCode, (byte)7),
                 Order           = FloppyTrackOrder.Interleaved,
                 SkewTable       = TableOf(zone.Signature),
-                Flags = otherHead.Any(t => t.cylinder >= first          &&
-                                           t.cylinder <= last           &&
-                                           t.head     >= zone.FirstHead &&
-                                           t.head     <= zone.LastHead)
-                            ? FloppyMappingFlags.AnyIdHead
-                            : FloppyMappingFlags.None
+                Flags = (otherHead.Any(t => t.cylinder >= first          &&
+                                            t.cylinder <= last           &&
+                                            t.head     >= zone.FirstHead &&
+                                            t.head     <= zone.LastHead)
+                             ? FloppyMappingFlags.AnyIdHead
+                             : FloppyMappingFlags.None) |
+                        (offset > 0 ? FloppyMappingFlags.AnyIdCylinder : FloppyMappingFlags.None)
             };
 
             mappings.Add(mapping);
@@ -218,9 +223,35 @@ public static class FloppyMappingInference
         return ((byte)heads, spt, bytesPerSector, (ushort)(total / (uint)(spt * heads)));
     }
 
-    /// <summary>Rule 1: the sectors of every track of subtrack 0 with a data field, an ID field and its cylinder</summary>
+    /// <summary>
+    ///     Rule 1: how many cylinders past their ID cylinder most tracks are, as a disk imaged on a drive whose track 0
+    ///     was not the disk's gives; 0 when most tracks are where their IDs say
+    /// </summary>
+    static int CylinderOffset(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
+    {
+        int[] offsets = tracks.Where(static t => t.track.SubTrack == 0).
+                               Select(static t => t.sectors.Where(static s => (s.Flags & FloppySectorFlags.NoIdField) == 0).
+                                                    GroupBy(s => t.track.Track - s.IdCylinder).
+                                                    OrderByDescending(static g => g.Count()).
+                                                    Select(static g => (int?)g.Key).
+                                                    FirstOrDefault()).
+                               Where(static o => o.HasValue).
+                               Select(static o => o.Value).
+                               ToArray();
+
+        if(offsets.Length == 0) return 0;
+
+        IGrouping<int, int> common = offsets.GroupBy(static o => o).OrderByDescending(static g => g.Count()).First();
+
+        return common.Key > 0 && common.Count() * 2 > offsets.Length ? common.Key : 0;
+    }
+
+    /// <summary>
+    ///     Rule 1: the sectors of every track of subtrack 0 with a data field, an ID field and the track's cylinder,
+    ///     less the cylinder offset
+    /// </summary>
     static Dictionary<(ushort cylinder, byte head), TrackCandidates> Candidates(
-        IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
+        IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks, int offset)
     {
         var candidates = new Dictionary<(ushort cylinder, byte head), TrackCandidates>();
 
@@ -236,7 +267,7 @@ public static class FloppyMappingInference
 
                 if((info.Flags & (FloppySectorFlags.NoDataField | FloppySectorFlags.NoIdField)) != 0) continue;
 
-                if(info.IdCylinder != track.Track) continue;
+                if(info.IdCylinder != track.Track - offset) continue;
 
                 all.Add(new Candidate(info, data != null && i < data.Length ? data[i] : null));
             }
@@ -357,13 +388,15 @@ public static class FloppyMappingInference
             if(present.Length == 0) continue;
 
             // A track with sectors missing, unreadable or not formatted, does not break a zone; a run of tracks with
-            // fewer sectors, as the speed zones of a Macintosh disk, does
+            // fewer sectors does when they lack the zone's last IDs, as the speed zones of a Macintosh disk, not when they
+            // lack others, as the tracks whose first sector a controller missed
             Signature[] next = Present(cylinder + 1);
 
-            if(open != null                                    &&
-               present.All(s => open.Signature.Covers(s))      &&
-               !present.All(s => open.Signature.Equals(s))     &&
-               !(next.Length > 0 && next.All(n => present.Contains(n))))
+            if(open != null                                                  &&
+               present.All(s => open.Signature.Covers(s))                    &&
+               !present.All(s => open.Signature.Equals(s))                   &&
+               (present.All(s => s.LastId == open.Signature.LastId) ||
+                !(next.Length > 0 && next.All(n => present.Contains(n)))))
             {
                 open = open with
                 {
@@ -466,9 +499,9 @@ public static class FloppyMappingInference
                                             l.bytesPerSector  == sectorSize).
                                  Select(static l => (int)l.cylinders));
 
-    /// <summary>The first sector of track 0 of head 0, the one with the lowest ID</summary>
-    static byte[] BootSector(Dictionary<(ushort cylinder, byte head), TrackCandidates> candidates) =>
-        candidates.TryGetValue((0, 0), out TrackCandidates track)
+    /// <summary>The first sector of cylinder 0 of head 0, the one with the lowest ID</summary>
+    static byte[] BootSector(Dictionary<(ushort cylinder, byte head), TrackCandidates> candidates, int offset) =>
+        candidates.TryGetValue(((ushort)offset, 0), out TrackCandidates track)
             ? track.Usable.Where(static c => c.Data != null).OrderBy(static c => c.Info.IdSector).FirstOrDefault()?.Data
             : null;
 
@@ -488,6 +521,9 @@ public static class FloppyMappingInference
         ///     If a track of the other signature can be one of this one with sectors missing: same size, and its IDs
         ///     among these
         /// </summary>
+        /// <summary>Last sector ID</summary>
+        public int LastId => FirstId + Span - 1;
+
         public bool Covers(Signature other) => SizeCode   == other.SizeCode   &&
                                                SectorSize == other.SectorSize &&
                                                !other.Ids.Split(',').Except(Ids.Split(',')).Any();
