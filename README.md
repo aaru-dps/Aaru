@@ -115,7 +115,6 @@ Media image formats we can read
 * Software Pirates SNATCH-IT / Central Point COPY II-PC (.CP2)
 * Spectrum floppy disk image (.FDI)
 * SuperCardPro
-* Sydex CopyQM+ Self-eXtracting Disk (.SXD)
 * TeleDisk
 * UltraISO (.ISZ)
 * WinOnCD (.C2D)
@@ -134,6 +133,7 @@ the sectors that do not fit the standard geometry.
 * CopyQM
 * DiskDupe (DDI)
 * HD-Copy disk images
+* Sydex CopyQM+ Self-eXtracting Disk (.SXD)
 * The Duplicator
 
 Media image formats we can write to

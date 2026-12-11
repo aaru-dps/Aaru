@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -218,6 +218,22 @@ public sealed partial class SXD
             AaruLogging.Verbose(Localization.Sxd_comments_0, _imageInfo.Comments);
 
         AaruLogging.Debug(MODULE_NAME, Localization.Sxd_all_track_CRCs_match_0, _dataCrcOk);
+
+        // The image stores the sectors in ID order; the header says the interleave and skew of the disk
+        _layout = new FloppyLayout();
+
+        _layout.AddLinearImage((ushort)_imageInfo.Cylinders,
+                               (byte)_imageInfo.Heads,
+                               (ushort)_imageInfo.SectorsPerTrack,
+                               1,
+                               _imageInfo.SectorSize,
+                               FloppyEncoding.Mfm,
+                               0,
+                               ReadLinearSector,
+                               _header.interleave,
+                               _header.skew);
+
+        _layout.Complete();
 
         return ErrorNumber.NoError;
     }

@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -33,7 +33,6 @@
 // ****************************************************************************/
 
 using System;
-using System.Linq;
 using Aaru.CommonTypes.Enums;
 
 namespace Aaru.Images;
@@ -42,38 +41,29 @@ public sealed partial class SXD
 {
 #region IMediaImage Members
 
-    /// <inheritdoc />
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
+    /// <summary>Reads a sector as the image stores it</summary>
+    /// <param name="sectorAddress">Sector address</param>
+    /// <returns>The sector, <c>null</c> if it is past the data of the image</returns>
+    byte[] ReadLinearSector(ulong sectorAddress)
     {
-        sectorStatus = SectorStatus.Dumped;
+        long offset = (long)sectorAddress * _imageInfo.SectorSize;
 
-        return ReadSectors(sectorAddress, negative, 1, out buffer, out _);
+        if(offset + _imageInfo.SectorSize > _decodedDisk.Length) return null;
+
+        var buffer = new byte[_imageInfo.SectorSize];
+        Array.Copy(_decodedDisk, offset, buffer, 0, _imageInfo.SectorSize);
+
+        return buffer;
     }
+
+    /// <inheritdoc />
+    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
+        _layout.ReadSector(sectorAddress, negative, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        buffer       = new byte[length * _imageInfo.SectorSize];
-        sectorStatus = Enumerable.Repeat(SectorStatus.Dumped, (int)length).ToArray();
-
-        Array.Copy(_decodedDisk,
-                   (long)sectorAddress * _imageInfo.SectorSize,
-                   buffer,
-                   0,
-                   length * _imageInfo.SectorSize);
-
-        return ErrorNumber.NoError;
-    }
+                                   out SectorStatus[] sectorStatus) =>
+        _layout.ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
 
 #endregion
 }

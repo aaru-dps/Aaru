@@ -32,6 +32,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -39,7 +40,7 @@ namespace Aaru.Images;
 
 /// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IMediaImage" />
 /// <summary>Implements reading Sydex CopyQM+ Self-eXtracting Disk (SXD) images.</summary>
-public sealed partial class SXD : IMediaImage, IVerifiableImage
+public sealed partial class SXD : IFloppyImage, IVerifiableImage
 {
     const string MODULE_NAME = "SXD plugin";
     bool         _dataCrcOk;
@@ -47,6 +48,8 @@ public sealed partial class SXD : IMediaImage, IVerifiableImage
     Header       _header;
     long         _headerOffset;
     ImageInfo    _imageInfo;
+    /// <summary>Physical layout of the floppy, after the image has been opened</summary>
+    FloppyLayout _layout;
 
     public SXD() => _imageInfo = new ImageInfo
     {
