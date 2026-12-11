@@ -229,7 +229,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_fdformat_168.imd.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3360,
             SectorSize = 512,
             Md5        = "03c2af6a8ebf4bd6f530335de34ae5dd",
@@ -245,7 +245,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_fdformat_172.imd.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3444,
             SectorSize = 512,
             Md5        = "9dea1e119a73a21a38d134f36b2e5564"
@@ -253,7 +253,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_freedos.imd.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3444,
             SectorSize = 512,
             Md5        = "00037cbdffce26d5c2deec3d58455061",

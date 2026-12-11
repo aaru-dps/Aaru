@@ -300,7 +300,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0046.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2460,
             SectorSize = 512,
             Md5        = "2437c5f089f1cba3866b36360b016f16",
@@ -348,7 +348,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0049.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1476,
             SectorSize = 512,
             Md5        = "7a2abef5d4701e2e49abb05af8d4da50",
@@ -412,7 +412,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0053.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "936b20bb0966fe693b4d5e2353e24846",
@@ -428,7 +428,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0054.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "803b01a0b440c2837d37c21308f30cd5"
@@ -436,7 +436,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0055.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "aa0d31f914760cc4cde75479779ebed6",
@@ -484,7 +484,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0058.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "4fc28b0128543b2eb70f6432c4c8a980",
@@ -500,7 +500,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0059.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3528,
             SectorSize = 512,
             Md5        = "24a7459d080cea3a60d131b8fd7dc5d1",
@@ -516,7 +516,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0060.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3570,
             SectorSize = 512,
             Md5        = "2031b1e16ee2defc0d15f732f633df33",
@@ -612,7 +612,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0077.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "0726ecbc38965d30a6222c3e74cd1aa3",
@@ -684,7 +684,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0083.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2988,
             SectorSize = 512,
             Md5        = "5f1d98806309aee7f81de72e51e6d386",
@@ -716,7 +716,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0085.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "c97a3081fd25474b6b7945b8572d5ab8",
@@ -764,7 +764,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0092.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1804,
             SectorSize = 512,
             Md5        = "cd84fa2d62ac7c36783224c3ba0be664",
@@ -780,7 +780,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0093.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "63d29a9d867d924421c10793a0f22965",
@@ -892,7 +892,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0105.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 400,
             SectorSize = 512,
             Md5        = "d40a99cb549fcfb26fcf9ef01b5dfca7"
@@ -900,7 +900,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0106.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 410,
             SectorSize = 512,
             Md5        = "7b41dd9ca7eb32828960eb1417a6092a",
@@ -916,7 +916,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0107.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "126dfd25363c076727dfaab03955c931",
@@ -932,7 +932,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0108.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 820,
             SectorSize = 512,
             Md5        = "e6492aac144f5f6f593b84c64680cf64",
@@ -996,7 +996,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0112.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "ba6ec1652ff41bcc687aaf9c4e32dc18",
@@ -1044,7 +1044,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0115.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "ba6ec1652ff41bcc687aaf9c4e32dc18",
@@ -1060,7 +1060,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0116.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "6631b66fdfd89319323771c41334c7ba",
@@ -1076,7 +1076,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0117.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "56471a253f4d6803b634e2bbff6c0931",
@@ -1220,7 +1220,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0164.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 820,
             SectorSize = 512,
             Md5        = "32823b9009c99b6711e89336ad03ec7f",
@@ -1324,7 +1324,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0180.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "f206c0caa4e0eda37233ab6e89ab5493",
@@ -1372,7 +1372,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0183.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "4f5c02448e75bbc086e051c728414513",
@@ -1436,7 +1436,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0265.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1660,
             SectorSize = 512,
             Md5        = "4b07d760d65f3f0f8ffa5f2b81cee907",
@@ -1484,7 +1484,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0268.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "aece7cd34bbba3e75307fa70404d9d30",
@@ -1500,7 +1500,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0269.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "5289afb16a6e4a33213e3bcca56c6230",
@@ -1516,7 +1516,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0270.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3320,
             SectorSize = 512,
             Md5        = "1aef0a0ba233476db6567878c3c2b266",
@@ -1564,7 +1564,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0273.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "8f7f7099d4475f6631fcf0a79b031d61",
@@ -1596,7 +1596,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0281.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 400,
             SectorSize = 512,
             Md5        = "3c77ca681df78e4cd7baa162aa9b0859",
@@ -1646,7 +1646,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0284.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "f76f92dd326c99c5efad5ee58daf72e1",
@@ -1662,7 +1662,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0285.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "b6f2c10e42908e334025bc4ffd81e771",
@@ -1694,7 +1694,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0288.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1494,
             SectorSize = 512,
             Md5        = "3e441d69cec5c3169274e1379de4af4b",
@@ -1742,7 +1742,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0291.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1660,
             SectorSize = 512,
             Md5        = "4af4904d2b3c815da7bef7049209f5eb",
@@ -2062,7 +2062,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_2m_max.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1804,
             SectorSize = 512,
             Md5        = "306a61469b4c3c83f3e5f9ae409d83cd",
@@ -2094,7 +2094,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_freedos_800s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "29054ef703394ee3b35e849468a412ba"
@@ -2126,7 +2126,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_maxiform_840s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "efb6cfe53a6770f0ae388cb2c7f46264",
@@ -2142,7 +2142,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_qcopy_1476s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1476,
             SectorSize = 512,
             Md5        = "6116f7c1397cadd55ba8d79c2aadc9dd",
@@ -2190,7 +2190,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "md2hd_2m_fast.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "215198cf2a336e718208fc207bb62c6d",
@@ -2454,7 +2454,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2dd_qcopy_1494s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1494,
             SectorSize = 512,
             Md5        = "fd7fb1ba11cdfe11db54af0322abf59d",
@@ -2486,7 +2486,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2dd_qcopy_1660s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1660,
             SectorSize = 512,
             Md5        = "5949d0be57ce8bffcda7c4be4d1348ee",
@@ -2662,7 +2662,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_freedos_3486s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "a79ec33c623697b4562dacaed31523b8",
@@ -2694,7 +2694,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_maxiform_3200s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "3c4becd695ed25866d39966a9a93c2d9",
@@ -2718,7 +2718,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2460s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2460,
             SectorSize = 512,
             Md5        = "72282e11f7d91bf9c090b550fabfe80d",
@@ -2734,7 +2734,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2720s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2720,
             SectorSize = 512,
             Md5        = "457c1126dc7f36bbbabe9e17e90372e3",
@@ -2782,7 +2782,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2952s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "c1c58d74fffb3656dd7f60f74ae8a629",
@@ -2798,7 +2798,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2988s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2988,
             SectorSize = 512,
             Md5        = "097bb2fd34cee5ebde7b5641975ffd60",
@@ -2814,7 +2814,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_3200s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "e45d41a61fbe48f328c995fcc10a5548",
@@ -2830,7 +2830,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_3320s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3320,
             SectorSize = 512,
             Md5        = "c25f2a57c71db1cd4fea2263598f544a",
@@ -2862,7 +2862,7 @@ public class DriDiskCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_3486s.img.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "d88c8d818e238c9e52b8588b5fd52efe",

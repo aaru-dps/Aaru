@@ -143,7 +143,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0046.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2460,
             SectorSize = 512,
             Md5        = "66a8bec544008abcd735e51fd19ed00b",
@@ -191,7 +191,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0049.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1476,
             SectorSize = 512,
             Md5        = "19c6430529da8f390bf2cbfc0eaf21e3",
@@ -255,7 +255,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0053.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "60ebe39494bccd4d74daaa47003395e4",
@@ -271,7 +271,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0054.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "00260b1a20f19fa618d2acdee59dc471",
@@ -287,7 +287,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0055.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "dfb67a1f3c1fe596db30eeac92887583",
@@ -335,7 +335,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0058.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "1826a1a29d65411a2d21ed28998d7c43",
@@ -351,7 +351,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0059.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3528,
             SectorSize = 512,
             Md5        = "16a5d02a2e73be36fec6abb8a671c13e",
@@ -480,7 +480,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0107.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "126dfd25363c076727dfaab03955c931",
@@ -496,7 +496,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0108.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 820,
             SectorSize = 512,
             Md5        = "e6492aac144f5f6f593b84c64680cf64",
@@ -528,7 +528,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0112.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "ba6ec1652ff41bcc687aaf9c4e32dc18",
@@ -576,7 +576,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0115.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "ba6ec1652ff41bcc687aaf9c4e32dc18",
@@ -592,7 +592,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0116.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "6631b66fdfd89319323771c41334c7ba",
@@ -608,7 +608,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0117.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "56471a253f4d6803b634e2bbff6c0931",
@@ -720,7 +720,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0164.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 820,
             SectorSize = 512,
             Md5        = "32823b9009c99b6711e89336ad03ec7f",
@@ -768,7 +768,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0170.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "589ae671a19e78ffcba5032092c4c0d5",
@@ -784,7 +784,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0171.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2988,
             SectorSize = 512,
             Md5        = "cf0c71b65b56cb6b617d29525bd719dd",
@@ -848,7 +848,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0177.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1660,
             SectorSize = 512,
             Md5        = "83213865ca6a40c289b22324a32a2608",
@@ -864,7 +864,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0180.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "f206c0caa4e0eda37233ab6e89ab5493",
@@ -912,7 +912,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0183.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "4f5c02448e75bbc086e051c728414513",
@@ -976,7 +976,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0265.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1660,
             SectorSize = 512,
             Md5        = "dab393b265b3b8d82b0eb920bc316299",
@@ -1024,7 +1024,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0268.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "e9de4f065fd056b90b16c3464d501daa",
@@ -1040,7 +1040,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0269.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "cb7cedbe89c2859779f921c44ff0807a",
@@ -1056,7 +1056,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0270.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3320,
             SectorSize = 512,
             Md5        = "db5f924b17bd7f1bf29784ede7b45dbb",
@@ -1104,7 +1104,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0273.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "afcf6b2f8d762295ea8450aadf8b4319",
@@ -1172,7 +1172,7 @@ public class HDCopy : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0285.IMG.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "976b335e4fe2356d16f45c123330249c",

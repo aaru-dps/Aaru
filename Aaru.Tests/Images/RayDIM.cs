@@ -145,7 +145,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "5f2hd.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2460,
             SectorSize = 512,
             Md5        = "78819708381987b3120fc777a5f08f2d"
@@ -153,7 +153,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "5f2hd_pass.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2460,
             SectorSize = 512,
             Md5        = "37dbeabaf72384870284ccd102b85eb7",
@@ -481,7 +481,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0046.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2460,
             SectorSize = 512,
             Md5        = "2437c5f089f1cba3866b36360b016f16",
@@ -529,7 +529,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0049.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1476,
             SectorSize = 512,
             Md5        = "7a2abef5d4701e2e49abb05af8d4da50",
@@ -593,7 +593,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0053.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "936b20bb0966fe693b4d5e2353e24846",
@@ -609,7 +609,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0054.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "803b01a0b440c2837d37c21308f30cd5",
@@ -625,7 +625,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0055.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "aa0d31f914760cc4cde75479779ebed6",
@@ -673,7 +673,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0058.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3528,
             SectorSize = 512,
             Md5        = "a7688d6be942272ce866736e6007bc46",
@@ -689,7 +689,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0059.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3528,
             SectorSize = 512,
             Md5        = "24a7459d080cea3a60d131b8fd7dc5d1",
@@ -833,7 +833,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0077.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "0726ecbc38965d30a6222c3e74cd1aa3",
@@ -937,7 +937,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0085.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3528,
             SectorSize = 512,
             Md5        = "53dfcaceed8203ee629fc7fe520e1217",
@@ -953,7 +953,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0105.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 400,
             SectorSize = 512,
             Md5        = "d40a99cb549fcfb26fcf9ef01b5dfca7",
@@ -985,7 +985,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0107.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "126dfd25363c076727dfaab03955c931",
@@ -1001,7 +1001,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0108.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "386763ae9afde1a0a19eb4a54ba462aa",
@@ -1065,7 +1065,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0112.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "ba6ec1652ff41bcc687aaf9c4e32dc18",
@@ -1113,7 +1113,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0115.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "ba6ec1652ff41bcc687aaf9c4e32dc18",
@@ -1129,7 +1129,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0116.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "6631b66fdfd89319323771c41334c7ba",
@@ -1145,7 +1145,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0117.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "56471a253f4d6803b634e2bbff6c0931",
@@ -1305,7 +1305,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0154.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "a5dc382d75ec46434b313e289c281d8c"
@@ -1345,7 +1345,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0164.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "e01d813dd6c3a49428520df40d63cadd",
@@ -1481,7 +1481,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0180.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "f206c0caa4e0eda37233ab6e89ab5493",
@@ -1689,7 +1689,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0265.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1680,
             SectorSize = 512,
             Md5        = "2b2c891ef5edee8518a1ae2ed3ab71a0",
@@ -1737,7 +1737,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0268.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "aece7cd34bbba3e75307fa70404d9d30",
@@ -1753,7 +1753,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0269.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "5289afb16a6e4a33213e3bcca56c6230",
@@ -1817,7 +1817,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0273.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3528,
             SectorSize = 512,
             Md5        = "963f3aa8d4468d4373054f842d0e2245",
@@ -1849,7 +1849,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0281.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 400,
             SectorSize = 512,
             Md5        = "3c77ca681df78e4cd7baa162aa9b0859",
@@ -1899,7 +1899,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0284.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "f76f92dd326c99c5efad5ee58daf72e1",
@@ -1915,7 +1915,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0285.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "b6f2c10e42908e334025bc4ffd81e771",
@@ -2107,7 +2107,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0307.DIM.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "cef2f4fe9b1a32d5c0544f814e634264",
@@ -2299,7 +2299,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "md1dd_fdformat_f200.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 400,
             SectorSize = 512,
             Md5        = "e1ad4a022778d7a0b24a93d8e68a59dc",
@@ -2355,7 +2355,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_fdformat_f400.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "0aef12c906b744101b932d799ca88a78",
@@ -2371,7 +2371,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_fdformat_f410.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "e7367df9998de0030a97b5131d1bed20",
@@ -2435,7 +2435,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_freedos_800s.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "29054ef703394ee3b35e849468a412ba",
@@ -2467,7 +2467,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_maxiform_840s.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "efb6cfe53a6770f0ae388cb2c7f46264",
@@ -2483,7 +2483,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_qcopy_1476s.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1476,
             SectorSize = 512,
             Md5        = "6116f7c1397cadd55ba8d79c2aadc9dd",
@@ -2563,7 +2563,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "md2hd_fdformat_f148.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "d9890897130d0fc1eee3dbf4d9b0440f",
@@ -2595,7 +2595,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2dd_alt.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1476,
             SectorSize = 512,
             Md5        = "259ff90e41e60682d948dd7d6af89735"
@@ -2603,7 +2603,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2dd_alt_pass.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1476,
             SectorSize = 512,
             Md5        = "b40f8273fa7492bfe71c3d743269b97c",
@@ -2731,7 +2731,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2dd_qcopy_1660s.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1680,
             SectorSize = 512,
             Md5        = "3b74e367926181152c3499de8dd9b914",
@@ -2771,7 +2771,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_alt.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "3b16537076c5517306dc672f8f1e376e"
@@ -2779,7 +2779,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_alt_pass.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "022893d7766205894fca41bcde3c9f6c",
@@ -2835,7 +2835,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_fdformat_f16.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "8eb8cb310feaf03c69fffd4f6e729847",
@@ -2883,7 +2883,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_maxiform_3200s.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "3c4becd695ed25866d39966a9a93c2d9",
@@ -2907,7 +2907,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2460s.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2460,
             SectorSize = 512,
             Md5        = "72282e11f7d91bf9c090b550fabfe80d",
@@ -2923,7 +2923,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2720s.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2720,
             SectorSize = 512,
             Md5        = "457c1126dc7f36bbbabe9e17e90372e3",
@@ -2971,7 +2971,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2952s.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "c1c58d74fffb3656dd7f60f74ae8a629",
@@ -3003,7 +3003,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_3200s.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "e45d41a61fbe48f328c995fcc10a5548",
@@ -3051,7 +3051,7 @@ public class RayDIM : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_3486s.dim.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3528,
             SectorSize = 512,
             Md5        = "f725bc714c3204e835e23c726ce77b89",
