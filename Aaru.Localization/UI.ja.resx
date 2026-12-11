@@ -6691,4 +6691,40 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Conversion_loss_0_floppy_tracks" xml:space="preserve">
         <value>{0} 個のフロッピートラックの物理レイアウト：セクターの順序、記録されたID、ジオメトリ外のセクター</value>
     </data>
+    <data name="Title_Floppy_layout_comparison" xml:space="preserve">
+        <value>フロッピーのトラックレイアウトの比較</value>
+    </data>
+    <data name="Floppy_address_mappings_differ" xml:space="preserve">
+        <value>フロッピーのアドレス割り当てが異なります。</value>
+    </data>
+    <data name="Floppy_skew_tables_differ" xml:space="preserve">
+        <value>フロッピーのスキューテーブルが異なります。</value>
+    </data>
+    <data name="Title_Floppy_tracks_compared" xml:space="preserve">
+        <value>比較したトラック</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_first_image" xml:space="preserve">
+        <value>最初のイメージにのみあるトラック</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_second_image" xml:space="preserve">
+        <value>2番目のイメージにのみあるトラック</value>
+    </data>
+    <data name="Title_Floppy_tracks_that_differ" xml:space="preserve">
+        <value>異なるトラック</value>
+    </data>
+    <data name="Floppy_layouts_match_WithMarkup" xml:space="preserve">
+        <value>[green]フロッピーのトラックレイアウトは一致します。[/]</value>
+    </data>
+    <data name="Floppy_layouts_differ_WithMarkup" xml:space="preserve">
+        <value>[red]フロッピーのトラックレイアウトが異なります。[/]</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_differs_2_slots_3" xml:space="preserve">
+        <value>ヘッド {1} のトラック {0} が異なります（{2}）、スロット {3}</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_first_image" xml:space="preserve">
+        <value>ヘッド {1} のトラック {0} は最初のイメージにのみあります</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_second_image" xml:space="preserve">
+        <value>ヘッド {1} のトラック {0} は2番目のイメージにのみあります</value>
+    </data>
 </root>

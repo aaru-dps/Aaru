@@ -13235,5 +13235,77 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Conversion_loss_0_floppy_tracks", resourceCulture);
             }
         }
+
+        public static string Title_Floppy_layout_comparison {
+            get {
+                return ResourceManager.GetString("Title_Floppy_layout_comparison", resourceCulture);
+            }
+        }
+
+        public static string Floppy_address_mappings_differ {
+            get {
+                return ResourceManager.GetString("Floppy_address_mappings_differ", resourceCulture);
+            }
+        }
+
+        public static string Floppy_skew_tables_differ {
+            get {
+                return ResourceManager.GetString("Floppy_skew_tables_differ", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_tracks_compared {
+            get {
+                return ResourceManager.GetString("Title_Floppy_tracks_compared", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_tracks_only_in_first_image {
+            get {
+                return ResourceManager.GetString("Title_Floppy_tracks_only_in_first_image", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_tracks_only_in_second_image {
+            get {
+                return ResourceManager.GetString("Title_Floppy_tracks_only_in_second_image", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_tracks_that_differ {
+            get {
+                return ResourceManager.GetString("Title_Floppy_tracks_that_differ", resourceCulture);
+            }
+        }
+
+        public static string Floppy_layouts_match_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_layouts_match_WithMarkup", resourceCulture);
+            }
+        }
+
+        public static string Floppy_layouts_differ_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_layouts_differ_WithMarkup", resourceCulture);
+            }
+        }
+
+        public static string Floppy_track_0_of_head_1_differs_2_slots_3 {
+            get {
+                return ResourceManager.GetString("Floppy_track_0_of_head_1_differs_2_slots_3", resourceCulture);
+            }
+        }
+
+        public static string Floppy_track_0_of_head_1_only_in_first_image {
+            get {
+                return ResourceManager.GetString("Floppy_track_0_of_head_1_only_in_first_image", resourceCulture);
+            }
+        }
+
+        public static string Floppy_track_0_of_head_1_only_in_second_image {
+            get {
+                return ResourceManager.GetString("Floppy_track_0_of_head_1_only_in_second_image", resourceCulture);
+            }
+        }
     }
 }

@@ -650,7 +650,64 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
         if(input1Format is IOpticalMediaImage input1Optical && input2Format is IOpticalMediaImage input2Optical)
             CompareDpm(input1Optical, input2Optical, settings);
 
+        if(input1Format is IFloppyImage input1Floppy                           &&
+           input2Format is IFloppyImage input2Floppy                           &&
+           (input1Floppy.FloppyTracks.Count > 0 || input2Floppy.FloppyTracks.Count > 0))
+            CompareFloppyLayout(input1Floppy, input2Floppy);
+
         return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>Compares the physical layouts of two floppy images, track by track and slot by slot</summary>
+    static void CompareFloppyLayout(IFloppyImage image1, IFloppyImage image2)
+    {
+        FloppyLayoutComparisonResult result = FloppyLayoutComparison.Compare(image1, image2);
+
+        AaruLogging.WriteLine();
+        AaruLogging.WriteLine($"[bold]{UI.Title_Floppy_layout_comparison}[/]");
+
+        if(result.MappingsDiffer) AaruLogging.WriteLine(UI.Floppy_address_mappings_differ);
+
+        if(result.SkewTablesDiffer) AaruLogging.WriteLine(UI.Floppy_skew_tables_differ);
+
+        Table table = new();
+        table.AddColumn("");
+        table.AddColumn("");
+        table.HideHeaders();
+        table.Columns[0].RightAligned();
+        table.Border(TableBorder.Rounded);
+        table.BorderColor(Color.Yellow);
+
+        table.AddRow(UI.Title_Floppy_tracks_compared, $"[lime]{result.TracksCompared}[/]");
+
+        table.AddRow(UI.Title_Floppy_tracks_only_in_first_image,
+                     result.OnlyInFirst.Length > 0 ? $"[red]{result.OnlyInFirst.Length}[/]" : "[green]0[/]");
+
+        table.AddRow(UI.Title_Floppy_tracks_only_in_second_image,
+                     result.OnlyInSecond.Length > 0 ? $"[red]{result.OnlyInSecond.Length}[/]" : "[green]0[/]");
+
+        table.AddRow(UI.Title_Floppy_tracks_that_differ,
+                     result.Differences.Length > 0 ? $"[red]{result.Differences.Length}[/]" : "[green]0[/]");
+
+        AnsiConsole.Write(table);
+
+        AaruLogging.WriteLine(result.Match ? UI.Floppy_layouts_match_WithMarkup : UI.Floppy_layouts_differ_WithMarkup);
+
+        foreach((uint head, ushort track, byte _) in result.OnlyInFirst)
+            AaruLogging.Debug(MODULE_NAME, UI.Floppy_track_0_of_head_1_only_in_first_image, track, head);
+
+        foreach((uint head, ushort track, byte _) in result.OnlyInSecond)
+            AaruLogging.Debug(MODULE_NAME, UI.Floppy_track_0_of_head_1_only_in_second_image, track, head);
+
+        foreach(FloppyTrackDifference difference in result.Differences)
+        {
+            AaruLogging.Debug(MODULE_NAME,
+                              UI.Floppy_track_0_of_head_1_differs_2_slots_3,
+                              difference.Track,
+                              difference.Head,
+                              difference.Kind,
+                              string.Join(", ", difference.Slots));
+        }
     }
 
     /// <summary>Compares, only to report it, the Data Position Measurements of two images</summary>

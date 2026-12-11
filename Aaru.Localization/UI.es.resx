@@ -6614,4 +6614,40 @@ Probadores:
     <data name="Conversion_loss_0_floppy_tracks" xml:space="preserve">
         <value>La disposición física de {0} pistas de disquete: el orden de sus sectores, sus ID tal como se grabaron y los sectores fuera de la geometría</value>
     </data>
+    <data name="Title_Floppy_layout_comparison" xml:space="preserve">
+        <value>Comparación de la disposición de pistas del disquete</value>
+    </data>
+    <data name="Floppy_address_mappings_differ" xml:space="preserve">
+        <value>Las asignaciones de direcciones del disquete difieren.</value>
+    </data>
+    <data name="Floppy_skew_tables_differ" xml:space="preserve">
+        <value>Las tablas de sesgo del disquete difieren.</value>
+    </data>
+    <data name="Title_Floppy_tracks_compared" xml:space="preserve">
+        <value>Pistas comparadas</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_first_image" xml:space="preserve">
+        <value>Pistas solo en la primera imagen</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_second_image" xml:space="preserve">
+        <value>Pistas solo en la segunda imagen</value>
+    </data>
+    <data name="Title_Floppy_tracks_that_differ" xml:space="preserve">
+        <value>Pistas que difieren</value>
+    </data>
+    <data name="Floppy_layouts_match_WithMarkup" xml:space="preserve">
+        <value>[green]Las disposiciones de pistas del disquete coinciden.[/]</value>
+    </data>
+    <data name="Floppy_layouts_differ_WithMarkup" xml:space="preserve">
+        <value>[red]Las disposiciones de pistas del disquete difieren.[/]</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_differs_2_slots_3" xml:space="preserve">
+        <value>La pista {0} de la cabeza {1} difiere ({2}), posiciones {3}</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_first_image" xml:space="preserve">
+        <value>La pista {0} de la cabeza {1} solo está en la primera imagen</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_second_image" xml:space="preserve">
+        <value>La pista {0} de la cabeza {1} solo está en la segunda imagen</value>
+    </data>
 </root>

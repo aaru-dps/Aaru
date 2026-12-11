@@ -6701,4 +6701,40 @@ Do you want to continue?</value>
     <data name="Conversion_loss_0_floppy_tracks" xml:space="preserve">
         <value>The physical layout of {0} floppy tracks: the order of their sectors, their IDs as recorded and the sectors outside the geometry</value>
     </data>
+    <data name="Title_Floppy_layout_comparison" xml:space="preserve">
+        <value>Floppy track layout comparison</value>
+    </data>
+    <data name="Floppy_address_mappings_differ" xml:space="preserve">
+        <value>The floppy address mappings differ.</value>
+    </data>
+    <data name="Floppy_skew_tables_differ" xml:space="preserve">
+        <value>The floppy skew tables differ.</value>
+    </data>
+    <data name="Title_Floppy_tracks_compared" xml:space="preserve">
+        <value>Tracks compared</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_first_image" xml:space="preserve">
+        <value>Tracks only in the first image</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_second_image" xml:space="preserve">
+        <value>Tracks only in the second image</value>
+    </data>
+    <data name="Title_Floppy_tracks_that_differ" xml:space="preserve">
+        <value>Tracks that differ</value>
+    </data>
+    <data name="Floppy_layouts_match_WithMarkup" xml:space="preserve">
+        <value>[green]The floppy track layouts match.[/]</value>
+    </data>
+    <data name="Floppy_layouts_differ_WithMarkup" xml:space="preserve">
+        <value>[red]The floppy track layouts differ.[/]</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_differs_2_slots_3" xml:space="preserve">
+        <value>Track {0} of head {1} differs ({2}), slots {3}</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_first_image" xml:space="preserve">
+        <value>Track {0} of head {1} is only in the first image</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_second_image" xml:space="preserve">
+        <value>Track {0} of head {1} is only in the second image</value>
+    </data>
 </root>

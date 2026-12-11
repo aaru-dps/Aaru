@@ -6701,4 +6701,40 @@ Voulez-vous continuer ?</value>
     <data name="Conversion_loss_0_floppy_tracks" xml:space="preserve">
         <value>La disposition physique de {0} pistes de disquette : l'ordre de leurs secteurs, leurs ID tels qu'enregistrés et les secteurs hors de la géométrie</value>
     </data>
+    <data name="Title_Floppy_layout_comparison" xml:space="preserve">
+        <value>Comparaison de la disposition des pistes de la disquette</value>
+    </data>
+    <data name="Floppy_address_mappings_differ" xml:space="preserve">
+        <value>Les correspondances d'adresses de la disquette diffèrent.</value>
+    </data>
+    <data name="Floppy_skew_tables_differ" xml:space="preserve">
+        <value>Les tables de décalage de la disquette diffèrent.</value>
+    </data>
+    <data name="Title_Floppy_tracks_compared" xml:space="preserve">
+        <value>Pistes comparées</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_first_image" xml:space="preserve">
+        <value>Pistes uniquement dans la première image</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_second_image" xml:space="preserve">
+        <value>Pistes uniquement dans la seconde image</value>
+    </data>
+    <data name="Title_Floppy_tracks_that_differ" xml:space="preserve">
+        <value>Pistes qui diffèrent</value>
+    </data>
+    <data name="Floppy_layouts_match_WithMarkup" xml:space="preserve">
+        <value>[green]Les dispositions des pistes de la disquette correspondent.[/]</value>
+    </data>
+    <data name="Floppy_layouts_differ_WithMarkup" xml:space="preserve">
+        <value>[red]Les dispositions des pistes de la disquette diffèrent.[/]</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_differs_2_slots_3" xml:space="preserve">
+        <value>La piste {0} de la tête {1} diffère ({2}), emplacements {3}</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_first_image" xml:space="preserve">
+        <value>La piste {0} de la tête {1} est uniquement dans la première image</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_second_image" xml:space="preserve">
+        <value>La piste {0} de la tête {1} est uniquement dans la seconde image</value>
+    </data>
 </root>

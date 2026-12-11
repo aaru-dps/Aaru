@@ -6699,4 +6699,40 @@ Möchten Sie fortfahren?</value>
     <data name="Conversion_loss_0_floppy_tracks" xml:space="preserve">
         <value>Das physische Layout von {0} Diskettenspuren: die Reihenfolge ihrer Sektoren, ihre IDs wie aufgezeichnet und die Sektoren außerhalb der Geometrie</value>
     </data>
+    <data name="Title_Floppy_layout_comparison" xml:space="preserve">
+        <value>Vergleich des Spurlayouts der Diskette</value>
+    </data>
+    <data name="Floppy_address_mappings_differ" xml:space="preserve">
+        <value>Die Adresszuordnungen der Diskette unterscheiden sich.</value>
+    </data>
+    <data name="Floppy_skew_tables_differ" xml:space="preserve">
+        <value>Die Versatztabellen der Diskette unterscheiden sich.</value>
+    </data>
+    <data name="Title_Floppy_tracks_compared" xml:space="preserve">
+        <value>Verglichene Spuren</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_first_image" xml:space="preserve">
+        <value>Spuren nur im ersten Abbild</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_second_image" xml:space="preserve">
+        <value>Spuren nur im zweiten Abbild</value>
+    </data>
+    <data name="Title_Floppy_tracks_that_differ" xml:space="preserve">
+        <value>Abweichende Spuren</value>
+    </data>
+    <data name="Floppy_layouts_match_WithMarkup" xml:space="preserve">
+        <value>[green]Die Spurlayouts der Diskette stimmen überein.[/]</value>
+    </data>
+    <data name="Floppy_layouts_differ_WithMarkup" xml:space="preserve">
+        <value>[red]Die Spurlayouts der Diskette unterscheiden sich.[/]</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_differs_2_slots_3" xml:space="preserve">
+        <value>Spur {0} von Kopf {1} unterscheidet sich ({2}), Positionen {3}</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_first_image" xml:space="preserve">
+        <value>Spur {0} von Kopf {1} ist nur im ersten Abbild</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_second_image" xml:space="preserve">
+        <value>Spur {0} von Kopf {1} ist nur im zweiten Abbild</value>
+    </data>
 </root>
