@@ -3992,4 +3992,10 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Floppy_skew_table_0_1" xml:space="preserve">
         <value>[bold][blue]Table de décalage {0} :[/][/] {1}</value>
     </data>
+    <data name="Floppy_mapping_any_id_cylinder" xml:space="preserve">
+        <value>tout cylindre d'ID</value>
+    </data>
+    <data name="Floppy_mapping_any_id_head" xml:space="preserve">
+        <value>toute tête d'ID</value>
+    </data>
 </root>

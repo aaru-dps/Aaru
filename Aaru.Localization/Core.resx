@@ -3992,4 +3992,10 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Floppy_skew_table_0_1" xml:space="preserve">
         <value>[bold][blue]Skew table {0}:[/][/] {1}</value>
     </data>
+    <data name="Floppy_mapping_any_id_cylinder" xml:space="preserve">
+        <value>any ID cylinder</value>
+    </data>
+    <data name="Floppy_mapping_any_id_head" xml:space="preserve">
+        <value>any ID head</value>
+    </data>
 </root>

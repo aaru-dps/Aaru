@@ -3992,4 +3992,10 @@
     <data name="Floppy_skew_table_0_1" xml:space="preserve">
         <value>[bold][blue]スキューテーブル {0}:[/][/] {1}</value>
     </data>
+    <data name="Floppy_mapping_any_id_cylinder" xml:space="preserve">
+        <value>任意のIDシリンダー</value>
+    </data>
+    <data name="Floppy_mapping_any_id_head" xml:space="preserve">
+        <value>任意のIDヘッド</value>
+    </data>
 </root>

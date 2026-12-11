@@ -7840,5 +7840,17 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Floppy_skew_table_0_1", resourceCulture);
             }
         }
+
+        public static string Floppy_mapping_any_id_cylinder {
+            get {
+                return ResourceManager.GetString("Floppy_mapping_any_id_cylinder", resourceCulture);
+            }
+        }
+
+        public static string Floppy_mapping_any_id_head {
+            get {
+                return ResourceManager.GetString("Floppy_mapping_any_id_head", resourceCulture);
+            }
+        }
     }
 }

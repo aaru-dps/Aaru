@@ -406,6 +406,17 @@ public static class ImageInfo
                                 ? Localization.Core.Floppy_region_Overflow
                                 : Localization.Core.Floppy_region_User;
 
+            // ID fields the mapping does not check
+            List<string> notChecked = [];
+
+            if(mapping.Flags.HasFlag(FloppyMappingFlags.AnyIdCylinder))
+                notChecked.Add(Localization.Core.Floppy_mapping_any_id_cylinder);
+
+            if(mapping.Flags.HasFlag(FloppyMappingFlags.AnyIdHead))
+                notChecked.Add(Localization.Core.Floppy_mapping_any_id_head);
+
+            if(notChecked.Count > 0) region = $"{region} ({string.Join(", ", notChecked)})";
+
             // Overflow addresses come after the user sectors
             ulong firstAddress = mapping.Region == FloppyMappingRegion.Overflow
                                      ? floppyImage.Info.Sectors + mapping.FirstLba
@@ -442,7 +453,10 @@ public static class ImageInfo
         foreach(KeyValuePair<byte, ushort[]> skewTable in skewTables.OrderBy(static t => t.Key))
             AaruLogging.WriteLine(Localization.Core.Floppy_skew_table_0_1,
                                   skewTable.Key,
-                                  string.Join(" ", skewTable.Value));
+                                  string.Join(" ",
+                                              skewTable.Value.Select(static e => e == CommonTypes.FloppyLayout.SKEW_NO_SECTOR
+                                                                                     ? "-"
+                                                                                     : e.ToString())));
 
         AaruLogging.WriteLine();
     }

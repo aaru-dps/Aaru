@@ -3992,4 +3992,10 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Floppy_skew_table_0_1" xml:space="preserve">
         <value>[bold][blue]Versatztabelle {0}:[/][/] {1}</value>
     </data>
+    <data name="Floppy_mapping_any_id_cylinder" xml:space="preserve">
+        <value>beliebiger ID-Zylinder</value>
+    </data>
+    <data name="Floppy_mapping_any_id_head" xml:space="preserve">
+        <value>beliebiger ID-Kopf</value>
+    </data>
 </root>
