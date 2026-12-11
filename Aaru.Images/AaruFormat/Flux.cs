@@ -177,8 +177,8 @@ public sealed partial class AaruFormat
             return ErrorNumber.SectorNotFound;
         }
 
-        nuint indexLength = 0;
-        nuint dataLength  = 0;
+        uint indexLength = 0;
+        uint dataLength  = 0;
 
         Status res = aaruf_read_flux_capture(_context,
                                              head,
@@ -307,17 +307,17 @@ public sealed partial class AaruFormat
     private static partial Status aaruf_get_flux_captures(IntPtr context, byte[] buffer, ref nuint length);
 
     // AARU_EXPORT int32_t AARU_CALL aaruf_read_flux_capture(void *context, uint32_t head, uint16_t track, uint8_t subtrack,
-    //                                                       uint8_t capture_index, uint8_t *index_data,
+    //                                                       uint32_t capture_index, uint8_t *index_data,
     //                                                       uint32_t *index_length, uint8_t *data_data,
     //                                                       uint32_t *data_length)
     [LibraryImport("libaaruformat", EntryPoint = "aaruf_read_flux_capture", SetLastError = true)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
     private static partial Status aaruf_read_flux_capture(IntPtr context,      uint head, ushort track, byte subtrack,
-                                                          uint   captureIndex, byte[] indexData, ref nuint indexLength,
-                                                          byte[] dataData,     ref nuint dataLength);
+                                                          uint   captureIndex, byte[] indexData, ref uint indexLength,
+                                                          byte[] dataData,     ref uint dataLength);
 
     // AARU_EXPORT int32_t AARU_CALL aaruf_write_flux_capture(void *context, uint32_t head, uint16_t track, uint8_t subtrack,
-    //                                                        uint16_t capture_index, uint64_t data_resolution,
+    //                                                        uint32_t capture_index, uint64_t data_resolution,
     //                                                        uint64_t index_resolution, const uint8_t *data,
     //                                                        uint32_t data_length, const uint8_t *index,
     //                                                        uint32_t index_length);
