@@ -31,11 +31,13 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Structs;
 using Aaru.Helpers;
 using Aaru.Logging;
 
@@ -80,19 +82,18 @@ public sealed partial class UkvFdi
 
         stream.Seek(0xE + hdr.addInfoLen, SeekOrigin.Begin);
 
-        long spt        = long.MaxValue;
-        var  sectorsOff = new uint[hdr.cylinders][][];
-        _sectorsData = new byte[hdr.cylinders][][][];
+        long spt     = long.MaxValue;
+        int  lastCyl = -1;
 
-        _imageInfo.Cylinders = hdr.cylinders;
-        _imageInfo.Heads     = hdr.heads;
+        // Sectors of every track in the order they are stored, which is the order they were found in
+        var tracks = new List<(ushort cylinder, ushort head, (byte c, byte h, byte r, byte n, SectorFlags f, uint off)[]
+            sectors)>();
+
+        _imageInfo.Heads = hdr.heads;
 
         // Read track descriptors
         for(ushort cyl = 0; cyl < hdr.cylinders; cyl++)
         {
-            sectorsOff[cyl]   = new uint[hdr.heads][];
-            _sectorsData[cyl] = new byte[hdr.heads][][];
-
             for(ushort head = 0; head < hdr.heads; head++)
             {
                 var sctB = new byte[4];
@@ -106,10 +107,11 @@ public sealed partial class UkvFdi
                 AaruLogging.Debug(MODULE_NAME, "trkhdr.sectors = {0}", sectors);
                 AaruLogging.Debug(MODULE_NAME, "trkhdr.off = {0}",     trkOff);
 
-                sectorsOff[cyl][head]   = new uint[sectors];
-                _sectorsData[cyl][head] = new byte[sectors][];
+                var trackSectors = new (byte c, byte h, byte r, byte n, SectorFlags f, uint off)[sectors];
 
                 if(sectors < spt && sectors > 0) spt = sectors;
+
+                if(sectors > 0) lastCyl = cyl;
 
                 for(ushort sec = 0; sec < sectors; sec++)
                 {
@@ -130,48 +132,20 @@ public sealed partial class UkvFdi
 
                     AaruLogging.Debug(MODULE_NAME, "sechdr.off = {0} ({1})", secOff, secOff + trkOff + hdr.dataOff);
 
-                    // TODO: This assumes sequential sectors.
-                    sectorsOff[cyl][head][sec]   = secOff + trkOff + hdr.dataOff;
-                    _sectorsData[cyl][head][sec] = new byte[128 << n];
+                    trackSectors[sec] = (c, h, r, n, f, secOff + trkOff + hdr.dataOff);
 
-                    if(128 << n > _imageInfo.SectorSize) _imageInfo.SectorSize = (uint)(128 << n);
+                    if(n <= 7 && 128 << n > _imageInfo.SectorSize) _imageInfo.SectorSize = (uint)(128 << n);
                 }
+
+                tracks.Add((cyl, head, trackSectors));
             }
         }
 
-        // Read sectors
-        for(ushort cyl = 0; cyl < hdr.cylinders; cyl++)
-        {
-            var emptyCyl = false;
+        // Cylinders after the last one with sectors are not part of the disk
+        _imageInfo.Cylinders       = (uint)(lastCyl + 1);
+        _imageInfo.SectorsPerTrack = spt == long.MaxValue ? 0 : (uint)spt;
 
-            for(ushort head = 0; head < hdr.heads; head++)
-            {
-                for(ushort sec = 0; sec < sectorsOff[cyl][head].Length; sec++)
-                {
-                    stream.Seek(sectorsOff[cyl][head][sec], SeekOrigin.Begin);
-                    stream.EnsureRead(_sectorsData[cyl][head][sec], 0, _sectorsData[cyl][head][sec].Length);
-                }
-
-                // For empty cylinders
-                if(sectorsOff[cyl][head].Length != 0) continue;
-
-                if(cyl + 1 == hdr.cylinders ||
-
-                   // Next cylinder is also empty
-                   sectorsOff[cyl + 1][head].Length == 0)
-                    emptyCyl = true;
-
-                // Create empty sectors
-                else
-                {
-                    _sectorsData[cyl][head] = new byte[spt][];
-
-                    for(var i = 0; i < spt; i++) _sectorsData[cyl][head][i] = new byte[_imageInfo.SectorSize];
-                }
-            }
-
-            if(emptyCyl) _imageInfo.Cylinders--;
-        }
+        BuildLayout(stream, tracks);
 
         // TODO: What about double sided, half track pitch compact floppies?
         _imageInfo.MediaType            = MediaType.CompactFloppy;
@@ -179,64 +153,108 @@ public sealed partial class UkvFdi
         _imageInfo.CreationTime         = imageFilter.CreationTime;
         _imageInfo.LastModificationTime = imageFilter.LastWriteTime;
         _imageInfo.MediaTitle           = Path.GetFileNameWithoutExtension(imageFilter.Filename);
-        _imageInfo.SectorsPerTrack      = (uint)spt;
-        _imageInfo.Sectors              = _imageInfo.Cylinders * _imageInfo.Heads * _imageInfo.SectorsPerTrack;
+        _imageInfo.Sectors              = _layout.UserSectors;
+        _imageInfo.OverflowSectors      = (uint)_layout.OverflowSectors;
         _imageInfo.MetadataMediaType    = MetadataMediaType.BlockMedia;
 
         return ErrorNumber.NoError;
     }
 
     /// <inheritdoc />
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
-    {
-        buffer                                    = null;
-        sectorStatus                              = SectorStatus.NotDumped;
-        (ushort cylinder, byte head, byte sector) = LbaToChs(sectorAddress);
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(cylinder >= _sectorsData.Length) return ErrorNumber.SectorNotFound;
-
-        if(head >= _sectorsData[cylinder].Length) return ErrorNumber.SectorNotFound;
-
-        if(sector > _sectorsData[cylinder][head].Length) return ErrorNumber.SectorNotFound;
-
-        buffer       = _sectorsData[cylinder][head][sector - 1];
-        sectorStatus = SectorStatus.Dumped;
-
-        return ErrorNumber.NoError;
-    }
+    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
+        _layout.ReadSector(sectorAddress, negative, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        var ms = new MemoryStream();
-        sectorStatus = new SectorStatus[length];
-
-        for(uint i = 0; i < length; i++)
-        {
-            ErrorNumber errno = ReadSector(sectorAddress + i, false, out byte[] sector, out SectorStatus status);
-            sectorStatus[i] = status;
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            ms.Write(sector, 0, sector.Length);
-        }
-
-        buffer = ms.ToArray();
-
-        return ErrorNumber.NoError;
-    }
+                                   out SectorStatus[] sectorStatus) =>
+        _layout.ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
 
 #endregion
+
+    /// <summary>
+    ///     Builds the layout of the disk: every track with its sectors in the order they are stored, with their IDs, their
+    ///     deleted marks and their CRC errors. Sectors 1 to the sectors per track have their usual addresses, any other
+    ///     sector an overflow address, and a repeated sector ID is a twin.
+    /// </summary>
+    /// <param name="stream">Image</param>
+    /// <param name="tracks">Tracks and their sector descriptors</param>
+    void BuildLayout(Stream stream,
+                     List<(ushort cylinder, ushort head, (byte c, byte h, byte r, byte n, SectorFlags f, uint off)[]
+                         sectors)> tracks)
+    {
+        _layout = new FloppyLayout();
+
+        if(_imageInfo.SectorsPerTrack > 0)
+        {
+            byte sizeCode = 0;
+
+            while(sizeCode < 7 && 128u << sizeCode < _imageInfo.SectorSize) sizeCode++;
+
+            _layout.SetMappings([
+                new FloppyMapping
+                {
+                    FirstLba        = 0,
+                    Region          = FloppyMappingRegion.User,
+                    FirstCylinder   = 0,
+                    LastCylinder    = (ushort)(_imageInfo.Cylinders - 1),
+                    FirstHead       = 0,
+                    LastHead        = (byte)(_imageInfo.Heads - 1),
+                    SectorsPerTrack = (ushort)_imageInfo.SectorsPerTrack,
+                    FirstSectorId   = 1,
+                    SectorSize      = _imageInfo.SectorSize,
+                    SizeCode        = sizeCode,
+                    Order           = FloppyTrackOrder.Interleaved
+                }
+            ]);
+        }
+
+        foreach((ushort cylinder, ushort head, (byte c, byte h, byte r, byte n, SectorFlags f, uint off)[] sectors) in
+                tracks)
+        {
+            _layout.AddTrack(new FloppyTrackInfo
+            {
+                Head     = head,
+                Track    = cylinder,
+                Encoding = FloppyEncoding.Mfm
+            });
+
+            foreach((byte c, byte h, byte r, byte n, SectorFlags f, uint off) in sectors)
+            {
+                FloppySectorFlags flags = FloppySectorFlags.None;
+
+                if(f.HasFlag(SectorFlags.Deleted)) flags |= FloppySectorFlags.DeletedMark;
+
+                // A bit for each sector size tells if the data matched its CRC read as that size
+                bool crcOk = n <= 5 && ((byte)f & 1 << n) != 0;
+
+                if(!crcOk) flags |= FloppySectorFlags.DataCrcError;
+
+                byte[] data = null;
+
+                if(n <= 7 && off + (128 << n) <= stream.Length)
+                {
+                    data = new byte[128 << n];
+                    stream.Seek(off, SeekOrigin.Begin);
+                    stream.EnsureRead(data, 0, data.Length);
+                }
+
+                _layout.AddSector(head,
+                                  cylinder,
+                                  0,
+                                  new FloppySectorInfo
+                                  {
+                                      IdCylinder = c,
+                                      IdHead     = h,
+                                      IdSector   = r,
+                                      IdSizeCode = n,
+                                      Flags      = flags,
+                                      Status     = crcOk ? SectorStatus.Dumped : SectorStatus.Errored
+                                  },
+                                  data);
+            }
+        }
+
+        _layout.Complete();
+    }
+
 }
