@@ -90,7 +90,6 @@ Media image formats we can read
 * A2R Disk Image 2.x and 3.x
 * Advanced Forensic Format (AFF), including split directories (.AFD) and metadata for raw images (.AFM)
 * Advanced Forensic Format 4 (AFF4), both standard and pre-standard containers
-* Apple II nibble images (NIB)
 * BlindWrite 4 TOC files (.BWT/.BWI/.BWS)
 * BlindWrite 5/6 TOC files (.B5T/.B5I and .B6T/.B6I)
 * CPCEMU Disk file and Extended Disk File
@@ -130,6 +129,7 @@ the sectors that do not fit the standard geometry.
 
 * Apple Disk Archival/Retrieval Tool (DART)
 * Apple DiskCopy 4.2
+* Apple II nibble images (NIB)
 * CisCopy disk image (aka DC-File, .DCF)
 * CopyQM
 * DiskDupe (DDI)

@@ -36,6 +36,7 @@ using System.Linq;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Structs;
 using Aaru.Decoders.Floppy;
 using Aaru.Helpers;
 using Aaru.Logging;
@@ -61,23 +62,18 @@ public sealed partial class AppleNib
         List<Apple2.RawTrack> tracks = Apple2.MarshalDisk(buffer);
         AaruLogging.Debug(MODULE_NAME, Localization.Got_0_tracks, tracks.Count);
 
-        Dictionary<ulong, Apple2.RawSector> rawSectors = new();
-
         if(tracks.Count == 0) return ErrorNumber.InvalidArgument;
 
-        var spt            = 0;
-        var allTracksEqual = true;
+        // 6-and-2 disks have 16 sectors per track, 5-and-3 disks have 13
+        int  gcr53Sectors = tracks.Sum(static t => t.sectors.Count(static s => s.addressField.prologue[2] == 0xB5));
+        int  allSectors   = tracks.Sum(static t => t.sectors.Length);
+        bool gcr53        = gcr53Sectors * 2 > allSectors;
+        var  spt          = (ushort)(gcr53 ? 13 : 16);
 
-        for(var i = 1; i < tracks.Count; i++)
-            allTracksEqual &= tracks[i - 1].sectors.Length == tracks[i].sectors.Length;
-
-        if(allTracksEqual) spt = tracks[0].sectors.Length;
-
-        bool    skewed  = spt == 16;
         ulong[] skewing = _proDosSkewing;
 
-        // Detect ProDOS skewed disks
-        if(skewed && tracks.Count > 17)
+        // Detect DOS 3.3 disks, whose sectors are skewed differently from ProDOS ones
+        if(!gcr53 && tracks.Count > 17)
         {
             foreach(bool isDos in from sector in tracks[17].sectors
                                   where sector.addressField.sector.SequenceEqual(new byte[]
@@ -104,52 +100,122 @@ public sealed partial class AppleNib
             }
         }
 
+        _layout = new FloppyLayout();
+
+        // Logical sectors of 16-sector disks follow the skewing of their operating system
+        if(!gcr53) _layout.SetSkewTable(1, skewing.Select(static s => (ushort)s).ToArray());
+
+        _layout.SetMappings([
+            new FloppyMapping
+            {
+                FirstLba        = 0,
+                Region          = FloppyMappingRegion.User,
+                FirstCylinder   = 0,
+                LastCylinder    = (ushort)(tracks.Count - 1),
+                FirstHead       = 0,
+                LastHead        = 0,
+                SectorsPerTrack = spt,
+                FirstSectorId   = 0,
+                SectorSize      = 256,
+                SizeCode        = 1,
+                Order           = FloppyTrackOrder.Interleaved,
+                SkewTable       = gcr53 ? (byte)0 : (byte)1
+            }
+        ]);
+
         for(var i = 0; i < tracks.Count; i++)
         {
-            foreach(Apple2.RawSector sector in tracks[i].sectors)
+            Apple2.RawSector[] sectors = tracks[i].sectors;
+
+            _layout.AddTrack(new FloppyTrackInfo
             {
-                if(skewed && spt != 0)
-                {
-                    var sectorNo = (ulong)(((sector.addressField.sector[0] & 0x55) << 1 |
-                                            sector.addressField.sector[1] & 0x55) &
-                                           0xFF);
+                Head         = 0,
+                Track        = (ushort)i,
+                Encoding     = gcr53 ? FloppyEncoding.AppleGcr53 : FloppyEncoding.AppleGcr62,
+                Flags        = sectors.Length == 0 ? FloppyTrackFlags.Unformatted : FloppyTrackFlags.Complete,
+                DataRateKbps = 250,
+                Rpm          = 300
+            });
 
-                    if(sectorNo >= (ulong)skewing.Length) return ErrorNumber.InvalidArgument;
+            // In the order their nibbles are in the track
+            foreach(Apple2.RawSector sector in sectors)
+            {
+                Apple2.RawAddressField field    = sector.addressField;
+                byte                   volume   = Decode4And4(field.volume);
+                byte                   idTrack  = Decode4And4(field.track);
+                byte                   idSector = Decode4And4(field.sector);
+                byte[]                 cooked   = Apple2.DecodeSector(sector);
+                bool?                  verified = Apple2.VerifySector(sector);
+                FloppySectorFlags      flags    = FloppySectorFlags.NoSizeCode;
 
-                    AaruLogging.Debug(MODULE_NAME,
-                                      Localization.Hardware_sector_0_of_track_1_goes_to_logical_sector_2,
-                                      sectorNo,
-                                      i,
-                                      skewing[sectorNo] + (ulong)(i * spt));
+                if(!Apple2.VerifyAddressField(field))
+                    flags |= FloppySectorFlags.IdCrcError;
+                else if(verified == false) flags |= FloppySectorFlags.DataCrcError;
 
-                    if(rawSectors.TryAdd(skewing[sectorNo] + (ulong)(i * spt), sector)) _imageInfo.Sectors++;
-                }
-                else
-                {
-                    rawSectors.Add(_imageInfo.Sectors, sector);
-                    _imageInfo.Sectors++;
-                }
+                if(idTrack != i) flags |= FloppySectorFlags.IdMismatch;
+
+                AaruLogging.Debug(MODULE_NAME,
+                                  Localization.Hardware_sector_0_of_track_1_goes_to_logical_sector_2,
+                                  idSector,
+                                  i,
+                                  idSector < spt && idTrack == i
+                                      ? (gcr53 ? idSector : skewing[idSector]) + (ulong)(i * spt)
+                                      : ulong.MaxValue);
+
+                _layout.AddSector(0,
+                                  (ushort)i,
+                                  0,
+                                  new FloppySectorInfo
+                                  {
+                                      IdCylinder = idTrack,
+                                      IdHead     = 0,
+                                      IdSector   = idSector,
+                                      IdSizeCode = 1,
+                                      Flags      = flags,
+                                      Encoding = field.prologue[2] == 0xB5
+                                                     ? FloppyEncoding.AppleGcr53
+                                                     : FloppyEncoding.AppleGcr62,
+                                      Status = cooked == null
+                                                   ? SectorStatus.NotDumped
+                                                   : verified == false
+                                                       ? SectorStatus.Errored
+                                                       : SectorStatus.Dumped
+                                  },
+                                  cooked,
+                                  Apple2.MarshalSector(sector),
+                                  new Dictionary<SectorTagType, byte[]>
+                                  {
+                                      [SectorTagType.FloppyAddressMark] = Apple2.MarshalAddressField(field),
+                                      [SectorTagType.AppleIIVolume]     = [volume]
+                                  });
             }
         }
 
+        _layout.Complete();
+        _imageInfo.Sectors         = _layout.UserSectors;
+        _imageInfo.OverflowSectors = (uint)_layout.OverflowSectors;
+
         AaruLogging.Debug(MODULE_NAME, Localization.Got_0_sectors, _imageInfo.Sectors);
 
-        AaruLogging.Debug(MODULE_NAME, Localization.Cooking_sectors);
-
-        _longSectors     = new Dictionary<ulong, byte[]>();
-        _cookedSectors   = new Dictionary<ulong, byte[]>();
-        _addressFields   = new Dictionary<ulong, byte[]>();
+        // Result of the checksums of the first instance of every address
         _sectorChecksums = new Dictionary<ulong, bool?>();
 
-        foreach(KeyValuePair<ulong, Apple2.RawSector> kvp in rawSectors)
+        foreach(FloppyTrackInfo track in _layout.FloppyTracks)
         {
-            byte[] cooked = Apple2.DecodeSector(kvp.Value);
-            byte[] raw    = Apple2.MarshalSector(kvp.Value);
-            byte[] addr   = Apple2.MarshalAddressField(kvp.Value.addressField);
-            _longSectors.Add(kvp.Key, raw);
-            _cookedSectors.Add(kvp.Key, cooked);
-            _addressFields.Add(kvp.Key, addr);
-            _sectorChecksums.Add(kvp.Key, Apple2.VerifySector(kvp.Value));
+            if(_layout.GetFloppyTrackLayout(track.Head, track.Track, track.SubTrack, out _,
+                                            out FloppySectorInfo[] slots) !=
+               ErrorNumber.NoError)
+                continue;
+
+            foreach(FloppySectorInfo slot in slots.Where(static s => s.AddressKind != FloppyAddressKind.None &&
+                                                                     s.TwinIndex   == 0))
+            {
+                _sectorChecksums[slot.SectorAddress] = slot.Status == SectorStatus.NotDumped
+                                                           ? null
+                                                           : (slot.Flags & (FloppySectorFlags.IdCrcError |
+                                                                            FloppySectorFlags.DataCrcError)) ==
+                                                             0;
+            }
         }
 
         _imageInfo.ImageSize            = (ulong)imageFilter.DataForkLength;
@@ -167,6 +233,7 @@ public sealed partial class AppleNib
         _imageInfo.SectorSize        = 256;
         _imageInfo.MetadataMediaType = MetadataMediaType.BlockMedia;
         _imageInfo.ReadableSectorTags.Add(SectorTagType.FloppyAddressMark);
+        _imageInfo.ReadableSectorTags.Add(SectorTagType.AppleIIVolume);
 
         switch(_imageInfo.MediaType)
         {
@@ -188,161 +255,39 @@ public sealed partial class AppleNib
     }
 
     /// <inheritdoc />
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = SectorStatus.Dumped;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(_cookedSectors.TryGetValue(sectorAddress, out buffer))
-        {
-            sectorStatus = SectorStatus.Dumped;
-
-            return ErrorNumber.NoError;
-        }
-
-        sectorStatus = SectorStatus.NotDumped;
-
-        return ErrorNumber.SectorNotFound;
-    }
+    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
+        _layout.ReadSector(sectorAddress, negative, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        var ms = new MemoryStream();
-        sectorStatus = new SectorStatus[length];
-
-        for(uint i = 0; i < length; i++)
-        {
-            ErrorNumber errno = ReadSector(sectorAddress + i,
-                                           false,
-                                           out byte[] sector,
-                                           out SectorStatus singleSectorStatus);
-
-            sectorStatus[i] = singleSectorStatus;
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            ms.Write(sector, 0, sector.Length);
-        }
-
-        buffer = ms.ToArray();
-
-        return ErrorNumber.NoError;
-    }
+                                   out SectorStatus[] sectorStatus) =>
+        _layout.ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
 
     /// <inheritdoc />
-    public ErrorNumber ReadSectorTag(ulong sectorAddress, bool negative, SectorTagType tag, out byte[] buffer)
-    {
-        buffer = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(tag != SectorTagType.FloppyAddressMark) return ErrorNumber.NotSupported;
-
-        return _addressFields.TryGetValue(sectorAddress, out buffer) ? ErrorNumber.NoError : ErrorNumber.NoData;
-    }
+    public ErrorNumber ReadSectorTag(ulong sectorAddress, bool negative, SectorTagType tag, out byte[] buffer) =>
+        _layout.ReadSectorTag(sectorAddress, negative, tag, out buffer);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectorsTag(ulong      sectorAddress, bool negative, uint length, SectorTagType tag,
-                                      out byte[] buffer)
-    {
-        buffer = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        if(tag != SectorTagType.FloppyAddressMark) return ErrorNumber.NotSupported;
-
-        var ms = new MemoryStream();
-
-        for(uint i = 0; i < length; i++)
-        {
-            ErrorNumber errno = ReadSectorTag(sectorAddress + i, false, tag, out byte[] sector);
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            ms.Write(sector, 0, sector.Length);
-        }
-
-        buffer = ms.ToArray();
-
-        return ErrorNumber.NoError;
-    }
+                                      out byte[] buffer) =>
+        _layout.ReadSectorsTag(sectorAddress, negative, length, tag, out buffer);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectorLong(ulong            sectorAddress, bool negative, out byte[] buffer,
-                                      out SectorStatus sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = SectorStatus.NotDumped;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(_longSectors.TryGetValue(sectorAddress, out buffer))
-        {
-            sectorStatus = SectorStatus.Dumped;
-
-            return ErrorNumber.NoError;
-        }
-
-        sectorStatus = SectorStatus.NotDumped;
-
-        return ErrorNumber.SectorNotFound;
-    }
+                                      out SectorStatus sectorStatus) =>
+        _layout.ReadSectorLong(sectorAddress, negative, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectorsLong(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                       out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        var ms = new MemoryStream();
-        sectorStatus = new SectorStatus[length];
-
-        for(uint i = 0; i < length; i++)
-        {
-            ErrorNumber errno = ReadSectorLong(sectorAddress + i,
-                                               false,
-                                               out byte[] sector,
-                                               out SectorStatus singleSectorStatus);
-
-            sectorStatus[i] = singleSectorStatus;
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            ms.Write(sector, 0, sector.Length);
-        }
-
-        buffer = ms.ToArray();
-
-        return ErrorNumber.NoError;
-    }
+                                       out SectorStatus[] sectorStatus) =>
+        _layout.ReadSectorsLong(sectorAddress, negative, length, out buffer, out sectorStatus);
 
 #endregion
+
+    /// <summary>Decodes a 4-and-4 encoded byte of an address field</summary>
+    /// <param name="data">Two nibbles, odd bits first then even bits</param>
+    static byte Decode4And4(byte[] data)
+    {
+        return (byte)(((data[0] & 0x55) << 1 | data[1] & 0x55) & 0xFF);
+    }
 }
