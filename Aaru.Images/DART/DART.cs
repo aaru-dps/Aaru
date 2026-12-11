@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -37,7 +38,7 @@ namespace Aaru.Images;
 
 /// <inheritdoc />
 /// <summary>Implements reading Apple DART disk images</summary>
-public sealed partial class Dart : IMediaImage
+public sealed partial class Dart : IFloppyImage
 {
     const string MODULE_NAME = "DART plugin";
 
@@ -45,6 +46,8 @@ public sealed partial class Dart : IMediaImage
     byte[]    _dataCache;
     uint      _dataChecksum;
     ImageInfo _imageInfo;
+    /// <summary>Physical layout of the floppy, after the image has been opened</summary>
+    FloppyLayout _layout;
     byte[]    _tagCache;
     uint      _tagChecksum;
 

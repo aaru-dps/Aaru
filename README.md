@@ -90,7 +90,6 @@ Media image formats we can read
 * A2R Disk Image 2.x and 3.x
 * Advanced Forensic Format (AFF), including split directories (.AFD) and metadata for raw images (.AFM)
 * Advanced Forensic Format 4 (AFF4), both standard and pre-standard containers
-* Apple Disk Archival/Retrieval Tool (DART)
 * Apple II nibble images (NIB)
 * BlindWrite 4 TOC files (.BWT/.BWI/.BWS)
 * BlindWrite 5/6 TOC files (.B5T/.B5I and .B6T/.B6I)
@@ -129,6 +128,7 @@ Floppy image formats we can read with their physical layout
 These also give the tracks of the floppy, each one's sectors in physical order with their ID fields as recorded, and
 the sectors that do not fit the standard geometry.
 
+* Apple Disk Archival/Retrieval Tool (DART)
 * CisCopy disk image (aka DC-File, .DCF)
 * CopyQM
 * DiskDupe (DDI)

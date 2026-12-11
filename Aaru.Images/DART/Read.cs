@@ -294,7 +294,58 @@ public sealed partial class Dart
                 break;
         }
 
+        BuildLayout();
+
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>Builds the physical layout of the floppy from the sectors the image stores linearly</summary>
+    void BuildLayout()
+    {
+        _layout = new FloppyLayout();
+
+        bool hasTags = _imageInfo.ReadableSectorTags.Contains(SectorTagType.AppleSonyTag);
+
+        switch(_imageInfo.MediaType)
+        {
+            case MediaType.AppleSonySS:
+            case MediaType.AppleSonyDS:
+                _layout.AddAppleSonyImage((byte)_imageInfo.Heads,
+                                          a => ReadSector(a, false, out byte[] data, out _) == ErrorNumber.NoError
+                                                   ? data
+                                                   : null,
+                                          hasTags
+                                              ? a => ReadSectorLong(a, false, out byte[] data, out _) ==
+                                                     ErrorNumber.NoError
+                                                         ? data
+                                                         : null
+                                              : null,
+                                          hasTags
+                                              ? a => ReadSectorTag(a, false, SectorTagType.AppleSonyTag,
+                                                                   out byte[] tag) ==
+                                                     ErrorNumber.NoError
+                                                         ? tag
+                                                         : null
+                                              : null);
+
+                break;
+            case MediaType.DOS_35_DS_DD_9:
+            case MediaType.DOS_35_HD:
+                _layout.AddLinearImage((ushort)_imageInfo.Cylinders,
+                                       (byte)_imageInfo.Heads,
+                                       (ushort)_imageInfo.SectorsPerTrack,
+                                       1,
+                                       _imageInfo.SectorSize,
+                                       FloppyEncoding.Mfm,
+                                       (ushort)(_imageInfo.MediaType == MediaType.DOS_35_HD ? 500 : 250),
+                                       a => ReadSector(a, false, out byte[] data, out _) == ErrorNumber.NoError
+                                                ? data
+                                                : null);
+
+                break;
+        }
+
+        _layout.Complete();
     }
 
     /// <inheritdoc />
