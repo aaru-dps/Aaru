@@ -84,7 +84,8 @@ public sealed partial class AppleMap : IPartition
 
         ErrorNumber errno = imagePlugin.ReadSector(sectorOffset, false, out byte[] ddmSector, out _);
 
-        if(errno != ErrorNumber.NoError) return false;
+        // Sectors of a floppy can be smaller than the image's largest ones
+        if(errno != ErrorNumber.NoError || ddmSector.Length < sectorSize) return false;
 
         ushort maxDrivers = 61;
 
