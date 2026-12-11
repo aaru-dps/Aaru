@@ -30,7 +30,9 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System.Collections.Generic;
 using System.IO;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -53,10 +55,13 @@ namespace Aaru.Images;
  */
 /// <inheritdoc />
 /// <summary>Implements reading and writing CisCopy disk images</summary>
-public sealed partial class CisCopy : IWritableImage
+public sealed partial class CisCopy : IWritableImage, IFloppyImage
 {
-    byte[]     _decodedDisk;
-    ImageInfo  _imageInfo;
+    byte[]       _decodedDisk;
+    ImageInfo    _imageInfo;
+    FloppyLayout _layout;
+    /// <summary>Which tracks the image has, in linear order; the others were omitted</summary>
+    List<bool> _trackImaged;
     long       _writingOffset;
     FileStream _writingStream;
 

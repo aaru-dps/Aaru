@@ -113,10 +113,13 @@ public sealed partial class CisCopy
         if(type is DiskType.MD1DD or DiskType.MD1DD8) headStep = 2;
 
         var decodedImage = new MemoryStream();
+        _trackImaged = [];
 
         for(var i = 0; i < tracks; i += headStep)
         {
             var track = new byte[trackSize];
+
+            _trackImaged.Add((TrackType)trackBytes[i] == TrackType.Copied);
 
             if((TrackType)trackBytes[i] != TrackType.Copied)
                 ArrayHelpers.ArrayFill(track, (byte)0xF6);
@@ -209,6 +212,20 @@ public sealed partial class CisCopy
 
         decodedImage.Close();
 
+        // Tracks the image omits were not imaged
+        _layout = new FloppyLayout();
+
+        _layout.AddLinearImage((ushort)_imageInfo.Cylinders,
+                               (byte)_imageInfo.Heads,
+                               (ushort)_imageInfo.SectorsPerTrack,
+                               1,
+                               _imageInfo.SectorSize,
+                               FloppyEncoding.Mfm,
+                               0,
+                               ReadLinearSector);
+
+        _layout.Complete();
+
         AaruLogging.Verbose(Localization.CisCopy_image_contains_a_disk_of_type_0, _imageInfo.MediaType);
 
         return ErrorNumber.NoError;
@@ -247,35 +264,33 @@ public sealed partial class CisCopy
         }
     }
 
-    /// <inheritdoc />
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
+    /// <summary>Reads a sector as the image stores it</summary>
+    /// <param name="sectorAddress">Sector address</param>
+    /// <returns>The sector, <c>null</c> if its track was omitted</returns>
+    byte[] ReadLinearSector(ulong sectorAddress)
     {
-        sectorStatus = SectorStatus.Dumped;
+        var track = (int)(sectorAddress / _imageInfo.SectorsPerTrack);
 
-        return ReadSectors(sectorAddress, negative, 1, out buffer, out _);
+        if(track >= _trackImaged.Count || !_trackImaged[track]) return null;
+
+        long offset = (long)sectorAddress * _imageInfo.SectorSize;
+
+        if(offset + _imageInfo.SectorSize > _decodedDisk.Length) return null;
+
+        var buffer = new byte[_imageInfo.SectorSize];
+        Array.Copy(_decodedDisk, offset, buffer, 0, _imageInfo.SectorSize);
+
+        return buffer;
     }
+
+    /// <inheritdoc />
+    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
+        _layout.ReadSector(sectorAddress, negative, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        buffer       = new byte[length * _imageInfo.SectorSize];
-        sectorStatus = new SectorStatus[length];
-        for(uint i = 0; i < length; i++) sectorStatus[i] = SectorStatus.Dumped;
-
-        Array.Copy(_decodedDisk, (int)sectorAddress * _imageInfo.SectorSize, buffer, 0, length * _imageInfo.SectorSize);
-
-        return ErrorNumber.NoError;
-    }
+                                   out SectorStatus[] sectorStatus) =>
+        _layout.ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
 
 #endregion
 }
