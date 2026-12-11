@@ -33,6 +33,7 @@ using System.Linq;
 using System.Text;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
+using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 using Marshal = Aaru.Helpers.Marshal;
 
@@ -97,9 +98,10 @@ public sealed partial class CPM
         {
             ulong physicalSector = LogicalSectorToPhysicalSector((ulong)(d + dirOff));
 
-            if(physicalSector >= _device.Info.Sectors) return ErrorNumber.OutOfRange;
+            if(physicalSector >= _device.Info.Sectors + _device.Info.OverflowSectors) return ErrorNumber.OutOfRange;
 
-            ErrorNumber errno = _device.ReadSector(physicalSector, false, out byte[] sector, out _);
+            ErrorNumber errno = ReadLogicalSector(_device, _partition, _workingDefinition, (ulong)(d + dirOff),
+                                                  out byte[] sector);
 
             if(errno != ErrorNumber.NoError) return errno;
 
@@ -336,9 +338,28 @@ public sealed partial class CPM
 
     ulong LogicalSectorToPhysicalSector(ulong logicalSector)
     {
-        return TryGetPhysicalSector(_workingDefinition, logicalSector, out ulong physicalSector)
-                   ? _partition.Start + physicalSector
-                   : ulong.MaxValue;
+        IFloppyImage floppy = FloppyLayoutOf(_device, _partition);
+
+        if(floppy is null)
+        {
+            return TryGetPhysicalSector(_workingDefinition, logicalSector, out ulong physicalSector)
+                       ? _partition.Start + physicalSector
+                       : ulong.MaxValue;
+        }
+
+        // The address of the sector with the definition's ID on the definition's track
+        if(!TryGetPhysicalLocation(_workingDefinition, logicalSector, out ushort cylinder, out byte head,
+                                   out int sectorId) ||
+           floppy.GetFloppyTrackLayout(head, cylinder, 0, out _, out FloppySectorInfo[] sectors) != ErrorNumber.NoError)
+            return ulong.MaxValue;
+
+        foreach(FloppySectorInfo sector in sectors)
+        {
+            if(sector.IdSector == sectorId && sector.TwinIndex == 0 && sector.AddressKind != FloppyAddressKind.None)
+                return sector.SectorAddress;
+        }
+
+        return ulong.MaxValue;
     }
 
     static void AddExtentOverlaps(ulong                                   startSector, ulong endSector,

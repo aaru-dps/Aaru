@@ -398,6 +398,7 @@ public sealed partial class CPM
                                 comment         = "CP/M-86 hard disk superblock",
                                 ofs             = _dpb.off,
                                 sectorsPerTrack = hddSb.sectorsPerTrack,
+                                sides           = 2,
                                 side1 = new Side
                                 {
                                     sideId    = 0,
@@ -493,6 +494,7 @@ public sealed partial class CPM
                                     comment         = "CP/M-86 floppy identifier",
                                     ofs             = _dpb.off,
                                     sectorsPerTrack = 8,
+                                    sides           = 1,
                                     side1 = new Side
                                     {
                                         sideId    = 0,
@@ -546,6 +548,7 @@ public sealed partial class CPM
                                     comment         = "CP/M-86 floppy identifier",
                                     ofs             = _dpb.off,
                                     sectorsPerTrack = 8,
+                                    sides           = 2,
                                     side1 = new Side
                                     {
                                         sideId    = 0,
@@ -609,6 +612,7 @@ public sealed partial class CPM
                                     comment         = "CP/M-86 floppy identifier",
                                     ofs             = _dpb.off,
                                     sectorsPerTrack = 9,
+                                    sides           = 2,
                                     side1 = new Side
                                     {
                                         sideId    = 0,
@@ -671,6 +675,7 @@ public sealed partial class CPM
                                     comment         = "CP/M-86 floppy identifier",
                                     ofs             = _dpb.off,
                                     sectorsPerTrack = 9,
+                                    sides           = 2,
                                     side1 = new Side
                                     {
                                         sideId    = 0,
@@ -732,6 +737,7 @@ public sealed partial class CPM
                                     comment         = "CP/M-86 floppy identifier",
                                     ofs             = _dpb.off,
                                     sectorsPerTrack = 9,
+                                    sides           = 2,
                                     side1 = new Side
                                     {
                                         sideId    = 0,
@@ -793,6 +799,7 @@ public sealed partial class CPM
                                     comment         = "CP/M-86 floppy identifier",
                                     ofs             = _dpb.off,
                                     sectorsPerTrack = 15,
+                                    sides           = 2,
                                     side1 = new Side
                                     {
                                         sideId    = 0,
@@ -854,6 +861,7 @@ public sealed partial class CPM
                                     comment         = "CP/M-86 floppy identifier",
                                     ofs             = _dpb.off,
                                     sectorsPerTrack = 18,
+                                    sides           = 2,
                                     side1 = new Side
                                     {
                                         sideId    = 0,
@@ -933,15 +941,21 @@ public sealed partial class CPM
                     var           bestInvalidEntries = 0;
                     var           bestFileEntries    = 0;
 
+                    // With the floppy's layout, its tracks and sector IDs tell the definitions apart; without it, the
+                    // number and size of its sectors
+                    IFloppyImage floppy = FloppyLayoutOf(imagePlugin, partition);
+
                     foreach(CpmDefinition def in from def in _definitions.definitions
                                                  let sectors = (ulong)(def.cylinders * def.sides * def.sectorsPerTrack)
-                                                 where def.bytesPerSector == imagePlugin.Info.SectorSize &&
-                                                       (sectors == imagePlugin.Info.Sectors ||
+                                                 where floppy is not null
+                                                           ? LayoutMatches(floppy, def)
+                                                           : def.bytesPerSector == imagePlugin.Info.SectorSize &&
+                                                             (sectors == imagePlugin.Info.Sectors ||
 
-                                                        // Images missing the last track
-                                                        sectors > imagePlugin.Info.Sectors &&
-                                                        sectors - imagePlugin.Info.Sectors <=
-                                                        (ulong)def.sectorsPerTrack)
+                                                              // Images missing the last track
+                                                              sectors > imagePlugin.Info.Sectors &&
+                                                              sectors - imagePlugin.Info.Sectors <=
+                                                              (ulong)def.sectorsPerTrack)
                                                  select def)
                     {
                         // Definition seems to describe current disk, at least, same number of volume sectors and bytes per sector
@@ -964,12 +978,8 @@ public sealed partial class CPM
 
                         for(var p = 0; p < dirLen; p++)
                         {
-                            if(!TryGetPhysicalSector(def, offset + (ulong)p, out ulong dirSectorAddress)) break;
-
-                            errno = imagePlugin.ReadSector(partition.Start + dirSectorAddress,
-                                                           false,
-                                                           out byte[] dirSector,
-                                                           out _);
+                            errno = ReadLogicalSector(imagePlugin, partition, def, offset + (ulong)p,
+                                                      out byte[] dirSector);
 
                             if(errno != ErrorNumber.NoError) break;
 
