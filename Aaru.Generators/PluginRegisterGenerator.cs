@@ -350,6 +350,7 @@ public class PluginRegisterGenerator : ISourceGenerator
         public List<string>           ReadOnlyFileSystems         { get; } = [];
         public List<string>           WritableFloppyImagePlugins  { get; } = [];
         public List<string>           WritableImagePlugins        { get; } = [];
+        public List<string>           SectorWritableImagePlugins  { get; } = [];
         public List<string>           ByteAddressableImagePlugins { get; } = [];
         public List<string>           FluxImagePlugins            { get; } = [];
         public List<string>           WritableFluxImagePlugins    { get; } = [];
@@ -473,6 +474,18 @@ public class PluginRegisterGenerator : ISourceGenerator
 
             if(plugin.BaseList?.Types.Any(static t =>
                                               ((t as SimpleBaseTypeSyntax)?.Type as IdentifierNameSyntax)?.Identifier
+                                             .ValueText is "IWritableImage"
+                                                        or "IWritableOpticalImage"
+                                                        or "IWritableTapeImage"
+                                                        or "IWritableFloppyImage") ==
+               true)
+            {
+                if(!SectorWritableImagePlugins.Contains(plugin.Identifier.Text))
+                    SectorWritableImagePlugins.Add(plugin.Identifier.Text);
+            }
+
+            if(plugin.BaseList?.Types.Any(static t =>
+                                              ((t as SimpleBaseTypeSyntax)?.Type as IdentifierNameSyntax)?.Identifier
                                              .ValueText ==
                                               "IByteAddressableImage") ==
                true)
@@ -481,8 +494,9 @@ public class PluginRegisterGenerator : ISourceGenerator
                     ByteAddressableImagePlugins.Add(plugin.Identifier.Text);
             }
 
-            MediaImagePlugins.AddRange(WritableImagePlugins.Where(t => !ByteAddressableImagePlugins.Contains(t) &&
-                                                                       !WritableFluxImagePlugins.Contains(t)));
+            // A plugin that writes sectors reads media images, even if it also writes flux captures, as AaruFormat;
+            // one that writes only flux captures or bytes does not
+            MediaImagePlugins.AddRange(SectorWritableImagePlugins.Where(t => !ByteAddressableImagePlugins.Contains(t)));
 
             FileSystems.AddRange(ReadOnlyFileSystems);
         }
