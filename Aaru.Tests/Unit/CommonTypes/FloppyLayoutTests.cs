@@ -249,6 +249,29 @@ public class FloppyLayoutTests
     }
 
     [Test]
+    public void InfersNoOverflowForAGeometryOfMoreCylinders()
+    {
+        var tracks = new List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)>();
+
+        // 80 cylinders of 16 sectors of 256 bytes: not a 40 cylinder disk over-formatted
+        for(ushort cylinder = 0; cylinder < 80; cylinder++)
+        for(byte head = 0; head < 2; head++)
+        {
+            tracks.Add((new FloppyTrackInfo
+            {
+                Head  = head,
+                Track = cylinder
+            }, Enumerable.Range(1, 16).Select(r => Sector(cylinder, head, (ushort)r, 1)).ToArray()));
+        }
+
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks);
+
+        mappings.Should().HaveCount(1);
+        mappings[0].Region.Should().Be(FloppyMappingRegion.User);
+        mappings[0].LastCylinder.Should().Be(79);
+    }
+
+    [Test]
     public void InfersNothingFromTracksWithGapsInTheirIds()
     {
         var tracks = new List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)>();

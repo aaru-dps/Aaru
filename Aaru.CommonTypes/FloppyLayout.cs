@@ -680,6 +680,12 @@ public sealed class FloppyLayout
     }
 
     /// <summary>
+    ///     Most cylinders a disk is formatted with past its geometry, as fdformat does up to 84 cylinders of an 80
+    ///     cylinder disk. Disks with more are of another geometry, not over-formatted.
+    /// </summary>
+    const int MAX_OVERFORMATTED_CYLINDERS = 4;
+
+    /// <summary>
     ///     Infers address mappings from the sectors of the tracks, as every plugin and the dumper do:
     ///     <list type="number">
     ///         <item>
@@ -691,8 +697,9 @@ public sealed class FloppyLayout
     ///             signature does not break it, and a cylinder whose heads disagree gives one zone per head.
     ///         </item>
     ///         <item>
-    ///             Each zone is a user mapping, unless the first zone runs past a known geometry: then the user sectors end
-    ///             with that geometry, and the cylinders after it are overflow mappings.
+    ///             Each zone is a user mapping, unless the first zone runs at most
+    ///             <see cref="MAX_OVERFORMATTED_CYLINDERS" /> cylinders past a known geometry, as an over-formatted disk:
+    ///             then the user sectors end with that geometry, and the cylinders after it are overflow mappings.
     ///         </item>
     ///     </list>
     /// </summary>
@@ -805,7 +812,7 @@ public sealed class FloppyLayout
             zones[z] = (zone.first, trimmed, zone.firstHead, zone.lastHeadOfZone, zone.signature);
         }
 
-        // A first zone past a known geometry ends the user sectors there
+        // A first zone a few cylinders past a known geometry ends the user sectors there
         int    overflowFrom  = zones.Count;
         ushort splitCylinder = 0;
 
@@ -823,7 +830,7 @@ public sealed class FloppyLayout
                              DefaultIfEmpty(0).
                              Max();
 
-            if(known > 0 && known < zone.last + 1)
+            if(known > 0 && known < zone.last + 1 && zone.last + 1 - known <= MAX_OVERFORMATTED_CYLINDERS)
             {
                 splitCylinder = (ushort)known;
                 overflowFrom  = 1;
