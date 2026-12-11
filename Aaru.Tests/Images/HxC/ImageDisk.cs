@@ -166,15 +166,15 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "mf2dd_freedos.imd.lz",
             MediaType  = MediaType.FDFORMAT_35_DD,
-            Sectors    = 1640,
+            Sectors    = 1600,
             SectorSize = 512,
-            Md5        = "456390a9c6ab05cb458a03c47296de08",
+            Md5        = "1ff7649b679ba22ff20d39ff717dbec8",
             Partitions =
             [
                 new BlockPartitionVolumes
                 {
                     Start  = 0,
-                    Length = 1640
+                    Length = 1600
                 }
             ]
         },
@@ -246,15 +246,15 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "mf2hd_freedos.imd.lz",
             MediaType  = MediaType.DOS_35_HD,
-            Sectors    = 3444,
+            Sectors    = 3486,
             SectorSize = 512,
-            Md5        = "00037cbdffce26d5c2deec3d58455061",
+            Md5        = "dbd52e9e684f97d9e2292811242bb24e",
             Partitions =
             [
                 new BlockPartitionVolumes
                 {
                     Start  = 0,
-                    Length = 3444
+                    Length = 3486
                 }
             ]
         },

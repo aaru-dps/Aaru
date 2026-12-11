@@ -1,0 +1,497 @@
+﻿// /***************************************************************************
+// Aaru Data Preservation Suite
+// ----------------------------------------------------------------------------
+//
+// Filename       : FloppyMappingInference.cs
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : Disc image plugins.
+//
+// --[ Description ] ----------------------------------------------------------
+//
+//     Infers the address mappings of a floppy from its tracks.
+//
+// --[ License ] --------------------------------------------------------------
+//
+//     Permission is hereby granted, free of charge, to any person obtaining a
+//     copy of this software and associated documentation files (the
+//     "Software"), to deal in the Software without restriction, including
+//     without limitation the rights to use, copy, modify, merge, publish,
+//     distribute, sublicense, and/or sell copies of the Software, and to
+//     permit persons to whom the Software is furnished to do so, subject to
+//     the following conditions:
+//
+//     The above copyright notice and this permission notice shall be included
+//     in all copies or substantial portions of the Software.
+//
+//     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+//     OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+//     MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+//     IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+//     CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+//     TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+//     SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+//
+// ----------------------------------------------------------------------------
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Aaru.CommonTypes.Enums;
+using Aaru.CommonTypes.Structs;
+
+namespace Aaru.CommonTypes;
+
+/// <summary>
+///     Infers the address mappings of a floppy from its tracks, their sectors' records and, where it has them, their
+///     data, with the rules of the floppy track layout design (§7.4), so every plugin, converter and dumper agrees
+/// </summary>
+public static class FloppyMappingInference
+{
+    /// <summary>Most cylinders a disk can be imaged without, at its end, for its known layout to be inferred</summary>
+    const int MAX_MISSING_CYLINDERS = 2;
+
+    /// <summary>Most cylinders a disk is formatted with past a known geometry, as fdformat does up to 84 of 80</summary>
+    const int MAX_OVERFORMATTED_CYLINDERS = 4;
+
+    /// <summary>Infers the mappings of a floppy</summary>
+    /// <param name="tracks">Every track, its sectors in physical order and their data (<c>null</c> if unknown)</param>
+    /// <param name="skewTables">The skew tables the mappings name</param>
+    /// <returns>The mappings; none if the tracks give none, or more than 255 mappings or skew tables</returns>
+    public static FloppyMapping[] Infer(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)>
+                                            tracks, out IReadOnlyDictionary<byte, ushort[]> skewTables)
+    {
+        var tables = new Dictionary<byte, ushort[]>();
+        skewTables = tables;
+
+        Dictionary<(ushort cylinder, byte head), TrackCandidates> candidates = Candidates(tracks);
+
+        HashSet<(ushort cylinder, byte head)> otherHead = HeadNumbering(candidates);
+
+        Dictionary<(ushort cylinder, byte head), Signature> signatures = new();
+
+        foreach(KeyValuePair<(ushort cylinder, byte head), TrackCandidates> track in candidates)
+        {
+            Signature signature = SignatureOf(track.Value.Usable);
+
+            if(signature != null) signatures[track.Key] = signature;
+        }
+
+        if(signatures.Count == 0) return [];
+
+        byte heads = (byte)(signatures.Keys.Max(static k => k.head) + 1);
+
+        List<Zone> zones = Zones(signatures, heads);
+
+        // Rule 5: the cylinders of the first zone's geometry
+        var    geometryFound = false;
+        ushort splitCylinder = 0;
+
+        if(zones.Count > 0 && zones[0].First == 0 && zones[0].FirstHead == 0 && zones[0].LastHead == heads - 1)
+        {
+            Zone zone      = zones[0];
+            int  cylinders = zone.Last + 1;
+            int  geometry  = GeometryCylinders(zone, heads, cylinders, BootSector(candidates));
+
+            if(geometry > 0)
+            {
+                geometryFound = true;
+
+                // Cylinders the image lacks extend the zone, unless another zone spans them with the same sector IDs
+                if(geometry > cylinders &&
+                   zones.Skip(1).
+                         All(z => z.Last < cylinders || z.First >= geometry || !IdsOverlap(z.Signature, zone.Signature)))
+                    zones[0] = zone with
+                    {
+                        Last = (ushort)(geometry - 1)
+                    };
+                else if(geometry < cylinders) splitCylinder = (ushort)geometry;
+            }
+        }
+
+        // Rule 6: the mappings
+        var  mappings  = new List<FloppyMapping>();
+        var  tableKeys = new Dictionary<string, byte>();
+        var  tooMany   = false;
+        var  userLba   = 0UL;
+        var  overLba   = 0UL;
+
+        byte TableOf(Signature signature)
+        {
+            if(signature.Skew == null) return 0;
+
+            if(tableKeys.TryGetValue(signature.Skew, out byte number)) return number;
+
+            if(tableKeys.Count == 255)
+            {
+                tooMany = true;
+
+                return 0;
+            }
+
+            number                    = (byte)(tableKeys.Count + 1);
+            tableKeys[signature.Skew] = number;
+            tables[number]            = signature.Skew.Split(',').Select(ushort.Parse).ToArray();
+
+            return number;
+        }
+
+        void Add(FloppyMappingRegion region, ushort first, ushort last, Zone zone)
+        {
+            var mapping = new FloppyMapping
+            {
+                FirstLba        = region == FloppyMappingRegion.User ? userLba : overLba,
+                Region          = region,
+                FirstCylinder   = first,
+                LastCylinder    = last,
+                FirstHead       = zone.FirstHead,
+                LastHead        = zone.LastHead,
+                SectorsPerTrack = zone.Signature.Count,
+                FirstSectorId   = zone.Signature.FirstId,
+                SectorSize      = zone.Signature.SectorSize,
+                SizeCode        = Math.Min(zone.Signature.SizeCode, (byte)7),
+                Order           = FloppyTrackOrder.Interleaved,
+                SkewTable       = TableOf(zone.Signature),
+                Flags = otherHead.Any(t => t.cylinder >= first          &&
+                                           t.cylinder <= last           &&
+                                           t.head     >= zone.FirstHead &&
+                                           t.head     <= zone.LastHead)
+                            ? FloppyMappingFlags.AnyIdHead
+                            : FloppyMappingFlags.None
+            };
+
+            mappings.Add(mapping);
+
+            if(region == FloppyMappingRegion.User)
+                userLba += FloppyLayout.MappingSectors(mapping);
+            else
+                overLba += FloppyLayout.MappingSectors(mapping);
+        }
+
+        for(int z = 0; z < zones.Count; z++)
+        {
+            Zone zone = zones[z];
+
+            if(z == 0 && splitCylinder > 0)
+            {
+                Add(FloppyMappingRegion.User,     zone.First,    (ushort)(splitCylinder - 1), zone);
+                Add(FloppyMappingRegion.Overflow, splitCylinder, zone.Last,                   zone);
+
+                continue;
+            }
+
+            Add(z > 0 && geometryFound ? FloppyMappingRegion.Overflow : FloppyMappingRegion.User, zone.First, zone.Last,
+                zone);
+        }
+
+        if(mappings.Count <= 255 && !tooMany) return mappings.ToArray();
+
+        tables.Clear();
+
+        return [];
+    }
+
+    /// <summary>
+    ///     Geometry a FAT filesystem in the first sector of track 0 says the disk has: its BIOS parameter block, if it
+    ///     is one, gives the sectors per track, the heads, the sector size and the total sectors.
+    /// </summary>
+    /// <param name="data">The first sector</param>
+    /// <returns>The geometry, or <c>null</c> if there is no BIOS parameter block</returns>
+    public static (byte heads, ushort sectorsPerTrack, uint sectorSize, ushort cylinders)? FatGeometry(byte[] data)
+    {
+        if(data is not { Length: >= 512 } || data[0] != 0xEB && data[0] != 0xE9) return null;
+
+        var  bytesPerSector = BitConverter.ToUInt16(data, 11);
+        byte media          = data[21];
+        var  spt            = BitConverter.ToUInt16(data, 24);
+        var  heads          = BitConverter.ToUInt16(data, 26);
+        uint total          = BitConverter.ToUInt16(data, 19);
+
+        if(total == 0) total = BitConverter.ToUInt32(data, 32);
+
+        if(bytesPerSector != data.Length || media < 0xF0 || spt == 0 || heads is 0 or > 2 || total == 0) return null;
+
+        if(total % (uint)(spt * heads) != 0 || total / (uint)(spt * heads) > ushort.MaxValue) return null;
+
+        return ((byte)heads, spt, bytesPerSector, (ushort)(total / (uint)(spt * heads)));
+    }
+
+    /// <summary>Rule 1: the sectors of every track of subtrack 0 with a data field, an ID field and its cylinder</summary>
+    static Dictionary<(ushort cylinder, byte head), TrackCandidates> Candidates(
+        IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
+    {
+        var candidates = new Dictionary<(ushort cylinder, byte head), TrackCandidates>();
+
+        foreach((FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data) in tracks)
+        {
+            if(track.SubTrack != 0 || track.Head > byte.MaxValue) continue;
+
+            var all = new List<Candidate>();
+
+            for(int i = 0; i < sectors.Length; i++)
+            {
+                FloppySectorInfo info = sectors[i];
+
+                if((info.Flags & (FloppySectorFlags.NoDataField | FloppySectorFlags.NoIdField)) != 0) continue;
+
+                if(info.IdCylinder != track.Track) continue;
+
+                all.Add(new Candidate(info, data != null && i < data.Length ? data[i] : null));
+            }
+
+            if(all.Count == 0) continue;
+
+            var head = (byte)track.Head;
+
+            // An own-head track counts only its own-head sectors; an other-head one, all of them
+            Candidate[] own = all.Where(c => c.Info.IdHead == head).ToArray();
+
+            candidates[(track.Track, head)] = own.Length > 0
+                                                  ? new TrackCandidates(own, null)
+                                                  : all.All(c => c.Info.IdHead == all[0].Info.IdHead)
+                                                      ? new TrackCandidates(all.ToArray(), all[0].Info.IdHead)
+                                                      : new TrackCandidates([], null);
+        }
+
+        return candidates;
+    }
+
+    /// <summary>
+    ///     Rule 2: the other-head tracks that count, the ones of a side that is not another head read again. The ones of
+    ///     a side read again lose their candidates.
+    /// </summary>
+    static HashSet<(ushort cylinder, byte head)> HeadNumbering(
+        Dictionary<(ushort cylinder, byte head), TrackCandidates> candidates)
+    {
+        var otherHead = new HashSet<(ushort cylinder, byte head)>();
+
+        foreach(IGrouping<byte, KeyValuePair<(ushort cylinder, byte head), TrackCandidates>> side in candidates.
+                    Where(static t => t.Value.OtherHead.HasValue).
+                    GroupBy(static t => t.Key.head).
+                    ToArray())
+        {
+            bool readAgain = side.All(t => candidates.TryGetValue((t.Key.cylinder, t.Value.OtherHead!.Value),
+                                                                  out TrackCandidates other) &&
+                                           other.OtherHead == null                           &&
+                                           SameSectors(t.Value.Usable, other.Usable));
+
+            foreach(KeyValuePair<(ushort cylinder, byte head), TrackCandidates> track in side)
+            {
+                if(readAgain)
+                    candidates[track.Key] = new TrackCandidates([], null);
+                else
+                    otherHead.Add(track.Key);
+            }
+        }
+
+        return otherHead;
+    }
+
+    static bool SameSectors(Candidate[] a, Candidate[] b) =>
+        a.Length == b.Length &&
+        a.All(x => b.Any(y => y.Info.IdSector == x.Info.IdSector &&
+                              x.Data          != null            &&
+                              y.Data          != null            &&
+                              x.Data.AsSpan().SequenceEqual(y.Data)));
+
+    /// <summary>
+    ///     Rule 3: first sector ID, sectors, most common size code and data length, and a skew table if the IDs leave a
+    ///     few gaps; <c>null</c> without candidates or with scattered IDs
+    /// </summary>
+    static Signature SignatureOf(Candidate[] usable)
+    {
+        if(usable.Length == 0) return null;
+
+        ushort[] ids   = usable.Select(static c => c.Info.IdSector).Distinct().Order().ToArray();
+        ushort   first = ids[0];
+        int      span  = ids[^1] - first + 1;
+        string   skew  = null;
+
+        if(ids.Length != span)
+        {
+            if(span > 2 * ids.Length) return null;
+
+            ushort[] table = Enumerable.Repeat(FloppyLayout.SKEW_NO_SECTOR, span).ToArray();
+
+            for(int i = 0; i < ids.Length; i++) table[ids[i] - first] = (ushort)i;
+
+            skew = string.Join(",", table);
+        }
+
+        byte sizeCode = usable.GroupBy(static c => c.Info.IdSizeCode).OrderByDescending(static g => g.Count()).First().Key;
+
+        uint size = usable.Select(static c => c.Data != null ? (uint)c.Data.Length : c.Info.Length).
+                           Where(static l => l > 0).
+                           GroupBy(static l => l).
+                           OrderByDescending(static g => g.Count()).
+                           Select(static g => g.Key).
+                           FirstOrDefault();
+
+        if(size == 0) size = 128u << Math.Min(sizeCode, (byte)7);
+
+        return new Signature(first, (ushort)ids.Length, (ushort)span, sizeCode, size, skew, string.Join(",", ids));
+    }
+
+    /// <summary>
+    ///     Rule 4: runs of cylinders whose heads have the same signature; a track without one does not break a run, and a
+    ///     cylinder whose heads disagree gives one zone per head
+    /// </summary>
+    static List<Zone> Zones(Dictionary<(ushort cylinder, byte head), Signature> signatures, byte heads)
+    {
+        var    zones        = new List<Zone>();
+        ushort lastCylinder = signatures.Keys.Max(static k => k.cylinder);
+        Zone   open         = null;
+
+        Signature[] Present(int cylinder) => Enumerable.Range(0, heads).
+                                                        Select(h => signatures.GetValueOrDefault(((ushort)cylinder,
+                                                                   (byte)h))).
+                                                        Where(static s => s != null).
+                                                        ToArray();
+
+        for(ushort cylinder = 0; cylinder <= lastCylinder; cylinder++)
+        {
+            Signature[] present = Present(cylinder);
+
+            if(present.Length == 0) continue;
+
+            // A track with sectors missing, unreadable or not formatted, does not break a zone; a run of tracks with
+            // fewer sectors, as the speed zones of a Macintosh disk, does
+            Signature[] next = Present(cylinder + 1);
+
+            if(open != null                                    &&
+               present.All(s => open.Signature.Covers(s))      &&
+               !present.All(s => open.Signature.Equals(s))     &&
+               !(next.Length > 0 && next.All(n => present.Contains(n))))
+            {
+                open = open with
+                {
+                    Last = cylinder
+                };
+
+                continue;
+            }
+
+            if(open != null && present.All(s => open.Signature.Equals(s)))
+            {
+                open = open with
+                {
+                    Last = cylinder
+                };
+
+                continue;
+            }
+
+            // Nor does a first cylinder with sectors missing break the zone of its following ones
+            if(open != null                                   &&
+               open.First == open.Last                        &&
+               present.All(s => s.Equals(present[0]))         &&
+               present[0].Covers(open.Signature))
+            {
+                open = open with
+                {
+                    Last = cylinder,
+                    Signature = present[0]
+                };
+
+                continue;
+            }
+
+            if(present.All(s => s.Equals(present[0])))
+            {
+                if(open != null && open.Signature.Equals(present[0]))
+                    open = open with
+                    {
+                        Last = cylinder
+                    };
+                else
+                {
+                    if(open != null) zones.Add(open);
+
+                    open = new Zone(cylinder, cylinder, 0, (byte)(heads - 1), present[0]);
+                }
+
+                continue;
+            }
+
+            if(open != null) zones.Add(open);
+
+            open = null;
+
+            for(byte h = 0; h < heads; h++)
+                if(signatures.TryGetValue((cylinder, h), out Signature signature))
+                    zones.Add(new Zone(cylinder, cylinder, h, h, signature));
+        }
+
+        if(open != null) zones.Add(open);
+
+        return zones;
+    }
+
+    /// <summary>
+    ///     Rule 5: the cylinders the first zone's geometry has, from its filesystem, the known geometries and layouts,
+    ///     or 0 if none says
+    /// </summary>
+    static int GeometryCylinders(Zone zone, byte heads, int cylinders, byte[] bootSector)
+    {
+        if(FatGeometry(bootSector) is { } fs                     &&
+           fs.heads           == heads                           &&
+           fs.sectorsPerTrack == zone.Signature.Count            &&
+           fs.sectorSize      == zone.Signature.SectorSize)
+            return fs.cylinders;
+
+        int[] known = KnownCylinders(heads, zone.Signature.Count, zone.Signature.SectorSize).ToArray();
+
+        if(known.Contains(cylinders)) return cylinders;
+
+        int missing = known.Where(c => c > cylinders && c - cylinders <= MAX_MISSING_CYLINDERS).DefaultIfEmpty(0).Min();
+
+        if(missing > 0) return missing;
+
+        return known.Where(c => c < cylinders && cylinders - c <= MAX_OVERFORMATTED_CYLINDERS).DefaultIfEmpty(0).Max();
+    }
+
+    /// <summary>Cylinders of every known geometry and floppy layout of the given heads, sectors and size</summary>
+    static IEnumerable<int> KnownCylinders(byte heads, ushort sectorsPerTrack, uint sectorSize) =>
+        Geometry.KnownGeometries.
+                 Where(g => g.heads           == heads           &&
+                            g.sectorsPerTrack == sectorsPerTrack &&
+                            g.bytesPerSector  == sectorSize      &&
+                            !g.variableSectorsPerTrack).
+                 Select(static g => (int)g.cylinders).
+                 Concat(Geometry.KnownFloppyLayouts.
+                                 Where(l => l.heads           == heads           &&
+                                            l.sectorsPerTrack == sectorsPerTrack &&
+                                            l.bytesPerSector  == sectorSize).
+                                 Select(static l => (int)l.cylinders));
+
+    /// <summary>The first sector of track 0 of head 0, the one with the lowest ID</summary>
+    static byte[] BootSector(Dictionary<(ushort cylinder, byte head), TrackCandidates> candidates) =>
+        candidates.TryGetValue((0, 0), out TrackCandidates track)
+            ? track.Usable.Where(static c => c.Data != null).OrderBy(static c => c.Info.IdSector).FirstOrDefault()?.Data
+            : null;
+
+    static bool IdsOverlap(Signature a, Signature b) =>
+        a.FirstId <= b.FirstId + b.Span - 1 && b.FirstId <= a.FirstId + a.Span - 1;
+
+    sealed record Candidate(FloppySectorInfo Info, byte[] Data);
+
+    /// <summary>Candidates a track counts, and the other head its IDs name if it is an other-head track</summary>
+    sealed record TrackCandidates(Candidate[] Usable, byte? OtherHead);
+
+    /// <summary>Geometry of a track: first sector ID, sectors, IDs it spans, size code, size and skew table key</summary>
+    sealed record Signature(ushort FirstId, ushort Count, ushort Span, byte SizeCode, uint SectorSize, string Skew,
+                            string Ids)
+    {
+        /// <summary>
+        ///     If a track of the other signature can be one of this one with sectors missing: same size, and its IDs
+        ///     among these
+        /// </summary>
+        public bool Covers(Signature other) => SizeCode   == other.SizeCode   &&
+                                               SectorSize == other.SectorSize &&
+                                               !other.Ids.Split(',').Except(Ids.Split(',')).Any();
+    }
+
+    sealed record Zone(ushort First, ushort Last, byte FirstHead, byte LastHead, Signature Signature);
+}

@@ -244,8 +244,156 @@ public class FloppyLayoutTests
         FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
 
         mappings.Should().HaveCount(2);
-        mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 1, 18, 1));
-        mappings[1].Should().Be(Mapping(0, FloppyMappingRegion.Overflow, 80, 83, 0, 1, 18, 1));
+        // Rule 5.4: 84 cylinders of 18 sectors, no known layout, are a 1.494 MB disk (83 cylinders) formatted past its end
+        mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 82, 0, 1, 18, 1));
+        mappings[1].Should().Be(Mapping(0, FloppyMappingRegion.Overflow, 83, 83, 0, 1, 18, 1));
+    }
+
+    /// <summary>Tracks of the given cylinders, heads and sectors of 512 bytes, with their data</summary>
+    static List<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> Disk(
+        ushort cylinders, byte heads, ushort sectors, Func<ushort, byte, ushort, byte[]> data = null)
+    {
+        var tracks = new List<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)>();
+
+        for(ushort cylinder = 0; cylinder < cylinders; cylinder++)
+        for(byte head = 0; head < heads; head++)
+        {
+            ushort[] ids = Enumerable.Range(1, sectors).Select(static r => (ushort)r).ToArray();
+
+            tracks.Add((new FloppyTrackInfo
+            {
+                Head  = head,
+                Track = cylinder
+            }, ids.Select(r => Sector(cylinder, head, r)).ToArray(),
+                ids.Select(r => data?.Invoke(cylinder, head, r) ?? Pattern(512, (byte)(cylinder + head + r))).
+                    ToArray()));
+        }
+
+        return tracks;
+    }
+
+    [Test]
+    public void InfersTheGeometryAFatFilesystemSays()
+    {
+        // Rule 5.1: 84 cylinders of 18 sectors whose FAT filesystem says 2880 or 3024 sectors
+        foreach((ushort total, ushort userCylinders) in new (ushort total, ushort userCylinders)[]
+                {
+                    (2880, 80), (3024, 84)
+                })
+        {
+            byte[] Boot(ushort cylinder, byte head, ushort id)
+            {
+                if(cylinder != 0 || head != 0 || id != 1) return null;
+
+                var boot = new byte[512];
+                boot[0] = 0xEB;
+                BitConverter.GetBytes((ushort)512).CopyTo(boot, 11);
+                BitConverter.GetBytes(total).CopyTo(boot, 19);
+                boot[21] = 0xF0;
+                BitConverter.GetBytes((ushort)18).CopyTo(boot, 24);
+                BitConverter.GetBytes((ushort)2).CopyTo(boot, 26);
+
+                return boot;
+            }
+
+            FloppyMapping[] mappings = FloppyMappingInference.Infer(Disk(84, 2, 18, Boot), out _);
+
+            mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, (ushort)(userCylinders - 1), 0, 1, 18, 1));
+            mappings.Should().HaveCount(userCylinders == 84 ? 1 : 2);
+        }
+    }
+
+    [Test]
+    public void InfersKnownExtendedLayouts()
+    {
+        // Rule 5.2: 1.743 MB, 83 cylinders of 21 sectors, has no tracks past its geometry
+        FloppyMapping[] mappings = FloppyMappingInference.Infer(Disk(83, 2, 21), out _);
+
+        mappings.Should().HaveCount(1);
+        mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 82, 0, 1, 21, 1));
+    }
+
+    [Test]
+    public void InfersTheLayoutOfADiskImagedWithoutItsLastCylinder()
+    {
+        // Rule 5.3: 81 cylinders of 20 sectors are a 1.64 MB disk (82 cylinders) without its last one
+        FloppyMapping[] mappings = FloppyMappingInference.Infer(Disk(81, 2, 20), out _);
+
+        mappings.Should().HaveCount(1);
+        mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 81, 0, 1, 20, 1));
+    }
+
+    [Test]
+    public void InfersASingleSideFromASideReadTwice()
+    {
+        // Rule 2: a single-sided disk read on both heads, side 1 with side 0's IDs and data
+        List<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks =
+            Disk(80, 2, 9, static (cylinder, _, id) => Pattern(512, (byte)(cylinder + id)));
+
+        for(int i = 0; i < tracks.Count; i++)
+        {
+            if(tracks[i].track.Head == 0) continue;
+
+            tracks[i] = (tracks[i].track, tracks[i].sectors.Select(static s => s with
+                                                                    {
+                                                                        IdHead = 0
+                                                                    }).
+                                                            ToArray(), tracks[i].data);
+        }
+
+        FloppyMapping[] mappings = FloppyMappingInference.Infer(tracks, out _);
+
+        mappings.Should().HaveCount(1);
+        mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 0, 9, 1));
+    }
+
+    [Test]
+    public void InfersZonesThroughTracksWithSectorsMissing()
+    {
+        // Rule 4: a CPC system disk (40 tracks of 9 sectors from 65) whose last track lacks its last sector
+        List<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks = [];
+
+        for(ushort cylinder = 0; cylinder < 40; cylinder++)
+        {
+            ushort[] ids = Enumerable.Range(65, cylinder == 39 ? 8 : 9).Select(static r => (ushort)r).ToArray();
+
+            tracks.Add((new FloppyTrackInfo
+            {
+                Track = cylinder
+            }, ids.Select(r => Sector(cylinder, 0, r)).ToArray(), null));
+        }
+
+        FloppyMapping[] mappings = FloppyMappingInference.Infer(tracks, out _);
+
+        mappings.Should().HaveCount(1);
+        mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 39, 0, 0, 9, 65));
+    }
+
+    [Test]
+    public void InfersTrailingTracksOfAnotherGeometryAsOverflow()
+    {
+        // Rule 6: 77 cylinders of 8 sectors of 1024 bytes, then a cylinder of 26 sectors of 256 bytes
+        var tracks = new List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)>();
+
+        for(ushort cylinder = 0; cylinder < 78; cylinder++)
+        for(byte head = 0; head < 2; head++)
+        {
+            bool extra = cylinder == 77;
+
+            tracks.Add((new FloppyTrackInfo
+            {
+                Head  = head,
+                Track = cylinder
+            }, Enumerable.Range(1, extra ? 26 : 8).
+                          Select(r => Sector(cylinder, head, (ushort)r, extra ? (byte)1 : (byte)3)).
+                          ToArray()));
+        }
+
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
+
+        mappings.Should().HaveCount(2);
+        mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 76, 0, 1, 8, 1, 1024, 3));
+        mappings[1].Should().Be(Mapping(0, FloppyMappingRegion.Overflow, 77, 77, 0, 1, 26, 1, 256, 1));
     }
 
     [Test]

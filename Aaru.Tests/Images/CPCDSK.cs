@@ -121,15 +121,15 @@ public class CPCDSK : BlockMediaImageTest
         {
             TestFile   = "3D Construction Kit (1991)(Domark)[Objects Disk].dsk.lz",
             MediaType  = MediaType.CompactFloppy,
-            Sectors    = 360,
+            Sectors    = 378,
             SectorSize = 512,
-            Md5        = "f4b7569def563e8cc7cb23ca34cea018",
+            Md5        = "e3c2019befbc811cf16a98021e864e33",
             Partitions =
             [
                 new BlockPartitionVolumes
                 {
                     Start  = 0,
-                    Length = 360
+                    Length = 378
                 }
             ]
         },
@@ -169,9 +169,9 @@ public class CPCDSK : BlockMediaImageTest
         {
             TestFile   = "CPM Plus v1.0 (1985)(Amstrad)(Disk 1 of 4)[a][CPM Version].dsk.lz",
             MediaType  = MediaType.CompactFloppy,
-            Sectors    = 359,
+            Sectors    = 360,
             SectorSize = 512,
-            Md5        = "a568e44f556661f9e4b7db01c126c676"
+            Md5        = "ec8f50be29c826f0c37041740f5b947b"
         },
         new()
         {
