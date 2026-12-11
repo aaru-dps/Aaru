@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System.Collections.Generic;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -41,11 +42,11 @@ namespace Aaru.Images;
 // TODO: Solve media types
 /// <inheritdoc />
 /// <summary>Implements reading Quasi88 disk images</summary>
-public sealed partial class D88 : IMediaImage
+public sealed partial class D88 : IFloppyImage, ITwinSectorsImage
 {
     const string MODULE_NAME = "D88 plugin";
     ImageInfo    _imageInfo;
-    List<byte[]> _sectorsData;
+    FloppyLayout _layout;
 
     // Old-style images have a 0x2A0 bytes header with 160 track table entries, new-style ones have 0x2B0 bytes
     // and 164 entries. The table is self-delimiting: it ends where the lowest track offset points, so entries

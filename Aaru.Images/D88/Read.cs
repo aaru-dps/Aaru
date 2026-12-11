@@ -37,6 +37,7 @@ using System.Text;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Structs;
 using Aaru.Decoders.Floppy;
 using Aaru.Helpers;
 using Aaru.Logging;
@@ -83,13 +84,14 @@ public sealed partial class D88
 
         AaruLogging.Debug(MODULE_NAME, "d88hdr.track_table entries = {0}", tableEntries);
 
-        List<int> trackOffsets = [];
+        // Offset of every track in the image, with its position in the track table: cylinder * 2 + head
+        List<(int index, int offset)> trackOffsets = [];
 
         for(var i = 0; i < tableEntries; i++)
         {
             int t = hdr.track_table[i];
 
-            if(t > 0) trackOffsets.Add(t);
+            if(t > 0) trackOffsets.Add((i, t));
 
             if(t < 0 || t >= stream.Length) return ErrorNumber.InvalidArgument;
         }
@@ -101,7 +103,7 @@ public sealed partial class D88
         if(trkCounter == 0) return ErrorNumber.InvalidArgument;
 
         hdrB = new byte[Marshal.SizeOf<SectorHeader>()];
-        stream.Seek(trackOffsets[0], SeekOrigin.Begin);
+        stream.Seek(trackOffsets[0].offset, SeekOrigin.Begin);
         stream.EnsureRead(hdrB, 0, hdrB.Length);
 
         SectorHeader sechdr = Marshal.ByteArrayToStructureLittleEndian<SectorHeader>(hdrB);
@@ -119,65 +121,122 @@ public sealed partial class D88
         short             spt      = sechdr.spt;
         IBMSectorSizeCode bps      = sechdr.n;
         var               allEqual = true;
-        _sectorsData = [];
+        var               sectors  = 0;
+
+        _layout = new FloppyLayout();
 
         for(var i = 0; i < trkCounter; i++)
         {
-            stream.Seek(trackOffsets[i], SeekOrigin.Begin);
-            stream.EnsureRead(hdrB, 0, hdrB.Length);
-            SortedDictionary<byte, byte[]> sectors = new();
+            (int index, int offset) = trackOffsets[i];
+            var cylinder = (ushort)(index / 2);
+            var head     = (byte)(index % 2);
 
+            stream.Seek(offset, SeekOrigin.Begin);
+            stream.EnsureRead(hdrB, 0, hdrB.Length);
             sechdr = Marshal.ByteArrayToStructureLittleEndian<SectorHeader>(hdrB);
 
-            if(sechdr.spt != spt || sechdr.n != bps)
+            // Every sector header repeats how many sectors the track has
+            short trackSectors = sechdr.spt;
+            var   encodings    = new HashSet<FloppyEncoding>();
+
+            _layout.AddTrack(new FloppyTrackInfo
             {
-                AaruLogging.Debug(MODULE_NAME,
-                                  Localization.Disk_tracks_are_not_same_size,
-                                  sechdr.spt,
-                                  spt,
-                                  sechdr.n,
-                                  bps,
-                                  i,
-                                  0);
+                Head  = head,
+                Track = cylinder
+            });
 
-                allEqual = false;
-            }
-
-            short  maxJ = sechdr.spt;
-            byte[] secB;
-
-            for(short j = 1; j < maxJ; j++)
+            // In the order they are stored, which is the order they were read in
+            for(short j = 0; j < trackSectors; j++)
             {
-                secB = new byte[sechdr.size_of_data];
+                if(j > 0)
+                {
+                    stream.EnsureRead(hdrB, 0, hdrB.Length);
+                    sechdr = Marshal.ByteArrayToStructureLittleEndian<SectorHeader>(hdrB);
+                }
+
+                if(sechdr.spt != spt || sechdr.n != bps)
+                {
+                    AaruLogging.Debug(MODULE_NAME,
+                                      Localization.Disk_tracks_are_not_same_size,
+                                      sechdr.spt,
+                                      spt,
+                                      sechdr.n,
+                                      bps,
+                                      i,
+                                      j,
+                                      sechdr.deleted_mark);
+
+                    allEqual = false;
+                }
+
+                var secB = new byte[sechdr.size_of_data < 0 ? 0 : sechdr.size_of_data];
                 stream.EnsureRead(secB, 0, secB.Length);
-                sectors[sechdr.r] = secB;
-                stream.EnsureRead(hdrB, 0, hdrB.Length);
 
-                sechdr = Marshal.ByteArrayToStructureLittleEndian<SectorHeader>(hdrB);
+                FloppyEncoding encoding = (sechdr.density & DensityType.Fm) != 0
+                                              ? FloppyEncoding.Fm
+                                              : FloppyEncoding.Mfm;
 
-                if(sechdr.spt == spt && sechdr.n == bps) continue;
+                encodings.Add(encoding);
 
-                AaruLogging.Debug(MODULE_NAME,
-                                  Localization.Disk_tracks_are_not_same_size,
-                                  sechdr.spt,
-                                  spt,
-                                  sechdr.n,
-                                  bps,
-                                  i,
-                                  j,
-                                  sechdr.deleted_mark);
+                FloppySectorFlags flags  = FloppySectorFlags.None;
+                SectorStatus      status = SectorStatus.Dumped;
 
-                allEqual = false;
+                if(sechdr.deleted_mark != 0 || sechdr.status == (byte)StatusType.Deleted)
+                    flags |= FloppySectorFlags.DeletedMark;
+
+                switch((StatusType)sechdr.status)
+                {
+                    case StatusType.IdError:
+                        flags  |= FloppySectorFlags.IdCrcError;
+                        status =  SectorStatus.Errored;
+
+                        break;
+                    case StatusType.DataError:
+                        flags  |= FloppySectorFlags.DataCrcError;
+                        status =  SectorStatus.Errored;
+
+                        break;
+                    case StatusType.AddressMarkNotFound:
+                        flags  |= FloppySectorFlags.NoIdField;
+                        status =  SectorStatus.Errored;
+
+                        break;
+                    case StatusType.DataMarkNotFound:
+                        flags |= FloppySectorFlags.NoDataField;
+
+                        break;
+                }
+
+                _layout.AddSector(head,
+                                  cylinder,
+                                  0,
+                                  new FloppySectorInfo
+                                  {
+                                      IdCylinder = sechdr.c,
+                                      IdHead     = sechdr.h,
+                                      IdSector   = sechdr.r,
+                                      IdSizeCode = (byte)sechdr.n,
+                                      Flags      = flags,
+                                      Encoding   = encoding,
+                                      Status     = status
+                                  },
+                                  secB.Length == 0 ? null : secB);
+
+                sectors++;
             }
 
-            secB = new byte[sechdr.size_of_data];
-            stream.EnsureRead(secB, 0, secB.Length);
-            sectors[sechdr.r] = secB;
-
-            foreach(KeyValuePair<byte, byte[]> kvp in sectors) _sectorsData.Add(kvp.Value);
+            _layout.AddTrack(new FloppyTrackInfo
+            {
+                Head     = head,
+                Track    = cylinder,
+                Encoding = encodings.Count == 1 ? encodings.First() : FloppyEncoding.Mixed
+            });
         }
 
-        AaruLogging.Debug(MODULE_NAME, Localization._0_sectors, _sectorsData.Count);
+        // Sectors whose IDs fit the geometry the tracks have get its addresses, any other an overflow address
+        _layout.Complete();
+
+        AaruLogging.Debug(MODULE_NAME, Localization._0_sectors, sectors);
 
         _imageInfo.MediaType = MediaType.Unknown;
 
@@ -252,10 +311,14 @@ public sealed partial class D88
         _imageInfo.CreationTime         = imageFilter.CreationTime;
         _imageInfo.LastModificationTime = imageFilter.LastWriteTime;
         _imageInfo.MediaTitle           = Path.GetFileNameWithoutExtension(imageFilter.Filename);
-        _imageInfo.Sectors              = (ulong)_sectorsData.Count;
+        _imageInfo.Sectors              = _layout.UserSectors;
+        _imageInfo.OverflowSectors      = (uint)_layout.OverflowSectors;
         _imageInfo.Comments             = StringHandlers.CToString(hdr.name, shiftjis);
         _imageInfo.MetadataMediaType    = MetadataMediaType.BlockMedia;
         _imageInfo.SectorSize           = (uint)(128 << (int)bps);
+
+        // Disks of other formats get the geometry the tracks have
+        (_imageInfo.Cylinders, _imageInfo.Heads, _imageInfo.SectorsPerTrack) = _layout.Geometry;
 
         switch(_imageInfo.MediaType)
         {
@@ -356,37 +419,13 @@ public sealed partial class D88
     }
 
     /// <inheritdoc />
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
-    {
-        sectorStatus = SectorStatus.Dumped;
-
-        return ReadSectors(sectorAddress, negative, 1, out buffer, out _);
-    }
+    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
+        _layout.ReadSector(sectorAddress, negative, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        var ms = new MemoryStream();
-        sectorStatus = new SectorStatus[length];
-        for(uint i = 0; i < length; i++) sectorStatus[i] = SectorStatus.Dumped;
-
-        for(var i = 0; i < length; i++)
-            ms.Write(_sectorsData[(int)sectorAddress + i], 0, _sectorsData[(int)sectorAddress + i].Length);
-
-        buffer = ms.ToArray();
-
-        return ErrorNumber.NoError;
-    }
+                                   out SectorStatus[] sectorStatus) =>
+        _layout.ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
 
 #endregion
 }
