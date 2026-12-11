@@ -357,4 +357,34 @@ public class FloppyLayoutTests
         layout.ReadSector(14, false, out byte[] data, out _);
         data.Should().Equal(Pattern(512, 14));
     }
+
+    [Test]
+    public void AppleSonyZonesAndTags()
+    {
+        var layout = new FloppyLayout();
+
+        layout.AddAppleSonyImage(2,
+                                 a => Pattern(512, (byte)a),
+                                 a => Pattern(512, (byte)a).Concat(Pattern(12, (byte)(a + 1))).ToArray(),
+                                 a => Pattern(12, (byte)(a + 1)));
+
+        layout.Complete();
+
+        layout.UserSectors.Should().Be(1600);
+        layout.FloppyMappings.Should().HaveCount(5);
+        layout.FloppyMappings[1].FirstLba.Should().Be(16 * 2 * 12);
+
+        // Cylinder 17, head 1: zone 1 (11 sectors), its third track
+        layout.GetFloppyTrackLayout(1, 17, 0, out FloppyTrackInfo info, out FloppySectorInfo[] sectors);
+        info.Encoding.Should().Be(FloppyEncoding.SonyGcr);
+        sectors.Should().HaveCount(11);
+        sectors[0].SectorAddress.Should().Be(384u + 3u * 11u);
+        sectors[0].IdFormat.Should().Be(0x22);
+        sectors[0].Flags.Should().Be(FloppySectorFlags.NoSizeCode);
+
+        layout.ReadFloppySectorLong(1, 17, 0, 0, out byte[] longSector, out _).Should().Be(ErrorNumber.NoError);
+        longSector.Should().HaveCount(524);
+        layout.ReadSectorTag(417, false, SectorTagType.AppleSonyTag, out byte[] tag).Should().Be(ErrorNumber.NoError);
+        tag.Should().Equal(Pattern(12, 418 & 0xFF));
+    }
 }

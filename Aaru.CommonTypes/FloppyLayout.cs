@@ -243,6 +243,91 @@ public sealed class FloppyLayout
     }
 
     /// <summary>
+    ///     Builds the layout of an Apple Sony GCR diskette (400K single-sided or 800K double-sided) stored linearly: five
+    ///     speed zones of 16 cylinders with 12, 11, 10, 9 and 8 sectors per track numbered from 0, one mapping each, and
+    ///     tracks whose sectors are in ID order with their data, long data and tag.
+    /// </summary>
+    /// <param name="heads">1 for 400K, 2 for 800K</param>
+    /// <param name="readSector">Reads the data of an address; <c>null</c> if the image does not have it</param>
+    /// <param name="readLong">Reads the data and tag of an address, if the image has tags; may be <c>null</c></param>
+    /// <param name="readTag">Reads the tag of an address, if the image has tags; may be <c>null</c></param>
+    /// <param name="tagType">Type of the tags</param>
+    public void AddAppleSonyImage(byte heads, Func<ulong, byte[]> readSector, Func<ulong, byte[]> readLong,
+                                  Func<ulong, byte[]> readTag, SectorTagType tagType = SectorTagType.AppleSonyTag)
+    {
+        var   mappings = new List<FloppyMapping>();
+        ulong firstLba = 0;
+
+        for(ushort zone = 0; zone < 5; zone++)
+        {
+            var spt = (ushort)(12 - zone);
+
+            mappings.Add(new FloppyMapping
+            {
+                FirstLba        = firstLba,
+                Region          = FloppyMappingRegion.User,
+                FirstCylinder   = (ushort)(zone * 16),
+                LastCylinder    = (ushort)(zone * 16 + 15),
+                FirstHead       = 0,
+                LastHead        = (byte)(heads - 1),
+                SectorsPerTrack = spt,
+                FirstSectorId   = 0,
+                SectorSize      = 512,
+                SizeCode        = 2,
+                Order           = FloppyTrackOrder.Interleaved
+            });
+
+            firstLba += 16u * heads * spt;
+        }
+
+        SetMappings(mappings);
+
+        // The format byte of the address field: 0x02 for single-sided, 0x22 for double-sided disks
+        byte  format  = heads == 1 ? (byte)0x02 : (byte)0x22;
+        ulong address = 0;
+
+        for(ushort cylinder = 0; cylinder < 80; cylinder++)
+        {
+            var spt = (ushort)(12 - cylinder / 16);
+
+            for(byte head = 0; head < heads; head++)
+            {
+                AddTrack(new FloppyTrackInfo
+                {
+                    Head     = head,
+                    Track    = cylinder,
+                    Encoding = FloppyEncoding.SonyGcr,
+                    Flags    = FloppyTrackFlags.Complete | FloppyTrackFlags.LogicalOrder
+                });
+
+                for(ushort sector = 0; sector < spt; sector++)
+                {
+                    byte[] data = readSector(address);
+                    byte[] tag  = data == null ? null : readTag?.Invoke(address);
+
+                    AddSector(head, cylinder, 0, new FloppySectorInfo
+                    {
+                        IdCylinder = cylinder,
+                        IdHead     = head,
+                        IdSector   = sector,
+                        IdSizeCode = 2,
+                        IdFormat   = format,
+                        Flags      = FloppySectorFlags.NoSizeCode,
+                        Status     = data == null ? SectorStatus.NotDumped : SectorStatus.Dumped
+                    }, data, data == null ? null : readLong?.Invoke(address), tag == null
+                                                                             ? null
+                                                                             : new Dictionary<SectorTagType, byte[]>
+                                                                             {
+                                                                                 [tagType] = tag
+                                                                             });
+
+                    address++;
+                }
+            }
+        }
+    }
+
+    /// <summary>
     ///     Physical order of the sectors of a track formatted with an interleave and rotated by a skew: each sector goes
     ///     interleave positions after the previous one, to the next free position when that one is taken.
     /// </summary>
