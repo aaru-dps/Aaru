@@ -6530,4 +6530,52 @@ Probadores:
     <data name="Unable_to_mount_filesystem_with_encoding_0_error_1" xml:space="preserve">
         <value>No se pudo montar el sistema de ficheros con la codificación {0}: {1}</value>
     </data>
+    <data name="FloppyEncoding_Unknown" xml:space="preserve">
+        <value>Desconocida</value>
+    </data>
+    <data name="FloppyEncoding_Fm" xml:space="preserve">
+        <value>FM</value>
+    </data>
+    <data name="FloppyEncoding_Mfm" xml:space="preserve">
+        <value>MFM</value>
+    </data>
+    <data name="FloppyEncoding_AmigaMfm" xml:space="preserve">
+        <value>MFM de Amiga</value>
+    </data>
+    <data name="FloppyEncoding_M2fmIntel" xml:space="preserve">
+        <value>M²FM de Intel</value>
+    </data>
+    <data name="FloppyEncoding_M2fmDec" xml:space="preserve">
+        <value>M²FM de DEC</value>
+    </data>
+    <data name="FloppyEncoding_AppleGcr53" xml:space="preserve">
+        <value>GCR 5 y 3 de Apple II</value>
+    </data>
+    <data name="FloppyEncoding_AppleGcr62" xml:space="preserve">
+        <value>GCR 6 y 2 de Apple II</value>
+    </data>
+    <data name="FloppyEncoding_SonyGcr" xml:space="preserve">
+        <value>GCR Sony de Apple</value>
+    </data>
+    <data name="FloppyEncoding_CommodoreGcr" xml:space="preserve">
+        <value>GCR de Commodore</value>
+    </data>
+    <data name="FloppyEncoding_VictorGcr" xml:space="preserve">
+        <value>GCR de Victor 9000</value>
+    </data>
+    <data name="FloppyEncoding_BrotherGcr" xml:space="preserve">
+        <value>GCR de Brother</value>
+    </data>
+    <data name="FloppyEncoding_EmuFm" xml:space="preserve">
+        <value>FM de E-mu</value>
+    </data>
+    <data name="FloppyEncoding_ArburgSys" xml:space="preserve">
+        <value>Sistema de Arburg</value>
+    </data>
+    <data name="FloppyEncoding_ArburgData" xml:space="preserve">
+        <value>Datos de Arburg</value>
+    </data>
+    <data name="FloppyEncoding_Mixed" xml:space="preserve">
+        <value>Mixta</value>
+    </data>
 </root>

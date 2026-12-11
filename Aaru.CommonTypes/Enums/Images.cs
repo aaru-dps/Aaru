@@ -159,7 +159,25 @@ public enum SectorTagType
     BluRaySectorEdc = 22,
     /// <summary>Apple's Widget sector tag, 20 bytes</summary>
     [Description("Widget sector tag")]
-    AppleWidgetTag = 23
+    AppleWidgetTag = 23,
+    /// <summary>Floppy data address mark as recorded (sync and mark), variable length</summary>
+    [Description("Data mark")]
+    FloppyDataMark = 24,
+    /// <summary>Floppy data field CRC or checksum as recorded, variable length</summary>
+    [Description("Data checksum")]
+    FloppyDataChecksum = 25,
+    /// <summary>Amiga sector label (operating system recovery information), 16 bytes</summary>
+    [Description("Amiga sector label")]
+    AmigaSectorLabel = 26,
+    /// <summary>Apple II DOS volume number of the address field, 1 byte</summary>
+    [Description("Apple II volume")]
+    AppleIIVolume = 27,
+    /// <summary>Commodore disk ID of the sector header, 2 bytes</summary>
+    [Description("Commodore disk ID")]
+    CommodoreDiskId = 28,
+    /// <summary>Floppy weak bits: one bit per bit of user data, set where reading it gives different values</summary>
+    [Description("Weak bit mask")]
+    FloppyWeakMask = 29
 }
 
 /// <summary>Metadata present for each media.</summary>

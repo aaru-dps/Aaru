@@ -6617,4 +6617,52 @@ Voulez-vous continuer ?</value>
     <data name="Unable_to_mount_filesystem_with_encoding_0_error_1" xml:space="preserve">
         <value>Impossible de monter le système de fichiers avec l'encodage {0} : {1}</value>
     </data>
+    <data name="FloppyEncoding_Unknown" xml:space="preserve">
+        <value>Inconnu</value>
+    </data>
+    <data name="FloppyEncoding_Fm" xml:space="preserve">
+        <value>FM</value>
+    </data>
+    <data name="FloppyEncoding_Mfm" xml:space="preserve">
+        <value>MFM</value>
+    </data>
+    <data name="FloppyEncoding_AmigaMfm" xml:space="preserve">
+        <value>MFM Amiga</value>
+    </data>
+    <data name="FloppyEncoding_M2fmIntel" xml:space="preserve">
+        <value>M²FM Intel</value>
+    </data>
+    <data name="FloppyEncoding_M2fmDec" xml:space="preserve">
+        <value>M²FM DEC</value>
+    </data>
+    <data name="FloppyEncoding_AppleGcr53" xml:space="preserve">
+        <value>GCR 5 et 3 Apple II</value>
+    </data>
+    <data name="FloppyEncoding_AppleGcr62" xml:space="preserve">
+        <value>GCR 6 et 2 Apple II</value>
+    </data>
+    <data name="FloppyEncoding_SonyGcr" xml:space="preserve">
+        <value>GCR Sony Apple</value>
+    </data>
+    <data name="FloppyEncoding_CommodoreGcr" xml:space="preserve">
+        <value>GCR Commodore</value>
+    </data>
+    <data name="FloppyEncoding_VictorGcr" xml:space="preserve">
+        <value>GCR Victor 9000</value>
+    </data>
+    <data name="FloppyEncoding_BrotherGcr" xml:space="preserve">
+        <value>GCR Brother</value>
+    </data>
+    <data name="FloppyEncoding_EmuFm" xml:space="preserve">
+        <value>FM E-mu</value>
+    </data>
+    <data name="FloppyEncoding_ArburgSys" xml:space="preserve">
+        <value>Système Arburg</value>
+    </data>
+    <data name="FloppyEncoding_ArburgData" xml:space="preserve">
+        <value>Données Arburg</value>
+    </data>
+    <data name="FloppyEncoding_Mixed" xml:space="preserve">
+        <value>Mixte</value>
+    </data>
 </root>

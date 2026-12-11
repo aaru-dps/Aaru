@@ -1,0 +1,194 @@
+﻿// /***************************************************************************
+// Aaru Data Preservation Suite
+// ----------------------------------------------------------------------------
+//
+// Filename       : Floppy.cs
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : Disc image plugins.
+//
+// --[ Description ] ----------------------------------------------------------
+//
+//     Defines enumerations of the physical layout of floppy tracks.
+//
+// --[ License ] --------------------------------------------------------------
+//
+//     Permission is hereby granted, free of charge, to any person obtaining a
+//     copy of this software and associated documentation files (the
+//     "Software"), to deal in the Software without restriction, including
+//     without limitation the rights to use, copy, modify, merge, publish,
+//     distribute, sublicense, and/or sell copies of the Software, and to
+//     permit persons to whom the Software is furnished to do so, subject to
+//     the following conditions:
+//
+//     The above copyright notice and this permission notice shall be included
+//     in all copies or substantial portions of the Software.
+//
+//     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+//     OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+//     MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+//     IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+//     CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+//     TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+//     SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+//
+// ----------------------------------------------------------------------------
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+
+using System;
+using Aaru.Localization;
+
+namespace Aaru.CommonTypes.Enums;
+
+/// <summary>How the bits of a floppy track are encoded. Same values as libaaruformat, stored in images.</summary>
+public enum FloppyEncoding : ushort
+{
+    /// <summary>Not identified, or a track written from sector data only</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_Unknown))]
+    Unknown = 0,
+    /// <summary>FM: IBM 3740 and every other FM format</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_Fm))]
+    Fm = 1,
+    /// <summary>MFM with A1 sync marks: IBM System 34, PC, Atari ST, MSX, PC-98, CP/M…</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_Mfm))]
+    Mfm = 2,
+    /// <summary>MFM cells with the Amiga odd and even sector layout</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_AmigaMfm))]
+    AmigaMfm = 3,
+    /// <summary>Intel MDS M²FM</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_M2fmIntel))]
+    M2fmIntel = 4,
+    /// <summary>DEC RX02: FM headers and M²FM data</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_M2fmDec))]
+    M2fmDec = 5,
+    /// <summary>Apple II 5-and-3 GCR, 13 sectors</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_AppleGcr53))]
+    AppleGcr53 = 6,
+    /// <summary>Apple II 6-and-2 GCR, 16 sectors</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_AppleGcr62))]
+    AppleGcr62 = 7,
+    /// <summary>Apple Sony GCR: Lisa and Macintosh</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_SonyGcr))]
+    SonyGcr = 8,
+    /// <summary>Commodore GCR</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_CommodoreGcr))]
+    CommodoreGcr = 9,
+    /// <summary>Victor 9000 GCR</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_VictorGcr))]
+    VictorGcr = 10,
+    /// <summary>Brother word processor GCR</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_BrotherGcr))]
+    BrotherGcr = 11,
+    /// <summary>E-mu FM</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_EmuFm))]
+    EmuFm = 12,
+    /// <summary>Arburg system tracks</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_ArburgSys))]
+    ArburgSys = 13,
+    /// <summary>Arburg data tracks</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_ArburgData))]
+    ArburgData = 14,
+    /// <summary>Several encodings in one track: each sector has its own</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_Mixed))]
+    Mixed = 15
+}
+
+/// <summary>Flags of a floppy track. Same values as libaaruformat, stored in images.</summary>
+[Flags]
+public enum FloppyTrackFlags : ushort
+{
+    /// <summary>No flags</summary>
+    None = 0,
+    /// <summary>Every sector of the track is listed: an absent one is missing, not undumped</summary>
+    Complete = 0x0001,
+    /// <summary>The track has no sectors at all</summary>
+    Unformatted = 0x0002,
+    /// <summary>Every sector is at its canonical address: none is a twin or in loose overflow</summary>
+    Mapped = 0x0004,
+    /// <summary>The track is longer than the nominal one</summary>
+    LongTrack = 0x0008,
+    /// <summary>The sectors are sorted by ID because their physical order is unknown</summary>
+    LogicalOrder = 0x0010,
+    /// <summary>Sectors are located by sector holes, not by address marks</summary>
+    HardSectored = 0x0020
+}
+
+/// <summary>Flags of a physical floppy sector. Same values as libaaruformat, stored in images.</summary>
+[Flags]
+public enum FloppySectorFlags : ushort
+{
+    /// <summary>No flags</summary>
+    None = 0,
+    /// <summary>Deleted data address mark</summary>
+    DeletedMark = 0x0001,
+    /// <summary>The CRC of the ID field is wrong</summary>
+    IdCrcError = 0x0002,
+    /// <summary>The CRC of the data field is wrong</summary>
+    DataCrcError = 0x0004,
+    /// <summary>An ID field with no data field after it</summary>
+    NoDataField = 0x0008,
+    /// <summary>A data field with no ID field before it</summary>
+    NoIdField = 0x0010,
+    /// <summary>The contents change between reads</summary>
+    Weak = 0x0020,
+    /// <summary>The cylinder or head of the ID differ from the physical track</summary>
+    IdMismatch = 0x0040,
+    /// <summary>The encoding's ID has no size code: the one stored is derived</summary>
+    NoSizeCode = 0x0080,
+    /// <summary>The data field runs through the index</summary>
+    DataWrapsIndex = 0x0100
+}
+
+/// <summary>Region whose addresses a floppy mapping produces</summary>
+public enum FloppyMappingRegion : byte
+{
+    /// <summary>User sectors, the ones read by sector address</summary>
+    User = 0,
+    /// <summary>The overflow area after the user sectors</summary>
+    Overflow = 1
+}
+
+/// <summary>Order in which a floppy mapping numbers its tracks</summary>
+public enum FloppyTrackOrder : byte
+{
+    /// <summary>Cylinder by cylinder, every head of a cylinder before the next one</summary>
+    Interleaved = 0,
+    /// <summary>Every cylinder of a head before the next head</summary>
+    SidesSequential = 1,
+    /// <summary>As SidesSequential, but odd heads run from the last cylinder down</summary>
+    SidesSerpentine = 2
+}
+
+/// <summary>Kind of address a physical floppy sector has</summary>
+public enum FloppyAddressKind : byte
+{
+    /// <summary>No address: the sector has no data field</summary>
+    None = 0,
+    /// <summary>A user sector</summary>
+    User = 1,
+    /// <summary>A sector in the overflow area</summary>
+    Overflow = 2,
+    /// <summary>A negative sector</summary>
+    Negative = 3
+}
+
+/// <summary>Helpers of <see cref="FloppyEncoding" /></summary>
+public static class FloppyEncodingExtensions
+{
+    /// <summary>Gets the coarse encoding <see cref="Geometry" /> keys its known geometries by</summary>
+    /// <param name="encoding">Floppy encoding</param>
+    /// <returns>The media encoding</returns>
+    public static MediaEncoding ToMediaEncoding(this FloppyEncoding encoding)
+    {
+        return encoding switch
+               {
+                   FloppyEncoding.Fm or FloppyEncoding.EmuFm                                    => MediaEncoding.FM,
+                   FloppyEncoding.Mfm or FloppyEncoding.AmigaMfm                                => MediaEncoding.MFM,
+                   FloppyEncoding.M2fmIntel or FloppyEncoding.M2fmDec                           => MediaEncoding.M2FM,
+                   FloppyEncoding.AppleGcr53 or FloppyEncoding.AppleGcr62 or FloppyEncoding.SonyGcr => MediaEncoding.AppleGCR,
+                   FloppyEncoding.CommodoreGcr                                                  => MediaEncoding.CommodoreGCR,
+                   _                                                                            => MediaEncoding.Unknown
+               };
+    }
+}

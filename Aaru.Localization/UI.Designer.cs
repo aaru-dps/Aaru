@@ -13067,5 +13067,101 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Unable_to_mount_filesystem_with_encoding_0_error_1", resourceCulture);
             }
         }
+
+        public static string FloppyEncoding_Unknown {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_Unknown", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_Fm {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_Fm", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_Mfm {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_Mfm", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_AmigaMfm {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_AmigaMfm", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_M2fmIntel {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_M2fmIntel", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_M2fmDec {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_M2fmDec", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_AppleGcr53 {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_AppleGcr53", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_AppleGcr62 {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_AppleGcr62", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_SonyGcr {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_SonyGcr", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_CommodoreGcr {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_CommodoreGcr", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_VictorGcr {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_VictorGcr", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_BrotherGcr {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_BrotherGcr", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_EmuFm {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_EmuFm", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_ArburgSys {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_ArburgSys", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_ArburgData {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_ArburgData", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_Mixed {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_Mixed", resourceCulture);
+            }
+        }
     }
 }
