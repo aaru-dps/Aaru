@@ -13163,5 +13163,23 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("FloppyEncoding_Mixed", resourceCulture);
             }
         }
+
+        public static string Read_only_floppy_image_formats_0 {
+            get {
+                return ResourceManager.GetString("Read_only_floppy_image_formats_0", resourceCulture);
+            }
+        }
+
+        public static string Read_write_floppy_image_formats_0 {
+            get {
+                return ResourceManager.GetString("Read_write_floppy_image_formats_0", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_image_format {
+            get {
+                return ResourceManager.GetString("Title_Floppy_image_format", resourceCulture);
+            }
+        }
     }
 }

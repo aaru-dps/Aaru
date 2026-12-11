@@ -6665,4 +6665,13 @@ Do you want to continue?</value>
     <data name="FloppyEncoding_Mixed" xml:space="preserve">
         <value>Mixed</value>
     </data>
+    <data name="Read_only_floppy_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Read-only floppy image formats ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Read_write_floppy_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Read/write floppy image formats ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Title_Floppy_image_format" xml:space="preserve">
+        <value>[slateblue1]Floppy image format[/]</value>
+    </data>
 </root>

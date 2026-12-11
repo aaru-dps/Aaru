@@ -6663,4 +6663,13 @@ Möchten Sie fortfahren?</value>
     <data name="FloppyEncoding_Mixed" xml:space="preserve">
         <value>Gemischt</value>
     </data>
+    <data name="Read_only_floppy_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Schreibgeschützte Diskettenabbildformate ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Read_write_floppy_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Diskettenabbildformate zum Lesen und Schreiben ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Title_Floppy_image_format" xml:space="preserve">
+        <value>[slateblue1]Diskettenabbildformat[/]</value>
+    </data>
 </root>

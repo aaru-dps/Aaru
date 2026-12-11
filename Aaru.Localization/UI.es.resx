@@ -6578,4 +6578,13 @@ Probadores:
     <data name="FloppyEncoding_Mixed" xml:space="preserve">
         <value>Mixta</value>
     </data>
+    <data name="Read_only_floppy_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Formatos de imagen de disquete de sólo lectura ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Read_write_floppy_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Formatos de imagen de disquete de lectura y escritura ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Title_Floppy_image_format" xml:space="preserve">
+        <value>[slateblue1]Formato de imagen de disquete[/]</value>
+    </data>
 </root>
