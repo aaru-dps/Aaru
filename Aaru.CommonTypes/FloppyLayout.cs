@@ -79,6 +79,9 @@ public sealed class FloppyLayout
     /// <summary>Sector skew tables, by number (from 1), that mappings name to give each sector ID its position</summary>
     public IReadOnlyDictionary<byte, ushort[]> FloppySkewTables => _skewTables;
 
+    /// <summary>Entry of a sector skew table for a sector ID the format does not have</summary>
+    public const ushort SKEW_NO_SECTOR = 0xFFFF;
+
     /// <summary>Tracks sorted by head, track and subtrack</summary>
     public IReadOnlyList<FloppyTrackInfo> FloppyTracks => _sorted.Select(static t => t.Info).ToArray();
 
@@ -367,25 +370,39 @@ public sealed class FloppyLayout
     ///     the mappings that name them.
     /// </summary>
     /// <param name="table">Table number, from 1</param>
-    /// <param name="entries">Positions, a permutation of 0 to entries - 1</param>
+    /// <param name="entries">
+    ///     Positions, or <see cref="SKEW_NO_SECTOR" /> for a sector ID the format does not have; the positions are a
+    ///     permutation of 0 to their number - 1
+    /// </param>
     /// <exception cref="ArgumentException">The table is not valid</exception>
     public void SetSkewTable(byte table, ushort[] entries)
     {
         CheckNotCompleted();
 
-        if(table == 0 || entries == null || entries.Length is 0 or > ushort.MaxValue || !IsPermutation(entries))
+        if(table == 0 || entries == null || entries.Length > ushort.MaxValue || !IsValidSkewTable(entries))
             throw new ArgumentException("Invalid floppy skew table", nameof(entries));
 
         _skewTables[table] = (ushort[])entries.Clone();
     }
 
-    static bool IsPermutation(ushort[] entries)
+    /// <summary>Positions of a skew table: its entries that are not <see cref="SKEW_NO_SECTOR" /></summary>
+    /// <param name="entries">The table</param>
+    /// <returns>Number of positions</returns>
+    public static int SkewPositions(ushort[] entries) => entries?.Count(static e => e != SKEW_NO_SECTOR) ?? 0;
+
+    static bool IsValidSkewTable(ushort[] entries)
     {
-        bool[] seen = new bool[entries.Length];
+        int positions = SkewPositions(entries);
+
+        if(positions == 0) return false;
+
+        bool[] seen = new bool[positions];
 
         foreach(ushort entry in entries)
         {
-            if(entry >= entries.Length || seen[entry]) return false;
+            if(entry == SKEW_NO_SECTOR) continue;
+
+            if(entry >= positions || seen[entry]) return false;
 
             seen[entry] = true;
         }
@@ -420,9 +437,14 @@ public sealed class FloppyLayout
                           ToArray();
 
         if(!_mappingsSet)
+        {
             _mappings = InferMappings(_sorted.Select(static t => (t.Info, t.Sectors.Select(static s => s.Info).ToArray())).
-                                              ToList()).
+                                              ToList(),
+                                      out IReadOnlyDictionary<byte, ushort[]> inferredTables).
                 ToList();
+
+            foreach(KeyValuePair<byte, ushort[]> table in inferredTables) _skewTables[table.Key] = table.Value;
+        }
 
         ValidateMappings(_mappings, out ulong userEnd, out ulong mappedOverflow, out bool hasUser, _skewTables);
 
@@ -524,10 +546,13 @@ public sealed class FloppyLayout
         address = 0;
 
         if(track.SubTrack != 0 || (sector.Flags & FloppySectorFlags.NoIdField) != 0) return false;
-        if(sector.IdCylinder != track.Track || sector.IdHead != track.Head) return false;
 
         foreach(FloppyMapping mapping in _mappings)
         {
+            // The ID's cylinder and head must be the physical ones, unless the mapping does not check them
+            if((mapping.Flags & FloppyMappingFlags.AnyIdCylinder) == 0 && sector.IdCylinder != track.Track) continue;
+            if((mapping.Flags & FloppyMappingFlags.AnyIdHead)     == 0 && sector.IdHead     != track.Head) continue;
+
             _skewTables.TryGetValue(mapping.SkewTable, out ushort[] skew);
 
             if(!MappingAddress(mapping, skew, track.Head, track.Track, sector.IdSector, out ulong relative)) continue;
@@ -569,7 +594,17 @@ public sealed class FloppyLayout
 
         if(track < mapping.FirstCylinder || track > mapping.LastCylinder) return false;
         if(head < mapping.FirstHead || head > mapping.LastHead) return false;
-        if(idSector < mapping.FirstSectorId || idSector >= mapping.FirstSectorId + mapping.SectorsPerTrack) return false;
+        // Sector IDs a mapping covers: one per sector, or one per entry of its skew table, gaps included
+        int ids = skew?.Length ?? mapping.SectorsPerTrack;
+
+        if(idSector < mapping.FirstSectorId || idSector >= mapping.FirstSectorId + ids) return false;
+
+        int index = idSector - mapping.FirstSectorId;
+
+        // A skew table gives the position in the track of each sector ID, if the format has it
+        ulong position = skew != null ? skew[index] : (ulong)index;
+
+        if(position == SKEW_NO_SECTOR) return false;
 
         ulong cylinders = (ulong)(mapping.LastCylinder - mapping.FirstCylinder + 1);
         ulong heads     = (ulong)(mapping.LastHead     - mapping.FirstHead     + 1);
@@ -584,10 +619,7 @@ public sealed class FloppyLayout
                             _ => cylinder * heads + side
                         };
 
-        int index = idSector - mapping.FirstSectorId;
-
-        // A skew table gives the position in the track of each sector ID
-        address = mapping.FirstLba + ordinal * mapping.SectorsPerTrack + (skew != null ? skew[index] : (ulong)index);
+        address = mapping.FirstLba + ordinal * mapping.SectorsPerTrack + position;
 
         return true;
     }
@@ -621,25 +653,31 @@ public sealed class FloppyLayout
             if(m.FirstSectorId + m.SectorsPerTrack - 1 > 0xFFFF) return false;
             if(m.Region > FloppyMappingRegion.Overflow || m.Order > FloppyTrackOrder.SidesSerpentine) return false;
             if(m.SizeCode > 7) return false;
+            if((m.Flags & ~(FloppyMappingFlags.AnyIdCylinder | FloppyMappingFlags.AnyIdHead)) != 0) return false;
             if(m.FirstLba > ulong.MaxValue - MappingSectors(m)) return false;
 
-            // A skew table must exist and have a position for every sector ID of the mapping
+            // A skew table must exist, have a position for every sector of the mapping, and its last ID fit in 16 bits
             if(m.SkewTable != 0 &&
                (skewTables == null                                       ||
                 !skewTables.TryGetValue(m.SkewTable, out ushort[] skew) ||
-                skew.Length != m.SectorsPerTrack))
+                SkewPositions(skew)            != m.SectorsPerTrack       ||
+                m.FirstSectorId + skew.Length - 1 > 0xFFFF))
                 return false;
 
             for(int j = 0; j < i; j++)
             {
                 FloppyMapping o = mappings[j];
 
-                if(m.FirstCylinder <= o.LastCylinder                           &&
-                   o.FirstCylinder <= m.LastCylinder                           &&
-                   m.FirstHead     <= o.LastHead                               &&
-                   o.FirstHead     <= m.LastHead                               &&
-                   m.FirstSectorId <= o.FirstSectorId + o.SectorsPerTrack - 1 &&
-                   o.FirstSectorId <= m.FirstSectorId + m.SectorsPerTrack - 1)
+                // The sector IDs a mapping spans: its skew table's entries, gaps included
+                int idsM = IdSpan(m, skewTables);
+                int idsO = IdSpan(o, skewTables);
+
+                if(m.FirstCylinder <= o.LastCylinder           &&
+                   o.FirstCylinder <= m.LastCylinder           &&
+                   m.FirstHead     <= o.LastHead               &&
+                   o.FirstHead     <= m.LastHead               &&
+                   m.FirstSectorId <= o.FirstSectorId + idsO - 1 &&
+                   o.FirstSectorId <= m.FirstSectorId + idsM - 1)
                     return false;
             }
         }
@@ -679,6 +717,11 @@ public sealed class FloppyLayout
         return true;
     }
 
+    static int IdSpan(FloppyMapping mapping, IReadOnlyDictionary<byte, ushort[]> skewTables) =>
+        mapping.SkewTable != 0 && skewTables != null && skewTables.TryGetValue(mapping.SkewTable, out ushort[] skew)
+            ? skew.Length
+            : mapping.SectorsPerTrack;
+
     /// <summary>
     ///     Most cylinders a disk is formatted with past its geometry, as fdformat does up to 84 cylinders of an 80
     ///     cylinder disk. Disks with more are of another geometry, not over-formatted.
@@ -689,45 +732,75 @@ public sealed class FloppyLayout
     ///     Infers address mappings from the sectors of the tracks, as every plugin and the dumper do:
     ///     <list type="number">
     ///         <item>
-    ///             The signature of a track of subtrack 0 is the span of the sector IDs of its sectors that have a data
-    ///             field and an ID with the physical cylinder and head, and their most common size code and data length.
+    ///             The signature of a track of subtrack 0 is the sector IDs of its sectors that have a data field and an
+    ///             ID with the physical cylinder and head, or all of them the same other head, and their most common size
+    ///             code and data length. IDs that leave a few gaps give a skew table with holes; scattered ones, no
+    ///             signature.
     ///         </item>
     ///         <item>
     ///             A zone is the longest run of cylinders whose heads all have the same signature; a track with no
     ///             signature does not break it, and a cylinder whose heads disagree gives one zone per head.
     ///         </item>
     ///         <item>
-    ///             Each zone is a user mapping, unless the first zone runs at most
+    ///             Each zone is a user mapping, that does not check the ID head if a track of it records the other one,
+    ///             unless the first zone runs at most
     ///             <see cref="MAX_OVERFORMATTED_CYLINDERS" /> cylinders past a known geometry, as an over-formatted disk:
     ///             then the user sectors end with that geometry, and the cylinders after it are overflow mappings.
     ///         </item>
     ///     </list>
     /// </summary>
     /// <param name="tracks">Every track and its sectors in physical order</param>
+    /// <param name="skewTables">The skew tables the mappings name</param>
     /// <returns>The mappings</returns>
-    public static FloppyMapping[] InferMappings(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors)> tracks)
+    public static FloppyMapping[] InferMappings(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors)> tracks,
+                                                out IReadOnlyDictionary<byte, ushort[]> skewTables)
     {
         var signatures = new Dictionary<(ushort cylinder, uint head), Signature>();
+
+        // Tracks whose IDs all record the other head
+        var otherHead = new HashSet<(ushort cylinder, uint head)>();
+        var tables    = new Dictionary<byte, ushort[]>();
+
+        skewTables = tables;
 
         foreach((FloppyTrackInfo track, FloppySectorInfo[] sectors) in tracks)
         {
             if(track.SubTrack != 0 || track.Head > byte.MaxValue) continue;
 
-            FloppySectorInfo[] usable = sectors.Where(s => (s.Flags & (FloppySectorFlags.NoDataField |
-                                                                       FloppySectorFlags.NoIdField)) ==
-                                                           0                       &&
-                                                           s.IdCylinder == track.Track &&
-                                                           s.IdHead     == track.Head).
-                                                ToArray();
+            FloppySectorInfo[] onCylinder = sectors.Where(s => (s.Flags & (FloppySectorFlags.NoDataField |
+                                                                           FloppySectorFlags.NoIdField)) ==
+                                                               0 &&
+                                                               s.IdCylinder == track.Track).
+                                                    ToArray();
+
+            FloppySectorInfo[] usable = onCylinder.Where(s => s.IdHead == track.Head).ToArray();
+
+            // Some systems record the same head on both sides, or swap them: a track whose IDs all say one other head
+            if(usable.Length == 0 && onCylinder.Length > 0 && onCylinder.All(s => s.IdHead == onCylinder[0].IdHead))
+            {
+                usable = onCylinder;
+                otherHead.Add((track.Track, track.Head));
+            }
 
             if(usable.Length == 0) continue;
 
-            ushort first = usable.Min(static s => s.IdSector);
-            ushort last  = usable.Max(static s => s.IdSector);
+            ushort   first = usable.Min(static s => s.IdSector);
+            ushort   last  = usable.Max(static s => s.IdSector);
+            ushort[] ids   = usable.Select(static s => s.IdSector).Distinct().Order().ToArray();
+            string   skew  = null;
 
-            // Only a track whose IDs leave no gap gives a geometry: one with scattered IDs, as a copy protection or a
-            // track read only in part, would give a geometry of mostly missing sectors
-            if(usable.Select(static s => s.IdSector).Distinct().Count() != last - first + 1) continue;
+            // A track whose IDs leave gaps gives a skew table with holes, if they are few: one with scattered IDs, as
+            // a copy protection or a track read only in part, would give a geometry of mostly missing sectors
+            if(ids.Length != last - first + 1)
+            {
+                if(last - first + 1 > 2 * ids.Length) continue;
+
+                ushort[] table = Enumerable.Repeat(SKEW_NO_SECTOR, last - first + 1).ToArray();
+
+                for(int i = 0; i < ids.Length; i++) table[ids[i] - first] = (ushort)i;
+
+                skew = string.Join(",", table);
+            }
 
             byte sizeCode = usable.GroupBy(static s => s.IdSizeCode).OrderByDescending(static g => g.Count()).First().Key;
 
@@ -739,7 +812,7 @@ public sealed class FloppyLayout
 
             if(size == 0) size = 128u << Math.Min(sizeCode, (byte)7);
 
-            signatures[(track.Track, track.Head)] = new Signature(first, (ushort)(last - first + 1), sizeCode, size);
+            signatures[(track.Track, track.Head)] = new Signature(first, (ushort)ids.Length, sizeCode, size, skew);
         }
 
         var mappings = new List<FloppyMapping>();
@@ -839,6 +912,53 @@ public sealed class FloppyLayout
         }
 
         ulong overflowLba = 0;
+        var   tableKeys   = new Dictionary<string, byte>();
+        var   tooMany     = false;
+
+        // A mapping does not check the ID head if a track it covers records the other head
+        FloppyMappingFlags ZoneFlags(ushort first, ushort last, byte firstHead, byte lastHeadOfZone) =>
+            otherHead.Any(t => t.cylinder >= first && t.cylinder <= last && t.head >= firstHead && t.head <= lastHeadOfZone)
+                ? FloppyMappingFlags.AnyIdHead
+                : FloppyMappingFlags.None;
+
+        // The skew table a zone's gaps need, the same one for the same gaps
+        byte TableOf(Signature signature)
+        {
+            if(signature.Skew == null) return 0;
+
+            if(tableKeys.TryGetValue(signature.Skew, out byte number)) return number;
+
+            if(tableKeys.Count == 255)
+            {
+                tooMany = true;
+
+                return 0;
+            }
+
+            number = (byte)(tableKeys.Count + 1);
+            tableKeys[signature.Skew] = number;
+            tables[number]            = signature.Skew.Split(',').Select(ushort.Parse).ToArray();
+
+            return number;
+        }
+
+        FloppyMapping MakeMapping(ulong firstLba, FloppyMappingRegion region, ushort firstCylinder, ushort lastCylinder,
+                                  byte  firstHead, byte lastHead, Signature signature) => new()
+        {
+            FirstLba        = firstLba,
+            Region          = region,
+            FirstCylinder   = firstCylinder,
+            LastCylinder    = lastCylinder,
+            FirstHead       = firstHead,
+            LastHead        = lastHead,
+            SectorsPerTrack = signature.Count,
+            FirstSectorId   = signature.FirstId,
+            SectorSize      = signature.SectorSize,
+            SizeCode        = Math.Min(signature.SizeCode, (byte)7),
+            Order           = FloppyTrackOrder.Interleaved,
+            SkewTable       = TableOf(signature),
+            Flags           = ZoneFlags(firstCylinder, lastCylinder, firstHead, lastHead)
+        };
 
         for(int z = 0; z < zones.Count; z++)
         {
@@ -872,25 +992,12 @@ public sealed class FloppyLayout
                 nextLba += MappingSectors(mapping);
         }
 
-        return mappings.Count > 255 ? [] : mappings.ToArray();
-    }
+        if(mappings.Count <= 255 && !tooMany) return mappings.ToArray();
 
-    static FloppyMapping MakeMapping(ulong     firstLba, FloppyMappingRegion region, ushort firstCylinder,
-                                     ushort    lastCylinder, byte firstHead, byte lastHead,
-                                     Signature signature) => new()
-    {
-        FirstLba        = firstLba,
-        Region          = region,
-        FirstCylinder   = firstCylinder,
-        LastCylinder    = lastCylinder,
-        FirstHead       = firstHead,
-        LastHead        = lastHead,
-        SectorsPerTrack = signature.Count,
-        FirstSectorId   = signature.FirstId,
-        SectorSize      = signature.SectorSize,
-        SizeCode        = Math.Min(signature.SizeCode, (byte)7),
-        Order           = FloppyTrackOrder.Interleaved
-    };
+        tables.Clear();
+
+        return [];
+    }
 
 #endregion
 
@@ -1280,7 +1387,8 @@ public sealed class FloppyLayout
         public List<SectorEntry> Sectors;
     }
 
-    sealed record Signature(ushort FirstId, ushort Count, byte SizeCode, uint SectorSize);
+    /// <summary>Geometry of a track: its first sector ID, sectors, size and, if its IDs leave gaps, its skew table</summary>
+    sealed record Signature(ushort FirstId, ushort Count, byte SizeCode, uint SectorSize, string Skew);
 
 #endregion
 }

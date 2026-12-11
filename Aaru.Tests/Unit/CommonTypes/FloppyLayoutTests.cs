@@ -241,7 +241,7 @@ public class FloppyLayoutTests
             }, sectors));
         }
 
-        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks);
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
 
         mappings.Should().HaveCount(2);
         mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 1, 18, 1));
@@ -264,7 +264,7 @@ public class FloppyLayoutTests
             }, Enumerable.Range(1, 16).Select(r => Sector(cylinder, head, (ushort)r, 1)).ToArray()));
         }
 
-        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks);
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
 
         mappings.Should().HaveCount(1);
         mappings[0].Region.Should().Be(FloppyMappingRegion.User);
@@ -291,7 +291,56 @@ public class FloppyLayoutTests
             }, ids.Select(r => Sector(cylinder, head, (ushort)r)).ToArray()));
         }
 
-        FloppyLayout.InferMappings(tracks).Should().BeEmpty();
+        FloppyLayout.InferMappings(tracks, out _).Should().BeEmpty();
+    }
+
+    [Test]
+    public void InfersMappingsNotCheckingTheIdHead()
+    {
+        // Side 1 records head 0 in its IDs, as some systems do
+        var layout = new FloppyLayout();
+
+        for(ushort cylinder = 0; cylinder < 40; cylinder++)
+        for(byte head = 0; head < 2; head++)
+        for(ushort id = 1; id <= 9; id++)
+            layout.AddSector(head, cylinder, 0, Sector(cylinder, 0, id), Pattern(512, (byte)(cylinder + head * 64 + id)));
+
+        layout.Complete();
+
+        layout.FloppyMappings.Should().HaveCount(1);
+        layout.FloppyMappings[0].Flags.Should().Be(FloppyMappingFlags.AnyIdHead);
+        layout.UserSectors.Should().Be(720);
+        layout.OverflowSectors.Should().Be(0);
+
+        layout.ReadSector((3 * 2 + 1) * 9 + 4, false, out byte[] data, out _);
+        data.Should().Equal(Pattern(512, 3 + 64 + 5));
+    }
+
+    [Test]
+    public void InfersSkewTablesWithHolesForGapsInTheIds()
+    {
+        // Five sectors of 1024 bytes with IDs 1 to 4 and 9
+        ushort[] ids    = [1, 2, 3, 4, 9];
+        var      layout = new FloppyLayout();
+
+        for(ushort cylinder = 0; cylinder < 80; cylinder++)
+        for(byte head = 0; head < 2; head++)
+            foreach(ushort id in ids)
+                layout.AddSector(head, cylinder, 0, Sector(cylinder, head, id, 3), Pattern(1024, (byte)(cylinder + id)));
+
+        layout.Complete();
+
+        layout.FloppyMappings.Should().HaveCount(1);
+        layout.FloppyMappings[0].SectorsPerTrack.Should().Be(5);
+        layout.FloppyMappings[0].SkewTable.Should().Be(1);
+
+        const ushort hole = FloppyLayout.SKEW_NO_SECTOR;
+        layout.FloppySkewTables[1].Should().Equal(0, 1, 2, 3, hole, hole, hole, hole, 4);
+        layout.UserSectors.Should().Be(800);
+        layout.OverflowSectors.Should().Be(0);
+
+        layout.ReadSector(10 * 2 * 5 + 4, false, out byte[] data, out _);
+        data.Should().Equal(Pattern(1024, 10 + 9));
     }
 
     [Test]
@@ -320,7 +369,7 @@ public class FloppyLayoutTests
             }, sectors));
         }
 
-        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks);
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
 
         mappings.Should().HaveCount(3);
         mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 0, 0, 0, 19, 1));

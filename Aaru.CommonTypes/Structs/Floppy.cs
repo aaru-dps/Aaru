@@ -87,7 +87,8 @@ public struct FloppyMapping
     ///     for none
     /// </summary>
     public byte SkewTable;
-    byte _reserved1;
+    /// <summary>ID fields of the sectors the mapping does not check</summary>
+    public FloppyMappingFlags Flags;
     byte _reserved2;
     byte _reserved3;
     byte _reserved4;

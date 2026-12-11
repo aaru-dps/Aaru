@@ -160,6 +160,22 @@ public enum FloppyTrackOrder : byte
     SidesSerpentine = 2
 }
 
+/// <summary>
+///     How a floppy mapping matches the ID fields of the sectors it covers: their ID cylinder and head must be their
+///     physical track and head, unless a flag says otherwise, as some systems record the same head on both sides or swap
+///     them
+/// </summary>
+[Flags]
+public enum FloppyMappingFlags : byte
+{
+    /// <summary>ID cylinder and head must be the physical ones</summary>
+    None = 0x00,
+    /// <summary>The ID cylinder is not checked</summary>
+    AnyIdCylinder = 0x01,
+    /// <summary>The ID head is not checked</summary>
+    AnyIdHead = 0x02
+}
+
 /// <summary>Kind of address a physical floppy sector has</summary>
 public enum FloppyAddressKind : byte
 {
