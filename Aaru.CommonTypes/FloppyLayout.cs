@@ -172,10 +172,16 @@ public sealed class FloppyLayout
     /// <param name="encoding">Encoding of the tracks</param>
     /// <param name="dataRateKbps">Data rate of the tracks in kbit/s, 0 if unknown</param>
     /// <param name="readSector">Reads the data of an address; <c>null</c> if the image does not have it</param>
+    /// <param name="interleave">
+    ///     Interleave the disk was formatted with, if the image says: sectors are then listed in the physical order it
+    ///     gives, instead of in ID order. 0 or 1 is no interleave.
+    /// </param>
+    /// <param name="skew">Sectors each track is rotated by from the previous one, if the image says</param>
     public void AddLinearImage(ushort cylinders, byte heads, ushort sectorsPerTrack, ushort firstSectorId,
                                uint sectorSize, FloppyEncoding encoding, ushort dataRateKbps,
-                               Func<ulong, byte[]> readSector)
+                               Func<ulong, byte[]> readSector, byte interleave = 0, byte skew = 0)
     {
+        bool physicalOrder = interleave > 1 || skew > 0;
         byte sizeCode = 0;
 
         while(sizeCode < 7 && 128u << sizeCode < sectorSize) sizeCode++;
@@ -198,6 +204,7 @@ public sealed class FloppyLayout
         ]);
 
         ulong address = 0;
+        int   ordinal = 0;
 
         for(ushort cylinder = 0; cylinder < cylinders; cylinder++)
         {
@@ -205,16 +212,22 @@ public sealed class FloppyLayout
             {
                 AddTrack(new FloppyTrackInfo
                 {
-                    Head         = head,
-                    Track        = cylinder,
-                    Encoding     = encoding,
-                    Flags        = FloppyTrackFlags.Complete | FloppyTrackFlags.LogicalOrder,
+                    Head     = head,
+                    Track    = cylinder,
+                    Encoding = encoding,
+                    Flags = physicalOrder
+                                ? FloppyTrackFlags.Complete
+                                : FloppyTrackFlags.Complete | FloppyTrackFlags.LogicalOrder,
                     DataRateKbps = dataRateKbps
                 });
 
-                for(ushort sector = 0; sector < sectorsPerTrack; sector++)
+                ushort[] order        = PhysicalOrder(sectorsPerTrack, interleave, skew * ordinal++);
+                ulong    trackAddress = address;
+                address += sectorsPerTrack;
+
+                foreach(ushort sector in order)
                 {
-                    byte[] data = readSector(address++);
+                    byte[] data = readSector(trackAddress + sector);
 
                     AddSector(head, cylinder, 0, new FloppySectorInfo
                     {
@@ -227,6 +240,36 @@ public sealed class FloppyLayout
                 }
             }
         }
+    }
+
+    /// <summary>
+    ///     Physical order of the sectors of a track formatted with an interleave and rotated by a skew: each sector goes
+    ///     interleave positions after the previous one, to the next free position when that one is taken.
+    /// </summary>
+    /// <param name="sectorsPerTrack">Sectors per track</param>
+    /// <param name="interleave">Interleave, 0 or 1 for none</param>
+    /// <param name="skew">Positions the first sector is rotated by</param>
+    /// <returns>Sector index (0-based, in ID order) at each physical position</returns>
+    public static ushort[] PhysicalOrder(ushort sectorsPerTrack, byte interleave, int skew)
+    {
+        var order = new ushort[sectorsPerTrack];
+
+        if(sectorsPerTrack == 0) return order;
+
+        bool[] taken    = new bool[sectorsPerTrack];
+        int    step     = interleave < 1 ? 1 : interleave;
+        int    position = skew % sectorsPerTrack;
+
+        for(ushort sector = 0; sector < sectorsPerTrack; sector++)
+        {
+            while(taken[position]) position = (position + 1) % sectorsPerTrack;
+
+            taken[position] = true;
+            order[position] = sector;
+            position        = (position + step) % sectorsPerTrack;
+        }
+
+        return order;
     }
 
     /// <summary>Sets the address mappings. Without them, <see cref="Complete" /> infers them.</summary>

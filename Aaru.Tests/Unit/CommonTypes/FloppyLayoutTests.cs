@@ -336,4 +336,25 @@ public class FloppyLayoutTests
         sectors.Select(static s => s.IdSector).Should().Equal(1, 2, 3, 4, 5, 6, 7, 8, 9);
         sectors[0].SectorAddress.Should().Be(3 * 9);
     }
+
+    [Test]
+    public void InterleaveAndSkewGivePhysicalOrder()
+    {
+        FloppyLayout.PhysicalOrder(9, 1, 0).Should().Equal(0, 1, 2, 3, 4, 5, 6, 7, 8);
+        FloppyLayout.PhysicalOrder(9, 2, 0).Should().Equal(0, 5, 1, 6, 2, 7, 3, 8, 4);
+        FloppyLayout.PhysicalOrder(9, 1, 2).Should().Equal(7, 8, 0, 1, 2, 3, 4, 5, 6);
+
+        var layout = new FloppyLayout();
+        layout.AddLinearImage(2, 1, 9, 1, 512, FloppyEncoding.Mfm, 250, a => Pattern(512, (byte)a), 2);
+        layout.Complete();
+
+        layout.GetFloppyTrackLayout(0, 1, 0, out FloppyTrackInfo info, out FloppySectorInfo[] sectors);
+        info.Flags.Should().HaveFlag(FloppyTrackFlags.Complete).And.NotHaveFlag(FloppyTrackFlags.LogicalOrder);
+        sectors.Select(static s => s.IdSector).Should().Equal(1, 6, 2, 7, 3, 8, 4, 9, 5);
+        sectors.Select(static s => s.SectorAddress).Should().Equal(9ul, 14, 10, 15, 11, 16, 12, 17, 13);
+
+        // Addresses still follow the IDs
+        layout.ReadSector(14, false, out byte[] data, out _);
+        data.Should().Equal(Pattern(512, 14));
+    }
 }
