@@ -6650,4 +6650,19 @@ Probadores:
     <data name="Floppy_track_0_of_head_1_only_in_second_image" xml:space="preserve">
         <value>La pista {0} de la cabeza {1} solo está en la segunda imagen</value>
     </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>El formato de salida no puede almacenar la disposición física de los disquetes, no se continuará...</value>
+    </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_continuing" xml:space="preserve">
+        <value>El formato de salida no puede almacenar la disposición física de los disquetes, se perderá, continuando...</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_cannot_merge" xml:space="preserve">
+        <value>Las imágenes tienen asignaciones de direcciones de disquete diferentes, no se pueden fusionar.</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_using_primary" xml:space="preserve">
+        <value>Las imágenes tienen asignaciones de direcciones de disquete diferentes, se usarán las de la imagen primaria.</value>
+    </data>
+    <data name="Merging_track_0_of_head_1" xml:space="preserve">
+        <value>Fusionando la pista {0} de la cabeza {1}</value>
+    </data>
 </root>

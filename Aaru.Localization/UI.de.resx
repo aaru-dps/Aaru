@@ -6735,4 +6735,19 @@ Möchten Sie fortfahren?</value>
     <data name="Floppy_track_0_of_head_1_only_in_second_image" xml:space="preserve">
         <value>Spur {0} von Kopf {1} ist nur im zweiten Abbild</value>
     </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>Das Ausgabeformat kann das physische Layout der Disketten nicht speichern, wird nicht fortgesetzt...</value>
+    </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_continuing" xml:space="preserve">
+        <value>Das Ausgabeformat kann das physische Layout der Disketten nicht speichern, es geht verloren, wird fortgesetzt...</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_cannot_merge" xml:space="preserve">
+        <value>Die Abbilder haben unterschiedliche Adresszuordnungen der Diskette, Zusammenführen nicht möglich.</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_using_primary" xml:space="preserve">
+        <value>Die Abbilder haben unterschiedliche Adresszuordnungen der Diskette, die des primären Abbilds werden verwendet.</value>
+    </data>
+    <data name="Merging_track_0_of_head_1" xml:space="preserve">
+        <value>Führe Spur {0} von Kopf {1} zusammen</value>
+    </data>
 </root>

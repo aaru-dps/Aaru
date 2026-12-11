@@ -6737,4 +6737,19 @@ Do you want to continue?</value>
     <data name="Floppy_track_0_of_head_1_only_in_second_image" xml:space="preserve">
         <value>Track {0} of head {1} is only in the second image</value>
     </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>Output format cannot store the physical layout of the floppies, not continuing...</value>
+    </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_continuing" xml:space="preserve">
+        <value>Output format cannot store the physical layout of the floppies, it will be lost, continuing...</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_cannot_merge" xml:space="preserve">
+        <value>Images have different floppy address mappings, cannot merge.</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_using_primary" xml:space="preserve">
+        <value>Images have different floppy address mappings, using the primary image's.</value>
+    </data>
+    <data name="Merging_track_0_of_head_1" xml:space="preserve">
+        <value>Merging track {0} of head {1}</value>
+    </data>
 </root>

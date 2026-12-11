@@ -13307,5 +13307,35 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Floppy_track_0_of_head_1_only_in_second_image", resourceCulture);
             }
         }
+
+        public static string Output_format_cannot_store_the_floppy_track_layout_not_continuing {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_the_floppy_track_layout_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Output_format_cannot_store_the_floppy_track_layout_continuing {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_the_floppy_track_layout_continuing", resourceCulture);
+            }
+        }
+
+        public static string Images_have_different_floppy_address_mappings_cannot_merge {
+            get {
+                return ResourceManager.GetString("Images_have_different_floppy_address_mappings_cannot_merge", resourceCulture);
+            }
+        }
+
+        public static string Images_have_different_floppy_address_mappings_using_primary {
+            get {
+                return ResourceManager.GetString("Images_have_different_floppy_address_mappings_using_primary", resourceCulture);
+            }
+        }
+
+        public static string Merging_track_0_of_head_1 {
+            get {
+                return ResourceManager.GetString("Merging_track_0_of_head_1", resourceCulture);
+            }
+        }
     }
 }

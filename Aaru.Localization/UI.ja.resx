@@ -6727,4 +6727,19 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Floppy_track_0_of_head_1_only_in_second_image" xml:space="preserve">
         <value>ヘッド {1} のトラック {0} は2番目のイメージにのみあります</value>
     </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>出力フォーマットはフロッピーの物理レイアウトを保存できません、続行しません...</value>
+    </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_continuing" xml:space="preserve">
+        <value>出力フォーマットはフロッピーの物理レイアウトを保存できません、失われます、続行します...</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_cannot_merge" xml:space="preserve">
+        <value>イメージのフロッピーのアドレス割り当てが異なるため、結合できません。</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_using_primary" xml:space="preserve">
+        <value>イメージのフロッピーのアドレス割り当てが異なるため、プライマリイメージのものを使用します。</value>
+    </data>
+    <data name="Merging_track_0_of_head_1" xml:space="preserve">
+        <value>ヘッド {1} のトラック {0} を結合中</value>
+    </data>
 </root>

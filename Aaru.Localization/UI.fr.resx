@@ -6737,4 +6737,19 @@ Voulez-vous continuer ?</value>
     <data name="Floppy_track_0_of_head_1_only_in_second_image" xml:space="preserve">
         <value>La piste {0} de la tête {1} est uniquement dans la seconde image</value>
     </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>Le format de sortie ne peut pas stocker la disposition physique des disquettes, abandon...</value>
+    </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_continuing" xml:space="preserve">
+        <value>Le format de sortie ne peut pas stocker la disposition physique des disquettes, elle sera perdue, poursuite...</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_cannot_merge" xml:space="preserve">
+        <value>Les images ont des correspondances d'adresses de disquette différentes, fusion impossible.</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_using_primary" xml:space="preserve">
+        <value>Les images ont des correspondances d'adresses de disquette différentes, celles de l'image principale seront utilisées.</value>
+    </data>
+    <data name="Merging_track_0_of_head_1" xml:space="preserve">
+        <value>Fusion de la piste {0} de la tête {1}</value>
+    </data>
 </root>

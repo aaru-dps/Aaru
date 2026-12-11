@@ -271,6 +271,7 @@ public sealed partial class Merger
         uint                 nominalNegativeSectors       = 0;
         uint                 nominalOverflowSectors       = 0;
         List<ulong>          sectorsToCopyFromSecondImage = [];
+        bool                 mergeFloppy                  = false;
 
         if(mergeSectors)
         {
@@ -314,6 +315,13 @@ public sealed partial class Merger
             errno = ValidateTapeImage(primaryTape, secondaryTape, outputTape);
 
             if(errno != ErrorNumber.NoError) return errno;
+
+            // Floppy images are merged track by track when the output can store their physical layout
+            errno = ValidateFloppyLayouts(primaryImage, secondaryImage, outputFormat);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            mergeFloppy = MergesFloppyLayout(primaryImage, secondaryImage, outputFormat);
 
             InitProgress?.Invoke();
             PulseProgress?.Invoke(UI.Parsing_sectors_file);
@@ -376,8 +384,9 @@ public sealed partial class Merger
 
             EndProgress?.Invoke();
 
-            // Nothing to merge from the sectors is fine as long as flux captures are merged
-            if(sectorsToCopyFromSecondImage.Count == 0 && !mergeFlux)
+            // Nothing to merge from the sectors is fine as long as flux captures are merged, or floppy tracks, whose
+            // sectors outside the geometry the sector selection does not see
+            if(sectorsToCopyFromSecondImage.Count == 0 && !mergeFlux && !mergeFloppy)
             {
                 StoppingErrorMessage
                   ?.Invoke(UI.No_sectors_to_merge__output_image_will_be_identical_to_primary_image_not_continuing);
@@ -469,7 +478,17 @@ public sealed partial class Merger
             UpdateStatus?.Invoke(string.Format(UI.Copying_0_sectors_from_primary_image, primaryImage.Info.Sectors));
 
             // Perform the actual data conversion from input to output image
-            if(primaryImage is IOpticalMediaImage primaryOptical     &&
+            if(mergeFloppy)
+            {
+                errno = MergeFloppy((IFloppyImage)primaryImage,
+                                    (IFloppyImage)secondaryImage,
+                                    (IWritableFloppyImage)outputFormat,
+                                    useLong,
+                                    sectorsToCopyFromSecondImage.ToHashSet());
+
+                if(errno != ErrorNumber.NoError) return errno;
+            }
+            else if(primaryImage is IOpticalMediaImage primaryOptical     &&
                secondaryImage is IOpticalMediaImage secondaryOptical &&
                outputFormat is IWritableOpticalImage outputOptical   &&
                primaryOptical.Tracks != null)
@@ -568,7 +587,8 @@ public sealed partial class Merger
                 }
             }
 
-            if(nominalNegativeSectors > 0)
+            // Merged floppy tracks hold their sectors outside the geometry and their twins
+            if(nominalNegativeSectors > 0 && !mergeFloppy)
             {
                 errno = CopyNegativeSectorsPrimary(useLong,
                                                    primaryImage,
@@ -582,7 +602,7 @@ public sealed partial class Merger
                     CopyNegativeSectorsSecondary(useLong, secondaryImage, outputFormat, overrideNegativeSectorsList);
             }
 
-            if(nominalOverflowSectors > 0)
+            if(nominalOverflowSectors > 0 && !mergeFloppy)
             {
                 var overrideOverflowSectorsList = overrideSectorsList
                                                  .Where(sector => sector >= primaryImage.Info.Sectors)
@@ -600,7 +620,7 @@ public sealed partial class Merger
                     CopyOverflowSectorsSecondary(useLong, secondaryImage, outputFormat, overrideOverflowSectorsList);
             }
 
-            if(outputFormat is ITwinSectorsImage)
+            if(outputFormat is ITwinSectorsImage && !mergeFloppy)
             {
                 HashSet<ulong> secondarySectors = sectorsToCopyFromSecondImage
                                                  .Where(s => !_skippedSecondarySectors.Contains(s))
