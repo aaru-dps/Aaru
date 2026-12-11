@@ -104,7 +104,6 @@ Media image formats we can read
 * Dreamcast GDI
 * Easy CD Creator images (.CIF)
 * Expert Witness Format (EWF)
-* HD-Copy disk images
 * HxCStream
 * MagicISO (.UIF)
 * MAME Compressed Hunks of Data (CHD)
@@ -134,6 +133,7 @@ the sectors that do not fit the standard geometry.
 
 * CisCopy disk image (aka DC-File, .DCF)
 * DiskDupe (DDI)
+* HD-Copy disk images
 * The Duplicator
 
 Media image formats we can write to

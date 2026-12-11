@@ -118,75 +118,51 @@ public sealed partial class HdCopy
         _fileHeader      = fheader;
         _hdcpImageFilter = imageFilter;
 
+        _layout = new FloppyLayout();
+
+        _layout.AddLinearImage((ushort)_imageInfo.Cylinders,
+                               (byte)_imageInfo.Heads,
+                               (ushort)_imageInfo.SectorsPerTrack,
+                               1,
+                               _imageInfo.SectorSize,
+                               FloppyEncoding.Mfm,
+                               0,
+                               ReadLinearSector);
+
+        _layout.Complete();
+
         return ErrorNumber.NoError;
     }
 
-    /// <inheritdoc />
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
+    /// <summary>Reads a sector as the image stores it</summary>
+    /// <param name="sectorAddress">Sector address</param>
+    /// <returns>The sector, <c>null</c> if its track is not in the image</returns>
+    byte[] ReadLinearSector(ulong sectorAddress)
     {
-        buffer       = null;
-        sectorStatus = SectorStatus.NotDumped;
-
-        if(negative) return ErrorNumber.NotSupported;
         var trackNum     = (int)(sectorAddress / _imageInfo.SectorsPerTrack);
         var sectorOffset = (int)(sectorAddress % _imageInfo.SectorsPerTrack);
 
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
+        if(!_trackOffset.TryGetValue(trackNum, out long offset) || offset == -1) return null;
 
-        if(trackNum > 2 * _imageInfo.Cylinders) return ErrorNumber.SectorNotFound;
+        // The track is in the file: make sure it has been loaded
+        if(!_trackCache.ContainsKey(trackNum) &&
+           ReadTrackIntoCache(_hdcpImageFilter.GetDataForkStream(), trackNum) != ErrorNumber.NoError)
+            return null;
 
-        buffer = new byte[_imageInfo.SectorSize];
+        var buffer = new byte[_imageInfo.SectorSize];
+        Array.Copy(_trackCache[trackNum], sectorOffset * _imageInfo.SectorSize, buffer, 0, _imageInfo.SectorSize);
 
-        if(_trackOffset[trackNum] == -1)
-            Array.Clear(buffer, 0, (int)_imageInfo.SectorSize);
-        else
-        {
-            // track is present in file, make sure it has been loaded
-            if(!_trackCache.ContainsKey(trackNum))
-            {
-                ErrorNumber errno = ReadTrackIntoCache(_hdcpImageFilter.GetDataForkStream(), trackNum);
-
-                if(errno != ErrorNumber.NoError) return errno;
-            }
-
-            Array.Copy(_trackCache[trackNum], sectorOffset * _imageInfo.SectorSize, buffer, 0, _imageInfo.SectorSize);
-        }
-
-        sectorStatus = SectorStatus.Dumped;
-
-        return ErrorNumber.NoError;
+        return buffer;
     }
 
     /// <inheritdoc />
+    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
+        _layout.ReadSector(sectorAddress, negative, out buffer, out sectorStatus);
+
+    /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        var ms = new MemoryStream();
-        sectorStatus = new SectorStatus[length];
-
-        for(uint i = 0; i < length; i++)
-        {
-            ErrorNumber errno = ReadSector(sectorAddress + i, false, out byte[] sector, out SectorStatus status);
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            ms.Write(sector, 0, sector.Length);
-            sectorStatus[i] = status;
-        }
-
-        buffer = ms.ToArray();
-
-        return ErrorNumber.NoError;
-    }
+                                   out SectorStatus[] sectorStatus) =>
+        _layout.ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
 
 #endregion
 }

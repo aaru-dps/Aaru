@@ -66,6 +66,7 @@
 // ReSharper disable NotAccessedField.Local
 
 using System.Collections.Generic;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -73,7 +74,7 @@ namespace Aaru.Images;
 
 /// <inheritdoc />
 /// <summary>Implements reading HD-Copy disk images</summary>
-public sealed partial class HdCopy : IMediaImage
+public sealed partial class HdCopy : IFloppyImage
 {
     const string MODULE_NAME = "HDCP plugin";
     /// <summary>Every track that has been read is cached here</summary>
@@ -87,6 +88,8 @@ public sealed partial class HdCopy : IMediaImage
     /// <summary>The ImageFilter we're reading from, after the file has been opened</summary>
     IFilter _hdcpImageFilter;
     ImageInfo _imageInfo;
+    /// <summary>Physical layout of the floppy, after the image has been opened</summary>
+    FloppyLayout _layout;
 
     public HdCopy() => _imageInfo = new ImageInfo
     {
