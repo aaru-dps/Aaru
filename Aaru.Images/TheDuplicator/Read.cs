@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -77,6 +77,20 @@ public sealed partial class TheDuplicator
                                                       (ushort)_imageInfo.SectorsPerTrack, SECTOR_SIZE,
                                                       MediaEncoding.MFM, false));
 
+        // The image stores the sectors of every cylinder in order, or a filler byte for a whole cylinder
+        _layout = new FloppyLayout();
+
+        _layout.AddLinearImage((ushort)_imageInfo.Cylinders,
+                               (byte)_imageInfo.Heads,
+                               (ushort)_imageInfo.SectorsPerTrack,
+                               1,
+                               SECTOR_SIZE,
+                               FloppyEncoding.Mfm,
+                               0,
+                               ReadLinearSector);
+
+        _layout.Complete();
+
         AaruLogging.Debug(MODULE_NAME,
                           Localization.Detected_TheDuplicator_image_with_CHS_equals_0_1_2,
                           _imageInfo.Cylinders,
@@ -86,23 +100,18 @@ public sealed partial class TheDuplicator
         return ErrorNumber.NoError;
     }
 
-    /// <inheritdoc />
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
+    /// <summary>Reads a sector as the image stores it: from its cylinder's data, or the cylinder's filler byte</summary>
+    /// <param name="sectorAddress">Sector address</param>
+    /// <returns>The sector, <c>null</c> if the image does not have it</returns>
+    byte[] ReadLinearSector(ulong sectorAddress)
     {
-        buffer       = null;
-        sectorStatus = SectorStatus.NotDumped;
+        uint spc         = _imageInfo.SectorsPerTrack * _imageInfo.Heads;
+        var  cylNum      = (uint)(sectorAddress / spc);
+        var  sectorInCyl = (uint)(sectorAddress % spc);
 
-        if(negative) return ErrorNumber.NotSupported;
+        if(cylNum >= _cylMap.Length) return null;
 
-        if(sectorAddress >= _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        var spc         = _imageInfo.SectorsPerTrack * _imageInfo.Heads;
-        var cylNum      = (uint)(sectorAddress / spc);
-        var sectorInCyl = (uint)(sectorAddress % spc);
-
-        if(cylNum >= _cylMap.Length) return ErrorNumber.SectorNotFound;
-
-        buffer = new byte[SECTOR_SIZE];
+        var buffer = new byte[SECTOR_SIZE];
 
         switch(_cylMap[cylNum].flags)
         {
@@ -112,50 +121,24 @@ public sealed partial class TheDuplicator
                 stream.Seek(cylOfs + sectorInCyl * SECTOR_SIZE, SeekOrigin.Begin);
                 stream.EnsureRead(buffer, 0, SECTOR_SIZE);
 
-                break;
+                return buffer;
             case CYLFLG_FILLER:
                 Array.Fill(buffer, _cylMap[cylNum].filler);
 
-                break;
+                return buffer;
             default:
-                return ErrorNumber.InvalidArgument;
+                return null;
         }
-
-        sectorStatus = SectorStatus.Dumped;
-
-        return ErrorNumber.NoError;
     }
 
     /// <inheritdoc />
+    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
+        _layout.ReadSector(sectorAddress, negative, out buffer, out sectorStatus);
+
+    /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress >= _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        MemoryStream ms = new();
-        sectorStatus = new SectorStatus[length];
-
-        for(uint i = 0; i < length; i++)
-        {
-            ErrorNumber errno = ReadSector(sectorAddress + i, false, out byte[] sector, out SectorStatus status);
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            ms.Write(sector, 0, sector.Length);
-            sectorStatus[i] = status;
-        }
-
-        buffer = ms.ToArray();
-
-        return ErrorNumber.NoError;
-    }
+                                   out SectorStatus[] sectorStatus) =>
+        _layout.ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
 
 #endregion
 }

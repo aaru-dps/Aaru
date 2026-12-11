@@ -119,13 +119,20 @@ Media image formats we can read
 * SuperCardPro
 * Sydex CopyQM+ Self-eXtracting Disk (.SXD)
 * TeleDisk
-* The Duplicator
 * UltraISO (.ISZ)
 * WinOnCD (.C2D)
 * WUX
 * Xbox 360 Secure Virtual Optical Disc (SVOD), as used by Games on Demand
 * XPACK compressed diskette images (.XDI)
 * X68k DIM disk image files (.DIM)
+
+Floppy image formats we can read with their physical layout
+============================================================
+
+These also give the tracks of the floppy, each one's sectors in physical order with their ID fields as recorded, and
+the sectors that do not fit the standard geometry.
+
+* The Duplicator
 
 Media image formats we can write to
 ===================================
