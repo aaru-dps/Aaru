@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -139,7 +140,7 @@ public sealed partial class Apridisk
             return false;
         }
 
-        _sectorsData[cylinder][head][sector] = data;
+        _sectorsData[cylinder][head][sector - 1] = data;
 
         return true;
     }
@@ -154,9 +155,18 @@ public sealed partial class Apridisk
             return false;
         }
 
+        if(length == 0 || data.Length % length != 0)
+        {
+            ErrorMessage = Localization.Incorrect_data_size;
+
+            return false;
+        }
+
+        int sectorSize = data.Length / (int)length;
+
         for(uint i = 0; i < length; i++)
         {
-            (ushort cylinder, byte head, byte sector) = LbaToChs(sectorAddress);
+            (ushort cylinder, byte head, byte sector) = LbaToChs(sectorAddress + i);
 
             if(cylinder >= _sectorsData.Length)
             {
@@ -179,7 +189,7 @@ public sealed partial class Apridisk
                 return false;
             }
 
-            _sectorsData[cylinder][head][sector] = data;
+            _sectorsData[cylinder][head][sector - 1] = data.AsSpan((int)i * sectorSize, sectorSize).ToArray();
         }
 
         return true;
@@ -226,7 +236,7 @@ public sealed partial class Apridisk
                         headerSize  = (ushort)Marshal.SizeOf<Record>(),
                         dataSize    = (uint)_sectorsData[c][h][s].Length,
                         head        = h,
-                        sector      = s,
+                        sector      = (byte)(s + 1),
                         cylinder    = c
                     };
 
