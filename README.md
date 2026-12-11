@@ -94,7 +94,6 @@ Media image formats we can read
 * Apple II nibble images (NIB)
 * BlindWrite 4 TOC files (.BWT/.BWI/.BWS)
 * BlindWrite 5/6 TOC files (.B5T/.B5I and .B6T/.B6I)
-* CopyQM
 * CPCEMU Disk file and Extended Disk File
 * Crunchdisk
 * CSO/ZSO Compressed ISO9660 (.CSO/.ZSO)
@@ -132,6 +131,7 @@ These also give the tracks of the floppy, each one's sectors in physical order w
 the sectors that do not fit the standard geometry.
 
 * CisCopy disk image (aka DC-File, .DCF)
+* CopyQM
 * DiskDupe (DDI)
 * HD-Copy disk images
 * The Duplicator
