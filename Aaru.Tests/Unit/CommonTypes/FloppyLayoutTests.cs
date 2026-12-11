@@ -1,0 +1,311 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using Aaru.CommonTypes;
+using Aaru.CommonTypes.Enums;
+using Aaru.CommonTypes.Structs;
+using FluentAssertions;
+using NUnit.Framework;
+
+namespace Aaru.Tests.Unit.CommonTypes;
+
+[TestFixture]
+[Category("Unit")]
+public class FloppyLayoutTests
+{
+    static FloppyMapping Mapping(ulong firstLba, FloppyMappingRegion region, ushort firstCylinder, ushort lastCylinder,
+                                 byte  firstHead, byte lastHead, ushort sectorsPerTrack, ushort firstSectorId,
+                                 uint  sectorSize = 512, byte sizeCode = 2) => new()
+    {
+        FirstLba        = firstLba,
+        Region          = region,
+        FirstCylinder   = firstCylinder,
+        LastCylinder    = lastCylinder,
+        FirstHead       = firstHead,
+        LastHead        = lastHead,
+        SectorsPerTrack = sectorsPerTrack,
+        FirstSectorId   = firstSectorId,
+        SectorSize      = sectorSize,
+        SizeCode        = sizeCode
+    };
+
+    static FloppySectorInfo Sector(ushort cylinder, byte head, ushort id, byte sizeCode = 2,
+                                   FloppySectorFlags flags = FloppySectorFlags.None,
+                                   SectorStatus status = SectorStatus.Dumped) => new()
+    {
+        IdCylinder = cylinder,
+        IdHead     = head,
+        IdSector   = id,
+        IdSizeCode = sizeCode,
+        Flags      = flags,
+        Status     = status
+    };
+
+    static byte[] Pattern(int length, byte seed)
+    {
+        byte[] data = new byte[length];
+
+        for(int i = 0; i < length; i++) data[i] = (byte)(seed + i * 7);
+
+        return data;
+    }
+
+    /// <summary>DOS 360K with a formatted cylinder 40 in the overflow area, as libaaruformat's tests</summary>
+    static readonly FloppyMapping[] Dos360 =
+    [
+        Mapping(0, FloppyMappingRegion.User, 0, 39, 0, 1, 9, 1), Mapping(0, FloppyMappingRegion.Overflow, 40, 40, 0, 1, 9, 1)
+    ];
+
+    /// <summary>The protected track of the design: sectors 1 to 9 with a repeated 5, a sector 0xF7, a deleted sector, an ID with no data and data with no ID</summary>
+    static FloppyLayout ProtectedTrack(out List<byte[]> contents)
+    {
+        var layout = new FloppyLayout();
+        layout.SetMappings(Dos360);
+        layout.AddTrack(new FloppyTrackInfo
+        {
+            Head         = 0,
+            Track        = 5,
+            Encoding     = FloppyEncoding.Mfm,
+            Flags        = FloppyTrackFlags.Complete,
+            DataRateKbps = 250
+        });
+
+        var written = new List<byte[]>();
+
+        void Add(FloppySectorInfo sector, byte seed, bool hasData = true)
+        {
+            byte[] data = hasData ? Pattern(512, seed) : null;
+            written.Add(data);
+            layout.AddSector(0, 5, 0, sector, data);
+        }
+
+        for(ushort r = 1; r <= 5; r++) Add(Sector(5, 0, r), (byte)r);
+
+        Add(Sector(5, 0, 5, 2, FloppySectorFlags.DataCrcError, SectorStatus.Errored), 0x55);
+        Add(Sector(5, 0, 6), 6);
+        Add(Sector(5, 0, 7), 7);
+        Add(Sector(5, 0, 0xF7, 6, FloppySectorFlags.DataCrcError, SectorStatus.Errored), 0xF7);
+        Add(Sector(5, 0, 8, 2, FloppySectorFlags.DeletedMark), 8);
+        Add(Sector(5, 0, 9, 2, FloppySectorFlags.NoDataField, SectorStatus.NotDumped), 9, false);
+        Add(Sector(0, 0, 0, 2, FloppySectorFlags.NoIdField | FloppySectorFlags.IdMismatch), 0x99);
+
+        layout.Complete();
+        contents = written;
+
+        return layout;
+    }
+
+    [Test]
+    public void StructuresHaveLibaaruformatLayout()
+    {
+        Marshal.SizeOf<FloppyMapping>().Should().Be(32);
+        Marshal.SizeOf<FloppyTrackInfo>().Should().Be(24);
+        Marshal.SizeOf<FloppySectorInfo>().Should().Be(48);
+        Marshal.OffsetOf<FloppyMapping>(nameof(FloppyMapping.Region)).ToInt32().Should().Be(22);
+        Marshal.OffsetOf<FloppyTrackInfo>(nameof(FloppyTrackInfo.Encoding)).ToInt32().Should().Be(8);
+        Marshal.OffsetOf<FloppySectorInfo>(nameof(FloppySectorInfo.IdCylinder)).ToInt32().Should().Be(28);
+        Marshal.OffsetOf<FloppySectorInfo>(nameof(FloppySectorInfo.Status)).ToInt32().Should().Be(39);
+        Marshal.OffsetOf<FloppySectorInfo>(nameof(FloppySectorInfo.AddressKind)).ToInt32().Should().Be(40);
+    }
+
+    [Test]
+    public void ProtectedTrackGetsTheAddressesOfLibaaruformat()
+    {
+        FloppyLayout layout = ProtectedTrack(out List<byte[]> contents);
+
+        layout.UserSectors.Should().Be(720);
+        layout.OverflowSectors.Should().Be(20);
+
+        layout.GetFloppyTrackLayout(0, 5, 0, out FloppyTrackInfo info, out FloppySectorInfo[] sectors).
+               Should().
+               Be(ErrorNumber.NoError);
+
+        info.Flags.Should().Be(FloppyTrackFlags.Complete);
+        info.SectorCount.Should().Be(12);
+
+        (ulong address, FloppyAddressKind kind, uint twin, SectorStatus status)[] expected =
+        [
+            (90, FloppyAddressKind.User, 0, SectorStatus.Dumped), (91, FloppyAddressKind.User, 0, SectorStatus.Dumped),
+            (92, FloppyAddressKind.User, 0, SectorStatus.Dumped), (93, FloppyAddressKind.User, 0, SectorStatus.Dumped),
+            (94, FloppyAddressKind.User, 0, SectorStatus.Dumped), (94, FloppyAddressKind.User, 1, SectorStatus.Errored),
+            (95, FloppyAddressKind.User, 0, SectorStatus.Dumped), (96, FloppyAddressKind.User, 0, SectorStatus.Dumped),
+            (738, FloppyAddressKind.Overflow, 0, SectorStatus.Errored),
+            (97, FloppyAddressKind.User, 0, SectorStatus.Dumped), (0, FloppyAddressKind.None, 0, SectorStatus.NotDumped),
+            (739, FloppyAddressKind.Overflow, 0, SectorStatus.Dumped)
+        ];
+
+        for(int i = 0; i < expected.Length; i++)
+        {
+            sectors[i].SectorAddress.Should().Be(expected[i].address, "slot {0}", i);
+            sectors[i].AddressKind.Should().Be(expected[i].kind, "slot {0}", i);
+            sectors[i].TwinIndex.Should().Be(expected[i].twin, "slot {0}", i);
+            sectors[i].Status.Should().Be(expected[i].status, "slot {0}", i);
+        }
+
+        // By address: twin #0 first, the repeat as twin #1, the ID with no data not dumped
+        layout.ReadSector(94, false, out byte[] first, out _).Should().Be(ErrorNumber.NoError);
+        first.Should().Equal(contents[4]);
+        layout.GetSectorTwinCount(94, false, out uint count).Should().Be(ErrorNumber.NoError);
+        count.Should().Be(2);
+        layout.ReadSectorTwin(94, false, 1, out byte[] second, out SectorStatus status).Should().Be(ErrorNumber.NoError);
+        second.Should().Equal(contents[5]);
+        status.Should().Be(SectorStatus.Errored);
+        layout.ReadSector(98, false, out byte[] missing, out status).Should().Be(ErrorNumber.NoError);
+        status.Should().Be(SectorStatus.NotDumped);
+        missing.Should().HaveCount(512).And.OnlyContain(static b => b == 0);
+        layout.ReadSector(738, false, out byte[] protection, out _).Should().Be(ErrorNumber.NoError);
+        protection.Should().Equal(contents[8]);
+        layout.ReadSector(740, false, out _, out _).Should().Be(ErrorNumber.OutOfRange);
+
+        layout.GetTwinSectors(out List<TwinSectorInfo> twins).Should().Be(ErrorNumber.NoError);
+        twins.Should().ContainSingle().Which.sectorAddress.Should().Be(94);
+
+        // By slot and by track
+        layout.FindFloppySector(0, 5, 0, 5, 1, out uint slot).Should().Be(ErrorNumber.NoError);
+        slot.Should().Be(5);
+        layout.FindFloppySector(0, 5, 0, 5, 2, out _).Should().Be(ErrorNumber.SectorNotFound);
+        layout.ReadFloppySector(0, 5, 0, 10, out _, out FloppySectorInfo noData).Should().Be(ErrorNumber.NoData);
+        noData.Flags.Should().Be(FloppySectorFlags.NoDataField);
+        layout.FloppyAddressToSlot(94, false, 1, out uint head, out ushort track, out _, out slot).
+               Should().
+               Be(ErrorNumber.NoError);
+        (head, track, slot).Should().Be((0u, (ushort)5, 5u));
+
+        layout.ReadFloppyTrack(0, 5, 0, out byte[] trackData, out FloppySectorInfo[] trackSectors).
+               Should().
+               Be(ErrorNumber.NoError);
+
+        trackData.Should().HaveCount(11 * 512);
+
+        for(int i = 0; i < trackSectors.Length; i++)
+        {
+            if(contents[i] == null)
+            {
+                trackSectors[i].Length.Should().Be(0);
+
+                continue;
+            }
+
+            trackData.Skip((int)trackSectors[i].Offset).Take((int)trackSectors[i].Length).Should().Equal(contents[i]);
+        }
+    }
+
+    [Test]
+    public void ZonedMappingsAndGeneratedOrder()
+    {
+        var layout = new FloppyLayout();
+
+        layout.SetMappings([
+            Mapping(0, FloppyMappingRegion.User, 0, 15, 0, 0, 12, 0),
+            Mapping(192, FloppyMappingRegion.User, 16, 31, 0, 0, 11, 0),
+            Mapping(368, FloppyMappingRegion.User, 32, 47, 0, 0, 10, 0),
+            Mapping(528, FloppyMappingRegion.User, 48, 63, 0, 0, 9, 0),
+            Mapping(672, FloppyMappingRegion.User, 64, 79, 0, 0, 8, 0)
+        ]);
+
+        // Track 17 with a 2:1 interleave
+        ushort[] order = [0, 6, 1, 7, 2, 8, 3, 9, 4, 10, 5];
+
+        foreach(ushort id in order) layout.AddSector(0, 17, 0, Sector(17, 0, id), Pattern(512, (byte)id));
+
+        layout.Complete();
+
+        layout.UserSectors.Should().Be(800);
+        layout.Geometry.Should().Be(((ushort)16, (byte)1, (ushort)12));
+        layout.GetFloppyTrackLayout(0, 17, 0, out FloppyTrackInfo info, out FloppySectorInfo[] sectors);
+        info.Flags.Should().HaveFlag(FloppyTrackFlags.Mapped);
+
+        for(int i = 0; i < order.Length; i++) sectors[i].SectorAddress.Should().Be(192u + 11u + order[i]);
+    }
+
+    [Test]
+    public void InfersExtraCylindersAsOverflow()
+    {
+        var tracks = new List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)>();
+
+        for(ushort cylinder = 0; cylinder < 84; cylinder++)
+        for(byte head = 0; head < 2; head++)
+        {
+            FloppySectorInfo[] sectors = Enumerable.Range(1, 18).
+                                                    Select(r => Sector(cylinder, head, (ushort)r) with
+                                                    {
+                                                        Length = 512
+                                                    }).
+                                                    ToArray();
+
+            tracks.Add((new FloppyTrackInfo
+            {
+                Head  = head,
+                Track = cylinder
+            }, sectors));
+        }
+
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks);
+
+        mappings.Should().HaveCount(2);
+        mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 1, 18, 1));
+        mappings[1].Should().Be(Mapping(0, FloppyMappingRegion.Overflow, 80, 83, 0, 1, 18, 1));
+    }
+
+    [Test]
+    public void InfersPerHeadZonesWhenHeadsDisagree()
+    {
+        var tracks = new List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)>();
+
+        // 2M: track 0 side 0 with 19 sectors of 512 bytes, every other track 11 of 1024 bytes
+        for(ushort cylinder = 0; cylinder < 82; cylinder++)
+        for(byte head = 0; head < 2; head++)
+        {
+            bool small = cylinder == 0 && head == 0;
+
+            FloppySectorInfo[] sectors = Enumerable.Range(1, small ? 19 : 11).
+                                                    Select(r => Sector(cylinder, head, (ushort)r, (byte)(small ? 2 : 3))
+                                                        with
+                                                        {
+                                                            Length = small ? 512u : 1024u
+                                                        }).
+                                                    ToArray();
+
+            tracks.Add((new FloppyTrackInfo
+            {
+                Head  = head,
+                Track = cylinder
+            }, sectors));
+        }
+
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks);
+
+        mappings.Should().HaveCount(3);
+        mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 0, 0, 0, 19, 1));
+        mappings[1].Should().Be(Mapping(19, FloppyMappingRegion.User, 0, 0, 1, 1, 11, 1, 1024, 3));
+        mappings[2].Should().Be(Mapping(30, FloppyMappingRegion.User, 1, 81, 0, 1, 11, 1, 1024, 3));
+        FloppyLayout.ValidateMappings(mappings, out ulong userEnd, out _, out _).Should().BeTrue();
+        userEnd.Should().Be(30 + 81 * 2 * 11);
+    }
+
+    [Test]
+    public void InvalidMappingsAreRefused()
+    {
+        var layout = new FloppyLayout();
+
+        Action overlap = () => layout.SetMappings([
+            Mapping(0, FloppyMappingRegion.User, 0, 39, 0, 1, 9, 1),
+            Mapping(720, FloppyMappingRegion.User, 39, 40, 0, 1, 9, 1)
+        ]);
+
+        overlap.Should().Throw<ArgumentException>();
+
+        FloppyLayout.ValidateMappings([
+                         Mapping(0, FloppyMappingRegion.User, 0, 39, 0, 1, 9, 1),
+                         Mapping(721, FloppyMappingRegion.User, 40, 41, 0, 1, 9, 1)
+                     ], out _, out _, out _).
+                     Should().
+                     BeFalse("a gap between the runs");
+
+        FloppyLayout.ValidateMappings([Mapping(0, FloppyMappingRegion.User, 0, 0, 0, 0, 10, 65530)], out _, out _,
+                                      out _).
+                     Should().
+                     BeFalse("the last sector ID past 65535");
+    }
+}
