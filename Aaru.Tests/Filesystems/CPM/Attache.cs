@@ -45,8 +45,8 @@ public class Attache() : FilesystemTest("cpmfs")
         new()
         {
             TestFile    = "filename.imd",
-            MediaType   = MediaType.Unknown,
-            Sectors     = 790,
+            MediaType   = MediaType.DOS_525_DS_DD_9,
+            Sectors     = 800,
             SectorSize  = 512,
             Bootable    = true,
             Clusters    = 182,
@@ -55,8 +55,8 @@ public class Attache() : FilesystemTest("cpmfs")
         new()
         {
             TestFile    = "files.imd",
-            MediaType   = MediaType.Unknown,
-            Sectors     = 790,
+            MediaType   = MediaType.DOS_525_DS_DD_9,
+            Sectors     = 800,
             SectorSize  = 512,
             Bootable    = true,
             Clusters    = 182,

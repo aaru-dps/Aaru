@@ -45,7 +45,7 @@ public class XtalDOS() : ReadOnlyFilesystemTest("cpmfs")
         new()
         {
             TestFile    = "filename.imd",
-            MediaType   = MediaType.Unknown,
+            MediaType   = MediaType.DOS_525_SS_DD_9,
             Sectors     = 400,
             SectorSize  = 512,
             Bootable    = true,
@@ -55,7 +55,7 @@ public class XtalDOS() : ReadOnlyFilesystemTest("cpmfs")
         new()
         {
             TestFile    = "files.imd",
-            MediaType   = MediaType.Unknown,
+            MediaType   = MediaType.DOS_525_SS_DD_9,
             Sectors     = 400,
             SectorSize  = 512,
             Bootable    = true,
