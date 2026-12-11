@@ -109,7 +109,6 @@ Media image formats we can read
 * Quick Release Sector Transfer (QRST)
 * Software Pirates SNATCH-IT / Central Point COPY II-PC (.CP2)
 * SuperCardPro
-* TeleDisk
 * UltraISO (.ISZ)
 * WinOnCD (.C2D)
 * WUX
@@ -136,6 +135,7 @@ the sectors that do not fit the standard geometry.
 * Quasi88 disk images (.D77/.D88)
 * Spectrum floppy disk image (.FDI)
 * Sydex CopyQM+ Self-eXtracting Disk (.SXD)
+* TeleDisk
 * The Duplicator
 
 Media image formats we can write to

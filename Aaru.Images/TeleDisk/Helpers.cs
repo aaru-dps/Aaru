@@ -40,14 +40,17 @@ namespace Aaru.Images;
 
 public sealed partial class TeleDisk
 {
-    (ushort cylinder, byte head, byte sector) LbaToChs(ulong lba)
-    {
-        var cylinder = (ushort)(lba                            / (_imageInfo.Heads * _imageInfo.SectorsPerTrack));
-        var head     = (byte)(lba / _imageInfo.SectorsPerTrack % _imageInfo.Heads);
-        var sector   = (byte)(lba % _imageInfo.SectorsPerTrack + 1);
-
-        return (cylinder, head, sector);
-    }
+    /// <summary>Rotation speed of the drive at a data rate: 360 rpm for 8" drives and 5.25" high density ones</summary>
+    /// <param name="rate">Data rate in kbit/s</param>
+    /// <returns>Revolutions per minute, 0 if unknown</returns>
+    ushort Rpm(ushort rate) => _header.DriveType switch
+                               {
+                                   DRIVE_TYPE_8_INCH => 360,
+                                   DRIVE_TYPE_525_HD or DRIVE_TYPE_525_HD_DD_DISK when rate >= 300 => 360,
+                                   DRIVE_TYPE_525_HD or DRIVE_TYPE_525_HD_DD_DISK or DRIVE_TYPE_525_DD or DRIVE_TYPE_35_DD
+                                    or DRIVE_TYPE_35_HD or DRIVE_TYPE_35_ED => 300,
+                                   _ => 0
+                               };
 
     static ushort TeleDiskCrc(ushort crc, byte[] buffer)
     {
@@ -257,10 +260,15 @@ public sealed partial class TeleDisk
                         return MediaType.DOS_525_DS_DD_9;
                     case 1228800:
                         return MediaType.DOS_525_HD;
+
+                    // DEC RX50, single-sided; FDFORMAT's 400K disks have two sides of 40 cylinders
+                    case 409600:
+                        return _imageInfo.Heads == 1 ? MediaType.RX50 : MediaType.Unknown;
                     case 102400:
                         return MediaType.ACORN_525_SS_SD_40;
+                    // Acorn disks use 256 bytes/sector; Morrow MD2 ones, as big, 1024
                     case 204800:
-                        return MediaType.ACORN_525_SS_SD_80;
+                        return _imageInfo.SectorSize == 256 ? MediaType.ACORN_525_SS_SD_80 : MediaType.Unknown;
                     case 655360:
                         return MediaType.ACORN_525_DS_DD;
                     case 92160:

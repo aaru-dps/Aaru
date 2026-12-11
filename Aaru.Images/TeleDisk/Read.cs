@@ -31,10 +31,13 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Structs;
 using Aaru.Compression;
 using Aaru.Helpers;
 using Aaru.Logging;
@@ -72,7 +75,8 @@ public sealed partial class TeleDisk
         _header.Crc           = BitConverter.ToUInt16(headerBytes, 10);
 
         _imageInfo.MediaTitle  = Path.GetFileNameWithoutExtension(imageFilter.Filename);
-        _imageInfo.Version     = $"{(_header.Version & 0xF0) >> 4}.{_header.Version & 0x0F}";
+        // The version is in decimal digits: 11 is 1.1, 21 is 2.1
+        _imageInfo.Version     = $"{_header.Version / 10}.{_header.Version % 10}";
         _imageInfo.Application = _imageInfo.Version;
 
         var headerBytesForCrc = new byte[10];
@@ -105,9 +109,10 @@ public sealed partial class TeleDisk
 
         if(_header.Sequence != 0x00) return ErrorNumber.InvalidArgument;
 
-        if(_header.DataRate != DATA_RATE_250_KBPS &&
-           _header.DataRate != DATA_RATE_300_KBPS &&
-           _header.DataRate != DATA_RATE_500_KBPS)
+        // Bit 7 of the data rate marks a single density (FM) disk
+        if((_header.DataRate & 0x7F) != DATA_RATE_250_KBPS &&
+           (_header.DataRate & 0x7F) != DATA_RATE_300_KBPS &&
+           (_header.DataRate & 0x7F) != DATA_RATE_500_KBPS)
             return ErrorNumber.NotSupported;
 
         if(_header.DriveType != DRIVE_TYPE_35_DD          &&
@@ -119,7 +124,22 @@ public sealed partial class TeleDisk
            _header.DriveType != DRIVE_TYPE_8_INCH)
             return ErrorNumber.NotSupported;
 
-        if(_header.Signature == TD_ADV_COMP_MAGIC)
+        // TeleDisk 1.x compressed with LZW, 2.x with LZHUF
+        if(_header.Signature == TD_ADV_COMP_MAGIC && _header.Version < 20)
+        {
+            var compressed = new byte[_inStream.Length - 12];
+            _inStream.Seek(12, SeekOrigin.Begin);
+            _inStream.EnsureRead(compressed, 0, compressed.Length);
+
+            byte[] decompressed = TeleDiskLzw.Decompress(compressed);
+
+            if(decompressed is null) return ErrorNumber.InvalidArgument;
+
+            stream.Seek(0, SeekOrigin.Begin);
+            stream.Write(headerBytes, 0, 12);
+            stream.Write(decompressed, 0, decompressed.Length);
+        }
+        else if(_header.Signature == TD_ADV_COMP_MAGIC)
         {
             int rd;
             _inStream.Seek(12, SeekOrigin.Begin);
@@ -219,164 +239,28 @@ public sealed partial class TeleDisk
 
         AaruLogging.Debug(MODULE_NAME, Localization.Parsing_image);
 
-        _totalDiskSize       = 0;
         _imageInfo.ImageSize = 0;
 
-        int  totalCylinders = -1;
-        int  totalHeads     = -1;
-        int  maxSector      = -1;
-        var  totalSectors   = 0;
-        long currentPos     = stream.Position;
-        _imageInfo.SectorSize      = uint.MaxValue;
-        _imageInfo.SectorsPerTrack = uint.MaxValue;
+        // Bit 7 of the data rate says the image has single density (FM) tracks; bit 7 of each track's head says
+        // which ones they are
+        bool diskFm = (_header.DataRate & 0x80) != 0;
 
-        // Count cylinders
-        while(true)
-        {
-            var teleDiskTrack = new TrackHeader
-            {
-                Sectors  = (byte)stream.ReadByte(),
-                Cylinder = (byte)stream.ReadByte(),
-                Head     = (byte)stream.ReadByte(),
-                Crc      = (byte)stream.ReadByte()
-            };
+        ushort rate = (_header.DataRate & 0x7F) switch
+                      {
+                          DATA_RATE_250_KBPS => 250,
+                          DATA_RATE_300_KBPS => 300,
+                          _                  => 500
+                      };
 
-            if(teleDiskTrack.Cylinder > totalCylinders) totalCylinders = teleDiskTrack.Cylinder;
+        _layout       = new FloppyLayout();
+        _corruptSlots = [];
 
-            if(teleDiskTrack.Head > totalHeads) totalHeads = teleDiskTrack.Head;
+        // Bytes of every sector ID of every track, once, the way the size of a disk is guessed when its geometry is not
+        // a known one
+        var  storedIds   = new HashSet<(byte cylinder, byte head, byte sector)>();
+        uint storedBytes = 0;
 
-            if(teleDiskTrack.Sectors == 0xFF) // End of disk image
-                break;
-
-            for(byte processedSectors = 0; processedSectors < teleDiskTrack.Sectors; processedSectors++)
-            {
-                var teleDiskSector = new SectorHeader();
-                var teleDiskData   = new DataHeader();
-                var dataSizeBytes  = new byte[2];
-
-                teleDiskSector.Cylinder     = (byte)stream.ReadByte();
-                teleDiskSector.Head         = (byte)stream.ReadByte();
-                teleDiskSector.SectorNumber = (byte)stream.ReadByte();
-                teleDiskSector.SectorSize   = (byte)stream.ReadByte();
-                teleDiskSector.Flags        = (byte)stream.ReadByte();
-                teleDiskSector.Crc          = (byte)stream.ReadByte();
-
-                if(teleDiskSector.SectorNumber > maxSector) maxSector = teleDiskSector.SectorNumber;
-
-                if((teleDiskSector.Flags & FLAGS_SECTOR_DATALESS) != FLAGS_SECTOR_DATALESS &&
-                   (teleDiskSector.Flags & FLAGS_SECTOR_SKIPPED)  != FLAGS_SECTOR_SKIPPED)
-                {
-                    stream.EnsureRead(dataSizeBytes, 0, 2);
-                    teleDiskData.DataSize = BitConverter.ToUInt16(dataSizeBytes, 0);
-                    teleDiskData.DataSize--; // Sydex decided to including dataEncoding byte as part of it
-                    teleDiskData.DataEncoding = (byte)stream.ReadByte();
-                    var data = new byte[teleDiskData.DataSize];
-                    stream.EnsureRead(data, 0, teleDiskData.DataSize);
-                }
-
-                if(128 << teleDiskSector.SectorSize < _imageInfo.SectorSize)
-                    _imageInfo.SectorSize = (uint)(128 << teleDiskSector.SectorSize);
-
-                totalSectors++;
-            }
-        }
-
-        totalCylinders++;
-        totalHeads++;
-
-        if(totalCylinders <= 0 || totalHeads <= 0)
-        {
-            AaruLogging.Error(Localization.No_cylinders_or_heads_found);
-
-            return ErrorNumber.InvalidArgument;
-        }
-
-        var hasLeadOutOnHead0 = false;
-        var hasLeadOutOnHead1 = false;
-        _imageInfo.Cylinders = (ushort)totalCylinders;
-        _imageInfo.Heads     = (byte)totalHeads;
-
-        // Count sectors per track
-        stream.Seek(currentPos, SeekOrigin.Begin);
-
-        while(true)
-        {
-            var teleDiskTrack = new TrackHeader
-            {
-                Sectors  = (byte)stream.ReadByte(),
-                Cylinder = (byte)stream.ReadByte(),
-                Head     = (byte)stream.ReadByte(),
-                Crc      = (byte)stream.ReadByte()
-            };
-
-            if(teleDiskTrack.Sectors == 0xFF) // End of disk image
-                break;
-
-            if(teleDiskTrack.Sectors < _imageInfo.SectorsPerTrack)
-            {
-                if(teleDiskTrack.Cylinder + 1 == totalCylinders)
-                {
-                    hasLeadOutOnHead0 |= teleDiskTrack.Head == 0;
-                    hasLeadOutOnHead1 |= teleDiskTrack.Head == 1;
-
-                    if(_imageInfo.Cylinders == totalCylinders) _imageInfo.Cylinders--;
-                }
-                else
-                    _imageInfo.SectorsPerTrack = teleDiskTrack.Sectors;
-            }
-
-            for(byte processedSectors = 0; processedSectors < teleDiskTrack.Sectors; processedSectors++)
-            {
-                var teleDiskSector = new SectorHeader();
-                var teleDiskData   = new DataHeader();
-                var dataSizeBytes  = new byte[2];
-
-                teleDiskSector.Cylinder     = (byte)stream.ReadByte();
-                teleDiskSector.Head         = (byte)stream.ReadByte();
-                teleDiskSector.SectorNumber = (byte)stream.ReadByte();
-                teleDiskSector.SectorSize   = (byte)stream.ReadByte();
-                teleDiskSector.Flags        = (byte)stream.ReadByte();
-                teleDiskSector.Crc          = (byte)stream.ReadByte();
-
-                if((teleDiskSector.Flags & FLAGS_SECTOR_DATALESS) == FLAGS_SECTOR_DATALESS ||
-                   (teleDiskSector.Flags & FLAGS_SECTOR_SKIPPED)  == FLAGS_SECTOR_SKIPPED)
-                    continue;
-
-                stream.EnsureRead(dataSizeBytes, 0, 2);
-                teleDiskData.DataSize = BitConverter.ToUInt16(dataSizeBytes, 0);
-                teleDiskData.DataSize--; // Sydex decided to including dataEncoding byte as part of it
-                teleDiskData.DataEncoding = (byte)stream.ReadByte();
-                var data = new byte[teleDiskData.DataSize];
-                stream.EnsureRead(data, 0, teleDiskData.DataSize);
-            }
-        }
-
-        // Single-cylinder images never take the branch that sets this
-        if(_imageInfo.SectorsPerTrack == uint.MaxValue) _imageInfo.SectorsPerTrack = (uint)(maxSector + 1);
-
-        _sectorsData = new byte[totalCylinders][][][];
-
-        // Total sectors per track
-        var spts = new uint[totalCylinders][];
-
-        AaruLogging.Debug(MODULE_NAME,
-                          Localization.Found_0_cylinders_and_1_heads_with_a_maximum_sector_number_of_2,
-                          totalCylinders,
-                          totalHeads,
-                          maxSector);
-
-        // Create heads
-        for(var i = 0; i < totalCylinders; i++)
-        {
-            _sectorsData[i] = new byte[totalHeads][][];
-            spts[i]         = new uint[totalHeads];
-
-            for(var j = 0; j < totalHeads; j++) _sectorsData[i][j] = new byte[maxSector + 1][];
-        }
-
-        // Decode the image
-        stream.Seek(currentPos, SeekOrigin.Begin);
-
+        // Tracks, and their sectors, in the order the controller found them
         while(true)
         {
             var teleDiskTrack = new TrackHeader();
@@ -406,24 +290,34 @@ public sealed partial class TeleDisk
 
             _aDiskCrcHasFailed |= tdTrackCalculatedCrc != teleDiskTrack.Crc;
 
-            if(teleDiskTrack.Sectors == 0xFF) // End of disk image
+            // End of disk image
+            if(teleDiskTrack.Sectors == 0xFF)
             {
                 AaruLogging.Debug(MODULE_NAME, Localization.End_of_disk_image_arrived);
 
-                AaruLogging.Debug(MODULE_NAME,
-                                  Localization.Total_of_0_data_sectors_for_1_bytes,
-                                  totalSectors,
-                                  _totalDiskSize);
-
                 break;
             }
+
+            // Bit 7 of the head marks a single density (FM) track
+            bool fm   = diskFm && (teleDiskTrack.Head & 0x80) != 0;
+            var  head = (byte)(teleDiskTrack.Head & 0x7F);
+
+            _layout.AddTrack(new FloppyTrackInfo
+            {
+                Head         = head,
+                Track        = teleDiskTrack.Cylinder,
+                Encoding     = fm ? FloppyEncoding.Fm : FloppyEncoding.Mfm,
+                Flags        = FloppyTrackFlags.Complete,
+                DataRateKbps = (ushort)(fm ? rate / 2 : rate),
+                Rpm          = Rpm(rate)
+            });
 
             for(byte processedSectors = 0; processedSectors < teleDiskTrack.Sectors; processedSectors++)
             {
                 var    teleDiskSector = new SectorHeader();
                 var    teleDiskData   = new DataHeader();
                 var    dataSizeBytes  = new byte[2];
-                byte[] decodedData;
+                byte[] decodedData    = null;
 
                 teleDiskSector.Cylinder     = (byte)stream.ReadByte();
                 teleDiskSector.Head         = (byte)stream.ReadByte();
@@ -448,12 +342,33 @@ public sealed partial class TeleDisk
 
                 AaruLogging.Debug(MODULE_NAME, "\t\t" + Localization.Sector_CRC_plus_headers_0_X2, teleDiskSector.Crc);
 
-                var lba = (uint)(teleDiskSector.Cylinder * _header.Sides * _imageInfo.SectorsPerTrack +
-                                 teleDiskSector.Head     * _imageInfo.SectorsPerTrack                 +
-                                 (teleDiskSector.SectorNumber - 1));
+                var info = new FloppySectorInfo
+                {
+                    IdCylinder = teleDiskSector.Cylinder,
+                    IdHead     = teleDiskSector.Head,
+                    IdSector   = teleDiskSector.SectorNumber,
+                    IdSizeCode = teleDiskSector.SectorSize,
+                    Status     = SectorStatus.Dumped
+                };
 
-                if((teleDiskSector.Flags & FLAGS_SECTOR_DATALESS) != FLAGS_SECTOR_DATALESS &&
-                   (teleDiskSector.Flags & FLAGS_SECTOR_SKIPPED)  != FLAGS_SECTOR_SKIPPED)
+                if((teleDiskSector.Flags & FLAGS_SECTOR_DELETED) != 0) info.Flags |= FloppySectorFlags.DeletedMark;
+
+                if((teleDiskSector.Flags & FLAGS_SECTOR_NO_ID) != 0) info.Flags |= FloppySectorFlags.NoIdField;
+
+                if(teleDiskSector.Cylinder != teleDiskTrack.Cylinder || teleDiskSector.Head != head)
+                    info.Flags |= FloppySectorFlags.IdMismatch;
+
+                if((teleDiskSector.Flags & FLAGS_SECTOR_DATALESS) != 0)
+                {
+                    // An ID with no data field
+                    info.Flags  |= FloppySectorFlags.NoDataField;
+                    info.Status =  SectorStatus.NotDumped;
+                }
+                else if((teleDiskSector.Flags & FLAGS_SECTOR_SKIPPED) != 0)
+
+                    // A sector of the disk the DOS allocation left out of the image
+                    info.Status = SectorStatus.NotDumped;
+                else
                 {
                     stream.EnsureRead(dataSizeBytes, 0, 2);
                     teleDiskData.DataSize = BitConverter.ToUInt16(dataSizeBytes, 0);
@@ -474,6 +389,17 @@ public sealed partial class TeleDisk
 
                     if(errno != ErrorNumber.NoError) return errno;
 
+                    if((teleDiskSector.Flags & FLAGS_SECTOR_NO_ID) == 0 &&
+                       storedIds.Add((teleDiskTrack.Cylinder, head, teleDiskSector.SectorNumber)))
+                        storedBytes += (uint)decodedData.Length;
+
+                    if((teleDiskSector.Flags & FLAGS_SECTOR_CRC_ERROR) != 0)
+                    {
+                        info.Flags  |= FloppySectorFlags.DataCrcError;
+                        info.Status =  SectorStatus.Errored;
+                    }
+
+                    // The CRC of the stored data: a mismatch is a damaged image, not a property of the disk
                     var tdSectorCalculatedCrc = (byte)(TeleDiskCrc(0, decodedData) & 0xFF);
 
                     if(tdSectorCalculatedCrc != teleDiskSector.Crc)
@@ -486,75 +412,37 @@ public sealed partial class TeleDisk
                                           teleDiskTrack.Cylinder,
                                           teleDiskSector.SectorNumber);
 
-                        if((teleDiskSector.Flags & FLAGS_SECTOR_NO_ID) != FLAGS_SECTOR_NO_ID)
-                            _sectorsWhereCrcHasFailed.Add(lba);
+                        _corruptSlots.Add((head, teleDiskTrack.Cylinder, processedSectors));
                     }
                 }
-                else
-                    decodedData = new byte[128 << teleDiskSector.SectorSize];
 
-                AaruLogging.Debug(MODULE_NAME, "\t\t" + Localization.LBA_0, lba);
-
-                if((teleDiskSector.Flags & FLAGS_SECTOR_NO_ID) == FLAGS_SECTOR_NO_ID) continue;
-
-                if(_sectorsData[teleDiskTrack.Cylinder][teleDiskTrack.Head][teleDiskSector.SectorNumber] != null)
-                {
-                    AaruLogging.Debug(MODULE_NAME,
-                                      (teleDiskSector.Flags & FLAGS_SECTOR_DUPLICATE) == FLAGS_SECTOR_DUPLICATE
-                                          ? "\t\t" +
-                                            Localization.Sector_0_on_cylinder_1_head_2_is_duplicate_and_marked_so
-                                          : "\t\t" +
-                                            Localization
-                                               .Sector_0_on_cylinder_1_head_2_is_duplicate_but_is_not_marked_so,
-                                      teleDiskSector.SectorNumber,
-                                      teleDiskSector.Cylinder,
-                                      teleDiskSector.Head);
-                }
-                else
-                {
-                    _sectorsData[teleDiskTrack.Cylinder][teleDiskTrack.Head][teleDiskSector.SectorNumber] = decodedData;
-
-                    _totalDiskSize += (uint)decodedData.Length;
-                }
+                _layout.AddSector(head, teleDiskTrack.Cylinder, 0, info, decodedData);
             }
         }
 
-        var leadOutMs = new MemoryStream();
+        // Mappings are inferred from the tracks: standard disks keep their sectors where they were
+        _layout.Complete();
 
-        if(hasLeadOutOnHead0)
-        {
-            for(var i = 0; i < _sectorsData[totalCylinders - 1][0].Length; i++)
-            {
-                if(_sectorsData[totalCylinders - 1][0][i] != null)
-                {
-                    leadOutMs.Write(_sectorsData[totalCylinders - 1][0][i],
-                                    0,
-                                    _sectorsData[totalCylinders - 1][0][i].Length);
-                }
-            }
-        }
+        (ushort cylinders, byte heads, ushort sectorsPerTrack) = _layout.Geometry;
 
-        if(hasLeadOutOnHead1)
-        {
-            for(var i = 0; i < _sectorsData[totalCylinders - 1][1].Length; i++)
-            {
-                if(_sectorsData[totalCylinders - 1][1][i] != null)
-                {
-                    leadOutMs.Write(_sectorsData[totalCylinders - 1][1][i],
-                                    0,
-                                    _sectorsData[totalCylinders - 1][1][i].Length);
-                }
-            }
-        }
+        _imageInfo.Sectors         = _layout.UserSectors;
+        _imageInfo.OverflowSectors = (uint)_layout.OverflowSectors;
+        _imageInfo.SectorSize      = _layout.SectorSize;
+        _imageInfo.Cylinders       = cylinders;
+        _imageInfo.Heads           = heads;
+        _imageInfo.SectorsPerTrack = sectorsPerTrack;
+        _totalDiskSize             = (uint)(_layout.UserSectors * _layout.SectorSize);
 
-        if(leadOutMs.Length != 0)
-        {
-            _leadOut = leadOutMs.ToArray();
-            _imageInfo.ReadableMediaTags.Add(MediaTagType.Floppy_LeadOut);
-        }
-
-        _imageInfo.Sectors   = _imageInfo.Cylinders * _imageInfo.Heads * _imageInfo.SectorsPerTrack;
+        // The drive type tells apart disks of the same size: that of their user sectors, or, for disks whose
+        // geometry is not a known one as XDF, that of all their sectors
         _imageInfo.MediaType = DecodeTeleDiskDiskType();
+
+        if(_imageInfo.MediaType == MediaType.Unknown)
+        {
+            _totalDiskSize       = storedBytes;
+            _imageInfo.MediaType = DecodeTeleDiskDiskType();
+        }
+
 
         _imageInfo.MetadataMediaType = MetadataMediaType.BlockMedia;
 
@@ -570,108 +458,30 @@ public sealed partial class TeleDisk
     }
 
     /// <inheritdoc />
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
-    {
-        buffer                                    = null;
-        sectorStatus                              = SectorStatus.NotDumped;
-        (ushort cylinder, byte head, byte sector) = LbaToChs(sectorAddress);
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(cylinder >= _sectorsData.Length) return ErrorNumber.SectorNotFound;
-
-        if(head >= _sectorsData[cylinder].Length) return ErrorNumber.SectorNotFound;
-
-        if(sector >= _sectorsData[cylinder][head].Length) return ErrorNumber.SectorNotFound;
-
-        buffer = _sectorsData[cylinder][head][sector];
-
-        if(buffer is null) return ErrorNumber.SectorNotFound;
-
-        sectorStatus = SectorStatus.Dumped;
-
-        return ErrorNumber.NoError;
-    }
-
-    /// <summary>
-    ///     Checks if a sector is in the geometry of the image but was not stored in it (e.g. formats with fewer
-    ///     sectors in some tracks than the geometry declares).
-    /// </summary>
-    /// <param name="sectorAddress">Sector address</param>
-    /// <returns><c>true</c> if the sector is in the geometry but its contents are not in the image</returns>
-    bool IsSectorMissing(ulong sectorAddress)
-    {
-        (ushort cylinder, byte head, byte sector) = LbaToChs(sectorAddress);
-
-        return cylinder < _sectorsData.Length                 &&
-               head     < _sectorsData[cylinder].Length       &&
-               sector   < _sectorsData[cylinder][head].Length &&
-               _sectorsData[cylinder][head][sector] is null;
-    }
+    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
+        _layout.ReadSector(sectorAddress, negative, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        var ms = new MemoryStream();
-        sectorStatus = new SectorStatus[length];
-
-        for(uint i = 0; i < length; i++)
-        {
-            ErrorNumber errno = ReadSector(sectorAddress + i, false, out byte[] sector, out SectorStatus status);
-
-            if(errno != ErrorNumber.NoError && !IsSectorMissing(sectorAddress + i)) return errno;
-
-            // Sector not in image
-            if(sector is null)
-            {
-                sectorStatus[i] = SectorStatus.NotDumped;
-
-                continue;
-            }
-
-            ms.Write(sector, 0, sector.Length);
-            sectorStatus[i] = status;
-        }
-
-        buffer = ms.ToArray();
-
-        return ErrorNumber.NoError;
-    }
+                                   out SectorStatus[] sectorStatus) =>
+        _layout.ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectorLong(ulong            sectorAddress, bool negative, out byte[] buffer,
-                                      out SectorStatus sectorStatus)
-    {
-        sectorStatus = SectorStatus.Dumped;
-
-        return ReadSectors(sectorAddress, negative, 1, out buffer, out _);
-    }
+                                      out SectorStatus sectorStatus) =>
+        _layout.ReadSectorLong(sectorAddress, negative, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectorsLong(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
                                        out SectorStatus[] sectorStatus) =>
-        ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
+        _layout.ReadSectorsLong(sectorAddress, negative, length, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadMediaTag(MediaTagType tag, out byte[] buffer)
     {
         buffer = null;
 
-        if(tag != MediaTagType.Floppy_LeadOut) return ErrorNumber.NotSupported;
-
-        buffer = _leadOut?.Clone() as byte[];
-
-        return buffer != null ? ErrorNumber.NoError : ErrorNumber.NoData;
+        return ErrorNumber.NotSupported;
     }
 
 #endregion

@@ -293,9 +293,9 @@ public class TeleDisk : BlockMediaImageTest
         {
             TestFile   = "md2hd_xdf.td0.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 640,
-            SectorSize = 128,
-            Md5        = "c14ca79c13d605e44374bd6072f33ed7"
+            Sectors    = 32,
+            SectorSize = 512,
+            Md5        = "c3510de539f3bbb34a734b3d653f482f"
         },
         new()
         {
@@ -380,16 +380,16 @@ public class TeleDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2dd_freedos.td0.lz",
-            MediaType  = MediaType.Unknown,
-            Sectors    = 1640,
+            MediaType  = MediaType.CBM_35_DD,
+            Sectors    = 1600,
             SectorSize = 512,
-            Md5        = "456390a9c6ab05cb458a03c47296de08",
+            Md5        = "1ff7649b679ba22ff20d39ff717dbec8",
             Partitions =
             [
                 new BlockPartitionVolumes
                 {
                     Start  = 0,
-                    Length = 1640
+                    Length = 1600
                 }
             ]
         },
@@ -477,22 +477,22 @@ public class TeleDisk : BlockMediaImageTest
         {
             TestFile   = "mf2hd_2m_max.td0.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 1148,
-            SectorSize = 512,
-            Md5        = "4b88a3e43b57778422e8b1e851a9c902"
+            Sectors    = 1160,
+            SectorSize = 2048,
+            Md5        = "0393fbfee10e47c71e0fb7b39237be49"
         },
         new()
         {
             TestFile   = "mf2hd_2m.td0.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 1804,
-            SectorSize = 512,
-            Md5        = "d032d928c43b66419b7404b016ec07ff"
+            Sectors    = 1812,
+            SectorSize = 1024,
+            Md5        = "c741c78eecd673f8fc49e77459871940"
         },
         new()
         {
             TestFile   = "mf2hd_alt_adv.td0.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2880,
             SectorSize = 512,
             Md5        = "1d32a686b7675c7a4f88c15522738432"
@@ -516,7 +516,7 @@ public class TeleDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_alt.td0.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2880,
             SectorSize = 512,
             Md5        = "1d32a686b7675c7a4f88c15522738432"
@@ -532,15 +532,15 @@ public class TeleDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_fdformat_168.td0.lz",
-            MediaType  = MediaType.Unknown,
-            Sectors    = 332,
+            MediaType  = MediaType.DMF,
+            Sectors    = 3360,
             SectorSize = 512,
-            Md5        = "323ea79c83432663669b9bc29f13785c"
+            Md5        = "03c2af6a8ebf4bd6f530335de34ae5dd"
         },
         new()
         {
             TestFile   = "mf2hd_fdformat_172.td0.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DMF_82,
             Sectors    = 3444,
             SectorSize = 512,
             Md5        = "9dea1e119a73a21a38d134f36b2e5564"
@@ -804,7 +804,7 @@ public class TeleDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd.td0.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2880,
             SectorSize = 512,
             Md5        = "b4a602f67903c46eef62addb0780aa56",
@@ -821,17 +821,209 @@ public class TeleDisk : BlockMediaImageTest
         {
             TestFile   = "mf2hd_xdf_adv.td0.lz",
             MediaType  = MediaType.XDF_35,
-            Sectors    = 640,
+            Sectors    = 672,
             SectorSize = 512,
-            Md5        = "a8142f403d972f96787eb76655f5d42c"
+            Md5        = "2b4eff2b001e10958d0744ed65694abc"
         },
         new()
         {
             TestFile   = "mf2hd_xdf.td0.lz",
             MediaType  = MediaType.XDF_35,
-            Sectors    = 640,
+            Sectors    = 672,
             SectorSize = 512,
-            Md5        = "a8142f403d972f96787eb76655f5d42c"
+            Md5        = "2b4eff2b001e10958d0744ed65694abc"
+        },
+        new()
+        {
+            TestFile   = "fm/8inch__zobx-ssd.td0.lz",
+            MediaType  = MediaType.Unknown,
+            Sectors    = 1232,
+            SectorSize = 512,
+            Md5        = "ca881b296d3becc680eb21dbb460cfbe"
+        },
+        new()
+        {
+            TestFile   = "fm/Altos__Altos_8000_Family_disk_images__Non-DMA_Version_-_single_density_format__ALTS8CPM.TD0.lz",
+            MediaType  = MediaType.ECMA_54,
+            Sectors    = 2002,
+            SectorSize = 128,
+            Md5        = "7e1ebf455128f1ef8628c97820b44526"
+        },
+        new()
+        {
+            TestFile   = "fm/amstrad1512__2-GEM1.TD0.lz",
+            MediaType  = MediaType.DOS_525_DS_DD_9,
+            Sectors    = 720,
+            SectorSize = 512,
+            Md5        = "ecdb190b4d857aaeea14020b384e8bfe"
+        },
+        new()
+        {
+            TestFile   = "fm/atari__800basic.td0.lz",
+            MediaType  = MediaType.ATARI_525_SD,
+            Sectors    = 720,
+            SectorSize = 128,
+            Md5        = "e479a1c9fa22e77a81de264ad65e2e79"
+        },
+        new()
+        {
+            TestFile   = "fm/bigboard__60kcpm22.td0.lz",
+            MediaType  = MediaType.ECMA_54,
+            Sectors    = 2002,
+            SectorSize = 128,
+            Md5        = "cc6b96a9b83a6db81a6142a113a928ba"
+        },
+        new()
+        {
+            TestFile   = "fm/cpt__cpt2365.td0.lz",
+            MediaType  = MediaType.Unknown,
+            Sectors    = 1232,
+            SectorSize = 256,
+            Md5        = "07f5ba613e0246c1aa4457439ff30966"
+        },
+        new()
+        {
+            TestFile   = "fm/cromemco__cdos256a.td0.lz",
+            MediaType  = MediaType.ATARI_525_SD,
+            Sectors    = 720,
+            SectorSize = 128,
+            Md5        = "eebc4d7a82eaad656ab4f6255a1d9367"
+        },
+        new()
+        {
+            TestFile   = "fm/eagle__avleagle.td0.lz",
+            MediaType  = MediaType.Unknown,
+            Sectors    = 630,
+            SectorSize = 128,
+            Md5        = "416f46ab6c74ab99803747d13f6177f0"
+        },
+        new()
+        {
+            TestFile   = "fm/Intel__MDS__MDS_II__isis_II__16210701.td0.lz",
+            MediaType  = MediaType.ECMA_54,
+            Sectors    = 2002,
+            SectorSize = 128,
+            Md5        = "1359d5c584206fcda06f2bb3dc902199"
+        },
+        new()
+        {
+            TestFile   = "fm/lnw__dos-boot.td0.lz",
+            MediaType  = MediaType.Unknown,
+            Sectors    = 350,
+            SectorSize = 256,
+            Md5        = "d3d40cac674cd33ce3065fddc704a4dc"
+        },
+        new()
+        {
+            TestFile   = "fm/magnum__fc100dis.td0.lz",
+            MediaType  = MediaType.Unknown,
+            Sectors    = 1968,
+            SectorSize = 128,
+            Md5        = "ec84d5bd858f03a863d75c3b60cab645"
+        },
+        new()
+        {
+            TestFile   = "fm/osborne__os1basic.td0.lz",
+            MediaType  = MediaType.ACORN_525_SS_SD_40,
+            Sectors    = 400,
+            SectorSize = 256,
+            Md5        = "34c7de608bd84081cd2cc34d624969d9"
+        },
+        new()
+        {
+            TestFile   = "fm/sage__cpm68kb1.td0.lz",
+            MediaType  = MediaType.ECMA_54,
+            Sectors    = 2002,
+            SectorSize = 128,
+            Md5        = "c9d5c3a55a99c77087ff6057e4446fa6"
+        },
+        new()
+        {
+            TestFile   = "fm/xerox-820-cpm__disks__820-I__teledisk__sssd.td0.lz",
+            MediaType  = MediaType.ATARI_525_SD,
+            Sectors    = 720,
+            SectorSize = 128,
+            Md5        = "ec6215d07394c6fbf0f3680a298798d4"
+        },
+        new()
+        {
+            TestFile   = "fm/xerox-820-cpm__disks__820-II__teledisk__8202wp8.td0.lz",
+            MediaType  = MediaType.ECMA_54,
+            Sectors    = 2002,
+            SectorSize = 128,
+            Md5        = "37d51326d852c2c1bd2b6b1201f2ea67"
+        },
+        new()
+        {
+            TestFile   = "fm/xerox-820-cpm__disks__other-xerox__860__teledisk__860-d3.td0.lz",
+            MediaType  = MediaType.Unknown,
+            Sectors    = 634,
+            SectorSize = 512,
+            Md5        = "38af6b0630dd78a7a444921b58c51250"
+        },
+        new()
+        {
+            TestFile   = "lzw_1x/dec__decdstar.td0.lz",
+            MediaType  = MediaType.RX50,
+            Sectors    = 800,
+            SectorSize = 512,
+            Md5        = "578daf200bbd0dcbcd7a8e3be5856673"
+        },
+        new()
+        {
+            TestFile   = "lzw_1x/dec__decovrbw.td0.lz",
+            MediaType  = MediaType.RX50,
+            Sectors    = 800,
+            SectorSize = 512,
+            Md5        = "fac0b708aebce5601a4b39e357d16c60"
+        },
+        new()
+        {
+            TestFile   = "lzw_1x/dec__decrbw86.td0.lz",
+            MediaType  = MediaType.RX50,
+            Sectors    = 800,
+            SectorSize = 512,
+            Md5        = "f943e548503ecd2a0fda80b453581469"
+        },
+        new()
+        {
+            TestFile   = "lzw_1x/dec__decrbw96.td0.lz",
+            MediaType  = MediaType.RX50,
+            Sectors    = 800,
+            SectorSize = 512,
+            Md5        = "d34dae94d0a01cb54fc4d8c95a4ba607"
+        },
+        new()
+        {
+            TestFile   = "lzw_1x/dec__decrstar.td0.lz",
+            MediaType  = MediaType.RX50,
+            Sectors    = 800,
+            SectorSize = 512,
+            Md5        = "7e90590d07274f985b77367b865f6cb0"
+        },
+        new()
+        {
+            TestFile   = "lzw_1x/dec__decwstar.td0.lz",
+            MediaType  = MediaType.RX50,
+            Sectors    = 800,
+            SectorSize = 512,
+            Md5        = "35034299110f89586c4d4f35a2a57a54"
+        },
+        new()
+        {
+            TestFile   = "v1x_normal/md2__mombasic.td0.lz",
+            MediaType  = MediaType.Unknown,
+            Sectors    = 200,
+            SectorSize = 1024,
+            Md5        = "6c9d447c42b7a658a4636e5a4a41f95b"
+        },
+        new()
+        {
+            TestFile   = "v1x_normal/misc__coco2.td0.lz",
+            MediaType  = MediaType.Unknown,
+            Sectors    = 630,
+            SectorSize = 256,
+            Md5        = "8105ecbed57c381536b79a024ecb5aa1"
         }
     ];
 }
