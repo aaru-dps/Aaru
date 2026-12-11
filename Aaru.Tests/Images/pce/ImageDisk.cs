@@ -230,15 +230,15 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "mf2hd_fdformat_168.imd.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 3372,
+            Sectors    = 3360,
             SectorSize = 512,
-            Md5        = "7f9164dc43bffc895db751ba1d9b55a9",
+            Md5        = "03c2af6a8ebf4bd6f530335de34ae5dd",
             Partitions =
             [
                 new BlockPartitionVolumes
                 {
                     Start  = 0,
-                    Length = 3372
+                    Length = 3360
                 }
             ]
         },
@@ -246,23 +246,23 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "mf2hd_fdformat_172.imd.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 3448,
+            Sectors    = 3444,
             SectorSize = 512,
-            Md5        = "d6ff5df3707887a6ba4cfdc30b3deff4"
+            Md5        = "9dea1e119a73a21a38d134f36b2e5564"
         },
         new()
         {
             TestFile   = "mf2hd_freedos.imd.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 3486,
+            Sectors    = 3444,
             SectorSize = 512,
-            Md5        = "dbd52e9e684f97d9e2292811242bb24e",
+            Md5        = "00037cbdffce26d5c2deec3d58455061",
             Partitions =
             [
                 new BlockPartitionVolumes
                 {
                     Start  = 0,
-                    Length = 3486
+                    Length = 3444
                 }
             ]
         },
@@ -270,16 +270,16 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "mf2hd.imd.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 2882,
+            Sectors    = 2880,
             SectorSize = 2048,
-            Md5        = "f5fff7704fb677ebf23d27cd937c9403"
+            Md5        = "b4a602f67903c46eef62addb0780aa56"
             /* TODO: Division by zero because bytes per cluster is 0
             Partitions = new[]
             {
                 new BlockPartitionVolumes
                 {
                     Start  = 0,
-                    Length = 2882
+                    Length = 2880
                 }
             }
             */

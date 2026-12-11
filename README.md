@@ -94,7 +94,6 @@ Media image formats we can read
 * BlindWrite 5/6 TOC files (.B5T/.B5I and .B6T/.B6I)
 * Crunchdisk
 * CSO/ZSO Compressed ISO9660 (.CSO/.ZSO)
-* Dave Dunfield IMD
 * DiscJuggler images
 * Disk eXPress (DXP)
 * Dreamcast GDI
@@ -131,6 +130,7 @@ the sectors that do not fit the standard geometry.
 * CisCopy disk image (aka DC-File, .DCF)
 * CopyQM
 * CPCEMU Disk file and Extended Disk File
+* Dave Dunfield IMD
 * DiskDupe (DDI)
 * HD-Copy disk images
 * Quasi88 disk images (.D77/.D88)

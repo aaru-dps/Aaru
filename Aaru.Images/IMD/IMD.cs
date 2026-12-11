@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System.Collections.Generic;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -38,10 +39,10 @@ namespace Aaru.Images;
 
 /// <inheritdoc />
 /// <summary>Implements reading IMageDisk disk images</summary>
-public sealed partial class Imd : IMediaImage
+public sealed partial class Imd : IFloppyImage, ITwinSectorsImage
 {
     ImageInfo    _imageInfo;
-    List<byte[]> _sectorsData;
+    FloppyLayout _layout;
 
     public Imd() => _imageInfo = new ImageInfo
     {
