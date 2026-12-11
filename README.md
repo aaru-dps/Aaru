@@ -132,6 +132,7 @@ Floppy image formats we can read with their physical layout
 These also give the tracks of the floppy, each one's sectors in physical order with their ID fields as recorded, and
 the sectors that do not fit the standard geometry.
 
+* DiskDupe (DDI)
 * The Duplicator
 
 Media image formats we can write to

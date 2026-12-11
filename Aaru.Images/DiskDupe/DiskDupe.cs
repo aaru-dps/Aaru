@@ -57,6 +57,7 @@
 
 // ReSharper disable NotAccessedField.Local
 
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -64,7 +65,7 @@ namespace Aaru.Images;
 
 /// <inheritdoc />
 /// <summary>Implements reading DiskDupe disk images</summary>
-public sealed partial class DiskDupe : IMediaImage
+public sealed partial class DiskDupe : IFloppyImage
 {
     const string MODULE_NAME = "DiskDupe plugin";
 
@@ -73,6 +74,8 @@ public sealed partial class DiskDupe : IMediaImage
     /// <summary>The DDI file header after the image has been opened</summary>
     FileHeader _fileHeader;
     ImageInfo _imageInfo;
+    /// <summary>Physical layout of the floppy, after the image has been opened</summary>
+    FloppyLayout _layout;
 
     /// <summary>The track map for the image after it has been opened</summary>
     TrackInfo[] _trackMap;
