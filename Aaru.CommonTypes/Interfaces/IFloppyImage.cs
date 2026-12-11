@@ -9,7 +9,8 @@
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Defines the interface to be implemented by floppy image plugins.
+//     Defines the interface to be implemented by image plugins that know the
+//     physical layout of floppy tracks.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -36,6 +37,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs;
@@ -44,85 +46,106 @@ namespace Aaru.CommonTypes.Interfaces;
 
 /// <inheritdoc />
 /// <summary>
-///     Abstract class to implement disk image reading plugins that can contain floppy images. This interface is
-///     needed because floppy formatting characteristics are not necessarily compatible with the whole. LBA-oriented
-///     interface is defined by <see cref="T:Aaru.CommonTypes.Interfaces.IMediaImage" />. All data returned by these
-///     methods is already decoded from its corresponding bitstream.
+///     An image that knows the physical layout of a floppy: its tracks, each one's sectors in physical order, and their
+///     ID fields as recorded. Every sector stays readable by address through <see cref="IMediaImage" />: the user
+///     sectors for the ones the address mappings cover, and overflow addresses (from <see cref="ImageInfo.Sectors" />
+///     on) for the rest. Repeated IDs are twins of their address.
 /// </summary>
 [SuppressMessage("ReSharper", "UnusedMember.Global")]
 public interface IFloppyImage : IMediaImage
 {
+    /// <summary>Address mappings: which sectors have fixed addresses. Empty if every sector is in loose overflow.</summary>
+    IReadOnlyList<FloppyMapping> FloppyMappings { get; }
+
     /// <summary>
-    ///     Floppy info, contains information about physical characteristics of floppy, like size, bitrate, track density,
-    ///     etc...
+    ///     Every track that has a layout, sorted by head, track and subtrack. A track missing here was not decoded; an
+    ///     unformatted track is listed with <see cref="FloppyTrackFlags.Unformatted" />.
     /// </summary>
-    FloppyInfo FloppyInfo { get; }
+    IReadOnlyList<FloppyTrackInfo> FloppyTracks { get; }
 
-    /// <summary>Reads a sector's user data.</summary>
-    /// <returns>
-    ///     If <see cref="status" /> is <see cref="FloppySectorStatus.Duplicated" /> one of the duplicates is returned
-    ///     randomly. If <see cref="status" /> is <see cref="FloppySectorStatus.Demagnetized" /> or
-    ///     <see cref="FloppySectorStatus.Hole" /> random data is returned. If <see cref="status" /> is
-    ///     <see cref="FloppySectorStatus.NotFound" /> <c>null</c> is returned. Otherwise, whatever is in the sector is
-    ///     returned.
-    /// </returns>
-    /// <param name="track">Physical track (position of the heads over the floppy media, 0-based).</param>
-    /// <param name="head">Physical head (0-based).</param>
-    /// <param name="sector">Logical sector ID.</param>
-    /// <param name="status">Status of request.</param>
-    /// <param name="buffer">Buffer where the sector data will be stored.</param>
-    ErrorNumber ReadSector(ushort track, byte head, ushort sector, out FloppySectorStatus status, out byte[] buffer);
+    /// <summary>Gets a physical track and its sectors in physical order, with their addresses, statuses and lengths.</summary>
+    /// <param name="head">Physical head</param>
+    /// <param name="track">Physical track</param>
+    /// <param name="subTrack">Quarter or half step, 0 normally</param>
+    /// <param name="info">The track</param>
+    /// <param name="sectors">Its sectors, in physical order</param>
+    /// <returns>Error number, <see cref="ErrorNumber.SectorNotFound" /> if the track has no layout</returns>
+    ErrorNumber GetFloppyTrackLayout(uint                   head, ushort track, byte subTrack, out FloppyTrackInfo info,
+                                     out FloppySectorInfo[] sectors);
 
-    /// <summary>Reads a sector's tag.</summary>
-    /// <returns>
-    ///     If <see cref="status" /> is <see cref="FloppySectorStatus.Duplicated" /> one of the duplicates is returned
-    ///     randomly. If <see cref="status" /> is <see cref="FloppySectorStatus.Demagnetized" /> or
-    ///     <see cref="FloppySectorStatus.Hole" /> random data is returned. If <see cref="status" /> is
-    ///     <see cref="FloppySectorStatus.NotFound" /> <c>null</c> is returned. Otherwise, whatever tag is in the sector is
-    ///     returned.
-    /// </returns>
-    /// <param name="track">Physical track (position of the heads over the floppy media, 0-based).</param>
-    /// <param name="head">Physical head (0-based).</param>
-    /// <param name="sector">Logical sector ID.</param>
-    /// <param name="status">Status of request.</param>
-    /// <param name="tag">Sector tag</param>
-    /// <param name="buffer">Buffer where the sector tag data will be stored.</param>
-    ErrorNumber ReadSectorTag(ushort track, byte head, ushort sector, out FloppySectorStatus status, SectorTagType tag,
-                              out byte[] buffer);
+    /// <summary>Finds the position in its track (slot) of a sector by the sector number of its ID.</summary>
+    /// <param name="head">Physical head</param>
+    /// <param name="track">Physical track</param>
+    /// <param name="subTrack">Quarter or half step, 0 normally</param>
+    /// <param name="idSector">Sector number of the ID field</param>
+    /// <param name="occurrence">0 for the first sector with that number in physical order, 1 for the second…</param>
+    /// <param name="slot">Position of the sector in the track</param>
+    /// <returns>Error number, <see cref="ErrorNumber.SectorNotFound" /> if there is no such sector</returns>
+    ErrorNumber FindFloppySector(uint head, ushort track, byte subTrack, ushort idSector, uint occurrence,
+                                 out uint slot);
 
-    /// <summary>Reads a whole track. It includes all gaps, address marks, sectors data, etc.</summary>
-    /// <returns>The track data.</returns>
-    /// <param name="track">Physical track (position of the heads over the floppy media, 0-based).</param>
-    /// <param name="head">Physical head (0-based).</param>
-    /// <param name="buffer">Buffer where the track data will be stored.</param>
-    ErrorNumber ReadTrack(ushort track, byte head, out byte[] buffer);
+    /// <summary>Reads a physical sector by its position in the track.</summary>
+    /// <param name="head">Physical head</param>
+    /// <param name="track">Physical track</param>
+    /// <param name="subTrack">Quarter or half step, 0 normally</param>
+    /// <param name="slot">Position of the sector in the track</param>
+    /// <param name="buffer">Its data</param>
+    /// <param name="info">The sector</param>
+    /// <returns>Error number, <see cref="ErrorNumber.NoData" /> (with info set) if it has no data</returns>
+    ErrorNumber ReadFloppySector(uint                 head, ushort track, byte subTrack, uint slot, out byte[] buffer,
+                                 out FloppySectorInfo info);
 
-    /// <summary>Reads a sector's data including all tags, address mark, and so, in a format dependent of represented media.</summary>
-    /// <returns>
-    ///     If <see cref="status" /> is <see cref="FloppySectorStatus.Duplicated" /> one of the duplicates is returned
-    ///     randomly. If <see cref="status" /> is <see cref="FloppySectorStatus.Demagnetized" /> or
-    ///     <see cref="FloppySectorStatus.Hole" /> random data is returned. If <see cref="status" /> is
-    ///     <see cref="FloppySectorStatus.NotFound" /> <c>null</c> is returned. Otherwise, whatever is in the sector is
-    ///     returned.
-    /// </returns>
-    /// <param name="track">Physical track (position of the heads over the floppy media, 0-based).</param>
-    /// <param name="head">Physical head (0-based).</param>
-    /// <param name="sector">Logical sector ID.</param>
-    /// <param name="status">Status of request.</param>
-    /// <param name="buffer">Buffer where the sector data will be stored.</param>
-    ErrorNumber ReadSectorLong(ushort     track, byte head, ushort sector, out FloppySectorStatus status,
-                               out byte[] buffer);
+    /// <summary>Reads a physical sector, with its tag in the long form of the media, by its position in the track.</summary>
+    /// <param name="head">Physical head</param>
+    /// <param name="track">Physical track</param>
+    /// <param name="subTrack">Quarter or half step, 0 normally</param>
+    /// <param name="slot">Position of the sector in the track</param>
+    /// <param name="buffer">Its long data</param>
+    /// <param name="info">The sector</param>
+    /// <returns>Error number, <see cref="ErrorNumber.NoData" /> (with info set) if it has no data</returns>
+    ErrorNumber ReadFloppySectorLong(uint                 head, ushort track, byte subTrack, uint slot,
+                                     out byte[]           buffer, out FloppySectorInfo info);
 
-    /// <summary>Verifies a track.</summary>
-    /// <returns>True if correct, false if incorrect, null if uncheckable.</returns>
-    /// <param name="track">Physical track (position of the heads over the floppy media, 0-based).</param>
-    /// <param name="head">Physical head (0-based).</param>
-    bool? VerifyTrack(ushort track, byte head);
+    /// <summary>Reads a tag of a physical sector by its position in the track.</summary>
+    /// <param name="head">Physical head</param>
+    /// <param name="track">Physical track</param>
+    /// <param name="subTrack">Quarter or half step, 0 normally</param>
+    /// <param name="slot">Position of the sector in the track</param>
+    /// <param name="tag">Tag</param>
+    /// <param name="buffer">The tag</param>
+    /// <returns>Error number</returns>
+    ErrorNumber ReadFloppySectorTag(uint head, ushort track, byte subTrack, uint slot, SectorTagType tag,
+                                    out byte[] buffer);
 
-    /// <summary>Verifies a sector, relative to track.</summary>
-    /// <returns>True if correct, false if incorrect, null if uncheckable.</returns>
-    /// <param name="track">Physical track (position of the heads over the floppy media, 0-based).</param>
-    /// <param name="head">Physical head (0-based).</param>
-    /// <param name="sector">Logical sector ID.</param>
-    bool? VerifySector(ushort track, byte head, ushort sector);
+    /// <summary>Reads a whole physical track: the data of every sector concatenated in physical order.</summary>
+    /// <param name="head">Physical head</param>
+    /// <param name="track">Physical track</param>
+    /// <param name="subTrack">Quarter or half step, 0 normally</param>
+    /// <param name="buffer">The data</param>
+    /// <param name="sectors">The sectors, whose offset and length locate each one's data in buffer</param>
+    /// <returns>Error number</returns>
+    ErrorNumber ReadFloppyTrack(uint head, ushort track, byte subTrack, out byte[] buffer,
+                                out FloppySectorInfo[] sectors);
+
+    /// <summary>Reads a whole physical track of long sectors.</summary>
+    /// <param name="head">Physical head</param>
+    /// <param name="track">Physical track</param>
+    /// <param name="subTrack">Quarter or half step, 0 normally</param>
+    /// <param name="buffer">The long data</param>
+    /// <param name="sectors">The sectors, whose offset and length locate each one's data in buffer</param>
+    /// <returns>Error number</returns>
+    ErrorNumber ReadFloppyTrackLong(uint head, ushort track, byte subTrack, out byte[] buffer,
+                                    out FloppySectorInfo[] sectors);
+
+    /// <summary>Finds the physical sector an address, and twin instance, holds.</summary>
+    /// <param name="sectorAddress">Sector address</param>
+    /// <param name="negative">If the address is a negative sector</param>
+    /// <param name="twinIndex">Twin instance, 0 for the sector itself</param>
+    /// <param name="head">Physical head</param>
+    /// <param name="track">Physical track</param>
+    /// <param name="subTrack">Quarter or half step</param>
+    /// <param name="slot">Position of the sector in the track</param>
+    /// <returns>Error number, <see cref="ErrorNumber.SectorNotFound" /> if no track has it</returns>
+    ErrorNumber FloppyAddressToSlot(ulong sectorAddress, bool negative, uint twinIndex, out uint head, out ushort track,
+                                    out byte subTrack, out uint slot);
 }
