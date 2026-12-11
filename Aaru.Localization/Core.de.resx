@@ -3947,4 +3947,43 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Not_enough_free_space_0_needed_1_available_continuing" xml:space="preserve">
         <value>[olive]Nicht genug freier Speicherplatz zum Dump dieses Mediums: bis zu [italic]{0}[/] könnten benötigt werden, aber nur [italic]{1}[/] sind verfügbar, Fortsetzung...[/]</value>
     </data>
+    <data name="Title_Floppy_address_mappings" xml:space="preserve">
+        <value>Adresszuordnungen der Diskette</value>
+    </data>
+    <data name="Title_Region" xml:space="preserve">
+        <value>Bereich</value>
+    </data>
+    <data name="Title_Cylinders" xml:space="preserve">
+        <value>Zylinder</value>
+    </data>
+    <data name="Title_Heads" xml:space="preserve">
+        <value>Köpfe</value>
+    </data>
+    <data name="Title_Sectors_per_track" xml:space="preserve">
+        <value>Sektoren pro Spur</value>
+    </data>
+    <data name="Title_First_sector_ID" xml:space="preserve">
+        <value>Erste Sektor-ID</value>
+    </data>
+    <data name="Title_Sector_size" xml:space="preserve">
+        <value>Sektorgröße</value>
+    </data>
+    <data name="Title_First_address" xml:space="preserve">
+        <value>Erste Adresse</value>
+    </data>
+    <data name="Floppy_region_User" xml:space="preserve">
+        <value>Benutzer</value>
+    </data>
+    <data name="Floppy_region_Overflow" xml:space="preserve">
+        <value>Überlauf</value>
+    </data>
+    <data name="Floppy_image_has_0_tracks_1_unformatted" xml:space="preserve">
+        <value>[bold][blue]Das Abbild hat [teal]{0}[/] physische Spuren, davon [teal]{1}[/] unformatiert.[/][/]</value>
+    </data>
+    <data name="Floppy_track_encodings_0" xml:space="preserve">
+        <value>[bold][blue]Spurkodierungen:[/][/] {0}</value>
+    </data>
+    <data name="Floppy_image_has_0_overflow_sectors" xml:space="preserve">
+        <value>[bold][blue]Das Abbild hat [teal]{0}[/] Sektoren im Überlaufbereich.[/][/]</value>
+    </data>
 </root>

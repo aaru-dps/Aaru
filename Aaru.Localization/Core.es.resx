@@ -3788,4 +3788,43 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Not_enough_free_space_0_needed_1_available_continuing" xml:space="preserve">
         <value>[olive]No hay suficiente espacio libre en disco para volcar este medio: se pueden necesitar hasta [italic]{0}[/] pero solo hay [italic]{1}[/] disponibles, continuando...[/]</value>
     </data>
+    <data name="Title_Floppy_address_mappings" xml:space="preserve">
+        <value>Asignaciones de direcciones del disquete</value>
+    </data>
+    <data name="Title_Region" xml:space="preserve">
+        <value>Región</value>
+    </data>
+    <data name="Title_Cylinders" xml:space="preserve">
+        <value>Cilindros</value>
+    </data>
+    <data name="Title_Heads" xml:space="preserve">
+        <value>Cabezas</value>
+    </data>
+    <data name="Title_Sectors_per_track" xml:space="preserve">
+        <value>Sectores por pista</value>
+    </data>
+    <data name="Title_First_sector_ID" xml:space="preserve">
+        <value>ID del primer sector</value>
+    </data>
+    <data name="Title_Sector_size" xml:space="preserve">
+        <value>Tamaño de sector</value>
+    </data>
+    <data name="Title_First_address" xml:space="preserve">
+        <value>Primera dirección</value>
+    </data>
+    <data name="Floppy_region_User" xml:space="preserve">
+        <value>Usuario</value>
+    </data>
+    <data name="Floppy_region_Overflow" xml:space="preserve">
+        <value>Desbordamiento</value>
+    </data>
+    <data name="Floppy_image_has_0_tracks_1_unformatted" xml:space="preserve">
+        <value>[bold][blue]La imagen tiene [teal]{0}[/] pistas físicas, [teal]{1}[/] de ellas sin formatear.[/][/]</value>
+    </data>
+    <data name="Floppy_track_encodings_0" xml:space="preserve">
+        <value>[bold][blue]Codificaciones de pista:[/][/] {0}</value>
+    </data>
+    <data name="Floppy_image_has_0_overflow_sectors" xml:space="preserve">
+        <value>[bold][blue]La imagen tiene [teal]{0}[/] sectores en el área de desbordamiento.[/][/]</value>
+    </data>
 </root>

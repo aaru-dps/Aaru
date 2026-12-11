@@ -3947,4 +3947,43 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Not_enough_free_space_0_needed_1_available_continuing" xml:space="preserve">
         <value>[olive]Not enough free disk space to dump this media: up to [italic]{0}[/] may be needed but only [italic]{1}[/] are available, continuing...[/]</value>
     </data>
+    <data name="Title_Floppy_address_mappings" xml:space="preserve">
+        <value>Floppy address mappings</value>
+    </data>
+    <data name="Title_Region" xml:space="preserve">
+        <value>Region</value>
+    </data>
+    <data name="Title_Cylinders" xml:space="preserve">
+        <value>Cylinders</value>
+    </data>
+    <data name="Title_Heads" xml:space="preserve">
+        <value>Heads</value>
+    </data>
+    <data name="Title_Sectors_per_track" xml:space="preserve">
+        <value>Sectors per track</value>
+    </data>
+    <data name="Title_First_sector_ID" xml:space="preserve">
+        <value>First sector ID</value>
+    </data>
+    <data name="Title_Sector_size" xml:space="preserve">
+        <value>Sector size</value>
+    </data>
+    <data name="Title_First_address" xml:space="preserve">
+        <value>First address</value>
+    </data>
+    <data name="Floppy_region_User" xml:space="preserve">
+        <value>User</value>
+    </data>
+    <data name="Floppy_region_Overflow" xml:space="preserve">
+        <value>Overflow</value>
+    </data>
+    <data name="Floppy_image_has_0_tracks_1_unformatted" xml:space="preserve">
+        <value>[bold][blue]Image has [teal]{0}[/] physical tracks, [teal]{1}[/] of them unformatted.[/][/]</value>
+    </data>
+    <data name="Floppy_track_encodings_0" xml:space="preserve">
+        <value>[bold][blue]Track encodings:[/][/] {0}</value>
+    </data>
+    <data name="Floppy_image_has_0_overflow_sectors" xml:space="preserve">
+        <value>[bold][blue]Image has [teal]{0}[/] sectors in the overflow area.[/][/]</value>
+    </data>
 </root>

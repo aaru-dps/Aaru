@@ -354,6 +354,86 @@ public static class ImageInfo
             AaruLogging.WriteLine(Localization.Core.Image_flux_captures);
     }
 
+    /// <summary>Prints the physical layout of a floppy image: its address mappings and a summary of its tracks</summary>
+    /// <param name="floppyImage">Floppy image</param>
+    static void PrintFloppyImageInfo(IFloppyImage floppyImage)
+    {
+        IReadOnlyList<FloppyTrackInfo> tracks = floppyImage.FloppyTracks;
+
+        if(tracks is { Count: > 0 })
+        {
+            AaruLogging.WriteLine(Localization.Core.Floppy_image_has_0_tracks_1_unformatted,
+                                  tracks.Count,
+                                  tracks.Count(static t => (t.Flags & FloppyTrackFlags.Unformatted) != 0));
+
+            string encodings = string.Join(", ",
+                                           tracks.GroupBy(static t => t.Encoding)
+                                                 .OrderBy(static g => g.Key)
+                                                 .Select(static g => $"{Markup.Escape(g.Key.Humanize())} ({g.Count()})"));
+
+            AaruLogging.WriteLine(Localization.Core.Floppy_track_encodings_0, encodings);
+        }
+
+        if(floppyImage.Info.OverflowSectors > 0)
+            AaruLogging.WriteLine(Localization.Core.Floppy_image_has_0_overflow_sectors, floppyImage.Info.OverflowSectors);
+
+        IReadOnlyList<FloppyMapping> mappings = floppyImage.FloppyMappings;
+
+        if(mappings is not { Count: > 0 }) return;
+
+        var table = new Table
+        {
+            Title = new TableTitle(Localization.Core.Title_Floppy_address_mappings)
+        };
+
+        AaruLogging.Information(Localization.Core.Title_Floppy_address_mappings);
+
+        table.AddColumn(Localization.Core.Title_Region);
+        table.AddColumn(Localization.Core.Title_Cylinders);
+        table.AddColumn(Localization.Core.Title_Heads);
+        table.AddColumn(Localization.Core.Title_Sectors_per_track);
+        table.AddColumn(Localization.Core.Title_First_sector_ID);
+        table.AddColumn(Localization.Core.Title_Sector_size);
+        table.AddColumn(Localization.Core.Title_First_address);
+        table.Border(TableBorder.Rounded);
+        table.BorderColor(Color.Yellow);
+        table.Columns[6].RightAligned();
+
+        foreach(FloppyMapping mapping in mappings)
+        {
+            string region = mapping.Region == FloppyMappingRegion.Overflow
+                                ? Localization.Core.Floppy_region_Overflow
+                                : Localization.Core.Floppy_region_User;
+
+            // Overflow addresses come after the user sectors
+            ulong firstAddress = mapping.Region == FloppyMappingRegion.Overflow
+                                     ? floppyImage.Info.Sectors + mapping.FirstLba
+                                     : mapping.FirstLba;
+
+            table.AddRow($"[navy]{Markup.Escape(region)}[/]",
+                         $"[teal]{mapping.FirstCylinder}-{mapping.LastCylinder}[/]",
+                         $"[teal]{mapping.FirstHead}-{mapping.LastHead}[/]",
+                         $"[teal]{mapping.SectorsPerTrack}[/]",
+                         $"[teal]{mapping.FirstSectorId}[/]",
+                         $"[teal]{mapping.SectorSize}[/]",
+                         $"[lime]{firstAddress}[/]");
+
+            AaruLogging.Information("{Region} {FirstCylinder}-{LastCylinder} {FirstHead}-{LastHead} {SectorsPerTrack} {FirstSectorId} {SectorSize} {FirstAddress}",
+                                    region,
+                                    mapping.FirstCylinder,
+                                    mapping.LastCylinder,
+                                    mapping.FirstHead,
+                                    mapping.LastHead,
+                                    mapping.SectorsPerTrack,
+                                    mapping.FirstSectorId,
+                                    mapping.SectorSize,
+                                    firstAddress);
+        }
+
+        AnsiConsole.Write(table);
+        AaruLogging.WriteLine();
+    }
+
     static void PrintBlockImageInfo(IMediaImage imageFormat)
     {
         PeripheralDeviceTypes scsiDeviceType = PeripheralDeviceTypes.DirectAccess;
@@ -877,6 +957,8 @@ public static class ImageInfo
         }
 
         if(imageFormat is IFluxImage fluxImage) PrintFluxImageInfo(fluxImage);
+
+        if(imageFormat is IFloppyImage floppyImage) PrintFloppyImageInfo(floppyImage);
 
         if(imageFormat is not IOpticalMediaImage opticalImage) return;
 

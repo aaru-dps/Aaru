@@ -7750,5 +7750,83 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Not_enough_free_space_0_needed_1_available_continuing", resourceCulture);
             }
         }
+
+        public static string Title_Floppy_address_mappings {
+            get {
+                return ResourceManager.GetString("Title_Floppy_address_mappings", resourceCulture);
+            }
+        }
+
+        public static string Title_Region {
+            get {
+                return ResourceManager.GetString("Title_Region", resourceCulture);
+            }
+        }
+
+        public static string Title_Cylinders {
+            get {
+                return ResourceManager.GetString("Title_Cylinders", resourceCulture);
+            }
+        }
+
+        public static string Title_Heads {
+            get {
+                return ResourceManager.GetString("Title_Heads", resourceCulture);
+            }
+        }
+
+        public static string Title_Sectors_per_track {
+            get {
+                return ResourceManager.GetString("Title_Sectors_per_track", resourceCulture);
+            }
+        }
+
+        public static string Title_First_sector_ID {
+            get {
+                return ResourceManager.GetString("Title_First_sector_ID", resourceCulture);
+            }
+        }
+
+        public static string Title_Sector_size {
+            get {
+                return ResourceManager.GetString("Title_Sector_size", resourceCulture);
+            }
+        }
+
+        public static string Title_First_address {
+            get {
+                return ResourceManager.GetString("Title_First_address", resourceCulture);
+            }
+        }
+
+        public static string Floppy_region_User {
+            get {
+                return ResourceManager.GetString("Floppy_region_User", resourceCulture);
+            }
+        }
+
+        public static string Floppy_region_Overflow {
+            get {
+                return ResourceManager.GetString("Floppy_region_Overflow", resourceCulture);
+            }
+        }
+
+        public static string Floppy_image_has_0_tracks_1_unformatted {
+            get {
+                return ResourceManager.GetString("Floppy_image_has_0_tracks_1_unformatted", resourceCulture);
+            }
+        }
+
+        public static string Floppy_track_encodings_0 {
+            get {
+                return ResourceManager.GetString("Floppy_track_encodings_0", resourceCulture);
+            }
+        }
+
+        public static string Floppy_image_has_0_overflow_sectors {
+            get {
+                return ResourceManager.GetString("Floppy_image_has_0_overflow_sectors", resourceCulture);
+            }
+        }
     }
 }
