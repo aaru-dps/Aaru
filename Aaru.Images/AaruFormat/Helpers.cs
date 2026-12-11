@@ -49,6 +49,12 @@ public sealed partial class AaruFormat
                    Status.TapePartitionNotFound  => ErrorNumber.NoData,
                    Status.MetadataNotPresent     => ErrorNumber.NoData,
                    Status.InvalidSectorLength    => ErrorNumber.InvalidArgument,
+                   Status.FluxDataNotFound       => ErrorNumber.NoData,
+                   Status.IncompatibleFeatures   => ErrorNumber.NotSupported,
+                   Status.CannotEncryptSector    => ErrorNumber.InOutError,
+                   Status.CannotDecryptSector    => ErrorNumber.InOutError,
+                   Status.MissingEncryptionKey   => ErrorNumber.NoData,
+                   Status.UserDataNotPresent     => ErrorNumber.NoData,
                    Status.TwinIndexOutOfRange    => ErrorNumber.OutOfRange,
                    _                             => ErrorNumber.InvalidArgument
                };
@@ -97,6 +103,11 @@ public sealed partial class AaruFormat
                    Status.InvalidSectorLength    => "Requested sector length is too big.",
                    Status.TwinIndexOutOfRange    => "Requested twin sector instance does not exist.",
                    Status.FluxDataNotFound       => "Requested flux data is not present in image.",
+                   Status.IncompatibleFeatures   => "Image requires features not supported by this library.",
+                   Status.CannotEncryptSector    => "Sector encryption failed.",
+                   Status.CannotDecryptSector    => "Sector decryption failed.",
+                   Status.MissingEncryptionKey   => "Required encryption key is not present in the image.",
+                   Status.UserDataNotPresent     => "Image has no user data, only flux captures.",
                    _                             => "Unknown error occurred."
                };
     }
