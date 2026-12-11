@@ -3827,4 +3827,10 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Floppy_image_has_0_overflow_sectors" xml:space="preserve">
         <value>[bold][blue]La imagen tiene [teal]{0}[/] sectores en el área de desbordamiento.[/][/]</value>
     </data>
+    <data name="Title_Skew_table" xml:space="preserve">
+        <value>Sesgo</value>
+    </data>
+    <data name="Floppy_skew_table_0_1" xml:space="preserve">
+        <value>[bold][blue]Tabla de sesgo {0}:[/][/] {1}</value>
+    </data>
 </root>

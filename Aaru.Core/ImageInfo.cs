@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -395,6 +395,7 @@ public static class ImageInfo
         table.AddColumn(Localization.Core.Title_First_sector_ID);
         table.AddColumn(Localization.Core.Title_Sector_size);
         table.AddColumn(Localization.Core.Title_First_address);
+        table.AddColumn(Localization.Core.Title_Skew_table);
         table.Border(TableBorder.Rounded);
         table.BorderColor(Color.Yellow);
         table.Columns[6].RightAligned();
@@ -416,9 +417,10 @@ public static class ImageInfo
                          $"[teal]{mapping.SectorsPerTrack}[/]",
                          $"[teal]{mapping.FirstSectorId}[/]",
                          $"[teal]{mapping.SectorSize}[/]",
-                         $"[lime]{firstAddress}[/]");
+                         $"[lime]{firstAddress}[/]",
+                         mapping.SkewTable == 0 ? "-" : $"[teal]{mapping.SkewTable}[/]");
 
-            AaruLogging.Information("{Region} {FirstCylinder}-{LastCylinder} {FirstHead}-{LastHead} {SectorsPerTrack} {FirstSectorId} {SectorSize} {FirstAddress}",
+            AaruLogging.Information("{Region} {FirstCylinder}-{LastCylinder} {FirstHead}-{LastHead} {SectorsPerTrack} {FirstSectorId} {SectorSize} {FirstAddress} {SkewTable}",
                                     region,
                                     mapping.FirstCylinder,
                                     mapping.LastCylinder,
@@ -427,10 +429,21 @@ public static class ImageInfo
                                     mapping.SectorsPerTrack,
                                     mapping.FirstSectorId,
                                     mapping.SectorSize,
-                                    firstAddress);
+                                    firstAddress,
+                                    mapping.SkewTable);
         }
 
         AnsiConsole.Write(table);
+
+        // Position in the track of each sector ID, from the first sector ID of the mappings that name the table
+        IReadOnlyDictionary<byte, ushort[]> skewTables = floppyImage.FloppySkewTables ??
+                                                         new Dictionary<byte, ushort[]>();
+
+        foreach(KeyValuePair<byte, ushort[]> skewTable in skewTables.OrderBy(static t => t.Key))
+            AaruLogging.WriteLine(Localization.Core.Floppy_skew_table_0_1,
+                                  skewTable.Key,
+                                  string.Join(" ", skewTable.Value));
+
         AaruLogging.WriteLine();
     }
 

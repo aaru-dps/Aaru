@@ -7828,5 +7828,17 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Floppy_image_has_0_overflow_sectors", resourceCulture);
             }
         }
+
+        public static string Title_Skew_table {
+            get {
+                return ResourceManager.GetString("Title_Skew_table", resourceCulture);
+            }
+        }
+
+        public static string Floppy_skew_table_0_1 {
+            get {
+                return ResourceManager.GetString("Floppy_skew_table_0_1", resourceCulture);
+            }
+        }
     }
 }

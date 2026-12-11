@@ -3986,4 +3986,10 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Floppy_image_has_0_overflow_sectors" xml:space="preserve">
         <value>[bold][blue]L'image a [teal]{0}[/] secteurs dans la zone de débordement.[/][/]</value>
     </data>
+    <data name="Title_Skew_table" xml:space="preserve">
+        <value>Décalage</value>
+    </data>
+    <data name="Floppy_skew_table_0_1" xml:space="preserve">
+        <value>[bold][blue]Table de décalage {0} :[/][/] {1}</value>
+    </data>
 </root>

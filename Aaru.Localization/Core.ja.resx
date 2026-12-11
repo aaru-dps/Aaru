@@ -3986,4 +3986,10 @@
     <data name="Floppy_image_has_0_overflow_sectors" xml:space="preserve">
         <value>[bold][blue]イメージのオーバーフロー領域には[teal]{0}[/]個のセクターがあります。[/][/]</value>
     </data>
+    <data name="Title_Skew_table" xml:space="preserve">
+        <value>スキュー</value>
+    </data>
+    <data name="Floppy_skew_table_0_1" xml:space="preserve">
+        <value>[bold][blue]スキューテーブル {0}:[/][/] {1}</value>
+    </data>
 </root>
