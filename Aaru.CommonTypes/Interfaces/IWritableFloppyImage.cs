@@ -57,6 +57,15 @@ public interface IWritableFloppyImage : IFloppyImage, IWritableImage
     /// <returns><c>true</c> if they were set, <c>false</c> if they are invalid or sectors were already written</returns>
     bool SetFloppyMappings(FloppyMapping[] mappings);
 
+    /// <summary>
+    ///     Sets a sector skew table that mappings can name: entry n is the position in its track of sector ID
+    ///     FirstSectorId + n. Call it before setting the mappings that name it.
+    /// </summary>
+    /// <param name="table">Table number, from 1</param>
+    /// <param name="entries">Positions, a permutation of 0 to entries - 1</param>
+    /// <returns><c>true</c> if it was set</returns>
+    bool SetFloppySkewTable(byte table, ushort[] entries);
+
     /// <summary>Writes a whole physical track, replacing what it had.</summary>
     /// <param name="info">The track</param>
     /// <param name="sectors">Its sectors in physical order; their offset and length locate each one's data in data</param>

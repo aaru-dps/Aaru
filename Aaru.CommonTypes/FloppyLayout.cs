@@ -66,6 +66,7 @@ namespace Aaru.CommonTypes;
 public sealed class FloppyLayout
 {
     readonly Dictionary<ulong, List<SectorEntry>>                 _byAddress = [];
+    readonly Dictionary<byte, ushort[]>                           _skewTables = [];
     readonly Dictionary<(uint head, ushort track, byte subTrack), TrackEntry> _tracks    = [];
     bool                                                          _completed;
     List<FloppyMapping>                                           _mappings = [];
@@ -74,6 +75,9 @@ public sealed class FloppyLayout
 
     /// <summary>Address mappings, set or inferred</summary>
     public IReadOnlyList<FloppyMapping> FloppyMappings => _mappings;
+
+    /// <summary>Sector skew tables, by number (from 1), that mappings name to give each sector ID its position</summary>
+    public IReadOnlyDictionary<byte, ushort[]> FloppySkewTables => _skewTables;
 
     /// <summary>Tracks sorted by head, track and subtrack</summary>
     public IReadOnlyList<FloppyTrackInfo> FloppyTracks => _sorted.Select(static t => t.Info).ToArray();
@@ -357,6 +361,38 @@ public sealed class FloppyLayout
         return order;
     }
 
+    /// <summary>
+    ///     Sets a sector skew table: entry n is the position in its track of sector ID FirstSectorId + n of the mappings
+    ///     that name it, for soft-interleaved formats such as Apple II DOS 3.3 and ProDOS or CP/M. Set the tables before
+    ///     the mappings that name them.
+    /// </summary>
+    /// <param name="table">Table number, from 1</param>
+    /// <param name="entries">Positions, a permutation of 0 to entries - 1</param>
+    /// <exception cref="ArgumentException">The table is not valid</exception>
+    public void SetSkewTable(byte table, ushort[] entries)
+    {
+        CheckNotCompleted();
+
+        if(table == 0 || entries == null || entries.Length is 0 or > ushort.MaxValue || !IsPermutation(entries))
+            throw new ArgumentException("Invalid floppy skew table", nameof(entries));
+
+        _skewTables[table] = (ushort[])entries.Clone();
+    }
+
+    static bool IsPermutation(ushort[] entries)
+    {
+        bool[] seen = new bool[entries.Length];
+
+        foreach(ushort entry in entries)
+        {
+            if(entry >= entries.Length || seen[entry]) return false;
+
+            seen[entry] = true;
+        }
+
+        return true;
+    }
+
     /// <summary>Sets the address mappings. Without them, <see cref="Complete" /> infers them.</summary>
     /// <param name="mappings">The mappings</param>
     /// <exception cref="ArgumentException">The mappings are not a valid set (see <see cref="ValidateMappings" />)</exception>
@@ -366,7 +402,7 @@ public sealed class FloppyLayout
 
         List<FloppyMapping> list = mappings.ToList();
 
-        if(!ValidateMappings(list, out _, out _, out _))
+        if(!ValidateMappings(list, out _, out _, out _, _skewTables))
             throw new ArgumentException("Invalid floppy address mappings", nameof(mappings));
 
         _mappings    = list;
@@ -388,7 +424,7 @@ public sealed class FloppyLayout
                                               ToList()).
                 ToList();
 
-        ValidateMappings(_mappings, out ulong userEnd, out ulong mappedOverflow, out bool hasUser);
+        ValidateMappings(_mappings, out ulong userEnd, out ulong mappedOverflow, out bool hasUser, _skewTables);
 
         UserSectors = hasUser ? userEnd : 0;
         ulong nextLoose = mappedOverflow;
@@ -492,7 +528,9 @@ public sealed class FloppyLayout
 
         foreach(FloppyMapping mapping in _mappings)
         {
-            if(!MappingAddress(mapping, track.Head, track.Track, sector.IdSector, out ulong relative)) continue;
+            _skewTables.TryGetValue(mapping.SkewTable, out ushort[] skew);
+
+            if(!MappingAddress(mapping, skew, track.Head, track.Track, sector.IdSector, out ulong relative)) continue;
 
             address = mapping.Region == FloppyMappingRegion.Overflow ? UserSectors + relative : relative;
 
@@ -518,12 +556,14 @@ public sealed class FloppyLayout
 
     /// <summary>Address a mapping gives a sector of a physical track, relative to its region, if it covers it.</summary>
     /// <param name="mapping">Mapping</param>
+    /// <param name="skew">The mapping's skew table, <c>null</c> if it has none</param>
     /// <param name="head">Physical head</param>
     /// <param name="track">Physical track</param>
     /// <param name="idSector">Sector number of the ID</param>
     /// <param name="address">The address</param>
     /// <returns><c>true</c> if the mapping covers the sector</returns>
-    public static bool MappingAddress(FloppyMapping mapping, uint head, ushort track, ushort idSector, out ulong address)
+    public static bool MappingAddress(FloppyMapping mapping, ushort[] skew, uint head, ushort track, ushort idSector,
+                                      out ulong address)
     {
         address = 0;
 
@@ -544,7 +584,10 @@ public sealed class FloppyLayout
                             _ => cylinder * heads + side
                         };
 
-        address = mapping.FirstLba + ordinal * mapping.SectorsPerTrack + (ulong)(idSector - mapping.FirstSectorId);
+        int index = idSector - mapping.FirstSectorId;
+
+        // A skew table gives the position in the track of each sector ID
+        address = mapping.FirstLba + ordinal * mapping.SectorsPerTrack + (skew != null ? skew[index] : (ulong)index);
 
         return true;
     }
@@ -558,9 +601,10 @@ public sealed class FloppyLayout
     /// <param name="userEnd">End of the user run</param>
     /// <param name="overflowEnd">End of the overflow run</param>
     /// <param name="hasUser">If there are user mappings</param>
+    /// <param name="skewTables">Skew tables the mappings can name; a mapping naming another one is invalid</param>
     /// <returns><c>true</c> if the set is valid</returns>
     public static bool ValidateMappings(IReadOnlyList<FloppyMapping> mappings, out ulong userEnd, out ulong overflowEnd,
-                                        out bool                     hasUser)
+                                        out bool hasUser, IReadOnlyDictionary<byte, ushort[]> skewTables = null)
     {
         userEnd     = 0;
         overflowEnd = 0;
@@ -578,6 +622,13 @@ public sealed class FloppyLayout
             if(m.Region > FloppyMappingRegion.Overflow || m.Order > FloppyTrackOrder.SidesSerpentine) return false;
             if(m.SizeCode > 7) return false;
             if(m.FirstLba > ulong.MaxValue - MappingSectors(m)) return false;
+
+            // A skew table must exist and have a position for every sector ID of the mapping
+            if(m.SkewTable != 0 &&
+               (skewTables == null                                       ||
+                !skewTables.TryGetValue(m.SkewTable, out ushort[] skew) ||
+                skew.Length != m.SectorsPerTrack))
+                return false;
 
             for(int j = 0; j < i; j++)
             {

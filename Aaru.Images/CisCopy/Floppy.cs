@@ -45,6 +45,9 @@ public sealed partial class CisCopy
     public IReadOnlyList<FloppyMapping> FloppyMappings => Layout.FloppyMappings;
 
     /// <inheritdoc />
+    public IReadOnlyDictionary<byte, ushort[]> FloppySkewTables => Layout.FloppySkewTables;
+
+    /// <inheritdoc />
     public IReadOnlyList<FloppyTrackInfo> FloppyTracks => Layout.FloppyTracks;
 
     /// <inheritdoc />

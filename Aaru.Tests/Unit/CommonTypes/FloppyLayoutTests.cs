@@ -387,4 +387,38 @@ public class FloppyLayoutTests
         layout.ReadSectorTag(417, false, SectorTagType.AppleSonyTag, out byte[] tag).Should().Be(ErrorNumber.NoError);
         tag.Should().Equal(Pattern(12, 418 & 0xFF));
     }
+
+    [Test]
+    public void SkewTableGivesPositions()
+    {
+        // Position in the track (logical sector) of each Apple II DOS 3.3 physical sector ID
+        ushort[] dos33 = [0, 7, 14, 6, 13, 5, 12, 4, 11, 3, 10, 2, 9, 1, 8, 15];
+
+        var    layout = new FloppyLayout();
+        Action badTable = () => layout.SetSkewTable(1, [0, 1, 1]);
+        badTable.Should().Throw<ArgumentException>();
+
+        FloppyMapping mapping = Mapping(0, FloppyMappingRegion.User, 0, 34, 0, 0, 16, 0, 256, 1) with
+        {
+            SkewTable = 1
+        };
+
+        Action noTable = () => layout.SetMappings([mapping]);
+        noTable.Should().Throw<ArgumentException>();
+
+        layout.SetSkewTable(1, dos33);
+        layout.SetMappings([mapping]);
+
+        for(ushort id = 0; id < 16; id++) layout.AddSector(0, 3, 0, Sector(3, 0, id, 1), Pattern(256, (byte)id));
+
+        layout.Complete();
+
+        layout.GetFloppyTrackLayout(0, 3, 0, out _, out FloppySectorInfo[] sectors);
+
+        for(ushort id = 0; id < 16; id++) sectors[id].SectorAddress.Should().Be(3u * 16u + dos33[id]);
+
+        layout.ReadSector(3 * 16 + 7, false, out byte[] data, out _);
+        data.Should().Equal(Pattern(256, 1));
+        layout.FloppySkewTables[1].Should().Equal(dos33);
+    }
 }

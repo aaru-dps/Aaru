@@ -58,6 +58,12 @@ public interface IFloppyImage : IMediaImage
     IReadOnlyList<FloppyMapping> FloppyMappings { get; }
 
     /// <summary>
+    ///     Sector skew tables, by number (from 1), that mappings name to give each sector ID its position in the track,
+    ///     for soft-interleaved formats such as Apple II DOS 3.3 and ProDOS or CP/M.
+    /// </summary>
+    IReadOnlyDictionary<byte, ushort[]> FloppySkewTables { get; }
+
+    /// <summary>
     ///     Every track that has a layout, sorted by head, track and subtrack. A track missing here was not decoded; an
     ///     unformatted track is listed with <see cref="FloppyTrackFlags.Unformatted" />.
     /// </summary>

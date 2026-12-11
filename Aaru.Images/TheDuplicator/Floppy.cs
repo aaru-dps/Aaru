@@ -44,6 +44,9 @@ public sealed partial class TheDuplicator
     public IReadOnlyList<FloppyMapping> FloppyMappings => _layout.FloppyMappings;
 
     /// <inheritdoc />
+    public IReadOnlyDictionary<byte, ushort[]> FloppySkewTables => _layout.FloppySkewTables;
+
+    /// <inheritdoc />
     public IReadOnlyList<FloppyTrackInfo> FloppyTracks => _layout.FloppyTracks;
 
     /// <inheritdoc />

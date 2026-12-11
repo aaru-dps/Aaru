@@ -52,7 +52,8 @@ namespace Aaru.CommonTypes.Structs;
 ///         (head - FirstHead) * cylinders + (track - FirstCylinder); SidesSerpentine: as SidesSequential, but odd heads
 ///         count from LastCylinder down.
 ///     </para>
-///     <para>address = FirstLba + ordinal * SectorsPerTrack + (sector ID - FirstSectorId)</para>
+///     <para>address = FirstLba + ordinal * SectorsPerTrack + position(sector ID - FirstSectorId)</para>
+///     <para>position(n) is n, or entry n of the mapping's <see cref="SkewTable" />.</para>
 ///     <para>In the overflow region the address is relative to the overflow area, after the user sectors.</para>
 /// </remarks>
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -81,7 +82,11 @@ public struct FloppyMapping
     public FloppyTrackOrder Order;
     /// <summary>Expected size code (N) of the sectors</summary>
     public byte SizeCode;
-    byte _reserved0;
+    /// <summary>
+    ///     Sector skew table (from 1) giving each sector ID its position in the track, for soft-interleaved formats; 0
+    ///     for none
+    /// </summary>
+    public byte SkewTable;
     byte _reserved1;
     byte _reserved2;
     byte _reserved3;
