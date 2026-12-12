@@ -76,7 +76,7 @@ public sealed class SequenceDetector
     /// <param name="beta">How much of the timing error a sequence's period follows</param>
     /// <param name="dropProbability">Prior of a transition lost</param>
     /// <param name="spuriousProbability">Prior of a transition that is not real</param>
-    public SequenceDetector(CellCode code, double cellTime, double[,] shift, double sigma, int beam = 24,
+    public SequenceDetector(CellCode code, double cellTime, double[,] shift, double sigma, int beam = 16,
                             double alpha = 0.25, double beta = 0.004, double dropProbability = 1e-4,
                             double spuriousProbability = 1e-4)
     {
