@@ -82,14 +82,9 @@ public sealed partial class UkvFdi
 
         stream.Seek(0xE + hdr.addInfoLen, SeekOrigin.Begin);
 
-        long spt     = long.MaxValue;
-        int  lastCyl = -1;
-
         // Sectors of every track in the order they are stored, which is the order they were found in
         var tracks = new List<(ushort cylinder, ushort head, (byte c, byte h, byte r, byte n, SectorFlags f, uint off)[]
             sectors)>();
-
-        _imageInfo.Heads = hdr.heads;
 
         // Read track descriptors
         for(ushort cyl = 0; cyl < hdr.cylinders; cyl++)
@@ -108,10 +103,6 @@ public sealed partial class UkvFdi
                 AaruLogging.Debug(MODULE_NAME, "trkhdr.off = {0}",     trkOff);
 
                 var trackSectors = new (byte c, byte h, byte r, byte n, SectorFlags f, uint off)[sectors];
-
-                if(sectors < spt && sectors > 0) spt = sectors;
-
-                if(sectors > 0) lastCyl = cyl;
 
                 for(ushort sec = 0; sec < sectors; sec++)
                 {
@@ -141,11 +132,12 @@ public sealed partial class UkvFdi
             }
         }
 
-        // Cylinders after the last one with sectors are not part of the disk
-        _imageInfo.Cylinders       = (uint)(lastCyl + 1);
-        _imageInfo.SectorsPerTrack = spt == long.MaxValue ? 0 : (uint)spt;
-
         BuildLayout(stream, tracks);
+
+        // The geometry is that of the user sectors
+        (_imageInfo.Cylinders, _imageInfo.Heads, _imageInfo.SectorsPerTrack) = _layout.Geometry;
+
+        if(_layout.SectorSize > 0) _imageInfo.SectorSize = _layout.SectorSize;
 
         // TODO: What about double sided, half track pitch compact floppies?
         _imageInfo.MediaType            = MediaType.CompactFloppy;
@@ -173,8 +165,8 @@ public sealed partial class UkvFdi
 
     /// <summary>
     ///     Builds the layout of the disk: every track with its sectors in the order they are stored, with their IDs, their
-    ///     deleted marks and their CRC errors. Sectors 1 to the sectors per track have their usual addresses, any other
-    ///     sector an overflow address, and a repeated sector ID is a twin.
+    ///     deleted marks and their CRC errors. Address mappings are inferred from the tracks, sectors outside of them have
+    ///     an overflow address, and a repeated sector ID is a twin.
     /// </summary>
     /// <param name="stream">Image</param>
     /// <param name="tracks">Tracks and their sector descriptors</param>
@@ -183,30 +175,6 @@ public sealed partial class UkvFdi
                          sectors)> tracks)
     {
         _layout = new FloppyLayout();
-
-        if(_imageInfo.SectorsPerTrack > 0)
-        {
-            byte sizeCode = 0;
-
-            while(sizeCode < 7 && 128u << sizeCode < _imageInfo.SectorSize) sizeCode++;
-
-            _layout.SetMappings([
-                new FloppyMapping
-                {
-                    FirstLba        = 0,
-                    Region          = FloppyMappingRegion.User,
-                    FirstCylinder   = 0,
-                    LastCylinder    = (ushort)(_imageInfo.Cylinders - 1),
-                    FirstHead       = 0,
-                    LastHead        = (byte)(_imageInfo.Heads - 1),
-                    SectorsPerTrack = (ushort)_imageInfo.SectorsPerTrack,
-                    FirstSectorId   = 1,
-                    SectorSize      = _imageInfo.SectorSize,
-                    SizeCode        = sizeCode,
-                    Order           = FloppyTrackOrder.Interleaved
-                }
-            ]);
-        }
 
         foreach((ushort cylinder, ushort head, (byte c, byte h, byte r, byte n, SectorFlags f, uint off)[] sectors) in
                 tracks)
@@ -254,6 +222,7 @@ public sealed partial class UkvFdi
             }
         }
 
+        // Mappings are inferred from the tracks: the head the sector IDs record is not always the side they are on
         _layout.Complete();
     }
 
