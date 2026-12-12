@@ -101,9 +101,9 @@ public class D88 : BlockMediaImageTest
         {
             TestFile   = "Might & Magic (198x)(Star Craft)(Disk 1 of 3)(Disk A).d88.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 4033,
+            Sectors    = 4056,
             SectorSize = 128,
-            Md5        = "003cd0292879733b6eab7ca79ab9cfeb"
+            Md5        = "a51093160f12b9e979780c93ce737b94"
         },
         new()
         {

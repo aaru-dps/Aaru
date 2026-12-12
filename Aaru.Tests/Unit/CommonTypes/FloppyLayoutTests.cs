@@ -392,6 +392,76 @@ public class FloppyLayoutTests
         mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 34, 0, 0, 18, 1, 256, 1));
     }
 
+    /// <summary>A 720K disk with the given tracks changed: (cylinder, head) to its sector IDs</summary>
+    static List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)> Dos720(
+        Dictionary<(ushort cylinder, byte head), ushort[]> odd)
+    {
+        var tracks = new List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)>();
+
+        for(ushort cylinder = 0; cylinder < 80; cylinder++)
+        for(byte head = 0; head < 2; head++)
+        {
+            ushort[] ids = odd.TryGetValue((cylinder, head), out ushort[] changed)
+                               ? changed
+                               : [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+            tracks.Add((new FloppyTrackInfo
+            {
+                Head  = head,
+                Track = cylinder
+            }, ids.Select(r => Sector(cylinder, head, r)).ToArray()));
+        }
+
+        return tracks;
+    }
+
+    [Test]
+    public void InfersOneZoneThroughOddTracks()
+    {
+        // Rule 4: a track on one side lacking the last sector, the first one, or all but one; the first cylinder
+        // lacking a sector on one side; and a track with an extra sector
+        Dictionary<(ushort cylinder, byte head), ushort[]>[] disks =
+        [
+            new()
+            {
+                [(20, 0)] = [1, 2, 3, 4, 5, 6, 7, 8]
+            },
+            new()
+            {
+                [(20, 1)] = [1]
+            },
+            new()
+            {
+                [(0, 1)] = [1, 2, 3, 4, 5, 6, 7, 8]
+            },
+            new()
+            {
+                [(0, 0)] = [1, 2, 3, 4, 6, 7, 8, 9]
+            },
+            new()
+            {
+                [(33, 0)] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+            },
+            new()
+            {
+                [(33, 0)] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                [(33, 1)] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+            },
+            new()
+            {
+                [(79, 1)] = [1, 2, 3]
+            }
+        ];
+
+        foreach(Dictionary<(ushort cylinder, byte head), ushort[]> disk in disks)
+        {
+            FloppyMapping[] mappings = FloppyLayout.InferMappings(Dos720(disk), out _);
+
+            mappings.Should().HaveCount(1, "tracks {0}", string.Join(", ", disk.Keys));
+            mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 1, 9, 1));
+        }
+    }
+
     [Test]
     public void InfersADiskImagedOneTrackOff()
     {

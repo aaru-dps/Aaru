@@ -387,67 +387,65 @@ public static class FloppyMappingInference
 
             if(present.Length == 0) continue;
 
-            // A track with sectors missing, unreadable or not formatted, does not break a zone; a run of tracks with
-            // fewer sectors does when they lack the zone's last IDs, as the speed zones of a Macintosh disk, not when they
-            // lack others, as the tracks whose first sector a controller missed
             Signature[] next = Present(cylinder + 1);
 
-            if(open != null                                                  &&
-               present.All(s => open.Signature.Covers(s))                    &&
-               !present.All(s => open.Signature.Equals(s))                   &&
-               (present.All(s => s.LastId == open.Signature.LastId) ||
-                !(next.Length > 0 && next.All(n => present.Contains(n)))))
+            // The geometry of the cylinder: the one its tracks share, or the fullest one, of which the others are tracks
+            // with sectors missing
+            Signature whole = present.FirstOrDefault(s => present.All(s.Covers));
+
+            if(open != null)
             {
-                open = open with
+                if(present.All(s => open.Signature.Equals(s)))
                 {
-                    Last = cylinder
-                };
-
-                continue;
-            }
-
-            if(open != null && present.All(s => open.Signature.Equals(s)))
-            {
-                open = open with
-                {
-                    Last = cylinder
-                };
-
-                continue;
-            }
-
-            // Nor does a first cylinder with sectors missing break the zone of its following ones
-            if(open != null                                   &&
-               open.First == open.Last                        &&
-               present.All(s => s.Equals(present[0]))         &&
-               present[0].Covers(open.Signature))
-            {
-                open = open with
-                {
-                    Last = cylinder,
-                    Signature = present[0]
-                };
-
-                continue;
-            }
-
-            if(present.All(s => s.Equals(present[0])))
-            {
-                if(open != null && open.Signature.Equals(present[0]))
                     open = open with
                     {
                         Last = cylinder
                     };
-                else
-                {
-                    if(open != null) zones.Add(open);
 
-                    open = new Zone(cylinder, cylinder, 0, (byte)(heads - 1), present[0]);
+                    continue;
                 }
+
+                // An odd cylinder, whose tracks lack sectors of the zone or have others besides them, does not break
+                // the zone: sectors missing, unreadable or not formatted, or an extra one. A run of such cylinders does,
+                // as the speed zones of a Macintosh disk, unless they only lack sectors and keep the zone's last ID, as
+                // the tracks whose first sector a controller missed.
+                bool odd       = present.All(s => open.Signature.Covers(s) || s.Covers(open.Signature));
+                bool keepsLast = present.All(s => open.Signature.Covers(s) && s.LastId == open.Signature.LastId);
+                bool run       = next.Length > 0 && next.All(n => !n.Equals(open.Signature) && present.Contains(n));
+
+                if(odd && (keepsLast || !run))
+                {
+                    open = open with
+                    {
+                        Last = cylinder
+                    };
+
+                    continue;
+                }
+
+                // A first cylinder with sectors missing takes the fuller geometry of the ones after it
+                if(open.First == open.Last && whole != null && whole.Covers(open.Signature))
+                {
+                    open = open with
+                    {
+                        Last = cylinder,
+                        Signature = whole
+                    };
+
+                    continue;
+                }
+            }
+
+            if(whole != null)
+            {
+                if(open != null) zones.Add(open);
+
+                open = new Zone(cylinder, cylinder, 0, (byte)(heads - 1), whole);
 
                 continue;
             }
 
+            // The heads have different geometries: one zone each
             if(open != null) zones.Add(open);
 
             open = null;
