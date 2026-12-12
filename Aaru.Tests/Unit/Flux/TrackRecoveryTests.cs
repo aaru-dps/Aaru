@@ -156,6 +156,107 @@ public class TrackRecoveryTests
         result.Bitstream.Should().BeNull();
     }
 
+    /// <summary>
+    ///     An MFM track as read on three revolutions, the fewest that tell a weak field, where 40 bytes in sector 3's data read differently each time, as weak
+    ///     bits do, or, if <paramref name="damagedOnly" />, on one revolution only
+    /// </summary>
+    static (Revolution[] revolutions, string key) WeakTrack(bool damagedOnly)
+    {
+        (byte[] bits, uint length, _) = IbmDecoderTests.Track(true, 100_000);
+
+        RecoverableField field = new IbmMfmDecoder().Fields(bits, length).First(static f => f.Key.Contains("/3/"));
+
+        Revolution[] revolutions = new Revolution[3];
+
+        for(int r = 0; r < revolutions.Length; r++)
+        {
+            byte[] cells = (byte[])bits.Clone();
+
+            if(!damagedOnly || r == 1) WriteMfm(cells, field.DataCell + 100 * 16, RandomBytes(40, 100 + r));
+
+            bool Cell(int i) => (cells[i >> 3] & 0x80 >> (i & 7)) != 0;
+
+            revolutions[r] = Flux(Cell, (int)length, 2000, r);
+        }
+
+        return (revolutions, field.Key);
+    }
+
+    static byte[] RandomBytes(int count, int seed)
+    {
+        byte[] bytes = new byte[count];
+        new Random(seed).NextBytes(bytes);
+
+        return bytes;
+    }
+
+    /// <summary>Writes bytes in MFM from a cell, with the clock of the cell after them fixed</summary>
+    static void WriteMfm(byte[] cells, long at, byte[] data)
+    {
+        bool Get(long i) => (cells[i >> 3] & 0x80 >> (int)(i & 7)) != 0;
+
+        void Set(long i, bool v)
+        {
+            if(v)
+                cells[i >> 3] |= (byte)(0x80 >> (int)(i & 7));
+            else
+                cells[i >> 3] &= (byte)~(0x80 >> (int)(i & 7));
+        }
+
+        bool previous = Get(at - 1);
+        long cell     = at;
+
+        foreach(byte b in data)
+        {
+            for(int bit = 7; bit >= 0; bit--)
+            {
+                bool d = (b >> bit & 1) != 0;
+                Set(cell++, !previous && !d);
+                Set(cell++, d);
+                previous = d;
+            }
+        }
+
+        Set(cell, !previous && !Get(cell + 1));
+    }
+
+    [Test]
+    public void Weak_region_is_kept_not_recovered()
+    {
+        (Revolution[] revolutions, string key) = WeakTrack(false);
+
+        TrackRecoveryResult result = TrackRecovery.Recover(revolutions, Decoders, new RecoveryOptions());
+
+        result.Weak.Keys.Should().Equal(key);
+        result.Fields.Should().NotContainKey(key);
+        result.Failed.Should().NotContain(key);
+
+        WeakField weak = result.Weak[key];
+        weak.FirstByte.Should().Be(100);
+        weak.LastByte.Should().Be(139);
+        weak.Reads.Should().HaveCount(3);
+        weak.Bytes.Should().Equal(weak.Reads[weak.Revolution]);
+
+        // The mask covers the region's cells, nothing else
+        result.WeakMask.Should().NotBeNull();
+        result.WeakMask.Sum(static b => System.Numerics.BitOperations.PopCount(b)).Should().Be(40 * 16);
+
+        // Sector 6, written with a bad CRC, reads the same every time: failed, not weak
+        result.Failed.Should().ContainSingle(static k => k.Contains("/6/"));
+    }
+
+    [Test]
+    public void One_bad_read_is_not_weak()
+    {
+        (Revolution[] revolutions, string key) = WeakTrack(true);
+
+        TrackRecoveryResult result = TrackRecovery.Recover(revolutions, Decoders, new RecoveryOptions());
+
+        result.Weak.Should().BeEmpty();
+        result.WeakMask.Should().BeNull();
+        result.Fields.Should().ContainKey(key);
+    }
+
     /// <summary>Cells from each transition to the next in a bitstream</summary>
     static List<int> CountRuns(CellStream stream)
     {

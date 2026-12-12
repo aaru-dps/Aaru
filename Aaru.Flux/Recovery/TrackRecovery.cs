@@ -129,7 +129,35 @@ public sealed class TrackRecoveryResult
 
     /// <summary>Fields seen but not recovered</summary>
     public List<string> Failed { get; init; } = [];
+
+    /// <summary>Weak fields, by key: neither recovered nor failed, every read of them kept</summary>
+    public Dictionary<string, WeakField> Weak { get; init; } = [];
+
+    /// <summary>
+    ///     Weak mask of <see cref="Bitstream" />, one bit per cell, most significant first: 1 where the medium reads
+    ///     differently every revolution; <c>null</c> if no cell does
+    /// </summary>
+    public byte[] WeakMask { get; init; }
 }
+
+/// <summary>
+///     A field whose bytes in one region read differently on every revolution, the rest of it and of its track being
+///     read the same: weak or fuzzy bits, as copy protections write them. It is not voted, spliced or repaired: no read
+///     of it is more right than another.
+/// </summary>
+/// <param name="Field">The field, as read on <paramref name="Revolution" /></param>
+/// <param name="Bytes">Its bytes on that revolution, as read</param>
+/// <param name="Revolution">Revolution <paramref name="Bytes" /> come from: the bitstream's if it holds the field</param>
+/// <param name="FirstByte">First byte of the weak region</param>
+/// <param name="LastByte">Last byte of the weak region</param>
+/// <param name="Reads">Its bytes as read on each revolution, in order</param>
+public sealed record WeakField(
+    RecoverableField       Field,
+    byte[]                 Bytes,
+    int                    Revolution,
+    int                    FirstByte,
+    int                    LastByte,
+    IReadOnlyList<byte[]>  Reads);
 
 /// <summary>
 ///     Recovers a track from all its revolutions, cheapest first (recovery design §8): every revolution through the
@@ -312,15 +340,24 @@ public static class TrackRecovery
                                .ThenBy(static a => a.Revolution)
                                .First();
 
+        Dictionary<string, WeakField> weak = [];
+
+        foreach(string key in seen)
+        {
+            WeakField found = DetectWeak(key, attempts, best, seen, revolutions.Count);
+
+            if(found != null) weak[key] = found;
+        }
+
         Dictionary<string, RecoveredField> fields = [];
 
         foreach(Attempt a in attempts.OrderBy(static a => a.Tier).ThenBy(static a => a.Revolution))
         {
-            foreach(RecoverableField f in a.Fields.Where(static f => f.Valid))
+            foreach(RecoverableField f in a.Fields.Where(f => f.Valid && !weak.ContainsKey(f.Key)))
                 fields.TryAdd(f.Key, new RecoveredField(f, f.Bytes, RecoveryMethod.Direct, 0, a.Revolution, a.Tier));
         }
 
-        List<string> failed = seen.Where(k => !fields.ContainsKey(k)).Order().ToList();
+        List<string> failed = seen.Where(k => !fields.ContainsKey(k) && !weak.ContainsKey(k)).Order().ToList();
 
         if(!options.NoReconstruction)
         {
@@ -347,8 +384,151 @@ public static class TrackRecovery
             Revolution = best.Revolution,
             Tier       = best.Tier,
             Fields     = fields,
-            Failed     = failed
+            Failed     = failed,
+            Weak       = weak,
+            WeakMask   = Mask(weak.Values, best)
         };
+    }
+
+    /// <summary>Revolutions needed to tell a weak field: with fewer, a difference may be one bad read</summary>
+    const int WEAK_READS = 3;
+
+    /// <summary>Bytes at the end of a weak field, its check at least, that must read the same on every revolution</summary>
+    const int STABLE_TAIL = 2;
+
+    /// <summary>Share of revolutions the other fields of the track must read the same with the loop alone</summary>
+    const double HEALTHY = 0.8;
+
+    /// <summary>
+    ///     Whether a field is weak (plan R14): a region of it reads differently on the revolutions, beyond the read noise,
+    ///     while the rest of it and of its track reads the same.
+    ///     <list type="bullet">
+    ///         <item>Never read right: a field any read of which checks is not weak, it was read through noise.</item>
+    ///         <item>Beyond the read noise: each revolution's read is the deepest decoder's, which removes what the read
+    ///         channel adds.</item>
+    ///         <item>A region: the bytes that differ are at least half of those between the first and the last of them,
+    ///         and no version of the region is the read of most revolutions; a few bad reads of a stable region are not
+    ///         weak.</item>
+    ///         <item>In step after it: the field's check reads the same on every revolution. A read that lost its bit
+    ///         sync at a defect differs to the end of the field.</item>
+    ///         <item>The rest of the track healthy: every other field reads the same with the loop alone on most
+    ///         revolutions. Weak bits are mastered on good media; a damaged track reads differently in many places.</item>
+    ///     </list>
+    /// </summary>
+    static WeakField DetectWeak(string key, List<Attempt> attempts, Attempt best, HashSet<string> seen,
+                                int revolutionCount)
+    {
+        if(revolutionCount < WEAK_READS) return null;
+
+        // A read that checks is what was written, read through noise: weak bits read as chance, and chance passes a
+        // check once in 65536 reads. Protections write their weak fields to fail it, which is what they test for.
+        if(attempts.Any(a => a.Fields.Any(f => f.Key == key && f.Valid))) return null;
+
+        // The read of each revolution
+        List<(int revolution, RecoverableField field)> reads = [];
+
+        for(int r = 0; r < revolutionCount; r++)
+        {
+            List<(char tier, RecoverableField field)> ofRevolution = attempts.Where(a => a.Revolution == r)
+                                                                             .SelectMany(a => a.Fields
+                                                                                 .Where(f => f.Key == key)
+                                                                                 .Select(f => (a.Tier, f)))
+                                                                             .ToList();
+
+            if(ofRevolution.Count == 0) continue;
+
+            (char _, RecoverableField chosen) = ofRevolution.Where(static x => x.field.Valid)
+                                                            .OrderBy(static x => x.tier)
+                                                            .Concat(ofRevolution.OrderByDescending(static x => x.tier))
+                                                            .First();
+
+            reads.Add((r, chosen));
+        }
+
+        // Reads of the same mark and length
+        List<(int revolution, RecoverableField field)> rows = reads.GroupBy(static x => (x.field.Mark,
+                                                                                x.field.Bytes.Length))
+                                                                   .OrderByDescending(static g => g.Count())
+                                                                   .FirstOrDefault()
+                                                                  ?.ToList() ??
+                                                              [];
+
+        if(rows.Count < WEAK_READS) return null;
+
+        int length = rows[0].field.Bytes.Length;
+        int first  = -1;
+        int last   = -1;
+        int count  = 0;
+
+        for(int j = 0; j < length; j++)
+        {
+            byte value = rows[0].field.Bytes[j];
+
+            if(rows.All(x => x.field.Bytes[j] == value)) continue;
+
+            if(first < 0) first = j;
+
+            last = j;
+            count++;
+        }
+
+        if(count < 2 || count * 2 < last - first + 1) return null;
+
+        // The read in step again after the region: its last bytes, the stored check, the same on every revolution. A
+        // read that loses its bit sync at a defect is garbage to the end of the field, differently every time.
+        if(last >= length - STABLE_TAIL) return null;
+
+        int majority = rows.GroupBy(x => Convert.ToHexString(x.field.Bytes, first, last - first + 1))
+                           .Max(static g => g.Count());
+
+        if(majority * 2 > rows.Count) return null;
+
+        // The rest of the track: every other field read the same with the loop alone on most revolutions, right or not
+        // (a field written with a bad check reads the same every time)
+        List<Attempt> loop = attempts.Where(static a => a.Tier == 'A').ToList();
+
+        foreach(string other in seen.Where(k => k != key))
+        {
+            int same = loop.SelectMany(a => a.Fields.Where(f => f.Key == other).Take(1))
+                           .GroupBy(static f => Convert.ToHexString(f.Bytes))
+                           .Select(static g => g.Count())
+                           .DefaultIfEmpty(0)
+                           .Max();
+
+            if(same < loop.Count * HEALTHY) return null;
+        }
+
+        // Its bytes: as read on the bitstream's revolution, if it holds the field
+        (int revolution, RecoverableField field) shown = rows.FirstOrDefault(x => x.revolution == best.Revolution);
+
+        if(shown.field.Bytes is null) shown = rows[0];
+
+        return new WeakField(shown.field, shown.field.Bytes, shown.revolution, first, last,
+                             rows.Select(static x => x.field.Bytes).ToList());
+    }
+
+    /// <summary>The weak mask of the bitstream: the cells of each weak region, where the bitstream's read holds it</summary>
+    static byte[] Mask(IEnumerable<WeakField> weak, Attempt best)
+    {
+        byte[] mask = null;
+
+        foreach(WeakField w in weak)
+        {
+            RecoverableField? inBest = best.Fields.Where(f => f.Key == w.Field.Key)
+                                           .Select(static f => (RecoverableField?)f)
+                                           .FirstOrDefault();
+
+            if(inBest is null) continue;
+
+            mask ??= new byte[best.Stream.Bits.Length];
+
+            long from = inBest.Value.DataCell + (long)w.FirstByte * inBest.Value.ByteCells;
+            long to   = Math.Min(best.Stream.Length, inBest.Value.DataCell + (long)(w.LastByte + 1) * inBest.Value.ByteCells);
+
+            for(long c = from; c < to; c++) mask[c >> 3] |= (byte)(0x80 >> (int)(c & 7));
+        }
+
+        return mask;
     }
 
     /// <summary>
