@@ -212,7 +212,7 @@ public class FloppyLayoutTests
         layout.Complete();
 
         layout.UserSectors.Should().Be(800);
-        layout.Geometry.Should().Be(((ushort)16, (byte)1, (ushort)12));
+        layout.Geometry.Should().Be(((ushort)80, (byte)1, (ushort)12));
         layout.GetFloppyTrackLayout(0, 17, 0, out FloppyTrackInfo info, out FloppySectorInfo[] sectors);
         info.Flags.Should().HaveFlag(FloppyTrackFlags.Mapped);
 

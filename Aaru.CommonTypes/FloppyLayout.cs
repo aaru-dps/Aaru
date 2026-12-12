@@ -523,17 +523,19 @@ public sealed class FloppyLayout
 
         OverflowSectors = nextLoose;
 
-        // The user mapping that covers the most sectors gives the nominal geometry
-        FloppyMapping largest = _mappings.Where(static m => m.Region == FloppyMappingRegion.User).
-                                          OrderByDescending(static m => MappingSectors(m)).
-                                          FirstOrDefault();
+        // The geometry is that of the user sectors: the cylinders and heads their mappings span, with the sectors per
+        // track and sector size of the mapping that covers the most sectors. Overflow sectors are outside of it
+        FloppyMapping[] user = _mappings.Where(static m => m.Region == FloppyMappingRegion.User).ToArray();
+
+        FloppyMapping largest = user.OrderByDescending(static m => MappingSectors(m)).FirstOrDefault();
 
         SectorSize = largest.SectorSize;
 
         Geometry = largest.SectorsPerTrack == 0
                        ? ((ushort)0, (byte)0, (ushort)0)
-                       : ((ushort)(largest.LastCylinder - largest.FirstCylinder + 1),
-                          (byte)(largest.LastHead - largest.FirstHead + 1), largest.SectorsPerTrack);
+                       : ((ushort)(user.Max(static m => m.LastCylinder) - user.Min(static m => m.FirstCylinder) + 1),
+                          (byte)(user.Max(static m => m.LastHead) - user.Min(static m => m.FirstHead) + 1),
+                          largest.SectorsPerTrack);
 
         _completed = true;
     }
