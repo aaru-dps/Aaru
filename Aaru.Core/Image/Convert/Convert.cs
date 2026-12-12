@@ -442,6 +442,9 @@ public partial class Convert
         }
         else if(ConvertsFloppyLayout)
         {
+            // The geometry is not in the tracks
+            SetOutputGeometry();
+
             errno = ConvertFloppy((IFloppyImage)_inputImage, (IWritableFloppyImage)_outputImage, useLong);
 
             if(errno != ErrorNumber.NoError) return errno;
@@ -452,23 +455,7 @@ public partial class Convert
         else
         {
             if(inputTape == null || outputTape == null || !inputTape.IsTape)
-            {
-                (uint cylinders, uint heads, uint sectors) chs =
-                    _geometryValues != null
-                        ? (_geometryValues.Value.cylinders, _geometryValues.Value.heads, _geometryValues.Value.sectors)
-                        : (_inputImage.Info.Cylinders, _inputImage.Info.Heads, _inputImage.Info.SectorsPerTrack);
-
-                UpdateStatus?.Invoke(string.Format(UI.Setting_geometry_to_0_cylinders_1_heads_and_2_sectors_per_track,
-                                                   chs.cylinders,
-                                                   chs.heads,
-                                                   chs.sectors));
-
-                if(!_outputImage.SetGeometry(chs.cylinders, chs.heads, chs.sectors))
-                {
-                    ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_geometry_image_may_be_incorrect_continuing,
-                                                       _outputImage.ErrorMessage));
-                }
-            }
+                SetOutputGeometry();
 
             errno = ConvertSectors(useLong, inputTape?.IsTape == true);
 
@@ -545,5 +532,25 @@ public partial class Convert
     public void Abort()
     {
         _aborted = true;
+    }
+
+    /// <summary>Sets the geometry of the output image: the one asked for, or the input image's</summary>
+    void SetOutputGeometry()
+    {
+        (uint cylinders, uint heads, uint sectors) chs =
+            _geometryValues != null
+                ? (_geometryValues.Value.cylinders, _geometryValues.Value.heads, _geometryValues.Value.sectors)
+                : (_inputImage.Info.Cylinders, _inputImage.Info.Heads, _inputImage.Info.SectorsPerTrack);
+
+        UpdateStatus?.Invoke(string.Format(UI.Setting_geometry_to_0_cylinders_1_heads_and_2_sectors_per_track,
+                                           chs.cylinders,
+                                           chs.heads,
+                                           chs.sectors));
+
+        if(!_outputImage.SetGeometry(chs.cylinders, chs.heads, chs.sectors))
+        {
+            ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_geometry_image_may_be_incorrect_continuing,
+                                               _outputImage.ErrorMessage));
+        }
     }
 }

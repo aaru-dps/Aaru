@@ -477,9 +477,34 @@ public sealed partial class Merger
 
             UpdateStatus?.Invoke(string.Format(UI.Copying_0_sectors_from_primary_image, primaryImage.Info.Sectors));
 
+            // Tapes have no geometry
+            void SetOutputGeometry()
+            {
+                if(primaryTape != null && outputTape != null && primaryTape.IsTape) return;
+
+                (uint cylinders, uint heads, uint sectors) chs =
+                    geometryValues != null
+                        ? (geometryValues.Value.cylinders, geometryValues.Value.heads, geometryValues.Value.sectors)
+                        : (primaryImage.Info.Cylinders, primaryImage.Info.Heads, primaryImage.Info.SectorsPerTrack);
+
+                UpdateStatus?.Invoke(string.Format(UI.Setting_geometry_to_0_cylinders_1_heads_and_2_sectors_per_track,
+                                                   chs.cylinders,
+                                                   chs.heads,
+                                                   chs.sectors));
+
+                if(!outputFormat.SetGeometry(chs.cylinders, chs.heads, chs.sectors))
+                {
+                    ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_geometry_image_may_be_incorrect_continuing,
+                                                       outputFormat.ErrorMessage));
+                }
+            }
+
             // Perform the actual data conversion from input to output image
             if(mergeFloppy)
             {
+                // The geometry is not in the tracks
+                SetOutputGeometry();
+
                 errno = MergeFloppy((IFloppyImage)primaryImage,
                                     (IFloppyImage)secondaryImage,
                                     (IWritableFloppyImage)outputFormat,
@@ -503,26 +528,7 @@ public sealed partial class Merger
             }
             else
             {
-                if(primaryTape == null || outputTape == null || !primaryTape.IsTape)
-                {
-                    (uint cylinders, uint heads, uint sectors) chs =
-                        geometryValues != null
-                            ? (geometryValues.Value.cylinders, geometryValues.Value.heads, geometryValues.Value.sectors)
-                            : (primaryImage.Info.Cylinders, primaryImage.Info.Heads, primaryImage.Info.SectorsPerTrack);
-
-                    UpdateStatus?.Invoke(string.Format(UI
-                                                          .Setting_geometry_to_0_cylinders_1_heads_and_2_sectors_per_track,
-                                                       chs.cylinders,
-                                                       chs.heads,
-                                                       chs.sectors));
-
-                    if(!outputFormat.SetGeometry(chs.cylinders, chs.heads, chs.sectors))
-                    {
-                        ErrorMessage?.Invoke(string.Format(UI
-                                                              .Error_0_setting_geometry_image_may_be_incorrect_continuing,
-                                                           outputFormat.ErrorMessage));
-                    }
-                }
+                SetOutputGeometry();
 
                 errno = CopySectorsPrimary(useLong, primaryTape?.IsTape == true, primaryImage, outputFormat);
 
