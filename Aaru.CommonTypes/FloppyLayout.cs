@@ -487,8 +487,8 @@ public sealed class FloppyLayout
 
                 info.Length = sector.Data == null ? 0 : (uint)sector.Data.Length;
 
-                if(info.Length == 0 && (info.Flags & FloppySectorFlags.NoDataField) == 0)
-                    info.Status = SectorStatus.NotDumped;
+                // No data: a sector with no data field, or one that was not imaged, is not dumped, as libaaruformat says
+                if(info.Length == 0) info.Status = SectorStatus.NotDumped;
 
                 sector.Info        = info;
                 track.Sectors[slot] = sector;
