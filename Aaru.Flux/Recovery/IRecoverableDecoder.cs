@@ -79,6 +79,13 @@ public interface IRecoverableDecoder : IBitstreamDecoder
     /// <returns>Fields</returns>
     RecoverableField[] Fields(byte[] bits, uint length);
 
+    /// <summary>Reads a field's bytes again, at the same cells, from other cells of the revolution</summary>
+    /// <param name="bits">Cells, most significant bit first, from the index</param>
+    /// <param name="length">Number of cells</param>
+    /// <param name="field">Field, as <see cref="Fields" /> found it</param>
+    /// <returns>Bytes the check covers, the check itself included</returns>
+    byte[] ReadField(byte[] bits, uint length, RecoverableField field);
+
     /// <summary>Whether candidate bytes for a field check</summary>
     /// <param name="field">Field</param>
     /// <param name="bytes">Candidate bytes, the check included</param>

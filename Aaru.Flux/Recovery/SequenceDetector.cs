@@ -222,7 +222,16 @@ public sealed class SequenceDetector
     /// <summary>Decides the cells of a revolution</summary>
     /// <param name="intervals">Intervals, the first from the index, in nanoseconds</param>
     /// <returns>Cells per transition of the result: dropped transitions are put back, spurious ones taken out</returns>
-    public int[] Detect(double[] intervals)
+    public int[] Detect(double[] intervals) => Detect(intervals, out _);
+
+    /// <summary>Decides the cells of a revolution, with the interval of each transition of the result</summary>
+    /// <param name="intervals">Intervals, the first from the index, in nanoseconds</param>
+    /// <param name="aligned">
+    ///     Interval of each transition of the result: a spurious transition's time joins the next interval, and a dropped
+    ///     one is put back in proportion to the cells on each side
+    /// </param>
+    /// <returns>Cells per transition of the result</returns>
+    public int[] Detect(double[] intervals, out double[] aligned)
     {
         int n = intervals.Length;
 
@@ -407,7 +416,8 @@ public sealed class SequenceDetector
             j   = s;
         }
 
-        List<int> counts = new(n + 16);
+        List<int>    counts = new(n + 16);
+        List<double> when   = new(n + 16);
 
         for(int i = n - 1; i >= 0; i--)
         {
@@ -418,11 +428,14 @@ public sealed class SequenceDetector
                 case Kind.Real:
                 case Kind.Resync:
                     counts.Add(first);
+                    when.Add(times[i]);
 
                     break;
                 case Kind.Drop:
                     counts.Add(second);
+                    when.Add(times[i]);
                     counts.Add(first);
+                    when.Add(double.NaN);
 
                     break;
             }
@@ -431,6 +444,26 @@ public sealed class SequenceDetector
         }
 
         counts.Reverse();
+        when.Reverse();
+
+        // Times of the transitions put back, in proportion to the cells on each side
+        aligned = new double[counts.Count];
+        double last = 0;
+
+        for(int x = 0; x < counts.Count; x++)
+        {
+            double time = when[x];
+
+            if(double.IsNaN(time))
+            {
+                double nextTime = x + 1 < when.Count ? when[x + 1] : last;
+                int    nextCells = x + 1 < counts.Count ? counts[x + 1] : counts[x];
+                time = last + (nextTime - last) * counts[x] / (counts[x] + nextCells);
+            }
+
+            aligned[x] = time - last;
+            last       = time;
+        }
 
         return counts.ToArray();
     }

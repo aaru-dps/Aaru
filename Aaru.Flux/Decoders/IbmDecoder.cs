@@ -241,6 +241,10 @@ public abstract class IbmDecoder : IRecoverableDecoder
     }
 
     /// <inheritdoc />
+    public byte[] ReadField(byte[] bits, uint length, RecoverableField field) =>
+        new Cells(bits, length).ReadBytes(field.DataCell, field.Bytes.Length);
+
+    /// <inheritdoc />
     public bool Verify(RecoverableField field, byte[] bytes) =>
         Crc16(Encoding == FloppyEncoding.Mfm ? [0xA1, 0xA1, 0xA1] : [], field.Mark, bytes) == 0;
 
@@ -286,7 +290,7 @@ public sealed class Cells
     {
         get
         {
-            long c = cell % Length;
+            long c = cell < Length ? cell : cell % Length;
 
             return (_bits[c >> 3] & 0x80 >> (int)(c & 7)) != 0;
         }

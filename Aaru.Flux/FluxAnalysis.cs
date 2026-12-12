@@ -128,7 +128,10 @@ public static class FluxAnalysis
 
         FamilyHypothesis best = hypotheses[0];
 
-        return new FluxStatistics(best.Family, best.CellTime, best.Fit, peaks, rpm, tpr, hypotheses);
+        // A weak hypothesis is still worth a decoder's try, but the track's family is not known by it
+        return best.Fit >= STRONG_FIT
+                   ? new FluxStatistics(best.Family, best.CellTime, best.Fit, peaks, rpm, tpr, hypotheses)
+                   : new FluxStatistics(EncodingFamily.Unknown, best.CellTime, best.Fit, peaks, rpm, tpr, hypotheses);
     }
 
     /// <summary>
@@ -192,11 +195,26 @@ public static class FluxAnalysis
         (EncodingFamily.Fm, [1, 2]), (EncodingFamily.Mfm, [2, 3, 4]), (EncodingFamily.Gcr, [1, 2, 3])
     ];
 
+    /// <summary>Within this share of a cell of a whole run, an interval fits it: peak shift on damaged or dense media
+    /// moves long runs a quarter of a cell and more</summary>
+    const double TOLERANCE = 0.3;
+
+    /// <summary>A family that explains this share of the intervals is the track's, unless the decoders say otherwise</summary>
+    const double STRONG_FIT = 0.6;
+
     /// <summary>
-    ///     Every family and cell time that explains at least 80% of the intervals: the cell times tried are each peak
-    ///     divided by each run of the family, refined to the intervals that fit them
+    ///     Every family and cell time that explains at least 60% of the intervals, or if none does, every one that
+    ///     explains some: the cell times tried are each peak divided by each run of the family, refined to the intervals
+    ///     that fit them. Detection proposes; the decoders tell which is right.
     /// </summary>
     static FamilyHypothesis[] Hypotheses(IntervalPeak[] peaks, int[] histogram, int total)
+    {
+        FamilyHypothesis[] strong = Hypotheses(peaks, histogram, total, STRONG_FIT);
+
+        return strong.Length > 0 ? strong : Hypotheses(peaks, histogram, total, 0.2);
+    }
+
+    static FamilyHypothesis[] Hypotheses(IntervalPeak[] peaks, int[] histogram, int total, double minimumFit)
     {
         List<FamilyHypothesis> found = [];
 
@@ -211,8 +229,12 @@ public static class FluxAnalysis
                     double cell = Refine(peak.Position / run, runs, histogram);
                     double fit  = Fit(cell, runs, histogram, total);
 
-                    // Every run of the family must be there, or a family with fewer runs explains the same track
-                    if(fit < 0.8 || !runs.All(r => Share(cell * r, histogram, total) > 0.005)) continue;
+                    // Enough of the family's runs must be there: a track of few patterns (zeros, gaps) lacks some, and
+                    // which family it is the decoders tell. The weak pass needs one.
+                    int present = runs.Count(r => Share(cell * r, histogram, total) > 0.005);
+
+                    if(fit < minimumFit || present < (minimumFit >= STRONG_FIT ? Math.Min(2, runs.Length) : 1))
+                        continue;
 
                     if(found.Any(h => h.Family == family && Math.Abs(h.CellTime - cell) < cell * 0.05)) continue;
 
@@ -240,7 +262,7 @@ public static class FluxAnalysis
                 double units    = interval / cell;
                 int    run      = (int)Math.Round(units);
 
-                if(Array.IndexOf(runs, run) < 0 || Math.Abs(units - run) > 0.2) continue;
+                if(Array.IndexOf(runs, run) < 0 || Math.Abs(units - run) > TOLERANCE) continue;
 
                 cells += histogram[b] * run;
                 time  += histogram[b] * interval;
@@ -254,7 +276,7 @@ public static class FluxAnalysis
         return cell;
     }
 
-    /// <summary>Share of the intervals within a fifth of a cell of a run of the family</summary>
+    /// <summary>Share of the intervals within the tolerance of a run of the family</summary>
     static double Fit(double cell, int[] runs, int[] histogram, int total)
     {
         if(cell <= 0) return 0;
@@ -266,7 +288,7 @@ public static class FluxAnalysis
             double units = (b + 0.5) * BIN / cell;
             int    run   = (int)Math.Round(units);
 
-            if(Array.IndexOf(runs, run) >= 0 && Math.Abs(units - run) < 0.2) fit += histogram[b];
+            if(Array.IndexOf(runs, run) >= 0 && Math.Abs(units - run) < TOLERANCE) fit += histogram[b];
         }
 
         return (double)fit / total;
