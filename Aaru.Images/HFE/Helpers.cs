@@ -42,6 +42,9 @@ using Aaru.Localization;
 
 using System;
 using System.Globalization;
+using System.Linq;
+using System.Text.Json;
+using Aaru.Helpers;
 using Aaru.CommonTypes.Enums;
 
 namespace Aaru.Images;
@@ -106,16 +109,74 @@ public sealed partial class HFE
         return rotated;
     }
 
-    /// <summary>The provenance of the bitstreams of an image read: its format and header, as a JSON object.</summary>
-    static string MakeProvenance(Header header) =>
+    /// <summary>
+    ///     The provenance of the bitstreams of an image read: its format, the meaning of its header and the header itself,
+    ///     as a JSON object. Writing an HFE image from them restores that header.
+    /// </summary>
+    static string MakeProvenance(Header header, int padPattern, ushort firstTrackBlock) =>
         string.Format(CultureInfo.InvariantCulture,
                       "{{\"format\":\"HFE\",\"version\":{0},\"bitRate\":{1},\"rpm\":{2},\"interfaceMode\":{3}," +
-                      "\"trackEncoding\":{4},\"singleStep\":{5},\"writeAllowed\":{6}}}",
+                      "\"trackEncoding\":{4},\"singleStep\":{5},\"writeAllowed\":{6},\"header\":\"{7}\"," +
+                      "\"firstTrackBlock\":{8}{9}}}",
                       header.formatRevision + 1,
                       header.bitRate,
                       header.rpm,
                       (byte)header.interfaceMode,
                       (byte)header.trackEncoding,
                       header.singleStep != 0 ? "true" : "false",
-                      header.writeAllowed != 0 ? "true" : "false");
+                      header.writeAllowed != 0 ? "true" : "false",
+                      Convert.ToHexString(Marshal.StructureToByteArrayLittleEndian(header)),
+                      firstTrackBlock,
+                      padPattern < 0
+                          ? ""
+                          : string.Format(CultureInfo.InvariantCulture, ",\"padPattern\":{0}", padPattern));
+
+    /// <summary>The header of the HFE image a provenance string says the bitstream was imported from, if any.</summary>
+    /// <param name="provenance">Provenance string</param>
+    /// <param name="padPattern">
+    ///     The two bytes, first in the low byte, that image filled the end of its tracks with, -1 if not known
+    /// </param>
+    /// <param name="firstTrackBlock">The block where that image's first track started, 0 if not known</param>
+    static Header? HeaderFromProvenance(string provenance, out int padPattern, out ushort firstTrackBlock)
+    {
+        padPattern      = -1;
+        firstTrackBlock = 0;
+
+        if(string.IsNullOrEmpty(provenance)) return null;
+
+        try
+        {
+            using JsonDocument document = JsonDocument.Parse(provenance);
+            JsonElement        root     = document.RootElement;
+
+            if(root.ValueKind != JsonValueKind.Object                                       ||
+               !root.TryGetProperty("format", out JsonElement format)                       ||
+               format.ValueKind != JsonValueKind.String || format.GetString() != "HFE"       ||
+               !root.TryGetProperty("header", out JsonElement hex)                          ||
+               hex.ValueKind != JsonValueKind.String)
+                return null;
+
+            byte[] bytes = Convert.FromHexString(hex.GetString() ?? "");
+
+            if(bytes.Length != Marshal.SizeOf<Header>()) return null;
+
+            Header header = Marshal.ByteArrayToStructureLittleEndian<Header>(bytes);
+
+            if(root.TryGetProperty("padPattern", out JsonElement pad) && pad.TryGetUInt16(out ushort padValue))
+                padPattern = padValue;
+
+            if(root.TryGetProperty("firstTrackBlock", out JsonElement first) && first.TryGetUInt16(out ushort block))
+                firstTrackBlock = block;
+
+            return header.signature.SequenceEqual(_signature) && header.formatRevision == REVISION_1 ? header : null;
+        }
+        catch(JsonException)
+        {
+            return null;
+        }
+        catch(FormatException)
+        {
+            return null;
+        }
+    }
 }

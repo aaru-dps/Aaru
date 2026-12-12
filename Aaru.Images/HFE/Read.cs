@@ -101,7 +101,7 @@ public sealed partial class HFE
         stream.EnsureRead(list, 0, list.Length);
 
         _tracks.Clear();
-        _provenance = MakeProvenance(_header);
+        ushort firstTrackBlock = Marshal.ByteArrayToStructureLittleEndian<TrackEntry>(list, 0, 4).offset;
         ulong cellTime = PICOSECONDS_PER_KBPS_CELL / _header.bitRate;
 
         for(ushort t = 0; t < _header.numberOfTracks; t++)
@@ -159,7 +159,10 @@ public sealed partial class HFE
                         IndexCount      = 1,
                         Agreement       = 0xFFFF
                     },
-                    Bits = bits
+                    Bits       = bits,
+                    Provenance = MakeProvenance(_header,
+                                                FindPadPattern(data, side, sideLength),
+                                                firstTrackBlock)
                 };
             }
         }
@@ -180,6 +183,28 @@ public sealed partial class HFE
         _imageInfo.SectorSize           = 0;
 
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     The two bytes, first in the low byte, a side repeats past its cells to the end of its last chunk, or -1 if
+    ///     there are none. Kept to write the image back as it was.
+    /// </summary>
+    static int FindPadPattern(byte[] data, int side, int sideLength)
+    {
+        int used = sideLength % SIDE_CHUNK;
+
+        if(sideLength < 1 || used == 0) return -1;
+
+        int at = sideLength / SIDE_CHUNK * BLOCK_SIZE + side * SIDE_CHUNK;
+
+        // A single byte of padding is its own pattern
+        if(used == SIDE_CHUNK - 1) return data[at + used] | data[at + used] << 8;
+
+        for(int p = used + 2; p < SIDE_CHUNK; p++)
+            if(data[at + p] != data[at + p - 2])
+                return -1;
+
+        return data[at + used] | data[at + used + 1] << 8;
     }
 
     /// <inheritdoc />
@@ -236,11 +261,11 @@ public sealed partial class HFE
     {
         provenance = null;
 
-        if(subTrack != 0 || !_tracks.ContainsKey((head, track))) return ErrorNumber.SectorNotFound;
+        if(subTrack != 0 || !_tracks.TryGetValue((head, track), out Track stored)) return ErrorNumber.SectorNotFound;
 
-        provenance = _provenance;
+        provenance = stored.Provenance;
 
-        return _provenance is null ? ErrorNumber.NoData : ErrorNumber.NoError;
+        return provenance is null ? ErrorNumber.NoData : ErrorNumber.NoError;
     }
 
 #endregion

@@ -76,7 +76,6 @@ public sealed partial class HFE
         }
 
         _tracks.Clear();
-        _provenance          = null;
         _imageInfo.MediaType = mediaType;
         IsWriting            = true;
         ErrorMessage         = null;
@@ -205,8 +204,9 @@ public sealed partial class HFE
 
         _tracks[(info.Head, info.Track)] = new Track
         {
-            Info = kept,
-            Bits = stored
+            Info       = kept,
+            Bits       = stored,
+            Provenance = provenance
         };
 
         ErrorMessage = null;
@@ -282,6 +282,30 @@ public sealed partial class HFE
             track0Side1Encoding    = HfeEncoding.Unknown
         };
 
+        // Bitstreams imported from an HFE image get its header back, as far as it agrees with them
+        ushort firstBlock = 0;
+
+        if(HeaderFromProvenance(reference.Provenance, out _, out ushort originalFirst) is { } original &&
+           original.bitRate == bitRate)
+        {
+            _header.rpm             = original.rpm;
+            _header.interfaceMode   = original.interfaceMode;
+            _header.writeProtected  = original.writeProtected;
+            _header.writeAllowed    = original.writeAllowed;
+            _header.singleStep      = original.singleStep;
+            firstBlock              = originalFirst;
+
+            if(original.numberOfSides is > 0 and <= 2 && original.numberOfSides > sides)
+            {
+                sides                  = original.numberOfSides;
+                _header.numberOfSides = original.numberOfSides;
+            }
+
+            // HxC numbers some encodings Aaru does not tell apart: keep the original number when it means the same
+            if(ToFloppyEncoding(original.trackEncoding) == ToFloppyEncoding(encoding))
+                _header.trackEncoding = original.trackEncoding;
+        }
+
         // Track 0 may use another encoding, as PC-98 and other disks do
         for(uint h = 0; h < sides; h++)
         {
@@ -303,10 +327,13 @@ public sealed partial class HFE
             }
         }
 
-        int listBlocks = (tracks * 4 + BLOCK_SIZE - 1) / BLOCK_SIZE;
-        int next       = 1 + listBlocks;
+        // HxC's reader takes the tracks to start this many blocks after the list, even when it fills its last block
+        int listBlocks = tracks * 4 / BLOCK_SIZE + 1;
+        int next       = Math.Max(1 + listBlocks, firstBlock);
+        int start      = next;
 
         byte[] list = new byte[listBlocks * BLOCK_SIZE];
+        Array.Fill(list, (byte)0xFF);
 
         for(int t = 0; t < tracks; t++)
         {
@@ -332,6 +359,12 @@ public sealed partial class HFE
         _writingStream.Write(headerBlock, 0, headerBlock.Length);
         _writingStream.Write(list, 0, list.Length);
 
+        // The list runs up to where the image the bitstreams came from had its first track
+        byte[] unused = new byte[BLOCK_SIZE];
+        Array.Fill(unused, (byte)0xFF);
+
+        for(int b = 1 + listBlocks; b < start; b++) _writingStream.Write(unused, 0, BLOCK_SIZE);
+
         for(int t = 0; t < tracks; t++)
         {
             int    blocks = (lengths[t] + SIDE_CHUNK - 1) / SIDE_CHUNK;
@@ -344,10 +377,22 @@ public sealed partial class HFE
                 byte[] side = (byte[])track.Bits.Clone();
                 ReverseBits(side);
 
-                for(int k = 0; k * SIDE_CHUNK < side.Length; k++)
+                // Each side pads as the side it was imported from did, else as HxC does
+                int sidePad = HeaderFromProvenance(track.Provenance, out int trackPad, out _) is not null ? trackPad : -1;
+
+                for(int k = 0; k * SIDE_CHUNK < lengths[t]; k++)
                 {
-                    int count = Math.Min(SIDE_CHUNK, side.Length - k * SIDE_CHUNK);
-                    Array.Copy(side, k * SIDE_CHUNK, data, k * BLOCK_SIZE + (int)h * SIDE_CHUNK, count);
+                    int count = Math.Clamp(side.Length - k * SIDE_CHUNK, 0, SIDE_CHUNK);
+                    int at    = k * BLOCK_SIZE + (int)h * SIDE_CHUNK;
+
+                    if(count > 0) Array.Copy(side, k * SIDE_CHUNK, data, at, count);
+
+                    // As HxC does, the rest of the side repeats its last two bytes, the gap that ends the track, unless the
+                    // image it came from filled it with one byte
+                    for(int p = count; p < SIDE_CHUNK && side.Length >= 2; p++)
+                        data[at + p] = sidePad >= 0
+                                           ? (byte)(sidePad >> 8 * ((p - count) % 2))
+                                           : side[side.Length - 2 + (k * SIDE_CHUNK + p - side.Length) % 2];
                 }
             }
 

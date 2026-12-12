@@ -107,6 +107,8 @@ public sealed partial class HFE
     {
         public BitstreamInfo Info;
         public byte[]        Bits;
+        /// <summary>How the bitstream was made, kept to restore the header of an image it was imported from</summary>
+        public string Provenance;
     }
 
 #endregion

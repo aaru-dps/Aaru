@@ -65,7 +65,6 @@ public sealed partial class HFE : IWritableBitstreamImage
     readonly SortedDictionary<(uint head, ushort track), Track> _tracks = new();
     Header                                                       _header;
     ImageInfo                                                    _imageInfo;
-    string                                                       _provenance;
     FileStream                                                   _writingStream;
 
     public HFE() => _imageInfo = new ImageInfo

@@ -239,6 +239,73 @@ public class HfeTests
              .Be(ErrorNumber.NotSupported, "HFE has one bit rate for the whole disk");
     }
 
+    /// <summary>
+    ///     Writing an HFE image from the bitstreams of another, with their provenance, gives back that image byte for
+    ///     byte: its header, its track list and its padding, here a fixed byte and a first track past the list.
+    /// </summary>
+    [Test]
+    public void RewritingFromProvenanceIsByteIdentical()
+    {
+        HFE image = Create(out string path);
+
+        for(ushort t = 0; t < 3; t++)
+            image.WriteBitstream(Info(0, t, 100_000 - (uint)t * 8), Cells(100_000 - (uint)t * 8, t), [0], null, null, null,
+                                 null)
+                 .Should()
+                 .Be(ErrorNumber.NoError, image.ErrorMessage);
+
+        image.Close().Should().BeTrue(image.ErrorMessage);
+
+        // Another writer's choices: rpm 0, Shugart interface, double step, padding 0x11, first track at block 4
+        byte[] file = File.ReadAllBytes(path);
+        file[14] = 0;
+        file[15] = 0;
+        file[16] = 7;
+        file[21] = 0;
+
+        int    trackBlocks = (file.Length - 2 * 512) / 512;
+        byte[] moved       = new byte[file.Length + 2 * 512];
+        Array.Copy(file, moved, 1024);
+        Array.Fill(moved, (byte)0xFF, 1024, 1024);
+        Array.Copy(file, 1024, moved, 2048, trackBlocks * 512);
+
+        for(int t = 0; t < 3; t++)
+        {
+            int offset = BitConverter.ToUInt16(moved, 512 + t * 4) + 2;
+            BitConverter.GetBytes((ushort)offset).CopyTo(moved, 512 + t * 4);
+
+            int side = BitConverter.ToUInt16(moved, 512 + t * 4 + 2) / 2;
+            int last = offset * 512 + side / 256 * 512;
+
+            // The disk is single-sided: the other side's half stays empty
+            for(int p = side % 256; p < 256; p++) moved[last + p] = 0x11;
+        }
+
+        string original = Path.Combine(_directory, "original.hfe");
+        File.WriteAllBytes(original, moved);
+
+        HFE source = Open(original);
+        source.GetAllBitstreams(out List<BitstreamInfo> list).Should().Be(ErrorNumber.NoError);
+
+        string copyPath = Path.Combine(_directory, "copy.hfe");
+        var    copy     = new HFE();
+        copy.Create(copyPath, MediaType.Unknown, new Dictionary<string, string>(), 0, 0, 0, 0).Should().BeTrue();
+
+        foreach(BitstreamInfo b in list)
+        {
+            source.ReadBitstream(b.Head, b.Track, 0, out BitstreamInfo info, out byte[] bits, out uint[] index)
+                  .Should()
+                  .Be(ErrorNumber.NoError);
+
+            source.ReadBitstreamProvenance(b.Head, b.Track, 0, out string provenance).Should().Be(ErrorNumber.NoError);
+            copy.WriteBitstream(info, bits, index, null, null, null, provenance).Should().Be(ErrorNumber.NoError);
+        }
+
+        copy.Close().Should().BeTrue(copy.ErrorMessage);
+
+        File.ReadAllBytes(copyPath).Should().Equal(moved);
+    }
+
     [Test]
     public void ImageWithoutTracksIsNotWritten()
     {
