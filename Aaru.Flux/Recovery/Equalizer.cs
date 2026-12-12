@@ -111,8 +111,10 @@ public static class Equalizer
 
     static double Median(List<double> values)
     {
-        double[] sorted = values.Order().ToArray();
-        int      mid    = sorted.Length / 2;
+        double[] sorted = values.ToArray();
+        Array.Sort(sorted);
+
+        int mid = sorted.Length / 2;
 
         return sorted.Length % 2 == 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
     }

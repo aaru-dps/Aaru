@@ -172,7 +172,9 @@ public sealed class SequenceDetector
 
     static double Median(IEnumerable<double> values)
     {
-        double[] sorted = values.Order().ToArray();
+        double[] sorted = values.ToArray();
+
+        Array.Sort(sorted);
 
         if(sorted.Length == 0) return 0;
 
@@ -217,6 +219,45 @@ public sealed class SequenceDetector
         }
 
         return values[k - 1];
+    }
+
+    /// <summary>
+    ///     Puts the best few of the candidates from an index on, in order, first: the <see cref="SELECTED" /> of lowest
+    ///     key, ties in the order they were made, found in linear time; the others after them in any order
+    /// </summary>
+    /// <returns>Index after the ones put in order</returns>
+    static int NextFew(double[] keys, int[] order, int from, int count, double[] scratch, int[] spare)
+    {
+        int left = count - from;
+
+        // Each time more than the last: where the first few were not enough, most are repeats
+        int wanted = Math.Max(SELECTED, from);
+
+        if(left <= wanted)
+        {
+            SortRange(keys, order, from, left);
+
+            return count;
+        }
+
+        for(int c = 0; c < left; c++) scratch[c] = keys[order[from + c]];
+
+        double threshold = Select(scratch, left, wanted);
+        int    few       = 0;
+        int    rest      = 0;
+
+        for(int c = from; c < count; c++)
+        {
+            if(keys[order[c]] <= threshold)
+                order[from + few++] = order[c];
+            else
+                spare[rest++] = order[c];
+        }
+
+        Array.Copy(spare, 0, order, from + few, rest);
+        SortRange(keys, order, from, few);
+
+        return from + few;
     }
 
     /// <summary>Sorts candidates by key, ties in the order they were made</summary>
@@ -458,6 +499,7 @@ public sealed class SequenceDetector
         Candidate[] candidates = new Candidate[_beam * perSurvivor];
         double[]    keys       = new double[candidates.Length];
         double[]    scratch    = new double[candidates.Length];
+        int[]       spare      = new int[candidates.Length];
         int[]       order      = new int[candidates.Length];
         double[]    adjust     = new double[classes];
         long[]      seen       = new long[candidates.Length];
@@ -584,31 +626,11 @@ public sealed class SequenceDetector
             for(int c = 0; c < count; c++) keys[c] = -candidates[c].State.Score;
 
             // Only the best few candidates are ever looked at: they are found in linear time and only they are sorted.
-            // Whatever comes after them scores no better, so going on with the sorted rest, if the beam is not full yet,
-            // is the order a full sort gives.
-            int head = count;
+            // Whatever comes after them scores no better, so going on with the next few, if the beam is not full yet,
+            // is the order a full sort gives. On noisy flux, where most candidates are repeats, a few more are needed.
+            for(int c = 0; c < count; c++) order[c] = c;
 
-            if(count > SELECTED)
-            {
-                Array.Copy(keys, scratch, count);
-                double threshold = Select(scratch, count, SELECTED);
-                head = 0;
-
-                for(int c = 0; c < count; c++)
-                    if(keys[c] <= threshold)
-                        order[head++] = c;
-
-                int tail = head;
-
-                for(int c = 0; c < count; c++)
-                    if(keys[c] > threshold)
-                        order[tail++] = c;
-            }
-            else
-                for(int c = 0; c < count; c++)
-                    order[c] = c;
-
-            SortRange(keys, order, 0, head);
+            int head = NextFew(keys, order, 0, count, scratch, spare);
 
             int seenCount = 0;
 
@@ -637,8 +659,8 @@ public sealed class SequenceDetector
                         break;
                     }
 
-                    SortRange(keys, order, head, count - head);
-                    sortedAll = true;
+                    head      = NextFew(keys, order, head, count, scratch, spare);
+                    sortedAll = head == count;
                 }
 
                 ref Candidate cand = ref candidates[order[o]];
