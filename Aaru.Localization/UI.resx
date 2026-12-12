@@ -2019,8 +2019,8 @@ Testers:
     <data name="You_have_called_the_Create_Sidecar_command_0_times" xml:space="preserve">
     <value>You have called the Create-Sidecar command {0} times</value>
   </data>
-    <data name="You_have_called_the_Decode_command_0_times" xml:space="preserve">
-    <value>You have called the Decode command {0} times</value>
+    <data name="You_have_called_the_Decode_tag_command_0_times" xml:space="preserve">
+    <value>You have called the Decode tag command {0} times</value>
   </data>
     <data name="You_have_called_the_Device_Info_command_0_times" xml:space="preserve">
     <value>You have called the Device-Info command {0} times</value>

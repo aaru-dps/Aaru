@@ -2017,8 +2017,8 @@ Tester:
     <data name="You_have_called_the_Create_Sidecar_command_0_times" xml:space="preserve">
     <value>Sie haben den Befehl Create-Sidecar {0} mal aufgerufen</value>
   </data>
-    <data name="You_have_called_the_Decode_command_0_times" xml:space="preserve">
-    <value>Sie haben den Befehl Decode {0} mal aufgerufen</value>
+    <data name="You_have_called_the_Decode_tag_command_0_times" xml:space="preserve">
+    <value>Sie haben den Befehl Decode tag {0} mal aufgerufen</value>
   </data>
     <data name="You_have_called_the_Device_Info_command_0_times" xml:space="preserve">
     <value>Sie haben den Befehl Device-Info {0} mal aufgerufen</value>

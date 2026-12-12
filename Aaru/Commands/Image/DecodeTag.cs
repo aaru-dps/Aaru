@@ -2,7 +2,7 @@
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
-// Filename       : Decode.cs
+// Filename       : DecodeTag.cs
 // Author(s)      : Natalia Portillo <claunia@claunia.com>
 //
 // Component      : Commands.
@@ -47,15 +47,15 @@ using Spectre.Console.Cli;
 
 namespace Aaru.Commands.Image;
 
-sealed class DecodeCommand : Command<DecodeCommand.Settings>
+sealed class DecodeTagCommand : Command<DecodeTagCommand.Settings>
 {
-    const string MODULE_NAME = "Decode command";
+    const string MODULE_NAME = "Decode tag command";
 
     protected override int Execute(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         MainClass.PrintCopyright();
 
-        Statistics.AddCommand("decode");
+        Statistics.AddCommand("decode-tag");
 
         AaruLogging.Debug(MODULE_NAME, "--debug={0}",       settings.Debug);
         AaruLogging.Debug(MODULE_NAME, "--disk-tags={0}",   settings.DiskTags);

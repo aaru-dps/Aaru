@@ -229,16 +229,16 @@ public sealed partial class StatisticsViewModel : ViewModelBase
                 CreateSidecarText    = string.Format(UI.You_have_called_the_Create_Sidecar_command_0_times, count);
             }
 
-            if(ctx.Commands.Any(static c => c.Name == "decode"))
+            if(ctx.Commands.Any(static c => c.Name == "decode-tag"))
             {
-                ulong count = ctx.Commands.Where(static c => c.Name == "decode" && c.Synchronized)
+                ulong count = ctx.Commands.Where(static c => c.Name == "decode-tag" && c.Synchronized)
                                  .Select(static c => c.Count)
                                  .FirstOrDefault();
 
-                count += (ulong)ctx.Commands.LongCount(static c => c.Name == "decode" && !c.Synchronized);
+                count += (ulong)ctx.Commands.LongCount(static c => c.Name == "decode-tag" && !c.Synchronized);
 
                 DecodeVisible = true;
-                DecodeText    = string.Format(UI.You_have_called_the_Decode_command_0_times, count);
+                DecodeText    = string.Format(UI.You_have_called_the_Decode_tag_command_0_times, count);
             }
 
             if(ctx.Commands.Any(static c => c.Name == "device-info"))

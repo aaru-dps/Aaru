@@ -3921,9 +3921,9 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string You_have_called_the_Decode_command_0_times {
+        public static string You_have_called_the_Decode_tag_command_0_times {
             get {
-                return ResourceManager.GetString("You_have_called_the_Decode_command_0_times", resourceCulture);
+                return ResourceManager.GetString("You_have_called_the_Decode_tag_command_0_times", resourceCulture);
             }
         }
         
