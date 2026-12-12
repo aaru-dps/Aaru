@@ -64,6 +64,9 @@ public static class CrcRepair
                                                                    _                   => 1.0
                                                                };
 
+    /// <summary>Cells from an index within which a candidate's cells are built again, as it may move the index</summary>
+    const long NEAR_INDEX = 64;
+
     /// <summary>Tries to repair a field</summary>
     /// <param name="revolution">Revolution the field was read from</param>
     /// <param name="intervals">Intervals of the transitions of <paramref name="counts" />, in nanoseconds</param>
@@ -161,21 +164,54 @@ public static class CrcRepair
         List<double>                  tested  = [];
         List<(double cost, byte[] b)> passing = [];
 
+        // A candidate moves the transition between the two intervals it changes, by as many cells, and nothing else: the
+        // cells are those of the read with that transition moved. Only near an index, whose place depends on the cells
+        // of the intervals around it, are they built again.
+        CellStream read = Pll.ToStream(counts, timing, revolution, cellTime);
+
         void Test(params (double cost, int at, int delta)[] candidate)
         {
-            int[] trial = (int[])counts.Clone();
-
-            foreach((double _, int at, int delta) in candidate)
-            {
-                trial[at]     += delta;
-                trial[at + 1] -= delta;
-            }
-
             double cost = candidate.Sum(static e => e.cost);
             tested.Add(cost);
 
-            CellStream stream = Pll.ToStream(trial, timing, revolution, cellTime);
-            byte[]     bytes  = decoder.ReadField(stream.Bits, stream.Length, field, stream.Available);
+            byte[] bits = null;
+
+            if(candidate.All(e => cumulative[e.at] - 1 - read.Skipped - Math.Abs(e.delta) > NEAR_INDEX &&
+                                  cumulative[e.at] - 1 - read.Skipped + Math.Abs(e.delta) <
+                                  read.Length - NEAR_INDEX))
+            {
+                bits = (byte[])read.Bits.Clone();
+
+                foreach((double _, int at, int _) in candidate)
+                {
+                    long c = cumulative[at] - 1 - read.Skipped;
+                    bits[c >> 3] &= (byte)~(0x80 >> (int)(c & 7));
+                }
+
+                foreach((double _, int at, int delta) in candidate)
+                {
+                    long c = cumulative[at] - 1 - read.Skipped + delta;
+                    bits[c >> 3] |= (byte)(0x80 >> (int)(c & 7));
+                }
+            }
+
+            CellStream stream = read;
+
+            if(bits is null)
+            {
+                int[] trial = (int[])counts.Clone();
+
+                foreach((double _, int at, int delta) in candidate)
+                {
+                    trial[at]     += delta;
+                    trial[at + 1] -= delta;
+                }
+
+                stream = Pll.ToStream(trial, timing, revolution, cellTime);
+                bits   = stream.Bits;
+            }
+
+            byte[] bytes = decoder.ReadField(bits, stream.Length, field, stream.Available);
 
             if(decoder.Verify(field, bytes)) passing.Add((cost, bytes));
         }
