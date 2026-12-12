@@ -6549,7 +6549,7 @@ Do you want to continue?</value>
         <value>[red]An input image only contains flux captures and the output format cannot store them, cannot merge.[/]</value>
     </data>
     <data name="Output_format_can_store_nothing_from_images_cannot_merge" xml:space="preserve">
-        <value>[red]Output format can store neither the sectors nor the flux captures of the images, cannot merge.[/]</value>
+        <value>[red]Output format can store neither the sectors, nor the flux captures, nor the bitstreams of the images, cannot merge.[/]</value>
     </data>
     <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing" xml:space="preserve">
         <value>[red]Output format cannot store flux captures, {0} captures would be lost, not continuing.[/]</value>
@@ -6820,5 +6820,35 @@ Do you want to continue?</value>
     </data>
     <data name="Could_not_convert_bitstream_of_track_0_head_1_2" xml:space="preserve">
         <value>Could not convert the bitstream of track {0} head {1}: {2}</value>
+    </data>
+    <data name="Image_has_no_sectors_output_format_cannot_store_its_flux_or_bitstreams_cannot_merge" xml:space="preserve">
+        <value>[red]An input image has no sectors, and the output format can store neither its flux captures nor its bitstreams, cannot merge.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_not_continuing" xml:space="preserve">
+        <value>[red]Output format cannot store bitstreams, {0} bitstreams would be lost, not continuing.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_continuing" xml:space="preserve">
+        <value>[olive]Output format cannot store bitstreams, {0} bitstreams will be lost, continuing because of the force option.[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_not_continuing" xml:space="preserve">
+        <value>[red]Merging the images will lose the following of their bitstreams, not continuing:[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_continuing" xml:space="preserve">
+        <value>[olive]Merging the images will lose the following of their bitstreams, continuing because of the force option:[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]Output format cannot store sectors, only flux captures and bitstreams will be merged.[/]</value>
+    </data>
+    <data name="Only_one_image_has_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]Only one of the images has sectors so they cannot be merged, only flux captures and bitstreams will be merged.[/]</value>
+    </data>
+    <data name="Bitstream_merge_primary_first_secondary_fills_missing_tracks" xml:space="preserve">
+        <value>[slateblue1]Merging bitstreams: the primary image's, and the secondary image's for the tracks the primary has none of...[/]</value>
+    </data>
+    <data name="Merging_bitstream_of_track_0_head_1" xml:space="preserve">
+        <value>Merging the bitstream of track {0} head {1}</value>
+    </data>
+    <data name="Could_not_merge_bitstream_of_track_0_head_1_2" xml:space="preserve">
+        <value>Could not merge the bitstream of track {0} head {1}: {2}</value>
     </data>
 </root>

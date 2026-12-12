@@ -6549,7 +6549,7 @@ Voulez-vous continuer ?</value>
         <value>[red]Une image d'entrée ne contient que des captures de flux et le format de sortie ne peut pas les stocker, impossible de fusionner.[/]</value>
     </data>
     <data name="Output_format_can_store_nothing_from_images_cannot_merge" xml:space="preserve">
-        <value>[red]Le format de sortie ne peut stocker ni les secteurs ni les captures de flux des images, impossible de fusionner.[/]</value>
+        <value>[red]Le format de sortie ne peut stocker ni les secteurs, ni les captures de flux, ni les flux de bits des images, impossible de fusionner.[/]</value>
     </data>
     <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing" xml:space="preserve">
         <value>[red]Le format de sortie ne peut pas stocker de captures de flux, {0} captures seraient perdues, aucune continuation.[/]</value>
@@ -6820,5 +6820,35 @@ Voulez-vous continuer ?</value>
     </data>
     <data name="Could_not_convert_bitstream_of_track_0_head_1_2" xml:space="preserve">
         <value>Impossible de convertir le flux de bits de la piste {0} tête {1} : {2}</value>
+    </data>
+    <data name="Image_has_no_sectors_output_format_cannot_store_its_flux_or_bitstreams_cannot_merge" xml:space="preserve">
+        <value>[red]Une image d'entrée n'a pas de secteurs, et le format de sortie ne peut stocker ni ses captures de flux ni ses flux de bits, impossible de fusionner.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_not_continuing" xml:space="preserve">
+        <value>[red]Le format de sortie ne peut pas stocker de flux de bits, {0} flux de bits seraient perdus, arrêt.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_continuing" xml:space="preserve">
+        <value>[olive]Le format de sortie ne peut pas stocker de flux de bits, {0} flux de bits seront perdus, poursuite à cause de l'option de forçage.[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_not_continuing" xml:space="preserve">
+        <value>[red]La fusion des images perdra ce qui suit de leurs flux de bits, arrêt :[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_continuing" xml:space="preserve">
+        <value>[olive]La fusion des images perdra ce qui suit de leurs flux de bits, poursuite à cause de l'option de forçage :[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]Le format de sortie ne peut pas stocker de secteurs, seuls les captures de flux et les flux de bits seront fusionnés.[/]</value>
+    </data>
+    <data name="Only_one_image_has_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]Une seule des images a des secteurs, ils ne peuvent donc pas être fusionnés ; seuls les captures de flux et les flux de bits seront fusionnés.[/]</value>
+    </data>
+    <data name="Bitstream_merge_primary_first_secondary_fills_missing_tracks" xml:space="preserve">
+        <value>[slateblue1]Fusion des flux de bits : ceux de l'image primaire, et ceux de la secondaire pour les pistes que la primaire n'a pas...[/]</value>
+    </data>
+    <data name="Merging_bitstream_of_track_0_head_1" xml:space="preserve">
+        <value>Fusion du flux de bits de la piste {0} tête {1}</value>
+    </data>
+    <data name="Could_not_merge_bitstream_of_track_0_head_1_2" xml:space="preserve">
+        <value>Impossible de fusionner le flux de bits de la piste {0} tête {1} : {2}</value>
     </data>
 </root>

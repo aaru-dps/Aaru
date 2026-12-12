@@ -6547,7 +6547,7 @@ Möchten Sie fortfahren?</value>
         <value>[red]Ein Eingabe-Image enthält nur Flux-Aufnahmen und das Ausgabeformat kann sie nicht speichern, kann nicht zusammengeführt werden.[/]</value>
     </data>
     <data name="Output_format_can_store_nothing_from_images_cannot_merge" xml:space="preserve">
-        <value>[red]Ausgabeformat kann weder die Sektoren noch die Flux-Aufnahmen der Images speichern, kann nicht zusammengeführt werden.[/]</value>
+        <value>[red]Ausgabeformat kann weder die Sektoren noch die Flux-Aufnahmen noch die Bitströme der Images speichern, Zusammenführen nicht möglich.[/]</value>
     </data>
     <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing" xml:space="preserve">
         <value>[red]Ausgabeformat kann keine Flux-Aufnahmen speichern, {0} Aufnahmen würden verloren gehen, Fortsetzung wird abgebrochen.[/]</value>
@@ -6818,5 +6818,35 @@ Möchten Sie fortfahren?</value>
     </data>
     <data name="Could_not_convert_bitstream_of_track_0_head_1_2" xml:space="preserve">
         <value>Der Bitstrom von Spur {0} Kopf {1} konnte nicht konvertiert werden: {2}</value>
+    </data>
+    <data name="Image_has_no_sectors_output_format_cannot_store_its_flux_or_bitstreams_cannot_merge" xml:space="preserve">
+        <value>[red]Ein Eingabe-Image hat keine Sektoren, und das Ausgabeformat kann weder seine Flux-Aufnahmen noch seine Bitströme speichern, Zusammenführen nicht möglich.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_not_continuing" xml:space="preserve">
+        <value>[red]Ausgabeformat kann keine Bitströme speichern, {0} Bitströme gingen verloren, Abbruch.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_continuing" xml:space="preserve">
+        <value>[olive]Ausgabeformat kann keine Bitströme speichern, {0} Bitströme gehen verloren, Fortsetzung wegen der Option zum Erzwingen.[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_not_continuing" xml:space="preserve">
+        <value>[red]Das Zusammenführen der Images verliert Folgendes ihrer Bitströme, Abbruch:[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_continuing" xml:space="preserve">
+        <value>[olive]Das Zusammenführen der Images verliert Folgendes ihrer Bitströme, Fortsetzung wegen der Option zum Erzwingen:[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]Ausgabeformat kann keine Sektoren speichern, nur Flux-Aufnahmen und Bitströme werden zusammengeführt.[/]</value>
+    </data>
+    <data name="Only_one_image_has_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]Nur eines der Images hat Sektoren, daher können sie nicht zusammengeführt werden; nur Flux-Aufnahmen und Bitströme werden zusammengeführt.[/]</value>
+    </data>
+    <data name="Bitstream_merge_primary_first_secondary_fills_missing_tracks" xml:space="preserve">
+        <value>[slateblue1]Bitströme werden zusammengeführt: die des primären Images, und die des sekundären für die Spuren, die das primäre nicht hat...[/]</value>
+    </data>
+    <data name="Merging_bitstream_of_track_0_head_1" xml:space="preserve">
+        <value>Bitstrom von Spur {0} Kopf {1} wird zusammengeführt</value>
+    </data>
+    <data name="Could_not_merge_bitstream_of_track_0_head_1_2" xml:space="preserve">
+        <value>Der Bitstrom von Spur {0} Kopf {1} konnte nicht zusammengeführt werden: {2}</value>
     </data>
 </root>

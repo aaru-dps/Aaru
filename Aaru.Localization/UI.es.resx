@@ -6462,7 +6462,7 @@ Probadores:
         <value>[red]Una imagen de entrada sólo contiene capturas de flujo y el formato de salida no puede almacenarlas, no se pueden combinar.[/]</value>
     </data>
     <data name="Output_format_can_store_nothing_from_images_cannot_merge" xml:space="preserve">
-        <value>[red]El formato de salida no puede almacenar ni los sectores ni las capturas de flujo de las imágenes, no se pueden combinar.[/]</value>
+        <value>[red]El formato de salida no puede almacenar ni los sectores, ni las capturas de flujo, ni los flujos de bits de las imágenes, no se puede combinar.[/]</value>
     </data>
     <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing" xml:space="preserve">
         <value>[red]El formato de salida no puede almacenar capturas de flujo, se perderían {0} capturas, no se continuará.[/]</value>
@@ -6733,5 +6733,35 @@ Probadores:
     </data>
     <data name="Could_not_convert_bitstream_of_track_0_head_1_2" xml:space="preserve">
         <value>No se pudo convertir el flujo de bits de la pista {0} cabeza {1}: {2}</value>
+    </data>
+    <data name="Image_has_no_sectors_output_format_cannot_store_its_flux_or_bitstreams_cannot_merge" xml:space="preserve">
+        <value>[red]Una imagen de entrada no tiene sectores, y el formato de salida no puede almacenar ni sus capturas de flujo ni sus flujos de bits, no se puede combinar.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_not_continuing" xml:space="preserve">
+        <value>[red]El formato de salida no puede almacenar flujos de bits, se perderían {0} flujos de bits, no se continúa.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_continuing" xml:space="preserve">
+        <value>[olive]El formato de salida no puede almacenar flujos de bits, se perderán {0} flujos de bits, se continúa por la opción de forzar.[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_not_continuing" xml:space="preserve">
+        <value>[red]Combinar las imágenes perderá lo siguiente de sus flujos de bits, no se continúa:[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_continuing" xml:space="preserve">
+        <value>[olive]Combinar las imágenes perderá lo siguiente de sus flujos de bits, se continúa por la opción de forzar:[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]El formato de salida no puede almacenar sectores, sólo se combinarán las capturas de flujo y los flujos de bits.[/]</value>
+    </data>
+    <data name="Only_one_image_has_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]Sólo una de las imágenes tiene sectores, por lo que no se pueden combinar; sólo se combinarán las capturas de flujo y los flujos de bits.[/]</value>
+    </data>
+    <data name="Bitstream_merge_primary_first_secondary_fills_missing_tracks" xml:space="preserve">
+        <value>[slateblue1]Combinando flujos de bits: los de la imagen primaria, y los de la secundaria para las pistas que la primaria no tiene...[/]</value>
+    </data>
+    <data name="Merging_bitstream_of_track_0_head_1" xml:space="preserve">
+        <value>Combinando el flujo de bits de la pista {0} cabeza {1}</value>
+    </data>
+    <data name="Could_not_merge_bitstream_of_track_0_head_1_2" xml:space="preserve">
+        <value>No se pudo combinar el flujo de bits de la pista {0} cabeza {1}: {2}</value>
     </data>
 </root>

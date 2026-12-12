@@ -13296,6 +13296,66 @@ namespace Aaru.Localization {
             }
         }
 
+        public static string Image_has_no_sectors_output_format_cannot_store_its_flux_or_bitstreams_cannot_merge {
+            get {
+                return ResourceManager.GetString("Image_has_no_sectors_output_format_cannot_store_its_flux_or_bitstreams_cannot_merge", resourceCulture);
+            }
+        }
+
+        public static string Output_format_cannot_store_bitstreams_0_will_be_lost_not_continuing {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_bitstreams_0_will_be_lost_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Output_format_cannot_store_bitstreams_0_will_be_lost_continuing {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_bitstreams_0_will_be_lost_continuing", resourceCulture);
+            }
+        }
+
+        public static string Merging_will_lose_the_following_of_the_bitstreams_not_continuing {
+            get {
+                return ResourceManager.GetString("Merging_will_lose_the_following_of_the_bitstreams_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Merging_will_lose_the_following_of_the_bitstreams_continuing {
+            get {
+                return ResourceManager.GetString("Merging_will_lose_the_following_of_the_bitstreams_continuing", resourceCulture);
+            }
+        }
+
+        public static string Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_merged {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_merged", resourceCulture);
+            }
+        }
+
+        public static string Only_one_image_has_sectors_only_flux_and_bitstreams_will_be_merged {
+            get {
+                return ResourceManager.GetString("Only_one_image_has_sectors_only_flux_and_bitstreams_will_be_merged", resourceCulture);
+            }
+        }
+
+        public static string Bitstream_merge_primary_first_secondary_fills_missing_tracks {
+            get {
+                return ResourceManager.GetString("Bitstream_merge_primary_first_secondary_fills_missing_tracks", resourceCulture);
+            }
+        }
+
+        public static string Merging_bitstream_of_track_0_head_1 {
+            get {
+                return ResourceManager.GetString("Merging_bitstream_of_track_0_head_1", resourceCulture);
+            }
+        }
+
+        public static string Could_not_merge_bitstream_of_track_0_head_1_2 {
+            get {
+                return ResourceManager.GetString("Could_not_merge_bitstream_of_track_0_head_1_2", resourceCulture);
+            }
+        }
+
         public static string Read_write_floppy_image_formats_0 {
             get {
                 return ResourceManager.GetString("Read_write_floppy_image_formats_0", resourceCulture);

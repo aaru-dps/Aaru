@@ -6539,7 +6539,7 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
         <value>[red]入力イメージにはフラックスキャプチャしかなく、出力フォーマットはそれを保存できないため、結合できません。[/]</value>
     </data>
     <data name="Output_format_can_store_nothing_from_images_cannot_merge" xml:space="preserve">
-        <value>[red]出力フォーマットはイメージのセクターもフラックスキャプチャも保存できないため、結合できません。[/]</value>
+        <value>[red]出力フォーマットはイメージのセクターもフラックスキャプチャもビットストリームも保存できないため、マージできません。[/]</value>
     </data>
     <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing" xml:space="preserve">
         <value>[red]出力フォーマットはフラックスキャプチャを保存できません。{0} 個のキャプチャが失われます。続行しません。[/]</value>
@@ -6810,5 +6810,35 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     </data>
     <data name="Could_not_convert_bitstream_of_track_0_head_1_2" xml:space="preserve">
         <value>トラック {0} ヘッド {1} のビットストリームを変換できませんでした: {2}</value>
+    </data>
+    <data name="Image_has_no_sectors_output_format_cannot_store_its_flux_or_bitstreams_cannot_merge" xml:space="preserve">
+        <value>[red]入力イメージにセクターがなく、出力フォーマットはそのフラックスキャプチャもビットストリームも保存できないため、マージできません。[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_not_continuing" xml:space="preserve">
+        <value>[red]出力フォーマットはビットストリームを保存できません。{0} 個のビットストリームが失われるため、続行しません。[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_continuing" xml:space="preserve">
+        <value>[olive]出力フォーマットはビットストリームを保存できません。{0} 個のビットストリームが失われますが、強制オプションのため続行します。[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_not_continuing" xml:space="preserve">
+        <value>[red]イメージをマージするとビットストリームの次の情報が失われるため、続行しません:[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_continuing" xml:space="preserve">
+        <value>[olive]イメージをマージするとビットストリームの次の情報が失われますが、強制オプションのため続行します:[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]出力フォーマットはセクターを保存できません。フラックスキャプチャとビットストリームのみマージします。[/]</value>
+    </data>
+    <data name="Only_one_image_has_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]セクターがあるのは一方のイメージだけなので、セクターはマージできません。フラックスキャプチャとビットストリームのみマージします。[/]</value>
+    </data>
+    <data name="Bitstream_merge_primary_first_secondary_fills_missing_tracks" xml:space="preserve">
+        <value>[slateblue1]ビットストリームをマージしています: プライマリイメージのもの、およびプライマリにないトラックはセカンダリイメージのもの...[/]</value>
+    </data>
+    <data name="Merging_bitstream_of_track_0_head_1" xml:space="preserve">
+        <value>トラック {0} ヘッド {1} のビットストリームをマージしています</value>
+    </data>
+    <data name="Could_not_merge_bitstream_of_track_0_head_1_2" xml:space="preserve">
+        <value>トラック {0} ヘッド {1} のビットストリームをマージできませんでした: {2}</value>
     </data>
 </root>

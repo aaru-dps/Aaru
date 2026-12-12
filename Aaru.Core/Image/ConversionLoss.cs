@@ -263,8 +263,8 @@ public static class ConversionLoss
     }
 
     /// <summary>Gets what would be lost from the bitstreams of an image, when they are converted</summary>
-    static void AnalyzeBitstreams(IBitstreamImage input, IWritableBitstreamImage output,
-                                  List<ConversionLossItem> losses)
+    internal static void AnalyzeBitstreams(IBitstreamImage input, IWritableBitstreamImage output,
+                                           List<ConversionLossItem> losses)
     {
         if(input.GetAllBitstreams(out List<BitstreamInfo> bitstreams) != ErrorNumber.NoError || bitstreams is null)
             return;

@@ -25,8 +25,6 @@ public partial class Convert
         bitstreams = bitstreams.OrderBy(static b => b.Track).ThenBy(static b => b.Head).ThenBy(static b => b.SubTrack)
                                .ToList();
 
-        BitstreamImageCapabilities can = output.BitstreamCapabilities;
-
         InitProgress?.Invoke();
 
         for(int i = 0; i < bitstreams.Count; i++)
@@ -41,53 +39,9 @@ public partial class Convert
                                    i + 1,
                                    bitstreams.Count);
 
-            error = input.ReadBitstream(bitstream.Head,
-                                        bitstream.Track,
-                                        bitstream.SubTrack,
-                                        out BitstreamInfo info,
-                                        out byte[] bits,
-                                        out uint[] index);
+            error = BitstreamCopy.Copy(input, bitstream, output, out string reason);
 
-            string reason = error.ToString();
-
-            if(error == ErrorNumber.NoError)
-            {
-                // Only what the output can store is read; the losses were already reported
-                byte[]             weak       = null;
-                BitstreamCellRun[] cellTimes  = null;
-                BitstreamSource[]  sources    = null;
-                string             provenance = null;
-
-                if(can.HasFlag(BitstreamImageCapabilities.CanStoreWeakMasks) &&
-                   input.ReadBitstreamWeakMask(info.Head, info.Track, info.SubTrack, out byte[] mask) ==
-                   ErrorNumber.NoError)
-                    weak = mask;
-
-                if(input.ReadBitstreamCellTimes(info.Head, info.Track, info.SubTrack, out BitstreamCellRun[] runs) ==
-                   ErrorNumber.NoError)
-                    cellTimes = runs;
-
-                if(can.HasFlag(BitstreamImageCapabilities.CanStoreSources) &&
-                   input.ReadBitstreamSources(info.Head, info.Track, info.SubTrack, out BitstreamSource[] from) ==
-                   ErrorNumber.NoError)
-                    sources = from;
-
-                if(input.ReadBitstreamProvenance(info.Head, info.Track, info.SubTrack, out string made) ==
-                   ErrorNumber.NoError)
-                    provenance = made;
-
-                if(!can.HasFlag(BitstreamImageCapabilities.CanStoreWriteSplice))
-                {
-                    info.Flags       &= ~BitstreamFlags.HasWriteSplice;
-                    info.WriteSplice =  0;
-                }
-
-                error = output.WriteBitstream(info, bits, index, weak, cellTimes, sources, provenance);
-
-                if(error == ErrorNumber.NoError) continue;
-
-                reason = output.ErrorMessage ?? error.ToString();
-            }
+            if(error == ErrorNumber.NoError) continue;
 
             if(!_force)
             {
