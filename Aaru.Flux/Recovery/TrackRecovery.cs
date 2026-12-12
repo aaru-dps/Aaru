@@ -386,13 +386,20 @@ public static class TrackRecovery
             (double[,] shift, double sigma) = SequenceDetector.Learn(intervals, equalizer.Counts, cell, code);
             SequenceDetector detector = new(code, cell, shift, sigma);
 
-            // Nothing read right on this revolution: all of it, from the index
+            // Nothing read right on this revolution: all of it, from the index, and past it as far as half a turn, for a
+            // field written across it; past that is the next turn of the same
             if(good.Count == 0)
             {
+                double limit = revolutions[r].Duration * 1.5 - revolutions[r].ExtendedOrigin;
+                double spent = 0;
+                int    upTo  = 0;
+
+                while(upTo < intervals.Length && spent + intervals[upTo] <= limit) spent += intervals[upTo++];
+
                 int[] whole = revolutions[r].ExtendedFromTransition
-                                  ? detector.Detect(intervals, 0, intervals.Length, cell, code.Classes.Length / 2,
+                                  ? detector.Detect(intervals, 0, upTo, cell, code.Classes.Length / 2,
                                                     out double[] alignedWhole)
-                                  : detector.Detect(intervals, out alignedWhole);
+                                  : detector.Detect(intervals, upTo, out alignedWhole);
 
                 return Make(r, 'E', whole, alignedWhole, alignedWhole, shift, sigma);
             }
