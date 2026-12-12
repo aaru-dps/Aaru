@@ -348,9 +348,15 @@ public static class TrackRecovery
         {
             double[] intervals = revolutions[r].ExtendedIntervals;
 
-            // Fields this revolution reads right, by the equalizer
+            // Fields this revolution reads right, by any decoder: where the equalizer reads them, right or not
+            HashSet<string> right = attempts.Where(a => a.Revolution == r)
+                                            .SelectMany(static a => a.Fields)
+                                            .Where(static f => f.Valid)
+                                            .Select(static f => f.Key)
+                                            .ToHashSet();
+
             List<RecoverableField> good = equalizer.Fields
-                                                   .Where(static f => f.Valid)
+                                                   .Where(f => right.Contains(f.Key))
                                                    .OrderBy(static f => f.FirstCell)
                                                    .ToList();
 
@@ -383,18 +389,7 @@ public static class TrackRecovery
                 cellOf[i] =  at - 1;
             }
 
-            // Stretches between the good fields: each starts a margin inside the good field before it, for the timing
-            // to settle on flux known to be right, and ends where the next good field starts
             List<(int start, int end)> stretches = [];
-            long                       from      = 0;
-
-            foreach(RecoverableField f in good)
-            {
-                Add(from, f.FirstCell);
-                from = Math.Max(from, f.DataCell + (long)f.Bytes.Length * f.ByteCells - MARGIN_BEFORE);
-            }
-
-            Add(from, at);
 
             void Add(long first, long last)
             {
@@ -409,6 +404,35 @@ public static class TrackRecovery
                     stretches[^1] = (stretches[^1].start, Math.Max(stretches[^1].end, end));
                 else
                     stretches.Add((start, end));
+            }
+
+            // The fields this revolution does not read right, where the equalizer places them
+            List<RecoverableField> placed = equalizer.Fields.Where(f => !right.Contains(f.Key))
+                                                     .OrderBy(static f => f.FirstCell)
+                                                     .ToList();
+
+            if(seen.Count >= expectedFields && seen.Where(k => !right.Contains(k)).All(k => placed.Any(f => f.Key == k)))
+            {
+                // All placed: around each of them, from a margin before it for the timing to settle
+                foreach(RecoverableField f in placed)
+                    Add(f.FirstCell - MARGIN_BEFORE, f.DataCell + (long)f.Bytes.Length * f.ByteCells + MARGIN_AFTER);
+            }
+            else
+            {
+                // Some field cannot be placed: it is in a gap between the good fields. Each stretch starts a margin inside
+                // the good field before it, for the timing to settle on flux known to be right, and ends where the next
+                // good field starts.
+                long from = 0;
+
+                foreach(RecoverableField f in good)
+                {
+                    Add(from, f.FirstCell);
+                    from = Math.Max(from, f.DataCell + (long)f.Bytes.Length * f.ByteCells - MARGIN_BEFORE);
+                }
+
+                // Past the index, only as far as the first good field again: a field written across the index ends
+                // before it, and what is after it is the next turn of what was already read
+                Add(from, Math.Min(at, equalizer.Stream.Length + good[0].FirstCell));
             }
 
             List<int>    spliced        = [];
@@ -493,10 +517,21 @@ public static class TrackRecovery
             }
         }
 
+        // The deeper decoders run on a few revolutions at most: those the loop read best, which leave sequence detection
+        // only the gaps around what is missing and give the cleanest reads of it to vote and repair
+        HashSet<int> deep = attempts.Where(static a => a.Tier == 'A')
+                                    .OrderByDescending(static a => a.Fields.Count(static f => f.Valid))
+                                    .ThenBy(static a => a.Revolution)
+                                    .Take(DEEP_REVOLUTIONS)
+                                    .Select(static a => a.Revolution)
+                                    .ToHashSet();
+
         if(Missing())
         {
             RunAll(r =>
             {
+                if(!deep.Contains(r)) return null;
+
                 (double[] equalized, int[] counts) = Equalizer.Equalize(revolutions[r].ExtendedIntervals, cell, code);
 
                 return Make(r, 'B', counts, equalized, revolutions[r].ExtendedIntervals);
@@ -510,7 +545,7 @@ public static class TrackRecovery
         {
             Attempt[] equalized = attempts.Where(static a => a.Tier == 'B').ToArray();
 
-            RunAll(r => Detect(r, equalized.First(a => a.Revolution == r)));
+            RunAll(r => deep.Contains(r) ? Detect(r, equalized.First(a => a.Revolution == r)) : null);
 
             Account();
         }
@@ -638,7 +673,17 @@ public static class TrackRecovery
         return twins;
     }
 
-    /// <summary>Cells of a good field before a stretch where sequence detection starts, for its timing to settle</summary>
+    /// <summary>Cells after a field's check where sequence detection goes on</summary>
+    const int MARGIN_AFTER = 256;
+
+    /// <summary>
+    ///     Revolutions the equalizer, sequence detection and repair are run on, at most. A capture may hold dozens; past a
+    ///     few, another deep read of a damaged field adds little, and costs as much as the first. Voting still takes every
+    ///     read.
+    /// </summary>
+    const int DEEP_REVOLUTIONS = 8;
+
+    /// <summary>Cells before a stretch where sequence detection starts, for its timing to settle</summary>
     const int MARGIN_BEFORE = 2048;
 
     /// <summary>Revolutions needed to tell a weak field: with fewer, a difference may be one bad read</summary>
@@ -931,7 +976,9 @@ public static class TrackRecovery
         RecoveredField repaired = null;
 
         foreach((Attempt attempt, RecoverableField field) in rows.Where(static r => r.attempt.Tier is 'E' or 'B')
-                                                                .OrderByDescending(static r => r.attempt.Tier))
+                                                                .OrderByDescending(static r => r.attempt.Tier)
+                                                                .ThenBy(static r => r.attempt.Revolution)
+                                                                .Take(DEEP_REVOLUTIONS))
         {
             double[,] shift = attempt.Shift;
             double    sigma = attempt.Sigma;
