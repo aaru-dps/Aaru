@@ -36,10 +36,6 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
-using System;
-using Aaru.Localization;
-
-
 namespace Aaru.Images;
 
 public sealed partial class HFE

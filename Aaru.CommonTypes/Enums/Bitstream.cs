@@ -39,10 +39,6 @@
 using System;
 using Aaru.Localization;
 
-
-using System;
-using Aaru.Localization;
-
 namespace Aaru.CommonTypes.Enums;
 
 /// <summary>How a bitstream was built. Same values as libaaruformat, stored in images.</summary>
