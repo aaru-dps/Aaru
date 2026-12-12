@@ -181,6 +181,7 @@ public static class TrackRecovery
         public char       Tier;
         public int[]      Counts;
         public double[]   Intervals;
+        public double[]   Timing;
         public CellStream Stream;
         public RecoverableField[] Fields;
         public double[,]  Shift;
@@ -280,9 +281,12 @@ public static class TrackRecovery
         CellCode      code     = CellCode.For(FamilyOf(decoder));
         List<Attempt> attempts = [];
 
-        Attempt Make(int r, char tier, int[] counts, double[] intervals, double[,] shift = null, double sigma = 0)
+        // A read of a revolution: the intervals its cells were decided on, and those that place them in time, which add up
+        // to the times of the transitions
+        Attempt Make(int r, char tier, int[] counts, double[] intervals, double[] timing, double[,] shift = null,
+                     double sigma = 0)
         {
-            CellStream stream = Pll.ToStream(counts, revolutions[r], cell);
+            CellStream stream = Pll.ToStream(counts, timing, revolutions[r], cell);
 
             return new Attempt
             {
@@ -290,6 +294,7 @@ public static class TrackRecovery
                 Tier       = tier,
                 Counts     = counts,
                 Intervals  = intervals,
+                Timing     = timing,
                 Stream     = stream,
                 Fields     = decoder.Fields(stream.Bits, stream.Length, stream.Available),
                 Shift      = shift,
@@ -348,15 +353,18 @@ public static class TrackRecovery
             // Nothing read right on this revolution: all of it, from the index
             if(good.Count == 0)
             {
-                int[] whole = detector.Detect(intervals, out double[] alignedWhole);
+                int[] whole = revolutions[r].ExtendedFromTransition
+                                  ? detector.Detect(intervals, 0, intervals.Length, cell, code.Classes.Length / 2,
+                                                    out double[] alignedWhole)
+                                  : detector.Detect(intervals, out alignedWhole);
 
-                return Make(r, 'E', whole, alignedWhole, shift, sigma);
+                return Make(r, 'E', whole, alignedWhole, alignedWhole, shift, sigma);
             }
 
             // Cell where each transition of the equalizer's read falls, to place the fields among the intervals
             int[]  counts = equalizer.Counts;
             long[] cellOf = new long[counts.Length];
-            long   at     = 0;
+            long   at     = -equalizer.Stream.Skipped;
 
             for(int i = 0; i < counts.Length; i++)
             {
@@ -394,6 +402,7 @@ public static class TrackRecovery
 
             List<int>    spliced        = [];
             List<double> splicedAligned = [];
+            List<double> splicedTiming  = [];
             int          done           = 0;
 
             foreach((int start, int end) in stretches)
@@ -402,6 +411,7 @@ public static class TrackRecovery
                 {
                     spliced.Add(counts[i]);
                     splicedAligned.Add(equalizer.Intervals[i]);
+                    splicedTiming.Add(intervals[i]);
                 }
 
                 // The cell time just before the stretch, as the spindle's speed drifts
@@ -422,6 +432,7 @@ public static class TrackRecovery
 
                 spliced.AddRange(found);
                 splicedAligned.AddRange(aligned);
+                splicedTiming.AddRange(aligned);
                 done = end;
             }
 
@@ -429,16 +440,17 @@ public static class TrackRecovery
             {
                 spliced.Add(counts[i]);
                 splicedAligned.Add(equalizer.Intervals[i]);
+                splicedTiming.Add(intervals[i]);
             }
 
-            return Make(r, 'E', spliced.ToArray(), splicedAligned.ToArray(), shift, sigma);
+            return Make(r, 'E', spliced.ToArray(), splicedAligned.ToArray(), splicedTiming.ToArray(), shift, sigma);
         }
 
         RunAll(r =>
         {
             double[] intervals = revolutions[r].ExtendedIntervals;
 
-            return Make(r, 'A', Pll.Counts(intervals, cell), intervals);
+            return Make(r, 'A', Pll.Counts(intervals, cell), intervals, intervals);
         });
 
         Account();
@@ -476,7 +488,7 @@ public static class TrackRecovery
             {
                 (double[] equalized, int[] counts) = Equalizer.Equalize(revolutions[r].ExtendedIntervals, cell, code);
 
-                return Make(r, 'B', counts, equalized);
+                return Make(r, 'B', counts, equalized, revolutions[r].ExtendedIntervals);
             });
 
             Account();
@@ -857,7 +869,9 @@ public static class TrackRecovery
                                                                    shift,
                                                                    sigma,
                                                                    decoder,
-                                                                   field);
+                                                                   field,
+                                                                   attempt.Timing,
+                                                                   attempt.Stream.Skipped);
 
             if(result is not { } r || r.risk > options.RiskThreshold) continue;
 

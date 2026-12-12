@@ -316,6 +316,59 @@ public class TrackRecoveryTests
         read.Bitstream.Available.Should().BeGreaterThan(read.Bitstream.Length);
     }
 
+    /// <summary>
+    ///     A revolution's bitstream starts at the index, where a phase-locked loop started there has not locked yet. Started
+    ///     in the flux before the index, as the capture holds it, the loop is locked by then, and the bitstream's first
+    ///     cells are the ones written.
+    /// </summary>
+    [Test]
+    public void Bitstream_starts_locked_from_the_flux_before_the_index()
+    {
+        (byte[] bits, uint length, _) = IbmDecoderTests.Track(true, 100_000);
+
+        const double cellTime = 2000;
+        double       turn     = length * cellTime;
+        Random       random   = new(13);
+
+        // Three turns of the circle, from an index 0.37 of a cell into the first cell, with jitter
+        List<double> flux = [];
+
+        for(int k = 0; k < 3; k++)
+        {
+            for(int i = 0; i < length; i++)
+            {
+                if((bits[i >> 3] & 0x80 >> (i & 7)) == 0) continue;
+
+                double u1 = 1.0 - random.NextDouble();
+                double u2 = random.NextDouble();
+
+                flux.Add(k * turn + (i + 0.87) * cellTime +
+                         Math.Sqrt(-2 * Math.Log(u1)) * Math.Cos(2 * Math.PI * u2) * 0.03 * cellTime);
+            }
+        }
+
+        // The middle turn, with what comes before and after it
+        Revolution middle = new()
+        {
+            Transitions = flux.Where(t => t >= turn && t < 2 * turn).Select(t => t - turn).ToArray(),
+            Duration    = turn,
+            LeadIn      = flux.Where(t => t >= turn - turn / 16 && t < turn).Select(t => t - turn).ToArray(),
+            Overrun     = flux.Where(t => t >= 2 * turn).Select(t => t - turn).ToArray()
+        };
+
+        CellStream stream = Pll.Recover(middle, cellTime);
+
+        stream.Length.Should().BeInRange(length - 1, length + 1);
+
+        int wrong = 0;
+
+        for(int i = 0; i < 20_000; i++)
+            if(stream[i] != ((bits[i >> 3] & 0x80 >> (i & 7)) != 0))
+                wrong++;
+
+        wrong.Should().Be(0);
+    }
+
     /// <summary>Cells from each transition to the next in a bitstream</summary>
     static List<int> CountRuns(CellStream stream)
     {

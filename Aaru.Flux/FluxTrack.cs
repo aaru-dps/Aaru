@@ -54,17 +54,42 @@ public sealed class Revolution
     /// </summary>
     public double[] Overrun { get; init; } = [];
 
-    /// <summary>Intervals between consecutive transitions of the revolution and of its overrun</summary>
+    /// <summary>
+    ///     Times of the transitions before the index pulse that starts the revolution, negative, as the capture held them:
+    ///     a decoder started there is locked by the index, and the revolution's first cells are as good as the rest
+    /// </summary>
+    public double[] LeadIn { get; init; } = [];
+
+    /// <summary>
+    ///     Time the intervals of <see cref="ExtendedIntervals" /> start from: the first transition of
+    ///     <see cref="LeadIn" />, or the index if there is no lead-in
+    /// </summary>
+    public double ExtendedOrigin => LeadIn.Length >= 2 ? LeadIn[0] : 0;
+
+    /// <summary>
+    ///     Whether <see cref="ExtendedIntervals" /> start at a transition, the first of the lead-in, rather than at the
+    ///     index
+    /// </summary>
+    public bool ExtendedFromTransition => LeadIn.Length >= 2;
+
+    /// <summary>
+    ///     Intervals between consecutive transitions of the lead-in, the revolution and its overrun, from
+    ///     <see cref="ExtendedOrigin" />
+    /// </summary>
     public double[] ExtendedIntervals
     {
         get
         {
-            double[] intervals = new double[Transitions.Length + Overrun.Length];
-            double   last      = 0;
+            int      lead      = ExtendedFromTransition ? LeadIn.Length - 1 : 0;
+            double[] intervals = new double[lead + Transitions.Length + Overrun.Length];
+            double   last      = ExtendedOrigin;
 
             for(int i = 0; i < intervals.Length; i++)
             {
-                double t = i < Transitions.Length ? Transitions[i] : Overrun[i - Transitions.Length];
+                int    j = i - lead;
+                double t = j < 0                  ? LeadIn[i + 1]
+                         : j < Transitions.Length ? Transitions[j]
+                                                  : Overrun[j - Transitions.Length];
                 intervals[i] = t - last;
                 last         = t;
             }
@@ -160,6 +185,15 @@ public static class FluxTrack
 
             for(int h = 1; h < step; h++) holes[h - 1] = pulses[p + h] - start;
 
+            // What the capture holds before the index that starts the revolution, a sixteenth of one, for a decoder to lock
+            int before = next;
+
+            while(before > 0 && transitions[before - 1] > start - (end - start) / 16) before--;
+
+            double[] leadIn = new double[next - before];
+
+            for(int i = before; i < next; i++) leadIn[i - before] = transitions[i] - start;
+
             // What the capture holds after the index that ends the revolution, up to one more revolution
             int after = last;
 
@@ -174,7 +208,8 @@ public static class FluxTrack
                 Transitions = revolution,
                 Duration    = end - start,
                 SectorHoles = holes,
-                Overrun     = overrun
+                Overrun     = overrun,
+                LeadIn      = leadIn
             });
 
             next = last;

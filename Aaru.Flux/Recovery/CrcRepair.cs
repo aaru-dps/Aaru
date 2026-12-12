@@ -74,6 +74,8 @@ public static class CrcRepair
     /// <param name="sigma">Noise scale, in nanoseconds</param>
     /// <param name="decoder">Decoder that reads and checks the field</param>
     /// <param name="field">The field, as read</param>
+    /// <param name="timing">Intervals the counts' transitions are placed by, as for <see cref="Pll.ToStream" /></param>
+    /// <param name="skipped">Cells before the stream the field was read from starts: those of the lead-in</param>
     /// <param name="maxSingles">Single events tested</param>
     /// <param name="pairsOf">Pairs tested among the cheapest events</param>
     /// <returns>Repaired bytes and the risk they are wrong, or <c>null</c> if no candidate passed or two passed with
@@ -81,7 +83,8 @@ public static class CrcRepair
     public static (byte[] bytes, double risk)? Repair(Revolution revolution, double[] intervals, int[] counts,
                                                       double cellTime, CellCode code, double[,] shift, double sigma,
                                                       IRecoverableDecoder decoder, RecoverableField field,
-                                                      int maxSingles = 96, int pairsOf = 20)
+                                                      double[] timing, long skipped, int maxSingles = 96,
+                                                      int pairsOf = 20)
     {
         int n = counts.Length;
 
@@ -97,8 +100,8 @@ public static class CrcRepair
             cumulative[i] =  cells;
         }
 
-        long fromCell = field.DataCell - field.ByteCells;
-        long toCell   = field.DataCell + (long)field.Bytes.Length * field.ByteCells;
+        long fromCell = skipped + field.DataCell - field.ByteCells;
+        long toCell   = skipped + field.DataCell + (long)field.Bytes.Length * field.ByteCells;
         int  first    = Math.Max(2, LowerBound(cumulative, fromCell));
         int  last     = Math.Min(n - 4, LowerBound(cumulative, toCell) + 1);
 
@@ -171,7 +174,7 @@ public static class CrcRepair
             double cost = candidate.Sum(static e => e.cost);
             tested.Add(cost);
 
-            CellStream stream = Pll.ToStream(trial, revolution, cellTime);
+            CellStream stream = Pll.ToStream(trial, timing, revolution, cellTime);
             byte[]     bytes  = decoder.ReadField(stream.Bits, stream.Length, field, stream.Available);
 
             if(decoder.Verify(field, bytes)) passing.Add((cost, bytes));
