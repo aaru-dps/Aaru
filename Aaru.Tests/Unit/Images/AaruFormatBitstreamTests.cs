@@ -204,6 +204,47 @@ public class AaruFormatBitstreamTests
     public void ImageWithSectorsAndBitstreams() => CheckImage(WriteImage(1440));
 
     [Test]
+    public void ImageOfFluxAndBitstreamsWithoutSectors()
+    {
+        string path  = Path.Combine(_directory, "flux_bits.aif");
+        var    image = new AaruFormat();
+
+        image.Create(path, MediaType.DOS_35_DS_DD_9, new Dictionary<string, string>(), 0, 0, 0, 512)
+             .Should()
+             .BeTrue(image.ErrorMessage);
+
+        byte[] flux  = Enumerable.Repeat((byte)0x30, 512).ToArray();
+        byte[] index = new byte[16];
+
+        image.WriteFluxCapture(41_619, 41_619, index, flux, 0, 0, 0, 0)
+             .Should()
+             .Be(ErrorNumber.NoError, image.ErrorMessage);
+
+        image.WriteBitstream(Info(0, 0, 99_997), Cells(99_997, 1), [0, 25_000], Cells(99_997, 2), Runs, Sources,
+                             PROVENANCE)
+             .Should()
+             .Be(ErrorNumber.NoError, image.ErrorMessage);
+
+        image.Close().Should().BeTrue(image.ErrorMessage);
+
+        image = OpenImage(path);
+        image.Info.Sectors.Should().Be(0);
+        image.FluxCaptures.Should().ContainSingle();
+        image.ReadFluxCapture(0, 0, 0, 0, out _, out _, out byte[] readIndex, out byte[] readFlux)
+             .Should()
+             .Be(ErrorNumber.NoError);
+        readFlux.Should().Equal(flux);
+        readIndex.Should().Equal(index);
+
+        image.GetAllBitstreams(out List<BitstreamInfo> list).Should().Be(ErrorNumber.NoError);
+        list.Should().ContainSingle();
+        image.ReadBitstream(0, 0, 0, out _, out byte[] bits, out _).Should().Be(ErrorNumber.NoError);
+        bits.Should().Equal(Cells(99_997, 1));
+        image.ReadSector(0, false, out _, out _).Should().NotBe(ErrorNumber.NoError, "the image has no sectors");
+        image.Close();
+    }
+
+    [Test]
     public void ImageWithoutBitstreamsListsNone()
     {
         string path  = Path.Combine(_directory, "sectors.aif");
