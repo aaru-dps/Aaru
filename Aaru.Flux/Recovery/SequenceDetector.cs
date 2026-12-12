@@ -180,11 +180,64 @@ public sealed class SequenceDetector
         return sorted.Length % 2 == 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
     }
 
-    double LogPdf(double x, double scale)
+    /// <summary>Candidates found and sorted first at each step: the beam, with room for the ones dropped as repeats</summary>
+    const int SELECTED = 96;
+
+    /// <summary>The k-th smallest of the first values of an array, which it reorders</summary>
+    static double Select(double[] values, int count, int k)
+    {
+        int left  = 0;
+        int right = count - 1;
+
+        while(left < right)
+        {
+            double pivot = values[(left + right) >>> 1];
+            int    a     = left;
+            int    b     = right;
+
+            while(a <= b)
+            {
+                while(values[a] < pivot) a++;
+                while(values[b] > pivot) b--;
+
+                if(a > b) continue;
+
+                (values[a], values[b]) = (values[b], values[a]);
+                a++;
+                b--;
+            }
+
+            if(k - 1 <= b)
+                right = b;
+            else if(k - 1 >= a)
+                left = a;
+            else
+                break;
+        }
+
+        return values[k - 1];
+    }
+
+    /// <summary>Sorts candidates by key, ties in the order they were made</summary>
+    static void SortRange(double[] keys, int[] order, int start, int length)
+    {
+        if(length < 2) return;
+
+        Span<int> span = order.AsSpan(start, length);
+        span.Sort((x, y) =>
+        {
+            int c = keys[x].CompareTo(keys[y]);
+
+            return c != 0 ? c : x.CompareTo(y);
+        });
+    }
+
+    /// <summary>Log density of the timing noise, with the log of its scale given</summary>
+    static double LogPdf(double x, double scale, double logScale)
     {
         double z = x / scale;
 
-        return -0.5 * (NU + 1) * Math.Log(1 + z * z / NU) - Math.Log(scale);
+        return -0.5 * (NU + 1) * Math.Log(1 + z * z / NU) - logScale;
     }
 
     /// <summary>What a decision did with an observed transition</summary>
@@ -231,59 +284,109 @@ public sealed class SequenceDetector
     ///     one is put back in proportion to the cells on each side
     /// </param>
     /// <returns>Cells per transition of the result</returns>
-    public int[] Detect(double[] intervals, out double[] aligned)
-    {
-        int n = intervals.Length;
+    public int[] Detect(double[] intervals, out double[] aligned) =>
+        Detect(intervals, 0, intervals.Length, -_cellTime / 2, _cellTime, _code.Classes.Length / 2, out aligned);
 
+    /// <summary>
+    ///     Decides the cells of a stretch of a revolution that starts at a transition, as when only a damaged field needs
+    ///     it: the timing starts there, at the cell time measured just before it
+    /// </summary>
+    /// <param name="intervals">Intervals of the revolution, in nanoseconds</param>
+    /// <param name="start">First interval of the stretch: the one after the transition it starts at</param>
+    /// <param name="length">Intervals in the stretch</param>
+    /// <param name="period">Cell time where the stretch starts, in nanoseconds</param>
+    /// <param name="previousClass">Class of the interval before the stretch</param>
+    /// <param name="aligned">Interval of each transition of the result</param>
+    /// <returns>Cells per transition of the result</returns>
+    public int[] Detect(double[] intervals, int start, int length, double period, int previousClass,
+                        out double[] aligned) =>
+        Detect(intervals, start, length, 0, period, previousClass, out aligned);
+
+    int[] Detect(double[] intervals, int start, int n, double ideal, double period, int previousClass,
+                 out double[] aligned)
+    {
         double[] times = new double[n];
         double   t     = 0;
 
         for(int i = 0; i < n; i++)
         {
-            t        += intervals[i];
+            t        += intervals[start + i];
             times[i] =  t;
         }
 
-        int[] allRuns = _code.Classes.Concat(_code.Violations).ToArray();
+        // Everything the loop would look up for each candidate, once
+        int[]  allRuns  = _code.Classes.Concat(_code.Violations).ToArray();
+        bool[] legal    = allRuns.Select(k => Array.IndexOf(_code.Classes, k) >= 0).ToArray();
+        int[]  runClass = allRuns.Select(_code.ClassOf).ToArray();
+        int[]  dropA    = _drops.Select(static d => d.first).ToArray();
+        int[]  dropB    = _drops.Select(static d => d.second).ToArray();
+        int[]  dropClsA = dropA.Select(_code.ClassOf).ToArray();
+        int[]  dropClsB = dropB.Select(_code.ClassOf).ToArray();
+        int[]  resyncClass = Enumerable.Range(0, 256).Select(_code.ClassOf).ToArray();
+        int    classes  = _shift.GetLength(1);
 
-        List<Survivor> beam =
-        [
-            new()
-            {
-                Ideal         = -_cellTime / 2,
-                Period        = _cellTime,
-                PreviousClass = _code.Classes.Length / 2
-            }
-        ];
+        double logSigma     = Math.Log(_sigma);
+        double dropScale    = _sigma * 1.5;
+        double logDropScale = Math.Log(dropScale);
 
-        List<(int parent, Kind kind, int first, int second)[]> trace = new(n);
-        List<Candidate> candidates = new(beam.Count * (allRuns.Length + _drops.Length + 2));
-        double          minPeriod  = _cellTime * 0.97;
-        double          maxPeriod  = _cellTime * 1.03;
+        int perSurvivor = allRuns.Length + _drops.Length + 2;
+
+        Survivor[]  beam       = new Survivor[_beam];
+        Survivor[]  next       = new Survivor[_beam];
+        Candidate[] candidates = new Candidate[_beam * perSurvivor];
+        double[]    keys       = new double[candidates.Length];
+        double[]    scratch    = new double[candidates.Length];
+        int[]       order      = new int[candidates.Length];
+        double[]    adjust     = new double[classes];
+        HashSet<long> seen     = [];
+
+        // Decisions of every step, flat: the survivor each came from and what it did
+        int[]  traceParent = new int[n * _beam];
+        Kind[] traceKind   = new Kind[n * _beam];
+        byte[] traceFirst  = new byte[n * _beam];
+        byte[] traceSecond = new byte[n * _beam];
+
+        beam[0] = new Survivor
+        {
+            Ideal         = ideal,
+            Period        = period,
+            PreviousClass = previousClass
+        };
+
+        int    beamCount = 1;
+        double minPeriod = _cellTime * 0.97;
+        double maxPeriod = _cellTime * 1.03;
 
         for(int i = 0; i < n; i++)
         {
-            double ti = times[i];
-            candidates.Clear();
+            double ti         = times[i];
+            int    count      = 0;
+            int    bestResync = -1;
 
-            for(int s = 0; s < beam.Count; s++)
+            for(int s = 0; s < beamCount; s++)
             {
                 Survivor sv = beam[s];
 
-                foreach(int k in allRuns)
-                {
-                    bool   legal = Array.IndexOf(_code.Classes, k) >= 0;
-                    int    cls   = _code.ClassOf(k);
-                    double corr  = _shift[sv.PreviousClass, cls];
-                    double adj   = LogPdf(sv.PreviousResidual - corr, _sigma) - LogPdf(sv.PreviousResidual, _sigma);
-                    double pred  = sv.Ideal - _alpha * corr + k * sv.Period;
-                    double r     = ti - pred;
+                // The correction of the previous transition's shift depends only on the class of this one
+                double previous = LogPdf(sv.PreviousResidual, _sigma, logSigma);
 
-                    candidates.Add(new Candidate
+                for(int c = 0; c < classes; c++)
+                    adjust[c] = LogPdf(sv.PreviousResidual - _shift[sv.PreviousClass, c], _sigma, logSigma) - previous;
+
+                for(int x = 0; x < allRuns.Length; x++)
+                {
+                    int    k    = allRuns[x];
+                    int    cls  = runClass[x];
+                    double corr = _shift[sv.PreviousClass, cls];
+                    double pred = sv.Ideal - _alpha * corr + k * sv.Period;
+                    double r    = ti - pred;
+
+                    candidates[count++] = new Candidate
                     {
                         State = new Survivor
                         {
-                            Score            = sv.Score + adj + (legal ? _lpReal : _lpViolation) + LogPdf(r, _sigma),
+                            Score = sv.Score + adjust[cls] + (legal[x] ? _lpReal : _lpViolation) +
+                                    LogPdf(r, _sigma, logSigma),
                             Ideal            = pred + _alpha * r,
                             Period           = Math.Clamp(sv.Period + _beta * r / k, minPeriod, maxPeriod),
                             PreviousClass    = cls,
@@ -292,78 +395,131 @@ public sealed class SequenceDetector
                         Parent = s,
                         Kind   = Kind.Real,
                         First  = k
-                    });
+                    };
                 }
 
-                foreach((int a, int b) in _drops)
+                for(int x = 0; x < dropA.Length; x++)
                 {
-                    int    clsA = _code.ClassOf(a);
+                    int    clsA = dropClsA[x];
                     double corr = _shift[sv.PreviousClass, clsA];
-                    double adj  = LogPdf(sv.PreviousResidual - corr, _sigma) - LogPdf(sv.PreviousResidual, _sigma);
-                    double pred = sv.Ideal - _alpha * corr + (a + b) * sv.Period;
+                    double pred = sv.Ideal - _alpha * corr + (dropA[x] + dropB[x]) * sv.Period;
                     double r    = ti - pred;
 
-                    candidates.Add(new Candidate
+                    candidates[count++] = new Candidate
                     {
                         State = new Survivor
                         {
-                            Score            = sv.Score + adj + _lpDrop + LogPdf(r, _sigma * 1.5),
+                            Score            = sv.Score + adjust[clsA] + _lpDrop + LogPdf(r, dropScale, logDropScale),
                             Ideal            = pred + _alpha * r,
                             Period           = sv.Period,
-                            PreviousClass    = _code.ClassOf(b),
+                            PreviousClass    = dropClsB[x],
                             PreviousResidual = r
                         },
                         Parent = s,
                         Kind   = Kind.Drop,
-                        First  = a,
-                        Second = b
-                    });
+                        First  = dropA[x],
+                        Second = dropB[x]
+                    };
                 }
 
                 int cells = Math.Clamp((int)Math.Round((ti - sv.Ideal) / sv.Period), 1, 255);
 
-                candidates.Add(new Candidate
+                candidates[count++] = new Candidate
                 {
                     State = new Survivor
                     {
                         Score         = sv.Score + _lpResync,
                         Ideal         = ti,
                         Period        = sv.Period,
-                        PreviousClass = _code.ClassOf(cells)
+                        PreviousClass = resyncClass[cells]
                     },
                     Parent = s,
                     Kind   = Kind.Resync,
                     First  = cells
-                });
+                };
+
+                if(bestResync < 0 || candidates[count - 1].State.Score > candidates[bestResync].State.Score)
+                    bestResync = count - 1;
 
                 // At most two transitions in a row are spurious
-                if(sv.Skips < 2)
-                {
-                    Survivor skipped = sv;
-                    skipped.Score += _lpSpur;
-                    skipped.Skips++;
+                if(sv.Skips >= 2) continue;
 
-                    candidates.Add(new Candidate
-                    {
-                        State  = skipped,
-                        Parent = s,
-                        Kind   = Kind.Spurious
-                    });
-                }
+                Survivor skipped = sv;
+                skipped.Score += _lpSpur;
+                skipped.Skips++;
+
+                candidates[count++] = new Candidate
+                {
+                    State  = skipped,
+                    Parent = s,
+                    Kind   = Kind.Spurious
+                };
             }
 
             // Keep the best of each distinct state (phase to a tenth of a cell, last class, kind), then the best of
-            // those; and one resync, so a damaged stretch can always be left behind
-            candidates.Sort(static (x, y) => y.State.Score.CompareTo(x.State.Score));
+            // those; and one resync, so a damaged stretch can always be left behind. Ties keep the order the candidates
+            // were made in, so the result does not depend on the sort.
+            for(int c = 0; c < count; c++) keys[c] = -candidates[c].State.Score;
 
-            HashSet<long>                                     seen     = [];
-            List<Survivor>                                    next     = new(_beam);
-            List<(int parent, Kind kind, int first, int second)> decision = new(_beam);
-            int                                               resync   = -1;
+            // Only the best few candidates are ever looked at: they are found in linear time and only they are sorted.
+            // Whatever comes after them scores no better, so going on with the sorted rest, if the beam is not full yet,
+            // is the order a full sort gives.
+            int head = count;
 
-            for(int c = 0; c < candidates.Count; c++)
+            if(count > SELECTED)
             {
-                Candidate cand = candidates[c];
+                Array.Copy(keys, scratch, count);
+                double threshold = Select(scratch, count, SELECTED);
+                head = 0;
+
+                for(int c = 0; c < count; c++)
+                    if(keys[c] <= threshold)
+                        order[head++] = c;
+
+                int tail = head;
+
+                for(int c = 0; c < count; c++)
+                    if(keys[c] > threshold)
+                        order[tail++] = c;
+            }
+            else
+                for(int c = 0; c < count; c++)
+                    order[c] = c;
+
+            SortRange(keys, order, 0, head);
+
+            seen.Clear();
+
+            int  nextCount = 0;
+            int  resync    = -1;
+            int  at        = i * _beam;
+            bool sortedAll = head == count;
+            bool done      = false;
+
+            for(int o = 0; o < count && !done; o++)
+            {
+                if(o == head && !sortedAll)
+                {
+                    // The beam is not full with the best few, or has no resync yet: a full beam only waits for the
+                    // first resync, which is the best of them all
+                    if(nextCount == _beam && resync >= 0) break;
+
+                    if(nextCount == _beam && resync < 0)
+                    {
+                        if(bestResync >= 0 && !double.IsNegativeInfinity(candidates[bestResync].State.Score))
+                        {
+                            Place(ref candidates[bestResync], nextCount - 1);
+                            resync = nextCount - 1;
+                        }
+
+                        break;
+                    }
+
+                    SortRange(keys, order, head, count - head);
+                    sortedAll = true;
+                }
+
+                ref Candidate cand = ref candidates[order[o]];
 
                 if(double.IsNegativeInfinity(cand.State.Score)) continue;
 
@@ -372,43 +528,49 @@ public sealed class SequenceDetector
 
                 if(!seen.Add(key)) continue;
 
-                if(next.Count < _beam)
+                if(nextCount < _beam)
                 {
-                    next.Add(cand.State);
-                    decision.Add((cand.Parent, cand.Kind, cand.First, cand.Second));
+                    if(cand.Kind == Kind.Resync && resync < 0) resync = nextCount;
 
-                    if(cand.Kind == Kind.Resync && resync < 0) resync = next.Count - 1;
+                    Place(ref cand, nextCount++);
                 }
                 else if(resync < 0 && cand.Kind == Kind.Resync)
                 {
-                    next[^1]     = cand.State;
-                    decision[^1] = (cand.Parent, cand.Kind, cand.First, cand.Second);
-                    resync       = next.Count - 1;
-
-                    break;
+                    // A full beam with no resync: the best resync takes the last place, and nothing comes in after it
+                    resync = nextCount - 1;
+                    Place(ref cand, resync);
+                    done = true;
                 }
                 else if(resync >= 0)
-                    break;
+                    done = true;
             }
 
-            double best = next.Max(static x => x.Score);
-
-            for(int s = 0; s < next.Count; s++)
+            void Place(ref Candidate cand, int slot)
             {
-                Survivor x = next[s];
-                x.Score -= best;
-                next[s] =  x;
+                next[slot]             = cand.State;
+                traceParent[at + slot] = cand.Parent;
+                traceKind[at + slot]   = cand.Kind;
+                traceFirst[at + slot]  = (byte)cand.First;
+                traceSecond[at + slot] = (byte)cand.Second;
             }
 
-            trace.Add(decision.ToArray());
-            beam = next;
+            double best = double.NegativeInfinity;
+
+            for(int s = 0; s < nextCount; s++)
+                if(next[s].Score > best)
+                    best = next[s].Score;
+
+            for(int s = 0; s < nextCount; s++) next[s].Score -= best;
+
+            (beam, next) = (next, beam);
+            beamCount    = nextCount;
         }
 
         // Back from the most likely sequence
-        int        j      = 0;
-        double     top    = double.NegativeInfinity;
+        int    j   = 0;
+        double top = double.NegativeInfinity;
 
-        for(int s = 0; s < beam.Count; s++)
+        for(int s = 0; s < beamCount; s++)
         {
             if(beam[s].Score <= top) continue;
 
@@ -421,9 +583,11 @@ public sealed class SequenceDetector
 
         for(int i = n - 1; i >= 0; i--)
         {
-            (int parent, Kind kind, int first, int second) = trace[i][j];
+            int  at     = i * _beam + j;
+            int  first  = traceFirst[at];
+            int  second = traceSecond[at];
 
-            switch(kind)
+            switch(traceKind[at])
             {
                 case Kind.Real:
                 case Kind.Resync:
@@ -440,7 +604,7 @@ public sealed class SequenceDetector
                     break;
             }
 
-            j = parent;
+            j = traceParent[at];
         }
 
         counts.Reverse();
