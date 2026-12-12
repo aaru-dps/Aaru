@@ -13337,5 +13337,17 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Merging_track_0_of_head_1", resourceCulture);
             }
         }
+
+        public static string Only_one_image_has_a_floppy_track_layout_not_continuing {
+            get {
+                return ResourceManager.GetString("Only_one_image_has_a_floppy_track_layout_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Only_one_image_has_a_floppy_track_layout_continuing {
+            get {
+                return ResourceManager.GetString("Only_one_image_has_a_floppy_track_layout_continuing", resourceCulture);
+            }
+        }
     }
 }

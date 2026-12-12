@@ -509,7 +509,9 @@ public sealed partial class Merger
                                     (IFloppyImage)secondaryImage,
                                     (IWritableFloppyImage)outputFormat,
                                     useLong,
-                                    sectorsToCopyFromSecondImage.ToHashSet());
+                                    sectorsToCopyFromSecondImage.Concat(overrideSectorsList.Where(sector =>
+                                                                            sector >= primaryImage.Info.Sectors))
+                                                                .ToHashSet());
 
                 if(errno != ErrorNumber.NoError) return errno;
             }

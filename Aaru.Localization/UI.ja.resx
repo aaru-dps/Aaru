@@ -6742,4 +6742,10 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Merging_track_0_of_head_1" xml:space="preserve">
         <value>ヘッド {1} のトラック {0} を結合中</value>
     </data>
+    <data name="Only_one_image_has_a_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>物理レイアウトを持つイメージは一方だけです。他方とマージできず失われるため、続行しません...</value>
+    </data>
+    <data name="Only_one_image_has_a_floppy_track_layout_continuing" xml:space="preserve">
+        <value>物理レイアウトを持つイメージは一方だけです。失われますが、続行します...</value>
+    </data>
 </root>

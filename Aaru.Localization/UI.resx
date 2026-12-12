@@ -6752,4 +6752,10 @@ Do you want to continue?</value>
     <data name="Merging_track_0_of_head_1" xml:space="preserve">
         <value>Merging track {0} of head {1}</value>
     </data>
+    <data name="Only_one_image_has_a_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>Only one of the images has the physical layout of the floppy, it cannot be merged with the other and would be lost, not continuing...</value>
+    </data>
+    <data name="Only_one_image_has_a_floppy_track_layout_continuing" xml:space="preserve">
+        <value>Only one of the images has the physical layout of the floppy, it will be lost, continuing...</value>
+    </data>
 </root>

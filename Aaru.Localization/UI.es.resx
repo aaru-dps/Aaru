@@ -6665,4 +6665,10 @@ Probadores:
     <data name="Merging_track_0_of_head_1" xml:space="preserve">
         <value>Fusionando la pista {0} de la cabeza {1}</value>
     </data>
+    <data name="Only_one_image_has_a_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>Solo una de las imágenes tiene la disposición física del disquete, no se puede combinar con la otra y se perdería, no se continuará...</value>
+    </data>
+    <data name="Only_one_image_has_a_floppy_track_layout_continuing" xml:space="preserve">
+        <value>Solo una de las imágenes tiene la disposición física del disquete, se perderá, continuando...</value>
+    </data>
 </root>

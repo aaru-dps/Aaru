@@ -6750,4 +6750,10 @@ Möchten Sie fortfahren?</value>
     <data name="Merging_track_0_of_head_1" xml:space="preserve">
         <value>Führe Spur {0} von Kopf {1} zusammen</value>
     </data>
+    <data name="Only_one_image_has_a_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>Nur eines der Abbilder enthält das physische Layout der Diskette, es kann nicht mit dem anderen zusammengeführt werden und ginge verloren, wird nicht fortgesetzt...</value>
+    </data>
+    <data name="Only_one_image_has_a_floppy_track_layout_continuing" xml:space="preserve">
+        <value>Nur eines der Abbilder enthält das physische Layout der Diskette, es geht verloren, wird fortgesetzt...</value>
+    </data>
 </root>

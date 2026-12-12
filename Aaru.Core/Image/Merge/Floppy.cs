@@ -16,14 +16,35 @@ public sealed partial class Merger
         output is IWritableFloppyImage;
 
     /// <summary>
-    ///     Checks the floppy layouts can be merged: the output must store them, and the images must have the same address
-    ///     mappings, or the primary's are used when forced
+    ///     Checks the floppy layouts can be merged: both images must have one, the output must store them, and the
+    ///     images must have the same address mappings, or the primary's are used when forced. Otherwise the merge goes
+    ///     on by address only when forced, and the layouts are lost
     /// </summary>
     ErrorNumber ValidateFloppyLayouts(IMediaImage primary, IMediaImage secondary, IBaseWritableImage output)
     {
-        if(primary is not IFloppyImage { FloppyTracks.Count: > 0 } primaryFloppy ||
-           secondary is not IFloppyImage { FloppyTracks.Count: > 0 } secondaryFloppy)
+        var primaryFloppy   = primary as IFloppyImage;
+        var secondaryFloppy = secondary as IFloppyImage;
+        bool primaryHas     = primaryFloppy is { FloppyTracks.Count: > 0 };
+        bool secondaryHas   = secondaryFloppy is { FloppyTracks.Count: > 0 };
+
+        if(!primaryHas && !secondaryHas) return ErrorNumber.NoError;
+
+        // The layout of one image cannot be merged with the sectors of the other: it is lost
+        if(primaryHas != secondaryHas)
+        {
+            if(!force)
+            {
+                StoppingErrorMessage?.Invoke(UI.Only_one_image_has_a_floppy_track_layout_not_continuing +
+                                             System.Environment.NewLine                               +
+                                             UI.If_you_dont_care_use_force_option);
+
+                return ErrorNumber.DataWillBeLost;
+            }
+
+            ErrorMessage?.Invoke(UI.Only_one_image_has_a_floppy_track_layout_continuing);
+
             return ErrorNumber.NoError;
+        }
 
         if(output is not IWritableFloppyImage)
         {
@@ -59,11 +80,12 @@ public sealed partial class Merger
 
     /// <summary>
     ///     Merges two floppy images track by track: a track only one image has is copied whole; for a track both have,
-    ///     the better one (complete, then with more dumped sectors, then the primary's) is the base, each of its sectors
-    ///     that is errored, not dumped or without data, or that the sector selection takes from the secondary image, is
-    ///     replaced by the other track's sector with the same ID and occurrence when that one is dumped, and the sectors
-    ///     only the other track has are appended.
+    ///     the better one (with sectors, then complete, then with more dumped sectors, then the primary's) is the base,
+    ///     that gives the order of the sectors, and the sectors only the other track has are appended. Of a sector both
+    ///     tracks have, with the same ID and occurrence, the primary's is kept when it is dumped, unless the sector
+    ///     selection takes its address, a user or an overflow one, from the secondary image and that one is dumped.
     /// </summary>
+    /// <param name="fromSecondary">Addresses to take from the secondary image, overflow ones after the user sectors</param>
     ErrorNumber MergeFloppy(IFloppyImage primary, IFloppyImage secondary, IWritableFloppyImage output, bool useLong,
                             HashSet<ulong> fromSecondary)
     {
@@ -144,12 +166,18 @@ public sealed partial class Merger
 
                 info = primaryIsBase ? primaryTracks[key] : secondaryTracks[key];
 
+                // Only the sectors the selection lists are taken from the secondary image when the primary has them
+                bool Listed(Slot s) => s.Info.AddressKind is FloppyAddressKind.User or FloppyAddressKind.Overflow &&
+                                       s.Info.TwinIndex == 0                                                    &&
+                                       fromSecondary.Contains(s.Info.SectorAddress);
+
                 merged = primaryIsBase
-                             ? MergeSlots(slots1, slots2, s => s.Info.AddressKind == FloppyAddressKind.User &&
-                                                               s.Info.TwinIndex   == 0                      &&
-                                                               fromSecondary.Contains(s.Info.SectorAddress))
-                             : MergeSlots(slots2, slots1, s => false);
+                             ? MergeSlots(slots1, slots2, (p, _) => Listed(p))
+                             : MergeSlots(slots2, slots1, (_, p) => !Listed(p));
             }
+
+            // A track with sectors is not unformatted, whatever the track taken as base said
+            if(merged.Count > 0) info.Flags &= ~FloppyTrackFlags.Unformatted;
 
             ErrorNumber errno = WriteTrack(output, info, merged, useLong);
 
@@ -161,15 +189,16 @@ public sealed partial class Merger
         return ErrorNumber.NoError;
     }
 
-    /// <summary>How good a track is: complete first, then the more dumped sectors it has</summary>
-    static (int complete, int dumped) Score(FloppyTrackInfo info, List<Slot> slots) =>
-        ((info.Flags & FloppyTrackFlags.Complete) != 0 ? 1 : 0, slots.Count(static s => s.Good));
+    /// <summary>How good a track is: with sectors first, then complete, then the more dumped sectors it has</summary>
+    static (int sectors, int complete, int dumped) Score(FloppyTrackInfo info, List<Slot> slots) =>
+        (slots.Count > 0 ? 1 : 0, (info.Flags & FloppyTrackFlags.Complete) != 0 ? 1 : 0, slots.Count(static s => s.Good));
 
     /// <summary>
     ///     The base track's sectors, those it lacks or has bad replaced by the other track's dumped ones with the same ID
     ///     and occurrence, then the sectors only the other track has
     /// </summary>
-    static List<Slot> MergeSlots(List<Slot> baseSlots, List<Slot> otherSlots, System.Func<Slot, bool> preferOther)
+    /// <param name="preferOther">If the other track's sector, dumped, replaces the base's dumped one: (base, other)</param>
+    static List<Slot> MergeSlots(List<Slot> baseSlots, List<Slot> otherSlots, System.Func<Slot, Slot, bool> preferOther)
     {
         Dictionary<SectorKey, Slot> others = Keyed(otherSlots);
         HashSet<SectorKey>          used   = [];
@@ -183,7 +212,7 @@ public sealed partial class Merger
             {
                 used.Add(key.Value);
 
-                if(other.Good && (!slot.Good || preferOther(slot))) chosen = other;
+                if(other.Good && (!slot.Good || preferOther(slot, other))) chosen = other;
             }
 
             merged.Add(chosen);
