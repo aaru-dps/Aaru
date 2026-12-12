@@ -35,6 +35,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
@@ -77,70 +78,53 @@ public sealed partial class KryoFlux
         // TODO: This is supposing NoFilter, shouldn't
         tracks         = new SortedDictionary<byte, IFilter>();
         _trackCaptures = [];
-        byte step    = 1;
-        byte heads   = 2;
-        var  topHead = false;
 
-        string basename = Path.Combine(imageFilter.ParentFolder, imageFilter.Filename[..^8]);
+        // Every track file of the set: the name ends in two digits of the track the head was on and one of the head.
+        // Which tracks were dumped (every one, or every other one of a 40-track disk in an 80-track drive) is what the
+        // files say, not a guess.
+        string prefix = imageFilter.Filename[..^8];
+        Regex  name   = new($"^{Regex.Escape(prefix)}(?<track>\\d{{2}})\\.(?<head>[01])\\.raw$", RegexOptions.IgnoreCase);
+        string folder = Directory.Exists(Path.Combine(imageFilter.ParentFolder, prefix))
+                            ? Path.Combine(imageFilter.ParentFolder, prefix)
+                            : imageFilter.ParentFolder;
 
-        for(byte t = 0; t < 166; t += step)
+        if(Directory.Exists(Path.Combine(imageFilter.ParentFolder, prefix)))
+            name = new Regex("^(?<track>\\d{2})\\.(?<head>[01])\\.raw$", RegexOptions.IgnoreCase);
+
+        List<(int track, int head, string path)> files = [];
+
+        foreach(string file in Directory.EnumerateFiles(folder))
         {
-            int cylinder = t / heads;
-            int head     = topHead ? 1 : t % heads;
+            Match match = name.Match(Path.GetFileName(file));
 
-            string trackfile = Directory.Exists(basename)
-                                   ? Path.Combine(basename, $"{cylinder:D2}.{head:D1}.raw")
-                                   : $"{basename}{cylinder:D2}.{head:D1}.raw";
+            if(!match.Success) continue;
 
-            if(!File.Exists(trackfile))
-            {
-                switch(cylinder)
-                {
-                    case 0 when head == 0:
-                        AaruLogging.Debug(MODULE_NAME,
-                                          Localization.Cannot_find_cyl_0_hd_0_supposing_only_top_head_was_dumped);
+            files.Add((int.Parse(match.Groups["track"].Value), int.Parse(match.Groups["head"].Value), file));
+        }
 
-                        topHead = true;
-                        heads   = 1;
+        files.Sort(static (x, y) => x.track != y.track ? x.track.CompareTo(y.track) : x.head.CompareTo(y.head));
 
-                        continue;
-                    case 0:
-                        AaruLogging.Debug(MODULE_NAME,
-                                          Localization.Cannot_find_cyl_0_hd_1_supposing_only_bottom_head_was_dumped);
+        _imageInfo.CreationTime         = DateTime.MaxValue;
+        _imageInfo.LastModificationTime = DateTime.MinValue;
 
-                        heads = 1;
-
-                        continue;
-                    case 1:
-                        AaruLogging.Debug(MODULE_NAME, Localization.Cannot_find_cyl_1_supposing_double_stepping);
-
-                        step = 2;
-
-                        continue;
-                }
-
-                AaruLogging.Debug(MODULE_NAME, Localization.Arrived_end_of_disk_at_cylinder_0, cylinder);
-
-                break;
-            }
-
+        foreach((int track, int head, string path) in files)
+        {
             var         trackFilter = new ZZZNoFilter();
-            ErrorNumber errno       = trackFilter.Open(trackfile);
+            ErrorNumber errno       = trackFilter.Open(path);
 
             if(errno != ErrorNumber.NoError) return errno;
 
-            _imageInfo.CreationTime         = DateTime.MaxValue;
-            _imageInfo.LastModificationTime = DateTime.MinValue;
-
-            ErrorNumber processError = ProcessTrackFile(trackfile, (uint)head, (ushort)cylinder, trackFilter);
+            ErrorNumber processError = ProcessTrackFile(path, (uint)head, (ushort)track, trackFilter);
 
             if(processError != ErrorNumber.NoError) return processError;
 
-            tracks.Add(t, trackFilter);
+            tracks[(byte)(track * 2 + head)] = trackFilter;
         }
 
-        _imageInfo.Heads     = heads;
-        _imageInfo.Cylinders = (uint)(tracks.Count / heads);
+        if(files.Count == 0) return ErrorNumber.InvalidArgument;
+
+        _imageInfo.Heads     = (uint)files.Max(static f => f.head) + 1;
+        _imageInfo.Cylinders = (uint)files.Max(static f => f.track) + 1;
 
         // TODO: Find a way to determine the media type from the track data.
         _imageInfo.MediaType = MediaType.DOS_35_HD;
