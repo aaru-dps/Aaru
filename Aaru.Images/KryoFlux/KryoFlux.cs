@@ -40,7 +40,7 @@ namespace Aaru.Images;
 /// <inheritdoc cref="IFluxImage" />
 /// <summary>Implements reading KryoFlux flux images</summary>
 [SuppressMessage("ReSharper", "InconsistentNaming")]
-public sealed partial class KryoFlux : IVerifiableSectorsImage, IFluxImage
+public sealed partial class KryoFlux : IFluxImage
 {
     const string MODULE_NAME = "KryoFlux plugin";
 

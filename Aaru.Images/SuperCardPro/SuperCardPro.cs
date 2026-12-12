@@ -39,7 +39,7 @@ namespace Aaru.Images;
 
 /// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IMediaImage" />
 /// <summary>Implements reading SuperCardPro flux images</summary>
-public sealed partial class SuperCardPro : IVerifiableImage, IVerifiableSectorsImage, IWritableFluxImage
+public sealed partial class SuperCardPro : IVerifiableImage, IWritableFluxImage
 {
     const string MODULE_NAME = "SuperCardPro plugin";
     ImageInfo    _imageInfo;
