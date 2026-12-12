@@ -7817,6 +7817,90 @@ namespace Aaru.Localization {
             }
         }
 
+        public static string Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads {
+            get {
+                return ResourceManager.GetString("Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads", resourceCulture);
+            }
+        }
+
+        public static string Bitstream_encodings_0 {
+            get {
+                return ResourceManager.GetString("Bitstream_encodings_0", resourceCulture);
+            }
+        }
+
+        public static string Bitstream_cell_times_0 {
+            get {
+                return ResourceManager.GetString("Bitstream_cell_times_0", resourceCulture);
+            }
+        }
+
+        public static string Bitstream_cell_time_unknown {
+            get {
+                return ResourceManager.GetString("Bitstream_cell_time_unknown", resourceCulture);
+            }
+        }
+
+        public static string _0_microseconds {
+            get {
+                return ResourceManager.GetString("_0_microseconds", resourceCulture);
+            }
+        }
+
+        public static string Bitstreams_built_as_0 {
+            get {
+                return ResourceManager.GetString("Bitstreams_built_as_0", resourceCulture);
+            }
+        }
+
+        public static string Bitstream_lengths_0_to_1_cells {
+            get {
+                return ResourceManager.GetString("Bitstream_lengths_0_to_1_cells", resourceCulture);
+            }
+        }
+
+        public static string Bitstreams_with_0 {
+            get {
+                return ResourceManager.GetString("Bitstreams_with_0", resourceCulture);
+            }
+        }
+
+        public static string Bitstream_feature_weak_masks {
+            get {
+                return ResourceManager.GetString("Bitstream_feature_weak_masks", resourceCulture);
+            }
+        }
+
+        public static string Bitstream_feature_cell_times {
+            get {
+                return ResourceManager.GetString("Bitstream_feature_cell_times", resourceCulture);
+            }
+        }
+
+        public static string Bitstream_feature_sources {
+            get {
+                return ResourceManager.GetString("Bitstream_feature_sources", resourceCulture);
+            }
+        }
+
+        public static string Bitstream_feature_sub_tracks {
+            get {
+                return ResourceManager.GetString("Bitstream_feature_sub_tracks", resourceCulture);
+            }
+        }
+
+        public static string Bitstream_feature_sector_holes {
+            get {
+                return ResourceManager.GetString("Bitstream_feature_sector_holes", resourceCulture);
+            }
+        }
+
+        public static string Bitstream_feature_no_index {
+            get {
+                return ResourceManager.GetString("Bitstream_feature_no_index", resourceCulture);
+            }
+        }
+
         public static string Floppy_track_encodings_0 {
             get {
                 return ResourceManager.GetString("Floppy_track_encodings_0", resourceCulture);

@@ -3998,4 +3998,46 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Floppy_mapping_any_id_head" xml:space="preserve">
         <value>any ID head</value>
     </data>
+    <data name="Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads" xml:space="preserve">
+        <value>[bold][blue]Image has [teal]{0}[/] bitstreams, of tracks [teal]{1}[/] to [teal]{2}[/] on [teal]{3}[/] heads.[/][/]</value>
+    </data>
+    <data name="Bitstream_encodings_0" xml:space="preserve">
+        <value>[bold][blue]Bitstream encodings:[/][/] {0}</value>
+    </data>
+    <data name="Bitstream_cell_times_0" xml:space="preserve">
+        <value>[bold][blue]Cell times:[/][/] {0}</value>
+    </data>
+    <data name="Bitstream_cell_time_unknown" xml:space="preserve">
+        <value>unknown</value>
+    </data>
+    <data name="_0_microseconds" xml:space="preserve">
+        <value>{0:0.###} µs</value>
+    </data>
+    <data name="Bitstreams_built_as_0" xml:space="preserve">
+        <value>[bold][blue]Built as:[/][/] {0}</value>
+    </data>
+    <data name="Bitstream_lengths_0_to_1_cells" xml:space="preserve">
+        <value>[bold][blue]Lengths:[/][/] [teal]{0}[/] to [teal]{1}[/] cells</value>
+    </data>
+    <data name="Bitstreams_with_0" xml:space="preserve">
+        <value>[bold][blue]Bitstreams with:[/][/] {0}</value>
+    </data>
+    <data name="Bitstream_feature_weak_masks" xml:space="preserve">
+        <value>weak bits</value>
+    </data>
+    <data name="Bitstream_feature_cell_times" xml:space="preserve">
+        <value>changing cell times</value>
+    </data>
+    <data name="Bitstream_feature_sources" xml:space="preserve">
+        <value>flux sources</value>
+    </data>
+    <data name="Bitstream_feature_sub_tracks" xml:space="preserve">
+        <value>half or quarter tracks</value>
+    </data>
+    <data name="Bitstream_feature_sector_holes" xml:space="preserve">
+        <value>sector holes</value>
+    </data>
+    <data name="Bitstream_feature_no_index" xml:space="preserve">
+        <value>no index</value>
+    </data>
 </root>

@@ -100,10 +100,12 @@ public static class ImageInfo
 
         AaruLogging.WriteLine(Localization.Core.Image_without_headers_is_0_bytes_long, imageFormat.Info.ImageSize);
 
-        AaruLogging.WriteLine(Localization.Core.Contains_a_media_of_0_sectors_with_a_maximum_sector_size_of_1_bytes_etc,
-                              imageFormat.Info.Sectors,
-                              imageFormat.Info.SectorSize,
-                              ByteSize.FromBytes(imageFormat.Info.Sectors * imageFormat.Info.SectorSize).Humanize());
+        // Images of flux captures or bitstreams only have no sectors to tell about
+        if(imageFormat.Info.Sectors > 0 || imageFormat is not (IFluxImage or IBitstreamImage))
+            AaruLogging.WriteLine(Localization.Core.Contains_a_media_of_0_sectors_with_a_maximum_sector_size_of_1_bytes_etc,
+                                  imageFormat.Info.Sectors,
+                                  imageFormat.Info.SectorSize,
+                                  ByteSize.FromBytes(imageFormat.Info.Sectors * imageFormat.Info.SectorSize).Humanize());
 
         if(imageFormat.Info.NegativeSectors > 0 || imageFormat.Info.OverflowSectors > 0)
             AaruLogging.WriteLine(Localization.Core.Image_has_0_leadin_and_1_leadout_sectors_WithMarkup,
@@ -250,6 +252,14 @@ public static class ImageInfo
             case IFluxImage fluxImage:
                 PrintFluxImageInfo(fluxImage);
 
+                if(fluxImage is IBitstreamImage fluxBitstreams) PrintBitstreamImageInfo(fluxBitstreams);
+
+                break;
+
+            // Images that only contain bitstreams
+            case IBitstreamImage bitstreamImage:
+                PrintBitstreamImageInfo(bitstreamImage);
+
                 break;
         }
 
@@ -352,6 +362,62 @@ public static class ImageInfo
         if(fluxImage.GetAllFluxCaptures(out List<FluxCapture> captures) == ErrorNumber.NoError &&
            captures is { Count: > 0 })
             AaruLogging.WriteLine(Localization.Core.Image_flux_captures);
+    }
+
+    /// <summary>Prints a summary of the bitstreams of an image: tracks, encodings, cell times and what they have</summary>
+    /// <param name="bitstreamImage">Bitstream image</param>
+    static void PrintBitstreamImageInfo(IBitstreamImage bitstreamImage)
+    {
+        if(bitstreamImage.GetAllBitstreams(out List<BitstreamInfo> bitstreams) != ErrorNumber.NoError ||
+           bitstreams is not { Count: > 0 })
+            return;
+
+        AaruLogging.WriteLine(Localization.Core.Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads,
+                              bitstreams.Count,
+                              bitstreams.Min(static b => b.Track),
+                              bitstreams.Max(static b => b.Track),
+                              bitstreams.Select(static b => b.Head).Distinct().Count());
+
+        string Counted<T>(Func<BitstreamInfo, T> key, Func<T, string> name) =>
+            string.Join(", ",
+                        bitstreams.GroupBy(key)
+                                  .OrderBy(static g => g.Key)
+                                  .Select(g => $"{Markup.Escape(name(g.Key))} ({g.Count()})"));
+
+        AaruLogging.WriteLine(Localization.Core.Bitstream_encodings_0,
+                              Counted(static b => b.Encoding, static e => e.Humanize()));
+
+        AaruLogging.WriteLine(Localization.Core.Bitstream_cell_times_0,
+                              Counted(static b => b.NominalCellTime,
+                                      static t => t == 0
+                                                      ? Localization.Core.Bitstream_cell_time_unknown
+                                                      : string.Format(Localization.Core._0_microseconds,
+                                                                      t / 1_000_000.0)));
+
+        AaruLogging.WriteLine(Localization.Core.Bitstreams_built_as_0,
+                              Counted(static b => b.Construction, static c => c.Humanize()));
+
+        AaruLogging.WriteLine(Localization.Core.Bitstream_lengths_0_to_1_cells,
+                              bitstreams.Min(static b => b.BitLength),
+                              bitstreams.Max(static b => b.BitLength));
+
+        List<string> features = [];
+
+        void Feature(int count, string name)
+        {
+            if(count > 0) features.Add($"{Markup.Escape(name)} ({count})");
+        }
+
+        Feature(bitstreams.Count(static b => b.Flags.HasFlag(BitstreamFlags.HasWeakMask)),
+                Localization.Core.Bitstream_feature_weak_masks);
+
+        Feature(bitstreams.Count(static b => b.CellRunCount > 1), Localization.Core.Bitstream_feature_cell_times);
+        Feature(bitstreams.Count(static b => b.SourceCount  > 0), Localization.Core.Bitstream_feature_sources);
+        Feature(bitstreams.Count(static b => b.SubTrack     != 0), Localization.Core.Bitstream_feature_sub_tracks);
+        Feature(bitstreams.Count(static b => b.IndexCount   > 1), Localization.Core.Bitstream_feature_sector_holes);
+        Feature(bitstreams.Count(static b => b.IndexCount   == 0), Localization.Core.Bitstream_feature_no_index);
+
+        if(features.Count > 0) AaruLogging.WriteLine(Localization.Core.Bitstreams_with_0, string.Join(", ", features));
     }
 
     /// <summary>Prints the physical layout of a floppy image: its address mappings and a summary of its tracks</summary>
@@ -984,6 +1050,8 @@ public static class ImageInfo
         }
 
         if(imageFormat is IFluxImage fluxImage) PrintFluxImageInfo(fluxImage);
+
+        if(imageFormat is IBitstreamImage bitstreamImage) PrintBitstreamImageInfo(bitstreamImage);
 
         if(imageFormat is IFloppyImage floppyImage) PrintFloppyImageInfo(floppyImage);
 
