@@ -68,6 +68,30 @@ public enum BitstreamConstruction : byte
     Joint = 5
 }
 
+/// <summary>What a bitstream image format can store besides the cells of whole tracks with one index</summary>
+[Flags]
+public enum BitstreamImageCapabilities : uint
+{
+    /// <summary>Only the cells of whole tracks, from their index, at one cell time per track</summary>
+    None = 0,
+    /// <summary>Weak masks</summary>
+    CanStoreWeakMasks = 0x01,
+    /// <summary>Cell times that change along a track</summary>
+    CanStoreCellTimes = 0x02,
+    /// <summary>The flux captures and revolutions each part of a bitstream came from</summary>
+    CanStoreSources = 0x04,
+    /// <summary>How each bitstream was made</summary>
+    CanStoreProvenance = 0x08,
+    /// <summary>Half and quarter tracks</summary>
+    CanStoreSubTracks = 0x10,
+    /// <summary>More than one index offset per track: the sector holes of hard-sectored media</summary>
+    CanStoreSectorHoles = 0x20,
+    /// <summary>Tracks with no index, as of media without one</summary>
+    CanStoreTracksWithoutIndex = 0x40,
+    /// <summary>The cell where the write of the track starts and ends</summary>
+    CanStoreWriteSplice = 0x80
+}
+
 /// <summary>Flags of a bitstream. Same values as libaaruformat, stored in images.</summary>
 [Flags]
 public enum BitstreamFlags : ushort

@@ -519,7 +519,8 @@ public class PluginRegisterGenerator : ISourceGenerator
                                                         or "IWritableOpticalImage"
                                                         or "IWritableTapeImage"
                                                         or "IByteAddressableImage"
-                                                        or "IWritableFluxImage") ==
+                                                        or "IWritableFluxImage"
+                                                        or "IWritableBitstreamImage") ==
                true)
             {
                 if(!WritableImagePlugins.Contains(plugin.Identifier.Text))

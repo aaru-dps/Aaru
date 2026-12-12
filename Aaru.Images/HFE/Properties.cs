@@ -161,6 +161,9 @@ public sealed partial class HFE
     public IEnumerable<SectorTagType> SupportedSectorTags => [];
 
     /// <inheritdoc />
+    public BitstreamImageCapabilities BitstreamCapabilities => BitstreamImageCapabilities.None;
+
+    /// <inheritdoc />
     public bool IsWriting { get; private set; }
 
     /// <inheritdoc />

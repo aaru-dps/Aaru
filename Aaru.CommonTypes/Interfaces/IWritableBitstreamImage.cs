@@ -53,6 +53,9 @@ namespace Aaru.CommonTypes.Interfaces;
 [SuppressMessage("ReSharper", "UnusedMethodReturnValue.Global")]
 public interface IWritableBitstreamImage : IBitstreamImage, IBaseWritableImage
 {
+    /// <summary>What the format can store of a bitstream besides its cells, so a conversion can tell what it loses</summary>
+    BitstreamImageCapabilities BitstreamCapabilities { get; }
+
     /// <summary>
     ///     Writes the bitstream of a track, replacing any the image has for the same head, track and sub-track.
     /// </summary>

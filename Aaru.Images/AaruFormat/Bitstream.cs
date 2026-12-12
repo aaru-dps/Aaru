@@ -13,6 +13,16 @@ public sealed partial class AaruFormat
 #region IWritableBitstreamImage Members
 
     /// <inheritdoc />
+    public BitstreamImageCapabilities BitstreamCapabilities => BitstreamImageCapabilities.CanStoreWeakMasks          |
+                                                               BitstreamImageCapabilities.CanStoreCellTimes          |
+                                                               BitstreamImageCapabilities.CanStoreSources            |
+                                                               BitstreamImageCapabilities.CanStoreProvenance         |
+                                                               BitstreamImageCapabilities.CanStoreSubTracks          |
+                                                               BitstreamImageCapabilities.CanStoreSectorHoles        |
+                                                               BitstreamImageCapabilities.CanStoreTracksWithoutIndex |
+                                                               BitstreamImageCapabilities.CanStoreWriteSplice;
+
+    /// <inheritdoc />
     public ErrorNumber GetAllBitstreams(out List<BitstreamInfo> bitstreams)
     {
         bitstreams = [];
