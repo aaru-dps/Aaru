@@ -3430,4 +3430,40 @@
     <data name="Xpack_image_contains_a_disk_of_type_0" xml:space="preserve">
     <value>XPACK イメージには種類 {0} のディスクが含まれています</value>
   </data>
+    <data name="HFE_Name" xml:space="preserve">
+    <value>HxC Floppy Emulator (HFE)</value>
+  </data>
+    <data name="Bitstream_has_fewer_bytes_than_its_length_needs" xml:space="preserve">
+    <value>ビットストリームのバイト数が長さに対して不足しています</value>
+  </data>
+    <data name="HFE_stores_heads_0_and_1_only" xml:space="preserve">
+    <value>HFE はヘッド 0 と 1 のみを保存します</value>
+  </data>
+    <data name="HFE_stores_whole_tracks_only" xml:space="preserve">
+    <value>HFE は整数トラックのみを保存し、半トラックや 1/4 トラックは保存しません</value>
+  </data>
+    <data name="HFE_stores_at_most_256_tracks" xml:space="preserve">
+    <value>HFE が保存できるのは最大 256 トラックです</value>
+  </data>
+    <data name="HFE_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>HFE はハードセクタトラックのセクタ穴を保存できません</value>
+  </data>
+    <data name="HFE_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>HFE はトラック内でセル時間が変化するトラックを保存できません</value>
+  </data>
+    <data name="HFE_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>HFE はビットレートを決めるためにトラックのセル時間を必要とします</value>
+  </data>
+    <data name="HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3" xml:space="preserve">
+    <value>トラック {0} ヘッド {1} は {2} バイト必要ですが、HFE バージョン 1 は片面最大 {3} バイトしか保存できません。拡張密度トラックは収まりません</value>
+  </data>
+    <data name="HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps" xml:space="preserve">
+    <value>HFE はディスク全体で 1 つのビットレートしか保存できません。{0} kbit/s は {1} kbit/s と異なります</value>
+  </data>
+    <data name="There_are_no_tracks_to_write" xml:space="preserve">
+    <value>書き込むトラックがありません</value>
+  </data>
+    <data name="Image_is_too_large_for_HFE" xml:space="preserve">
+    <value>イメージが HFE には大きすぎます</value>
+  </data>
 </root>

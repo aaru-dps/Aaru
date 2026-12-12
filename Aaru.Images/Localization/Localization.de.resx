@@ -3430,4 +3430,40 @@
     <data name="Xpack_image_contains_a_disk_of_type_0" xml:space="preserve">
     <value>XPACK-Abbild enthält eine Diskette vom Typ {0}</value>
   </data>
+    <data name="HFE_Name" xml:space="preserve">
+    <value>HxC Floppy Emulator (HFE)</value>
+  </data>
+    <data name="Bitstream_has_fewer_bytes_than_its_length_needs" xml:space="preserve">
+    <value>Der Bitstrom hat weniger Bytes, als seine Länge erfordert</value>
+  </data>
+    <data name="HFE_stores_heads_0_and_1_only" xml:space="preserve">
+    <value>HFE speichert nur die Köpfe 0 und 1</value>
+  </data>
+    <data name="HFE_stores_whole_tracks_only" xml:space="preserve">
+    <value>HFE speichert nur ganze Spuren, keine halben oder Viertelspuren</value>
+  </data>
+    <data name="HFE_stores_at_most_256_tracks" xml:space="preserve">
+    <value>HFE speichert höchstens 256 Spuren</value>
+  </data>
+    <data name="HFE_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>HFE kann die Sektorlöcher hartsektorierter Spuren nicht speichern</value>
+  </data>
+    <data name="HFE_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>HFE kann keine Spuren speichern, deren Zellenzeit sich entlang der Spur ändert</value>
+  </data>
+    <data name="HFE_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>HFE benötigt die Zellenzeit der Spur, um ihre Bitrate festzulegen</value>
+  </data>
+    <data name="HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3" xml:space="preserve">
+    <value>Spur {0} Kopf {1} benötigt {2} Bytes, aber HFE Version 1 speichert höchstens {3} Bytes pro Seite: Spuren mit extra hoher Dichte passen nicht</value>
+  </data>
+    <data name="HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps" xml:space="preserve">
+    <value>HFE speichert eine Bitrate für die ganze Diskette: {0} kbit/s weicht von {1} kbit/s ab</value>
+  </data>
+    <data name="There_are_no_tracks_to_write" xml:space="preserve">
+    <value>Es gibt keine Spuren zu schreiben</value>
+  </data>
+    <data name="Image_is_too_large_for_HFE" xml:space="preserve">
+    <value>Das Abbild ist für HFE zu groß</value>
+  </data>
 </root>

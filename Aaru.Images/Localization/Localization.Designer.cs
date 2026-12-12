@@ -6370,6 +6370,78 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string HFE_Name {
+            get {
+                return ResourceManager.GetString("HFE_Name", resourceCulture);
+            }
+        }
+
+        internal static string Bitstream_has_fewer_bytes_than_its_length_needs {
+            get {
+                return ResourceManager.GetString("Bitstream_has_fewer_bytes_than_its_length_needs", resourceCulture);
+            }
+        }
+
+        internal static string HFE_stores_heads_0_and_1_only {
+            get {
+                return ResourceManager.GetString("HFE_stores_heads_0_and_1_only", resourceCulture);
+            }
+        }
+
+        internal static string HFE_stores_whole_tracks_only {
+            get {
+                return ResourceManager.GetString("HFE_stores_whole_tracks_only", resourceCulture);
+            }
+        }
+
+        internal static string HFE_stores_at_most_256_tracks {
+            get {
+                return ResourceManager.GetString("HFE_stores_at_most_256_tracks", resourceCulture);
+            }
+        }
+
+        internal static string HFE_cannot_store_the_sector_holes_of_hard_sectored_tracks {
+            get {
+                return ResourceManager.GetString("HFE_cannot_store_the_sector_holes_of_hard_sectored_tracks", resourceCulture);
+            }
+        }
+
+        internal static string HFE_cannot_store_tracks_whose_cell_time_changes {
+            get {
+                return ResourceManager.GetString("HFE_cannot_store_tracks_whose_cell_time_changes", resourceCulture);
+            }
+        }
+
+        internal static string HFE_needs_the_cell_time_of_the_track {
+            get {
+                return ResourceManager.GetString("HFE_needs_the_cell_time_of_the_track", resourceCulture);
+            }
+        }
+
+        internal static string HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3 {
+            get {
+                return ResourceManager.GetString("HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3", resourceCulture);
+            }
+        }
+
+        internal static string HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps {
+            get {
+                return ResourceManager.GetString("HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps", resourceCulture);
+            }
+        }
+
+        internal static string There_are_no_tracks_to_write {
+            get {
+                return ResourceManager.GetString("There_are_no_tracks_to_write", resourceCulture);
+            }
+        }
+
+        internal static string Image_is_too_large_for_HFE {
+            get {
+                return ResourceManager.GetString("Image_is_too_large_for_HFE", resourceCulture);
+            }
+        }
+
         internal static string A2R_Name {
             get {
                 return ResourceManager.GetString("A2R_Name", resourceCulture);

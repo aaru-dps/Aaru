@@ -3430,4 +3430,40 @@
     <data name="Xpack_image_contains_a_disk_of_type_0" xml:space="preserve">
     <value>XPACK image contains a disk of type {0}</value>
   </data>
+    <data name="HFE_Name" xml:space="preserve">
+    <value>HxC Floppy Emulator (HFE)</value>
+  </data>
+    <data name="Bitstream_has_fewer_bytes_than_its_length_needs" xml:space="preserve">
+    <value>The bitstream has fewer bytes than its length needs</value>
+  </data>
+    <data name="HFE_stores_heads_0_and_1_only" xml:space="preserve">
+    <value>HFE stores heads 0 and 1 only</value>
+  </data>
+    <data name="HFE_stores_whole_tracks_only" xml:space="preserve">
+    <value>HFE stores whole tracks only, not half or quarter tracks</value>
+  </data>
+    <data name="HFE_stores_at_most_256_tracks" xml:space="preserve">
+    <value>HFE stores at most 256 tracks</value>
+  </data>
+    <data name="HFE_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>HFE cannot store the sector holes of hard-sectored tracks</value>
+  </data>
+    <data name="HFE_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>HFE cannot store tracks whose cell time changes along the track</value>
+  </data>
+    <data name="HFE_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>HFE needs the cell time of the track to set its bit rate</value>
+  </data>
+    <data name="HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3" xml:space="preserve">
+    <value>Track {0} head {1} needs {2} bytes, but HFE version 1 stores at most {3} bytes per side: extra-density tracks do not fit</value>
+  </data>
+    <data name="HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps" xml:space="preserve">
+    <value>HFE stores one bit rate for the whole disk: {0} kbit/s differs from {1} kbit/s</value>
+  </data>
+    <data name="There_are_no_tracks_to_write" xml:space="preserve">
+    <value>There are no tracks to write</value>
+  </data>
+    <data name="Image_is_too_large_for_HFE" xml:space="preserve">
+    <value>The image is too large for HFE</value>
+  </data>
 </root>
