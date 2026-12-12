@@ -463,6 +463,49 @@ public class FloppyLayoutTests
     }
 
     [Test]
+    public void LeavesOutSectorsWithAnIdFarPastTheOthers()
+    {
+        // Rule 3: a sector with a far ID on every track, the same one or a different one on each, or on some tracks
+        // only, is not part of the geometry
+        var same    = new Dictionary<(ushort cylinder, byte head), ushort[]>();
+        var varying = new Dictionary<(ushort cylinder, byte head), ushort[]>();
+        var some    = new Dictionary<(ushort cylinder, byte head), ushort[]>();
+
+        for(ushort cylinder = 0; cylinder < 80; cylinder++)
+        for(byte head = 0; head < 2; head++)
+        {
+            same[(cylinder, head)]    = [116, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+            varying[(cylinder, head)] = [1, 2, 3, 4, 5, 6, 7, 8, 9, (ushort)(60 + cylinder + head)];
+
+            if(cylinder is >= 5 and < 30 || cylinder == 40) some[(cylinder, head)] = [116, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+        }
+
+        foreach(Dictionary<(ushort cylinder, byte head), ushort[]> disk in new[]
+                {
+                    same, varying, some
+                })
+        {
+            FloppyMapping[] mappings = FloppyLayout.InferMappings(Dos720(disk), out _);
+
+            mappings.Should().HaveCount(1);
+            mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 1, 9, 1));
+        }
+
+        // A gap that is not far is part of the format: sectors 1 to 4 and 9
+        var gap = new Dictionary<(ushort cylinder, byte head), ushort[]>();
+
+        for(ushort cylinder = 0; cylinder < 80; cylinder++)
+        for(byte head = 0; head < 2; head++)
+            gap[(cylinder, head)] = [1, 2, 3, 4, 9];
+
+        FloppyMapping[] holes = FloppyLayout.InferMappings(Dos720(gap), out IReadOnlyDictionary<byte, ushort[]> tables);
+
+        holes.Should().HaveCount(1);
+        holes[0].SectorsPerTrack.Should().Be(5);
+        tables.Should().HaveCount(1);
+    }
+
+    [Test]
     public void InfersADiskImagedOneTrackOff()
     {
         // Rule 1: an 8" disk of 77 cylinders of 26 sectors of 128 bytes imaged one track off: track 0 is cylinder 0 read

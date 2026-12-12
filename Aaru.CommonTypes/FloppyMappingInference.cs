@@ -329,14 +329,26 @@ public static class FloppyMappingInference
 
     /// <summary>
     ///     Rule 3: first sector ID, sectors, most common size code and data length, and a skew table if the IDs leave a
-    ///     few gaps; <c>null</c> without candidates or with scattered IDs
+    ///     few gaps; <c>null</c> without candidates or with scattered IDs. Sectors whose ID is far past the others, by
+    ///     more than twice the sectors of the track, are left out
     /// </summary>
     static Signature SignatureOf(Candidate[] usable)
     {
         if(usable.Length == 0) return null;
 
-        ushort[] ids   = usable.Select(static c => c.Info.IdSector).Distinct().Order().ToArray();
-        ushort   first = ids[0];
+        ushort[] ids = usable.Select(static c => c.Info.IdSector).Distinct().Order().ToArray();
+
+        // A sector whose ID is far past the others is not one of the format's: a mark some tools leave on every track,
+        // or a copy protection. It is not part of the geometry, so it gets an overflow address
+        while(ids.Length >= 3 && ids[^1] - ids[^2] > 2 * ids.Length)
+        {
+            ushort stray = ids[^1];
+
+            ids    = ids[..^1];
+            usable = usable.Where(c => c.Info.IdSector != stray).ToArray();
+        }
+
+        ushort first = ids[0];
         int      span  = ids[^1] - first + 1;
         string   skew  = null;
 
