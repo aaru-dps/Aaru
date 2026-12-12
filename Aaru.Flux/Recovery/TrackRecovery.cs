@@ -100,7 +100,16 @@ public sealed class TrackRecoveryResult
     /// <summary>What the flux of the track looks like</summary>
     public FluxStatistics Statistics { get; init; }
 
-    /// <summary>Decoder that reads the track, <c>null</c> if none does</summary>
+    /// <summary>
+    ///     Whether the track holds recorded data at all. A track with no decoder and recorded content is recorded in an
+    ///     encoding not known; one with no recorded data is not a failure to decode.
+    /// </summary>
+    public SignalReport Signal { get; init; }
+
+    /// <summary>
+    ///     Decoder that reads the track, <c>null</c> if none found a mark on it: with <see cref="Signal" /> recorded, the
+    ///     track is in an encoding not known, and its bitstream is still kept
+    /// </summary>
     public IRecoverableDecoder Decoder { get; init; }
 
     /// <summary>Cell time used, in nanoseconds</summary>
@@ -125,7 +134,9 @@ public sealed class TrackRecoveryResult
 /// <summary>
 ///     Recovers a track from all its revolutions, cheapest first (recovery design §8): every revolution through the
 ///     phase-locked loop; where fields are still missing, through the equalizer, then sequence detection; then, for each
-///     field no read got right, voting across all reads, splicing and repair, as the options allow.
+///     field no read got right, voting across all reads, splicing and repair, as the options allow. Before anything,
+///     the signal detector says whether the track is recorded at all: the deeper decoders are not run on a track that
+///     holds no recorded data and where the loop found no mark, as there is nothing for them to find.
 /// </summary>
 public static class TrackRecovery
 {
@@ -164,8 +175,16 @@ public static class TrackRecovery
                                               int expectedFields = 0)
     {
         FluxStatistics statistics = FluxAnalysis.Analyze(revolutions);
+        SignalReport   signal     = SignalDetector.Examine(revolutions);
 
-        if(revolutions.Count == 0) return new TrackRecoveryResult { Statistics = statistics };
+        if(revolutions.Count == 0)
+        {
+            return new TrackRecoveryResult
+            {
+                Statistics = statistics,
+                Signal     = signal
+            };
+        }
 
         // Which family, cell time and decoder: the one that reads most fields right on the first revolutions; on
         // damaged tracks the phase-locked loop may read none right, then the one that finds most of their marks; and if
@@ -173,12 +192,14 @@ public static class TrackRecovery
         IRecoverableDecoder decoder   = null;
         double              cell      = statistics.CellTime;
         long                bestScore = -1;
+        int                 bestMarks = 0;
 
         foreach(FamilyHypothesis hypothesis in statistics.Hypotheses.Take(6))
         {
             foreach(IRecoverableDecoder candidate in decoders.Where(d => FamilyOf(d) == hypothesis.Family))
             {
                 long score = 0;
+                int  marks = 0;
 
                 foreach(Revolution revolution in revolutions.Take(2))
                 {
@@ -186,30 +207,21 @@ public static class TrackRecovery
                     RecoverableField[] found  = candidate.Fields(stream.Bits, stream.Length);
 
                     score += found.Count(static f => f.Valid) * 1000L + found.Length;
+                    marks += found.Length;
                 }
 
                 if(score <= bestScore) continue;
 
                 bestScore = score;
+                bestMarks = marks;
                 decoder   = candidate;
                 cell      = hypothesis.CellTime;
             }
         }
 
-        // No decoder reads it: its cells are still the track's bitstream
-        if(decoder is null)
-        {
-            if(cell <= 0) return new TrackRecoveryResult { Statistics = statistics };
+        signal = SignalDetector.WithFields(signal, bestMarks);
 
-            return new TrackRecoveryResult
-            {
-                Statistics = statistics,
-                CellTime   = cell,
-                Bitstream  = Pll.Recover(revolutions[0], cell),
-                Revolution = 0,
-                Tier       = 'A'
-            };
-        }
+        if(decoder is null) return Undecoded(statistics, signal, revolutions);
 
         CellCode      code     = CellCode.For(FamilyOf(decoder));
         List<Attempt> attempts = [];
@@ -251,6 +263,19 @@ public static class TrackRecovery
         }
 
         Account();
+
+        signal = SignalDetector.WithFields(signal, seen.Count);
+
+        // Nothing recorded and no mark found: there is nothing to decode, and the deeper decoders would only spend time
+        // on noise
+        if(signal.Content == TrackContent.NoRecordedData)
+        {
+            return new TrackRecoveryResult
+            {
+                Statistics = statistics,
+                Signal     = signal
+            };
+        }
 
         bool Missing() => valid.Count < Math.Max(seen.Count, expectedFields);
 
@@ -310,9 +335,12 @@ public static class TrackRecovery
             }
         }
 
+        if(seen.Count == 0) return Undecoded(statistics, signal, revolutions);
+
         return new TrackRecoveryResult
         {
             Statistics = statistics,
+            Signal     = signal,
             Decoder    = decoder,
             CellTime   = cell,
             Bitstream  = best.Stream,
@@ -320,6 +348,35 @@ public static class TrackRecovery
             Tier       = best.Tier,
             Fields     = fields,
             Failed     = failed
+        };
+    }
+
+    /// <summary>
+    ///     A track no decoder found a mark on. A bitstream needs a clock, not an encoding: if the flux was written by one,
+    ///     its cells are counted at the cell time the signal detector measured, which is the longest at which every
+    ///     interval is a whole number of cells, not the cell time of a family guessed from the histogram. Without a clock
+    ///     there is no bitstream: one made at a guessed cell time would be invented; the flux keeps the track.
+    /// </summary>
+    static TrackRecoveryResult Undecoded(FluxStatistics statistics, SignalReport signal,
+                                         IReadOnlyList<Revolution> revolutions)
+    {
+        if(signal.Content == TrackContent.NoRecordedData || !signal.Clocked)
+        {
+            return new TrackRecoveryResult
+            {
+                Statistics = statistics,
+                Signal     = signal
+            };
+        }
+
+        return new TrackRecoveryResult
+        {
+            Statistics = statistics,
+            Signal     = signal,
+            CellTime   = signal.CellTime,
+            Bitstream  = Pll.Recover(revolutions[0], signal.CellTime),
+            Revolution = 0,
+            Tier       = 'A'
         };
     }
 

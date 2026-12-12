@@ -68,7 +68,14 @@ public readonly record struct SignalReport(
     double       CoherentShare,
     double       Repeatability,
     double       Violations,
-    int          Transitions);
+    int          Transitions)
+{
+    /// <summary>
+    ///     Whether the flux was written by a clock found at <see cref="CellTime" />: only then can its cells be told
+    ///     without knowing the encoding
+    /// </summary>
+    public bool Clocked => CellTime > 0 && Coherence >= SignalDetector.CLOCKED;
+}
 
 /// <summary>
 ///     Tells recorded data from noise. Data is written by a clock: every interval between transitions is close to a
@@ -89,6 +96,9 @@ public static class SignalDetector
 
     /// <summary>Chance that noise reaches the coherence of a window, below which the window is coherent</summary>
     const double FALSE_ALARM = 1e-9;
+
+    /// <summary>Coherence above which the flux was written by a clock; noise of unformatted media reaches 0.55</summary>
+    public const double CLOCKED = 0.65;
 
     /// <summary>Intervals in a window matched between revolutions</summary>
     const int MATCH_LENGTH = 48;
@@ -152,7 +162,7 @@ public static class SignalDetector
         // but is never found again. Recorded if any test says so; no recorded data only if all say it is not; unclear in
         // between.
         bool hasRepeat = !double.IsNaN(repeatability);
-        bool clocked   = coherence >= 0.65;
+        bool clocked   = coherence >= CLOCKED;
         bool repeats   = hasRepeat && repeatability >= 0.15;
         bool noise     = !clocked && fieldsFound == 0 && (!hasRepeat || repeatability <= 0.02);
 
@@ -162,6 +172,15 @@ public static class SignalDetector
 
         return new SignalReport(content, cell, coherence, share, repeatability, violations, transitions);
     }
+
+    /// <summary>A report once a decoder has looked at the track: any mark it found makes the track recorded</summary>
+    /// <param name="report">Report of <see cref="Examine" /></param>
+    /// <param name="fieldsFound">Marks or fields the decoder found</param>
+    /// <returns>Report</returns>
+    public static SignalReport WithFields(SignalReport report, int fieldsFound) =>
+        fieldsFound > 0 && report.Content != TrackContent.Recorded
+            ? report with { Content = TrackContent.Recorded }
+            : report;
 
     /// <summary>Length of the mean phase of the intervals at a cell time</summary>
     public static double Coherence(ReadOnlySpan<double> intervals, double cell)

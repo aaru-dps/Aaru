@@ -115,7 +115,7 @@ public class IbmDecoderTests
     ///     A track of 9 sectors of 512 bytes: sector 4 deleted, sector 6 with a bad data CRC, and the last one written
     ///     across the index (its data runs past the end of the revolution)
     /// </summary>
-    static (byte[] bits, uint length, int[] idOffsets) Track(bool mfm, int cells)
+    internal static (byte[] bits, uint length, int[] idOffsets) Track(bool mfm, int cells)
     {
         TrackWriter writer = new(mfm);
         int[]       ids    = new int[9];
