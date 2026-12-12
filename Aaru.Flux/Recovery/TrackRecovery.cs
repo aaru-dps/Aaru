@@ -33,6 +33,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Aaru.CommonTypes.Enums;
 
 namespace Aaru.Flux.Recovery;
@@ -64,6 +65,12 @@ public sealed class RecoveryOptions
 
     /// <summary>Highest risk of being wrong a reconstructed field may have to be kept</summary>
     public double RiskThreshold { get; init; } = 1e-4;
+
+    /// <summary>
+    ///     Decode the revolutions of a track at the same time. On when a track is decoded alone, as a dumper does between
+    ///     reads; off when the caller decodes many tracks at the same time, which already uses every core.
+    /// </summary>
+    public bool ParallelRevolutions { get; init; } = true;
 }
 
 /// <summary>How a field was obtained</summary>
@@ -197,22 +204,30 @@ public static class TrackRecovery
     ///     Fields the track is expected to have, from the rest of the disk; 0 if not known. Where the cheaper decoders do
     ///     not read even the fields' addresses, this is how the engine knows to go on.
     /// </param>
+    /// <param name="previous">
+    ///     The track decoded before, if any: its decoder and cell time are tried first, as the tracks of a disk almost
+    ///     always share them, and the search over every decoder is only made if they do not read this one
+    /// </param>
     /// <returns>What was recovered</returns>
     public static TrackRecoveryResult Recover(IReadOnlyList<Revolution> revolutions,
                                               IReadOnlyList<IRecoverableDecoder> decoders, RecoveryOptions options,
-                                              int expectedFields = 0)
+                                              int expectedFields = 0, TrackRecoveryResult previous = null)
     {
         FluxStatistics statistics = FluxAnalysis.Analyze(revolutions);
-        SignalReport   signal     = SignalDetector.Examine(revolutions);
 
         if(revolutions.Count == 0)
         {
             return new TrackRecoveryResult
             {
                 Statistics = statistics,
-                Signal     = signal
+                Signal     = SignalDetector.Examine(revolutions)
             };
         }
+
+        // The signal detector only runs when decoding falls short: a track whose fields all decode is recorded
+        SignalReport? examined = null;
+
+        SignalReport Examined() => examined ??= SignalDetector.Examine(revolutions);
 
         // Which family, cell time and decoder: the one that reads most fields right on the first revolutions; on
         // damaged tracks the phase-locked loop may read none right, then the one that finds most of their marks; and if
@@ -222,7 +237,20 @@ public static class TrackRecovery
         long                bestScore = -1;
         int                 bestMarks = 0;
 
-        foreach(FamilyHypothesis hypothesis in statistics.Hypotheses.Take(6))
+        if(previous?.Decoder != null && previous.CellTime > 0 && decoders.Contains(previous.Decoder))
+        {
+            CellStream         stream = Pll.Recover(revolutions[0], previous.CellTime);
+            RecoverableField[] found  = previous.Decoder.Fields(stream.Bits, stream.Length);
+
+            if(found.Length > 0 && found.Length >= expectedFields && found.All(static f => f.Valid))
+            {
+                decoder   = previous.Decoder;
+                cell      = previous.CellTime;
+                bestMarks = found.Length;
+            }
+        }
+
+        foreach(FamilyHypothesis hypothesis in decoder is null ? statistics.Hypotheses.Take(6) : [])
         {
             foreach(IRecoverableDecoder candidate in decoders.Where(d => FamilyOf(d) == hypothesis.Family))
             {
@@ -247,18 +275,16 @@ public static class TrackRecovery
             }
         }
 
-        signal = SignalDetector.WithFields(signal, bestMarks);
-
-        if(decoder is null) return Undecoded(statistics, signal, revolutions);
+        if(decoder is null) return Undecoded(statistics, SignalDetector.WithFields(Examined(), bestMarks), revolutions);
 
         CellCode      code     = CellCode.For(FamilyOf(decoder));
         List<Attempt> attempts = [];
 
-        void Run(int r, char tier, int[] counts, double[] intervals, double[,] shift = null, double sigma = 0)
+        Attempt Make(int r, char tier, int[] counts, double[] intervals, double[,] shift = null, double sigma = 0)
         {
             CellStream stream = Pll.ToStream(counts, revolutions[r], cell);
 
-            attempts.Add(new Attempt
+            return new Attempt
             {
                 Revolution = r,
                 Tier       = tier,
@@ -268,7 +294,22 @@ public static class TrackRecovery
                 Fields     = decoder.Fields(stream.Bits, stream.Length),
                 Shift      = shift,
                 Sigma      = sigma
-            });
+            };
+        }
+
+        // Revolutions are decoded at the same time, and their reads kept in revolution order, so the result does not
+        // depend on which finishes first
+        void RunAll(Func<int, Attempt> make)
+        {
+            Attempt[] made = new Attempt[revolutions.Count];
+
+            if(options.ParallelRevolutions)
+                Parallel.For(0, revolutions.Count, r => made[r] = make(r));
+            else
+                for(int r = 0; r < revolutions.Count; r++)
+                    made[r] = make(r);
+
+            attempts.AddRange(made.Where(static a => a != null));
         }
 
         HashSet<string> seen  = [];
@@ -284,36 +325,154 @@ public static class TrackRecovery
             }
         }
 
-        for(int r = 0; r < revolutions.Count; r++)
+        // Sequence detection of a revolution, only where it is needed: everywhere but the fields this revolution already
+        // reads right. A field read wrong, or not found at all (it can only be in a gap between those), is covered; the
+        // rest is the equalizer's read.
+        Attempt Detect(int r, Attempt equalizer)
         {
             double[] intervals = revolutions[r].Intervals;
-            Run(r, 'A', Pll.Counts(intervals, cell), intervals);
+
+            // Fields this revolution reads right, by the equalizer
+            List<RecoverableField> good = equalizer.Fields
+                                                   .Where(static f => f.Valid)
+                                                   .OrderBy(static f => f.FirstCell)
+                                                   .ToList();
+
+            HashSet<string> goodKeys = good.Select(static f => f.Key).ToHashSet();
+
+            if(seen.All(goodKeys.Contains) && seen.Count >= expectedFields) return null;
+
+            (double[,] shift, double sigma) = SequenceDetector.Learn(intervals, equalizer.Counts, cell, code);
+            SequenceDetector detector = new(code, cell, shift, sigma);
+
+            // Nothing read right on this revolution: all of it, from the index
+            if(good.Count == 0)
+            {
+                int[] whole = detector.Detect(intervals, out double[] alignedWhole);
+
+                return Make(r, 'E', whole, alignedWhole, shift, sigma);
+            }
+
+            // Cell where each transition of the equalizer's read falls, to place the fields among the intervals
+            int[]  counts = equalizer.Counts;
+            long[] cellOf = new long[counts.Length];
+            long   at     = 0;
+
+            for(int i = 0; i < counts.Length; i++)
+            {
+                at        += counts[i];
+                cellOf[i] =  at - 1;
+            }
+
+            // Stretches between the good fields: each starts a margin inside the good field before it, for the timing
+            // to settle on flux known to be right, and ends where the next good field starts
+            List<(int start, int end)> stretches = [];
+            long                       from      = 0;
+
+            foreach(RecoverableField f in good)
+            {
+                Add(from, f.FirstCell);
+                from = Math.Max(from, f.DataCell + (long)f.Bytes.Length * f.ByteCells - MARGIN_BEFORE);
+            }
+
+            Add(from, at);
+
+            void Add(long first, long last)
+            {
+                if(last <= first) return;
+
+                int start = Math.Max(1, LowerBound(cellOf, first));
+                int end   = Math.Min(counts.Length, LowerBound(cellOf, last) + 1);
+
+                if(end <= start) return;
+
+                if(stretches.Count > 0 && start <= stretches[^1].end)
+                    stretches[^1] = (stretches[^1].start, Math.Max(stretches[^1].end, end));
+                else
+                    stretches.Add((start, end));
+            }
+
+            List<int>    spliced        = [];
+            List<double> splicedAligned = [];
+            int          done           = 0;
+
+            foreach((int start, int end) in stretches)
+            {
+                for(int i = done; i < start; i++)
+                {
+                    spliced.Add(counts[i]);
+                    splicedAligned.Add(equalizer.Intervals[i]);
+                }
+
+                // The cell time just before the stretch, as the spindle's speed drifts
+                int    back   = Math.Max(0, start - 256);
+                double time   = 0;
+                long   cells  = 0;
+
+                for(int i = back; i < start; i++)
+                {
+                    time  += intervals[i];
+                    cells += counts[i];
+                }
+
+                double period = cells > 0 ? Math.Clamp(time / cells, cell * 0.97, cell * 1.03) : cell;
+
+                int[] found = detector.Detect(intervals, start, end - start, period, code.ClassOf(counts[start - 1]),
+                                              out double[] aligned);
+
+                spliced.AddRange(found);
+                splicedAligned.AddRange(aligned);
+                done = end;
+            }
+
+            for(int i = done; i < counts.Length; i++)
+            {
+                spliced.Add(counts[i]);
+                splicedAligned.Add(equalizer.Intervals[i]);
+            }
+
+            return Make(r, 'E', spliced.ToArray(), splicedAligned.ToArray(), shift, sigma);
         }
+
+        RunAll(r => Make(r, 'A', Pll.Counts(revolutions[r].Intervals, cell), revolutions[r].Intervals));
 
         Account();
 
-        signal = SignalDetector.WithFields(signal, seen.Count);
-
-        // Nothing recorded and no mark found: there is nothing to decode, and the deeper decoders would only spend time
-        // on noise
-        if(signal.Content == TrackContent.NoRecordedData)
-        {
-            return new TrackRecoveryResult
-            {
-                Statistics = statistics,
-                Signal     = signal
-            };
-        }
-
         bool Missing() => valid.Count < Math.Max(seen.Count, expectedFields);
+
+        // Every field read right on some revolution: done, as with any phase-locked loop. A field read right on one
+        // revolution and wrong on another was read through noise; weak bits never read right (see DetectWeak).
+        SignalReport signal;
+
+        if(seen.Count > 0 && !Missing())
+        {
+            signal = new SignalReport(TrackContent.Recorded, cell, double.NaN, double.NaN, double.NaN, double.NaN,
+                                      (int)Math.Round(revolutions.Average(static r => r.Transitions.Length)));
+        }
+        else
+        {
+            signal = SignalDetector.WithFields(Examined(), seen.Count);
+
+            // Nothing recorded and no mark found: there is nothing to decode, and the deeper decoders would only spend
+            // time on noise
+            if(signal.Content == TrackContent.NoRecordedData)
+            {
+                return new TrackRecoveryResult
+                {
+                    Statistics = statistics,
+                    Signal     = signal
+                };
+            }
+        }
 
         if(Missing())
         {
-            for(int r = 0; r < revolutions.Count; r++)
+            RunAll(r =>
             {
                 (double[] equalized, int[] counts) = Equalizer.Equalize(revolutions[r].Intervals, cell, code);
-                Run(r, 'B', counts, equalized);
-            }
+
+                return Make(r, 'B', counts, equalized);
+            });
 
             Account();
         }
@@ -321,17 +480,11 @@ public static class TrackRecovery
         // Every revolution, while anything is missing: voting and repair need all the reads they can get
         if(Missing() && options.SequenceDetection)
         {
-            for(int r = 0; r < revolutions.Count; r++)
-            {
-                double[] intervals = revolutions[r].Intervals;
-                int[]    first     = attempts.First(a => a.Revolution == r && a.Tier == 'B').Counts;
+            Attempt[] equalized = attempts.Where(static a => a.Tier == 'B').ToArray();
 
-                (double[,] shift, double sigma) = SequenceDetector.Learn(intervals, first, cell, code);
+            RunAll(r => Detect(r, equalized.First(a => a.Revolution == r)));
 
-                int[] counts = new SequenceDetector(code, cell, shift, sigma).Detect(intervals, out double[] aligned);
-                Run(r, 'E', counts, aligned, shift, sigma);
-                Account();
-            }
+            Account();
         }
 
         // The bitstream: the read with most fields right, the cheapest decoder first
@@ -389,6 +542,9 @@ public static class TrackRecovery
             WeakMask   = Mask(weak.Values, best)
         };
     }
+
+    /// <summary>Cells of a good field before a stretch where sequence detection starts, for its timing to settle</summary>
+    const int MARGIN_BEFORE = 2048;
 
     /// <summary>Revolutions needed to tell a weak field: with fewer, a difference may be one bad read</summary>
     const int WEAK_READS = 3;
@@ -558,6 +714,25 @@ public static class TrackRecovery
             Revolution = 0,
             Tier       = 'A'
         };
+    }
+
+    /// <summary>First index whose value is not below a value, in a sorted array</summary>
+    static int LowerBound(long[] values, long value)
+    {
+        int low  = 0;
+        int high = values.Length;
+
+        while(low < high)
+        {
+            int mid = (low + high) >>> 1;
+
+            if(values[mid] < value)
+                low = mid + 1;
+            else
+                high = mid;
+        }
+
+        return low;
     }
 
     /// <summary>Voting, splicing and repair of a field no read got right, in that order</summary>
