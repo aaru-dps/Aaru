@@ -33,6 +33,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Intrinsics;
 
 namespace Aaru.Flux.Recovery;
 
@@ -181,7 +182,7 @@ public sealed class SequenceDetector
     }
 
     /// <summary>Candidates found and sorted first at each step: the beam, with room for the ones dropped as repeats</summary>
-    const int SELECTED = 96;
+    const int SELECTED = 48;
 
     /// <summary>The k-th smallest of the first values of an array, which it reorders</summary>
     static double Select(double[] values, int count, int k)
@@ -223,13 +224,90 @@ public sealed class SequenceDetector
     {
         if(length < 2) return;
 
-        Span<int> span = order.AsSpan(start, length);
-        span.Sort((x, y) =>
+        order.AsSpan(start, length).Sort(new ByKey(keys));
+    }
+
+    /// <summary>Orders candidates by key, ties in the order they were made; a structure, so the sort inlines it</summary>
+    readonly struct ByKey(double[] keys) : IComparer<int>
+    {
+        public int Compare(int x, int y)
         {
             int c = keys[x].CompareTo(keys[y]);
 
             return c != 0 ? c : x.CompareTo(y);
-        });
+        }
+    }
+
+    /// <summary>
+    ///     Scores the lanes of a survivor: for each, the predicted time of the transition, its residual and the log
+    ///     density of it, four lanes at a time where the processor can
+    /// </summary>
+    void ScoreLanes(double[] correction, double[] mul, double[] inv, double[] logs, double ideal, double period,
+                    double time, double[] pred, double[] residual, double[] lp)
+    {
+        int j = 0;
+
+        if(Vector256.IsHardwareAccelerated)
+        {
+            Vector256<double> vIdeal  = Vector256.Create(ideal);
+            Vector256<double> vPeriod = Vector256.Create(period);
+            Vector256<double> vTime   = Vector256.Create(time);
+            Vector256<double> vAlpha  = Vector256.Create(_alpha);
+
+            for(; j + 4 <= pred.Length; j += 4)
+            {
+                Vector256<double> p = vIdeal - vAlpha * Vector256.Create(correction, j) +
+                                      Vector256.Create(mul, j) * vPeriod;
+
+                Vector256<double> r = vTime - p;
+
+                p.CopyTo(pred, j);
+                r.CopyTo(residual, j);
+                LogPdf(r, Vector256.Create(inv, j), Vector256.Create(logs, j)).CopyTo(lp, j);
+            }
+        }
+
+        for(; j < pred.Length; j++)
+        {
+            pred[j]     = ideal - _alpha * correction[j] + mul[j] * period;
+            residual[j] = time  - pred[j];
+            lp[j]       = LogPdfInverse(residual[j], inv[j], logs[j]);
+        }
+    }
+
+    /// <summary>Log densities of the previous transition's residual, corrected for each class and not</summary>
+    static void ScoreAdjustments(double[] residuals, double[] lp, double inverseScale, double logScale)
+    {
+        int j = 0;
+
+        if(Vector256.IsHardwareAccelerated)
+        {
+            Vector256<double> vInv = Vector256.Create(inverseScale);
+            Vector256<double> vLog = Vector256.Create(logScale);
+
+            for(; j + 4 <= residuals.Length; j += 4)
+                LogPdf(Vector256.Create(residuals, j), vInv, vLog).CopyTo(lp, j);
+        }
+
+        for(; j < residuals.Length; j++) lp[j] = LogPdfInverse(residuals[j], inverseScale, logScale);
+    }
+
+    /// <summary>Log density of the timing noise, four at a time</summary>
+    static Vector256<double> LogPdf(Vector256<double> x, Vector256<double> inverseScale, Vector256<double> logScale)
+    {
+        Vector256<double> z = x * inverseScale;
+
+        return Vector256.Create(-0.5 * (NU + 1)) *
+               Vector256.Log(Vector256<double>.One + z * z * Vector256.Create(1 / NU)) -
+               logScale;
+    }
+
+    /// <summary>Log density of the timing noise, with the inverse of its scale and the log of it given</summary>
+    static double LogPdfInverse(double x, double inverseScale, double logScale)
+    {
+        double z = x * inverseScale;
+
+        return -0.5 * (NU + 1) * Math.Log(1 + z * z * (1 / NU)) - logScale;
     }
 
     /// <summary>Log density of the timing noise, with the log of its scale given</summary>
@@ -284,8 +362,15 @@ public sealed class SequenceDetector
     ///     one is put back in proportion to the cells on each side
     /// </param>
     /// <returns>Cells per transition of the result</returns>
-    public int[] Detect(double[] intervals, out double[] aligned) =>
-        Detect(intervals, 0, intervals.Length, -_cellTime / 2, _cellTime, _code.Classes.Length / 2, out aligned);
+    public int[] Detect(double[] intervals, out double[] aligned) => Detect(intervals, intervals.Length, out aligned);
+
+    /// <summary>Decides the cells of the first intervals of a revolution, from the index</summary>
+    /// <param name="intervals">Intervals, the first from the index, in nanoseconds</param>
+    /// <param name="length">Intervals decided</param>
+    /// <param name="aligned">Interval of each transition of the result</param>
+    /// <returns>Cells per transition of the result</returns>
+    public int[] Detect(double[] intervals, int length, out double[] aligned) =>
+        Detect(intervals, 0, length, -_cellTime / 2, _cellTime, _code.Classes.Length / 2, out aligned);
 
     /// <summary>
     ///     Decides the cells of a stretch of a revolution that starts at a transition, as when only a damaged field needs
@@ -329,6 +414,43 @@ public sealed class SequenceDetector
         double dropScale    = _sigma * 1.5;
         double logDropScale = Math.Log(dropScale);
 
+        // The candidates of a survivor that are scored alike, side by side, to be scored four at a time: the runs of the
+        // code, then the pairs of runs of a dropped transition. Per lane: the cells it adds, the scale of its noise, and
+        // for each class of the previous transition, the shift it corrects.
+        int      runs  = allRuns.Length;
+        int      lanes = (runs + dropA.Length + 3) & ~3;
+        double[] mul   = new double[lanes];
+        double[] inv   = new double[lanes];
+        double[] logs  = new double[lanes];
+        double[][] corrections = new double[classes][];
+
+        for(int lane = 0; lane < lanes; lane++)
+        {
+            bool run  = lane < runs;
+            bool drop = lane >= runs && lane < runs + dropA.Length;
+
+            mul[lane]  = run ? allRuns[lane] : drop ? dropA[lane - runs] + dropB[lane - runs] : 1;
+            inv[lane]  = 1 / (run || !drop ? _sigma : dropScale);
+            logs[lane] = run || !drop ? logSigma : logDropScale;
+        }
+
+        for(int c = 0; c < classes; c++)
+        {
+            corrections[c] = new double[lanes];
+
+            for(int lane = 0; lane < runs + dropA.Length; lane++)
+                corrections[c][lane] = _shift[c, lane < runs ? runClass[lane] : dropClsA[lane - runs]];
+        }
+
+        double[] lanePred = new double[lanes];
+        double[] laneR    = new double[lanes];
+        double[] laneLp   = new double[lanes];
+
+        // The previous transition's residual corrected for each class, and not corrected, scored alike too
+        int      adjustLanes = (classes + 1 + 3) & ~3;
+        double[] adjustIn    = new double[adjustLanes];
+        double[] adjustLp    = new double[adjustLanes];
+
         int perSurvivor = allRuns.Length + _drops.Length + 2;
 
         Survivor[]  beam       = new Survivor[_beam];
@@ -338,7 +460,7 @@ public sealed class SequenceDetector
         double[]    scratch    = new double[candidates.Length];
         int[]       order      = new int[candidates.Length];
         double[]    adjust     = new double[classes];
-        HashSet<long> seen     = [];
+        long[]      seen       = new long[candidates.Length];
 
         // Decisions of every step, flat: the survivor each came from and what it did
         int[]  traceParent = new int[n * _beam];
@@ -368,26 +490,28 @@ public sealed class SequenceDetector
                 Survivor sv = beam[s];
 
                 // The correction of the previous transition's shift depends only on the class of this one
-                double previous = LogPdf(sv.PreviousResidual, _sigma, logSigma);
+                for(int c = 0; c < classes; c++) adjustIn[c] = sv.PreviousResidual - _shift[sv.PreviousClass, c];
 
-                for(int c = 0; c < classes; c++)
-                    adjust[c] = LogPdf(sv.PreviousResidual - _shift[sv.PreviousClass, c], _sigma, logSigma) - previous;
+                adjustIn[classes] = sv.PreviousResidual;
+                ScoreAdjustments(adjustIn, adjustLp, 1 / _sigma, logSigma);
 
-                for(int x = 0; x < allRuns.Length; x++)
+                for(int c = 0; c < classes; c++) adjust[c] = adjustLp[c] - adjustLp[classes];
+
+                ScoreLanes(corrections[sv.PreviousClass], mul, inv, logs, sv.Ideal, sv.Period, ti, lanePred, laneR,
+                           laneLp);
+
+                for(int x = 0; x < runs; x++)
                 {
-                    int    k    = allRuns[x];
-                    int    cls  = runClass[x];
-                    double corr = _shift[sv.PreviousClass, cls];
-                    double pred = sv.Ideal - _alpha * corr + k * sv.Period;
-                    double r    = ti - pred;
+                    int    k   = allRuns[x];
+                    int    cls = runClass[x];
+                    double r   = laneR[x];
 
                     candidates[count++] = new Candidate
                     {
                         State = new Survivor
                         {
-                            Score = sv.Score + adjust[cls] + (legal[x] ? _lpReal : _lpViolation) +
-                                    LogPdf(r, _sigma, logSigma),
-                            Ideal            = pred + _alpha * r,
+                            Score            = sv.Score + adjust[cls] + (legal[x] ? _lpReal : _lpViolation) + laneLp[x],
+                            Ideal            = lanePred[x] + _alpha * r,
                             Period           = Math.Clamp(sv.Period + _beta * r / k, minPeriod, maxPeriod),
                             PreviousClass    = cls,
                             PreviousResidual = r
@@ -401,16 +525,14 @@ public sealed class SequenceDetector
                 for(int x = 0; x < dropA.Length; x++)
                 {
                     int    clsA = dropClsA[x];
-                    double corr = _shift[sv.PreviousClass, clsA];
-                    double pred = sv.Ideal - _alpha * corr + (dropA[x] + dropB[x]) * sv.Period;
-                    double r    = ti - pred;
+                    double r    = laneR[runs + x];
 
                     candidates[count++] = new Candidate
                     {
                         State = new Survivor
                         {
-                            Score            = sv.Score + adjust[clsA] + _lpDrop + LogPdf(r, dropScale, logDropScale),
-                            Ideal            = pred + _alpha * r,
+                            Score            = sv.Score + adjust[clsA] + _lpDrop + laneLp[runs + x],
+                            Ideal            = lanePred[runs + x] + _alpha * r,
                             Period           = sv.Period,
                             PreviousClass    = dropClsB[x],
                             PreviousResidual = r
@@ -488,7 +610,7 @@ public sealed class SequenceDetector
 
             SortRange(keys, order, 0, head);
 
-            seen.Clear();
+            int seenCount = 0;
 
             int  nextCount = 0;
             int  resync    = -1;
@@ -526,7 +648,10 @@ public sealed class SequenceDetector
                 long phase = (long)Math.Round((cand.State.Ideal - ti) / (0.1 * _cellTime));
                 long key   = ((phase + 100_000) * 16 + cand.State.PreviousClass) * 4 + (int)cand.Kind;
 
-                if(!seen.Add(key)) continue;
+                // A few dozen at most: a vectorised scan is faster than hashing
+                if(seen.AsSpan(0, seenCount).Contains(key)) continue;
+
+                seen[seenCount++] = key;
 
                 if(nextCount < _beam)
                 {
