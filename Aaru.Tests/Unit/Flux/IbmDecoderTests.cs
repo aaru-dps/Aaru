@@ -44,7 +44,7 @@ namespace Aaru.Tests.Unit.Flux;
 public class IbmDecoderTests
 {
     /// <summary>Writes IBM tracks as cells, as a floppy controller formats them</summary>
-    sealed class TrackWriter(bool mfm)
+    internal sealed class TrackWriter(bool mfm)
     {
         readonly List<bool> _cells = [];
         bool                _last;
@@ -108,7 +108,7 @@ public class IbmDecoderTests
         public List<bool> CellsSoFar => _cells;
     }
 
-    static byte[] Data(int sector, int size) =>
+    internal static byte[] Data(int sector, int size) =>
         Enumerable.Range(0, size).Select(i => (byte)(i * 7 + sector * 13)).ToArray();
 
     /// <summary>

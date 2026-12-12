@@ -141,6 +141,12 @@ public sealed class TrackRecoveryResult
     public Dictionary<string, WeakField> Weak { get; init; } = [];
 
     /// <summary>
+    ///     Addresses on the track more than once, twins: each is a sector of its own, keyed by its place from the index,
+    ///     <c>#0</c> the first after it
+    /// </summary>
+    public HashSet<string> Twins { get; init; } = [];
+
+    /// <summary>
     ///     Weak mask of <see cref="Bitstream" />, one bit per cell, most significant first: 1 where the medium reads
     ///     differently every revolution; <c>null</c> if no cell does
     /// </summary>
@@ -319,9 +325,14 @@ public static class TrackRecovery
 
         HashSet<string> seen  = [];
         HashSet<string> valid = [];
+        HashSet<string> twins = [];
 
         void Account()
         {
+            twins = KeyTwins(attempts);
+            seen.Clear();
+            valid.Clear();
+
             foreach(RecoverableField f in attempts.SelectMany(static a => a.Fields))
             {
                 seen.Add(f.Key);
@@ -556,8 +567,75 @@ public static class TrackRecovery
             Fields     = fields,
             Failed     = failed,
             Weak       = weak,
-            WeakMask   = Mask(weak.Values, best)
+            WeakMask   = Mask(weak.Values, best),
+            Twins      = twins
         };
+    }
+
+    /// <summary>How far apart, as a share of the track, two reads of a field may be and still be the same sector</summary>
+    const double SAME_PLACE = 0.02;
+
+    /// <summary>
+    ///     Keys the twins of every read by where they are on the track. A decoder numbers the fields of one address in
+    ///     the order it reads them, so where one twin's address is not read, the other takes its number, and the reads of
+    ///     two different sectors would be voted, repaired and judged weak together. The places of each address are found
+    ///     over every read, those within <see cref="SAME_PLACE" /> of each other being one sector, the distance wrapping
+    ///     at the index, and numbered from the index.
+    /// </summary>
+    /// <returns>Addresses that are on the track more than once</returns>
+    static HashSet<string> KeyTwins(List<Attempt> attempts)
+    {
+        static string Address(string key) => key[..key.LastIndexOf('#')];
+
+        static double Place(Attempt a, RecoverableField f) =>
+            a.Stream.Length == 0 ? 0 : (double)f.FirstCell / a.Stream.Length % 1.0;
+
+        static double Distance(double x, double y)
+        {
+            double d = Math.Abs(x - y);
+
+            return Math.Min(d, 1 - d);
+        }
+
+        // Addresses some read found more than once
+        HashSet<string> twins = attempts.SelectMany(static a => a.Fields
+                                                                 .GroupBy(static f => Address(f.Key))
+                                                                 .Where(static g => g.Count() > 1)
+                                                                 .Select(static g => g.Key))
+                                        .ToHashSet();
+
+        if(twins.Count == 0) return twins;
+
+        foreach(string address in twins)
+        {
+            // The places of the address, one per sector
+            List<double> places = [];
+
+            foreach(double place in attempts.SelectMany(a => a.Fields
+                                                             .Where(f => Address(f.Key) == address)
+                                                             .Select(f => Place(a, f)))
+                                            .Order())
+            {
+                if(places.All(p => Distance(p, place) >= SAME_PLACE)) places.Add(place);
+            }
+
+            places.Sort();
+
+            foreach(Attempt a in attempts)
+            {
+                for(int i = 0; i < a.Fields.Length; i++)
+                {
+                    if(Address(a.Fields[i].Key) != address) continue;
+
+                    double place = Place(a, a.Fields[i]);
+                    int    twin  = Enumerable.Range(0, places.Count).MinBy(p => Distance(places[p], place));
+
+                    a.Fields[i] = a.Fields[i] with { Key = $"{address}#{twin}" };
+                }
+            }
+        }
+
+        return twins;
     }
 
     /// <summary>Cells of a good field before a stretch where sequence detection starts, for its timing to settle</summary>

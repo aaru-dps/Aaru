@@ -369,6 +369,88 @@ public class TrackRecoveryTests
         wrong.Should().Be(0);
     }
 
+    /// <summary>
+    ///     A track whose sector 3 is there twice, with different data, as a copy protection writes it; and the cells where
+    ///     the first twin's address field and the second twin's data start
+    /// </summary>
+    static (byte[] bits, uint length, int firstTwinId, int secondTwinData) TwinTrack()
+    {
+        IbmDecoderTests.TrackWriter writer = new(true);
+        int                         first  = 0;
+        int                         second = 0;
+        int[]                       order  = [1, 2, 3, 4, 5, 3, 6, 7, 8];
+
+        for(int i = 0; i < order.Length; i++)
+        {
+            int s = order[i];
+
+            writer.Byte(0x4E, 40);
+            writer.Byte(0x00, 12);
+
+            if(i == 2) first = writer.Position;
+
+            byte[] id = [2, 1, (byte)s, 2];
+            writer.Mark(0xFE);
+            writer.Bytes(id);
+            ushort idCrc = writer.Crc(0xFE, id);
+            writer.Bytes([(byte)(idCrc >> 8), (byte)idCrc]);
+
+            writer.Byte(0x4E, 22);
+            writer.Byte(0x00, 12);
+
+            // The second sector 3 holds other data
+            byte[] data = IbmDecoderTests.Data(i == 5 ? 13 : s, 512);
+            writer.Mark(0xFB);
+
+            if(i == 5) second = writer.Position;
+            writer.Bytes(data);
+            ushort crc = writer.Crc(0xFB, data);
+            writer.Bytes([(byte)(crc >> 8), (byte)crc]);
+        }
+
+        (byte[] bits, uint length) = writer.Finish(100_000);
+
+        return (bits, length, first, second);
+    }
+
+    /// <summary>
+    ///     Twins are keyed by their place on the track: on a revolution where the first twin's address is not read, the
+    ///     second is still the second, and their reads are never mixed. Here the second twin reads right only on that
+    ///     revolution: numbered by the order of the addresses read, it would be taken for the first.
+    /// </summary>
+    [Test]
+    public void Twins_are_kept_apart_by_their_place()
+    {
+        (byte[] bits, uint length, int firstTwinId, int secondTwinData) = TwinTrack();
+
+        Revolution[] revolutions = new Revolution[3];
+
+        for(int r = 0; r < revolutions.Length; r++)
+        {
+            byte[] cells = (byte[])bits.Clone();
+
+            // On the second revolution the first twin's address field reads wrong; on the others, the second twin's data,
+            // written over with other bytes no decoder can tell from right ones
+            if(r == 1)
+                WriteMfm(cells, firstTwinId + 4 * 16, [2, 1, 3, 3]);
+            else
+                WriteMfm(cells, secondTwinData + 100 * 16, RandomBytes(16, 7));
+
+            bool Cell(int i) => (cells[i >> 3] & 0x80 >> (i & 7)) != 0;
+
+            revolutions[r] = Flux(Cell, (int)length, 2000, r);
+        }
+
+        TrackRecoveryResult result =
+            TrackRecovery.Recover(revolutions, Decoders, new RecoveryOptions { NoReconstruction = true });
+
+        result.Twins.Should().Equal("2/1/3/2");
+        result.Weak.Should().BeEmpty();
+        result.Fields["2/1/3/2#0"].Bytes.Take(512).Should().Equal(IbmDecoderTests.Data(3, 512));
+        result.Fields["2/1/3/2#1"].Bytes.Take(512).Should().Equal(IbmDecoderTests.Data(13, 512));
+        result.Fields.Should().HaveCount(9);
+    }
+
     /// <summary>Cells from each transition to the next in a bitstream</summary>
     static List<int> CountRuns(CellStream stream)
     {
