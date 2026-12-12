@@ -58,6 +58,8 @@ public sealed partial class AaruFormat
                    Status.TwinIndexOutOfRange    => ErrorNumber.OutOfRange,
                    Status.SectorNotFound         => ErrorNumber.SectorNotFound,
                    Status.InvalidFloppyMapping   => ErrorNumber.InvalidArgument,
+                   Status.BitstreamNotFound      => ErrorNumber.SectorNotFound,
+                   Status.InvalidBitstream       => ErrorNumber.InvalidArgument,
                    _                             => ErrorNumber.InvalidArgument
                };
     }
@@ -109,9 +111,11 @@ public sealed partial class AaruFormat
                    Status.CannotEncryptSector    => "Sector encryption failed.",
                    Status.CannotDecryptSector    => "Sector decryption failed.",
                    Status.MissingEncryptionKey   => "Required encryption key is not present in the image.",
-                   Status.UserDataNotPresent     => "Image has no user data, only flux captures.",
+                   Status.UserDataNotPresent     => "Image has no user data, only flux captures or bitstreams.",
                    Status.SectorNotFound         => "Sector not found in the track.",
                    Status.InvalidFloppyMapping   => "Invalid floppy address mappings.",
+                   Status.BitstreamNotFound      => "Bitstream not found.",
+                   Status.InvalidBitstream       => "Invalid bitstream.",
                    _                             => "Unknown error occurred."
                };
     }

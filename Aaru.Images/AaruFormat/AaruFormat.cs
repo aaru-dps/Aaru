@@ -12,6 +12,7 @@ public sealed partial class AaruFormat : IWritableOpticalImage,
                                          IWritableFluxImage,
                                          ITwinSectorsImage,
                                          IWritableFloppyImage,
+                                         IWritableBitstreamImage,
                                          IDisposable
 {
     const string MODULE_NAME = "Aaru Format plugin";

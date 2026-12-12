@@ -263,6 +263,16 @@ public sealed partial class AaruFormat
         ///     &lt;remarks&gt;AARUF_ERROR_INVALID_FLOPPY_MAPPING&lt;/remarks&gt;
         /// </summary>
         InvalidFloppyMapping   = -40,
+        /// <summary>
+        ///     The image has no bitstreams, or none for the requested track.
+        ///     &lt;remarks&gt;AARUF_ERROR_BITSTREAM_NOT_FOUND&lt;/remarks&gt;
+        /// </summary>
+        BitstreamNotFound = -41,
+        /// <summary>
+        ///     A bitstream to write is inconsistent (lengths, offsets or order).
+        ///     &lt;remarks&gt;AARUF_ERROR_INVALID_BITSTREAM&lt;/remarks&gt;
+        /// </summary>
+        InvalidBitstream = -42,
     }
 
 #endregion
