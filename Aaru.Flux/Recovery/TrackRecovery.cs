@@ -240,7 +240,7 @@ public static class TrackRecovery
         if(previous?.Decoder != null && previous.CellTime > 0 && decoders.Contains(previous.Decoder))
         {
             CellStream         stream = Pll.Recover(revolutions[0], previous.CellTime);
-            RecoverableField[] found  = previous.Decoder.Fields(stream.Bits, stream.Length);
+            RecoverableField[] found  = previous.Decoder.Fields(stream.Bits, stream.Length, stream.Available);
 
             if(found.Length > 0 && found.Length >= expectedFields && found.All(static f => f.Valid))
             {
@@ -260,7 +260,7 @@ public static class TrackRecovery
                 foreach(Revolution revolution in revolutions.Take(2))
                 {
                     CellStream         stream = Pll.Recover(revolution, hypothesis.CellTime);
-                    RecoverableField[] found  = candidate.Fields(stream.Bits, stream.Length);
+                    RecoverableField[] found  = candidate.Fields(stream.Bits, stream.Length, stream.Available);
 
                     score += found.Count(static f => f.Valid) * 1000L + found.Length;
                     marks += found.Length;
@@ -291,7 +291,7 @@ public static class TrackRecovery
                 Counts     = counts,
                 Intervals  = intervals,
                 Stream     = stream,
-                Fields     = decoder.Fields(stream.Bits, stream.Length),
+                Fields     = decoder.Fields(stream.Bits, stream.Length, stream.Available),
                 Shift      = shift,
                 Sigma      = sigma
             };
@@ -330,7 +330,7 @@ public static class TrackRecovery
         // rest is the equalizer's read.
         Attempt Detect(int r, Attempt equalizer)
         {
-            double[] intervals = revolutions[r].Intervals;
+            double[] intervals = revolutions[r].ExtendedIntervals;
 
             // Fields this revolution reads right, by the equalizer
             List<RecoverableField> good = equalizer.Fields
@@ -434,7 +434,12 @@ public static class TrackRecovery
             return Make(r, 'E', spliced.ToArray(), splicedAligned.ToArray(), shift, sigma);
         }
 
-        RunAll(r => Make(r, 'A', Pll.Counts(revolutions[r].Intervals, cell), revolutions[r].Intervals));
+        RunAll(r =>
+        {
+            double[] intervals = revolutions[r].ExtendedIntervals;
+
+            return Make(r, 'A', Pll.Counts(intervals, cell), intervals);
+        });
 
         Account();
 
@@ -469,7 +474,7 @@ public static class TrackRecovery
         {
             RunAll(r =>
             {
-                (double[] equalized, int[] counts) = Equalizer.Equalize(revolutions[r].Intervals, cell, code);
+                (double[] equalized, int[] counts) = Equalizer.Equalize(revolutions[r].ExtendedIntervals, cell, code);
 
                 return Make(r, 'B', counts, equalized);
             });

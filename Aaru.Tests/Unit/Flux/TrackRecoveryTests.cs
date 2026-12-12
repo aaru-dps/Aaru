@@ -257,6 +257,65 @@ public class TrackRecoveryTests
         result.Fields.Should().ContainKey(key);
     }
 
+    /// <summary>
+    ///     The index of a real track falls anywhere inside a cell, and a phase-locked loop takes some transitions to lock
+    ///     on after it: the first cells of a revolution are not reliable. A field written across the index, read joining
+    ///     the revolution's end to its own start, takes its bytes after the index from those cells. Read from the flux
+    ///     that follows the index, as the capture goes on, through which the loop stays locked, they are right.
+    /// </summary>
+    [Test]
+    public void Field_across_the_index_is_read_from_the_flux_after_it()
+    {
+        (byte[] bits, uint length, int[] ids) = IbmDecoderTests.Track(true, 100_000);
+
+        const double cellTime = 2000;
+        double       splice   = ids[0] - 200;
+        double       turn     = (length + 0.4) * cellTime;
+
+        // The transitions of the circle, from an index 0.37 of a cell into the first cell, with jitter
+        Random random = new(11);
+
+        List<double> Circle()
+        {
+            List<double> circle = [];
+
+            for(int i = 0; i < length; i++)
+            {
+                if((bits[i >> 3] & 0x80 >> (i & 7)) == 0) continue;
+
+                double u1 = 1.0 - random.NextDouble();
+                double u2 = random.NextDouble();
+
+                circle.Add((i + 0.87 + (i >= splice ? 0.4 : 0)) * cellTime +
+                           Math.Sqrt(-2 * Math.Log(u1)) * Math.Cos(2 * Math.PI * u2) * 0.03 * cellTime);
+            }
+
+            return circle;
+        }
+
+        Revolution Turn(bool overrun)
+        {
+            List<double> circle = Circle();
+
+            return new Revolution
+            {
+                Transitions = circle.Where(t => t < turn).ToArray(),
+                Duration    = turn,
+                Overrun     = overrun ? Circle().Select(t => t + turn).ToArray() : []
+            };
+        }
+
+        RecoveryOptions options = new() { SequenceDetection = false, NoReconstruction = true };
+
+        TrackRecoveryResult read = TrackRecovery.Recover([Turn(true), Turn(true), Turn(true)], Decoders, options);
+
+        read.Fields.Keys.Should().ContainSingle(static k => k.Contains("/9/"));
+
+        // The bitstream is the revolution, index to index; the cells read past it are only there to be read from
+        read.Bitstream.Length.Should().BeInRange(length - 1, length + 1);
+        read.Bitstream.Available.Should().BeGreaterThan(read.Bitstream.Length);
+    }
+
     /// <summary>Cells from each transition to the next in a bitstream</summary>
     static List<int> CountRuns(CellStream stream)
     {

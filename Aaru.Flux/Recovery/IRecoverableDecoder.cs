@@ -75,16 +75,21 @@ public interface IRecoverableDecoder : IBitstreamDecoder
 
     /// <summary>Data fields of a revolution, in the order they are on the track</summary>
     /// <param name="bits">Cells, most significant bit first, from the index</param>
-    /// <param name="length">Number of cells</param>
+    /// <param name="length">Number of cells of the revolution</param>
+    /// <param name="available">
+    ///     Cells in <paramref name="bits" />, if it goes on past the index that ends the revolution: a field written
+    ///     across the index is read from them; 0 if it does not, and such a field is read wrapping to the start
+    /// </param>
     /// <returns>Fields</returns>
-    RecoverableField[] Fields(byte[] bits, uint length);
+    RecoverableField[] Fields(byte[] bits, uint length, long available = 0);
 
     /// <summary>Reads a field's bytes again, at the same cells, from other cells of the revolution</summary>
     /// <param name="bits">Cells, most significant bit first, from the index</param>
-    /// <param name="length">Number of cells</param>
+    /// <param name="length">Number of cells of the revolution</param>
     /// <param name="field">Field, as <see cref="Fields" /> found it</param>
+    /// <param name="available">Cells in <paramref name="bits" />, as for <see cref="Fields" /></param>
     /// <returns>Bytes the check covers, the check itself included</returns>
-    byte[] ReadField(byte[] bits, uint length, RecoverableField field);
+    byte[] ReadField(byte[] bits, uint length, RecoverableField field, long available = 0);
 
     /// <summary>Whether candidate bytes for a field check</summary>
     /// <param name="field">Field</param>

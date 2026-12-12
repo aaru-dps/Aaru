@@ -41,8 +41,15 @@ public sealed class CellStream
     /// <summary>Cells, packed most significant bit first: 1 where there is a transition</summary>
     public byte[] Bits { get; init; }
 
-    /// <summary>Number of cells</summary>
+    /// <summary>Number of cells of the revolution, from index to index</summary>
     public uint Length { get; init; }
+
+    /// <summary>
+    ///     Cells in <see cref="Bits" />: past <see cref="Length" />, those read after the index that ends the revolution
+    ///     (<see cref="Revolution.Overrun" />), for fields written across it. Only the first <see cref="Length" /> are
+    ///     the revolution's bitstream.
+    /// </summary>
+    public long Available { get; init; }
 
     /// <summary>Cell where each sector hole falls, for hard-sectored media</summary>
     public uint[] SectorHoles { get; init; } = [];
@@ -70,7 +77,7 @@ public static class Pll
     /// <returns>Cells, one revolution from the index</returns>
     public static CellStream Recover(Revolution revolution, double cellTime, double phaseGain = 0.6,
                                      double frequencyGain = 0.05, double range = 0.1, int longestRun = 16) =>
-        ToStream(Counts(revolution.Intervals, cellTime, phaseGain, frequencyGain, range, longestRun),
+        ToStream(Counts(revolution.ExtendedIntervals, cellTime, phaseGain, frequencyGain, range, longestRun),
                  revolution,
                  cellTime);
 
@@ -121,11 +128,42 @@ public static class Pll
 
         foreach(int c in counts) cells += c;
 
-        // The cells after the last transition, to the end of the revolution
-        double used = revolution.Transitions.Length > 0 ? revolution.Transitions[^1] : 0;
-        double rate = cells > 0 && used > 0 ? used / (cells - 0.5) : cellTime;
-        long   tail = Math.Max(0, (long)Math.Round((revolution.Duration - used) / rate - 0.5));
-        long   all  = cells + tail;
+        int    inside = revolution.Transitions.Length;
+        double used   = inside > 0 ? revolution.Transitions[^1] : 0;
+        long   length;
+        long   all;
+
+        if(revolution.Overrun.Length > 0 && counts.Length == inside + revolution.Overrun.Length && inside > 0)
+        {
+            // The index falls inside the interval that crosses it: its cells, in proportion to the time on each side
+            long   before   = 0;
+
+            for(int i = 0; i < inside; i++) before += counts[i];
+
+            double crossing = revolution.Overrun[0] - used;
+            long   tail     = Math.Clamp((long)Math.Round((revolution.Duration - used) / crossing * counts[inside] - 0.5),
+                                         0,
+                                         counts[inside] - 1);
+
+            length = before + tail;
+            all    = cells;
+        }
+        else if(counts.Length > inside && revolution.Overrun.Length > 0)
+        {
+            // Transitions were put back or taken out: the index where the average cell time puts it
+            double end  = revolution.Overrun[^1];
+            double rate = cells > 0 ? end / (cells - 0.5) : cellTime;
+            length = Math.Min(cells, (long)Math.Round(revolution.Duration / rate - 0.5));
+            all    = cells;
+        }
+        else
+        {
+            // The cells after the last transition, to the end of the revolution
+            double rate = cells > 0 && used > 0 ? used / (cells - 0.5) : cellTime;
+            long   tail = Math.Max(0, (long)Math.Round((revolution.Duration - used) / rate - 0.5));
+            length = cells + tail;
+            all    = length;
+        }
 
         byte[] bits     = new byte[(all + 7) / 8];
         long   position = 0;
@@ -139,14 +177,15 @@ public static class Pll
         uint[] holes = new uint[revolution.SectorHoles.Length];
 
         for(int h = 0; h < holes.Length; h++)
-            holes[h] = (uint)Math.Min(all - 1, Math.Round(revolution.SectorHoles[h] / revolution.Duration * all));
+            holes[h] = (uint)Math.Min(length - 1, Math.Round(revolution.SectorHoles[h] / revolution.Duration * length));
 
         return new CellStream
         {
             Bits            = bits,
-            Length          = (uint)all,
+            Length          = (uint)length,
+            Available       = all,
             SectorHoles     = holes,
-            AverageCellTime = all == 0 ? cellTime : revolution.Duration / all
+            AverageCellTime = length == 0 ? cellTime : revolution.Duration / length
         };
     }
 }

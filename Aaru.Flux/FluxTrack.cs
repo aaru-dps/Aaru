@@ -47,6 +47,32 @@ public sealed class Revolution
     /// <summary>Times of the other index pulses inside the revolution, the sector holes of hard-sectored media</summary>
     public double[] SectorHoles { get; init; } = [];
 
+    /// <summary>
+    ///     Times of the transitions after the index pulse that ends the revolution, up to one more revolution, as the
+    ///     capture went on: a field written across the index is read from them, not by joining the revolution's end to
+    ///     its own start, which a track that is not a whole number of cells long would misalign
+    /// </summary>
+    public double[] Overrun { get; init; } = [];
+
+    /// <summary>Intervals between consecutive transitions of the revolution and of its overrun</summary>
+    public double[] ExtendedIntervals
+    {
+        get
+        {
+            double[] intervals = new double[Transitions.Length + Overrun.Length];
+            double   last      = 0;
+
+            for(int i = 0; i < intervals.Length; i++)
+            {
+                double t = i < Transitions.Length ? Transitions[i] : Overrun[i - Transitions.Length];
+                intervals[i] = t - last;
+                last         = t;
+            }
+
+            return intervals;
+        }
+    }
+
     /// <summary>Intervals between consecutive transitions, in nanoseconds; the first is from the index pulse</summary>
     public double[] Intervals
     {
@@ -134,11 +160,21 @@ public static class FluxTrack
 
             for(int h = 1; h < step; h++) holes[h - 1] = pulses[p + h] - start;
 
+            // What the capture holds after the index that ends the revolution, up to one more revolution
+            int after = last;
+
+            while(after < transitions.Length && transitions[after] <= end + (end - start)) after++;
+
+            double[] overrun = new double[after - last];
+
+            for(int i = last; i < after; i++) overrun[i - last] = transitions[i] - start;
+
             revolutions.Add(new Revolution
             {
                 Transitions = revolution,
                 Duration    = end - start,
-                SectorHoles = holes
+                SectorHoles = holes,
+                Overrun     = overrun
             });
 
             next = last;

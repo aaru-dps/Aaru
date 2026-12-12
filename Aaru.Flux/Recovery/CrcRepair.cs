@@ -172,7 +172,7 @@ public static class CrcRepair
             tested.Add(cost);
 
             CellStream stream = Pll.ToStream(trial, revolution, cellTime);
-            byte[]     bytes  = decoder.ReadField(stream.Bits, stream.Length, field);
+            byte[]     bytes  = decoder.ReadField(stream.Bits, stream.Length, field, stream.Available);
 
             if(decoder.Verify(field, bytes)) passing.Add((cost, bytes));
         }

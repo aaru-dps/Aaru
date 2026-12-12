@@ -188,9 +188,9 @@ public abstract class IbmDecoder : IRecoverableDecoder
     public CheckStrength Strength => CheckStrength.Crc16;
 
     /// <inheritdoc />
-    public RecoverableField[] Fields(byte[] bits, uint length)
+    public RecoverableField[] Fields(byte[] bits, uint length, long available = 0)
     {
-        Cells                       cells       = new(bits, length);
+        Cells                       cells       = new(bits, length, available);
         List<RecoverableField>      fields      = [];
         Dictionary<string, int>     occurrences = [];
         string                      pendingKey  = null;
@@ -241,8 +241,8 @@ public abstract class IbmDecoder : IRecoverableDecoder
     }
 
     /// <inheritdoc />
-    public byte[] ReadField(byte[] bits, uint length, RecoverableField field) =>
-        new Cells(bits, length).ReadBytes(field.DataCell, field.Bytes.Length);
+    public byte[] ReadField(byte[] bits, uint length, RecoverableField field, long available = 0) =>
+        new Cells(bits, length, available).ReadBytes(field.DataCell, field.Bytes.Length);
 
     /// <inheritdoc />
     public bool Verify(RecoverableField field, byte[] bytes) =>
@@ -273,13 +273,20 @@ public sealed class Cells
 {
     readonly byte[] _bits;
 
+    readonly long _available;
+
     /// <summary>Creates a reader</summary>
     /// <param name="bits">Cells, most significant bit first</param>
-    /// <param name="length">Number of cells</param>
-    public Cells(byte[] bits, uint length)
+    /// <param name="length">Number of cells of the track</param>
+    /// <param name="available">
+    ///     Cells in <paramref name="bits" />, if more than <paramref name="length" />: those after it were read past the
+    ///     index and are read as they are; only past them does the reader wrap to the start
+    /// </param>
+    public Cells(byte[] bits, uint length, long available = 0)
     {
-        _bits  = bits;
-        Length = length;
+        _bits      = bits;
+        Length     = length;
+        _available = Math.Max(length, available);
     }
 
     /// <summary>Number of cells</summary>
@@ -290,7 +297,7 @@ public sealed class Cells
     {
         get
         {
-            long c = cell < Length ? cell : cell % Length;
+            long c = cell < _available ? cell : cell % Length;
 
             return (_bits[c >> 3] & 0x80 >> (int)(c & 7)) != 0;
         }
