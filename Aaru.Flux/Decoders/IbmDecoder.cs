@@ -35,6 +35,7 @@ using System.Collections.Generic;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
+using Aaru.Flux.Recovery;
 
 namespace Aaru.Flux.Decoders;
 
@@ -42,7 +43,7 @@ namespace Aaru.Flux.Decoders;
 ///     Decodes IBM tracks: an ID field (C, H, R, N) and a data field per sector, each after an address mark and closed
 ///     by a CRC-16. The track is circular: a field that runs past the end of the revolution continues at its start.
 /// </summary>
-public abstract class IbmDecoder : IBitstreamDecoder
+public abstract class IbmDecoder : IRecoverableDecoder
 {
     /// <summary>Most cells between an ID field and the data field that belongs to it</summary>
     const int MAX_ID_TO_DATA_CELLS = 64 * 16;
@@ -182,6 +183,66 @@ public abstract class IbmDecoder : IBitstreamDecoder
 
         return ErrorNumber.NoError;
     }
+
+    /// <inheritdoc />
+    public CheckStrength Strength => CheckStrength.Crc16;
+
+    /// <inheritdoc />
+    public RecoverableField[] Fields(byte[] bits, uint length)
+    {
+        Cells                       cells       = new(bits, length);
+        List<RecoverableField>      fields      = [];
+        Dictionary<string, int>     occurrences = [];
+        string                      pendingKey  = null;
+        long                        pendingAt   = 0;
+
+        foreach((long sync, long mark, byte value, byte[] prefix) in FindMarks(cells))
+        {
+            if(sync >= length) break;
+
+            if(value == ID_MARK)
+            {
+                byte[] id = cells.ReadBytes(mark + BYTE_CELLS, 6);
+
+                // Only a data field after a good ID field has an address to vote and repair by
+                pendingKey = Crc16(prefix, ID_MARK, id) == 0 ? $"{id[0]}/{id[1]}/{id[2]}/{id[3]}" : null;
+                pendingAt  = sync;
+
+                continue;
+            }
+
+            if(value is not DATA_MARK and not DELETED_DATA_MARK || pendingKey is null ||
+               sync - pendingAt > MAX_ID_TO_DATA_CELLS)
+            {
+                pendingKey = null;
+
+                continue;
+            }
+
+            int    sizeCode = int.Parse(pendingKey[(pendingKey.LastIndexOf('/') + 1)..]);
+            int    size     = 128 << Math.Min(sizeCode, 7);
+            byte[] bytes    = cells.ReadBytes(mark + BYTE_CELLS, size + 2);
+
+            occurrences.TryGetValue(pendingKey, out int n);
+            occurrences[pendingKey] = n + 1;
+
+            fields.Add(new RecoverableField($"{pendingKey}#{n}",
+                                            sync,
+                                            mark + BYTE_CELLS,
+                                            BYTE_CELLS,
+                                            value,
+                                            bytes,
+                                            Crc16(prefix, value, bytes) == 0));
+
+            pendingKey = null;
+        }
+
+        return fields.ToArray();
+    }
+
+    /// <inheritdoc />
+    public bool Verify(RecoverableField field, byte[] bytes) =>
+        Crc16(Encoding == FloppyEncoding.Mfm ? [0xA1, 0xA1, 0xA1] : [], field.Mark, bytes) == 0;
 
     /// <summary>CRC-16 CCITT of the sync bytes, the mark and the field, its stored CRC included: 0 when right</summary>
     static ushort Crc16(byte[] prefix, byte mark, byte[] field)

@@ -1,0 +1,87 @@
+﻿// /***************************************************************************
+// Aaru Data Preservation Suite
+// ----------------------------------------------------------------------------
+//
+// Filename       : IRecoverableDecoder.cs
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : Flux decoding.
+//
+// --[ Description ] ----------------------------------------------------------
+//
+//     What a format decoder gives the recovery engine.
+//
+// --[ License ] --------------------------------------------------------------
+//
+//     This library is free software; you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as
+//     published by the Free Software Foundation; either version 2.1 of the
+//     License, or (at your option) any later version.
+//
+//     This library is distributed in the hope that it will be useful, but
+//     WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+//     Lesser General Public License for more details.
+//
+//     You should have received a copy of the GNU Lesser General Public
+//     License along with this library; if not, see <http://www.gnu.org/licenses/>.
+//
+// ----------------------------------------------------------------------------
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+
+using Aaru.CommonTypes.Interfaces;
+
+namespace Aaru.Flux.Recovery;
+
+/// <summary>How much a field's check can be trusted to tell a wrong field from a right one</summary>
+public enum CheckStrength
+{
+    /// <summary>The field has no check: nothing it holds can be verified</summary>
+    None,
+    /// <summary>An 8-bit checksum or XOR: one wrong field in 256 passes</summary>
+    Bits8,
+    /// <summary>A 32-bit XOR of words: two errors in the same bit column cancel</summary>
+    Xor32,
+    /// <summary>CRC-16: one wrong field in 65536 passes</summary>
+    Crc16
+}
+
+/// <summary>A field of a revolution as the recovery engine sees it: where it is, its bytes and whether they check</summary>
+/// <param name="Key">The same field in every revolution: the sector's ID and occurrence, or the format's equivalent</param>
+/// <param name="FirstCell">Cell where the field starts, its sync included</param>
+/// <param name="DataCell">Cell where the bytes the check covers start</param>
+/// <param name="ByteCells">Cells per byte of the encoding</param>
+/// <param name="Mark">Address mark or equivalent, which the check may cover too</param>
+/// <param name="Bytes">Bytes the check covers, the check itself included</param>
+/// <param name="Valid">Whether they check</param>
+public readonly record struct RecoverableField(
+    string Key,
+    long   FirstCell,
+    long   DataCell,
+    int    ByteCells,
+    byte   Mark,
+    byte[] Bytes,
+    bool   Valid);
+
+/// <summary>
+///     A format decoder the recovery engine can work with: it lists the fields of a revolution with their bytes, and
+///     checks candidate bytes for one of them. The engine votes, splices and repairs; the decoder says what is right.
+/// </summary>
+public interface IRecoverableDecoder : IBitstreamDecoder
+{
+    /// <summary>How much the format's check can be trusted</summary>
+    CheckStrength Strength { get; }
+
+    /// <summary>Data fields of a revolution, in the order they are on the track</summary>
+    /// <param name="bits">Cells, most significant bit first, from the index</param>
+    /// <param name="length">Number of cells</param>
+    /// <returns>Fields</returns>
+    RecoverableField[] Fields(byte[] bits, uint length);
+
+    /// <summary>Whether candidate bytes for a field check</summary>
+    /// <param name="field">Field</param>
+    /// <param name="bytes">Candidate bytes, the check included</param>
+    /// <returns><c>true</c> if they check</returns>
+    bool Verify(RecoverableField field, byte[] bytes);
+}
