@@ -143,6 +143,12 @@ public sealed class TrackRecoveryResult
     /// </summary>
     public List<string> Overwritten { get; init; } = [];
 
+    /// <summary>
+    ///     The track's write splice, where the write that formatted it started and ended, at its index, in cells of
+    ///     <see cref="Bitstream" />; <c>null</c> if none was found
+    /// </summary>
+    public WriteSplice? WriteSplice { get; init; }
+
     /// <summary>Weak fields, by key: neither recovered nor failed, every read of them kept</summary>
     public Dictionary<string, WeakField> Weak { get; init; } = [];
 
@@ -176,7 +182,14 @@ public sealed record WeakField(
     int                    Revolution,
     int                    FirstByte,
     int                    LastByte,
-    IReadOnlyList<byte[]>  Reads);
+    IReadOnlyList<byte[]>  Reads)
+{
+    /// <summary>
+    ///     Whether the weak region is where a write of the track ended over another, a write splice: the flux there is
+    ///     whatever the two writes left, not weak bits written as such
+    /// </summary>
+    public bool AtWriteSplice { get; init; }
+}
 
 /// <summary>
 ///     Recovers a track from all its revolutions, cheapest first (recovery design §8): every revolution through the
@@ -496,6 +509,13 @@ public static class TrackRecovery
 
         Account();
 
+        // The write splice at the index, from the loop's read of each revolution
+        WriteSplice? splice = WriteSplices.OfTrack(WriteSplices.Find(attempts.Where(static a => a.Tier == 'A')
+                                                              .Select(a => WriteSplices.Jumps(a.Counts, a.Timing,
+                                                                          a.Stream.Skipped, a.Stream.Length))
+                                                              .ToList(),
+                                                      attempts[0].Stream.Length));
+
         // Fields whose data would run, past the index, into a field read right at the start of the track: their end was
         // written over when that field was, and no read can have it. They are not looked for any deeper.
         HashSet<string> overwritten = [];
@@ -583,7 +603,9 @@ public static class TrackRecovery
         {
             WeakField found = DetectWeak(key, attempts, best, seen, revolutions.Count);
 
-            if(found != null) weak[key] = found;
+            if(found == null) continue;
+
+            weak[key] = found with { AtWriteSplice = AtSplice(found, splice, attempts[0].Stream.Length) };
         }
 
         Dictionary<string, RecoveredField> fields = [];
@@ -627,10 +649,32 @@ public static class TrackRecovery
             Weak        = weak,
             WeakMask    = Mask(weak.Values, best),
             Twins       = twins,
-            Overwritten = overwritten.Order().ToList()
+            Overwritten = overwritten.Order().ToList(),
+            WriteSplice = splice
         };
     }
 
+    /// <summary>
+    ///     Bytes around a weak region within which the write splice is taken to be its cause: where a write stops, its
+    ///     erase gap leaves a stretch of flux of neither write before the cells of the next take over
+    /// </summary>
+    const long SPLICE_REACH = 32;
+
+    /// <summary>
+    ///     Whether the write splice is in or near a weak field's region, on the track or a turn past it. If no splice was
+    ///     measured, it is taken to be at the index: a track is formatted writing from one index pulse to the next, and
+    ///     the clock may jump too little there to be measured.
+    /// </summary>
+    static bool AtSplice(WeakField weak, WriteSplice? splice, long length)
+    {
+        WriteSplice s = splice ?? new WriteSplice(0, 0);
+
+        long reach = SPLICE_REACH * weak.Field.ByteCells;
+        long from  = weak.Field.DataCell + (long)weak.FirstByte       * weak.Field.ByteCells - reach;
+        long to    = weak.Field.DataCell + (long)(weak.LastByte + 1) * weak.Field.ByteCells + reach;
+
+        return s.Cell >= from && s.Cell <= to || s.Cell + length >= from && s.Cell + length <= to;
+    }
 
     /// <summary>
     ///     Whether a field's data would end, past the index, after the start of the first field of the same read that

@@ -237,6 +237,9 @@ public class TrackRecoveryTests
         weak.Reads.Should().HaveCount(3);
         weak.Bytes.Should().Equal(weak.Reads[weak.Revolution]);
 
+        // In the middle of the track, nowhere near where it was written from
+        weak.AtWriteSplice.Should().BeFalse();
+
         // The mask covers the region's cells, nothing else
         result.WeakMask.Should().NotBeNull();
         result.WeakMask.Sum(static b => System.Numerics.BitOperations.PopCount(b)).Should().Be(40 * 16);
@@ -506,6 +509,68 @@ public class TrackRecoveryTests
         result.Failed.Should().BeEmpty();
         result.Weak.Should().BeEmpty();
         result.Fields.Should().HaveCount(9);
+    }
+
+    /// <summary>
+    ///     A track formatted from index to index: where the write stopped, just before the index, its cells are on a
+    ///     clock 0.45 of a cell off those it started with, on every turn
+    /// </summary>
+    [Test]
+    public void Write_splice_is_found_at_the_index()
+    {
+        (byte[] bits, uint length, _) = IbmDecoderTests.Track(true, 100_000);
+
+        const double cellTime = 2000;
+        const int    splice   = 99_700;
+        double       turn     = (length + 0.45) * cellTime;
+        Random       random   = new(17);
+
+        List<double> flux = [];
+
+        for(int k = 0; k < 3; k++)
+        {
+            for(int i = 0; i < length; i++)
+            {
+                if((bits[i >> 3] & 0x80 >> (i & 7)) == 0) continue;
+
+                double u1 = 1.0 - random.NextDouble();
+                double u2 = random.NextDouble();
+
+                flux.Add(k * turn + (i + 0.5 + (i >= splice ? 0.45 : 0)) * cellTime +
+                         Math.Sqrt(-2 * Math.Log(u1)) * Math.Cos(2 * Math.PI * u2) * 0.03 * cellTime);
+            }
+        }
+
+        Revolution Turn(int k) => new()
+        {
+            Transitions = flux.Where(t => t >= k * turn && t < (k + 1) * turn).Select(t => t - k * turn).ToArray(),
+            Duration    = turn,
+            LeadIn      = flux.Where(t => t >= k * turn - turn / 16 && t < k * turn).Select(t => t - k * turn).ToArray(),
+            Overrun     = flux.Where(t => t >= (k + 1) * turn && t < (k + 2) * turn).Select(t => t - k * turn).ToArray()
+        };
+
+        TrackRecoveryResult result = TrackRecovery.Recover([Turn(0), Turn(1), Turn(2)], Decoders, new RecoveryOptions());
+
+        result.WriteSplice.Should().NotBeNull();
+        result.WriteSplice!.Value.Cell.Should().BeInRange(splice - 32, splice + 32);
+        result.WriteSplice.Value.Step.Should().BeApproximately(0.45, 0.1);
+    }
+
+    /// <summary>A track with no splice at its index has none</summary>
+    [Test]
+    public void No_write_splice_where_the_clock_does_not_jump()
+    {
+        (byte[] bits, uint length, _) = IbmDecoderTests.Track(true, 100_000);
+
+        bool Cell(int i) => (bits[i >> 3] & 0x80 >> (i & 7)) != 0;
+
+        TrackRecoveryResult result =
+            TrackRecovery.Recover([Flux(Cell, (int)length, 2000, 1), Flux(Cell, (int)length, 2000, 2),
+                                   Flux(Cell, (int)length, 2000, 3)],
+                                  Decoders,
+                                  new RecoveryOptions());
+
+        result.WriteSplice.Should().BeNull();
     }
 
     /// <summary>Cells from each transition to the next in a bitstream</summary>
