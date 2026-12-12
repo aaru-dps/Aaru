@@ -13068,6 +13068,42 @@ namespace Aaru.Localization {
             }
         }
 
+        public static string BitstreamConstruction_Unknown {
+            get {
+                return ResourceManager.GetString("BitstreamConstruction_Unknown", resourceCulture);
+            }
+        }
+
+        public static string BitstreamConstruction_SingleRevolution {
+            get {
+                return ResourceManager.GetString("BitstreamConstruction_SingleRevolution", resourceCulture);
+            }
+        }
+
+        public static string BitstreamConstruction_Composite {
+            get {
+                return ResourceManager.GetString("BitstreamConstruction_Composite", resourceCulture);
+            }
+        }
+
+        public static string BitstreamConstruction_Consensus {
+            get {
+                return ResourceManager.GetString("BitstreamConstruction_Consensus", resourceCulture);
+            }
+        }
+
+        public static string BitstreamConstruction_Imported {
+            get {
+                return ResourceManager.GetString("BitstreamConstruction_Imported", resourceCulture);
+            }
+        }
+
+        public static string BitstreamConstruction_Joint {
+            get {
+                return ResourceManager.GetString("BitstreamConstruction_Joint", resourceCulture);
+            }
+        }
+
         public static string FloppyEncoding_Unknown {
             get {
                 return ResourceManager.GetString("FloppyEncoding_Unknown", resourceCulture);

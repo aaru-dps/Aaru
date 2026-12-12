@@ -6748,4 +6748,22 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Only_one_image_has_a_floppy_track_layout_continuing" xml:space="preserve">
         <value>物理レイアウトを持つイメージは一方だけです。失われますが、続行します...</value>
     </data>
+    <data name="BitstreamConstruction_Unknown" xml:space="preserve">
+        <value>不明</value>
+    </data>
+    <data name="BitstreamConstruction_SingleRevolution" xml:space="preserve">
+        <value>単一回転</value>
+    </data>
+    <data name="BitstreamConstruction_Composite" xml:space="preserve">
+        <value>複数回転の合成</value>
+    </data>
+    <data name="BitstreamConstruction_Consensus" xml:space="preserve">
+        <value>複数回転の多数決</value>
+    </data>
+    <data name="BitstreamConstruction_Imported" xml:space="preserve">
+        <value>ビットストリームイメージから取り込み</value>
+    </data>
+    <data name="BitstreamConstruction_Joint" xml:space="preserve">
+        <value>複数回転から同時に復号</value>
+    </data>
 </root>

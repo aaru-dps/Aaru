@@ -6758,4 +6758,22 @@ Voulez-vous continuer ?</value>
     <data name="Only_one_image_has_a_floppy_track_layout_continuing" xml:space="preserve">
         <value>Une seule des images contient la disposition physique de la disquette, elle sera perdue, poursuite...</value>
     </data>
+    <data name="BitstreamConstruction_Unknown" xml:space="preserve">
+        <value>Inconnue</value>
+    </data>
+    <data name="BitstreamConstruction_SingleRevolution" xml:space="preserve">
+        <value>Un seul tour</value>
+    </data>
+    <data name="BitstreamConstruction_Composite" xml:space="preserve">
+        <value>Composée de plusieurs tours</value>
+    </data>
+    <data name="BitstreamConstruction_Consensus" xml:space="preserve">
+        <value>Majorité de plusieurs tours</value>
+    </data>
+    <data name="BitstreamConstruction_Imported" xml:space="preserve">
+        <value>Importée d'une image de flux de bits</value>
+    </data>
+    <data name="BitstreamConstruction_Joint" xml:space="preserve">
+        <value>Décodée de plusieurs tours à la fois</value>
+    </data>
 </root>

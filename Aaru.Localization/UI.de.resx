@@ -6756,4 +6756,22 @@ Möchten Sie fortfahren?</value>
     <data name="Only_one_image_has_a_floppy_track_layout_continuing" xml:space="preserve">
         <value>Nur eines der Abbilder enthält das physische Layout der Diskette, es geht verloren, wird fortgesetzt...</value>
     </data>
+    <data name="BitstreamConstruction_Unknown" xml:space="preserve">
+        <value>Unbekannt</value>
+    </data>
+    <data name="BitstreamConstruction_SingleRevolution" xml:space="preserve">
+        <value>Einzelne Umdrehung</value>
+    </data>
+    <data name="BitstreamConstruction_Composite" xml:space="preserve">
+        <value>Aus mehreren Umdrehungen zusammengesetzt</value>
+    </data>
+    <data name="BitstreamConstruction_Consensus" xml:space="preserve">
+        <value>Mehrheit mehrerer Umdrehungen</value>
+    </data>
+    <data name="BitstreamConstruction_Imported" xml:space="preserve">
+        <value>Aus einem Bitstrom-Abbild importiert</value>
+    </data>
+    <data name="BitstreamConstruction_Joint" xml:space="preserve">
+        <value>Aus mehreren Umdrehungen zugleich dekodiert</value>
+    </data>
 </root>

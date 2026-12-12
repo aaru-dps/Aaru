@@ -6671,4 +6671,22 @@ Probadores:
     <data name="Only_one_image_has_a_floppy_track_layout_continuing" xml:space="preserve">
         <value>Solo una de las imágenes tiene la disposición física del disquete, se perderá, continuando...</value>
     </data>
+    <data name="BitstreamConstruction_Unknown" xml:space="preserve">
+        <value>Desconocida</value>
+    </data>
+    <data name="BitstreamConstruction_SingleRevolution" xml:space="preserve">
+        <value>Una sola revolución</value>
+    </data>
+    <data name="BitstreamConstruction_Composite" xml:space="preserve">
+        <value>Compuesta de varias revoluciones</value>
+    </data>
+    <data name="BitstreamConstruction_Consensus" xml:space="preserve">
+        <value>Mayoría de varias revoluciones</value>
+    </data>
+    <data name="BitstreamConstruction_Imported" xml:space="preserve">
+        <value>Importada de una imagen de flujo de bits</value>
+    </data>
+    <data name="BitstreamConstruction_Joint" xml:space="preserve">
+        <value>Decodificada de varias revoluciones a la vez</value>
+    </data>
 </root>

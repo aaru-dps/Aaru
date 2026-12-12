@@ -6758,4 +6758,22 @@ Do you want to continue?</value>
     <data name="Only_one_image_has_a_floppy_track_layout_continuing" xml:space="preserve">
         <value>Only one of the images has the physical layout of the floppy, it will be lost, continuing...</value>
     </data>
+    <data name="BitstreamConstruction_Unknown" xml:space="preserve">
+        <value>Unknown</value>
+    </data>
+    <data name="BitstreamConstruction_SingleRevolution" xml:space="preserve">
+        <value>Single revolution</value>
+    </data>
+    <data name="BitstreamConstruction_Composite" xml:space="preserve">
+        <value>Composite of several revolutions</value>
+    </data>
+    <data name="BitstreamConstruction_Consensus" xml:space="preserve">
+        <value>Majority of several revolutions</value>
+    </data>
+    <data name="BitstreamConstruction_Imported" xml:space="preserve">
+        <value>Imported from a bitstream image</value>
+    </data>
+    <data name="BitstreamConstruction_Joint" xml:space="preserve">
+        <value>Decoded from several revolutions at once</value>
+    </data>
 </root>
