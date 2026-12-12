@@ -6447,7 +6447,7 @@ Probadores:
         <value>{0} capturas de flujo, todo lo que contiene la imagen de entrada</value>
     </data>
     <data name="Conversion_loss_all_contents" xml:space="preserve">
-        <value>Todo el contenido de la imagen, el formato de salida no puede almacenar ni sus sectores ni sus capturas de flujo</value>
+        <value>Todo el contenido de la imagen, el formato de salida no puede almacenar ni sus sectores, ni sus capturas de flujo, ni sus flujos de bits</value>
     </data>
     <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
         <value>[olive]El formato de salida no puede almacenar sectores, sólo se convertirán las capturas de flujo.[/]</value>
@@ -6694,5 +6694,44 @@ Probadores:
     </data>
     <data name="Read_write_bitstream_image_formats_0" xml:space="preserve">
         <value>[bold][blue]Formatos de imagen de flujo de bits de lectura y escritura ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_only_contents" xml:space="preserve">
+        <value>{0} flujos de bits, todo lo que contiene la imagen de entrada</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams" xml:space="preserve">
+        <value>{0} flujos de bits</value>
+    </data>
+    <data name="Conversion_loss_weak_masks_of_0_bitstreams" xml:space="preserve">
+        <value>Las máscaras de bits débiles de {0} flujos de bits</value>
+    </data>
+    <data name="Conversion_loss_cell_times_of_0_bitstreams" xml:space="preserve">
+        <value>Los tiempos de celda variables de {0} flujos de bits</value>
+    </data>
+    <data name="Conversion_loss_sources_of_0_bitstreams" xml:space="preserve">
+        <value>De qué capturas de flujo proceden {0} flujos de bits</value>
+    </data>
+    <data name="Conversion_loss_provenance_of_0_bitstreams" xml:space="preserve">
+        <value>Cómo se crearon {0} flujos de bits</value>
+    </data>
+    <data name="Conversion_loss_write_splices_of_0_bitstreams" xml:space="preserve">
+        <value>Los puntos de empalme de escritura de {0} flujos de bits</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_of_half_or_quarter_tracks" xml:space="preserve">
+        <value>{0} flujos de bits de medias pistas o cuartos de pista</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_with_sector_holes" xml:space="preserve">
+        <value>{0} flujos de bits de pistas de sectorización física</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_without_index" xml:space="preserve">
+        <value>{0} flujos de bits de pistas sin índice</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_converted" xml:space="preserve">
+        <value>[olive]El formato de salida no puede almacenar sectores, sólo se convertirán las capturas de flujo y los flujos de bits.[/]</value>
+    </data>
+    <data name="Converting_bitstream_of_track_0_head_1" xml:space="preserve">
+        <value>Convirtiendo el flujo de bits de la pista {0} cabeza {1}</value>
+    </data>
+    <data name="Could_not_convert_bitstream_of_track_0_head_1_2" xml:space="preserve">
+        <value>No se pudo convertir el flujo de bits de la pista {0} cabeza {1}: {2}</value>
     </data>
 </root>

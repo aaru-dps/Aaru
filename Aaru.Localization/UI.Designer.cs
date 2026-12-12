@@ -13218,6 +13218,84 @@ namespace Aaru.Localization {
             }
         }
 
+        public static string Conversion_loss_0_bitstreams_only_contents {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_bitstreams_only_contents", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_0_bitstreams {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_bitstreams", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_weak_masks_of_0_bitstreams {
+            get {
+                return ResourceManager.GetString("Conversion_loss_weak_masks_of_0_bitstreams", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_cell_times_of_0_bitstreams {
+            get {
+                return ResourceManager.GetString("Conversion_loss_cell_times_of_0_bitstreams", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_sources_of_0_bitstreams {
+            get {
+                return ResourceManager.GetString("Conversion_loss_sources_of_0_bitstreams", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_provenance_of_0_bitstreams {
+            get {
+                return ResourceManager.GetString("Conversion_loss_provenance_of_0_bitstreams", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_write_splices_of_0_bitstreams {
+            get {
+                return ResourceManager.GetString("Conversion_loss_write_splices_of_0_bitstreams", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_0_bitstreams_of_half_or_quarter_tracks {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_bitstreams_of_half_or_quarter_tracks", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_0_bitstreams_with_sector_holes {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_bitstreams_with_sector_holes", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_0_bitstreams_without_index {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_bitstreams_without_index", resourceCulture);
+            }
+        }
+
+        public static string Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_converted {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_converted", resourceCulture);
+            }
+        }
+
+        public static string Converting_bitstream_of_track_0_head_1 {
+            get {
+                return ResourceManager.GetString("Converting_bitstream_of_track_0_head_1", resourceCulture);
+            }
+        }
+
+        public static string Could_not_convert_bitstream_of_track_0_head_1_2 {
+            get {
+                return ResourceManager.GetString("Could_not_convert_bitstream_of_track_0_head_1_2", resourceCulture);
+            }
+        }
+
         public static string Read_write_floppy_image_formats_0 {
             get {
                 return ResourceManager.GetString("Read_write_floppy_image_formats_0", resourceCulture);

@@ -6534,7 +6534,7 @@ Voulez-vous continuer ?</value>
         <value>{0} captures de flux, tout ce que contient l'image d'entrée</value>
     </data>
     <data name="Conversion_loss_all_contents" xml:space="preserve">
-        <value>Tout le contenu de l'image, le format de sortie ne peut stocker ni ses secteurs ni ses captures de flux</value>
+        <value>Tout le contenu de l'image, le format de sortie ne peut stocker ni ses secteurs, ni ses captures de flux, ni ses flux de bits</value>
     </data>
     <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
         <value>[olive]Le format de sortie ne peut pas stocker de secteurs, seules les captures de flux seront converties.[/]</value>
@@ -6781,5 +6781,44 @@ Voulez-vous continuer ?</value>
     </data>
     <data name="Read_write_bitstream_image_formats_0" xml:space="preserve">
         <value>[bold][blue]Formats d'image de flux de bits en lecture/écriture ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_only_contents" xml:space="preserve">
+        <value>{0} flux de bits, tout ce que contient l'image d'entrée</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams" xml:space="preserve">
+        <value>{0} flux de bits</value>
+    </data>
+    <data name="Conversion_loss_weak_masks_of_0_bitstreams" xml:space="preserve">
+        <value>Les masques de bits faibles de {0} flux de bits</value>
+    </data>
+    <data name="Conversion_loss_cell_times_of_0_bitstreams" xml:space="preserve">
+        <value>Les durées de cellule variables de {0} flux de bits</value>
+    </data>
+    <data name="Conversion_loss_sources_of_0_bitstreams" xml:space="preserve">
+        <value>Les captures de flux dont proviennent {0} flux de bits</value>
+    </data>
+    <data name="Conversion_loss_provenance_of_0_bitstreams" xml:space="preserve">
+        <value>La façon dont {0} flux de bits ont été créés</value>
+    </data>
+    <data name="Conversion_loss_write_splices_of_0_bitstreams" xml:space="preserve">
+        <value>Les points de raccord d'écriture de {0} flux de bits</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_of_half_or_quarter_tracks" xml:space="preserve">
+        <value>{0} flux de bits de demi-pistes ou de quarts de piste</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_with_sector_holes" xml:space="preserve">
+        <value>{0} flux de bits de pistes à sectorisation physique</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_without_index" xml:space="preserve">
+        <value>{0} flux de bits de pistes sans index</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_converted" xml:space="preserve">
+        <value>[olive]Le format de sortie ne peut pas stocker de secteurs, seuls les captures de flux et les flux de bits seront convertis.[/]</value>
+    </data>
+    <data name="Converting_bitstream_of_track_0_head_1" xml:space="preserve">
+        <value>Conversion du flux de bits de la piste {0} tête {1}</value>
+    </data>
+    <data name="Could_not_convert_bitstream_of_track_0_head_1_2" xml:space="preserve">
+        <value>Impossible de convertir le flux de bits de la piste {0} tête {1} : {2}</value>
     </data>
 </root>

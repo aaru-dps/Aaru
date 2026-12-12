@@ -36,6 +36,7 @@ public partial class Convert
     readonly bool                                        _generateSubchannels;
     readonly (uint cylinders, uint heads, uint sectors)? _geometryValues;
     readonly IBaseImage                                  _inputBase;
+    readonly IBitstreamImage                             _inputBitstream;
     readonly IFluxImage                                  _inputFlux;
     readonly IMediaImage                                 _inputImage;
     readonly string                                      _inputPath;
@@ -50,6 +51,7 @@ public partial class Convert
     readonly MediaType                                   _mediaType;
     uint                                                 _negativeSectors;
     readonly IBaseWritableImage                          _outputBase;
+    readonly IWritableBitstreamImage                     _outputBitstream;
     readonly IWritableFluxImage                          _outputFlux;
     readonly IWritableImage                              _outputImage;
     readonly string                                      _outputPath;
@@ -76,9 +78,11 @@ public partial class Convert
         _inputBase             = inputImage;
         _inputImage            = inputImage as IMediaImage;
         _inputFlux             = inputImage as IFluxImage;
+        _inputBitstream        = inputImage as IBitstreamImage;
         _outputBase            = outputImage;
         _outputImage           = outputImage as IWritableImage;
         _outputFlux            = outputImage as IWritableFluxImage;
+        _outputBitstream       = outputImage as IWritableBitstreamImage;
         _mediaType             = mediaType;
         _force                 = force;
         _outputPath            = outputPath;
@@ -134,9 +138,12 @@ public partial class Convert
         bool convertSectors = ConversionLoss.ConvertsSectors(_inputBase, _outputBase);
         bool convertFlux    = ConversionLoss.ConvertsFlux(ConversionLoss.CountFluxCaptures(_inputBase), _outputBase);
 
+        bool convertBitstreams =
+            ConversionLoss.ConvertsBitstreams(ConversionLoss.CountBitstreams(_inputBase), _outputBase);
+
         if(_inputImage != null && !convertSectors)
         {
-            ErrorMessage?.Invoke(UI.Output_format_cannot_store_sectors_only_flux_captures_will_be_converted);
+            ErrorMessage?.Invoke(UI.Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_converted);
 
             _negativeSectors = 0;
             _overflowSectors = 0;
@@ -214,6 +221,13 @@ public partial class Convert
         if(convertFlux && !_aborted)
         {
             errno = ConvertFlux(_inputFlux, _outputFlux);
+
+            if(errno != ErrorNumber.NoError) return errno;
+        }
+
+        if(convertBitstreams && !_aborted)
+        {
+            errno = ConvertBitstreams(_inputBitstream, _outputBitstream);
 
             if(errno != ErrorNumber.NoError) return errno;
         }

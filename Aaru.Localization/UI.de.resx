@@ -6532,7 +6532,7 @@ Möchten Sie fortfahren?</value>
         <value>{0} Flux-Aufnahmen, der gesamte Inhalt des Eingabe-Images</value>
     </data>
     <data name="Conversion_loss_all_contents" xml:space="preserve">
-        <value>Der gesamte Inhalt des Images, das Ausgabeformat kann weder seine Sektoren noch seine Flux-Aufnahmen speichern</value>
+        <value>Der gesamte Inhalt des Images, das Ausgabeformat kann weder seine Sektoren noch seine Flux-Aufnahmen noch seine Bitströme speichern</value>
     </data>
     <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
         <value>[olive]Ausgabeformat kann keine Sektoren speichern, nur Flux-Aufnahmen werden konvertiert.[/]</value>
@@ -6779,5 +6779,44 @@ Möchten Sie fortfahren?</value>
     </data>
     <data name="Read_write_bitstream_image_formats_0" xml:space="preserve">
         <value>[bold][blue]Bitstrom-Abbildformate zum Lesen und Schreiben ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_only_contents" xml:space="preserve">
+        <value>{0} Bitströme, der gesamte Inhalt des Eingabe-Images</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams" xml:space="preserve">
+        <value>{0} Bitströme</value>
+    </data>
+    <data name="Conversion_loss_weak_masks_of_0_bitstreams" xml:space="preserve">
+        <value>Die Masken schwacher Bits von {0} Bitströmen</value>
+    </data>
+    <data name="Conversion_loss_cell_times_of_0_bitstreams" xml:space="preserve">
+        <value>Die wechselnden Zellenzeiten von {0} Bitströmen</value>
+    </data>
+    <data name="Conversion_loss_sources_of_0_bitstreams" xml:space="preserve">
+        <value>Aus welchen Flux-Aufnahmen {0} Bitströme stammen</value>
+    </data>
+    <data name="Conversion_loss_provenance_of_0_bitstreams" xml:space="preserve">
+        <value>Wie {0} Bitströme erstellt wurden</value>
+    </data>
+    <data name="Conversion_loss_write_splices_of_0_bitstreams" xml:space="preserve">
+        <value>Die Schreibnahtstellen von {0} Bitströmen</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_of_half_or_quarter_tracks" xml:space="preserve">
+        <value>{0} Bitströme von halben oder Viertelspuren</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_with_sector_holes" xml:space="preserve">
+        <value>{0} Bitströme hartsektorierter Spuren</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_without_index" xml:space="preserve">
+        <value>{0} Bitströme von Spuren ohne Index</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_converted" xml:space="preserve">
+        <value>[olive]Ausgabeformat kann keine Sektoren speichern, nur Flux-Aufnahmen und Bitströme werden konvertiert.[/]</value>
+    </data>
+    <data name="Converting_bitstream_of_track_0_head_1" xml:space="preserve">
+        <value>Bitstrom von Spur {0} Kopf {1} wird konvertiert</value>
+    </data>
+    <data name="Could_not_convert_bitstream_of_track_0_head_1_2" xml:space="preserve">
+        <value>Der Bitstrom von Spur {0} Kopf {1} konnte nicht konvertiert werden: {2}</value>
     </data>
 </root>
