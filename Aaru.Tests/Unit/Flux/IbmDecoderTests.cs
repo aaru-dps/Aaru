@@ -133,9 +133,11 @@ public class IbmDecoderTests
         for(int s = 1; s <= 9; s++)
         {
             writer.Byte(0x4E, mfm ? 40 : 26);
-            writer.Byte(0x00, mfm ? 12 : 6);
 
-            if(s == 9) writer.Byte(0x4E, (cells - wrapCells - writer.Position) / 16);
+            // The gap before the last sector is longer; the sync bytes are always right before the mark
+            if(s == 9) writer.Byte(0x4E, (cells - wrapCells - writer.Position) / 16 - (mfm ? 12 : 6));
+
+            writer.Byte(0x00, mfm ? 12 : 6);
 
             ids[s - 1] = writer.Position;
 

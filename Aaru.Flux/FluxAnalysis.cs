@@ -54,14 +54,28 @@ public enum EncodingFamily
 /// <summary>A peak of the histogram of intervals</summary>
 public readonly record struct IntervalPeak(double Position, int Count);
 
+/// <summary>An encoding family and cell time that explain the intervals of a track, and how well</summary>
+public readonly record struct FamilyHypothesis(EncodingFamily Family, double CellTime, double Fit);
+
 /// <summary>What the histogram of a track's intervals says</summary>
+/// <param name="Family">Most likely encoding family</param>
+/// <param name="CellTime">Its cell time, in nanoseconds</param>
+/// <param name="BandFit">Share of the intervals within a fifth of a cell of a run of that family</param>
+/// <param name="Peaks">Peaks of the histogram</param>
+/// <param name="Rpm">Rotation speed</param>
+/// <param name="TransitionsPerRevolution">Flux transitions per revolution</param>
+/// <param name="Hypotheses">
+///     Every family and cell time that explains most intervals, best first. Some look alike (an MFM track of zeros is FM
+///     at twice the cell time): the decoders tell which is right.
+/// </param>
 public readonly record struct FluxStatistics(
-    EncodingFamily Family,
-    double         CellTime,
-    double         BandFit,
-    IntervalPeak[] Peaks,
-    double         Rpm,
-    int            TransitionsPerRevolution);
+    EncodingFamily     Family,
+    double             CellTime,
+    double             BandFit,
+    IntervalPeak[]     Peaks,
+    double             Rpm,
+    int                TransitionsPerRevolution,
+    FamilyHypothesis[] Hypotheses);
 
 /// <summary>Finds the cell time and encoding family of flux from the histogram of its intervals</summary>
 public static class FluxAnalysis
@@ -78,10 +92,11 @@ public static class FluxAnalysis
     /// <returns>Statistics</returns>
     public static FluxStatistics Analyze(IReadOnlyList<Revolution> revolutions)
     {
-        if(revolutions is null || revolutions.Count == 0) return new FluxStatistics(EncodingFamily.None, 0, 0, [], 0, 0);
+        if(revolutions is null || revolutions.Count == 0)
+            return new FluxStatistics(EncodingFamily.None, 0, 0, [], 0, 0, []);
 
-        int[] histogram = new int[(int)(LONGEST / BIN)];
-        int   total     = 0;
+        int[]        histogram = new int[(int)(LONGEST / BIN)];
+        List<double> intervals = [];
 
         foreach(Revolution revolution in revolutions)
         {
@@ -92,25 +107,34 @@ public static class FluxAnalysis
                 if(bin < 0 || bin >= histogram.Length) continue;
 
                 histogram[bin]++;
-                total++;
+                intervals.Add(interval);
             }
         }
 
         double rpm = 60e9 / revolutions.Average(static r => r.Duration);
         int    tpr = (int)Math.Round(revolutions.Average(static r => r.Transitions.Length));
 
-        IntervalPeak[] peaks = FindPeaks(histogram, total);
+        IntervalPeak[]     peaks      = FindPeaks(histogram, intervals.Count);
+        FamilyHypothesis[] hypotheses = Hypotheses(peaks, histogram, intervals.Count);
 
-        (EncodingFamily family, double cell) = Classify(peaks);
+        if(hypotheses.Length == 0)
+            return new FluxStatistics(peaks.Length == 0 ? EncodingFamily.None : EncodingFamily.Unknown,
+                                      peaks.Length == 0 ? 0 : peaks[0].Position,
+                                      0,
+                                      peaks,
+                                      rpm,
+                                      tpr,
+                                      []);
 
-        double fit = family is EncodingFamily.None or EncodingFamily.Unknown
-                         ? 0
-                         : BandFit(revolutions, cell, family);
+        FamilyHypothesis best = hypotheses[0];
 
-        return new FluxStatistics(family, cell, fit, peaks, rpm, tpr);
+        return new FluxStatistics(best.Family, best.CellTime, best.Fit, peaks, rpm, tpr, hypotheses);
     }
 
-    /// <summary>Peaks of a histogram: local maxima over a small window holding enough of the intervals</summary>
+    /// <summary>
+    ///     Peaks of the histogram: bins that are the highest within 15% of their position and hold a fair share of the
+    ///     intervals. Each peak counts the intervals within 12% of it.
+    /// </summary>
     static IntervalPeak[] FindPeaks(int[] histogram, int total)
     {
         if(total == 0) return [];
@@ -127,20 +151,24 @@ public static class FluxAnalysis
             smooth[i] = sum;
         }
 
-        List<IntervalPeak> peaks = [];
+        double             tallest = smooth.Max();
+        List<IntervalPeak> peaks   = [];
 
-        for(int i = 1; i < smooth.Length - 1; i++)
+        for(int i = 1; i < smooth.Length; i++)
         {
-            if(smooth[i] < smooth[i - 1] || smooth[i] <= smooth[i + 1]) continue;
+            if(smooth[i] < tallest * 0.03) continue;
 
-            // The intervals around the maximum, to the half height on each side
-            double half = smooth[i] / 2;
-            int    lo   = i;
-            int    hi   = i;
+            int  reach   = Math.Max(3, (int)(i * 0.15));
+            bool highest = true;
 
-            while(lo > 0                   && smooth[lo - 1] >= half) lo--;
-            while(hi < smooth.Length - 1   && smooth[hi + 1] >= half) hi++;
+            for(int j = Math.Max(0, i - reach); j <= Math.Min(smooth.Length - 1, i + reach) && highest; j++)
+                if(smooth[j] > smooth[i] || smooth[j] == smooth[i] && j < i)
+                    highest = false;
 
+            if(!highest) continue;
+
+            int    lo       = Math.Max(0, (int)(i * 0.88));
+            int    hi       = Math.Min(histogram.Length - 1, (int)Math.Ceiling(i * 1.12));
             int    count    = 0;
             double weighted = 0;
 
@@ -152,77 +180,107 @@ public static class FluxAnalysis
 
             if(count < total * MIN_PEAK_SHARE || count == 0) continue;
 
-            // A plateau gives one peak
-            if(peaks.Count > 0 && Math.Abs(peaks[^1].Position - weighted / count) < 3 * BIN) continue;
-
             peaks.Add(new IntervalPeak(weighted / count, count));
         }
 
         return peaks.ToArray();
     }
 
-    /// <summary>Tells the encoding family from the ratios of the peaks, and its cell time</summary>
-    static (EncodingFamily family, double cell) Classify(IntervalPeak[] peaks)
+    /// <summary>Runs of each family, in cells</summary>
+    static readonly (EncodingFamily family, int[] runs)[] _families =
+    [
+        (EncodingFamily.Fm, [1, 2]), (EncodingFamily.Mfm, [2, 3, 4]), (EncodingFamily.Gcr, [1, 2, 3])
+    ];
+
+    /// <summary>
+    ///     Every family and cell time that explains at least 80% of the intervals: the cell times tried are each peak
+    ///     divided by each run of the family, refined to the intervals that fit them
+    /// </summary>
+    static FamilyHypothesis[] Hypotheses(IntervalPeak[] peaks, int[] histogram, int total)
     {
-        if(peaks.Length == 0) return (EncodingFamily.None, 0);
+        List<FamilyHypothesis> found = [];
 
-        // The structure is in the strongest peaks
-        IntervalPeak[] strong = peaks.OrderByDescending(static p => p.Count)
-                                     .Take(4)
-                                     .OrderBy(static p => p.Position)
-                                     .ToArray();
+        if(total == 0) return [];
 
-        double first = strong[0].Position;
-
-        if(strong.Length == 1) return (EncodingFamily.Unknown, first);
-
-        double[] ratios = strong.Select(p => p.Position / first).ToArray();
-
-        static bool Near(double value, double target) => Math.Abs(value - target) < 0.12 * target;
-
-        bool HasRatio(double r) => ratios.Any(x => Near(x, r));
-
-        // MFM: 2, 3 and 4 cells, 1 : 1.5 : 2
-        if(HasRatio(1.5) && HasRatio(2) && ratios.All(r => Near(r, 1) || Near(r, 1.5) || Near(r, 2)))
-            return (EncodingFamily.Mfm, first / 2);
-
-        // GCR: 1, 2 and 3 cells
-        if(HasRatio(2) && HasRatio(3) && ratios.All(r => Near(r, 1) || Near(r, 2) || Near(r, 3)))
-            return (EncodingFamily.Gcr, first);
-
-        // FM: 1 and 2 cells; also MFM tracks of one byte repeated (gaps, zeros), which have only 2 and 4 cells. The
-        // decoders tell them apart.
-        if(HasRatio(2) && ratios.All(r => Near(r, 1) || Near(r, 2))) return (EncodingFamily.Fm, first);
-
-        return (EncodingFamily.Unknown, first);
-    }
-
-    /// <summary>Share of the intervals that are within a quarter cell of a whole number of cells</summary>
-    static double BandFit(IReadOnlyList<Revolution> revolutions, double cell, EncodingFamily family)
-    {
-        int maxCells = family switch
-                       {
-                           EncodingFamily.Fm  => 2,
-                           EncodingFamily.Mfm => 4,
-                           EncodingFamily.Gcr => 3,
-                           _                  => 8
-                       };
-
-        int fit   = 0;
-        int total = 0;
-
-        foreach(Revolution revolution in revolutions)
+        foreach((EncodingFamily family, int[] runs) in _families)
         {
-            foreach(double interval in revolution.Intervals.Skip(1))
+            foreach(IntervalPeak peak in peaks)
             {
-                total++;
-                double cells = interval / cell;
-                double whole = Math.Round(cells);
+                foreach(int run in runs)
+                {
+                    double cell = Refine(peak.Position / run, runs, histogram);
+                    double fit  = Fit(cell, runs, histogram, total);
 
-                if(whole >= 1 && whole <= maxCells && Math.Abs(cells - whole) < 0.25) fit++;
+                    // Every run of the family must be there, or a family with fewer runs explains the same track
+                    if(fit < 0.8 || !runs.All(r => Share(cell * r, histogram, total) > 0.005)) continue;
+
+                    if(found.Any(h => h.Family == family && Math.Abs(h.CellTime - cell) < cell * 0.05)) continue;
+
+                    found.Add(new FamilyHypothesis(family, cell, fit));
+                }
             }
         }
 
-        return total == 0 ? 0 : (double)fit / total;
+        return found.OrderByDescending(static h => h.Fit).ToArray();
+    }
+
+    /// <summary>Cell time that best fits the intervals near whole runs of a family, from a first guess</summary>
+    static double Refine(double cell, int[] runs, int[] histogram)
+    {
+        for(int round = 0; round < 3; round++)
+        {
+            double cells = 0;
+            double time  = 0;
+
+            for(int b = 0; b < histogram.Length; b++)
+            {
+                if(histogram[b] == 0) continue;
+
+                double interval = (b + 0.5) * BIN;
+                double units    = interval / cell;
+                int    run      = (int)Math.Round(units);
+
+                if(Array.IndexOf(runs, run) < 0 || Math.Abs(units - run) > 0.2) continue;
+
+                cells += histogram[b] * run;
+                time  += histogram[b] * interval;
+            }
+
+            if(cells == 0) break;
+
+            cell = time / cells;
+        }
+
+        return cell;
+    }
+
+    /// <summary>Share of the intervals within a fifth of a cell of a run of the family</summary>
+    static double Fit(double cell, int[] runs, int[] histogram, int total)
+    {
+        if(cell <= 0) return 0;
+
+        int fit = 0;
+
+        for(int b = 0; b < histogram.Length; b++)
+        {
+            double units = (b + 0.5) * BIN / cell;
+            int    run   = (int)Math.Round(units);
+
+            if(Array.IndexOf(runs, run) >= 0 && Math.Abs(units - run) < 0.2) fit += histogram[b];
+        }
+
+        return (double)fit / total;
+    }
+
+    /// <summary>Share of the intervals within 12% of a length</summary>
+    static double Share(double length, int[] histogram, int total)
+    {
+        int lo    = Math.Max(0, (int)(length * 0.88 / BIN));
+        int hi    = Math.Min(histogram.Length - 1, (int)(length * 1.12 / BIN));
+        int count = 0;
+
+        for(int b = lo; b <= hi; b++) count += histogram[b];
+
+        return (double)count / total;
     }
 }

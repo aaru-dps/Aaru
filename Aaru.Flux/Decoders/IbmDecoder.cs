@@ -383,6 +383,9 @@ public sealed class IbmFmDecoder : IbmDecoder
         return (ushort)word;
     }
 
+    /// <summary>A sync byte: 00 with all its clock cells, which every address mark follows</summary>
+    static readonly ushort _sync = Cells(0x00, 0xFF);
+
     static readonly ushort _idMark      = Cells(ID_MARK, 0xC7);
     static readonly ushort _dataMark    = Cells(DATA_MARK, 0xC7);
     static readonly ushort _deletedMark = Cells(DELETED_DATA_MARK, 0xC7);
@@ -390,20 +393,24 @@ public sealed class IbmFmDecoder : IbmDecoder
     /// <inheritdoc />
     protected override IEnumerable<(long sync, long mark, byte value, byte[] crcPrefix)> FindMarks(Flux.Decoders.Cells cells)
     {
-        long   end      = cells.Length + (16384 + 64) * 16L;
-        ushort register = 0;
-        long   skipTo   = 0;
+        // The last 32 cells read: a sync byte, then the mark
+        long end      = cells.Length + (16384 + 64) * 16L;
+        uint register = 0;
+        long skipTo   = 0;
 
         for(long c = 0; c < end; c++)
         {
-            register = (ushort)(register << 1 | (cells[c] ? 1 : 0));
+            register = register << 1 | (cells[c] ? 1u : 0);
 
             // The 16 cells ending here start at c - 15
             long start = c - 15;
 
             if(start < skipTo || start < 0) continue;
 
-            ushort word = register;
+            // Random data looks like a mark now and then; a mark after a sync byte does not happen by chance
+            if((ushort)(register >> 16) != _sync) continue;
+
+            ushort word = (ushort)register;
             byte   mark;
 
             if(word == _idMark)
