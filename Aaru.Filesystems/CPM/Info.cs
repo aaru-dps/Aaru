@@ -743,7 +743,7 @@ public sealed partial class CPM
                                         sideId    = 0,
                                         sectorIds = new int[9]
                                     },
-                                    order = "CYLINDERS",
+                                    order = "SIDES",
                                     side2 = new Side
                                     {
                                         sideId    = 1,
@@ -805,7 +805,7 @@ public sealed partial class CPM
                                         sideId    = 0,
                                         sectorIds = new int[15]
                                     },
-                                    order = "CYLINDERS",
+                                    order = "SIDES",
                                     side2 = new Side
                                     {
                                         sideId    = 1,
@@ -867,7 +867,7 @@ public sealed partial class CPM
                                         sideId    = 0,
                                         sectorIds = new int[18]
                                     },
-                                    order = "CYLINDERS",
+                                    order = "SIDES",
                                     side2 = new Side
                                     {
                                         sideId    = 1,

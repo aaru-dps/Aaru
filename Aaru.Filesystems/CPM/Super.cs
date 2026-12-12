@@ -86,10 +86,7 @@ public sealed partial class CPM
 
             ErrorNumber errno = ReadLogicalSector(_device, partition, _workingDefinition, p, out byte[] readSector);
 
-            // A sector the floppy does not have reads as empty, as the images missing it do
-            if(errno == ErrorNumber.SectorNotFound && FloppyLayoutOf(_device, partition) is not null)
-                readSector = new byte[_workingDefinition.bytesPerSector];
-            else if(errno != ErrorNumber.NoError) return errno;
+            if(errno != ErrorNumber.NoError) return errno;
 
             if(_workingDefinition.complement)
                 for(var b = 0; b < readSector.Length; b++)

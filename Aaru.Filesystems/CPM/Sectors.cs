@@ -164,12 +164,28 @@ public sealed partial class CPM
         return true;
     }
 
-    /// <summary>If an image gives the physical tracks and sector IDs of a floppy, as CP/M disks are best read</summary>
+    /// <summary>
+    ///     If an image gives the physical tracks and sector IDs of a floppy, as CP/M disks are best read. Images that
+    ///     store their sectors by address have sector IDs made up from their geometry, on tracks in logical order that
+    ///     their mappings cover whole: they say nothing a sector address does not. Apple II disks are read by address
+    ///     too, as their definitions number the sectors the image plugin has already put in order.
+    /// </summary>
     /// <param name="imagePlugin">Image</param>
     /// <param name="partition">Partition, the whole disk for floppies</param>
     /// <returns>The floppy image, or <c>null</c> to read by sector address</returns>
-    static IFloppyImage FloppyLayoutOf(IMediaImage imagePlugin, Partition partition) =>
-        imagePlugin is IFloppyImage { FloppyTracks.Count: > 0 } floppy && partition.Start == 0 ? floppy : null;
+    static IFloppyImage FloppyLayoutOf(IMediaImage imagePlugin, Partition partition)
+    {
+        if(imagePlugin is not IFloppyImage { FloppyTracks.Count: > 0 } floppy || partition.Start != 0) return null;
+
+        const FloppyTrackFlags generated = FloppyTrackFlags.LogicalOrder | FloppyTrackFlags.Mapped;
+
+        bool physical = floppy.FloppyTracks.Any(static t => t.SectorCount > 0 && (t.Flags & generated) != generated);
+
+        bool apple = floppy.FloppyTracks.Any(static t => t.Encoding is FloppyEncoding.AppleGcr53
+                                                                    or FloppyEncoding.AppleGcr62);
+
+        return physical && !apple ? floppy : null;
+    }
 
     /// <summary>
     ///     Reads a CP/M logical sector: from the physical track and sector ID the definition gives it when the image has
@@ -200,7 +216,14 @@ public sealed partial class CPM
 
         ErrorNumber errno = floppy.FindFloppySector(head, cylinder, 0, (ushort)sectorId, 0, out uint slot);
 
-        return errno != ErrorNumber.NoError ? errno : floppy.ReadFloppySector(head, cylinder, 0, slot, out data, out _);
+        if(errno == ErrorNumber.NoError) errno = floppy.ReadFloppySector(head, cylinder, 0, slot, out data, out _);
+
+        // A sector the floppy does not have, or whose data was not imaged, reads as empty, as it does by address
+        if(errno is not (ErrorNumber.SectorNotFound or ErrorNumber.NoData)) return errno;
+
+        data = new byte[def.bytesPerSector];
+
+        return ErrorNumber.NoError;
     }
 
     /// <summary>
