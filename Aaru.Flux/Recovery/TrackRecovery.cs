@@ -138,8 +138,9 @@ public sealed class TrackRecoveryResult
     public List<string> Failed { get; init; } = [];
 
     /// <summary>
-    ///     Fields whose data would run, past the index, over a field read right at the start of the track: written over,
-    ///     no read can have their end. Neither recovered nor failed.
+    ///     Fields whose data would run, past the index, over a field read right at the start of the track, or over their
+    ///     own start, as a sector longer than the track does: written over, no read can have their end. Neither recovered
+    ///     nor failed; they may be weak too, where their flux is unstable.
     /// </summary>
     public List<string> Overwritten { get; init; } = [];
 
@@ -346,6 +347,10 @@ public static class TrackRecovery
         HashSet<string> valid = [];
         HashSet<string> twins = [];
 
+        // Fields written over, and where the loop's reads of each differ
+        HashSet<string>                           overwritten = [];
+        Dictionary<string, (int first, int last)> unstable    = [];
+
         void Account()
         {
             twins = KeyTwins(attempts);
@@ -379,16 +384,27 @@ public static class TrackRecovery
                                                    .OrderBy(static f => f.FirstCell)
                                                    .ToList();
 
-            HashSet<string> goodKeys = good.Select(static f => f.Key).ToHashSet();
+            // What this revolution needs: the fields it does not read right, but those written over, of which only where
+            // the reads differ is decided again, to tell whether their flux is weak there
+            List<string> needed = seen.Where(k => !right.Contains(k) && !overwritten.Contains(k)).ToList();
 
-            if(seen.All(goodKeys.Contains) && seen.Count >= expectedFields) return null;
+            List<(long from, long to)> spans = equalizer.Fields.Where(f => unstable.ContainsKey(f.Key))
+                                                        .Select(f => (f.DataCell +
+                                                                      (long)unstable[f.Key].first * f.ByteCells -
+                                                                      MARGIN_BEFORE,
+                                                                      f.DataCell +
+                                                                      (long)(unstable[f.Key].last + 1) * f.ByteCells +
+                                                                      MARGIN_AFTER))
+                                                        .ToList();
+
+            if(needed.Count == 0 && seen.Count >= expectedFields && spans.Count == 0) return null;
 
             (double[,] shift, double sigma) = SequenceDetector.Learn(intervals, equalizer.Counts, cell, code);
             SequenceDetector detector = new(code, cell, shift, sigma);
 
             // Nothing read right on this revolution: all of it, from the index, and past it as far as half a turn, for a
             // field written across it; past that is the next turn of the same
-            if(good.Count == 0)
+            if(good.Count == 0 && (needed.Count > 0 || seen.Count < expectedFields))
             {
                 double limit = revolutions[r].Duration * 1.5 - revolutions[r].ExtendedOrigin;
                 double spent = 0;
@@ -416,8 +432,11 @@ public static class TrackRecovery
             }
 
             List<(int start, int end)> stretches = [];
+            List<(long first, long last)> ranges = [.. spans];
 
-            void Add(long first, long last)
+            void Add(long first, long last) => ranges.Add((first, last));
+
+            void Stretch(long first, long last)
             {
                 if(last <= first) return;
 
@@ -432,12 +451,16 @@ public static class TrackRecovery
                     stretches.Add((start, end));
             }
 
-            // The fields this revolution does not read right, where the equalizer places them
-            List<RecoverableField> placed = equalizer.Fields.Where(f => !right.Contains(f.Key))
+            // The fields this revolution needs, where the equalizer places them
+            List<RecoverableField> placed = equalizer.Fields.Where(f => needed.Contains(f.Key))
                                                      .OrderBy(static f => f.FirstCell)
                                                      .ToList();
 
-            if(seen.Count >= expectedFields && seen.Where(k => !right.Contains(k)).All(k => placed.Any(f => f.Key == k)))
+            if(needed.Count == 0 && seen.Count >= expectedFields)
+            {
+                // Only where fields written over read differently
+            }
+            else if(seen.Count >= expectedFields && needed.All(k => placed.Any(f => f.Key == k)))
             {
                 // All placed: around each of them, from a margin before it for the timing to settle
                 foreach(RecoverableField f in placed)
@@ -460,6 +483,8 @@ public static class TrackRecovery
                 // before it, and what is after it is the next turn of what was already read
                 Add(from, Math.Min(at, equalizer.Stream.Length + good[0].FirstCell));
             }
+
+            foreach((long first, long last) in ranges.OrderBy(static x => x.first)) Stretch(first, last);
 
             List<int>    spliced        = [];
             List<double> splicedAligned = [];
@@ -523,10 +548,8 @@ public static class TrackRecovery
                                                               .ToList(),
                                                       attempts[0].Stream.Length));
 
-        // Fields whose data would run, past the index, into a field read right at the start of the track: their end was
-        // written over when that field was, and no read can have it. They are not looked for any deeper.
-        HashSet<string> overwritten = [];
-
+        // Fields whose data would run, past the index, into a field read right at the start of the track, or into their
+        // own start: their end was written over, and no read can have it. They are not looked for any deeper.
         foreach(string key in seen.Where(k => !valid.Contains(k)))
         {
             List<(Attempt attempt, RecoverableField field)> reads = attempts.Where(static a => a.Tier == 'A')
@@ -539,6 +562,32 @@ public static class TrackRecovery
         }
 
         bool Missing() => valid.Count + overwritten.Count < Math.Max(seen.Count, expectedFields);
+
+        // Where the loop's reads of each field written over differ: only there are they decided again
+        foreach(string key in overwritten)
+        {
+            byte[][] reads = attempts.Where(static a => a.Tier == 'A')
+                                     .SelectMany(a => a.Fields.Where(f => f.Key == key).Take(1))
+                                     .Select(static f => f.Bytes)
+                                     .Where(b => b.Length > 0)
+                                     .ToArray();
+
+            if(reads.Length < WEAK_READS || reads.Any(b => b.Length != reads[0].Length)) continue;
+
+            int first = -1;
+            int last  = -1;
+
+            for(int j = 0; j < reads[0].Length; j++)
+            {
+                if(reads.All(b => b[j] == reads[0][j])) continue;
+
+                if(first < 0) first = j;
+
+                last = j;
+            }
+
+            if(first >= 0) unstable[key] = (first, last);
+        }
 
         // Every field read right on some revolution: done, as with any phase-locked loop. A field read right on one
         // revolution and wrong on another was read through noise; weak bits never read right (see DetectWeak).
@@ -574,7 +623,8 @@ public static class TrackRecovery
                                     .Select(static a => a.Revolution)
                                     .ToHashSet();
 
-        if(Missing())
+        // Where fields written over read differently, the deeper decoders tell whether their flux is weak there
+        if(Missing() || unstable.Count > 0)
         {
             RunAll(r =>
             {
@@ -589,7 +639,7 @@ public static class TrackRecovery
         }
 
         // Every revolution, while anything is missing: voting and repair need all the reads they can get
-        if(Missing() && options.SequenceDetection)
+        if((Missing() || unstable.Count > 0) && options.SequenceDetection)
         {
             Attempt[] equalized = attempts.Where(static a => a.Tier == 'B').ToArray();
 
@@ -606,7 +656,7 @@ public static class TrackRecovery
 
         Dictionary<string, WeakField> weak = [];
 
-        foreach(string key in seen.Where(k => !overwritten.Contains(k)))
+        foreach(string key in seen)
         {
             WeakField found = DetectWeak(key, attempts, best, seen, revolutions.Count);
 
@@ -685,7 +735,8 @@ public static class TrackRecovery
 
     /// <summary>
     ///     Whether a field's data would end, past the index, after the start of the first field of the same read that
-    ///     reads right: what should be there is that field instead
+    ///     reads right, or after its own start: what should be there is that field instead, or the field itself again,
+    ///     as with a sector longer than the track
     /// </summary>
     static bool OverrunsFirstField(Attempt attempt, RecoverableField field)
     {
@@ -693,9 +744,12 @@ public static class TrackRecovery
 
         if(end <= attempt.Stream.Length) return false;
 
-        RecoverableField[] right = attempt.Fields.Where(f => f.Valid && f.Key != field.Key).ToArray();
+        long first = attempt.Fields.Where(f => f.Valid && f.Key != field.Key)
+                            .Select(static f => f.FirstCell)
+                            .Append(field.FirstCell)
+                            .Min();
 
-        return right.Length > 0 && end > attempt.Stream.Length + right.Min(static f => f.FirstCell);
+        return end > attempt.Stream.Length + first;
     }
 
     /// <summary>How far apart, as a share of the track, two reads of a field may be and still be the same sector</summary>

@@ -573,6 +573,45 @@ public class TrackRecoveryTests
         result.WriteSplice.Should().BeNull();
     }
 
+    /// <summary>
+    ///     A track holding one 8 KiB sector, longer than the track: its data runs past the index over its own start, its
+    ///     check can never pass, and it is written over, not failed
+    /// </summary>
+    [Test]
+    public void Sector_longer_than_the_track_is_overwritten()
+    {
+        IbmDecoderTests.TrackWriter writer = new(true);
+
+        writer.Byte(0x4E, 40);
+        writer.Byte(0x00, 12);
+
+        byte[] id = [2, 1, 0xF7, 6];
+        writer.Mark(0xFE);
+        writer.Bytes(id);
+        ushort idCrc = writer.Crc(0xFE, id);
+        writer.Bytes([(byte)(idCrc >> 8), (byte)idCrc]);
+
+        writer.Byte(0x4E, 22);
+        writer.Byte(0x00, 12);
+        writer.Mark(0xFB);
+
+        // The track ends 6000 bytes into the 8192 of the data
+        writer.Bytes(IbmDecoderTests.Data(0xF7, 6000));
+
+        (byte[] bits, uint length) = writer.Finish(writer.Position);
+
+        bool Cell(int i) => (bits[i >> 3] & 0x80 >> (i & 7)) != 0;
+
+        TrackRecoveryResult result =
+            TrackRecovery.Recover([Flux(Cell, (int)length, 2000, 1), Flux(Cell, (int)length, 2000, 2),
+                                   Flux(Cell, (int)length, 2000, 3)],
+                                  Decoders,
+                                  new RecoveryOptions());
+
+        result.Overwritten.Should().Equal("2/1/247/6#0");
+        result.Failed.Should().BeEmpty();
+    }
+
     /// <summary>Cells from each transition to the next in a bitstream</summary>
     static List<int> CountRuns(CellStream stream)
     {
