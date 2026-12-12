@@ -371,9 +371,8 @@ public sealed partial class Cpcdsk
         _imageInfo.MediaType            = MediaType.CompactFloppy;
         _imageInfo.ReadableSectorTags.Add(SectorTagType.FloppyAddressMark);
 
-        _imageInfo.Cylinders       = header.tracks;
-        _imageInfo.Heads           = header.sides;
-        _imageInfo.SectorsPerTrack = _layout.Geometry.sectorsPerTrack;
+        // The geometry is that of the user sectors, not every track of the image
+        (_imageInfo.Cylinders, _imageInfo.Heads, _imageInfo.SectorsPerTrack) = _layout.Geometry;
 
         return ErrorNumber.NoError;
     }

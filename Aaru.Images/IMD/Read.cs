@@ -255,6 +255,9 @@ public sealed partial class Imd
                 break;
         }
 
+        // The geometry is that of the user sectors, not every track of the image
+        (_imageInfo.Cylinders, _imageInfo.Heads, _imageInfo.SectorsPerTrack) = _layout.Geometry;
+
         _imageInfo.MetadataMediaType = MetadataMediaType.BlockMedia;
 
         AaruLogging.Verbose(Localization.IMD_image_contains_a_disk_of_type_0, _imageInfo.MediaType);
