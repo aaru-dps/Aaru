@@ -13206,6 +13206,18 @@ namespace Aaru.Localization {
             }
         }
 
+        public static string Read_only_bitstream_image_formats_0 {
+            get {
+                return ResourceManager.GetString("Read_only_bitstream_image_formats_0", resourceCulture);
+            }
+        }
+
+        public static string Read_write_bitstream_image_formats_0 {
+            get {
+                return ResourceManager.GetString("Read_write_bitstream_image_formats_0", resourceCulture);
+            }
+        }
+
         public static string Read_write_floppy_image_formats_0 {
             get {
                 return ResourceManager.GetString("Read_write_floppy_image_formats_0", resourceCulture);

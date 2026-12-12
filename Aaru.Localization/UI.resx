@@ -6776,4 +6776,10 @@ Do you want to continue?</value>
     <data name="BitstreamConstruction_Joint" xml:space="preserve">
         <value>Decoded from several revolutions at once</value>
     </data>
+    <data name="Read_only_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Read-only bitstream image formats ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Read_write_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Read/write bitstream image formats ([teal]{0}[/]):[/][/]</value>
+    </data>
 </root>

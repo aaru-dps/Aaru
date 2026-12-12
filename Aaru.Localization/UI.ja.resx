@@ -6766,4 +6766,10 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="BitstreamConstruction_Joint" xml:space="preserve">
         <value>複数回転から同時に復号</value>
     </data>
+    <data name="Read_only_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]読み取り専用ビットストリームイメージ形式 ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Read_write_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]読み書き可能ビットストリームイメージ形式 ([teal]{0}[/]):[/][/]</value>
+    </data>
 </root>

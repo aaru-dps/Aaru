@@ -122,4 +122,16 @@ public interface IPluginRegister
     /// </summary>
     /// <param name="services">Service collection</param>
     void RegisterWritableFluxImagePlugins(IServiceCollection services);
+
+    /// <summary>
+    ///     Registers all bitstream image plugins in the provided service collection
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    void RegisterBitstreamImagePlugins(IServiceCollection services);
+
+    /// <summary>
+    ///     Registers all writable bitstream image plugins in the provided service collection
+    /// </summary>
+    /// <param name="services">Service collection</param>
+    void RegisterWritableBitstreamImagePlugins(IServiceCollection services);
 }

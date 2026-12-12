@@ -196,6 +196,19 @@ sealed class FormatsCommand : Command<FormatsCommand.Settings>
 
         WriteImageTable(UI.Read_write_floppy_image_formats_0, writableFloppyImages, settings.Verbose);
 
+        List<IBitstreamImage> readOnlyBitstreamImages = plugins.BitstreamImages.Values
+                                                               .Where(static t => t is not null and
+                                                                                      not IWritableBitstreamImage)
+                                                               .ToList();
+
+        WriteImageTable(UI.Read_only_bitstream_image_formats_0, readOnlyBitstreamImages, settings.Verbose);
+
+        List<IWritableBitstreamImage> writableBitstreamImages = plugins.WritableBitstreamImages.Values
+                                                                       .Where(static t => t is not null)
+                                                                       .ToList();
+
+        WriteImageTable(UI.Read_write_bitstream_image_formats_0, writableBitstreamImages, settings.Verbose);
+
         SortedDictionary<string, IWritableFluxImage> writableFluxImages = plugins.WritableFluxImages;
 
         List<IFluxImage> readOnlyFluxImages = plugins.FluxImages.Where(t => !writableFluxImages.ContainsKey(t.Key))

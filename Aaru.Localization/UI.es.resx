@@ -6689,4 +6689,10 @@ Probadores:
     <data name="BitstreamConstruction_Joint" xml:space="preserve">
         <value>Decodificada de varias revoluciones a la vez</value>
     </data>
+    <data name="Read_only_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Formatos de imagen de flujo de bits de sólo lectura ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Read_write_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Formatos de imagen de flujo de bits de lectura y escritura ([teal]{0}[/]):[/][/]</value>
+    </data>
 </root>

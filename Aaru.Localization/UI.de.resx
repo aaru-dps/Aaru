@@ -6774,4 +6774,10 @@ Möchten Sie fortfahren?</value>
     <data name="BitstreamConstruction_Joint" xml:space="preserve">
         <value>Aus mehreren Umdrehungen zugleich dekodiert</value>
     </data>
+    <data name="Read_only_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Schreibgeschützte Bitstrom-Abbildformate ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Read_write_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Bitstrom-Abbildformate zum Lesen und Schreiben ([teal]{0}[/]):[/][/]</value>
+    </data>
 </root>

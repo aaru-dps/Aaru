@@ -6776,4 +6776,10 @@ Voulez-vous continuer ?</value>
     <data name="BitstreamConstruction_Joint" xml:space="preserve">
         <value>Décodée de plusieurs tours à la fois</value>
     </data>
+    <data name="Read_only_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Formats d'image de flux de bits en lecture seule ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Read_write_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Formats d'image de flux de bits en lecture/écriture ([teal]{0}[/]):[/][/]</value>
+    </data>
 </root>
