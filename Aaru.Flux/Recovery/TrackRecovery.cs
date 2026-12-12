@@ -137,6 +137,12 @@ public sealed class TrackRecoveryResult
     /// <summary>Fields seen but not recovered</summary>
     public List<string> Failed { get; init; } = [];
 
+    /// <summary>
+    ///     Fields whose data would run, past the index, over a field read right at the start of the track: written over,
+    ///     no read can have their end. Neither recovered nor failed.
+    /// </summary>
+    public List<string> Overwritten { get; init; } = [];
+
     /// <summary>Weak fields, by key: neither recovered nor failed, every read of them kept</summary>
     public Dictionary<string, WeakField> Weak { get; init; } = [];
 
@@ -490,7 +496,22 @@ public static class TrackRecovery
 
         Account();
 
-        bool Missing() => valid.Count < Math.Max(seen.Count, expectedFields);
+        // Fields whose data would run, past the index, into a field read right at the start of the track: their end was
+        // written over when that field was, and no read can have it. They are not looked for any deeper.
+        HashSet<string> overwritten = [];
+
+        foreach(string key in seen.Where(k => !valid.Contains(k)))
+        {
+            List<(Attempt attempt, RecoverableField field)> reads = attempts.Where(static a => a.Tier == 'A')
+                                                                            .SelectMany(a => a.Fields
+                                                                                .Where(f => f.Key == key)
+                                                                                .Select(f => (a, f)))
+                                                                            .ToList();
+
+            if(reads.Count > 0 && reads.All(x => OverrunsFirstField(x.attempt, x.field))) overwritten.Add(key);
+        }
+
+        bool Missing() => valid.Count + overwritten.Count < Math.Max(seen.Count, expectedFields);
 
         // Every field read right on some revolution: done, as with any phase-locked loop. A field read right on one
         // revolution and wrong on another was read through noise; weak bits never read right (see DetectWeak).
@@ -558,7 +579,7 @@ public static class TrackRecovery
 
         Dictionary<string, WeakField> weak = [];
 
-        foreach(string key in seen)
+        foreach(string key in seen.Where(k => !overwritten.Contains(k)))
         {
             WeakField found = DetectWeak(key, attempts, best, seen, revolutions.Count);
 
@@ -573,7 +594,9 @@ public static class TrackRecovery
                 fields.TryAdd(f.Key, new RecoveredField(f, f.Bytes, RecoveryMethod.Direct, 0, a.Revolution, a.Tier));
         }
 
-        List<string> failed = seen.Where(k => !fields.ContainsKey(k) && !weak.ContainsKey(k)).Order().ToList();
+        List<string> failed = seen.Where(k => !fields.ContainsKey(k) && !weak.ContainsKey(k) && !overwritten.Contains(k))
+                                  .Order()
+                                  .ToList();
 
         if(!options.NoReconstruction)
         {
@@ -592,19 +615,36 @@ public static class TrackRecovery
 
         return new TrackRecoveryResult
         {
-            Statistics = statistics,
-            Signal     = signal,
-            Decoder    = decoder,
-            CellTime   = cell,
-            Bitstream  = best.Stream,
-            Revolution = best.Revolution,
-            Tier       = best.Tier,
-            Fields     = fields,
-            Failed     = failed,
-            Weak       = weak,
-            WeakMask   = Mask(weak.Values, best),
-            Twins      = twins
+            Statistics  = statistics,
+            Signal      = signal,
+            Decoder     = decoder,
+            CellTime    = cell,
+            Bitstream   = best.Stream,
+            Revolution  = best.Revolution,
+            Tier        = best.Tier,
+            Fields      = fields,
+            Failed      = failed,
+            Weak        = weak,
+            WeakMask    = Mask(weak.Values, best),
+            Twins       = twins,
+            Overwritten = overwritten.Order().ToList()
         };
+    }
+
+
+    /// <summary>
+    ///     Whether a field's data would end, past the index, after the start of the first field of the same read that
+    ///     reads right: what should be there is that field instead
+    /// </summary>
+    static bool OverrunsFirstField(Attempt attempt, RecoverableField field)
+    {
+        long end = field.DataCell + (long)field.Bytes.Length * field.ByteCells;
+
+        if(end <= attempt.Stream.Length) return false;
+
+        RecoverableField[] right = attempt.Fields.Where(f => f.Valid && f.Key != field.Key).ToArray();
+
+        return right.Length > 0 && end > attempt.Stream.Length + right.Min(static f => f.FirstCell);
     }
 
     /// <summary>How far apart, as a share of the track, two reads of a field may be and still be the same sector</summary>

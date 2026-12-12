@@ -451,6 +451,63 @@ public class TrackRecoveryTests
         result.Fields.Should().HaveCount(9);
     }
 
+    /// <summary>
+    ///     A stray address field at the end of a track, whose data would run past the index over the first sector, written
+    ///     after it: the end of that data is not on the medium, and the field is written over, not failed
+    /// </summary>
+    [Test]
+    public void Field_whose_data_runs_over_the_first_sector_is_overwritten()
+    {
+        IbmDecoderTests.TrackWriter writer = new(true);
+
+        for(int s = 1; s <= 10; s++)
+        {
+            writer.Byte(0x4E, 40);
+            writer.Byte(0x00, 12);
+
+            // The tenth is the stray one, sector 247
+            byte   number = s == 10 ? (byte)247 : (byte)s;
+            byte[] id     = [2, 1, number, 2];
+            writer.Mark(0xFE);
+            writer.Bytes(id);
+            ushort idCrc = writer.Crc(0xFE, id);
+            writer.Bytes([(byte)(idCrc >> 8), (byte)idCrc]);
+
+            writer.Byte(0x4E, 22);
+            writer.Byte(0x00, 12);
+
+            byte[] data = IbmDecoderTests.Data(number, 512);
+            writer.Mark(0xFB);
+
+            // The track ends 200 bytes into the stray sector's data: the rest would be over the first sector
+            if(s == 10)
+            {
+                writer.Bytes(data[..200]);
+
+                break;
+            }
+
+            writer.Bytes(data);
+            ushort crc = writer.Crc(0xFB, data);
+            writer.Bytes([(byte)(crc >> 8), (byte)crc]);
+        }
+
+        (byte[] bits, uint length) = writer.Finish(writer.Position);
+
+        bool Cell(int i) => (bits[i >> 3] & 0x80 >> (i & 7)) != 0;
+
+        TrackRecoveryResult result =
+            TrackRecovery.Recover([Flux(Cell, (int)length, 2000, 1), Flux(Cell, (int)length, 2000, 2),
+                                   Flux(Cell, (int)length, 2000, 3)],
+                                  Decoders,
+                                  new RecoveryOptions());
+
+        result.Overwritten.Should().Equal("2/1/247/2#0");
+        result.Failed.Should().BeEmpty();
+        result.Weak.Should().BeEmpty();
+        result.Fields.Should().HaveCount(9);
+    }
+
     /// <summary>Cells from each transition to the next in a bitstream</summary>
     static List<int> CountRuns(CellStream stream)
     {
