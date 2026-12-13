@@ -106,4 +106,80 @@ public class Resume
     /// <summary>List of dump tries</summary>
     [XmlArrayItem("DumpTry")]
     public List<DumpHardware> Tries;
+    /// <summary>Where a floppy disk dumped as flux through a board is, <c>null</c> for any other dump</summary>
+    public FloppyResume Floppy;
+}
+
+/// <summary>
+///     Where a floppy disk dumped as flux is: the tracks read, those that could not be, and how it is read
+/// </summary>
+public class FloppyResume
+{
+    /// <summary>Physical tracks whose flux is in the image</summary>
+    [XmlArrayItem("Track")]
+    public List<TrackExtent> Dumped;
+    /// <summary>Physical tracks that could not be read, retried after the others when resumed</summary>
+    [XmlArrayItem("Track")]
+    public List<FloppyFailedTrack> Failed;
+    /// <summary>Last physical track tried, read or not: a resume starts there</summary>
+    public FloppyTrackPosition LastTried;
+    /// <summary>How the disk is read: a resume reads it the same way</summary>
+    public FloppyResumeParameters Parameters;
+}
+
+/// <summary>A physical track: head, track and subtrack</summary>
+public struct FloppyTrackPosition
+{
+    /// <summary>Head</summary>
+    public uint Head;
+    /// <summary>Physical track</summary>
+    public ushort Track;
+    /// <summary>Subtrack, for drives stepping in halves or quarters of a track; 0 for whole tracks</summary>
+    public byte SubTrack;
+}
+
+/// <summary>A physical track that could not be read</summary>
+public struct FloppyFailedTrack
+{
+    /// <summary>Head</summary>
+    public uint Head;
+    /// <summary>Physical track</summary>
+    public ushort Track;
+    /// <summary>Subtrack; 0 for whole tracks</summary>
+    public byte SubTrack;
+    /// <summary>Reads tried, over every dump try</summary>
+    public uint Tries;
+}
+
+/// <summary>How a floppy disk is read: as asked by the user, and as measured before dumping it</summary>
+public struct FloppyResumeParameters
+{
+    /// <summary>Drive, as the PC cable numbers them</summary>
+    public byte Unit;
+    /// <summary>First physical track asked for</summary>
+    public ushort FirstTrack;
+    /// <summary>Last physical track asked for</summary>
+    public ushort LastTrack;
+    /// <summary>Whether tracks past the last are dumped while they hold sectors of their own</summary>
+    public bool FindLastTrack;
+    /// <summary>Heads read, as asked for or as the disk was found recorded on</summary>
+    public byte Heads;
+    /// <summary>Positions read of each track: 1 whole tracks, 2 halves, 4 quarters</summary>
+    public byte SubTracks;
+    /// <summary>Revolutions captured of each track</summary>
+    public ushort Revolutions;
+    /// <summary>Whether the disk is recorded on every other track</summary>
+    public bool DoubleStep;
+    /// <summary>Level the density line is driven at</summary>
+    public bool DensityHigh;
+    /// <summary>Bits of each code of the packed flux encoding the board sends; 0 for its standard one</summary>
+    public byte PackingWidth;
+    /// <summary>Smallest interval, in sample ticks, of the packed flux encoding</summary>
+    public ushort PackingBase;
+    /// <summary>Rotation measured, in revolutions per minute</summary>
+    public double Rpm;
+    /// <summary>Data rate measured, in kbit/s</summary>
+    public double RateKbps;
+    /// <summary>Family of encodings the disk was found recorded in</summary>
+    public string Encoding;
 }
