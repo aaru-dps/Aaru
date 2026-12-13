@@ -266,6 +266,43 @@ public class TrackRecoveryTests
     }
 
     /// <summary>
+    ///     A sector no read gets right, each read wrong in a different byte: the byte-wise majority of the reads is right,
+    ///     but voting, which a wrong field can pass, is kept only when asked for
+    /// </summary>
+    [Test]
+    public void Voting_is_off_unless_asked_for()
+    {
+        (byte[] bits, uint length, _) = IbmDecoderTests.Track(true, 100_000);
+
+        RecoverableField field = new IbmMfmDecoder().Fields(bits, length).First(static f => f.Key.Contains("/3/"));
+
+        Revolution[] revolutions = new Revolution[3];
+
+        for(int r = 0; r < revolutions.Length; r++)
+        {
+            byte[] cells = (byte[])bits.Clone();
+            int    at    = 50 + r * 100;
+
+            WriteMfm(cells, field.DataCell + at * 16, [(byte)(IbmDecoderTests.Data(3, 512)[at] ^ 0x5A)]);
+
+            bool Cell(int i) => (cells[i >> 3] & 0x80 >> (i & 7)) != 0;
+
+            revolutions[r] = Flux(Cell, (int)length, 2000, r);
+        }
+
+        TrackRecoveryResult plain = TrackRecovery.Recover(revolutions, Decoders, new RecoveryOptions());
+
+        plain.Fields.Should().NotContainKey(field.Key);
+        plain.Failed.Should().Contain(field.Key);
+
+        TrackRecoveryResult voted =
+            TrackRecovery.Recover(revolutions, Decoders, new RecoveryOptions { Voting = true });
+
+        voted.Fields[field.Key].Method.Should().Be(RecoveryMethod.Voted);
+        voted.Fields[field.Key].Bytes.Take(512).Should().Equal(IbmDecoderTests.Data(3, 512));
+    }
+
+    /// <summary>
     ///     The index of a real track falls anywhere inside a cell, and a phase-locked loop takes some transitions to lock
     ///     on after it: the first cells of a revolution are not reliable. A field written across the index, read joining
     ///     the revolution's end to its own start, takes its bytes after the index from those cells. Read from the flux

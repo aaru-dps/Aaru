@@ -70,7 +70,11 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
         AaruLogging.Debug(MODULE_NAME, "--drive-manufacturer={0}", Markup.Escape(settings.DriveManufacturer ?? ""));
         AaruLogging.Debug(MODULE_NAME, "--drive-model={0}",        Markup.Escape(settings.DriveModel        ?? ""));
         AaruLogging.Debug(MODULE_NAME, "--drive-serial={0}",       Markup.Escape(settings.DriveSerialNumber ?? ""));
-        AaruLogging.Debug(MODULE_NAME, "--no-reconstruction={0}",  settings.NoReconstruction);
+        AaruLogging.Debug(MODULE_NAME, "--reconstruct={0}",        settings.Reconstruct);
+        AaruLogging.Debug(MODULE_NAME, "--voting={0}",             settings.Voting);
+        AaruLogging.Debug(MODULE_NAME, "--splice={0}",             settings.Splice);
+        AaruLogging.Debug(MODULE_NAME, "--repair={0}",             settings.Repair);
+        AaruLogging.Debug(MODULE_NAME, "--repair-weak-checks={0}", settings.RepairWeakChecks);
         AaruLogging.Debug(MODULE_NAME, "--risk-threshold={0}",     settings.RiskThreshold);
         AaruLogging.Debug(MODULE_NAME, "--input={0}",              Markup.Escape(settings.InputPath  ?? ""));
         AaruLogging.Debug(MODULE_NAME, "--output={0}",             Markup.Escape(settings.OutputPath ?? ""));
@@ -167,12 +171,12 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
 
         AaruLogging.WriteLine(UI.Output_image_format_0, outputFormat.Name);
 
+        // Techniques that can keep a wrong sector are off unless asked for
         RecoveryOptions recovery = new()
         {
-            NoReconstruction  = settings.NoReconstruction,
-            Voting            = !settings.NoVoting,
-            Splice            = !settings.NoSplice,
-            Repair            = !settings.NoRepair,
+            Voting            = settings.Reconstruct || settings.Voting,
+            Splice            = settings.Reconstruct || settings.Splice,
+            Repair            = settings.Reconstruct || settings.Repair || settings.RepairWeakChecks,
             RepairWeakChecks  = settings.RepairWeakChecks,
             SequenceDetection = !settings.NoSequenceDetection,
             RiskThreshold     = settings.RiskThreshold
@@ -267,22 +271,22 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
         [DefaultValue(null)]
         [CommandOption("--drive-serial")]
         public string DriveSerialNumber { get; init; }
-        [LocalizedDescription(nameof(UI.Decode_no_reconstruction_help))]
+        [LocalizedDescription(nameof(UI.Decode_reconstruct_help))]
         [DefaultValue(false)]
-        [CommandOption("--no-reconstruction")]
-        public bool NoReconstruction { get; init; }
-        [LocalizedDescription(nameof(UI.Decode_no_voting_help))]
+        [CommandOption("--reconstruct")]
+        public bool Reconstruct { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_voting_help))]
         [DefaultValue(false)]
-        [CommandOption("--no-voting")]
-        public bool NoVoting { get; init; }
-        [LocalizedDescription(nameof(UI.Decode_no_splice_help))]
+        [CommandOption("--voting")]
+        public bool Voting { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_splice_help))]
         [DefaultValue(false)]
-        [CommandOption("--no-splice")]
-        public bool NoSplice { get; init; }
-        [LocalizedDescription(nameof(UI.Decode_no_repair_help))]
+        [CommandOption("--splice")]
+        public bool Splice { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_repair_help))]
         [DefaultValue(false)]
-        [CommandOption("--no-repair")]
-        public bool NoRepair { get; init; }
+        [CommandOption("--repair")]
+        public bool Repair { get; init; }
         [LocalizedDescription(nameof(UI.Decode_repair_weak_checks_help))]
         [DefaultValue(false)]
         [CommandOption("--repair-weak-checks")]

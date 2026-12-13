@@ -6740,20 +6740,20 @@ Voulez-vous continuer ?</value>
     <data name="Decode_keep_bitstream_help" xml:space="preserve">
         <value>Écrire aussi les trains de bits de l'entrée.</value>
     </data>
-    <data name="Decode_no_reconstruction_help" xml:space="preserve">
-        <value>Lire uniquement ce que donne le disque : désactiver toute technique qui reconstruit des données.</value>
+    <data name="Decode_reconstruct_help" xml:space="preserve">
+        <value>Reconstruire les secteurs qu'aucune lecture ne donne juste, par vote, raccord et réparation. Désactivé sauf demande : un secteur reconstruit passe son contrôle mais peut encore être faux.</value>
     </data>
-    <data name="Decode_no_voting_help" xml:space="preserve">
-        <value>Ne pas voter les secteurs entre les révolutions.</value>
+    <data name="Decode_voting_help" xml:space="preserve">
+        <value>Voter les secteurs entre les révolutions. Mesuré, environ 1 secteur voté sur 40 000 est faux.</value>
     </data>
-    <data name="Decode_no_splice_help" xml:space="preserve">
-        <value>Ne pas raccorder des secteurs à partir de parties de plusieurs révolutions.</value>
+    <data name="Decode_splice_help" xml:space="preserve">
+        <value>Raccorder des secteurs à partir de parties de plusieurs révolutions. Trop peu ont été testés pour mesurer combien sont faux.</value>
     </data>
-    <data name="Decode_no_repair_help" xml:space="preserve">
-        <value>Ne pas réparer les secteurs à l'aide de leur contrôle.</value>
+    <data name="Decode_repair_help" xml:space="preserve">
+        <value>Réparer les secteurs à l'aide de leur contrôle. Mesuré, environ 1 secteur réparé sur 13 000 est faux.</value>
     </data>
     <data name="Decode_repair_weak_checks_help" xml:space="preserve">
-        <value>Réparer aussi les secteurs dont le contrôle est faible (sommes plutôt que CRC).</value>
+        <value>Réparer aussi les secteurs dont le contrôle est faible (sommes plutôt que CRC). Implique la réparation.</value>
     </data>
     <data name="Decode_no_sequence_detection_help" xml:space="preserve">
         <value>Ne pas utiliser la détection de séquence, plus rapide sur les disques endommagés.</value>
@@ -6766,6 +6766,15 @@ Voulez-vous continuer ?</value>
     </data>
     <data name="Decode_done" xml:space="preserve">
         <value>Décodage terminé.</value>
+    </data>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read" xml:space="preserve">
+        <value>Secteurs : {0} lus, {1} votés, {2} raccordés, {3} réparés, {4} non lus.</value>
+    </data>
+    <data name="Decode_0_sectors_not_read_reconstruction_off" xml:space="preserve">
+        <value>{0} secteurs n'ont pas pu être lus. Le vote, le raccord et la réparation sont désactivés sauf demande : ils peuvent en récupérer certains, au risque de garder des données fausses. Mesuré, environ 1 secteur voté sur 40 000 et 1 réparé sur 13 000 est faux ; trop peu de secteurs raccordés ont été testés pour le savoir.</value>
+    </data>
+    <data name="Decode_0_sectors_reconstructed_may_be_wrong" xml:space="preserve">
+        <value>{0} secteurs ont été reconstruits par vote, raccord ou réparation. Ils passent leur contrôle, mais certains peuvent être faux : mesuré, environ 1 secteur voté sur 40 000 et 1 réparé sur 13 000.</value>
     </data>
     <data name="Error_0_setting_metadata" xml:space="preserve">
         <value>Erreur {0} lors de la définition des informations de l'image.</value>

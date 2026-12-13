@@ -40,22 +40,31 @@ namespace Aaru.Flux.Recovery;
 
 /// <summary>
 ///     Switches of the recovery engine. Techniques that can make a wrong field look right (voting, splicing, repair)
-///     each have one, and the master switch turns them all off: only fields read as they are, with their check passing,
-///     are kept. Recovery design §7.1.
+///     each have one, all off unless asked for, and the master switch turns them all off: only fields read as they
+///     are, with their check passing, are kept. Recovery design §7.1.
 /// </summary>
 public sealed class RecoveryOptions
 {
     /// <summary>Only fields read as they are: no voting, splicing or repair</summary>
     public bool NoReconstruction { get; init; }
 
-    /// <summary>Byte-wise majority of the failed reads of a field, checked once</summary>
-    public bool Voting { get; init; } = true;
+    /// <summary>
+    ///     Byte-wise majority of the failed reads of a field, checked once. Off unless asked for: measured, about 1 kept
+    ///     field in 40,000 is wrong.
+    /// </summary>
+    public bool Voting { get; init; }
 
-    /// <summary>Trying the runner-up value of the bytes the reads disagree on</summary>
-    public bool Splice { get; init; } = true;
+    /// <summary>
+    ///     Trying the runner-up value of the bytes the reads disagree on. Off unless asked for: too few were kept in
+    ///     tests to measure how many are wrong.
+    /// </summary>
+    public bool Splice { get; init; }
 
-    /// <summary>Repairing fields by the most likely cell errors</summary>
-    public bool Repair { get; init; } = true;
+    /// <summary>
+    ///     Repairing fields by the most likely cell errors. Off unless asked for: measured, about 1 kept field in 13,000
+    ///     is wrong.
+    /// </summary>
+    public bool Repair { get; init; }
 
     /// <summary>Repair also fields whose check is an 8-bit checksum, which one wrong field in 256 passes</summary>
     public bool RepairWeakChecks { get; init; }

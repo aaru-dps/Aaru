@@ -34,6 +34,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
@@ -68,6 +69,7 @@ public sealed class Decode
     readonly string                     _driveModel;
     readonly string                     _driveSerial;
     volatile bool                       _aborted;
+    int                                 _direct, _voted, _spliced, _repaired, _notRead;
 
     /// <summary>A track decoded: what the engine made of it, as sectors and as a bitstream</summary>
     sealed record Decoded(
@@ -195,6 +197,8 @@ public sealed class Decode
         List<Decoded> tracks = HasFlux() ? FromFlux((IFluxImage)_input) : FromBitstreams((IBitstreamImage)_input);
 
         if(_aborted) return ErrorNumber.NoError;
+
+        if(HasFlux()) Report();
 
         // The address mappings, and the sectors they give, from the tracks decoded
         FloppyLayout layout = new();
@@ -331,6 +335,7 @@ public sealed class Decode
             }
 
             result = TrackRecovery.Recover(revolutions, decoders, _recovery, 0, previous);
+            Count(result);
 
             FloppyTrack floppy = FloppyTrackBuilder.Build(result, head, track, subTrack, revolutions);
 
@@ -399,7 +404,7 @@ public sealed class Decode
 
             decoded[g] = One(g, first, out _);
 
-            int count = System.Threading.Interlocked.Increment(ref done);
+            int count = Interlocked.Increment(ref done);
 
             UpdateProgress?.Invoke(string.Format(UI.Decoding_track_0_of_head_1, groups[g].Key.Track, groups[g].Key.Head),
                                    count, groups.Count);
@@ -408,6 +413,55 @@ public sealed class Decode
         EndProgress?.Invoke();
 
         return decoded.OrderBy(static d => d.Key).Select(static d => d.Value).ToList();
+    }
+
+    /// <summary>Counts how the sectors of a track were obtained, and those not read</summary>
+    void Count(TrackRecoveryResult result)
+    {
+        foreach(RecoveredField field in result.Fields.Values)
+        {
+            switch(field.Method)
+            {
+                case RecoveryMethod.Voted:
+                    Interlocked.Increment(ref _voted);
+
+                    break;
+                case RecoveryMethod.Spliced:
+                    Interlocked.Increment(ref _spliced);
+
+                    break;
+                case RecoveryMethod.Repaired:
+                    Interlocked.Increment(ref _repaired);
+
+                    break;
+                default:
+                    Interlocked.Increment(ref _direct);
+
+                    break;
+            }
+        }
+
+        Interlocked.Add(ref _notRead, result.Failed.Count);
+    }
+
+    /// <summary>
+    ///     Tells how the sectors were obtained; that reconstructed ones may be wrong, or, when sectors were not read and
+    ///     a technique that could recover them is off, that it can be asked for, and at what risk
+    /// </summary>
+    void Report()
+    {
+        UpdateStatus?.Invoke(string.Format(UI.Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read, _direct,
+                                           _voted, _spliced, _repaired, _notRead));
+
+        int reconstructed = _voted + _spliced + _repaired;
+
+        if(reconstructed > 0)
+            UpdateStatus?.Invoke(string.Format(UI.Decode_0_sectors_reconstructed_may_be_wrong, reconstructed));
+
+        bool allOn = !_recovery.NoReconstruction && _recovery.Voting && _recovery.Splice && _recovery.Repair;
+
+        if(_notRead > 0 && !allOn)
+            UpdateStatus?.Invoke(string.Format(UI.Decode_0_sectors_not_read_reconstruction_off, _notRead));
     }
 
     /// <summary>Decodes the bitstreams of the input into sectors with the bitstream decoders</summary>

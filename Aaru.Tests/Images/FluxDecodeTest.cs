@@ -68,8 +68,16 @@ public abstract class FluxDecodeTest : DecodeTest
                     .ToList();
 
         IRecoverableDecoder[] decoders = Decoders;
-        RecoveryOptions       options  = new() { ParallelRevolutions = false };
         object                gate     = new();
+
+        // Every technique, as the expectations were made with
+        RecoveryOptions options = new()
+        {
+            Voting              = true,
+            Splice              = true,
+            Repair              = true,
+            ParallelRevolutions = false
+        };
 
         (string line, List<byte[]> good) Track(int g, TrackRecoveryResult previous, out TrackRecoveryResult result)
         {

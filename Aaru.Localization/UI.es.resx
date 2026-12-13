@@ -6653,20 +6653,20 @@ Probadores:
     <data name="Decode_keep_bitstream_help" xml:space="preserve">
         <value>Escribir también los flujos de bits de la entrada.</value>
     </data>
-    <data name="Decode_no_reconstruction_help" xml:space="preserve">
-        <value>Leer solo lo que da el disco: desactivar toda técnica que reconstruya datos.</value>
+    <data name="Decode_reconstruct_help" xml:space="preserve">
+        <value>Reconstruir los sectores que ninguna lectura obtiene bien, por votación, empalme y reparación. Desactivado salvo que se pida: un sector reconstruido pasa su comprobación pero aún puede ser erróneo.</value>
     </data>
-    <data name="Decode_no_voting_help" xml:space="preserve">
-        <value>No votar sectores entre revoluciones.</value>
+    <data name="Decode_voting_help" xml:space="preserve">
+        <value>Votar sectores entre revoluciones. Medido, alrededor de 1 sector votado de cada 40.000 es erróneo.</value>
     </data>
-    <data name="Decode_no_splice_help" xml:space="preserve">
-        <value>No empalmar sectores a partir de partes de varias revoluciones.</value>
+    <data name="Decode_splice_help" xml:space="preserve">
+        <value>Empalmar sectores a partir de partes de varias revoluciones. Se probaron demasiado pocos para medir cuántos son erróneos.</value>
     </data>
-    <data name="Decode_no_repair_help" xml:space="preserve">
-        <value>No reparar sectores con su comprobación.</value>
+    <data name="Decode_repair_help" xml:space="preserve">
+        <value>Reparar sectores con su comprobación. Medido, alrededor de 1 sector reparado de cada 13.000 es erróneo.</value>
     </data>
     <data name="Decode_repair_weak_checks_help" xml:space="preserve">
-        <value>Reparar también sectores cuya comprobación es débil (sumas en lugar de CRC).</value>
+        <value>Reparar también sectores cuya comprobación es débil (sumas en lugar de CRC). Implica la reparación.</value>
     </data>
     <data name="Decode_no_sequence_detection_help" xml:space="preserve">
         <value>No usar detección de secuencias, más rápido en discos dañados.</value>
@@ -6679,6 +6679,15 @@ Probadores:
     </data>
     <data name="Decode_done" xml:space="preserve">
         <value>Decodificación terminada.</value>
+    </data>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read" xml:space="preserve">
+        <value>Sectores: {0} leídos, {1} votados, {2} empalmados, {3} reparados, {4} sin leer.</value>
+    </data>
+    <data name="Decode_0_sectors_not_read_reconstruction_off" xml:space="preserve">
+        <value>{0} sectores no se pudieron leer. La votación, el empalme y la reparación están desactivados salvo que se pidan: pueden recuperar algunos, con el riesgo de guardar datos erróneos. Medido, alrededor de 1 sector votado de cada 40.000 y 1 reparado de cada 13.000 es erróneo; se probaron demasiado pocos sectores empalmados para saberlo.</value>
+    </data>
+    <data name="Decode_0_sectors_reconstructed_may_be_wrong" xml:space="preserve">
+        <value>{0} sectores se reconstruyeron por votación, empalme o reparación. Pasan su comprobación, pero algunos pueden ser erróneos: medido, alrededor de 1 sector votado de cada 40.000 y 1 reparado de cada 13.000.</value>
     </data>
     <data name="Error_0_setting_metadata" xml:space="preserve">
         <value>Error {0} estableciendo la información de la imagen.</value>

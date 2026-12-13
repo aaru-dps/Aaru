@@ -6738,20 +6738,20 @@ Möchten Sie fortfahren?</value>
     <data name="Decode_keep_bitstream_help" xml:space="preserve">
         <value>Auch die Bitströme der Eingabe schreiben.</value>
     </data>
-    <data name="Decode_no_reconstruction_help" xml:space="preserve">
-        <value>Nur lesen, was der Datenträger liefert: alle Verfahren abschalten, die Daten rekonstruieren.</value>
+    <data name="Decode_reconstruct_help" xml:space="preserve">
+        <value>Sektoren, die kein Lesevorgang richtig liefert, durch Abstimmung, Zusammensetzen und Reparatur rekonstruieren. Nur auf Wunsch aktiv: ein rekonstruierter Sektor besteht seine Prüfung, kann aber trotzdem falsch sein.</value>
     </data>
-    <data name="Decode_no_voting_help" xml:space="preserve">
-        <value>Sektoren nicht über Umdrehungen hinweg abstimmen.</value>
+    <data name="Decode_voting_help" xml:space="preserve">
+        <value>Sektoren über Umdrehungen hinweg abstimmen. Gemessen ist etwa 1 von 40.000 abgestimmten Sektoren falsch.</value>
     </data>
-    <data name="Decode_no_splice_help" xml:space="preserve">
-        <value>Sektoren nicht aus Teilen mehrerer Umdrehungen zusammensetzen.</value>
+    <data name="Decode_splice_help" xml:space="preserve">
+        <value>Sektoren aus Teilen mehrerer Umdrehungen zusammensetzen. Zu wenige wurden getestet, um zu messen, wie viele falsch sind.</value>
     </data>
-    <data name="Decode_no_repair_help" xml:space="preserve">
-        <value>Sektoren nicht mit ihrer Prüfsumme reparieren.</value>
+    <data name="Decode_repair_help" xml:space="preserve">
+        <value>Sektoren mit ihrer Prüfsumme reparieren. Gemessen ist etwa 1 von 13.000 reparierten Sektoren falsch.</value>
     </data>
     <data name="Decode_repair_weak_checks_help" xml:space="preserve">
-        <value>Auch Sektoren mit schwacher Prüfung reparieren (Prüfsummen statt CRC).</value>
+        <value>Auch Sektoren mit schwacher Prüfung reparieren (Prüfsummen statt CRC). Schließt die Reparatur ein.</value>
     </data>
     <data name="Decode_no_sequence_detection_help" xml:space="preserve">
         <value>Keine Sequenzerkennung verwenden, schneller bei beschädigten Datenträgern.</value>
@@ -6764,6 +6764,15 @@ Möchten Sie fortfahren?</value>
     </data>
     <data name="Decode_done" xml:space="preserve">
         <value>Dekodierung abgeschlossen.</value>
+    </data>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read" xml:space="preserve">
+        <value>Sektoren: {0} gelesen, {1} abgestimmt, {2} zusammengesetzt, {3} repariert, {4} nicht gelesen.</value>
+    </data>
+    <data name="Decode_0_sectors_not_read_reconstruction_off" xml:space="preserve">
+        <value>{0} Sektoren konnten nicht gelesen werden. Abstimmung, Zusammensetzen und Reparatur sind nur auf Wunsch aktiv: sie können einige davon wiederherstellen, mit dem Risiko, falsche Daten zu behalten. Gemessen ist etwa 1 von 40.000 abgestimmten und 1 von 13.000 reparierten Sektoren falsch; zu wenige zusammengesetzte Sektoren wurden getestet, um es zu wissen.</value>
+    </data>
+    <data name="Decode_0_sectors_reconstructed_may_be_wrong" xml:space="preserve">
+        <value>{0} Sektoren wurden durch Abstimmung, Zusammensetzen oder Reparatur rekonstruiert. Sie bestehen ihre Prüfung, aber einige können falsch sein: gemessen etwa 1 von 40.000 abgestimmten und 1 von 13.000 reparierten Sektoren.</value>
     </data>
     <data name="Error_0_setting_metadata" xml:space="preserve">
         <value>Fehler {0} beim Setzen der Image-Informationen.</value>

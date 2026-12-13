@@ -13500,27 +13500,27 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Decode_no_reconstruction_help {
+        public static string Decode_reconstruct_help {
             get {
-                return ResourceManager.GetString("Decode_no_reconstruction_help", resourceCulture);
+                return ResourceManager.GetString("Decode_reconstruct_help", resourceCulture);
             }
         }
         
-        public static string Decode_no_voting_help {
+        public static string Decode_voting_help {
             get {
-                return ResourceManager.GetString("Decode_no_voting_help", resourceCulture);
+                return ResourceManager.GetString("Decode_voting_help", resourceCulture);
             }
         }
         
-        public static string Decode_no_splice_help {
+        public static string Decode_splice_help {
             get {
-                return ResourceManager.GetString("Decode_no_splice_help", resourceCulture);
+                return ResourceManager.GetString("Decode_splice_help", resourceCulture);
             }
         }
         
-        public static string Decode_no_repair_help {
+        public static string Decode_repair_help {
             get {
-                return ResourceManager.GetString("Decode_no_repair_help", resourceCulture);
+                return ResourceManager.GetString("Decode_repair_help", resourceCulture);
             }
         }
         
@@ -13551,6 +13551,24 @@ namespace Aaru.Localization {
         public static string Decode_done {
             get {
                 return ResourceManager.GetString("Decode_done", resourceCulture);
+            }
+        }
+        
+        public static string Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read {
+            get {
+                return ResourceManager.GetString("Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read", resourceCulture);
+            }
+        }
+        
+        public static string Decode_0_sectors_not_read_reconstruction_off {
+            get {
+                return ResourceManager.GetString("Decode_0_sectors_not_read_reconstruction_off", resourceCulture);
+            }
+        }
+        
+        public static string Decode_0_sectors_reconstructed_may_be_wrong {
+            get {
+                return ResourceManager.GetString("Decode_0_sectors_reconstructed_may_be_wrong", resourceCulture);
             }
         }
         
