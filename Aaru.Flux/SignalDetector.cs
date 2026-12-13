@@ -217,9 +217,12 @@ public static class SignalDetector
 
         if(to <= from) return (0, 0);
 
-        // A sample keeps the scan fast; the windows use every interval
+        // A sample keeps the scan fast; the windows use every interval. In 64 bits: an ED track turning slowly, read
+        // for several revolutions, has more intervals than i × length fits in 32
         double[] sample = intervals.Length > 8192
-                              ? Enumerable.Range(0, 8192).Select(i => intervals[i * intervals.Length / 8192]).ToArray()
+                              ? Enumerable.Range(0, 8192)
+                                          .Select(i => intervals[(int)((long)i * intervals.Length / 8192)])
+                                          .ToArray()
                               : intervals;
 
         double ratio = Math.Pow(to / from, 1.0 / (STEPS - 1));
