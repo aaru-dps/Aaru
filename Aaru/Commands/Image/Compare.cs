@@ -676,7 +676,6 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
         return (int)ErrorNumber.NoError;
     }
 
-    /// <summary>Compares the physical layouts of two floppy images, track by track and slot by slot</summary>
     /// <summary>Bytes of a sector's data on the medium, the fewer either image says; <c>null</c> if all are</summary>
     static int? OnMedium(Dictionary<ulong, int> image1, Dictionary<ulong, int> image2, ulong sector)
     {
@@ -690,6 +689,7 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
         return in2 ? bytes2 : null;
     }
 
+    /// <summary>Compares the physical layouts of two floppy images, track by track and slot by slot</summary>
     static void CompareFloppyLayout(IFloppyImage image1, IFloppyImage image2)
     {
         FloppyLayoutComparisonResult result = FloppyLayoutComparison.Compare(image1, image2);
