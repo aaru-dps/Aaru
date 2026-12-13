@@ -42,6 +42,7 @@
     <ProjectReference Include="..\Aaru.Helpers\Aaru.Helpers.csproj"/>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="..\firmware\maat\maat.bin" LogicalName="Aaru.Devices.KryoFlux.maat.bin"/>
     <EmbeddedResource Include="..\LICENSE.LGPL">
       <Link>LICENSE.LGPL</Link>
     </EmbeddedResource>
