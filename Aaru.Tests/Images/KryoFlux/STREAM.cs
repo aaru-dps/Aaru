@@ -52,7 +52,14 @@ public class STREAM : FluxDecodeTest
     ///     The sector image of md1sd_8_ibm3740_dfusax, from the same Internet Archive item, is incomplete: 1,993 of the
     ///     disk's 2,002 sectors, and what it holds of tracks 70 to 74 is not what is on them
     /// </remarks>
-    public override IEnumerable<string> InexactReferences => ["md1sd_8_ibm3740_dfusax"];
+    public override IEnumerable<string> InexactReferences =>
+    [
+        // Short of a full 8" disk: 1,993, 1,998 and 1,999 of its 2,002 sectors
+        "md1sd_8_ibm3740_dfusax", "md1sd_8_ibm3740_saxap", "md1sd_8_ibm3740_soucom",
+
+        // A single-sided reference of a double-sided disk
+        "md2sd_bbc_dfs_viglen"
+    ];
 
     /// <remarks>
     ///     gotek_DSKA0062 is left out: the Gotek gave no index for its ED image, so DTC stopped after a few kilobytes,
