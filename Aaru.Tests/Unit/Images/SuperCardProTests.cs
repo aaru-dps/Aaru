@@ -1,0 +1,157 @@
+﻿// /***************************************************************************
+// Aaru Data Preservation Suite
+// ----------------------------------------------------------------------------
+//
+// Filename       : SuperCardProTests.cs
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : Aaru unit testing.
+//
+// --[ License ] --------------------------------------------------------------
+//
+//     This program is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU General Public License as
+//     published by the Free Software Foundation, either version 3 of the
+//     License, or (at your option) any later version.
+//
+//     This program is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU General Public License for more details.
+//
+//     You should have received a copy of the GNU General Public License
+//     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+// ----------------------------------------------------------------------------
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Aaru.CommonTypes;
+using Aaru.CommonTypes.Enums;
+using Aaru.Core;
+using Aaru.Filters;
+using Aaru.Flux;
+using Aaru.Images;
+using FluentAssertions;
+using NUnit.Framework;
+
+namespace Aaru.Tests.Unit.Images;
+
+/// <summary>SuperCard Pro images built here from the specification, read and written by the plugin</summary>
+[TestFixture]
+[Category("Unit")]
+public class SuperCardProTests
+{
+    string _folder;
+
+    [SetUp]
+    public void SetUp()
+    {
+        PluginBase.Init();
+        _folder = Path.Combine(Path.GetTempPath(), "aaru-scp-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(_folder);
+    }
+
+    [TearDown]
+    public void TearDown() => Directory.Delete(_folder, true);
+
+    /// <summary>One revolution of a track: index time and the 16-bit cells, as the file stores them</summary>
+    sealed record Revolution(uint IndexTime, ushort[] Cells);
+
+    /// <summary>Builds an SCP file following the specification</summary>
+    /// <param name="type">Disk type (byte 0x04)</param>
+    /// <param name="flags">Flags (byte 0x08)</param>
+    /// <param name="heads">Heads (byte 0x0A)</param>
+    /// <param name="tracks">Track data header entry number, with the track number its header carries and its revolutions</param>
+    /// <param name="footer">Bytes appended after the flux data</param>
+    string Build(byte type, byte flags, byte heads, IReadOnlyDictionary<int, (byte number, Revolution[] revs)> tracks,
+                 byte[] footer = null)
+    {
+        byte revolutions = (byte)tracks.Values.First().revs.Length;
+        List<byte> file = [.. "SCP"u8.ToArray(), 0x22, type, revolutions];
+        file.Add((byte)tracks.Keys.Min());
+        file.Add((byte)tracks.Keys.Max());
+        file.AddRange([flags, 0, heads, 0, 0, 0, 0, 0]);
+        file.AddRange(new byte[168 * 4]);
+
+        foreach(KeyValuePair<int, (byte number, Revolution[] revs)> track in tracks.OrderBy(static t => t.Key))
+        {
+            int tdh = file.Count;
+            byte[] offset = BitConverter.GetBytes((uint)tdh);
+
+            for(int i = 0; i < 4; i++) file[0x10 + track.Key * 4 + i] = offset[i];
+
+            file.AddRange([.. "TRK"u8.ToArray(), track.Value.number]);
+            uint data = (uint)(4 + 12 * track.Value.revs.Length);
+
+            foreach(Revolution rev in track.Value.revs)
+            {
+                file.AddRange(BitConverter.GetBytes(rev.IndexTime));
+                file.AddRange(BitConverter.GetBytes((uint)rev.Cells.Length));
+                file.AddRange(BitConverter.GetBytes(data));
+                data += (uint)rev.Cells.Length * 2;
+            }
+
+            foreach(ushort cell in track.Value.revs.SelectMany(static r => r.Cells))
+            {
+                file.Add((byte)(cell >> 8));
+                file.Add((byte)cell);
+            }
+        }
+
+        if(footer != null) file.AddRange(footer);
+
+        uint sum = 0;
+
+        for(int i = 0x10; i < file.Count; i++) sum += file[i];
+
+        byte[] checksum = BitConverter.GetBytes(sum);
+
+        for(int i = 0; i < 4; i++) file[0x0C + i] = checksum[i];
+
+        string path = Path.Combine(_folder, Guid.NewGuid().ToString("N") + ".scp");
+        File.WriteAllBytes(path, file.ToArray());
+
+        return path;
+    }
+
+    static SuperCardPro Open(string path)
+    {
+        ZZZNoFilter filter = new();
+        filter.Open(path);
+        SuperCardPro image = new();
+        image.Open(filter).Should().Be(ErrorNumber.NoError);
+
+        return image;
+    }
+
+    static Dictionary<int, (byte number, Revolution[] revs)> OneTrack(int entry, params ushort[] cells) => new()
+    {
+        [entry] = ((byte)entry, [new Revolution((uint)cells.Sum(static c => c == 0 ? 65536 : c), cells)])
+    };
+
+    [Test]
+    public void Disk_types_without_a_media_type_still_open()
+    {
+        // Tandy TRS-80 DSDD, TI-99/4A, Amstrad CPC: the flux does not depend on the disk type
+        foreach(byte type in new byte[] { 0x43, 0x50, 0x70, 0x12, 0x17, 0x21, 0x60 })
+        {
+            SuperCardPro image = Open(Build(type, 0x01, 0, OneTrack(0, 100, 200, 300)));
+
+            image.ReadFluxCapture(0, 0, 0, 0, out _, out _, out _, out byte[] data).Should().Be(ErrorNumber.NoError);
+            FluxCodec.Decode(data).Should().Equal(100, 200, 300);
+        }
+    }
+
+    [Test]
+    public void Heads_byte_makes_the_image_single_sided()
+    {
+        SuperCardPro image = Open(Build(0x80, 0x01, 1, OneTrack(0, 100)));
+
+        image.Info.Heads.Should().Be(1);
+    }
+}

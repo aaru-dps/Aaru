@@ -227,8 +227,6 @@ public sealed partial class SuperCardPro
                 _imageInfo.Heads     = 2;
 
                 break;
-            case ScpDiskType.AtariFMEx:
-                return ErrorNumber.NotImplemented;
             case ScpDiskType.AtariSTSS:
                 _imageInfo.MediaType = MediaType.ATARI_35_SS_DD;
                 _imageInfo.Cylinders = (uint)int.Max((Header.end + 1) / 2, 80);
@@ -241,17 +239,12 @@ public sealed partial class SuperCardPro
                 _imageInfo.Heads     = 2;
 
                 break;
-            case ScpDiskType.AtariSTSSHD: // Per SCP spec v2.5: Atari ST SS HD
-            case ScpDiskType.AtariSTDSHD: // Per SCP spec v2.5: Atari ST DS HD
-                return ErrorNumber.NotImplemented;
             case ScpDiskType.AppleII:
                 _imageInfo.MediaType = MediaType.Apple32DS;
                 _imageInfo.Cylinders = (uint)int.Max((Header.end + 1) / 2, 40);
                 _imageInfo.Heads     = 2;
 
                 break;
-            case ScpDiskType.AppleIIPro:
-                return ErrorNumber.NotImplemented;
             case ScpDiskType.Apple400K:
                 _imageInfo.MediaType       = MediaType.AppleSonySS;
                 _imageInfo.Cylinders       = (uint)int.Max((Header.end + 1) / 2, 80);
@@ -299,13 +292,6 @@ public sealed partial class SuperCardPro
                 _imageInfo.SectorsPerTrack = 18;
 
                 break;
-            case ScpDiskType.TandySSDD:
-            case ScpDiskType.TandyDSSD:
-            case ScpDiskType.TandyDSDD:
-            case ScpDiskType.Ti994A:
-            case ScpDiskType.RolandD20:
-            case ScpDiskType.AmstradCPC:
-                return ErrorNumber.NotImplemented;
             case ScpDiskType.Generic360K:
                 _imageInfo.MediaType = MediaType.DOS_525_DS_DD_9;
                 _imageInfo.Cylinders = (uint)int.Max((Header.end + 1) / 2, 40);
@@ -350,6 +336,9 @@ public sealed partial class SuperCardPro
 
                 break;
         }
+
+        // Per SCP spec: byte 0x0A says when only one side is in the image, whatever the disk type
+        if(Header.heads != 0) _imageInfo.Heads = 1;
 
         // Per SCP spec: Timestamp (if present) appears after track data, before footer
         // Read timestamp if present
