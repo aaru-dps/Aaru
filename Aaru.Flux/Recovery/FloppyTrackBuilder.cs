@@ -79,7 +79,7 @@ public static class FloppyTrackBuilder
 
         foreach((string key, WeakField weak) in result.Weak)
         {
-            int    size = DataSize(key);
+            int    size = DataSize(weak.Bytes);
             byte[] mask = new byte[size];
 
             for(int i = weak.FirstByte; i <= weak.LastByte && i < size; i++) mask[i] = 0xFF;
@@ -132,8 +132,8 @@ public static class FloppyTrackBuilder
         return new FloppyTrack(trackInfo, infos, buffer.ToArray(), masks);
     }
 
-    /// <summary>Bytes of data a field holds, from the size code of its address</summary>
-    static int DataSize(string key) => 128 << Math.Min(int.Parse(Address(key)[3]), 7);
+    /// <summary>Bytes of data a field holds: what the decoder read, less the check that ends it</summary>
+    static int DataSize(byte[] bytes) => Math.Max(0, bytes.Length - 2);
 
     /// <summary>The cylinder, head, sector and size code of a key, cylinder/head/sector/size#twin</summary>
     static string[] Address(string key) => key[..key.LastIndexOf('#')].Split('/');
@@ -142,7 +142,7 @@ public static class FloppyTrackBuilder
         byte[] bytes, SectorStatus status, FloppySectorFlags flags, byte[] weak)
     {
         string[] address = Address(key);
-        int      size    = DataSize(key);
+        int      size    = DataSize(bytes);
         byte[]   data    = new byte[size];
 
         // The bytes the check covers end with it: the data is what comes before

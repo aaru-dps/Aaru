@@ -277,6 +277,62 @@ public class IbmDecoderTests
         }
     }
 
+    /// <summary>
+    ///     A size code past 7, as an 8" CP/M disk has (0x80 for 128 bytes): Western Digital controllers read its two low
+    ///     bits, and so does the decoder where the data's check passes with them
+    /// </summary>
+    [Test]
+    public void Size_code_past_7_takes_its_two_low_bits_when_the_check_passes()
+    {
+        TrackWriter writer = new(false);
+
+        for(int s = 1; s <= 4; s++)
+        {
+            writer.Byte(0xFF, 26);
+            writer.Byte(0x00, 6);
+
+            byte[] id = [3, 0, (byte)s, 0x80];
+            writer.Mark(0xFE);
+            writer.Bytes(id);
+            ushort idCrc = writer.Crc(0xFE, id);
+            writer.Bytes([(byte)(idCrc >> 8), (byte)idCrc]);
+
+            writer.Byte(0xFF, 11);
+            writer.Byte(0x00, 6);
+
+            byte[] content = Data(s, 128);
+            writer.Mark(0xFB);
+            writer.Bytes(content);
+            ushort crc = writer.Crc(0xFB, content);
+            writer.Bytes([(byte)(crc >> 8), (byte)crc]);
+        }
+
+        (byte[] bits, uint length) = writer.Finish(50_000);
+
+        BitstreamInfo info = new()
+        {
+            BitLength       = length,
+            NominalCellTime = 4_000_000UL,
+            Encoding        = FloppyEncoding.Fm
+        };
+
+        new IbmFmDecoder().Decode(info, bits, [0], null, out _, out FloppySectorInfo[] sectors, out byte[] data)
+                          .Should()
+                          .Be(ErrorNumber.NoError);
+
+        sectors.Should().HaveCount(4);
+
+        for(int s = 0; s < 4; s++)
+        {
+            sectors[s].IdSizeCode.Should().Be(0x80);
+            sectors[s].Length.Should().Be(128);
+            sectors[s].Status.Should().Be(SectorStatus.Dumped);
+            data.AsSpan((int)sectors[s].Offset, 128).ToArray().Should().Equal(Data(s + 1, 128));
+        }
+
+        new IbmFmDecoder().Fields(bits, length).Should().OnlyContain(static f => f.Valid && f.Bytes.Length == 130);
+    }
+
     [Test]
     public void Track_of_no_cells_has_no_fields() => new IbmMfmDecoder().Fields([], 0).Should().BeEmpty();
 

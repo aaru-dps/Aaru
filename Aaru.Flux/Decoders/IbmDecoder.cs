@@ -198,7 +198,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
                 continue;
             }
 
-            int    size     = 128 << Math.Min((int)sector.IdSizeCode, 7);
+            int    size     = DataLength(cells, mark, prefix, value, sector.IdSizeCode);
             byte[] field    = cells.ReadBytes(mark + BYTE_CELLS, size + 2);
             bool   dataOk   = Crc16(prefix, value, field) == 0;
             long   fieldEnd = mark + BYTE_CELLS * (size + 3);
@@ -287,7 +287,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
             }
 
             int    sizeCode = int.Parse(pendingKey[(pendingKey.LastIndexOf('/') + 1)..]);
-            int    size     = 128 << Math.Min(sizeCode, 7);
+            int    size     = DataLength(cells, mark, prefix, value, sizeCode);
             byte[] bytes    = cells.ReadBytes(mark + BYTE_CELLS, size + 2);
 
             occurrences.TryGetValue(pendingKey, out int n);
@@ -308,6 +308,20 @@ public abstract class IbmDecoder : IRecoverableDecoder
         }
 
         return fields.ToArray();
+    }
+
+    /// <summary>
+    ///     Bytes of data a field holds, from the size code of its address. Codes past 7 name no size of their own:
+    ///     Western Digital controllers read only their two low bits (a CP/M 8" disk has 0x80 for 128 bytes), others take
+    ///     the largest. The first is taken where the data's check passes with it, the second otherwise.
+    /// </summary>
+    static int DataLength(Cells cells, long mark, byte[] prefix, byte value, int sizeCode)
+    {
+        if(sizeCode <= 7) return 128 << sizeCode;
+
+        int low = 128 << (sizeCode & 3);
+
+        return Crc16(prefix, value, cells.ReadBytes(mark + BYTE_CELLS, low + 2)) == 0 ? low : 128 << 7;
     }
 
     /// <inheritdoc />
