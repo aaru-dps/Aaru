@@ -6950,4 +6950,7 @@ Probadores:
     <data name="Looking_for_drives_on_board" xml:space="preserve">
         <value>Buscando unidades en la placa...</value>
     </data>
+    <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
+        <value>El ordenador no pudo recibir el flujo tan rápido como lo entregaba la unidad, y el búfer de la placa se desbordó. Algunos puertos USB son demasiado lentos para esto: conecte la placa a otro puerto USB e inténtelo de nuevo.</value>
+    </data>
 </root>

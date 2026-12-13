@@ -42,7 +42,10 @@ namespace Aaru.Core.Devices.KryoFlux;
 /// <param name="Answers">Whether a drive answers: it found track 0</param>
 /// <param name="WriteProtected">Whether the disk in it is write protected, <c>null</c> if no drive answers</param>
 /// <param name="Rpm">Rotation speed measured from its index pulses, <c>null</c> if none came (no disk in it)</param>
-public readonly record struct DriveProbe(byte Unit, bool Answers, bool? WriteProtected, double? Rpm);
+/// <param name="Overflowed">
+///     Whether the read ended because the computer did not take the flux as fast as it came: some USB ports are too slow
+/// </param>
+public readonly record struct DriveProbe(byte Unit, bool Answers, bool? WriteProtected, double? Rpm, bool Overflowed);
 
 /// <summary>Finds the drives connected to a board, and what they hold (plan R7)</summary>
 public static class Drives
@@ -72,18 +75,20 @@ public static class Drives
             // A drive steps its head to track 0 and says so; with none, the board gives up after 260 steps
             if(connection.Seek(0, out Ack seek) != ErrorNumber.NoError || seek != Ack.Okay)
             {
-                drives.Add(new DriveProbe(unit, false, null, null));
+                drives.Add(new DriveProbe(unit, false, null, null, false));
 
                 continue;
             }
 
             connection.GetPin(Pins.WRITE_PROTECT, out bool writable, out _);
 
-            double? rpm = null;
+            double? rpm        = null;
+            bool    overflowed = false;
 
             if(connection.Motor(unit, true, out Ack motor) == ErrorNumber.NoError && motor == Ack.Okay)
             {
                 ErrorNumber errno = connection.ReadFlux(0, INDEXES, out byte[] stream, out Ack read);
+                overflowed = read == Ack.FluxOverflow;
                 FluxStream.Decode(stream, out List<uint> flux, out List<ulong> indexes);
 
                 AaruLogging.Debug(MODULE_NAME, "Drive {0}: read {1}, {2}, {3} bytes, {4} transitions, {5} index pulses",
@@ -100,7 +105,7 @@ public static class Drives
                 connection.Motor(unit, false, out _);
             }
 
-            drives.Add(new DriveProbe(unit, true, !writable, rpm));
+            drives.Add(new DriveProbe(unit, true, !writable, rpm, overflowed));
         }
 
         connection.Deselect();

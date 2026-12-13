@@ -1552,6 +1552,8 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
 
             AnsiConsole.Write(drivesTable);
 
+            if(drives.Any(static d => d.Overflowed)) AaruLogging.Error(UI.Flux_overflowed_try_another_USB_port);
+
             // The board is left as it is found when plugged in, for other software and the next session
             if(maat) Maat.Release(connection);
         }

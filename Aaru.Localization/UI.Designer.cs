@@ -13907,5 +13907,11 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Looking_for_drives_on_board", resourceCulture);
             }
         }
+        
+        public static string Flux_overflowed_try_another_USB_port {
+            get {
+                return ResourceManager.GetString("Flux_overflowed_try_another_USB_port", resourceCulture);
+            }
+        }
     }
 }

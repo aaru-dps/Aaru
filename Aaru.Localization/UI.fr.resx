@@ -7037,4 +7037,7 @@ Voulez-vous continuer ?</value>
     <data name="Looking_for_drives_on_board" xml:space="preserve">
         <value>Recherche de lecteurs sur la carte...</value>
     </data>
+    <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
+        <value>L'ordinateur n'a pas pu recevoir le flux aussi vite que le lecteur le fournissait, et le tampon de la carte a débordé. Certains ports USB sont trop lents pour cela : branchez la carte sur un autre port USB et réessayez.</value>
+    </data>
 </root>

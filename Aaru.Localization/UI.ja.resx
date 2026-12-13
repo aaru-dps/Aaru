@@ -7027,4 +7027,7 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Looking_for_drives_on_board" xml:space="preserve">
         <value>ボード上のドライブを探しています...</value>
     </data>
+    <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
+        <value>コンピューターがドライブからのフラックスを十分な速さで受け取れず、ボードのバッファがあふれました。USB ポートによってはこれに対して遅すぎることがあります。ボードを別の USB ポートに接続して、もう一度お試しください。</value>
+    </data>
 </root>

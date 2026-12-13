@@ -7037,4 +7037,7 @@ Do you want to continue?</value>
     <data name="Looking_for_drives_on_board" xml:space="preserve">
         <value>Looking for drives on the board...</value>
     </data>
+    <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
+        <value>The computer could not take the flux as fast as the drive gave it, and the board's buffer overflowed. Some USB ports are too slow for this: plug the board into another USB port and try again.</value>
+    </data>
 </root>

@@ -7035,4 +7035,7 @@ Möchten Sie fortfahren?</value>
     <data name="Looking_for_drives_on_board" xml:space="preserve">
         <value>Suche nach Laufwerken an der Platine...</value>
     </data>
+    <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
+        <value>Der Computer konnte den Flux nicht so schnell aufnehmen, wie das Laufwerk ihn lieferte, und der Puffer der Platine ist übergelaufen. Manche USB-Anschlüsse sind dafür zu langsam: Schließen Sie die Platine an einen anderen USB-Anschluss an und versuchen Sie es erneut.</value>
+    </data>
 </root>
