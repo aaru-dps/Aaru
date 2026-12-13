@@ -1,0 +1,304 @@
+﻿// /***************************************************************************
+// Aaru Data Preservation Suite
+// ----------------------------------------------------------------------------
+//
+// Filename       : IbmDecoder.cs
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : Flux decoding.
+//
+// --[ Description ] ----------------------------------------------------------
+//
+//     Decodes the sectors of IBM System 34 (MFM) and IBM 3740 (FM) floppy tracks.
+//
+// --[ License ] --------------------------------------------------------------
+//
+//     This library is free software; you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as
+//     published by the Free Software Foundation; either version 2.1 of the
+//     License, or (at your option) any later version.
+//
+//     This library is distributed in the hope that it will be useful, but
+//     WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+//     Lesser General Public License for more details.
+//
+//     You should have received a copy of the GNU Lesser General Public
+//     License along with this library; if not, see <http://www.gnu.org/licenses/>.
+//
+// ----------------------------------------------------------------------------
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using Aaru.CommonTypes.Enums;
+using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Structs;
+
+namespace Aaru.Flux.Decoders;
+
+/// <summary>
+///     Decodes IBM tracks: an ID field (C, H, R, N) and a data field per sector, each after an address mark and closed
+///     by a CRC-16. The track is circular: a field that runs past the end of the revolution continues at its start.
+/// </summary>
+public abstract class IbmDecoder : IBitstreamDecoder
+{
+    /// <summary>Most cells between an ID field and the data field that belongs to it</summary>
+    const int MAX_ID_TO_DATA_CELLS = 64 * 16;
+
+    /// <summary>Cells per byte of the encoding</summary>
+    const int BYTE_CELLS = 16;
+
+    /// <summary>Address mark of an ID field</summary>
+    protected const byte ID_MARK = 0xFE;
+    /// <summary>Address mark of a data field</summary>
+    protected const byte DATA_MARK = 0xFB;
+    /// <summary>Address mark of a deleted data field</summary>
+    protected const byte DELETED_DATA_MARK = 0xF8;
+
+    /// <inheritdoc />
+    public abstract FloppyEncoding[] Encodings { get; }
+
+    /// <summary>Encoding of the tracks this decoder reads</summary>
+    protected abstract FloppyEncoding Encoding { get; }
+
+    /// <summary>
+    ///     Finds the address marks of the track: for each, the cell where its sync starts, the cell where its mark byte
+    ///     starts, the mark byte, and the bytes the CRC covers before the field's own bytes
+    /// </summary>
+    protected abstract IEnumerable<(long sync, long mark, byte value, byte[] crcPrefix)> FindMarks(Cells cells);
+
+    /// <inheritdoc />
+    public ErrorNumber Decode(BitstreamInfo info, byte[] bits, uint[] indexOffsets, byte[] weakMask,
+                             out FloppyTrackInfo track, out FloppySectorInfo[] sectors, out byte[] data)
+    {
+        track   = default(FloppyTrackInfo);
+        sectors = [];
+        data    = [];
+
+        if(bits is null || info.BitLength == 0) return ErrorNumber.InvalidArgument;
+
+        Cells                  cells  = new(bits, info.BitLength);
+        List<FloppySectorInfo> found  = [];
+        List<byte>             buffer = [];
+
+        FloppySectorInfo? pending   = null;
+        long              pendingAt = 0;
+
+        void Flush()
+        {
+            if(pending is not { } id) return;
+
+            id.Flags  |= FloppySectorFlags.NoDataField;
+            id.Status =  SectorStatus.NotDumped;
+            found.Add(id);
+            pending = null;
+        }
+
+        foreach((long sync, long mark, byte value, byte[] prefix) in FindMarks(cells))
+        {
+            // Marks found past the end belong to fields that start after the index again
+            if(sync >= info.BitLength) break;
+
+            if(value == ID_MARK)
+            {
+                Flush();
+
+                byte[] id    = cells.ReadBytes(mark + BYTE_CELLS, 6);
+                bool   idOk  = Crc16(prefix, ID_MARK, id) == 0;
+
+                pending = new FloppySectorInfo
+                {
+                    BitOffset  = (uint)sync,
+                    IdCylinder = id[0],
+                    IdHead     = id[1],
+                    IdSector   = id[2],
+                    IdSizeCode = id[3],
+                    Flags      = idOk ? FloppySectorFlags.None : FloppySectorFlags.IdCrcError
+                };
+
+                pendingAt = sync;
+
+                continue;
+            }
+
+            if(value is not DATA_MARK and not DELETED_DATA_MARK) continue;
+
+            // A data field with no ID field before it, or too far from it, has no address to be read by
+            if(pending is not { } sector || sync - pendingAt > MAX_ID_TO_DATA_CELLS)
+            {
+                Flush();
+
+                continue;
+            }
+
+            int    size     = 128 << Math.Min((int)sector.IdSizeCode, 7);
+            byte[] field    = cells.ReadBytes(mark + BYTE_CELLS, size + 2);
+            bool   dataOk   = Crc16(prefix, value, field) == 0;
+            long   fieldEnd = mark + BYTE_CELLS * (size + 3);
+
+            sector.DataBitOffset = (uint)sync;
+            sector.Offset        = (uint)buffer.Count;
+            sector.Length        = (uint)size;
+            sector.Status        = dataOk && sector.Flags == FloppySectorFlags.None
+                                       ? SectorStatus.Dumped
+                                       : SectorStatus.Errored;
+
+            if(!dataOk) sector.Flags |= FloppySectorFlags.DataCrcError;
+
+            if(value == DELETED_DATA_MARK) sector.Flags |= FloppySectorFlags.DeletedMark;
+
+            if(fieldEnd > info.BitLength) sector.Flags |= FloppySectorFlags.DataWrapsIndex;
+
+            if(weakMask is not null && Weak(weakMask, info.BitLength, sync, fieldEnd))
+                sector.Flags |= FloppySectorFlags.Weak;
+
+            buffer.AddRange(field.AsSpan(0, size).ToArray());
+            found.Add(sector);
+            pending = null;
+        }
+
+        Flush();
+
+        if(found.Count == 0) return ErrorNumber.NoData;
+
+        double cellTime = info.NominalCellTime > 0 ? info.NominalCellTime / 1000.0 : 0;
+
+        track = new FloppyTrackInfo
+        {
+            Head         = info.Head,
+            Track        = info.Track,
+            SubTrack     = info.SubTrack,
+            Encoding     = Encoding,
+            Flags        = indexOffsets?.Length > 1 ? FloppyTrackFlags.HardSectored : FloppyTrackFlags.None,
+            SectorCount  = (ushort)found.Count,
+            DataRateKbps = cellTime > 0 ? (ushort)Math.Round(1e6 / (2 * cellTime)) : (ushort)0,
+            Rpm          = cellTime > 0 ? (ushort)Math.Round(60e9 / (info.BitLength * cellTime)) : (ushort)0
+        };
+
+        sectors = found.ToArray();
+        data    = buffer.ToArray();
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>CRC-16 CCITT of the sync bytes, the mark and the field, its stored CRC included: 0 when right</summary>
+    static ushort Crc16(byte[] prefix, byte mark, byte[] field)
+    {
+        return FloppyCrc.Update(FloppyCrc.Update(FloppyCrc.Compute(prefix), mark), field);
+    }
+
+    /// <summary>Whether any cell of a range, wrapping at the end of the track, is weak</summary>
+    static bool Weak(byte[] mask, uint length, long from, long to)
+    {
+        for(long c = from; c < to; c++)
+        {
+            long cell = c % length;
+
+            if((mask[cell >> 3] & 0x80 >> (int)(cell & 7)) != 0) return true;
+        }
+
+        return false;
+    }
+}
+
+/// <summary>Reads the cells of a circular track, wrapping at its end</summary>
+public sealed class Cells
+{
+    readonly byte[] _bits;
+
+    /// <summary>Creates a reader</summary>
+    /// <param name="bits">Cells, most significant bit first</param>
+    /// <param name="length">Number of cells</param>
+    public Cells(byte[] bits, uint length)
+    {
+        _bits  = bits;
+        Length = length;
+    }
+
+    /// <summary>Number of cells</summary>
+    public uint Length { get; }
+
+    /// <summary>A cell, any number of turns past the start</summary>
+    public bool this[long cell]
+    {
+        get
+        {
+            long c = cell % Length;
+
+            return (_bits[c >> 3] & 0x80 >> (int)(c & 7)) != 0;
+        }
+    }
+
+    /// <summary>The 16 cells starting at a cell, the first in the most significant bit</summary>
+    public ushort Word(long cell)
+    {
+        int word = 0;
+
+        for(int i = 0; i < 16; i++) word = word << 1 | (this[cell + i] ? 1 : 0);
+
+        return (ushort)word;
+    }
+
+    /// <summary>Bytes from their 16-cell form, data in the odd cells: MFM and FM alike</summary>
+    public byte[] ReadBytes(long cell, int count)
+    {
+        byte[] bytes = new byte[count];
+
+        for(int b = 0; b < count; b++)
+        {
+            int value = 0;
+
+            for(int i = 0; i < 8; i++) value = value << 1 | (this[cell + b * 16 + i * 2 + 1] ? 1 : 0);
+
+            bytes[b] = (byte)value;
+        }
+
+        return bytes;
+    }
+}
+
+/// <summary>Decodes IBM System 34 tracks: MFM, three A1 sync bytes with a missing clock before each address mark</summary>
+public sealed class IbmMfmDecoder : IbmDecoder
+{
+    /// <summary>A1 with the clock between bits 4 and 5 missing</summary>
+    const ushort SYNC_A1 = 0x4489;
+
+    static readonly byte[] _prefix = [0xA1, 0xA1, 0xA1];
+
+    /// <inheritdoc />
+    public override FloppyEncoding[] Encodings => [FloppyEncoding.Mfm];
+
+    /// <inheritdoc />
+    protected override FloppyEncoding Encoding => FloppyEncoding.Mfm;
+
+    /// <inheritdoc />
+    protected override IEnumerable<(long sync, long mark, byte value, byte[] crcPrefix)> FindMarks(Cells cells)
+    {
+        // Past the end by the longest field, so fields that wrap the index are read whole. The last 48 cells read are
+        // kept in a shift register: three syncs in a row are A1 A1 A1.
+        const ulong three = (ulong)SYNC_A1 << 32 | (ulong)SYNC_A1 << 16 | SYNC_A1;
+        const ulong mask  = 0xFFFF_FFFF_FFFF;
+
+        long  end      = cells.Length + (16384 + 64) * 16L;
+        ulong register = 0;
+        long  skipTo   = 0;
+
+        for(long c = 0; c < end; c++)
+        {
+            register = (register << 1 | (cells[c] ? 1UL : 0)) & mask;
+
+            // The 48 cells ending here start at c - 47
+            long sync = c - 47;
+
+            if(register != three || sync < skipTo || sync < 0) continue;
+
+            byte mark = cells.ReadBytes(sync + 48, 1)[0];
+
+            yield return (sync, sync + 48, mark, _prefix);
+
+            skipTo = sync + 64;
+        }
+    }
+}
