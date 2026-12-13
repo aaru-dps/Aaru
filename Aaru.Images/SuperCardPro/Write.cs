@@ -128,12 +128,7 @@ public sealed partial class SuperCardPro
 
         Header.signature = _scpSignature;
 
-        Header.type = mediaType switch
-                      {
-                          MediaType.DOS_525_DS_DD_9 => ScpDiskType.PC360K,
-                          MediaType.Unknown         => ScpDiskType.Generic720K,
-                          _                         => Header.type
-                      };
+        Header.type = MediaTypeToScpDiskType(mediaType);
 
         return true;
     }

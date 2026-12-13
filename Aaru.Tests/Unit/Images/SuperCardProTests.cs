@@ -489,4 +489,26 @@ public class SuperCardProTests
 
         Open(path).VerifyMediaImage().Should().BeTrue();
     }
+
+    [Test]
+    public void Media_type_gives_the_disk_type()
+    {
+        (MediaType mediaType, SuperCardPro.ScpDiskType type)[] cases =
+        [
+            (MediaType.DOS_525_HD, SuperCardPro.ScpDiskType.PC12M),
+            (MediaType.DOS_35_HD, SuperCardPro.ScpDiskType.PC144M),
+            (MediaType.DOS_35_DS_DD_9, SuperCardPro.ScpDiskType.PC720K),
+            (MediaType.CBM_AMIGA_35_DD, SuperCardPro.ScpDiskType.CommodoreAmiga),
+            (MediaType.AppleSonyDS, SuperCardPro.ScpDiskType.Apple800K),
+            (MediaType.ATARI_35_DS_DD, SuperCardPro.ScpDiskType.AtariSTDS),
+            (MediaType.RX50, SuperCardPro.ScpDiskType.Generic720K)
+        ];
+
+        foreach((MediaType mediaType, SuperCardPro.ScpDiskType type) in cases)
+        {
+            SuperCardPro image = Open(Write(mediaType, (0, 0, 0, 25000, [0, 1000], Repeat(100, 10))));
+
+            image.Header.type.Should().Be(type, mediaType.ToString());
+        }
+    }
 }
