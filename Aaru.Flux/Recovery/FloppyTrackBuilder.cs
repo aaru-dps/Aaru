@@ -1,0 +1,169 @@
+﻿// /***************************************************************************
+// Aaru Data Preservation Suite
+// ----------------------------------------------------------------------------
+//
+// Filename       : FloppyTrackBuilder.cs
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : Flux decoding.
+//
+// --[ Description ] ----------------------------------------------------------
+//
+//     Builds the floppy track an image stores from what the recovery engine made of it.
+//
+// --[ License ] --------------------------------------------------------------
+//
+//     This library is free software; you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as
+//     published by the Free Software Foundation; either version 2.1 of the
+//     License, or (at your option) any later version.
+//
+//     This library is distributed in the hope that it will be useful, but
+//     WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+//     Lesser General Public License for more details.
+//
+//     You should have received a copy of the GNU Lesser General Public
+//     License along with this library; if not, see <http://www.gnu.org/licenses/>.
+//
+// ----------------------------------------------------------------------------
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Aaru.CommonTypes.Enums;
+using Aaru.CommonTypes.Structs;
+
+namespace Aaru.Flux.Recovery;
+
+/// <summary>A track as an image stores it: its sectors in physical order, their data, and the weak masks of some</summary>
+/// <param name="Info">The track</param>
+/// <param name="Sectors">Its sectors, in physical order, each locating its data in <paramref name="Data" /></param>
+/// <param name="Data">The data of every sector</param>
+/// <param name="WeakMasks">
+///     By sector, in physical order, its weak mask: one bit per bit of data, set where it reads differently on every
+///     revolution
+/// </param>
+public sealed record FloppyTrack(
+    FloppyTrackInfo                    Info,
+    FloppySectorInfo[]                 Sectors,
+    byte[]                             Data,
+    IReadOnlyDictionary<uint, byte[]>  WeakMasks);
+
+/// <summary>Builds the track an image stores from what the recovery engine made of it</summary>
+public static class FloppyTrackBuilder
+{
+    /// <summary>
+    ///     The track, its sectors in physical order with their address fields as recorded. Recovered sectors are dumped;
+    ///     weak, failed and written over ones are errored, their data as read on the revolution and by the decoder the
+    ///     track's bitstream comes from. A track with no recorded data is unformatted.
+    /// </summary>
+    /// <param name="result">What the engine made of the track</param>
+    /// <param name="head">Physical head</param>
+    /// <param name="track">Physical track</param>
+    /// <param name="subTrack">Quarter or half step, 0 normally</param>
+    /// <param name="revolutions">The revolutions it was made from, for the rotation speed</param>
+    /// <returns>The track</returns>
+    public static FloppyTrack Build(TrackRecoveryResult result, uint head, ushort track, byte subTrack,
+                                    IReadOnlyList<Revolution> revolutions)
+    {
+        FloppyEncoding encoding = result.Decoder?.Encodings.FirstOrDefault() ?? FloppyEncoding.Unknown;
+        double         turn     = revolutions.Count > 0 ? revolutions.Average(static r => r.Duration) : 0;
+
+        List<(long at, FloppySectorInfo info, byte[] data, byte[] weak)> sectors = [];
+
+        foreach((string key, RecoveredField field) in result.Fields)
+            sectors.Add(Sector(key, field.Field, field.Bytes, SectorStatus.Dumped, FloppySectorFlags.None, null));
+
+        foreach((string key, WeakField weak) in result.Weak)
+        {
+            int    size = DataSize(key);
+            byte[] mask = new byte[size];
+
+            for(int i = weak.FirstByte; i <= weak.LastByte && i < size; i++) mask[i] = 0xFF;
+
+            sectors.Add(Sector(key, weak.Field, weak.Bytes, SectorStatus.Errored,
+                               FloppySectorFlags.DataCrcError | FloppySectorFlags.Weak, mask));
+        }
+
+        foreach((string key, UnrecoveredField data) in result.Unrecovered)
+            sectors.Add(Sector(key, data.Field, data.Bytes, SectorStatus.Errored, FloppySectorFlags.DataCrcError, null));
+
+        sectors.Sort(static (x, y) => x.at.CompareTo(y.at));
+
+        List<byte>              buffer = [];
+        Dictionary<uint, byte[]> masks = [];
+        FloppySectorInfo[]      infos  = new FloppySectorInfo[sectors.Count];
+
+        for(int i = 0; i < sectors.Count; i++)
+        {
+            FloppySectorInfo info = sectors[i].info;
+            info.Offset   = (uint)buffer.Count;
+            info.Encoding = encoding;
+
+            if(result.Bitstream != null &&
+               info.DataBitOffset + (ulong)(sectors[i].data.Length + 1) * 16 > result.Bitstream.Length)
+                info.Flags |= FloppySectorFlags.DataWrapsIndex;
+
+            buffer.AddRange(sectors[i].data);
+            infos[i] = info;
+
+            if(sectors[i].weak != null) masks[(uint)i] = sectors[i].weak;
+        }
+
+        FloppyTrackFlags flags = result.Signal.Content == TrackContent.NoRecordedData
+                                     ? FloppyTrackFlags.Unformatted
+                                     : FloppyTrackFlags.None;
+
+        FloppyTrackInfo trackInfo = new()
+        {
+            Head         = head,
+            Track        = track,
+            SubTrack     = subTrack,
+            Encoding     = encoding,
+            Flags        = flags,
+            SectorCount  = (ushort)infos.Length,
+            DataRateKbps = result.CellTime > 0 ? (ushort)Math.Round(1e6 / (2 * result.CellTime)) : (ushort)0,
+            Rpm          = turn > 0 ? (ushort)Math.Round(60e9 / turn) : (ushort)0
+        };
+
+        return new FloppyTrack(trackInfo, infos, buffer.ToArray(), masks);
+    }
+
+    /// <summary>Bytes of data a field holds, from the size code of its address</summary>
+    static int DataSize(string key) => 128 << Math.Min(int.Parse(Address(key)[3]), 7);
+
+    /// <summary>The cylinder, head, sector and size code of a key, cylinder/head/sector/size#twin</summary>
+    static string[] Address(string key) => key[..key.LastIndexOf('#')].Split('/');
+
+    static (long at, FloppySectorInfo info, byte[] data, byte[] weak) Sector(string key, RecoverableField field,
+        byte[] bytes, SectorStatus status, FloppySectorFlags flags, byte[] weak)
+    {
+        string[] address = Address(key);
+        int      size    = DataSize(key);
+        byte[]   data    = new byte[size];
+
+        // The bytes the check covers end with it: the data is what comes before
+        Array.Copy(bytes, data, Math.Min(size, bytes.Length));
+
+        if(field.Mark == 0xF8) flags |= FloppySectorFlags.DeletedMark;
+
+        long at = field.IdCell >= 0 ? field.IdCell : field.FirstCell;
+
+        return (at, new FloppySectorInfo
+        {
+            Length        = (uint)size,
+            BitOffset     = (uint)Math.Max(0, at),
+            DataBitOffset = (uint)field.FirstCell,
+            TwinIndex     = uint.Parse(key[(key.LastIndexOf('#') + 1)..]),
+            IdCylinder    = ushort.Parse(address[0]),
+            IdHead        = byte.Parse(address[1]),
+            IdSector      = ushort.Parse(address[2]),
+            IdSizeCode    = byte.Parse(address[3]),
+            Flags         = flags,
+            Status        = status
+        }, data, weak);
+    }
+}
