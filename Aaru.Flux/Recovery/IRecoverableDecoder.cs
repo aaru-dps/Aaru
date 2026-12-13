@@ -62,7 +62,11 @@ public readonly record struct RecoverableField(
     int    ByteCells,
     byte   Mark,
     byte[] Bytes,
-    bool   Valid);
+    bool   Valid)
+{
+    /// <summary>Cell where the address field that names it starts, its sync included; -1 if not known</summary>
+    public long IdCell { get; init; } = -1;
+}
 
 /// <summary>
 ///     A format decoder the recovery engine can work with: it lists the fields of a revolution with their bytes, and

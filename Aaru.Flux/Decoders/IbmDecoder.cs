@@ -232,7 +232,10 @@ public abstract class IbmDecoder : IRecoverableDecoder
                                             BYTE_CELLS,
                                             value,
                                             bytes,
-                                            Crc16(prefix, value, bytes) == 0));
+                                            Crc16(prefix, value, bytes) == 0)
+            {
+                IdCell = pendingAt
+            });
 
             pendingKey = null;
         }
