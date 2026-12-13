@@ -56,6 +56,13 @@ public static class CrcRepair
     const double NU = 4.0;
 
     /// <summary>
+    ///     How much more often repairs are wrong than their share says. Measured (calibration of 2026-12-13): about 2.2
+    ///     times, from reads wrong in several places, which one move cannot fix and two may pass by chance. Applied, a
+    ///     repair is kept at the default threshold only with a share of about 0.46 or more, where none were wrong.
+    /// </summary>
+    const double REPAIR_RISK_FACTOR = 3;
+
+    /// <summary>
     ///     Mass of every candidate of up to two changes, relative to a cost: each single change, and each pair as the
     ///     product of its two, as their costs add. Tested or not: a candidate never tried could still be the right one.
     /// </summary>
@@ -261,7 +268,7 @@ public static class CrcRepair
         double share   = Math.Exp(-(best - minimum)) / mass;
         double chance  = ChancePass(decoder.Strength);
 
-        return (repaired, chance / (share + chance));
+        return (repaired, Math.Min(1, REPAIR_RISK_FACTOR * chance / (share + chance)));
     }
 
     static int LowerBound(long[] sorted, long value)
