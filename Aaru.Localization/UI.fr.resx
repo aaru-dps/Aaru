@@ -3609,6 +3609,27 @@ Voulez-vous continuer ?</value>
     <data name="No_sectors_differ_WithMarkup" xml:space="preserve">
         <value>[green]Aucun secteur ne diffère.[/]</value>
     </data>
+    <data name="_0_overflow_sectors_compared_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] secteurs de débordement comparés.</value>
+    </data>
+    <data name="_0_overflow_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[red]{0} secteurs de débordement diffèrent.[/]</value>
+    </data>
+    <data name="No_overflow_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[green]Aucun secteur de débordement ne diffère.[/]</value>
+    </data>
+    <data name="_0_overflow_sectors_only_in_first_image_1_only_in_second_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] secteurs de débordement ne sont que dans la première image et [teal]{1}[/] que dans la seconde.[/]</value>
+    </data>
+    <data name="Title_Overflow_sectors_compared" xml:space="preserve">
+        <value>Secteurs de débordement comparés</value>
+    </data>
+    <data name="Title_Different_overflow_sectors" xml:space="preserve">
+        <value>Secteurs de débordement différents</value>
+    </data>
+    <data name="Title_Overflow_sectors_only_in_this_image" xml:space="preserve">
+        <value>Secteurs de débordement seulement dans cette image</value>
+    </data>
     <data name="_0_sectors_could_not_be_read_from_first_image" xml:space="preserve">
         <value>{0} secteurs n'ont pas pu être lus depuis la première image.</value>
     </data>

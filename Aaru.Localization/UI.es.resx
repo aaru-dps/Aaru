@@ -3525,6 +3525,27 @@ Probadores:
     <data name="No_sectors_differ_WithMarkup" xml:space="preserve">
         <value>[green]Ningún sector difiere.[/]</value>
     </data>
+    <data name="_0_overflow_sectors_compared_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] sectores de desbordamiento comparados.</value>
+    </data>
+    <data name="_0_overflow_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[red]{0} sectores de desbordamiento difieren.[/]</value>
+    </data>
+    <data name="No_overflow_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[green]Ningún sector de desbordamiento difiere.[/]</value>
+    </data>
+    <data name="_0_overflow_sectors_only_in_first_image_1_only_in_second_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] sectores de desbordamiento solo están en la primera imagen y [teal]{1}[/] solo en la segunda.[/]</value>
+    </data>
+    <data name="Title_Overflow_sectors_compared" xml:space="preserve">
+        <value>Sectores de desbordamiento comparados</value>
+    </data>
+    <data name="Title_Different_overflow_sectors" xml:space="preserve">
+        <value>Sectores de desbordamiento diferentes</value>
+    </data>
+    <data name="Title_Overflow_sectors_only_in_this_image" xml:space="preserve">
+        <value>Sectores de desbordamiento solo en esta imagen</value>
+    </data>
     <data name="_0_sectors_could_not_be_read_from_first_image" xml:space="preserve">
         <value>No se pudieron leer {0} sectores de la primera imagen.</value>
     </data>

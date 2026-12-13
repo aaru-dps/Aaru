@@ -621,6 +621,23 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
 
         AaruLogging.WriteLine();
 
+        // Floppy sectors no mapping covers, matched by where they are and their ID
+        FloppyOverflowComparisonResult? overflow = null;
+
+        if(input1Format is IFloppyImage overflowFloppy1 && input2Format is IFloppyImage overflowFloppy2)
+        {
+            FloppyOverflowComparisonResult result =
+                FloppyLayoutComparison.CompareOverflow(overflowFloppy1, overflowFloppy2);
+
+            if(result.Compared + result.OnlyInFirst + result.OnlyInSecond > 0) overflow = result;
+
+            if(result.Differ > 0 || result.OnlyInFirst > 0 || result.OnlyInSecond > 0)
+            {
+                imagesDiffer      = true;
+                differentContents = true;
+            }
+        }
+
         sb.AppendLine(imagesDiffer ? UI.Images_differ : UI.Images_do_not_differ);
 
         sb.AppendLine(differentContents ? UI.Images_have_different_contents : UI.Images_have_identical_contents);
@@ -640,6 +657,20 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
                 table.AddRow(UI.Title_Unreadable_sectors,
                              readErrors1 > 0 ? $"[red]{readErrors1}[/]" : $"[green]{readErrors1}[/]",
                              readErrors2 > 0 ? $"[red]{readErrors2}[/]" : $"[green]{readErrors2}[/]");
+
+                if(overflow is { } o)
+                {
+                    table.AddRow(UI.Title_Overflow_sectors_compared, $"[lime]{o.Compared}[/]",
+                                 $"[lime]{o.Compared}[/]");
+
+                    table.AddRow(UI.Title_Different_overflow_sectors,
+                                 o.Differ > 0 ? $"[red]{o.Differ}[/]" : $"[green]{o.Differ}[/]",
+                                 o.Differ > 0 ? $"[red]{o.Differ}[/]" : $"[green]{o.Differ}[/]");
+
+                    table.AddRow(UI.Title_Overflow_sectors_only_in_this_image,
+                                 o.OnlyInFirst  > 0 ? $"[red]{o.OnlyInFirst}[/]" : $"[green]{o.OnlyInFirst}[/]",
+                                 o.OnlyInSecond > 0 ? $"[red]{o.OnlyInSecond}[/]" : $"[green]{o.OnlyInSecond}[/]");
+                }
             }
             else
             {
@@ -657,6 +688,22 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
 
                 if(notCompared > 0)
                     sb.AppendLine(string.Format(UI._0_sectors_beyond_smaller_image_not_compared, notCompared));
+
+                if(overflow is { } o)
+                {
+                    sb.AppendLine(string.Format(UI._0_overflow_sectors_compared_WithMarkup, o.Compared));
+
+                    sb.AppendLine(o.Differ > 0
+                                      ? string.Format(UI._0_overflow_sectors_differ_WithMarkup, o.Differ)
+                                      : UI.No_overflow_sectors_differ_WithMarkup);
+
+                    if(o.OnlyInFirst > 0 || o.OnlyInSecond > 0)
+                    {
+                        string only = UI._0_overflow_sectors_only_in_first_image_1_only_in_second_WithMarkup;
+
+                        sb.AppendLine(string.Format(only, o.OnlyInFirst, o.OnlyInSecond));
+                    }
+                }
             }
         }
 

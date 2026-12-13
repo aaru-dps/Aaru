@@ -3607,6 +3607,27 @@ Möchten Sie fortfahren?</value>
     <data name="No_sectors_differ_WithMarkup" xml:space="preserve">
         <value>[green]Keine Sektoren unterscheiden sich.[/]</value>
     </data>
+    <data name="_0_overflow_sectors_compared_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] Überlaufsektoren verglichen.</value>
+    </data>
+    <data name="_0_overflow_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[red]{0} Überlaufsektoren unterscheiden sich.[/]</value>
+    </data>
+    <data name="No_overflow_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[green]Keine Überlaufsektoren unterscheiden sich.[/]</value>
+    </data>
+    <data name="_0_overflow_sectors_only_in_first_image_1_only_in_second_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] Überlaufsektoren sind nur im ersten Image und [teal]{1}[/] nur im zweiten.[/]</value>
+    </data>
+    <data name="Title_Overflow_sectors_compared" xml:space="preserve">
+        <value>Verglichene Überlaufsektoren</value>
+    </data>
+    <data name="Title_Different_overflow_sectors" xml:space="preserve">
+        <value>Unterschiedliche Überlaufsektoren</value>
+    </data>
+    <data name="Title_Overflow_sectors_only_in_this_image" xml:space="preserve">
+        <value>Überlaufsektoren nur in diesem Image</value>
+    </data>
     <data name="_0_sectors_could_not_be_read_from_first_image" xml:space="preserve">
         <value>{0} Sektoren konnten aus dem ersten Image nicht gelesen werden.</value>
     </data>

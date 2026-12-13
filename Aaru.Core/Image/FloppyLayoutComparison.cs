@@ -85,9 +85,108 @@ public sealed class FloppyLayoutComparisonResult
                          Differences.Length  == 0;
 }
 
+/// <summary>Result of comparing the overflow sectors of two floppy images</summary>
+/// <param name="Compared">Overflow sectors both images have</param>
+/// <param name="Differ">Of those, the ones whose data differ</param>
+/// <param name="OnlyInFirst">Overflow sectors only the first image has</param>
+/// <param name="OnlyInSecond">Overflow sectors only the second image has</param>
+public readonly record struct FloppyOverflowComparisonResult(ulong Compared, ulong Differ, ulong OnlyInFirst,
+                                                             ulong OnlyInSecond);
+
 /// <summary>Compares the physical layouts of two floppy images, track by track and slot by slot</summary>
 public static class FloppyLayoutComparison
 {
+    /// <summary>
+    ///     Compares the overflow sectors of two floppy images. Their addresses are given in the order they are found,
+    ///     so the same sector can have different ones in each image: they are matched instead by where they are, the
+    ///     physical track and head, by their ID, and by which of the sectors of that ID on the track they are. Only the
+    ///     part of their data on the medium is compared.
+    /// </summary>
+    /// <param name="image1">First image</param>
+    /// <param name="image2">Second image</param>
+    /// <returns>How many were compared, how many differ, and how many only one image has</returns>
+    public static FloppyOverflowComparisonResult CompareOverflow(IFloppyImage image1, IFloppyImage image2)
+    {
+        Dictionary<OverflowKey, (byte[] data, int onMedium)> sectors1 = OverflowSectors(image1);
+        Dictionary<OverflowKey, (byte[] data, int onMedium)> sectors2 = OverflowSectors(image2);
+
+        ulong compared = 0;
+        ulong differ   = 0;
+
+        foreach(KeyValuePair<OverflowKey, (byte[] data, int onMedium)> sector in sectors1)
+        {
+            if(!sectors2.TryGetValue(sector.Key, out (byte[] data, int onMedium) other)) continue;
+
+            compared++;
+
+            byte[] data1 = sector.Value.data ?? [];
+            byte[] data2 = other.data        ?? [];
+
+            // The fewer bytes on the medium either says, 0 being all of them
+            int part = sector.Value.onMedium == 0 ? other.onMedium :
+                       other.onMedium        == 0 ? sector.Value.onMedium :
+                                                    Math.Min(sector.Value.onMedium, other.onMedium);
+
+            bool same = part > 0 && part <= data1.Length && part <= data2.Length
+                            ? data1.AsSpan(0, part).SequenceEqual(data2.AsSpan(0, part))
+                            : data1.AsSpan().SequenceEqual(data2);
+
+            if(!same) differ++;
+        }
+
+        return new FloppyOverflowComparisonResult(compared, differ, (ulong)sectors1.Count - compared,
+                                                  (ulong)sectors2.Keys.Count(k => !sectors1.ContainsKey(k)));
+    }
+
+    /// <summary>Where an overflow sector is and what its ID says</summary>
+    readonly record struct OverflowKey(
+        uint   Head,
+        ushort Track,
+        byte   SubTrack,
+        ushort IdCylinder,
+        byte   IdHead,
+        ushort IdSector,
+        byte   IdSizeCode,
+        int    Occurrence);
+
+    /// <summary>The overflow sectors of an image with their data, and how much of it is on the medium</summary>
+    static Dictionary<OverflowKey, (byte[] data, int onMedium)> OverflowSectors(IFloppyImage image)
+    {
+        Dictionary<OverflowKey, (byte[] data, int onMedium)> sectors = [];
+
+        foreach(FloppyTrackInfo track in image.FloppyTracks)
+        {
+            if(image.GetFloppyTrackLayout(track.Head, track.Track, track.SubTrack, out _,
+                                          out FloppySectorInfo[] layout) !=
+               ErrorNumber.NoError ||
+               layout is null)
+                continue;
+
+            // Sectors of the same ID on a track, numbered in physical order
+            Dictionary<(ushort cylinder, byte head, ushort sector, byte size), int> seen = [];
+
+            for(uint slot = 0; slot < layout.Length; slot++)
+            {
+                FloppySectorInfo sector = layout[slot];
+
+                if(sector.AddressKind != FloppyAddressKind.Overflow) continue;
+
+                (ushort cylinder, byte head, ushort sector, byte size) id =
+                    (sector.IdCylinder, sector.IdHead, sector.IdSector, sector.IdSizeCode);
+
+                seen.TryGetValue(id, out int occurrence);
+                seen[id] = occurrence + 1;
+
+                image.ReadFloppySector(track.Head, track.Track, track.SubTrack, slot, out byte[] data, out _);
+
+                sectors[new OverflowKey(track.Head, track.Track, track.SubTrack, sector.IdCylinder, sector.IdHead,
+                                        sector.IdSector, sector.IdSizeCode, occurrence)] = (data, sector.DataOnMedium);
+            }
+        }
+
+        return sectors;
+    }
+
     /// <summary>
     ///     The sectors of an image only part of whose data is on the medium, as those longer than their track: past
     ///     the index their bytes are the start of the track read again, which no two reads need agree on

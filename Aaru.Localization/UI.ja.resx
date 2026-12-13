@@ -3599,6 +3599,27 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="No_sectors_differ_WithMarkup" xml:space="preserve">
         <value>[green]セクタはすべて一致します。[/]</value>
     </data>
+    <data name="_0_overflow_sectors_compared_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] 個のオーバーフローセクタを比較しました。</value>
+    </data>
+    <data name="_0_overflow_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[red]{0} 個のオーバーフローセクタが異なります。[/]</value>
+    </data>
+    <data name="No_overflow_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[green]オーバーフローセクタはすべて一致します。[/]</value>
+    </data>
+    <data name="_0_overflow_sectors_only_in_first_image_1_only_in_second_WithMarkup" xml:space="preserve">
+        <value>[olive]最初のイメージにのみあるオーバーフローセクタは [teal]{0}[/] 個、2 番目のイメージにのみあるものは [teal]{1}[/] 個です。[/]</value>
+    </data>
+    <data name="Title_Overflow_sectors_compared" xml:space="preserve">
+        <value>比較したオーバーフローセクタ</value>
+    </data>
+    <data name="Title_Different_overflow_sectors" xml:space="preserve">
+        <value>異なるオーバーフローセクタ</value>
+    </data>
+    <data name="Title_Overflow_sectors_only_in_this_image" xml:space="preserve">
+        <value>このイメージにのみあるオーバーフローセクタ</value>
+    </data>
     <data name="_0_sectors_could_not_be_read_from_first_image" xml:space="preserve">
         <value>{0} セクタを最初のイメージから読み取れませんでした。</value>
     </data>

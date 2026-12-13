@@ -7059,6 +7059,48 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string _0_overflow_sectors_compared_WithMarkup {
+            get {
+                return ResourceManager.GetString("_0_overflow_sectors_compared_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string _0_overflow_sectors_differ_WithMarkup {
+            get {
+                return ResourceManager.GetString("_0_overflow_sectors_differ_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string No_overflow_sectors_differ_WithMarkup {
+            get {
+                return ResourceManager.GetString("No_overflow_sectors_differ_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string _0_overflow_sectors_only_in_first_image_1_only_in_second_WithMarkup {
+            get {
+                return ResourceManager.GetString("_0_overflow_sectors_only_in_first_image_1_only_in_second_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Title_Overflow_sectors_compared {
+            get {
+                return ResourceManager.GetString("Title_Overflow_sectors_compared", resourceCulture);
+            }
+        }
+        
+        public static string Title_Different_overflow_sectors {
+            get {
+                return ResourceManager.GetString("Title_Different_overflow_sectors", resourceCulture);
+            }
+        }
+        
+        public static string Title_Overflow_sectors_only_in_this_image {
+            get {
+                return ResourceManager.GetString("Title_Overflow_sectors_only_in_this_image", resourceCulture);
+            }
+        }
+        
         public static string _0_sectors_could_not_be_read_from_first_image {
             get {
                 return ResourceManager.GetString("_0_sectors_could_not_be_read_from_first_image", resourceCulture);
