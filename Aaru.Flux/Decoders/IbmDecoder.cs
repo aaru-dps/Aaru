@@ -499,8 +499,8 @@ public sealed class IbmFmDecoder : IbmDecoder
         return (ushort)word;
     }
 
-    /// <summary>A sync byte: 00 with all its clock cells, which every address mark follows</summary>
-    static readonly ushort _sync = Cells(0x00, 0xFF);
+    /// <summary>The clock cells of a byte's 16</summary>
+    const uint CLOCK_CELLS = 0xAAAA;
 
     static readonly ushort _idMark      = Cells(ID_MARK, 0xC7);
     static readonly ushort _dataMark    = Cells(DATA_MARK, 0xC7);
@@ -509,7 +509,7 @@ public sealed class IbmFmDecoder : IbmDecoder
     /// <inheritdoc />
     protected override IEnumerable<(long sync, long mark, byte value, byte[] crcPrefix)> FindMarks(Flux.Decoders.Cells cells)
     {
-        // The last 32 cells read: a sync byte, then the mark
+        // The last 32 cells read: a byte with every clock cell, then the mark
         long end      = cells.Length + (16384 + 64) * 16L;
         uint register = 0;
         long skipTo   = 0;
@@ -523,8 +523,10 @@ public sealed class IbmFmDecoder : IbmDecoder
 
             if(start < skipTo || start < 0) continue;
 
-            // Random data looks like a mark now and then; a mark after a sync byte does not happen by chance
-            if((ushort)(register >> 16) != _sync) continue;
+            // Random data looks like a mark now and then, when its data cells are read as clock cells; a mark after a
+            // byte with every clock cell does not happen by chance. That byte need not be a sync byte: TRS-80 tracks
+            // have some ones between the sync bytes and the mark.
+            if((register >> 16 & CLOCK_CELLS) != CLOCK_CELLS) continue;
 
             ushort word = (ushort)register;
             byte   mark;
