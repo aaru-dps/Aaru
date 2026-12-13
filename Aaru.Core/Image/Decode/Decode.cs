@@ -46,6 +46,7 @@ using Aaru.Flux.Decoders;
 using Aaru.Flux.Recovery;
 using Aaru.Images;
 using Aaru.Localization;
+using Humanizer;
 using Version = Aaru.CommonTypes.Interop.Version;
 
 namespace Aaru.Core.Image;
@@ -231,10 +232,27 @@ public sealed class Decode
         ulong overflowSectors = _sectors ? layout.OverflowSectors : 0;
         uint  sectorSize      = _sectors && layout.SectorSize > 0 ? layout.SectorSize : 512;
 
+        // The input's media type if it knows one, else the one the decoded geometry is known as
+        MediaType mediaType = _input.Info.MediaType;
+
+        if(mediaType == MediaType.Unknown)
+        {
+            // The drive's size tells apart media types of the same geometry
+            FloppyDriveType driveType = _driveType != FloppyDriveType.Unknown
+                                            ? _driveType
+                                            : _input.DumpHardware?.Select(static h => h.DriveType)
+                                                    .FirstOrDefault(static t => t is not null) ??
+                                              FloppyDriveType.Unknown;
+
+            mediaType = layout.GuessMediaType(driveType);
+
+            if(mediaType != MediaType.Unknown)
+                UpdateStatus?.Invoke(string.Format(Localization.Core.Media_identified_as_0, mediaType.Humanize()));
+        }
+
         UpdateStatus?.Invoke(UI.Invoke_Opening_image_file);
 
-        if(!_output.Create(_outputPath, _input.Info.MediaType, _options, userSectors, 0, (uint)overflowSectors,
-                           sectorSize))
+        if(!_output.Create(_outputPath, mediaType, _options, userSectors, 0, (uint)overflowSectors, sectorSize))
         {
             StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_creating_output_image, _output.ErrorMessage));
 
