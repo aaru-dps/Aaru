@@ -517,4 +517,13 @@
     <data name="Connection_to_remote_lost_0" xml:space="preserve">
         <value>リモートへの接続が失われました: {0}</value>
     </data>
+    <data name="KryoFlux_running_Maat" xml:space="preserve">
+        <value>Ma'at</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_firmware_not_loaded" xml:space="preserve">
+        <value>ブート ROM、ファームウェア未ロード</value>
+    </data>
+    <data name="KryoFlux_official_firmware_press_RESET" xml:space="preserve">
+        <value>公式ファームウェア: RESET を押してください</value>
+    </data>
 </root>

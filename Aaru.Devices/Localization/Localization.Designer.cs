@@ -1021,5 +1021,23 @@ namespace Aaru.Devices {
                 return ResourceManager.GetString("Connection_to_remote_lost_0", resourceCulture);
             }
         }
+        
+        internal static string KryoFlux_running_Maat {
+            get {
+                return ResourceManager.GetString("KryoFlux_running_Maat", resourceCulture);
+            }
+        }
+        
+        internal static string KryoFlux_boot_ROM_firmware_not_loaded {
+            get {
+                return ResourceManager.GetString("KryoFlux_boot_ROM_firmware_not_loaded", resourceCulture);
+            }
+        }
+        
+        internal static string KryoFlux_official_firmware_press_RESET {
+            get {
+                return ResourceManager.GetString("KryoFlux_official_firmware_press_RESET", resourceCulture);
+            }
+        }
     }
 }
