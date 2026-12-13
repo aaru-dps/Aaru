@@ -606,11 +606,29 @@ public sealed partial class KryoFlux
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
-        var tmpBuffer = new List<byte>();
+        // Each pulse is written as a byte of 255 per whole 255 ticks it holds, then a byte with the rest. Sized first
+        // and filled in place: a capture of dozens of revolutions holds millions of pulses, and an array for each is
+        // slow.
+        long length = 0;
 
-        foreach(uint pulse in capture.fluxPulses) tmpBuffer.AddRange(UInt32ToFluxRepresentation(pulse));
+        foreach(uint pulse in capture.fluxPulses) length += pulse / 255 + 1;
 
-        buffer = tmpBuffer.ToArray();
+        buffer = new byte[length];
+
+        long at = 0;
+
+        foreach(uint pulse in capture.fluxPulses)
+        {
+            uint over = pulse / 255;
+
+            if(over > 0)
+            {
+                Array.Fill(buffer, (byte)255, (int)at, (int)over);
+                at += over;
+            }
+
+            buffer[at++] = (byte)(pulse % 255);
+        }
 
         return ErrorNumber.NoError;
     }
