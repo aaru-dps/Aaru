@@ -40,6 +40,7 @@ using Aaru.CommonTypes.Structs;
 using Aaru.Core;
 using Aaru.Flux.Decoders;
 using Aaru.Flux.Recovery;
+using Aaru.Images;
 using FluentAssertions;
 using FluentAssertions.Execution;
 using NUnit.Framework;
@@ -186,9 +187,16 @@ public abstract class DecodeTest
         HashSet<string> blocks = [];
         IFilter         filter = PluginRegister.Singleton.GetFilter(reference);
 
-        // Raw sector images are cut by the sizes of the sectors read; others read through their plugin
-        if(reference.Contains(".img") || reference.Contains(".st.") || reference.EndsWith(".st") ||
-           reference.Contains(".d64") || reference.Contains(".adf"))
+        IBaseImage format = ImageFormat.Detect(filter);
+
+        // Raw sector images are cut by the sizes of the sectors read; others read through their plugin. A raw image
+        // read through its plugin gives one sector size, which is wrong for disks of other sizes (BBC DFS, XDF).
+        if(format is ZZZRawImage            ||
+           reference.Contains(".img")       ||
+           reference.Contains(".st.")       ||
+           reference.EndsWith(".st")        ||
+           reference.Contains(".d64")       ||
+           reference.Contains(".adf"))
         {
             Stream stream = filter.GetDataForkStream();
             stream.Position = 0;
@@ -205,7 +213,7 @@ public abstract class DecodeTest
             return blocks;
         }
 
-        if(ImageFormat.Detect(filter) is not IMediaImage media || media.Open(filter) != ErrorNumber.NoError) return null;
+        if(format is not IMediaImage media || media.Open(filter) != ErrorNumber.NoError) return null;
 
         for(ulong s = 0; s < media.Info.Sectors; s++)
         {
