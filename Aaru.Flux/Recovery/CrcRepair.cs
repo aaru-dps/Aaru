@@ -55,6 +55,27 @@ public static class CrcRepair
 {
     const double NU = 4.0;
 
+    /// <summary>
+    ///     Mass of every candidate of up to two changes, relative to a cost: each single change, and each pair as the
+    ///     product of its two, as their costs add. Tested or not: a candidate never tried could still be the right one.
+    /// </summary>
+    /// <param name="costs">Costs of every single change</param>
+    /// <param name="reference">Cost the mass is relative to</param>
+    /// <returns>The mass</returns>
+    public static double AllMass(IEnumerable<double> costs, double reference)
+    {
+        double single = 0, squares = 0;
+
+        foreach(double cost in costs)
+        {
+            double e = Math.Exp(-(cost - reference));
+            single  += e;
+            squares += e * e;
+        }
+
+        return single + Math.Exp(-Math.Max(reference, -300)) * (single * single - squares) / 2;
+    }
+
     /// <summary>Chance that a wrong field passes a check of this strength</summary>
     public static double ChancePass(CheckStrength strength) => strength switch
                                                                {

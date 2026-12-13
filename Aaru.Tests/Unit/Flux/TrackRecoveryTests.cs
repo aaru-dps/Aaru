@@ -266,6 +266,19 @@ public class TrackRecoveryTests
     }
 
     /// <summary>
+    ///     The mass a splice's share is taken in counts every single change and every pair of them, tested or not: three
+    ///     alternatives of the same cost are three candidates of one change and three of two
+    /// </summary>
+    [Test]
+    public void Splice_mass_counts_every_alternative_and_pair()
+    {
+        CrcRepair.AllMass([0, 0, 0], 0).Should().BeApproximately(6, 1e-9);
+
+        // A pair costs what its two changes do
+        CrcRepair.AllMass([1, 2], 1).Should().BeApproximately(1 + Math.Exp(-1) + Math.Exp(-3) / Math.Exp(-1), 1e-9);
+    }
+
+    /// <summary>
     ///     A sector no read gets right, each read wrong in a different byte: the byte-wise majority of the reads is right,
     ///     but voting, which a wrong field can pass, is kept only when asked for
     /// </summary>

@@ -1292,9 +1292,13 @@ public static class TrackRecovery
                 {
                     (double best, byte[] spliced) = passing.MinBy(static p => p.cost);
 
-                    double minimum = tested.Min();
-                    double share   = Math.Exp(-(best - minimum)) / (2 * tested.Sum(c => Math.Exp(-(c - minimum))));
-                    double risk    = chance / (share + chance);
+                    // Its share of every splice of one or two bytes the reads allow, tested or not: where every
+                    // alternative costs the same, the share of those tested only says how many were (calibration
+                    // of 2026-12-13, wrong 1.95% against 0.2% estimated)
+                    double reference = Math.Min(tested.Min(), alternatives[0].cost);
+                    double share     = Math.Exp(-(best - reference)) /
+                                       CrcRepair.AllMass(alternatives.Select(static a => a.cost), reference);
+                    double risk      = chance / (share + chance);
 
                     if(risk <= options.RiskThreshold)
                         return new RecoveredField(template, spliced, RecoveryMethod.Spliced, risk, -1, 'S');
