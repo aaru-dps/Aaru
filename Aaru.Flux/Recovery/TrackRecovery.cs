@@ -67,8 +67,8 @@ public sealed class RecoveryOptions
     public double RiskThreshold { get; init; } = 1e-4;
 
     /// <summary>
-    ///     Decode the revolutions of a track at the same time. On when a track is decoded alone, as a dumper does between
-    ///     reads; off when the caller decodes many tracks at the same time, which already uses every core.
+    ///     Decode the revolutions of a track at the same time. On when a track is decoded alone, as a dumper does
+    ///     between reads; off when the caller decodes many tracks at the same time, which already uses every core.
     /// </summary>
     public bool ParallelRevolutions { get; init; } = true;
 }
@@ -114,8 +114,8 @@ public sealed class TrackRecoveryResult
     public SignalReport Signal { get; init; }
 
     /// <summary>
-    ///     Decoder that reads the track, <c>null</c> if none found a mark on it: with <see cref="Signal" /> recorded, the
-    ///     track is in an encoding not known, and its bitstream is still kept
+    ///     Decoder that reads the track, <c>null</c> if none found a mark on it: with <see cref="Signal" /> recorded,
+    ///     the track is in an encoding not known, and its bitstream is still kept
     /// </summary>
     public IRecoverableDecoder Decoder { get; init; }
 
@@ -138,9 +138,9 @@ public sealed class TrackRecoveryResult
     public List<string> Failed { get; init; } = [];
 
     /// <summary>
-    ///     Fields whose data would run, past the index, over a field read right at the start of the track, or over their
-    ///     own start, as a sector longer than the track does: written over, no read can have their end. Neither recovered
-    ///     nor failed; they may be weak too, where their flux is unstable.
+    ///     Fields whose data would run, past the index, over a field read right at the start of the track, or over
+    ///     their own start, as a sector longer than the track does: written over, no read can have their end. Neither
+    ///     recovered nor failed; they may be weak too, where their flux is unstable.
     /// </summary>
     public List<string> Overwritten { get; init; } = [];
 
@@ -154,8 +154,8 @@ public sealed class TrackRecoveryResult
     public Dictionary<string, WeakField> Weak { get; init; } = [];
 
     /// <summary>
-    ///     Addresses on the track more than once, twins: each is a sector of its own, keyed by its place from the index,
-    ///     <c>#0</c> the first after it
+    ///     Addresses on the track more than once, twins: each is a sector of its own, keyed by its place from the
+    ///     index, <c>#0</c> the first after it
     /// </summary>
     public HashSet<string> Twins { get; init; } = [];
 
@@ -173,7 +173,9 @@ public sealed class TrackRecoveryResult
 /// </summary>
 /// <param name="Field">The field, as read on <paramref name="Revolution" /></param>
 /// <param name="Bytes">Its bytes on that revolution, as read</param>
-/// <param name="Revolution">Revolution <paramref name="Bytes" /> come from: the bitstream's if it holds the field</param>
+/// <param name="Revolution">
+///     Revolution <paramref name="Bytes" /> come from: the bitstream's if it holds the field
+/// </param>
 /// <param name="FirstByte">First byte of the weak region</param>
 /// <param name="LastByte">Last byte of the weak region</param>
 /// <param name="Reads">Its bytes as read on each revolution, in order</param>
@@ -194,10 +196,10 @@ public sealed record WeakField(
 
 /// <summary>
 ///     Recovers a track from all its revolutions, cheapest first (recovery design §8): every revolution through the
-///     phase-locked loop; where fields are still missing, through the equalizer, then sequence detection; then, for each
-///     field no read got right, voting across all reads, splicing and repair, as the options allow. Before anything,
-///     the signal detector says whether the track is recorded at all: the deeper decoders are not run on a track that
-///     holds no recorded data and where the loop found no mark, as there is nothing for them to find.
+///     phase-locked loop; where fields are still missing, through the equalizer, then sequence detection; then, for
+///     each field no read got right, voting across all reads, splicing and repair, as the options allow. Before
+///     anything, the signal detector says whether the track is recorded at all: the deeper decoders are not run on a
+///     track that holds no recorded data and where the loop found no mark, as there is nothing for them to find.
 /// </summary>
 public static class TrackRecovery
 {
@@ -228,8 +230,8 @@ public static class TrackRecovery
     /// <param name="decoders">Format decoders to try</param>
     /// <param name="options">Switches</param>
     /// <param name="expectedFields">
-    ///     Fields the track is expected to have, from the rest of the disk; 0 if not known. Where the cheaper decoders do
-    ///     not read even the fields' addresses, this is how the engine knows to go on.
+    ///     Fields the track is expected to have, from the rest of the disk; 0 if not known. Where the cheaper decoders
+    ///     do not read even the fields' addresses, this is how the engine knows to go on.
     /// </param>
     /// <param name="previous">
     ///     The track decoded before, if any: its decoder and cell time are tried first, as the tracks of a disk almost
@@ -307,8 +309,8 @@ public static class TrackRecovery
         CellCode      code     = CellCode.For(FamilyOf(decoder));
         List<Attempt> attempts = [];
 
-        // A read of a revolution: the intervals its cells were decided on, and those that place them in time, which add up
-        // to the times of the transitions
+        // A read of a revolution: the intervals its cells were decided on, and those that place them in time, which add
+        // up to the times of the transitions
         Attempt Make(int r, char tier, int[] counts, double[] intervals, double[] timing, double[,] shift = null,
                      double sigma = 0)
         {
@@ -365,9 +367,9 @@ public static class TrackRecovery
             }
         }
 
-        // Sequence detection of a revolution, only where it is needed: everywhere but the fields this revolution already
-        // reads right. A field read wrong, or not found at all (it can only be in a gap between those), is covered; the
-        // rest is the equalizer's read.
+        // Sequence detection of a revolution, only where it is needed: everywhere but the fields this revolution
+        // already reads right. A field read wrong, or not found at all (it can only be in a gap between those), is
+        // covered; the rest is the equalizer's read.
         Attempt Detect(int r, Attempt equalizer)
         {
             double[] intervals = revolutions[r].ExtendedIntervals;
@@ -384,8 +386,8 @@ public static class TrackRecovery
                                                    .OrderBy(static f => f.FirstCell)
                                                    .ToList();
 
-            // What this revolution needs: the fields it does not read right, but those written over, of which only where
-            // the reads differ is decided again, to tell whether their flux is weak there
+            // What this revolution needs: the fields it does not read right, but those written over, of which only
+            // where the reads differ is decided again, to tell whether their flux is weak there
             List<string> needed = seen.Where(k => !right.Contains(k) && !overwritten.Contains(k)).ToList();
 
             List<(long from, long to)> spans = equalizer.Fields.Where(f => unstable.ContainsKey(f.Key))
@@ -402,8 +404,8 @@ public static class TrackRecovery
             (double[,] shift, double sigma) = SequenceDetector.Learn(intervals, equalizer.Counts, cell, code);
             SequenceDetector detector = new(code, cell, shift, sigma);
 
-            // Nothing read right on this revolution: all of it, from the index, and past it as far as half a turn, for a
-            // field written across it; past that is the next turn of the same
+            // Nothing read right on this revolution: all of it, from the index, and past it as far as half a turn, for
+            // a field written across it; past that is the next turn of the same
             if(good.Count == 0 && (needed.Count > 0 || seen.Count < expectedFields))
             {
                 double limit = revolutions[r].Duration * 1.5 - revolutions[r].ExtendedOrigin;
@@ -468,9 +470,9 @@ public static class TrackRecovery
             }
             else
             {
-                // Some field cannot be placed: it is in a gap between the good fields. Each stretch starts a margin inside
-                // the good field before it, for the timing to settle on flux known to be right, and ends where the next
-                // good field starts.
+                // Some field cannot be placed: it is in a gap between the good fields. Each stretch starts a margin
+                // inside the good field before it, for the timing to settle on flux known to be right, and ends where
+                // the next good field starts.
                 long from = 0;
 
                 foreach(RecoverableField f in good)
@@ -614,8 +616,8 @@ public static class TrackRecovery
             }
         }
 
-        // The deeper decoders run on a few revolutions at most: those the loop read best, which leave sequence detection
-        // only the gaps around what is missing and give the cleanest reads of it to vote and repair
+        // The deeper decoders run on a few revolutions at most: those the loop read best, which leave sequence
+        // detection only the gaps around what is missing and give the cleanest reads of it to vote and repair
         HashSet<int> deep = attempts.Where(static a => a.Tier == 'A')
                                     .OrderByDescending(static a => a.Fields.Count(static f => f.Valid))
                                     .ThenBy(static a => a.Revolution)
@@ -673,7 +675,9 @@ public static class TrackRecovery
                 fields.TryAdd(f.Key, new RecoveredField(f, f.Bytes, RecoveryMethod.Direct, 0, a.Revolution, a.Tier));
         }
 
-        List<string> failed = seen.Where(k => !fields.ContainsKey(k) && !weak.ContainsKey(k) && !overwritten.Contains(k))
+        List<string> failed = seen.Where(k => !fields.ContainsKey(k) &&
+                                              !weak.ContainsKey(k) &&
+                                              !overwritten.Contains(k))
                                   .Order()
                                   .ToList();
 
@@ -718,9 +722,9 @@ public static class TrackRecovery
     const long SPLICE_REACH = 32;
 
     /// <summary>
-    ///     Whether the write splice is in or near a weak field's region, on the track or a turn past it. If no splice was
-    ///     measured, it is taken to be at the index: a track is formatted writing from one index pulse to the next, and
-    ///     the clock may jump too little there to be measured.
+    ///     Whether the write splice is in or near a weak field's region, on the track or a turn past it. If no splice
+    ///     was measured, it is taken to be at the index: a track is formatted writing from one index pulse to the next,
+    ///     and the clock may jump too little there to be measured.
     /// </summary>
     static bool AtSplice(WeakField weak, WriteSplice? splice, long length)
     {
@@ -752,15 +756,17 @@ public static class TrackRecovery
         return end > attempt.Stream.Length + first;
     }
 
-    /// <summary>How far apart, as a share of the track, two reads of a field may be and still be the same sector</summary>
+    /// <summary>
+    ///     How far apart, as a share of the track, two reads of a field may be and still be the same sector
+    /// </summary>
     const double SAME_PLACE = 0.02;
 
     /// <summary>
     ///     Keys the twins of every read by where they are on the track. A decoder numbers the fields of one address in
-    ///     the order it reads them, so where one twin's address is not read, the other takes its number, and the reads of
-    ///     two different sectors would be voted, repaired and judged weak together. The places of each address are found
-    ///     over every read, those within <see cref="SAME_PLACE" /> of each other being one sector, the distance wrapping
-    ///     at the index, and numbered from the index.
+    ///     the order it reads them, so where one twin's address is not read, the other takes its number, and the reads
+    ///     of two different sectors would be voted, repaired and judged weak together. The places of each address are
+    ///     found over every read, those within <see cref="SAME_PLACE" /> of each other being one sector, the distance
+    ///     wrapping at the index, and numbered from the index.
     /// </summary>
     /// <returns>Addresses that are on the track more than once</returns>
     static HashSet<string> KeyTwins(List<Attempt> attempts)
@@ -822,9 +828,9 @@ public static class TrackRecovery
     const int MARGIN_AFTER = 256;
 
     /// <summary>
-    ///     Revolutions the equalizer, sequence detection and repair are run on, at most. A capture may hold dozens; past a
-    ///     few, another deep read of a damaged field adds little, and costs as much as the first. Voting still takes every
-    ///     read.
+    ///     Revolutions the equalizer, sequence detection and repair are run on, at most. A capture may hold dozens;
+    ///     past a few, another deep read of a damaged field adds little, and costs as much as the first. Voting still
+    ///     takes every read.
     /// </summary>
     const int DEEP_REVOLUTIONS = 8;
 
@@ -834,26 +840,29 @@ public static class TrackRecovery
     /// <summary>Revolutions needed to tell a weak field: with fewer, a difference may be one bad read</summary>
     const int WEAK_READS = 3;
 
-    /// <summary>Bytes at the end of a weak field, its check at least, that must read the same on every revolution</summary>
+    /// <summary>
+    ///     Bytes at the end of a weak field, its check at least, that must read the same on every revolution
+    /// </summary>
     const int STABLE_TAIL = 2;
 
     /// <summary>Share of revolutions the other fields of the track must read the same with the loop alone</summary>
     const double HEALTHY = 0.8;
 
     /// <summary>
-    ///     Whether a field is weak (plan R14): a region of it reads differently on the revolutions, beyond the read noise,
-    ///     while the rest of it and of its track reads the same.
+    ///     Whether a field is weak (plan R14): a region of it reads differently on the revolutions, beyond the read
+    ///     noise, while the rest of it and of its track reads the same.
     ///     <list type="bullet">
     ///         <item>Never read right: a field any read of which checks is not weak, it was read through noise.</item>
-    ///         <item>Beyond the read noise: each revolution's read is the deepest decoder's, which removes what the read
-    ///         channel adds.</item>
+    ///         <item>Beyond the read noise: each revolution's read is the deepest decoder's, which removes what the
+    ///         read channel adds.</item>
     ///         <item>A region: the bytes that differ are at least half of those between the first and the last of them,
     ///         and no version of the region is the read of most revolutions; a few bad reads of a stable region are not
     ///         weak.</item>
     ///         <item>In step after it: the field's check reads the same on every revolution. A read that lost its bit
     ///         sync at a defect differs to the end of the field.</item>
     ///         <item>The rest of the track healthy: every other field reads the same with the loop alone on most
-    ///         revolutions. Weak bits are mastered on good media; a damaged track reads differently in many places.</item>
+    ///         revolutions. Weak bits are mastered on good media; a damaged track reads differently in many
+    ///         places.</item>
     ///     </list>
     /// </summary>
     static WeakField DetectWeak(string key, List<Attempt> attempts, Attempt best, HashSet<string> seen,
@@ -948,7 +957,9 @@ public static class TrackRecovery
                              rows.Select(static x => x.field.Bytes).ToList());
     }
 
-    /// <summary>The weak mask of the bitstream: the cells of each weak region, where the bitstream's read holds it</summary>
+    /// <summary>
+    ///     The weak mask of the bitstream: the cells of each weak region, where the bitstream's read holds it
+    /// </summary>
     static byte[] Mask(IEnumerable<WeakField> weak, Attempt best)
     {
         byte[] mask = null;
@@ -964,7 +975,8 @@ public static class TrackRecovery
             mask ??= new byte[best.Stream.Bits.Length];
 
             long from = inBest.Value.DataCell + (long)w.FirstByte * inBest.Value.ByteCells;
-            long to   = Math.Min(best.Stream.Length, inBest.Value.DataCell + (long)(w.LastByte + 1) * inBest.Value.ByteCells);
+            long to = Math.Min(best.Stream.Length,
+                               inBest.Value.DataCell + (long)(w.LastByte + 1) * inBest.Value.ByteCells);
 
             for(long c = from; c < to; c++) mask[c >> 3] |= (byte)(0x80 >> (int)(c & 7));
         }
@@ -973,10 +985,10 @@ public static class TrackRecovery
     }
 
     /// <summary>
-    ///     A track no decoder found a mark on. A bitstream needs a clock, not an encoding: if the flux was written by one,
-    ///     its cells are counted at the cell time the signal detector measured, which is the longest at which every
-    ///     interval is a whole number of cells, not the cell time of a family guessed from the histogram. Without a clock
-    ///     there is no bitstream: one made at a guessed cell time would be invented; the flux keeps the track.
+    ///     A track no decoder found a mark on. A bitstream needs a clock, not an encoding: if the flux was written by
+    ///     one, its cells are counted at the cell time the signal detector measured, which is the longest at which
+    ///     every interval is a whole number of cells, not the cell time of a family guessed from the histogram. Without
+    ///     a clock there is no bitstream: one made at a guessed cell time would be invented; the flux keeps the track.
     /// </summary>
     static TrackRecoveryResult Undecoded(FluxStatistics statistics, SignalReport signal,
                                          IReadOnlyList<Revolution> revolutions)
@@ -1100,7 +1112,8 @@ public static class TrackRecovery
                             Test(top[x], top[y]);
                 }
 
-                if(passing.Count > 0 && passing.Select(static p => Convert.ToHexString(p.bytes)).Distinct().Count() == 1)
+                if(passing.Count > 0 &&
+                   passing.Select(static p => Convert.ToHexString(p.bytes)).Distinct().Count() == 1)
                 {
                     (double best, byte[] spliced) = passing.MinBy(static p => p.cost);
 
