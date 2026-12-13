@@ -568,14 +568,35 @@ public static class TrackRecovery
             return Make(r, 'E', spliced.ToArray(), splicedAligned.ToArray(), splicedTiming.ToArray(), shift, sigma);
         }
 
-        RunAll(r =>
+        Attempt Loop(int r)
         {
             double[] intervals = revolutions[r].ExtendedIntervals;
 
             return Make(r, 'A', Pll.Counts(intervals, cell), intervals, intervals);
-        });
+        }
+
+        // The loop on the first revolutions; on the rest unless each of those reads every field right, and as many as
+        // expected. A capture of dozens of revolutions of a sound track would otherwise be read dozens of times over
+        // for nothing: a field read right is kept from the first revolution that reads it so, and the rest can only
+        // read it the same. It must be every one of them: where some revolution misses a field, another may miss one
+        // that none of the first read an address of, which only a later revolution finds.
+        RunAll(r => r < LOOP_REVOLUTIONS ? Loop(r) : null);
 
         Account();
+
+        bool sound = seen.Count > 0 && seen.Count >= expectedFields &&
+                     attempts.All(a => a.Fields.Where(static f => f.Valid)
+                                         .Select(static f => f.Key)
+                                         .Distinct()
+                                         .Count() ==
+                                       seen.Count);
+
+        if(revolutions.Count > LOOP_REVOLUTIONS && !sound)
+        {
+            RunAll(r => r >= LOOP_REVOLUTIONS ? Loop(r) : null);
+
+            Account();
+        }
 
         // The write splice at the index, from the loop's read of each revolution
         WriteSplice? splice = WriteSplices.OfTrack(WriteSplices.Find(attempts.Where(static a => a.Tier == 'A')
@@ -929,6 +950,12 @@ public static class TrackRecovery
     ///     takes every read.
     /// </summary>
     const int DEEP_REVOLUTIONS = 8;
+
+    /// <summary>
+    ///     Revolutions the phase-locked loop reads first. It reads the rest unless each of these reads every field
+    ///     found right, and as many as expected. The write splice is measured on the revolutions read.
+    /// </summary>
+    const int LOOP_REVOLUTIONS = 8;
 
     /// <summary>Cells before a stretch where sequence detection starts, for its timing to settle</summary>
     const int MARGIN_BEFORE = 2048;
