@@ -8026,5 +8026,11 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Disk_recorded_on_every_other_track_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup {
+            get {
+                return ResourceManager.GetString("Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup", resourceCulture);
+            }
+        }
     }
 }

@@ -7045,7 +7045,7 @@ Möchten Sie fortfahren?</value>
         <value>Nur Diskettenabbild: erste zu lesende physische Spur.</value>
     </data>
     <data name="Dump_last_track_help" xml:space="preserve">
-        <value>Nur Diskettenabbild: letzte zu lesende physische Spur.</value>
+        <value>Nur Diskettenabbild: letzte zu lesende physische Spur. Standardmäßig 79, und darüber hinaus, solange die Spuren eigene Sektoren enthalten.</value>
     </data>
     <data name="Dump_heads_help" xml:space="preserve">
         <value>Nur Diskettenabbild: zu lesende Köpfe, 1 oder 2. Standardmäßig so viele, wie die Diskette beschriebene Seiten hat.</value>

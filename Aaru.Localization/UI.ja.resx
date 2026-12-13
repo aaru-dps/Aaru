@@ -7037,7 +7037,7 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
         <value>フロッピーのダンプ専用: 読み取る最初の物理トラック。</value>
     </data>
     <data name="Dump_last_track_help" xml:space="preserve">
-        <value>フロッピーのダンプ専用: 読み取る最後の物理トラック。</value>
+        <value>フロッピーのダンプ専用: 読み取る最後の物理トラック。既定は 79 で、それ以降もトラックに固有のセクタがある限り読み取ります。</value>
     </data>
     <data name="Dump_heads_help" xml:space="preserve">
         <value>フロッピーのダンプ専用: 読み取るヘッド数 (1 または 2)。既定では、ディスクに記録されている面の数だけ読み取ります。</value>

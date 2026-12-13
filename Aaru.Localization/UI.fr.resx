@@ -7047,7 +7047,7 @@ Voulez-vous continuer ?</value>
         <value>Copie de disquettes uniquement : première piste physique à lire.</value>
     </data>
     <data name="Dump_last_track_help" xml:space="preserve">
-        <value>Copie de disquettes uniquement : dernière piste physique à lire.</value>
+        <value>Copie de disquettes uniquement : dernière piste physique à lire. Par défaut 79, et au-delà tant que les pistes contiennent leurs propres secteurs.</value>
     </data>
     <data name="Dump_heads_help" xml:space="preserve">
         <value>Copie de disquettes uniquement : têtes à lire, 1 ou 2. Par défaut, autant que de faces enregistrées sur le disque.</value>

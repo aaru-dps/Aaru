@@ -3926,4 +3926,7 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
         <value>[slateblue1]El disco se grabó en pistas alternas, como un disco de [teal]40[/] pistas en una unidad de [teal]80[/]: se vuelcan todas las pistas, también las intermedias.[/]</value>
     </data>
+    <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Las pistas más allá de la [teal]{0}[/] contienen sectores: volcadas hasta la pista [teal]{1}[/].[/]</value>
+    </data>
 </root>

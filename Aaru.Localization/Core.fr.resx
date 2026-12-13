@@ -4085,4 +4085,7 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Le disque a été enregistré une piste sur deux, comme un disque de [teal]40[/] pistes dans un lecteur de [teal]80[/] : toutes les pistes sont copiées, y compris celles du milieu.[/]</value>
     </data>
+    <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Les pistes au-delà de la [teal]{0}[/] contiennent des secteurs : copiées jusqu'à la piste [teal]{1}[/].[/]</value>
+    </data>
 </root>

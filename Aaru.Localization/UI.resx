@@ -7047,7 +7047,7 @@ Do you want to continue?</value>
         <value>Floppy dumping only: first physical track to read.</value>
     </data>
     <data name="Dump_last_track_help" xml:space="preserve">
-        <value>Floppy dumping only: last physical track to read.</value>
+        <value>Floppy dumping only: last physical track to read. By default 79, and past it as long as the tracks hold sectors of their own.</value>
     </data>
     <data name="Dump_heads_help" xml:space="preserve">
         <value>Floppy dumping only: heads to read, 1 or 2. By default, as many as the disk is recorded on.</value>

@@ -50,13 +50,18 @@ namespace Aaru.Core.Devices.Dumping;
 /// <param name="Heads">Heads read, 1 or 2; 0 to read as many as the disk is recorded on</param>
 /// <param name="Revolutions">Revolutions captured of each track</param>
 /// <param name="Tries">Reads tried of a track whose flux came faster than the computer took it</param>
+/// <param name="FindLastTrack">
+///     Go on past <paramref name="LastTrack" /> while the tracks after it hold sectors of their own, as disks with more
+///     cylinders than the standard do
+/// </param>
 public sealed record FloppyDumpOptions(
     byte   Unit,
     ushort FirstTrack,
     ushort LastTrack,
     byte   Heads,
     ushort Revolutions,
-    ushort Tries);
+    ushort Tries,
+    bool   FindLastTrack = false);
 
 partial class Dump
 {
@@ -125,41 +130,10 @@ partial class Dump
 
         for(ushort track = _floppy.FirstTrack; track <= _floppy.LastTrack && !_aborted; track++)
         {
-            if(_board.Seek((byte)track, out Ack seek) != ErrorNumber.NoError || seek != Ack.Okay)
-            {
-                ErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_reading_track_1_of_head_2_WithMarkup,
-                                                   seek, track,
-                                                   0));
-
-                break;
-            }
-
-            for(byte head = 0; head < _heads && !_aborted; head++)
-            {
-                UpdateProgress?.Invoke(string.Format(Localization.Core.Reading_track_0_of_head_1_WithMarkup,
-                                                     track, head),
-                                       done++,
-                                       tracks);
-
-                _board.Do(Command.Head, [head], out _);
-
-                if(ReadTrack(track, head, out byte[] index, out byte[] data) is not { } captured) continue;
-
-                if(captured == 0) continue;
-
-                ErrorNumber written = output.WriteFluxCapture(resolution, resolution, index, data, head, track, 0, 0);
-
-                if(written != ErrorNumber.NoError)
-                {
-                    string message = Localization.Core.Error_0_writing_flux_of_track_1_of_head_2_WithMarkup;
-
-                    StoppingErrorMessage?.Invoke(string.Format(message, output.ErrorMessage ?? written.ToString(),
-                                                               track, head));
-                    _aborted     = true;
-                    _abortReason = AbortReason.FatalError;
-                }
-            }
+            if(!DumpTrack(output, track, resolution, ref done, tracks)) break;
         }
+
+        if(_floppy.FindLastTrack && !_aborted) DumpExtraTracks(output, resolution, ref done, ref tracks);
 
         EndProgress?.Invoke();
         _dumpStopwatch.Stop();
@@ -170,6 +144,80 @@ partial class Dump
         _imageCloseStopwatch.Restart();
         _outputPlugin.Close();
         _imageCloseStopwatch.Stop();
+    }
+
+    /// <summary>Most physical tracks there can be: the board steps to 255 at most</summary>
+    const ushort MAX_TRACK = 255;
+
+    /// <summary>Dumps every head of a track</summary>
+    /// <returns><c>false</c> if the head could not be moved there</returns>
+    bool DumpTrack(IWritableFluxImage output, ushort track, ulong resolution, ref int done, int tracks)
+    {
+        if(_board.Seek((byte)track, out Ack seek) != ErrorNumber.NoError || seek != Ack.Okay)
+        {
+            ErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_reading_track_1_of_head_2_WithMarkup, seek,
+                                               track, 0));
+
+            return false;
+        }
+
+        for(byte head = 0; head < _heads && !_aborted; head++)
+        {
+            UpdateProgress?.Invoke(string.Format(Localization.Core.Reading_track_0_of_head_1_WithMarkup, track, head),
+                                   done++,
+                                   tracks);
+
+            _board.Do(Command.Head, [head], out _);
+
+            if(ReadTrack(track, head, out byte[] index, out byte[] data) is not { } captured) continue;
+
+            if(captured == 0) continue;
+
+            ErrorNumber written = output.WriteFluxCapture(resolution, resolution, index, data, head, track, 0, 0);
+
+            if(written == ErrorNumber.NoError) continue;
+
+            string message = Localization.Core.Error_0_writing_flux_of_track_1_of_head_2_WithMarkup;
+
+            StoppingErrorMessage?.Invoke(string.Format(message, output.ErrorMessage ?? written.ToString(), track,
+                                                       head));
+            _aborted     = true;
+            _abortReason = AbortReason.FatalError;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Dumps the tracks past the last asked for while each holds sectors whose IDs differ from the track before's.
+    ///     A real drive's head stops at its last track: stepped past it, it reads the same track again, the IDs repeat,
+    ///     and the dump stops there after one step against the stop, as drives take when they recalibrate. Tracks
+    ///     past the last with nothing a decoder reads, or nothing recorded, end it too: use the last track option to
+    ///     dump them.
+    /// </summary>
+    void DumpExtraTracks(IWritableFluxImage output, ulong resolution, ref int done, ref int tracks)
+    {
+        Sample(_floppy.LastTrack, 0, _densityHigh, resolution, out _, out int[] previous);
+
+        ushort last = _floppy.LastTrack;
+
+        for(ushort track = (ushort)(_floppy.LastTrack + 1); track <= MAX_TRACK && !_aborted; track++)
+        {
+            if(Sample(track, 0, _densityHigh, resolution, out _, out int[] cylinders) is null) break;
+
+            if(cylinders.Length == 0 || cylinders.Order().SequenceEqual(previous.Order())) break;
+
+            tracks += _heads;
+
+            if(!DumpTrack(output, track, resolution, ref done, tracks)) break;
+
+            last     = track;
+            previous = cylinders;
+        }
+
+        if(last > _floppy.LastTrack)
+            UpdateStatus?.Invoke(string.Format(Localization.Core.Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup,
+                                               _floppy.LastTrack, last));
     }
 
     /// <summary>Reads a track, retrying a read the computer did not keep up with</summary>

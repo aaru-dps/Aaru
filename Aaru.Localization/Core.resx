@@ -4085,4 +4085,7 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
         <value>[slateblue1]The disk was recorded on every other track, as a [teal]40[/]-track disk in an [teal]80[/]-track drive: every track is dumped, the ones in between too.[/]</value>
     </data>
+    <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Tracks past [teal]{0}[/] hold sectors: dumped up to track [teal]{1}[/].[/]</value>
+    </data>
 </root>

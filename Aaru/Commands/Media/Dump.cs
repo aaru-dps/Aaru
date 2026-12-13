@@ -74,6 +74,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
     const int MAX_REVOLUTIONS = 50;
     /// <summary>Reads tried of a track whose flux came faster than the computer took it</summary>
     const ushort FLOPPY_TRIES = 3;
+    /// <summary>Last track of a standard 80-track disk: past it, the dump goes on while the tracks hold sectors</summary>
+    const int STANDARD_LAST_TRACK = 79;
     static ProgressTask _progressTask1;
     static ProgressTask _progressTask2;
 
@@ -755,8 +757,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
     }
 
     /// <summary>
-    ///     Dumps a floppy disk as flux through a KryoFlux board, to an image that holds flux; the board is given back to
-    ///     its boot ROM at the end
+    ///     Dumps a floppy disk as flux through a KryoFlux board, to an image that holds flux; the board is given back
+    ///     to its boot ROM at the end
     /// </summary>
     static int DumpFloppy(Board board, Settings settings, Dictionary<string, string> options)
     {
@@ -764,7 +766,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
            settings.Heads is < 0 or > 2                 ||
            settings.Revolutions is < 1 or > MAX_REVOLUTIONS ||
            settings.FirstTrack < 0                      ||
-           settings.FirstTrack > settings.LastTrack     ||
+           settings.LastTrack < -1                      ||
+           settings.LastTrack >= 0 && settings.FirstTrack > settings.LastTrack ||
            settings.LastTrack > byte.MaxValue)
         {
             AaruLogging.Error(UI.Floppy_dump_options_out_of_range_WithMarkup);
@@ -815,10 +818,13 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                       ErrorLog      = new ErrorLog(outputPrefix + ".error.log"),
                                       Floppy = new FloppyDumpOptions((byte)settings.Drive,
                                                                      (ushort)settings.FirstTrack,
-                                                                     (ushort)settings.LastTrack,
+                                                                     (ushort)(settings.LastTrack < 0
+                                                                                  ? STANDARD_LAST_TRACK
+                                                                                  : settings.LastTrack),
                                                                      (byte)settings.Heads,
                                                                      (ushort)settings.Revolutions,
-                                                                     FLOPPY_TRIES)
+                                                                     FLOPPY_TRIES,
+                                                                     settings.LastTrack < 0)
                                   });
 
             AnsiConsole.Progress()
@@ -1121,7 +1127,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         [CommandOption("--first-track")]
         public int FirstTrack { get; init; }
         [LocalizedDescription(nameof(UI.Dump_last_track_help))]
-        [DefaultValue(79)]
+        [DefaultValue(-1)]
         [CommandOption("--last-track")]
         public int LastTrack { get; init; }
         [LocalizedDescription(nameof(UI.Dump_heads_help))]

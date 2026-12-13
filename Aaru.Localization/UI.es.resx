@@ -6960,7 +6960,7 @@ Probadores:
         <value>Solo volcado de disquetes: primera pista física a leer.</value>
     </data>
     <data name="Dump_last_track_help" xml:space="preserve">
-        <value>Solo volcado de disquetes: última pista física a leer.</value>
+        <value>Solo volcado de disquetes: última pista física a leer. Por defecto 79, y más allá mientras las pistas contengan sectores propios.</value>
     </data>
     <data name="Dump_heads_help" xml:space="preserve">
         <value>Solo volcado de disquetes: cabezas a leer, 1 o 2. Por defecto, tantas como caras grabadas tenga el disco.</value>
