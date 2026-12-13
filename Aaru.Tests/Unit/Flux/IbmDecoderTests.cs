@@ -278,6 +278,9 @@ public class IbmDecoderTests
     }
 
     [Test]
+    public void Track_of_no_cells_has_no_fields() => new IbmMfmDecoder().Fields([], 0).Should().BeEmpty();
+
+    [Test]
     public void Track_without_marks_has_no_data()
     {
         byte[] bits = new byte[12_500];

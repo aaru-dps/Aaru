@@ -254,6 +254,9 @@ public abstract class IbmDecoder : IRecoverableDecoder
     /// <inheritdoc />
     public RecoverableField[] Fields(byte[] bits, uint length, long available = 0)
     {
+        // A revolution of no cells, such as a track with no flux at all, holds no fields
+        if(length == 0) return [];
+
         Cells                       cells       = new(bits, length, available);
         List<RecoverableField>      fields      = [];
         Dictionary<string, int>     occurrences = [];
