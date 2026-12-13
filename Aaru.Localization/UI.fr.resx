@@ -7007,4 +7007,34 @@ Voulez-vous continuer ?</value>
     <data name="Maat_was_not_loaded" xml:space="preserve">
         <value>Ma'at n'a pas été chargé.</value>
     </data>
+    <data name="Title_Drives" xml:space="preserve">
+        <value>Lecteurs</value>
+    </data>
+    <data name="Title_Rotation" xml:space="preserve">
+        <value>Rotation</value>
+    </data>
+    <data name="Title_Disk" xml:space="preserve">
+        <value>Disque</value>
+    </data>
+    <data name="Drive_found" xml:space="preserve">
+        <value>trouvé</value>
+    </data>
+    <data name="No_drive" xml:space="preserve">
+        <value>aucun</value>
+    </data>
+    <data name="Rpm_0" xml:space="preserve">
+        <value>{0:F1} tr/min</value>
+    </data>
+    <data name="No_index_pulses_no_disk" xml:space="preserve">
+        <value>pas d'impulsions d'index : pas de disque ?</value>
+    </data>
+    <data name="Write_protected" xml:space="preserve">
+        <value>protégé en écriture</value>
+    </data>
+    <data name="Writable" xml:space="preserve">
+        <value>inscriptible</value>
+    </data>
+    <data name="Looking_for_drives_on_board" xml:space="preserve">
+        <value>Recherche de lecteurs sur la carte...</value>
+    </data>
 </root>

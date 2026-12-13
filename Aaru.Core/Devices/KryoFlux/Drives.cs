@@ -1,0 +1,103 @@
+// /***************************************************************************
+// Aaru Data Preservation Suite
+// ----------------------------------------------------------------------------
+//
+// Filename       : Drives.cs
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : Core algorithms.
+//
+// --[ Description ] ----------------------------------------------------------
+//
+//     Finds the drives connected to a KryoFlux board running Ma'at.
+//
+// --[ License ] --------------------------------------------------------------
+//
+//     This program is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU General Public License as
+//     published by the Free Software Foundation, either version 3 of the
+//     License, or (at your option) any later version.
+//
+//     This program is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU General Public License for more details.
+//
+//     You should have received a copy of the GNU General Public License
+//     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+// ----------------------------------------------------------------------------
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+
+using System.Collections.Generic;
+using Aaru.CommonTypes.Enums;
+using Aaru.Devices.Greaseweazle;
+
+namespace Aaru.Core.Devices.KryoFlux;
+
+/// <summary>What a drive select line of the board answers</summary>
+/// <param name="Unit">Drive, as the PC cable numbers them</param>
+/// <param name="Answers">Whether a drive answers: it found track 0</param>
+/// <param name="WriteProtected">Whether the disk in it is write protected, <c>null</c> if no drive answers</param>
+/// <param name="Rpm">Rotation speed measured from its index pulses, <c>null</c> if none came (no disk in it)</param>
+public readonly record struct DriveProbe(byte Unit, bool Answers, bool? WriteProtected, double? Rpm);
+
+/// <summary>Finds the drives connected to a board, and what they hold (plan R7)</summary>
+public static class Drives
+{
+    /// <summary>Drives on a PC cable</summary>
+    const byte PC_UNITS = 2;
+
+    /// <summary>Index pulses read to time the rotation: one starts it, the others end a revolution each</summary>
+    const ushort INDEXES = 4;
+
+    /// <summary>Probes each drive select line of a PC cable: never writes, and leaves every drive stopped</summary>
+    /// <param name="connection">Connection to the board</param>
+    /// <param name="sampleFrequency">Frequency the board samples flux at, in hertz</param>
+    /// <returns>What each line answers</returns>
+    public static DriveProbe[] Probe(Connection connection, uint sampleFrequency)
+    {
+        List<DriveProbe> drives = [];
+
+        if(connection.SetBusType(BusType.IbmPc, out Ack bus) != ErrorNumber.NoError || bus != Ack.Okay) return [];
+
+        for(byte unit = 0; unit < PC_UNITS; unit++)
+        {
+            if(connection.Select(unit, out Ack selected) != ErrorNumber.NoError || selected != Ack.Okay) continue;
+
+            // A drive steps its head to track 0 and says so; with none, the board gives up after 260 steps
+            if(connection.Seek(0, out Ack seek) != ErrorNumber.NoError || seek != Ack.Okay)
+            {
+                drives.Add(new DriveProbe(unit, false, null, null));
+
+                continue;
+            }
+
+            connection.GetPin(Pins.WRITE_PROTECT, out bool writable, out _);
+
+            double? rpm = null;
+
+            if(connection.Motor(unit, true, out Ack motor) == ErrorNumber.NoError && motor == Ack.Okay)
+            {
+                if(connection.ReadFlux(0, INDEXES, out byte[] stream, out Ack read) == ErrorNumber.NoError &&
+                   read == Ack.Okay                                                                       &&
+                   FluxStream.Decode(stream, out _, out List<ulong> indexes)                              &&
+                   indexes.Count >= 2)
+                {
+                    double ticks = (indexes[^1] - indexes[0]) / (double)(indexes.Count - 1);
+                    rpm = 60.0 * sampleFrequency / ticks;
+                }
+
+                connection.Motor(unit, false, out _);
+            }
+
+            drives.Add(new DriveProbe(unit, true, !writable, rpm));
+        }
+
+        connection.Deselect();
+        connection.SetBusType(BusType.None, out _);
+
+        return drives.ToArray();
+    }
+}

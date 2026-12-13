@@ -13847,5 +13847,65 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Maat_was_not_loaded", resourceCulture);
             }
         }
+        
+        public static string Title_Drives {
+            get {
+                return ResourceManager.GetString("Title_Drives", resourceCulture);
+            }
+        }
+        
+        public static string Title_Rotation {
+            get {
+                return ResourceManager.GetString("Title_Rotation", resourceCulture);
+            }
+        }
+        
+        public static string Title_Disk {
+            get {
+                return ResourceManager.GetString("Title_Disk", resourceCulture);
+            }
+        }
+        
+        public static string Drive_found {
+            get {
+                return ResourceManager.GetString("Drive_found", resourceCulture);
+            }
+        }
+        
+        public static string No_drive {
+            get {
+                return ResourceManager.GetString("No_drive", resourceCulture);
+            }
+        }
+        
+        public static string Rpm_0 {
+            get {
+                return ResourceManager.GetString("Rpm_0", resourceCulture);
+            }
+        }
+        
+        public static string No_index_pulses_no_disk {
+            get {
+                return ResourceManager.GetString("No_index_pulses_no_disk", resourceCulture);
+            }
+        }
+        
+        public static string Write_protected {
+            get {
+                return ResourceManager.GetString("Write_protected", resourceCulture);
+            }
+        }
+        
+        public static string Writable {
+            get {
+                return ResourceManager.GetString("Writable", resourceCulture);
+            }
+        }
+        
+        public static string Looking_for_drives_on_board {
+            get {
+                return ResourceManager.GetString("Looking_for_drives_on_board", resourceCulture);
+            }
+        }
     }
 }
