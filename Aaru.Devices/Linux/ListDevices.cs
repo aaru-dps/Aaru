@@ -232,24 +232,6 @@ public static class ListDevices
             devices = [.. sgList];
         }
 
-        return [.. devices, .. KryoFluxBoards.GetList().Select(Row)];
+        return [.. devices, .. Boards.GetList().Select(Boards.Row)];
     }
-
-    /// <summary>A KryoFlux board as a row of the list, by what its firmware is</summary>
-    static DeviceInfo Row(Board board) => new()
-    {
-        Path   = board.Path,
-        Vendor = "KryoFlux",
-        Model = board.State switch
-                {
-                    BoardState.Maat     => Localization.KryoFlux_running_Maat,
-                    BoardState.BootRom  => Localization.KryoFlux_boot_ROM_firmware_not_loaded,
-                    _                   => Localization.KryoFlux_official_firmware_press_RESET
-                },
-        Serial = board.Serial,
-        Bus    = "USB",
-
-        // Aaru talks to the boot ROM and to Ma'at; the official firmware must be reset first
-        Supported = board.State != BoardState.OfficialFirmware
-    };
 }

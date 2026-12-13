@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Linq;
 using System.Runtime.InteropServices;
 using Aaru.CommonTypes.Interop;
 using Aaru.Logging;
@@ -106,6 +107,9 @@ public partial class Device
             if(OperatingSystem.IsWindows()) return Windows.ListDevices.GetList();
 
             if(OperatingSystem.IsLinux()) return Linux.ListDevices.GetList();
+
+            // Aaru reaches no other device on macOS yet
+            if(OperatingSystem.IsMacOS()) return KryoFlux.Boards.GetList().Select(KryoFlux.Boards.Row).ToArray();
 
             throw new InvalidOperationException(string.Format(Localization.Platform_0_not_yet_supported,
                                                               DetectOS.GetRealPlatformID()));
