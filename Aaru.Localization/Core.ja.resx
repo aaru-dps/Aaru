@@ -4097,4 +4097,13 @@
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]2 面目をきれいに読み取れませんでした (空白または損傷した面と同様)。両面をダンプします。[/]</value>
     </data>
+    <data name="Title_Dump_hardware_tracks" xml:space="preserve">
+        <value>ダンプハードウェアが読み取ったトラック</value>
+    </data>
+    <data name="Title_Drive_type" xml:space="preserve">
+        <value>ドライブの種類</value>
+    </data>
+    <data name="Title_Subtracks" xml:space="preserve">
+        <value>サブトラック</value>
+    </data>
 </root>

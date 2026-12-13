@@ -4097,4 +4097,13 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]The second side could not be read cleanly, as a blank or a damaged one reads: both sides are dumped.[/]</value>
     </data>
+    <data name="Title_Dump_hardware_tracks" xml:space="preserve">
+        <value>Tracks read by the dump hardware</value>
+    </data>
+    <data name="Title_Drive_type" xml:space="preserve">
+        <value>Drive type</value>
+    </data>
+    <data name="Title_Subtracks" xml:space="preserve">
+        <value>Subtracks</value>
+    </data>
 </root>

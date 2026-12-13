@@ -336,6 +336,60 @@ public static class ImageInfo
 
         AnsiConsole.Write(table);
         AaruLogging.WriteLine();
+
+        PrintDumpHardwareTracks(imageFormat.DumpHardware);
+    }
+
+    /// <summary>
+    ///     The physical tracks each dump hardware entry read, and the size of the floppy drive it is, for media read as
+    ///     flux or bitstreams
+    /// </summary>
+    static void PrintDumpHardwareTracks(List<DumpHardware> dumpHardware)
+    {
+        if(dumpHardware.All(static d => d.Tracks is not { Count: > 0 } && d.DriveType is null)) return;
+
+        Table table = new()
+        {
+            Title = new TableTitle(Localization.Core.Title_Dump_hardware_tracks)
+        };
+
+        AaruLogging.Information(Localization.Core.Title_Dump_hardware_tracks);
+
+        table.AddColumn(Localization.Core.Title_Manufacturer);
+        table.AddColumn(Localization.Core.Title_Model);
+        table.AddColumn(Localization.Core.Title_Serial);
+        table.AddColumn(Localization.Core.Title_Drive_type);
+        table.AddColumn(Localization.Core.Title_Heads);
+        table.AddColumn(Localization.Core.Title_Cylinders);
+        table.AddColumn(Localization.Core.Title_Subtracks);
+        table.Border(TableBorder.Rounded);
+        table.BorderColor(Color.Yellow);
+
+        foreach(DumpHardware dump in dumpHardware)
+        {
+            string type = dump.DriveType is { } size and not FloppyDriveType.Unknown ? $"{size.Inches()}\"" : "";
+
+            List<TrackExtent> tracks = dump.Tracks is { Count: > 0 } ? dump.Tracks : [null];
+
+            foreach(TrackExtent track in tracks)
+            {
+                table.AddRow($"[navy]{Markup.Escape(dump.Manufacturer ?? "")}[/]",
+                             $"[navy]{Markup.Escape(dump.Model        ?? "")}[/]",
+                             $"[fuchsia]{Markup.Escape(dump.Serial    ?? "")}[/]",
+                             $"[teal]{Markup.Escape(type)}[/]",
+                             track is null ? "" : $"[lime]{track.StartHead}[/]-[lime]{track.EndHead}[/]",
+                             track is null ? "" : $"[lime]{track.StartCylinder}[/]-[lime]{track.EndCylinder}[/]",
+                             track is null ? "" : $"[lime]{track.StartSubTrack}[/]-[lime]{track.EndSubTrack}[/]");
+
+                AaruLogging.Information($"Manufacturer {dump.Manufacturer ?? ""}, model {dump.Model ?? ""}, serial " +
+                                        $"{dump.Serial ?? ""}, drive type {type}, heads {track?.StartHead}-" +
+                                        $"{track?.EndHead}, cylinders {track?.StartCylinder}-{track?.EndCylinder}, " +
+                                        $"subtracks {track?.StartSubTrack}-{track?.EndSubTrack}");
+            }
+        }
+
+        AnsiConsole.Write(table);
+        AaruLogging.WriteLine();
     }
 
     static void PrintByteAddressableImageInfo(IByteAddressableImage imageFormat)

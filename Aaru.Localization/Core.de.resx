@@ -4097,4 +4097,13 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]Die zweite Seite konnte nicht sauber gelesen werden, wie eine leere oder beschädigte: Beide Seiten werden gesichert.[/]</value>
     </data>
+    <data name="Title_Dump_hardware_tracks" xml:space="preserve">
+        <value>Vom Sicherungsgerät gelesene Spuren</value>
+    </data>
+    <data name="Title_Drive_type" xml:space="preserve">
+        <value>Laufwerkstyp</value>
+    </data>
+    <data name="Title_Subtracks" xml:space="preserve">
+        <value>Unterspuren</value>
+    </data>
 </root>

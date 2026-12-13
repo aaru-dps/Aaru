@@ -8050,5 +8050,23 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Second_side_not_read_cleanly_dumping_both_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string Title_Dump_hardware_tracks {
+            get {
+                return ResourceManager.GetString("Title_Dump_hardware_tracks", resourceCulture);
+            }
+        }
+        
+        public static string Title_Drive_type {
+            get {
+                return ResourceManager.GetString("Title_Drive_type", resourceCulture);
+            }
+        }
+        
+        public static string Title_Subtracks {
+            get {
+                return ResourceManager.GetString("Title_Subtracks", resourceCulture);
+            }
+        }
     }
 }

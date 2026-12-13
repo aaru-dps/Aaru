@@ -3938,4 +3938,13 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]La segunda cara no se pudo leer limpiamente, como ocurre con una en blanco o dañada: se vuelcan ambas caras.[/]</value>
     </data>
+    <data name="Title_Dump_hardware_tracks" xml:space="preserve">
+        <value>Pistas leídas por el hardware de volcado</value>
+    </data>
+    <data name="Title_Drive_type" xml:space="preserve">
+        <value>Tipo de unidad</value>
+    </data>
+    <data name="Title_Subtracks" xml:space="preserve">
+        <value>Subpistas</value>
+    </data>
 </root>
