@@ -3935,4 +3935,7 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
         <value>[olive]No se pudo leer la pista [teal]{0}[/] de la cabeza [teal]{1}[/]: sus transiciones están más juntas de lo que la placa puede distinguir, como en pistas sin formatear o una superficie dañada.[/]</value>
     </data>
+    <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
+        <value>[olive]La segunda cara no se pudo leer limpiamente, como ocurre con una en blanco o dañada: se vuelcan ambas caras.[/]</value>
+    </data>
 </root>

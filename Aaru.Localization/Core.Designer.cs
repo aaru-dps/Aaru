@@ -8044,5 +8044,11 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Track_0_of_head_1_transitions_too_close_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string Second_side_not_read_cleanly_dumping_both_WithMarkup {
+            get {
+                return ResourceManager.GetString("Second_side_not_read_cleanly_dumping_both_WithMarkup", resourceCulture);
+            }
+        }
     }
 }

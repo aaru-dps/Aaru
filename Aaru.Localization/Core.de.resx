@@ -4094,4 +4094,7 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
         <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/] konnte nicht gelesen werden: Ihre Übergänge liegen enger, als die Platine unterscheiden kann, wie bei unformatierten Spuren oder einer beschädigten Oberfläche.[/]</value>
     </data>
+    <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
+        <value>[olive]Die zweite Seite konnte nicht sauber gelesen werden, wie eine leere oder beschädigte: Beide Seiten werden gesichert.[/]</value>
+    </data>
 </root>

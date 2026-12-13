@@ -4094,4 +4094,7 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
         <value>[olive]La piste [teal]{0}[/] de la tête [teal]{1}[/] n'a pas pu être lue : ses transitions sont plus rapprochées que la carte ne peut les distinguer, comme sur des pistes non formatées ou une surface endommagée.[/]</value>
     </data>
+    <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
+        <value>[olive]La seconde face n'a pas pu être lue proprement, comme une face vierge ou endommagée : les deux faces sont copiées.[/]</value>
+    </data>
 </root>

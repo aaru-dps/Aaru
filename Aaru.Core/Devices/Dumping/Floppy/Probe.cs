@@ -248,13 +248,21 @@ partial class Dump
 
     /// <summary>
     ///     How many sides the disk is recorded on: the second head reads the same tracks, and the disk is single-sided
-    ///     only if it finds nothing recorded there. Anything recorded counts, even in an encoding not known.
+    ///     only if it reads them cleanly and finds nothing recorded there. Anything recorded counts, even in an
+    ///     encoding not known; and a read that fails keeps the side, as a damaged one does: unformatted surface reads
+    ///     as noise too close for the board to tell apart, and losing a damaged side costs more than dumping a blank
+    ///     one.
     /// </summary>
     byte Sides(IEnumerable<ushort> tracks, bool densityHigh, ulong resolution)
     {
         foreach(ushort track in tracks.Distinct())
         {
-            if(Sample(track, 1, densityHigh, resolution, out TrackContent content, out _) is not { } sample) continue;
+            if(Sample(track, 1, densityHigh, resolution, out TrackContent content, out _) is not { } sample)
+            {
+                UpdateStatus?.Invoke(Localization.Core.Second_side_not_read_cleanly_dumping_both_WithMarkup);
+
+                return 2;
+            }
 
             if(sample.Sectors == 0 && content == TrackContent.NoRecordedData) continue;
 

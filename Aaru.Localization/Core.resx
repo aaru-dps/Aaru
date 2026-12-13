@@ -4094,4 +4094,7 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
         <value>[olive]Track [teal]{0}[/] of head [teal]{1}[/] could not be read: its transitions come closer than the board can tell apart, as on unformatted tracks or a damaged surface.[/]</value>
     </data>
+    <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
+        <value>[olive]The second side could not be read cleanly, as a blank or a damaged one reads: both sides are dumped.[/]</value>
+    </data>
 </root>
