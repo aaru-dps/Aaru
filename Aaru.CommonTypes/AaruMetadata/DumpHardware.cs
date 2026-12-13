@@ -44,6 +44,8 @@ using Schemas;
 // ReSharper disable UnusedMember.Global
 // ReSharper disable ClassNeverInstantiated.Global
 
+using Aaru.CommonTypes.Enums;
+
 namespace Aaru.CommonTypes.AaruMetadata;
 
 public class DumpHardware
@@ -58,6 +60,11 @@ public class DumpHardware
 
     /// <summary>Physical tracks the hardware read, for media read as flux or bitstreams</summary>
     public List<TrackExtent> Tracks { get; set; }
+    /// <summary>
+    ///     Size of the floppy drive the hardware is, which it can not report itself; <c>null</c> if not one, or not
+    ///     known
+    /// </summary>
+    public FloppyDriveType? DriveType { get; set; }
 
     [Obsolete("Will be removed in Aaru 7")]
     public static implicit operator DumpHardware(DumpHardwareType cicm)

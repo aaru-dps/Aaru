@@ -189,6 +189,52 @@ public enum FloppyAddressKind : byte
     Negative = 3
 }
 
+/// <summary>
+///     Size of a floppy drive, which it can not report itself: the user says it. Values are those AaruFormat stores, by
+///     size; once released they are stable, and new ones are added at the end.
+/// </summary>
+public enum FloppyDriveType : byte
+{
+    /// <summary>Not a floppy drive, or its size is not known</summary>
+    Unknown = 0,
+    /// <summary>2" drive, as Zenith's Minisport has</summary>
+    TwoInch = 1,
+    /// <summary>2.5" drive, as Sharp's pocket computers have</summary>
+    TwoAndHalfInch = 2,
+    /// <summary>3" drive</summary>
+    ThreeInch = 3,
+    /// <summary>3.25" drive, as Tabor's and Dysan's were</summary>
+    ThreeAndQuarterInch = 4,
+    /// <summary>3.5" drive</summary>
+    ThreeAndHalfInch = 5,
+    /// <summary>4" drive</summary>
+    FourInch = 6,
+    /// <summary>5.25" drive</summary>
+    FiveAndQuarterInch = 7,
+    /// <summary>8" drive</summary>
+    EightInch = 8
+}
+
+/// <summary>Helpers of <see cref="FloppyDriveType" /></summary>
+public static class FloppyDriveTypeExtensions
+{
+    /// <summary>The size of a floppy drive, in inches</summary>
+    /// <param name="type">Drive type</param>
+    /// <returns>Its size, such as 3.5; empty if not known</returns>
+    public static string Inches(this FloppyDriveType type) => type switch
+                                                               {
+                                                                   FloppyDriveType.TwoInch             => "2",
+                                                                   FloppyDriveType.TwoAndHalfInch      => "2.5",
+                                                                   FloppyDriveType.ThreeInch           => "3",
+                                                                   FloppyDriveType.ThreeAndQuarterInch => "3.25",
+                                                                   FloppyDriveType.ThreeAndHalfInch    => "3.5",
+                                                                   FloppyDriveType.FourInch            => "4",
+                                                                   FloppyDriveType.FiveAndQuarterInch  => "5.25",
+                                                                   FloppyDriveType.EightInch           => "8",
+                                                                   _                                   => ""
+                                                               };
+}
+
 /// <summary>Helpers of <see cref="FloppyEncoding" /></summary>
 public static class FloppyEncodingExtensions
 {
