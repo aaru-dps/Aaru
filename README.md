@@ -98,7 +98,6 @@ Media image formats we can read
 * Dreamcast GDI
 * Easy CD Creator images (.CIF)
 * Expert Witness Format (EWF)
-* HxC Floppy Emulator (HFE) version 1
 * MagicISO (.UIF)
 * MAME Compressed Hunks of Data (CHD)
 * Nero Burning ROM (both image formats)
@@ -117,10 +116,9 @@ Media image formats we can read
 Flux formats we can read
 ========================
 
-* A2R Disk Image 2.x and 3.x
+* A2R Disk Image 2.x
 * HxCStream
 * KryoFlux STREAM
-* SuperCardPro
 
 Floppy image formats we can read with their physical layout
 ============================================================
