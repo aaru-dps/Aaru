@@ -366,12 +366,6 @@ Supported filters
 * XZ
 * ZStandard
 
-Partially supported disk image formats
-======================================
-These disk image formats cannot be read, but their contents can be checksummed on sidecar creation
-
-* DiscFerret
-
 License
 =======
 Aaru is licensed under the GNU General Public License v2 license. Some components may be licensed under different
