@@ -143,10 +143,11 @@ public class KryoFluxTests
 
     /// <summary>
     ///     An AmigaDOS disk, double density (11 sectors of 2 µs cells) or high density (22 sectors, read in a PC drive
-    ///     at 300 rpm, 1 µs cells)
+    ///     at 300 rpm, 1 µs cells, or in an Amiga high density drive at 150 rpm, 2 µs cells)
     /// </summary>
     [TestCase(11, 2e-6, MediaType.CBM_AMIGA_35_DD)]
     [TestCase(22, 1e-6, MediaType.CBM_AMIGA_35_HD)]
+    [TestCase(22, 2e-6, MediaType.CBM_AMIGA_35_HD)]
     public void Amiga_disk_is_an_Amiga_disk(int sectors, double cellTime, MediaType expected)
     {
         (byte[] amiga, uint amigaLength) = Aaru.Tests.Unit.Flux.AmigaDecoderTests.Track(0, sectors);
