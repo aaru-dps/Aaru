@@ -3921,6 +3921,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string You_have_called_the_Decode_command_0_times {
+            get {
+                return ResourceManager.GetString("You_have_called_the_Decode_command_0_times", resourceCulture);
+            }
+        }
+        
         public static string You_have_called_the_Decode_tag_command_0_times {
             get {
                 return ResourceManager.GetString("You_have_called_the_Decode_tag_command_0_times", resourceCulture);
@@ -13386,6 +13392,180 @@ namespace Aaru.Localization {
             }
         }
 
+        public static string Decode_choose_bitstreams_sectors_or_both {
+            get {
+                return ResourceManager.GetString("Decode_choose_bitstreams_sectors_or_both", resourceCulture);
+            }
+        }
+        
+        public static string Decode_input_has_no_flux_nor_bitstreams {
+            get {
+                return ResourceManager.GetString("Decode_input_has_no_flux_nor_bitstreams", resourceCulture);
+            }
+        }
+        
+        public static string Decode_input_is_bitstreams_keep_them_instead {
+            get {
+                return ResourceManager.GetString("Decode_input_is_bitstreams_keep_them_instead", resourceCulture);
+            }
+        }
+        
+        public static string Decode_bitstreams_made_or_kept_not_both {
+            get {
+                return ResourceManager.GetString("Decode_bitstreams_made_or_kept_not_both", resourceCulture);
+            }
+        }
+        
+        public static string Decode_output_cannot_hold_bitstreams {
+            get {
+                return ResourceManager.GetString("Decode_output_cannot_hold_bitstreams", resourceCulture);
+            }
+        }
+        
+        public static string Decode_input_has_no_bitstreams_to_keep {
+            get {
+                return ResourceManager.GetString("Decode_input_has_no_bitstreams_to_keep", resourceCulture);
+            }
+        }
+        
+        public static string Decode_sectors_need_AaruFormat {
+            get {
+                return ResourceManager.GetString("Decode_sectors_need_AaruFormat", resourceCulture);
+            }
+        }
+        
+        public static string Decode_input_has_no_flux_to_keep {
+            get {
+                return ResourceManager.GetString("Decode_input_has_no_flux_to_keep", resourceCulture);
+            }
+        }
+        
+        public static string Decode_output_cannot_hold_flux {
+            get {
+                return ResourceManager.GetString("Decode_output_cannot_hold_flux", resourceCulture);
+            }
+        }
+        
+        public static string Decoding_track_0_of_head_1 {
+            get {
+                return ResourceManager.GetString("Decoding_track_0_of_head_1", resourceCulture);
+            }
+        }
+        
+        public static string Decode_writing_sectors {
+            get {
+                return ResourceManager.GetString("Decode_writing_sectors", resourceCulture);
+            }
+        }
+        
+        public static string Decode_writing_bitstreams {
+            get {
+                return ResourceManager.GetString("Decode_writing_bitstreams", resourceCulture);
+            }
+        }
+        
+        public static string Decode_writing_flux {
+            get {
+                return ResourceManager.GetString("Decode_writing_flux", resourceCulture);
+            }
+        }
+        
+        public static string Image_Decode_Flux_Command_Description {
+            get {
+                return ResourceManager.GetString("Image_Decode_Flux_Command_Description", resourceCulture);
+            }
+        }
+        
+        public static string Decode_bitstreams_help {
+            get {
+                return ResourceManager.GetString("Decode_bitstreams_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_sectors_help {
+            get {
+                return ResourceManager.GetString("Decode_sectors_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_keep_flux_help {
+            get {
+                return ResourceManager.GetString("Decode_keep_flux_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_keep_bitstream_help {
+            get {
+                return ResourceManager.GetString("Decode_keep_bitstream_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_no_reconstruction_help {
+            get {
+                return ResourceManager.GetString("Decode_no_reconstruction_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_no_voting_help {
+            get {
+                return ResourceManager.GetString("Decode_no_voting_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_no_splice_help {
+            get {
+                return ResourceManager.GetString("Decode_no_splice_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_no_repair_help {
+            get {
+                return ResourceManager.GetString("Decode_no_repair_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_repair_weak_checks_help {
+            get {
+                return ResourceManager.GetString("Decode_repair_weak_checks_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_no_sequence_detection_help {
+            get {
+                return ResourceManager.GetString("Decode_no_sequence_detection_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_risk_threshold_help {
+            get {
+                return ResourceManager.GetString("Decode_risk_threshold_help", resourceCulture);
+            }
+        }
+        
+        public static string Risk_threshold_must_be_between_0_and_1 {
+            get {
+                return ResourceManager.GetString("Risk_threshold_must_be_between_0_and_1", resourceCulture);
+            }
+        }
+        
+        public static string Decode_done {
+            get {
+                return ResourceManager.GetString("Decode_done", resourceCulture);
+            }
+        }
+        
+        public static string Error_0_setting_metadata {
+            get {
+                return ResourceManager.GetString("Error_0_setting_metadata", resourceCulture);
+            }
+        }
+        
+        public static string Error_0_setting_dump_hardware {
+            get {
+                return ResourceManager.GetString("Error_0_setting_dump_hardware", resourceCulture);
+            }
+        }
+        
         public static string Converting_track_0_of_head_1 {
             get {
                 return ResourceManager.GetString("Converting_track_0_of_head_1", resourceCulture);

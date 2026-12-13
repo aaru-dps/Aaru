@@ -578,7 +578,7 @@ sealed class ConvertImageCommand : Command<ConvertImageCommand.Settings>
     }
 
 
-    private IBaseWritableImage FindOutputFormat(PluginRegister plugins, string format, string outputPath)
+    internal static IBaseWritableImage FindOutputFormat(PluginRegister plugins, string format, string outputPath)
     {
         // Discovers output format plugin by extension, GUID, or name
         // Searches writable format plugins matching any of three methods:

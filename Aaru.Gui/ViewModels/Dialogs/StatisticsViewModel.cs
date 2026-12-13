@@ -66,6 +66,10 @@ public sealed partial class StatisticsViewModel : ViewModelBase
     [ObservableProperty]
     bool _createSidecarVisible;
     [ObservableProperty]
+    string _decodeImageText;
+    [ObservableProperty]
+    bool _decodeImageVisible;
+    [ObservableProperty]
     string _decodeText;
     [ObservableProperty]
     bool _decodeVisible;
@@ -229,6 +233,18 @@ public sealed partial class StatisticsViewModel : ViewModelBase
                 CreateSidecarText    = string.Format(UI.You_have_called_the_Create_Sidecar_command_0_times, count);
             }
 
+            if(ctx.Commands.Any(static c => c.Name == "decode"))
+            {
+                ulong count = ctx.Commands.Where(static c => c.Name == "decode" && c.Synchronized)
+                                 .Select(static c => c.Count)
+                                 .FirstOrDefault();
+
+                count += (ulong)ctx.Commands.LongCount(static c => c.Name == "decode" && !c.Synchronized);
+
+                DecodeImageVisible = true;
+                DecodeImageText    = string.Format(UI.You_have_called_the_Decode_command_0_times, count);
+            }
+
             if(ctx.Commands.Any(static c => c.Name == "decode-tag"))
             {
                 ulong count = ctx.Commands.Where(static c => c.Name == "decode-tag" && c.Synchronized)
@@ -366,6 +382,7 @@ public sealed partial class StatisticsViewModel : ViewModelBase
                               CompareVisible        ||
                               ConvertImageVisible   ||
                               CreateSidecarVisible  ||
+                              DecodeImageVisible    ||
                               DecodeVisible         ||
                               DeviceInfoVisible     ||
                               DeviceReportVisible   ||

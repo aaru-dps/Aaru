@@ -3024,6 +3024,9 @@ Probadores:
     <data name="You_have_called_the_Create_Sidecar_command_0_times" xml:space="preserve">
     <value>Ha llamado {0} veces a la orden Crear-sidecar</value>
   </data>
+    <data name="You_have_called_the_Decode_command_0_times" xml:space="preserve">
+        <value>Ha llamado al comando Decodificar {0} veces</value>
+    </data>
     <data name="You_have_called_the_Decode_tag_command_0_times" xml:space="preserve">
     <value>Ha llamado {0} veces a la orden Descodificar etiqueta</value>
   </data>
@@ -6595,6 +6598,93 @@ Probadores:
     </data>
     <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
         <value>Error {0} estableciendo la tabla de sesgo {1} del disquete, no se continuará...</value>
+    </data>
+    <data name="Decode_choose_bitstreams_sectors_or_both" xml:space="preserve">
+        <value>Elija decodificar en flujos de bits, sectores o ambos.</value>
+    </data>
+    <data name="Decode_input_has_no_flux_nor_bitstreams" xml:space="preserve">
+        <value>La imagen de entrada no contiene capturas de flujo ni flujos de bits.</value>
+    </data>
+    <data name="Decode_input_is_bitstreams_keep_them_instead" xml:space="preserve">
+        <value>La imagen de entrada contiene flujos de bits, no flujo: consérvelos en vez de decodificarlos de nuevo.</value>
+    </data>
+    <data name="Decode_bitstreams_made_or_kept_not_both" xml:space="preserve">
+        <value>Los flujos de bits pueden decodificarse o conservarse, no ambas cosas.</value>
+    </data>
+    <data name="Decode_output_cannot_hold_bitstreams" xml:space="preserve">
+        <value>El formato de salida no puede contener flujos de bits.</value>
+    </data>
+    <data name="Decode_input_has_no_bitstreams_to_keep" xml:space="preserve">
+        <value>La imagen de entrada no tiene flujos de bits que conservar.</value>
+    </data>
+    <data name="Decode_sectors_need_AaruFormat" xml:space="preserve">
+        <value>Los sectores solo pueden decodificarse en AaruFormat, el único formato que guarda todo lo que la decodificación puede encontrar.</value>
+    </data>
+    <data name="Decode_input_has_no_flux_to_keep" xml:space="preserve">
+        <value>La imagen de entrada no tiene capturas de flujo que conservar.</value>
+    </data>
+    <data name="Decode_output_cannot_hold_flux" xml:space="preserve">
+        <value>El formato de salida no puede contener capturas de flujo.</value>
+    </data>
+    <data name="Decoding_track_0_of_head_1" xml:space="preserve">
+        <value>Decodificando la pista {0} de la cabeza {1}</value>
+    </data>
+    <data name="Decode_writing_sectors" xml:space="preserve">
+        <value>Escribiendo sectores...</value>
+    </data>
+    <data name="Decode_writing_bitstreams" xml:space="preserve">
+        <value>Escribiendo flujos de bits...</value>
+    </data>
+    <data name="Decode_writing_flux" xml:space="preserve">
+        <value>Escribiendo capturas de flujo...</value>
+    </data>
+    <data name="Image_Decode_Flux_Command_Description" xml:space="preserve">
+        <value>Decodifica las capturas de flujo o los flujos de bits de una imagen en flujos de bits, sectores o ambos.</value>
+    </data>
+    <data name="Decode_bitstreams_help" xml:space="preserve">
+        <value>Decodificar el flujo en flujos de bits.</value>
+    </data>
+    <data name="Decode_sectors_help" xml:space="preserve">
+        <value>Decodificar en sectores (solo AaruFormat).</value>
+    </data>
+    <data name="Decode_keep_flux_help" xml:space="preserve">
+        <value>Escribir también las capturas de flujo de la entrada.</value>
+    </data>
+    <data name="Decode_keep_bitstream_help" xml:space="preserve">
+        <value>Escribir también los flujos de bits de la entrada.</value>
+    </data>
+    <data name="Decode_no_reconstruction_help" xml:space="preserve">
+        <value>Leer solo lo que da el disco: desactivar toda técnica que reconstruya datos.</value>
+    </data>
+    <data name="Decode_no_voting_help" xml:space="preserve">
+        <value>No votar sectores entre revoluciones.</value>
+    </data>
+    <data name="Decode_no_splice_help" xml:space="preserve">
+        <value>No empalmar sectores a partir de partes de varias revoluciones.</value>
+    </data>
+    <data name="Decode_no_repair_help" xml:space="preserve">
+        <value>No reparar sectores con su comprobación.</value>
+    </data>
+    <data name="Decode_repair_weak_checks_help" xml:space="preserve">
+        <value>Reparar también sectores cuya comprobación es débil (sumas en lugar de CRC).</value>
+    </data>
+    <data name="Decode_no_sequence_detection_help" xml:space="preserve">
+        <value>No usar detección de secuencias, más rápido en discos dañados.</value>
+    </data>
+    <data name="Decode_risk_threshold_help" xml:space="preserve">
+        <value>Probabilidad máxima de que un sector reconstruido sea erróneo que se acepta como dato.</value>
+    </data>
+    <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
+        <value>El umbral de riesgo debe ser mayor que 0 y menor que 1.</value>
+    </data>
+    <data name="Decode_done" xml:space="preserve">
+        <value>Decodificación terminada.</value>
+    </data>
+    <data name="Error_0_setting_metadata" xml:space="preserve">
+        <value>Error {0} estableciendo la información de la imagen.</value>
+    </data>
+    <data name="Error_0_setting_dump_hardware" xml:space="preserve">
+        <value>Error {0} estableciendo el hardware de volcado.</value>
     </data>
     <data name="Converting_track_0_of_head_1" xml:space="preserve">
         <value>Convirtiendo la pista {0} de la cabeza {1}</value>

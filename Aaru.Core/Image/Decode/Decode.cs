@@ -1,0 +1,681 @@
+﻿// /***************************************************************************
+// Aaru Data Preservation Suite
+// ----------------------------------------------------------------------------
+//
+// Filename       : Decode.cs
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : Flux decoding.
+//
+// --[ Description ] ----------------------------------------------------------
+//
+//     Decodes flux captures and bitstreams into bitstreams and sectors.
+//
+// --[ License ] --------------------------------------------------------------
+//
+//     This library is free software; you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as
+//     published by the Free Software Foundation; either version 2.1 of the
+//     License, or (at your option) any later version.
+//
+//     This library is distributed in the hope that it will be useful, but
+//     WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+//     Lesser General Public License for more details.
+//
+//     You should have received a copy of the GNU Lesser General Public
+//     License along with this library; if not, see <http://www.gnu.org/licenses/>.
+//
+// ----------------------------------------------------------------------------
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Aaru.CommonTypes;
+using Aaru.CommonTypes.AaruMetadata;
+using Aaru.CommonTypes.Enums;
+using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Structs;
+using Aaru.Flux;
+using Aaru.Flux.Decoders;
+using Aaru.Flux.Recovery;
+using Aaru.Images;
+using Aaru.Localization;
+using Version = Aaru.CommonTypes.Interop.Version;
+
+namespace Aaru.Core.Image;
+
+/// <summary>
+///     Decodes an image of flux captures or bitstreams into one of bitstreams, sectors or both: the flux into cells with
+///     the recovery engine, the cells into sectors. Plan R24.
+/// </summary>
+public sealed class Decode
+{
+    readonly IBaseWritableImage         _output;
+    readonly IBaseImage                 _input;
+    readonly string                     _outputPath;
+    readonly Dictionary<string, string> _options;
+    readonly bool                       _bitstreams;
+    readonly bool                       _sectors;
+    readonly bool                       _keepFlux;
+    readonly bool                       _keepBitstream;
+    readonly RecoveryOptions            _recovery;
+    readonly string                     _driveManufacturer;
+    readonly string                     _driveModel;
+    readonly string                     _driveSerial;
+    volatile bool                       _aborted;
+
+    /// <summary>A track decoded: what the engine made of it, as sectors and as a bitstream</summary>
+    sealed record Decoded(
+        uint                     Head,
+        ushort                   Track,
+        byte                     SubTrack,
+        FloppyTrack              Floppy,
+        BitstreamInfo?           BitstreamInfo,
+        byte[]                   Bits,
+        byte[]                   WeakMask,
+        BitstreamSource[]        Sources);
+
+    /// <summary>Creates a decode</summary>
+    /// <param name="input">Image of flux captures or bitstreams</param>
+    /// <param name="output">Image to write, not yet created</param>
+    /// <param name="outputPath">Path of the image to write</param>
+    /// <param name="options">Options of the output format</param>
+    /// <param name="bitstreams">Write bitstreams</param>
+    /// <param name="sectors">Write sectors</param>
+    /// <param name="keepFlux">Write the input's flux captures too</param>
+    /// <param name="keepBitstream">Write the input's bitstreams too</param>
+    /// <param name="recovery">Switches of the recovery engine</param>
+    /// <param name="driveManufacturer">Manufacturer of the drive that captured the flux</param>
+    /// <param name="driveModel">Model of the drive that captured the flux</param>
+    /// <param name="driveSerial">Serial number of the drive that captured the flux</param>
+    public Decode(IBaseImage input, IBaseWritableImage output, string outputPath, Dictionary<string, string> options,
+                  bool bitstreams, bool sectors, bool keepFlux, bool keepBitstream, RecoveryOptions recovery,
+                  string driveManufacturer, string driveModel, string driveSerial)
+    {
+        _input             = input;
+        _output            = output;
+        _outputPath        = outputPath;
+        _options           = options ?? [];
+        _bitstreams        = bitstreams;
+        _sectors           = sectors;
+        _keepFlux          = keepFlux;
+        _keepBitstream     = keepBitstream;
+        recovery           ??= new RecoveryOptions();
+
+        // Many tracks are decoded at the same time: their revolutions one after the other
+        _recovery = new RecoveryOptions
+        {
+            NoReconstruction    = recovery.NoReconstruction,
+            Voting              = recovery.Voting,
+            Splice              = recovery.Splice,
+            Repair              = recovery.Repair,
+            RepairWeakChecks    = recovery.RepairWeakChecks,
+            SequenceDetection   = recovery.SequenceDetection,
+            RiskThreshold       = recovery.RiskThreshold,
+            ParallelRevolutions = false
+        };
+        _driveManufacturer = driveManufacturer;
+        _driveModel        = driveModel;
+        _driveSerial       = driveSerial;
+    }
+
+    /// <summary>Event raised when the progress bar is no longer needed</summary>
+    public event EndProgressHandler EndProgress;
+
+    /// <summary>Event raised when a progress bar is needed</summary>
+    public event InitProgressHandler InitProgress;
+
+    /// <summary>Event raised to update the status</summary>
+    public event UpdateStatusHandler UpdateStatus;
+
+    /// <summary>Event raised when an error occurs that does not stop the decode</summary>
+    public event ErrorMessageHandler ErrorMessage;
+
+    /// <summary>Event raised when an error stops the decode</summary>
+    public event ErrorMessageHandler StoppingErrorMessage;
+
+    /// <summary>Event raised to update the progress bar</summary>
+    public event UpdateProgressHandler UpdateProgress;
+
+    /// <summary>Stops the decode</summary>
+    public void Abort() => _aborted = true;
+
+    /// <summary>
+    ///     Checks that what was asked can be done: a layer to make, an input to make it from, and an output that can hold
+    ///     every layer asked for
+    /// </summary>
+    /// <returns>The reason it cannot, or <c>null</c></returns>
+    public string Check()
+    {
+        bool hasFlux       = HasFlux();
+        bool hasBitstreams = HasBitstreams();
+
+        if(!_bitstreams && !_sectors) return UI.Decode_choose_bitstreams_sectors_or_both;
+
+        if(!hasFlux && !hasBitstreams) return UI.Decode_input_has_no_flux_nor_bitstreams;
+
+        // An input of bitstreams is decoded into sectors: its bitstreams are kept, not made again
+        if(_bitstreams && !hasFlux) return UI.Decode_input_is_bitstreams_keep_them_instead;
+
+        if(_bitstreams && _keepBitstream) return UI.Decode_bitstreams_made_or_kept_not_both;
+
+        if((_bitstreams || _keepBitstream) && _output is not IWritableBitstreamImage)
+            return UI.Decode_output_cannot_hold_bitstreams;
+
+        if(_keepBitstream && !hasBitstreams) return UI.Decode_input_has_no_bitstreams_to_keep;
+
+        if(_sectors && _output is not AaruFormat) return UI.Decode_sectors_need_AaruFormat;
+
+        if(_keepFlux && !hasFlux) return UI.Decode_input_has_no_flux_to_keep;
+
+        if(_keepFlux && _output is not IWritableFluxImage) return UI.Decode_output_cannot_hold_flux;
+
+        return null;
+    }
+
+    /// <summary>Decodes the input and writes the output</summary>
+    /// <returns>Error number</returns>
+    public ErrorNumber Start()
+    {
+        string problem = Check();
+
+        if(problem != null)
+        {
+            StoppingErrorMessage?.Invoke(problem);
+
+            return ErrorNumber.InvalidArgument;
+        }
+
+        // From the flux if the input holds any, else from its bitstreams
+        List<Decoded> tracks = HasFlux() ? FromFlux((IFluxImage)_input) : FromBitstreams((IBitstreamImage)_input);
+
+        if(_aborted) return ErrorNumber.NoError;
+
+        // The address mappings, and the sectors they give, from the tracks decoded
+        FloppyLayout layout = new();
+
+        foreach(Decoded track in tracks.Where(static t => t.Floppy != null))
+        {
+            layout.AddTrack(track.Floppy.Info);
+
+            foreach(FloppySectorInfo sector in track.Floppy.Sectors)
+                layout.AddSector(track.Head, track.Track, track.SubTrack, sector,
+                                 track.Floppy.Data.AsSpan((int)sector.Offset, (int)sector.Length).ToArray());
+        }
+
+        layout.Complete();
+
+        ulong userSectors     = _sectors ? layout.UserSectors : 0;
+        ulong overflowSectors = _sectors ? layout.OverflowSectors : 0;
+        uint  sectorSize      = _sectors && layout.SectorSize > 0 ? layout.SectorSize : 512;
+
+        UpdateStatus?.Invoke(UI.Invoke_Opening_image_file);
+
+        if(!_output.Create(_outputPath, _input.Info.MediaType, _options, userSectors, 0, (uint)overflowSectors,
+                           sectorSize))
+        {
+            StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_creating_output_image, _output.ErrorMessage));
+
+            return ErrorNumber.CannotCreateFormat;
+        }
+
+        ErrorNumber errno = ErrorNumber.NoError;
+
+        if(_sectors) errno = WriteSectors((IWritableFloppyImage)_output, tracks, layout);
+
+        if(errno == ErrorNumber.NoError && _bitstreams)
+            errno = WriteBitstreams((IWritableBitstreamImage)_output, tracks);
+
+        if(errno == ErrorNumber.NoError && _keepBitstream)
+            errno = KeepBitstreams((IBitstreamImage)_input, (IWritableBitstreamImage)_output);
+
+        if(errno == ErrorNumber.NoError && _keepFlux) errno = WriteFlux((IFluxImage)_input, (IWritableFluxImage)_output);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        SetMetadata(userSectors);
+
+        UpdateStatus?.Invoke(UI.Closing_output_image);
+
+        if(_output.Close()) return ErrorNumber.NoError;
+
+        StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_closing_output_image_Contents_are_not_correct,
+                                                   _output.ErrorMessage));
+
+        return ErrorNumber.WriteError;
+    }
+
+    /// <summary>The physical tracks of the input: of its flux captures if it holds any, else of its bitstreams</summary>
+    IEnumerable<(uint head, ushort cylinder, byte subTrack)> ReadTracks()
+    {
+        if(HasFlux())
+        {
+            ((IFluxImage)_input).GetAllFluxCaptures(out List<FluxCapture> captures);
+
+            return captures.Select(static c => (c.Head, c.Track, c.SubTrack));
+        }
+
+        if(!HasBitstreams()) return [];
+
+        ((IBitstreamImage)_input).GetAllBitstreams(out List<BitstreamInfo> bitstreams);
+
+        return bitstreams.Select(static b => (b.Head, b.Track, b.SubTrack));
+    }
+
+    /// <summary>Whether the input holds flux captures: an image may be able to and hold none</summary>
+    bool HasFlux() => _input is IFluxImage flux                                                   &&
+                      flux.GetAllFluxCaptures(out List<FluxCapture> captures) == ErrorNumber.NoError &&
+                      captures is { Count: > 0 };
+
+    /// <summary>Whether the input holds bitstreams</summary>
+    bool HasBitstreams() => _input is IBitstreamImage image                                                &&
+                            image.GetAllBitstreams(out List<BitstreamInfo> bitstreams) == ErrorNumber.NoError &&
+                            bitstreams is { Count: > 0 };
+
+    /// <summary>
+    ///     Decodes every track of the flux captures with the recovery engine, many at the same time; the first track's
+    ///     decoder and cell time are tried first on the others
+    /// </summary>
+    List<Decoded> FromFlux(IFluxImage input)
+    {
+        if(input.GetAllFluxCaptures(out List<FluxCapture> captures) != ErrorNumber.NoError || captures is null)
+            return [];
+
+        List<IGrouping<(uint Head, ushort Track, byte SubTrack), FluxCapture>> groups =
+            captures.GroupBy(static c => (c.Head, c.Track, c.SubTrack))
+                    .OrderBy(static g => g.Key.Track)
+                    .ThenBy(static g => g.Key.Head)
+                    .ThenBy(static g => g.Key.SubTrack)
+                    .ToList();
+
+        IRecoverableDecoder[] decoders = [new IbmMfmDecoder(), new IbmFmDecoder()];
+
+        ConcurrentDictionary<int, Decoded> decoded = [];
+        TrackRecoveryResult                first   = null;
+        int                                done    = 0;
+
+        Decoded One(int g, TrackRecoveryResult previous, out TrackRecoveryResult result)
+        {
+            (uint head, ushort track, byte subTrack) = groups[g].Key;
+
+            // Every revolution of every capture of the track, and where each comes from
+            List<Revolution>                       revolutions = [];
+            List<(uint capture, uint revolution)> origins     = [];
+
+            foreach(FluxCapture capture in groups[g].OrderBy(static c => c.CaptureIndex))
+            {
+                if(input.ReadFluxCapture(head, track, subTrack, capture.CaptureIndex, out ulong indexResolution,
+                                         out ulong dataResolution, out byte[] indexBuffer, out byte[] dataBuffer) !=
+                   ErrorNumber.NoError)
+                    continue;
+
+                List<Revolution> captured = FluxTrack.Revolutions(dataResolution, FluxCodec.Decode(dataBuffer),
+                                                                  indexResolution, FluxCodec.Decode(indexBuffer));
+
+                for(int r = 0; r < captured.Count; r++) origins.Add((capture.CaptureIndex, (uint)r));
+
+                revolutions.AddRange(captured);
+            }
+
+            result = TrackRecovery.Recover(revolutions, decoders, _recovery, 0, previous);
+
+            FloppyTrack floppy = FloppyTrackBuilder.Build(result, head, track, subTrack, revolutions);
+
+            if(result.Bitstream is null) return new Decoded(head, track, subTrack, floppy, null, null, null, null);
+
+            // The bitstream: the revolution's cells from index to index, without those read past it
+            uint   length = result.Bitstream.Length;
+            byte[] bits   = Trim(result.Bitstream.Bits, length);
+            byte[] weak   = result.WeakMask is null ? null : Trim(result.WeakMask, length);
+
+            BitstreamFlags flags = BitstreamFlags.None;
+
+            if(weak != null) flags |= BitstreamFlags.HasWeakMask;
+
+            if(result.WriteSplice is { } splice && splice.Cell < length) flags |= BitstreamFlags.HasWriteSplice;
+
+            BitstreamInfo info = new()
+            {
+                Head            = head,
+                Track           = track,
+                SubTrack        = subTrack,
+                Construction    = BitstreamConstruction.SingleRevolution,
+                Encoding        = result.Decoder?.Encodings.FirstOrDefault() ?? FloppyEncoding.Unknown,
+                Flags           = flags,
+                BitLength       = length,
+                NominalCellTime = (ulong)Math.Round(result.CellTime * 1000),
+                WriteSplice     = (flags & BitstreamFlags.HasWriteSplice) != 0 ? (uint)result.WriteSplice!.Value.Cell : 0,
+                Agreement       = 0xFFFF
+            };
+
+            (uint capture, uint revolution) origin =
+                result.Revolution < origins.Count ? origins[result.Revolution] : (0, 0);
+
+            BitstreamSource[] sources =
+            [
+                new()
+                {
+                    CaptureIndex = origin.capture,
+                    Revolution   = origin.revolution,
+                    FirstCell    = 0,
+                    LastCell     = length - 1
+                }
+            ];
+
+            return new Decoded(head, track, subTrack, floppy, info, bits, weak, sources);
+        }
+
+        InitProgress?.Invoke();
+
+        if(groups.Count > 0)
+        {
+            decoded[0] = One(0, null, out first);
+            UpdateProgress?.Invoke(string.Format(UI.Decoding_track_0_of_head_1, groups[0].Key.Track, groups[0].Key.Head),
+                                   ++done, groups.Count);
+        }
+
+        Parallel.For(1, groups.Count, (g, state) =>
+        {
+            if(_aborted)
+            {
+                state.Stop();
+
+                return;
+            }
+
+            decoded[g] = One(g, first, out _);
+
+            int count = System.Threading.Interlocked.Increment(ref done);
+
+            UpdateProgress?.Invoke(string.Format(UI.Decoding_track_0_of_head_1, groups[g].Key.Track, groups[g].Key.Head),
+                                   count, groups.Count);
+        });
+
+        EndProgress?.Invoke();
+
+        return decoded.OrderBy(static d => d.Key).Select(static d => d.Value).ToList();
+    }
+
+    /// <summary>Decodes the bitstreams of the input into sectors with the bitstream decoders</summary>
+    List<Decoded> FromBitstreams(IBitstreamImage input)
+    {
+        if(input.GetAllBitstreams(out List<BitstreamInfo> bitstreams) != ErrorNumber.NoError || bitstreams is null)
+            return [];
+
+        IBitstreamDecoder[] decoders = [new IbmMfmDecoder(), new IbmFmDecoder()];
+        List<Decoded>       decoded  = [];
+
+        InitProgress?.Invoke();
+
+        for(int i = 0; i < bitstreams.Count && !_aborted; i++)
+        {
+            BitstreamInfo listed = bitstreams[i];
+
+            UpdateProgress?.Invoke(string.Format(UI.Decoding_track_0_of_head_1, listed.Track, listed.Head), i + 1,
+                                   bitstreams.Count);
+
+            if(input.ReadBitstream(listed.Head, listed.Track, listed.SubTrack, out BitstreamInfo info, out byte[] bits,
+                                   out uint[] indexOffsets) !=
+               ErrorNumber.NoError)
+                continue;
+
+            input.ReadBitstreamWeakMask(info.Head, info.Track, info.SubTrack, out byte[] weak);
+
+            FloppyTrack floppy = null;
+
+            foreach(IBitstreamDecoder decoder in decoders)
+            {
+                if(decoder.Decode(info, bits, indexOffsets, weak, out FloppyTrackInfo track,
+                                  out FloppySectorInfo[] sectors, out byte[] data) !=
+                   ErrorNumber.NoError)
+                    continue;
+
+                floppy = new FloppyTrack(track, sectors, data, new Dictionary<uint, byte[]>());
+
+                break;
+            }
+
+            decoded.Add(new Decoded(info.Head, info.Track, info.SubTrack, floppy, info, bits, weak, null));
+        }
+
+        EndProgress?.Invoke();
+
+        return decoded;
+    }
+
+    /// <summary>A cell buffer cut to a number of cells, the rest of its last byte cleared</summary>
+    static byte[] Trim(byte[] bits, uint length)
+    {
+        byte[] trimmed = new byte[(length + 7) / 8];
+        Array.Copy(bits, trimmed, Math.Min(trimmed.Length, bits.Length));
+
+        if(length % 8 != 0) trimmed[^1] &= (byte)(0xFF << (int)(8 - length % 8));
+
+        return trimmed;
+    }
+
+    /// <summary>Writes the sectors of every track, the address mappings first</summary>
+    ErrorNumber WriteSectors(IWritableFloppyImage output, List<Decoded> tracks, FloppyLayout layout)
+    {
+        foreach(KeyValuePair<byte, ushort[]> table in layout.FloppySkewTables)
+        {
+            if(output.SetFloppySkewTable(table.Key, table.Value)) continue;
+
+            StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_setting_floppy_skew_table_1_not_continuing,
+                                                       output.ErrorMessage, table.Key));
+
+            return ErrorNumber.WriteError;
+        }
+
+        if(layout.FloppyMappings.Count > 0 && !output.SetFloppyMappings(layout.FloppyMappings.ToArray()))
+        {
+            StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_setting_floppy_address_mappings_not_continuing,
+                                                       output.ErrorMessage));
+
+            return ErrorNumber.WriteError;
+        }
+
+        UpdateStatus?.Invoke(UI.Decode_writing_sectors);
+        InitProgress?.Invoke();
+
+        for(int i = 0; i < tracks.Count && !_aborted; i++)
+        {
+            Decoded track = tracks[i];
+
+            if(track.Floppy is null) continue;
+
+            UpdateProgress?.Invoke(string.Format(UI.Converting_track_0_of_head_1, track.Track, track.Head), i + 1,
+                                   tracks.Count);
+
+            bool written = track.Floppy.Sectors.Length > 0
+                               ? output.WriteFloppyTrack(track.Floppy.Info, track.Floppy.Sectors, track.Floppy.Data)
+                               : output.SetFloppyTrackInfo(track.Floppy.Info);
+
+            if(!written)
+            {
+                StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_writing_track_1_of_head_2_not_continuing,
+                                                           output.ErrorMessage, track.Track, track.Head));
+
+                return ErrorNumber.WriteError;
+            }
+
+            foreach((uint slot, byte[] mask) in track.Floppy.WeakMasks)
+            {
+                if(output.WriteFloppySectorTag(track.Head, track.Track, track.SubTrack, slot,
+                                               SectorTagType.FloppyWeakMask, mask))
+                    continue;
+
+                ErrorMessage?.Invoke(string.Format(UI.Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing,
+                                                   output.ErrorMessage, SectorTagType.FloppyWeakMask, slot,
+                                                   track.Track, track.Head));
+            }
+        }
+
+        EndProgress?.Invoke();
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>Writes the bitstream of every track that has one</summary>
+    ErrorNumber WriteBitstreams(IWritableBitstreamImage output, List<Decoded> tracks)
+    {
+        UpdateStatus?.Invoke(UI.Decode_writing_bitstreams);
+        InitProgress?.Invoke();
+
+        for(int i = 0; i < tracks.Count && !_aborted; i++)
+        {
+            Decoded track = tracks[i];
+
+            if(track.BitstreamInfo is not { } info) continue;
+
+            UpdateProgress?.Invoke(string.Format(UI.Converting_track_0_of_head_1, track.Track, track.Head), i + 1,
+                                   tracks.Count);
+
+            ErrorNumber errno = output.WriteBitstream(info, track.Bits, [0], track.WeakMask, null, track.Sources, null);
+
+            if(errno == ErrorNumber.NoError) continue;
+
+            StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_writing_track_1_of_head_2_not_continuing,
+                                                       output.ErrorMessage, track.Track, track.Head));
+
+            return errno;
+        }
+
+        EndProgress?.Invoke();
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>Writes every bitstream of the input as it is, with what it has that the output can store</summary>
+    ErrorNumber KeepBitstreams(IBitstreamImage input, IWritableBitstreamImage output)
+    {
+        if(input.GetAllBitstreams(out List<BitstreamInfo> bitstreams) != ErrorNumber.NoError || bitstreams is null)
+            return ErrorNumber.NoError;
+
+        UpdateStatus?.Invoke(UI.Decode_writing_bitstreams);
+        InitProgress?.Invoke();
+
+        for(int i = 0; i < bitstreams.Count && !_aborted; i++)
+        {
+            BitstreamInfo bitstream = bitstreams[i];
+
+            UpdateProgress?.Invoke(string.Format(UI.Converting_track_0_of_head_1, bitstream.Track, bitstream.Head),
+                                   i + 1, bitstreams.Count);
+
+            ErrorNumber errno = BitstreamCopy.Copy(input, bitstream, output, out string reason);
+
+            if(errno == ErrorNumber.NoError) continue;
+
+            StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_writing_track_1_of_head_2_not_continuing,
+                                                       reason, bitstream.Track, bitstream.Head));
+
+            return errno;
+        }
+
+        EndProgress?.Invoke();
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>Writes every flux capture of the input as it is</summary>
+    ErrorNumber WriteFlux(IFluxImage input, IWritableFluxImage output)
+    {
+        if(input.GetAllFluxCaptures(out List<FluxCapture> captures) != ErrorNumber.NoError || captures is null)
+            return ErrorNumber.NoError;
+
+        UpdateStatus?.Invoke(UI.Decode_writing_flux);
+        InitProgress?.Invoke();
+
+        for(int i = 0; i < captures.Count && !_aborted; i++)
+        {
+            FluxCapture capture = captures[i];
+
+            UpdateProgress?.Invoke(string.Format(UI.Converting_track_0_of_head_1, capture.Track, capture.Head), i + 1,
+                                   captures.Count);
+
+            ErrorNumber errno = input.ReadFluxCapture(capture.Head, capture.Track, capture.SubTrack,
+                                                      capture.CaptureIndex, out ulong indexResolution,
+                                                      out ulong dataResolution, out byte[] indexBuffer,
+                                                      out byte[] dataBuffer);
+
+            if(errno == ErrorNumber.NoError)
+            {
+                errno = output.WriteFluxCapture(indexResolution, dataResolution, indexBuffer, dataBuffer,
+                                                capture.Head, capture.Track, capture.SubTrack, capture.CaptureIndex);
+            }
+
+            if(errno == ErrorNumber.NoError) continue;
+
+            StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_writing_track_1_of_head_2_not_continuing,
+                                                       output.ErrorMessage, capture.Track, capture.Head));
+
+            return errno;
+        }
+
+        EndProgress?.Invoke();
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     The input's image information and dump hardware, the drive that captured the flux added, as given, and this
+    ///     program as the software that decoded it
+    /// </summary>
+    /// <param name="userSectors">Sectors written; the drive read them all</param>
+    void SetMetadata(ulong userSectors)
+    {
+        CommonTypes.Structs.ImageInfo info = _input.Info;
+        info.DriveManufacturer = _driveManufacturer ?? info.DriveManufacturer;
+        info.DriveModel        = _driveModel        ?? info.DriveModel;
+        info.DriveSerialNumber = _driveSerial       ?? info.DriveSerialNumber;
+
+        if(!_output.SetImageInfo(info))
+            ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_metadata, _output.ErrorMessage));
+
+        List<DumpHardware> hardware = _input.DumpHardware?.ToList() ?? [];
+
+        if(_driveManufacturer != null || _driveModel != null || _driveSerial != null)
+        {
+            hardware.Add(new DumpHardware
+            {
+                Manufacturer = _driveManufacturer,
+                Model        = _driveModel,
+                Serial       = _driveSerial,
+                Software = new Software
+                {
+                    Name    = "Aaru",
+                    Version = Version.GetInformationalVersion()
+                }
+            });
+        }
+
+        // The drive read every track and every sector: an entry naming none is not kept
+        List<TrackExtent> tracks = TrackExtent.FromTracks(ReadTracks());
+
+        foreach(DumpHardware entry in hardware.Where(static h => h.Tracks is not { Count: > 0 }))
+            entry.Tracks = tracks;
+
+        if(userSectors > 0)
+        {
+            foreach(DumpHardware entry in hardware.Where(static h => h.Extents is not { Count: > 0 }))
+            {
+                entry.Extents =
+                [
+                    new Extent
+                    {
+                        Start = 0,
+                        End   = userSectors - 1
+                    }
+                ];
+            }
+        }
+
+        if(hardware.Count > 0 && !_output.SetDumpHardware(hardware))
+            ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_dump_hardware, _output.ErrorMessage));
+    }
+}

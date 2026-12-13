@@ -2019,6 +2019,9 @@ Testers:
     <data name="You_have_called_the_Create_Sidecar_command_0_times" xml:space="preserve">
     <value>You have called the Create-Sidecar command {0} times</value>
   </data>
+    <data name="You_have_called_the_Decode_command_0_times" xml:space="preserve">
+        <value>You have called the Decode command {0} times</value>
+    </data>
     <data name="You_have_called_the_Decode_tag_command_0_times" xml:space="preserve">
     <value>You have called the Decode tag command {0} times</value>
   </data>
@@ -6682,6 +6685,93 @@ Do you want to continue?</value>
     </data>
     <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
         <value>Error {0} setting floppy skew table {1}, not continuing...</value>
+    </data>
+    <data name="Decode_choose_bitstreams_sectors_or_both" xml:space="preserve">
+        <value>Choose to decode into bitstreams, sectors or both.</value>
+    </data>
+    <data name="Decode_input_has_no_flux_nor_bitstreams" xml:space="preserve">
+        <value>The input image holds neither flux captures nor bitstreams.</value>
+    </data>
+    <data name="Decode_input_is_bitstreams_keep_them_instead" xml:space="preserve">
+        <value>The input image holds bitstreams, not flux: keep them instead of decoding them again.</value>
+    </data>
+    <data name="Decode_bitstreams_made_or_kept_not_both" xml:space="preserve">
+        <value>Bitstreams can be decoded or kept, not both.</value>
+    </data>
+    <data name="Decode_output_cannot_hold_bitstreams" xml:space="preserve">
+        <value>The output format cannot hold bitstreams.</value>
+    </data>
+    <data name="Decode_input_has_no_bitstreams_to_keep" xml:space="preserve">
+        <value>The input image has no bitstreams to keep.</value>
+    </data>
+    <data name="Decode_sectors_need_AaruFormat" xml:space="preserve">
+        <value>Sectors can only be decoded into AaruFormat, the only format that stores everything decoding can find.</value>
+    </data>
+    <data name="Decode_input_has_no_flux_to_keep" xml:space="preserve">
+        <value>The input image has no flux captures to keep.</value>
+    </data>
+    <data name="Decode_output_cannot_hold_flux" xml:space="preserve">
+        <value>The output format cannot hold flux captures.</value>
+    </data>
+    <data name="Decoding_track_0_of_head_1" xml:space="preserve">
+        <value>Decoding track {0} of head {1}</value>
+    </data>
+    <data name="Decode_writing_sectors" xml:space="preserve">
+        <value>Writing sectors...</value>
+    </data>
+    <data name="Decode_writing_bitstreams" xml:space="preserve">
+        <value>Writing bitstreams...</value>
+    </data>
+    <data name="Decode_writing_flux" xml:space="preserve">
+        <value>Writing flux captures...</value>
+    </data>
+    <data name="Image_Decode_Flux_Command_Description" xml:space="preserve">
+        <value>Decodes the flux captures or bitstreams of an image into bitstreams, sectors or both.</value>
+    </data>
+    <data name="Decode_bitstreams_help" xml:space="preserve">
+        <value>Decode the flux into bitstreams.</value>
+    </data>
+    <data name="Decode_sectors_help" xml:space="preserve">
+        <value>Decode into sectors (AaruFormat only).</value>
+    </data>
+    <data name="Decode_keep_flux_help" xml:space="preserve">
+        <value>Also write the input's flux captures.</value>
+    </data>
+    <data name="Decode_keep_bitstream_help" xml:space="preserve">
+        <value>Also write the input's bitstreams.</value>
+    </data>
+    <data name="Decode_no_reconstruction_help" xml:space="preserve">
+        <value>Read only what the disk gives: turn off every technique that reconstructs data.</value>
+    </data>
+    <data name="Decode_no_voting_help" xml:space="preserve">
+        <value>Do not vote sectors across revolutions.</value>
+    </data>
+    <data name="Decode_no_splice_help" xml:space="preserve">
+        <value>Do not splice sectors from parts of several revolutions.</value>
+    </data>
+    <data name="Decode_no_repair_help" xml:space="preserve">
+        <value>Do not repair sectors with their check.</value>
+    </data>
+    <data name="Decode_repair_weak_checks_help" xml:space="preserve">
+        <value>Also repair sectors whose check is weak (checksums rather than CRCs).</value>
+    </data>
+    <data name="Decode_no_sequence_detection_help" xml:space="preserve">
+        <value>Do not use sequence detection, faster on damaged disks.</value>
+    </data>
+    <data name="Decode_risk_threshold_help" xml:space="preserve">
+        <value>Highest chance of a reconstructed sector being wrong that is accepted as data.</value>
+    </data>
+    <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
+        <value>The risk threshold must be greater than 0 and less than 1.</value>
+    </data>
+    <data name="Decode_done" xml:space="preserve">
+        <value>Decoding finished.</value>
+    </data>
+    <data name="Error_0_setting_metadata" xml:space="preserve">
+        <value>Error {0} setting the image information.</value>
+    </data>
+    <data name="Error_0_setting_dump_hardware" xml:space="preserve">
+        <value>Error {0} setting the dump hardware.</value>
     </data>
     <data name="Converting_track_0_of_head_1" xml:space="preserve">
         <value>Converting track {0} of head {1}</value>

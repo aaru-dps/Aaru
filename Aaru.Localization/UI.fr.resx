@@ -2019,6 +2019,9 @@ Testers:
     <data name="You_have_called_the_Create_Sidecar_command_0_times" xml:space="preserve">
     <value>Vous avez appelé la commande Create-Sidecar {0} fois</value>
   </data>
+    <data name="You_have_called_the_Decode_command_0_times" xml:space="preserve">
+        <value>Vous avez appelé la commande Décoder {0} fois</value>
+    </data>
     <data name="You_have_called_the_Decode_tag_command_0_times" xml:space="preserve">
     <value>Vous avez appelé la commande Decode tag {0} fois</value>
   </data>
@@ -6682,6 +6685,93 @@ Voulez-vous continuer ?</value>
     </data>
     <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
         <value>Erreur {0} lors de la définition de la table de décalage {1} de la disquette, abandon...</value>
+    </data>
+    <data name="Decode_choose_bitstreams_sectors_or_both" xml:space="preserve">
+        <value>Choisissez de décoder en trains de bits, en secteurs ou les deux.</value>
+    </data>
+    <data name="Decode_input_has_no_flux_nor_bitstreams" xml:space="preserve">
+        <value>L'image d'entrée ne contient ni captures de flux ni trains de bits.</value>
+    </data>
+    <data name="Decode_input_is_bitstreams_keep_them_instead" xml:space="preserve">
+        <value>L'image d'entrée contient des trains de bits, pas de flux : conservez-les au lieu de les décoder à nouveau.</value>
+    </data>
+    <data name="Decode_bitstreams_made_or_kept_not_both" xml:space="preserve">
+        <value>Les trains de bits peuvent être décodés ou conservés, pas les deux.</value>
+    </data>
+    <data name="Decode_output_cannot_hold_bitstreams" xml:space="preserve">
+        <value>Le format de sortie ne peut pas contenir de trains de bits.</value>
+    </data>
+    <data name="Decode_input_has_no_bitstreams_to_keep" xml:space="preserve">
+        <value>L'image d'entrée n'a pas de trains de bits à conserver.</value>
+    </data>
+    <data name="Decode_sectors_need_AaruFormat" xml:space="preserve">
+        <value>Les secteurs ne peuvent être décodés qu'en AaruFormat, le seul format qui stocke tout ce que le décodage peut trouver.</value>
+    </data>
+    <data name="Decode_input_has_no_flux_to_keep" xml:space="preserve">
+        <value>L'image d'entrée n'a pas de captures de flux à conserver.</value>
+    </data>
+    <data name="Decode_output_cannot_hold_flux" xml:space="preserve">
+        <value>Le format de sortie ne peut pas contenir de captures de flux.</value>
+    </data>
+    <data name="Decoding_track_0_of_head_1" xml:space="preserve">
+        <value>Décodage de la piste {0} de la tête {1}</value>
+    </data>
+    <data name="Decode_writing_sectors" xml:space="preserve">
+        <value>Écriture des secteurs...</value>
+    </data>
+    <data name="Decode_writing_bitstreams" xml:space="preserve">
+        <value>Écriture des trains de bits...</value>
+    </data>
+    <data name="Decode_writing_flux" xml:space="preserve">
+        <value>Écriture des captures de flux...</value>
+    </data>
+    <data name="Image_Decode_Flux_Command_Description" xml:space="preserve">
+        <value>Décode les captures de flux ou les trains de bits d'une image en trains de bits, en secteurs ou les deux.</value>
+    </data>
+    <data name="Decode_bitstreams_help" xml:space="preserve">
+        <value>Décoder le flux en trains de bits.</value>
+    </data>
+    <data name="Decode_sectors_help" xml:space="preserve">
+        <value>Décoder en secteurs (AaruFormat uniquement).</value>
+    </data>
+    <data name="Decode_keep_flux_help" xml:space="preserve">
+        <value>Écrire aussi les captures de flux de l'entrée.</value>
+    </data>
+    <data name="Decode_keep_bitstream_help" xml:space="preserve">
+        <value>Écrire aussi les trains de bits de l'entrée.</value>
+    </data>
+    <data name="Decode_no_reconstruction_help" xml:space="preserve">
+        <value>Lire uniquement ce que donne le disque : désactiver toute technique qui reconstruit des données.</value>
+    </data>
+    <data name="Decode_no_voting_help" xml:space="preserve">
+        <value>Ne pas voter les secteurs entre les révolutions.</value>
+    </data>
+    <data name="Decode_no_splice_help" xml:space="preserve">
+        <value>Ne pas raccorder des secteurs à partir de parties de plusieurs révolutions.</value>
+    </data>
+    <data name="Decode_no_repair_help" xml:space="preserve">
+        <value>Ne pas réparer les secteurs à l'aide de leur contrôle.</value>
+    </data>
+    <data name="Decode_repair_weak_checks_help" xml:space="preserve">
+        <value>Réparer aussi les secteurs dont le contrôle est faible (sommes plutôt que CRC).</value>
+    </data>
+    <data name="Decode_no_sequence_detection_help" xml:space="preserve">
+        <value>Ne pas utiliser la détection de séquence, plus rapide sur les disques endommagés.</value>
+    </data>
+    <data name="Decode_risk_threshold_help" xml:space="preserve">
+        <value>Probabilité maximale qu'un secteur reconstruit soit faux acceptée comme donnée.</value>
+    </data>
+    <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
+        <value>Le seuil de risque doit être supérieur à 0 et inférieur à 1.</value>
+    </data>
+    <data name="Decode_done" xml:space="preserve">
+        <value>Décodage terminé.</value>
+    </data>
+    <data name="Error_0_setting_metadata" xml:space="preserve">
+        <value>Erreur {0} lors de la définition des informations de l'image.</value>
+    </data>
+    <data name="Error_0_setting_dump_hardware" xml:space="preserve">
+        <value>Erreur {0} lors de la définition du matériel de copie.</value>
     </data>
     <data name="Converting_track_0_of_head_1" xml:space="preserve">
         <value>Conversion de la piste {0} de la tête {1}</value>
