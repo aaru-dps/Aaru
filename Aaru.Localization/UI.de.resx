@@ -6757,10 +6757,13 @@ Möchten Sie fortfahren?</value>
         <value>Keine Sequenzerkennung verwenden, schneller bei beschädigten Datenträgern.</value>
     </data>
     <data name="Decode_risk_threshold_help" xml:space="preserve">
-        <value>Höchste Wahrscheinlichkeit, dass ein rekonstruierter Sektor falsch ist, die als Daten akzeptiert wird.</value>
+        <value>Höchste Wahrscheinlichkeit, dass ein rekonstruierter Sektor falsch ist, die als Daten akzeptiert wird. Gemessen sind rekonstruierte Sektoren über 0,0001 4- bis 30-mal öfter falsch als geschätzt.</value>
     </data>
     <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
         <value>Die Risikoschwelle muss größer als 0 und kleiner als 1 sein.</value>
+    </data>
+    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often" xml:space="preserve">
+        <value>Die Risikoschwelle {0} liegt über {1}: gemessen sind rekonstruierte Sektoren darüber 4- bis 30-mal öfter falsch, als ihr Risiko angibt.</value>
     </data>
     <data name="Decode_done" xml:space="preserve">
         <value>Dekodierung abgeschlossen.</value>

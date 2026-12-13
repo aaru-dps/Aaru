@@ -13548,6 +13548,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Decode_risk_threshold_0_above_1_measured_wrong_more_often {
+            get {
+                return ResourceManager.GetString("Decode_risk_threshold_0_above_1_measured_wrong_more_often", resourceCulture);
+            }
+        }
+        
         public static string Decode_done {
             get {
                 return ResourceManager.GetString("Decode_done", resourceCulture);

@@ -6759,10 +6759,13 @@ Do you want to continue?</value>
         <value>Do not use sequence detection, faster on damaged disks.</value>
     </data>
     <data name="Decode_risk_threshold_help" xml:space="preserve">
-        <value>Highest chance of a reconstructed sector being wrong that is accepted as data.</value>
+        <value>Highest chance of a reconstructed sector being wrong that is accepted as data. Measured, above 0.0001 reconstructed sectors are wrong 4 to 30 times more often than estimated.</value>
     </data>
     <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
         <value>The risk threshold must be greater than 0 and less than 1.</value>
+    </data>
+    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often" xml:space="preserve">
+        <value>The risk threshold {0} is above {1}: measured, above it reconstructed sectors are wrong 4 to 30 times more often than their risk says.</value>
     </data>
     <data name="Decode_done" xml:space="preserve">
         <value>Decoding finished.</value>

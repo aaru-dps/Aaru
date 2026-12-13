@@ -45,6 +45,13 @@ namespace Aaru.Flux.Recovery;
 /// </summary>
 public sealed class RecoveryOptions
 {
+    /// <summary>
+    ///     Highest risk threshold the engine's risks were found right up to (calibration of 2026-12-13): what is kept at
+    ///     or below it is wrong less than 1 time in 10,000; above it, reconstructed fields are wrong 4 to 30 times more
+    ///     often than their risk says. A higher threshold is the user's choice, reported, not refused.
+    /// </summary>
+    public const double CALIBRATED_RISK_THRESHOLD = 1e-4;
+
     /// <summary>Only fields read as they are: no voting, splicing or repair</summary>
     public bool NoReconstruction { get; init; }
 
@@ -73,7 +80,7 @@ public sealed class RecoveryOptions
     public bool SequenceDetection { get; init; } = true;
 
     /// <summary>Highest risk of being wrong a reconstructed field may have to be kept</summary>
-    public double RiskThreshold { get; init; } = 1e-4;
+    public double RiskThreshold { get; init; } = CALIBRATED_RISK_THRESHOLD;
 
     /// <summary>
     ///     Decode the revolutions of a track at the same time. On when a track is decoded alone, as a dumper does

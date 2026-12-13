@@ -6759,10 +6759,13 @@ Voulez-vous continuer ?</value>
         <value>Ne pas utiliser la détection de séquence, plus rapide sur les disques endommagés.</value>
     </data>
     <data name="Decode_risk_threshold_help" xml:space="preserve">
-        <value>Probabilité maximale qu'un secteur reconstruit soit faux acceptée comme donnée.</value>
+        <value>Probabilité maximale qu'un secteur reconstruit soit faux acceptée comme donnée. Mesuré, au-delà de 0,0001 les secteurs reconstruits sont faux 4 à 30 fois plus souvent qu'estimé.</value>
     </data>
     <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
         <value>Le seuil de risque doit être supérieur à 0 et inférieur à 1.</value>
+    </data>
+    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often" xml:space="preserve">
+        <value>Le seuil de risque {0} est supérieur à {1} : mesuré, au-delà les secteurs reconstruits sont faux 4 à 30 fois plus souvent que ne l'indique leur risque.</value>
     </data>
     <data name="Decode_done" xml:space="preserve">
         <value>Décodage terminé.</value>

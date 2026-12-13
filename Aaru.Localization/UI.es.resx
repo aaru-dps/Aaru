@@ -6672,10 +6672,13 @@ Probadores:
         <value>No usar detección de secuencias, más rápido en discos dañados.</value>
     </data>
     <data name="Decode_risk_threshold_help" xml:space="preserve">
-        <value>Probabilidad máxima de que un sector reconstruido sea erróneo que se acepta como dato.</value>
+        <value>Probabilidad máxima de que un sector reconstruido sea erróneo que se acepta como dato. Medido, por encima de 0,0001 los sectores reconstruidos son erróneos de 4 a 30 veces más a menudo de lo estimado.</value>
     </data>
     <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
         <value>El umbral de riesgo debe ser mayor que 0 y menor que 1.</value>
+    </data>
+    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often" xml:space="preserve">
+        <value>El umbral de riesgo {0} está por encima de {1}: medido, por encima de él los sectores reconstruidos son erróneos de 4 a 30 veces más a menudo de lo que indica su riesgo.</value>
     </data>
     <data name="Decode_done" xml:space="preserve">
         <value>Decodificación terminada.</value>

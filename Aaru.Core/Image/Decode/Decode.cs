@@ -193,6 +193,15 @@ public sealed class Decode
             return ErrorNumber.InvalidArgument;
         }
 
+        // The user's choice, but what they choose is told
+        if(_recovery.RiskThreshold > RecoveryOptions.CALIBRATED_RISK_THRESHOLD &&
+           !_recovery.NoReconstruction                                          &&
+           (_recovery.Voting || _recovery.Splice || _recovery.Repair))
+        {
+            UpdateStatus?.Invoke(string.Format(UI.Decode_risk_threshold_0_above_1_measured_wrong_more_often,
+                                               _recovery.RiskThreshold, RecoveryOptions.CALIBRATED_RISK_THRESHOLD));
+        }
+
         // From the flux if the input holds any, else from its bitstreams
         List<Decoded> tracks = HasFlux() ? FromFlux((IFluxImage)_input) : FromBitstreams((IBitstreamImage)_input);
 

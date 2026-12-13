@@ -6749,10 +6749,13 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
         <value>系列検出を使用しません。破損したディスクで高速になります。</value>
     </data>
     <data name="Decode_risk_threshold_help" xml:space="preserve">
-        <value>再構成されたセクタが誤っている確率のうち、データとして受け入れる上限です。</value>
+        <value>再構成されたセクタが誤っている確率のうち、データとして受け入れる上限です。測定では、0.0001 を超えると再構成されたセクタの誤りが推定の 4〜30 倍になります。</value>
     </data>
     <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
         <value>リスクのしきい値は 0 より大きく 1 より小さくなければなりません。</value>
+    </data>
+    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often" xml:space="preserve">
+        <value>リスクのしきい値 {0} は {1} を超えています。測定では、これを超えると再構成されたセクタの誤りがリスクの示す値の 4〜30 倍になります。</value>
     </data>
     <data name="Decode_done" xml:space="preserve">
         <value>デコードが完了しました。</value>
