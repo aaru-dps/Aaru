@@ -3933,7 +3933,7 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
         <value>[olive]El flujo llega más rápido de lo que la placa puede enviarlo: a partir de ahora se envía empaquetado, [teal]{0}[/] bits por transición desde [teal]{1}[/] ticks.[/]</value>
     </data>
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
-        <value>[olive]No se pudo leer la pista [teal]{0}[/] de la cabeza [teal]{1}[/]: sus transiciones están más juntas de lo que la placa puede distinguir, como en pistas sin formatear o una superficie dañada.[/]</value>
+        <value>[olive]La pista [teal]{0}[/] de la cabeza [teal]{1}[/] no tiene formato: sus transiciones están más juntas de lo que la placa puede distinguir, como en el ruido. No se guarda nada de ella.[/]</value>
     </data>
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]La segunda cara no se pudo leer limpiamente, como ocurre con una en blanco o dañada: se vuelcan ambas caras.[/]</value>

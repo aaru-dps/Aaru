@@ -4092,7 +4092,7 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
         <value>[olive]Der Flux kommt schneller, als die Platine ihn senden kann: Er wird ab jetzt gepackt gesendet, [teal]{0}[/] Bits pro Übergang ab [teal]{1}[/] Ticks.[/]</value>
     </data>
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
-        <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/] konnte nicht gelesen werden: Ihre Übergänge liegen enger, als die Platine unterscheiden kann, wie bei unformatierten Spuren oder einer beschädigten Oberfläche.[/]</value>
+        <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/] ist unformatiert: Ihre Übergänge liegen enger, als die Platine unterscheiden kann, wie bei Rauschen. Nichts davon wird behalten.[/]</value>
     </data>
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]Die zweite Seite konnte nicht sauber gelesen werden, wie eine leere oder beschädigte: Beide Seiten werden gesichert.[/]</value>

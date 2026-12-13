@@ -4092,7 +4092,7 @@
         <value>[olive]フラックスがボードの送信速度を超えています。これ以降はパック形式で送信します (遷移ごとに [teal]{0}[/] ビット、[teal]{1}[/] ティックから)。[/]</value>
     </data>
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
-        <value>[olive]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] を読み取れませんでした。遷移の間隔がボードで区別できないほど狭く、未フォーマットのトラックや損傷した面と同様です。[/]</value>
+        <value>[olive]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] は未フォーマットです。遷移の間隔がボードで区別できないほど狭く、ノイズと同様です。何も保存されません。[/]</value>
     </data>
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]2 面目をきれいに読み取れませんでした (空白または損傷した面と同様)。両面をダンプします。[/]</value>

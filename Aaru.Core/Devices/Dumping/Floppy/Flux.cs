@@ -372,10 +372,14 @@ partial class Dump
 
         int? captured = ReadTrack(track, head, out byte[] index, out byte[] data);
 
-        // Nothing recorded is not a failure: there is nothing to retry
         if(captured is null)
         {
-            if(!_aborted) FloppyTrackTried(head, track, false);
+            if(_aborted) return;
+
+            // Unformatted: not read, as nothing could be, but not failed either, as no retry reads more
+            if(_overrun) return;
+
+            FloppyTrackTried(head, track, false);
 
             return;
         }
@@ -457,6 +461,9 @@ partial class Dump
             AaruLogging.Debug(MODULE_NAME, "Track {0} head {1}, try {2}: {3}, {4} transitions", track, head, attempt,
                               status, flux.Count);
 
+            // Noise does not read better a second time
+            if(status == Ack.FluxOverflow && _overrun) break;
+
             switch(status)
             {
                 case Ack.FluxOverflow:
@@ -493,7 +500,7 @@ partial class Dump
 
         if(_overrun)
         {
-            ErrorMessage?.Invoke(string.Format(Localization.Core.Track_0_of_head_1_transitions_too_close_WithMarkup,
+            UpdateStatus?.Invoke(string.Format(Localization.Core.Track_0_of_head_1_transitions_too_close_WithMarkup,
                                                track, head));
 
             return null;
