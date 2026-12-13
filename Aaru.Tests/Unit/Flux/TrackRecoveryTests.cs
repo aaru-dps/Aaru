@@ -378,10 +378,10 @@ public class TrackRecoveryTests
     }
 
     /// <summary>
-    ///     A track whose sector 3 is there twice, with different data, as a copy protection writes it; and the cells where
-    ///     the first twin's address field and the second twin's data start
+    ///     A track whose sector 3 is there twice, with different data, as a copy protection writes it, or the same data;
+    ///     and the cells where the first twin's address field and the second twin's data start
     /// </summary>
-    static (byte[] bits, uint length, int firstTwinId, int secondTwinData) TwinTrack()
+    static (byte[] bits, uint length, int firstTwinId, int secondTwinData) TwinTrack(bool sameData = false)
     {
         IbmDecoderTests.TrackWriter writer = new(true);
         int                         first  = 0;
@@ -407,7 +407,7 @@ public class TrackRecoveryTests
             writer.Byte(0x00, 12);
 
             // The second sector 3 holds other data
-            byte[] data = IbmDecoderTests.Data(i == 5 ? 13 : s, 512);
+            byte[] data = IbmDecoderTests.Data(i == 5 && !sameData ? 13 : s, 512);
             writer.Mark(0xFB);
 
             if(i == 5) second = writer.Position;
@@ -457,6 +457,29 @@ public class TrackRecoveryTests
         result.Fields["2/1/3/2#0"].Bytes.Take(512).Should().Equal(IbmDecoderTests.Data(3, 512));
         result.Fields["2/1/3/2#1"].Bytes.Take(512).Should().Equal(IbmDecoderTests.Data(13, 512));
         result.Fields.Should().HaveCount(9);
+    }
+
+    /// <summary>
+    ///     An address there twice with the same data is one sector, wherever the copies are (user, 2026-12-13): the
+    ///     first from the index is kept
+    /// </summary>
+    [Test]
+    public void Copies_with_the_same_data_are_not_twins()
+    {
+        (byte[] bits, uint length, int firstTwinId, _) = TwinTrack(true);
+
+        bool Cell(int i) => (bits[i >> 3] & 0x80 >> (i & 7)) != 0;
+
+        Revolution[] revolutions = [Flux(Cell, (int)length, 2000, 0), Flux(Cell, (int)length, 2000, 1)];
+
+        TrackRecoveryResult result = TrackRecovery.Recover(revolutions, Decoders, new RecoveryOptions());
+
+        result.Twins.Should().BeEmpty();
+        result.Fields.Should().HaveCount(8);
+        result.Fields.Keys.Should().Contain("2/1/3/2#0").And.NotContain("2/1/3/2#1");
+        result.Fields["2/1/3/2#0"].Field.Key.Should().Be("2/1/3/2#0");
+        result.Fields["2/1/3/2#0"].Field.IdCell.Should().BeCloseTo(firstTwinId, 64);
+        result.Fields["2/1/3/2#0"].Bytes.Take(512).Should().Equal(IbmDecoderTests.Data(3, 512));
     }
 
     /// <summary>

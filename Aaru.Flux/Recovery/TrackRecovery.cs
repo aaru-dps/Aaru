@@ -760,6 +760,8 @@ public static class TrackRecovery
             if(data != null) unrecovered[key] = data;
         }
 
+        MergeIdenticalTwins(fields, twins, failed, weak.Keys, unrecovered.Keys);
+
         return new TrackRecoveryResult
         {
             Statistics  = statistics,
@@ -939,6 +941,49 @@ public static class TrackRecovery
         }
 
         return twins;
+    }
+
+    /// <summary>
+    ///     Copies of an address with the same mark and data are one sector, wherever they are on the track (user,
+    ///     2026-12-13): a damaged track can show the address of another field again. Where every copy was read right,
+    ///     the first from the index is kept, the others dropped, and the twins left are numbered again from the index.
+    /// </summary>
+    static void MergeIdenticalTwins(Dictionary<string, RecoveredField> fields, HashSet<string> twins,
+                                    IEnumerable<string> failed, IEnumerable<string> weak,
+                                    IEnumerable<string> unrecovered)
+    {
+        static string Address(string key) => key[..key.LastIndexOf('#')];
+
+        HashSet<string> unread = failed.Concat(weak).Concat(unrecovered).Select(Address).ToHashSet();
+
+        foreach(string address in twins.ToList())
+        {
+            if(unread.Contains(address)) continue;
+
+            static int Twin(string key) => int.Parse(key[(key.LastIndexOf('#') + 1)..]);
+
+            List<KeyValuePair<string, RecoveredField>> copies = fields.Where(f => Address(f.Key) == address)
+                                                                      .OrderBy(static f => Twin(f.Key))
+                                                                      .ToList();
+
+            List<RecoveredField> kept = [];
+
+            foreach(KeyValuePair<string, RecoveredField> copy in copies)
+            {
+                fields.Remove(copy.Key);
+
+                if(kept.Any(k => k.Field.Mark == copy.Value.Field.Mark &&
+                                 k.Bytes.AsSpan().SequenceEqual(copy.Value.Bytes)))
+                    continue;
+
+                kept.Add(copy.Value);
+            }
+
+            for(int i = 0; i < kept.Count; i++)
+                fields[$"{address}#{i}"] = kept[i] with { Field = kept[i].Field with { Key = $"{address}#{i}" } };
+
+            if(kept.Count < 2) twins.Remove(address);
+        }
     }
 
     /// <summary>Cells after a field's check where sequence detection goes on</summary>
