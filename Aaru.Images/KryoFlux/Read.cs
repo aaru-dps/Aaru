@@ -36,6 +36,8 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Aaru.CommonTypes.AaruMetadata;
+using Directory = System.IO.Directory;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
@@ -146,6 +148,14 @@ public sealed partial class KryoFlux
         SetGeometry(positions, doubled);
 
         SetMetadata();
+
+        // The device read every track it captured
+        if(DumpHardware is { Count: > 0 } && GetAllFluxCaptures(out List<FluxCapture> captures) == ErrorNumber.NoError)
+        {
+            List<TrackExtent> read = TrackExtent.FromTracks(captures.Select(static c => (c.Head, c.Track, c.SubTrack)));
+
+            foreach(DumpHardware hardware in DumpHardware) hardware.Tracks = read;
+        }
 
         return ErrorNumber.NoError;
     }
