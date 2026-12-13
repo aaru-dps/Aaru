@@ -124,12 +124,13 @@ public sealed partial class SuperCardPro
     /// <summary>Gets the head, track and sub-track a track data header entry of the image being read holds</summary>
     /// <param name="entry">Track data header entry</param>
     /// <param name="legacySingleSided">The only side's tracks are numbered 0,1,2... instead of skipping entries</param>
-    /// <returns>Head, track and sub-track (1 for a half-track)</returns>
+    /// <returns>Head, track and sub-track (<see cref="HALF_TRACK_SUB_TRACK" /> for a half-track)</returns>
     (uint head, ushort track, byte subTrack) ScpTrackToHeadTrackSub(byte entry, bool legacySingleSided)
     {
         uint side = Header.heads == 2 ? 1u : 0;
 
-        if(Header.heads != 0 && IsHalfTrackType(Header.type)) return (side, (ushort)(entry / 2), (byte)(entry % 2));
+        if(Header.heads != 0 && IsHalfTrackType(Header.type))
+            return (side, (ushort)(entry / 2), (byte)(entry % 2 * HALF_TRACK_SUB_TRACK));
 
         if(legacySingleSided) return (side, entry, 0);
 

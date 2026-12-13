@@ -37,6 +37,12 @@ public sealed partial class SuperCardPro
     /// <summary>SuperCardPro footer signature: "FPCS"</summary>
     const uint FOOTER_SIGNATURE = 0x53435046;
 
+    /// <summary>
+    ///     Sub-track of a half-track. Sub-tracks are quarter steps, as A2R gives them for Apple II disks, so
+    ///     half-tracks convert between both formats.
+    /// </summary>
+    const byte HALF_TRACK_SUB_TRACK = 2;
+
     /// <summary>SuperCardPro device default capture resolution: 25 nanoseconds.</summary>
     const ushort DEFAULT_RESOLUTION = 25000;
     /// <summary>SuperCardPro format full (with track offsets) header length.</summary>

@@ -69,7 +69,9 @@ public sealed partial class SuperCardPro
         // Apple II disks, that only have one side
         bool halfTracks = IsHalfTrackType(Header.type);
 
-        if(track > 83 || head > (halfTracks ? 0 : 1) || subTrack > (halfTracks ? 1 : 0))
+        if(track    > 83                   ||
+           head     > (halfTracks ? 0 : 1) ||
+           subTrack != 0 && (!halfTracks || subTrack != HALF_TRACK_SUB_TRACK))
         {
             ErrorMessage = string.Format(Localization.SuperCardPro_cannot_store_track_0_head_1_sub_track_2,
                                          track,
@@ -219,7 +221,7 @@ public sealed partial class SuperCardPro
                                                 {
                                                     0 => (int)l.Key.head,
                                                     2 => 1,
-                                                    _ => l.Key.subTrack
+                                                    _ => l.Key.subTrack / HALF_TRACK_SUB_TRACK
                                                 }),
                                           l => ToScpCapture(l.Value, scpResolution));
 

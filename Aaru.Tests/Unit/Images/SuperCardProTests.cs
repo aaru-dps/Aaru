@@ -212,11 +212,12 @@ public class SuperCardProTests
     {
         SuperCardPro image = Open(Build(0x00, 0x01, 1, Tracks(0, 1, 2)));
 
-        Locations(image).Should().Equal((0u, (ushort)0, (byte)0), (0u, (ushort)0, (byte)1), (0u, (ushort)1, (byte)0));
-        image.ReadFluxDataCapture(0, 0, 1, 0, out byte[] data).Should().Be(ErrorNumber.NoError);
+        // Sub-tracks are quarter steps, as in A2R
+        Locations(image).Should().Equal((0u, (ushort)0, (byte)0), (0u, (ushort)0, (byte)2), (0u, (ushort)1, (byte)0));
+        image.ReadFluxDataCapture(0, 0, 2, 0, out byte[] data).Should().Be(ErrorNumber.NoError);
         FluxCodec.Decode(data).Should().Equal(1001);
         image.SubTrackLength(0, 0, out byte subTracks).Should().Be(ErrorNumber.NoError);
-        subTracks.Should().Be(2);
+        subTracks.Should().Be(3);
     }
 
     /// <summary>A timestamp, then the strings and the extension footer</summary>
@@ -510,5 +511,21 @@ public class SuperCardProTests
 
             image.Header.type.Should().Be(type, mediaType.ToString());
         }
+    }
+
+    [Test]
+    public void Commodore_half_tracks_are_written_to_odd_entries()
+    {
+        SuperCardPro image = Open(Write(MediaType.CBM_1540,
+                                        (0, 0, 0, 25000, [0, 1000], Repeat(100, 10)),
+                                        (0, 0, 2, 25000, [0, 1000], Repeat(50, 20)),
+                                        (0, 1, 0, 25000, [0, 1000], Repeat(200, 5))));
+
+        image.Header.type.Should().Be(SuperCardPro.ScpDiskType.Commodore64);
+        image.Header.heads.Should().Be(1);
+        image.ScpTracks.Keys.Should().Equal(0, 1, 2);
+        Locations(image).Should().Equal((0u, (ushort)0, (byte)0), (0u, (ushort)0, (byte)2), (0u, (ushort)1, (byte)0));
+        image.ReadFluxDataCapture(0, 0, 2, 0, out byte[] data).Should().Be(ErrorNumber.NoError);
+        FluxCodec.Decode(data).Should().Equal(Repeat(50, 20));
     }
 }
