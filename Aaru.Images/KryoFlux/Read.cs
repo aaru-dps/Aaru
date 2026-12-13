@@ -76,7 +76,7 @@ public sealed partial class KryoFlux
             return ErrorNumber.InvalidArgument;
 
         // TODO: This is supposing NoFilter, shouldn't
-        tracks         = new SortedDictionary<byte, IFilter>();
+        _tracks        = new SortedDictionary<byte, IFilter>();
         _trackCaptures = [];
 
         // Every track file of the set: the name ends in two digits of the track the head was on and one of the head.
@@ -118,10 +118,16 @@ public sealed partial class KryoFlux
 
             if(processError != ErrorNumber.NoError) return processError;
 
-            tracks[(byte)(track * 2 + head)] = trackFilter;
+            _tracks[(byte)(track * 2 + head)] = trackFilter;
         }
 
         if(files.Count == 0) return ErrorNumber.InvalidArgument;
+
+        StreamFiles = files.Select(static f => f.path).ToList();
+
+        SetName = folder == imageFilter.ParentFolder
+                      ? prefix + "*.raw"
+                      : Path.Combine(Path.GetFileName(folder), "*.raw");
 
         _imageInfo.Heads     = (uint)files.Max(static f => f.head) + 1;
         _imageInfo.Cylinders = (uint)files.Max(static f => f.track) + 1;

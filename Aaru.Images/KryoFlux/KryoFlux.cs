@@ -44,8 +44,15 @@ public sealed partial class KryoFlux : IFluxImage
 {
     const string MODULE_NAME = "KryoFlux plugin";
 
-    // TODO: These variables have been made public so create-sidecar can access to this information until I define an API >4.0
-    public SortedDictionary<byte, IFilter> tracks;
+    SortedDictionary<byte, IFilter> _tracks;
+
+    /// <summary>The stream files of the set, by track and then head</summary>
+    public IReadOnlyList<string> StreamFiles { get; private set; } = [];
+
+    /// <summary>
+    ///     Name of the set, as its files are named: their common prefix and <c>*.raw</c>, or the folder that holds them
+    /// </summary>
+    public string SetName { get; private set; }
 
     List<TrackCapture> _trackCaptures;
 
