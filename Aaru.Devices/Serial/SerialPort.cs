@@ -90,6 +90,8 @@ public static class SerialPorts
 
         if(OperatingSystem.IsMacOS()) return MacOS.SerialPort.Open(path, out port);
 
+        if(OperatingSystem.IsWindows()) return Windows.SerialPort.Open(path, out port);
+
         return ErrorNumber.NotSupported;
     }
 }
