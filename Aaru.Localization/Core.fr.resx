@@ -4091,4 +4091,7 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Flux_too_dense_sent_packed_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
         <value>[olive]Le flux arrive plus vite que la carte ne peut l'envoyer : il est désormais envoyé compacté, [teal]{0}[/] bits par transition à partir de [teal]{1}[/] ticks.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
+        <value>[olive]La piste [teal]{0}[/] de la tête [teal]{1}[/] n'a pas pu être lue : ses transitions sont plus rapprochées que la carte ne peut les distinguer, comme sur des pistes non formatées ou une surface endommagée.[/]</value>
+    </data>
 </root>

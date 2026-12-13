@@ -8038,5 +8038,11 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Flux_too_dense_sent_packed_0_bits_from_1_ticks_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string Track_0_of_head_1_transitions_too_close_WithMarkup {
+            get {
+                return ResourceManager.GetString("Track_0_of_head_1_transitions_too_close_WithMarkup", resourceCulture);
+            }
+        }
     }
 }

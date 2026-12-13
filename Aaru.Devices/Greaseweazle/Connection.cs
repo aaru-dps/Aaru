@@ -167,6 +167,27 @@ public sealed class Connection : IDisposable
     }
 
     /// <summary>
+    ///     How many capture overruns ended the last flux read: transitions closer than the board can tell apart, as
+    ///     noise gives. A read that ended in <see cref="Ack.FluxOverflow" /> with none overflowed because the host did
+    ///     not take the flux as fast as it came. Only Ma'at counts them.
+    /// </summary>
+    /// <param name="overruns">Overruns, 0 if the device does not count them</param>
+    /// <returns>Error number</returns>
+    public ErrorNumber GetOverruns(out uint overruns)
+    {
+        overruns = 0;
+
+        ErrorNumber errno = Send(Command.GetInfo, [(byte)InfoIndex.Bandwidth], 32, out Ack ack, out byte[] data);
+
+        if(errno != ErrorNumber.NoError || ack != Ack.Okay) return errno;
+
+        // Bytes Greaseweazle leaves unused (Ma'at spec 05-flux-capture.md, 5.4)
+        overruns = BitConverter.ToUInt32(data, 16);
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>
     ///     Ma'at's extensions, if the device is Ma'at. Safe on any Greaseweazle-protocol device, which refuses the
     ///     index it does not know.
     /// </summary>

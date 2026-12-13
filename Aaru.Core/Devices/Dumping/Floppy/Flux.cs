@@ -281,15 +281,25 @@ partial class Dump
             return Math.Max(0, indexes.Count - 1);
         }
 
-        ErrorMessage?.Invoke(string.Format(Localization.Core.Track_0_of_head_1_overflowed_2_tries_WithMarkup,
-                                           track, head,
-                                           _floppy.Tries));
+        if(_overrun)
+        {
+            ErrorMessage?.Invoke(string.Format(Localization.Core.Track_0_of_head_1_transitions_too_close_WithMarkup,
+                                               track, head));
+
+            return null;
+        }
+
+        ErrorMessage?.Invoke(string.Format(Localization.Core.Track_0_of_head_1_overflowed_2_tries_WithMarkup, track,
+                                           head, _floppy.Tries));
 
         return null;
     }
 
     /// <summary>Whether the board sends flux in Ma'at's packed encoding when asked: only Ma'at has it</summary>
     bool _packable;
+
+    /// <summary>Whether the last read ended because transitions came closer than the board can tell apart</summary>
+    bool _overrun;
 
     /// <summary>
     ///     Reads flux, the index pulses asked for. A read whose flux came faster than the board could send it is tried
@@ -299,9 +309,19 @@ partial class Dump
     ErrorNumber ReadFlux(ushort indexes, out List<uint> flux, out List<ulong> pulses, out Ack status)
     {
         ErrorNumber errno = _board.ReadFlux(0, indexes, out flux, out pulses, out status);
+        _overrun = false;
 
-        if(errno != ErrorNumber.NoError || status != Ack.FluxOverflow || !_packable || _board.Packing is not null)
+        if(errno != ErrorNumber.NoError || status != Ack.FluxOverflow || !_packable) return errno;
+
+        // Transitions too close for the board to tell apart, as noise gives: no encoding helps
+        if(_board.GetOverruns(out uint overruns) == ErrorNumber.NoError && overruns > 0)
+        {
+            _overrun = true;
+
             return errno;
+        }
+
+        if(_board.Packing is not null) return errno;
 
         if(Packing(flux) is not { } packing                                                            ||
            _board.SetFluxEncoding(packing, out Ack set) != ErrorNumber.NoError || set != Ack.Okay)
@@ -316,7 +336,8 @@ partial class Dump
     /// <summary>
     ///     Width and base of the packed encoding for flux, from its shortest common interval (Ma'at spec 5.6.6): 5 bits
     ///     from 20 ticks for extra density (24-tick intervals), 6 from 40 for high density (48); none for slower flux,
-    ///     which the standard encoding keeps up with, and whose overflow is the computer's, not the encoding's
+    ///     which the standard encoding keeps up with, and whose overflow is the computer's, not the encoding's;
+    ///     none for noise
     /// </summary>
     /// <param name="flux">Intervals read, in ticks of 24 MHz</param>
     /// <returns>Width and base, <c>null</c> if packing would not help</returns>
@@ -327,8 +348,11 @@ partial class Dump
         uint[] sorted   = flux.Order().ToArray();
         uint   shortest = sorted[sorted.Length / 20];
 
+        // Shorter than any encoding's shortest interval (extra density's is 24 ticks): noise, as unformatted tracks
+        // give, which no encoding packs
         return shortest switch
                {
+                   < 18 => null,
                    < 34 => (5, 20),
                    < 68 => (6, 40),
                    _    => null

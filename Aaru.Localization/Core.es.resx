@@ -3932,4 +3932,7 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Flux_too_dense_sent_packed_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
         <value>[olive]El flujo llega más rápido de lo que la placa puede enviarlo: a partir de ahora se envía empaquetado, [teal]{0}[/] bits por transición desde [teal]{1}[/] ticks.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
+        <value>[olive]No se pudo leer la pista [teal]{0}[/] de la cabeza [teal]{1}[/]: sus transiciones están más juntas de lo que la placa puede distinguir, como en pistas sin formatear o una superficie dañada.[/]</value>
+    </data>
 </root>

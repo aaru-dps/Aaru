@@ -4091,4 +4091,7 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Flux_too_dense_sent_packed_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
         <value>[olive]The flux comes faster than the board can send it: it is sent packed from now on, [teal]{0}[/] bits a transition from [teal]{1}[/] ticks.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
+        <value>[olive]Track [teal]{0}[/] of head [teal]{1}[/] could not be read: its transitions come closer than the board can tell apart, as on unformatted tracks or a damaged surface.[/]</value>
+    </data>
 </root>

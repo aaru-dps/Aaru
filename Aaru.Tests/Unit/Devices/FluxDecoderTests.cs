@@ -102,5 +102,10 @@ public class FluxDecoderTests
         Dump.Packing(Enumerable.Repeat(new uint[] { 96, 144, 192 }, 100).SelectMany(static x => x).ToArray())
             .Should()
             .BeNull();
+
+        // Unformatted tracks give noise, intervals shorter than any encoding's, which no packing helps
+        Dump.Packing(Enumerable.Repeat(new uint[] { 3, 7, 11 }, 100).SelectMany(static x => x).ToArray())
+            .Should()
+            .BeNull();
     }
 }
