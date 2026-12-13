@@ -6074,24 +6074,6 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Hashing_DiscFerret_image {
-            get {
-                return ResourceManager.GetString("Hashing_DiscFerret_image", resourceCulture);
-            }
-        }
-        
-        public static string DiscFerret_image_do_not_same_number_tracks_0_disk_image_1_ignoring {
-            get {
-                return ResourceManager.GetString("DiscFerret_image_do_not_same_number_tracks_0_disk_image_1_ignoring", resourceCulture);
-            }
-        }
-        
-        public static string DiscFerret_image_do_not_same_number_heads_0_disk_image_1_ignoring {
-            get {
-                return ResourceManager.GetString("DiscFerret_image_do_not_same_number_heads_0_disk_image_1_ignoring", resourceCulture);
-            }
-        }
-        
         public static string Cannot_stat_0 {
             get {
                 return ResourceManager.GetString("Cannot_stat_0", resourceCulture);

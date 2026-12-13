@@ -3117,15 +3117,6 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="KryoFlux_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
     <value>L'image KryoFlux ne contient pas le même nombre de pistes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
   </data>
-    <data name="Hashing_DiscFerret_image" xml:space="preserve">
-    <value>Calcul du hachage de l'image DiscFerret...</value>
-  </data>
-    <data name="DiscFerret_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>L'image DiscFerret ne contient pas le même nombre de pistes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
-  </data>
-    <data name="DiscFerret_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>L'image DiscFerret ne contient pas le même nombre de têtes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
-  </data>
     <data name="Cannot_stat_0" xml:space="preserve">
     <value>Impossible d'obtenir les informations sur {0}</value>
   </data>

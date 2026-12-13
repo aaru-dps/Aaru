@@ -3117,15 +3117,6 @@
     <data name="KryoFlux_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
     <value>KryoFluxイメージはトラック数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
   </data>
-    <data name="Hashing_DiscFerret_image" xml:space="preserve">
-    <value>DiscFerret イメージをハッシュしています...</value>
-  </data>
-    <data name="DiscFerret_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>DiscFerretイメージはトラック数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
-  </data>
-    <data name="DiscFerret_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>DiscFerretイメージはヘッド数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
-  </data>
     <data name="Cannot_stat_0" xml:space="preserve">
     <value>{0} の情報取得に失敗しました</value>
   </data>

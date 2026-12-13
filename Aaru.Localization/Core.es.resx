@@ -690,12 +690,6 @@
     <data name="Device_type_0" xml:space="preserve">
     <value>Tipo de dispositivo: {0}</value>
   </data>
-    <data name="DiscFerret_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>La imagen DiscFerret no tiene el mismo número de cabezas ({0}) que la imagen de disco ({1}), ignorándola...</value>
-  </data>
-    <data name="DiscFerret_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>La imagen DiscFerret no tiene el mismo número de pistas ({0}) que la imagen de disco ({1}), ignorándola...</value>
-  </data>
     <data name="KryoFlux_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
     <value>La imagen KryioFlux no tiene el mismo número de pistas ({0}) que la imagen de disco ({1}), ignorándola...</value>
   </data>
@@ -1402,9 +1396,6 @@
     <data name="Hashing_blocks_0_of_1" xml:space="preserve">
         <value>[slateblue1]Calculando el hash de los bloques [lime]{0}[/] de [violet]{1}[/][/]</value>
     </data>
-    <data name="Hashing_DiscFerret_image" xml:space="preserve">
-    <value>Calculando el hash de la imagen de DiscFerret...</value>
-  </data>
     <data name="Hashing_files" xml:space="preserve">
         <value>[slateblue1]Calculando el hash de los ficheros...[/]</value>
     </data>
