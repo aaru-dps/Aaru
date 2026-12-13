@@ -73,7 +73,7 @@ public sealed class CellStream
     /// <param name="window">Cells compared after the start</param>
     /// <param name="reach">How far from <see cref="Length" /> to look</param>
     /// <returns>The count; <see cref="Length" /> where too few cells were read past the index, or none matches</returns>
-    public uint SeamlessLength(int window = 2048, int reach = 32)
+    public uint SeamlessLength(int window = 2048, int reach = 128)
     {
         if(Length <= window + reach || Available < Length + reach + window) return Length;
 
