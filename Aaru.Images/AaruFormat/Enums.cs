@@ -33,6 +33,8 @@ public sealed partial class AaruFormat
         ParentBlock                  = 0x544E5250,
         /// <summary>Block containing an array of hardware used to create the image</summary>
         DumpHardwareBlock            = 0x2A504D44,
+        /// <summary>Block containing the physical tracks each dump hardware entry read</summary>
+        DumpHardwareTracksBlock      = 0x54504D44,
         /// <summary>Block containing list of files for a tape image</summary>
         TapeFileBlock                = 0x454C4654,
         /// <summary>Block containing list of partitions for a tape image</summary>

@@ -24,6 +24,121 @@ public sealed partial class AaruFormat
     [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
     private static partial Status aaruf_get_dumphw(IntPtr context, byte[] buffer, ref nuint length);
 
+    // AARU_EXPORT int32_t AARU_CALL aaruf_set_dumphw_tracks(void *context, uint8_t *data, size_t length)
+    [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_dumphw_tracks", SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
+    private static partial Status aaruf_set_dumphw_tracks(IntPtr context, [In] byte[] data, nuint length);
+
+    // AARU_EXPORT int32_t AARU_CALL aaruf_get_dumphw_tracks(void *context, uint8_t *buffer, size_t *length)
+    [LibraryImport("libaaruformat", EntryPoint = "aaruf_get_dumphw_tracks", SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
+    private static partial Status aaruf_get_dumphw_tracks(IntPtr context, byte[] buffer, ref nuint length);
+
+    /// <summary>Size of a track range in the dump hardware tracks block</summary>
+    const int DUMP_TRACK_EXTENT_SIZE = 14;
+
+    /// <summary>
+    ///     Stores the tracks each dump hardware entry read, in the block that goes with the dump hardware one, entry by
+    ///     entry
+    /// </summary>
+    bool SetDumpHardwareTracks(List<DumpHardware> dumpHardware)
+    {
+        if(dumpHardware.All(static d => d.Tracks is not { Count: > 0 })) return true;
+
+        MemoryStream payload = new();
+
+        foreach(DumpHardware dump in dumpHardware)
+        {
+            List<TrackExtent> tracks = dump.Tracks ?? [];
+            payload.Write(BitConverter.GetBytes((uint)tracks.Count));
+
+            foreach(TrackExtent track in tracks)
+            {
+                payload.Write(BitConverter.GetBytes(track.StartHead));
+                payload.Write(BitConverter.GetBytes(track.EndHead));
+                payload.Write(BitConverter.GetBytes(track.StartCylinder));
+                payload.Write(BitConverter.GetBytes(track.EndCylinder));
+                payload.WriteByte(track.StartSubTrack);
+                payload.WriteByte(track.EndSubTrack);
+            }
+        }
+
+        byte[] data = payload.ToArray();
+        Crc64Context.Data(data, out byte[] crc);
+
+        DumpHardwareHeader header = new()
+        {
+            Identifier = BlockType.DumpHardwareTracksBlock,
+            Entries    = (ushort)dumpHardware.Count,
+            Crc64      = Swapping.Swap(BitConverter.ToUInt64(crc, 0)),
+            Length     = (uint)data.Length
+        };
+
+        int    headerSize = Marshal.SizeOf<DumpHardwareHeader>();
+        byte[] block      = new byte[headerSize + data.Length];
+        MemoryMarshal.Write(block, in header);
+        Array.Copy(data, 0, block, headerSize, data.Length);
+
+        Status res = aaruf_set_dumphw_tracks(_context, block, (nuint)block.Length);
+        ErrorMessage = StatusToErrorMessage(res);
+
+        return res == Status.Ok;
+    }
+
+    /// <summary>The tracks each dump hardware entry read, by entry; <c>null</c> if the image does not say</summary>
+    List<TrackExtent>[] GetDumpHardwareTracks(int entries)
+    {
+        nuint  length = 0;
+        Status res    = aaruf_get_dumphw_tracks(_context, null, ref length);
+
+        if(res != Status.BufferTooSmall || length == 0) return null;
+
+        byte[] buffer = new byte[length];
+
+        if(aaruf_get_dumphw_tracks(_context, buffer, ref length) != Status.Ok) return null;
+
+        int headerSize = Marshal.SizeOf<DumpHardwareHeader>();
+
+        if(buffer.Length < headerSize) return null;
+
+        DumpHardwareHeader header =
+            Marshal.SpanToStructureLittleEndian<DumpHardwareHeader>(buffer.AsSpan(0, headerSize));
+
+        if(header.Identifier != BlockType.DumpHardwareTracksBlock || header.Entries != entries) return null;
+
+        List<TrackExtent>[] tracks   = new List<TrackExtent>[entries];
+        int                 position = headerSize;
+
+        for(int i = 0; i < entries; i++)
+        {
+            if(position + 4 > buffer.Length) return null;
+
+            uint count = BitConverter.ToUInt32(buffer, position);
+            position += 4;
+
+            if(position + (long)count * DUMP_TRACK_EXTENT_SIZE > buffer.Length) return null;
+
+            tracks[i] = [];
+
+            for(uint e = 0; e < count; e++)
+            {
+                tracks[i].Add(new TrackExtent
+                {
+                    StartHead     = BitConverter.ToUInt32(buffer, position),
+                    EndHead       = BitConverter.ToUInt32(buffer, position + 4),
+                    StartCylinder = BitConverter.ToUInt16(buffer, position + 8),
+                    EndCylinder   = BitConverter.ToUInt16(buffer, position + 10),
+                    StartSubTrack = buffer[position + 12],
+                    EndSubTrack   = buffer[position + 13]
+                });
+
+                position += DUMP_TRACK_EXTENT_SIZE;
+            }
+        }
+
+        return tracks;
+    }
+
 #region IWritableOpticalImage Members
 
     /// <inheritdoc />
@@ -159,7 +274,7 @@ public sealed partial class AaruFormat
 
         ErrorMessage = StatusToErrorMessage(res);
 
-        return res == Status.Ok;
+        return res == Status.Ok && SetDumpHardwareTracks(dumpHardware);
     }
 
 
@@ -201,7 +316,8 @@ public sealed partial class AaruFormat
 
             memoryStream.Position -= structureBytes.Length;
 
-            List<DumpHardware> dumpHardware = [];
+            List<DumpHardware>  dumpHardware = [];
+            List<TrackExtent>[] tracks       = GetDumpHardwareTracks(dumpBlock.Entries);
 
             for(ushort i = 0; i < dumpBlock.Entries; i++)
             {
@@ -297,7 +413,10 @@ public sealed partial class AaruFormat
 
                 dump.Extents = dump.Extents.OrderBy(static t => t.Start).ToList();
 
-                if(dump.Extents.Count > 0) dumpHardware.Add(dump);
+                dump.Tracks = tracks?[i];
+
+                // An entry that names neither sectors nor tracks says nothing
+                if(dump.Extents.Count > 0 || dump.Tracks is { Count: > 0 }) dumpHardware.Add(dump);
             }
 
             if(dumpHardware.Count == 0) dumpHardware = null;
