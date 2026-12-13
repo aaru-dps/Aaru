@@ -50,7 +50,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
     const int MAX_ID_TO_DATA_CELLS = 64 * 16;
 
     /// <summary>Cells per byte of the encoding</summary>
-    const int BYTE_CELLS = 16;
+    protected const int BYTE_CELLS = 16;
 
     /// <summary>Address mark of an ID field</summary>
     protected const byte ID_MARK = 0xFE;
@@ -375,7 +375,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
         Crc16(Encoding == FloppyEncoding.Mfm ? [0xA1, 0xA1, 0xA1] : [], field.Mark, bytes) == 0;
 
     /// <summary>CRC-16 CCITT of the sync bytes, the mark and the field, its stored CRC included: 0 when right</summary>
-    static ushort Crc16(byte[] prefix, byte mark, byte[] field)
+    protected static ushort Crc16(byte[] prefix, byte mark, byte[] field)
     {
         return FloppyCrc.Update(FloppyCrc.Update(FloppyCrc.Compute(prefix), mark), field);
     }
@@ -533,6 +533,9 @@ public sealed class IbmFmDecoder : IbmDecoder
     static readonly ushort _idMark      = Cells(ID_MARK, 0xC7);
     static readonly ushort _dataMark    = Cells(DATA_MARK, 0xC7);
     static readonly ushort _deletedMark = Cells(DELETED_DATA_MARK, 0xC7);
+
+    /// <summary>The clock cells of a byte's 16</summary>
+    const uint CLOCK_CELLS = 0xAAAA;
     static readonly ushort _userMarkF9  = Cells(USER_DATA_MARK_F9, 0xC7);
     static readonly ushort _userMarkFa  = Cells(USER_DATA_MARK_FA, 0xC7);
 
@@ -542,7 +545,7 @@ public sealed class IbmFmDecoder : IbmDecoder
     /// <inheritdoc />
     protected override IEnumerable<(long sync, long mark, byte value, byte[] crcPrefix)> FindMarks(Flux.Decoders.Cells cells)
     {
-        // The last 16 cells read: the mark
+        // The last 32 cells read: the byte before the mark, then the mark
         long end      = cells.Length + (16384 + 64) * 16L;
         uint register = 0;
         long skipTo   = 0;
@@ -556,9 +559,6 @@ public sealed class IbmFmDecoder : IbmDecoder
 
             if(start < skipTo || start < 0) continue;
 
-            // Only a mark misses clock cells: in FM data every clock cell is set, and data read out of phase reads FF,
-            // so the mark alone tells it, as Western Digital controllers take it. Nothing is asked of the bytes before:
-            // TRS-80 tracks have ones, or a byte that slipped a cell, between the sync bytes and the mark.
             ushort word = (ushort)register;
             byte   mark;
 
@@ -573,6 +573,15 @@ public sealed class IbmFmDecoder : IbmDecoder
             else if(word == _userMarkFa)
                 mark = USER_DATA_MARK_FA;
             else
+                continue;
+
+            // A mark after a byte with every clock cell does not happen by chance. Without one, as TRS-80 tracks have,
+            // a byte that slipped a cell or some ones between the sync bytes and the mark, an ID mark is taken only if
+            // its CRC is right: other encodings, as GCR, have the mark's cells now and then, and the IDs a controller
+            // reads there are only those whose CRC it finds right
+            bool synced = (register >> 16 & CLOCK_CELLS) == CLOCK_CELLS;
+
+            if(!synced && mark == ID_MARK && Crc16([], ID_MARK, cells.ReadBytes(start + BYTE_CELLS, 6)) != 0)
                 continue;
 
             yield return (start, start, mark, []);
