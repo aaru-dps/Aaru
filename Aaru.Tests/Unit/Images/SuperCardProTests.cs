@@ -39,6 +39,7 @@ using Aaru.Flux;
 using Aaru.Images;
 using FluentAssertions;
 using NUnit.Framework;
+using ImageInfo = Aaru.CommonTypes.Structs.ImageInfo;
 
 namespace Aaru.Tests.Unit.Images;
 
@@ -285,5 +286,64 @@ public class SuperCardProTests
         image.Info.CreationTime.Should().Be(new DateTime(2021, 1, 31, 18, 24, 40));
         image.Info.Application.Should().Be("SuperCardPro");
         image.Info.ApplicationVersion.Should().Be("2.2");
+    }
+
+    /// <summary>Writes captures with the plugin, as image conversion does</summary>
+    string Write(MediaType mediaType,
+                 params (uint head, ushort track, byte subTrack, ulong resolution, uint[] index, uint[] data)[] captures)
+    {
+        string       path  = Path.Combine(_folder, Guid.NewGuid().ToString("N") + ".scp");
+        SuperCardPro image = new();
+        image.Create(path, mediaType, new Dictionary<string, string>(), 0, 0, 0, 0).Should().BeTrue();
+
+        image.SetImageInfo(new ImageInfo
+             {
+                 Application        = "Aaru",
+                 ApplicationVersion = "6.1.0-alpha.1"
+             })
+             .Should()
+             .BeTrue();
+
+        foreach((uint head, ushort track, byte subTrack, ulong resolution, uint[] index, uint[] data) capture in
+                captures)
+        {
+            image.WriteFluxCapture(capture.resolution,
+                                   capture.resolution,
+                                   FluxCodec.Encode(capture.index),
+                                   FluxCodec.Encode(capture.data),
+                                   capture.head,
+                                   capture.track,
+                                   capture.subTrack,
+                                   0)
+                 .Should()
+                 .Be(ErrorNumber.NoError);
+        }
+
+        image.Close().Should().BeTrue();
+
+        return path;
+    }
+
+    static uint[] Repeat(uint value, int count) => Enumerable.Repeat(value, count).ToArray();
+
+    [Test]
+    public void Writing_over_a_larger_file_leaves_none_of_it()
+    {
+        string path = Path.Combine(_folder, "old.scp");
+        File.WriteAllBytes(path, Enumerable.Repeat((byte)0xAA, 1024 * 1024).ToArray());
+
+        SuperCardPro image = new();
+        image.Create(path, MediaType.Unknown, new Dictionary<string, string>(), 0, 0, 0, 0).Should().BeTrue();
+        image.SetImageInfo(new ImageInfo { ApplicationVersion = "6.1" }).Should().BeTrue();
+
+        image.WriteFluxCapture(25000, 25000, FluxCodec.Encode([0, 1000]), FluxCodec.Encode(Repeat(100, 10)), 0, 0, 0,
+                               0)
+             .Should()
+             .Be(ErrorNumber.NoError);
+
+        image.Close().Should().BeTrue();
+
+        new FileInfo(path).Length.Should().BeLessThan(4096);
+        Open(path).VerifyMediaImage().Should().BeTrue();
     }
 }

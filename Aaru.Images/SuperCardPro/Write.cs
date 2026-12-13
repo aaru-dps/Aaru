@@ -129,7 +129,7 @@ public sealed partial class SuperCardPro
     {
         try
         {
-            _writingStream = new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+            _writingStream = new FileStream(path, FileMode.Create, FileAccess.ReadWrite, FileShare.None);
         }
         catch(IOException ex)
         {
