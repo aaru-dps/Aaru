@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Aaru.Checksums;
 using Aaru.CommonTypes.AaruMetadata;
+using Aaru.CommonTypes.Enums;
 using Aaru.Helpers;
 using Marshal = Aaru.Helpers.Marshal;
 
@@ -38,18 +39,21 @@ public sealed partial class AaruFormat
     const int DUMP_TRACK_EXTENT_SIZE = 14;
 
     /// <summary>
-    ///     Stores the tracks each dump hardware entry read, in the block that goes with the dump hardware one, entry by
-    ///     entry
+    ///     Stores the floppy drive type of each dump hardware entry and the tracks it read, in the block that goes with
+    ///     the dump hardware one, entry by entry
     /// </summary>
     bool SetDumpHardwareTracks(List<DumpHardware> dumpHardware)
     {
-        if(dumpHardware.All(static d => d.Tracks is not { Count: > 0 })) return true;
+        if(dumpHardware.All(static d => d.Tracks is not { Count: > 0 } &&
+                                        d.DriveType is null or FloppyDriveType.Unknown))
+            return true;
 
         MemoryStream payload = new();
 
         foreach(DumpHardware dump in dumpHardware)
         {
             List<TrackExtent> tracks = dump.Tracks ?? [];
+            payload.WriteByte((byte)(dump.DriveType ?? FloppyDriveType.Unknown));
             payload.Write(BitConverter.GetBytes((uint)tracks.Count));
 
             foreach(TrackExtent track in tracks)
@@ -85,8 +89,11 @@ public sealed partial class AaruFormat
         return res == Status.Ok;
     }
 
-    /// <summary>The tracks each dump hardware entry read, by entry; <c>null</c> if the image does not say</summary>
-    List<TrackExtent>[] GetDumpHardwareTracks(int entries)
+    /// <summary>
+    ///     The floppy drive type of each dump hardware entry and the tracks it read, by entry; <c>null</c> if the image
+    ///     does not say
+    /// </summary>
+    (FloppyDriveType type, List<TrackExtent> tracks)[] GetDumpHardwareTracks(int entries)
     {
         nuint  length = 0;
         Status res    = aaruf_get_dumphw_tracks(_context, null, ref length);
@@ -106,23 +113,28 @@ public sealed partial class AaruFormat
 
         if(header.Identifier != BlockType.DumpHardwareTracksBlock || header.Entries != entries) return null;
 
-        List<TrackExtent>[] tracks   = new List<TrackExtent>[entries];
-        int                 position = headerSize;
+        (FloppyDriveType type, List<TrackExtent> tracks)[] entriesRead =
+            new (FloppyDriveType type, List<TrackExtent> tracks)[entries];
+
+        int position = headerSize;
 
         for(int i = 0; i < entries; i++)
         {
-            if(position + 4 > buffer.Length) return null;
+            // The drive type, then the extent count
+            if(position + 5 > buffer.Length) return null;
 
-            uint count = BitConverter.ToUInt32(buffer, position);
-            position += 4;
+            FloppyDriveType type  = (FloppyDriveType)buffer[position];
+            uint            count = BitConverter.ToUInt32(buffer, position + 1);
+            position += 5;
 
             if(position + (long)count * DUMP_TRACK_EXTENT_SIZE > buffer.Length) return null;
 
-            tracks[i] = [];
+            List<TrackExtent> tracks = [];
+            entriesRead[i] = (type, tracks);
 
             for(uint e = 0; e < count; e++)
             {
-                tracks[i].Add(new TrackExtent
+                tracks.Add(new TrackExtent
                 {
                     StartHead     = BitConverter.ToUInt32(buffer, position),
                     EndHead       = BitConverter.ToUInt32(buffer, position + 4),
@@ -136,7 +148,7 @@ public sealed partial class AaruFormat
             }
         }
 
-        return tracks;
+        return entriesRead;
     }
 
 #region IWritableOpticalImage Members
@@ -317,7 +329,7 @@ public sealed partial class AaruFormat
             memoryStream.Position -= structureBytes.Length;
 
             List<DumpHardware>  dumpHardware = [];
-            List<TrackExtent>[] tracks       = GetDumpHardwareTracks(dumpBlock.Entries);
+            (FloppyDriveType type, List<TrackExtent> tracks)[] tracks = GetDumpHardwareTracks(dumpBlock.Entries);
 
             for(ushort i = 0; i < dumpBlock.Entries; i++)
             {
@@ -413,7 +425,12 @@ public sealed partial class AaruFormat
 
                 dump.Extents = dump.Extents.OrderBy(static t => t.Start).ToList();
 
-                dump.Tracks = tracks?[i];
+                if(tracks is not null)
+                {
+                    dump.Tracks = tracks[i].tracks;
+
+                    if(tracks[i].type != FloppyDriveType.Unknown) dump.DriveType = tracks[i].type;
+                }
 
                 // An entry that names neither sectors nor tracks says nothing
                 if(dump.Extents.Count > 0 || dump.Tracks is { Count: > 0 }) dumpHardware.Add(dump);
