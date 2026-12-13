@@ -3827,6 +3827,9 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Floppy_mapping_any_id_head" xml:space="preserve">
         <value>cualquier cabeza de ID</value>
     </data>
+    <data name="Floppy_mapping_double_step" xml:space="preserve">
+        <value>doble paso</value>
+    </data>
     <data name="Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads" xml:space="preserve">
         <value>[bold][blue]La imagen tiene [teal]{0}[/] flujos de bits, de las pistas [teal]{1}[/] a [teal]{2}[/] en [teal]{3}[/] cabezas.[/][/]</value>
     </data>

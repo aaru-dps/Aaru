@@ -3986,6 +3986,9 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Floppy_mapping_any_id_head" xml:space="preserve">
         <value>toute tête d'ID</value>
     </data>
+    <data name="Floppy_mapping_double_step" xml:space="preserve">
+        <value>double pas</value>
+    </data>
     <data name="Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads" xml:space="preserve">
         <value>[bold][blue]L'image a [teal]{0}[/] flux de bits, des pistes [teal]{1}[/] à [teal]{2}[/] sur [teal]{3}[/] têtes.[/][/]</value>
     </data>

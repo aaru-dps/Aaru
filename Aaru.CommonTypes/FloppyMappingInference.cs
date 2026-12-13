@@ -63,6 +63,32 @@ public static class FloppyMappingInference
     public static FloppyMapping[] Infer(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)>
                                             tracks, out IReadOnlyDictionary<byte, ushort[]> skewTables)
     {
+        // A disk recorded on every other track: its mappings are those of its own cylinders, double stepped
+        if(DoubleStepped(tracks))
+        {
+            List<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> cylinders = [];
+
+            foreach((FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data) in tracks)
+            {
+                if(track.SubTrack != 0 || track.Track % 2 != 0) continue;
+
+                FloppyTrackInfo cylinder = track;
+                cylinder.Track = (ushort)(track.Track / 2);
+                cylinders.Add((cylinder, sectors, data));
+            }
+
+            FloppyMapping[] stepped = Infer(cylinders, out skewTables);
+
+            for(int i = 0; i < stepped.Length; i++)
+            {
+                stepped[i].FirstCylinder =  (ushort)(stepped[i].FirstCylinder * 2);
+                stepped[i].LastCylinder  =  (ushort)(stepped[i].LastCylinder  * 2);
+                stepped[i].Flags         |= FloppyMappingFlags.DoubleStep;
+            }
+
+            return stepped;
+        }
+
         var tables = new Dictionary<byte, ushort[]>();
         skewTables = tables;
 
@@ -221,6 +247,36 @@ public static class FloppyMappingInference
         if(total % (uint)(spt * heads) != 0 || total / (uint)(spt * heads) > ushort.MaxValue) return null;
 
         return ((byte)heads, spt, bytesPerSector, (ushort)(total / (uint)(spt * heads)));
+    }
+
+    /// <summary>
+    ///     Whether the disk was recorded on every other track, as a 40-track disk read in an 80-track drive: more even
+    ///     tracks past track 0 whose sectors mostly say half the track as their cylinder than tracks of any parity
+    ///     whose sectors say the track itself, and at least two of them
+    /// </summary>
+    static bool DoubleStepped(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
+    {
+        var halves = 0;
+        var sames  = 0;
+
+        foreach((FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] _) in tracks)
+        {
+            if(track.SubTrack != 0 || track.Track < 2) continue;
+
+            int? cylinder = sectors.Where(static s => (s.Flags & FloppySectorFlags.NoIdField) == 0).
+                                    GroupBy(static s => (int)s.IdCylinder).
+                                    OrderByDescending(static g => g.Count()).
+                                    Select(static g => (int?)g.Key).
+                                    FirstOrDefault();
+
+            if(cylinder is null) continue;
+
+            if(cylinder == track.Track)
+                sames++;
+            else if(track.Track % 2 == 0 && cylinder == track.Track / 2) halves++;
+        }
+
+        return halves >= 2 && halves > sames;
     }
 
     /// <summary>

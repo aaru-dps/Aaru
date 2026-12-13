@@ -174,7 +174,12 @@ public enum FloppyMappingFlags : byte
     /// <summary>The ID cylinder is not checked</summary>
     AnyIdCylinder = 0x01,
     /// <summary>The ID head is not checked</summary>
-    AnyIdHead = 0x02
+    AnyIdHead = 0x02,
+    /// <summary>
+    ///     Every other physical track, from the first, as a 40-track disk read in an 80-track drive: the ID cylinder is
+    ///     half the physical track, and the tracks in between are not covered
+    /// </summary>
+    DoubleStep = 0x04
 }
 
 /// <summary>Kind of address a physical floppy sector has</summary>

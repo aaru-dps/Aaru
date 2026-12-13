@@ -579,7 +579,10 @@ public sealed class FloppyLayout
 
         Geometry = largest.SectorsPerTrack == 0
                        ? ((ushort)0, (byte)0, (ushort)0)
-                       : ((ushort)(user.Max(static m => m.LastCylinder) - user.Min(static m => m.FirstCylinder) + 1),
+                       : ((ushort)((ulong)(user.Max(static m => m.LastCylinder) -
+                                           user.Min(static m => m.FirstCylinder)) /
+                                   MappingStep(largest) +
+                                   1),
                           (byte)(user.Max(static m => m.LastHead) - user.Min(static m => m.FirstHead) + 1),
                           largest.SectorsPerTrack);
 
@@ -600,7 +603,10 @@ public sealed class FloppyLayout
         foreach(FloppyMapping mapping in _mappings)
         {
             // The ID's cylinder and head must be the physical ones, unless the mapping does not check them
-            if((mapping.Flags & FloppyMappingFlags.AnyIdCylinder) == 0 && sector.IdCylinder != track.Track) continue;
+            if((mapping.Flags & FloppyMappingFlags.AnyIdCylinder) == 0 &&
+               sector.IdCylinder != MappingIdCylinder(mapping, track.Track))
+                continue;
+
             if((mapping.Flags & FloppyMappingFlags.AnyIdHead)     == 0 && sector.IdHead     != track.Head) continue;
 
             _skewTables.TryGetValue(mapping.SkewTable, out ushort[] skew);
@@ -625,9 +631,38 @@ public sealed class FloppyLayout
     /// <summary>Number of addresses a mapping gives</summary>
     /// <param name="mapping">Mapping</param>
     /// <returns>Number of addresses</returns>
-    public static ulong MappingSectors(FloppyMapping mapping) => (ulong)(mapping.LastCylinder - mapping.FirstCylinder + 1) *
+    public static ulong MappingSectors(FloppyMapping mapping) => MappingCylinders(mapping)                         *
                                                                   (ulong)(mapping.LastHead - mapping.FirstHead + 1) *
                                                                   mapping.SectorsPerTrack;
+
+    /// <summary>
+    ///     Cylinders a mapping covers: every physical track of its range, or every other one, double stepped
+    /// </summary>
+    /// <param name="mapping">Mapping</param>
+    /// <returns>Number of cylinders</returns>
+    public static ulong MappingCylinders(FloppyMapping mapping) =>
+        (ulong)(mapping.LastCylinder - mapping.FirstCylinder) / MappingStep(mapping) + 1;
+
+    /// <summary>Physical tracks from one cylinder of a mapping to the next: 2 double stepped, else 1</summary>
+    static ulong MappingStep(FloppyMapping mapping) =>
+        (mapping.Flags & FloppyMappingFlags.DoubleStep) != 0 ? 2UL : 1UL;
+
+    /// <summary>Whether a mapping covers a physical track: in its range, and on its step when double stepped</summary>
+    /// <param name="mapping">Mapping</param>
+    /// <param name="track">Physical track</param>
+    /// <returns><c>true</c> if it covers it</returns>
+    public static bool MappingCoversTrack(FloppyMapping mapping, ushort track) =>
+        track >= mapping.FirstCylinder && track <= mapping.LastCylinder &&
+        (ulong)(track - mapping.FirstCylinder) % MappingStep(mapping) == 0;
+
+    /// <summary>
+    ///     Cylinder the ID fields of a physical track a mapping covers give: the track, or half of it, double stepped
+    /// </summary>
+    /// <param name="mapping">Mapping</param>
+    /// <param name="track">Physical track</param>
+    /// <returns>The ID cylinder</returns>
+    public static ushort MappingIdCylinder(FloppyMapping mapping, ushort track) =>
+        (mapping.Flags & FloppyMappingFlags.DoubleStep) != 0 ? (ushort)(track / 2) : track;
 
     /// <summary>Address a mapping gives a sector of a physical track, relative to its region, if it covers it.</summary>
     /// <param name="mapping">Mapping</param>
@@ -642,7 +677,7 @@ public sealed class FloppyLayout
     {
         address = 0;
 
-        if(track < mapping.FirstCylinder || track > mapping.LastCylinder) return false;
+        if(!MappingCoversTrack(mapping, track)) return false;
         if(head < mapping.FirstHead || head > mapping.LastHead) return false;
         // Sector IDs a mapping covers: one per sector, or one per entry of its skew table, gaps included
         int ids = skew?.Length ?? mapping.SectorsPerTrack;
@@ -656,9 +691,9 @@ public sealed class FloppyLayout
 
         if(position == SKEW_NO_SECTOR) return false;
 
-        ulong cylinders = (ulong)(mapping.LastCylinder - mapping.FirstCylinder + 1);
-        ulong heads     = (ulong)(mapping.LastHead     - mapping.FirstHead     + 1);
-        ulong cylinder  = (ulong)(track - mapping.FirstCylinder);
+        ulong cylinders = MappingCylinders(mapping);
+        ulong heads     = (ulong)(mapping.LastHead - mapping.FirstHead + 1);
+        ulong cylinder  = (ulong)(track - mapping.FirstCylinder) / MappingStep(mapping);
         ulong side      = head - mapping.FirstHead;
 
         ulong ordinal = mapping.Order switch
@@ -672,6 +707,23 @@ public sealed class FloppyLayout
         address = mapping.FirstLba + ordinal * mapping.SectorsPerTrack + position;
 
         return true;
+    }
+
+    /// <summary>
+    ///     Whether two mappings cover a physical track in common: double stepped ones every other track only
+    /// </summary>
+    static bool TracksOverlap(FloppyMapping a, FloppyMapping b)
+    {
+        int first = Math.Max(a.FirstCylinder, b.FirstCylinder);
+        int last  = Math.Min(a.LastCylinder, b.LastCylinder);
+
+        // Two tracks of the common range are enough to find one each covers, whatever their steps
+        for(int track = first; track <= last && track <= first + 1; track++)
+        {
+            if(MappingCoversTrack(a, (ushort)track) && MappingCoversTrack(b, (ushort)track)) return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -703,7 +755,15 @@ public sealed class FloppyLayout
             if(m.FirstSectorId + m.SectorsPerTrack - 1 > 0xFFFF) return false;
             if(m.Region > FloppyMappingRegion.Overflow || m.Order > FloppyTrackOrder.SidesSerpentine) return false;
             if(m.SizeCode > 7) return false;
-            if((m.Flags & ~(FloppyMappingFlags.AnyIdCylinder | FloppyMappingFlags.AnyIdHead)) != 0) return false;
+            if((m.Flags & ~(FloppyMappingFlags.AnyIdCylinder | FloppyMappingFlags.AnyIdHead |
+                            FloppyMappingFlags.DoubleStep)) !=
+               0)
+                return false;
+
+            // Double stepped, the last track is on the step of the first
+            if((m.Flags & FloppyMappingFlags.DoubleStep) != 0 && (m.LastCylinder - m.FirstCylinder) % 2 != 0)
+                return false;
+
             if(m.FirstLba > ulong.MaxValue - MappingSectors(m)) return false;
 
             // A skew table must exist, have a position for every sector of the mapping, and its last ID fit in 16 bits
@@ -722,8 +782,7 @@ public sealed class FloppyLayout
                 int idsM = IdSpan(m, skewTables);
                 int idsO = IdSpan(o, skewTables);
 
-                if(m.FirstCylinder <= o.LastCylinder           &&
-                   o.FirstCylinder <= m.LastCylinder           &&
+                if(TracksOverlap(m, o)                         &&
                    m.FirstHead     <= o.LastHead               &&
                    o.FirstHead     <= m.LastHead               &&
                    m.FirstSectorId <= o.FirstSectorId + idsO - 1 &&

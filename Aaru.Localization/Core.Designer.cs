@@ -7913,6 +7913,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Floppy_mapping_double_step {
+            get {
+                return ResourceManager.GetString("Floppy_mapping_double_step", resourceCulture);
+            }
+        }
+        
         public static string Reading_track_0_of_head_1_WithMarkup {
             get {
                 return ResourceManager.GetString("Reading_track_0_of_head_1_WithMarkup", resourceCulture);

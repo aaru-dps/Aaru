@@ -526,7 +526,7 @@ public static class ImageInfo
                                 ? Localization.Core.Floppy_region_Overflow
                                 : Localization.Core.Floppy_region_User;
 
-            // ID fields the mapping does not check
+            // ID fields the mapping does not check, and whether it covers every other track
             List<string> notChecked = [];
 
             if(mapping.Flags.HasFlag(FloppyMappingFlags.AnyIdCylinder))
@@ -534,6 +534,9 @@ public static class ImageInfo
 
             if(mapping.Flags.HasFlag(FloppyMappingFlags.AnyIdHead))
                 notChecked.Add(Localization.Core.Floppy_mapping_any_id_head);
+
+            if(mapping.Flags.HasFlag(FloppyMappingFlags.DoubleStep))
+                notChecked.Add(Localization.Core.Floppy_mapping_double_step);
 
             if(notChecked.Count > 0) region = $"{region} ({string.Join(", ", notChecked)})";
 

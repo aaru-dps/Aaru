@@ -628,6 +628,78 @@ public class FloppyLayoutTests
     }
 
     [Test]
+    public void InfersDoubleSteppedMappings()
+    {
+        // A 40-track disk read in an 80-track drive: physical track 2k holds cylinder k, the tracks between are blank
+        var layout = new FloppyLayout();
+
+        for(ushort track = 0; track < 80; track++)
+        {
+            layout.AddTrack(new FloppyTrackInfo
+            {
+                Track = track
+            });
+
+            if(track % 2 != 0) continue;
+
+            for(ushort id = 1; id <= 8; id++)
+            {
+                layout.AddSector(0, track, 0, Sector((ushort)(track / 2), 0, id),
+                                 Pattern(512, (byte)(track / 2 + id)));
+            }
+        }
+
+        layout.Complete();
+
+        layout.FloppyMappings.Should().HaveCount(1);
+        layout.FloppyMappings[0].Flags.Should().Be(FloppyMappingFlags.DoubleStep);
+        layout.FloppyMappings[0].FirstCylinder.Should().Be(0);
+        layout.FloppyMappings[0].LastCylinder.Should().Be(78);
+        layout.UserSectors.Should().Be(320);
+        layout.OverflowSectors.Should().Be(0);
+        layout.Geometry.Should().Be(((ushort)40, (byte)1, (ushort)8));
+
+        layout.ReadSector(7 * 8 + 4, false, out byte[] data, out _);
+        data.Should().Equal(Pattern(512, 7 + 5));
+
+        layout.GetFloppyTrackLayout(0, 14, 0, out FloppyTrackInfo info, out _);
+        info.Flags.Should().HaveFlag(FloppyTrackFlags.Mapped);
+    }
+
+    [Test]
+    public void DoubleSteppedMappingsCoverEveryOtherTrack()
+    {
+        FloppyMapping stepped = Mapping(0, FloppyMappingRegion.User, 0, 78, 0, 0, 8, 1) with
+        {
+            Flags = FloppyMappingFlags.DoubleStep
+        };
+
+        FloppyMapping between = Mapping(0, FloppyMappingRegion.Overflow, 1, 79, 0, 0, 8, 1) with
+        {
+            Flags = FloppyMappingFlags.DoubleStep
+        };
+
+        FloppyLayout.MappingSectors(stepped).Should().Be(320);
+        FloppyLayout.MappingAddress(stepped, null, 0, 14, 3, out ulong address).Should().BeTrue();
+        address.Should().Be(7 * 8 + 2);
+        FloppyLayout.MappingAddress(stepped, null, 0, 15, 3, out _).Should().BeFalse();
+
+        FloppyLayout.ValidateMappings([stepped, between], out ulong userEnd, out ulong overflowEnd, out _).
+                     Should().
+                     BeTrue();
+
+        userEnd.Should().Be(320);
+        overflowEnd.Should().Be(320);
+
+        FloppyLayout.ValidateMappings([stepped with { LastCylinder = 79 }], out _, out _, out _).Should().BeFalse();
+
+        FloppyLayout.ValidateMappings([stepped, between with { Flags = FloppyMappingFlags.None }], out _, out _,
+                                      out _).
+                     Should().
+                     BeFalse();
+    }
+
+    [Test]
     public void InfersSkewTablesWithHolesForGapsInTheIds()
     {
         // Five sectors of 1024 bytes with IDs 1 to 4 and 9

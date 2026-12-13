@@ -3986,6 +3986,9 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Floppy_mapping_any_id_head" xml:space="preserve">
         <value>any ID head</value>
     </data>
+    <data name="Floppy_mapping_double_step" xml:space="preserve">
+        <value>double stepped</value>
+    </data>
     <data name="Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads" xml:space="preserve">
         <value>[bold][blue]Image has [teal]{0}[/] bitstreams, of tracks [teal]{1}[/] to [teal]{2}[/] on [teal]{3}[/] heads.[/][/]</value>
     </data>
