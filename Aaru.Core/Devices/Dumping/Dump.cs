@@ -148,6 +148,8 @@ public partial class Dump
     readonly        Connection                 _board;
     /// <summary>What a floppy dump reads</summary>
     readonly        FloppyDumpOptions          _floppy;
+    /// <summary>The floppy drive behind a board, as the user described it: it can not describe itself</summary>
+    readonly (string Manufacturer, string Model, string Serial, FloppyDriveType Type) _drive;
     /// <summary>Whether the density line is driven high for a floppy dump, as the probe chose</summary>
     bool                                       _densityHigh;
     /// <summary>Heads a floppy dump reads, as asked or as the probe found the disk recorded</summary>
@@ -334,6 +336,7 @@ public partial class Dump
         _preSidecar          = options.PreSidecar;
         _errorLog            = options.ErrorLog;
         _floppy              = options.Floppy;
+        _drive               = (options.DriveManufacturer, options.DriveModel, options.DriveSerial, options.DriveType);
         _noRetrySectors      = [];
         _abortReason         = AbortReason.None;
         _dumpStopwatch       = new Stopwatch();

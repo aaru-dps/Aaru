@@ -3938,6 +3938,9 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]La segunda cara no se pudo leer limpiamente, como ocurre con una en blanco o dañada: se vuelcan ambas caras.[/]</value>
     </data>
+    <data name="Drive_not_described_consider_describing_it_WithMarkup" xml:space="preserve">
+        <value>[olive]La unidad de disquetes no puede decir qué es: considere indicar su fabricante, modelo, número de serie y tipo, para que el volcado registre qué unidad lo leyó.[/]</value>
+    </data>
     <data name="Title_Dump_hardware_tracks" xml:space="preserve">
         <value>Pistas leídas por el hardware de volcado</value>
     </data>

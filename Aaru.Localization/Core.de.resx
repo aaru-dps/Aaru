@@ -4097,6 +4097,9 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]Die zweite Seite konnte nicht sauber gelesen werden, wie eine leere oder beschädigte: Beide Seiten werden gesichert.[/]</value>
     </data>
+    <data name="Drive_not_described_consider_describing_it_WithMarkup" xml:space="preserve">
+        <value>[olive]Das Diskettenlaufwerk kann nicht sagen, was es ist: Erwägen Sie, Hersteller, Modell, Seriennummer und Typ anzugeben, damit das Abbild festhält, welches Laufwerk es gelesen hat.[/]</value>
+    </data>
     <data name="Title_Dump_hardware_tracks" xml:space="preserve">
         <value>Vom Sicherungsgerät gelesene Spuren</value>
     </data>

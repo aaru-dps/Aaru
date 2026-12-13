@@ -4097,6 +4097,9 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]La seconde face n'a pas pu être lue proprement, comme une face vierge ou endommagée : les deux faces sont copiées.[/]</value>
     </data>
+    <data name="Drive_not_described_consider_describing_it_WithMarkup" xml:space="preserve">
+        <value>[olive]Le lecteur de disquettes ne peut pas dire ce qu'il est : pensez à indiquer son fabricant, son modèle, son numéro de série et son type, pour que la copie enregistre quel lecteur l'a lue.[/]</value>
+    </data>
     <data name="Title_Dump_hardware_tracks" xml:space="preserve">
         <value>Pistes lues par le matériel de copie</value>
     </data>

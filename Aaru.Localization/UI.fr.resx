@@ -7058,4 +7058,19 @@ Voulez-vous continuer ?</value>
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
         <value>[red]Copie de disquettes : le lecteur doit être [teal]0[/] ou [teal]1[/], les têtes [teal]1[/] ou [teal]2[/] (ou laisser décider), les révolutions de [teal]1[/] à [teal]50[/], et la première piste au plus tard la dernière, au plus [teal]255[/].[/]</value>
     </data>
+    <data name="Dump_drive_manufacturer_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : fabricant du lecteur de disquettes, qui ne peut pas l'indiquer, à enregistrer avec la copie.</value>
+    </data>
+    <data name="Dump_drive_model_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : modèle du lecteur de disquettes, à enregistrer avec la copie.</value>
+    </data>
+    <data name="Dump_drive_serial_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : numéro de série du lecteur de disquettes, à enregistrer avec la copie.</value>
+    </data>
+    <data name="Drive_type_help" xml:space="preserve">
+        <value>Taille du lecteur de disquettes, qu'il ne peut pas indiquer, en pouces : 2, 2.5, 3, 3.25, 3.5, 4, 5.25 ou 8.</value>
+    </data>
+    <data name="Drive_type_must_be_an_inch_size_WithMarkup" xml:space="preserve">
+        <value>[red]Le type de lecteur doit être [teal]2[/], [teal]2.5[/], [teal]3[/], [teal]3.25[/], [teal]3.5[/], [teal]4[/], [teal]5.25[/] ou [teal]8[/] (pouces).[/]</value>
+    </data>
 </root>

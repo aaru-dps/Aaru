@@ -7048,4 +7048,19 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
         <value>[red]フロッピーのダンプ: ドライブは [teal]0[/] または [teal]1[/]、ヘッドは [teal]1[/] または [teal]2[/] (または自動)、回転数は [teal]1[/] から [teal]50[/]、最初のトラックは最後のトラック以下 (最大 [teal]255[/]) でなければなりません。[/]</value>
     </data>
+    <data name="Dump_drive_manufacturer_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: 報告できないフロッピードライブのメーカー。ダンプに記録されます。</value>
+    </data>
+    <data name="Dump_drive_model_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: フロッピードライブのモデル。ダンプに記録されます。</value>
+    </data>
+    <data name="Dump_drive_serial_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: フロッピードライブのシリアル番号。ダンプに記録されます。</value>
+    </data>
+    <data name="Drive_type_help" xml:space="preserve">
+        <value>フロッピードライブのサイズ (報告できないため指定、インチ): 2、2.5、3、3.25、3.5、4、5.25、8。</value>
+    </data>
+    <data name="Drive_type_must_be_an_inch_size_WithMarkup" xml:space="preserve">
+        <value>[red]ドライブの種類は [teal]2[/]、[teal]2.5[/]、[teal]3[/]、[teal]3.25[/]、[teal]3.5[/]、[teal]4[/]、[teal]5.25[/]、[teal]8[/] (インチ) のいずれかでなければなりません。[/]</value>
+    </data>
 </root>

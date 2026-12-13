@@ -7056,4 +7056,19 @@ Möchten Sie fortfahren?</value>
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
         <value>[red]Diskettenabbild: Das Laufwerk muss [teal]0[/] oder [teal]1[/] sein, die Köpfe [teal]1[/] oder [teal]2[/] (oder automatisch), die Umdrehungen [teal]1[/] bis [teal]50[/], und die erste Spur nicht nach der letzten, höchstens [teal]255[/].[/]</value>
     </data>
+    <data name="Dump_drive_manufacturer_help" xml:space="preserve">
+        <value>Nur Diskettenabbild: Hersteller des Diskettenlaufwerks, das ihn nicht melden kann, zur Aufzeichnung im Abbild.</value>
+    </data>
+    <data name="Dump_drive_model_help" xml:space="preserve">
+        <value>Nur Diskettenabbild: Modell des Diskettenlaufwerks, zur Aufzeichnung im Abbild.</value>
+    </data>
+    <data name="Dump_drive_serial_help" xml:space="preserve">
+        <value>Nur Diskettenabbild: Seriennummer des Diskettenlaufwerks, zur Aufzeichnung im Abbild.</value>
+    </data>
+    <data name="Drive_type_help" xml:space="preserve">
+        <value>Größe des Diskettenlaufwerks, die es nicht melden kann, in Zoll: 2, 2.5, 3, 3.25, 3.5, 4, 5.25 oder 8.</value>
+    </data>
+    <data name="Drive_type_must_be_an_inch_size_WithMarkup" xml:space="preserve">
+        <value>[red]Der Laufwerkstyp muss [teal]2[/], [teal]2.5[/], [teal]3[/], [teal]3.25[/], [teal]3.5[/], [teal]4[/], [teal]5.25[/] oder [teal]8[/] (Zoll) sein.[/]</value>
+    </data>
 </root>

@@ -6971,4 +6971,19 @@ Probadores:
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
         <value>[red]Volcado de disquetes: la unidad debe ser [teal]0[/] o [teal]1[/], las cabezas [teal]1[/] o [teal]2[/] (o dejar que se decida), las revoluciones de [teal]1[/] a [teal]50[/], y la primera pista no posterior a la última, como mucho [teal]255[/].[/]</value>
     </data>
+    <data name="Dump_drive_manufacturer_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: fabricante de la unidad de disquetes, que no puede informarlo, para registrarlo con el volcado.</value>
+    </data>
+    <data name="Dump_drive_model_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: modelo de la unidad de disquetes, para registrarlo con el volcado.</value>
+    </data>
+    <data name="Dump_drive_serial_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: número de serie de la unidad de disquetes, para registrarlo con el volcado.</value>
+    </data>
+    <data name="Drive_type_help" xml:space="preserve">
+        <value>Tamaño de la unidad de disquetes, que no puede informarlo, en pulgadas: 2, 2.5, 3, 3.25, 3.5, 4, 5.25 u 8.</value>
+    </data>
+    <data name="Drive_type_must_be_an_inch_size_WithMarkup" xml:space="preserve">
+        <value>[red]El tipo de unidad debe ser [teal]2[/], [teal]2.5[/], [teal]3[/], [teal]3.25[/], [teal]3.5[/], [teal]4[/], [teal]5.25[/] u [teal]8[/] (pulgadas).[/]</value>
+    </data>
 </root>

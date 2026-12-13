@@ -7058,4 +7058,19 @@ Do you want to continue?</value>
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
         <value>[red]Floppy dumping: the drive must be [teal]0[/] or [teal]1[/], the heads [teal]1[/] or [teal]2[/] (or left to decide), the revolutions [teal]1[/] to [teal]50[/], and the first track no later than the last, at most [teal]255[/].[/]</value>
     </data>
+    <data name="Dump_drive_manufacturer_help" xml:space="preserve">
+        <value>Floppy dumping only: manufacturer of the floppy drive, which can't report it, to record with the dump.</value>
+    </data>
+    <data name="Dump_drive_model_help" xml:space="preserve">
+        <value>Floppy dumping only: model of the floppy drive, to record with the dump.</value>
+    </data>
+    <data name="Dump_drive_serial_help" xml:space="preserve">
+        <value>Floppy dumping only: serial number of the floppy drive, to record with the dump.</value>
+    </data>
+    <data name="Drive_type_help" xml:space="preserve">
+        <value>Size of the floppy drive, which it can't report, in inches: 2, 2.5, 3, 3.25, 3.5, 4, 5.25 or 8.</value>
+    </data>
+    <data name="Drive_type_must_be_an_inch_size_WithMarkup" xml:space="preserve">
+        <value>[red]The drive type must be one of [teal]2[/], [teal]2.5[/], [teal]3[/], [teal]3.25[/], [teal]3.5[/], [teal]4[/], [teal]5.25[/] or [teal]8[/] (inches).[/]</value>
+    </data>
 </root>

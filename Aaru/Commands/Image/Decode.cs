@@ -70,6 +70,7 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
         AaruLogging.Debug(MODULE_NAME, "--drive-manufacturer={0}", Markup.Escape(settings.DriveManufacturer ?? ""));
         AaruLogging.Debug(MODULE_NAME, "--drive-model={0}",        Markup.Escape(settings.DriveModel        ?? ""));
         AaruLogging.Debug(MODULE_NAME, "--drive-serial={0}",       Markup.Escape(settings.DriveSerialNumber ?? ""));
+        AaruLogging.Debug(MODULE_NAME, "--drive-type={0}",         Markup.Escape(settings.DriveType         ?? ""));
         AaruLogging.Debug(MODULE_NAME, "--reconstruct={0}",        settings.Reconstruct);
         AaruLogging.Debug(MODULE_NAME, "--voting={0}",             settings.Voting);
         AaruLogging.Debug(MODULE_NAME, "--splice={0}",             settings.Splice);
@@ -90,6 +91,13 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
         if(settings.RiskThreshold is <= 0 or >= 1)
         {
             AaruLogging.Error(UI.Risk_threshold_must_be_between_0_and_1);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        if(!DriveTypes.TryParse(settings.DriveType, out FloppyDriveType driveType))
+        {
+            AaruLogging.Error(UI.Drive_type_must_be_an_inch_size_WithMarkup);
 
             return (int)ErrorNumber.InvalidArgument;
         }
@@ -185,7 +193,7 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
         Core.Image.Decode decoder = new(inputFormat, outputFormat, settings.OutputPath, parsedOptions,
                                         settings.Bitstreams, settings.Sectors, settings.KeepFlux,
                                         settings.KeepBitstream, recovery, settings.DriveManufacturer,
-                                        settings.DriveModel, settings.DriveSerialNumber);
+                                        settings.DriveModel, settings.DriveSerialNumber, driveType);
 
         // What cannot be done fails before any decoding
         string problem = decoder.Check();
@@ -271,6 +279,10 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
         [DefaultValue(null)]
         [CommandOption("--drive-serial")]
         public string DriveSerialNumber { get; init; }
+        [LocalizedDescription(nameof(UI.Drive_type_help))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-type")]
+        public string DriveType { get; init; }
         [LocalizedDescription(nameof(UI.Decode_reconstruct_help))]
         [DefaultValue(false)]
         [CommandOption("--reconstruct")]

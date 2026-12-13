@@ -8051,6 +8051,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Drive_not_described_consider_describing_it_WithMarkup {
+            get {
+                return ResourceManager.GetString("Drive_not_described_consider_describing_it_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Title_Dump_hardware_tracks {
             get {
                 return ResourceManager.GetString("Title_Dump_hardware_tracks", resourceCulture);

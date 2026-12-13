@@ -34,12 +34,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Aaru.CommonTypes;
+using Aaru.CommonTypes.AaruMetadata;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Interop;
 using Aaru.Devices.Greaseweazle;
 using Aaru.Flux;
 using Aaru.Localization;
 using Aaru.Logging;
+using Version = Aaru.CommonTypes.Interop.Version;
 
 namespace Aaru.Core.Devices.Dumping;
 
@@ -125,6 +128,11 @@ partial class Dump
 
         _dumpStopwatch.Restart();
 
+        // A drive behind a board can not say what it is: only the user can
+        if(string.IsNullOrEmpty(_drive.Manufacturer) || string.IsNullOrEmpty(_drive.Model) ||
+           string.IsNullOrEmpty(_drive.Serial)       || _drive.Type == FloppyDriveType.Unknown)
+            UpdateStatus?.Invoke(Localization.Core.Drive_not_described_consider_describing_it_WithMarkup);
+
         int tracks = (_floppy.LastTrack - _floppy.FirstTrack + 1) * _heads;
         int done   = 0;
 
@@ -142,10 +150,55 @@ partial class Dump
 
         Stop();
 
+        SetFloppyMetadata();
+
         UpdateStatus?.Invoke(Localization.Core.Closing_output_file);
         _imageCloseStopwatch.Restart();
         _outputPlugin.Close();
         _imageCloseStopwatch.Stop();
+    }
+
+    /// <summary>Tracks written to the image, as head, cylinder and subtrack</summary>
+    readonly List<(uint head, ushort cylinder, byte subTrack)> _dumpedTracks = [];
+
+    /// <summary>
+    ///     Records the drive the floppy was read by, as the user described it, with the tracks it read and this program
+    ///     as the software that read them
+    /// </summary>
+    void SetFloppyMetadata()
+    {
+        CommonTypes.Structs.ImageInfo info = new()
+        {
+            Application        = "Aaru",
+            ApplicationVersion = Version.GetInformationalVersion(),
+            DriveManufacturer  = _drive.Manufacturer,
+            DriveModel         = _drive.Model,
+            DriveSerialNumber  = _drive.Serial
+        };
+
+        if(!_outputPlugin.SetImageInfo(info))
+            ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_metadata, _outputPlugin.ErrorMessage));
+
+        List<DumpHardware> hardware =
+        [
+            new()
+            {
+                Manufacturer = _drive.Manufacturer,
+                Model        = _drive.Model,
+                Serial       = _drive.Serial,
+                DriveType    = _drive.Type == FloppyDriveType.Unknown ? null : _drive.Type,
+                Tracks       = TrackExtent.FromTracks(_dumpedTracks),
+                Software = new Software
+                {
+                    Name            = "Aaru",
+                    Version         = Version.GetInformationalVersion(),
+                    OperatingSystem = DetectOS.GetRealPlatformID().ToString()
+                }
+            }
+        ];
+
+        if(!_outputPlugin.SetDumpHardware(hardware))
+            ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_dump_hardware, _outputPlugin.ErrorMessage));
     }
 
     /// <summary>Most physical tracks there can be: the board steps to 255 at most</summary>
@@ -177,7 +230,12 @@ partial class Dump
 
             ErrorNumber written = output.WriteFluxCapture(resolution, resolution, index, data, head, track, 0, 0);
 
-            if(written == ErrorNumber.NoError) continue;
+            if(written == ErrorNumber.NoError)
+            {
+                _dumpedTracks.Add((head, track, 0));
+
+                continue;
+            }
 
             string message = Localization.Core.Error_0_writing_flux_of_track_1_of_head_2_WithMarkup;
 

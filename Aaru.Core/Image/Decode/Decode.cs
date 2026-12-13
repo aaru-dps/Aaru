@@ -68,6 +68,7 @@ public sealed class Decode
     readonly string                     _driveManufacturer;
     readonly string                     _driveModel;
     readonly string                     _driveSerial;
+    readonly FloppyDriveType            _driveType;
     volatile bool                       _aborted;
     int                                 _direct, _voted, _spliced, _repaired, _notRead;
 
@@ -95,9 +96,11 @@ public sealed class Decode
     /// <param name="driveManufacturer">Manufacturer of the drive that captured the flux</param>
     /// <param name="driveModel">Model of the drive that captured the flux</param>
     /// <param name="driveSerial">Serial number of the drive that captured the flux</param>
+    /// <param name="driveType">Size of the drive that captured the flux</param>
     public Decode(IBaseImage input, IBaseWritableImage output, string outputPath, Dictionary<string, string> options,
                   bool bitstreams, bool sectors, bool keepFlux, bool keepBitstream, RecoveryOptions recovery,
-                  string driveManufacturer, string driveModel, string driveSerial)
+                  string driveManufacturer, string driveModel, string driveSerial,
+                  FloppyDriveType driveType = FloppyDriveType.Unknown)
     {
         _input             = input;
         _output            = output;
@@ -124,6 +127,7 @@ public sealed class Decode
         _driveManufacturer = driveManufacturer;
         _driveModel        = driveModel;
         _driveSerial       = driveSerial;
+        _driveType         = driveType;
     }
 
     /// <summary>Event raised when the progress bar is no longer needed</summary>
@@ -749,13 +753,15 @@ public sealed class Decode
 
         List<DumpHardware> hardware = _input.DumpHardware?.ToList() ?? [];
 
-        if(_driveManufacturer != null || _driveModel != null || _driveSerial != null)
+        if(_driveManufacturer != null || _driveModel != null || _driveSerial != null ||
+           _driveType         != FloppyDriveType.Unknown)
         {
             hardware.Add(new DumpHardware
             {
                 Manufacturer = _driveManufacturer,
                 Model        = _driveModel,
                 Serial       = _driveSerial,
+                DriveType    = _driveType == FloppyDriveType.Unknown ? null : _driveType,
                 Software = new Software
                 {
                     Name    = "Aaru",

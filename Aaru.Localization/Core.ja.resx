@@ -4097,6 +4097,9 @@
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]2 面目をきれいに読み取れませんでした (空白または損傷した面と同様)。両面をダンプします。[/]</value>
     </data>
+    <data name="Drive_not_described_consider_describing_it_WithMarkup" xml:space="preserve">
+        <value>[olive]フロッピードライブは自身の情報を報告できません。どのドライブで読み取ったかをダンプに記録するため、メーカー、モデル、シリアル番号、種類を指定することを検討してください。[/]</value>
+    </data>
     <data name="Title_Dump_hardware_tracks" xml:space="preserve">
         <value>ダンプハードウェアが読み取ったトラック</value>
     </data>

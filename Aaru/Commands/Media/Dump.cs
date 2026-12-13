@@ -775,6 +775,13 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
             return (int)ErrorNumber.InvalidArgument;
         }
 
+        if(!DriveTypes.TryParse(settings.DriveType, out FloppyDriveType driveType))
+        {
+            AaruLogging.Error(UI.Drive_type_must_be_an_inch_size_WithMarkup);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
         IBaseWritableImage outputFormat =
             Image.ConvertImageCommand.FindOutputFormat(PluginRegister.Singleton, settings.Format, settings.OutputPath);
 
@@ -814,7 +821,11 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                       Force         = settings.Force,
                                       OutputPrefix  = outputPrefix,
                                       OutputPath    = settings.OutputPath,
-                                      FormatOptions = options,
+                                      FormatOptions     = options,
+                                      DriveManufacturer = settings.DriveManufacturer,
+                                      DriveModel        = settings.DriveModel,
+                                      DriveSerial       = settings.DriveSerial,
+                                      DriveType         = driveType,
                                       ErrorLog      = new ErrorLog(outputPrefix + ".error.log"),
                                       Floppy = new FloppyDumpOptions((byte)settings.Drive,
                                                                      (ushort)settings.FirstTrack,
@@ -1135,6 +1146,22 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         [DefaultValue(0)]
         [CommandOption("--heads")]
         public int Heads { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_drive_manufacturer_help))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-manufacturer")]
+        public string DriveManufacturer { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_drive_model_help))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-model")]
+        public string DriveModel { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_drive_serial_help))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-serial")]
+        public string DriveSerial { get; init; }
+        [LocalizedDescription(nameof(UI.Drive_type_help))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-type")]
+        public string DriveType { get; init; }
         [LocalizedDescription(nameof(UI.Dump_revolutions_help))]
         [DefaultValue(5)]
         [CommandOption("--revolutions")]

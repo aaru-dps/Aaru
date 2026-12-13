@@ -13949,5 +13949,35 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Floppy_dump_options_out_of_range_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string Dump_drive_manufacturer_help {
+            get {
+                return ResourceManager.GetString("Dump_drive_manufacturer_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_drive_model_help {
+            get {
+                return ResourceManager.GetString("Dump_drive_model_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_drive_serial_help {
+            get {
+                return ResourceManager.GetString("Dump_drive_serial_help", resourceCulture);
+            }
+        }
+        
+        public static string Drive_type_help {
+            get {
+                return ResourceManager.GetString("Drive_type_help", resourceCulture);
+            }
+        }
+        
+        public static string Drive_type_must_be_an_inch_size_WithMarkup {
+            get {
+                return ResourceManager.GetString("Drive_type_must_be_an_inch_size_WithMarkup", resourceCulture);
+            }
+        }
     }
 }

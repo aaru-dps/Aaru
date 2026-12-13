@@ -209,4 +209,16 @@ public struct DumpOptions
 
     /// <summary>What a floppy dump reads, when the device is a board that dumps floppy disks</summary>
     public FloppyDumpOptions Floppy;
+
+    /// <summary>Manufacturer of the floppy drive behind a board, which can not report it</summary>
+    public string DriveManufacturer;
+
+    /// <summary>Model of the floppy drive behind a board</summary>
+    public string DriveModel;
+
+    /// <summary>Serial number of the floppy drive behind a board</summary>
+    public string DriveSerial;
+
+    /// <summary>Size of the floppy drive behind a board</summary>
+    public FloppyDriveType DriveType;
 }
