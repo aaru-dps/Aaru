@@ -87,7 +87,6 @@ Or read the [documentation](https://www.aaru.app).
 Media image formats we can read
 ===============================
 
-* A2R Disk Image 2.x and 3.x
 * Advanced Forensic Format (AFF), including split directories (.AFD) and metadata for raw images (.AFM)
 * Advanced Forensic Format 4 (AFF4), both standard and pre-standard containers
 * BlindWrite 4 TOC files (.BWT/.BWI/.BWS)
@@ -100,8 +99,6 @@ Media image formats we can read
 * Easy CD Creator images (.CIF)
 * Expert Witness Format (EWF)
 * HxC Floppy Emulator (HFE) version 1
-* HxCStream
-* KryoFlux STREAM
 * MagicISO (.UIF)
 * MAME Compressed Hunks of Data (CHD)
 * Nero Burning ROM (both image formats)
@@ -110,13 +107,20 @@ Media image formats we can read
 * PowerISO (.DAA/.GBI)
 * Quick Release Sector Transfer (QRST)
 * Software Pirates SNATCH-IT / Central Point COPY II-PC (.CP2)
-* SuperCardPro
 * UltraISO (.ISZ)
 * WinOnCD (.C2D)
 * WUX
 * Xbox 360 Secure Virtual Optical Disc (SVOD), as used by Games on Demand
 * XPACK compressed diskette images (.XDI)
 * X68k DIM disk image files (.DIM)
+
+Flux formats we can read
+========================
+
+* A2R Disk Image 2.x and 3.x
+* HxCStream
+* KryoFlux STREAM
+* SuperCardPro
 
 Floppy image formats we can read with their physical layout
 ============================================================
@@ -143,7 +147,6 @@ the sectors that do not fit the standard geometry.
 Media image formats we can write to
 ===================================
 
-* A2R Disk Image 3.x
 * Alcohol 120% Media Descriptor Structure (.MDS/.MDF)
 * Anex86 disk images (.FDI for floppies, .HDI for hard disks)
 * Any 512 bytes/sector disk image format (sector by sector copy, aka raw)
@@ -180,6 +183,13 @@ Media image formats we can write to
 * Virtual PC fixed size, dynamic size and differencing (undo) disk images
 * VMware VMDK and COWD images
 * XDF disk images (as created by IBM's XDFCOPY)
+
+Flux formats we can write to
+============================
+
+* A2R Disk Image 3.x
+* Aaru Format
+* SuperCardPro
 
 Bitstream formats we can write to
 =================================
