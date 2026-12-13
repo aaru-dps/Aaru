@@ -55,6 +55,13 @@ public sealed class Connection : IDisposable
     /// <summary>Longest wait for an answer, in milliseconds</summary>
     const int TIMEOUT = 2000;
 
+    /// <summary>
+    ///     Longest wait for a seek to answer, in milliseconds: recalibrating steps up to 260 tracks, 8 ms each by
+    ///     default, and a seek across a 255-track disk takes as long; an answer waited for less comes late, and is read
+    ///     as the answer to the next command
+    /// </summary>
+    const int SEEK_TIMEOUT = 10000;
+
     readonly ISerialPort _port;
 
     Connection(ISerialPort port) => _port = port;
@@ -100,7 +107,18 @@ public sealed class Connection : IDisposable
     /// <param name="ack">The answer</param>
     /// <param name="data">The data, empty if the command failed</param>
     /// <returns>Error number of the transfer: what the device answered is in <paramref name="ack" /></returns>
-    public ErrorNumber Send(Command command, byte[] arguments, int length, out Ack ack, out byte[] data)
+    public ErrorNumber Send(Command command, byte[] arguments, int length, out Ack ack, out byte[] data) =>
+        Send(command, arguments, length, TIMEOUT, out ack, out data);
+
+    /// <summary>Sends a command and reads its answer, waiting for it up to a time</summary>
+    /// <param name="command">Command</param>
+    /// <param name="arguments">Its arguments</param>
+    /// <param name="length">Bytes of data that follow the answer when the command succeeds</param>
+    /// <param name="timeout">Longest wait for the answer, in milliseconds</param>
+    /// <param name="ack">The answer</param>
+    /// <param name="data">The data, empty if the command failed</param>
+    /// <returns>Error number of the transfer: what the device answered is in <paramref name="ack" /></returns>
+    public ErrorNumber Send(Command command, byte[] arguments, int length, int timeout, out Ack ack, out byte[] data)
     {
         ack  = Ack.BadCommand;
         data = [];
@@ -115,7 +133,7 @@ public sealed class Connection : IDisposable
         if(errno != ErrorNumber.NoError) return errno;
 
         byte[] answer = new byte[2];
-        errno = ReadAll(answer);
+        errno = ReadAll(answer, timeout);
 
         if(errno != ErrorNumber.NoError) return errno;
 
@@ -205,7 +223,12 @@ public sealed class Connection : IDisposable
     /// <param name="cylinder">Cylinder, 0 to 255</param>
     /// <param name="ack">The answer: <see cref="Ack.NoTrack0" /> if no drive finds track 0</param>
     /// <returns>Error number of the transfer</returns>
-    public ErrorNumber Seek(byte cylinder, out Ack ack) => Do(Command.Seek, [cylinder], out ack);
+    /// <remarks>
+    ///     The cylinder is signed: past 127 it is sent in the command's 16-bit form, or it would read as a negative
+    ///     one
+    /// </remarks>
+    public ErrorNumber Seek(byte cylinder, out Ack ack) =>
+        Send(Command.Seek, cylinder <= sbyte.MaxValue ? [cylinder] : [cylinder, 0], 0, SEEK_TIMEOUT, out ack, out _);
 
     /// <summary>Drives a pin of the floppy cable: only the outputs the firmware allows, never a write line</summary>
     /// <param name="pin">Pin, as the cable numbers it</param>
@@ -286,13 +309,13 @@ public sealed class Connection : IDisposable
     }
 
     /// <summary>Reads exactly as many bytes as the buffer holds</summary>
-    ErrorNumber ReadAll(byte[] buffer)
+    ErrorNumber ReadAll(byte[] buffer, int timeout = TIMEOUT)
     {
         int done = 0;
 
         while(done < buffer.Length)
         {
-            ErrorNumber errno = _port.Read(buffer, done, buffer.Length - done, TIMEOUT, out int read);
+            ErrorNumber errno = _port.Read(buffer, done, buffer.Length - done, timeout, out int read);
 
             if(errno != ErrorNumber.NoError) return errno;
 

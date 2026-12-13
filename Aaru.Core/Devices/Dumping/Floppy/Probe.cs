@@ -275,7 +275,7 @@ partial class Dump
         content   = TrackContent.Unclear;
         cylinders = [];
 
-        _board.Seek((byte)track, out _);
+        if(_board.Seek((byte)track, out Ack seek) != ErrorNumber.NoError || seek != Ack.Okay) return null;
         _board.Do(Command.Head, [head], out _);
 
         // Overflows are retried: the probe needs the index pulses
