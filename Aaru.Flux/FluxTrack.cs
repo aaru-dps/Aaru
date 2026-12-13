@@ -174,8 +174,18 @@ public static class FluxTrack
 
             while(last < transitions.Length && transitions[last] <= end) last++;
 
-            // The capture ended before this revolution did
-            if(last == transitions.Length && (transitions.Length == 0 || transitions[^1] < end)) break;
+            // The capture ended before this revolution did. Formats that store whole revolutions end them at the last
+            // transition before the index: a gap no longer than the revolution's own longest twice is that, not a
+            // capture cut short
+            if(last == transitions.Length && (transitions.Length == 0 || transitions[^1] < end))
+            {
+                double longest = 0;
+
+                for(int i = Math.Max(next, 1); i < last; i++)
+                    longest = Math.Max(longest, transitions[i] - transitions[i - 1]);
+
+                if(last == next || end - transitions[^1] > 2 * longest) break;
+            }
 
             double[] revolution = new double[last - next];
 
