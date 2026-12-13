@@ -3102,23 +3102,8 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Saving_metadata" xml:space="preserve">
         <value>[slateblue1]Saving metadata...[/]</value>
     </data>
-    <data name="Hashing_SuperCardPro_image" xml:space="preserve">
-    <value>Hashing SuperCardPro image...</value>
-  </data>
-    <data name="SCP_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>SuperCardPro image do not contain same number of tracks ({0}) than disk image ({1}), ignoring...</value>
-  </data>
-    <data name="SCP_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>SuperCardPro image do not contain same number of heads ({0}) than disk image ({1}), ignoring...</value>
-  </data>
-    <data name="Hashing_KryoFlux_images" xml:space="preserve">
-    <value>Hashing KryoFlux images...</value>
-  </data>
     <data name="KryoFlux_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
     <value>KryoFlux image does not contain same number of tracks ({0}) than disk image ({1}), ignoring...</value>
-  </data>
-    <data name="KryoFlux_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>KryoFlux image does not contain same number of heads ({0}) than disk image ({1}), ignoring...</value>
   </data>
     <data name="Hashing_DiscFerret_image" xml:space="preserve">
     <value>Hashing DiscFerret image...</value>

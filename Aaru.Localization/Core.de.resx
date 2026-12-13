@@ -3102,23 +3102,8 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Saving_metadata" xml:space="preserve">
         <value>[slateblue1]Speichere Metadaten...[/]</value>
     </data>
-    <data name="Hashing_SuperCardPro_image" xml:space="preserve">
-    <value>Berechne Hash des SuperCardPro-Images...</value>
-  </data>
-    <data name="SCP_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>SuperCardPro-Image enthält nicht dieselbe Anzahl an Spuren ({0}) wie Disk-Image ({1}), wird ignoriert...</value>
-  </data>
-    <data name="SCP_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>SuperCardPro-Image enthält nicht dieselbe Anzahl an Köpfen ({0}) wie Disk-Image ({1}), wird ignoriert...</value>
-  </data>
-    <data name="Hashing_KryoFlux_images" xml:space="preserve">
-    <value>Berechne Hash der KryoFlux-Images...</value>
-  </data>
     <data name="KryoFlux_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
     <value>KryoFlux-Image enthält nicht dieselbe Anzahl an Spuren ({0}) wie Disk-Image ({1}), wird ignoriert...</value>
-  </data>
-    <data name="KryoFlux_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>KryoFlux-Image enthält nicht dieselbe Anzahl an Köpfen ({0}) wie Disk-Image ({1}), wird ignoriert...</value>
   </data>
     <data name="Hashing_DiscFerret_image" xml:space="preserve">
     <value>Berechne Hash des DiscFerret-Images...</value>

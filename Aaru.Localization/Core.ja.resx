@@ -3102,23 +3102,8 @@
     <data name="Saving_metadata" xml:space="preserve">
         <value>[slateblue1]メタデータを保存しています...[/]</value>
     </data>
-    <data name="Hashing_SuperCardPro_image" xml:space="preserve">
-    <value>SuperCardPro イメージをハッシュしています...</value>
-  </data>
-    <data name="SCP_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>SuperCardProイメージはトラック数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
-  </data>
-    <data name="SCP_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>SuperCardProイメージはヘッド数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
-  </data>
-    <data name="Hashing_KryoFlux_images" xml:space="preserve">
-    <value>KryoFlux イメージをハッシュしています...</value>
-  </data>
     <data name="KryoFlux_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
     <value>KryoFluxイメージはトラック数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
-  </data>
-    <data name="KryoFlux_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>KryoFluxイメージはヘッド数が ({0}) とディスクイメージの ({1}) が一致しません。無視します...</value>
   </data>
     <data name="Hashing_DiscFerret_image" xml:space="preserve">
     <value>DiscFerret イメージをハッシュしています...</value>

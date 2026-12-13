@@ -6068,39 +6068,9 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Hashing_SuperCardPro_image {
-            get {
-                return ResourceManager.GetString("Hashing_SuperCardPro_image", resourceCulture);
-            }
-        }
-        
-        public static string SCP_image_do_not_same_number_tracks_0_disk_image_1_ignoring {
-            get {
-                return ResourceManager.GetString("SCP_image_do_not_same_number_tracks_0_disk_image_1_ignoring", resourceCulture);
-            }
-        }
-        
-        public static string SCP_image_do_not_same_number_heads_0_disk_image_1_ignoring {
-            get {
-                return ResourceManager.GetString("SCP_image_do_not_same_number_heads_0_disk_image_1_ignoring", resourceCulture);
-            }
-        }
-        
-        public static string Hashing_KryoFlux_images {
-            get {
-                return ResourceManager.GetString("Hashing_KryoFlux_images", resourceCulture);
-            }
-        }
-        
         public static string KryoFlux_image_do_not_same_number_tracks_0_disk_image_1_ignoring {
             get {
                 return ResourceManager.GetString("KryoFlux_image_do_not_same_number_tracks_0_disk_image_1_ignoring", resourceCulture);
-            }
-        }
-        
-        public static string KryoFlux_image_do_not_same_number_heads_0_disk_image_1_ignoring {
-            get {
-                return ResourceManager.GetString("KryoFlux_image_do_not_same_number_heads_0_disk_image_1_ignoring", resourceCulture);
             }
         }
         

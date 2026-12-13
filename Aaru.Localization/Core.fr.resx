@@ -3102,23 +3102,8 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Saving_metadata" xml:space="preserve">
         <value>[slateblue1]Enregistrement des métadonnées...[/]</value>
     </data>
-    <data name="Hashing_SuperCardPro_image" xml:space="preserve">
-    <value>Calcul du hachage de l'image SuperCardPro...</value>
-  </data>
-    <data name="SCP_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>L'image SuperCardPro ne contient pas le même nombre de pistes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
-  </data>
-    <data name="SCP_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>L'image SuperCardPro ne contient pas le même nombre de têtes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
-  </data>
-    <data name="Hashing_KryoFlux_images" xml:space="preserve">
-    <value>Calcul du hachage des images KryoFlux...</value>
-  </data>
     <data name="KryoFlux_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
     <value>L'image KryoFlux ne contient pas le même nombre de pistes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
-  </data>
-    <data name="KryoFlux_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>L'image KryoFlux ne contient pas le même nombre de têtes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
   </data>
     <data name="Hashing_DiscFerret_image" xml:space="preserve">
     <value>Calcul du hachage de l'image DiscFerret...</value>

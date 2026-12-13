@@ -696,17 +696,8 @@
     <data name="DiscFerret_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
     <value>La imagen DiscFerret no tiene el mismo número de pistas ({0}) que la imagen de disco ({1}), ignorándola...</value>
   </data>
-    <data name="KryoFlux_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>La imagen KryoFlux no tiene el mismo número de cabezas ({0}) que la imagen de disco ({1}), ignorándola...</value>
-  </data>
     <data name="KryoFlux_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
     <value>La imagen KryioFlux no tiene el mismo número de pistas ({0}) que la imagen de disco ({1}), ignorándola...</value>
-  </data>
-    <data name="SCP_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>La imagen SuperCardPro no tiene el mismo número de cabezas ({0}) que la imagen de disco ({1}), ignorándola...</value>
-  </data>
-    <data name="SCP_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>La imagen SuperCardPro no tiene el mismo número de pistas ({0}) que la imagen de disco ({1}), ignorándola...</value>
   </data>
     <data name="Disc_and_drive_authentication_succeeded" xml:space="preserve">
         <value>[green]Autentificación entre el disco y la unidad realizada con éxito.[/]</value>
@@ -1432,9 +1423,6 @@
     <data name="Hashing_image_file_byte_0_of_1" xml:space="preserve">
         <value>[slateblue1]Calculando el hash del byte [lime]{0}[/] de [green]{1}[/] del fichero de imagen[/]</value>
     </data>
-    <data name="Hashing_KryoFlux_images" xml:space="preserve">
-    <value>Calculando el hash de las imágenes de KryoFlux...</value>
-  </data>
     <data name="Hashing_media_tags" xml:space="preserve">
         <value>[slateblue1]Calculando el hash de las etiquetas del medio...[/]</value>
     </data>
@@ -1450,9 +1438,6 @@
     <data name="Hashing_subchannel_sector_0_of_1" xml:space="preserve">
         <value>[slateblue1]Calculando el hash del subcanal del sector [lime]{0}[/] de [violet]{1}[/][/]</value>
     </data>
-    <data name="Hashing_SuperCardPro_image" xml:space="preserve">
-    <value>Calculando el hash de la imagen de SuperCardPro...</value>
-  </data>
     <data name="Hashing_tracks" xml:space="preserve">
         <value>[slateblue1]Calculando el hash de las pistas...[/]</value>
     </data>
