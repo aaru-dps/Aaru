@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
 using Aaru.CommonTypes.Structs;
 using Aaru.Logging;
@@ -109,6 +110,11 @@ public sealed partial class AaruFormat
     [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_media_sequence", SetLastError = true)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
     private static partial Status aaruf_set_media_sequence(IntPtr context, int sequence, int lastSequence);
+
+    // AARU_EXPORT int32_t AARU_CALL aaruf_set_media_type(void *context, const uint32_t media_type)
+    [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_media_type", SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
+    private static partial Status aaruf_set_media_type(IntPtr context, uint mediaType);
 
     // AARU_EXPORT int32_t AARU_CALL aaruf_set_creator(void *context, const uint8_t *data, const int32_t length)
     [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_creator", SetLastError = true)]
@@ -279,6 +285,28 @@ public sealed partial class AaruFormat
         byte[] buffer = jsonMs.ToArray();
 
         return aaruf_set_aaru_json_metadata(_context, buffer, (nuint)buffer.Length) == Status.Ok;
+    }
+
+    /// <summary>
+    ///     Changes the media type of the image being written, given when it was created: some media are only known
+    ///     after they are dumped, as a floppy disk dumped as flux is by the sectors decoded from it
+    /// </summary>
+    /// <param name="mediaType">Media type</param>
+    /// <returns><c>true</c> if it was changed</returns>
+    public bool SetMediaType(MediaType mediaType)
+    {
+        Status res = aaruf_set_media_type(_context, (uint)mediaType);
+
+        if(res != Status.Ok)
+        {
+            ErrorMessage = StatusToErrorMessage(res);
+
+            return false;
+        }
+
+        _imageInfo.MediaType = mediaType;
+
+        return true;
     }
 
     /// <inheritdoc />
