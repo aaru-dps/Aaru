@@ -281,14 +281,14 @@ partial class Dump
         // Overflows are retried: the probe needs the index pulses
         for(int attempt = 0; attempt < _floppy.Tries; attempt++)
         {
-            if(_board.ReadFlux(0, PROBE_REVOLUTIONS + 1, out byte[] stream, out Ack status) != ErrorNumber.NoError)
+            if(_board.ReadFlux(0, PROBE_REVOLUTIONS + 1, out List<uint> flux, out List<ulong> indexes,
+                               out Ack status) !=
+               ErrorNumber.NoError)
                 return null;
 
             if(status == Ack.FluxOverflow) continue;
 
             if(status != Ack.Okay) return null;
-
-            FluxStream.Decode(stream, out List<uint> flux, out List<ulong> indexes);
 
             List<uint> pulses   = [];
             ulong      previous = 0;

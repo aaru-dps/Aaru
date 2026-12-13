@@ -230,8 +230,8 @@ partial class Dump
         for(int attempt = 1; attempt <= _floppy.Tries && !_aborted; attempt++)
         {
             // One index pulse more than revolutions: the first starts the first revolution
-            ErrorNumber errno =
-                _board.ReadFlux(0, (ushort)(_floppy.Revolutions + 1), out byte[] stream, out Ack status);
+            ErrorNumber errno = _board.ReadFlux(0, (ushort)(_floppy.Revolutions + 1), out List<uint> flux,
+                                                out List<ulong> indexes, out Ack status);
 
             if(errno != ErrorNumber.NoError)
             {
@@ -242,8 +242,8 @@ partial class Dump
                 return null;
             }
 
-            AaruLogging.Debug(MODULE_NAME, "Track {0} head {1}, try {2}: {3}, {4} bytes", track, head, attempt, status,
-                              stream.Length);
+            AaruLogging.Debug(MODULE_NAME, "Track {0} head {1}, try {2}: {3}, {4} transitions", track, head, attempt,
+                              status, flux.Count);
 
             switch(status)
             {
@@ -262,8 +262,6 @@ partial class Dump
 
                     return null;
             }
-
-            FluxStream.Decode(stream, out List<uint> flux, out List<ulong> indexes);
 
             // Images keep the time from each index pulse to the next, the first from the start of the read
             List<uint> pulses   = [];

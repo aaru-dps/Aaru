@@ -253,20 +253,51 @@ public sealed class Connection : IDisposable
     }
 
     /// <summary>
-    ///     Reads flux from the selected drive until a number of index pulses, or a number of ticks, have passed.
-    ///     Whatever the read ends with, the stream sent up to then is returned.
+    ///     How flux is sent: <c>null</c> for Greaseweazle's encoding, or the width and base of Ma'at's packed one, as
+    ///     <see cref="SetFluxEncoding" /> last set it
+    /// </summary>
+    public (byte Width, ushort Base)? Packing { get; private set; }
+
+    /// <summary>
+    ///     Chooses how flux is sent: Ma'at's packed encoding takes fewer bytes a transition, for flux that comes faster
+    ///     than Greaseweazle's encoding can be sent. Only Ma'at has it.
+    /// </summary>
+    /// <param name="packing">Width and base of the packed encoding, <c>null</c> for Greaseweazle's</param>
+    /// <param name="ack">The answer: <see cref="Ack.BadCommand" /> if the device refuses it</param>
+    /// <returns>Error number of the transfer</returns>
+    public ErrorNumber SetFluxEncoding((byte Width, ushort Base)? packing, out Ack ack)
+    {
+        byte   encoding = packing is null ? (byte)0 : (byte)1;
+        byte   width    = packing?.Width ?? 0;
+        ushort @base    = packing?.Base  ?? 0;
+
+        ErrorNumber errno = Do(Command.MaatSetFluxEncoding, [encoding, width, (byte)@base, (byte)(@base >> 8)],
+                               out ack);
+
+        if(errno == ErrorNumber.NoError && ack == Ack.Okay) Packing = packing;
+
+        return errno;
+    }
+
+    /// <summary>
+    ///     Reads flux from the selected drive until a number of index pulses, or a number of ticks, have passed, in
+    ///     the encoding last chosen. Whatever the read ends with, the flux sent up to then is returned.
     /// </summary>
     /// <param name="ticks">Ticks to read, 0 for no limit</param>
     /// <param name="indexes">Index pulses to read up to, 0 for no limit</param>
-    /// <param name="stream">The stream, without its end byte</param>
+    /// <param name="flux">Ticks between consecutive flux transitions, the first from the start of the read</param>
+    /// <param name="pulses">Ticks from the start of the read to each index pulse</param>
     /// <param name="status">
     ///     How the read ended: <see cref="Ack.NoIndex" /> if no index pulse came, <see cref="Ack.FluxOverflow" /> if
     ///     flux came faster than it could be sent, and the read must be repeated
     /// </param>
     /// <returns>Error number of the transfer</returns>
-    public ErrorNumber ReadFlux(uint ticks, ushort indexes, out byte[] stream, out Ack status)
+    public ErrorNumber ReadFlux(uint ticks, ushort indexes, out List<uint> flux, out List<ulong> pulses,
+                               out Ack status)
     {
-        stream = [];
+        FluxDecoder decoder = Packing is { } packing ? new FluxDecoder(packing.Width, packing.Base) : new FluxDecoder();
+        flux   = decoder.Intervals;
+        pulses = decoder.Indexes;
 
         ErrorNumber errno = Send(Command.ReadFlux,
                                  [
@@ -279,11 +310,10 @@ public sealed class Connection : IDisposable
 
         if(errno != ErrorNumber.NoError || status != Ack.Okay) return errno;
 
-        // The stream ends with the only 0 byte it can hold
-        List<byte> received = [];
-        byte[]     buffer   = new byte[65536];
+        // Decoded as it comes: a packed stream's end can only be told so
+        byte[] buffer = new byte[65536];
 
-        while(true)
+        while(!decoder.Ended)
         {
             errno = _port.Read(buffer, 0, buffer.Length, TIMEOUT, out int read);
 
@@ -291,19 +321,10 @@ public sealed class Connection : IDisposable
 
             if(read == 0) return ErrorNumber.InOutError;
 
-            int end = Array.IndexOf(buffer, (byte)0, 0, read);
-
-            if(end >= 0)
-            {
-                received.AddRange(buffer.AsSpan(0, end));
-
-                break;
-            }
-
-            received.AddRange(buffer.AsSpan(0, read));
+            decoder.Feed(buffer.AsSpan(0, read));
         }
 
-        stream = received.ToArray();
+        if(decoder.Invalid) return ErrorNumber.InOutError;
 
         return Do(Command.GetFluxStatus, [], out status);
     }
