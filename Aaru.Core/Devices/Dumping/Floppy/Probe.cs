@@ -81,8 +81,15 @@ public static class DensityProbe
     /// <summary>A difference in signal quality worth choosing by</summary>
     const double BAND_FIT_DIFFERENCE = 0.05;
 
-    /// <summary>Data rates above this, in kbit/s at the speed read, are high density media</summary>
-    const double HIGH_DENSITY_KBPS = 400;
+    /// <summary>
+    ///     Data rates disks are recorded at, in kbit/s: a disk read at another speed than its own gives another rate,
+    ///     as a 1.44 MB disk gives 600 at 360 rpm, or a 360 KB one 300
+    /// </summary>
+    static readonly double[] _nativeRates = [125, 250, 500, 1000];
+
+    /// <summary>How far a rate is from the nearest rate disks are recorded at, as a share of it</summary>
+    static double FromNative(double rate) =>
+        rate <= 0 ? double.MaxValue : _nativeRates.Min(n => Math.Abs(rate - n) / n);
 
     /// <summary>Chooses the level</summary>
     /// <param name="low">Tracks read with the line low</param>
@@ -97,16 +104,16 @@ public static class DensityProbe
         double lowRpm  = low.Where(static s => s.Rpm  > 0).Select(static s => s.Rpm).DefaultIfEmpty().Average();
         double highRpm = high.Where(static s => s.Rpm > 0).Select(static s => s.Rpm).DefaultIfEmpty().Average();
 
-        // A dual-speed 5.25" drive: high density media turn at 360 rpm, the rest at 300
+        // A dual-speed drive, as 5.25" high density and Japanese 3.5" ones are: the disk's own speed is the one it
+        // gives the rate it was recorded at (a 1.44 MB disk 500 kbit/s at 300 rpm, a PC-98 1.2 MB one 500 at 360)
         if(lowRpm > 0 && highRpm > 0 && Math.Abs(lowRpm - highRpm) > SPEED_CHANGE * Math.Max(lowRpm, highRpm))
         {
-            double rate      = low.Concat(high).Select(static s => s.RateKbps).DefaultIfEmpty().Max();
-            bool   faster    = highRpm > lowRpm;
-            bool   wantFast  = rate > HIGH_DENSITY_KBPS;
-
             if(lowSectors != highSectors) return (highSectors > lowSectors, DensityReason.DecodesBetter);
 
-            return (faster == wantFast, DensityReason.NativeSpeed);
+            double lowRate  = low.Select(static s => s.RateKbps).DefaultIfEmpty().Max();
+            double highRate = high.Select(static s => s.RateKbps).DefaultIfEmpty().Max();
+
+            return (FromNative(highRate) < FromNative(lowRate), DensityReason.NativeSpeed);
         }
 
         if(lowSectors != highSectors) return (highSectors > lowSectors, DensityReason.DecodesBetter);

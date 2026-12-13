@@ -60,19 +60,31 @@ public class DensityProbeTests
                     .Should()
                     .Be((false, DensityReason.CleanerSignal));
 
-    /// <summary>A dual-speed 5.25" drive: 1.2 MB media turn at 360 rpm, 360 KB media at 300</summary>
+    /// <summary>
+    ///     A dual-speed drive turns each disk at the speed that gives the rate it was recorded at: measured on a real
+    ///     3.5" drive (2026-12-13), the line low turned a 1.44 MB disk at 360 rpm, 600 kbit/s, and high at 300, 500
+    /// </summary>
     [Test]
-    public void A_dual_speed_drive_turns_each_media_at_its_own_speed()
+    public void A_dual_speed_drive_turns_each_disk_at_its_own_speed()
     {
-        // High density media read at 360 rpm with the line high
-        DensityProbe.Choose([Hd(300), Hd(300)], [Hd(360), Hd(360)]).Should().Be((true, DensityReason.NativeSpeed));
+        // 1.44 MB: 500 kbit/s at 300 rpm, 600 at 360
+        TrackSample hd300 = new(300, 1000, 0.95, 18, EncodingFamily.Mfm);
+        TrackSample hd360 = new(360, 833,  0.95, 18, EncodingFamily.Mfm);
 
-        // Double density media read at 300 rpm with the line low; 250 kbit/s at 300 rpm reads as 300 at 360
-        TrackSample fast = new(360, 1667, 0.95, 9, EncodingFamily.Mfm);
+        DensityProbe.Choose([hd360, hd360], [hd300, hd300]).Should().Be((true, DensityReason.NativeSpeed));
 
-        DensityProbe.Choose([Dd(300), Dd(300)], [fast, fast])
+        // PC-98 1.2 MB: 500 kbit/s at 360 rpm, 417 at 300
+        TrackSample pc98At300 = new(300, 1200, 0.95, 8, EncodingFamily.Mfm);
+        TrackSample pc98At360 = new(360, 1000, 0.95, 8, EncodingFamily.Mfm);
+
+        DensityProbe.Choose([pc98At300, pc98At300], [pc98At360, pc98At360])
                     .Should()
-                    .Be((false, DensityReason.NativeSpeed));
+                    .Be((true, DensityReason.NativeSpeed));
+
+        // 360 KB: 250 kbit/s at 300 rpm, 300 at 360
+        TrackSample dd360 = new(360, 1667, 0.95, 9, EncodingFamily.Mfm);
+
+        DensityProbe.Choose([Dd(300), Dd(300)], [dd360, dd360]).Should().Be((false, DensityReason.NativeSpeed));
     }
 
     [Test]
