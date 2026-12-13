@@ -148,8 +148,9 @@ public abstract class IbmDecoder : IRecoverableDecoder
         List<FloppySectorInfo> found  = [];
         List<byte>             buffer = [];
 
-        FloppySectorInfo? pending   = null;
-        long              pendingAt = 0;
+        FloppySectorInfo? pending    = null;
+        long              pendingAt  = 0;
+        long              firstField = -1;
 
         void Flush()
         {
@@ -172,6 +173,8 @@ public abstract class IbmDecoder : IRecoverableDecoder
 
                 byte[] id    = cells.ReadBytes(mark + BYTE_CELLS, 6);
                 bool   idOk  = Crc16(prefix, ID_MARK, id) == 0;
+
+                if(idOk && firstField < 0) firstField = sync;
 
                 pending = new FloppySectorInfo
                 {
@@ -215,6 +218,15 @@ public abstract class IbmDecoder : IRecoverableDecoder
             if(value == DELETED_DATA_MARK) sector.Flags |= FloppySectorFlags.DeletedMark;
 
             if(fieldEnd > info.BitLength) sector.Flags |= FloppySectorFlags.DataWrapsIndex;
+
+            // Data running, past the index, over the first field of the track or over its own start, as a sector
+            // longer than the track: the track was written from the index, so its bytes from there on are not its own
+            if(fieldEnd > info.BitLength + Math.Min(firstField < 0 ? sync : firstField, sync))
+            {
+                sector.DataOnMedium =
+                    (ushort)Math.Clamp((info.BitLength - (mark + BYTE_CELLS)) / BYTE_CELLS, 0,
+                                       Math.Min(size, ushort.MaxValue));
+            }
 
             if(weakMask is not null && Weak(weakMask, info.BitLength, sync, fieldEnd))
                 sector.Flags |= FloppySectorFlags.Weak;

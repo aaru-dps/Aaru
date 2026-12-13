@@ -161,10 +161,13 @@ public struct FloppySectorInfo
     /// <summary>Kind of address; set when reading</summary>
     public FloppyAddressKind AddressKind;
     byte _reserved0;
+    /// <summary>
+    ///     Bytes of the data, from its start, that are on the medium; 0 if all of them are. A data field longer than
+    ///     the track runs past the index into the start of the track: its bytes from there on are not the sector's.
+    /// </summary>
+    public ushort DataOnMedium;
     byte _reserved1;
     byte _reserved2;
     byte _reserved3;
     byte _reserved4;
-    byte _reserved5;
-    byte _reserved6;
 }

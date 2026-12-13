@@ -82,7 +82,7 @@ public static class FloppyTrackBuilder
         foreach((string key, RecoveredField field) in result.Fields)
         {
             sectors.Add(Sector(key, field.Field, field.Bytes, SectorStatus.Dumped, FloppySectorFlags.None, null,
-                               decoder));
+                               decoder, field.Bytes.Length));
         }
 
         foreach((string key, WeakField weak) in result.Weak)
@@ -97,13 +97,14 @@ public static class FloppyTrackBuilder
             }
 
             sectors.Add(Sector(key, weak.Field, weak.Bytes, SectorStatus.Errored,
-                               FloppySectorFlags.DataCrcError | FloppySectorFlags.Weak, mask, decoder));
+                               FloppySectorFlags.DataCrcError | FloppySectorFlags.Weak, mask, decoder,
+                               weak.Bytes.Length));
         }
 
         foreach((string key, UnrecoveredField data) in result.Unrecovered)
         {
             sectors.Add(Sector(key, data.Field, data.Bytes, SectorStatus.Errored, FloppySectorFlags.DataCrcError,
-                               null, decoder));
+                               null, decoder, data.OnMedium));
         }
 
         sectors.Sort(static (x, y) => x.at.CompareTo(y.at));
@@ -165,11 +166,15 @@ public static class FloppyTrackBuilder
     static (long at, long end, FloppySectorInfo info, byte[] data, byte[] weak,
         IReadOnlyDictionary<SectorTagType, byte[]> tags) Sector(string key,
         RecoverableField field, byte[] bytes, SectorStatus status, FloppySectorFlags flags, byte[] weak,
-        IRecoverableDecoder decoder)
+        IRecoverableDecoder decoder, int onMedium)
     {
         string[] address        = Address(key);
         (int offset, int size)  = Range(decoder, field, bytes);
         byte[]   data           = bytes.AsSpan(offset, size).ToArray();
+
+        // Of the field's bytes on the medium, those of its data; 0 if all of them are, as images store it
+        int    ownData      = Math.Clamp(onMedium - offset, 0, size);
+        ushort dataOnMedium = ownData >= size ? (ushort)0 : (ushort)Math.Min(ownData, ushort.MaxValue);
 
         if(field.Mark == 0xF8) flags |= FloppySectorFlags.DeletedMark;
 
@@ -187,7 +192,8 @@ public static class FloppyTrackBuilder
             IdSector      = ushort.Parse(address[2]),
             IdSizeCode    = byte.Parse(address[3]),
             Flags         = flags,
-            Status        = status
+            Status        = status,
+            DataOnMedium  = dataOnMedium
         }, data, weak, decoder?.Tags(field with { Bytes = bytes }));
     }
 }
