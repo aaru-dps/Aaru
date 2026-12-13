@@ -58,6 +58,13 @@ public abstract class IbmDecoder : IRecoverableDecoder
     protected const byte DATA_MARK = 0xFB;
     /// <summary>Address mark of a deleted data field</summary>
     protected const byte DELETED_DATA_MARK = 0xF8;
+    /// <summary>
+    ///     Address marks of a data field the Western Digital FM controllers (WD1771) write besides the normal and
+    ///     deleted ones, user defined: TRSDOS marks its directory with F9 or FA
+    /// </summary>
+    protected const byte USER_DATA_MARK_F9 = 0xF9;
+    /// <summary>Address mark of a data field, user defined, as <see cref="USER_DATA_MARK_F9" /></summary>
+    protected const byte USER_DATA_MARK_FA = 0xFA;
 
     /// <inheritdoc />
     public abstract FloppyEncoding[] Encodings { get; }
@@ -70,6 +77,20 @@ public abstract class IbmDecoder : IRecoverableDecoder
     ///     starts, the mark byte, and the bytes the CRC covers before the field's own bytes
     /// </summary>
     protected abstract IEnumerable<(long sync, long mark, byte value, byte[] crcPrefix)> FindMarks(Cells cells);
+
+    /// <summary>Sync bytes recorded before an address mark: A1 A1 A1 in MFM, none in FM</summary>
+    protected abstract byte[] MarkSync { get; }
+
+    /// <summary>Whether an address mark starts a data field</summary>
+    static bool IsDataMark(byte value) =>
+        value is DATA_MARK or DELETED_DATA_MARK or USER_DATA_MARK_F9 or USER_DATA_MARK_FA;
+
+    /// <summary>The data mark of a data field as recorded, with its sync bytes</summary>
+    public IReadOnlyDictionary<SectorTagType, byte[]> Tags(RecoverableField field) =>
+        new Dictionary<SectorTagType, byte[]>
+        {
+            [SectorTagType.FloppyDataMark] = [..MarkSync, field.Mark]
+        };
 
     /// <inheritdoc />
     public ErrorNumber Decode(BitstreamInfo info, byte[] bits, uint[] indexOffsets, byte[] weakMask,
@@ -118,8 +139,14 @@ public abstract class IbmDecoder : IRecoverableDecoder
         return errno;
     }
 
-    /// <summary>Every other cell, from the phase given</summary>
-    static byte[] Halve(byte[] bits, uint length, uint phase)
+    /// <summary>
+    ///     Every other cell, from the phase given, of a track that stores every cell twice, as HFE does with FM
+    /// </summary>
+    /// <param name="bits">The cells, most significant first</param>
+    /// <param name="length">Cells to keep</param>
+    /// <param name="phase">0 to keep the even cells, 1 the odd ones</param>
+    /// <returns>The cells kept</returns>
+    public static byte[] Halve(byte[] bits, uint length, uint phase)
     {
         byte[] halved = new byte[(length + 7) / 8];
 
@@ -191,7 +218,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
                 continue;
             }
 
-            if(value is not DATA_MARK and not DELETED_DATA_MARK) continue;
+            if(!IsDataMark(value)) continue;
 
             // A data field with no ID field before it, or too far from it, has no address to be read by
             if(pending is not { } sector || sync - pendingAt > MAX_ID_TO_DATA_CELLS)
@@ -293,7 +320,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
                 continue;
             }
 
-            if(value is not DATA_MARK and not DELETED_DATA_MARK || pendingKey is null ||
+            if(!IsDataMark(value) || pendingKey is null ||
                sync - pendingAt > MAX_ID_TO_DATA_CELLS)
             {
                 pendingKey = null;
@@ -439,6 +466,9 @@ public sealed class IbmMfmDecoder : IbmDecoder
     static readonly byte[] _prefix = [0xA1, 0xA1, 0xA1];
 
     /// <inheritdoc />
+    protected override byte[] MarkSync => _prefix;
+
+    /// <inheritdoc />
     public override FloppyEncoding[] Encodings => [FloppyEncoding.Mfm];
 
     /// <inheritdoc />
@@ -505,6 +535,11 @@ public sealed class IbmFmDecoder : IbmDecoder
     static readonly ushort _idMark      = Cells(ID_MARK, 0xC7);
     static readonly ushort _dataMark    = Cells(DATA_MARK, 0xC7);
     static readonly ushort _deletedMark = Cells(DELETED_DATA_MARK, 0xC7);
+    static readonly ushort _userMarkF9  = Cells(USER_DATA_MARK_F9, 0xC7);
+    static readonly ushort _userMarkFa  = Cells(USER_DATA_MARK_FA, 0xC7);
+
+    /// <inheritdoc />
+    protected override byte[] MarkSync => [];
 
     /// <inheritdoc />
     protected override IEnumerable<(long sync, long mark, byte value, byte[] crcPrefix)> FindMarks(Flux.Decoders.Cells cells)
@@ -537,6 +572,10 @@ public sealed class IbmFmDecoder : IbmDecoder
                 mark = DATA_MARK;
             else if(word == _deletedMark)
                 mark = DELETED_DATA_MARK;
+            else if(word == _userMarkF9)
+                mark = USER_DATA_MARK_F9;
+            else if(word == _userMarkFa)
+                mark = USER_DATA_MARK_FA;
             else
                 continue;
 

@@ -649,6 +649,19 @@ public sealed class Decode
         foreach(RecoverableField field in recoverable.Fields(bits, info.BitLength))
             fields.TryAdd(field.FirstCell, field);
 
+        // A track storing every cell twice, as HFE does with FM, was decoded from every other cell: its fields are
+        // found there too, placed on the cells as stored
+        if(sectors.Length > 0 && !sectors.Any(s => fields.ContainsKey(s.DataBitOffset)) && info.BitLength >= 2)
+        {
+            for(uint phase = 0; phase < 2; phase++)
+            {
+                uint length = (info.BitLength - phase) / 2;
+
+                foreach(RecoverableField field in recoverable.Fields(IbmDecoder.Halve(bits, length, phase), length))
+                    fields.TryAdd(field.FirstCell * 2 + phase, field);
+            }
+        }
+
         for(uint slot = 0; slot < sectors.Length; slot++)
         {
             if(!fields.TryGetValue(sectors[slot].DataBitOffset, out RecoverableField field)) continue;
