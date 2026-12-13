@@ -73,7 +73,7 @@ public sealed partial class SuperCardPro
     public string Format => "SuperCardPro";
 
     /// <inheritdoc />
-    public List<DumpHardware> DumpHardware => null;
+    public List<DumpHardware> DumpHardware { get; private set; }
 
     /// <inheritdoc />
     public Metadata AaruMetadata => null;

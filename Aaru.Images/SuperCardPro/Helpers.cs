@@ -108,6 +108,9 @@ public sealed partial class SuperCardPro
                    : (side, (ushort)(entry / 2), (byte)0);
     }
 
+    /// <summary>Gets a version stored as (Version&lt;&lt;4|Revision), <c>null</c> if it is 0 (not given)</summary>
+    static string NibbleVersion(byte version) => version == 0 ? null : $"{version >> 4}.{version & 0xF}";
+
     static byte[] UInt32ToFluxRepresentation(uint ticks)
     {
         uint over = ticks / 255;
@@ -304,9 +307,8 @@ public sealed partial class SuperCardPro
 
         if(firstByte < 0) return null;
 
-        // Per SCP spec: Valid ASCII timestamp characters are 0x30-0x5F
-        // But we should allow wider range for actual timestamp strings (printable ASCII)
-        if(firstByte is < 0x20 or > 0x7E)
+        // Timestamps start with a digit (day or month), anything else is the start of the footer or its strings
+        if(firstByte is < 0x30 or > 0x39)
         {
             stream.Position = savedPosition;
 

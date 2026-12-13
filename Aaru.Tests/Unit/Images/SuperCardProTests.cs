@@ -70,9 +70,9 @@ public class SuperCardProTests
     /// <param name="tracks">
     ///     Track data header entry number, with the track number its header carries and its revolutions
     /// </param>
-    /// <param name="footer">Bytes appended after the flux data</param>
+    /// <param name="tail">Bytes appended after the flux data, given the offset they start at</param>
     string Build(byte type, byte flags, byte heads, IReadOnlyDictionary<int, (byte number, Revolution[] revs)> tracks,
-                 byte[] footer = null)
+                 Func<int, byte[]> tail = null)
     {
         byte revolutions = (byte)tracks.Values.First().revs.Length;
         List<byte> file = [.. "SCP"u8.ToArray(), 0x22, type, revolutions];
@@ -106,7 +106,7 @@ public class SuperCardProTests
             }
         }
 
-        if(footer != null) file.AddRange(footer);
+        if(tail != null) file.AddRange(tail(file.Count));
 
         uint sum = 0;
 
@@ -216,5 +216,74 @@ public class SuperCardProTests
         FluxCodec.Decode(data).Should().Equal(1001);
         image.SubTrackLength(0, 0, out byte subTracks).Should().Be(ErrorNumber.NoError);
         subTracks.Should().Be(2);
+    }
+
+    /// <summary>A timestamp, then the strings and the extension footer</summary>
+    static byte[] Tail(int    start,  string timestamp, string application, string manufacturer, string model,
+                       string serial, byte applicationVersion, byte hardwareVersion, byte firmwareVersion,
+                       long   created)
+    {
+        List<byte> tail = [];
+
+        if(timestamp != null) tail.AddRange(System.Text.Encoding.ASCII.GetBytes(timestamp));
+
+        uint String(string value)
+        {
+            if(value is null) return 0;
+
+            uint   offset = (uint)(start + tail.Count);
+            byte[] bytes  = System.Text.Encoding.UTF8.GetBytes(value);
+            tail.AddRange(BitConverter.GetBytes((ushort)bytes.Length));
+            tail.AddRange(bytes);
+            tail.Add(0);
+
+            return offset;
+        }
+
+        uint[] offsets = [String(manufacturer), String(model), String(serial), 0, String(application), 0];
+
+        foreach(uint offset in offsets) tail.AddRange(BitConverter.GetBytes(offset));
+
+        tail.AddRange(BitConverter.GetBytes(created));
+        tail.AddRange(BitConverter.GetBytes(created));
+        tail.AddRange([applicationVersion, hardwareVersion, firmwareVersion, 0x16]);
+        tail.AddRange("FPCS"u8.ToArray());
+
+        return tail.ToArray();
+    }
+
+    [Test]
+    public void Footer_gives_the_drive_and_the_application()
+    {
+        SuperCardPro image = Open(Build(0x80,
+                                        0x21,
+                                        0,
+                                        OneTrack(0, 100),
+                                        start => Tail(start, null, "Greaseweazle 1.21", "TEAC", "FD-55GFR", "1234",
+                                                      0, 0x15, 0x12, 1_700_000_000)));
+
+        image.Info.Application.Should().Be("Greaseweazle 1.21");
+        image.Info.ApplicationVersion.Should().BeNull("version 0 means the name carries it");
+        image.Info.Version.Should().Be("1.6");
+        image.Info.CreationTime.Should().Be(DateTimeOffset.FromUnixTimeSeconds(1_700_000_000).UtcDateTime);
+
+        Aaru.CommonTypes.AaruMetadata.DumpHardware drive = image.DumpHardware.Should().ContainSingle().Subject;
+        drive.Manufacturer.Should().Be("TEAC");
+        drive.Model.Should().Be("FD-55GFR");
+        drive.Serial.Should().Be("1234");
+        drive.Revision.Should().Be("1.5");
+        drive.Firmware.Should().Be("1.2");
+        drive.Software.Name.Should().Be("Greaseweazle 1.21");
+    }
+
+    [Test]
+    public void Timestamp_without_footer_is_the_creation_time()
+    {
+        SuperCardPro image =
+            Open(Build(0x80, 0x01, 0, OneTrack(0, 100), static _ => "1/31/2021 6:24:40 PM"u8.ToArray()));
+
+        image.Info.CreationTime.Should().Be(new DateTime(2021, 1, 31, 18, 24, 40));
+        image.Info.Application.Should().Be("SuperCardPro");
+        image.Info.ApplicationVersion.Should().Be("2.2");
     }
 }

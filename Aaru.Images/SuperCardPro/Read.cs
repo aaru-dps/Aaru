@@ -32,9 +32,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using Aaru.CommonTypes;
+using Aaru.CommonTypes.AaruMetadata;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
@@ -51,8 +53,9 @@ public sealed partial class SuperCardPro
     /// <summary>Opens and parses SuperCard Pro flux image file</summary>
     public ErrorNumber Open(IFilter imageFilter)
     {
-        Header     = new ScpHeader();
-        _scpStream = imageFilter.GetDataForkStream();
+        Header       = new ScpHeader();
+        DumpHardware = null;
+        _scpStream   = imageFilter.GetDataForkStream();
         _scpStream.Seek(0, SeekOrigin.Begin);
 
         _scpFilter = imageFilter;
@@ -342,148 +345,167 @@ public sealed partial class SuperCardPro
         // Per SCP spec: byte 0x0A says when only one side is in the image, whatever the disk type
         if(Header.heads != 0) _imageInfo.Heads = 1;
 
-        // Per SCP spec: Timestamp (if present) appears after track data, before footer
-        // Read timestamp if present
-        long   lastTrackDataPosition = _scpStream.Position;
-        string timestamp             = ReadTimestamp(_scpStream, lastTrackDataPosition);
+        // Per SCP spec: Timestamp (if present) appears after the last track's flux data, before footer
+        long lastTrackDataPosition = ScpTracks.Values.SelectMany(static t => t.Entries)
+                                              .Select(static e => e.dataOffset + (long)e.trackLength * 2)
+                                              .DefaultIfEmpty(FULL_HEADER_OFFSET)
+                                              .Max();
+
+        string timestamp = ReadTimestamp(_scpStream, lastTrackDataPosition);
+
+        _imageInfo.CreationTime         = imageFilter.CreationTime;
+        _imageInfo.LastModificationTime = imageFilter.LastWriteTime;
 
         if(timestamp != null)
         {
             AaruLogging.Debug(MODULE_NAME, "Found timestamp: \"{0}\"", timestamp);
 
-            // Timestamp is informative only - we use footer timestamps if footer is present
+            // Its format depends on the creator's locale, SuperCard Pro software writes it as in the United States
+            if(DateTime.TryParse(timestamp,
+                                 CultureInfo.GetCultureInfo("en-US"),
+                                 DateTimeStyles.AllowWhiteSpaces,
+                                 out DateTime created))
+                _imageInfo.CreationTime = created;
         }
 
-        // Per SCP spec: Footer detection - look for "FPCS" signature
-        if(Header.flags.HasFlag(ScpFlags.HasFooter))
+        // Per SCP spec: the extension footer ends the file, with "FPCS" as its last 4 bytes
+        if(Header.flags.HasFlag(ScpFlags.HasFooter) &&
+           _scpStream.Length >= lastTrackDataPosition + Marshal.SizeOf<Footer>())
         {
-            long position = timestamp != null ? _scpStream.Position : lastTrackDataPosition;
             _scpStream.Seek(-4, SeekOrigin.End);
 
-            while(_scpStream.Position >= position)
+            var footerSig = new byte[4];
+            _scpStream.EnsureRead(footerSig, 0, 4);
+            var footerMagic = BitConverter.ToUInt32(footerSig, 0);
+
+            if(footerMagic == FOOTER_SIGNATURE)
             {
-                var footerSig = new byte[4];
-                _scpStream.EnsureRead(footerSig, 0, 4);
-                var footerMagic = BitConverter.ToUInt32(footerSig, 0);
+                _scpStream.Seek(-Marshal.SizeOf<Footer>(), SeekOrigin.End);
 
-                if(footerMagic == FOOTER_SIGNATURE)
+                AaruLogging.Debug(MODULE_NAME, Localization.Found_footer_at_0, _scpStream.Position);
+
+                var ftr = new byte[Marshal.SizeOf<Footer>()];
+                _scpStream.EnsureRead(ftr, 0, Marshal.SizeOf<Footer>());
+
+                Footer footer = Marshal.ByteArrayToStructureLittleEndian<Footer>(ftr);
+
+                AaruLogging.Debug(MODULE_NAME, "footer.manufacturerOffset = 0x{0:X8}", footer.manufacturerOffset);
+
+                AaruLogging.Debug(MODULE_NAME, "footer.modelOffset = 0x{0:X8}", footer.modelOffset);
+
+                AaruLogging.Debug(MODULE_NAME, "footer.serialOffset = 0x{0:X8}", footer.serialOffset);
+
+                AaruLogging.Debug(MODULE_NAME, "footer.creatorOffset = 0x{0:X8}", footer.creatorOffset);
+
+                AaruLogging.Debug(MODULE_NAME, "footer.applicationOffset = 0x{0:X8}", footer.applicationOffset);
+
+                AaruLogging.Debug(MODULE_NAME, "footer.commentsOffset = 0x{0:X8}", footer.commentsOffset);
+
+                AaruLogging.Debug(MODULE_NAME, "footer.creationTime = {0}", footer.creationTime);
+
+                AaruLogging.Debug(MODULE_NAME, "footer.modificationTime = {0}", footer.modificationTime);
+
+                AaruLogging.Debug(MODULE_NAME,
+                                  "footer.applicationVersion = {0}.{1}",
+                                  (footer.applicationVersion & 0xF0) >> 4,
+                                  footer.applicationVersion & 0xF);
+
+                AaruLogging.Debug(MODULE_NAME,
+                                  "footer.hardwareVersion = {0}.{1}",
+                                  (footer.hardwareVersion & 0xF0) >> 4,
+                                  footer.hardwareVersion & 0xF);
+
+                AaruLogging.Debug(MODULE_NAME,
+                                  "footer.firmwareVersion = {0}.{1}",
+                                  (footer.firmwareVersion & 0xF0) >> 4,
+                                  footer.firmwareVersion & 0xF);
+
+                AaruLogging.Debug(MODULE_NAME,
+                                  "footer.imageVersion = {0}.{1}",
+                                  (footer.imageVersion & 0xF0) >> 4,
+                                  footer.imageVersion & 0xF);
+
+                AaruLogging.Debug(MODULE_NAME,
+                                  "footer.signature = \"{0}\"",
+                                  StringHandlers.CToString(BitConverter.GetBytes(footer.signature)));
+
+                _imageInfo.DriveManufacturer = ReadPStringUtf8(_scpStream, footer.manufacturerOffset);
+                _imageInfo.DriveModel        = ReadPStringUtf8(_scpStream, footer.modelOffset);
+                _imageInfo.DriveSerialNumber = ReadPStringUtf8(_scpStream, footer.serialOffset);
+                _imageInfo.Creator           = ReadPStringUtf8(_scpStream, footer.creatorOffset);
+                _imageInfo.Application       = ReadPStringUtf8(_scpStream, footer.applicationOffset);
+                _imageInfo.Comments          = ReadPStringUtf8(_scpStream, footer.commentsOffset);
+
+                AaruLogging.Debug(MODULE_NAME,
+                                  "ImageInfo.driveManufacturer = \"{0}\"",
+                                  _imageInfo.DriveManufacturer);
+
+                AaruLogging.Debug(MODULE_NAME, "ImageInfo.driveModel = \"{0}\"", _imageInfo.DriveModel);
+
+                AaruLogging.Debug(MODULE_NAME,
+                                  "ImageInfo.driveSerialNumber = \"{0}\"",
+                                  _imageInfo.DriveSerialNumber);
+
+                AaruLogging.Debug(MODULE_NAME, "ImageInfo.imageCreator = \"{0}\"", _imageInfo.Creator);
+
+                AaruLogging.Debug(MODULE_NAME, "ImageInfo.imageApplication = \"{0}\"", _imageInfo.Application);
+
+                AaruLogging.Debug(MODULE_NAME, "ImageInfo.imageComments = \"{0}\"", _imageInfo.Comments);
+
+                _imageInfo.CreationTime = footer.creationTime != 0
+                                              ? DateHandlers.UnixToDateTime(footer.creationTime)
+                                              : imageFilter.CreationTime;
+
+                _imageInfo.LastModificationTime = footer.modificationTime != 0
+                                                      ? DateHandlers.UnixToDateTime(footer.modificationTime)
+                                                      : imageFilter.LastWriteTime;
+
+                AaruLogging.Debug(MODULE_NAME, "ImageInfo.imageCreationTime = {0}", _imageInfo.CreationTime);
+
+                AaruLogging.Debug(MODULE_NAME,
+                                  "ImageInfo.imageLastModificationTime = {0}",
+                                  _imageInfo.LastModificationTime);
+
+                // Version 0 means the application only gives it in its name (e.g. Greaseweazle)
+                _imageInfo.ApplicationVersion    = NibbleVersion(footer.applicationVersion);
+                _imageInfo.DriveFirmwareRevision = NibbleVersion(footer.firmwareVersion);
+
+                // Per SCP spec: When FOOTER bit is set the header version byte is 0, the footer gives the version
+                _imageInfo.Version = $"{(footer.imageVersion & 0xF0) >> 4}.{footer.imageVersion & 0xF}";
+
+                if(_imageInfo.DriveManufacturer != null ||
+                   _imageInfo.DriveModel        != null ||
+                   _imageInfo.DriveSerialNumber != null ||
+                   _imageInfo.Application       != null)
                 {
-                    _scpStream.Seek(-Marshal.SizeOf<Footer>(), SeekOrigin.Current);
-
-                    AaruLogging.Debug(MODULE_NAME, Localization.Found_footer_at_0, _scpStream.Position);
-
-                    var ftr = new byte[Marshal.SizeOf<Footer>()];
-                    _scpStream.EnsureRead(ftr, 0, Marshal.SizeOf<Footer>());
-
-                    Footer footer = Marshal.ByteArrayToStructureLittleEndian<Footer>(ftr);
-
-                    AaruLogging.Debug(MODULE_NAME, "footer.manufacturerOffset = 0x{0:X8}", footer.manufacturerOffset);
-
-                    AaruLogging.Debug(MODULE_NAME, "footer.modelOffset = 0x{0:X8}", footer.modelOffset);
-
-                    AaruLogging.Debug(MODULE_NAME, "footer.serialOffset = 0x{0:X8}", footer.serialOffset);
-
-                    AaruLogging.Debug(MODULE_NAME, "footer.creatorOffset = 0x{0:X8}", footer.creatorOffset);
-
-                    AaruLogging.Debug(MODULE_NAME, "footer.applicationOffset = 0x{0:X8}", footer.applicationOffset);
-
-                    AaruLogging.Debug(MODULE_NAME, "footer.commentsOffset = 0x{0:X8}", footer.commentsOffset);
-
-                    AaruLogging.Debug(MODULE_NAME, "footer.creationTime = {0}", footer.creationTime);
-
-                    AaruLogging.Debug(MODULE_NAME, "footer.modificationTime = {0}", footer.modificationTime);
-
-                    AaruLogging.Debug(MODULE_NAME,
-                                      "footer.applicationVersion = {0}.{1}",
-                                      (footer.applicationVersion & 0xF0) >> 4,
-                                      footer.applicationVersion & 0xF);
-
-                    AaruLogging.Debug(MODULE_NAME,
-                                      "footer.hardwareVersion = {0}.{1}",
-                                      (footer.hardwareVersion & 0xF0) >> 4,
-                                      footer.hardwareVersion & 0xF);
-
-                    AaruLogging.Debug(MODULE_NAME,
-                                      "footer.firmwareVersion = {0}.{1}",
-                                      (footer.firmwareVersion & 0xF0) >> 4,
-                                      footer.firmwareVersion & 0xF);
-
-                    AaruLogging.Debug(MODULE_NAME,
-                                      "footer.imageVersion = {0}.{1}",
-                                      (footer.imageVersion & 0xF0) >> 4,
-                                      footer.imageVersion & 0xF);
-
-                    AaruLogging.Debug(MODULE_NAME,
-                                      "footer.signature = \"{0}\"",
-                                      StringHandlers.CToString(BitConverter.GetBytes(footer.signature)));
-
-                    _imageInfo.DriveManufacturer = ReadPStringUtf8(_scpStream, footer.manufacturerOffset);
-                    _imageInfo.DriveModel        = ReadPStringUtf8(_scpStream, footer.modelOffset);
-                    _imageInfo.DriveSerialNumber = ReadPStringUtf8(_scpStream, footer.serialOffset);
-                    _imageInfo.Creator           = ReadPStringUtf8(_scpStream, footer.creatorOffset);
-                    _imageInfo.Application       = ReadPStringUtf8(_scpStream, footer.applicationOffset);
-                    _imageInfo.Comments          = ReadPStringUtf8(_scpStream, footer.commentsOffset);
-
-                    AaruLogging.Debug(MODULE_NAME,
-                                      "ImageInfo.driveManufacturer = \"{0}\"",
-                                      _imageInfo.DriveManufacturer);
-
-                    AaruLogging.Debug(MODULE_NAME, "ImageInfo.driveModel = \"{0}\"", _imageInfo.DriveModel);
-
-                    AaruLogging.Debug(MODULE_NAME,
-                                      "ImageInfo.driveSerialNumber = \"{0}\"",
-                                      _imageInfo.DriveSerialNumber);
-
-                    AaruLogging.Debug(MODULE_NAME, "ImageInfo.imageCreator = \"{0}\"", _imageInfo.Creator);
-
-                    AaruLogging.Debug(MODULE_NAME, "ImageInfo.imageApplication = \"{0}\"", _imageInfo.Application);
-
-                    AaruLogging.Debug(MODULE_NAME, "ImageInfo.imageComments = \"{0}\"", _imageInfo.Comments);
-
-                    _imageInfo.CreationTime = footer.creationTime != 0
-                                                  ? DateHandlers.UnixToDateTime(footer.creationTime)
-                                                  : imageFilter.CreationTime;
-
-                    _imageInfo.LastModificationTime = footer.modificationTime != 0
-                                                          ? DateHandlers.UnixToDateTime(footer.modificationTime)
-                                                          : imageFilter.LastWriteTime;
-
-                    AaruLogging.Debug(MODULE_NAME, "ImageInfo.imageCreationTime = {0}", _imageInfo.CreationTime);
-
-                    AaruLogging.Debug(MODULE_NAME,
-                                      "ImageInfo.imageLastModificationTime = {0}",
-                                      _imageInfo.LastModificationTime);
-
-                    _imageInfo.ApplicationVersion =
-                        $"{(footer.applicationVersion & 0xF0) >> 4}.{footer.applicationVersion & 0xF}";
-
-                    _imageInfo.DriveFirmwareRevision =
-                        $"{(footer.firmwareVersion & 0xF0) >> 4}.{footer.firmwareVersion & 0xF}";
-
-                    // Per SCP spec: When FOOTER bit is set and version byte is 0, use footer version
-                    if(Header.version == 0)
-                    {
-                        _imageInfo.Version = $"{(footer.imageVersion & 0xF0) >> 4}.{footer.imageVersion & 0xF}";
-
-                        AaruLogging.Debug(MODULE_NAME,
-                                          "Using footer version (header version was 0): {0}",
-                                          _imageInfo.Version);
-                    }
-                    else
-                        _imageInfo.Version = $"{(footer.imageVersion & 0xF0) >> 4}.{footer.imageVersion & 0xF}";
-
-                    break;
+                    DumpHardware =
+                    [
+                        new DumpHardware
+                        {
+                            Manufacturer = _imageInfo.DriveManufacturer,
+                            Model        = _imageInfo.DriveModel,
+                            Serial       = _imageInfo.DriveSerialNumber,
+                            Firmware     = _imageInfo.DriveFirmwareRevision,
+                            Revision     = NibbleVersion(footer.hardwareVersion),
+                            Software = _imageInfo.Application is null
+                                           ? null
+                                           : new Software
+                                           {
+                                               Name    = _imageInfo.Application,
+                                               Version = _imageInfo.ApplicationVersion
+                                           }
+                        }
+                    ];
                 }
-
-                _scpStream.Seek(-8, SeekOrigin.Current);
             }
         }
-        else
+
+        if(_imageInfo.Application is null)
         {
             _imageInfo.Application = (Header.flags & ScpFlags.CreatedByOtherDevice) == 0 ? "SuperCardPro" : null;
-            _imageInfo.ApplicationVersion = $"{(Header.version & 0xF0) >> 4}.{Header.version & 0xF}";
-            _imageInfo.CreationTime = imageFilter.CreationTime;
-            _imageInfo.LastModificationTime = imageFilter.LastWriteTime;
+
+            if(Header.version != 0)
+                _imageInfo.ApplicationVersion = $"{(Header.version & 0xF0) >> 4}.{Header.version & 0xF}";
         }
 
         return ErrorNumber.NoError;
