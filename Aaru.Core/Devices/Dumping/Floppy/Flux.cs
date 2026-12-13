@@ -33,17 +33,21 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Interop;
+using Aaru.CommonTypes.Structs;
 using Aaru.Devices.Greaseweazle;
 using Aaru.Flux;
+using Aaru.Flux.Decoders;
 using Aaru.Flux.Recovery;
 using Aaru.Images;
 using Aaru.Localization;
 using Aaru.Logging;
+using Humanizer;
 using Version = Aaru.CommonTypes.Interop.Version;
 
 namespace Aaru.Core.Devices.Dumping;
@@ -168,12 +172,91 @@ partial class Dump
 
         SetFloppyMetadata();
 
+        // Decoding the image after the dump gives the media type with everything else
+        if(!FloppyDecodeAsked) SetFloppyMediaType();
+
         UpdateStatus?.Invoke(Localization.Core.Closing_output_file);
         _imageCloseStopwatch.Restart();
         _outputPlugin.Close();
         _imageCloseStopwatch.Stop();
 
         if(FloppyDecodeAsked && !_aborted) DecodeFloppy();
+    }
+
+    /// <summary>Sector layouts of the tracks written, decoded as they are dumped, for the media type</summary>
+    readonly List<Task<FloppyTrack>> _layoutTracks = [];
+
+    /// <summary>
+    ///     Decodes a track just dumped, in the background, for its sectors' layout: the media type is known by them.
+    ///     Nothing decoded is written, and only an AaruFormat image records the media type of a flux dump.
+    /// </summary>
+    void LayoutTrack(uint head, ushort track, ulong resolution, byte[] index, byte[] data)
+    {
+        if(FloppyDecodeAsked || _outputPlugin is not AaruFormat) return;
+
+        _layoutTracks.Add(Task.Run(() =>
+        {
+            List<Revolution> revolutions =
+                FluxTrack.Revolutions(resolution, FluxCodec.Decode(data), resolution, FluxCodec.Decode(index));
+
+            TrackRecoveryResult result = TrackRecovery.Recover(revolutions,
+                                                               [new IbmMfmDecoder(), new IbmFmDecoder(),
+                                                                   new AmigaDecoder()],
+                                                               new RecoveryOptions
+                                                               {
+                                                                   ParallelRevolutions = false
+                                                               });
+
+            return FloppyTrackBuilder.Build(result, head, track, 0, revolutions);
+        }));
+    }
+
+    /// <summary>
+    ///     Sets the media type of an AaruFormat flux dump, from the sectors decoded of its tracks and the size of the
+    ///     drive, once dumped: it is not known before
+    /// </summary>
+    void SetFloppyMediaType()
+    {
+        if(_outputPlugin is not AaruFormat aaruFormat || _layoutTracks.Count == 0) return;
+
+        FloppyLayout layout = new();
+
+        foreach(Task<FloppyTrack> task in _layoutTracks)
+        {
+            FloppyTrack floppy;
+
+            try
+            {
+                floppy = task.Result;
+            }
+            catch(AggregateException ex)
+            {
+                AaruLogging.Exception(ex.InnerException ?? ex, Localization.Core.Error_0, ex.Message);
+
+                continue;
+            }
+
+            if(floppy is null) continue;
+
+            layout.AddTrack(floppy.Info);
+
+            foreach(FloppySectorInfo sector in floppy.Sectors)
+            {
+                layout.AddSector(floppy.Info.Head, floppy.Info.Track, floppy.Info.SubTrack, sector,
+                                 floppy.Data.AsSpan((int)sector.Offset, (int)sector.Length).ToArray());
+            }
+        }
+
+        layout.Complete();
+
+        MediaType mediaType = layout.GuessMediaType(_drive.Type);
+
+        if(mediaType == MediaType.Unknown) return;
+
+        UpdateStatus?.Invoke(string.Format(Localization.Core.Media_identified_as_0, mediaType.Humanize()));
+
+        if(!aaruFormat.SetMediaType(mediaType))
+            ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_metadata, aaruFormat.ErrorMessage));
     }
 
     /// <summary>Tracks written to the image, as head, cylinder and subtrack</summary>
@@ -251,6 +334,7 @@ partial class Dump
             if(written == ErrorNumber.NoError)
             {
                 _dumpedTracks.Add((head, track, 0));
+                LayoutTrack(head, track, resolution, index, data);
 
                 continue;
             }
