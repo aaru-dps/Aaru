@@ -8074,5 +8074,29 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Title_Subtracks", resourceCulture);
             }
         }
+        
+        public static string Floppy_decode_0_exists_not_decoding_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_decode_0_exists_not_decoding_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_decoding_flux_dumped_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_decoding_flux_dumped_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_decoded_into_image_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_decoded_into_image_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_not_decoded_flux_kept_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_not_decoded_flux_kept_WithMarkup", resourceCulture);
+            }
+        }
     }
 }

@@ -7073,4 +7073,13 @@ Do you want to continue?</value>
     <data name="Drive_type_must_be_an_inch_size_WithMarkup" xml:space="preserve">
         <value>[red]The drive type must be one of [teal]2[/], [teal]2.5[/], [teal]3[/], [teal]3.25[/], [teal]3.5[/], [teal]4[/], [teal]5.25[/] or [teal]8[/] (inches).[/]</value>
     </data>
+    <data name="Dump_decode_needs_AaruFormat_WithMarkup" xml:space="preserve">
+        <value>[red]Decoding after dumping needs an [teal]AaruFormat[/] image: no other holds flux, bitstreams and sectors at once. Dump to another format and use [aqua]image decode[/] afterwards.[/]</value>
+    </data>
+    <data name="Dump_decode_bitstreams_help" xml:space="preserve">
+        <value>Floppy dumping only: after dumping, decode the flux into bitstreams in the same image (AaruFormat only).</value>
+    </data>
+    <data name="Dump_decode_sectors_help" xml:space="preserve">
+        <value>Floppy dumping only: after dumping, decode the flux into sectors in the same image (AaruFormat only).</value>
+    </data>
 </root>

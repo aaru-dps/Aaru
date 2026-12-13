@@ -7071,4 +7071,13 @@ Möchten Sie fortfahren?</value>
     <data name="Drive_type_must_be_an_inch_size_WithMarkup" xml:space="preserve">
         <value>[red]Der Laufwerkstyp muss [teal]2[/], [teal]2.5[/], [teal]3[/], [teal]3.25[/], [teal]3.5[/], [teal]4[/], [teal]5.25[/] oder [teal]8[/] (Zoll) sein.[/]</value>
     </data>
+    <data name="Dump_decode_needs_AaruFormat_WithMarkup" xml:space="preserve">
+        <value>[red]Dekodieren nach dem Sichern erfordert ein [teal]AaruFormat[/]-Abbild: Kein anderes enthält Fluss, Bitstreams und Sektoren zugleich. Sichern Sie in ein anderes Format und verwenden Sie danach [aqua]image decode[/].[/]</value>
+    </data>
+    <data name="Dump_decode_bitstreams_help" xml:space="preserve">
+        <value>Nur Diskettenabbild: Nach dem Sichern den Fluss im selben Abbild in Bitstreams dekodieren (nur AaruFormat).</value>
+    </data>
+    <data name="Dump_decode_sectors_help" xml:space="preserve">
+        <value>Nur Diskettenabbild: Nach dem Sichern den Fluss im selben Abbild in Sektoren dekodieren (nur AaruFormat).</value>
+    </data>
 </root>

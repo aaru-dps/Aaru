@@ -7063,4 +7063,13 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Drive_type_must_be_an_inch_size_WithMarkup" xml:space="preserve">
         <value>[red]ドライブの種類は [teal]2[/]、[teal]2.5[/]、[teal]3[/]、[teal]3.25[/]、[teal]3.5[/]、[teal]4[/]、[teal]5.25[/]、[teal]8[/] (インチ) のいずれかでなければなりません。[/]</value>
     </data>
+    <data name="Dump_decode_needs_AaruFormat_WithMarkup" xml:space="preserve">
+        <value>[red]ダンプ後のデコードには [teal]AaruFormat[/] イメージが必要です: フラックス、ビットストリーム、セクターを同時に保持できる形式は他にありません。別の形式にダンプし、後で [aqua]image decode[/] を使用してください。[/]</value>
+    </data>
+    <data name="Dump_decode_bitstreams_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: ダンプ後、フラックスを同じイメージ内でビットストリームにデコードします (AaruFormat のみ)。</value>
+    </data>
+    <data name="Dump_decode_sectors_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: ダンプ後、フラックスを同じイメージ内でセクターにデコードします (AaruFormat のみ)。</value>
+    </data>
 </root>

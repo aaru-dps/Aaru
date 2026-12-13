@@ -6986,4 +6986,13 @@ Probadores:
     <data name="Drive_type_must_be_an_inch_size_WithMarkup" xml:space="preserve">
         <value>[red]El tipo de unidad debe ser [teal]2[/], [teal]2.5[/], [teal]3[/], [teal]3.25[/], [teal]3.5[/], [teal]4[/], [teal]5.25[/] u [teal]8[/] (pulgadas).[/]</value>
     </data>
+    <data name="Dump_decode_needs_AaruFormat_WithMarkup" xml:space="preserve">
+        <value>[red]Decodificar tras volcar requiere una imagen [teal]AaruFormat[/]: ninguna otra contiene flujo, bitstreams y sectores a la vez. Vuelque a otro formato y use [aqua]image decode[/] después.[/]</value>
+    </data>
+    <data name="Dump_decode_bitstreams_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: tras volcar, decodificar el flujo en bitstreams en la misma imagen (solo AaruFormat).</value>
+    </data>
+    <data name="Dump_decode_sectors_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: tras volcar, decodificar el flujo en sectores en la misma imagen (solo AaruFormat).</value>
+    </data>
 </root>

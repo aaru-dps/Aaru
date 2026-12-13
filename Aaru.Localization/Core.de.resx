@@ -4109,4 +4109,16 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Title_Subtracks" xml:space="preserve">
         <value>Unterspuren</value>
     </data>
+    <data name="Floppy_decode_0_exists_not_decoding_WithMarkup" xml:space="preserve">
+        <value>[red]Keine Dekodierung: [green]{0}[/] steht im Weg. Das Flussabbild bleibt erhalten, und [aqua]image decode[/] kann es dekodieren.[/]</value>
+    </data>
+    <data name="Floppy_decoding_flux_dumped_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Der gesicherte Fluss wird in dasselbe Abbild dekodiert...[/]</value>
+    </data>
+    <data name="Floppy_decoded_into_image_WithMarkup" xml:space="preserve">
+        <value>[green]Der Fluss wurde dekodiert: Das Abbild enthält ihn und das Dekodierte.[/]</value>
+    </data>
+    <data name="Floppy_not_decoded_flux_kept_WithMarkup" xml:space="preserve">
+        <value>[red]Der Fluss konnte nicht dekodiert werden. Das Abbild behält den gesicherten Fluss, und [aqua]image decode[/] kann es erneut versuchen.[/]</value>
+    </data>
 </root>

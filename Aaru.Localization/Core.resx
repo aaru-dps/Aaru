@@ -4109,4 +4109,16 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Title_Subtracks" xml:space="preserve">
         <value>Subtracks</value>
     </data>
+    <data name="Floppy_decode_0_exists_not_decoding_WithMarkup" xml:space="preserve">
+        <value>[red]Not decoding: [green]{0}[/] is in the way. The flux image is kept, and [aqua]image decode[/] can decode it.[/]</value>
+    </data>
+    <data name="Floppy_decoding_flux_dumped_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Decoding the flux dumped, into the same image...[/]</value>
+    </data>
+    <data name="Floppy_decoded_into_image_WithMarkup" xml:space="preserve">
+        <value>[green]The flux was decoded: the image holds it and what was decoded.[/]</value>
+    </data>
+    <data name="Floppy_not_decoded_flux_kept_WithMarkup" xml:space="preserve">
+        <value>[red]The flux could not be decoded. The image keeps the flux dumped, and [aqua]image decode[/] can try again.[/]</value>
+    </data>
 </root>

@@ -635,6 +635,7 @@ public partial class Dump
         _aborted = true;
         _sidecarClass?.Abort();
         _dpmMeasurement?.Abort();
+        _floppyDecode?.Abort();
     }
 
     /// <summary>Updates the speed, and the bytes this run has read, after a read</summary>

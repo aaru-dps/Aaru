@@ -13979,5 +13979,23 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Drive_type_must_be_an_inch_size_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string Dump_decode_needs_AaruFormat_WithMarkup {
+            get {
+                return ResourceManager.GetString("Dump_decode_needs_AaruFormat_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Dump_decode_bitstreams_help {
+            get {
+                return ResourceManager.GetString("Dump_decode_bitstreams_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_decode_sectors_help {
+            get {
+                return ResourceManager.GetString("Dump_decode_sectors_help", resourceCulture);
+            }
+        }
     }
 }

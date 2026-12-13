@@ -40,6 +40,8 @@ using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Interop;
 using Aaru.Devices.Greaseweazle;
 using Aaru.Flux;
+using Aaru.Flux.Recovery;
+using Aaru.Images;
 using Aaru.Localization;
 using Aaru.Logging;
 using Version = Aaru.CommonTypes.Interop.Version;
@@ -57,14 +59,20 @@ namespace Aaru.Core.Devices.Dumping;
 ///     Go on past <paramref name="LastTrack" /> while the tracks after it hold sectors of their own, as disks with more
 ///     cylinders than the standard do
 /// </param>
+/// <param name="DecodeBitstreams">After dumping, decode the flux into bitstreams in the same image</param>
+/// <param name="DecodeSectors">After dumping, decode the flux into sectors in the same image</param>
+/// <param name="Recovery">Switches of the recovery engine, for decoding</param>
 public sealed record FloppyDumpOptions(
-    byte   Unit,
-    ushort FirstTrack,
-    ushort LastTrack,
-    byte   Heads,
-    ushort Revolutions,
-    ushort Tries,
-    bool   FindLastTrack = false);
+    byte            Unit,
+    ushort          FirstTrack,
+    ushort          LastTrack,
+    byte            Heads,
+    ushort          Revolutions,
+    ushort          Tries,
+    bool            FindLastTrack    = false,
+    bool            DecodeBitstreams = false,
+    bool            DecodeSectors    = false,
+    RecoveryOptions Recovery         = null);
 
 partial class Dump
 {
@@ -77,6 +85,14 @@ partial class Dump
         if(_outputPlugin is not IWritableFluxImage output)
         {
             StoppingErrorMessage?.Invoke(UI.Decode_output_cannot_hold_flux);
+
+            return;
+        }
+
+        // Only AaruFormat holds the flux with bitstreams and sectors: any other would need more images
+        if(FloppyDecodeAsked && _outputPlugin is not AaruFormat)
+        {
+            StoppingErrorMessage?.Invoke(UI.Dump_decode_needs_AaruFormat_WithMarkup);
 
             return;
         }
@@ -156,6 +172,8 @@ partial class Dump
         _imageCloseStopwatch.Restart();
         _outputPlugin.Close();
         _imageCloseStopwatch.Stop();
+
+        if(FloppyDecodeAsked && !_aborted) DecodeFloppy();
     }
 
     /// <summary>Tracks written to the image, as head, cylinder and subtrack</summary>

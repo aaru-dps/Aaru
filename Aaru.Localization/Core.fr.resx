@@ -4109,4 +4109,16 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Title_Subtracks" xml:space="preserve">
         <value>Sous-pistes</value>
     </data>
+    <data name="Floppy_decode_0_exists_not_decoding_WithMarkup" xml:space="preserve">
+        <value>[red]Pas de décodage : [green]{0}[/] gêne. L'image de flux est conservée, et [aqua]image decode[/] peut la décoder.[/]</value>
+    </data>
+    <data name="Floppy_decoding_flux_dumped_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Décodage du flux copié, dans la même image...[/]</value>
+    </data>
+    <data name="Floppy_decoded_into_image_WithMarkup" xml:space="preserve">
+        <value>[green]Le flux a été décodé : l'image le contient avec ce qui a été décodé.[/]</value>
+    </data>
+    <data name="Floppy_not_decoded_flux_kept_WithMarkup" xml:space="preserve">
+        <value>[red]Le flux n'a pas pu être décodé. L'image conserve le flux copié, et [aqua]image decode[/] peut réessayer.[/]</value>
+    </data>
 </root>

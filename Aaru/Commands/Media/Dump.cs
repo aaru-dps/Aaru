@@ -51,6 +51,7 @@ using Aaru.CommonTypes.Structs.Devices.SCSI;
 using Aaru.Core;
 using Aaru.Core.Devices.Dumping;
 using Aaru.Core.Logging;
+using Aaru.Flux.Recovery;
 using Aaru.Images;
 using Aaru.Localization;
 using Aaru.Logging;
@@ -795,6 +796,34 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
             return (int)ErrorNumber.InvalidArgument;
         }
 
+        // Decoding goes into the same image, and only AaruFormat holds flux, bitstreams and sectors at once
+        bool decode = settings.DecodeBitstreams || settings.DecodeSectors;
+
+        if(decode && outputFormat is not AaruFormat)
+        {
+            AaruLogging.Error(UI.Dump_decode_needs_AaruFormat_WithMarkup);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        if(decode && settings.RiskThreshold is <= 0 or >= 1)
+        {
+            AaruLogging.Error(UI.Risk_threshold_must_be_between_0_and_1);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        // Techniques that can keep a wrong sector are off unless asked for
+        RecoveryOptions recovery = new()
+        {
+            Voting            = settings.Reconstruct || settings.Voting,
+            Splice            = settings.Reconstruct || settings.Splice,
+            Repair            = settings.Reconstruct || settings.Repair || settings.RepairWeakChecks,
+            RepairWeakChecks  = settings.RepairWeakChecks,
+            SequenceDetection = !settings.NoSequenceDetection,
+            RiskThreshold     = settings.RiskThreshold
+        };
+
         AaruLogging.WriteLine(UI.Output_image_format_0, outputFormat.Name);
 
         if(File.Exists(settings.OutputPath))
@@ -836,7 +865,10 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                                                      (byte)settings.Heads,
                                                                      (ushort)settings.Revolutions,
                                                                      FLOPPY_TRIES,
-                                                                     settings.LastTrack < 0)
+                                                                     settings.LastTrack < 0,
+                                                                     settings.DecodeBitstreams,
+                                                                     settings.DecodeSectors,
+                                                                     recovery)
                                   });
 
             AnsiConsole.Progress()
@@ -1162,6 +1194,42 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         [DefaultValue(null)]
         [CommandOption("--drive-type")]
         public string DriveType { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_decode_bitstreams_help))]
+        [DefaultValue(false)]
+        [CommandOption("--decode-bitstreams")]
+        public bool DecodeBitstreams { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_decode_sectors_help))]
+        [DefaultValue(false)]
+        [CommandOption("--decode-sectors")]
+        public bool DecodeSectors { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_reconstruct_help))]
+        [DefaultValue(false)]
+        [CommandOption("--reconstruct")]
+        public bool Reconstruct { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_voting_help))]
+        [DefaultValue(false)]
+        [CommandOption("--voting")]
+        public bool Voting { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_splice_help))]
+        [DefaultValue(false)]
+        [CommandOption("--splice")]
+        public bool Splice { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_repair_help))]
+        [DefaultValue(false)]
+        [CommandOption("--repair")]
+        public bool Repair { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_repair_weak_checks_help))]
+        [DefaultValue(false)]
+        [CommandOption("--repair-weak-checks")]
+        public bool RepairWeakChecks { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_no_sequence_detection_help))]
+        [DefaultValue(false)]
+        [CommandOption("--no-sequence-detection")]
+        public bool NoSequenceDetection { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_risk_threshold_help))]
+        [DefaultValue(1e-4)]
+        [CommandOption("--risk-threshold")]
+        public double RiskThreshold { get; init; }
         [LocalizedDescription(nameof(UI.Dump_revolutions_help))]
         [DefaultValue(5)]
         [CommandOption("--revolutions")]
