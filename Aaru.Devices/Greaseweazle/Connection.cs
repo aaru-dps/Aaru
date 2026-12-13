@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
 using Aaru.CommonTypes.Enums;
 using Aaru.Devices.Serial;
 using Aaru.Helpers;
@@ -148,8 +149,8 @@ public sealed class Connection : IDisposable
     }
 
     /// <summary>
-    ///     Ma'at's extensions, if the device is Ma'at. Safe on any Greaseweazle-protocol device, which refuses the index
-    ///     it does not know.
+    ///     Ma'at's extensions, if the device is Ma'at. Safe on any Greaseweazle-protocol device, which refuses the
+    ///     index it does not know.
     /// </summary>
     /// <param name="extensions">The extensions</param>
     /// <returns><c>true</c> if the device is Ma'at</returns>
@@ -166,6 +167,114 @@ public sealed class Connection : IDisposable
 
         // Another firmware may use the same index for something else: only Ma'at's magic counts
         return extensions.Magic == MAAT_MAGIC;
+    }
+
+    /// <summary>Sends a command that takes arguments and answers nothing else</summary>
+    /// <param name="command">Command</param>
+    /// <param name="arguments">Its arguments</param>
+    /// <param name="ack">The answer</param>
+    /// <returns>Error number of the transfer</returns>
+    public ErrorNumber Do(Command command, byte[] arguments, out Ack ack) =>
+        Send(command, arguments, 0, out ack, out _);
+
+    /// <summary>Sets the floppy bus type</summary>
+    /// <param name="bus">Bus type</param>
+    /// <param name="ack">The answer</param>
+    /// <returns>Error number of the transfer</returns>
+    public ErrorNumber SetBusType(BusType bus, out Ack ack) => Do(Command.SetBusType, [(byte)bus], out ack);
+
+    /// <summary>Selects a drive</summary>
+    /// <param name="unit">Drive, as the bus type numbers them</param>
+    /// <param name="ack">The answer: <see cref="Ack.BadUnit" /> if the bus has no such drive</param>
+    /// <returns>Error number of the transfer</returns>
+    public ErrorNumber Select(byte unit, out Ack ack) => Do(Command.Select, [unit], out ack);
+
+    /// <summary>Deselects every drive</summary>
+    /// <returns>Error number of the transfer</returns>
+    public ErrorNumber Deselect() => Do(Command.Deselect, [], out _);
+
+    /// <summary>Turns a drive's motor on or off, waiting for it to spin up when turned on</summary>
+    /// <param name="unit">Drive</param>
+    /// <param name="on">On or off</param>
+    /// <param name="ack">The answer</param>
+    /// <returns>Error number of the transfer</returns>
+    public ErrorNumber Motor(byte unit, bool on, out Ack ack) =>
+        Do(Command.Motor, [unit, on ? (byte)1 : (byte)0], out ack);
+
+    /// <summary>Moves the head of the selected drive to a cylinder</summary>
+    /// <param name="cylinder">Cylinder, 0 to 255</param>
+    /// <param name="ack">The answer: <see cref="Ack.NoTrack0" /> if no drive finds track 0</param>
+    /// <returns>Error number of the transfer</returns>
+    public ErrorNumber Seek(byte cylinder, out Ack ack) => Do(Command.Seek, [cylinder], out ack);
+
+    /// <summary>Reads a pin of the floppy cable</summary>
+    /// <param name="pin">Pin, as the cable numbers it</param>
+    /// <param name="high">Whether it is high: active-low signals are asserted when low</param>
+    /// <param name="ack">The answer</param>
+    /// <returns>Error number of the transfer</returns>
+    public ErrorNumber GetPin(byte pin, out bool high, out Ack ack)
+    {
+        ErrorNumber errno = Send(Command.GetPin, [pin], 1, out ack, out byte[] level);
+
+        high = level.Length > 0 && level[0] != 0;
+
+        return errno;
+    }
+
+    /// <summary>
+    ///     Reads flux from the selected drive until a number of index pulses, or a number of ticks, have passed.
+    ///     Whatever the read ends with, the stream sent up to then is returned.
+    /// </summary>
+    /// <param name="ticks">Ticks to read, 0 for no limit</param>
+    /// <param name="indexes">Index pulses to read up to, 0 for no limit</param>
+    /// <param name="stream">The stream, without its end byte</param>
+    /// <param name="status">
+    ///     How the read ended: <see cref="Ack.NoIndex" /> if no index pulse came, <see cref="Ack.FluxOverflow" /> if
+    ///     flux came faster than it could be sent, and the read must be repeated
+    /// </param>
+    /// <returns>Error number of the transfer</returns>
+    public ErrorNumber ReadFlux(uint ticks, ushort indexes, out byte[] stream, out Ack status)
+    {
+        stream = [];
+
+        ErrorNumber errno = Send(Command.ReadFlux,
+                                 [
+                                     (byte)ticks, (byte)(ticks >> 8), (byte)(ticks >> 16), (byte)(ticks >> 24),
+                                     (byte)indexes, (byte)(indexes >> 8)
+                                 ],
+                                 0,
+                                 out status,
+                                 out _);
+
+        if(errno != ErrorNumber.NoError || status != Ack.Okay) return errno;
+
+        // The stream ends with the only 0 byte it can hold
+        List<byte> received = [];
+        byte[]     buffer   = new byte[65536];
+
+        while(true)
+        {
+            errno = _port.Read(buffer, 0, buffer.Length, TIMEOUT, out int read);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            if(read == 0) return ErrorNumber.InOutError;
+
+            int end = Array.IndexOf(buffer, (byte)0, 0, read);
+
+            if(end >= 0)
+            {
+                received.AddRange(buffer.AsSpan(0, end));
+
+                break;
+            }
+
+            received.AddRange(buffer.AsSpan(0, read));
+        }
+
+        stream = received.ToArray();
+
+        return Do(Command.GetFluxStatus, [], out status);
     }
 
     /// <summary>Reads exactly as many bytes as the buffer holds</summary>

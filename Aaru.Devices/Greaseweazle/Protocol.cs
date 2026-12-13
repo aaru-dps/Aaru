@@ -110,6 +110,30 @@ public enum Ack : byte
     OutOfFlash = 13
 }
 
+/// <summary>Floppy bus types</summary>
+public enum BusType : byte
+{
+    /// <summary>None: every drive deselected</summary>
+    None = 0,
+    /// <summary>PC cable: drives 0 and 1, each with its own motor line</summary>
+    IbmPc = 1,
+    /// <summary>Straight cable: drives 0 to 2 by their jumpers, one shared motor line</summary>
+    Shugart = 2
+}
+
+/// <summary>Pins of the floppy cable that can be read</summary>
+public static class Pins
+{
+    /// <summary>/INDEX, low during an index pulse</summary>
+    public const byte INDEX = 8;
+    /// <summary>/TRK00, low with the head at track 0</summary>
+    public const byte TRACK0 = 26;
+    /// <summary>/WPT, low with the disk write protected</summary>
+    public const byte WRITE_PROTECT = 28;
+    /// <summary>READY or disk change, depending on the drive</summary>
+    public const byte READY = 34;
+}
+
 /// <summary>GET_INFO indexes</summary>
 public enum InfoIndex : byte
 {
