@@ -149,19 +149,15 @@ Media image formats we can write to
 * Anex86 disk images (.FDI for floppies, .HDI for hard disks)
 * Any 512 bytes/sector disk image format (sector by sector copy, aka raw)
 * Apple 2IMG (used with Apple // emulators)
-* Apple DiskCopy 4.2
 * Apple ][ Interleaved Disk Image
 * Apple Universal Disk Image Format (UDIF), including obsolete (previous than DiskCopy 6) versions
-* Apridisk disk image formats (for ACT Apricot disks)
 * Basic Lisa Utility
 * CDRDAO TOC sheets
 * CDRWin cue/bin cuesheets, including ones with ISOBuster extensions
-* CisCopy disk image (aka DC-File, .DCF)
 * CloneCD
 * CopyTape
 * DataPackRat's d2f/f2d disk image format ("WC DISK IMAGE")
 * Digital Research DiskCopy
-* DiskDupe (DDI)
 * Aaru Format
 * IBM SaveDskF
 * MAXI Disk disk images (HDK)
