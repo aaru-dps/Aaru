@@ -29,6 +29,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Aaru.CommonTypes.Enums;
+using Aaru.CommonTypes.Structs;
 using Aaru.Flux;
 using Aaru.Flux.Decoders;
 using Aaru.Flux.Recovery;
@@ -263,6 +265,59 @@ public class TrackRecoveryTests
         result.Weak.Should().BeEmpty();
         result.WeakMask.Should().BeNull();
         result.Fields.Should().ContainKey(key);
+    }
+
+    /// <summary>IBM MFM fields, as if their check were an 8-bit checksum</summary>
+    sealed class EightBitDecoder : IRecoverableDecoder
+    {
+        readonly IbmMfmDecoder _mfm = new();
+
+        public FloppyEncoding[] Encodings => _mfm.Encodings;
+
+        public CheckStrength Strength => CheckStrength.Bits8;
+
+        public CellCode Code => _mfm.Code;
+
+        public ErrorNumber Decode(BitstreamInfo info, byte[] bits, uint[] indexOffsets, byte[] weakMask,
+                                  out FloppyTrackInfo track, out FloppySectorInfo[] sectors, out byte[] data) =>
+            _mfm.Decode(info, bits, indexOffsets, weakMask, out track, out sectors, out data);
+
+        public RecoverableField[] Fields(byte[] bits, uint length, long available = 0) =>
+            _mfm.Fields(bits, length, available);
+
+        public byte[] ReadField(byte[] bits, uint length, RecoverableField field, long available = 0) =>
+            _mfm.ReadField(bits, length, field, available);
+
+        public bool Verify(RecoverableField field, byte[] bytes) => _mfm.Verify(field, bytes);
+    }
+
+    /// <summary>
+    ///     A field read as it is, its check passing, is right but for the chance the check lets a wrong one pass: none
+    ///     when another revolution reads it the same. An 8-bit check lets one in 256 pass, so its fields are taken only
+    ///     when another revolution confirms them.
+    /// </summary>
+    [Test]
+    public void Fields_read_as_they_are_are_confirmed_by_other_revolutions()
+    {
+        (byte[] bits, uint length, _) = IbmDecoderTests.Track(true, 100_000);
+
+        bool Cell(int i) => (bits[i >> 3] & 0x80 >> (i & 7)) != 0;
+
+        Revolution once  = Flux(Cell, (int)length, 2000, 1);
+        Revolution twice = Flux(Cell, (int)length, 2000, 2);
+
+        TrackRecoveryResult crc = TrackRecovery.Recover([once, twice], Decoders, new RecoveryOptions());
+
+        crc.Fields.Should().NotBeEmpty();
+        crc.Fields.Values.Should().OnlyContain(static f => f.Method == RecoveryMethod.Direct && f.Risk == 0);
+
+        IRecoverableDecoder[] eightBit = [new EightBitDecoder()];
+
+        TrackRecovery.Recover([once], eightBit, new RecoveryOptions()).Fields.Should().BeEmpty();
+
+        TrackRecovery.Recover([once, twice], eightBit, new RecoveryOptions())
+                     .Fields.Keys.Should()
+                     .BeEquivalentTo(crc.Fields.Keys);
     }
 
     /// <summary>

@@ -108,7 +108,10 @@ public enum RecoveryMethod
 /// <param name="Field">Field, as read in the revolution and tier given</param>
 /// <param name="Bytes">Its bytes, the check included</param>
 /// <param name="Method">How they were obtained</param>
-/// <param name="Risk">Chance they are wrong: 0 for fields read as they are</param>
+/// <param name="Risk">
+///     Chance they are wrong. Read as they are: 0 when another revolution reads them the same, otherwise the chance a
+///     wrong field passes the check once for each revolution that reads them differently
+/// </param>
 /// <param name="Revolution">Revolution they come from, -1 for several</param>
 /// <param name="Tier">Decoder they come from: A phase-locked loop, B equalized, E sequence detection</param>
 public sealed record RecoveredField(
@@ -730,11 +733,50 @@ public static class TrackRecovery
         }
 
         Dictionary<string, RecoveredField> fields = [];
+        double                             pass   = CrcRepair.ChancePass(decoder.Strength);
 
-        foreach(Attempt a in attempts.OrderBy(static a => a.Tier).ThenBy(static a => a.Revolution))
+        // Every read of each field, the cheapest decoder first
+        IEnumerable<IGrouping<string, (Attempt attempt, RecoverableField field)>> readsByField =
+            attempts.OrderBy(static a => a.Tier)
+                    .ThenBy(static a => a.Revolution)
+                    .SelectMany(static a => a.Fields.Select(f => (attempt: a, field: f)))
+                    .Where(r => !weak.ContainsKey(r.field.Key))
+                    .GroupBy(static r => r.field.Key);
+
+        foreach(IGrouping<string, (Attempt attempt, RecoverableField field)> field in readsByField)
         {
-            foreach(RecoverableField f in a.Fields.Where(f => f.Valid && !weak.ContainsKey(f.Key)))
-                fields.TryAdd(f.Key, new RecoveredField(f, f.Bytes, RecoveryMethod.Direct, 0, a.Revolution, a.Tier));
+            List<(Attempt attempt, RecoverableField field)> passed = field.Where(static r => r.field.Valid).ToList();
+
+            if(passed.Count == 0) continue;
+
+            // Revolutions that read the same bytes as a read: a wrong read that passes its check is not read the same
+            // on another revolution
+            int Confirmations((Attempt attempt, RecoverableField field) read) =>
+                passed.Where(o => o.attempt.Revolution != read.attempt.Revolution &&
+                                  o.field.Bytes.AsSpan().SequenceEqual(read.field.Bytes))
+                      .Select(static o => o.attempt.Revolution)
+                      .Distinct()
+                      .Count();
+
+            (Attempt attempt, RecoverableField field) chosen = passed.MaxBy(Confirmations);
+            int confirmed = Confirmations(chosen);
+
+            // An 8-bit check passes one wrong field in 256: a read is taken only when another revolution confirms it
+            // (calibration of 2026-12-13: 1% of the reads passing one were wrong)
+            if(confirmed == 0 && decoder.Strength == CheckStrength.Bits8) continue;
+
+            // Unconfirmed, it may be wrong as often as the check lets a wrong field pass, once per revolution that read
+            // it otherwise (calibration of 2026-12-13: 4 of 220,685 passing CRC-16 reads were wrong, on tracks where
+            // the other reads failed)
+            int disagreeing = field.Where(r => !r.field.Bytes.AsSpan().SequenceEqual(chosen.field.Bytes))
+                                   .Select(static r => r.attempt.Revolution)
+                                   .Distinct()
+                                   .Count(r => passed.All(p => p.attempt.Revolution != r));
+
+            double risk = confirmed > 0 ? 0 : Math.Min(1, pass * disagreeing);
+
+            fields[field.Key] = new RecoveredField(chosen.field, chosen.field.Bytes, RecoveryMethod.Direct, risk,
+                                                   chosen.attempt.Revolution, chosen.attempt.Tier);
         }
 
         List<string> failed = seen.Where(k => !fields.ContainsKey(k) &&
