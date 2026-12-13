@@ -153,7 +153,7 @@ partial class Dump
 
             foreach(ushort track in tracks.Distinct())
             {
-                if(Sample(track, 0, level, resolution, out _) is not { } sample)
+                if(Sample(track, 0, level, resolution, out _, out _) is not { } sample)
                 {
                     StoppingErrorMessage?.Invoke(string.Format(Localization.Core
                                                                            .No_index_on_track_0_of_head_1_no_disk_WithMarkup,
@@ -194,7 +194,46 @@ partial class Dump
 
         _heads = _floppy.Heads > 0 ? _floppy.Heads : Sides(tracks, densityHigh, resolution);
 
+        DoubleStepping(densityHigh, resolution);
+
         return true;
+    }
+
+    /// <summary>Physical tracks read to tell a disk recorded on every other one (plan R12)</summary>
+    const ushort STEP_PROBE_TRACKS = 6;
+
+    /// <summary>
+    ///     Whether the disk was recorded on every other track, a 40-track disk in an 80-track drive: only the even
+    ///     physical tracks hold sectors, and their IDs say cylinder = track / 2. Every track is still dumped, as the
+    ///     odd ones may hold protection data or what the wider head of a 40-track drive left there; the user is told.
+    /// </summary>
+    void DoubleStepping(bool densityHigh, ulong resolution)
+    {
+        if(_floppy.FirstTrack != 0 || _floppy.LastTrack < STEP_PROBE_TRACKS - 1) return;
+
+        // Proven by an even track past 0 whose sectors say half its number
+        bool halves = false;
+
+        for(ushort track = 0; track < STEP_PROBE_TRACKS; track++)
+        {
+            Sample(track, 0, densityHigh, resolution, out _, out int[] cylinders);
+
+            if(track % 2 == 0)
+            {
+                if(cylinders.Any(c => c != track / 2)) return;
+
+                if(track > 0 && cylinders.Contains(track / 2)) halves = true;
+            }
+
+            // An odd track may hold what the wider head left of its neighbours, nothing else
+            else if(cylinders.Any(c => c != track / 2 && c != (track + 1) / 2))
+                return;
+        }
+
+        if(!halves) return;
+
+        _doubleStepped = true;
+        UpdateStatus?.Invoke(Localization.Core.Disk_recorded_on_every_other_track_WithMarkup);
     }
 
     /// <summary>
@@ -205,7 +244,7 @@ partial class Dump
     {
         foreach(ushort track in tracks.Distinct())
         {
-            if(Sample(track, 1, densityHigh, resolution, out TrackContent content) is not { } sample) continue;
+            if(Sample(track, 1, densityHigh, resolution, out TrackContent content, out _) is not { } sample) continue;
 
             if(sample.Sectors == 0 && content == TrackContent.NoRecordedData) continue;
 
@@ -225,10 +264,13 @@ partial class Dump
     /// <param name="densityHigh">Level the density line is at, for the log</param>
     /// <param name="resolution">Picoseconds per sample tick</param>
     /// <param name="content">Whether anything is recorded on it</param>
+    /// <param name="cylinders">Cylinders the IDs of the sectors read right say they are on</param>
     /// <returns>What it shows, <c>null</c> if no index pulse came: no disk</returns>
-    TrackSample? Sample(ushort track, byte head, bool densityHigh, ulong resolution, out TrackContent content)
+    TrackSample? Sample(ushort track, byte head, bool densityHigh, ulong resolution, out TrackContent content,
+                        out int[] cylinders)
     {
-        content = TrackContent.Unclear;
+        content   = TrackContent.Unclear;
+        cylinders = [];
 
         _board.Seek((byte)track, out _);
         _board.Do(Command.Head, [head], out _);
@@ -273,6 +315,12 @@ partial class Dump
                               result.CellTime, result.Statistics.BandFit, result.Fields.Count, result.Signal.Content);
 
             content = result.Signal.Content;
+
+            // Keys are cylinder/head/sector/size#copy
+            cylinders = result.Fields.Keys.Select(static k => int.TryParse(k[..k.IndexOf('/')], out int c) ? c : -1)
+                              .Where(static c => c >= 0)
+                              .Distinct()
+                              .ToArray();
 
             return new TrackSample(result.Statistics.Rpm, result.CellTime, result.Statistics.BandFit,
                                    result.Fields.Count,

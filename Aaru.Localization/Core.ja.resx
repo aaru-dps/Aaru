@@ -4082,4 +4082,7 @@
     <data name="Second_side_holds_nothing_dumping_one_WithMarkup" xml:space="preserve">
         <value>[slateblue1]2 面目には何も記録されていません。片面をダンプします。[/]</value>
     </data>
+    <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ディスクは 1 トラックおきに記録されています ([teal]80[/] トラックドライブでの [teal]40[/] トラックディスク)。間のトラックも含め、すべてのトラックをダンプします。[/]</value>
+    </data>
 </root>

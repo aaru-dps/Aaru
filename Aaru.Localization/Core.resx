@@ -4082,4 +4082,7 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Second_side_holds_nothing_dumping_one_WithMarkup" xml:space="preserve">
         <value>[slateblue1]The second side holds nothing recorded: dumping one side.[/]</value>
     </data>
+    <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]The disk was recorded on every other track, as a [teal]40[/]-track disk in an [teal]80[/]-track drive: every track is dumped, the ones in between too.[/]</value>
+    </data>
 </root>

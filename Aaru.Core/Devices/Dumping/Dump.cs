@@ -152,6 +152,8 @@ public partial class Dump
     bool                                       _densityHigh;
     /// <summary>Heads a floppy dump reads, as asked or as the probe found the disk recorded</summary>
     byte                                       _heads;
+    /// <summary>Whether the floppy was recorded on every other track, as the probe found</summary>
+    bool                                       _doubleStepped;
     readonly        string                     _devicePath;
     readonly        uint                       _dimensions;
     readonly        bool                       _doResume;

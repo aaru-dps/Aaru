@@ -8020,5 +8020,11 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Second_side_holds_nothing_dumping_one_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string Disk_recorded_on_every_other_track_WithMarkup {
+            get {
+                return ResourceManager.GetString("Disk_recorded_on_every_other_track_WithMarkup", resourceCulture);
+            }
+        }
     }
 }

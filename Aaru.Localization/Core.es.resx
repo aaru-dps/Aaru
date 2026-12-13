@@ -3923,4 +3923,7 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Second_side_holds_nothing_dumping_one_WithMarkup" xml:space="preserve">
         <value>[slateblue1]La segunda cara no tiene nada grabado: se vuelca una cara.[/]</value>
     </data>
+    <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]El disco se grabó en pistas alternas, como un disco de [teal]40[/] pistas en una unidad de [teal]80[/]: se vuelcan todas las pistas, también las intermedias.[/]</value>
+    </data>
 </root>

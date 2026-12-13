@@ -4082,4 +4082,7 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Second_side_holds_nothing_dumping_one_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Die zweite Seite enthält keine Aufzeichnung: Es wird eine Seite gesichert.[/]</value>
     </data>
+    <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Die Diskette wurde auf jeder zweiten Spur aufgezeichnet, wie eine [teal]40[/]-Spur-Diskette in einem [teal]80[/]-Spur-Laufwerk: Alle Spuren werden gesichert, auch die dazwischen.[/]</value>
+    </data>
 </root>
