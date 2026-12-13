@@ -140,6 +140,12 @@ install -D -m 0644 icons/256x256/aaru.png \
 install -D -m 0644 icons/512x512/aaru.png \
     %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/aaru.png
 
+# Install udev rules for KryoFlux boards, in their boot ROM and running Ma'at
+install -D -m 0644 pkg/udev/70-aaru-maat.rules \
+    %{buildroot}%{_prefix}/lib/udev/rules.d/70-aaru-maat.rules
+install -D -m 0644 pkg/udev/70-aaru-kryoflux-bootrom.rules \
+    %{buildroot}%{_prefix}/lib/udev/rules.d/70-aaru-kryoflux-bootrom.rules
+
 # Create symlink in /usr/bin
 install -d %{buildroot}%{_bindir}
 ln -sf /opt/Aaru/aaru %{buildroot}%{_bindir}/aaru
@@ -147,6 +153,10 @@ ln -sf /opt/Aaru/aaru %{buildroot}%{_bindir}/aaru
 %post
 # Update icon cache
 touch --no-create %{_datadir}/icons/hicolor &>/dev/null || :
+
+# Apply the udev rules to KryoFlux boards already plugged in
+udevadm control --reload-rules &>/dev/null || :
+udevadm trigger --subsystem-match=usb --subsystem-match=tty --action=add &>/dev/null || :
 
 # Update MIME database
 update-mime-database %{_datadir}/mime &>/dev/null || :
@@ -186,6 +196,8 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/icons/hicolor/128x128/apps/aaru.png
 %{_datadir}/icons/hicolor/256x256/apps/aaru.png
 %{_datadir}/icons/hicolor/512x512/apps/aaru.png
+%{_prefix}/lib/udev/rules.d/70-aaru-maat.rules
+%{_prefix}/lib/udev/rules.d/70-aaru-kryoflux-bootrom.rules
 
 %changelog
 * Thu Dec 03 2026 Natalia Portillo <claunia@claunia.com> - 6.0.0~beta.4-1

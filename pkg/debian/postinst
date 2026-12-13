@@ -17,6 +17,12 @@ case "$1" in
         if which update-desktop-database >/dev/null 2>&1; then
             update-desktop-database -q || true
         fi
+
+        # Apply the udev rules to KryoFlux boards already plugged in
+        if which udevadm >/dev/null 2>&1; then
+            udevadm control --reload-rules || true
+            udevadm trigger --subsystem-match=usb --subsystem-match=tty --action=add || true
+        fi
         ;;
 
     abort-upgrade|abort-remove|abort-deconfigure)

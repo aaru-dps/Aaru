@@ -80,6 +80,12 @@ override_dh_auto_install:
 	install -D -m 0644 icons/512x512/aaru.png \
 		debian/aaru/usr/share/icons/hicolor/512x512/apps/aaru.png
 
+	# Install udev rules for KryoFlux boards, in their boot ROM and running Ma'at
+	install -D -m 0644 pkg/udev/70-aaru-maat.rules \
+		debian/aaru/usr/lib/udev/rules.d/70-aaru-maat.rules
+	install -D -m 0644 pkg/udev/70-aaru-kryoflux-bootrom.rules \
+		debian/aaru/usr/lib/udev/rules.d/70-aaru-kryoflux-bootrom.rules
+
 	# Create symlink in /usr/bin
 	install -d debian/aaru/usr/bin
 	ln -sf /opt/Aaru/aaru debian/aaru/usr/bin/aaru

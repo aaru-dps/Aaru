@@ -1,0 +1,5 @@
+# Lets the user at the computer, and members of the "floppy" group, use a KryoFlux board running Ma'at (USB ID
+# fefa:0001), the firmware Aaru uploads to read floppy disks with it: the USB device and the serial port the kernel
+# makes of it. Numbered before 73-seat-late.rules, which turns the "uaccess" tag into the user's access.
+SUBSYSTEM=="usb", ATTR{idVendor}=="fefa", ATTR{idProduct}=="0001", MODE="0660", GROUP="floppy", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="fefa", ATTRS{idProduct}=="0001", MODE="0660", GROUP="floppy", TAG+="uaccess"

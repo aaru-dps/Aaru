@@ -1,0 +1,6 @@
+# Lets the user at the computer, and members of the "floppy" group, use a KryoFlux board in its SAM-BA boot ROM (USB ID
+# 03eb:6124), the state it is in when plugged in, through which Aaru uploads Ma'at into its RAM: the USB device and the
+# serial port the kernel makes of it, which otherwise only root and the "uucp" or "dialout" group can open. Numbered
+# before 73-seat-late.rules, which turns the "uaccess" tag into the user's access.
+SUBSYSTEM=="usb", ATTR{idVendor}=="03eb", ATTR{idProduct}=="6124", MODE="0660", GROUP="floppy", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="6124", MODE="0660", GROUP="floppy", TAG+="uaccess"
