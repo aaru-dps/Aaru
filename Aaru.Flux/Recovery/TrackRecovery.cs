@@ -68,7 +68,9 @@ public sealed class RecoveryOptions
 
     /// <summary>
     ///     Decode the revolutions of a track at the same time. On when a track is decoded alone, as a dumper does
-    ///     between reads; off when the caller decodes many tracks at the same time, which already uses every core.
+    ///     between reads; off when the caller decodes many tracks at the same time, which already uses every core. The
+    ///     deeper decoders and repair, which only the few tracks with fields not read right need, decode them at the
+    ///     same time either way.
     /// </summary>
     public bool ParallelRevolutions { get; init; } = true;
 }
@@ -361,12 +363,14 @@ public static class TrackRecovery
         }
 
         // Revolutions are decoded at the same time, and their reads kept in revolution order, so the result does not
-        // depend on which finishes first
-        void RunAll(Func<int, Attempt> make)
+        // depend on which finishes first. The deeper decoders always are: they run on few tracks, each costing as much
+        // as many tracks through the loop, and one such track decoded a revolution at a time is what the whole disk
+        // waits for once the others are done.
+        void RunAll(Func<int, Attempt> make, bool deeper = false)
         {
             Attempt[] made = new Attempt[revolutions.Count];
 
-            if(options.ParallelRevolutions)
+            if(options.ParallelRevolutions || deeper)
                 Parallel.For(0, revolutions.Count, r => made[r] = make(r));
             else
                 for(int r = 0; r < revolutions.Count; r++)
@@ -665,7 +669,7 @@ public static class TrackRecovery
                 (double[] equalized, int[] counts) = Equalizer.Equalize(revolutions[r].ExtendedIntervals, cell, code);
 
                 return Make(r, 'B', counts, equalized, revolutions[r].ExtendedIntervals);
-            });
+            }, true);
 
             Account();
         }
@@ -675,7 +679,7 @@ public static class TrackRecovery
         {
             Attempt[] equalized = attempts.Where(static a => a.Tier == 'B').ToArray();
 
-            RunAll(r => deep.Contains(r) ? Detect(r, equalized.First(a => a.Revolution == r)) : null);
+            RunAll(r => deep.Contains(r) ? Detect(r, equalized.First(a => a.Revolution == r)) : null, true);
 
             Account();
         }
@@ -1222,33 +1226,45 @@ public static class TrackRecovery
         if(!options.Repair) return null;
 
         // Repair each read whose cells are known with their timing, the most detailed decoders first; two repairs that
-        // disagree cancel each other
-        RecoveredField repaired = null;
+        // disagree cancel each other. The reads are repaired at the same time, and their repairs weighed in that order.
+        (Attempt attempt, RecoverableField field)[] repairable = rows.Where(static r => r.attempt.Tier is 'E' or 'B')
+                                                                     .OrderByDescending(static r => r.attempt.Tier)
+                                                                     .ThenBy(static r => r.attempt.Revolution)
+                                                                     .Take(DEEP_REVOLUTIONS)
+                                                                     .ToArray();
 
-        foreach((Attempt attempt, RecoverableField field) in rows.Where(static r => r.attempt.Tier is 'E' or 'B')
-                                                                .OrderByDescending(static r => r.attempt.Tier)
-                                                                .ThenBy(static r => r.attempt.Revolution)
-                                                                .Take(DEEP_REVOLUTIONS))
+        (byte[] bytes, double risk)?[] results = new (byte[] bytes, double risk)?[repairable.Length];
+
+        Parallel.For(0, repairable.Length, i =>
         {
+            (Attempt attempt, RecoverableField field) = repairable[i];
+
             double[,] shift = attempt.Shift;
             double    sigma = attempt.Sigma;
 
             if(shift is null)
                 (shift, sigma) = SequenceDetector.Learn(attempt.Intervals, attempt.Counts, cell, code);
 
-            (byte[] bytes, double risk)? result = CrcRepair.Repair(revolutions[attempt.Revolution],
-                                                                   attempt.Intervals,
-                                                                   attempt.Counts,
-                                                                   cell,
-                                                                   code,
-                                                                   shift,
-                                                                   sigma,
-                                                                   decoder,
-                                                                   field,
-                                                                   attempt.Timing,
-                                                                   attempt.Stream.Skipped);
+            results[i] = CrcRepair.Repair(revolutions[attempt.Revolution],
+                                          attempt.Intervals,
+                                          attempt.Counts,
+                                          cell,
+                                          code,
+                                          shift,
+                                          sigma,
+                                          decoder,
+                                          field,
+                                          attempt.Timing,
+                                          attempt.Stream.Skipped);
+        });
 
-            if(result is not { } r || r.risk > options.RiskThreshold) continue;
+        RecoveredField repaired = null;
+
+        for(int i = 0; i < repairable.Length; i++)
+        {
+            (Attempt attempt, RecoverableField field) = repairable[i];
+
+            if(results[i] is not { } r || r.risk > options.RiskThreshold) continue;
 
             if(repaired != null && !repaired.Bytes.AsSpan().SequenceEqual(r.bytes)) return null;
 
