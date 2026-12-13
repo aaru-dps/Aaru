@@ -50,6 +50,9 @@ public static class SamBa
     /// <summary>Longest wait for SAM-BA, in milliseconds</summary>
     const int TIMEOUT = 2000;
 
+    /// <summary>Longest wait for the answer to the switch to binary mode, which may not come, in milliseconds</summary>
+    const int SWITCH_ANSWER_TIMEOUT = 100;
+
     /// <summary>Uploads tried before giving up</summary>
     const int TRIES = 3;
 
@@ -71,16 +74,7 @@ public static class SamBa
 
         using(port)
         {
-            port.DiscardInput();
-
-            // Binary mode, which answers with an empty line, then the boot ROM's version
-            errno = Command(port, "N#");
-
-            if(errno == ErrorNumber.NoError) errno = ReadLine(port, out _);
-
-            if(errno == ErrorNumber.NoError) errno = Command(port, "V#");
-
-            if(errno == ErrorNumber.NoError) errno = ReadLine(port, out version);
+            errno = Start(port, out version);
 
             if(errno != ErrorNumber.NoError) return errno;
 
@@ -106,6 +100,36 @@ public static class SamBa
             // The boot ROM leaves the bus, and Ma'at comes on it as a device of its own
             return Command(port, $"G{LOAD_ADDRESS:X8}#");
         }
+    }
+
+    /// <summary>
+    ///     Puts the boot ROM in binary mode and reads its version. Switching answers with an empty line, but only when the
+    ///     boot ROM was not in binary mode already, as after an earlier session since the board was reset.
+    /// </summary>
+    static ErrorNumber Start(ISerialPort port, out string version)
+    {
+        version = null;
+
+        port.DiscardInput();
+
+        ErrorNumber errno = Command(port, "N#");
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        byte[] answer = new byte[16];
+
+        do
+        {
+            errno = port.Read(answer, 0, answer.Length, SWITCH_ANSWER_TIMEOUT, out int read);
+
+            if(errno != ErrorNumber.NoError || read == 0) break;
+        } while(true);
+
+        if(errno == ErrorNumber.NoError) errno = Command(port, "V#");
+
+        if(errno == ErrorNumber.NoError) errno = ReadLine(port, out version);
+
+        return errno;
     }
 
     static ErrorNumber Command(ISerialPort port, string command)
@@ -168,13 +192,17 @@ public static class SamBa
     {
         ErrorNumber errno = Command(port, $"R{address:X8},{length:X8}#");
 
-        if(errno != ErrorNumber.NoError) return errno;
+        return errno != ErrorNumber.NoError ? errno : ReadExactly(port, data, offset, length);
+    }
 
+    /// <summary>Reads exactly a number of bytes</summary>
+    static ErrorNumber ReadExactly(ISerialPort port, byte[] data, int offset, int length)
+    {
         int done = 0;
 
         while(done < length)
         {
-            errno = port.Read(data, offset + done, length - done, TIMEOUT, out int read);
+            ErrorNumber errno = port.Read(data, offset + done, length - done, TIMEOUT, out int read);
 
             if(errno != ErrorNumber.NoError) return errno;
 
