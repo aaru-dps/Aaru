@@ -56,6 +56,8 @@ sealed partial class SerialPort : ISerialPort
     const uint TIOCEXCL = 0x540C;
     /// <summary>Discards queued data</summary>
     const uint TCFLSH = 0x540B;
+    /// <summary>With a non-zero argument, waits until everything written has been sent: tcdrain</summary>
+    const uint TCSBRK = 0x5409;
     /// <summary>Discards received data not read</summary>
     const int TCIFLUSH = 0;
 
@@ -145,6 +147,9 @@ sealed partial class SerialPort : ISerialPort
 
     /// <inheritdoc />
     public ErrorNumber DiscardInput() => ioctlInt(_fd, TCFLSH, TCIFLUSH) < 0 ? LastError() : ErrorNumber.NoError;
+
+    /// <inheritdoc />
+    public ErrorNumber Drain() => ioctlInt(_fd, TCSBRK, 1) < 0 ? LastError() : ErrorNumber.NoError;
 
     /// <inheritdoc />
     public void Dispose()

@@ -140,6 +140,9 @@ sealed partial class SerialPort : ISerialPort
     public ErrorNumber DiscardInput() => tcflush(_fd, TCIFLUSH) < 0 ? LastError() : ErrorNumber.NoError;
 
     /// <inheritdoc />
+    public ErrorNumber Drain() => tcdrain(_fd) < 0 ? LastError() : ErrorNumber.NoError;
+
+    /// <inheritdoc />
     public void Dispose()
     {
         if(_fd < 0) return;
@@ -289,6 +292,9 @@ sealed partial class SerialPort : ISerialPort
 
     [LibraryImport("libc", SetLastError = true)]
     private static partial int tcflush(int fd, int queue);
+
+    [LibraryImport("libc", SetLastError = true)]
+    private static partial int tcdrain(int fd);
 
     [LibraryImport("libc", EntryPoint = "ioctl", SetLastError = true)]
     private static partial int ioctlSpeed(int fd, nuint request, ref nuint speed);

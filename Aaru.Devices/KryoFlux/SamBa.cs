@@ -33,8 +33,10 @@
 using System;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using Aaru.CommonTypes.Enums;
 using Aaru.Devices.Serial;
+using Aaru.Logging;
 
 namespace Aaru.Devices.KryoFlux;
 
@@ -44,6 +46,8 @@ namespace Aaru.Devices.KryoFlux;
 /// </summary>
 public static class SamBa
 {
+    const string MODULE_NAME = "SAM-BA";
+
     /// <summary>Where Ma'at is loaded and starts</summary>
     const uint LOAD_ADDRESS = 0x00202000;
 
@@ -52,6 +56,9 @@ public static class SamBa
 
     /// <summary>Longest wait for the answer to the switch to binary mode, which may not come, in milliseconds</summary>
     const int SWITCH_ANSWER_TIMEOUT = 100;
+
+    /// <summary>Time the boot ROM is given to take a command before the data that follows it, in milliseconds</summary>
+    const int COMMAND_SETTLE = 10;
 
     /// <summary>Uploads tried before giving up</summary>
     const int TRIES = 3;
@@ -130,6 +137,8 @@ public static class SamBa
         {
             errno = Start(port, out version);
 
+            AaruLogging.Debug(MODULE_NAME, "Start: {0}, version {1}", errno, version);
+
             if(errno != ErrorNumber.NoError) return errno;
 
             bool loaded = false;
@@ -138,15 +147,39 @@ public static class SamBa
             {
                 errno = Command(port, $"S{LOAD_ADDRESS:X8},{image.Length:X8}#");
 
-                if(errno == ErrorNumber.NoError) errno = port.Write(image, 0, image.Length, TIMEOUT);
+                // The boot ROM drops what comes after the command in the same USB packet, and the operating system
+                // may put the start of the image there (macOS does): the command goes out alone first
+                if(errno == ErrorNumber.NoError) errno = port.Drain();
+
+                if(errno == ErrorNumber.NoError)
+                {
+                    Thread.Sleep(COMMAND_SETTLE);
+                    errno = port.Write(image, 0, image.Length, TIMEOUT);
+                }
+
+                AaruLogging.Debug(MODULE_NAME, "Attempt {0}: send {1}", attempt, errno);
 
                 if(errno != ErrorNumber.NoError) return errno;
 
                 errno = ReadBack(port, LOAD_ADDRESS, image.Length, out byte[] back);
 
+                int first = -1;
+
+                for(int i = 0; i < back.Length; i++)
+                {
+                    if(back[i] == image[i]) continue;
+
+                    first = i;
+
+                    break;
+                }
+
+                AaruLogging.Debug(MODULE_NAME, "Attempt {0}: read back {1}, first difference at {2}", attempt, errno,
+                                  first);
+
                 if(errno != ErrorNumber.NoError) return errno;
 
-                loaded = back.SequenceEqual(image);
+                loaded = first < 0;
             }
 
             if(!loaded) return ErrorNumber.InOutError;

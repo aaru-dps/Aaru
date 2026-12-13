@@ -69,6 +69,10 @@ public interface ISerialPort : IDisposable
     /// <summary>Discards what has arrived and not been read</summary>
     /// <returns>Error number</returns>
     ErrorNumber DiscardInput();
+
+    /// <summary>Waits until everything written has been sent</summary>
+    /// <returns>Error number</returns>
+    ErrorNumber Drain();
 }
 
 /// <summary>Opens serial ports on the operating system Aaru runs on</summary>
