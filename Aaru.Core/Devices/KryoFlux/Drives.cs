@@ -33,6 +33,7 @@
 using System.Collections.Generic;
 using Aaru.CommonTypes.Enums;
 using Aaru.Devices.Greaseweazle;
+using Aaru.Logging;
 
 namespace Aaru.Core.Devices.KryoFlux;
 
@@ -46,6 +47,8 @@ public readonly record struct DriveProbe(byte Unit, bool Answers, bool? WritePro
 /// <summary>Finds the drives connected to a board, and what they hold (plan R7)</summary>
 public static class Drives
 {
+    const string MODULE_NAME = "KryoFlux drives";
+
     /// <summary>Drives on a PC cable</summary>
     const byte PC_UNITS = 2;
 
@@ -80,10 +83,15 @@ public static class Drives
 
             if(connection.Motor(unit, true, out Ack motor) == ErrorNumber.NoError && motor == Ack.Okay)
             {
-                if(connection.ReadFlux(0, INDEXES, out byte[] stream, out Ack read) == ErrorNumber.NoError &&
-                   read == Ack.Okay                                                                       &&
-                   FluxStream.Decode(stream, out _, out List<ulong> indexes)                              &&
-                   indexes.Count >= 2)
+                ErrorNumber errno = connection.ReadFlux(0, INDEXES, out byte[] stream, out Ack read);
+                FluxStream.Decode(stream, out List<uint> flux, out List<ulong> indexes);
+
+                AaruLogging.Debug(MODULE_NAME, "Drive {0}: read {1}, {2}, {3} bytes, {4} transitions, {5} index pulses",
+                                  unit, errno, read, stream.Length, flux.Count, indexes.Count);
+
+                // Two index pulses time a revolution, even if the read then ended early, as when flux comes faster than
+                // the host takes it
+                if(errno == ErrorNumber.NoError && read is Ack.Okay or Ack.FluxOverflow && indexes.Count >= 2)
                 {
                     double ticks = (indexes[^1] - indexes[0]) / (double)(indexes.Count - 1);
                     rpm = 60.0 * sampleFrequency / ticks;
