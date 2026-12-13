@@ -99,7 +99,9 @@ Media image formats we can read
 * Dreamcast GDI
 * Easy CD Creator images (.CIF)
 * Expert Witness Format (EWF)
+* HxC Floppy Emulator (HFE) version 1
 * HxCStream
+* KryoFlux STREAM
 * MagicISO (.UIF)
 * MAME Compressed Hunks of Data (CHD)
 * Nero Burning ROM (both image formats)
@@ -178,6 +180,12 @@ Media image formats we can write to
 * Virtual PC fixed size, dynamic size and differencing (undo) disk images
 * VMware VMDK and COWD images
 * XDF disk images (as created by IBM's XDFCOPY)
+
+Bitstream formats we can write to
+=================================
+
+* Aaru Format
+* HxC Floppy Emulator (HFE) version 1
 
 Supported archives
 ==================
@@ -363,7 +371,6 @@ Partially supported disk image formats
 These disk image formats cannot be read, but their contents can be checksummed on sidecar creation
 
 * DiscFerret
-* KryoFlux STREAM
 
 License
 =======
