@@ -7040,12 +7040,12 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
         <value>フロッピーのダンプ専用: 読み取る最後の物理トラック。</value>
     </data>
     <data name="Dump_heads_help" xml:space="preserve">
-        <value>フロッピーのダンプ専用: 読み取るヘッド数 (1 または 2)。</value>
+        <value>フロッピーのダンプ専用: 読み取るヘッド数 (1 または 2)。既定では、ディスクに記録されている面の数だけ読み取ります。</value>
     </data>
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>フロッピーのダンプ専用: 各トラックで取り込む回転数 (1 以上)。3 以上で弱いセクタを検出できます。</value>
     </data>
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
-        <value>[red]フロッピーのダンプ: ドライブは 0 または 1、ヘッドは 1 または 2、回転数は 1 から 50、最初のトラックは最後のトラック以下 (最大 255) でなければなりません。[/]</value>
+        <value>[red]フロッピーのダンプ: ドライブは [teal]0[/] または [teal]1[/]、ヘッドは [teal]1[/] または [teal]2[/] (または自動)、回転数は [teal]1[/] から [teal]50[/]、最初のトラックは最後のトラック以下 (最大 [teal]255[/]) でなければなりません。[/]</value>
     </data>
 </root>

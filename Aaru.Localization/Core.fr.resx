@@ -4076,4 +4076,10 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Recorded_in_0_at_1_kbps_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Enregistré en [green]{0}[/] à [lime]{1:F0}[/] kbit/s.[/]</value>
     </data>
+    <data name="Recorded_on_both_sides_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Enregistré sur les deux faces.[/]</value>
+    </data>
+    <data name="Second_side_holds_nothing_dumping_one_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]La seconde face ne contient rien d'enregistré : copie d'une seule face.[/]</value>
+    </data>
 </root>

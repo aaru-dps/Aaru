@@ -6963,12 +6963,12 @@ Probadores:
         <value>Solo volcado de disquetes: última pista física a leer.</value>
     </data>
     <data name="Dump_heads_help" xml:space="preserve">
-        <value>Solo volcado de disquetes: cabezas a leer, 1 o 2.</value>
+        <value>Solo volcado de disquetes: cabezas a leer, 1 o 2. Por defecto, tantas como caras grabadas tenga el disco.</value>
     </data>
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>Solo volcado de disquetes: revoluciones a capturar de cada pista, al menos 1; con 3 o más se encuentran sectores débiles.</value>
     </data>
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
-        <value>[red]Volcado de disquetes: la unidad debe ser 0 o 1, las cabezas 1 o 2, las revoluciones de 1 a 50, y la primera pista no posterior a la última, como mucho 255.[/]</value>
+        <value>[red]Volcado de disquetes: la unidad debe ser [teal]0[/] o [teal]1[/], las cabezas [teal]1[/] o [teal]2[/] (o dejar que se decida), las revoluciones de [teal]1[/] a [teal]50[/], y la primera pista no posterior a la última, como mucho [teal]255[/].[/]</value>
     </data>
 </root>

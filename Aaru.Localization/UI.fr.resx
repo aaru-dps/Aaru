@@ -7050,12 +7050,12 @@ Voulez-vous continuer ?</value>
         <value>Copie de disquettes uniquement : dernière piste physique à lire.</value>
     </data>
     <data name="Dump_heads_help" xml:space="preserve">
-        <value>Copie de disquettes uniquement : têtes à lire, 1 ou 2.</value>
+        <value>Copie de disquettes uniquement : têtes à lire, 1 ou 2. Par défaut, autant que de faces enregistrées sur le disque.</value>
     </data>
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>Copie de disquettes uniquement : révolutions à capturer de chaque piste, au moins 1 ; 3 ou plus trouvent les secteurs faibles.</value>
     </data>
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
-        <value>[red]Copie de disquettes : le lecteur doit être 0 ou 1, les têtes 1 ou 2, les révolutions de 1 à 50, et la première piste au plus tard la dernière, au plus 255.[/]</value>
+        <value>[red]Copie de disquettes : le lecteur doit être [teal]0[/] ou [teal]1[/], les têtes [teal]1[/] ou [teal]2[/] (ou laisser décider), les révolutions de [teal]1[/] à [teal]50[/], et la première piste au plus tard la dernière, au plus [teal]255[/].[/]</value>
     </data>
 </root>

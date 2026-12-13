@@ -150,6 +150,8 @@ public partial class Dump
     readonly        FloppyDumpOptions          _floppy;
     /// <summary>Whether the density line is driven high for a floppy dump, as the probe chose</summary>
     bool                                       _densityHigh;
+    /// <summary>Heads a floppy dump reads, as asked or as the probe found the disk recorded</summary>
+    byte                                       _heads;
     readonly        string                     _devicePath;
     readonly        uint                       _dimensions;
     readonly        bool                       _doResume;

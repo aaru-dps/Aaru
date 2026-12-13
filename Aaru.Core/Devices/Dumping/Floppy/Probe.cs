@@ -153,7 +153,7 @@ partial class Dump
 
             foreach(ushort track in tracks.Distinct())
             {
-                if(Sample(track, level, resolution) is not { } sample)
+                if(Sample(track, 0, level, resolution, out _) is not { } sample)
                 {
                     StoppingErrorMessage?.Invoke(string.Format(Localization.Core
                                                                            .No_index_on_track_0_of_head_1_no_disk_WithMarkup,
@@ -192,18 +192,46 @@ partial class Dump
             UpdateStatus?.Invoke(string.Format(Localization.Core.Recorded_in_0_at_1_kbps_WithMarkup,
                                                first.Family.ToString().ToUpperInvariant(), first.RateKbps));
 
+        _heads = _floppy.Heads > 0 ? _floppy.Heads : Sides(tracks, densityHigh, resolution);
+
         return true;
     }
 
-    /// <summary>A short read of a track on head 0, decoded to see what it holds</summary>
+    /// <summary>
+    ///     How many sides the disk is recorded on: the second head reads the same tracks, and the disk is single-sided
+    ///     only if it finds nothing recorded there. Anything recorded counts, even in an encoding not known.
+    /// </summary>
+    byte Sides(IEnumerable<ushort> tracks, bool densityHigh, ulong resolution)
+    {
+        foreach(ushort track in tracks.Distinct())
+        {
+            if(Sample(track, 1, densityHigh, resolution, out TrackContent content) is not { } sample) continue;
+
+            if(sample.Sectors == 0 && content == TrackContent.NoRecordedData) continue;
+
+            UpdateStatus?.Invoke(Localization.Core.Recorded_on_both_sides_WithMarkup);
+
+            return 2;
+        }
+
+        UpdateStatus?.Invoke(Localization.Core.Second_side_holds_nothing_dumping_one_WithMarkup);
+
+        return 1;
+    }
+
+    /// <summary>A short read of a track, decoded to see what it holds</summary>
     /// <param name="track">Track</param>
+    /// <param name="head">Head</param>
     /// <param name="densityHigh">Level the density line is at, for the log</param>
     /// <param name="resolution">Picoseconds per sample tick</param>
+    /// <param name="content">Whether anything is recorded on it</param>
     /// <returns>What it shows, <c>null</c> if no index pulse came: no disk</returns>
-    TrackSample? Sample(ushort track, bool densityHigh, ulong resolution)
+    TrackSample? Sample(ushort track, byte head, bool densityHigh, ulong resolution, out TrackContent content)
     {
+        content = TrackContent.Unclear;
+
         _board.Seek((byte)track, out _);
-        _board.Do(Command.Head, [0], out _);
+        _board.Do(Command.Head, [head], out _);
 
         // Overflows are retried: the probe needs the index pulses
         for(int attempt = 0; attempt < _floppy.Tries; attempt++)
@@ -239,9 +267,12 @@ partial class Dump
                                                                });
 
             AaruLogging.Debug(MODULE_NAME,
-                              "Probe track {0}, density {1}: {2:F1} rpm, {3} at {4:F0} ns, fit {5:P0}, {6} sectors",
-                              track, densityHigh, result.Statistics.Rpm, result.Statistics.Family,
-                              result.CellTime, result.Statistics.BandFit, result.Fields.Count);
+                              "Probe track {0} head {1}, density {2}: {3:F1} rpm, {4} at {5:F0} ns, fit {6:P0}, " +
+                              "{7} sectors, {8}",
+                              track, head, densityHigh, result.Statistics.Rpm, result.Statistics.Family,
+                              result.CellTime, result.Statistics.BandFit, result.Fields.Count, result.Signal.Content);
+
+            content = result.Signal.Content;
 
             return new TrackSample(result.Statistics.Rpm, result.CellTime, result.Statistics.BandFit,
                                    result.Fields.Count,

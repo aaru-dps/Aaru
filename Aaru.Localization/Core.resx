@@ -4076,4 +4076,10 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Recorded_in_0_at_1_kbps_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Recorded in [green]{0}[/] at [lime]{1:F0}[/] kbit/s.[/]</value>
     </data>
+    <data name="Recorded_on_both_sides_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Recorded on both sides.[/]</value>
+    </data>
+    <data name="Second_side_holds_nothing_dumping_one_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]The second side holds nothing recorded: dumping one side.[/]</value>
+    </data>
 </root>

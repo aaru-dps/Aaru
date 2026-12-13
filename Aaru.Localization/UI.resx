@@ -7050,12 +7050,12 @@ Do you want to continue?</value>
         <value>Floppy dumping only: last physical track to read.</value>
     </data>
     <data name="Dump_heads_help" xml:space="preserve">
-        <value>Floppy dumping only: heads to read, 1 or 2.</value>
+        <value>Floppy dumping only: heads to read, 1 or 2. By default, as many as the disk is recorded on.</value>
     </data>
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>Floppy dumping only: revolutions to capture of each track, at least 1; 3 or more find weak sectors.</value>
     </data>
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
-        <value>[red]Floppy dumping: the drive must be 0 or 1, the heads 1 or 2, the revolutions 1 to 50, and the first track no later than the last, at most 255.[/]</value>
+        <value>[red]Floppy dumping: the drive must be [teal]0[/] or [teal]1[/], the heads [teal]1[/] or [teal]2[/] (or left to decide), the revolutions [teal]1[/] to [teal]50[/], and the first track no later than the last, at most [teal]255[/].[/]</value>
     </data>
 </root>

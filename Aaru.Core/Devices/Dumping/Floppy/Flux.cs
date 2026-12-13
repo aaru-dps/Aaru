@@ -47,7 +47,7 @@ namespace Aaru.Core.Devices.Dumping;
 /// <param name="Unit">Drive, as the PC cable numbers them</param>
 /// <param name="FirstTrack">First physical track</param>
 /// <param name="LastTrack">Last physical track</param>
-/// <param name="Heads">Heads read, 1 or 2</param>
+/// <param name="Heads">Heads read, 1 or 2; 0 to read as many as the disk is recorded on</param>
 /// <param name="Revolutions">Revolutions captured of each track</param>
 /// <param name="Tries">Reads tried of a track whose flux came faster than the computer took it</param>
 public sealed record FloppyDumpOptions(
@@ -117,7 +117,7 @@ partial class Dump
 
         _dumpStopwatch.Restart();
 
-        int tracks = (_floppy.LastTrack - _floppy.FirstTrack + 1) * _floppy.Heads;
+        int tracks = (_floppy.LastTrack - _floppy.FirstTrack + 1) * _heads;
         int done   = 0;
 
         InitProgress?.Invoke();
@@ -132,7 +132,7 @@ partial class Dump
                 break;
             }
 
-            for(byte head = 0; head < _floppy.Heads && !_aborted; head++)
+            for(byte head = 0; head < _heads && !_aborted; head++)
             {
                 UpdateProgress?.Invoke(string.Format(Localization.Core.Reading_track_0_of_head_1_WithMarkup, track, head),
                                        done++,

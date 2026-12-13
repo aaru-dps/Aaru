@@ -4076,4 +4076,10 @@
     <data name="Recorded_in_0_at_1_kbps_WithMarkup" xml:space="preserve">
         <value>[slateblue1][green]{0}[/] で [lime]{1:F0}[/] kbit/s で記録されています。[/]</value>
     </data>
+    <data name="Recorded_on_both_sides_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]両面に記録されています。[/]</value>
+    </data>
+    <data name="Second_side_holds_nothing_dumping_one_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]2 面目には何も記録されていません。片面をダンプします。[/]</value>
+    </data>
 </root>

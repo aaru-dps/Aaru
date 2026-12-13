@@ -8008,5 +8008,17 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Recorded_in_0_at_1_kbps_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string Recorded_on_both_sides_WithMarkup {
+            get {
+                return ResourceManager.GetString("Recorded_on_both_sides_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Second_side_holds_nothing_dumping_one_WithMarkup {
+            get {
+                return ResourceManager.GetString("Second_side_holds_nothing_dumping_one_WithMarkup", resourceCulture);
+            }
+        }
     }
 }

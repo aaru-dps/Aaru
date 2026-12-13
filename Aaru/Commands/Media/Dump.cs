@@ -761,7 +761,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
     static int DumpFloppy(Board board, Settings settings, Dictionary<string, string> options)
     {
         if(settings.Drive is < 0 or > 1                 ||
-           settings.Heads is < 1 or > 2                 ||
+           settings.Heads is < 0 or > 2                 ||
            settings.Revolutions is < 1 or > MAX_REVOLUTIONS ||
            settings.FirstTrack < 0                      ||
            settings.FirstTrack > settings.LastTrack     ||
@@ -1125,7 +1125,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         [CommandOption("--last-track")]
         public int LastTrack { get; init; }
         [LocalizedDescription(nameof(UI.Dump_heads_help))]
-        [DefaultValue(2)]
+        [DefaultValue(0)]
         [CommandOption("--heads")]
         public int Heads { get; init; }
         [LocalizedDescription(nameof(UI.Dump_revolutions_help))]

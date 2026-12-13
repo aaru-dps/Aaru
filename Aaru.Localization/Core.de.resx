@@ -4076,4 +4076,10 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Recorded_in_0_at_1_kbps_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Aufgezeichnet in [green]{0}[/] mit [lime]{1:F0}[/] kbit/s.[/]</value>
     </data>
+    <data name="Recorded_on_both_sides_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Auf beiden Seiten aufgezeichnet.[/]</value>
+    </data>
+    <data name="Second_side_holds_nothing_dumping_one_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Die zweite Seite enthält keine Aufzeichnung: Es wird eine Seite gesichert.[/]</value>
+    </data>
 </root>

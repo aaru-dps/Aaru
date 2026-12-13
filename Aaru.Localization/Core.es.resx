@@ -3917,4 +3917,10 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Recorded_in_0_at_1_kbps_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Grabado en [green]{0}[/] a [lime]{1:F0}[/] kbit/s.[/]</value>
     </data>
+    <data name="Recorded_on_both_sides_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Grabado por ambas caras.[/]</value>
+    </data>
+    <data name="Second_side_holds_nothing_dumping_one_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]La segunda cara no tiene nada grabado: se vuelca una cara.[/]</value>
+    </data>
 </root>
