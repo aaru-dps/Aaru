@@ -100,6 +100,52 @@ public sealed class FloppyLayout
     /// <summary>True if any address has more than one instance</summary>
     public bool HasTwins { get; private set; }
 
+    /// <summary>
+    ///     The media type known by the layout's geometry, sector size and encoding, once completed: the encoding most
+    ///     tracks holding sectors are in, and the sectors per track on average when the user mappings differ in them,
+    ///     as zoned disks do. Of the media types with that geometry, only those of the drive's size are kept when it is
+    ///     known.
+    /// </summary>
+    /// <param name="driveType">Size of the drive the disk was read in, if known</param>
+    /// <returns>The media type, <see cref="MediaType.Unknown" /> if none of that size has that geometry</returns>
+    public MediaType GuessMediaType(FloppyDriveType driveType = FloppyDriveType.Unknown)
+    {
+        if(!_completed || Geometry.sectorsPerTrack == 0 || Geometry.cylinders == 0 || Geometry.heads == 0)
+            return MediaType.Unknown;
+
+        FloppyEncoding encoding = _sorted.Where(static t => t.Info.SectorCount > 0)
+                                         .GroupBy(static t => t.Info.Encoding)
+                                         .OrderByDescending(static g => g.Count())
+                                         .Select(static g => g.Key)
+                                         .FirstOrDefault();
+
+        MediaEncoding mediaEncoding = encoding switch
+                                      {
+                                          FloppyEncoding.Fm or FloppyEncoding.EmuFm             => MediaEncoding.FM,
+                                          FloppyEncoding.Mfm or FloppyEncoding.AmigaMfm         => MediaEncoding.MFM,
+                                          FloppyEncoding.M2fmIntel or FloppyEncoding.M2fmDec    => MediaEncoding.M2FM,
+                                          FloppyEncoding.AppleGcr53 or FloppyEncoding.AppleGcr62 or
+                                              FloppyEncoding.SonyGcr => MediaEncoding.AppleGCR,
+                                          FloppyEncoding.CommodoreGcr => MediaEncoding.CommodoreGCR,
+                                          _                           => MediaEncoding.Unknown
+                                      };
+
+        if(mediaEncoding == MediaEncoding.Unknown) return MediaType.Unknown;
+
+        bool variable = _mappings.Where(static m => m.Region == FloppyMappingRegion.User)
+                                 .Select(static m => m.SectorsPerTrack)
+                                 .Distinct()
+                                 .Count() > 1;
+
+        ushort sectorsPerTrack = variable
+                                     ? (ushort)(UserSectors / ((ulong)Geometry.cylinders * Geometry.heads))
+                                     : Geometry.sectorsPerTrack;
+
+        return CommonTypes.Geometry.GetMediaTypes((Geometry.cylinders, Geometry.heads, sectorsPerTrack, SectorSize,
+                                                   mediaEncoding, variable))
+                          .FirstOrDefault(type => driveType.Fits(type));
+    }
+
 #region Building
 
     /// <summary>Adds a track, or updates its information if it was added already.</summary>

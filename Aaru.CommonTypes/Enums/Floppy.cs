@@ -37,6 +37,7 @@
 // ****************************************************************************/
 
 using System;
+using Aaru.CommonTypes.AaruMetadata;
 using Aaru.Localization;
 
 namespace Aaru.CommonTypes.Enums;
@@ -233,6 +234,34 @@ public static class FloppyDriveTypeExtensions
                                                                    FloppyDriveType.EightInch           => "8",
                                                                    _                                   => ""
                                                                };
+
+    /// <summary>Height of the disks of the sizes known by it, in millimetres, as standards give it</summary>
+    static double? Height(FloppyDriveType type) => type switch
+                                                   {
+                                                       FloppyDriveType.ThreeAndHalfInch   => 94,
+                                                       FloppyDriveType.FiveAndQuarterInch => 133.3,
+                                                       FloppyDriveType.EightInch          => 203.2,
+                                                       _                                  => null
+                                                   };
+
+    /// <summary>
+    ///     Whether a drive of this size can read disks of a media type: by the disk's height when it is known. A drive
+    ///     of unknown size reads any, and one of a size with no known height any that is not 3.5", 5.25" or 8".
+    /// </summary>
+    /// <param name="type">Drive type</param>
+    /// <param name="mediaType">Media type</param>
+    /// <returns><c>true</c> if the disk fits the drive</returns>
+    public static bool Fits(this FloppyDriveType type, MediaType mediaType)
+    {
+        if(type == FloppyDriveType.Unknown) return true;
+
+        double? mediaHeight = Dimensions.FromMediaType(mediaType)?.Height;
+
+        if(Height(type) is { } height) return mediaHeight is { } h && Math.Abs(h - height) < 1;
+
+        // Sizes with no known height: anything but the sizes that have one
+        return mediaHeight is not (94 or 133.3 or 203.2);
+    }
 }
 
 /// <summary>Helpers of <see cref="FloppyEncoding" /></summary>

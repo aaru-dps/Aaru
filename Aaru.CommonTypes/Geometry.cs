@@ -36,6 +36,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Aaru.CommonTypes;
@@ -250,6 +251,54 @@ public static class Geometry
             (84, 2, 10, 512, MediaEncoding.MFM, MediaType.Unknown) // Amstrad PCW Joyce
         ];
 
+    /// <summary>
+    ///     Media types with the geometry of one in <see cref="KnownGeometries" /> on disks of another size: only the
+    ///     size of the drive tells them apart, so <see cref="GetMediaType" /> never gives them
+    /// </summary>
+    public static readonly (ushort cylinders, byte heads, ushort sectorsPerTrack, uint bytesPerSector, MediaEncoding
+        encoding, bool variableSectorsPerTrack, MediaType type)[] OtherSizeGeometries =
+        [
+            (77, 2, 8, 1024, MediaEncoding.MFM, false, MediaType.NEC_35_HD_8), // NEC 2HD, as NEC_525_HD
+            (80, 2, 15, 512, MediaEncoding.MFM, false, MediaType.NEC_35_HD_15) // 1.2 MB, as DOS_525_HD
+        ];
+
+    /// <summary>
+    ///     Gets every media type known by a given geometry, the most usual first, those of disks of other sizes with
+    ///     the same geometry included
+    /// </summary>
+    /// <param name="geometry">Geometry</param>
+    /// <returns>Media types</returns>
+    public static IEnumerable<MediaType> GetMediaTypes(
+        (ushort cylinders, byte heads, ushort sectorsPerTrack, uint bytesPerSector, MediaEncoding encoding, bool
+            variableSectorsPerTrack) geometry) => (from geom in KnownGeometries
+                                                   where geom.cylinders       == geometry.cylinders       &&
+                                                         geom.heads           == geometry.heads           &&
+                                                         geom.sectorsPerTrack == geometry.sectorsPerTrack &&
+                                                         geom.bytesPerSector  == geometry.bytesPerSector  &&
+                                                         geom.encoding        == geometry.encoding        &&
+                                                         geom.variableSectorsPerTrack ==
+                                                         geometry.variableSectorsPerTrack
+                                                   select geom.type).
+                                                  Concat(from geom in OtherSizeGeometries
+                                                         where geom.cylinders       == geometry.cylinders       &&
+                                                               geom.heads           == geometry.heads           &&
+                                                               geom.sectorsPerTrack == geometry.sectorsPerTrack &&
+                                                               geom.bytesPerSector  == geometry.bytesPerSector  &&
+                                                               geom.encoding        == geometry.encoding        &&
+                                                               geom.variableSectorsPerTrack ==
+                                                               geometry.variableSectorsPerTrack
+                                                         select geom.type).
+                                                  Concat(from layout in KnownFloppyLayouts
+                                                         where layout.cylinders       == geometry.cylinders       &&
+                                                               layout.heads           == geometry.heads           &&
+                                                               layout.sectorsPerTrack == geometry.sectorsPerTrack &&
+                                                               layout.bytesPerSector  == geometry.bytesPerSector  &&
+                                                               layout.encoding        == geometry.encoding        &&
+                                                               !geometry.variableSectorsPerTrack                  &&
+                                                               layout.type != MediaType.Unknown
+                                                         select layout.type).
+                                                  Distinct();
+
     /// <summary>Gets the media type for a given geometry</summary>
     /// <param name="geometry">Geometry</param>
     /// <returns>Media type</returns>
@@ -280,5 +329,6 @@ public static class Geometry
     /// <returns>Geometry</returns>
     public static (ushort cylinders, byte heads, ushort sectorsPerTrack, uint bytesPerSector, MediaEncoding encoding,
         bool variableSectorsPerTrack, MediaType type) GetGeometry(MediaType mediaType) =>
-        (from geom in KnownGeometries where geom.type == mediaType select geom).FirstOrDefault();
+        (from geom in KnownGeometries.Concat(OtherSizeGeometries) where geom.type == mediaType select geom)
+       .FirstOrDefault();
 }
