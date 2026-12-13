@@ -1,0 +1,188 @@
+﻿// /***************************************************************************
+// Aaru Data Preservation Suite
+// ----------------------------------------------------------------------------
+//
+// Filename       : SamBa.cs
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : KryoFlux boards.
+//
+// --[ Description ] ----------------------------------------------------------
+//
+//     Uploads Ma'at through the SAM-BA boot ROM of a KryoFlux board.
+//
+// --[ License ] --------------------------------------------------------------
+//
+//     This library is free software; you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as
+//     published by the Free Software Foundation; either version 2.1 of the
+//     License, or (at your option) any later version.
+//
+//     This library is distributed in the hope that it will be useful, but
+//     WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+//     Lesser General Public License for more details.
+//
+//     You should have received a copy of the GNU Lesser General Public
+//     License along with this library; if not, see <http://www.gnu.org/licenses/>.
+//
+// ----------------------------------------------------------------------------
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+
+using System;
+using System.Linq;
+using System.Text;
+using Aaru.CommonTypes.Enums;
+using Aaru.Devices.Serial;
+
+namespace Aaru.Devices.KryoFlux;
+
+/// <summary>
+///     The SAM-BA boot ROM of a KryoFlux board, through its serial port: Ma'at is written into the board's RAM, read
+///     back and started. The flash is never written (plan §3.6; Ma'at spec 07-host-upload.md).
+/// </summary>
+public static class SamBa
+{
+    /// <summary>Where Ma'at is loaded and starts</summary>
+    const uint LOAD_ADDRESS = 0x00202000;
+
+    /// <summary>Longest wait for SAM-BA, in milliseconds</summary>
+    const int TIMEOUT = 2000;
+
+    /// <summary>Uploads tried before giving up</summary>
+    const int TRIES = 3;
+
+    /// <summary>Uploads an image into the board's RAM, checks it and starts it</summary>
+    /// <param name="path">Serial port of the board in its boot ROM</param>
+    /// <param name="image">Image to upload</param>
+    /// <param name="version">Version the boot ROM reports</param>
+    /// <returns>
+    ///     Error number: <see cref="ErrorNumber.InOutError" /> if the boot ROM does not answer, or the image does not
+    ///     read back right after every try
+    /// </returns>
+    public static ErrorNumber Upload(string path, byte[] image, out string version)
+    {
+        version = null;
+
+        ErrorNumber errno = SerialPorts.Open(path, out ISerialPort port);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        using(port)
+        {
+            port.DiscardInput();
+
+            // Binary mode, which answers with an empty line, then the boot ROM's version
+            errno = Command(port, "N#");
+
+            if(errno == ErrorNumber.NoError) errno = ReadLine(port, out _);
+
+            if(errno == ErrorNumber.NoError) errno = Command(port, "V#");
+
+            if(errno == ErrorNumber.NoError) errno = ReadLine(port, out version);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            bool loaded = false;
+
+            for(int attempt = 0; attempt < TRIES && !loaded; attempt++)
+            {
+                errno = Command(port, $"S{LOAD_ADDRESS:X8},{image.Length:X8}#");
+
+                if(errno == ErrorNumber.NoError) errno = port.Write(image, 0, image.Length, TIMEOUT);
+
+                if(errno != ErrorNumber.NoError) return errno;
+
+                errno = ReadBack(port, LOAD_ADDRESS, image.Length, out byte[] back);
+
+                if(errno != ErrorNumber.NoError) return errno;
+
+                loaded = back.SequenceEqual(image);
+            }
+
+            if(!loaded) return ErrorNumber.InOutError;
+
+            // The boot ROM leaves the bus, and Ma'at comes on it as a device of its own
+            return Command(port, $"G{LOAD_ADDRESS:X8}#");
+        }
+    }
+
+    static ErrorNumber Command(ISerialPort port, string command)
+    {
+        byte[] bytes = Encoding.ASCII.GetBytes(command);
+
+        return port.Write(bytes, 0, bytes.Length, TIMEOUT);
+    }
+
+    /// <summary>Reads up to the boot ROM's line ending, "\n\r"</summary>
+    static ErrorNumber ReadLine(ISerialPort port, out string line)
+    {
+        line = null;
+
+        StringBuilder text = new();
+        byte[]        one  = new byte[1];
+
+        while(text.Length < 256)
+        {
+            ErrorNumber errno = port.Read(one, 0, 1, TIMEOUT, out int read);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            if(read == 0) return ErrorNumber.InOutError;
+
+            if(one[0] == '\r' && text.Length > 0 && text[^1] == '\n')
+            {
+                line = text.ToString(0, text.Length - 1);
+
+                return ErrorNumber.NoError;
+            }
+
+            text.Append((char)one[0]);
+        }
+
+        return ErrorNumber.InOutError;
+    }
+
+    /// <summary>Reads memory of the board back</summary>
+    static ErrorNumber ReadBack(ISerialPort port, uint address, int length, out byte[] data)
+    {
+        data = new byte[length];
+
+        int offset = 0;
+
+        // The boot ROM mishandles reads whose size is a power of two above 32 bytes: the first byte is read alone
+        if(length > 32 && (length & length - 1) == 0)
+        {
+            ErrorNumber first = Read(port, address, data, 0, 1);
+
+            if(first != ErrorNumber.NoError) return first;
+
+            offset = 1;
+        }
+
+        return Read(port, address + (uint)offset, data, offset, length - offset);
+    }
+
+    static ErrorNumber Read(ISerialPort port, uint address, byte[] data, int offset, int length)
+    {
+        ErrorNumber errno = Command(port, $"R{address:X8},{length:X8}#");
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        int done = 0;
+
+        while(done < length)
+        {
+            errno = port.Read(data, offset + done, length - done, TIMEOUT, out int read);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            if(read == 0) return ErrorNumber.InOutError;
+
+            done += read;
+        }
+
+        return ErrorNumber.NoError;
+    }
+}
