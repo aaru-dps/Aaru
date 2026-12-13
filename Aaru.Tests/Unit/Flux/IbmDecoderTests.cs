@@ -237,6 +237,46 @@ public class IbmDecoderTests
         }
     }
 
+    [TestCase(0u)]
+    [TestCase(1u)]
+    public void Track_storing_every_cell_twice_decodes(uint phase)
+    {
+        (byte[] bits, uint length, int[] ids) = Track(false, 50_000);
+
+        // Each cell stored as two, as HFE stores FM: the first copy carries the transition, from the phase given
+        uint   doubled = length * 2 + phase;
+        byte[] twice   = new byte[(doubled + 7) / 8];
+
+        for(uint i = 0; i < length; i++)
+        {
+            if((bits[i / 8] & 0x80 >> (int)(i % 8)) == 0) continue;
+
+            uint to = 2 * i + phase;
+            twice[to / 8] |= (byte)(0x80 >> (int)(to % 8));
+        }
+
+        BitstreamInfo info = new()
+        {
+            BitLength       = doubled,
+            NominalCellTime = 2_000_000UL,
+            Encoding        = FloppyEncoding.Fm
+        };
+
+        new IbmFmDecoder().Decode(info, twice, [0], null, out FloppyTrackInfo track, out FloppySectorInfo[] sectors,
+                                  out byte[] data)
+                          .Should()
+                          .Be(ErrorNumber.NoError);
+
+        track.DataRateKbps.Should().Be(125);
+        sectors.Select(static s => (int)s.IdSector).Should().Equal(1, 2, 3, 4, 5, 6, 7, 8, 9);
+
+        for(int s = 0; s < 9; s++)
+        {
+            sectors[s].BitOffset.Should().Be((uint)ids[s] * 2 + phase);
+            data.AsSpan((int)sectors[s].Offset, 256).ToArray().Should().Equal(Data(s + 1, 256));
+        }
+    }
+
     [Test]
     public void Track_without_marks_has_no_data()
     {

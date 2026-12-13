@@ -32,6 +32,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
@@ -73,6 +74,69 @@ public abstract class IbmDecoder : IRecoverableDecoder
     /// <inheritdoc />
     public ErrorNumber Decode(BitstreamInfo info, byte[] bits, uint[] indexOffsets, byte[] weakMask,
                              out FloppyTrackInfo track, out FloppySectorInfo[] sectors, out byte[] data)
+    {
+        ErrorNumber errno = DecodeCells(info, bits, indexOffsets, weakMask, out track, out sectors, out data);
+
+        if(errno != ErrorNumber.NoData || info.BitLength < 2) return errno;
+
+        // A track may store every cell twice, as HFE does with FM: read every other cell, in either phase, and place
+        // what is found on the cells as stored
+        int best = 0;
+
+        for(uint phase = 0; phase < 2; phase++)
+        {
+            uint   length = (info.BitLength - phase) / 2;
+            byte[] halved = Halve(bits, length, phase);
+
+            BitstreamInfo half = info;
+            half.BitLength       = length;
+            half.NominalCellTime = info.NominalCellTime * 2;
+
+            if(DecodeCells(half, halved, indexOffsets?.Select(static o => o / 2).ToArray(),
+                           weakMask is null ? null : Halve(weakMask, length, phase), out FloppyTrackInfo halfTrack,
+                           out FloppySectorInfo[] halfSectors, out byte[] halfData) !=
+               ErrorNumber.NoError)
+                continue;
+
+            int good = halfSectors.Count(static s => s.Status == SectorStatus.Dumped);
+
+            if(good <= best && sectors.Length > 0) continue;
+
+            for(int s = 0; s < halfSectors.Length; s++)
+            {
+                halfSectors[s].BitOffset     = halfSectors[s].BitOffset     * 2 + phase;
+                halfSectors[s].DataBitOffset = halfSectors[s].DataBitOffset * 2 + phase;
+            }
+
+            best     = good;
+            track    = halfTrack;
+            sectors  = halfSectors;
+            data     = halfData;
+            errno    = ErrorNumber.NoError;
+        }
+
+        return errno;
+    }
+
+    /// <summary>Every other cell, from the phase given</summary>
+    static byte[] Halve(byte[] bits, uint length, uint phase)
+    {
+        byte[] halved = new byte[(length + 7) / 8];
+
+        for(uint i = 0; i < length; i++)
+        {
+            uint from = 2 * i + phase;
+
+            if(from / 8 < bits.Length && (bits[from / 8] & 0x80 >> (int)(from % 8)) != 0)
+                halved[i / 8] |= (byte)(0x80 >> (int)(i % 8));
+        }
+
+        return halved;
+    }
+
+    /// <summary>Decodes the track from its cells as they are stored</summary>
+    ErrorNumber DecodeCells(BitstreamInfo info, byte[] bits, uint[] indexOffsets, byte[] weakMask,
+                            out FloppyTrackInfo track, out FloppySectorInfo[] sectors, out byte[] data)
     {
         track   = default(FloppyTrackInfo);
         sectors = [];
