@@ -72,13 +72,21 @@ public class KryoFluxTests
     ///     A track of 100 transitions of 48 sample clocks, index pulses 5 clocks into the transitions after the 10th
     ///     and the 60th, and the given end
     /// </summary>
-    string Track(uint endPosition, uint endResult, uint secondIndexCounter = 1300)
+    /// <param name="kfInfo">
+    ///     Starts with the KryoFlux information, as DTC writes; else with the stream information, as HxC does
+    /// </param>
+    string Track(uint endPosition, uint endResult, uint secondIndexCounter = 1300, bool kfInfo = true)
     {
         List<byte> stream = [];
 
-        Oob(stream, 0x04,
-            Encoding.ASCII.GetBytes("name=KryoFlux DiskSystem, version=3.00s, date=Mar 27 2018, time=18:25:55, " +
-                                    "hwid=1, hwrv=1, sck=24027428.5714285, ick=3003428.5714285625\0"));
+        if(kfInfo)
+        {
+            Oob(stream, 0x04,
+                Encoding.ASCII.GetBytes("name=KryoFlux DiskSystem, version=3.00s, date=Mar 27 2018, time=18:25:55, " +
+                                        "hwid=1, hwrv=1, sck=24027428.5714285, ick=3003428.5714285625\0"));
+        }
+        else
+            Oob(stream, 0x01, Words(0, 0));
 
         for(uint i = 0; i < 100; i++)
         {
@@ -198,6 +206,19 @@ public class KryoFluxTests
 
         image.DamagedCaptures.Should().BeEmpty();
         image.DumpHardware.Should().ContainSingle().Which.Firmware.Should().StartWith("KryoFlux DiskSystem 3.00s");
+    }
+
+    /// <summary>
+    ///     Streams other tools write, such as HxC's, start with the stream information, not the KryoFlux one
+    /// </summary>
+    [Test]
+    public void Stream_starting_with_stream_information_opens()
+    {
+        string   path  = Track(100, 0, kfInfo: false);
+        KryoFlux image = Open(path);
+
+        image.ReadFluxCapture(0, 0, 0, 0, out _, out _, out _, out byte[] data).Should().Be(ErrorNumber.NoError);
+        FluxCodec.Decode(data).Should().HaveCount(100);
     }
 
     [Test]

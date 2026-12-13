@@ -69,12 +69,7 @@ public sealed partial class KryoFlux
 
         OobBlock footer = Marshal.ByteArrayToStructureLittleEndian<OobBlock>(hdr);
 
-        if(header.blockId   != BlockIds.Oob    ||
-           header.blockType != OobTypes.KFInfo ||
-           footer.blockId   != BlockIds.Oob    ||
-           footer.blockType != OobTypes.EOF    ||
-           footer.length    != 0x0D0D)
-            return ErrorNumber.InvalidArgument;
+        if(!IsStream(header, footer)) return ErrorNumber.InvalidArgument;
 
         _tracks        = new SortedDictionary<byte, IFilter>();
         _trackCaptures = [];

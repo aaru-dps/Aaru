@@ -39,6 +39,16 @@ namespace Aaru.Images;
 public sealed partial class KryoFlux
 {
     /// <summary>
+    ///     Whether a file is a KryoFlux stream: it starts with an out-of-band block of a type the format defines and ends
+    ///     with the end of file block. DTC starts with the KryoFlux information, others (HxC) with the stream
+    ///     information.
+    /// </summary>
+    static bool IsStream(OobBlock header, OobBlock footer) =>
+        header.blockId == BlockIds.Oob                                                                   &&
+        header.blockType is OobTypes.StreamInfo or OobTypes.Index or OobTypes.StreamEnd or OobTypes.KFInfo &&
+        footer is { blockId: BlockIds.Oob, blockType: OobTypes.EOF, length: 0x0D0D };
+
+    /// <summary>
     ///     Converts a uint32 cell value to Aaru's flux representation format.
     ///     Format: byte array where 255 = overflow, remainder = value
     /// </summary>
