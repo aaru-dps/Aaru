@@ -264,15 +264,6 @@ public static class TrackRecovery
         public double     Sigma;
     }
 
-    /// <summary>Family of the encodings a decoder reads</summary>
-    static EncodingFamily FamilyOf(IRecoverableDecoder decoder) => decoder.Encodings.FirstOrDefault() switch
-    {
-        FloppyEncoding.Fm or FloppyEncoding.EmuFm => EncodingFamily.Fm,
-        FloppyEncoding.Mfm or FloppyEncoding.AmigaMfm or FloppyEncoding.M2fmDec or FloppyEncoding.M2fmIntel =>
-            EncodingFamily.Mfm,
-        _ => EncodingFamily.Gcr
-    };
-
     /// <summary>Recovers a track</summary>
     /// <param name="revolutions">Revolutions of every capture of the track</param>
     /// <param name="decoders">Format decoders to try</param>
@@ -329,7 +320,7 @@ public static class TrackRecovery
 
         foreach(FamilyHypothesis hypothesis in decoder is null ? statistics.Hypotheses.Take(6) : [])
         {
-            foreach(IRecoverableDecoder candidate in decoders.Where(d => FamilyOf(d) == hypothesis.Family))
+            foreach(IRecoverableDecoder candidate in decoders.Where(d => d.Code.Family == hypothesis.Family))
             {
                 long score = 0;
                 int  marks = 0;
@@ -354,7 +345,7 @@ public static class TrackRecovery
 
         if(decoder is null) return Undecoded(statistics, SignalDetector.WithFields(Examined(), bestMarks), revolutions);
 
-        CellCode      code     = CellCode.For(FamilyOf(decoder));
+        CellCode      code     = decoder.Code;
         List<Attempt> attempts = [];
 
         // A read of a revolution: the intervals its cells were decided on, and those that place them in time, which add

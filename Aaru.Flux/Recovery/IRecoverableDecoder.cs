@@ -80,6 +80,9 @@ public interface IRecoverableDecoder : IBitstreamDecoder
     /// <summary>How much the format's check can be trusted</summary>
     CheckStrength Strength { get; }
 
+    /// <summary>The code of the cells the format is recorded in</summary>
+    CellCode Code { get; }
+
     /// <summary>Data fields of a revolution, in the order they are on the track</summary>
     /// <param name="bits">Cells, most significant bit first, from the index</param>
     /// <param name="length">Number of cells of the revolution</param>

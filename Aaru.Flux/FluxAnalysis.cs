@@ -33,6 +33,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Aaru.Flux.Recovery;
 
 namespace Aaru.Flux;
 
@@ -189,12 +190,6 @@ public static class FluxAnalysis
         return peaks.ToArray();
     }
 
-    /// <summary>Runs of each family, in cells</summary>
-    static readonly (EncodingFamily family, int[] runs)[] _families =
-    [
-        (EncodingFamily.Fm, [1, 2]), (EncodingFamily.Mfm, [2, 3, 4]), (EncodingFamily.Gcr, [1, 2, 3])
-    ];
-
     /// <summary>Within this share of a cell of a whole run, an interval fits it: peak shift on damaged or dense media
     /// moves long runs a quarter of a cell and more</summary>
     const double TOLERANCE = 0.3;
@@ -220,8 +215,11 @@ public static class FluxAnalysis
 
         if(total == 0) return [];
 
-        foreach((EncodingFamily family, int[] runs) in _families)
+        foreach(CellCode code in CellCode.All)
         {
+            EncodingFamily family = code.Family;
+            int[]          runs   = code.Classes;
+
             foreach(IntervalPeak peak in peaks)
             {
                 foreach(int run in runs)

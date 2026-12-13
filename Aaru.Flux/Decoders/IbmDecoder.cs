@@ -252,6 +252,9 @@ public abstract class IbmDecoder : IRecoverableDecoder
     public CheckStrength Strength => CheckStrength.Crc16;
 
     /// <inheritdoc />
+    public abstract CellCode Code { get; }
+
+    /// <inheritdoc />
     public RecoverableField[] Fields(byte[] bits, uint length, long available = 0)
     {
         // A revolution of no cells, such as a track with no flux at all, holds no fields
@@ -427,6 +430,9 @@ public sealed class IbmMfmDecoder : IbmDecoder
     public override FloppyEncoding[] Encodings => [FloppyEncoding.Mfm];
 
     /// <inheritdoc />
+    public override CellCode Code => CellCode.Mfm;
+
+    /// <inheritdoc />
     protected override FloppyEncoding Encoding => FloppyEncoding.Mfm;
 
     /// <inheritdoc />
@@ -464,6 +470,9 @@ public sealed class IbmFmDecoder : IbmDecoder
 {
     /// <inheritdoc />
     public override FloppyEncoding[] Encodings => [FloppyEncoding.Fm];
+
+    /// <inheritdoc />
+    public override CellCode Code => CellCode.Fm;
 
     /// <inheritdoc />
     protected override FloppyEncoding Encoding => FloppyEncoding.Fm;

@@ -71,6 +71,9 @@ public sealed class AmigaDecoder : IRecoverableDecoder
     public CheckStrength Strength => CheckStrength.Xor32;
 
     /// <inheritdoc />
+    public CellCode Code => CellCode.Mfm;
+
+    /// <inheritdoc />
     public (int Offset, int Length) DataRange(RecoverableField field) => (DATA_OFFSET, DATA_BYTES);
 
     /// <inheritdoc />

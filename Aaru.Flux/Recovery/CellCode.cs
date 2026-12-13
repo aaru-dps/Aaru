@@ -36,21 +36,26 @@ using System.Linq;
 namespace Aaru.Flux.Recovery;
 
 /// <summary>
-///     What the recovery decoders need to know of an encoding: the cells an interval between two transitions may span,
-///     and the ones that are rare but real, as at write splices and in protections
+///     What the engine needs to know of an encoding, the part of its description that is the code of its cells: the
+///     family it belongs to, the cells an interval between two transitions may span, and the ones that are rare but
+///     real, as at write splices and in protections. Each format decoder names its own (recovery design §6.1).
 /// </summary>
+/// <param name="Family">Family of encodings the code belongs to, as the histogram of intervals tells it</param>
 /// <param name="Classes">Run lengths of the code, in cells</param>
 /// <param name="Violations">Run lengths outside the code that tracks still have, tried with a penalty</param>
-public sealed record CellCode(int[] Classes, int[] Violations)
+public sealed record CellCode(EncodingFamily Family, int[] Classes, int[] Violations)
 {
     /// <summary>MFM: 2, 3 or 4 cells between transitions</summary>
-    public static readonly CellCode Mfm = new([2, 3, 4], [1, 5, 6]);
+    public static readonly CellCode Mfm = new(EncodingFamily.Mfm, [2, 3, 4], [1, 5, 6]);
 
     /// <summary>FM: 1 or 2 cells</summary>
-    public static readonly CellCode Fm = new([1, 2], [3]);
+    public static readonly CellCode Fm = new(EncodingFamily.Fm, [1, 2], [3]);
 
     /// <summary>GCR with at most two zeros in a row: 1, 2 or 3 cells</summary>
-    public static readonly CellCode Gcr = new([1, 2, 3], [4]);
+    public static readonly CellCode Gcr = new(EncodingFamily.Gcr, [1, 2, 3], [4]);
+
+    /// <summary>Every code, in the order the analysis tries their families</summary>
+    public static readonly CellCode[] All = [Fm, Mfm, Gcr];
 
     /// <summary>Shortest run of the code</summary>
     public int Shortest => Classes.Min();
@@ -62,12 +67,4 @@ public sealed record CellCode(int[] Classes, int[] Violations)
     public int ClassOf(int cells) => Array.IndexOf(Classes, Math.Clamp(cells, Shortest, Longest)) is var i && i >= 0
                                          ? i
                                          : Array.IndexOf(Classes, Classes.OrderBy(c => Math.Abs(c - cells)).First());
-
-    /// <summary>The code of an encoding family</summary>
-    public static CellCode For(EncodingFamily family) => family switch
-                                                         {
-                                                             EncodingFamily.Fm  => Fm,
-                                                             EncodingFamily.Gcr => Gcr,
-                                                             _                  => Mfm
-                                                         };
 }
