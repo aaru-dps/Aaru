@@ -529,8 +529,6 @@ public sealed class IbmFmDecoder : IbmDecoder
         return (ushort)word;
     }
 
-    /// <summary>The clock cells of a byte's 16</summary>
-    const uint CLOCK_CELLS = 0xAAAA;
 
     static readonly ushort _idMark      = Cells(ID_MARK, 0xC7);
     static readonly ushort _dataMark    = Cells(DATA_MARK, 0xC7);
@@ -544,7 +542,7 @@ public sealed class IbmFmDecoder : IbmDecoder
     /// <inheritdoc />
     protected override IEnumerable<(long sync, long mark, byte value, byte[] crcPrefix)> FindMarks(Flux.Decoders.Cells cells)
     {
-        // The last 32 cells read: a byte with every clock cell, then the mark
+        // The last 16 cells read: the mark
         long end      = cells.Length + (16384 + 64) * 16L;
         uint register = 0;
         long skipTo   = 0;
@@ -558,11 +556,9 @@ public sealed class IbmFmDecoder : IbmDecoder
 
             if(start < skipTo || start < 0) continue;
 
-            // Random data looks like a mark now and then, when its data cells are read as clock cells; a mark after a
-            // byte with every clock cell does not happen by chance. That byte need not be a sync byte: TRS-80 tracks
-            // have some ones between the sync bytes and the mark.
-            if((register >> 16 & CLOCK_CELLS) != CLOCK_CELLS) continue;
-
+            // Only a mark misses clock cells: in FM data every clock cell is set, and data read out of phase reads FF,
+            // so the mark alone tells it, as Western Digital controllers take it. Nothing is asked of the bytes before:
+            // TRS-80 tracks have ones, or a byte that slipped a cell, between the sync bytes and the mark.
             ushort word = (ushort)register;
             byte   mark;
 
