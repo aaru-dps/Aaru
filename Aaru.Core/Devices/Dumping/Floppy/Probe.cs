@@ -281,8 +281,7 @@ partial class Dump
         // Overflows are retried: the probe needs the index pulses
         for(int attempt = 0; attempt < _floppy.Tries; attempt++)
         {
-            if(_board.ReadFlux(0, PROBE_REVOLUTIONS + 1, out List<uint> flux, out List<ulong> indexes,
-                               out Ack status) !=
+            if(ReadFlux(PROBE_REVOLUTIONS + 1, out List<uint> flux, out List<ulong> indexes, out Ack status) !=
                ErrorNumber.NoError)
                 return null;
 

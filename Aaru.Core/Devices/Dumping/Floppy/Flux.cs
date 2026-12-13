@@ -86,6 +86,8 @@ partial class Dump
             return;
         }
 
+        _packable = _board.GetMaatExtensions(out MaatExtensions extensions) && (extensions.Features & 1) != 0;
+
         // Picoseconds per sample tick, as images keep it
         ulong resolution = (ulong)Math.Round(1e12 / firmware.SampleFrequency);
 
@@ -230,8 +232,8 @@ partial class Dump
         for(int attempt = 1; attempt <= _floppy.Tries && !_aborted; attempt++)
         {
             // One index pulse more than revolutions: the first starts the first revolution
-            ErrorNumber errno = _board.ReadFlux(0, (ushort)(_floppy.Revolutions + 1), out List<uint> flux,
-                                                out List<ulong> indexes, out Ack status);
+            ErrorNumber errno = ReadFlux((ushort)(_floppy.Revolutions + 1), out List<uint> flux,
+                                         out List<ulong> indexes, out Ack status);
 
             if(errno != ErrorNumber.NoError)
             {
@@ -284,6 +286,53 @@ partial class Dump
                                            _floppy.Tries));
 
         return null;
+    }
+
+    /// <summary>Whether the board sends flux in Ma'at's packed encoding when asked: only Ma'at has it</summary>
+    bool _packable;
+
+    /// <summary>
+    ///     Reads flux, the index pulses asked for. A read whose flux came faster than the board could send it is tried
+    ///     again in Ma'at's packed encoding, if the board has it and it is not in use yet (plan R11): its width and
+    ///     base come from the intervals read before the overflow. Every read after is packed too.
+    /// </summary>
+    ErrorNumber ReadFlux(ushort indexes, out List<uint> flux, out List<ulong> pulses, out Ack status)
+    {
+        ErrorNumber errno = _board.ReadFlux(0, indexes, out flux, out pulses, out status);
+
+        if(errno != ErrorNumber.NoError || status != Ack.FluxOverflow || !_packable || _board.Packing is not null)
+            return errno;
+
+        if(Packing(flux) is not { } packing                                                            ||
+           _board.SetFluxEncoding(packing, out Ack set) != ErrorNumber.NoError || set != Ack.Okay)
+            return errno;
+
+        UpdateStatus?.Invoke(string.Format(Localization.Core.Flux_too_dense_sent_packed_0_bits_from_1_ticks_WithMarkup,
+                                           packing.Width, packing.Base));
+
+        return _board.ReadFlux(0, indexes, out flux, out pulses, out status);
+    }
+
+    /// <summary>
+    ///     Width and base of the packed encoding for flux, from its shortest common interval (Ma'at spec 5.6.6): 5 bits
+    ///     from 20 ticks for extra density (24-tick intervals), 6 from 40 for high density (48); none for slower flux,
+    ///     which the standard encoding keeps up with, and whose overflow is the computer's, not the encoding's
+    /// </summary>
+    /// <param name="flux">Intervals read, in ticks of 24 MHz</param>
+    /// <returns>Width and base, <c>null</c> if packing would not help</returns>
+    public static (byte Width, ushort Base)? Packing(IReadOnlyList<uint> flux)
+    {
+        if(flux.Count == 0) return null;
+
+        uint[] sorted   = flux.Order().ToArray();
+        uint   shortest = sorted[sorted.Length / 20];
+
+        return shortest switch
+               {
+                   < 34 => (5, 20),
+                   < 68 => (6, 40),
+                   _    => null
+               };
     }
 
     /// <summary>Leaves every drive stopped and deselected</summary>

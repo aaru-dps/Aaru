@@ -4088,4 +4088,7 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Spuren nach [teal]{0}[/] enthalten Sektoren: gesichert bis Spur [teal]{1}[/].[/]</value>
     </data>
+    <data name="Flux_too_dense_sent_packed_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
+        <value>[olive]Der Flux kommt schneller, als die Platine ihn senden kann: Er wird ab jetzt gepackt gesendet, [teal]{0}[/] Bits pro Übergang ab [teal]{1}[/] Ticks.[/]</value>
+    </data>
 </root>

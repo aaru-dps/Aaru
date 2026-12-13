@@ -4088,4 +4088,7 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Tracks past [teal]{0}[/] hold sectors: dumped up to track [teal]{1}[/].[/]</value>
     </data>
+    <data name="Flux_too_dense_sent_packed_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
+        <value>[olive]The flux comes faster than the board can send it: it is sent packed from now on, [teal]{0}[/] bits a transition from [teal]{1}[/] ticks.[/]</value>
+    </data>
 </root>

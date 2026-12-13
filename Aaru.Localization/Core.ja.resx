@@ -4088,4 +4088,7 @@
     <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]トラック [teal]{0}[/] 以降にもセクタがあります。トラック [teal]{1}[/] までダンプしました。[/]</value>
     </data>
+    <data name="Flux_too_dense_sent_packed_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
+        <value>[olive]フラックスがボードの送信速度を超えています。これ以降はパック形式で送信します (遷移ごとに [teal]{0}[/] ビット、[teal]{1}[/] ティックから)。[/]</value>
+    </data>
 </root>
