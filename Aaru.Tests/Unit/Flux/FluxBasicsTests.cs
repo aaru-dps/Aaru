@@ -211,4 +211,45 @@ public class FluxBasicsTests
             if(stream[i] != cells[i])
                 Assert.Fail($"cell {i} differs");
     }
+
+    /// <summary>
+    ///     The cells of a circle of 50,003 random cells, read for a turn and a half: measured one cell short, as the
+    ///     index falling inside a cell makes it, the seamless length is the circle's
+    /// </summary>
+    [TestCase(-1)]
+    [TestCase(0)]
+    [TestCase(2)]
+    public void Seamless_length_joins_the_end_to_the_start(int error)
+    {
+        const int circle = 50_003;
+        Random    random = new(5);
+        bool[]    track  = Enumerable.Range(0, circle).Select(_ => random.Next(2) == 1).ToArray();
+        int       read   = circle * 3 / 2;
+        byte[]    bits   = new byte[(read + 7) / 8];
+
+        for(int i = 0; i < read; i++)
+            if(track[i % circle]) bits[i / 8] |= (byte)(0x80 >> i % 8);
+
+        CellStream stream = new()
+        {
+            Bits      = bits,
+            Length    = (uint)(circle + error),
+            Available = read
+        };
+
+        stream.SeamlessLength().Should().Be(circle);
+    }
+
+    [Test]
+    public void Seamless_length_needs_cells_past_the_index()
+    {
+        CellStream stream = new()
+        {
+            Bits      = new byte[1000],
+            Length    = 7000,
+            Available = 7000
+        };
+
+        stream.SeamlessLength().Should().Be(7000);
+    }
 }

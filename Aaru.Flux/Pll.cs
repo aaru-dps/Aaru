@@ -62,6 +62,41 @@ public sealed class CellStream
 
     /// <summary>Whether a cell is a transition</summary>
     public bool this[long cell] => (Bits[cell >> 3] & 0x80 >> (int)(cell & 7)) != 0;
+
+    /// <summary>
+    ///     Cells of one turn such that, read as a circle, the track joins its end to its start as the medium does: the
+    ///     count near <see cref="Length" /> after which the cells read past the index repeat those after it. The index
+    ///     falls inside a cell, so the count between index pulses may be one off, which breaks any field read across
+    ///     the join. Gaps of one repeated byte match at steps of its cells too, so the count closest to
+    ///     <see cref="Length" /> among the best is taken.
+    /// </summary>
+    /// <param name="window">Cells compared after the start</param>
+    /// <param name="reach">How far from <see cref="Length" /> to look</param>
+    /// <returns>The count; <see cref="Length" /> where too few cells were read past the index, or none matches</returns>
+    public uint SeamlessLength(int window = 2048, int reach = 32)
+    {
+        if(Length <= window + reach || Available < Length + reach + window) return Length;
+
+        int  best       = int.MaxValue;
+        long bestLength = Length;
+
+        for(long length = Length - reach; length <= Length + reach; length++)
+        {
+            int mismatches = 0;
+
+            for(int i = 0; i < window && mismatches <= best; i++)
+                if(this[length + i] != this[i]) mismatches++;
+
+            if(mismatches > best ||
+               mismatches == best && Math.Abs(length - Length) >= Math.Abs(bestLength - Length))
+                continue;
+
+            best       = mismatches;
+            bestLength = length;
+        }
+
+        return best <= window / 64 ? (uint)bestLength : Length;
+    }
 }
 
 /// <summary>

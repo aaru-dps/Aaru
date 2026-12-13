@@ -336,8 +336,9 @@ public sealed class Decode
 
             if(result.Bitstream is null) return new Decoded(head, track, subTrack, floppy, null, null, null, null);
 
-            // The bitstream: the revolution's cells from index to index, without those read past it
-            uint   length = result.Bitstream.Length;
+            // The bitstream: the revolution's cells from index to index, without those read past it, as many as join
+            // its end to its start as the medium does, for fields that wrap the index to read across the join
+            uint   length = result.Bitstream.SeamlessLength();
             byte[] bits   = Trim(result.Bitstream.Bits, length);
             byte[] weak   = result.WeakMask is null ? null : Trim(result.WeakMask, length);
 
