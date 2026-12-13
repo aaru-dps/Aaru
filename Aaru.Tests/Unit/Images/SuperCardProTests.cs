@@ -32,6 +32,7 @@ using System.IO;
 using System.Linq;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
+using Aaru.CommonTypes.Structs;
 using Aaru.Core;
 using Aaru.Filters;
 using Aaru.Flux;
@@ -66,7 +67,9 @@ public class SuperCardProTests
     /// <param name="type">Disk type (byte 0x04)</param>
     /// <param name="flags">Flags (byte 0x08)</param>
     /// <param name="heads">Heads (byte 0x0A)</param>
-    /// <param name="tracks">Track data header entry number, with the track number its header carries and its revolutions</param>
+    /// <param name="tracks">
+    ///     Track data header entry number, with the track number its header carries and its revolutions
+    /// </param>
     /// <param name="footer">Bytes appended after the flux data</param>
     string Build(byte type, byte flags, byte heads, IReadOnlyDictionary<int, (byte number, Revolution[] revs)> tracks,
                  byte[] footer = null)
@@ -153,5 +156,65 @@ public class SuperCardProTests
         SuperCardPro image = Open(Build(0x80, 0x01, 1, OneTrack(0, 100)));
 
         image.Info.Heads.Should().Be(1);
+    }
+
+    static Dictionary<int, (byte number, Revolution[] revs)> Tracks(params int[] entries) =>
+        entries.ToDictionary(static e => e,
+                             static e => ((byte)e, new[] { new Revolution(1000 + (uint)e, [(ushort)(1000 + e)]) }));
+
+    static List<(uint head, ushort track, byte subTrack)> Locations(SuperCardPro image)
+    {
+        image.GetAllFluxCaptures(out List<FluxCapture> captures).Should().Be(ErrorNumber.NoError);
+
+        return captures.Select(static c => (c.Head, c.Track, c.SubTrack)).ToList();
+    }
+
+    [Test]
+    public void Tracks_outside_the_image_are_not_found()
+    {
+        SuperCardPro image = Open(Build(0x80, 0x01, 0, Tracks(0, 1, 2)));
+
+        // Head 2 track 0 would be entry 2 (head 0 track 1), track 128 would wrap to entry 0
+        image.ReadFluxCapture(2, 0, 0, 0, out _, out _, out _, out _).Should().Be(ErrorNumber.OutOfRange);
+        image.ReadFluxCapture(0, 128, 0, 0, out _, out _, out _, out _).Should().Be(ErrorNumber.OutOfRange);
+        image.ReadFluxDataCapture(1, 1, 0, 0, out _).Should().Be(ErrorNumber.OutOfRange);
+        image.ReadFluxCapture(0, 0, 1, 0, out _, out _, out _, out _).Should().Be(ErrorNumber.OutOfRange);
+
+        image.CapturesLength(1, 1, 0, out uint length).Should().Be(ErrorNumber.NoError);
+        length.Should().Be(0);
+        image.CapturesLength(1, 0, 0, out length).Should().Be(ErrorNumber.NoError);
+        length.Should().Be(1);
+    }
+
+    [Test]
+    public void Single_sided_images_skip_every_other_entry()
+    {
+        SuperCardPro image = Open(Build(0x80, 0x01, 2, Tracks(1, 3, 5)));
+
+        Locations(image).Should().Equal((1u, (ushort)0, (byte)0), (1u, (ushort)1, (byte)0), (1u, (ushort)2, (byte)0));
+        image.ReadFluxDataCapture(1, 2, 0, 0, out byte[] data).Should().Be(ErrorNumber.NoError);
+        FluxCodec.Decode(data).Should().Equal(1005);
+    }
+
+    [Test]
+    public void Legacy_single_sided_images_number_tracks_one_after_another()
+    {
+        SuperCardPro image = Open(Build(0x80, 0x01, 1, Tracks(0, 1, 2, 3)));
+
+        Locations(image).Should().HaveCount(4).And.OnlyContain(static l => l.head == 0 && l.subTrack == 0);
+        image.ReadFluxDataCapture(0, 3, 0, 0, out byte[] data).Should().Be(ErrorNumber.NoError);
+        FluxCodec.Decode(data).Should().Equal(1003);
+    }
+
+    [Test]
+    public void Commodore_single_sided_images_hold_half_tracks()
+    {
+        SuperCardPro image = Open(Build(0x00, 0x01, 1, Tracks(0, 1, 2)));
+
+        Locations(image).Should().Equal((0u, (ushort)0, (byte)0), (0u, (ushort)0, (byte)1), (0u, (ushort)1, (byte)0));
+        image.ReadFluxDataCapture(0, 0, 1, 0, out byte[] data).Should().Be(ErrorNumber.NoError);
+        FluxCodec.Decode(data).Should().Equal(1001);
+        image.SubTrackLength(0, 0, out byte subTracks).Should().Be(ErrorNumber.NoError);
+        subTracks.Should().Be(2);
     }
 }

@@ -43,6 +43,8 @@ public sealed partial class SuperCardPro : IVerifiableImage, IWritableFluxImage
 {
     const string MODULE_NAME = "SuperCardPro plugin";
     ImageInfo    _imageInfo;
+    /// <summary>Track data header entry holding each head, track and sub-track in the image being read</summary>
+    Dictionary<(uint head, ushort track, byte subTrack), byte> _locations;
     IFilter      _scpFilter;
     Stream       _scpStream;
     uint         _trackOffset;

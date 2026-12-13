@@ -124,19 +124,20 @@ public sealed partial class SuperCardPro
         // Since we only support floppy disks, always set MetadataMediaType to BlockMedia
         _imageInfo.MetadataMediaType = MetadataMediaType.BlockMedia;
 
-        ScpTracks = new Dictionary<byte, TrackHeader>();
+        ScpTracks  = new Dictionary<byte, TrackHeader>();
+        _locations = new Dictionary<(uint head, ushort track, byte subTrack), byte>();
 
-        // Per SCP spec: For single-sided disks, skip TDH entries appropriately
-        // heads = 0: both heads (read all tracks)
-        // heads = 1: side 0 only (read even entries: 0,2,4,6...)
-        // heads = 2: side 1 only (read odd entries: 1,3,5,7...)
-        for(byte t = Header.start; t <= Header.end; t++)
+        // Per SCP spec: single sided images skip every other entry (side 0 uses 0,2,4..., side 1 uses 1,3,5...),
+        // but older images number the tracks of the only side 0,1,2...
+        bool legacySingleSided = Header.heads is 1 or 2 &&
+                                 !IsHalfTrackType(Header.type) &&
+                                 Header.offsets.Where((offset, entry) => offset != 0 &&
+                                                                         entry % 2 != Header.heads - 1)
+                                       .Any();
+
+        for(int t = Header.start; t <= Header.end; t++)
         {
             if(t >= Header.offsets.Length) break;
-
-            // Skip entries based on single-sided disk configuration
-            if(Header.heads == 1 && (t % 2) != 0) continue; // Side 0 only - skip odd entries
-            if(Header.heads == 2 && (t % 2) == 0) continue; // Side 1 only - skip even entries
 
             if(Header.offsets[t] == 0) continue; // Per SCP spec: 0x00000000 means no flux data for this track
 
@@ -192,7 +193,8 @@ public sealed partial class SuperCardPro
                     return ErrorNumber.InvalidArgument;
             }
 
-            ScpTracks.Add(t, trk);
+            ScpTracks.Add((byte)t, trk);
+            _locations[ScpTrackToHeadTrackSub((byte)t, legacySingleSided)] = (byte)t;
         }
 
         switch(Header.type)
@@ -489,14 +491,22 @@ public sealed partial class SuperCardPro
 
     public ErrorNumber SubTrackLength(uint head, ushort track, out byte length)
     {
-        length = 1;
+        length = 0;
+
+        List<byte> subTracks = _locations.Keys.Where(l => l.head == head && l.track == track)
+                                         .Select(static l => l.subTrack)
+                                         .ToList();
+
+        if(subTracks.Count == 0) return ErrorNumber.OutOfRange;
+
+        length = (byte)(subTracks.Max() + 1);
 
         return ErrorNumber.NoError;
     }
 
     public ErrorNumber CapturesLength(uint head, ushort track, byte subTrack, out uint length)
     {
-        length = 1;
+        length = _locations.ContainsKey((head, track, subTrack)) ? 1u : 0;
 
         return ErrorNumber.NoError;
     }
@@ -546,9 +556,9 @@ public sealed partial class SuperCardPro
         // Per SCP spec: If flux starts at index, add initial 0 marker
         if(Header.flags.HasFlag(ScpFlags.StartsAtIndex)) tmpBuffer.Add(0);
 
-        byte scpTrackNum = (byte)HeadTrackSubToScpTrack(head, track, subTrack, Header.heads);
-
-        if(!ScpTracks.TryGetValue(scpTrackNum, out TrackHeader scpTrack)) return ErrorNumber.OutOfRange;
+        if(!_locations.TryGetValue((head, track, subTrack), out byte scpTrackNum) ||
+           !ScpTracks.TryGetValue(scpTrackNum, out TrackHeader scpTrack))
+            return ErrorNumber.OutOfRange;
 
         // Per SCP spec: indexTime is duration in nanoseconds/25ns for one revolution
         for(var i = 0; i < Header.revolutions; i++)
@@ -566,16 +576,14 @@ public sealed partial class SuperCardPro
         // Non-floppy media (tapes/hard drives) not supported
         if(Header.flags.HasFlag(ScpFlags.NotFloppy)) return ErrorNumber.NotImplemented;
 
-        byte scpTrackNum = (byte)HeadTrackSubToScpTrack(head, track, subTrack, Header.heads);
-
-        if(scpTrackNum > Header.end) return ErrorNumber.OutOfRange;
-
         if(captureIndex > 0) return ErrorNumber.OutOfRange;
 
         // Per SCP spec: bitCellEncoding (byte 0x09) = 0 means 16 bits, other values are for future expansion
         if(Header.bitCellEncoding != 0 && Header.bitCellEncoding != 16) return ErrorNumber.NotImplemented;
 
-        if(!ScpTracks.TryGetValue(scpTrackNum, out TrackHeader scpTrack)) return ErrorNumber.OutOfRange;
+        if(!_locations.TryGetValue((head, track, subTrack), out byte scpTrackNum) ||
+           !ScpTracks.TryGetValue(scpTrackNum, out TrackHeader scpTrack))
+            return ErrorNumber.OutOfRange;
 
         Stream stream = _scpFilter.GetDataForkStream();
         var    br     = new BinaryReader(stream);
@@ -620,48 +628,22 @@ public sealed partial class SuperCardPro
     {
         captures = [];
 
-        if(ScpTracks is { Count: > 0 })
+        if(_locations is { Count: > 0 })
         {
             ulong resolution = (ulong)((Header.resolution + 1) * DEFAULT_RESOLUTION);
 
             captures =
             [
-                .. ScpTracks.Select(kvp =>
-                {
-                    byte scpTrack = kvp.Key;
-
-                    // Reverse HeadTrackSubToScpTrack based on heads configuration
-                    // Per SCP spec: Single-sided disks use specific entry patterns
-                    uint       head;
-                    ushort     track;
-                    const byte subTrack = 0; // SuperCardPro always has subTrack = 0
-
-                    if(Header.heads == 1) // Side 0 only - even entries
-                    {
-                        track = (ushort)(scpTrack / 2);
-                        head  = 0;
-                    }
-                    else if(Header.heads == 2) // Side 1 only - odd entries
-                    {
-                        track = (ushort)(scpTrack / 2);
-                        head  = 1;
-                    }
-                    else // Double-sided - standard mapping
-                    {
-                        head  = (uint)(scpTrack   % 2);
-                        track = (ushort)(scpTrack / 2);
-                    }
-
-                    return new FluxCapture
-                    {
-                        Head            = head,
-                        Track           = track,
-                        SubTrack        = subTrack,
-                        CaptureIndex    = 0, // SuperCardPro always has one capture per track
-                        IndexResolution = resolution,
-                        DataResolution  = resolution
-                    };
-                })
+                .. _locations.OrderBy(static l => l.Value)
+                             .Select(l => new FluxCapture
+                              {
+                                  Head            = l.Key.head,
+                                  Track           = l.Key.track,
+                                  SubTrack        = l.Key.subTrack,
+                                  CaptureIndex    = 0, // SuperCardPro always has one capture per track
+                                  IndexResolution = resolution,
+                                  DataResolution  = resolution
+                              })
             ];
         }
 

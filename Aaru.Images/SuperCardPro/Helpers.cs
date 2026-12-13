@@ -82,6 +82,32 @@ public sealed partial class SuperCardPro
         return head + track * 2;
     }
 
+    /// <summary>
+    ///     Per SCP spec: single sided 40 track disk types (Commodore GCR, Apple II) double the track numbers, an entry
+    ///     for each full track and half-track
+    /// </summary>
+    /// <param name="type">Disk type</param>
+    /// <returns><c>true</c> if odd entries of a single sided image are half-tracks</returns>
+    static bool IsHalfTrackType(ScpDiskType type) =>
+        type is ScpDiskType.Commodore64 or ScpDiskType.AppleII or ScpDiskType.AppleIIPro;
+
+    /// <summary>Gets the head, track and sub-track a track data header entry of the image being read holds</summary>
+    /// <param name="entry">Track data header entry</param>
+    /// <param name="legacySingleSided">The only side's tracks are numbered 0,1,2... instead of skipping entries</param>
+    /// <returns>Head, track and sub-track (1 for a half-track)</returns>
+    (uint head, ushort track, byte subTrack) ScpTrackToHeadTrackSub(byte entry, bool legacySingleSided)
+    {
+        uint side = Header.heads == 2 ? 1u : 0;
+
+        if(Header.heads != 0 && IsHalfTrackType(Header.type)) return (side, (ushort)(entry / 2), (byte)(entry % 2));
+
+        if(legacySingleSided) return (side, entry, 0);
+
+        return Header.heads == 0
+                   ? ((uint)(entry % 2), (ushort)(entry / 2), (byte)0)
+                   : (side, (ushort)(entry / 2), (byte)0);
+    }
+
     static byte[] UInt32ToFluxRepresentation(uint ticks)
     {
         uint over = ticks / 255;
