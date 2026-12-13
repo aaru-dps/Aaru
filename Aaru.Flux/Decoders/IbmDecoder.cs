@@ -302,3 +302,61 @@ public sealed class IbmMfmDecoder : IbmDecoder
         }
     }
 }
+
+/// <summary>Decodes IBM 3740 tracks: FM, address marks with missing clocks (C7 for ID and data marks)</summary>
+public sealed class IbmFmDecoder : IbmDecoder
+{
+    /// <inheritdoc />
+    public override FloppyEncoding[] Encodings => [FloppyEncoding.Fm];
+
+    /// <inheritdoc />
+    protected override FloppyEncoding Encoding => FloppyEncoding.Fm;
+
+    /// <summary>16 cells of a byte with a clock byte: clock in the even cells, data in the odd ones</summary>
+    static ushort Cells(byte data, byte clock)
+    {
+        int word = 0;
+
+        for(int i = 7; i >= 0; i--) word = word << 2 | (clock >> i & 1) << 1 | data >> i & 1;
+
+        return (ushort)word;
+    }
+
+    static readonly ushort _idMark      = Cells(ID_MARK, 0xC7);
+    static readonly ushort _dataMark    = Cells(DATA_MARK, 0xC7);
+    static readonly ushort _deletedMark = Cells(DELETED_DATA_MARK, 0xC7);
+
+    /// <inheritdoc />
+    protected override IEnumerable<(long sync, long mark, byte value, byte[] crcPrefix)> FindMarks(Flux.Decoders.Cells cells)
+    {
+        long   end      = cells.Length + (16384 + 64) * 16L;
+        ushort register = 0;
+        long   skipTo   = 0;
+
+        for(long c = 0; c < end; c++)
+        {
+            register = (ushort)(register << 1 | (cells[c] ? 1 : 0));
+
+            // The 16 cells ending here start at c - 15
+            long start = c - 15;
+
+            if(start < skipTo || start < 0) continue;
+
+            ushort word = register;
+            byte   mark;
+
+            if(word == _idMark)
+                mark = ID_MARK;
+            else if(word == _dataMark)
+                mark = DATA_MARK;
+            else if(word == _deletedMark)
+                mark = DELETED_DATA_MARK;
+            else
+                continue;
+
+            yield return (start, start, mark, []);
+
+            skipTo = start + 16;
+        }
+    }
+}

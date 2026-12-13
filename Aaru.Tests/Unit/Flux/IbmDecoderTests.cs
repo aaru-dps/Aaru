@@ -184,6 +184,7 @@ public class IbmDecoderTests
     }
 
     [TestCase(true)]
+    [TestCase(false)]
     public void Decodes_every_sector_with_its_flags(bool mfm)
     {
         int cells = mfm ? 100_000 : 50_000;
@@ -198,7 +199,7 @@ public class IbmDecoderTests
             Encoding        = mfm ? FloppyEncoding.Mfm : FloppyEncoding.Fm
         };
 
-        IbmDecoder decoder = new IbmMfmDecoder();
+        IbmDecoder decoder = mfm ? new IbmMfmDecoder() : new IbmFmDecoder();
 
         decoder.Decode(info, bits, [0], null, out FloppyTrackInfo track, out FloppySectorInfo[] sectors, out byte[] data)
                .Should()
