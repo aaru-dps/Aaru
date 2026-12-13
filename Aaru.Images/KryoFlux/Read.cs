@@ -127,7 +127,8 @@ public sealed partial class KryoFlux
         _imageInfo.Cylinders = (uint)files.Max(static f => f.track) + 1;
 
         // TODO: Find a way to determine the media type from the track data.
-        _imageInfo.MediaType = MediaType.DOS_35_HD;
+        _imageInfo.MediaType         = MediaType.DOS_35_HD;
+        _imageInfo.MetadataMediaType = MetadataMediaType.BlockMedia;
 
         return ErrorNumber.NoError;
     }
