@@ -3099,6 +3099,18 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Mounting_0" xml:space="preserve">
         <value>[slateblue1]Montage de [fuchsia]{0}[/][/]</value>
     </data>
+    <data name="Hashing_flux_captures" xml:space="preserve">
+        <value>[slateblue1]Calcul du hachage des captures de flux...[/]</value>
+    </data>
+    <data name="Hashing_flux_capture_0_of_1" xml:space="preserve">
+        <value>[slateblue1]Calcul du hachage de la capture de flux [lime]{0}[/] de [green]{1}[/][/]</value>
+    </data>
+    <data name="Hashing_bitstreams" xml:space="preserve">
+        <value>[slateblue1]Calcul du hachage des trains de bits...[/]</value>
+    </data>
+    <data name="Hashing_bitstream_0_of_1" xml:space="preserve">
+        <value>[slateblue1]Calcul du hachage du train de bits [lime]{0}[/] de [green]{1}[/][/]</value>
+    </data>
     <data name="Saving_metadata" xml:space="preserve">
         <value>[slateblue1]Enregistrement des métadonnées...[/]</value>
     </data>

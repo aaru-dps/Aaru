@@ -6128,6 +6128,30 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Hashing_flux_captures {
+            get {
+                return ResourceManager.GetString("Hashing_flux_captures", resourceCulture);
+            }
+        }
+        
+        public static string Hashing_flux_capture_0_of_1 {
+            get {
+                return ResourceManager.GetString("Hashing_flux_capture_0_of_1", resourceCulture);
+            }
+        }
+        
+        public static string Hashing_bitstreams {
+            get {
+                return ResourceManager.GetString("Hashing_bitstreams", resourceCulture);
+            }
+        }
+        
+        public static string Hashing_bitstream_0_of_1 {
+            get {
+                return ResourceManager.GetString("Hashing_bitstream_0_of_1", resourceCulture);
+            }
+        }
+        
         public static string Hashing_image_file_byte_0_of_1 {
             get {
                 return ResourceManager.GetString("Hashing_image_file_byte_0_of_1", resourceCulture);

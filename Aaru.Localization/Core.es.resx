@@ -2539,6 +2539,18 @@
     <data name="Saving_changes" xml:space="preserve">
     <value>Guardando cambios...</value>
   </data>
+    <data name="Hashing_flux_captures" xml:space="preserve">
+        <value>[slateblue1]Calculando el hash de las capturas de flujo...[/]</value>
+    </data>
+    <data name="Hashing_flux_capture_0_of_1" xml:space="preserve">
+        <value>[slateblue1]Calculando el hash de la captura de flujo [lime]{0}[/] de [green]{1}[/][/]</value>
+    </data>
+    <data name="Hashing_bitstreams" xml:space="preserve">
+        <value>[slateblue1]Calculando el hash de los flujos de bits...[/]</value>
+    </data>
+    <data name="Hashing_bitstream_0_of_1" xml:space="preserve">
+        <value>[slateblue1]Calculando el hash del flujo de bits [lime]{0}[/] de [green]{1}[/][/]</value>
+    </data>
     <data name="Saving_metadata" xml:space="preserve">
         <value>[slateblue1]Guardando metadatos...[/]</value>
     </data>

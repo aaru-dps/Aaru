@@ -3099,6 +3099,18 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Mounting_0" xml:space="preserve">
         <value>[slateblue1]Mounting [fuchsia]{0}[/][/]</value>
     </data>
+    <data name="Hashing_flux_captures" xml:space="preserve">
+        <value>[slateblue1]Hashing flux captures...[/]</value>
+    </data>
+    <data name="Hashing_flux_capture_0_of_1" xml:space="preserve">
+        <value>[slateblue1]Hashing flux capture [lime]{0}[/] of [green]{1}[/][/]</value>
+    </data>
+    <data name="Hashing_bitstreams" xml:space="preserve">
+        <value>[slateblue1]Hashing bitstreams...[/]</value>
+    </data>
+    <data name="Hashing_bitstream_0_of_1" xml:space="preserve">
+        <value>[slateblue1]Hashing bitstream [lime]{0}[/] of [green]{1}[/][/]</value>
+    </data>
     <data name="Saving_metadata" xml:space="preserve">
         <value>[slateblue1]Saving metadata...[/]</value>
     </data>

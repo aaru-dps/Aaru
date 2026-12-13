@@ -47,42 +47,44 @@ namespace Aaru.CommonTypes.AaruMetadata;
 
 public class BlockMedia
 {
-    public Image               Image                 { get; set; }
-    public ulong               Size                  { get; set; }
-    public List<Checksum>      Checksums             { get; set; }
-    public List<Checksum>      ContentChecksums      { get; set; }
-    public Sequence            Sequence              { get; set; }
-    public string              Manufacturer          { get; set; }
-    public string              Model                 { get; set; }
-    public string              Serial                { get; set; }
-    public string              Firmware              { get; set; }
-    public string              PartNumber            { get; set; }
-    public string              SerialNumber          { get; set; }
-    public uint                PhysicalBlockSize     { get; set; }
-    public uint                LogicalBlockSize      { get; set; }
-    public ulong               LogicalBlocks         { get; set; }
-    public List<BlockSize>     VariableBlockSize     { get; set; }
-    public List<TapePartition> TapeInformation       { get; set; }
-    public Scans               Scans                 { get; set; }
-    public ATA                 ATA                   { get; set; }
-    public Pci                 Pci                   { get; set; }
-    public Pcmcia              Pcmcia                { get; set; }
-    public SecureDigital       SecureDigital         { get; set; }
-    public MultiMediaCard      MultiMediaCard        { get; set; }
-    public SCSI                SCSI                  { get; set; }
-    public Usb                 Usb                   { get; set; }
-    public Dump                Mam                   { get; set; }
-    public ushort?             Heads                 { get; set; }
-    public uint?               Cylinders             { get; set; }
-    public ulong?              SectorsPerTrack       { get; set; }
-    public List<BlockTrack>    Track                 { get; set; }
-    public string              CopyProtection        { get; set; }
-    public Dimensions          Dimensions            { get; set; }
-    public List<Partition>     FileSystemInformation { get; set; }
-    public List<DumpHardware>  DumpHardware          { get; set; }
-    public string              MediaType             { get; set; }
-    public string              MediaSubType          { get; set; }
-    public string              Interface             { get; set; }
+    public Image                Image                 { get; set; }
+    public ulong                Size                  { get; set; }
+    public List<Checksum>       Checksums             { get; set; }
+    public List<Checksum>       ContentChecksums      { get; set; }
+    public Sequence             Sequence              { get; set; }
+    public string               Manufacturer          { get; set; }
+    public string               Model                 { get; set; }
+    public string               Serial                { get; set; }
+    public string               Firmware              { get; set; }
+    public string               PartNumber            { get; set; }
+    public string               SerialNumber          { get; set; }
+    public uint                 PhysicalBlockSize     { get; set; }
+    public uint                 LogicalBlockSize      { get; set; }
+    public ulong                LogicalBlocks         { get; set; }
+    public List<BlockSize>      VariableBlockSize     { get; set; }
+    public List<TapePartition>  TapeInformation       { get; set; }
+    public Scans                Scans                 { get; set; }
+    public ATA                  ATA                   { get; set; }
+    public Pci                  Pci                   { get; set; }
+    public Pcmcia               Pcmcia                { get; set; }
+    public SecureDigital        SecureDigital         { get; set; }
+    public MultiMediaCard       MultiMediaCard        { get; set; }
+    public SCSI                 SCSI                  { get; set; }
+    public Usb                  Usb                   { get; set; }
+    public Dump                 Mam                   { get; set; }
+    public ushort?              Heads                 { get; set; }
+    public uint?                Cylinders             { get; set; }
+    public ulong?               SectorsPerTrack       { get; set; }
+    public List<BlockTrack>     Track                 { get; set; }
+    public List<BlockFlux>      Fluxes                { get; set; }
+    public List<BlockBitstream> Bitstreams            { get; set; }
+    public string               CopyProtection        { get; set; }
+    public Dimensions           Dimensions            { get; set; }
+    public List<Partition>      FileSystemInformation { get; set; }
+    public List<DumpHardware>   DumpHardware          { get; set; }
+    public string               MediaType             { get; set; }
+    public string               MediaSubType          { get; set; }
+    public string               Interface             { get; set; }
 
     [Obsolete("Will be removed in Aaru 7")]
     public static implicit operator BlockMedia(BlockMediaType cicm)
@@ -166,6 +168,64 @@ public class BlockMedia
 
         return media;
     }
+}
+
+/// <summary>A flux capture of a track of a block media, as the image holds it</summary>
+public class BlockFlux
+{
+    /// <summary>Physical head</summary>
+    public uint Head { get; set; }
+    /// <summary>Physical cylinder</summary>
+    public uint Cylinder { get; set; }
+    /// <summary>Quarter or half step, 0 normally</summary>
+    public byte SubTrack { get; set; }
+    /// <summary>Which capture of the track it is, as several may be kept</summary>
+    public uint CaptureIndex { get; set; }
+    /// <summary>Resolution of the index pulses, in picoseconds</summary>
+    public ulong IndexResolution { get; set; }
+    /// <summary>Resolution of the flux transitions, in picoseconds</summary>
+    public ulong DataResolution { get; set; }
+    /// <summary>Number of flux transitions</summary>
+    public ulong Transitions { get; set; }
+    /// <summary>Number of index pulses</summary>
+    public uint IndexPulses { get; set; }
+    /// <summary>Duration of the capture, in picoseconds</summary>
+    public ulong Duration { get; set; }
+    /// <summary>Checksums of the flux transitions, as the image stores them</summary>
+    public List<Checksum> Checksums { get; set; }
+    /// <summary>Checksums of the index pulses, as the image stores them</summary>
+    public List<Checksum> IndexChecksums { get; set; }
+}
+
+/// <summary>The bitstream of a track of a block media, as the image holds it</summary>
+public class BlockBitstream
+{
+    /// <summary>Physical head</summary>
+    public uint Head { get; set; }
+    /// <summary>Physical cylinder</summary>
+    public uint Cylinder { get; set; }
+    /// <summary>Quarter or half step, 0 normally</summary>
+    public byte SubTrack { get; set; }
+    /// <summary>Encoding of the track</summary>
+    public string Encoding { get; set; }
+    /// <summary>How the bitstream was built: from one revolution, several, imported...</summary>
+    public string Construction { get; set; }
+    /// <summary>Number of cells</summary>
+    public ulong Cells { get; set; }
+    /// <summary>Nominal duration of a cell, in picoseconds; 0 if unknown</summary>
+    public ulong NominalCellTime { get; set; }
+    /// <summary>Number of index pulses in the bitstream</summary>
+    public uint IndexPulses { get; set; }
+    /// <summary>Cell where the write of the track started and ended, if known</summary>
+    public uint? WriteSplice { get; set; }
+    /// <summary>Cells identical in every revolution it was built from, per 10 000, if known</summary>
+    public ushort? Agreement { get; set; }
+    /// <summary>Whether it has a weak mask: cells that read differently on every revolution</summary>
+    public bool WeakMask { get; set; }
+    /// <summary>Number of flux captures it was built from</summary>
+    public uint Sources { get; set; }
+    /// <summary>Checksums of the cells, packed most significant bit first</summary>
+    public List<Checksum> Checksums { get; set; }
 }
 
 public class BlockTrack

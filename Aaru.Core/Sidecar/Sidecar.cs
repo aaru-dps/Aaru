@@ -169,12 +169,22 @@ public sealed partial class Sidecar
             case MetadataMediaType.BlockMedia:
                 if(_image is IMediaImage blockImage)
                     BlockMedia(blockImage, _filterId, _imagePath, _fi, _plugins, imgChecksums, _sidecar, _encoding);
+                else if(_image is IFluxImage or IBitstreamImage)
+                    SectorlessBlockMedia(_image, _imagePath, (ulong)_fi.Length, imgChecksums, _sidecar);
                 else
                 {
                     AaruLogging.Error(Localization.Core
                                                   .The_specified_image_says_it_contains_a_block_addressable_media_but_at_the_same_time_says_it_does_not_support_them);
 
                     AaruLogging.Error(Localization.Core.Please_open_an_issue_at_Github);
+                }
+
+                // The flux captures and bitstreams the image holds, whether or not it has sectors
+                if(_sidecar.BlockMedias is { Count: > 0 })
+                {
+                    if(_image is IFluxImage fluxImage) Fluxes(fluxImage, _sidecar.BlockMedias[0]);
+
+                    if(_image is IBitstreamImage bitstreamImage) Bitstreams(bitstreamImage, _sidecar.BlockMedias[0]);
                 }
 
                 break;

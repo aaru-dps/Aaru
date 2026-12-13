@@ -3099,6 +3099,18 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Mounting_0" xml:space="preserve">
         <value>[slateblue1]Einbinden [fuchsia]{0}[/][/]</value>
     </data>
+    <data name="Hashing_flux_captures" xml:space="preserve">
+        <value>[slateblue1]Berechne Hash der Flussaufnahmen...[/]</value>
+    </data>
+    <data name="Hashing_flux_capture_0_of_1" xml:space="preserve">
+        <value>[slateblue1]Berechne Hash der Flussaufnahme [lime]{0}[/] von [green]{1}[/][/]</value>
+    </data>
+    <data name="Hashing_bitstreams" xml:space="preserve">
+        <value>[slateblue1]Berechne Hash der Bitströme...[/]</value>
+    </data>
+    <data name="Hashing_bitstream_0_of_1" xml:space="preserve">
+        <value>[slateblue1]Berechne Hash des Bitstroms [lime]{0}[/] von [green]{1}[/][/]</value>
+    </data>
     <data name="Saving_metadata" xml:space="preserve">
         <value>[slateblue1]Speichere Metadaten...[/]</value>
     </data>

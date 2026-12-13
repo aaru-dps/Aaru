@@ -3099,6 +3099,18 @@
     <data name="Mounting_0" xml:space="preserve">
         <value>[slateblue1][fuchsia]{0}[/] をマウントしています[/]</value>
     </data>
+    <data name="Hashing_flux_captures" xml:space="preserve">
+        <value>[slateblue1]フラックスキャプチャをハッシュしています...[/]</value>
+    </data>
+    <data name="Hashing_flux_capture_0_of_1" xml:space="preserve">
+        <value>[slateblue1]フラックスキャプチャ [lime]{0}[/] / [green]{1}[/] をハッシュしています[/]</value>
+    </data>
+    <data name="Hashing_bitstreams" xml:space="preserve">
+        <value>[slateblue1]ビットストリームをハッシュしています...[/]</value>
+    </data>
+    <data name="Hashing_bitstream_0_of_1" xml:space="preserve">
+        <value>[slateblue1]ビットストリーム [lime]{0}[/] / [green]{1}[/] をハッシュしています[/]</value>
+    </data>
     <data name="Saving_metadata" xml:space="preserve">
         <value>[slateblue1]メタデータを保存しています...[/]</value>
     </data>
