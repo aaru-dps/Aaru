@@ -309,10 +309,18 @@ public sealed class Decode
 
             foreach(FluxCapture capture in groups[g].OrderBy(static c => c.CaptureIndex))
             {
-                if(input.ReadFluxCapture(head, track, subTrack, capture.CaptureIndex, out ulong indexResolution,
-                                         out ulong dataResolution, out byte[] indexBuffer, out byte[] dataBuffer) !=
-                   ErrorNumber.NoError)
-                    continue;
+                ErrorNumber read;
+                ulong       indexResolution, dataResolution;
+                byte[]      indexBuffer,     dataBuffer;
+
+                // Tracks are decoded many at a time, but images need not be read so
+                lock(input)
+                {
+                    read = input.ReadFluxCapture(head, track, subTrack, capture.CaptureIndex, out indexResolution,
+                                                 out dataResolution, out indexBuffer, out dataBuffer);
+                }
+
+                if(read != ErrorNumber.NoError) continue;
 
                 List<Revolution> captured = FluxTrack.Revolutions(dataResolution, FluxCodec.Decode(dataBuffer),
                                                                   indexResolution, FluxCodec.Decode(indexBuffer));
