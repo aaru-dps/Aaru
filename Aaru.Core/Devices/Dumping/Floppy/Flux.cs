@@ -316,8 +316,8 @@ partial class Dump
             WriteResumeFile();
         }
 
-        if(!_outputPlugin.SetDumpHardware(hardware))
-            ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_dump_hardware, _outputPlugin.ErrorMessage));
+        // As the other dumpers: formats that keep no dump hardware refuse it
+        _outputPlugin.SetDumpHardware(hardware);
     }
 
     /// <summary>Most physical tracks there can be: the board steps to 255 at most</summary>
