@@ -47,6 +47,8 @@ public sealed partial class SuperCardPro : IVerifiableImage, IWritableFluxImage
     Dictionary<(uint head, ushort track, byte subTrack), byte> _locations;
     IFilter      _scpFilter;
     Stream       _scpStream;
+    /// <summary>Image information given to write, stored in the extension footer</summary>
+    ImageInfo _writingInfo;
     /// <summary>Captures given to write, laid out in the image when it is closed</summary>
     Dictionary<(uint head, ushort track, byte subTrack), CaptureToWrite> _capturesToWrite;
     FileStream   _writingStream;

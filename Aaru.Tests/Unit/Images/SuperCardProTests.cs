@@ -528,4 +528,66 @@ public class SuperCardProTests
         image.ReadFluxDataCapture(0, 0, 2, 0, out byte[] data).Should().Be(ErrorNumber.NoError);
         FluxCodec.Decode(data).Should().Equal(Repeat(50, 20));
     }
+
+    [Test]
+    public void Written_images_carry_the_footer_and_the_flags()
+    {
+        string       path  = Path.Combine(_folder, "footer.scp");
+        SuperCardPro image = new();
+        image.Create(path, MediaType.DOS_525_HD, new Dictionary<string, string>(), 0, 0, 0, 0).Should().BeTrue();
+
+        image.SetImageInfo(new ImageInfo
+             {
+                 Application        = "Aaru",
+                 ApplicationVersion = "6.1.0-alpha.1+abcdef",
+                 Creator            = "Tester",
+                 Comments           = "Ñandú",
+                 DriveManufacturer  = "TEAC",
+                 DriveModel         = "FD-55GFR",
+                 DriveSerialNumber  = "1234"
+             })
+             .Should()
+             .BeTrue();
+
+        // 360 RPM: 166.67ms revolutions; cylinder 79 of a 5.25" disk needs a 96 TPI drive
+        foreach(ushort track in new ushort[] { 0, 79 })
+        {
+            image.WriteFluxCapture(25000,
+                                   25000,
+                                   FluxCodec.Encode([0, 6_666_667]),
+                                   FluxCodec.Encode(Repeat(66_667, 100)),
+                                   0,
+                                   track,
+                                   0,
+                                   0)
+                 .Should()
+                 .Be(ErrorNumber.NoError);
+        }
+
+        image.Close().Should().BeTrue();
+
+        byte[] file = File.ReadAllBytes(path);
+        file[3].Should().Be(0, "the version is in the footer");
+        System.Text.Encoding.ASCII.GetString(file[^4..]).Should().Be("FPCS");
+
+        SuperCardPro written = Open(path);
+        written.VerifyMediaImage().Should().BeTrue();
+
+        written.Header.flags.Should()
+               .Be(SuperCardPro.ScpFlags.StartsAtIndex        |
+                   SuperCardPro.ScpFlags.Tpi                  |
+                   SuperCardPro.ScpFlags.Rpm                  |
+                   SuperCardPro.ScpFlags.HasFooter            |
+                   SuperCardPro.ScpFlags.CreatedByOtherDevice);
+
+        written.Info.Application.Should().Be("Aaru");
+        written.Info.ApplicationVersion.Should().Be("6.1");
+        written.Info.Version.Should().Be("1.6");
+        written.Info.Creator.Should().Be("Tester");
+        written.Info.Comments.Should().Be("Ñandú");
+        written.Info.DriveManufacturer.Should().Be("TEAC");
+        written.Info.DriveModel.Should().Be("FD-55GFR");
+        written.Info.DriveSerialNumber.Should().Be("1234");
+        written.Info.CreationTime.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromMinutes(1));
+    }
 }

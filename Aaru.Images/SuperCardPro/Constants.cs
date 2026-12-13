@@ -34,6 +34,8 @@ namespace Aaru.Images;
 
 public sealed partial class SuperCardPro
 {
+    /// <summary>Per SCP spec: extension footer revision, 1.6, the image format version that added it</summary>
+    const byte FOOTER_REVISION = 0x16;
     /// <summary>SuperCardPro footer signature: "FPCS"</summary>
     const uint FOOTER_SIGNATURE = 0x53435046;
 

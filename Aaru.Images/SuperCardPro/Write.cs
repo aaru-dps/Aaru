@@ -32,6 +32,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -124,11 +125,18 @@ public sealed partial class SuperCardPro
         }
 
         _capturesToWrite = new Dictionary<(uint head, ushort track, byte subTrack), CaptureToWrite>();
+        _writingInfo     = new ImageInfo();
 
         IsWriting    = true;
         ErrorMessage = null;
 
-        Header.signature = _scpSignature;
+        Header = new ScpHeader
+        {
+            signature = _scpSignature,
+
+            // Per SCP spec: third party developers set the flux creator bit. With the footer the version is in it.
+            flags = ScpFlags.CreatedByOtherDevice | ScpFlags.HasFooter
+        };
 
         Header.type = MediaTypeToScpDiskType(mediaType);
 
@@ -160,8 +168,12 @@ public sealed partial class SuperCardPro
         _writingStream.WriteByte(Header.resolution);
 
         _writingStream.Seek(0, SeekOrigin.End);
-        var date = DateTime.Now.ToString("G");
-        _writingStream.Write(Encoding.ASCII.GetBytes(date), 0, date.Length);
+
+        // Per SCP spec: an ASCII timestamp after the flux data, then the extension footer
+        DateTime now  = DateTime.Now;
+        byte[]   date = Encoding.ASCII.GetBytes(now.ToString("M/d/yyyy h:mm:ss tt", CultureInfo.InvariantCulture));
+        _writingStream.Write(date, 0, date.Length);
+        WriteFooter(new DateTimeOffset(now).ToUnixTimeSeconds());
 
         Header.checksum = CalculateChecksum(_writingStream);
         _writingStream.Seek(0x0C, SeekOrigin.Begin);
@@ -183,10 +195,8 @@ public sealed partial class SuperCardPro
 
     public bool SetImageInfo(ImageInfo imageInfo)
     {
-        string[] version = imageInfo.ApplicationVersion.Split('.');
-
-        Header.version         = (byte)((byte.Parse(version[0]) << 4) + byte.Parse(version[1]));
-        Header.bitCellEncoding = 0;
+        // Written in the extension footer when the image is closed
+        _writingInfo = imageInfo;
 
         return true;
     }
@@ -238,6 +248,24 @@ public sealed partial class SuperCardPro
 
         if(tracks.Count > 0 && tracks.Values.All(static t => t.StartsAtIndex)) Header.flags |= ScpFlags.StartsAtIndex;
 
+        // Per SCP spec: 96 TPI only applies to 5.25" drives, that cannot reach past cylinder 42 at 48 TPI
+        bool threeAndHalf = Header.type is ScpDiskType.CommodoreAmiga or ScpDiskType.CommodoreAmigaHD
+                                        or ScpDiskType.AtariSTSS or ScpDiskType.AtariSTDS or ScpDiskType.Apple400K
+                                        or ScpDiskType.Apple800K or ScpDiskType.PC720K or ScpDiskType.PC144M
+                                        or ScpDiskType.Generic720K or ScpDiskType.Generic144M;
+
+        if(!threeAndHalf && _capturesToWrite.Keys.Any(static l => l.track > 42)) Header.flags |= ScpFlags.Tpi;
+
+        // Per SCP spec: 360 RPM drives, revolutions of 166.67ms instead of 200ms (hard sectored disks give sectors)
+        double[] revolutionTimes = tracks.Values.Where(static t => t.StartsAtIndex)
+                                         .SelectMany(static t => t.Boundaries.Zip(t.Boundaries.Skip(1),
+                                                                    static (a, b) => (double)(b - a)))
+                                         .Select(t => t * scpResolution / 1e9)
+                                         .ToArray();
+
+        if(revolutionTimes.Length > 0 && revolutionTimes.Average() is > 150 and < 183.33)
+            Header.flags |= ScpFlags.Rpm;
+
         _writingStream.SetLength(FULL_HEADER_OFFSET);
         _writingStream.Seek(FULL_HEADER_OFFSET, SeekOrigin.Begin);
 
@@ -279,6 +307,68 @@ public sealed partial class SuperCardPro
                 _writingStream.Write(data, 0, data.Length);
             }
         }
+    }
+
+    /// <summary>Writes the strings and the extension footer, at the end of the file</summary>
+    /// <param name="now">Creation time, seconds since 1970-01-01 00:00:00 UTC</param>
+    void WriteFooter(long now)
+    {
+        // Per SCP spec: strings are UTF-8 with a 16-bit length before them (not counting itself or the terminator)
+        uint WriteString(string value)
+        {
+            if(string.IsNullOrEmpty(value)) return 0;
+
+            var    offset = (uint)_writingStream.Position;
+            byte[] bytes  = Encoding.UTF8.GetBytes(value);
+
+            if(bytes.Length > ushort.MaxValue) bytes = bytes[..ushort.MaxValue];
+
+            _writingStream.Write(BitConverter.GetBytes((ushort)bytes.Length), 0, 2);
+            _writingStream.Write(bytes,                                       0, bytes.Length);
+            _writingStream.WriteByte(0);
+
+            return offset;
+        }
+
+        // Per SCP spec: applications supporting the footer are required to store their name in it
+        uint[] offsets =
+        [
+            WriteString(_writingInfo.DriveManufacturer), WriteString(_writingInfo.DriveModel),
+            WriteString(_writingInfo.DriveSerialNumber), WriteString(_writingInfo.Creator),
+            WriteString(_writingInfo.Application ?? "Aaru"), WriteString(_writingInfo.Comments)
+        ];
+
+        foreach(uint offset in offsets) _writingStream.Write(BitConverter.GetBytes(offset), 0, 4);
+
+        _writingStream.Write(BitConverter.GetBytes(now), 0, 8);
+        _writingStream.Write(BitConverter.GetBytes(now), 0, 8);
+        _writingStream.WriteByte(ToNibbleVersion(_writingInfo.ApplicationVersion));
+        _writingStream.WriteByte(0); // SuperCard Pro hardware version
+        _writingStream.WriteByte(0); // SuperCard Pro firmware version
+        _writingStream.WriteByte(FOOTER_REVISION);
+        _writingStream.Write(BitConverter.GetBytes(FOOTER_SIGNATURE), 0, 4);
+    }
+
+    /// <summary>Gets a "major.minor..." version as (Version&lt;&lt;4|Revision), 0 if it is not a version</summary>
+    static byte ToNibbleVersion(string version)
+    {
+        string[] parts = version?.Split('.') ?? [];
+
+        if(parts.Length < 2) return 0;
+
+        int Leading(string part)
+        {
+            int digits = part.TakeWhile(char.IsAsciiDigit).Count();
+
+            return digits == 0 ? -1 : int.Parse(part[..int.Min(digits, 6)], CultureInfo.InvariantCulture);
+        }
+
+        int major = Leading(parts[0]);
+        int minor = Leading(parts[1]);
+
+        if(major < 0 || minor < 0) return 0;
+
+        return (byte)(int.Min(major, 15) << 4 | int.Min(minor, 15));
     }
 
     /// <summary>Takes a capture to the SCP time base: times since the capture start, in SCP ticks</summary>
