@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System.Linq;
 using System.Security.Cryptography;
 using Aaru.CommonTypes.Enums;
 using Aaru.Devices.Greaseweazle;
@@ -64,6 +65,43 @@ public static class Maat
         AaruLogging.Debug(MODULE_NAME, "New serial number {0}", Settings.Settings.Current.MaatSerial);
 
         return Settings.Settings.Current.MaatSerial;
+    }
+
+    /// <summary>
+    ///     Whether a board in its boot ROM can be a KryoFlux: its chip, read without writing anything, must be the
+    ///     AT91SAM7S256. Other boards have that chip too: see <see cref="IsConfirmed" />.
+    /// </summary>
+    /// <param name="board">The board, in its boot ROM</param>
+    /// <param name="chipId">Its chip ID</param>
+    /// <returns>Error number: <see cref="ErrorNumber.NotSupported" /> if the chip is another</returns>
+    public static ErrorNumber Identify(Board board, out uint chipId)
+    {
+        ErrorNumber errno = SamBa.Identify(board.Path, out chipId, out string bootRom);
+
+        AaruLogging.Debug(MODULE_NAME, "Boot ROM {0}, chip ID {1:X8}: {2}", bootRom, chipId, errno);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        return SamBa.IsKryoFluxChip(chipId) ? ErrorNumber.NoError : ErrorNumber.NotSupported;
+    }
+
+    /// <summary>
+    ///     Whether the user said the board in a USB port is a KryoFlux. Aaru can not tell it from other boards with its
+    ///     chip, and Ma'at drives the board's pins, so the user is asked the first time.
+    /// </summary>
+    /// <param name="usbPort">USB port</param>
+    /// <returns><c>true</c> if the user said so before</returns>
+    public static bool IsConfirmed(string usbPort) =>
+        Settings.Settings.Current.KryoFluxPorts?.Contains(usbPort) == true;
+
+    /// <summary>Remembers that the user said the board in a USB port is a KryoFlux</summary>
+    /// <param name="usbPort">USB port</param>
+    public static void Confirm(string usbPort)
+    {
+        if(IsConfirmed(usbPort)) return;
+
+        Settings.Settings.Current.KryoFluxPorts = [..Settings.Settings.Current.KryoFluxPorts ?? [], usbPort];
+        Settings.Settings.SaveSettings();
     }
 
     /// <summary>Loads Ma'at into a board in its boot ROM, and waits for it to run</summary>

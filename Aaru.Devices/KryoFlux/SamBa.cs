@@ -56,6 +56,60 @@ public static class SamBa
     /// <summary>Uploads tried before giving up</summary>
     const int TRIES = 3;
 
+    /// <summary>Chip ID register of the debug unit</summary>
+    const uint DBGU_CIDR = 0xFFFFF240;
+
+    /// <summary>
+    ///     Chip ID of the AT91SAM7S256 the KryoFlux is built on, its version bits clear: ARM7TDMI, 256 KiB of flash,
+    ///     64 KiB of SRAM, SAM7S series
+    /// </summary>
+    const uint SAM7S256_ID = 0x270B0940;
+
+    /// <summary>Bits of the chip ID that tell the version of the silicon</summary>
+    const uint VERSION_BITS = 0x1F;
+
+    /// <summary>
+    ///     Reads the chip ID through the boot ROM, without writing anything: a KryoFlux is built on an AT91SAM7S256.
+    ///     Other boards are built on it too, and nothing the boot ROM can read without driving a pin tells them apart
+    ///     (plan §2.2: every pin reads high, as the floppy inputs are behind a buffer that is off).
+    /// </summary>
+    /// <param name="path">Serial port of the board in its boot ROM</param>
+    /// <param name="chipId">Chip ID</param>
+    /// <param name="version">Version the boot ROM reports</param>
+    /// <returns>Error number</returns>
+    public static ErrorNumber Identify(string path, out uint chipId, out string version)
+    {
+        chipId  = 0;
+        version = null;
+
+        ErrorNumber errno = SerialPorts.Open(path, out ISerialPort port);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        using(port)
+        {
+            errno = Start(port, out version);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            errno = Command(port, $"w{DBGU_CIDR:X8},#");
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            byte[] word = new byte[4];
+            errno = ReadExactly(port, word, 0, 4);
+
+            chipId = BitConverter.ToUInt32(word);
+
+            return errno;
+        }
+    }
+
+    /// <summary>Whether a chip ID is that of the AT91SAM7S256 a KryoFlux is built on</summary>
+    /// <param name="chipId">Chip ID</param>
+    /// <returns><c>true</c> if it is</returns>
+    public static bool IsKryoFluxChip(uint chipId) => (chipId & ~VERSION_BITS) == SAM7S256_ID;
+
     /// <summary>Uploads an image into the board's RAM, checks it and starts it</summary>
     /// <param name="path">Serial port of the board in its boot ROM</param>
     /// <param name="image">Image to upload</param>
