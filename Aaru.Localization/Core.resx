@@ -4046,4 +4046,34 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
         <value>[red]Error [orange3]{0}[/] reading track [teal]{1}[/] of head [teal]{2}[/].[/]</value>
     </data>
+    <data name="Disk_is_write_protected_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]The disk is write-protected.[/]</value>
+    </data>
+    <data name="Disk_not_write_protected_consider_protecting_it_WithMarkup" xml:space="preserve">
+        <value>[olive]The disk is not write-protected: consider protecting it. Aaru never writes to it, but other software and the drive could.[/]</value>
+    </data>
+    <data name="Disk_rotates_at_0_rpm_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]The disk turns at [aqua]{0:F1}[/] rpm.[/]</value>
+    </data>
+    <data name="Density_low" xml:space="preserve">
+        <value>low</value>
+    </data>
+    <data name="Density_high" xml:space="preserve">
+        <value>high</value>
+    </data>
+    <data name="Density_line_kept_low_drive_ignores_it_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Density line: kept low, the drive reads the same either way.[/]</value>
+    </data>
+    <data name="Density_line_0_disk_decodes_better_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Density line: [green]{0}[/], where the disk reads better.[/]</value>
+    </data>
+    <data name="Density_line_0_drive_turns_media_at_1_rpm_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Density line: [green]{0}[/], where the drive turns this disk at its own speed, [aqua]{1:F0}[/] rpm.[/]</value>
+    </data>
+    <data name="Density_line_0_signal_cleaner_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Density line: [green]{0}[/], where the signal is cleaner.[/]</value>
+    </data>
+    <data name="Recorded_in_0_at_1_kbps_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Recorded in [green]{0}[/] at [lime]{1:F0}[/] kbit/s.[/]</value>
+    </data>
 </root>

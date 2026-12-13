@@ -148,6 +148,8 @@ public partial class Dump
     readonly        Connection                 _board;
     /// <summary>What a floppy dump reads</summary>
     readonly        FloppyDumpOptions          _floppy;
+    /// <summary>Whether the density line is driven high for a floppy dump, as the probe chose</summary>
+    bool                                       _densityHigh;
     readonly        string                     _devicePath;
     readonly        uint                       _dimensions;
     readonly        bool                       _doResume;

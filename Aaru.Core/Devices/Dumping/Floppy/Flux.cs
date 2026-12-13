@@ -96,6 +96,16 @@ partial class Dump
             return;
         }
 
+        _board.Motor(_floppy.Unit, true, out _);
+
+        // What the disk is, before anything is written
+        if(!ProbeDisk(resolution))
+        {
+            Stop();
+
+            return;
+        }
+
         if(!_outputPlugin.Create(_outputPath, MediaType.Unknown, _formatOptions, 0, 0, 0, 512))
         {
             StoppingErrorMessage?.Invoke(Localization.Core.Error_creating_output_image_not_continuing);
@@ -105,7 +115,6 @@ partial class Dump
             return;
         }
 
-        _board.Motor(_floppy.Unit, true, out _);
         _dumpStopwatch.Restart();
 
         int tracks = (_floppy.LastTrack - _floppy.FirstTrack + 1) * _floppy.Heads;

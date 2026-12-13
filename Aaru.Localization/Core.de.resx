@@ -4046,4 +4046,34 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
         <value>[red]Fehler [orange3]{0}[/] beim Lesen von Spur [teal]{1}[/] von Kopf [teal]{2}[/].[/]</value>
     </data>
+    <data name="Disk_is_write_protected_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Die Diskette ist schreibgeschützt.[/]</value>
+    </data>
+    <data name="Disk_not_write_protected_consider_protecting_it_WithMarkup" xml:space="preserve">
+        <value>[olive]Die Diskette ist nicht schreibgeschützt: Erwägen Sie, sie zu schützen. Aaru schreibt nie darauf, andere Software und das Laufwerk könnten es aber.[/]</value>
+    </data>
+    <data name="Disk_rotates_at_0_rpm_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Die Diskette dreht sich mit [aqua]{0:F1}[/] U/min.[/]</value>
+    </data>
+    <data name="Density_low" xml:space="preserve">
+        <value>niedrig</value>
+    </data>
+    <data name="Density_high" xml:space="preserve">
+        <value>hoch</value>
+    </data>
+    <data name="Density_line_kept_low_drive_ignores_it_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Dichteleitung: bleibt niedrig, das Laufwerk liest in beiden Fällen gleich.[/]</value>
+    </data>
+    <data name="Density_line_0_disk_decodes_better_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Dichteleitung: [green]{0}[/], wo sich die Diskette besser liest.[/]</value>
+    </data>
+    <data name="Density_line_0_drive_turns_media_at_1_rpm_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Dichteleitung: [green]{0}[/], wo das Laufwerk diese Diskette mit ihrer eigenen Drehzahl dreht, [aqua]{1:F0}[/] U/min.[/]</value>
+    </data>
+    <data name="Density_line_0_signal_cleaner_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Dichteleitung: [green]{0}[/], wo das Signal sauberer ist.[/]</value>
+    </data>
+    <data name="Recorded_in_0_at_1_kbps_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Aufgezeichnet in [green]{0}[/] mit [lime]{1:F0}[/] kbit/s.[/]</value>
+    </data>
 </root>

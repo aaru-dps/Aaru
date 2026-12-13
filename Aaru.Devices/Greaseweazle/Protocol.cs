@@ -124,6 +124,8 @@ public enum BusType : byte
 /// <summary>Pins of the floppy cable that can be read</summary>
 public static class Pins
 {
+    /// <summary>Density select: what its level does depends on the drive</summary>
+    public const byte DENSITY = 2;
     /// <summary>/INDEX, low during an index pulse</summary>
     public const byte INDEX = 8;
     /// <summary>/TRK00, low with the head at track 0</summary>

@@ -4046,4 +4046,34 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
         <value>[red]Erreur [orange3]{0}[/] lors de la lecture de la piste [teal]{1}[/] de la tête [teal]{2}[/].[/]</value>
     </data>
+    <data name="Disk_is_write_protected_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Le disque est protégé en écriture.[/]</value>
+    </data>
+    <data name="Disk_not_write_protected_consider_protecting_it_WithMarkup" xml:space="preserve">
+        <value>[olive]Le disque n'est pas protégé en écriture : pensez à le protéger. Aaru n'y écrit jamais, mais d'autres logiciels et le lecteur le pourraient.[/]</value>
+    </data>
+    <data name="Disk_rotates_at_0_rpm_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Le disque tourne à [aqua]{0:F1}[/] tr/min.[/]</value>
+    </data>
+    <data name="Density_low" xml:space="preserve">
+        <value>bas</value>
+    </data>
+    <data name="Density_high" xml:space="preserve">
+        <value>haut</value>
+    </data>
+    <data name="Density_line_kept_low_drive_ignores_it_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : laissée basse, le lecteur lit de la même façon dans les deux cas.[/]</value>
+    </data>
+    <data name="Density_line_0_disk_decodes_better_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : [green]{0}[/], où le disque se lit mieux.[/]</value>
+    </data>
+    <data name="Density_line_0_drive_turns_media_at_1_rpm_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : [green]{0}[/], où le lecteur fait tourner ce disque à sa propre vitesse, [aqua]{1:F0}[/] tr/min.[/]</value>
+    </data>
+    <data name="Density_line_0_signal_cleaner_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : [green]{0}[/], où le signal est plus propre.[/]</value>
+    </data>
+    <data name="Recorded_in_0_at_1_kbps_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Enregistré en [green]{0}[/] à [lime]{1:F0}[/] kbit/s.[/]</value>
+    </data>
 </root>

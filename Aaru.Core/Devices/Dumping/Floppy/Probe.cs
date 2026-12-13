@@ -1,0 +1,253 @@
+﻿// /***************************************************************************
+// Aaru Data Preservation Suite
+// ----------------------------------------------------------------------------
+//
+// Filename       : Probe.cs
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : Core algorithms.
+//
+// --[ Description ] ----------------------------------------------------------
+//
+//     Measures a floppy disk before dumping it: rotation, write protection, density line, encoding and rate.
+//
+// --[ License ] --------------------------------------------------------------
+//
+//     This program is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU General Public License as
+//     published by the Free Software Foundation, either version 3 of the
+//     License, or (at your option) any later version.
+//
+//     This program is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU General Public License for more details.
+//
+//     You should have received a copy of the GNU General Public License
+//     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+// ----------------------------------------------------------------------------
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Aaru.CommonTypes.Enums;
+using Aaru.Devices.Greaseweazle;
+using Aaru.Flux;
+using Aaru.Flux.Decoders;
+using Aaru.Flux.Recovery;
+using Aaru.Logging;
+
+namespace Aaru.Core.Devices.Dumping;
+
+/// <summary>What a short read of a track shows</summary>
+/// <param name="Rpm">Rotation, from the index pulses</param>
+/// <param name="CellTime">Cell time of its encoding, in nanoseconds; 0 if none found</param>
+/// <param name="BandFit">Share of the intervals that fit the encoding: the quality of the signal</param>
+/// <param name="Sectors">Sectors read right</param>
+/// <param name="Family">Family of encodings it is recorded in</param>
+public readonly record struct TrackSample(
+    double         Rpm,
+    double         CellTime,
+    double         BandFit,
+    int            Sectors,
+    EncodingFamily Family)
+{
+    /// <summary>Data rate, in kbit/s: two cells a bit</summary>
+    public double RateKbps => CellTime > 0 ? 1e6 / (2 * CellTime) : 0;
+}
+
+/// <summary>Why the density line was set as it was</summary>
+public enum DensityReason
+{
+    /// <summary>Reads are the same at both levels: the drive ignores it, and it is kept low</summary>
+    DriveIgnoresIt,
+    /// <summary>More sectors read right at the level chosen</summary>
+    DecodesBetter,
+    /// <summary>The drive changes speed with it: the level that turns this media at its own speed</summary>
+    NativeSpeed,
+    /// <summary>The signal is cleaner at the level chosen</summary>
+    CleanerSignal
+}
+
+/// <summary>Chooses the level of the density line from reads at both (plan §5.1.1): never asked of the user</summary>
+public static class DensityProbe
+{
+    /// <summary>Rotations that differ by more than this share mean a drive that changes speed with the line</summary>
+    const double SPEED_CHANGE = 0.05;
+
+    /// <summary>A difference in signal quality worth choosing by</summary>
+    const double BAND_FIT_DIFFERENCE = 0.05;
+
+    /// <summary>Data rates above this, in kbit/s at the speed read, are high density media</summary>
+    const double HIGH_DENSITY_KBPS = 400;
+
+    /// <summary>Chooses the level</summary>
+    /// <param name="low">Tracks read with the line low</param>
+    /// <param name="high">The same tracks read with the line high</param>
+    /// <returns>Whether to drive it high, and why</returns>
+    public static (bool High, DensityReason Reason) Choose(IReadOnlyList<TrackSample> low,
+                                                          IReadOnlyList<TrackSample> high)
+    {
+        int lowSectors  = low.Sum(static s => s.Sectors);
+        int highSectors = high.Sum(static s => s.Sectors);
+
+        double lowRpm  = low.Where(static s => s.Rpm  > 0).Select(static s => s.Rpm).DefaultIfEmpty().Average();
+        double highRpm = high.Where(static s => s.Rpm > 0).Select(static s => s.Rpm).DefaultIfEmpty().Average();
+
+        // A dual-speed 5.25" drive: high density media turn at 360 rpm, the rest at 300
+        if(lowRpm > 0 && highRpm > 0 && Math.Abs(lowRpm - highRpm) > SPEED_CHANGE * Math.Max(lowRpm, highRpm))
+        {
+            double rate      = low.Concat(high).Select(static s => s.RateKbps).DefaultIfEmpty().Max();
+            bool   faster    = highRpm > lowRpm;
+            bool   wantFast  = rate > HIGH_DENSITY_KBPS;
+
+            if(lowSectors != highSectors) return (highSectors > lowSectors, DensityReason.DecodesBetter);
+
+            return (faster == wantFast, DensityReason.NativeSpeed);
+        }
+
+        if(lowSectors != highSectors) return (highSectors > lowSectors, DensityReason.DecodesBetter);
+
+        double lowFit  = low.Select(static s => s.BandFit).DefaultIfEmpty().Average();
+        double highFit = high.Select(static s => s.BandFit).DefaultIfEmpty().Average();
+
+        if(highFit - lowFit > BAND_FIT_DIFFERENCE) return (true, DensityReason.CleanerSignal);
+
+        return lowFit - highFit > BAND_FIT_DIFFERENCE
+                   ? (false, DensityReason.CleanerSignal)
+                   : (false, DensityReason.DriveIgnoresIt);
+    }
+}
+
+partial class Dump
+{
+    /// <summary>Revolutions read of each track the probe looks at</summary>
+    const ushort PROBE_REVOLUTIONS = 2;
+
+    /// <summary>
+    ///     Measures the disk before dumping it: whether there is one, its rotation, write protection, the level of the
+    ///     density line, and the encoding and data rate it is recorded at. Tells the user, and leaves the density line
+    ///     set for the dump.
+    /// </summary>
+    /// <returns><c>false</c> if there is no disk to dump</returns>
+    bool ProbeDisk(ulong resolution)
+    {
+        _board.GetPin(Pins.WRITE_PROTECT, out bool writable, out _);
+
+        UpdateStatus?.Invoke(writable
+                                 ? Localization.Core.Disk_not_write_protected_consider_protecting_it_WithMarkup
+                                 : Localization.Core.Disk_is_write_protected_WithMarkup);
+
+        // Track 0 and one in the middle: a disk may change density after its first tracks
+        ushort[] tracks = [_floppy.FirstTrack, (ushort)((_floppy.FirstTrack + _floppy.LastTrack) / 2)];
+
+        List<TrackSample> low  = [];
+        List<TrackSample> high = [];
+
+        foreach(bool level in new[] { false, true })
+        {
+            _board.SetPin(Pins.DENSITY, level, out _);
+
+            foreach(ushort track in tracks.Distinct())
+            {
+                if(Sample(track, level, resolution) is not { } sample)
+                {
+                    StoppingErrorMessage?.Invoke(string.Format(Localization.Core
+                                                                           .No_index_on_track_0_of_head_1_no_disk_WithMarkup,
+                                                               track, 0));
+
+                    return false;
+                }
+
+                (level ? high : low).Add(sample);
+            }
+        }
+
+        (bool densityHigh, DensityReason reason) = DensityProbe.Choose(low, high);
+        _densityHigh = densityHigh;
+        _board.SetPin(Pins.DENSITY, densityHigh, out _);
+
+        IReadOnlyList<TrackSample> chosen = densityHigh ? high : low;
+        TrackSample                first  = chosen[0];
+        string line = densityHigh ? Localization.Core.Density_high : Localization.Core.Density_low;
+
+        UpdateStatus?.Invoke(string.Format(Localization.Core.Disk_rotates_at_0_rpm_WithMarkup, first.Rpm));
+
+        UpdateStatus?.Invoke(reason switch
+                             {
+                                 DensityReason.DriveIgnoresIt =>
+                                     Localization.Core.Density_line_kept_low_drive_ignores_it_WithMarkup,
+                                 DensityReason.DecodesBetter =>
+                                     string.Format(Localization.Core.Density_line_0_disk_decodes_better_WithMarkup, line),
+                                 DensityReason.NativeSpeed =>
+                                     string.Format(Localization.Core.Density_line_0_drive_turns_media_at_1_rpm_WithMarkup, line,
+                                                   first.Rpm),
+                                 _ => string.Format(Localization.Core.Density_line_0_signal_cleaner_WithMarkup, line)
+                             });
+
+        if(first.CellTime > 0)
+            UpdateStatus?.Invoke(string.Format(Localization.Core.Recorded_in_0_at_1_kbps_WithMarkup,
+                                               first.Family.ToString().ToUpperInvariant(), first.RateKbps));
+
+        return true;
+    }
+
+    /// <summary>A short read of a track on head 0, decoded to see what it holds</summary>
+    /// <param name="track">Track</param>
+    /// <param name="densityHigh">Level the density line is at, for the log</param>
+    /// <param name="resolution">Picoseconds per sample tick</param>
+    /// <returns>What it shows, <c>null</c> if no index pulse came: no disk</returns>
+    TrackSample? Sample(ushort track, bool densityHigh, ulong resolution)
+    {
+        _board.Seek((byte)track, out _);
+        _board.Do(Command.Head, [0], out _);
+
+        // Overflows are retried: the probe needs the index pulses
+        for(int attempt = 0; attempt < _floppy.Tries; attempt++)
+        {
+            if(_board.ReadFlux(0, PROBE_REVOLUTIONS + 1, out byte[] stream, out Ack status) != ErrorNumber.NoError)
+                return null;
+
+            if(status == Ack.FluxOverflow) continue;
+
+            if(status != Ack.Okay) return null;
+
+            FluxStream.Decode(stream, out List<uint> flux, out List<ulong> indexes);
+
+            List<uint> pulses   = [];
+            ulong      previous = 0;
+
+            foreach(ulong pulse in indexes)
+            {
+                pulses.Add((uint)(pulse - previous));
+                previous = pulse;
+            }
+
+            List<Revolution> revolutions =
+                FluxTrack.Revolutions(resolution, flux.ToArray(), resolution, pulses.ToArray());
+
+            TrackRecoveryResult result = TrackRecovery.Recover(revolutions,
+                                                               [new IbmMfmDecoder(), new IbmFmDecoder(),
+                                                                   new AmigaDecoder()],
+                                                               new RecoveryOptions
+                                                               {
+                                                                   SequenceDetection   = false,
+                                                                   ParallelRevolutions = false
+                                                               });
+
+            AaruLogging.Debug(MODULE_NAME,
+                              "Probe track {0}, density {1}: {2:F1} rpm, {3} at {4:F0} ns, fit {5:P0}, {6} sectors",
+                              track, densityHigh, result.Statistics.Rpm, result.Statistics.Family,
+                              result.CellTime, result.Statistics.BandFit, result.Fields.Count);
+
+            return new TrackSample(result.Statistics.Rpm, result.CellTime, result.Statistics.BandFit,
+                                   result.Fields.Count,
+                                   result.Decoder?.Code.Family ?? result.Statistics.Family);
+        }
+
+        return null;
+    }
+}

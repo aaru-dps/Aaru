@@ -3887,4 +3887,34 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
         <value>[red]Error [orange3]{0}[/] leyendo la pista [teal]{1}[/] de la cabeza [teal]{2}[/].[/]</value>
     </data>
+    <data name="Disk_is_write_protected_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]El disco está protegido contra escritura.[/]</value>
+    </data>
+    <data name="Disk_not_write_protected_consider_protecting_it_WithMarkup" xml:space="preserve">
+        <value>[olive]El disco no está protegido contra escritura: considere protegerlo. Aaru nunca escribe en él, pero otro software y la unidad podrían.[/]</value>
+    </data>
+    <data name="Disk_rotates_at_0_rpm_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]El disco gira a [aqua]{0:F1}[/] rpm.[/]</value>
+    </data>
+    <data name="Density_low" xml:space="preserve">
+        <value>bajo</value>
+    </data>
+    <data name="Density_high" xml:space="preserve">
+        <value>alto</value>
+    </data>
+    <data name="Density_line_kept_low_drive_ignores_it_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Línea de densidad: se deja en bajo, la unidad lee igual en ambos niveles.[/]</value>
+    </data>
+    <data name="Density_line_0_disk_decodes_better_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Línea de densidad: [green]{0}[/], donde el disco se lee mejor.[/]</value>
+    </data>
+    <data name="Density_line_0_drive_turns_media_at_1_rpm_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Línea de densidad: [green]{0}[/], donde la unidad gira este disco a su propia velocidad, [aqua]{1:F0}[/] rpm.[/]</value>
+    </data>
+    <data name="Density_line_0_signal_cleaner_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Línea de densidad: [green]{0}[/], donde la señal es más limpia.[/]</value>
+    </data>
+    <data name="Recorded_in_0_at_1_kbps_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Grabado en [green]{0}[/] a [lime]{1:F0}[/] kbit/s.[/]</value>
+    </data>
 </root>

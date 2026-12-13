@@ -4046,4 +4046,34 @@
     <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
         <value>[red]ヘッド [teal]{2}[/] のトラック [teal]{1}[/] の読み取り中にエラー [orange3]{0}[/] が発生しました。[/]</value>
     </data>
+    <data name="Disk_is_write_protected_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ディスクは書き込み禁止です。[/]</value>
+    </data>
+    <data name="Disk_not_write_protected_consider_protecting_it_WithMarkup" xml:space="preserve">
+        <value>[olive]ディスクは書き込み禁止になっていません。保護することを検討してください。Aaru は書き込みませんが、他のソフトウェアやドライブが書き込む可能性があります。[/]</value>
+    </data>
+    <data name="Disk_rotates_at_0_rpm_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ディスクは [aqua]{0:F1}[/] rpm で回転しています。[/]</value>
+    </data>
+    <data name="Density_low" xml:space="preserve">
+        <value>低</value>
+    </data>
+    <data name="Density_high" xml:space="preserve">
+        <value>高</value>
+    </data>
+    <data name="Density_line_kept_low_drive_ignores_it_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]密度線: 低のままにします。ドライブはどちらでも同じように読み取ります。[/]</value>
+    </data>
+    <data name="Density_line_0_disk_decodes_better_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]密度線: [green]{0}[/]。こちらの方がディスクをよく読み取れます。[/]</value>
+    </data>
+    <data name="Density_line_0_drive_turns_media_at_1_rpm_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]密度線: [green]{0}[/]。ドライブがこのディスク本来の速度 [aqua]{1:F0}[/] rpm で回転させます。[/]</value>
+    </data>
+    <data name="Density_line_0_signal_cleaner_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]密度線: [green]{0}[/]。こちらの方が信号がきれいです。[/]</value>
+    </data>
+    <data name="Recorded_in_0_at_1_kbps_WithMarkup" xml:space="preserve">
+        <value>[slateblue1][green]{0}[/] で [lime]{1:F0}[/] kbit/s で記録されています。[/]</value>
+    </data>
 </root>

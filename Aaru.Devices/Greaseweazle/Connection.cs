@@ -207,6 +207,14 @@ public sealed class Connection : IDisposable
     /// <returns>Error number of the transfer</returns>
     public ErrorNumber Seek(byte cylinder, out Ack ack) => Do(Command.Seek, [cylinder], out ack);
 
+    /// <summary>Drives a pin of the floppy cable: only the outputs the firmware allows, never a write line</summary>
+    /// <param name="pin">Pin, as the cable numbers it</param>
+    /// <param name="high">Whether to drive it high</param>
+    /// <param name="ack">The answer: <see cref="Ack.BadPin" /> if the pin can not be driven</param>
+    /// <returns>Error number of the transfer</returns>
+    public ErrorNumber SetPin(byte pin, bool high, out Ack ack) =>
+        Do(Command.SetPin, [pin, high ? (byte)1 : (byte)0], out ack);
+
     /// <summary>Reads a pin of the floppy cable</summary>
     /// <param name="pin">Pin, as the cable numbers it</param>
     /// <param name="high">Whether it is high: active-low signals are asserted when low</param>

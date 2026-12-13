@@ -7948,5 +7948,65 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Error_0_reading_track_1_of_head_2_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string Disk_is_write_protected_WithMarkup {
+            get {
+                return ResourceManager.GetString("Disk_is_write_protected_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Disk_not_write_protected_consider_protecting_it_WithMarkup {
+            get {
+                return ResourceManager.GetString("Disk_not_write_protected_consider_protecting_it_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Disk_rotates_at_0_rpm_WithMarkup {
+            get {
+                return ResourceManager.GetString("Disk_rotates_at_0_rpm_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Density_low {
+            get {
+                return ResourceManager.GetString("Density_low", resourceCulture);
+            }
+        }
+        
+        public static string Density_high {
+            get {
+                return ResourceManager.GetString("Density_high", resourceCulture);
+            }
+        }
+        
+        public static string Density_line_kept_low_drive_ignores_it_WithMarkup {
+            get {
+                return ResourceManager.GetString("Density_line_kept_low_drive_ignores_it_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Density_line_0_disk_decodes_better_WithMarkup {
+            get {
+                return ResourceManager.GetString("Density_line_0_disk_decodes_better_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Density_line_0_drive_turns_media_at_1_rpm_WithMarkup {
+            get {
+                return ResourceManager.GetString("Density_line_0_drive_turns_media_at_1_rpm_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Density_line_0_signal_cleaner_WithMarkup {
+            get {
+                return ResourceManager.GetString("Density_line_0_signal_cleaner_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Recorded_in_0_at_1_kbps_WithMarkup {
+            get {
+                return ResourceManager.GetString("Recorded_in_0_at_1_kbps_WithMarkup", resourceCulture);
+            }
+        }
     }
 }
