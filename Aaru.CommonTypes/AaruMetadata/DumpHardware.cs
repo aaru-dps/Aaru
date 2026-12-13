@@ -38,6 +38,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Schemas;
 
 // ReSharper disable UnusedMember.Global
@@ -54,6 +55,9 @@ public class DumpHardware
     public string       Serial       { get; set; }
     public List<Extent> Extents      { get; set; }
     public Software     Software     { get; set; }
+
+    /// <summary>Physical tracks the hardware read, for media read as flux or bitstreams</summary>
+    public List<TrackExtent> Tracks { get; set; }
 
     [Obsolete("Will be removed in Aaru 7")]
     public static implicit operator DumpHardware(DumpHardwareType cicm)
@@ -93,6 +97,93 @@ public class Extent
                                                                        Start = cicm.Start,
                                                                        End   = cicm.End
                                                                    };
+}
+
+/// <summary>A range of physical tracks: every subtrack of every cylinder of every head in it, inclusive</summary>
+public class TrackExtent
+{
+    public uint   StartHead     { get; set; }
+    public uint   EndHead       { get; set; }
+    public ushort StartCylinder { get; set; }
+    public ushort EndCylinder   { get; set; }
+    public byte   StartSubTrack { get; set; }
+    public byte   EndSubTrack   { get; set; }
+
+    /// <summary>
+    ///     The fewest ranges this way: runs of cylinders on each head and subtrack, joined across heads, then across
+    ///     subtracks, where they cover the same
+    /// </summary>
+    /// <param name="tracks">Tracks read, in any order, repeats allowed</param>
+    /// <returns>The ranges, by subtrack, head and cylinder</returns>
+    public static List<TrackExtent> FromTracks(IEnumerable<(uint head, ushort cylinder, byte subTrack)> tracks)
+    {
+        // Runs of cylinders per subtrack and head
+        List<TrackExtent> runs = [];
+
+        foreach(IGrouping<(byte subTrack, uint head), ushort> group in tracks
+                                                                    .Distinct()
+                                                                    .GroupBy(static t => (t.subTrack, t.head),
+                                                                             static t => t.cylinder)
+                                                                    .OrderBy(static g => g.Key.subTrack)
+                                                                    .ThenBy(static g => g.Key.head))
+        {
+            ushort[] cylinders = group.Order().ToArray();
+            int      start     = 0;
+
+            for(int i = 1; i <= cylinders.Length; i++)
+            {
+                if(i < cylinders.Length && cylinders[i] == cylinders[i - 1] + 1) continue;
+
+                runs.Add(new TrackExtent
+                {
+                    StartHead     = group.Key.head,
+                    EndHead       = group.Key.head,
+                    StartCylinder = cylinders[start],
+                    EndCylinder   = cylinders[i - 1],
+                    StartSubTrack = group.Key.subTrack,
+                    EndSubTrack   = group.Key.subTrack
+                });
+
+                start = i;
+            }
+        }
+
+        // The same cylinders on the next head, then on the next subtrack, join
+        List<TrackExtent> heads = Join(runs,
+                                       static (a, b) => a.StartSubTrack == b.StartSubTrack &&
+                                                        b.StartHead     == a.EndHead + 1,
+                                       static (a, b) => a.EndHead = b.EndHead);
+
+        return Join(heads.OrderBy(static e => e.StartHead).ThenBy(static e => e.StartSubTrack).ToList(),
+                    static (a, b) => a.StartHead == b.StartHead && a.EndHead == b.EndHead &&
+                                     b.StartSubTrack == a.EndSubTrack + 1,
+                    static (a, b) => a.EndSubTrack = b.EndSubTrack)
+              .OrderBy(static e => e.StartSubTrack)
+              .ThenBy(static e => e.StartHead)
+              .ThenBy(static e => e.StartCylinder)
+              .ToList();
+    }
+
+    /// <summary>Joins each range into an earlier one covering the same cylinders that it follows</summary>
+    static List<TrackExtent> Join(List<TrackExtent> ranges, Func<TrackExtent, TrackExtent, bool> follows,
+                                  Action<TrackExtent, TrackExtent> extend)
+    {
+        List<TrackExtent> joined = [];
+
+        foreach(TrackExtent range in ranges)
+        {
+            TrackExtent into = joined.FirstOrDefault(j => j.StartCylinder == range.StartCylinder &&
+                                                          j.EndCylinder   == range.EndCylinder   &&
+                                                          follows(j, range));
+
+            if(into is null)
+                joined.Add(range);
+            else
+                extend(into, range);
+        }
+
+        return joined;
+    }
 }
 
 public class Software
