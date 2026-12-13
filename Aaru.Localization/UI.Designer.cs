@@ -13913,5 +13913,41 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Flux_overflowed_try_another_USB_port", resourceCulture);
             }
         }
+        
+        public static string Dump_drive_help {
+            get {
+                return ResourceManager.GetString("Dump_drive_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_first_track_help {
+            get {
+                return ResourceManager.GetString("Dump_first_track_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_last_track_help {
+            get {
+                return ResourceManager.GetString("Dump_last_track_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_heads_help {
+            get {
+                return ResourceManager.GetString("Dump_heads_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_revolutions_help {
+            get {
+                return ResourceManager.GetString("Dump_revolutions_help", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_dump_options_out_of_range {
+            get {
+                return ResourceManager.GetString("Floppy_dump_options_out_of_range", resourceCulture);
+            }
+        }
     }
 }

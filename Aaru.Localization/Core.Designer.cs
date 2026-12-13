@@ -7912,5 +7912,41 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Floppy_mapping_any_id_head", resourceCulture);
             }
         }
+        
+        public static string Reading_track_0_of_head_1 {
+            get {
+                return ResourceManager.GetString("Reading_track_0_of_head_1", resourceCulture);
+            }
+        }
+        
+        public static string No_drive_answers_as_drive_0 {
+            get {
+                return ResourceManager.GetString("No_drive_answers_as_drive_0", resourceCulture);
+            }
+        }
+        
+        public static string No_index_on_track_0_of_head_1_no_disk {
+            get {
+                return ResourceManager.GetString("No_index_on_track_0_of_head_1_no_disk", resourceCulture);
+            }
+        }
+        
+        public static string Track_0_of_head_1_overflowed_2_tries {
+            get {
+                return ResourceManager.GetString("Track_0_of_head_1_overflowed_2_tries", resourceCulture);
+            }
+        }
+        
+        public static string Error_0_writing_flux_of_track_1_of_head_2 {
+            get {
+                return ResourceManager.GetString("Error_0_writing_flux_of_track_1_of_head_2", resourceCulture);
+            }
+        }
+        
+        public static string Error_0_reading_track_1_of_head_2 {
+            get {
+                return ResourceManager.GetString("Error_0_reading_track_1_of_head_2", resourceCulture);
+            }
+        }
     }
 }

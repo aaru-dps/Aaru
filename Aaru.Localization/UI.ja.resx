@@ -7030,4 +7030,22 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
         <value>コンピューターがドライブからのフラックスを十分な速さで受け取れず、ボードのバッファがあふれました。USB ポートによってはこれに対して遅すぎることがあります。ボードを別の USB ポートに接続して、もう一度お試しください。</value>
     </data>
+    <data name="Dump_drive_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: ダンプするボードのドライブ (PC ケーブルの番号で 0 または 1)。</value>
+    </data>
+    <data name="Dump_first_track_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: 読み取る最初の物理トラック。</value>
+    </data>
+    <data name="Dump_last_track_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: 読み取る最後の物理トラック。</value>
+    </data>
+    <data name="Dump_heads_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: 読み取るヘッド数 (1 または 2)。</value>
+    </data>
+    <data name="Dump_revolutions_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: 各トラックで取り込む回転数 (1 以上)。3 以上で弱いセクタを検出できます。</value>
+    </data>
+    <data name="Floppy_dump_options_out_of_range" xml:space="preserve">
+        <value>フロッピーのダンプ: ドライブは 0 または 1、ヘッドは 1 または 2、回転数は 1 から 50、最初のトラックは最後のトラック以下 (最大 255) でなければなりません。</value>
+    </data>
 </root>

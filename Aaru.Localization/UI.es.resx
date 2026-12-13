@@ -6953,4 +6953,22 @@ Probadores:
     <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
         <value>El ordenador no pudo recibir el flujo tan rápido como lo entregaba la unidad, y el búfer de la placa se desbordó. Algunos puertos USB son demasiado lentos para esto: conecte la placa a otro puerto USB e inténtelo de nuevo.</value>
     </data>
+    <data name="Dump_drive_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: unidad de la placa a volcar, según las numera un cable de PC (0 o 1).</value>
+    </data>
+    <data name="Dump_first_track_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: primera pista física a leer.</value>
+    </data>
+    <data name="Dump_last_track_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: última pista física a leer.</value>
+    </data>
+    <data name="Dump_heads_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: cabezas a leer, 1 o 2.</value>
+    </data>
+    <data name="Dump_revolutions_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: revoluciones a capturar de cada pista, al menos 1; con 3 o más se encuentran sectores débiles.</value>
+    </data>
+    <data name="Floppy_dump_options_out_of_range" xml:space="preserve">
+        <value>Volcado de disquetes: la unidad debe ser 0 o 1, las cabezas 1 o 2, las revoluciones de 1 a 50, y la primera pista no posterior a la última, como mucho 255.</value>
+    </data>
 </root>

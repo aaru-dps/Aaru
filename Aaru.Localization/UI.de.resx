@@ -7038,4 +7038,22 @@ Möchten Sie fortfahren?</value>
     <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
         <value>Der Computer konnte den Flux nicht so schnell aufnehmen, wie das Laufwerk ihn lieferte, und der Puffer der Platine ist übergelaufen. Manche USB-Anschlüsse sind dafür zu langsam: Schließen Sie die Platine an einen anderen USB-Anschluss an und versuchen Sie es erneut.</value>
     </data>
+    <data name="Dump_drive_help" xml:space="preserve">
+        <value>Nur Diskettenabbild: Laufwerk der Platine, wie ein PC-Kabel sie nummeriert (0 oder 1).</value>
+    </data>
+    <data name="Dump_first_track_help" xml:space="preserve">
+        <value>Nur Diskettenabbild: erste zu lesende physische Spur.</value>
+    </data>
+    <data name="Dump_last_track_help" xml:space="preserve">
+        <value>Nur Diskettenabbild: letzte zu lesende physische Spur.</value>
+    </data>
+    <data name="Dump_heads_help" xml:space="preserve">
+        <value>Nur Diskettenabbild: zu lesende Köpfe, 1 oder 2.</value>
+    </data>
+    <data name="Dump_revolutions_help" xml:space="preserve">
+        <value>Nur Diskettenabbild: pro Spur zu erfassende Umdrehungen, mindestens 1; ab 3 werden schwache Sektoren gefunden.</value>
+    </data>
+    <data name="Floppy_dump_options_out_of_range" xml:space="preserve">
+        <value>Diskettenabbild: Das Laufwerk muss 0 oder 1 sein, die Köpfe 1 oder 2, die Umdrehungen 1 bis 50, und die erste Spur nicht nach der letzten, höchstens 255.</value>
+    </data>
 </root>

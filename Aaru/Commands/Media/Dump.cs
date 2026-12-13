@@ -54,6 +54,9 @@ using Aaru.Core.Logging;
 using Aaru.Images;
 using Aaru.Localization;
 using Aaru.Logging;
+using Aaru.Devices.KryoFlux;
+using Aaru.Devices.Greaseweazle;
+using Aaru.Core.Devices.KryoFlux;
 using Schemas;
 using Sentry;
 using Spectre.Console;
@@ -67,6 +70,10 @@ namespace Aaru.Commands.Media;
 sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 {
     const  string       MODULE_NAME = "Dump-Media command";
+    /// <summary>Most revolutions a floppy dump captures of a track</summary>
+    const int MAX_REVOLUTIONS = 50;
+    /// <summary>Reads tried of a track whose flux came faster than the computer took it</summary>
+    const ushort FLOPPY_TRIES = 3;
     static ProgressTask _progressTask1;
     static ProgressTask _progressTask2;
 
@@ -178,6 +185,9 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
         foreach(KeyValuePair<string, string> parsedOption in parsedOptions)
             AaruLogging.Debug(MODULE_NAME, "{0} = {1}", parsedOption.Key, parsedOption.Value);
+
+        // A floppy disk through a KryoFlux board has its own dumper
+        if(Boards.Find(settings.DevicePath) is { } board) return DumpFloppy(board, settings, parsedOptions);
 
         Encoding encodingClass = null;
 
@@ -745,6 +755,119 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
     }
 
     /// <summary>
+    ///     Dumps a floppy disk as flux through a KryoFlux board, to an image that holds flux; the board is given back to
+    ///     its boot ROM at the end
+    /// </summary>
+    static int DumpFloppy(Board board, Settings settings, Dictionary<string, string> options)
+    {
+        if(settings.Drive is < 0 or > 1                 ||
+           settings.Heads is < 1 or > 2                 ||
+           settings.Revolutions is < 1 or > MAX_REVOLUTIONS ||
+           settings.FirstTrack < 0                      ||
+           settings.FirstTrack > settings.LastTrack     ||
+           settings.LastTrack > byte.MaxValue)
+        {
+            AaruLogging.Error(UI.Floppy_dump_options_out_of_range);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        IBaseWritableImage outputFormat =
+            Image.ConvertImageCommand.FindOutputFormat(PluginRegister.Singleton, settings.Format, settings.OutputPath);
+
+        if(outputFormat is null) return (int)ErrorNumber.FormatNotFound;
+
+        // The flux is always kept: a floppy dump is to an image that holds it
+        if(outputFormat is not IWritableFluxImage)
+        {
+            AaruLogging.Error(UI.Decode_output_cannot_hold_flux);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        AaruLogging.WriteLine(UI.Output_image_format_0, outputFormat.Name);
+
+        if(File.Exists(settings.OutputPath))
+        {
+            AaruLogging.Error(UI.Output_file_already_exists);
+
+            return (int)ErrorNumber.FileExists;
+        }
+
+        ErrorNumber opened = KryoFluxBoard.Open(board, out Board running, out Connection connection);
+
+        if(opened != ErrorNumber.NoError) return (int)opened;
+
+        string outputPrefix = Path.Combine(Path.GetDirectoryName(settings.OutputPath) ?? "",
+                                           Path.GetFileNameWithoutExtension(settings.OutputPath));
+
+        using(connection)
+        {
+            var dumper = new Dump(connection,
+                                  outputFormat,
+                                  new DumpOptions
+                                  {
+                                      DevicePath    = running.Path,
+                                      Force         = settings.Force,
+                                      OutputPrefix  = outputPrefix,
+                                      OutputPath    = settings.OutputPath,
+                                      FormatOptions = options,
+                                      ErrorLog      = new ErrorLog(outputPrefix + ".error.log"),
+                                      Floppy = new FloppyDumpOptions((byte)settings.Drive,
+                                                                     (ushort)settings.FirstTrack,
+                                                                     (ushort)settings.LastTrack,
+                                                                     (byte)settings.Heads,
+                                                                     (ushort)settings.Revolutions,
+                                                                     FLOPPY_TRIES)
+                                  });
+
+            AnsiConsole.Progress()
+                       .AutoClear(true)
+                       .HideCompleted(true)
+                       .Columns(new ProgressBarColumn(),
+                                new RemainingTimeColumn(),
+                                new PercentageColumn(),
+                                new TaskDescriptionColumn())
+                       .Start(ctx =>
+                        {
+                            dumper.UpdateStatus         += static text => AaruLogging.WriteLine(text);
+                            dumper.ErrorMessage         += static text => AaruLogging.Error(text);
+                            dumper.StoppingErrorMessage += static text => AaruLogging.Error(text);
+
+                            dumper.UpdateProgress += (text, current, maximum) =>
+                            {
+                                _progressTask1                 ??= ctx.AddTask("Progress");
+                                _progressTask1.Description     =   Markup.Escape(text);
+                                _progressTask1.IsIndeterminate =   false;
+                                _progressTask1.Value           =   current;
+                                _progressTask1.MaxValue        =   maximum;
+                            };
+
+                            dumper.InitProgress += () => { _progressTask1 = ctx.AddTask("Progress"); };
+
+                            dumper.EndProgress += static () =>
+                            {
+                                _progressTask1?.StopTask();
+                                _progressTask1 = null;
+                            };
+
+                            Console.CancelKeyPress += (_, e) =>
+                            {
+                                e.Cancel = true;
+                                dumper.Abort();
+                            };
+
+                            dumper.Start();
+                        });
+
+            // The board is left as it is found when plugged in, for other software and the next session
+            Maat.Release(connection);
+        }
+
+        return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>
     ///     On Linux, checks if the device has mounted filesystems and, after asking the user, unmounts them
     /// </summary>
     /// <param name="devicePath">Device path</param>
@@ -989,6 +1112,26 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         [CommandOption("--raw")]
         [DefaultValue(false)]
         public bool Raw { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_drive_help))]
+        [DefaultValue(0)]
+        [CommandOption("--drive")]
+        public int Drive { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_first_track_help))]
+        [DefaultValue(0)]
+        [CommandOption("--first-track")]
+        public int FirstTrack { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_last_track_help))]
+        [DefaultValue(79)]
+        [CommandOption("--last-track")]
+        public int LastTrack { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_heads_help))]
+        [DefaultValue(2)]
+        [CommandOption("--heads")]
+        public int Heads { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_revolutions_help))]
+        [DefaultValue(5)]
+        [CommandOption("--revolutions")]
+        public int Revolutions { get; init; }
         [LocalizedDescription(nameof(UI.Device_path))]
         [CommandArgument(0, "<device-path>")]
         public string DevicePath { get; init; }

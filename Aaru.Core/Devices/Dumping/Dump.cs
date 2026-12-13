@@ -47,6 +47,7 @@ using Aaru.CommonTypes.Metadata;
 using Aaru.Core.Logging;
 using Aaru.Database;
 using Aaru.Devices;
+using Aaru.Devices.Greaseweazle;
 using Aaru.Logging;
 using Humanizer;
 using File = System.IO.File;
@@ -143,6 +144,10 @@ public partial class Dump
     readonly        bool                       _cureParanoia;
     readonly        bool                       _debug;
     readonly        Device                     _dev;
+    /// <summary>Board a floppy is dumped through, <c>null</c> for every other device</summary>
+    readonly        Connection                 _board;
+    /// <summary>What a floppy dump reads</summary>
+    readonly        FloppyDumpOptions          _floppy;
     readonly        string                     _devicePath;
     readonly        uint                       _dimensions;
     readonly        bool                       _doResume;
@@ -307,6 +312,33 @@ public partial class Dump
         if(options.SkipSafedisc) _noRetrySectors.Add((800, 10000));
     }
 
+    /// <summary>Initializes a dumper of a floppy disk, through a board that speaks the Greaseweazle protocol</summary>
+    /// <param name="board">Connection to the board</param>
+    /// <param name="outputPlugin">Output image, which must hold flux</param>
+    /// <param name="options">What the dump does: <see cref="DumpOptions.Floppy" /> says what is read</param>
+    public Dump(Connection board, IBaseWritableImage outputPlugin, DumpOptions options)
+    {
+        _board               = board;
+        _devicePath          = options.DevicePath;
+        _outputPlugin        = outputPlugin;
+        _force               = options.Force;
+        _outputPrefix        = options.OutputPrefix;
+        _outputPath          = options.OutputPath;
+        _formatOptions       = options.FormatOptions ?? [];
+        _preSidecar          = options.PreSidecar;
+        _errorLog            = options.ErrorLog;
+        _floppy              = options.Floppy;
+        _noRetrySectors      = [];
+        _abortReason         = AbortReason.None;
+        _dumpStopwatch       = new Stopwatch();
+        _sidecarStopwatch    = new Stopwatch();
+        _speedStopwatch      = new Stopwatch();
+        _trimStopwatch       = new Stopwatch();
+        _writeStopwatch      = new Stopwatch();
+        _imageCloseStopwatch = new Stopwatch();
+        _totalStopwatch      = new Stopwatch();
+    }
+
     /// <summary>Computes the KiB/s cap from the user mandated speed and the media speed multiplier</summary>
     /// <returns>KiB/s cap, <c>0xFFFF</c> meaning drive maximum</returns>
     ushort ComputeSpeedCap()
@@ -430,6 +462,15 @@ public partial class Dump
     public void Start()
     {
         _totalStopwatch.Restart();
+
+        // A floppy disk through a board: no storage device behind it
+        if(_board is not null)
+        {
+            Floppy();
+            Finish();
+
+            return;
+        }
 
         // Open main database
         _ctx = AaruContext.Create(Settings.Settings.MainDbPath);

@@ -207,4 +207,6 @@ public struct DumpOptions
     /// <summary>Re-read the source after dumping and compare it with the image</summary>
     public bool RereadVerify;
 
+    /// <summary>What a floppy dump reads, when the device is a board that dumps floppy disks</summary>
+    public FloppyDumpOptions Floppy;
 }

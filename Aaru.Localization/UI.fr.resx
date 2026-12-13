@@ -7040,4 +7040,22 @@ Voulez-vous continuer ?</value>
     <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
         <value>L'ordinateur n'a pas pu recevoir le flux aussi vite que le lecteur le fournissait, et le tampon de la carte a débordé. Certains ports USB sont trop lents pour cela : branchez la carte sur un autre port USB et réessayez.</value>
     </data>
+    <data name="Dump_drive_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : lecteur de la carte à copier, tel qu'un câble PC les numérote (0 ou 1).</value>
+    </data>
+    <data name="Dump_first_track_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : première piste physique à lire.</value>
+    </data>
+    <data name="Dump_last_track_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : dernière piste physique à lire.</value>
+    </data>
+    <data name="Dump_heads_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : têtes à lire, 1 ou 2.</value>
+    </data>
+    <data name="Dump_revolutions_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : révolutions à capturer de chaque piste, au moins 1 ; 3 ou plus trouvent les secteurs faibles.</value>
+    </data>
+    <data name="Floppy_dump_options_out_of_range" xml:space="preserve">
+        <value>Copie de disquettes : le lecteur doit être 0 ou 1, les têtes 1 ou 2, les révolutions de 1 à 50, et la première piste au plus tard la dernière, au plus 255.</value>
+    </data>
 </root>

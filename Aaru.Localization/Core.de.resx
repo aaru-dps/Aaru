@@ -4028,4 +4028,22 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Bitstream_feature_no_index" xml:space="preserve">
         <value>ohne Index</value>
     </data>
+    <data name="Reading_track_0_of_head_1" xml:space="preserve">
+        <value>Lese Spur {0} von Kopf {1}</value>
+    </data>
+    <data name="No_drive_answers_as_drive_0" xml:space="preserve">
+        <value>Kein Laufwerk antwortet als Laufwerk {0}: keines hat Spur 0 gefunden.</value>
+    </data>
+    <data name="No_index_on_track_0_of_head_1_no_disk" xml:space="preserve">
+        <value>Keine Indeximpulse auf Spur {0} von Kopf {1}: Ist eine Diskette im Laufwerk?</value>
+    </data>
+    <data name="Track_0_of_head_1_overflowed_2_tries" xml:space="preserve">
+        <value>Spur {0} von Kopf {1} konnte in {2} Versuchen nicht gelesen werden: Der Computer hat den Flux nicht so schnell aufgenommen, wie er kam. Schließen Sie die Platine an einen anderen USB-Anschluss an.</value>
+    </data>
+    <data name="Error_0_writing_flux_of_track_1_of_head_2" xml:space="preserve">
+        <value>Fehler {0} beim Schreiben des Flux von Spur {1} von Kopf {2}.</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2" xml:space="preserve">
+        <value>Fehler {0} beim Lesen von Spur {1} von Kopf {2}.</value>
+    </data>
 </root>
