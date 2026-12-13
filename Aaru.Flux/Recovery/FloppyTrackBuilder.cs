@@ -72,24 +72,36 @@ public static class FloppyTrackBuilder
         FloppyEncoding encoding = result.Decoder?.Encodings.FirstOrDefault() ?? FloppyEncoding.Unknown;
         double         turn     = revolutions.Count > 0 ? revolutions.Average(static r => r.Duration) : 0;
 
-        List<(long at, FloppySectorInfo info, byte[] data, byte[] weak)> sectors = [];
+        IRecoverableDecoder decoder = result.Decoder;
+
+        List<(long at, long end, FloppySectorInfo info, byte[] data, byte[] weak)> sectors = [];
 
         foreach((string key, RecoveredField field) in result.Fields)
-            sectors.Add(Sector(key, field.Field, field.Bytes, SectorStatus.Dumped, FloppySectorFlags.None, null));
+        {
+            sectors.Add(Sector(key, field.Field, field.Bytes, SectorStatus.Dumped, FloppySectorFlags.None, null,
+                               decoder));
+        }
 
         foreach((string key, WeakField weak) in result.Weak)
         {
-            int    size = DataSize(weak.Bytes);
+            (int offset, int size) = Range(decoder, weak.Field, weak.Bytes);
             byte[] mask = new byte[size];
 
-            for(int i = weak.FirstByte; i <= weak.LastByte && i < size; i++) mask[i] = 0xFF;
+            // The weak bytes counted in the field's bytes, which may hold more than the data
+            for(int i = weak.FirstByte; i <= weak.LastByte; i++)
+            {
+                if(i - offset >= 0 && i - offset < size) mask[i - offset] = 0xFF;
+            }
 
             sectors.Add(Sector(key, weak.Field, weak.Bytes, SectorStatus.Errored,
-                               FloppySectorFlags.DataCrcError | FloppySectorFlags.Weak, mask));
+                               FloppySectorFlags.DataCrcError | FloppySectorFlags.Weak, mask, decoder));
         }
 
         foreach((string key, UnrecoveredField data) in result.Unrecovered)
-            sectors.Add(Sector(key, data.Field, data.Bytes, SectorStatus.Errored, FloppySectorFlags.DataCrcError, null));
+        {
+            sectors.Add(Sector(key, data.Field, data.Bytes, SectorStatus.Errored, FloppySectorFlags.DataCrcError,
+                               null, decoder));
+        }
 
         sectors.Sort(static (x, y) => x.at.CompareTo(y.at));
 
@@ -103,8 +115,7 @@ public static class FloppyTrackBuilder
             info.Offset   = (uint)buffer.Count;
             info.Encoding = encoding;
 
-            if(result.Bitstream != null &&
-               info.DataBitOffset + (ulong)(sectors[i].data.Length + 1) * 16 > result.Bitstream.Length)
+            if(result.Bitstream != null && sectors[i].end > result.Bitstream.Length)
                 info.Flags |= FloppySectorFlags.DataWrapsIndex;
 
             buffer.AddRange(sectors[i].data);
@@ -132,27 +143,33 @@ public static class FloppyTrackBuilder
         return new FloppyTrack(trackInfo, infos, buffer.ToArray(), masks);
     }
 
-    /// <summary>Bytes of data a field holds: what the decoder read, less the check that ends it</summary>
-    static int DataSize(byte[] bytes) => Math.Max(0, bytes.Length - 2);
+    /// <summary>Where a field's data is in its bytes, as its decoder says; all but a CRC-16 if no decoder is known</summary>
+    static (int offset, int size) Range(IRecoverableDecoder decoder, RecoverableField field, byte[] bytes)
+    {
+        (int offset, int size) = decoder?.DataRange(field with { Bytes = bytes }) ?? (0, bytes.Length - 2);
+
+        offset = Math.Clamp(offset, 0, bytes.Length);
+
+        return (offset, Math.Clamp(size, 0, bytes.Length - offset));
+    }
 
     /// <summary>The cylinder, head, sector and size code of a key, cylinder/head/sector/size#twin</summary>
     static string[] Address(string key) => key[..key.LastIndexOf('#')].Split('/');
 
-    static (long at, FloppySectorInfo info, byte[] data, byte[] weak) Sector(string key, RecoverableField field,
-        byte[] bytes, SectorStatus status, FloppySectorFlags flags, byte[] weak)
+    static (long at, long end, FloppySectorInfo info, byte[] data, byte[] weak) Sector(string key,
+        RecoverableField field, byte[] bytes, SectorStatus status, FloppySectorFlags flags, byte[] weak,
+        IRecoverableDecoder decoder)
     {
-        string[] address = Address(key);
-        int      size    = DataSize(bytes);
-        byte[]   data    = new byte[size];
-
-        // The bytes the check covers end with it: the data is what comes before
-        Array.Copy(bytes, data, Math.Min(size, bytes.Length));
+        string[] address        = Address(key);
+        (int offset, int size)  = Range(decoder, field, bytes);
+        byte[]   data           = bytes.AsSpan(offset, size).ToArray();
 
         if(field.Mark == 0xF8) flags |= FloppySectorFlags.DeletedMark;
 
-        long at = field.IdCell >= 0 ? field.IdCell : field.FirstCell;
+        long at  = field.IdCell >= 0 ? field.IdCell : field.FirstCell;
+        long end = field.DataCell + (long)bytes.Length * field.ByteCells;
 
-        return (at, new FloppySectorInfo
+        return (at, end, new FloppySectorInfo
         {
             Length        = (uint)size,
             BitOffset     = (uint)Math.Max(0, at),

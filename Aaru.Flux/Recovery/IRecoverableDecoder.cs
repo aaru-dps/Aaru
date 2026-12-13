@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using Aaru.CommonTypes.Interfaces;
 
 namespace Aaru.Flux.Recovery;
@@ -100,4 +101,12 @@ public interface IRecoverableDecoder : IBitstreamDecoder
     /// <param name="bytes">Candidate bytes, the check included</param>
     /// <returns><c>true</c> if they check</returns>
     bool Verify(RecoverableField field, byte[] bytes);
+
+    /// <summary>
+    ///     Where a field's data is in its bytes: they may hold more than the data, such as the check that ends it or a
+    ///     header read with it
+    /// </summary>
+    /// <param name="field">The field</param>
+    /// <returns>Offset and length of the data; by default all but the last two bytes, a CRC-16</returns>
+    (int Offset, int Length) DataRange(RecoverableField field) => (0, Math.Max(0, field.Bytes.Length - 2));
 }
