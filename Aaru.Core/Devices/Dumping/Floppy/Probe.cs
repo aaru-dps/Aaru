@@ -178,7 +178,10 @@ partial class Dump
         _board.SetPin(Pins.DENSITY, densityHigh, out _);
 
         IReadOnlyList<TrackSample> chosen = densityHigh ? high : low;
-        TrackSample                first  = chosen[0];
+
+        // A track a decoder read sectors from tells the encoding; one with none, as a blank side 0 of track 0, only
+        // the shape of its intervals, which blank or filler tracks give wrong
+        TrackSample first = chosen.FirstOrDefault(static s => s.Sectors > 0, chosen[0]);
         _probed = first;
         string line = densityHigh ? Localization.Core.Density_high : Localization.Core.Density_low;
 
