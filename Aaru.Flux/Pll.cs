@@ -69,76 +69,84 @@ public static class Pll
     /// <param name="longestRun">Most cells one interval is taken to span</param>
     /// <returns>Cells, one revolution from the index</returns>
     public static CellStream Recover(Revolution revolution, double cellTime, double phaseGain = 0.6,
-                                     double frequencyGain = 0.05, double range = 0.1, int longestRun = 16)
+                                     double frequencyGain = 0.05, double range = 0.1, int longestRun = 16) =>
+        ToStream(Counts(revolution.Intervals, cellTime, phaseGain, frequencyGain, range, longestRun),
+                 revolution,
+                 cellTime);
+
+    /// <summary>The cells each interval of a revolution spans</summary>
+    /// <param name="intervals">Intervals, the first from the index</param>
+    /// <param name="cellTime">Nominal cell time, in nanoseconds</param>
+    /// <param name="phaseGain">Share of the timing error that moves the phase</param>
+    /// <param name="frequencyGain">Share of the timing error that moves the period</param>
+    /// <param name="range">How far the period may move from the nominal one, as a share</param>
+    /// <param name="longestRun">Most cells one interval is taken to span</param>
+    /// <returns>Cells per interval</returns>
+    public static int[] Counts(double[] intervals, double cellTime, double phaseGain = 0.6,
+                               double frequencyGain = 0.05, double range = 0.1, int longestRun = 16)
     {
-        double     period    = cellTime;
-        double     minPeriod = cellTime * (1 - range);
-        double     maxPeriod = cellTime * (1 + range);
-        // Transitions sit in the middle of their cells: the reference starts half a cell before the index, so a transition
-        // in the first cell is one cell away from it
-        double     last      = -cellTime / 2;
-        List<byte> bits      = new((int)(revolution.Duration / cellTime / 8) + 2);
-        uint       length    = 0;
-        byte       current   = 0;
+        double period    = cellTime;
+        double minPeriod = cellTime * (1 - range);
+        double maxPeriod = cellTime * (1 + range);
+        int[]  counts    = new int[intervals.Length];
 
-        void Append(int zeros)
+        // Transitions sit in the middle of their cells: the reference starts half a cell before the index, so a
+        // transition in the first cell is one cell away from it
+        double offset = cellTime / 2;
+
+        for(int i = 0; i < intervals.Length; i++)
         {
-            for(int i = 0; i <= zeros; i++)
-            {
-                if(i == zeros) current |= (byte)(0x80 >> (int)(length & 7));
-
-                length++;
-
-                if((length & 7) != 0) continue;
-
-                bits.Add(current);
-                current = 0;
-            }
-        }
-
-        foreach(double t in revolution.Transitions)
-        {
-            double interval = t - last;
-            int    cells    = (int)Math.Round(interval / period);
-
-            cells = Math.Clamp(cells, 1, longestRun);
-
-            double error = interval - cells * period;
+            double interval = intervals[i] + offset;
+            int    cells    = Math.Clamp((int)Math.Round(interval / period), 1, longestRun);
+            double error    = interval - cells * period;
 
             period = Math.Clamp(period + frequencyGain * error / cells, minPeriod, maxPeriod);
 
-            // The cell ends where the transition was, less the share of the error the phase does not follow
-            last = t - (1 - phaseGain) * error;
-
-            Append(cells - 1);
+            // The next interval is measured from where the phase follows, not from the transition itself
+            offset    = (1 - phaseGain) * error;
+            counts[i] = cells;
         }
 
-        // Cells without transitions to the end of the revolution, after the cell of the last transition
-        int tail = Math.Max(0, (int)Math.Round((revolution.Duration - last) / period - 0.5));
+        return counts;
+    }
 
-        for(int i = 0; i < tail; i++)
+    /// <summary>Builds the cells of a revolution from the cells each of its intervals spans</summary>
+    /// <param name="counts">Cells per interval</param>
+    /// <param name="revolution">Revolution they come from, for its length and sector holes</param>
+    /// <param name="cellTime">Nominal cell time, in nanoseconds</param>
+    /// <returns>Cells, one revolution from the index</returns>
+    public static CellStream ToStream(int[] counts, Revolution revolution, double cellTime)
+    {
+        long cells = 0;
+
+        foreach(int c in counts) cells += c;
+
+        // The cells after the last transition, to the end of the revolution
+        double used = revolution.Transitions.Length > 0 ? revolution.Transitions[^1] : 0;
+        double rate = cells > 0 && used > 0 ? used / (cells - 0.5) : cellTime;
+        long   tail = Math.Max(0, (long)Math.Round((revolution.Duration - used) / rate - 0.5));
+        long   all  = cells + tail;
+
+        byte[] bits     = new byte[(all + 7) / 8];
+        long   position = 0;
+
+        foreach(int c in counts)
         {
-            length++;
-
-            if((length & 7) != 0) continue;
-
-            bits.Add(current);
-            current = 0;
+            position += c;
+            bits[(position - 1) >> 3] |= (byte)(0x80 >> (int)((position - 1) & 7));
         }
-
-        if((length & 7) != 0) bits.Add(current);
 
         uint[] holes = new uint[revolution.SectorHoles.Length];
 
         for(int h = 0; h < holes.Length; h++)
-            holes[h] = (uint)Math.Min(length - 1, Math.Round(revolution.SectorHoles[h] / revolution.Duration * length));
+            holes[h] = (uint)Math.Min(all - 1, Math.Round(revolution.SectorHoles[h] / revolution.Duration * all));
 
         return new CellStream
         {
-            Bits            = bits.ToArray(),
-            Length          = length,
+            Bits            = bits,
+            Length          = (uint)all,
             SectorHoles     = holes,
-            AverageCellTime = length == 0 ? cellTime : revolution.Duration / length
+            AverageCellTime = all == 0 ? cellTime : revolution.Duration / all
         };
     }
 }
