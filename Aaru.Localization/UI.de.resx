@@ -6762,20 +6762,20 @@ Möchten Sie fortfahren?</value>
     <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
         <value>Die Risikoschwelle muss größer als 0 und kleiner als 1 sein.</value>
     </data>
-    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often" xml:space="preserve">
-        <value>Die Risikoschwelle {0} liegt über {1}: gemessen sind rekonstruierte Sektoren darüber 4- bis 30-mal öfter falsch, als ihr Risiko angibt.</value>
+    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often_WithMarkup" xml:space="preserve">
+        <value>[olive]Die Risikoschwelle [aqua]{0}[/] liegt über [aqua]{1}[/]: gemessen sind rekonstruierte Sektoren darüber 4- bis 30-mal öfter falsch, als ihr Risiko angibt.[/]</value>
     </data>
     <data name="Decode_done" xml:space="preserve">
         <value>Dekodierung abgeschlossen.</value>
     </data>
-    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read" xml:space="preserve">
-        <value>Sektoren: {0} gelesen, {1} abgestimmt, {2} zusammengesetzt, {3} repariert, {4} nicht gelesen.</value>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sektoren: [lime]{0}[/] gelesen, [darkorange]{1}[/] abgestimmt, [darkorange]{2}[/] zusammengesetzt, [darkorange]{3}[/] repariert, [red]{4}[/] nicht gelesen.[/]</value>
     </data>
-    <data name="Decode_0_sectors_not_read_reconstruction_off" xml:space="preserve">
-        <value>{0} Sektoren konnten nicht gelesen werden. Abstimmung, Zusammensetzen und Reparatur sind nur auf Wunsch aktiv: sie können einige davon wiederherstellen, mit dem Risiko, falsche Daten zu behalten. Gemessen ist etwa 1 von 40.000 abgestimmten und 1 von 13.000 reparierten Sektoren falsch; zu wenige zusammengesetzte Sektoren wurden getestet, um es zu wissen.</value>
+    <data name="Decode_0_sectors_not_read_reconstruction_off_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] Sektoren konnten nicht gelesen werden. Abstimmung, Zusammensetzen und Reparatur sind nur auf Wunsch aktiv: sie können einige davon wiederherstellen, mit dem Risiko, falsche Daten zu behalten. Gemessen ist etwa 1 von 40.000 abgestimmten und 1 von 13.000 reparierten Sektoren falsch; zu wenige zusammengesetzte Sektoren wurden getestet, um es zu wissen.[/]</value>
     </data>
-    <data name="Decode_0_sectors_reconstructed_may_be_wrong" xml:space="preserve">
-        <value>{0} Sektoren wurden durch Abstimmung, Zusammensetzen oder Reparatur rekonstruiert. Sie bestehen ihre Prüfung, aber einige können falsch sein: gemessen etwa 1 von 40.000 abgestimmten und 1 von 13.000 reparierten Sektoren.</value>
+    <data name="Decode_0_sectors_reconstructed_may_be_wrong_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] Sektoren wurden durch Abstimmung, Zusammensetzen oder Reparatur rekonstruiert. Sie bestehen ihre Prüfung, aber einige können falsch sein: gemessen etwa 1 von 40.000 abgestimmten und 1 von 13.000 reparierten Sektoren.[/]</value>
     </data>
     <data name="Error_0_setting_metadata" xml:space="preserve">
         <value>Fehler {0} beim Setzen der Image-Informationen.</value>
@@ -6954,23 +6954,23 @@ Möchten Sie fortfahren?</value>
     <data name="Title_KryoFlux_board" xml:space="preserve">
         <value>KryoFlux-Platine</value>
     </data>
-    <data name="KryoFlux_runs_official_firmware_press_RESET" xml:space="preserve">
-        <value>Auf dieser KryoFlux-Platine läuft Software, die ein anderes Programm geladen hat. Drücken Sie die RESET-Taste der Platine oder ziehen Sie sie ab und stecken Sie sie wieder ein: Aaru fährt von selbst fort.</value>
+    <data name="KryoFlux_runs_official_firmware_press_RESET_WithMarkup" xml:space="preserve">
+        <value>[olive]Auf dieser KryoFlux-Platine läuft Software, die ein anderes Programm geladen hat. Drücken Sie die RESET-Taste der Platine oder ziehen Sie sie ab und stecken Sie sie wieder ein: Aaru fährt von selbst fort.[/]</value>
     </data>
-    <data name="KryoFlux_board_was_not_reset" xml:space="preserve">
-        <value>Die KryoFlux-Platine wurde nicht zurückgesetzt.</value>
+    <data name="KryoFlux_board_was_not_reset_WithMarkup" xml:space="preserve">
+        <value>[red]Die KryoFlux-Platine wurde nicht zurückgesetzt.[/]</value>
     </data>
-    <data name="Loading_Maat_into_KryoFlux_board" xml:space="preserve">
-        <value>Ma'at wird in die KryoFlux-Platine geladen...</value>
+    <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ma'at wird in die KryoFlux-Platine geladen...[/]</value>
     </data>
-    <data name="Maat_copy_in_Aaru_is_damaged" xml:space="preserve">
-        <value>Die in Aaru enthaltene Kopie von Ma'at ist beschädigt: Installieren Sie Aaru neu.</value>
+    <data name="Maat_copy_in_Aaru_is_damaged_WithMarkup" xml:space="preserve">
+        <value>[red]Die in Aaru enthaltene Kopie von Ma'at ist beschädigt: Installieren Sie Aaru neu.[/]</value>
     </data>
-    <data name="Could_not_load_Maat_0_press_RESET" xml:space="preserve">
-        <value>Ma'at konnte nicht in die KryoFlux-Platine geladen werden ({0}). Drücken Sie die RESET-Taste der Platine und versuchen Sie es erneut.</value>
+    <data name="Could_not_load_Maat_0_press_RESET_WithMarkup" xml:space="preserve">
+        <value>[red]Ma'at konnte nicht in die KryoFlux-Platine geladen werden ([orange3]{0}[/]). Drücken Sie die RESET-Taste der Platine und versuchen Sie es erneut.[/]</value>
     </data>
-    <data name="Cannot_open_0_permission_denied_udev" xml:space="preserve">
-        <value>{0} kann nicht geöffnet werden: Zugriff verweigert. Installieren Sie die udev-Regeln von Aaru (pkg/udev in den Quellen) oder treten Sie der Gruppe bei, der der Anschluss gehört.</value>
+    <data name="Cannot_open_0_permission_denied_udev_WithMarkup" xml:space="preserve">
+        <value>[red][blue]{0}[/] kann nicht geöffnet werden: Zugriff verweigert. Installieren Sie die udev-Regeln von Aaru (pkg/udev in den Quellen) oder treten Sie der Gruppe bei, der der Anschluss gehört.[/]</value>
     </data>
     <data name="Title_Sample_clock" xml:space="preserve">
         <value>Abtasttakt</value>
@@ -6993,17 +6993,17 @@ Möchten Sie fortfahren?</value>
     <data name="Not_supported" xml:space="preserve">
         <value>nicht unterstützt</value>
     </data>
-    <data name="Not_a_KryoFlux_chip_ID_0" xml:space="preserve">
-        <value>Diese Platine ist keine KryoFlux: Ihre Chip-ID ist {0}, nicht die eines AT91SAM7S256.</value>
+    <data name="Not_a_KryoFlux_chip_ID_0_WithMarkup" xml:space="preserve">
+        <value>[red]Diese Platine ist keine KryoFlux: Ihre Chip-ID ist [teal]{0}[/], nicht die eines AT91SAM7S256.[/]</value>
     </data>
-    <data name="Possible_KryoFlux_on_port_0_warning" xml:space="preserve">
-        <value>Die Platine am USB-Anschluss {0} hat den Chip, auf dem eine KryoFlux aufbaut (einen AT91SAM7S256 in seinem Boot-ROM), aber andere Platinen haben ihn auch, und Aaru kann sie nicht unterscheiden. Ma'at steuert die Pins der Platine wie die einer KryoFlux: Auf einer anderen Platine könnte das Angeschlossenes beschädigen.</value>
+    <data name="Possible_KryoFlux_on_port_0_warning_WithMarkup" xml:space="preserve">
+        <value>[olive]Die Platine am USB-Anschluss [blue]{0}[/] hat den Chip, auf dem eine KryoFlux aufbaut (einen AT91SAM7S256 in seinem Boot-ROM), aber andere Platinen haben ihn auch, und Aaru kann sie nicht unterscheiden. Ma'at steuert die Pins der Platine wie die einer KryoFlux: Auf einer anderen Platine könnte das Angeschlossenes beschädigen.[/]</value>
     </data>
     <data name="Is_this_a_KryoFlux_load_Maat_Q" xml:space="preserve">
         <value>Ist dies eine KryoFlux-Platine? Ma'at darauf laden?</value>
     </data>
-    <data name="Maat_was_not_loaded" xml:space="preserve">
-        <value>Ma'at wurde nicht geladen.</value>
+    <data name="Maat_was_not_loaded_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ma'at wurde nicht geladen.[/]</value>
     </data>
     <data name="Title_Drives" xml:space="preserve">
         <value>Laufwerke</value>
@@ -7032,11 +7032,11 @@ Möchten Sie fortfahren?</value>
     <data name="Writable" xml:space="preserve">
         <value>beschreibbar</value>
     </data>
-    <data name="Looking_for_drives_on_board" xml:space="preserve">
-        <value>Suche nach Laufwerken an der Platine...</value>
+    <data name="Looking_for_drives_on_board_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Suche nach Laufwerken an der Platine...[/]</value>
     </data>
-    <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
-        <value>Der Computer konnte den Flux nicht so schnell aufnehmen, wie das Laufwerk ihn lieferte, und der Puffer der Platine ist übergelaufen. Manche USB-Anschlüsse sind dafür zu langsam: Schließen Sie die Platine an einen anderen USB-Anschluss an und versuchen Sie es erneut.</value>
+    <data name="Flux_overflowed_try_another_USB_port_WithMarkup" xml:space="preserve">
+        <value>[red]Der Computer konnte den Flux nicht so schnell aufnehmen, wie das Laufwerk ihn lieferte, und der Puffer der Platine ist übergelaufen. Manche USB-Anschlüsse sind dafür zu langsam: Schließen Sie die Platine an einen anderen USB-Anschluss an und versuchen Sie es erneut.[/]</value>
     </data>
     <data name="Dump_drive_help" xml:space="preserve">
         <value>Nur Diskettenabbild: Laufwerk der Platine, wie ein PC-Kabel sie nummeriert (0 oder 1).</value>
@@ -7053,7 +7053,7 @@ Möchten Sie fortfahren?</value>
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>Nur Diskettenabbild: pro Spur zu erfassende Umdrehungen, mindestens 1; ab 3 werden schwache Sektoren gefunden.</value>
     </data>
-    <data name="Floppy_dump_options_out_of_range" xml:space="preserve">
-        <value>Diskettenabbild: Das Laufwerk muss 0 oder 1 sein, die Köpfe 1 oder 2, die Umdrehungen 1 bis 50, und die erste Spur nicht nach der letzten, höchstens 255.</value>
+    <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
+        <value>[red]Diskettenabbild: Das Laufwerk muss 0 oder 1 sein, die Köpfe 1 oder 2, die Umdrehungen 1 bis 50, und die erste Spur nicht nach der letzten, höchstens 255.[/]</value>
     </data>
 </root>

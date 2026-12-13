@@ -13548,9 +13548,9 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Decode_risk_threshold_0_above_1_measured_wrong_more_often {
+        public static string Decode_risk_threshold_0_above_1_measured_wrong_more_often_WithMarkup {
             get {
-                return ResourceManager.GetString("Decode_risk_threshold_0_above_1_measured_wrong_more_often", resourceCulture);
+                return ResourceManager.GetString("Decode_risk_threshold_0_above_1_measured_wrong_more_often_WithMarkup", resourceCulture);
             }
         }
         
@@ -13560,21 +13560,21 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read {
+        public static string Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup {
             get {
-                return ResourceManager.GetString("Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read", resourceCulture);
+                return ResourceManager.GetString("Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Decode_0_sectors_not_read_reconstruction_off {
+        public static string Decode_0_sectors_not_read_reconstruction_off_WithMarkup {
             get {
-                return ResourceManager.GetString("Decode_0_sectors_not_read_reconstruction_off", resourceCulture);
+                return ResourceManager.GetString("Decode_0_sectors_not_read_reconstruction_off_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Decode_0_sectors_reconstructed_may_be_wrong {
+        public static string Decode_0_sectors_reconstructed_may_be_wrong_WithMarkup {
             get {
-                return ResourceManager.GetString("Decode_0_sectors_reconstructed_may_be_wrong", resourceCulture);
+                return ResourceManager.GetString("Decode_0_sectors_reconstructed_may_be_wrong_WithMarkup", resourceCulture);
             }
         }
         
@@ -13746,39 +13746,39 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string KryoFlux_runs_official_firmware_press_RESET {
+        public static string KryoFlux_runs_official_firmware_press_RESET_WithMarkup {
             get {
-                return ResourceManager.GetString("KryoFlux_runs_official_firmware_press_RESET", resourceCulture);
+                return ResourceManager.GetString("KryoFlux_runs_official_firmware_press_RESET_WithMarkup", resourceCulture);
             }
         }
         
-        public static string KryoFlux_board_was_not_reset {
+        public static string KryoFlux_board_was_not_reset_WithMarkup {
             get {
-                return ResourceManager.GetString("KryoFlux_board_was_not_reset", resourceCulture);
+                return ResourceManager.GetString("KryoFlux_board_was_not_reset_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Loading_Maat_into_KryoFlux_board {
+        public static string Loading_Maat_into_KryoFlux_board_WithMarkup {
             get {
-                return ResourceManager.GetString("Loading_Maat_into_KryoFlux_board", resourceCulture);
+                return ResourceManager.GetString("Loading_Maat_into_KryoFlux_board_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Maat_copy_in_Aaru_is_damaged {
+        public static string Maat_copy_in_Aaru_is_damaged_WithMarkup {
             get {
-                return ResourceManager.GetString("Maat_copy_in_Aaru_is_damaged", resourceCulture);
+                return ResourceManager.GetString("Maat_copy_in_Aaru_is_damaged_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Could_not_load_Maat_0_press_RESET {
+        public static string Could_not_load_Maat_0_press_RESET_WithMarkup {
             get {
-                return ResourceManager.GetString("Could_not_load_Maat_0_press_RESET", resourceCulture);
+                return ResourceManager.GetString("Could_not_load_Maat_0_press_RESET_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Cannot_open_0_permission_denied_udev {
+        public static string Cannot_open_0_permission_denied_udev_WithMarkup {
             get {
-                return ResourceManager.GetString("Cannot_open_0_permission_denied_udev", resourceCulture);
+                return ResourceManager.GetString("Cannot_open_0_permission_denied_udev_WithMarkup", resourceCulture);
             }
         }
         
@@ -13824,15 +13824,15 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Not_a_KryoFlux_chip_ID_0 {
+        public static string Not_a_KryoFlux_chip_ID_0_WithMarkup {
             get {
-                return ResourceManager.GetString("Not_a_KryoFlux_chip_ID_0", resourceCulture);
+                return ResourceManager.GetString("Not_a_KryoFlux_chip_ID_0_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Possible_KryoFlux_on_port_0_warning {
+        public static string Possible_KryoFlux_on_port_0_warning_WithMarkup {
             get {
-                return ResourceManager.GetString("Possible_KryoFlux_on_port_0_warning", resourceCulture);
+                return ResourceManager.GetString("Possible_KryoFlux_on_port_0_warning_WithMarkup", resourceCulture);
             }
         }
         
@@ -13842,9 +13842,9 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Maat_was_not_loaded {
+        public static string Maat_was_not_loaded_WithMarkup {
             get {
-                return ResourceManager.GetString("Maat_was_not_loaded", resourceCulture);
+                return ResourceManager.GetString("Maat_was_not_loaded_WithMarkup", resourceCulture);
             }
         }
         
@@ -13902,15 +13902,15 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Looking_for_drives_on_board {
+        public static string Looking_for_drives_on_board_WithMarkup {
             get {
-                return ResourceManager.GetString("Looking_for_drives_on_board", resourceCulture);
+                return ResourceManager.GetString("Looking_for_drives_on_board_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Flux_overflowed_try_another_USB_port {
+        public static string Flux_overflowed_try_another_USB_port_WithMarkup {
             get {
-                return ResourceManager.GetString("Flux_overflowed_try_another_USB_port", resourceCulture);
+                return ResourceManager.GetString("Flux_overflowed_try_another_USB_port_WithMarkup", resourceCulture);
             }
         }
         
@@ -13944,9 +13944,9 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Floppy_dump_options_out_of_range {
+        public static string Floppy_dump_options_out_of_range_WithMarkup {
             get {
-                return ResourceManager.GetString("Floppy_dump_options_out_of_range", resourceCulture);
+                return ResourceManager.GetString("Floppy_dump_options_out_of_range_WithMarkup", resourceCulture);
             }
         }
     }

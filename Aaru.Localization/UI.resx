@@ -6764,20 +6764,20 @@ Do you want to continue?</value>
     <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
         <value>The risk threshold must be greater than 0 and less than 1.</value>
     </data>
-    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often" xml:space="preserve">
-        <value>The risk threshold {0} is above {1}: measured, above it reconstructed sectors are wrong 4 to 30 times more often than their risk says.</value>
+    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often_WithMarkup" xml:space="preserve">
+        <value>[olive]The risk threshold [aqua]{0}[/] is above [aqua]{1}[/]: measured, above it reconstructed sectors are wrong 4 to 30 times more often than their risk says.[/]</value>
     </data>
     <data name="Decode_done" xml:space="preserve">
         <value>Decoding finished.</value>
     </data>
-    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read" xml:space="preserve">
-        <value>Sectors: {0} read, {1} voted, {2} spliced, {3} repaired, {4} not read.</value>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sectors: [lime]{0}[/] read, [darkorange]{1}[/] voted, [darkorange]{2}[/] spliced, [darkorange]{3}[/] repaired, [red]{4}[/] not read.[/]</value>
     </data>
-    <data name="Decode_0_sectors_not_read_reconstruction_off" xml:space="preserve">
-        <value>{0} sectors could not be read. Voting, splicing and repair are off unless asked for: they may recover some of them, at the risk of keeping wrong data. Measured, about 1 voted sector in 40,000 and 1 repaired sector in 13,000 is wrong; too few spliced sectors were tested to tell.</value>
+    <data name="Decode_0_sectors_not_read_reconstruction_off_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] sectors could not be read. Voting, splicing and repair are off unless asked for: they may recover some of them, at the risk of keeping wrong data. Measured, about 1 voted sector in 40,000 and 1 repaired sector in 13,000 is wrong; too few spliced sectors were tested to tell.[/]</value>
     </data>
-    <data name="Decode_0_sectors_reconstructed_may_be_wrong" xml:space="preserve">
-        <value>{0} sectors were reconstructed by voting, splicing or repair. They pass their check, but some may be wrong: measured, about 1 voted sector in 40,000 and 1 repaired sector in 13,000.</value>
+    <data name="Decode_0_sectors_reconstructed_may_be_wrong_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] sectors were reconstructed by voting, splicing or repair. They pass their check, but some may be wrong: measured, about 1 voted sector in 40,000 and 1 repaired sector in 13,000.[/]</value>
     </data>
     <data name="Error_0_setting_metadata" xml:space="preserve">
         <value>Error {0} setting the image information.</value>
@@ -6956,23 +6956,23 @@ Do you want to continue?</value>
     <data name="Title_KryoFlux_board" xml:space="preserve">
         <value>KryoFlux board</value>
     </data>
-    <data name="KryoFlux_runs_official_firmware_press_RESET" xml:space="preserve">
-        <value>This KryoFlux board is running software another program loaded. Press the RESET button on the board, or unplug it and plug it back in: Aaru goes on by itself.</value>
+    <data name="KryoFlux_runs_official_firmware_press_RESET_WithMarkup" xml:space="preserve">
+        <value>[olive]This KryoFlux board is running software another program loaded. Press the RESET button on the board, or unplug it and plug it back in: Aaru goes on by itself.[/]</value>
     </data>
-    <data name="KryoFlux_board_was_not_reset" xml:space="preserve">
-        <value>The KryoFlux board was not reset.</value>
+    <data name="KryoFlux_board_was_not_reset_WithMarkup" xml:space="preserve">
+        <value>[red]The KryoFlux board was not reset.[/]</value>
     </data>
-    <data name="Loading_Maat_into_KryoFlux_board" xml:space="preserve">
-        <value>Loading Ma'at into the KryoFlux board...</value>
+    <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Loading Ma'at into the KryoFlux board...[/]</value>
     </data>
-    <data name="Maat_copy_in_Aaru_is_damaged" xml:space="preserve">
-        <value>The copy of Ma'at inside Aaru is damaged: reinstall Aaru.</value>
+    <data name="Maat_copy_in_Aaru_is_damaged_WithMarkup" xml:space="preserve">
+        <value>[red]The copy of Ma'at inside Aaru is damaged: reinstall Aaru.[/]</value>
     </data>
-    <data name="Could_not_load_Maat_0_press_RESET" xml:space="preserve">
-        <value>Could not load Ma'at into the KryoFlux board ({0}). Press the RESET button on the board and try again.</value>
+    <data name="Could_not_load_Maat_0_press_RESET_WithMarkup" xml:space="preserve">
+        <value>[red]Could not load Ma'at into the KryoFlux board ([orange3]{0}[/]). Press the RESET button on the board and try again.[/]</value>
     </data>
-    <data name="Cannot_open_0_permission_denied_udev" xml:space="preserve">
-        <value>Cannot open {0}: permission denied. Install Aaru's udev rules (pkg/udev in its sources), or join the group that owns the port.</value>
+    <data name="Cannot_open_0_permission_denied_udev_WithMarkup" xml:space="preserve">
+        <value>[red]Cannot open [blue]{0}[/]: permission denied. Install Aaru's udev rules (pkg/udev in its sources), or join the group that owns the port.[/]</value>
     </data>
     <data name="Title_Sample_clock" xml:space="preserve">
         <value>Sample clock</value>
@@ -6995,17 +6995,17 @@ Do you want to continue?</value>
     <data name="Not_supported" xml:space="preserve">
         <value>not supported</value>
     </data>
-    <data name="Not_a_KryoFlux_chip_ID_0" xml:space="preserve">
-        <value>This board is not a KryoFlux: its chip ID is {0}, not an AT91SAM7S256's.</value>
+    <data name="Not_a_KryoFlux_chip_ID_0_WithMarkup" xml:space="preserve">
+        <value>[red]This board is not a KryoFlux: its chip ID is [teal]{0}[/], not an AT91SAM7S256's.[/]</value>
     </data>
-    <data name="Possible_KryoFlux_on_port_0_warning" xml:space="preserve">
-        <value>The board on USB port {0} has the chip a KryoFlux is built on (an AT91SAM7S256, in its boot ROM), but other boards have it too, and Aaru can't tell them apart. Ma'at drives the board's pins as a KryoFlux's: on another board that could harm what is connected to it.</value>
+    <data name="Possible_KryoFlux_on_port_0_warning_WithMarkup" xml:space="preserve">
+        <value>[olive]The board on USB port [blue]{0}[/] has the chip a KryoFlux is built on (an AT91SAM7S256, in its boot ROM), but other boards have it too, and Aaru can't tell them apart. Ma'at drives the board's pins as a KryoFlux's: on another board that could harm what is connected to it.[/]</value>
     </data>
     <data name="Is_this_a_KryoFlux_load_Maat_Q" xml:space="preserve">
         <value>Is this a KryoFlux board? Load Ma'at into it?</value>
     </data>
-    <data name="Maat_was_not_loaded" xml:space="preserve">
-        <value>Ma'at was not loaded.</value>
+    <data name="Maat_was_not_loaded_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ma'at was not loaded.[/]</value>
     </data>
     <data name="Title_Drives" xml:space="preserve">
         <value>Drives</value>
@@ -7034,11 +7034,11 @@ Do you want to continue?</value>
     <data name="Writable" xml:space="preserve">
         <value>writable</value>
     </data>
-    <data name="Looking_for_drives_on_board" xml:space="preserve">
-        <value>Looking for drives on the board...</value>
+    <data name="Looking_for_drives_on_board_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Looking for drives on the board...[/]</value>
     </data>
-    <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
-        <value>The computer could not take the flux as fast as the drive gave it, and the board's buffer overflowed. Some USB ports are too slow for this: plug the board into another USB port and try again.</value>
+    <data name="Flux_overflowed_try_another_USB_port_WithMarkup" xml:space="preserve">
+        <value>[red]The computer could not take the flux as fast as the drive gave it, and the board's buffer overflowed. Some USB ports are too slow for this: plug the board into another USB port and try again.[/]</value>
     </data>
     <data name="Dump_drive_help" xml:space="preserve">
         <value>Floppy dumping only: drive of the board to dump, as a PC cable numbers them (0 or 1).</value>
@@ -7055,7 +7055,7 @@ Do you want to continue?</value>
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>Floppy dumping only: revolutions to capture of each track, at least 1; 3 or more find weak sectors.</value>
     </data>
-    <data name="Floppy_dump_options_out_of_range" xml:space="preserve">
-        <value>Floppy dumping: the drive must be 0 or 1, the heads 1 or 2, the revolutions 1 to 50, and the first track no later than the last, at most 255.</value>
+    <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
+        <value>[red]Floppy dumping: the drive must be 0 or 1, the heads 1 or 2, the revolutions 1 to 50, and the first track no later than the last, at most 255.[/]</value>
     </data>
 </root>

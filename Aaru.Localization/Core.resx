@@ -4028,22 +4028,22 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Bitstream_feature_no_index" xml:space="preserve">
         <value>no index</value>
     </data>
-    <data name="Reading_track_0_of_head_1" xml:space="preserve">
-        <value>Reading track {0} of head {1}</value>
+    <data name="Reading_track_0_of_head_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Reading track [teal]{0}[/] of head [teal]{1}[/][/]</value>
     </data>
-    <data name="No_drive_answers_as_drive_0" xml:space="preserve">
-        <value>No drive answers as drive {0}: none found track 0.</value>
+    <data name="No_drive_answers_as_drive_0_WithMarkup" xml:space="preserve">
+        <value>[red]No drive answers as drive [teal]{0}[/]: none found track 0.[/]</value>
     </data>
-    <data name="No_index_on_track_0_of_head_1_no_disk" xml:space="preserve">
-        <value>No index pulses on track {0} of head {1}: is there a disk in the drive?</value>
+    <data name="No_index_on_track_0_of_head_1_no_disk_WithMarkup" xml:space="preserve">
+        <value>[red]No index pulses on track [teal]{0}[/] of head [teal]{1}[/]: is there a disk in the drive?[/]</value>
     </data>
-    <data name="Track_0_of_head_1_overflowed_2_tries" xml:space="preserve">
-        <value>Track {0} of head {1} could not be read in {2} tries: the computer did not take the flux as fast as it came. Plug the board into another USB port.</value>
+    <data name="Track_0_of_head_1_overflowed_2_tries_WithMarkup" xml:space="preserve">
+        <value>[red]Track [teal]{0}[/] of head [teal]{1}[/] could not be read in [teal]{2}[/] tries: the computer did not take the flux as fast as it came. Plug the board into another USB port.[/]</value>
     </data>
-    <data name="Error_0_writing_flux_of_track_1_of_head_2" xml:space="preserve">
-        <value>Error {0} writing the flux of track {1} of head {2}.</value>
+    <data name="Error_0_writing_flux_of_track_1_of_head_2_WithMarkup" xml:space="preserve">
+        <value>[red]Error [orange3]{0}[/] writing the flux of track [teal]{1}[/] of head [teal]{2}[/].[/]</value>
     </data>
-    <data name="Error_0_reading_track_1_of_head_2" xml:space="preserve">
-        <value>Error {0} reading track {1} of head {2}.</value>
+    <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
+        <value>[red]Error [orange3]{0}[/] reading track [teal]{1}[/] of head [teal]{2}[/].[/]</value>
     </data>
 </root>

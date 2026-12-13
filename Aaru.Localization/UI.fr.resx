@@ -6764,20 +6764,20 @@ Voulez-vous continuer ?</value>
     <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
         <value>Le seuil de risque doit être supérieur à 0 et inférieur à 1.</value>
     </data>
-    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often" xml:space="preserve">
-        <value>Le seuil de risque {0} est supérieur à {1} : mesuré, au-delà les secteurs reconstruits sont faux 4 à 30 fois plus souvent que ne l'indique leur risque.</value>
+    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often_WithMarkup" xml:space="preserve">
+        <value>[olive]Le seuil de risque [aqua]{0}[/] est supérieur à [aqua]{1}[/] : mesuré, au-delà les secteurs reconstruits sont faux 4 à 30 fois plus souvent que ne l'indique leur risque.[/]</value>
     </data>
     <data name="Decode_done" xml:space="preserve">
         <value>Décodage terminé.</value>
     </data>
-    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read" xml:space="preserve">
-        <value>Secteurs : {0} lus, {1} votés, {2} raccordés, {3} réparés, {4} non lus.</value>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Secteurs : [lime]{0}[/] lus, [darkorange]{1}[/] votés, [darkorange]{2}[/] raccordés, [darkorange]{3}[/] réparés, [red]{4}[/] non lus.[/]</value>
     </data>
-    <data name="Decode_0_sectors_not_read_reconstruction_off" xml:space="preserve">
-        <value>{0} secteurs n'ont pas pu être lus. Le vote, le raccord et la réparation sont désactivés sauf demande : ils peuvent en récupérer certains, au risque de garder des données fausses. Mesuré, environ 1 secteur voté sur 40 000 et 1 réparé sur 13 000 est faux ; trop peu de secteurs raccordés ont été testés pour le savoir.</value>
+    <data name="Decode_0_sectors_not_read_reconstruction_off_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] secteurs n'ont pas pu être lus. Le vote, le raccord et la réparation sont désactivés sauf demande : ils peuvent en récupérer certains, au risque de garder des données fausses. Mesuré, environ 1 secteur voté sur 40 000 et 1 réparé sur 13 000 est faux ; trop peu de secteurs raccordés ont été testés pour le savoir.[/]</value>
     </data>
-    <data name="Decode_0_sectors_reconstructed_may_be_wrong" xml:space="preserve">
-        <value>{0} secteurs ont été reconstruits par vote, raccord ou réparation. Ils passent leur contrôle, mais certains peuvent être faux : mesuré, environ 1 secteur voté sur 40 000 et 1 réparé sur 13 000.</value>
+    <data name="Decode_0_sectors_reconstructed_may_be_wrong_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] secteurs ont été reconstruits par vote, raccord ou réparation. Ils passent leur contrôle, mais certains peuvent être faux : mesuré, environ 1 secteur voté sur 40 000 et 1 réparé sur 13 000.[/]</value>
     </data>
     <data name="Error_0_setting_metadata" xml:space="preserve">
         <value>Erreur {0} lors de la définition des informations de l'image.</value>
@@ -6956,23 +6956,23 @@ Voulez-vous continuer ?</value>
     <data name="Title_KryoFlux_board" xml:space="preserve">
         <value>Carte KryoFlux</value>
     </data>
-    <data name="KryoFlux_runs_official_firmware_press_RESET" xml:space="preserve">
-        <value>Cette carte KryoFlux exécute un logiciel chargé par un autre programme. Appuyez sur le bouton RESET de la carte, ou débranchez-la puis rebranchez-la : Aaru continue de lui-même.</value>
+    <data name="KryoFlux_runs_official_firmware_press_RESET_WithMarkup" xml:space="preserve">
+        <value>[olive]Cette carte KryoFlux exécute un logiciel chargé par un autre programme. Appuyez sur le bouton RESET de la carte, ou débranchez-la puis rebranchez-la : Aaru continue de lui-même.[/]</value>
     </data>
-    <data name="KryoFlux_board_was_not_reset" xml:space="preserve">
-        <value>La carte KryoFlux n'a pas été réinitialisée.</value>
+    <data name="KryoFlux_board_was_not_reset_WithMarkup" xml:space="preserve">
+        <value>[red]La carte KryoFlux n'a pas été réinitialisée.[/]</value>
     </data>
-    <data name="Loading_Maat_into_KryoFlux_board" xml:space="preserve">
-        <value>Chargement de Ma'at dans la carte KryoFlux...</value>
+    <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Chargement de Ma'at dans la carte KryoFlux...[/]</value>
     </data>
-    <data name="Maat_copy_in_Aaru_is_damaged" xml:space="preserve">
-        <value>La copie de Ma'at incluse dans Aaru est endommagée : réinstallez Aaru.</value>
+    <data name="Maat_copy_in_Aaru_is_damaged_WithMarkup" xml:space="preserve">
+        <value>[red]La copie de Ma'at incluse dans Aaru est endommagée : réinstallez Aaru.[/]</value>
     </data>
-    <data name="Could_not_load_Maat_0_press_RESET" xml:space="preserve">
-        <value>Impossible de charger Ma'at dans la carte KryoFlux ({0}). Appuyez sur le bouton RESET de la carte et réessayez.</value>
+    <data name="Could_not_load_Maat_0_press_RESET_WithMarkup" xml:space="preserve">
+        <value>[red]Impossible de charger Ma'at dans la carte KryoFlux ([orange3]{0}[/]). Appuyez sur le bouton RESET de la carte et réessayez.[/]</value>
     </data>
-    <data name="Cannot_open_0_permission_denied_udev" xml:space="preserve">
-        <value>Impossible d'ouvrir {0} : permission refusée. Installez les règles udev d'Aaru (pkg/udev dans ses sources) ou rejoignez le groupe propriétaire du port.</value>
+    <data name="Cannot_open_0_permission_denied_udev_WithMarkup" xml:space="preserve">
+        <value>[red]Impossible d'ouvrir [blue]{0}[/] : permission refusée. Installez les règles udev d'Aaru (pkg/udev dans ses sources) ou rejoignez le groupe propriétaire du port.[/]</value>
     </data>
     <data name="Title_Sample_clock" xml:space="preserve">
         <value>Horloge d'échantillonnage</value>
@@ -6995,17 +6995,17 @@ Voulez-vous continuer ?</value>
     <data name="Not_supported" xml:space="preserve">
         <value>non prise en charge</value>
     </data>
-    <data name="Not_a_KryoFlux_chip_ID_0" xml:space="preserve">
-        <value>Cette carte n'est pas une KryoFlux : son identifiant de puce est {0}, pas celui d'un AT91SAM7S256.</value>
+    <data name="Not_a_KryoFlux_chip_ID_0_WithMarkup" xml:space="preserve">
+        <value>[red]Cette carte n'est pas une KryoFlux : son identifiant de puce est [teal]{0}[/], pas celui d'un AT91SAM7S256.[/]</value>
     </data>
-    <data name="Possible_KryoFlux_on_port_0_warning" xml:space="preserve">
-        <value>La carte sur le port USB {0} a la puce sur laquelle une KryoFlux est construite (un AT91SAM7S256, dans sa ROM de démarrage), mais d'autres cartes l'ont aussi, et Aaru ne peut pas les distinguer. Ma'at pilote les broches de la carte comme celles d'une KryoFlux : sur une autre carte, cela pourrait endommager ce qui y est branché.</value>
+    <data name="Possible_KryoFlux_on_port_0_warning_WithMarkup" xml:space="preserve">
+        <value>[olive]La carte sur le port USB [blue]{0}[/] a la puce sur laquelle une KryoFlux est construite (un AT91SAM7S256, dans sa ROM de démarrage), mais d'autres cartes l'ont aussi, et Aaru ne peut pas les distinguer. Ma'at pilote les broches de la carte comme celles d'une KryoFlux : sur une autre carte, cela pourrait endommager ce qui y est branché.[/]</value>
     </data>
     <data name="Is_this_a_KryoFlux_load_Maat_Q" xml:space="preserve">
         <value>Est-ce une carte KryoFlux ? Y charger Ma'at ?</value>
     </data>
-    <data name="Maat_was_not_loaded" xml:space="preserve">
-        <value>Ma'at n'a pas été chargé.</value>
+    <data name="Maat_was_not_loaded_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ma'at n'a pas été chargé.[/]</value>
     </data>
     <data name="Title_Drives" xml:space="preserve">
         <value>Lecteurs</value>
@@ -7034,11 +7034,11 @@ Voulez-vous continuer ?</value>
     <data name="Writable" xml:space="preserve">
         <value>inscriptible</value>
     </data>
-    <data name="Looking_for_drives_on_board" xml:space="preserve">
-        <value>Recherche de lecteurs sur la carte...</value>
+    <data name="Looking_for_drives_on_board_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Recherche de lecteurs sur la carte...[/]</value>
     </data>
-    <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
-        <value>L'ordinateur n'a pas pu recevoir le flux aussi vite que le lecteur le fournissait, et le tampon de la carte a débordé. Certains ports USB sont trop lents pour cela : branchez la carte sur un autre port USB et réessayez.</value>
+    <data name="Flux_overflowed_try_another_USB_port_WithMarkup" xml:space="preserve">
+        <value>[red]L'ordinateur n'a pas pu recevoir le flux aussi vite que le lecteur le fournissait, et le tampon de la carte a débordé. Certains ports USB sont trop lents pour cela : branchez la carte sur un autre port USB et réessayez.[/]</value>
     </data>
     <data name="Dump_drive_help" xml:space="preserve">
         <value>Copie de disquettes uniquement : lecteur de la carte à copier, tel qu'un câble PC les numérote (0 ou 1).</value>
@@ -7055,7 +7055,7 @@ Voulez-vous continuer ?</value>
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>Copie de disquettes uniquement : révolutions à capturer de chaque piste, au moins 1 ; 3 ou plus trouvent les secteurs faibles.</value>
     </data>
-    <data name="Floppy_dump_options_out_of_range" xml:space="preserve">
-        <value>Copie de disquettes : le lecteur doit être 0 ou 1, les têtes 1 ou 2, les révolutions de 1 à 50, et la première piste au plus tard la dernière, au plus 255.</value>
+    <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
+        <value>[red]Copie de disquettes : le lecteur doit être 0 ou 1, les têtes 1 ou 2, les révolutions de 1 à 50, et la première piste au plus tard la dernière, au plus 255.[/]</value>
     </data>
 </root>

@@ -198,7 +198,7 @@ public sealed class Decode
            !_recovery.NoReconstruction                                          &&
            (_recovery.Voting || _recovery.Splice || _recovery.Repair))
         {
-            UpdateStatus?.Invoke(string.Format(UI.Decode_risk_threshold_0_above_1_measured_wrong_more_often,
+            UpdateStatus?.Invoke(string.Format(UI.Decode_risk_threshold_0_above_1_measured_wrong_more_often_WithMarkup,
                                                _recovery.RiskThreshold, RecoveryOptions.CALIBRATED_RISK_THRESHOLD));
         }
 
@@ -459,18 +459,18 @@ public sealed class Decode
     /// </summary>
     void Report()
     {
-        UpdateStatus?.Invoke(string.Format(UI.Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read, _direct,
+        UpdateStatus?.Invoke(string.Format(UI.Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup, _direct,
                                            _voted, _spliced, _repaired, _notRead));
 
         int reconstructed = _voted + _spliced + _repaired;
 
         if(reconstructed > 0)
-            UpdateStatus?.Invoke(string.Format(UI.Decode_0_sectors_reconstructed_may_be_wrong, reconstructed));
+            UpdateStatus?.Invoke(string.Format(UI.Decode_0_sectors_reconstructed_may_be_wrong_WithMarkup, reconstructed));
 
         bool allOn = !_recovery.NoReconstruction && _recovery.Voting && _recovery.Splice && _recovery.Repair;
 
         if(_notRead > 0 && !allOn)
-            UpdateStatus?.Invoke(string.Format(UI.Decode_0_sectors_not_read_reconstruction_off, _notRead));
+            UpdateStatus?.Invoke(string.Format(UI.Decode_0_sectors_not_read_reconstruction_off_WithMarkup, _notRead));
     }
 
     /// <summary>Decodes the bitstreams of the input into sectors with the bitstream decoders</summary>

@@ -7913,39 +7913,39 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Reading_track_0_of_head_1 {
+        public static string Reading_track_0_of_head_1_WithMarkup {
             get {
-                return ResourceManager.GetString("Reading_track_0_of_head_1", resourceCulture);
+                return ResourceManager.GetString("Reading_track_0_of_head_1_WithMarkup", resourceCulture);
             }
         }
         
-        public static string No_drive_answers_as_drive_0 {
+        public static string No_drive_answers_as_drive_0_WithMarkup {
             get {
-                return ResourceManager.GetString("No_drive_answers_as_drive_0", resourceCulture);
+                return ResourceManager.GetString("No_drive_answers_as_drive_0_WithMarkup", resourceCulture);
             }
         }
         
-        public static string No_index_on_track_0_of_head_1_no_disk {
+        public static string No_index_on_track_0_of_head_1_no_disk_WithMarkup {
             get {
-                return ResourceManager.GetString("No_index_on_track_0_of_head_1_no_disk", resourceCulture);
+                return ResourceManager.GetString("No_index_on_track_0_of_head_1_no_disk_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Track_0_of_head_1_overflowed_2_tries {
+        public static string Track_0_of_head_1_overflowed_2_tries_WithMarkup {
             get {
-                return ResourceManager.GetString("Track_0_of_head_1_overflowed_2_tries", resourceCulture);
+                return ResourceManager.GetString("Track_0_of_head_1_overflowed_2_tries_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Error_0_writing_flux_of_track_1_of_head_2 {
+        public static string Error_0_writing_flux_of_track_1_of_head_2_WithMarkup {
             get {
-                return ResourceManager.GetString("Error_0_writing_flux_of_track_1_of_head_2", resourceCulture);
+                return ResourceManager.GetString("Error_0_writing_flux_of_track_1_of_head_2_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Error_0_reading_track_1_of_head_2 {
+        public static string Error_0_reading_track_1_of_head_2_WithMarkup {
             get {
-                return ResourceManager.GetString("Error_0_reading_track_1_of_head_2", resourceCulture);
+                return ResourceManager.GetString("Error_0_reading_track_1_of_head_2_WithMarkup", resourceCulture);
             }
         }
     }

@@ -4028,22 +4028,22 @@
     <data name="Bitstream_feature_no_index" xml:space="preserve">
         <value>インデックスなし</value>
     </data>
-    <data name="Reading_track_0_of_head_1" xml:space="preserve">
-        <value>ヘッド {1} のトラック {0} を読み取っています</value>
+    <data name="Reading_track_0_of_head_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] を読み取っています[/]</value>
     </data>
-    <data name="No_drive_answers_as_drive_0" xml:space="preserve">
-        <value>ドライブ {0} として応答するドライブがありません。トラック 0 が見つかりませんでした。</value>
+    <data name="No_drive_answers_as_drive_0_WithMarkup" xml:space="preserve">
+        <value>[red]ドライブ [teal]{0}[/] として応答するドライブがありません。トラック 0 が見つかりませんでした。[/]</value>
     </data>
-    <data name="No_index_on_track_0_of_head_1_no_disk" xml:space="preserve">
-        <value>ヘッド {1} のトラック {0} にインデックスパルスがありません。ドライブにディスクが入っていますか?</value>
+    <data name="No_index_on_track_0_of_head_1_no_disk_WithMarkup" xml:space="preserve">
+        <value>[red]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] にインデックスパルスがありません。ドライブにディスクが入っていますか?[/]</value>
     </data>
-    <data name="Track_0_of_head_1_overflowed_2_tries" xml:space="preserve">
-        <value>ヘッド {1} のトラック {0} は {2} 回の試行で読み取れませんでした。コンピューターがフラックスを十分な速さで受け取れませんでした。ボードを別の USB ポートに接続してください。</value>
+    <data name="Track_0_of_head_1_overflowed_2_tries_WithMarkup" xml:space="preserve">
+        <value>[red]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] は [teal]{2}[/] 回の試行で読み取れませんでした。コンピューターがフラックスを十分な速さで受け取れませんでした。ボードを別の USB ポートに接続してください。[/]</value>
     </data>
-    <data name="Error_0_writing_flux_of_track_1_of_head_2" xml:space="preserve">
-        <value>ヘッド {2} のトラック {1} のフラックスの書き込み中にエラー {0} が発生しました。</value>
+    <data name="Error_0_writing_flux_of_track_1_of_head_2_WithMarkup" xml:space="preserve">
+        <value>[red]ヘッド [teal]{2}[/] のトラック [teal]{1}[/] のフラックスの書き込み中にエラー [orange3]{0}[/] が発生しました。[/]</value>
     </data>
-    <data name="Error_0_reading_track_1_of_head_2" xml:space="preserve">
-        <value>ヘッド {2} のトラック {1} の読み取り中にエラー {0} が発生しました。</value>
+    <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
+        <value>[red]ヘッド [teal]{2}[/] のトラック [teal]{1}[/] の読み取り中にエラー [orange3]{0}[/] が発生しました。[/]</value>
     </data>
 </root>

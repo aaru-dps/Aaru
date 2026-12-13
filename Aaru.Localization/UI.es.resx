@@ -6677,20 +6677,20 @@ Probadores:
     <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
         <value>El umbral de riesgo debe ser mayor que 0 y menor que 1.</value>
     </data>
-    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often" xml:space="preserve">
-        <value>El umbral de riesgo {0} está por encima de {1}: medido, por encima de él los sectores reconstruidos son erróneos de 4 a 30 veces más a menudo de lo que indica su riesgo.</value>
+    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often_WithMarkup" xml:space="preserve">
+        <value>[olive]El umbral de riesgo [aqua]{0}[/] está por encima de [aqua]{1}[/]: medido, por encima de él los sectores reconstruidos son erróneos de 4 a 30 veces más a menudo de lo que indica su riesgo.[/]</value>
     </data>
     <data name="Decode_done" xml:space="preserve">
         <value>Decodificación terminada.</value>
     </data>
-    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read" xml:space="preserve">
-        <value>Sectores: {0} leídos, {1} votados, {2} empalmados, {3} reparados, {4} sin leer.</value>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sectores: [lime]{0}[/] leídos, [darkorange]{1}[/] votados, [darkorange]{2}[/] empalmados, [darkorange]{3}[/] reparados, [red]{4}[/] sin leer.[/]</value>
     </data>
-    <data name="Decode_0_sectors_not_read_reconstruction_off" xml:space="preserve">
-        <value>{0} sectores no se pudieron leer. La votación, el empalme y la reparación están desactivados salvo que se pidan: pueden recuperar algunos, con el riesgo de guardar datos erróneos. Medido, alrededor de 1 sector votado de cada 40.000 y 1 reparado de cada 13.000 es erróneo; se probaron demasiado pocos sectores empalmados para saberlo.</value>
+    <data name="Decode_0_sectors_not_read_reconstruction_off_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] sectores no se pudieron leer. La votación, el empalme y la reparación están desactivados salvo que se pidan: pueden recuperar algunos, con el riesgo de guardar datos erróneos. Medido, alrededor de 1 sector votado de cada 40.000 y 1 reparado de cada 13.000 es erróneo; se probaron demasiado pocos sectores empalmados para saberlo.[/]</value>
     </data>
-    <data name="Decode_0_sectors_reconstructed_may_be_wrong" xml:space="preserve">
-        <value>{0} sectores se reconstruyeron por votación, empalme o reparación. Pasan su comprobación, pero algunos pueden ser erróneos: medido, alrededor de 1 sector votado de cada 40.000 y 1 reparado de cada 13.000.</value>
+    <data name="Decode_0_sectors_reconstructed_may_be_wrong_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] sectores se reconstruyeron por votación, empalme o reparación. Pasan su comprobación, pero algunos pueden ser erróneos: medido, alrededor de 1 sector votado de cada 40.000 y 1 reparado de cada 13.000.[/]</value>
     </data>
     <data name="Error_0_setting_metadata" xml:space="preserve">
         <value>Error {0} estableciendo la información de la imagen.</value>
@@ -6869,23 +6869,23 @@ Probadores:
     <data name="Title_KryoFlux_board" xml:space="preserve">
         <value>Placa KryoFlux</value>
     </data>
-    <data name="KryoFlux_runs_official_firmware_press_RESET" xml:space="preserve">
-        <value>Esta placa KryoFlux está ejecutando software cargado por otro programa. Pulse el botón RESET de la placa, o desconéctela y vuelva a conectarla: Aaru continuará por sí solo.</value>
+    <data name="KryoFlux_runs_official_firmware_press_RESET_WithMarkup" xml:space="preserve">
+        <value>[olive]Esta placa KryoFlux está ejecutando software cargado por otro programa. Pulse el botón RESET de la placa, o desconéctela y vuelva a conectarla: Aaru continuará por sí solo.[/]</value>
     </data>
-    <data name="KryoFlux_board_was_not_reset" xml:space="preserve">
-        <value>La placa KryoFlux no se reinició.</value>
+    <data name="KryoFlux_board_was_not_reset_WithMarkup" xml:space="preserve">
+        <value>[red]La placa KryoFlux no se reinició.[/]</value>
     </data>
-    <data name="Loading_Maat_into_KryoFlux_board" xml:space="preserve">
-        <value>Cargando Ma'at en la placa KryoFlux...</value>
+    <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Cargando Ma'at en la placa KryoFlux...[/]</value>
     </data>
-    <data name="Maat_copy_in_Aaru_is_damaged" xml:space="preserve">
-        <value>La copia de Ma'at dentro de Aaru está dañada: reinstale Aaru.</value>
+    <data name="Maat_copy_in_Aaru_is_damaged_WithMarkup" xml:space="preserve">
+        <value>[red]La copia de Ma'at dentro de Aaru está dañada: reinstale Aaru.[/]</value>
     </data>
-    <data name="Could_not_load_Maat_0_press_RESET" xml:space="preserve">
-        <value>No se pudo cargar Ma'at en la placa KryoFlux ({0}). Pulse el botón RESET de la placa e inténtelo de nuevo.</value>
+    <data name="Could_not_load_Maat_0_press_RESET_WithMarkup" xml:space="preserve">
+        <value>[red]No se pudo cargar Ma'at en la placa KryoFlux ([orange3]{0}[/]). Pulse el botón RESET de la placa e inténtelo de nuevo.[/]</value>
     </data>
-    <data name="Cannot_open_0_permission_denied_udev" xml:space="preserve">
-        <value>No se puede abrir {0}: permiso denegado. Instale las reglas udev de Aaru (pkg/udev en su código fuente) o únase al grupo propietario del puerto.</value>
+    <data name="Cannot_open_0_permission_denied_udev_WithMarkup" xml:space="preserve">
+        <value>[red]No se puede abrir [blue]{0}[/]: permiso denegado. Instale las reglas udev de Aaru (pkg/udev en su código fuente) o únase al grupo propietario del puerto.[/]</value>
     </data>
     <data name="Title_Sample_clock" xml:space="preserve">
         <value>Reloj de muestreo</value>
@@ -6908,17 +6908,17 @@ Probadores:
     <data name="Not_supported" xml:space="preserve">
         <value>no admitida</value>
     </data>
-    <data name="Not_a_KryoFlux_chip_ID_0" xml:space="preserve">
-        <value>Esta placa no es una KryoFlux: su identificador de chip es {0}, no el de un AT91SAM7S256.</value>
+    <data name="Not_a_KryoFlux_chip_ID_0_WithMarkup" xml:space="preserve">
+        <value>[red]Esta placa no es una KryoFlux: su identificador de chip es [teal]{0}[/], no el de un AT91SAM7S256.[/]</value>
     </data>
-    <data name="Possible_KryoFlux_on_port_0_warning" xml:space="preserve">
-        <value>La placa del puerto USB {0} tiene el chip sobre el que se construye una KryoFlux (un AT91SAM7S256, en su ROM de arranque), pero otras placas también lo tienen y Aaru no puede distinguirlas. Ma'at maneja los pines de la placa como los de una KryoFlux: en otra placa podría dañar lo que tenga conectado.</value>
+    <data name="Possible_KryoFlux_on_port_0_warning_WithMarkup" xml:space="preserve">
+        <value>[olive]La placa del puerto USB [blue]{0}[/] tiene el chip sobre el que se construye una KryoFlux (un AT91SAM7S256, en su ROM de arranque), pero otras placas también lo tienen y Aaru no puede distinguirlas. Ma'at maneja los pines de la placa como los de una KryoFlux: en otra placa podría dañar lo que tenga conectado.[/]</value>
     </data>
     <data name="Is_this_a_KryoFlux_load_Maat_Q" xml:space="preserve">
         <value>¿Es una placa KryoFlux? ¿Cargar Ma'at en ella?</value>
     </data>
-    <data name="Maat_was_not_loaded" xml:space="preserve">
-        <value>No se cargó Ma'at.</value>
+    <data name="Maat_was_not_loaded_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]No se cargó Ma'at.[/]</value>
     </data>
     <data name="Title_Drives" xml:space="preserve">
         <value>Unidades</value>
@@ -6947,11 +6947,11 @@ Probadores:
     <data name="Writable" xml:space="preserve">
         <value>escribible</value>
     </data>
-    <data name="Looking_for_drives_on_board" xml:space="preserve">
-        <value>Buscando unidades en la placa...</value>
+    <data name="Looking_for_drives_on_board_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Buscando unidades en la placa...[/]</value>
     </data>
-    <data name="Flux_overflowed_try_another_USB_port" xml:space="preserve">
-        <value>El ordenador no pudo recibir el flujo tan rápido como lo entregaba la unidad, y el búfer de la placa se desbordó. Algunos puertos USB son demasiado lentos para esto: conecte la placa a otro puerto USB e inténtelo de nuevo.</value>
+    <data name="Flux_overflowed_try_another_USB_port_WithMarkup" xml:space="preserve">
+        <value>[red]El ordenador no pudo recibir el flujo tan rápido como lo entregaba la unidad, y el búfer de la placa se desbordó. Algunos puertos USB son demasiado lentos para esto: conecte la placa a otro puerto USB e inténtelo de nuevo.[/]</value>
     </data>
     <data name="Dump_drive_help" xml:space="preserve">
         <value>Solo volcado de disquetes: unidad de la placa a volcar, según las numera un cable de PC (0 o 1).</value>
@@ -6968,7 +6968,7 @@ Probadores:
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>Solo volcado de disquetes: revoluciones a capturar de cada pista, al menos 1; con 3 o más se encuentran sectores débiles.</value>
     </data>
-    <data name="Floppy_dump_options_out_of_range" xml:space="preserve">
-        <value>Volcado de disquetes: la unidad debe ser 0 o 1, las cabezas 1 o 2, las revoluciones de 1 a 50, y la primera pista no posterior a la última, como mucho 255.</value>
+    <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
+        <value>[red]Volcado de disquetes: la unidad debe ser 0 o 1, las cabezas 1 o 2, las revoluciones de 1 a 50, y la primera pista no posterior a la última, como mucho 255.[/]</value>
     </data>
 </root>

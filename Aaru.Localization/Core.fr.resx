@@ -4028,22 +4028,22 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Bitstream_feature_no_index" xml:space="preserve">
         <value>sans index</value>
     </data>
-    <data name="Reading_track_0_of_head_1" xml:space="preserve">
-        <value>Lecture de la piste {0} de la tête {1}</value>
+    <data name="Reading_track_0_of_head_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Lecture de la piste [teal]{0}[/] de la tête [teal]{1}[/][/]</value>
     </data>
-    <data name="No_drive_answers_as_drive_0" xml:space="preserve">
-        <value>Aucun lecteur ne répond comme lecteur {0} : aucun n'a trouvé la piste 0.</value>
+    <data name="No_drive_answers_as_drive_0_WithMarkup" xml:space="preserve">
+        <value>[red]Aucun lecteur ne répond comme lecteur [teal]{0}[/] : aucun n'a trouvé la piste 0.[/]</value>
     </data>
-    <data name="No_index_on_track_0_of_head_1_no_disk" xml:space="preserve">
-        <value>Aucune impulsion d'index sur la piste {0} de la tête {1} : y a-t-il un disque dans le lecteur ?</value>
+    <data name="No_index_on_track_0_of_head_1_no_disk_WithMarkup" xml:space="preserve">
+        <value>[red]Aucune impulsion d'index sur la piste [teal]{0}[/] de la tête [teal]{1}[/] : y a-t-il un disque dans le lecteur ?[/]</value>
     </data>
-    <data name="Track_0_of_head_1_overflowed_2_tries" xml:space="preserve">
-        <value>La piste {0} de la tête {1} n'a pas pu être lue en {2} essais : l'ordinateur n'a pas reçu le flux aussi vite qu'il arrivait. Branchez la carte sur un autre port USB.</value>
+    <data name="Track_0_of_head_1_overflowed_2_tries_WithMarkup" xml:space="preserve">
+        <value>[red]La piste [teal]{0}[/] de la tête [teal]{1}[/] n'a pas pu être lue en [teal]{2}[/] essais : l'ordinateur n'a pas reçu le flux aussi vite qu'il arrivait. Branchez la carte sur un autre port USB.[/]</value>
     </data>
-    <data name="Error_0_writing_flux_of_track_1_of_head_2" xml:space="preserve">
-        <value>Erreur {0} lors de l'écriture du flux de la piste {1} de la tête {2}.</value>
+    <data name="Error_0_writing_flux_of_track_1_of_head_2_WithMarkup" xml:space="preserve">
+        <value>[red]Erreur [orange3]{0}[/] lors de l'écriture du flux de la piste [teal]{1}[/] de la tête [teal]{2}[/].[/]</value>
     </data>
-    <data name="Error_0_reading_track_1_of_head_2" xml:space="preserve">
-        <value>Erreur {0} lors de la lecture de la piste {1} de la tête {2}.</value>
+    <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
+        <value>[red]Erreur [orange3]{0}[/] lors de la lecture de la piste [teal]{1}[/] de la tête [teal]{2}[/].[/]</value>
     </data>
 </root>

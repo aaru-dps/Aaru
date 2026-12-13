@@ -3869,22 +3869,22 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Bitstream_feature_no_index" xml:space="preserve">
         <value>sin índice</value>
     </data>
-    <data name="Reading_track_0_of_head_1" xml:space="preserve">
-        <value>Leyendo la pista {0} de la cabeza {1}</value>
+    <data name="Reading_track_0_of_head_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Leyendo la pista [teal]{0}[/] de la cabeza [teal]{1}[/][/]</value>
     </data>
-    <data name="No_drive_answers_as_drive_0" xml:space="preserve">
-        <value>Ninguna unidad responde como unidad {0}: ninguna encontró la pista 0.</value>
+    <data name="No_drive_answers_as_drive_0_WithMarkup" xml:space="preserve">
+        <value>[red]Ninguna unidad responde como unidad [teal]{0}[/]: ninguna encontró la pista 0.[/]</value>
     </data>
-    <data name="No_index_on_track_0_of_head_1_no_disk" xml:space="preserve">
-        <value>No hay pulsos de índice en la pista {0} de la cabeza {1}: ¿hay un disco en la unidad?</value>
+    <data name="No_index_on_track_0_of_head_1_no_disk_WithMarkup" xml:space="preserve">
+        <value>[red]No hay pulsos de índice en la pista [teal]{0}[/] de la cabeza [teal]{1}[/]: ¿hay un disco en la unidad?[/]</value>
     </data>
-    <data name="Track_0_of_head_1_overflowed_2_tries" xml:space="preserve">
-        <value>La pista {0} de la cabeza {1} no se pudo leer en {2} intentos: el ordenador no recibió el flujo tan rápido como llegaba. Conecte la placa a otro puerto USB.</value>
+    <data name="Track_0_of_head_1_overflowed_2_tries_WithMarkup" xml:space="preserve">
+        <value>[red]La pista [teal]{0}[/] de la cabeza [teal]{1}[/] no se pudo leer en [teal]{2}[/] intentos: el ordenador no recibió el flujo tan rápido como llegaba. Conecte la placa a otro puerto USB.[/]</value>
     </data>
-    <data name="Error_0_writing_flux_of_track_1_of_head_2" xml:space="preserve">
-        <value>Error {0} escribiendo el flujo de la pista {1} de la cabeza {2}.</value>
+    <data name="Error_0_writing_flux_of_track_1_of_head_2_WithMarkup" xml:space="preserve">
+        <value>[red]Error [orange3]{0}[/] escribiendo el flujo de la pista [teal]{1}[/] de la cabeza [teal]{2}[/].[/]</value>
     </data>
-    <data name="Error_0_reading_track_1_of_head_2" xml:space="preserve">
-        <value>Error {0} leyendo la pista {1} de la cabeza {2}.</value>
+    <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
+        <value>[red]Error [orange3]{0}[/] leyendo la pista [teal]{1}[/] de la cabeza [teal]{2}[/].[/]</value>
     </data>
 </root>

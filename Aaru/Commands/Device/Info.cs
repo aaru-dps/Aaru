@@ -1405,7 +1405,7 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
 
             Core.Spectre.ProgressSingleSpinner(ctx =>
             {
-                ctx.AddTask(UI.Looking_for_drives_on_board).IsIndeterminate();
+                ctx.AddTask(UI.Looking_for_drives_on_board_WithMarkup).IsIndeterminate();
                 drives = Drives.Probe(connection, firmware.SampleFrequency);
             });
 
@@ -1439,7 +1439,7 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
 
             AnsiConsole.Write(drivesTable);
 
-            if(drives.Any(static d => d.Overflowed)) AaruLogging.Error(UI.Flux_overflowed_try_another_USB_port);
+            if(drives.Any(static d => d.Overflowed)) AaruLogging.Error(UI.Flux_overflowed_try_another_USB_port_WithMarkup);
 
             // The board is left as it is found when plugged in, for other software and the next session
             if(maat) Maat.Release(connection);
