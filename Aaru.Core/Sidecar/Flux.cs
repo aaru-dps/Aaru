@@ -42,15 +42,15 @@ namespace Aaru.Core;
 public sealed partial class Sidecar
 {
     /// <summary>
-    ///     A block media for an image with no sectors, flux captures or bitstreams only: the image file, its size and
-    ///     checksums, and its sequence
+    ///     A block media for an image with no sectors, flux captures or bitstreams only: the image, a file or a set of
+    ///     them, its size and checksums, and its sequence
     /// </summary>
     /// <param name="image">Image</param>
-    /// <param name="imagePath">Image path</param>
-    /// <param name="fileSize">Size of the image file</param>
-    /// <param name="imgChecksums">Checksums of the image file</param>
+    /// <param name="imageName">Name of the image file, or of the set of files</param>
+    /// <param name="fileSize">Size of the image, all of its files</param>
+    /// <param name="imgChecksums">Checksums of the image, all of its files in order</param>
     /// <param name="sidecar">Metadata sidecar</param>
-    static void SectorlessBlockMedia(IBaseImage image, string imagePath, ulong fileSize,
+    static void SectorlessBlockMedia(IBaseImage image, string imageName, ulong fileSize,
                                      List<CommonTypes.AaruMetadata.Checksum> imgChecksums, Metadata sidecar)
     {
         sidecar.BlockMedias =
@@ -62,7 +62,7 @@ public sealed partial class Sidecar
                 {
                     Format = image.Format,
                     Offset = 0,
-                    Value  = System.IO.Path.GetFileName(imagePath)
+                    Value  = imageName
                 },
                 Size = fileSize,
                 Sequence = new Sequence
