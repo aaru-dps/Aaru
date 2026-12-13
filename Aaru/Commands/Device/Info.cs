@@ -41,6 +41,7 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs.Devices.ATA;
 using Aaru.CommonTypes.Structs.Devices.SCSI;
 using Aaru.Core;
+using Aaru.Core.Devices.KryoFlux;
 using Aaru.Core.Logging;
 using Aaru.Database;
 using Aaru.Database.Models;
@@ -50,6 +51,8 @@ using Aaru.Decoders.SCSI;
 using Aaru.Decoders.SCSI.MMC;
 using Aaru.Decoders.SCSI.SSC;
 using Aaru.Devices;
+using Aaru.Devices.Greaseweazle;
+using Aaru.Devices.KryoFlux;
 using Aaru.Helpers;
 using Aaru.Localization;
 using Aaru.Logging;
@@ -67,6 +70,12 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
 {
     const string MODULE_NAME = "Device-Info command";
 
+    /// <summary>Longest wait for the user to reset a board running the official firmware, in milliseconds</summary>
+    const int RESET_TIMEOUT = 60000;
+
+    /// <summary>Longest wait for a new serial port to be given its permissions, in milliseconds</summary>
+    const int PERMISSIONS_TIMEOUT = 2000;
+
     protected override int Execute(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         MainClass.PrintCopyright();
@@ -82,6 +91,9 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
 
         if(devicePath.Length == 2 && devicePath[1] == ':' && devicePath[0] != '/' && char.IsLetter(devicePath[0]))
             devicePath = "\\\\.\\" + char.ToUpper(devicePath[0]) + ':';
+
+        // A KryoFlux board is a serial port, not a storage device
+        if(Boards.Find(devicePath) is { } board) return KryoFluxInfo(board);
 
         var dev = Devices.Device.Create(devicePath, out ErrorNumber devErrno);
 
@@ -1336,6 +1348,175 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
                                   : string.Format(UI.CD_reading_offset_is_0_samples_1_bytes,
                                                   cdOffset.Offset,
                                                   cdOffset.Offset * 4));
+
+        return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Information of a KryoFlux board: Ma'at is loaded first if the board is in its boot ROM, and the board is given
+    ///     back to its boot ROM at the end
+    /// </summary>
+    static int KryoFluxInfo(Board board)
+    {
+        if(board.State == BoardState.OfficialFirmware)
+        {
+            AaruLogging.WriteLine(UI.KryoFlux_runs_official_firmware_press_RESET);
+
+            Board? reset = null;
+
+            Core.Spectre.ProgressSingleSpinner(ctx =>
+            {
+                ctx.AddTask(UI.KryoFlux_runs_official_firmware_press_RESET).IsIndeterminate();
+                reset = Boards.WaitFor(board.UsbPort, BoardState.BootRom, RESET_TIMEOUT);
+            });
+
+            if(reset is null)
+            {
+                AaruLogging.Error(UI.KryoFlux_board_was_not_reset);
+
+                return (int)ErrorNumber.CannotOpenDevice;
+            }
+
+            board = reset.Value;
+
+            ErrorNumber usable = Boards.WaitUntilUsable(board.Path, PERMISSIONS_TIMEOUT);
+
+            if(usable != ErrorNumber.NoError)
+            {
+                AaruLogging.Error(usable == ErrorNumber.AccessDenied
+                                      ? string.Format(UI.Cannot_open_0_permission_denied_udev, board.Path)
+                                      : string.Format(UI.Could_not_open_device_error_0, Error.Print(usable)));
+
+                return (int)ErrorNumber.CannotOpenDevice;
+            }
+        }
+
+        if(board.State == BoardState.BootRom)
+        {
+            ErrorNumber identified = Maat.Identify(board, out uint chipId);
+
+            switch(identified)
+            {
+                case ErrorNumber.NoError:
+                    break;
+                case ErrorNumber.NotSupported:
+                    AaruLogging.Error(string.Format(UI.Not_a_KryoFlux_chip_ID_0, $"{chipId:X8}"));
+
+                    return (int)ErrorNumber.CannotOpenDevice;
+                case ErrorNumber.AccessDenied:
+                    AaruLogging.Error(string.Format(UI.Cannot_open_0_permission_denied_udev, board.Path));
+
+                    return (int)ErrorNumber.CannotOpenDevice;
+                default:
+                    AaruLogging.Error(string.Format(UI.Could_not_open_device_error_0, Error.Print(identified)));
+
+                    return (int)ErrorNumber.CannotOpenDevice;
+            }
+
+            // Its chip is a KryoFlux's, but other boards have it too: the first time, the user says what it is
+            if(!Maat.IsConfirmed(board.UsbPort))
+            {
+                AaruLogging.WriteLine(string.Format(UI.Possible_KryoFlux_on_port_0_warning, board.UsbPort));
+
+                if(!AnsiConsole.Confirm(UI.Is_this_a_KryoFlux_load_Maat_Q, false))
+                {
+                    AaruLogging.WriteLine(UI.Maat_was_not_loaded);
+
+                    return (int)ErrorNumber.CannotOpenDevice;
+                }
+
+                Maat.Confirm(board.UsbPort);
+            }
+
+            ErrorNumber loaded = ErrorNumber.NoError;
+            Board       maat   = default(Board);
+
+            Core.Spectre.ProgressSingleSpinner(ctx =>
+            {
+                ctx.AddTask(UI.Loading_Maat_into_KryoFlux_board).IsIndeterminate();
+                loaded = Maat.Load(board, out maat);
+            });
+
+            switch(loaded)
+            {
+                case ErrorNumber.NoError:
+                    board = maat;
+
+                    break;
+                case ErrorNumber.AccessDenied:
+                    AaruLogging.Error(string.Format(UI.Cannot_open_0_permission_denied_udev, board.Path));
+
+                    return (int)ErrorNumber.CannotOpenDevice;
+                case ErrorNumber.InvalidArgument:
+                    AaruLogging.Error(UI.Maat_copy_in_Aaru_is_damaged);
+
+                    return (int)ErrorNumber.CannotOpenDevice;
+                default:
+                    AaruLogging.Error(string.Format(UI.Could_not_load_Maat_0_press_RESET, Error.Print(loaded)));
+
+                    return (int)ErrorNumber.CannotOpenDevice;
+            }
+        }
+
+        ErrorNumber errno = Connection.Open(board.Path, out Connection connection);
+
+        if(errno != ErrorNumber.NoError)
+        {
+            AaruLogging.Error(errno == ErrorNumber.AccessDenied
+                                  ? string.Format(UI.Cannot_open_0_permission_denied_udev, board.Path)
+                                  : string.Format(UI.Could_not_open_device_error_0, Error.Print(errno)));
+
+            return (int)ErrorNumber.CannotOpenDevice;
+        }
+
+        using(connection)
+        {
+            errno = connection.GetFirmwareInfo(out FirmwareInfo firmware);
+
+            if(errno != ErrorNumber.NoError)
+            {
+                AaruLogging.Error(string.Format(UI.Could_not_open_device_error_0, Error.Print(errno)));
+
+                return (int)ErrorNumber.CannotOpenDevice;
+            }
+
+            bool maat = connection.GetMaatExtensions(out MaatExtensions extensions);
+
+            Table table = new()
+            {
+                Title = new TableTitle(UI.Title_KryoFlux_board)
+            };
+
+            table.HideHeaders();
+            table.AddColumn("");
+            table.AddColumn("");
+            table.Columns[0].RightAligned();
+            table.Border(TableBorder.Rounded);
+
+            table.AddRow(UI.Title_Path, Markup.Escape(board.Path));
+            table.AddRow(UI.Title_USB_port, Markup.Escape(board.UsbPort));
+            table.AddRow(UI.Title_Serial_number, Markup.Escape(board.Serial));
+            table.AddRow(UI.Title_Firmware, Markup.Escape($"{(maat ? "Ma'at" : "Greaseweazle")} {firmware.Major}.{firmware.Minor}"));
+            table.AddRow(UI.Title_Greaseweazle_model, $"{firmware.HardwareModel}.{firmware.HardwareSubmodel}");
+            table.AddRow(UI.Title_Sample_clock, $"{firmware.SampleFrequency / 1e6:F6} MHz");
+            table.AddRow(UI.Title_Flux_buffer, $"{firmware.UsbBufferKb} KiB");
+
+            if(maat)
+            {
+                string widths = string.Join(", ",
+                                            Enumerable.Range(0, 8).Where(w => (extensions.PackedWidths >> w & 1) != 0));
+
+                table.AddRow(UI.Title_Packed_flux_encoding,
+                             (extensions.Features & 1) != 0
+                                 ? string.Format(UI.Code_widths_0, widths)
+                                 : UI.Not_supported);
+            }
+
+            AnsiConsole.Write(table);
+
+            // The board is left as it is found when plugged in, for other software and the next session
+            if(maat) Maat.Release(connection);
+        }
 
         return (int)ErrorNumber.NoError;
     }

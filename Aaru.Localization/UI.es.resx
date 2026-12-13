@@ -6866,4 +6866,58 @@ Probadores:
     <data name="Could_not_merge_bitstream_of_track_0_head_1_2" xml:space="preserve">
         <value>No se pudo combinar el flujo de bits de la pista {0} cabeza {1}: {2}</value>
     </data>
+    <data name="Title_KryoFlux_board" xml:space="preserve">
+        <value>Placa KryoFlux</value>
+    </data>
+    <data name="KryoFlux_runs_official_firmware_press_RESET" xml:space="preserve">
+        <value>Esta placa KryoFlux está ejecutando software cargado por otro programa. Pulse el botón RESET de la placa, o desconéctela y vuelva a conectarla: Aaru continuará por sí solo.</value>
+    </data>
+    <data name="KryoFlux_board_was_not_reset" xml:space="preserve">
+        <value>La placa KryoFlux no se reinició.</value>
+    </data>
+    <data name="Loading_Maat_into_KryoFlux_board" xml:space="preserve">
+        <value>Cargando Ma'at en la placa KryoFlux...</value>
+    </data>
+    <data name="Maat_copy_in_Aaru_is_damaged" xml:space="preserve">
+        <value>La copia de Ma'at dentro de Aaru está dañada: reinstale Aaru.</value>
+    </data>
+    <data name="Could_not_load_Maat_0_press_RESET" xml:space="preserve">
+        <value>No se pudo cargar Ma'at en la placa KryoFlux ({0}). Pulse el botón RESET de la placa e inténtelo de nuevo.</value>
+    </data>
+    <data name="Cannot_open_0_permission_denied_udev" xml:space="preserve">
+        <value>No se puede abrir {0}: permiso denegado. Instale las reglas udev de Aaru (pkg/udev en su código fuente) o únase al grupo propietario del puerto.</value>
+    </data>
+    <data name="Title_Sample_clock" xml:space="preserve">
+        <value>Reloj de muestreo</value>
+    </data>
+    <data name="Title_Flux_buffer" xml:space="preserve">
+        <value>Búfer de flujo</value>
+    </data>
+    <data name="Title_Packed_flux_encoding" xml:space="preserve">
+        <value>Codificación de flujo empaquetada</value>
+    </data>
+    <data name="Title_USB_port" xml:space="preserve">
+        <value>Puerto USB</value>
+    </data>
+    <data name="Title_Greaseweazle_model" xml:space="preserve">
+        <value>Modelo Greaseweazle</value>
+    </data>
+    <data name="Code_widths_0" xml:space="preserve">
+        <value>anchos de código {0}</value>
+    </data>
+    <data name="Not_supported" xml:space="preserve">
+        <value>no admitida</value>
+    </data>
+    <data name="Not_a_KryoFlux_chip_ID_0" xml:space="preserve">
+        <value>Esta placa no es una KryoFlux: su identificador de chip es {0}, no el de un AT91SAM7S256.</value>
+    </data>
+    <data name="Possible_KryoFlux_on_port_0_warning" xml:space="preserve">
+        <value>La placa del puerto USB {0} tiene el chip sobre el que se construye una KryoFlux (un AT91SAM7S256, en su ROM de arranque), pero otras placas también lo tienen y Aaru no puede distinguirlas. Ma'at maneja los pines de la placa como los de una KryoFlux: en otra placa podría dañar lo que tenga conectado.</value>
+    </data>
+    <data name="Is_this_a_KryoFlux_load_Maat_Q" xml:space="preserve">
+        <value>¿Es una placa KryoFlux? ¿Cargar Ma'at en ella?</value>
+    </data>
+    <data name="Maat_was_not_loaded" xml:space="preserve">
+        <value>No se cargó Ma'at.</value>
+    </data>
 </root>

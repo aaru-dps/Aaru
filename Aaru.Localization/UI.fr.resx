@@ -6953,4 +6953,58 @@ Voulez-vous continuer ?</value>
     <data name="Could_not_merge_bitstream_of_track_0_head_1_2" xml:space="preserve">
         <value>Impossible de fusionner le flux de bits de la piste {0} tête {1} : {2}</value>
     </data>
+    <data name="Title_KryoFlux_board" xml:space="preserve">
+        <value>Carte KryoFlux</value>
+    </data>
+    <data name="KryoFlux_runs_official_firmware_press_RESET" xml:space="preserve">
+        <value>Cette carte KryoFlux exécute un logiciel chargé par un autre programme. Appuyez sur le bouton RESET de la carte, ou débranchez-la puis rebranchez-la : Aaru continue de lui-même.</value>
+    </data>
+    <data name="KryoFlux_board_was_not_reset" xml:space="preserve">
+        <value>La carte KryoFlux n'a pas été réinitialisée.</value>
+    </data>
+    <data name="Loading_Maat_into_KryoFlux_board" xml:space="preserve">
+        <value>Chargement de Ma'at dans la carte KryoFlux...</value>
+    </data>
+    <data name="Maat_copy_in_Aaru_is_damaged" xml:space="preserve">
+        <value>La copie de Ma'at incluse dans Aaru est endommagée : réinstallez Aaru.</value>
+    </data>
+    <data name="Could_not_load_Maat_0_press_RESET" xml:space="preserve">
+        <value>Impossible de charger Ma'at dans la carte KryoFlux ({0}). Appuyez sur le bouton RESET de la carte et réessayez.</value>
+    </data>
+    <data name="Cannot_open_0_permission_denied_udev" xml:space="preserve">
+        <value>Impossible d'ouvrir {0} : permission refusée. Installez les règles udev d'Aaru (pkg/udev dans ses sources) ou rejoignez le groupe propriétaire du port.</value>
+    </data>
+    <data name="Title_Sample_clock" xml:space="preserve">
+        <value>Horloge d'échantillonnage</value>
+    </data>
+    <data name="Title_Flux_buffer" xml:space="preserve">
+        <value>Tampon de flux</value>
+    </data>
+    <data name="Title_Packed_flux_encoding" xml:space="preserve">
+        <value>Codage de flux compacté</value>
+    </data>
+    <data name="Title_USB_port" xml:space="preserve">
+        <value>Port USB</value>
+    </data>
+    <data name="Title_Greaseweazle_model" xml:space="preserve">
+        <value>Modèle Greaseweazle</value>
+    </data>
+    <data name="Code_widths_0" xml:space="preserve">
+        <value>largeurs de code {0}</value>
+    </data>
+    <data name="Not_supported" xml:space="preserve">
+        <value>non prise en charge</value>
+    </data>
+    <data name="Not_a_KryoFlux_chip_ID_0" xml:space="preserve">
+        <value>Cette carte n'est pas une KryoFlux : son identifiant de puce est {0}, pas celui d'un AT91SAM7S256.</value>
+    </data>
+    <data name="Possible_KryoFlux_on_port_0_warning" xml:space="preserve">
+        <value>La carte sur le port USB {0} a la puce sur laquelle une KryoFlux est construite (un AT91SAM7S256, dans sa ROM de démarrage), mais d'autres cartes l'ont aussi, et Aaru ne peut pas les distinguer. Ma'at pilote les broches de la carte comme celles d'une KryoFlux : sur une autre carte, cela pourrait endommager ce qui y est branché.</value>
+    </data>
+    <data name="Is_this_a_KryoFlux_load_Maat_Q" xml:space="preserve">
+        <value>Est-ce une carte KryoFlux ? Y charger Ma'at ?</value>
+    </data>
+    <data name="Maat_was_not_loaded" xml:space="preserve">
+        <value>Ma'at n'a pas été chargé.</value>
+    </data>
 </root>

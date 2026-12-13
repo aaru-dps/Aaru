@@ -6953,4 +6953,58 @@ Do you want to continue?</value>
     <data name="Could_not_merge_bitstream_of_track_0_head_1_2" xml:space="preserve">
         <value>Could not merge the bitstream of track {0} head {1}: {2}</value>
     </data>
+    <data name="Title_KryoFlux_board" xml:space="preserve">
+        <value>KryoFlux board</value>
+    </data>
+    <data name="KryoFlux_runs_official_firmware_press_RESET" xml:space="preserve">
+        <value>This KryoFlux board is running software another program loaded. Press the RESET button on the board, or unplug it and plug it back in: Aaru goes on by itself.</value>
+    </data>
+    <data name="KryoFlux_board_was_not_reset" xml:space="preserve">
+        <value>The KryoFlux board was not reset.</value>
+    </data>
+    <data name="Loading_Maat_into_KryoFlux_board" xml:space="preserve">
+        <value>Loading Ma'at into the KryoFlux board...</value>
+    </data>
+    <data name="Maat_copy_in_Aaru_is_damaged" xml:space="preserve">
+        <value>The copy of Ma'at inside Aaru is damaged: reinstall Aaru.</value>
+    </data>
+    <data name="Could_not_load_Maat_0_press_RESET" xml:space="preserve">
+        <value>Could not load Ma'at into the KryoFlux board ({0}). Press the RESET button on the board and try again.</value>
+    </data>
+    <data name="Cannot_open_0_permission_denied_udev" xml:space="preserve">
+        <value>Cannot open {0}: permission denied. Install Aaru's udev rules (pkg/udev in its sources), or join the group that owns the port.</value>
+    </data>
+    <data name="Title_Sample_clock" xml:space="preserve">
+        <value>Sample clock</value>
+    </data>
+    <data name="Title_Flux_buffer" xml:space="preserve">
+        <value>Flux buffer</value>
+    </data>
+    <data name="Title_Packed_flux_encoding" xml:space="preserve">
+        <value>Packed flux encoding</value>
+    </data>
+    <data name="Title_USB_port" xml:space="preserve">
+        <value>USB port</value>
+    </data>
+    <data name="Title_Greaseweazle_model" xml:space="preserve">
+        <value>Greaseweazle model</value>
+    </data>
+    <data name="Code_widths_0" xml:space="preserve">
+        <value>code widths {0}</value>
+    </data>
+    <data name="Not_supported" xml:space="preserve">
+        <value>not supported</value>
+    </data>
+    <data name="Not_a_KryoFlux_chip_ID_0" xml:space="preserve">
+        <value>This board is not a KryoFlux: its chip ID is {0}, not an AT91SAM7S256's.</value>
+    </data>
+    <data name="Possible_KryoFlux_on_port_0_warning" xml:space="preserve">
+        <value>The board on USB port {0} has the chip a KryoFlux is built on (an AT91SAM7S256, in its boot ROM), but other boards have it too, and Aaru can't tell them apart. Ma'at drives the board's pins as a KryoFlux's: on another board that could harm what is connected to it.</value>
+    </data>
+    <data name="Is_this_a_KryoFlux_load_Maat_Q" xml:space="preserve">
+        <value>Is this a KryoFlux board? Load Ma'at into it?</value>
+    </data>
+    <data name="Maat_was_not_loaded" xml:space="preserve">
+        <value>Ma'at was not loaded.</value>
+    </data>
 </root>

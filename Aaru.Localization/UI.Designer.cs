@@ -13739,5 +13739,113 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Only_one_image_has_a_floppy_track_layout_continuing", resourceCulture);
             }
         }
+        
+        public static string Title_KryoFlux_board {
+            get {
+                return ResourceManager.GetString("Title_KryoFlux_board", resourceCulture);
+            }
+        }
+        
+        public static string KryoFlux_runs_official_firmware_press_RESET {
+            get {
+                return ResourceManager.GetString("KryoFlux_runs_official_firmware_press_RESET", resourceCulture);
+            }
+        }
+        
+        public static string KryoFlux_board_was_not_reset {
+            get {
+                return ResourceManager.GetString("KryoFlux_board_was_not_reset", resourceCulture);
+            }
+        }
+        
+        public static string Loading_Maat_into_KryoFlux_board {
+            get {
+                return ResourceManager.GetString("Loading_Maat_into_KryoFlux_board", resourceCulture);
+            }
+        }
+        
+        public static string Maat_copy_in_Aaru_is_damaged {
+            get {
+                return ResourceManager.GetString("Maat_copy_in_Aaru_is_damaged", resourceCulture);
+            }
+        }
+        
+        public static string Could_not_load_Maat_0_press_RESET {
+            get {
+                return ResourceManager.GetString("Could_not_load_Maat_0_press_RESET", resourceCulture);
+            }
+        }
+        
+        public static string Cannot_open_0_permission_denied_udev {
+            get {
+                return ResourceManager.GetString("Cannot_open_0_permission_denied_udev", resourceCulture);
+            }
+        }
+        
+        public static string Title_Sample_clock {
+            get {
+                return ResourceManager.GetString("Title_Sample_clock", resourceCulture);
+            }
+        }
+        
+        public static string Title_Flux_buffer {
+            get {
+                return ResourceManager.GetString("Title_Flux_buffer", resourceCulture);
+            }
+        }
+        
+        public static string Title_Packed_flux_encoding {
+            get {
+                return ResourceManager.GetString("Title_Packed_flux_encoding", resourceCulture);
+            }
+        }
+        
+        public static string Title_USB_port {
+            get {
+                return ResourceManager.GetString("Title_USB_port", resourceCulture);
+            }
+        }
+        
+        public static string Title_Greaseweazle_model {
+            get {
+                return ResourceManager.GetString("Title_Greaseweazle_model", resourceCulture);
+            }
+        }
+        
+        public static string Code_widths_0 {
+            get {
+                return ResourceManager.GetString("Code_widths_0", resourceCulture);
+            }
+        }
+        
+        public static string Not_supported {
+            get {
+                return ResourceManager.GetString("Not_supported", resourceCulture);
+            }
+        }
+        
+        public static string Not_a_KryoFlux_chip_ID_0 {
+            get {
+                return ResourceManager.GetString("Not_a_KryoFlux_chip_ID_0", resourceCulture);
+            }
+        }
+        
+        public static string Possible_KryoFlux_on_port_0_warning {
+            get {
+                return ResourceManager.GetString("Possible_KryoFlux_on_port_0_warning", resourceCulture);
+            }
+        }
+        
+        public static string Is_this_a_KryoFlux_load_Maat_Q {
+            get {
+                return ResourceManager.GetString("Is_this_a_KryoFlux_load_Maat_Q", resourceCulture);
+            }
+        }
+        
+        public static string Maat_was_not_loaded {
+            get {
+                return ResourceManager.GetString("Maat_was_not_loaded", resourceCulture);
+            }
+        }
     }
 }

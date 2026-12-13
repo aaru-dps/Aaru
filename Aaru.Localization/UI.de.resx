@@ -6951,4 +6951,58 @@ Möchten Sie fortfahren?</value>
     <data name="Could_not_merge_bitstream_of_track_0_head_1_2" xml:space="preserve">
         <value>Der Bitstrom von Spur {0} Kopf {1} konnte nicht zusammengeführt werden: {2}</value>
     </data>
+    <data name="Title_KryoFlux_board" xml:space="preserve">
+        <value>KryoFlux-Platine</value>
+    </data>
+    <data name="KryoFlux_runs_official_firmware_press_RESET" xml:space="preserve">
+        <value>Auf dieser KryoFlux-Platine läuft Software, die ein anderes Programm geladen hat. Drücken Sie die RESET-Taste der Platine oder ziehen Sie sie ab und stecken Sie sie wieder ein: Aaru fährt von selbst fort.</value>
+    </data>
+    <data name="KryoFlux_board_was_not_reset" xml:space="preserve">
+        <value>Die KryoFlux-Platine wurde nicht zurückgesetzt.</value>
+    </data>
+    <data name="Loading_Maat_into_KryoFlux_board" xml:space="preserve">
+        <value>Ma'at wird in die KryoFlux-Platine geladen...</value>
+    </data>
+    <data name="Maat_copy_in_Aaru_is_damaged" xml:space="preserve">
+        <value>Die in Aaru enthaltene Kopie von Ma'at ist beschädigt: Installieren Sie Aaru neu.</value>
+    </data>
+    <data name="Could_not_load_Maat_0_press_RESET" xml:space="preserve">
+        <value>Ma'at konnte nicht in die KryoFlux-Platine geladen werden ({0}). Drücken Sie die RESET-Taste der Platine und versuchen Sie es erneut.</value>
+    </data>
+    <data name="Cannot_open_0_permission_denied_udev" xml:space="preserve">
+        <value>{0} kann nicht geöffnet werden: Zugriff verweigert. Installieren Sie die udev-Regeln von Aaru (pkg/udev in den Quellen) oder treten Sie der Gruppe bei, der der Anschluss gehört.</value>
+    </data>
+    <data name="Title_Sample_clock" xml:space="preserve">
+        <value>Abtasttakt</value>
+    </data>
+    <data name="Title_Flux_buffer" xml:space="preserve">
+        <value>Flux-Puffer</value>
+    </data>
+    <data name="Title_Packed_flux_encoding" xml:space="preserve">
+        <value>Gepackte Flux-Kodierung</value>
+    </data>
+    <data name="Title_USB_port" xml:space="preserve">
+        <value>USB-Anschluss</value>
+    </data>
+    <data name="Title_Greaseweazle_model" xml:space="preserve">
+        <value>Greaseweazle-Modell</value>
+    </data>
+    <data name="Code_widths_0" xml:space="preserve">
+        <value>Codebreiten {0}</value>
+    </data>
+    <data name="Not_supported" xml:space="preserve">
+        <value>nicht unterstützt</value>
+    </data>
+    <data name="Not_a_KryoFlux_chip_ID_0" xml:space="preserve">
+        <value>Diese Platine ist keine KryoFlux: Ihre Chip-ID ist {0}, nicht die eines AT91SAM7S256.</value>
+    </data>
+    <data name="Possible_KryoFlux_on_port_0_warning" xml:space="preserve">
+        <value>Die Platine am USB-Anschluss {0} hat den Chip, auf dem eine KryoFlux aufbaut (einen AT91SAM7S256 in seinem Boot-ROM), aber andere Platinen haben ihn auch, und Aaru kann sie nicht unterscheiden. Ma'at steuert die Pins der Platine wie die einer KryoFlux: Auf einer anderen Platine könnte das Angeschlossenes beschädigen.</value>
+    </data>
+    <data name="Is_this_a_KryoFlux_load_Maat_Q" xml:space="preserve">
+        <value>Ist dies eine KryoFlux-Platine? Ma'at darauf laden?</value>
+    </data>
+    <data name="Maat_was_not_loaded" xml:space="preserve">
+        <value>Ma'at wurde nicht geladen.</value>
+    </data>
 </root>
