@@ -31,6 +31,8 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
+using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 
 namespace Aaru.Flux.Recovery;
@@ -109,4 +111,10 @@ public interface IRecoverableDecoder : IBitstreamDecoder
     /// <param name="field">The field</param>
     /// <returns>Offset and length of the data; by default all but the last two bytes, a CRC-16</returns>
     (int Offset, int Length) DataRange(RecoverableField field) => (0, Math.Max(0, field.Bytes.Length - 2));
+
+    /// <summary>The tags a field holds besides its data, such as the label of an Amiga sector</summary>
+    /// <param name="field">The field, with its bytes</param>
+    /// <returns>Each tag the field holds; by default none</returns>
+    IReadOnlyDictionary<SectorTagType, byte[]> Tags(RecoverableField field) =>
+        new Dictionary<SectorTagType, byte[]>();
 }

@@ -46,11 +46,13 @@ namespace Aaru.Flux.Recovery;
 ///     By sector, in physical order, its weak mask: one bit per bit of data, set where it reads differently on every
 ///     revolution
 /// </param>
+/// <param name="Tags">By sector, in physical order, the tags it holds besides its data, such as an Amiga label</param>
 public sealed record FloppyTrack(
-    FloppyTrackInfo                    Info,
-    FloppySectorInfo[]                 Sectors,
-    byte[]                             Data,
-    IReadOnlyDictionary<uint, byte[]>  WeakMasks);
+    FloppyTrackInfo                                                   Info,
+    FloppySectorInfo[]                                                Sectors,
+    byte[]                                                            Data,
+    IReadOnlyDictionary<uint, byte[]>                                 WeakMasks,
+    IReadOnlyDictionary<uint, IReadOnlyDictionary<SectorTagType, byte[]>> Tags);
 
 /// <summary>Builds the track an image stores from what the recovery engine made of it</summary>
 public static class FloppyTrackBuilder
@@ -74,7 +76,8 @@ public static class FloppyTrackBuilder
 
         IRecoverableDecoder decoder = result.Decoder;
 
-        List<(long at, long end, FloppySectorInfo info, byte[] data, byte[] weak)> sectors = [];
+        List<(long at, long end, FloppySectorInfo info, byte[] data, byte[] weak,
+            IReadOnlyDictionary<SectorTagType, byte[]> tags)> sectors = [];
 
         foreach((string key, RecoveredField field) in result.Fields)
         {
@@ -107,6 +110,7 @@ public static class FloppyTrackBuilder
 
         List<byte>              buffer = [];
         Dictionary<uint, byte[]> masks = [];
+        Dictionary<uint, IReadOnlyDictionary<SectorTagType, byte[]>> tags = [];
         FloppySectorInfo[]      infos  = new FloppySectorInfo[sectors.Count];
 
         for(int i = 0; i < sectors.Count; i++)
@@ -122,6 +126,8 @@ public static class FloppyTrackBuilder
             infos[i] = info;
 
             if(sectors[i].weak != null) masks[(uint)i] = sectors[i].weak;
+
+            if(sectors[i].tags is { Count: > 0 }) tags[(uint)i] = sectors[i].tags;
         }
 
         FloppyTrackFlags flags = result.Signal.Content == TrackContent.NoRecordedData
@@ -140,7 +146,7 @@ public static class FloppyTrackBuilder
             Rpm          = turn > 0 ? (ushort)Math.Round(60e9 / turn) : (ushort)0
         };
 
-        return new FloppyTrack(trackInfo, infos, buffer.ToArray(), masks);
+        return new FloppyTrack(trackInfo, infos, buffer.ToArray(), masks, tags);
     }
 
     /// <summary>Where a field's data is in its bytes, as its decoder says; all but a CRC-16 if no decoder is known</summary>
@@ -156,7 +162,8 @@ public static class FloppyTrackBuilder
     /// <summary>The cylinder, head, sector and size code of a key, cylinder/head/sector/size#twin</summary>
     static string[] Address(string key) => key[..key.LastIndexOf('#')].Split('/');
 
-    static (long at, long end, FloppySectorInfo info, byte[] data, byte[] weak) Sector(string key,
+    static (long at, long end, FloppySectorInfo info, byte[] data, byte[] weak,
+        IReadOnlyDictionary<SectorTagType, byte[]> tags) Sector(string key,
         RecoverableField field, byte[] bytes, SectorStatus status, FloppySectorFlags flags, byte[] weak,
         IRecoverableDecoder decoder)
     {
@@ -181,6 +188,6 @@ public static class FloppyTrackBuilder
             IdSizeCode    = byte.Parse(address[3]),
             Flags         = flags,
             Status        = status
-        }, data, weak);
+        }, data, weak, decoder?.Tags(field with { Bytes = bytes }));
     }
 }

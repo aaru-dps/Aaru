@@ -443,7 +443,8 @@ public sealed class Decode
                    ErrorNumber.NoError)
                     continue;
 
-                floppy = new FloppyTrack(track, sectors, data, new Dictionary<uint, byte[]>());
+                floppy = new FloppyTrack(track, sectors, data, new Dictionary<uint, byte[]>(),
+                                         Tags(decoder, info, bits, sectors));
 
                 break;
             }
@@ -513,20 +514,55 @@ public sealed class Decode
             }
 
             foreach((uint slot, byte[] mask) in track.Floppy.WeakMasks)
-            {
-                if(output.WriteFloppySectorTag(track.Head, track.Track, track.SubTrack, slot,
-                                               SectorTagType.FloppyWeakMask, mask))
-                    continue;
+                WriteTag(output, track, slot, SectorTagType.FloppyWeakMask, mask);
 
-                ErrorMessage?.Invoke(string.Format(UI.Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing,
-                                                   output.ErrorMessage, SectorTagType.FloppyWeakMask, slot,
-                                                   track.Track, track.Head));
+            foreach((uint slot, IReadOnlyDictionary<SectorTagType, byte[]> tags) in track.Floppy.Tags)
+            {
+                foreach((SectorTagType tag, byte[] value) in tags) WriteTag(output, track, slot, tag, value);
             }
         }
 
         EndProgress?.Invoke();
 
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>Writes a tag of a sector, reporting and going on if the output refuses it</summary>
+    void WriteTag(IWritableFloppyImage output, Decoded track, uint slot, SectorTagType tag, byte[] value)
+    {
+        if(output.WriteFloppySectorTag(track.Head, track.Track, track.SubTrack, slot, tag, value)) return;
+
+        ErrorMessage?.Invoke(string.Format(UI.Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing,
+                                           output.ErrorMessage, tag, slot, track.Track, track.Head));
+    }
+
+    /// <summary>
+    ///     The tags of the sectors a bitstream decoder found, such as Amiga labels, by slot: from the same decoder's
+    ///     fields, which start at the cell each sector's data does
+    /// </summary>
+    static Dictionary<uint, IReadOnlyDictionary<SectorTagType, byte[]>> Tags(IBitstreamDecoder decoder,
+                                                                             BitstreamInfo info, byte[] bits,
+                                                                             FloppySectorInfo[] sectors)
+    {
+        Dictionary<uint, IReadOnlyDictionary<SectorTagType, byte[]>> tags = [];
+
+        if(decoder is not IRecoverableDecoder recoverable) return tags;
+
+        Dictionary<long, RecoverableField> fields = [];
+
+        foreach(RecoverableField field in recoverable.Fields(bits, info.BitLength))
+            fields.TryAdd(field.FirstCell, field);
+
+        for(uint slot = 0; slot < sectors.Length; slot++)
+        {
+            if(!fields.TryGetValue(sectors[slot].DataBitOffset, out RecoverableField field)) continue;
+
+            IReadOnlyDictionary<SectorTagType, byte[]> sectorTags = recoverable.Tags(field);
+
+            if(sectorTags.Count > 0) tags[slot] = sectorTags;
+        }
+
+        return tags;
     }
 
     /// <summary>Writes the bitstream of every track that has one</summary>
