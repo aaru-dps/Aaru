@@ -819,7 +819,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                       Floppy = new FloppyDumpOptions((byte)settings.Drive,
                                                                      (ushort)settings.FirstTrack,
                                                                      (ushort)(settings.LastTrack < 0
-                                                                                  ? STANDARD_LAST_TRACK
+                                                                                  ? Math.Max(STANDARD_LAST_TRACK,
+                                                                                      settings.FirstTrack)
                                                                                   : settings.LastTrack),
                                                                      (byte)settings.Heads,
                                                                      (ushort)settings.Revolutions,
