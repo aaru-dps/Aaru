@@ -44,8 +44,11 @@ public static class Maat
 {
     const string MODULE_NAME = "Ma'at";
 
-    /// <summary>Longest wait for a board to change firmware, in milliseconds</summary>
-    const int SWITCH_TIMEOUT = 3000;
+    /// <summary>
+    ///     Longest wait for a board to change firmware, in milliseconds: it takes about 0.6 s, but Windows installs its
+    ///     serial driver the first time it sees Ma'at, which takes longer
+    /// </summary>
+    const int SWITCH_TIMEOUT = 15000;
 
     /// <summary>Longest wait for a new serial port to be given its permissions, in milliseconds</summary>
     const int PERMISSIONS_TIMEOUT = 2000;
