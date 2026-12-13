@@ -6945,5 +6945,23 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("Xpack_image_contains_a_disk_of_type_0", resourceCulture);
             }
         }
+
+        internal static string SuperCardPro_flux_resolution_cannot_be_zero {
+            get {
+                return ResourceManager.GetString("SuperCardPro_flux_resolution_cannot_be_zero", resourceCulture);
+            }
+        }
+
+        internal static string SuperCardPro_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("SuperCardPro_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+
+        internal static string SuperCardPro_only_one_capture_per_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("SuperCardPro_only_one_capture_per_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
     }
 }

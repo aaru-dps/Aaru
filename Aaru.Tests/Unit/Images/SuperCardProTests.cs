@@ -290,7 +290,8 @@ public class SuperCardProTests
 
     /// <summary>Writes captures with the plugin, as image conversion does</summary>
     string Write(MediaType mediaType,
-                 params (uint head, ushort track, byte subTrack, ulong resolution, uint[] index, uint[] data)[] captures)
+                 params (uint head, ushort track, byte subTrack, ulong resolution, uint[] index, uint[] data)[]
+                     captures)
     {
         string       path  = Path.Combine(_folder, Guid.NewGuid().ToString("N") + ".scp");
         SuperCardPro image = new();
@@ -344,6 +345,148 @@ public class SuperCardProTests
         image.Close().Should().BeTrue();
 
         new FileInfo(path).Length.Should().BeLessThan(4096);
+        Open(path).VerifyMediaImage().Should().BeTrue();
+    }
+
+    [Test]
+    public void Captures_at_25ns_round_trip_exactly()
+    {
+        uint[] flux  = [.. Repeat(80, 100), 70000, 65536, 131072, 131073, 1, .. Repeat(120, 50)];
+        uint   total = (uint)flux.Sum(static f => (long)f);
+
+        string path = Write(MediaType.Unknown,
+                            (0, 0, 0, 25000, [0, 5000, total - 5000], flux),
+                            (1, 0, 0, 25000, [0, 6000, 7000, total - 13000], [.. Repeat(100, 200), 300]));
+
+        SuperCardPro image = Open(path);
+        image.VerifyMediaImage().Should().BeTrue();
+        image.Header.revolutions.Should().Be(2, "both tracks have two revolutions");
+        image.Header.flags.Should().HaveFlag(SuperCardPro.ScpFlags.StartsAtIndex);
+
+        image.ReadFluxCapture(0,
+                              0,
+                              0,
+                              0,
+                              out ulong indexResolution,
+                              out ulong dataResolution,
+                              out byte[] index,
+                              out byte[] data)
+             .Should()
+             .Be(ErrorNumber.NoError);
+
+        indexResolution.Should().Be(25000);
+        dataResolution.Should().Be(25000);
+        FluxCodec.Decode(index).Should().Equal(0, 5000, total - 5000);
+
+        // 65536 cannot be stored (0x0000 adds 65536 to the next cell, that cannot be 0): a tick goes to the next one
+        FluxCodec.Decode(data)
+                 .Should()
+                 .Equal([.. Repeat(80, 100), 70000, 65535, 131073, 131073, 1, .. Repeat(120, 50)]);
+
+        // The second track had three revolutions, the last one is left out
+        image.ReadFluxCapture(1, 0, 0, 0, out _, out _, out index, out data).Should().Be(ErrorNumber.NoError);
+        FluxCodec.Decode(index).Should().Equal(0, 6000, 7000);
+        FluxCodec.Decode(data).Sum(static t => (long)t).Should().Be(13000);
+
+        // Each revolution has the transitions until its index pulse
+        image.ScpTracks[0].Entries.Select(static e => e.trackLength).Should().Equal(62, 98);
+    }
+
+    [Test]
+    public void Flux_after_the_last_index_stays_in_the_last_revolution()
+    {
+        string path = Write(MediaType.Unknown, (0, 5, 0, 25000, [0, 1000], Repeat(110, 10)));
+
+        SuperCardPro image = Open(path);
+
+        image.ReadFluxCapture(0, 5, 0, 0, out _, out _, out byte[] index, out byte[] data)
+             .Should()
+             .Be(ErrorNumber.NoError);
+
+        FluxCodec.Decode(index).Should().Equal(0, 1000);
+        FluxCodec.Decode(data).Should().Equal(Repeat(110, 10));
+    }
+
+    [Test]
+    public void Other_resolutions_are_taken_to_25ns_without_adding_up_errors()
+    {
+        // KryoFlux-like: 41.619ns ticks, capture started before the first index pulse
+        const ulong kryoFlux = 41619;
+        uint[]      flux     = Repeat(48, 2000);
+        uint[]      pulses   = [1000, 40000, 40000];
+
+        string path = Write(MediaType.Unknown, (0, 0, 0, kryoFlux, pulses, flux));
+
+        SuperCardPro image = Open(path);
+
+        image.ReadFluxCapture(0, 0, 0, 0, out _, out ulong resolution, out byte[] index, out byte[] data)
+             .Should()
+             .Be(ErrorNumber.NoError);
+
+        resolution.Should().Be(25000);
+
+        uint[] scpIndex = FluxCodec.Decode(index);
+        scpIndex.Should().HaveCount(3);
+        scpIndex[0].Should().Be(0, "SCP revolutions start at the index pulse");
+
+        for(int i = 1; i < 3; i++)
+            ((double)scpIndex[i] * 25000).Should().BeApproximately(40000 * kryoFlux, 25000);
+
+        // Transitions before the first pulse are left out, the rest keep their time from it within a tick: half a
+        // tick rounding the transition, half a tick rounding the pulse
+        uint[] scpFlux = FluxCodec.Decode(data);
+        const int dropped = 1000 / 48;
+        scpFlux.Should().HaveCount(flux.Length - dropped);
+
+        ulong original = (dropped + 1) * 48 * kryoFlux - 1000 * kryoFlux;
+        ulong written  = 0;
+
+        for(int i = 0; i < scpFlux.Length; i++)
+        {
+            written += scpFlux[i] * 25000UL;
+
+            ((double)written).Should().BeApproximately(original, 25000);
+
+            original += 48 * kryoFlux;
+        }
+    }
+
+    [Test]
+    public void Single_sided_captures_set_the_heads_byte()
+    {
+        SuperCardPro image = Open(Write(MediaType.Unknown,
+                                        (1, 0, 0, 25000, [0, 1000], Repeat(100, 10)),
+                                        (1, 1, 0, 25000, [0, 1000], Repeat(100, 10))));
+
+        image.Header.heads.Should().Be(2);
+        image.Header.start.Should().Be(1);
+        image.Header.end.Should().Be(3);
+        Locations(image).Should().Equal((1u, (ushort)0, (byte)0), (1u, (ushort)1, (byte)0));
+
+        image = Open(Write(MediaType.Unknown, (0, 3, 0, 25000, [0, 1000], Repeat(100, 10))));
+        image.Header.heads.Should().Be(1);
+        Locations(image).Should().Equal((0u, (ushort)3, (byte)0));
+    }
+
+    [Test]
+    public void Captures_that_do_not_fit_are_refused()
+    {
+        string       path  = Path.Combine(_folder, "refused.scp");
+        SuperCardPro image = new();
+        image.Create(path, MediaType.Unknown, new Dictionary<string, string>(), 0, 0, 0, 0).Should().BeTrue();
+        image.SetImageInfo(new ImageInfo { ApplicationVersion = "6.1" }).Should().BeTrue();
+
+        byte[] index = FluxCodec.Encode([0, 1000]);
+        byte[] data  = FluxCodec.Encode(Repeat(100, 10));
+
+        image.WriteFluxCapture(25000, 25000, index, data, 0, 84, 0, 0).Should().Be(ErrorNumber.NotSupported);
+        image.WriteFluxCapture(25000, 25000, index, data, 2, 0, 0, 0).Should().Be(ErrorNumber.NotSupported);
+        image.WriteFluxCapture(25000, 25000, index, data, 0, 0, 1, 0).Should().Be(ErrorNumber.NotSupported);
+        image.WriteFluxCapture(25000, 0, index, data, 0, 0, 0, 0).Should().Be(ErrorNumber.InvalidArgument);
+        image.WriteFluxCapture(25000, 25000, index, data, 0, 0, 0, 0).Should().Be(ErrorNumber.NoError);
+        image.WriteFluxCapture(25000, 25000, index, data, 0, 0, 0, 1).Should().Be(ErrorNumber.NotSupported);
+        image.Close().Should().BeTrue();
+
         Open(path).VerifyMediaImage().Should().BeTrue();
     }
 }

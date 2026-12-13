@@ -3484,4 +3484,13 @@
     <data name="Image_is_too_large_for_HFE" xml:space="preserve">
     <value>L'image est trop grande pour HFE</value>
   </data>
+    <data name="SuperCardPro_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>La résolution du flux ne peut pas être nulle</value>
+  </data>
+    <data name="SuperCardPro_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>Les images SuperCard Pro ne peuvent pas stocker la piste {0}, tête {1}, sous-piste {2}</value>
+  </data>
+    <data name="SuperCardPro_only_one_capture_per_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>Les images SuperCard Pro ne contiennent qu'une capture par piste, la piste {0}, tête {1}, sous-piste {2} en a déjà une</value>
+  </data>
 </root>

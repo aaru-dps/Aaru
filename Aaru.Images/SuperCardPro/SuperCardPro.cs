@@ -47,7 +47,8 @@ public sealed partial class SuperCardPro : IVerifiableImage, IWritableFluxImage
     Dictionary<(uint head, ushort track, byte subTrack), byte> _locations;
     IFilter      _scpFilter;
     Stream       _scpStream;
-    uint         _trackOffset;
+    /// <summary>Captures given to write, laid out in the image when it is closed</summary>
+    Dictionary<(uint head, ushort track, byte subTrack), CaptureToWrite> _capturesToWrite;
     FileStream   _writingStream;
 
     // TODO: These variables have been made public so create-sidecar can access to this information until I define an API >4.0

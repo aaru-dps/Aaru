@@ -58,6 +58,37 @@ public sealed partial class SuperCardPro
 
 #endregion
 
+#region Nested type: CaptureToWrite
+
+    /// <summary>A capture given to write, as the flux image API gives it</summary>
+    struct CaptureToWrite
+    {
+        public ulong  IndexResolution;
+        public ulong  DataResolution;
+        public byte[] Index;
+        public byte[] Data;
+    }
+
+#endregion
+
+#region Nested type: ScpCapture
+
+    /// <summary>A capture to write, in SCP ticks since the capture start</summary>
+    struct ScpCapture
+    {
+        /// <summary>When each flux transition happens</summary>
+        public ulong[] Flux;
+        /// <summary>Where revolutions start and end: the index pulses, or else the capture start and end</summary>
+        public ulong[] Boundaries;
+        /// <summary>The revolutions start at an index pulse</summary>
+        public bool StartsAtIndex;
+
+        /// <summary>Revolutions in the capture</summary>
+        public readonly int Revolutions => Boundaries.Length - 1;
+    }
+
+#endregion
+
 #region Nested type: ExtendedModeHeader
 
     /// <summary>
