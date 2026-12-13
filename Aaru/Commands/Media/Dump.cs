@@ -758,6 +758,129 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
     }
 
     /// <summary>
+    ///     Reads the resume file of a floppy dump, if the user resumes one: the image it is for must be there and
+    ///     readable, and options differing from those it was dumped with are asked about, unless forced. An image
+    ///     with no resume file is not overwritten.
+    /// </summary>
+    /// <returns>Error number; the resume file, <c>null</c> if the dump starts anew</returns>
+    static int LoadFloppyResume(Settings settings, IBaseWritableImage outputFormat, string outputPrefix,
+                                ushort lastTrack, out Resume resume)
+    {
+        resume = null;
+        string resumePath = outputPrefix + ".resume.json";
+
+        if(settings.Resume && File.Exists(resumePath))
+        {
+            try
+            {
+                using FileStream fs = new(resumePath, FileMode.Open, FileAccess.Read);
+
+                resume = (JsonSerializer.Deserialize(fs, typeof(ResumeJson), ResumeJsonContext.Default) as ResumeJson)
+                       ?.Resume;
+            }
+            catch(Exception ex)
+            {
+                SentrySdk.CaptureException(ex);
+                AaruLogging.Error(UI.Incorrect_resume_file_not_continuing);
+
+                return (int)ErrorNumber.InvalidResume;
+            }
+
+            if(resume?.Floppy is null)
+            {
+                AaruLogging.Error(UI.Floppy_resume_file_not_of_a_floppy_dump_WithMarkup);
+
+                return (int)ErrorNumber.InvalidResume;
+            }
+        }
+
+        FloppyResume floppy = resume?.Floppy;
+        bool resuming = floppy is not null && (floppy.Dumped is { Count: > 0 } || floppy.Failed is { Count: > 0 });
+
+        if(!resuming)
+        {
+            if(!File.Exists(settings.OutputPath)) return (int)ErrorNumber.NoError;
+
+            AaruLogging.Error(UI.Output_file_already_exists);
+
+            return (int)ErrorNumber.FileExists;
+        }
+
+        if(!File.Exists(settings.OutputPath))
+        {
+            AaruLogging.Error(string.Format(UI.Floppy_resume_image_0_missing_WithMarkup,
+                                            Markup.Escape(settings.OutputPath)));
+
+            return (int)ErrorNumber.InvalidResume;
+        }
+
+        // AaruFormat appends to the image; other formats copy it forward, so it must be readable
+        if(outputFormat is not AaruFormat && !FluxImageReadable(settings.OutputPath))
+        {
+            if(!AnsiConsole.Confirm($"[italic]{UI.Floppy_resume_image_unreadable_start_over_Q}[/]", false))
+                return (int)ErrorNumber.InvalidResume;
+
+            File.Delete(settings.OutputPath);
+            File.Delete(resumePath);
+            resume = null;
+
+            return (int)ErrorNumber.NoError;
+        }
+
+        FloppyResumeParameters saved = floppy.Parameters;
+
+        List<(string option, string was, string now)> differences = [];
+
+        if(saved.Unit != settings.Drive) differences.Add(("--drive", $"{saved.Unit}", $"{settings.Drive}"));
+
+        if(saved.FirstTrack != settings.FirstTrack)
+            differences.Add(("--first-track", $"{saved.FirstTrack}", $"{settings.FirstTrack}"));
+
+        if(saved.LastTrack != lastTrack || saved.FindLastTrack != settings.LastTrack < 0)
+            differences.Add(("--last-track", saved.FindLastTrack ? "" : $"{saved.LastTrack}",
+                             settings.LastTrack < 0 ? "" : $"{settings.LastTrack}"));
+
+        if(settings.Heads > 0 && saved.Heads != settings.Heads)
+            differences.Add(("--heads", $"{saved.Heads}", $"{settings.Heads}"));
+
+        if(saved.Revolutions != settings.Revolutions)
+            differences.Add(("--revolutions", $"{saved.Revolutions}", $"{settings.Revolutions}"));
+
+        if(differences.Count == 0 || settings.Force) return (int)ErrorNumber.NoError;
+
+        AaruLogging.WriteLine(UI.Floppy_resume_options_differ_WithMarkup);
+
+        foreach((string option, string was, string now) in differences)
+            AaruLogging.WriteLine(UI.Floppy_resume_option_0_was_1_now_2_WithMarkup, option, was, now);
+
+        return AnsiConsole.Confirm($"[italic]{UI.Floppy_resume_continue_with_new_options_Q}[/]", false)
+                   ? (int)ErrorNumber.NoError
+                   : (int)ErrorNumber.InvalidResume;
+    }
+
+    /// <summary>Whether an image of flux captures opens and lists them, as copying it forward needs</summary>
+    static bool FluxImageReadable(string path)
+    {
+        try
+        {
+            IFilter filter = PluginRegister.Singleton.GetFilter(path);
+
+            return filter is not null                                                     &&
+                   ImageFormat.Detect(filter) is IFluxImage image                          &&
+                   image.Open(filter) == ErrorNumber.NoError                               &&
+                   image.GetAllFluxCaptures(out List<CommonTypes.Structs.FluxCapture> captures) ==
+                   ErrorNumber.NoError &&
+                   captures is not null;
+        }
+        catch(Exception ex)
+        {
+            AaruLogging.Debug(MODULE_NAME, "{0}", Markup.Escape(ex.Message));
+
+            return false;
+        }
+    }
+
+    /// <summary>
     ///     Dumps a floppy disk as flux through a KryoFlux board, to an image that holds flux; the board is given back
     ///     to its boot ROM at the end
     /// </summary>
@@ -826,19 +949,20 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
         AaruLogging.WriteLine(UI.Output_image_format_0, outputFormat.Name);
 
-        if(File.Exists(settings.OutputPath))
-        {
-            AaruLogging.Error(UI.Output_file_already_exists);
+        string outputPrefix = Path.Combine(Path.GetDirectoryName(settings.OutputPath) ?? "",
+                                           Path.GetFileNameWithoutExtension(settings.OutputPath));
 
-            return (int)ErrorNumber.FileExists;
-        }
+        ushort lastTrack = (ushort)(settings.LastTrack < 0
+                                        ? Math.Max(STANDARD_LAST_TRACK, settings.FirstTrack)
+                                        : settings.LastTrack);
+
+        int resumed = LoadFloppyResume(settings, outputFormat, outputPrefix, lastTrack, out Resume resume);
+
+        if(resumed != (int)ErrorNumber.NoError) return resumed;
 
         ErrorNumber opened = KryoFluxBoard.Open(board, out Board running, out Connection connection);
 
         if(opened != ErrorNumber.NoError) return (int)opened;
-
-        string outputPrefix = Path.Combine(Path.GetDirectoryName(settings.OutputPath) ?? "",
-                                           Path.GetFileNameWithoutExtension(settings.OutputPath));
 
         using(connection)
         {
@@ -856,12 +980,11 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                       DriveSerial       = settings.DriveSerial,
                                       DriveType         = driveType,
                                       ErrorLog      = new ErrorLog(outputPrefix + ".error.log"),
+                                      DoResume      = settings.Resume,
+                                      Resume        = resume,
                                       Floppy = new FloppyDumpOptions((byte)settings.Drive,
                                                                      (ushort)settings.FirstTrack,
-                                                                     (ushort)(settings.LastTrack < 0
-                                                                                  ? Math.Max(STANDARD_LAST_TRACK,
-                                                                                      settings.FirstTrack)
-                                                                                  : settings.LastTrack),
+                                                                     lastTrack,
                                                                      (byte)settings.Heads,
                                                                      (ushort)settings.Revolutions,
                                                                      FLOPPY_TRIES,

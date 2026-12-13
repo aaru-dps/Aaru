@@ -336,6 +336,8 @@ public partial class Dump
         _preSidecar          = options.PreSidecar;
         _errorLog            = options.ErrorLog;
         _floppy              = options.Floppy;
+        _doResume            = options.DoResume;
+        _resume              = options.Resume;
         _drive               = (options.DriveManufacturer, options.DriveModel, options.DriveSerial, options.DriveType);
         _noRetrySectors      = [];
         _abortReason         = AbortReason.None;
@@ -598,21 +600,7 @@ public partial class Dump
             _mediaGraph?.WriteTo($"{_outputPrefix}.graph.png");
         }
 
-        if(File.Exists(_outputPrefix + ".resume.xml")) File.Delete(_outputPrefix + ".resume.xml");
-
-        if(File.Exists(_outputPrefix + ".resume.json")) File.Delete(_outputPrefix + ".resume.json");
-
-        var fs = new FileStream(_outputPrefix + ".resume.json", FileMode.Create, FileAccess.ReadWrite);
-
-        JsonSerializer.Serialize(fs,
-                                 new ResumeJson
-                                 {
-                                     Resume = _resume
-                                 },
-                                 typeof(ResumeJson),
-                                 ResumeJsonContext.Default);
-
-        fs.Close();
+        WriteResumeFile();
     }
 
     /// <summary>Aborts the dump because the connection to the remote device has been lost</summary>

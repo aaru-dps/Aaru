@@ -7082,4 +7082,22 @@ Do you want to continue?</value>
     <data name="Dump_decode_sectors_help" xml:space="preserve">
         <value>Floppy dumping only: after dumping, decode the flux into sectors in the same image (AaruFormat only).</value>
     </data>
+    <data name="Floppy_resume_file_not_of_a_floppy_dump_WithMarkup" xml:space="preserve">
+        <value>[red]The resume file is not of a floppy dump: not continuing.[/]</value>
+    </data>
+    <data name="Floppy_resume_image_0_missing_WithMarkup" xml:space="preserve">
+        <value>[red]The resume file is for [green]{0}[/], which is not there: not continuing. Move the resume file away to start anew.[/]</value>
+    </data>
+    <data name="Floppy_resume_image_unreadable_start_over_Q" xml:space="preserve">
+        <value>The partial image can't be read, as happens when a dump stops without closing it. Start the dump over, replacing it?</value>
+    </data>
+    <data name="Floppy_resume_options_differ_WithMarkup" xml:space="preserve">
+        <value>[olive]These options differ from those the dump was started with:[/]</value>
+    </data>
+    <data name="Floppy_resume_option_0_was_1_now_2_WithMarkup" xml:space="preserve">
+        <value>  [aqua]{0}[/]: was [teal]{1}[/], now [teal]{2}[/]</value>
+    </data>
+    <data name="Floppy_resume_continue_with_new_options_Q" xml:space="preserve">
+        <value>Continue the dump with the new options? The tracks dumped already are kept.</value>
+    </data>
 </root>

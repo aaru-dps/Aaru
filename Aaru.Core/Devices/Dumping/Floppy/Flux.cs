@@ -129,15 +129,22 @@ partial class Dump
 
         _board.Motor(_floppy.Unit, true, out _);
 
-        // What the disk is, before anything is written
-        if(!ProbeDisk(resolution))
+        LoadFloppyResume();
+        bool resuming = ResumingFloppy;
+
+        // What the disk is, before anything is written; a resumed dump reads it as it was read before
+        if(resuming ? !ResumeProbe(resolution) : !ProbeDisk(resolution))
         {
             Stop();
 
             return;
         }
 
-        if(!_outputPlugin.Create(_outputPath, MediaType.Unknown, _formatOptions, 0, 0, 0, 512))
+        SetFloppyResumeParameters();
+
+        if(resuming
+               ? !OpenFloppyResumedImage(output)
+               : !_outputPlugin.Create(_outputPath, MediaType.Unknown, _formatOptions, 0, 0, 0, 512))
         {
             StoppingErrorMessage?.Invoke(Localization.Core.Error_creating_output_image_not_continuing);
             StoppingErrorMessage?.Invoke(_outputPlugin.ErrorMessage);
@@ -165,6 +172,8 @@ partial class Dump
 
         if(_floppy.FindLastTrack && !_aborted) DumpExtraTracks(output, resolution, ref done, ref tracks);
 
+        if(!_aborted) RetryFloppyFailedBefore(output, resolution, ref done, ref tracks);
+
         EndProgress?.Invoke();
         _dumpStopwatch.Stop();
 
@@ -177,8 +186,10 @@ partial class Dump
 
         UpdateStatus?.Invoke(Localization.Core.Closing_output_file);
         _imageCloseStopwatch.Restart();
-        _outputPlugin.Close();
+        bool closed = _outputPlugin.Close();
         _imageCloseStopwatch.Stop();
+
+        RemoveCopiedForward(closed);
 
         if(FloppyDecodeAsked && !_aborted) DecodeFloppy();
     }
@@ -280,10 +291,8 @@ partial class Dump
         if(!_outputPlugin.SetImageInfo(info))
             ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_metadata, _outputPlugin.ErrorMessage));
 
-        List<DumpHardware> hardware =
-        [
-            new()
-            {
+        DumpHardware current = new()
+        {
                 Manufacturer = _drive.Manufacturer,
                 Model        = _drive.Model,
                 Serial       = _drive.Serial,
@@ -295,8 +304,17 @@ partial class Dump
                     Version         = Version.GetInformationalVersion(),
                     OperatingSystem = DetectOS.GetRealPlatformID().ToString()
                 }
-            }
-        ];
+        };
+
+        // Each dump try is an entry, with the tracks it read
+        List<DumpHardware> hardware = FloppyResumed is null ? [] : [.._resume.Tries];
+        hardware.Add(current);
+
+        if(FloppyResumed is not null && _dumpedTracks.Count > 0)
+        {
+            _resume.Tries.Add(current);
+            WriteResumeFile();
+        }
 
         if(!_outputPlugin.SetDumpHardware(hardware))
             ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_dump_hardware, _outputPlugin.ErrorMessage));
@@ -305,10 +323,21 @@ partial class Dump
     /// <summary>Most physical tracks there can be: the board steps to 255 at most</summary>
     const ushort MAX_TRACK = 255;
 
-    /// <summary>Dumps every head of a track</summary>
+    /// <summary>Dumps every head of a track, but those dumped already or retried later</summary>
     /// <returns><c>false</c> if the head could not be moved there</returns>
     bool DumpTrack(IWritableFluxImage output, ushort track, ulong resolution, ref int done, int tracks)
     {
+        // Dumped before, or not read before and retried once the others are
+        bool Skipped(byte head) => _floppyDumped.Contains((head, track, 0)) ||
+                                   _floppyFailedBefore.Contains((head, track, 0));
+
+        if(Enumerable.Range(0, _heads).All(h => Skipped((byte)h)))
+        {
+            done += _heads;
+
+            return true;
+        }
+
         if(_board.Seek((byte)track, out Ack seek) != ErrorNumber.NoError || seek != Ack.Okay)
         {
             ErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_reading_track_1_of_head_2_WithMarkup, seek,
@@ -319,35 +348,56 @@ partial class Dump
 
         for(byte head = 0; head < _heads && !_aborted; head++)
         {
-            UpdateProgress?.Invoke(string.Format(Localization.Core.Reading_track_0_of_head_1_WithMarkup, track, head),
-                                   done++,
-                                   tracks);
-
-            _board.Do(Command.Head, [head], out _);
-
-            if(ReadTrack(track, head, out byte[] index, out byte[] data) is not { } captured) continue;
-
-            if(captured == 0) continue;
-
-            ErrorNumber written = output.WriteFluxCapture(resolution, resolution, index, data, head, track, 0, 0);
-
-            if(written == ErrorNumber.NoError)
+            if(Skipped(head))
             {
-                _dumpedTracks.Add((head, track, 0));
-                LayoutTrack(head, track, resolution, index, data);
+                done++;
 
                 continue;
             }
 
-            string message = Localization.Core.Error_0_writing_flux_of_track_1_of_head_2_WithMarkup;
-
-            StoppingErrorMessage?.Invoke(string.Format(message, output.ErrorMessage ?? written.ToString(), track,
-                                                       head));
-            _aborted     = true;
-            _abortReason = AbortReason.FatalError;
+            DumpHead(output, track, head, resolution, ref done, tracks);
         }
 
         return true;
+    }
+
+    /// <summary>Dumps one head of the track the head is on, and records it in the resume file, read or not</summary>
+    void DumpHead(IWritableFluxImage output, ushort track, byte head, ulong resolution, ref int done, int tracks)
+    {
+        UpdateProgress?.Invoke(string.Format(Localization.Core.Reading_track_0_of_head_1_WithMarkup, track, head),
+                               done++,
+                               tracks);
+
+        _board.Do(Command.Head, [head], out _);
+
+        int? captured = ReadTrack(track, head, out byte[] index, out byte[] data);
+
+        // Nothing recorded is not a failure: there is nothing to retry
+        if(captured is null)
+        {
+            if(!_aborted) FloppyTrackTried(head, track, false);
+
+            return;
+        }
+
+        if(captured == 0) return;
+
+        ErrorNumber written = output.WriteFluxCapture(resolution, resolution, index, data, head, track, 0, 0);
+
+        if(written == ErrorNumber.NoError)
+        {
+            _dumpedTracks.Add((head, track, 0));
+            LayoutTrack(head, track, resolution, index, data);
+            FloppyTrackTried(head, track, true);
+
+            return;
+        }
+
+        string message = Localization.Core.Error_0_writing_flux_of_track_1_of_head_2_WithMarkup;
+
+        StoppingErrorMessage?.Invoke(string.Format(message, output.ErrorMessage ?? written.ToString(), track, head));
+        _aborted     = true;
+        _abortReason = AbortReason.FatalError;
     }
 
     /// <summary>
@@ -489,6 +539,8 @@ partial class Dump
 
         UpdateStatus?.Invoke(string.Format(Localization.Core.Flux_too_dense_sent_packed_0_bits_from_1_ticks_WithMarkup,
                                            packing.Width, packing.Base));
+
+        SetFloppyResumePacking(packing);
 
         return _board.ReadFlux(0, indexes, out flux, out pulses, out status);
     }

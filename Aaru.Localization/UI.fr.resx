@@ -7082,4 +7082,22 @@ Voulez-vous continuer ?</value>
     <data name="Dump_decode_sectors_help" xml:space="preserve">
         <value>Copie de disquettes uniquement : après la copie, décoder le flux en secteurs dans la même image (AaruFormat uniquement).</value>
     </data>
+    <data name="Floppy_resume_file_not_of_a_floppy_dump_WithMarkup" xml:space="preserve">
+        <value>[red]Le fichier de reprise n'est pas celui d'une copie de disquette : pas de poursuite.[/]</value>
+    </data>
+    <data name="Floppy_resume_image_0_missing_WithMarkup" xml:space="preserve">
+        <value>[red]Le fichier de reprise est celui de [green]{0}[/], qui n'existe pas : pas de poursuite. Déplacez le fichier de reprise pour recommencer.[/]</value>
+    </data>
+    <data name="Floppy_resume_image_unreadable_start_over_Q" xml:space="preserve">
+        <value>L'image partielle ne peut pas être lue, comme lorsqu'une copie s'arrête sans la fermer. Recommencer la copie en la remplaçant ?</value>
+    </data>
+    <data name="Floppy_resume_options_differ_WithMarkup" xml:space="preserve">
+        <value>[olive]Ces options diffèrent de celles avec lesquelles la copie a commencé :[/]</value>
+    </data>
+    <data name="Floppy_resume_option_0_was_1_now_2_WithMarkup" xml:space="preserve">
+        <value>  [aqua]{0}[/] : était [teal]{1}[/], maintenant [teal]{2}[/]</value>
+    </data>
+    <data name="Floppy_resume_continue_with_new_options_Q" xml:space="preserve">
+        <value>Poursuivre la copie avec les nouvelles options ? Les pistes déjà copiées sont conservées.</value>
+    </data>
 </root>

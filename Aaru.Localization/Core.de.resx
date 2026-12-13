@@ -4121,4 +4121,28 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Floppy_not_decoded_flux_kept_WithMarkup" xml:space="preserve">
         <value>[red]Der Fluss konnte nicht dekodiert werden. Das Abbild behält den gesicherten Fluss, und [aqua]image decode[/] kann es erneut versuchen.[/]</value>
     </data>
+    <data name="Floppy_resume_packing_not_set_WithMarkup" xml:space="preserve">
+        <value>[red]Die Platine hat die gepackte Flusskodierung, mit der das Abbild gelesen wurde, nicht angenommen: keine Fortsetzung.[/]</value>
+    </data>
+    <data name="Floppy_resuming_at_track_0_of_head_1_2_dumped_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Fortsetzung bei Spur [teal]{0}[/] von Kopf [teal]{1}[/]: [teal]{2}[/] Spuren sind bereits gesichert, gelesen wie zuvor.[/]</value>
+    </data>
+    <data name="Floppy_resume_rotates_at_0_was_1_WithMarkup" xml:space="preserve">
+        <value>[olive]Die Diskette dreht sich mit [teal]{0:F1}[/] U/min und drehte sich zu Beginn des Abbilds mit [teal]{1:F1}[/] U/min: Ist es dieselbe Diskette im selben Laufwerk?[/]</value>
+    </data>
+    <data name="Floppy_resume_copying_flux_forward_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Der bereits gesicherte Fluss wird erneut in das Abbild kopiert...[/]</value>
+    </data>
+    <data name="Floppy_resume_cannot_read_0_WithMarkup" xml:space="preserve">
+        <value>[red]Das unvollständige Abbild [green]{0}[/] konnte nicht gelesen werden: Es bleibt erhalten, und das Sichern wird nicht fortgesetzt.[/]</value>
+    </data>
+    <data name="Floppy_resume_partial_image_kept_at_0_WithMarkup" xml:space="preserve">
+        <value>[red]Das Abbild wurde nicht sauber geschlossen: Das vorherige Abbild bleibt unter [green]{0}[/] erhalten.[/]</value>
+    </data>
+    <data name="Floppy_retrying_0_tracks_not_read_before_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Erneuter Versuch bei [teal]{0}[/] Spuren, die zuvor nicht gelesen werden konnten...[/]</value>
+    </data>
+    <data name="Floppy_resume_0_in_the_way_WithMarkup" xml:space="preserve">
+        <value>[red]Keine Fortsetzung: [green]{0}[/] steht im Weg.[/]</value>
+    </data>
 </root>

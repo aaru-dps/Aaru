@@ -8098,5 +8098,53 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Floppy_not_decoded_flux_kept_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string Floppy_resume_packing_not_set_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_packing_not_set_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resuming_at_track_0_of_head_1_2_dumped_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resuming_at_track_0_of_head_1_2_dumped_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_rotates_at_0_was_1_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_rotates_at_0_was_1_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_copying_flux_forward_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_copying_flux_forward_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_cannot_read_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_cannot_read_0_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_partial_image_kept_at_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_partial_image_kept_at_0_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_retrying_0_tracks_not_read_before_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_retrying_0_tracks_not_read_before_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_0_in_the_way_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_0_in_the_way_WithMarkup", resourceCulture);
+            }
+        }
     }
 }

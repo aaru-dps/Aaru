@@ -7072,4 +7072,22 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Dump_decode_sectors_help" xml:space="preserve">
         <value>フロッピーのダンプ専用: ダンプ後、フラックスを同じイメージ内でセクターにデコードします (AaruFormat のみ)。</value>
     </data>
+    <data name="Floppy_resume_file_not_of_a_floppy_dump_WithMarkup" xml:space="preserve">
+        <value>[red]再開ファイルはフロッピーのダンプのものではありません: 続行しません。[/]</value>
+    </data>
+    <data name="Floppy_resume_image_0_missing_WithMarkup" xml:space="preserve">
+        <value>[red]再開ファイルは [green]{0}[/] のものですが、存在しません: 続行しません。最初からやり直すには再開ファイルを移動してください。[/]</value>
+    </data>
+    <data name="Floppy_resume_image_unreadable_start_over_Q" xml:space="preserve">
+        <value>部分イメージを読み取れません (イメージを閉じずにダンプが停止した場合に起こります)。置き換えてダンプを最初からやり直しますか?</value>
+    </data>
+    <data name="Floppy_resume_options_differ_WithMarkup" xml:space="preserve">
+        <value>[olive]次のオプションはダンプ開始時のものと異なります:[/]</value>
+    </data>
+    <data name="Floppy_resume_option_0_was_1_now_2_WithMarkup" xml:space="preserve">
+        <value>  [aqua]{0}[/]: 以前 [teal]{1}[/]、現在 [teal]{2}[/]</value>
+    </data>
+    <data name="Floppy_resume_continue_with_new_options_Q" xml:space="preserve">
+        <value>新しいオプションでダンプを続行しますか? ダンプ済みのトラックは保持されます。</value>
+    </data>
 </root>

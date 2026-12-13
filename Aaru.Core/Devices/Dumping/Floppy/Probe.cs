@@ -179,6 +179,7 @@ partial class Dump
 
         IReadOnlyList<TrackSample> chosen = densityHigh ? high : low;
         TrackSample                first  = chosen[0];
+        _probed = first;
         string line = densityHigh ? Localization.Core.Density_high : Localization.Core.Density_low;
 
         UpdateStatus?.Invoke(string.Format(Localization.Core.Disk_rotates_at_0_rpm_WithMarkup, first.Rpm));

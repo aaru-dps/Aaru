@@ -7080,4 +7080,22 @@ Möchten Sie fortfahren?</value>
     <data name="Dump_decode_sectors_help" xml:space="preserve">
         <value>Nur Diskettenabbild: Nach dem Sichern den Fluss im selben Abbild in Sektoren dekodieren (nur AaruFormat).</value>
     </data>
+    <data name="Floppy_resume_file_not_of_a_floppy_dump_WithMarkup" xml:space="preserve">
+        <value>[red]Die Fortsetzungsdatei gehört nicht zu einem Diskettenabbild: keine Fortsetzung.[/]</value>
+    </data>
+    <data name="Floppy_resume_image_0_missing_WithMarkup" xml:space="preserve">
+        <value>[red]Die Fortsetzungsdatei gehört zu [green]{0}[/], das nicht vorhanden ist: keine Fortsetzung. Verschieben Sie die Fortsetzungsdatei, um neu zu beginnen.[/]</value>
+    </data>
+    <data name="Floppy_resume_image_unreadable_start_over_Q" xml:space="preserve">
+        <value>Das unvollständige Abbild kann nicht gelesen werden, wie es geschieht, wenn ein Sichern ohne Schließen endet. Das Sichern neu beginnen und es ersetzen?</value>
+    </data>
+    <data name="Floppy_resume_options_differ_WithMarkup" xml:space="preserve">
+        <value>[olive]Diese Optionen weichen von denen ab, mit denen das Sichern begonnen wurde:[/]</value>
+    </data>
+    <data name="Floppy_resume_option_0_was_1_now_2_WithMarkup" xml:space="preserve">
+        <value>  [aqua]{0}[/]: war [teal]{1}[/], jetzt [teal]{2}[/]</value>
+    </data>
+    <data name="Floppy_resume_continue_with_new_options_Q" xml:space="preserve">
+        <value>Das Sichern mit den neuen Optionen fortsetzen? Bereits gesicherte Spuren bleiben erhalten.</value>
+    </data>
 </root>

@@ -6995,4 +6995,22 @@ Probadores:
     <data name="Dump_decode_sectors_help" xml:space="preserve">
         <value>Solo volcado de disquetes: tras volcar, decodificar el flujo en sectores en la misma imagen (solo AaruFormat).</value>
     </data>
+    <data name="Floppy_resume_file_not_of_a_floppy_dump_WithMarkup" xml:space="preserve">
+        <value>[red]El archivo de reanudación no es de un volcado de disquete: no se continúa.[/]</value>
+    </data>
+    <data name="Floppy_resume_image_0_missing_WithMarkup" xml:space="preserve">
+        <value>[red]El archivo de reanudación es de [green]{0}[/], que no existe: no se continúa. Aparte el archivo de reanudación para empezar de nuevo.[/]</value>
+    </data>
+    <data name="Floppy_resume_image_unreadable_start_over_Q" xml:space="preserve">
+        <value>No se puede leer la imagen parcial, como ocurre cuando un volcado se detiene sin cerrarla. ¿Empezar el volcado de nuevo, reemplazándola?</value>
+    </data>
+    <data name="Floppy_resume_options_differ_WithMarkup" xml:space="preserve">
+        <value>[olive]Estas opciones difieren de aquellas con las que se comenzó el volcado:[/]</value>
+    </data>
+    <data name="Floppy_resume_option_0_was_1_now_2_WithMarkup" xml:space="preserve">
+        <value>  [aqua]{0}[/]: era [teal]{1}[/], ahora [teal]{2}[/]</value>
+    </data>
+    <data name="Floppy_resume_continue_with_new_options_Q" xml:space="preserve">
+        <value>¿Continuar el volcado con las nuevas opciones? Se conservan las pistas ya volcadas.</value>
+    </data>
 </root>

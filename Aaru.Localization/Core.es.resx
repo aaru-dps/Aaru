@@ -3962,4 +3962,28 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Floppy_not_decoded_flux_kept_WithMarkup" xml:space="preserve">
         <value>[red]No se pudo decodificar el flujo. La imagen conserva el flujo volcado, y [aqua]image decode[/] puede intentarlo de nuevo.[/]</value>
     </data>
+    <data name="Floppy_resume_packing_not_set_WithMarkup" xml:space="preserve">
+        <value>[red]La placa no aceptó la codificación de flujo empaquetada con la que se leyó el volcado: no se reanuda.[/]</value>
+    </data>
+    <data name="Floppy_resuming_at_track_0_of_head_1_2_dumped_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Reanudando en la pista [teal]{0}[/] de la cabeza [teal]{1}[/]: ya hay [teal]{2}[/] pistas volcadas, leídas como antes.[/]</value>
+    </data>
+    <data name="Floppy_resume_rotates_at_0_was_1_WithMarkup" xml:space="preserve">
+        <value>[olive]El disco gira a [teal]{0:F1}[/] rpm, y giraba a [teal]{1:F1}[/] rpm al comenzar el volcado: ¿es el mismo disco, en la misma unidad?[/]</value>
+    </data>
+    <data name="Floppy_resume_copying_flux_forward_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Copiando de nuevo en la imagen el flujo ya volcado...[/]</value>
+    </data>
+    <data name="Floppy_resume_cannot_read_0_WithMarkup" xml:space="preserve">
+        <value>[red]No se pudo leer la imagen parcial [green]{0}[/]: se conserva, y el volcado no continúa.[/]</value>
+    </data>
+    <data name="Floppy_resume_partial_image_kept_at_0_WithMarkup" xml:space="preserve">
+        <value>[red]La imagen no se cerró correctamente: el volcado anterior a este se conserva en [green]{0}[/].[/]</value>
+    </data>
+    <data name="Floppy_retrying_0_tracks_not_read_before_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Reintentando [teal]{0}[/] pistas que no se pudieron leer antes...[/]</value>
+    </data>
+    <data name="Floppy_resume_0_in_the_way_WithMarkup" xml:space="preserve">
+        <value>[red]No se reanuda: [green]{0}[/] estorba.[/]</value>
+    </data>
 </root>

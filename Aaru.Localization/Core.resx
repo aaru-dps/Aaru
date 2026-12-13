@@ -4121,4 +4121,28 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Floppy_not_decoded_flux_kept_WithMarkup" xml:space="preserve">
         <value>[red]The flux could not be decoded. The image keeps the flux dumped, and [aqua]image decode[/] can try again.[/]</value>
     </data>
+    <data name="Floppy_resume_packing_not_set_WithMarkup" xml:space="preserve">
+        <value>[red]The board did not take the packed flux encoding the dump was read with: not resuming.[/]</value>
+    </data>
+    <data name="Floppy_resuming_at_track_0_of_head_1_2_dumped_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Resuming at track [teal]{0}[/] of head [teal]{1}[/]: [teal]{2}[/] tracks are dumped already, read as before.[/]</value>
+    </data>
+    <data name="Floppy_resume_rotates_at_0_was_1_WithMarkup" xml:space="preserve">
+        <value>[olive]The disk turns at [teal]{0:F1}[/] rpm, and turned at [teal]{1:F1}[/] rpm when the dump started: is it the same disk, in the same drive?[/]</value>
+    </data>
+    <data name="Floppy_resume_copying_flux_forward_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Copying the flux already dumped into the image again...[/]</value>
+    </data>
+    <data name="Floppy_resume_cannot_read_0_WithMarkup" xml:space="preserve">
+        <value>[red]The partial image [green]{0}[/] could not be read: it is kept, and the dump does not continue.[/]</value>
+    </data>
+    <data name="Floppy_resume_partial_image_kept_at_0_WithMarkup" xml:space="preserve">
+        <value>[red]The image was not closed cleanly: the dump before this one is kept at [green]{0}[/].[/]</value>
+    </data>
+    <data name="Floppy_retrying_0_tracks_not_read_before_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Retrying [teal]{0}[/] tracks that could not be read before...[/]</value>
+    </data>
+    <data name="Floppy_resume_0_in_the_way_WithMarkup" xml:space="preserve">
+        <value>[red]Not resuming: [green]{0}[/] is in the way.[/]</value>
+    </data>
 </root>

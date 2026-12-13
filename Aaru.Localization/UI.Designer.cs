@@ -13997,5 +13997,41 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Dump_decode_sectors_help", resourceCulture);
             }
         }
+        
+        public static string Floppy_resume_file_not_of_a_floppy_dump_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_file_not_of_a_floppy_dump_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_image_0_missing_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_image_0_missing_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_image_unreadable_start_over_Q {
+            get {
+                return ResourceManager.GetString("Floppy_resume_image_unreadable_start_over_Q", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_options_differ_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_options_differ_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_option_0_was_1_now_2_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_option_0_was_1_now_2_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_continue_with_new_options_Q {
+            get {
+                return ResourceManager.GetString("Floppy_resume_continue_with_new_options_Q", resourceCulture);
+            }
+        }
     }
 }

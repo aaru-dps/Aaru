@@ -4121,4 +4121,28 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Floppy_not_decoded_flux_kept_WithMarkup" xml:space="preserve">
         <value>[red]Le flux n'a pas pu être décodé. L'image conserve le flux copié, et [aqua]image decode[/] peut réessayer.[/]</value>
     </data>
+    <data name="Floppy_resume_packing_not_set_WithMarkup" xml:space="preserve">
+        <value>[red]La carte n'a pas accepté l'encodage de flux compacté avec lequel la copie a été lue : pas de reprise.[/]</value>
+    </data>
+    <data name="Floppy_resuming_at_track_0_of_head_1_2_dumped_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Reprise à la piste [teal]{0}[/] de la tête [teal]{1}[/] : [teal]{2}[/] pistes sont déjà copiées, lues comme avant.[/]</value>
+    </data>
+    <data name="Floppy_resume_rotates_at_0_was_1_WithMarkup" xml:space="preserve">
+        <value>[olive]Le disque tourne à [teal]{0:F1}[/] tr/min, et tournait à [teal]{1:F1}[/] tr/min au début de la copie : est-ce le même disque, dans le même lecteur ?[/]</value>
+    </data>
+    <data name="Floppy_resume_copying_flux_forward_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Copie à nouveau dans l'image du flux déjà copié...[/]</value>
+    </data>
+    <data name="Floppy_resume_cannot_read_0_WithMarkup" xml:space="preserve">
+        <value>[red]L'image partielle [green]{0}[/] n'a pas pu être lue : elle est conservée, et la copie ne continue pas.[/]</value>
+    </data>
+    <data name="Floppy_resume_partial_image_kept_at_0_WithMarkup" xml:space="preserve">
+        <value>[red]L'image n'a pas été fermée proprement : la copie précédente est conservée dans [green]{0}[/].[/]</value>
+    </data>
+    <data name="Floppy_retrying_0_tracks_not_read_before_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Nouvel essai de [teal]{0}[/] pistes qui n'avaient pas pu être lues...[/]</value>
+    </data>
+    <data name="Floppy_resume_0_in_the_way_WithMarkup" xml:space="preserve">
+        <value>[red]Pas de reprise : [green]{0}[/] gêne.[/]</value>
+    </data>
 </root>
