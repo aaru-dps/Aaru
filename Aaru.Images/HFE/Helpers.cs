@@ -37,9 +37,12 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text.Json;
+using Aaru.Flux.Decoders;
+using Aaru.Flux.Recovery;
 using Aaru.Helpers;
 using Aaru.CommonTypes.Enums;
 
@@ -91,6 +94,153 @@ public sealed partial class HFE
     }
 
     /// <summary>Cells of a bitstream starting at a cell, wrapping at its end, most significant bit first.</summary>
+    /// <summary>
+    ///     A track's cells made <paramref name="target" /> long, as a drive writing the track would: cells added inside
+    ///     its longest gap, so a field across the index still reads across the join of the end to the start, as it
+    ///     does not when the track is only padded at its end. The gap is the longest stretch no field covers, as the
+    ///     decoders of the track's encoding find them, else, for encodings none reads, the longest stretch whose cells
+    ///     repeat every 16, a run of one byte. Each cell added is a 0 after a 1 that starts a run of one or two zeros,
+    ///     so no run exceeds three and the encoding stays valid, spread through the middle of the gap. A track without
+    ///     such a gap is padded at its end.
+    /// </summary>
+    /// <param name="bits">Cells, most significant bit first</param>
+    /// <param name="length">Cells of the track</param>
+    /// <param name="target">Cells it must have, not fewer than <paramref name="length" /></param>
+    /// <returns>The cells, <paramref name="target" /> long</returns>
+    internal static byte[] Fit(byte[] bits, uint length, uint target)
+    {
+        byte[] fitted = new byte[(target + 7) / 8];
+
+        bool Cell(long i) => (bits[i % length >> 3] & 0x80 >> (int)(i % length & 7)) != 0;
+
+        int add = (int)(target - length);
+
+        (long gapStart, long gapLength) = FieldGap(bits, length) ?? PeriodicGap(bits, length);
+
+        // Where the cells go: after a 1 that starts a run of one or two zeros, spread through the middle half of the
+        // gap
+        List<long> places = [];
+
+        if(add > 0 && gapLength >= 64 + add * 32)
+        {
+            long from = gapStart + gapLength / 4;
+            long step = gapLength / 2 / add;
+
+            for(int k = 0; k < add; k++)
+            {
+                for(long i = from + k * step; i < gapStart + gapLength - 4; i++)
+                {
+                    if(!Cell(i) || Cell(i + 1)) continue;
+
+                    if(Cell(i + 2) || Cell(i + 3))
+                    {
+                        places.Add((i + 1) % length);
+
+                        break;
+                    }
+                }
+            }
+        }
+
+        if(places.Count < add) places.Clear();
+
+        places.Sort();
+
+        long to = 0;
+        int  p  = 0;
+
+        for(long i = 0; i < length && to < target; i++)
+        {
+            if(p < places.Count && i == places[p])
+            {
+                to++;
+                p++;
+            }
+
+            if(Cell(i)) fitted[to >> 3] |= (byte)(0x80 >> (int)(to & 7));
+
+            to++;
+        }
+
+        return fitted;
+    }
+
+    /// <summary>
+    ///     The longest stretch of a track no field covers, as the floppy decoders find them, wrapping the index
+    /// </summary>
+    static (long start, long length)? FieldGap(byte[] bits, uint length)
+    {
+        bool[] covered = new bool[length];
+        bool   any     = false;
+
+        foreach(IRecoverableDecoder decoder in new IRecoverableDecoder[]
+                {
+                    new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder()
+                })
+        {
+            foreach(RecoverableField field in decoder.Fields(bits, length))
+            {
+                long from = field.IdCell >= 0 ? Math.Min(field.IdCell, field.FirstCell) : field.FirstCell;
+                long to   = field.DataCell + (long)field.Bytes.Length * field.ByteCells;
+
+                for(long c = from; c < to && c - from < length; c++) covered[c % length] = true;
+
+                any = true;
+            }
+        }
+
+        if(!any) return null;
+
+        // Longest run of uncovered cells, around the index too
+        long bestStart = 0, bestLength = 0, start = -1;
+
+        for(long i = 0; i < length * 2; i++)
+        {
+            if(covered[i % length])
+            {
+                start = -1;
+
+                continue;
+            }
+
+            if(start < 0) start = i;
+
+            if(i - start + 1 > bestLength && i - start + 1 <= length)
+            {
+                bestStart  = start;
+                bestLength = i - start + 1;
+            }
+        }
+
+        return (bestStart, bestLength);
+    }
+
+    /// <summary>The longest stretch of cells equal to those 16 after them, a run of one byte</summary>
+    static (long start, long length) PeriodicGap(byte[] bits, uint length)
+    {
+        bool Cell(long i) => (bits[i >> 3] & 0x80 >> (int)(i & 7)) != 0;
+
+        long gapStart = 0, gapLength = 0, runStart = 0;
+
+        for(long i = 0; i + 16 < length; i++)
+        {
+            if(Cell(i) == Cell(i + 16))
+            {
+                if(i - runStart + 1 > gapLength)
+                {
+                    gapStart  = runStart;
+                    gapLength = i - runStart + 1;
+                }
+
+                continue;
+            }
+
+            runStart = i + 1;
+        }
+
+        return (gapStart, gapLength);
+    }
+
     static byte[] Rotate(byte[] bits, uint bitLength, uint first)
     {
         byte[] rotated = new byte[(bitLength + 7) / 8];

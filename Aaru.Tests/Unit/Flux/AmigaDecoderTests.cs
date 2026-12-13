@@ -97,7 +97,8 @@ public class AmigaDecoderTests
     ///     An 11-sector track, rotated so the last sector runs across the index; sector 5's data damaged after its
     ///     checksum was made
     /// </summary>
-    static (byte[] bits, uint length) Track()
+    /// <param name="trim">Cells taken out of the track's gap, to make its length any number</param>
+    internal static (byte[] bits, uint length) Track(int trim = 0)
     {
         List<bool> cells = [];
 
@@ -122,6 +123,8 @@ public class AmigaDecoderTests
         }
 
         while(cells.Count < 101_300) Mfm(cells, 0, 8);
+
+        cells.RemoveRange(cells.Count - trim, trim);
 
         // The last sector across the index: the track starts 2000 cells before its end
         int        rotate  = cells.Count - 9000 - 2000;

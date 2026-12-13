@@ -370,7 +370,12 @@ public sealed partial class HFE
             {
                 if(!_tracks.TryGetValue((h, (ushort)t), out Track track)) continue;
 
-                byte[] side = (byte[])track.Bits.Clone();
+                // A side shorter than the track is made as long inside its longest gap, not padded at its end, so
+                // fields across the index read across the join
+                uint   cells = (uint)lengths[t] * 8;
+                byte[] side  = track.Info.BitLength < cells ? Fit(track.Bits, track.Info.BitLength, cells)
+                                                            : (byte[])track.Bits.Clone();
+
                 ReverseBits(side);
 
                 // Each side pads as the side it was imported from did, else as HxC does
