@@ -283,7 +283,7 @@ partial class Dump
     /// <param name="densityHigh">Level the density line is at, for the log</param>
     /// <param name="resolution">Picoseconds per sample tick</param>
     /// <param name="content">Whether anything is recorded on it</param>
-    /// <param name="cylinders">Cylinders the IDs of the sectors read right say they are on</param>
+    /// <param name="cylinders">Cylinders the IDs read right say they are on, their data read right or not</param>
     /// <returns>What it shows, <c>null</c> if no index pulse came: no disk</returns>
     TrackSample? Sample(ushort track, byte head, bool densityHigh, ulong resolution, out TrackContent content,
                         out int[] cylinders)
@@ -334,8 +334,13 @@ partial class Dump
 
             content = result.Signal.Content;
 
-            // Keys are cylinder/head/sector/size#copy
-            cylinders = result.Fields.Keys.Select(static k => int.TryParse(k[..k.IndexOf('/')], out int c) ? c : -1)
+            // Keys are cylinder/head/sector/size#copy, of fields whose ID read right: their data need not have, as
+            // sectors longer than the track, written over past the index, never do
+            cylinders = result.Fields.Keys.Concat(result.Failed)
+                              .Concat(result.Overwritten)
+                              .Concat(result.Weak.Keys)
+                              .Concat(result.Unrecovered.Keys)
+                              .Select(static k => int.TryParse(k[..k.IndexOf('/')], out int c) ? c : -1)
                               .Where(static c => c >= 0)
                               .Distinct()
                               .ToArray();
