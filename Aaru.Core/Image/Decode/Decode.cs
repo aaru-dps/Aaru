@@ -293,7 +293,7 @@ public sealed class Decode
                     .ThenBy(static g => g.Key.SubTrack)
                     .ToList();
 
-        IRecoverableDecoder[] decoders = [new IbmMfmDecoder(), new IbmFmDecoder()];
+        IRecoverableDecoder[] decoders = [new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder()];
 
         ConcurrentDictionary<int, Decoded> decoded = [];
         TrackRecoveryResult                first   = null;
@@ -415,7 +415,7 @@ public sealed class Decode
         if(input.GetAllBitstreams(out List<BitstreamInfo> bitstreams) != ErrorNumber.NoError || bitstreams is null)
             return [];
 
-        IBitstreamDecoder[] decoders = [new IbmMfmDecoder(), new IbmFmDecoder()];
+        IBitstreamDecoder[] decoders = [new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder()];
         List<Decoded>       decoded  = [];
 
         InitProgress?.Invoke();
