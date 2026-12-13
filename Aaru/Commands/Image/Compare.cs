@@ -451,6 +451,15 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
 
         if(input1MediaImage is not null && input2MediaImage is null) imagesDiffer = true;
 
+        // Sectors only part of whose data is on the medium are compared on that part only
+        Dictionary<ulong, int> onMedium1 = input1Format is IFloppyImage floppy1
+                                               ? FloppyLayoutComparison.DataOnMedium(floppy1)
+                                               : [];
+
+        Dictionary<ulong, int> onMedium2 = input2Format is IFloppyImage floppy2
+                                               ? FloppyLayoutComparison.DataOnMedium(floppy2)
+                                               : [];
+
         var   differentContents = false;
         ulong differentSectors  = 0;
         ulong readErrors1       = 0;
@@ -524,6 +533,15 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
                                                           sector);
 
                                         continue;
+                                    }
+
+                                    if(!settings.LongSectors &&
+                                       OnMedium(onMedium1, onMedium2, sector) is { } part &&
+                                       part <= image1Sector.Length                       &&
+                                       part <= image2Sector.Length)
+                                    {
+                                        image1Sector = image1Sector[..part];
+                                        image2Sector = image2Sector[..part];
                                     }
 
                                     ArrayHelpers.CompareBytes(out bool different,
@@ -659,6 +677,19 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
     }
 
     /// <summary>Compares the physical layouts of two floppy images, track by track and slot by slot</summary>
+    /// <summary>Bytes of a sector's data on the medium, the fewer either image says; <c>null</c> if all are</summary>
+    static int? OnMedium(Dictionary<ulong, int> image1, Dictionary<ulong, int> image2, ulong sector)
+    {
+        bool in1 = image1.TryGetValue(sector, out int bytes1);
+        bool in2 = image2.TryGetValue(sector, out int bytes2);
+
+        if(in1 && in2) return Math.Min(bytes1, bytes2);
+
+        if(in1) return bytes1;
+
+        return in2 ? bytes2 : null;
+    }
+
     static void CompareFloppyLayout(IFloppyImage image1, IFloppyImage image2)
     {
         FloppyLayoutComparisonResult result = FloppyLayoutComparison.Compare(image1, image2);
