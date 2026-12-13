@@ -31,6 +31,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.Core;
 using Aaru.Filters;
@@ -95,6 +96,79 @@ public class KryoFluxTests
         File.WriteAllBytes(path, stream.ToArray());
 
         return path;
+    }
+
+    /// <summary>
+    ///     A track file of three revolutions of the given cells, the index at the start of each, as a KryoFlux writes
+    ///     it
+    /// </summary>
+    void CellTrack(int track, int head, byte[] bits, uint length, double cellTime = 2e-6)
+    {
+        const double sck   = 24027428.5714285;
+        double       clock = cellTime * sck;
+
+        List<byte> stream = [];
+
+        Oob(stream, 0x04,
+            Encoding.ASCII.GetBytes("name=KryoFlux DiskSystem, version=3.00s, date=Mar 27 2018, time=18:25:55, " +
+                                    "hwid=1, hwrv=1, sck=24027428.5714285, ick=3003428.5714285625\0"));
+
+        uint   position = 0;
+        double time     = 0, last = 0;
+        uint   indexes  = 0;
+
+        for(int r = 0; r < 3; r++)
+        {
+            // The index pulse at the start of each revolution
+            Oob(stream, 0x02, Words(position, (uint)Math.Round(time - last), (uint)Math.Round(time / 8)));
+            indexes++;
+
+            for(uint c = 0; c < length; c++)
+            {
+                time += clock;
+
+                if((bits[c >> 3] & 0x80 >> (int)(c & 7)) == 0) continue;
+
+                stream.Add((byte)Math.Round(time - last));
+                last = time;
+                position++;
+            }
+        }
+
+        Oob(stream, 0x03, Words(position, 0));
+        stream.AddRange([0x0D, 0x0D, 0x0D, 0x0D]);
+
+        File.WriteAllBytes(Path.Combine(_folder, $"track{track:D2}.{head}.raw"), stream.ToArray());
+    }
+
+    /// <summary>
+    ///     An AmigaDOS disk, double density (11 sectors of 2 µs cells) or high density (22 sectors, read in a PC drive
+    ///     at 300 rpm, 1 µs cells)
+    /// </summary>
+    [TestCase(11, 2e-6, MediaType.CBM_AMIGA_35_DD)]
+    [TestCase(22, 1e-6, MediaType.CBM_AMIGA_35_HD)]
+    public void Amiga_disk_is_an_Amiga_disk(int sectors, double cellTime, MediaType expected)
+    {
+        (byte[] amiga, uint amigaLength) = Aaru.Tests.Unit.Flux.AmigaDecoderTests.Track(0, sectors);
+        byte[] blank = new byte[2000];
+
+        // The middle and the last track read as AmigaDOS ones, the rest blank
+        for(int t = 0; t < 80; t++)
+        {
+            for(int h = 0; h < 2; h++)
+            {
+                if(t is 40 or 79)
+                    CellTrack(t, h, amiga, amigaLength, cellTime);
+                else
+                    CellTrack(t, h, blank, 16000);
+            }
+        }
+
+        KryoFlux image = Open(Path.Combine(_folder, "track00.0.raw"));
+
+        image.Info.Cylinders.Should().Be(80);
+        image.Info.Heads.Should().Be(2);
+        image.Info.MediaType.Should().Be(expected);
     }
 
     static KryoFlux Open(string path)

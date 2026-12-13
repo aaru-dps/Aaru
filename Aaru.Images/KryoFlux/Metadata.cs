@@ -103,8 +103,10 @@ public sealed partial class KryoFlux
                                                              indexResolution,
                                                              FluxCodec.Decode(indexBuffer));
 
+        IRecoverableDecoder[] decoders = [new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder()];
+
         TrackRecoveryResult result = TrackRecovery.Recover(revolutions,
-                                                           [new IbmMfmDecoder(), new IbmFmDecoder()],
+                                                           decoders,
                                                            new RecoveryOptions
                                                            {
                                                                NoReconstruction    = true,

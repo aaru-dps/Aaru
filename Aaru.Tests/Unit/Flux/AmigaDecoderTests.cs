@@ -91,23 +91,25 @@ public class AmigaDecoderTests
     internal static byte[] Data(int sector) =>
         Enumerable.Range(0, 512).Select(i => (byte)(i * 7 + sector * 13)).ToArray();
 
-    internal static byte[] Label(int sector) => Enumerable.Range(0, 16).Select(i => (byte)(0xA0 + sector + i)).ToArray();
+    internal static byte[] Label(int sector) =>
+        Enumerable.Range(0, 16).Select(i => (byte)(0xA0 + sector + i)).ToArray();
 
     /// <summary>
     ///     An 11-sector track, rotated so the last sector runs across the index; sector 5's data damaged after its
     ///     checksum was made
     /// </summary>
     /// <param name="trim">Cells taken out of the track's gap, to make its length any number</param>
-    internal static (byte[] bits, uint length) Track(int trim = 0)
+    /// <param name="count">Sectors: 11 on double density disks, 22 on high density ones</param>
+    internal static (byte[] bits, uint length) Track(int trim = 0, int count = 11)
     {
         List<bool> cells = [];
 
-        for(int s = 0; s < 11; s++)
+        for(int s = 0; s < count; s++)
         {
             Mfm(cells, 0, 16);
             Raw(cells, 0x44894489);
 
-            uint   info  = 0xFF00_0000u | TRACK << 16 | (uint)s << 8 | (uint)(11 - s);
+            uint   info  = 0xFF00_0000u | TRACK << 16 | (uint)s << 8 | (uint)(count - s);
             uint[] label = Longs(Label(s));
             uint[] data  = Longs(Data(s));
             uint   hsum  = Checksum(new[] { info }.Concat(label));
@@ -122,7 +124,7 @@ public class AmigaDecoderTests
             Block(cells, data);
         }
 
-        while(cells.Count < 101_300) Mfm(cells, 0, 8);
+        while(cells.Count < count * 8704 + 5556) Mfm(cells, 0, 8);
 
         cells.RemoveRange(cells.Count - trim, trim);
 
