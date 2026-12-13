@@ -158,7 +158,8 @@ static class KryoFluxBoard
 
                     return ErrorNumber.CannotOpenDevice;
                 default:
-                    AaruLogging.Error(string.Format(UI.Could_not_load_Maat_0_press_RESET_WithMarkup, Error.Print(loaded)));
+                    AaruLogging.Error(string.Format(UI.Could_not_load_Maat_0_press_RESET_WithMarkup,
+                                                    Error.Print(loaded)));
 
                     return ErrorNumber.CannotOpenDevice;
             }

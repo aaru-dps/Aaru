@@ -155,8 +155,8 @@ partial class Dump
             {
                 if(Sample(track, 0, level, resolution, out _, out _) is not { } sample)
                 {
-                    StoppingErrorMessage?.Invoke(string.Format(Localization.Core
-                                                                           .No_index_on_track_0_of_head_1_no_disk_WithMarkup,
+                    StoppingErrorMessage?.Invoke(string.Format(Localization
+                                                              .Core.No_index_on_track_0_of_head_1_no_disk_WithMarkup,
                                                                track, 0));
 
                     return false;
@@ -181,9 +181,12 @@ partial class Dump
                                  DensityReason.DriveIgnoresIt =>
                                      Localization.Core.Density_line_kept_low_drive_ignores_it_WithMarkup,
                                  DensityReason.DecodesBetter =>
-                                     string.Format(Localization.Core.Density_line_0_disk_decodes_better_WithMarkup, line),
+                                     string.Format(Localization.Core.Density_line_0_disk_decodes_better_WithMarkup,
+                                                   line),
                                  DensityReason.NativeSpeed =>
-                                     string.Format(Localization.Core.Density_line_0_drive_turns_media_at_1_rpm_WithMarkup, line,
+                                     string.Format(Localization.Core
+                                                               .Density_line_0_drive_turns_media_at_1_rpm_WithMarkup,
+                                                   line,
                                                    first.Rpm),
                                  _ => string.Format(Localization.Core.Density_line_0_signal_cleaner_WithMarkup, line)
                              });

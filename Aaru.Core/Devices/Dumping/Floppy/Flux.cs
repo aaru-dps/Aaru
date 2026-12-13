@@ -90,7 +90,8 @@ partial class Dump
         // A drive steps its head to track 0 and says so
         if(_board.Seek(0, out Ack track0) != ErrorNumber.NoError || track0 != Ack.Okay)
         {
-            StoppingErrorMessage?.Invoke(string.Format(Localization.Core.No_drive_answers_as_drive_0_WithMarkup, _floppy.Unit));
+            StoppingErrorMessage?.Invoke(string.Format(Localization.Core.No_drive_answers_as_drive_0_WithMarkup,
+                                                       _floppy.Unit));
             Stop();
 
             return;
@@ -126,7 +127,8 @@ partial class Dump
         {
             if(_board.Seek((byte)track, out Ack seek) != ErrorNumber.NoError || seek != Ack.Okay)
             {
-                ErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_reading_track_1_of_head_2_WithMarkup, seek, track,
+                ErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_reading_track_1_of_head_2_WithMarkup,
+                                                   seek, track,
                                                    0));
 
                 break;
@@ -134,7 +136,8 @@ partial class Dump
 
             for(byte head = 0; head < _heads && !_aborted; head++)
             {
-                UpdateProgress?.Invoke(string.Format(Localization.Core.Reading_track_0_of_head_1_WithMarkup, track, head),
+                UpdateProgress?.Invoke(string.Format(Localization.Core.Reading_track_0_of_head_1_WithMarkup,
+                                                     track, head),
                                        done++,
                                        tracks);
 
@@ -148,10 +151,10 @@ partial class Dump
 
                 if(written != ErrorNumber.NoError)
                 {
-                    StoppingErrorMessage?.Invoke(string.Format(Localization.Core
-                                                                           .Error_0_writing_flux_of_track_1_of_head_2_WithMarkup,
-                                                               output.ErrorMessage ?? written.ToString(), track,
-                                                               head));
+                    string message = Localization.Core.Error_0_writing_flux_of_track_1_of_head_2_WithMarkup;
+
+                    StoppingErrorMessage?.Invoke(string.Format(message, output.ErrorMessage ?? written.ToString(),
+                                                               track, head));
                     _aborted     = true;
                     _abortReason = AbortReason.FatalError;
                 }
@@ -184,7 +187,8 @@ partial class Dump
 
             if(errno != ErrorNumber.NoError)
             {
-                ErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_reading_track_1_of_head_2_WithMarkup, errno, track,
+                ErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_reading_track_1_of_head_2_WithMarkup,
+                                                   errno, track,
                                                    head));
 
                 return null;
@@ -198,12 +202,14 @@ partial class Dump
                 case Ack.FluxOverflow:
                     continue;
                 case Ack.NoIndex:
-                    ErrorMessage?.Invoke(string.Format(Localization.Core.No_index_on_track_0_of_head_1_no_disk_WithMarkup, track,
-                                                       head));
+                    ErrorMessage?.Invoke(string.Format(Localization.Core
+                                                                   .No_index_on_track_0_of_head_1_no_disk_WithMarkup,
+                                                       track, head));
 
                     return null;
                 case not Ack.Okay:
-                    ErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_reading_track_1_of_head_2_WithMarkup, status,
+                    ErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_reading_track_1_of_head_2_WithMarkup,
+                                                       status,
                                                        track, head));
 
                     return null;
@@ -227,7 +233,8 @@ partial class Dump
             return Math.Max(0, indexes.Count - 1);
         }
 
-        ErrorMessage?.Invoke(string.Format(Localization.Core.Track_0_of_head_1_overflowed_2_tries_WithMarkup, track, head,
+        ErrorMessage?.Invoke(string.Format(Localization.Core.Track_0_of_head_1_overflowed_2_tries_WithMarkup,
+                                           track, head,
                                            _floppy.Tries));
 
         return null;
