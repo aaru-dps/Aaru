@@ -4281,6 +4281,42 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string KryoFlux_stream_says_byte_0_but_1_were_read {
+            get {
+                return ResourceManager.GetString("KryoFlux_stream_says_byte_0_but_1_were_read", resourceCulture);
+            }
+        }
+
+        internal static string KryoFlux_device_could_not_send_flux_fast_enough {
+            get {
+                return ResourceManager.GetString("KryoFlux_device_could_not_send_flux_fast_enough", resourceCulture);
+            }
+        }
+
+        internal static string KryoFlux_device_found_no_index {
+            get {
+                return ResourceManager.GetString("KryoFlux_device_found_no_index", resourceCulture);
+            }
+        }
+
+        internal static string KryoFlux_stream_ended_with_error_0 {
+            get {
+                return ResourceManager.GetString("KryoFlux_stream_ended_with_error_0", resourceCulture);
+            }
+        }
+
+        internal static string KryoFlux_revolution_0_is_1_ms_by_samples_and_2_ms_by_index_clock {
+            get {
+                return ResourceManager.GetString("KryoFlux_revolution_0_is_1_ms_by_samples_and_2_ms_by_index_clock", resourceCulture);
+            }
+        }
+
+        internal static string KryoFlux_track_0_head_1_2 {
+            get {
+                return ResourceManager.GetString("KryoFlux_track_0_head_1_2", resourceCulture);
+            }
+        }
+
         internal static string Flux_decoding_is_not_yet_implemented {
             get {
                 return ResourceManager.GetString("Flux_decoding_is_not_yet_implemented", resourceCulture);

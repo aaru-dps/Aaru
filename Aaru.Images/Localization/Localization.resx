@@ -2148,6 +2148,24 @@
     <data name="Invalid_track_block_found_at_0" xml:space="preserve">
     <value>Invalid track block found at {0}</value>
   </data>
+    <data name="KryoFlux_stream_says_byte_0_but_1_were_read" xml:space="preserve">
+        <value>the stream says it is at byte {0}, but {1} bytes were read</value>
+    </data>
+    <data name="KryoFlux_device_could_not_send_flux_fast_enough" xml:space="preserve">
+        <value>the device could not send the flux fast enough, some of it was lost</value>
+    </data>
+    <data name="KryoFlux_device_found_no_index" xml:space="preserve">
+        <value>the device found no index pulse</value>
+    </data>
+    <data name="KryoFlux_stream_ended_with_error_0" xml:space="preserve">
+        <value>the stream ended with error {0}</value>
+    </data>
+    <data name="KryoFlux_revolution_0_is_1_ms_by_samples_and_2_ms_by_index_clock" xml:space="preserve">
+        <value>revolution {0} lasts {1:F3} ms by the sample clock and {2:F3} ms by the index clock</value>
+    </data>
+    <data name="KryoFlux_track_0_head_1_2" xml:space="preserve">
+        <value>KryoFlux track {0} head {1}: {2}</value>
+    </data>
     <data name="Flux_decoding_is_not_yet_implemented" xml:space="preserve">
     <value>Flux decoding is not yet implemented.</value>
   </data>

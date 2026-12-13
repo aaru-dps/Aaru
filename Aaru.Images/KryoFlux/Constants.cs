@@ -55,4 +55,17 @@ public sealed partial class KryoFlux
     const double MCK = (18432000.0 * 73.0 / 14.0) / 2.0;
     const double SCK = MCK / 2.0;
     const double ICK = MCK / 16.0;
+
+    /// <summary>Stream end result: the stream was read whole</summary>
+    const uint STREAM_END_OK = 0;
+    /// <summary>Stream end result: the device could not send the flux fast enough, some was lost</summary>
+    const uint STREAM_END_BUFFERING = 1;
+    /// <summary>Stream end result: the device found no index pulse</summary>
+    const uint STREAM_END_NO_INDEX = 2;
+
+    /// <summary>Share by which a revolution's length may differ between the sample and the index clocks</summary>
+    const double INDEX_CLOCK_TOLERANCE = 0.001;
+
+    /// <summary>Tracks past the last one with sectors a dump may hold, looked through from the end</summary>
+    const int MAX_BLANK_TRACKS = 8;
 }

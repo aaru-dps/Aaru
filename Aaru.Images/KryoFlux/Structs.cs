@@ -116,10 +116,10 @@ public sealed partial class KryoFlux
         /// </summary>
         public uint[] fluxPulses;
         /// <summary>
-        ///     Array of index positions. Each value is an index into the fluxPulses array
-        ///     indicating where an index signal occurs.
+        ///     Time of each index pulse from the start of the capture, in the same clock cycles as the flux: the time
+        ///     of the flux transition before it plus the samples the device counted since that transition
         /// </summary>
-        public uint[] indexPositions;
+        public ulong[] indexTicks;
     }
 
 #endregion

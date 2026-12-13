@@ -2148,6 +2148,24 @@
     <data name="Invalid_track_block_found_at_0" xml:space="preserve">
     <value>無効なトラックブロックが {0} に見つかりました</value>
   </data>
+    <data name="KryoFlux_stream_says_byte_0_but_1_were_read" xml:space="preserve">
+        <value>ストリームはバイト {0} にあると示していますが、{1} バイトが読み取られました</value>
+    </data>
+    <data name="KryoFlux_device_could_not_send_flux_fast_enough" xml:space="preserve">
+        <value>デバイスがフラックスを十分な速さで送信できず、一部が失われました</value>
+    </data>
+    <data name="KryoFlux_device_found_no_index" xml:space="preserve">
+        <value>デバイスがインデックスパルスを検出しませんでした</value>
+    </data>
+    <data name="KryoFlux_stream_ended_with_error_0" xml:space="preserve">
+        <value>ストリームはエラー {0} で終了しました</value>
+    </data>
+    <data name="KryoFlux_revolution_0_is_1_ms_by_samples_and_2_ms_by_index_clock" xml:space="preserve">
+        <value>回転 {0} はサンプルクロックで {1:F3} ms、インデックスクロックで {2:F3} ms です</value>
+    </data>
+    <data name="KryoFlux_track_0_head_1_2" xml:space="preserve">
+        <value>KryoFlux トラック {0} ヘッド {1}: {2}</value>
+    </data>
     <data name="Flux_decoding_is_not_yet_implemented" xml:space="preserve">
     <value>フラックスのデコードはまだ実装されていません。</value>
   </data>

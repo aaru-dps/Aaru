@@ -61,7 +61,7 @@ public sealed partial class KryoFlux
     public string Format => "KryoFlux STREAM";
 
     /// <inheritdoc />
-    public List<DumpHardware> DumpHardware => null;
+    public List<DumpHardware> DumpHardware { get; private set; }
 
     /// <inheritdoc />
     public Metadata AaruMetadata => null;
