@@ -41,6 +41,7 @@ using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 using Aaru.CommonTypes.AaruMetadata;
+using Aaru.CommonTypes.Enums;
 
 namespace Aaru.CommonTypes.Metadata;
 
@@ -182,4 +183,12 @@ public struct FloppyResumeParameters
     public double RateKbps;
     /// <summary>Family of encodings the disk was found recorded in</summary>
     public string Encoding;
+    /// <summary>How the user asked the head to step</summary>
+    public FloppyStepping Step;
+    /// <summary>Level the user asked the density line at</summary>
+    public FloppyDensityLine DensityLine;
+    /// <summary>When the user asked for the packed encoding</summary>
+    public FloppyFluxPacking PackingMode;
+    /// <summary>Reads tried of a track whose flux came faster than the computer took it</summary>
+    public ushort Tries;
 }

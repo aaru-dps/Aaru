@@ -7997,6 +7997,36 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Density_line_0_as_asked_WithMarkup {
+            get {
+                return ResourceManager.GetString("Density_line_0_as_asked_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Disk_read_on_every_other_track_as_asked_WithMarkup {
+            get {
+                return ResourceManager.GetString("Disk_read_on_every_other_track_as_asked_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup {
+            get {
+                return ResourceManager.GetString("Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Packed_flux_needs_Maat_WithMarkup {
+            get {
+                return ResourceManager.GetString("Packed_flux_needs_Maat_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Packed_flux_not_set_WithMarkup {
+            get {
+                return ResourceManager.GetString("Packed_flux_not_set_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Density_line_0_drive_turns_media_at_1_rpm_WithMarkup {
             get {
                 return ResourceManager.GetString("Density_line_0_drive_turns_media_at_1_rpm_WithMarkup", resourceCulture);

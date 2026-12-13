@@ -6644,6 +6644,33 @@ Voulez-vous continuer ?</value>
     <data name="FloppyEncoding_Unknown" xml:space="preserve">
         <value>Inconnu</value>
     </data>
+    <data name="FloppyStepping_Auto" xml:space="preserve">
+        <value>Automatique</value>
+    </data>
+    <data name="FloppyStepping_Single" xml:space="preserve">
+        <value>Chaque piste</value>
+    </data>
+    <data name="FloppyStepping_Double" xml:space="preserve">
+        <value>Une piste sur deux</value>
+    </data>
+    <data name="FloppyDensityLine_Auto" xml:space="preserve">
+        <value>Automatique</value>
+    </data>
+    <data name="FloppyDensityLine_Low" xml:space="preserve">
+        <value>Basse</value>
+    </data>
+    <data name="FloppyDensityLine_High" xml:space="preserve">
+        <value>Haute</value>
+    </data>
+    <data name="FloppyFluxPacking_Auto" xml:space="preserve">
+        <value>Automatique</value>
+    </data>
+    <data name="FloppyFluxPacking_On" xml:space="preserve">
+        <value>Toujours</value>
+    </data>
+    <data name="FloppyFluxPacking_Off" xml:space="preserve">
+        <value>Jamais</value>
+    </data>
     <data name="FloppyEncoding_Fm" xml:space="preserve">
         <value>FM</value>
     </data>
@@ -7079,8 +7106,20 @@ Voulez-vous continuer ?</value>
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>Copie de disquettes uniquement : révolutions à capturer de chaque piste, au moins 1 ; 3 ou plus trouvent les secteurs faibles.</value>
     </data>
+    <data name="Dump_step_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : comment la tête avance : auto (chaque piste, en détectant un disque enregistré une piste sur deux), single (chaque piste) ou double (une piste sur deux, comme un disque de 40 pistes dans un lecteur de 80).</value>
+    </data>
+    <data name="Dump_density_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : niveau de la ligne de densité : auto (choisi en lisant avec les deux), low (basse) ou high (haute).</value>
+    </data>
+    <data name="Dump_packed_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : quand la carte envoie le flux dans le codage compacté de Ma'at : auto (dès qu'il arrive plus vite que le codage standard ne peut l'envoyer), on (dès la première lecture) ou off (jamais).</value>
+    </data>
+    <data name="Dump_tries_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : lectures tentées d'une piste dont le flux arrive plus vite que l'ordinateur ne le reçoit, de 1 à 20.</value>
+    </data>
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
-        <value>[red]Copie de disquettes : le lecteur doit être [teal]0[/] ou [teal]1[/], les têtes [teal]1[/] ou [teal]2[/] (ou laisser décider), les révolutions de [teal]1[/] à [teal]50[/], et la première piste au plus tard la dernière, au plus [teal]255[/].[/]</value>
+        <value>[red]Copie de disquettes : le lecteur doit être [teal]0[/] ou [teal]1[/], les têtes [teal]1[/] ou [teal]2[/] (ou laisser décider), les révolutions de [teal]1[/] à [teal]50[/], les tentatives de [teal]1[/] à [teal]20[/], et la première piste au plus tard la dernière, au plus [teal]255[/].[/]</value>
     </data>
     <data name="Dump_drive_manufacturer_help" xml:space="preserve">
         <value>Copie de disquettes uniquement : fabricant du lecteur de disquettes, qui ne peut pas l'indiquer, à enregistrer avec la copie.</value>

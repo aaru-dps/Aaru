@@ -6644,6 +6644,33 @@ Do you want to continue?</value>
     <data name="FloppyEncoding_Unknown" xml:space="preserve">
         <value>Unknown</value>
     </data>
+    <data name="FloppyStepping_Auto" xml:space="preserve">
+        <value>Automatic</value>
+    </data>
+    <data name="FloppyStepping_Single" xml:space="preserve">
+        <value>Every track</value>
+    </data>
+    <data name="FloppyStepping_Double" xml:space="preserve">
+        <value>Every other track</value>
+    </data>
+    <data name="FloppyDensityLine_Auto" xml:space="preserve">
+        <value>Automatic</value>
+    </data>
+    <data name="FloppyDensityLine_Low" xml:space="preserve">
+        <value>Low</value>
+    </data>
+    <data name="FloppyDensityLine_High" xml:space="preserve">
+        <value>High</value>
+    </data>
+    <data name="FloppyFluxPacking_Auto" xml:space="preserve">
+        <value>Automatic</value>
+    </data>
+    <data name="FloppyFluxPacking_On" xml:space="preserve">
+        <value>Always</value>
+    </data>
+    <data name="FloppyFluxPacking_Off" xml:space="preserve">
+        <value>Never</value>
+    </data>
     <data name="FloppyEncoding_Fm" xml:space="preserve">
         <value>FM</value>
     </data>
@@ -7079,8 +7106,20 @@ Do you want to continue?</value>
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>Floppy dumping only: revolutions to capture of each track, at least 1; 3 or more find weak sectors.</value>
     </data>
+    <data name="Dump_step_help" xml:space="preserve">
+        <value>Floppy dumping only: how the head steps: auto (every track, telling a disk recorded on every other one), single (every track) or double (every other track, as a 40-track disk in an 80-track drive).</value>
+    </data>
+    <data name="Dump_density_help" xml:space="preserve">
+        <value>Floppy dumping only: level of the density line: auto (chosen from reads at both), low or high.</value>
+    </data>
+    <data name="Dump_packed_help" xml:space="preserve">
+        <value>Floppy dumping only: when the board sends the flux in Ma'at's packed encoding: auto (once it comes faster than the standard encoding can send it), on (from the first read) or off (never).</value>
+    </data>
+    <data name="Dump_tries_help" xml:space="preserve">
+        <value>Floppy dumping only: reads tried of a track whose flux comes faster than the computer takes it, from 1 to 20.</value>
+    </data>
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
-        <value>[red]Floppy dumping: the drive must be [teal]0[/] or [teal]1[/], the heads [teal]1[/] or [teal]2[/] (or left to decide), the revolutions [teal]1[/] to [teal]50[/], and the first track no later than the last, at most [teal]255[/].[/]</value>
+        <value>[red]Floppy dumping: the drive must be [teal]0[/] or [teal]1[/], the heads [teal]1[/] or [teal]2[/] (or left to decide), the revolutions [teal]1[/] to [teal]50[/], the tries [teal]1[/] to [teal]20[/], and the first track no later than the last, at most [teal]255[/].[/]</value>
     </data>
     <data name="Dump_drive_manufacturer_help" xml:space="preserve">
         <value>Floppy dumping only: manufacturer of the floppy drive, which can't report it, to record with the dump.</value>

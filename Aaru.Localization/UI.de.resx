@@ -6642,6 +6642,33 @@ Möchten Sie fortfahren?</value>
     <data name="FloppyEncoding_Unknown" xml:space="preserve">
         <value>Unbekannt</value>
     </data>
+    <data name="FloppyStepping_Auto" xml:space="preserve">
+        <value>Automatisch</value>
+    </data>
+    <data name="FloppyStepping_Single" xml:space="preserve">
+        <value>Jede Spur</value>
+    </data>
+    <data name="FloppyStepping_Double" xml:space="preserve">
+        <value>Jede zweite Spur</value>
+    </data>
+    <data name="FloppyDensityLine_Auto" xml:space="preserve">
+        <value>Automatisch</value>
+    </data>
+    <data name="FloppyDensityLine_Low" xml:space="preserve">
+        <value>Niedrig</value>
+    </data>
+    <data name="FloppyDensityLine_High" xml:space="preserve">
+        <value>Hoch</value>
+    </data>
+    <data name="FloppyFluxPacking_Auto" xml:space="preserve">
+        <value>Automatisch</value>
+    </data>
+    <data name="FloppyFluxPacking_On" xml:space="preserve">
+        <value>Immer</value>
+    </data>
+    <data name="FloppyFluxPacking_Off" xml:space="preserve">
+        <value>Nie</value>
+    </data>
     <data name="FloppyEncoding_Fm" xml:space="preserve">
         <value>FM</value>
     </data>
@@ -7077,8 +7104,20 @@ Möchten Sie fortfahren?</value>
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>Nur Diskettenabbild: pro Spur zu erfassende Umdrehungen, mindestens 1; ab 3 werden schwache Sektoren gefunden.</value>
     </data>
+    <data name="Dump_step_help" xml:space="preserve">
+        <value>Nur Diskettensicherung: wie der Kopf schreitet: auto (jede Spur, erkennt eine auf jeder zweiten Spur aufgezeichnete Diskette), single (jede Spur) oder double (jede zweite Spur, wie eine 40-Spur-Diskette in einem 80-Spur-Laufwerk).</value>
+    </data>
+    <data name="Dump_density_help" xml:space="preserve">
+        <value>Nur Diskettensicherung: Pegel der Dichteleitung: auto (aus Lesevorgängen mit beiden gewählt), low (niedrig) oder high (hoch).</value>
+    </data>
+    <data name="Dump_packed_help" xml:space="preserve">
+        <value>Nur Diskettensicherung: wann die Platine den Flux in Ma'ats gepackter Kodierung sendet: auto (sobald er schneller kommt, als die Standardkodierung ihn senden kann), on (ab dem ersten Lesevorgang) oder off (nie).</value>
+    </data>
+    <data name="Dump_tries_help" xml:space="preserve">
+        <value>Nur Diskettensicherung: Leseversuche einer Spur, deren Flux schneller kommt, als der Computer ihn annimmt, von 1 bis 20.</value>
+    </data>
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
-        <value>[red]Diskettenabbild: Das Laufwerk muss [teal]0[/] oder [teal]1[/] sein, die Köpfe [teal]1[/] oder [teal]2[/] (oder automatisch), die Umdrehungen [teal]1[/] bis [teal]50[/], und die erste Spur nicht nach der letzten, höchstens [teal]255[/].[/]</value>
+        <value>[red]Diskettenabbild: Das Laufwerk muss [teal]0[/] oder [teal]1[/] sein, die Köpfe [teal]1[/] oder [teal]2[/] (oder automatisch), die Umdrehungen [teal]1[/] bis [teal]50[/], die Versuche [teal]1[/] bis [teal]20[/], und die erste Spur nicht nach der letzten, höchstens [teal]255[/].[/]</value>
     </data>
     <data name="Dump_drive_manufacturer_help" xml:space="preserve">
         <value>Nur Diskettenabbild: Hersteller des Diskettenlaufwerks, das ihn nicht melden kann, zur Aufzeichnung im Abbild.</value>

@@ -6634,6 +6634,33 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="FloppyEncoding_Unknown" xml:space="preserve">
         <value>不明</value>
     </data>
+    <data name="FloppyStepping_Auto" xml:space="preserve">
+        <value>自動</value>
+    </data>
+    <data name="FloppyStepping_Single" xml:space="preserve">
+        <value>全トラック</value>
+    </data>
+    <data name="FloppyStepping_Double" xml:space="preserve">
+        <value>1 トラックおき</value>
+    </data>
+    <data name="FloppyDensityLine_Auto" xml:space="preserve">
+        <value>自動</value>
+    </data>
+    <data name="FloppyDensityLine_Low" xml:space="preserve">
+        <value>低</value>
+    </data>
+    <data name="FloppyDensityLine_High" xml:space="preserve">
+        <value>高</value>
+    </data>
+    <data name="FloppyFluxPacking_Auto" xml:space="preserve">
+        <value>自動</value>
+    </data>
+    <data name="FloppyFluxPacking_On" xml:space="preserve">
+        <value>常に</value>
+    </data>
+    <data name="FloppyFluxPacking_Off" xml:space="preserve">
+        <value>使用しない</value>
+    </data>
     <data name="FloppyEncoding_Fm" xml:space="preserve">
         <value>FM</value>
     </data>
@@ -7069,8 +7096,20 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>フロッピーのダンプ専用: 各トラックで取り込む回転数 (1 以上)。3 以上で弱いセクタを検出できます。</value>
     </data>
+    <data name="Dump_step_help" xml:space="preserve">
+        <value>フロッピーのダンプのみ: ヘッドの移動方法。auto (全トラック、1 トラックおきに記録されたディスクを検出)、single (全トラック)、double (1 トラックおき。80 トラックドライブでの 40 トラックディスク)。</value>
+    </data>
+    <data name="Dump_density_help" xml:space="preserve">
+        <value>フロッピーのダンプのみ: 密度線のレベル。auto (両方で読み取って選択)、low (低)、high (高)。</value>
+    </data>
+    <data name="Dump_packed_help" xml:space="preserve">
+        <value>フロッピーのダンプのみ: ボードが Ma'at のパック形式でフラックスを送るタイミング。auto (標準形式で送りきれなくなったとき)、on (最初の読み取りから)、off (使用しない)。</value>
+    </data>
+    <data name="Dump_tries_help" xml:space="preserve">
+        <value>フロッピーのダンプのみ: フラックスがコンピューターの受信より速く届くトラックの読み取り試行回数 (1〜20)。</value>
+    </data>
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
-        <value>[red]フロッピーのダンプ: ドライブは [teal]0[/] または [teal]1[/]、ヘッドは [teal]1[/] または [teal]2[/] (または自動)、回転数は [teal]1[/] から [teal]50[/]、最初のトラックは最後のトラック以下 (最大 [teal]255[/]) でなければなりません。[/]</value>
+        <value>[red]フロッピーのダンプ: ドライブは [teal]0[/] または [teal]1[/]、ヘッドは [teal]1[/] または [teal]2[/] (または自動)、回転数は [teal]1[/] から [teal]50[/]、試行回数は [teal]1[/] から [teal]20[/]、最初のトラックは最後のトラック以下 (最大 [teal]255[/]) でなければなりません。[/]</value>
     </data>
     <data name="Dump_drive_manufacturer_help" xml:space="preserve">
         <value>フロッピーのダンプ専用: 報告できないフロッピードライブのメーカー。ダンプに記録されます。</value>

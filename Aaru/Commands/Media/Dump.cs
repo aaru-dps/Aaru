@@ -73,8 +73,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
     const  string       MODULE_NAME = "Dump-Media command";
     /// <summary>Most revolutions a floppy dump captures of a track</summary>
     const int MAX_REVOLUTIONS = 50;
-    /// <summary>Reads tried of a track whose flux came faster than the computer took it</summary>
-    const ushort FLOPPY_TRIES = 3;
+    /// <summary>Most reads tried of a floppy track whose flux comes too fast</summary>
+    const int MAX_FLOPPY_TRIES = 20;
     /// <summary>Last track of a standard 80-track disk: past it, the dump goes on while the tracks hold sectors</summary>
     const int STANDARD_LAST_TRACK = 79;
     static ProgressTask _progressTask1;
@@ -846,6 +846,25 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         if(saved.Revolutions != settings.Revolutions)
             differences.Add(("--revolutions", $"{saved.Revolutions}", $"{settings.Revolutions}"));
 
+        // Resume files of dumps before these options were there have them all as their defaults, and no tries
+        if(saved.Step != settings.Step)
+            differences.Add(("--step", $"{saved.Step}".ToLowerInvariant(), $"{settings.Step}".ToLowerInvariant()));
+
+        if(saved.DensityLine != settings.Density)
+        {
+            differences.Add(("--density", $"{saved.DensityLine}".ToLowerInvariant(),
+                             $"{settings.Density}".ToLowerInvariant()));
+        }
+
+        if(saved.PackingMode != settings.Packed)
+        {
+            differences.Add(("--packed", $"{saved.PackingMode}".ToLowerInvariant(),
+                             $"{settings.Packed}".ToLowerInvariant()));
+        }
+
+        if(saved.Tries > 0 && saved.Tries != settings.Tries)
+            differences.Add(("--tries", $"{saved.Tries}", $"{settings.Tries}"));
+
         if(differences.Count == 0 || settings.Force) return (int)ErrorNumber.NoError;
 
         AaruLogging.WriteLine(UI.Floppy_resume_options_differ_WithMarkup);
@@ -889,6 +908,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         if(settings.Drive is < 0 or > 1                 ||
            settings.Heads is < 0 or > 2                 ||
            settings.Revolutions is < 1 or > MAX_REVOLUTIONS ||
+           settings.Tries is < 1 or > MAX_FLOPPY_TRIES      ||
            settings.FirstTrack < 0                      ||
            settings.LastTrack < -1                      ||
            settings.LastTrack >= 0 && settings.FirstTrack > settings.LastTrack ||
@@ -987,11 +1007,14 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                                                      lastTrack,
                                                                      (byte)settings.Heads,
                                                                      (ushort)settings.Revolutions,
-                                                                     FLOPPY_TRIES,
+                                                                     (ushort)settings.Tries,
                                                                      settings.LastTrack < 0,
                                                                      settings.DecodeBitstreams,
                                                                      settings.DecodeSectors,
-                                                                     recovery)
+                                                                     recovery,
+                                                                     settings.Step,
+                                                                     settings.Density,
+                                                                     settings.Packed)
                                   });
 
             AnsiConsole.Progress()
@@ -1357,6 +1380,22 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         [DefaultValue(5)]
         [CommandOption("--revolutions")]
         public int Revolutions { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_step_help))]
+        [DefaultValue(FloppyStepping.Auto)]
+        [CommandOption("--step")]
+        public FloppyStepping Step { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_density_help))]
+        [DefaultValue(FloppyDensityLine.Auto)]
+        [CommandOption("--density")]
+        public FloppyDensityLine Density { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_packed_help))]
+        [DefaultValue(FloppyFluxPacking.Auto)]
+        [CommandOption("--packed")]
+        public FloppyFluxPacking Packed { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_tries_help))]
+        [DefaultValue(3)]
+        [CommandOption("--tries")]
+        public int Tries { get; init; }
         [LocalizedDescription(nameof(UI.Device_path))]
         [CommandArgument(0, "<device-path>")]
         public string DevicePath { get; init; }

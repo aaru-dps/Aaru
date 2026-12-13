@@ -186,6 +186,10 @@ partial class Dump
         parameters.FindLastTrack = _floppy.FindLastTrack;
         parameters.Revolutions   = _floppy.Revolutions;
         parameters.SubTracks     = 1;
+        parameters.Step          = _floppy.Step;
+        parameters.DensityLine   = _floppy.Density;
+        parameters.PackingMode   = _floppy.Packing;
+        parameters.Tries         = _floppy.Tries;
 
         // What the probe measured is kept from the first dump try
         if(!ResumingFloppy)

@@ -4070,6 +4070,21 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Density_line_0_disk_decodes_better_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Ligne de densité : [green]{0}[/], où le disque se lit mieux.[/]</value>
     </data>
+    <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : [green]{0}[/], comme demandé.[/]</value>
+    </data>
+    <data name="Disk_read_on_every_other_track_as_asked_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Une piste sur deux est lue, comme demandé, comme pour un disque de [teal]40[/] pistes dans un lecteur de [teal]80[/] : celles du milieu ne sont pas copiées.[/]</value>
+    </data>
+    <data name="Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Le flux est envoyé compacté, comme demandé, [teal]{0}[/] bits par transition à partir de [teal]{1}[/] ticks.[/]</value>
+    </data>
+    <data name="Packed_flux_needs_Maat_WithMarkup" xml:space="preserve">
+        <value>[red]Le codage compacté a été demandé, mais seul Ma'at le possède, et cette carte ne l'exécute pas.[/]</value>
+    </data>
+    <data name="Packed_flux_not_set_WithMarkup" xml:space="preserve">
+        <value>[red]La carte n'a pas accepté le codage compacté demandé.[/]</value>
+    </data>
     <data name="Density_line_0_drive_turns_media_at_1_rpm_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Ligne de densité : [green]{0}[/], où le lecteur fait tourner ce disque à sa propre vitesse, [aqua]{1:F0}[/] tr/min.[/]</value>
     </data>

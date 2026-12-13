@@ -37,6 +37,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Text.Json.Serialization;
 using Aaru.CommonTypes.AaruMetadata;
 using Aaru.Localization;
 
@@ -193,6 +194,54 @@ public enum FloppyAddressKind : byte
     Overflow = 2,
     /// <summary>A negative sector</summary>
     Negative = 3
+}
+
+/// <summary>How a floppy dump steps the head across the tracks</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FloppyStepping>))]
+public enum FloppyStepping : byte
+{
+    /// <summary>
+    ///     Every physical track, telling a disk recorded on every other one, as a 40-track disk in an 80-track drive,
+    ///     from its sectors
+    /// </summary>
+    [LocalizedDescription(nameof(UI.FloppyStepping_Auto))]
+    Auto = 0,
+    /// <summary>Every physical track, without looking for a disk recorded on every other one</summary>
+    [LocalizedDescription(nameof(UI.FloppyStepping_Single))]
+    Single = 1,
+    /// <summary>Every other physical track, from the first: a 40-track disk read in an 80-track drive</summary>
+    [LocalizedDescription(nameof(UI.FloppyStepping_Double))]
+    Double = 2
+}
+
+/// <summary>Level a floppy dump drives the density line at</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FloppyDensityLine>))]
+public enum FloppyDensityLine : byte
+{
+    /// <summary>Chosen from reads of the disk at both levels</summary>
+    [LocalizedDescription(nameof(UI.FloppyDensityLine_Auto))]
+    Auto = 0,
+    /// <summary>Low, as for double density media on PC drives</summary>
+    [LocalizedDescription(nameof(UI.FloppyDensityLine_Low))]
+    Low = 1,
+    /// <summary>High, as for high density media on PC drives</summary>
+    [LocalizedDescription(nameof(UI.FloppyDensityLine_High))]
+    High = 2
+}
+
+/// <summary>When a floppy dump has the board send flux in Ma'at's packed encoding, which only Ma'at has</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FloppyFluxPacking>))]
+public enum FloppyFluxPacking : byte
+{
+    /// <summary>Once flux comes faster than the board can send it in the standard encoding</summary>
+    [LocalizedDescription(nameof(UI.FloppyFluxPacking_Auto))]
+    Auto = 0,
+    /// <summary>From the first read</summary>
+    [LocalizedDescription(nameof(UI.FloppyFluxPacking_On))]
+    On = 1,
+    /// <summary>Never: a track whose flux comes too fast is not read</summary>
+    [LocalizedDescription(nameof(UI.FloppyFluxPacking_Off))]
+    Off = 2
 }
 
 /// <summary>

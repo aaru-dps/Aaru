@@ -13157,6 +13157,60 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("FloppyEncoding_Unknown", resourceCulture);
             }
         }
+        
+        public static string FloppyStepping_Auto {
+            get {
+                return ResourceManager.GetString("FloppyStepping_Auto", resourceCulture);
+            }
+        }
+        
+        public static string FloppyStepping_Single {
+            get {
+                return ResourceManager.GetString("FloppyStepping_Single", resourceCulture);
+            }
+        }
+        
+        public static string FloppyStepping_Double {
+            get {
+                return ResourceManager.GetString("FloppyStepping_Double", resourceCulture);
+            }
+        }
+        
+        public static string FloppyDensityLine_Auto {
+            get {
+                return ResourceManager.GetString("FloppyDensityLine_Auto", resourceCulture);
+            }
+        }
+        
+        public static string FloppyDensityLine_Low {
+            get {
+                return ResourceManager.GetString("FloppyDensityLine_Low", resourceCulture);
+            }
+        }
+        
+        public static string FloppyDensityLine_High {
+            get {
+                return ResourceManager.GetString("FloppyDensityLine_High", resourceCulture);
+            }
+        }
+        
+        public static string FloppyFluxPacking_Auto {
+            get {
+                return ResourceManager.GetString("FloppyFluxPacking_Auto", resourceCulture);
+            }
+        }
+        
+        public static string FloppyFluxPacking_On {
+            get {
+                return ResourceManager.GetString("FloppyFluxPacking_On", resourceCulture);
+            }
+        }
+        
+        public static string FloppyFluxPacking_Off {
+            get {
+                return ResourceManager.GetString("FloppyFluxPacking_Off", resourceCulture);
+            }
+        }
 
         public static string FloppyEncoding_Fm {
             get {
@@ -13989,6 +14043,30 @@ namespace Aaru.Localization {
         public static string Dump_revolutions_help {
             get {
                 return ResourceManager.GetString("Dump_revolutions_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_step_help {
+            get {
+                return ResourceManager.GetString("Dump_step_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_density_help {
+            get {
+                return ResourceManager.GetString("Dump_density_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_packed_help {
+            get {
+                return ResourceManager.GetString("Dump_packed_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_tries_help {
+            get {
+                return ResourceManager.GetString("Dump_tries_help", resourceCulture);
             }
         }
         

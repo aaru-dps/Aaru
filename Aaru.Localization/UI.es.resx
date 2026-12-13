@@ -6557,6 +6557,33 @@ Probadores:
     <data name="FloppyEncoding_Unknown" xml:space="preserve">
         <value>Desconocida</value>
     </data>
+    <data name="FloppyStepping_Auto" xml:space="preserve">
+        <value>Automático</value>
+    </data>
+    <data name="FloppyStepping_Single" xml:space="preserve">
+        <value>Todas las pistas</value>
+    </data>
+    <data name="FloppyStepping_Double" xml:space="preserve">
+        <value>Una pista de cada dos</value>
+    </data>
+    <data name="FloppyDensityLine_Auto" xml:space="preserve">
+        <value>Automática</value>
+    </data>
+    <data name="FloppyDensityLine_Low" xml:space="preserve">
+        <value>Baja</value>
+    </data>
+    <data name="FloppyDensityLine_High" xml:space="preserve">
+        <value>Alta</value>
+    </data>
+    <data name="FloppyFluxPacking_Auto" xml:space="preserve">
+        <value>Automático</value>
+    </data>
+    <data name="FloppyFluxPacking_On" xml:space="preserve">
+        <value>Siempre</value>
+    </data>
+    <data name="FloppyFluxPacking_Off" xml:space="preserve">
+        <value>Nunca</value>
+    </data>
     <data name="FloppyEncoding_Fm" xml:space="preserve">
         <value>FM</value>
     </data>
@@ -6992,8 +7019,20 @@ Probadores:
     <data name="Dump_revolutions_help" xml:space="preserve">
         <value>Solo volcado de disquetes: revoluciones a capturar de cada pista, al menos 1; con 3 o más se encuentran sectores débiles.</value>
     </data>
+    <data name="Dump_step_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: cómo avanza el cabezal: auto (todas las pistas, detectando un disco grabado en pistas alternas), single (todas las pistas) o double (una pista de cada dos, como un disco de 40 pistas en una unidad de 80).</value>
+    </data>
+    <data name="Dump_density_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: nivel de la línea de densidad: auto (elegido leyendo con ambos), low (baja) o high (alta).</value>
+    </data>
+    <data name="Dump_packed_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: cuándo envía la placa el flujo con la codificación empaquetada de Ma'at: auto (cuando llega más rápido de lo que la codificación estándar puede enviarlo), on (desde la primera lectura) u off (nunca).</value>
+    </data>
+    <data name="Dump_tries_help" xml:space="preserve">
+        <value>Solo volcado de disquetes: lecturas a intentar de una pista cuyo flujo llega más rápido de lo que el ordenador lo recibe, de 1 a 20.</value>
+    </data>
     <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
-        <value>[red]Volcado de disquetes: la unidad debe ser [teal]0[/] o [teal]1[/], las cabezas [teal]1[/] o [teal]2[/] (o dejar que se decida), las revoluciones de [teal]1[/] a [teal]50[/], y la primera pista no posterior a la última, como mucho [teal]255[/].[/]</value>
+        <value>[red]Volcado de disquetes: la unidad debe ser [teal]0[/] o [teal]1[/], las cabezas [teal]1[/] o [teal]2[/] (o dejar que se decida), las revoluciones de [teal]1[/] a [teal]50[/], los intentos de [teal]1[/] a [teal]20[/], y la primera pista no posterior a la última, como mucho [teal]255[/].[/]</value>
     </data>
     <data name="Dump_drive_manufacturer_help" xml:space="preserve">
         <value>Solo volcado de disquetes: fabricante de la unidad de disquetes, que no puede informarlo, para registrarlo con el volcado.</value>

@@ -4070,6 +4070,21 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Density_line_0_disk_decodes_better_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Density line: [green]{0}[/], where the disk reads better.[/]</value>
     </data>
+    <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Density line: [green]{0}[/], as asked.[/]</value>
+    </data>
+    <data name="Disk_read_on_every_other_track_as_asked_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Every other track is read, as asked, as for a [teal]40[/]-track disk in an [teal]80[/]-track drive: the ones in between are not dumped.[/]</value>
+    </data>
+    <data name="Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]The flux is sent packed, as asked, [teal]{0}[/] bits a transition from [teal]{1}[/] ticks.[/]</value>
+    </data>
+    <data name="Packed_flux_needs_Maat_WithMarkup" xml:space="preserve">
+        <value>[red]The packed encoding was asked for, but only Ma'at has it, and this board does not run it.[/]</value>
+    </data>
+    <data name="Packed_flux_not_set_WithMarkup" xml:space="preserve">
+        <value>[red]The board did not take the packed encoding asked for.[/]</value>
+    </data>
     <data name="Density_line_0_drive_turns_media_at_1_rpm_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Density line: [green]{0}[/], where the drive turns this disk at its own speed, [aqua]{1:F0}[/] rpm.[/]</value>
     </data>

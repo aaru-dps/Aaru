@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using Aaru.CommonTypes.AaruMetadata;
+using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Metadata;
 using FluentAssertions;
 using NUnit.Framework;
@@ -63,7 +64,11 @@ public class FloppyResumeTests
                     PackingWidth = 6,
                     PackingBase  = 40,
                     Rpm          = 300.1,
-                    Encoding     = "Mfm"
+                    Encoding     = "Mfm",
+                    Step         = FloppyStepping.Double,
+                    DensityLine  = FloppyDensityLine.High,
+                    PackingMode  = FloppyFluxPacking.Off,
+                    Tries        = 7
                 }
             }
         });
@@ -86,6 +91,10 @@ public class FloppyResumeTests
         floppy.Parameters.PackingBase.Should().Be(40);
         floppy.Parameters.DensityHigh.Should().BeTrue();
         floppy.Parameters.Encoding.Should().Be("Mfm");
+        floppy.Parameters.Step.Should().Be(FloppyStepping.Double);
+        floppy.Parameters.DensityLine.Should().Be(FloppyDensityLine.High);
+        floppy.Parameters.PackingMode.Should().Be(FloppyFluxPacking.Off);
+        floppy.Parameters.Tries.Should().Be(7);
     }
 
     [Test]

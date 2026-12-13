@@ -3911,6 +3911,21 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Density_line_0_disk_decodes_better_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Línea de densidad: [green]{0}[/], donde el disco se lee mejor.[/]</value>
     </data>
+    <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Línea de densidad: [green]{0}[/], como se pidió.[/]</value>
+    </data>
+    <data name="Disk_read_on_every_other_track_as_asked_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Se lee una pista de cada dos, como se pidió, como para un disco de [teal]40[/] pistas en una unidad de [teal]80[/]: las intermedias no se vuelcan.[/]</value>
+    </data>
+    <data name="Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]El flujo se envía empaquetado, como se pidió, [teal]{0}[/] bits por transición desde [teal]{1}[/] ticks.[/]</value>
+    </data>
+    <data name="Packed_flux_needs_Maat_WithMarkup" xml:space="preserve">
+        <value>[red]Se pidió la codificación empaquetada, pero solo Ma'at la tiene, y esta placa no lo ejecuta.[/]</value>
+    </data>
+    <data name="Packed_flux_not_set_WithMarkup" xml:space="preserve">
+        <value>[red]La placa no aceptó la codificación empaquetada pedida.[/]</value>
+    </data>
     <data name="Density_line_0_drive_turns_media_at_1_rpm_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Línea de densidad: [green]{0}[/], donde la unidad gira este disco a su propia velocidad, [aqua]{1:F0}[/] rpm.[/]</value>
     </data>

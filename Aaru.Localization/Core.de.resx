@@ -4070,6 +4070,21 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Density_line_0_disk_decodes_better_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Dichteleitung: [green]{0}[/], wo sich die Diskette besser liest.[/]</value>
     </data>
+    <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Dichteleitung: [green]{0}[/], wie verlangt.[/]</value>
+    </data>
+    <data name="Disk_read_on_every_other_track_as_asked_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Jede zweite Spur wird gelesen, wie verlangt, wie bei einer [teal]40[/]-Spur-Diskette in einem [teal]80[/]-Spur-Laufwerk: Die dazwischen werden nicht gesichert.[/]</value>
+    </data>
+    <data name="Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Der Flux wird gepackt gesendet, wie verlangt, [teal]{0}[/] Bits pro Übergang ab [teal]{1}[/] Ticks.[/]</value>
+    </data>
+    <data name="Packed_flux_needs_Maat_WithMarkup" xml:space="preserve">
+        <value>[red]Die gepackte Kodierung wurde verlangt, aber nur Ma'at hat sie, und diese Platine führt es nicht aus.[/]</value>
+    </data>
+    <data name="Packed_flux_not_set_WithMarkup" xml:space="preserve">
+        <value>[red]Die Platine hat die verlangte gepackte Kodierung nicht angenommen.[/]</value>
+    </data>
     <data name="Density_line_0_drive_turns_media_at_1_rpm_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Dichteleitung: [green]{0}[/], wo das Laufwerk diese Diskette mit ihrer eigenen Drehzahl dreht, [aqua]{1:F0}[/] U/min.[/]</value>
     </data>

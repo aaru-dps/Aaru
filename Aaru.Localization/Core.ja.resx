@@ -4070,6 +4070,21 @@
     <data name="Density_line_0_disk_decodes_better_WithMarkup" xml:space="preserve">
         <value>[slateblue1]密度線: [green]{0}[/]。こちらの方がディスクをよく読み取れます。[/]</value>
     </data>
+    <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]密度線: [green]{0}[/] (指定どおり)。[/]</value>
+    </data>
+    <data name="Disk_read_on_every_other_track_as_asked_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]指定どおり 1 トラックおきに読み取ります ([teal]80[/] トラックドライブでの [teal]40[/] トラックディスク)。間のトラックはダンプしません。[/]</value>
+    </data>
+    <data name="Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]指定どおりフラックスをパック形式で送信します (遷移ごとに [teal]{0}[/] ビット、[teal]{1}[/] ティックから)。[/]</value>
+    </data>
+    <data name="Packed_flux_needs_Maat_WithMarkup" xml:space="preserve">
+        <value>[red]パック形式が指定されましたが、対応しているのは Ma'at だけで、このボードでは動作していません。[/]</value>
+    </data>
+    <data name="Packed_flux_not_set_WithMarkup" xml:space="preserve">
+        <value>[red]ボードが指定されたパック形式を受け付けませんでした。[/]</value>
+    </data>
     <data name="Density_line_0_drive_turns_media_at_1_rpm_WithMarkup" xml:space="preserve">
         <value>[slateblue1]密度線: [green]{0}[/]。ドライブがこのディスク本来の速度 [aqua]{1:F0}[/] rpm で回転させます。[/]</value>
     </data>

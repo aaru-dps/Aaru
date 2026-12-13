@@ -66,6 +66,9 @@ namespace Aaru.Core.Devices.Dumping;
 /// <param name="DecodeBitstreams">After dumping, decode the flux into bitstreams in the same image</param>
 /// <param name="DecodeSectors">After dumping, decode the flux into sectors in the same image</param>
 /// <param name="Recovery">Switches of the recovery engine, for decoding</param>
+/// <param name="Step">How the head steps: every track, every other one, or every track telling which</param>
+/// <param name="Density">Level of the density line, or chosen from reads at both</param>
+/// <param name="Packing">When the board sends the flux in Ma'at's packed encoding</param>
 public sealed record FloppyDumpOptions(
     byte            Unit,
     ushort          FirstTrack,
@@ -75,8 +78,11 @@ public sealed record FloppyDumpOptions(
     ushort          Tries,
     bool            FindLastTrack    = false,
     bool            DecodeBitstreams = false,
-    bool            DecodeSectors    = false,
-    RecoveryOptions Recovery         = null);
+    bool              DecodeSectors    = false,
+    RecoveryOptions   Recovery         = null,
+    FloppyStepping    Step             = FloppyStepping.Auto,
+    FloppyDensityLine Density          = FloppyDensityLine.Auto,
+    FloppyFluxPacking Packing          = FloppyFluxPacking.Auto);
 
 partial class Dump
 {
@@ -110,6 +116,13 @@ partial class Dump
         }
 
         _packable = _board.GetMaatExtensions(out MaatExtensions extensions) && (extensions.Features & 1) != 0;
+
+        if(_floppy.Packing == FloppyFluxPacking.On && !_packable)
+        {
+            StoppingErrorMessage?.Invoke(Localization.Core.Packed_flux_needs_Maat_WithMarkup);
+
+            return;
+        }
 
         // Picoseconds per sample tick, as images keep it
         ulong resolution = (ulong)Math.Round(1e12 / firmware.SampleFrequency);
@@ -160,14 +173,16 @@ partial class Dump
            string.IsNullOrEmpty(_drive.Serial)       || _drive.Type == FloppyDriveType.Unknown)
             UpdateStatus?.Invoke(Localization.Core.Drive_not_described_consider_describing_it_WithMarkup);
 
-        int tracks = (_floppy.LastTrack - _floppy.FirstTrack + 1) * _heads;
+        // Double stepped as asked, every other physical track from the first
+        int step   = _floppy.Step == FloppyStepping.Double ? 2 : 1;
+        int tracks = ((_floppy.LastTrack - _floppy.FirstTrack) / step + 1) * _heads;
         int done   = 0;
 
         InitProgress?.Invoke();
 
-        for(ushort track = _floppy.FirstTrack; track <= _floppy.LastTrack && !_aborted; track++)
+        for(int track = _floppy.FirstTrack; track <= _floppy.LastTrack && !_aborted; track += step)
         {
-            if(!DumpTrack(output, track, resolution, ref done, tracks)) break;
+            if(!DumpTrack(output, (ushort)track, resolution, ref done, tracks)) break;
         }
 
         if(_floppy.FindLastTrack && !_aborted) DumpExtraTracks(output, resolution, ref done, ref tracks);
@@ -416,9 +431,12 @@ partial class Dump
         Sample(_floppy.LastTrack, 0, _densityHigh, resolution, out _, out int[] previous);
 
         ushort last = _floppy.LastTrack;
+        int    step = _floppy.Step == FloppyStepping.Double ? 2 : 1;
 
-        for(ushort track = (ushort)(_floppy.LastTrack + 1); track <= MAX_TRACK && !_aborted; track++)
+        for(int next = _floppy.LastTrack + step; next <= MAX_TRACK && !_aborted; next += step)
         {
+            var track = (ushort)next;
+
             if(Sample(track, 0, _densityHigh, resolution, out _, out int[] cylinders) is null) break;
 
             if(cylinders.Length == 0 || cylinders.Order().SequenceEqual(previous.Order())) break;
@@ -512,6 +530,12 @@ partial class Dump
         return null;
     }
 
+    /// <summary>
+    ///     Packed encoding for flux whose intervals do not tell one, when it is asked for: high density's, which slower
+    ///     flux fits with escapes
+    /// </summary>
+    static readonly (byte Width, ushort Base) _hdPacking = (6, 40);
+
     /// <summary>Whether the board sends flux in Ma'at's packed encoding when asked: only Ma'at has it</summary>
     bool _packable;
 
@@ -528,6 +552,30 @@ partial class Dump
         ErrorNumber errno = _board.ReadFlux(0, indexes, out flux, out pulses, out status);
         _overrun = false;
 
+        // Packed from the first read, as asked: its width and base from the flux of this one
+        if(errno == ErrorNumber.NoError && _floppy.Packing == FloppyFluxPacking.On && _board.Packing is null &&
+           status is Ack.Okay or Ack.FluxOverflow)
+        {
+            (byte Width, ushort Base) asked = Packing(flux) ?? _hdPacking;
+
+            if(_board.SetFluxEncoding(asked, out Ack accepted) != ErrorNumber.NoError || accepted != Ack.Okay)
+            {
+                StoppingErrorMessage?.Invoke(Localization.Core.Packed_flux_not_set_WithMarkup);
+                _aborted     = true;
+                _abortReason = AbortReason.FatalError;
+
+                return ErrorNumber.InvalidArgument;
+            }
+
+            UpdateStatus?.Invoke(string.Format(Localization.Core
+                                                           .Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup,
+                                               asked.Width, asked.Base));
+
+            SetFloppyResumePacking(asked);
+
+            return _board.ReadFlux(0, indexes, out flux, out pulses, out status);
+        }
+
         if(errno != ErrorNumber.NoError || status != Ack.FluxOverflow || !_packable) return errno;
 
         // Transitions too close for the board to tell apart, as noise gives: no encoding helps
@@ -538,7 +586,7 @@ partial class Dump
             return errno;
         }
 
-        if(_board.Packing is not null) return errno;
+        if(_board.Packing is not null || _floppy.Packing == FloppyFluxPacking.Off) return errno;
 
         if(Packing(flux) is not { } packing                                                            ||
            _board.SetFluxEncoding(packing, out Ack set) != ErrorNumber.NoError || set != Ack.Okay)

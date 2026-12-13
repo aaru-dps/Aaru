@@ -69,7 +69,9 @@ public enum DensityReason
     /// <summary>The drive changes speed with it: the level that turns this media at its own speed</summary>
     NativeSpeed,
     /// <summary>The signal is cleaner at the level chosen</summary>
-    CleanerSignal
+    CleanerSignal,
+    /// <summary>The user asked for the level</summary>
+    AsAsked
 }
 
 /// <summary>Chooses the level of the density line from reads at both (plan §5.1.1): never asked of the user</summary>
@@ -154,7 +156,15 @@ partial class Dump
         List<TrackSample> low  = [];
         List<TrackSample> high = [];
 
-        foreach(bool level in new[] { false, true })
+        // A level asked for is the only one read; otherwise both are, to choose
+        bool[] levels = _floppy.Density switch
+                        {
+                            FloppyDensityLine.Low  => [false],
+                            FloppyDensityLine.High => [true],
+                            _                      => [false, true]
+                        };
+
+        foreach(bool level in levels)
         {
             _board.SetPin(Pins.DENSITY, level, out _);
 
@@ -173,7 +183,10 @@ partial class Dump
             }
         }
 
-        (bool densityHigh, DensityReason reason) = DensityProbe.Choose(low, high);
+        (bool densityHigh, DensityReason reason) = _floppy.Density == FloppyDensityLine.Auto
+                                                       ? DensityProbe.Choose(low, high)
+                                                       : (_floppy.Density == FloppyDensityLine.High,
+                                                          DensityReason.AsAsked);
         _densityHigh = densityHigh;
         _board.SetPin(Pins.DENSITY, densityHigh, out _);
 
@@ -194,6 +207,8 @@ partial class Dump
                                  DensityReason.DecodesBetter =>
                                      string.Format(Localization.Core.Density_line_0_disk_decodes_better_WithMarkup,
                                                    line),
+                                 DensityReason.AsAsked =>
+                                     string.Format(Localization.Core.Density_line_0_as_asked_WithMarkup, line),
                                  DensityReason.NativeSpeed =>
                                      string.Format(Localization.Core
                                                                .Density_line_0_drive_turns_media_at_1_rpm_WithMarkup,
@@ -223,6 +238,20 @@ partial class Dump
     /// </summary>
     void DoubleStepping(bool densityHigh, ulong resolution)
     {
+        switch(_floppy.Step)
+        {
+            // As asked: every track, nothing looked for
+            case FloppyStepping.Single:
+                return;
+
+            // As asked: every other track only
+            case FloppyStepping.Double:
+                _doubleStepped = true;
+                UpdateStatus?.Invoke(Localization.Core.Disk_read_on_every_other_track_as_asked_WithMarkup);
+
+                return;
+        }
+
         if(_floppy.FirstTrack != 0 || _floppy.LastTrack < STEP_PROBE_TRACKS - 1) return;
 
         // Proven by an even track past 0 whose sectors say half its number
