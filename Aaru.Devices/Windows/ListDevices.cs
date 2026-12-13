@@ -232,8 +232,8 @@ public static class ListDevices
             }
         }
 
-        DeviceInfo[] devices = devList.ToArray();
+        devList.AddRange(KryoFlux.Boards.GetList().Select(KryoFlux.Boards.Row));
 
-        return devices;
+        return devList.ToArray();
     }
 }

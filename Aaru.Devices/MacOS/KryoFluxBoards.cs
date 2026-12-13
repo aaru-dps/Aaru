@@ -110,7 +110,7 @@ public static partial class KryoFluxBoards
         string usbPort = $"{location:x8}";
 
         // The official firmware has no serial port: it is named by its USB location, never opened
-        return new Board(port ?? $"usb:{usbPort}", state, serial ?? "", usbPort, (ushort)bcd);
+        return new Board(port ?? Boards.USB_LOCATION + usbPort, state, serial ?? "", usbPort, (ushort)bcd);
     }
 
     /// <summary>A number property of a device</summary>

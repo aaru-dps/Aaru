@@ -77,6 +77,9 @@ public static class Boards
     /// <summary>Product of Ma'at</summary>
     public const ushort MAAT_PRODUCT = 0x0001;
 
+    /// <summary>Start of the path of a board with no serial port, which names it by its USB location</summary>
+    public const string USB_LOCATION = "usb:";
+
     /// <summary>bcdDevice of the official firmware, which the boot ROM reports as 1.10</summary>
     const ushort OFFICIAL_BCD = 0x0100;
 
@@ -87,6 +90,8 @@ public static class Boards
         if(OperatingSystem.IsLinux()) return Linux.KryoFluxBoards.GetList();
 
         if(OperatingSystem.IsMacOS()) return MacOS.KryoFluxBoards.GetList();
+
+        if(OperatingSystem.IsWindows()) return Windows.KryoFluxBoards.GetList();
 
         return [];
     }
@@ -136,8 +141,12 @@ public static class Boards
         {
             foreach(Board board in GetList())
             {
-                // The serial port appears a little after the USB device, and is usable once it does
-                if(board.UsbPort == usbPort && board.State == state && board.Path != null && File.Exists(board.Path))
+                // The serial port appears a little after the USB device, and is usable once it does. Windows names
+                // it only once it exists, as COMn, which is not a file. The official firmware has none.
+                if(board.UsbPort == usbPort &&
+                   board.State   == state   &&
+                   board.Path    != null    &&
+                   (state == BoardState.OfficialFirmware || HasSerialPort(board)))
                     return board;
             }
 
@@ -177,6 +186,11 @@ public static class Boards
 
         return errno;
     }
+
+    /// <summary>Whether a board's serial port exists yet: until it does, the board is named by its USB location</summary>
+    static bool HasSerialPort(Board board) =>
+        !board.Path.StartsWith(USB_LOCATION, StringComparison.Ordinal) &&
+        (OperatingSystem.IsWindows() || File.Exists(board.Path));
 
     static string Resolve(string path)
     {
