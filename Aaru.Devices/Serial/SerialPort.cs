@@ -84,6 +84,8 @@ public static class SerialPorts
 
         if(OperatingSystem.IsLinux()) return Linux.SerialPort.Open(path, out port);
 
+        if(OperatingSystem.IsMacOS()) return MacOS.SerialPort.Open(path, out port);
+
         return ErrorNumber.NotSupported;
     }
 }
