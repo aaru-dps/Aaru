@@ -6700,6 +6700,9 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Decode_input_has_no_flux_to_keep" xml:space="preserve">
         <value>入力イメージには保持するフラックスキャプチャがありません。</value>
     </data>
+    <data name="Decode_no_sectors_decoded" xml:space="preserve">
+        <value>セクタを1つもデコードできませんでした。このバージョンがデコードできるフォーマットのトラックがありません。出力イメージは作成されていません。</value>
+    </data>
     <data name="Decode_output_cannot_hold_flux" xml:space="preserve">
         <value>出力フォーマットはフラックスキャプチャを保持できません。</value>
     </data>

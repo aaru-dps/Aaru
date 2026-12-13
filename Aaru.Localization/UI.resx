@@ -6710,6 +6710,9 @@ Do you want to continue?</value>
     <data name="Decode_input_has_no_flux_to_keep" xml:space="preserve">
         <value>The input image has no flux captures to keep.</value>
     </data>
+    <data name="Decode_no_sectors_decoded" xml:space="preserve">
+        <value>No sectors could be decoded: no track is in a format this version can decode. The output image was not created.</value>
+    </data>
     <data name="Decode_output_cannot_hold_flux" xml:space="preserve">
         <value>The output format cannot hold flux captures.</value>
     </data>

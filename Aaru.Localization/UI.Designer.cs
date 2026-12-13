@@ -13440,6 +13440,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Decode_no_sectors_decoded {
+            get {
+                return ResourceManager.GetString("Decode_no_sectors_decoded", resourceCulture);
+            }
+        }
+        
         public static string Decode_output_cannot_hold_flux {
             get {
                 return ResourceManager.GetString("Decode_output_cannot_hold_flux", resourceCulture);

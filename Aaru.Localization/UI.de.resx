@@ -6708,6 +6708,9 @@ Möchten Sie fortfahren?</value>
     <data name="Decode_input_has_no_flux_to_keep" xml:space="preserve">
         <value>Das Eingabe-Image hat keine Flussaufnahmen zum Behalten.</value>
     </data>
+    <data name="Decode_no_sectors_decoded" xml:space="preserve">
+        <value>Es konnten keine Sektoren dekodiert werden: keine Spur liegt in einem Format vor, das diese Version dekodieren kann. Das Ausgabe-Image wurde nicht erstellt.</value>
+    </data>
     <data name="Decode_output_cannot_hold_flux" xml:space="preserve">
         <value>Das Ausgabeformat kann keine Flussaufnahmen aufnehmen.</value>
     </data>

@@ -232,6 +232,14 @@ public sealed class Decode
         ulong overflowSectors = _sectors ? layout.OverflowSectors : 0;
         uint  sectorSize      = _sectors && layout.SectorSize > 0 ? layout.SectorSize : 512;
 
+        // Sectors alone, and none decoded, would give an image with nothing in it, that can't be closed
+        if(_sectors && userSectors == 0 && overflowSectors == 0 && !_bitstreams && !_keepBitstream && !_keepFlux)
+        {
+            StoppingErrorMessage?.Invoke(UI.Decode_no_sectors_decoded);
+
+            return ErrorNumber.NoData;
+        }
+
         // The input's media type if it knows one, else the one the decoded geometry is known as
         MediaType mediaType = _input.Info.MediaType;
 

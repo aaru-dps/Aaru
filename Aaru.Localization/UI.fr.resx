@@ -6710,6 +6710,9 @@ Voulez-vous continuer ?</value>
     <data name="Decode_input_has_no_flux_to_keep" xml:space="preserve">
         <value>L'image d'entrée n'a pas de captures de flux à conserver.</value>
     </data>
+    <data name="Decode_no_sectors_decoded" xml:space="preserve">
+        <value>Aucun secteur n'a pu être décodé : aucune piste n'est dans un format que cette version sait décoder. L'image de sortie n'a pas été créée.</value>
+    </data>
     <data name="Decode_output_cannot_hold_flux" xml:space="preserve">
         <value>Le format de sortie ne peut pas contenir de captures de flux.</value>
     </data>

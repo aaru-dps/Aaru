@@ -6623,6 +6623,9 @@ Probadores:
     <data name="Decode_input_has_no_flux_to_keep" xml:space="preserve">
         <value>La imagen de entrada no tiene capturas de flujo que conservar.</value>
     </data>
+    <data name="Decode_no_sectors_decoded" xml:space="preserve">
+        <value>No se pudo decodificar ningún sector: ninguna pista está en un formato que esta versión pueda decodificar. No se ha creado la imagen de salida.</value>
+    </data>
     <data name="Decode_output_cannot_hold_flux" xml:space="preserve">
         <value>El formato de salida no puede contener capturas de flujo.</value>
     </data>
