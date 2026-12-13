@@ -150,6 +150,12 @@ public sealed class TrackRecoveryResult
     /// </summary>
     public WriteSplice? WriteSplice { get; init; }
 
+    /// <summary>
+    ///     The data of the fields neither recovered nor weak, failed or written over, by key: the read of the
+    ///     revolution and decoder the bitstream comes from, to be stored with an error status, and every read of them
+    /// </summary>
+    public Dictionary<string, UnrecoveredField> Unrecovered { get; init; } = [];
+
     /// <summary>Weak fields, by key: neither recovered nor failed, every read of them kept</summary>
     public Dictionary<string, WeakField> Weak { get; init; } = [];
 
@@ -165,6 +171,30 @@ public sealed class TrackRecoveryResult
     /// </summary>
     public byte[] WeakMask { get; init; }
 }
+
+/// <summary>
+///     A field no read got right and that could not be reconstructed, or that is written over: its data is what was
+///     read, to be stored with an error status, never made up
+/// </summary>
+/// <param name="Field">The field, as read on <paramref name="Revolution" /></param>
+/// <param name="Bytes">
+///     Its bytes as read on the revolution and by the decoder the track's bitstream comes from, so the sectors and the
+///     bitstream agree; if that read does not hold the field, the first read that does
+/// </param>
+/// <param name="Revolution">Revolution <paramref name="Bytes" /> come from</param>
+/// <param name="Tier">Decoder <paramref name="Bytes" /> come from</param>
+/// <param name="OnMedium">
+///     Bytes of it that are on the medium: all of them, but for a field written over, whose bytes from the index on are
+///     the start of the write that formatted the track, read again
+/// </param>
+/// <param name="Reads">Its bytes as read on each revolution, by the deepest decoder that read it</param>
+public sealed record UnrecoveredField(
+    RecoverableField      Field,
+    byte[]                Bytes,
+    int                   Revolution,
+    char                  Tier,
+    int                   OnMedium,
+    IReadOnlyList<byte[]> Reads);
 
 /// <summary>
 ///     A field whose bytes in one region read differently on every revolution, the rest of it and of its track being
@@ -696,6 +726,15 @@ public static class TrackRecovery
 
         if(seen.Count == 0) return Undecoded(statistics, signal, revolutions);
 
+        Dictionary<string, UnrecoveredField> unrecovered = [];
+
+        foreach(string key in failed.Concat(overwritten).Where(k => !weak.ContainsKey(k)))
+        {
+            UnrecoveredField data = Unrecovered(key, attempts, best, revolutions.Count, overwritten.Contains(key));
+
+            if(data != null) unrecovered[key] = data;
+        }
+
         return new TrackRecoveryResult
         {
             Statistics  = statistics,
@@ -711,6 +750,7 @@ public static class TrackRecovery
             WeakMask    = Mask(weak.Values, best),
             Twins       = twins,
             Overwritten = overwritten.Order().ToList(),
+            Unrecovered = unrecovered,
             WriteSplice = splice
         };
     }
@@ -735,6 +775,58 @@ public static class TrackRecovery
         long to    = weak.Field.DataCell + (long)(weak.LastByte + 1) * weak.Field.ByteCells + reach;
 
         return s.Cell >= from && s.Cell <= to || s.Cell + length >= from && s.Cell + length <= to;
+    }
+
+    /// <summary>
+    ///     The data of a field neither recovered nor weak: the bitstream's read of it, and every revolution's
+    /// </summary>
+    static UnrecoveredField Unrecovered(string key, List<Attempt> attempts, Attempt best, int revolutionCount,
+                                        bool writtenOver)
+    {
+        // The bitstream's read; if it does not hold the field, the first that does, cheapest decoder first
+        (Attempt attempt, RecoverableField field)? shown = null;
+
+        foreach(Attempt a in attempts.OrderBy(a => a == best ? 0 : 1)
+                                     .ThenBy(static a => a.Tier)
+                                     .ThenBy(static a => a.Revolution))
+        {
+            foreach(RecoverableField f in a.Fields.Where(f => f.Key == key))
+            {
+                shown = (a, f);
+
+                break;
+            }
+
+            if(shown != null) break;
+        }
+
+        if(shown is not { } read) return null;
+
+        // Every revolution's read, by the deepest decoder that read it
+        List<byte[]> reads = [];
+
+        for(int r = 0; r < revolutionCount; r++)
+        {
+            byte[] bytes = attempts.Where(a => a.Revolution == r)
+                                   .OrderByDescending(static a => a.Tier)
+                                   .SelectMany(a => a.Fields.Where(f => f.Key == key).Take(1))
+                                   .Select(static f => f.Bytes)
+                                   .FirstOrDefault();
+
+            if(bytes != null) reads.Add(bytes);
+        }
+
+        int onMedium = read.field.Bytes.Length;
+
+        // Up to the index: the track was written from it, so what is past it is that write's start, not this field
+        if(writtenOver)
+        {
+            onMedium = (int)Math.Clamp((read.attempt.Stream.Length - read.field.DataCell) / read.field.ByteCells, 0,
+                                       read.field.Bytes.Length);
+        }
+
+        return new UnrecoveredField(read.field, read.field.Bytes, read.attempt.Revolution, read.attempt.Tier, onMedium,
+                                    reads);
     }
 
     /// <summary>

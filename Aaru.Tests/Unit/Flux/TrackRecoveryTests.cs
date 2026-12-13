@@ -244,8 +244,13 @@ public class TrackRecoveryTests
         result.WeakMask.Should().NotBeNull();
         result.WeakMask.Sum(static b => System.Numerics.BitOperations.PopCount(b)).Should().Be(40 * 16);
 
-        // Sector 6, written with a bad CRC, reads the same every time: failed, not weak
-        result.Failed.Should().ContainSingle(static k => k.Contains("/6/"));
+        // Sector 6, written with a bad CRC, reads the same every time: failed, not weak, its data kept as read
+        string sector6 = result.Failed.Should().ContainSingle(static k => k.Contains("/6/")).Subject;
+        UnrecoveredField data = result.Unrecovered[sector6];
+        data.Bytes.Take(512).Should().Equal(IbmDecoderTests.Data(6, 512));
+        data.OnMedium.Should().Be(514);
+        data.Reads.Should().HaveCount(3);
+        result.Unrecovered.Should().NotContainKey(key);
     }
 
     [Test]
@@ -610,6 +615,14 @@ public class TrackRecoveryTests
 
         result.Overwritten.Should().Equal("2/1/247/6#0");
         result.Failed.Should().BeEmpty();
+
+        // Its data as read, with the part on the medium: the 6000 bytes up to the index
+        UnrecoveredField data = result.Unrecovered["2/1/247/6#0"];
+        data.Bytes.Should().HaveCount(8194);
+        data.OnMedium.Should().BeInRange(5999, 6000);
+        data.Bytes.Take(5999).Should().Equal(IbmDecoderTests.Data(0xF7, 6000).Take(5999));
+        data.Revolution.Should().Be(result.Revolution);
+        data.Tier.Should().Be(result.Tier);
     }
 
     /// <summary>Cells from each transition to the next in a bitstream</summary>
