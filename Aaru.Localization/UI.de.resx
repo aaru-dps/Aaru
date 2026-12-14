@@ -6726,6 +6726,18 @@ Möchten Sie fortfahren?</value>
     <data name="FloppyEncoding_Mixed" xml:space="preserve">
         <value>Gemischt</value>
     </data>
+    <data name="FloppyEncoding_Aed6200P" xml:space="preserve">
+        <value>AED-6200P-MFM</value>
+    </data>
+    <data name="FloppyEncoding_M2fmHp" xml:space="preserve">
+        <value>Hewlett-Packard-M²FM</value>
+    </data>
+    <data name="FloppyEncoding_AtariFm" xml:space="preserve">
+        <value>Atari-8-Bit-FM</value>
+    </data>
+    <data name="FloppyEncoding_AtariMfm" xml:space="preserve">
+        <value>Atari-8-Bit-MFM</value>
+    </data>
     <data name="Read_only_floppy_image_formats_0" xml:space="preserve">
         <value>[bold][blue]Schreibgeschützte Diskettenabbildformate ([teal]{0}[/]):[/][/]</value>
     </data>

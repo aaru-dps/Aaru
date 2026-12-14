@@ -94,7 +94,19 @@ public enum FloppyEncoding : ushort
     ArburgData = 14,
     /// <summary>Several encodings in one track: each sector has its own</summary>
     [LocalizedDescription(nameof(UI.FloppyEncoding_Mixed))]
-    Mixed = 15
+    Mixed = 15,
+    /// <summary>AED 6200P MFM: an ID field after a C6 mark with missing clocks, data marks C0 to C3</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_Aed6200P))]
+    Aed6200P = 16,
+    /// <summary>Hewlett-Packard 9885 and 9895 M²FM</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_M2fmHp))]
+    M2fmHp = 17,
+    /// <summary>Atari 8-bit single density FM, its sector data recorded inverted</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_AtariFm))]
+    AtariFm = 18,
+    /// <summary>Atari 8-bit double and enhanced density MFM, its sector data recorded inverted</summary>
+    [LocalizedDescription(nameof(UI.FloppyEncoding_AtariMfm))]
+    AtariMfm = 19
 }
 
 /// <summary>Flags of a floppy track. Same values as libaaruformat, stored in images.</summary>

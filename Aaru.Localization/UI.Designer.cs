@@ -13325,6 +13325,30 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("FloppyEncoding_Mixed", resourceCulture);
             }
         }
+        
+        public static string FloppyEncoding_Aed6200P {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_Aed6200P", resourceCulture);
+            }
+        }
+        
+        public static string FloppyEncoding_M2fmHp {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_M2fmHp", resourceCulture);
+            }
+        }
+        
+        public static string FloppyEncoding_AtariFm {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_AtariFm", resourceCulture);
+            }
+        }
+        
+        public static string FloppyEncoding_AtariMfm {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_AtariMfm", resourceCulture);
+            }
+        }
 
         public static string Read_only_floppy_image_formats_0 {
             get {
