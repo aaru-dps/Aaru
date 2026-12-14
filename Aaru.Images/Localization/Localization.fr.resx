@@ -3568,4 +3568,19 @@
     <data name="Image_is_too_large_for_Applesauce" xml:space="preserve">
     <value>L'image est trop grande pour WOZ ou MOOF</value>
   </data>
+    <data name="Flux_decoding_is_not_yet_implemented" xml:space="preserve">
+    <value>Le décodage de flux n'est pas encore implémenté.</value>
+  </data>
+    <data name="Dmk_Name" xml:space="preserve">
+    <value>TRS-80 DMK</value>
+  </data>
+    <data name="Dmk_0_tracks_1_sides_2_bytes_per_track_options_3" xml:space="preserve">
+    <value>{0} pistes, {1} faces, {2} octets par piste, options 0x{3:X2}</value>
+  </data>
+    <data name="Dmk_RX02_data_is_not_decoded" xml:space="preserve">
+    <value>L'image est celle d'un disque DEC RX02 : ses champs de données en double densité ne sont pas décodés</value>
+  </data>
+    <data name="Dmk_track_0_head_1_has_an_invalid_table" xml:space="preserve">
+    <value>La piste {0} de la tête {1} a une table de marques d'adresse d'ID non valide</value>
+  </data>
 </root>

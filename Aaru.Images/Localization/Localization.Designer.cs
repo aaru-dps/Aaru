@@ -7155,5 +7155,30 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("Image_is_too_large_for_Applesauce", resourceCulture);
             }
         }
+        internal static string Flux_decoding_is_not_yet_implemented {
+            get {
+                return ResourceManager.GetString("Flux_decoding_is_not_yet_implemented", resourceCulture);
+            }
+        }
+        internal static string Dmk_Name {
+            get {
+                return ResourceManager.GetString("Dmk_Name", resourceCulture);
+            }
+        }
+        internal static string Dmk_0_tracks_1_sides_2_bytes_per_track_options_3 {
+            get {
+                return ResourceManager.GetString("Dmk_0_tracks_1_sides_2_bytes_per_track_options_3", resourceCulture);
+            }
+        }
+        internal static string Dmk_RX02_data_is_not_decoded {
+            get {
+                return ResourceManager.GetString("Dmk_RX02_data_is_not_decoded", resourceCulture);
+            }
+        }
+        internal static string Dmk_track_0_head_1_has_an_invalid_table {
+            get {
+                return ResourceManager.GetString("Dmk_track_0_head_1_has_an_invalid_table", resourceCulture);
+            }
+        }
     }
 }
