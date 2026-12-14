@@ -460,7 +460,11 @@ public abstract class AppleGcrDecoder : IRecoverableDecoder
             found.Add(entry);
         }
 
-        if(found.Count == 0) return ErrorNumber.NoData;
+        // An address field's checksum is 8 bits: one in 256 of the prologues found in other encodings' data passes. A
+        // track is taken as Apple's when a data field checks too, or when more than one address field does
+        if(!found.Any(static s => s.Status == SectorStatus.Dumped) &&
+           found.Count(static s => (s.Flags & FloppySectorFlags.IdCrcError) == 0) < 2)
+            return ErrorNumber.NoData;
 
         double cellTime = info.NominalCellTime > 0 ? info.NominalCellTime / 1000.0 : 0;
 

@@ -91,6 +91,24 @@ public class AppleGcrDecoderTests
         sectors.Count(static s => (s.Flags & FloppySectorFlags.DataWrapsIndex) != 0).Should().Be(1);
     }
 
+    /// <summary>
+    ///     A lone address field whose checksum passes, with no data field, is what another encoding's data can hold by
+    ///     chance: the track is not taken as Apple's. Two or more are a damaged Apple track, and are.
+    /// </summary>
+    [TestCase(1, false)]
+    [TestCase(2, true)]
+    public void Track_of_address_fields_only_is_taken_with_more_than_one(int count, bool taken)
+    {
+        (byte[] bits, uint length) = AppleGcrEncoder.AddressesOnly(7, count);
+
+        new AppleGcr62Decoder().Decode(Info(length, 4000, FloppyEncoding.AppleGcr62), bits, [0], null, out _,
+                                       out FloppySectorInfo[] sectors, out _)
+                               .Should()
+                               .Be(taken ? ErrorNumber.NoError : ErrorNumber.NoData);
+
+        if(taken) sectors.Should().HaveCount(count).And.OnlyContain(static s => s.Status != SectorStatus.Dumped);
+    }
+
     [Test]
     public void Apple_5_and_3_track_decodes_every_sector()
     {

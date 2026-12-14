@@ -247,6 +247,32 @@ internal static class AppleGcrEncoder
         return Rotate(cells, rotate);
     }
 
+    /// <summary>
+    ///     A track holding only address fields of Apple II sectors, no data fields, the rest sync bytes: what an
+    ///     address prologue found by chance in another encoding's data looks like when its checksum passes
+    /// </summary>
+    internal static (byte[] bits, uint length) AddressesOnly(int track, int count)
+    {
+        List<bool> cells = [];
+
+        Sync(cells, 40);
+
+        for(int s = 0; s < count; s++)
+        {
+            Bytes(cells, [0xD5, 0xAA, 0x96]);
+            FourAndFour(cells, 254);
+            FourAndFour(cells, track);
+            FourAndFour(cells, s);
+            FourAndFour(cells, 254 ^ track ^ s);
+            Bytes(cells, [0xDE, 0xAA, 0xEB]);
+            Sync(cells, 400);
+        }
+
+        Sync(cells, 4000);
+
+        return Rotate(cells, 0);
+    }
+
     /// <summary>A Sony track of 12 sectors (the outer zone), tags and data, rotated by cells</summary>
     internal static (byte[] bits, uint length) Sony(int track, int head, int ruined = -1, int rotate = 9000)
     {
