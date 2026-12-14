@@ -251,7 +251,9 @@ public static partial class DiscViewBuilder
     {
         (double low, double high) = DensityRange(measures);
 
-        int    rings = measured.Max(static t => t.track) + 1;
+        // A disk recorded on every other track is drawn as the DiscViewBuilder draws it
+        int    step  = DiscViewBuilder.RingStep(measured.Select(static t => (int)t.track));
+        int    rings = DiscViewBuilder.RingCount(measured.Max(static t => t.track), step);
         uint[] heads = measured.Select(static t => t.head).Distinct().Order().ToArray();
 
         DiscViewSide[] sides = new DiscViewSide[heads.Length];
@@ -265,7 +267,7 @@ public static partial class DiscViewBuilder
                 tracks[t] = new DiscViewTrack
                 {
                     Track      = (ushort)t,
-                    Background = DiscViewArea.NotDumped,
+                    Background = DiscViewBuilder.Untouched(t, rings, step),
                     Spans      = []
                 };
             }
@@ -287,7 +289,7 @@ public static partial class DiscViewBuilder
                 if(measured[i].head != heads[h]) continue;
 
                 FluxMeasure   measure = measures[i];
-                DiscViewTrack track   = tracks[measured[i].track];
+                DiscViewTrack track   = tracks[measured[i].track / step];
 
                 side.DumpedTracks++;
 
@@ -311,7 +313,7 @@ public static partial class DiscViewBuilder
                     recorded++;
                 }
 
-                tracks[measured[i].track] = track;
+                tracks[measured[i].track / step] = track;
             }
 
             side.Rpm = recorded > 0 ? rpm / recorded : timed > 0 ? anyRpm / timed : 0;

@@ -92,7 +92,7 @@ public struct DiscViewSpan
 /// </summary>
 public struct DiscViewTrack
 {
-    /// <summary>Physical track</summary>
+    /// <summary>The ring: the physical track, or half of it when the disk is recorded on every other one</summary>
     public ushort Track;
     /// <summary>
     ///     The whole ring: <see cref="DiscViewArea.Gap" /> for a formatted track,
@@ -169,6 +169,6 @@ public sealed class DiscView
     /// <summary>The sides, by head</summary>
     public required DiscViewSide[] Sides { get; init; }
 
-    /// <summary>Rings of every side: the last physical track of the view plus one</summary>
+    /// <summary>Rings of every side: the last track plus one, or the 80 of a disk read on every other track</summary>
     public required int Rings { get; init; }
 }

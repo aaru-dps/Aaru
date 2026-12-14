@@ -243,7 +243,11 @@ public static partial class DiscViewBuilder
 
         if(whole.Count == 0) return null;
 
-        int    rings = whole.Max(static s => s.Info.Track) + 1;
+        // A disk recorded on every other track, as a 40-track disk in an 80-track drive, is the same medium as an
+        // 80-track one: its tracks are drawn side by side from the hub, half their physical number, and the rest of it
+        // is unformatted
+        int    step  = RingStep(whole.Select(static s => (int)s.Info.Track));
+        int    rings = RingCount(whole.Max(static s => s.Info.Track), step);
         uint[] heads = whole.Select(static s => s.Info.Head).Distinct().Order().ToArray();
 
         DiscViewSide[] sides = new DiscViewSide[heads.Length];
@@ -257,18 +261,25 @@ public static partial class DiscViewBuilder
                 tracks[t] = new DiscViewTrack
                 {
                     Track      = (ushort)t,
-                    Background = DiscViewArea.NotDumped,
+                    Background = Untouched(t, rings, step),
                     Spans      = []
                 };
             }
 
+            HashSet<int> dumped = [];
+
             foreach(DiscViewSource source in whole.Where(s => s.Info.Head == heads[h]))
             {
+                dumped.Add(source.Info.Track / step);
+
                 int missing = Missing(source, mappings, skewTables, pieceTables);
-                tracks[source.Info.Track] = BuildTrack(source, missing);
+                DiscViewTrack built = BuildTrack(source, missing);
+                built.Track = (ushort)(source.Info.Track / step);
+
+                tracks[built.Track] = built;
             }
 
-            sides[h] = Side(heads[h], tracks);
+            sides[h] = Side(heads[h], tracks, dumped);
         }
 
         return new DiscView
@@ -276,6 +287,41 @@ public static partial class DiscViewBuilder
             Sides = sides,
             Rings = rings
         };
+    }
+
+    /// <summary>
+    ///     Physical tracks a ring of the view stands for: 2 when the tracks present, two or more, are all even, as on a
+    ///     disk recorded in a 40-track drive and read by an 80-track one, else 1
+    /// </summary>
+    /// <param name="tracks">Physical tracks present in the view</param>
+    /// <returns>2 for a disk recorded on every other track, else 1</returns>
+    public static int RingStep(IEnumerable<int> tracks)
+    {
+        int[] present = tracks.Distinct().ToArray();
+
+        return present.Length >= 2 && present.All(static t => t % 2 == 0) ? 2 : 1;
+    }
+
+    /// <summary>
+    ///     Rings of a disk: one for each physical track up to the last, and, when it is recorded on every other one, up
+    ///     to the end of the 80 tracks its medium has
+    /// </summary>
+    /// <param name="last">Last physical track present</param>
+    /// <param name="step">Physical tracks a ring stands for</param>
+    /// <returns>The rings</returns>
+    internal static int RingCount(int last, int step)
+    {
+        return step == 2 ? Math.Max(last + 2, 80) : last + 1;
+    }
+
+    /// <summary>What a ring nothing was dumped on is: unformatted past a disk read every other track</summary>
+    /// <param name="ring">The ring</param>
+    /// <param name="rings">Rings of the disk</param>
+    /// <param name="step">Physical tracks a ring stands for</param>
+    /// <returns>Its background</returns>
+    internal static DiscViewArea Untouched(int ring, int rings, int step)
+    {
+        return step == 2 && ring >= rings / 2 ? DiscViewArea.Unformatted : DiscViewArea.NotDumped;
     }
 
     /// <summary>
@@ -300,7 +346,7 @@ public static partial class DiscViewBuilder
     }
 
     /// <summary>Totals a side for its caption</summary>
-    static DiscViewSide Side(uint head, DiscViewTrack[] tracks)
+    static DiscViewSide Side(uint head, DiscViewTrack[] tracks, ISet<int> dumped)
     {
         DiscViewSide side = new()
         {
@@ -310,7 +356,8 @@ public static partial class DiscViewBuilder
 
         foreach(DiscViewTrack track in tracks)
         {
-            if(track.Background == DiscViewArea.NotDumped) continue;
+            // Rings of a disk read every other track, past those dumped, are unformatted but not dumped
+            if(!dumped.Contains(track.Track)) continue;
 
             side.DumpedTracks++;
 

@@ -101,6 +101,36 @@ public class DiscViewBuilderTests
     }
 
     [Test]
+    public void ADiskRecordedOnEveryOtherTrackIsDrawnAsAnEightyTrackOneWithItsTracksSideBySide()
+    {
+        DiscView view = DiscViewBuilder.Build([Track(0, 0, NineSectors()), Track(0, 2, NineSectors()),
+                                               Track(0, 4, NineSectors())]);
+
+        view.Rings.Should().Be(80);
+
+        DiscViewTrack[] tracks = view.Sides[0].Tracks;
+
+        tracks.Take(3).Select(static t => t.Background).Should().OnlyContain(static b => b == DiscViewArea.Gap);
+        tracks.Take(3).Select(static t => t.Track).Should().Equal((ushort)0, (ushort)1, (ushort)2);
+        tracks.Skip(3).Take(37).Select(static t => t.Background).Should()
+              .OnlyContain(static b => b == DiscViewArea.NotDumped);
+        tracks.Skip(40).Select(static t => t.Background).Should()
+              .OnlyContain(static b => b == DiscViewArea.Unformatted);
+        view.Sides[0].DumpedTracks.Should().Be(3);
+        view.Sides[0].UnformattedTracks.Should().Be(0);
+    }
+
+    [TestCase(new[] { 0, 2, 4, 78 }, 2)]
+    [TestCase(new[] { 0, 1, 2 }, 1)]
+    [TestCase(new[] { 0, 2, 3 }, 1)]
+    [TestCase(new[] { 40 }, 1)]
+    [TestCase(new[] { 0, 0 }, 1)]
+    public void TheRingStepIsTwoOnlyWhenEveryTrackIsEven(int[] tracks, int step)
+    {
+        DiscViewBuilder.RingStep(tracks).Should().Be(step);
+    }
+
+    [Test]
     public void OneDiscPerHead()
     {
         DiscView view = DiscViewBuilder.Build([Track(1, 0, NineSectors()), Track(0, 0, NineSectors())]);
