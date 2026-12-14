@@ -31,18 +31,23 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Aaru.CommonTypes.Enums;
 using Aaru.Flux.Recovery;
 
 namespace Aaru.Flux.Decoders;
 
 /// <summary>
-///     Decodes the MFM tracks of the Centurion minicomputers' disks. A sector starts with a mark of 32 cells (a byte with
-///     a missing clock, then A1 with IBM's missing clock), then the cylinder, the sector and a CRC. After a gap of zero
-///     bytes, a one bit syncs the data field: a key byte (0 when the data is plain), the size of the data in two bytes
-///     most significant first, the data and a CRC over the size and the data. Both CRCs are CRC-16/XMODEM (CCITT seeded
-///     with 0). Layout from the facts of HxC Floppy Emulator's Centurion track format, which knows only key 0; no
-///     Centurion disk was found to check it against.
+///     Decodes the MFM tracks of the Centurion minicomputers' disks. A sector starts with a mark of 32 cells (a byte
+///     with a missing clock, then A1 with IBM's missing clock), then the cylinder, the sector and a CRC. After a gap of
+///     zero bytes, a one bit syncs the data field: a key byte (0 when the data is plain), the size of the data in two
+///     bytes most significant first, the data and a CRC over the size and the data. Both CRCs are CRC-16/XMODEM (CCITT
+///     seeded with 0). Layout from the facts of HxC Floppy Emulator's Centurion track format, which knows only key 0,
+///     and the "Format on Disk" page of the CenturionComputer project (Nakazoto, GitHub). Sector numbers count slots
+///     of 400 bytes: a longer record covers the numbers of the slots after it. Checked on that project's captures of
+///     three Centurion disks (KryoFlux streams, SuperCard Pro and HFE): every record's CRC good, and the 1507 sectors
+///     of the single-sided disk equal to its decoded sectors. The gap before the data sync is shorter on some disks
+///     than the format page says (427 cells were seen), so the sync is looked for from 320 cells after the ID field.
 /// </summary>
 public sealed class CenturionDecoder : SectorScanDecoder
 {
@@ -53,7 +58,7 @@ public sealed class CenturionDecoder : SectorScanDecoder
     /// <summary>Cells per byte</summary>
     const int BYTE_CELLS = 16;
     /// <summary>Cells skipped after the ID field before looking for the data sync, over the write splice</summary>
-    const int SPLICE_CELLS = 400;
+    const int SPLICE_CELLS = 320;
     /// <summary>Most cells after the splice where the data sync is looked for</summary>
     const int MAX_GAP_CELLS = 128 * BYTE_CELLS;
     /// <summary>Largest size of data a field is taken to have</summary>
@@ -76,8 +81,23 @@ public sealed class CenturionDecoder : SectorScanDecoder
 
     static bool Check(byte[] bytes) => bytes.Length > 4 && FloppyCrc.Update(0, bytes) == 0;
 
-    /// <inheritdoc />
+    /// <summary>
+    ///     The fields of the track. A record longer than a slot covers the slots after it, whose sector marks it may
+    ///     leave in place: a field that does not check, whose mark is inside a record that does, is not a sector.
+    /// </summary>
     protected override IEnumerable<Found> Scan(Cells cells)
+    {
+        List<Found> found = ScanAll(cells).ToList();
+
+        return found.Where(f => f.Valid ||
+                                !found.Any(g => g.Valid &&
+                                                f.IdCell >= g.DataCell &&
+                                                f.IdCell < g.DataCell + (long)g.Bytes.Length * BYTE_CELLS))
+                    .ToList();
+    }
+
+    /// <summary>Every sector mark of the track whose ID checks, with its data field</summary>
+    IEnumerable<Found> ScanAll(Cells cells)
     {
         foreach(long mark in Find(cells, SECTOR_MARK, MAX_GAP_CELLS + SPLICE_CELLS))
         {
@@ -87,31 +107,83 @@ public sealed class CenturionDecoder : SectorScanDecoder
 
             if(FloppyCrc.Update(0, id) != 0) continue;
 
-            long sync = FindData(cells, mark + 32 + 4 * BYTE_CELLS + SPLICE_CELLS);
+            // The write splice may leave a one after some zeros before the real sync: the first sync whose field
+            // checks is taken, or else the first that holds a plausible field
+            long   from     = mark + 32 + 4 * BYTE_CELLS + SPLICE_CELLS;
+            long   limit    = from + MAX_GAP_CELLS;
+            long   sync     = -1;
+            byte[] bytes    = null;
+            long   fallback = -1;
+            byte[] fallBack = null;
+
+            for(long at = FindData(cells, from, limit); at >= 0; at = FindData(cells, at + 2, limit))
+            {
+                // The zeros before the next sector mark end in a one too: a slot with no data field reaches it
+                if(Word32(cells, at + 28) == SECTOR_MARK) break;
+
+                byte[] candidate = Field(cells, at);
+
+                if(candidate is null) continue;
+
+                if(Check(candidate))
+                {
+                    sync  = at;
+                    bytes = candidate;
+
+                    break;
+                }
+
+                if(fallback >= 0) continue;
+
+                fallback = at;
+                fallBack = candidate;
+            }
+
+            if(sync < 0)
+            {
+                sync  = fallback;
+                bytes = fallBack;
+            }
 
             if(sync < 0) continue;
 
-            long   key  = sync + 32;
-            long   data = key  + BYTE_CELLS;
-            byte[] size = cells.ReadBytes(data, 2);
-            int    n    = size[0] << 8 | size[1];
+            int size = bytes.Length - 4;
 
-            // A key other than 0 is data this decoder cannot read
-            if(cells.ReadBytes(key, 1)[0] != 0 || n is 0 or > MAX_DATA_BYTES) continue;
-
-            byte[] bytes = cells.ReadBytes(data, 2 + n + 2);
-
-            yield return new Found(id[0], HardSectorDecoder.NO_HEAD, id[1], SizeCodeOf(n), 0xFB, mark, sync, data,
-                                   BYTE_CELLS, bytes, Check(bytes));
+            yield return new Found(id[0], HardSectorDecoder.NO_HEAD, id[1], SizeCodeOf(size), 0xFB, mark, sync,
+                                   sync + 32 + BYTE_CELLS, BYTE_CELLS, bytes, Check(bytes));
         }
     }
 
-    /// <summary>Where the last 32 cells of the data sync start, after a cell; -1 if not near it</summary>
-    static long FindData(Cells cells, long from)
+    static uint Word32(Cells cells, long cell)
+    {
+        uint word = 0;
+
+        for(int i = 0; i < 32; i++) word = word << 1 | (cells[cell + i] ? 1u : 0);
+
+        return word;
+    }
+
+    /// <summary>The bytes of a data field whose sync ends at a cell: size, data and CRC</summary>
+    /// <returns>The bytes, or <c>null</c> if they are not plausible</returns>
+    static byte[] Field(Cells cells, long sync)
+    {
+        long   key  = sync + 32;
+        long   data = key  + BYTE_CELLS;
+        byte[] size = cells.ReadBytes(data, 2);
+        int    n    = size[0] << 8 | size[1];
+
+        // A key other than 0 is data this decoder cannot read
+        if(cells.ReadBytes(key, 1)[0] != 0 || n is 0 or > MAX_DATA_BYTES) return null;
+
+        return cells.ReadBytes(data, 2 + n + 2);
+    }
+
+    /// <summary>Where the last 32 cells of the data sync start, from a cell to another; -1 if not there</summary>
+    static long FindData(Cells cells, long from, long limit)
     {
         uint register = 0;
 
-        for(long c = from; c < from + MAX_GAP_CELLS; c++)
+        for(long c = from; c < limit; c++)
         {
             register = register << 1 | (cells[c] ? 1u : 0);
 
