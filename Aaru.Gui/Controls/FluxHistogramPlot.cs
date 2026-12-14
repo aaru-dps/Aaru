@@ -213,7 +213,7 @@ public sealed class FluxHistogramPlot : Control
 
             double top = YOf(tallest[c], maximum);
 
-            context.FillRectangle(bars, new Rect(_plot.Left + c, top, Math.Max(1, Math.Min(barWidth, 4)),
+            context.FillRectangle(bars, new Rect(_plot.Left + c, top, Math.Max(2, Math.Min(barWidth, 4)),
                                                  _plot.Bottom - top));
         }
 

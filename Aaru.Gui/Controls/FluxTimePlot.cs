@@ -399,6 +399,26 @@ public sealed class FluxTimePlot : Control
 
         if(_hoverPoint is {} hover && _plot.Contains(hover))
             context.DrawLine(palette.CrosshairPen, new Point(hover.X, _plot.Top), new Point(hover.X, _plot.Bottom));
+
+        if(Overlay && revolutions.Count > 1) DrawLegend(context, palette, revolutions);
+    }
+
+    /// <summary>Draws the colour of every revolution when they are overlaid</summary>
+    void DrawLegend(DrawingContext context, FluxPalette palette, IReadOnlyList<FluxRevolutionSeries> revolutions)
+    {
+        double x = _plot.Right - 8;
+
+        for(int i = revolutions.Count - 1; i >= 0; i--)
+        {
+            FormattedText label = FluxPalette.Text((revolutions[i].Index + 1).ToString(CultureInfo.CurrentCulture),
+                                                   palette.SecondaryInk);
+
+            x -= label.Width;
+            context.DrawText(label, new Point(x, _plot.Top + 16));
+            x -= 14;
+            context.FillRectangle(palette.RevolutionBrush(revolutions[i].Index, 1), new Rect(x, _plot.Top + 19, 10, 10));
+            x -= 6;
+        }
     }
 
     void DrawLaneAxes(DrawingContext context, FluxPalette palette, Rect lane)

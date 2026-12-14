@@ -64,7 +64,7 @@ internal sealed class FluxPalette
         MutedInk       = new ImmutableSolidColorBrush(Color.Parse(muted));
         GridPen        = new ImmutablePen(new ImmutableSolidColorBrush(Color.Parse(grid)));
         FramePen       = new ImmutablePen(new ImmutableSolidColorBrush(Color.Parse(grid)), 1.5);
-        BandPen        = new ImmutablePen(new ImmutableSolidColorBrush(Color.Parse(revolutions[1])),
+        BandPen        = new ImmutablePen(new ImmutableSolidColorBrush(Color.Parse(revolutions[5])),
                                           1,
                                           new ImmutableDashStyle([5, 4], 0));
         PeakBrush      = new ImmutableSolidColorBrush(Color.Parse(revolutions[2]));

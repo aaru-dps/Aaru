@@ -290,6 +290,8 @@ public sealed partial class FluxViewerViewModel : ViewModelBase
                                              .Select(static r => string.Format(GUIFluxViewer.Item_Revolution_0, r)))
                            .ToList();
 
+        // Setting the choices clears the selection of the combo box: select again
+        SelectedRevolution = -1;
         SelectedRevolution = 0;
         _updatingSelectors = false;
 
