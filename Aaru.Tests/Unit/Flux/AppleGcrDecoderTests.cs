@@ -31,7 +31,9 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs;
 using Aaru.Flux;
@@ -280,5 +282,61 @@ public class AppleGcrDecoderTests
         (byte[] bits, uint length) = AppleGcrEncoder.AppleII(9, true, 0x96, 0xAD, -1, rotate);
 
         new AppleGcr62Decoder().Fields(bits, length).Should().HaveCount(16).And.OnlyContain(static f => f.Valid);
+    }
+
+    /// <summary>The tracks of a disk decoded come out as the mapping of its format</summary>
+    [Test]
+    public void Mapping_of_Apple_II_tracks_is_one_zone_of_16_sectors_of_256_bytes()
+    {
+        List<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks = [];
+
+        for(ushort t = 0; t < 35; t++)
+        {
+            (byte[] bits, uint length) = AppleGcrEncoder.AppleII(t, true, 0x96, 0xAD, -1, 100 * t);
+
+            new AppleGcr62Decoder().Decode(Info(length, 4000, FloppyEncoding.AppleGcr62), bits, [0], null,
+                                           out FloppyTrackInfo track, out FloppySectorInfo[] sectors, out byte[] data);
+
+            track.Track = t;
+            tracks.Add((track, sectors, sectors.Select(s => data.AsSpan((int)s.Offset, 256).ToArray()).ToArray()));
+        }
+
+        FloppyMapping[] mappings = FloppyMappingInference.Infer(tracks, out _, out _);
+
+        mappings.Should().ContainSingle();
+        mappings[0].SectorsPerTrack.Should().Be(16);
+        mappings[0].SectorSize.Should().Be(256);
+        mappings[0].FirstCylinder.Should().Be(0);
+        mappings[0].LastCylinder.Should().Be(34);
+        mappings[0].FirstSectorId.Should().Be(0);
+    }
+
+    [Test]
+    public void Mapping_of_Sony_tracks_is_12_sectors_of_512_bytes_on_two_sides()
+    {
+        List<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks = [];
+
+        for(ushort t = 0; t < 16; t++)
+        {
+            for(byte h = 0; h < 2; h++)
+            {
+                (byte[] bits, uint length) = AppleGcrEncoder.Sony(t, h, -1, 300 * t);
+
+                new SonyGcrDecoder().Decode(Info(length, 2600, FloppyEncoding.SonyGcr), bits, [0], null,
+                                            out FloppyTrackInfo track, out FloppySectorInfo[] sectors,
+                                            out byte[] data);
+
+                track.Track = t;
+                track.Head  = h;
+                tracks.Add((track, sectors, sectors.Select(s => data.AsSpan((int)s.Offset, 512).ToArray()).ToArray()));
+            }
+        }
+
+        FloppyMapping[] mappings = FloppyMappingInference.Infer(tracks, out _, out _);
+
+        mappings.Should().ContainSingle();
+        mappings[0].SectorsPerTrack.Should().Be(12);
+        mappings[0].SectorSize.Should().Be(512);
+        mappings[0].LastHead.Should().Be(1);
     }
 }
