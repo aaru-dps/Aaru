@@ -3163,7 +3163,7 @@ Möchten Sie fortfahren?</value>
     <value>Grafik des ausgelesenen Mediums erstellen. Derzeit nur unterstützt für CD/DVD/BD/GD/UMD.</value>
   </data>
     <data name="Dump_graph_dimensions_argument_help" xml:space="preserve">
-    <value>Abmessungen in Pixeln des Quadrats, das die Grafik des ausgelesenen Mediums enthält.</value>
+    <value>Abmessungen in Pixeln des Quadrats, das die Grafik des ausgelesenen Mediums enthält. Für die Scheibenansicht von Disketten die Höhe des Bildes: 1080 ergibt 1920x1080 bei zwei Seiten, 960x1080 bei einer.</value>
   </data>
     <data name="Generating_decryption_keys" xml:space="preserve">
         <value>[yellow]Entschlüsselungsschlüssel nicht gefunden. Versuche, Schlüssel zu generieren.[/]</value>

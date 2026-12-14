@@ -3165,7 +3165,7 @@ Voulez-vous continuer ?</value>
     <value>Créer un graphique du support copié. Actuellement uniquement pris en charge pour CD/DVD/BD/GD/UMD.</value>
   </data>
     <data name="Dump_graph_dimensions_argument_help" xml:space="preserve">
-    <value>Dimensions en pixels du carré qui contiendra le graphique du support copié.</value>
+    <value>Dimensions en pixels du carré qui contiendra le graphique du support copié. Pour la vue du disque des disquettes, la hauteur de l'image : 1080 donne 1920x1080 pour deux faces, 960x1080 pour une.</value>
   </data>
     <data name="Generating_decryption_keys" xml:space="preserve">
         <value>[yellow]Clés de déchiffrement non trouvées. Tentative de génération des clés.[/]</value>

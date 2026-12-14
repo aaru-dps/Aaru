@@ -106,17 +106,23 @@ public static class DiscViewPainter
                            (byte)Math.Round(from.Blue  + (to.Blue  - from.Blue)  * part));
     }
 
-    /// <summary>Draws the view</summary>
+    /// <summary>Width of the picture of each side as a share of its height: 8:9, so two sides are 16:9</summary>
+    const double SIDE_ASPECT = 8 / 9d;
+
+    /// <summary>
+    ///     Draws the view in a picture of a height and a width of 8:9 of it for each side: 1920x1080 for the two sides
+    ///     of a disk with a height of 1080, half of it for one
+    /// </summary>
     /// <param name="view">The view</param>
-    /// <param name="size">Width of the picture, in pixels; its height follows from it</param>
+    /// <param name="height">Height of the picture, in pixels</param>
     /// <returns>The picture</returns>
-    public static SKBitmap Paint(DiscView view, int size)
+    public static SKBitmap Paint(DiscView view, int height)
     {
         int sides = Math.Max(1, view.Sides.Length);
-        int disc  = Math.Max(MIN_DISC, size / sides);
-        int width = disc * sides;
+        height = Math.Max(MIN_DISC, height);
+        int width = (int)Math.Round(height * SIDE_ASPECT * sides);
 
-        float fontSize = Math.Max(11, disc / 34f);
+        float fontSize = Math.Max(11, height / 40f);
         float line     = fontSize * 1.35f;
 
         using SKFont font = new(SKTypeface.Default, fontSize);
@@ -127,7 +133,13 @@ public static class DiscViewPainter
         // The legend, wrapped to the picture's width; the density scale, if any, is the first entry
         List<List<DiscViewArea?>> legend = Legend(font, width, fontSize, view.Kind);
 
-        int height = (int)Math.Ceiling(disc + line * (lines + legend.Count) + line);
+        // The discs take what the text below them leaves, side by side
+        float text = line * (lines + legend.Count) + line;
+        int   disc = Math.Max(MIN_DISC, (int)Math.Min(width / sides, height - text));
+
+        // All of it centred in the picture
+        float left0 = (width - disc * sides) / 2f;
+        float top0  = Math.Max(0, (height - disc - text) / 2f);
 
         SKBitmap bitmap = new(width, height);
 
@@ -140,18 +152,18 @@ public static class DiscViewPainter
 
         for(int s = 0; s < view.Sides.Length; s++)
         {
-            float x = s * disc;
+            float x = left0 + s * disc;
 
-            DrawDisc(canvas, view.Sides[s], view.Rings, x + disc / 2f, disc / 2f, disc / 2f * 0.92f);
+            DrawDisc(canvas, view.Sides[s], view.Rings, x + disc / 2f, top0 + disc / 2f, disc / 2f * 0.92f);
 
             for(int l = 0; l < captions[s].Count; l++)
             {
-                canvas.DrawText(captions[s][l], x + disc / 2f, disc + line * (l + 1) - (line - fontSize),
+                canvas.DrawText(captions[s][l], x + disc / 2f, top0 + disc + line * (l + 1) - (line - fontSize),
                                 SKTextAlign.Center, font, ink);
             }
         }
 
-        float top = disc + line * lines + line * 0.5f;
+        float top = top0 + disc + line * lines + line * 0.5f;
 
         using SKPaint swatch = new();
 
@@ -186,21 +198,21 @@ public static class DiscViewPainter
 
     /// <summary>Draws the view as a PNG file</summary>
     /// <param name="view">The view</param>
-    /// <param name="size">Width of the picture, in pixels</param>
+    /// <param name="height">Height of the picture, in pixels; its width is 8:9 of it for each side</param>
     /// <param name="path">Path of the file</param>
-    public static void WriteTo(DiscView view, int size, string path)
+    public static void WriteTo(DiscView view, int height, string path)
     {
         using FileStream fs = new(path, FileMode.Create);
-        WriteTo(view, size, fs);
+        WriteTo(view, height, fs);
     }
 
     /// <summary>Draws the view as a PNG into a stream</summary>
     /// <param name="view">The view</param>
-    /// <param name="size">Width of the picture, in pixels</param>
+    /// <param name="height">Height of the picture, in pixels; its width is 16:9 of it</param>
     /// <param name="stream">The stream</param>
-    public static void WriteTo(DiscView view, int size, Stream stream)
+    public static void WriteTo(DiscView view, int height, Stream stream)
     {
-        using SKBitmap bitmap = Paint(view, size);
+        using SKBitmap bitmap = Paint(view, height);
         using SKImage  image  = SKImage.FromBitmap(bitmap);
         using SKData   data   = image.Encode(SKEncodedImageFormat.Png, 100);
         data.SaveTo(stream);

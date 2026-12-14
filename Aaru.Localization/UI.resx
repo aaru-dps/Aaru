@@ -3165,7 +3165,7 @@ Do you want to continue?</value>
     <value>Create graph of dumped media. Currently only supported for CD/DVD/BD/GD/UMD.</value>
   </data>
     <data name="Dump_graph_dimensions_argument_help" xml:space="preserve">
-    <value>Dimensions in pixels of the square that will contain the graph of dumped media.</value>
+    <value>Dimensions in pixels of the square that will contain the graph of dumped media. For the disc view of floppy disks, the height of the picture: 1080 gives 1920x1080 for two sides, 960x1080 for one.</value>
   </data>
     <data name="Generating_decryption_keys" xml:space="preserve">
         <value>[yellow]Decryption keys not found. Trying to generate keys.[/]</value>

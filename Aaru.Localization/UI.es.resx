@@ -923,7 +923,7 @@
     <value>Modelo de la unidad: {0}</value>
   </data>
     <data name="Dump_graph_dimensions_argument_help" xml:space="preserve">
-    <value>Dimensiones en píxeles del cuadrado que contendrá la gráfica del medio volcado.</value>
+    <value>Dimensiones en píxeles del cuadrado que contendrá la gráfica del medio volcado. En la vista de disco de disquetes, la altura de la imagen: 1080 da 1920x1080 con dos caras, 960x1080 con una.</value>
   </data>
     <data name="Duration_cannot_be_negative_or_infinite" xml:space="preserve">
     <value>La duración no puede ser ni negativa ni infinita</value>

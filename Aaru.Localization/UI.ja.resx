@@ -3155,7 +3155,7 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <value>ダンプされたメディアのグラフを作成します。現在は CD/DVD/BD/GD/UMD のみサポートされています。</value>
   </data>
     <data name="Dump_graph_dimensions_argument_help" xml:space="preserve">
-    <value>ダンプされたメディアのグラフを含む正方形のピクセル単位のサイズです。</value>
+    <value>ダンプされたメディアのグラフを含む正方形のピクセル単位のサイズです。 フロッピーのディスクビューでは画像の高さです。1080 なら両面で 1920x1080、片面で 960x1080 になります。</value>
   </data>
     <data name="Generating_decryption_keys" xml:space="preserve">
         <value>[yellow]復号キーが見つかりません。キーを生成しています。[/]</value>
