@@ -565,7 +565,9 @@ public abstract partial class ApplesauceBitstreamImage
     }
 
     /// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IBitstreamImage.GetAllBitstreams" />
-    /// <remarks>Each track once, where it is listed; the bitstream is read at the quarter tracks around it too</remarks>
+    /// <remarks>
+    ///     Each track once, where it is listed; the bitstream is read at the quarter tracks around it too
+    /// </remarks>
     public ErrorNumber GetAllBitstreams(out List<BitstreamInfo> bitstreams)
     {
         bitstreams = _tracks.Values.Select(static t => t.Info).ToList();
