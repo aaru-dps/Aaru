@@ -74,8 +74,15 @@ static class AtariLayout
         bool enhanced = good.All(static s => s.SizeCode == 0 && s.Sector is >= 1 and <= 26);
         bool dense    = good.All(static s => s.SizeCode == 1 && s.Sector is >= 1 and <= 18);
 
-        if(!enhanced && !dense) return false;
+        return (enhanced || dense) && Inverted(good);
+    }
 
+    /// <summary>
+    ///     Whether the data of the sectors shows the inversion: Atari DOS pads with zeros, recorded as FF, and the E5
+    ///     or F6 other systems format with is not inverted
+    /// </summary>
+    static bool Inverted(IEnumerable<TrackSector> good)
+    {
         long total  = 0;
         long filler = 0;
         long ones   = 0;
