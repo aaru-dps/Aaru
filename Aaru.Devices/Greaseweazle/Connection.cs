@@ -161,7 +161,7 @@ public sealed class Connection : IDisposable
 
         if(ack != Ack.Okay) return ErrorNumber.InOutError;
 
-        info = Marshal.ByteArrayToStructureLittleEndian<FirmwareInfo>(data);
+        info = Models.Parse(data);
 
         return ErrorNumber.NoError;
     }
