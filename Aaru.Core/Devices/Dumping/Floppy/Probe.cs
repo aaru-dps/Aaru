@@ -148,11 +148,7 @@ partial class Dump
     /// <returns><c>false</c> if there is no disk to dump</returns>
     bool ProbeDisk(ulong resolution)
     {
-        _board.GetPin(Pins.WRITE_PROTECT, out bool writable, out _);
-
-        UpdateStatus?.Invoke(writable
-                                 ? Localization.Core.Disk_not_write_protected_consider_protecting_it_WithMarkup
-                                 : Localization.Core.Disk_is_write_protected_WithMarkup);
+        TellWriteProtection();
 
         // Track 0 and one in the middle: a disk may change density after its first tracks
         ushort[] tracks = [_floppy.FirstTrack, (ushort)((_floppy.FirstTrack + _floppy.LastTrack) / 2)];
@@ -203,9 +199,7 @@ partial class Dump
         _probed = first;
         string line = densityHigh ? Localization.Core.Density_high : Localization.Core.Density_low;
 
-        UpdateStatus?.Invoke(string.Format(Localization.Core.Disk_rotates_at_0_rpm_WithMarkup, first.Rpm));
-
-        if(DriveSpeedWarning(first.Rpm) is { } speed) ErrorMessage?.Invoke(speed);
+        TellRotation(first.Rpm);
 
         UpdateStatus?.Invoke(reason switch
                              {
@@ -224,15 +218,42 @@ partial class Dump
                                  _ => string.Format(Localization.Core.Density_line_0_signal_cleaner_WithMarkup, line)
                              });
 
-        if(first.CellTime > 0)
-            UpdateStatus?.Invoke(string.Format(Localization.Core.Recorded_in_0_at_1_kbps_WithMarkup,
-                                               first.Family.ToString().ToUpperInvariant(), first.RateKbps));
+        TellRecording(first);
 
         _heads = _floppy.Heads > 0 ? _floppy.Heads : Sides(tracks, densityHigh, resolution);
 
         DoubleStepping(densityHigh, resolution);
 
         return true;
+    }
+
+    /// <summary>Tells whether the disk is write-protected, and to protect it when it is not</summary>
+    void TellWriteProtection()
+    {
+        _board.GetPin(Pins.WRITE_PROTECT, out bool writable, out _);
+
+        UpdateStatus?.Invoke(writable
+                                 ? Localization.Core.Disk_not_write_protected_consider_protecting_it_WithMarkup
+                                 : Localization.Core.Disk_is_write_protected_WithMarkup);
+    }
+
+    /// <summary>Tells how fast the disk turns, and when the drive is away from the standard speed</summary>
+    /// <param name="rpm">Speed measured, in revolutions per minute</param>
+    void TellRotation(double rpm)
+    {
+        UpdateStatus?.Invoke(string.Format(Localization.Core.Disk_rotates_at_0_rpm_WithMarkup, rpm));
+
+        if(DriveSpeedWarning(rpm) is { } speed) ErrorMessage?.Invoke(speed);
+    }
+
+    /// <summary>Tells the encoding family and data rate a track was recorded at, when its cells were found</summary>
+    /// <param name="sample">The track, as sampled</param>
+    void TellRecording(TrackSample sample)
+    {
+        if(sample.CellTime <= 0) return;
+
+        UpdateStatus?.Invoke(string.Format(Localization.Core.Recorded_in_0_at_1_kbps_WithMarkup,
+                                           sample.Family.ToString().ToUpperInvariant(), sample.RateKbps));
     }
 
     /// <summary>Most a drive's speed can be from the standard one, as a share of it, before the user is told</summary>
