@@ -38,7 +38,6 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
-using System.Linq;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.Helpers;
 
@@ -57,11 +56,10 @@ public sealed partial class HFE
         if(stream.Length < BLOCK_SIZE * 2) return false;
 
         stream.Seek(0, SeekOrigin.Begin);
-        byte[] hdr = new byte[9];
+        byte[] hdr = new byte[Marshal.SizeOf<Header>()];
         stream.EnsureRead(hdr, 0, hdr.Length);
 
-        // Version 3 (HXCHFEV3) stores opcodes in the tracks and is not read yet
-        return hdr.Take(8).SequenceEqual(_signature) && hdr[8] == REVISION_1;
+        return HeaderVersion(Marshal.ByteArrayToStructureLittleEndian<Header>(hdr)) != 0;
     }
 
 #endregion

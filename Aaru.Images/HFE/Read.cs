@@ -39,6 +39,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using Aaru.CommonTypes;
@@ -67,18 +68,18 @@ public sealed partial class HFE
         stream.EnsureRead(block, 0, BLOCK_SIZE);
         _header = Marshal.ByteArrayToStructureLittleEndian<Header>(block);
 
-        if(!_header.signature.SequenceEqual(_signature) || _header.formatRevision != REVISION_1)
-            return ErrorNumber.InvalidArgument;
+        int version = HeaderVersion(_header);
 
-        if(_header.numberOfTracks == 0 || _header.numberOfSides == 0 || _header.bitRate == 0)
+        if(version == 0)
         {
-            AaruLogging.Debug(MODULE_NAME, "Header has no tracks, no sides or no bit rate");
+            AaruLogging.Debug(MODULE_NAME, "Not an HFE header, or one with no tracks, no sides or no bit rate");
 
             return ErrorNumber.InvalidArgument;
         }
 
         AaruLogging.Debug(MODULE_NAME,
-                          "{0} tracks, {1} sides, {2} kbit/s, {3} rpm, encoding {4}, interface {5}",
+                          "Version {0}, {1} tracks, {2} sides, {3} kbit/s, {4} rpm, encoding {5}, interface {6}",
+                          version,
                           _header.numberOfTracks,
                           _header.numberOfSides,
                           _header.bitRate,
@@ -133,6 +134,20 @@ public sealed partial class HFE
 
                 ReverseBits(bits);
 
+                uint               bitLength = (uint)sideLength * 8;
+                ulong              trackCell = cellTime;
+                byte[]             weak      = null;
+                uint[]             index     = null;
+                BitstreamCellRun[] runs      = null;
+
+                // Version 3 tracks are opcodes and cells: what they say goes with the cells
+                if(version == 3)
+                {
+                    bits = DecodeOpcodes(bits, cellTime, out bitLength, out weak, out index, out runs, out trackCell);
+
+                    if(bitLength == 0) continue;
+                }
+
                 HfeEncoding encoding = _header.trackEncoding;
 
                 if(t == 0 && side == 0 && _header.track0Side0AltEncoding == 0)
@@ -149,15 +164,19 @@ public sealed partial class HFE
                         SubTrack        = 0,
                         Construction    = BitstreamConstruction.Imported,
                         Encoding        = ToFloppyEncoding(encoding),
-                        Flags           = BitstreamFlags.None,
-                        BitLength       = (uint)sideLength * 8,
-                        NominalCellTime = cellTime,
-                        IndexCount      = 1,
+                        Flags           = weak is null ? BitstreamFlags.None : BitstreamFlags.HasWeakMask,
+                        BitLength       = bitLength,
+                        NominalCellTime = trackCell,
+                        IndexCount      = (ushort)(index?.Length ?? 1),
+                        CellRunCount    = (uint)(runs?.Length ?? 0),
                         Agreement       = 0xFFFF
                     },
-                    Bits       = bits,
+                    Bits  = bits,
+                    Weak  = weak,
+                    Index = index,
+                    Runs  = runs,
                     Provenance = MakeProvenance(_header,
-                                                FindPadPattern(data, side, sideLength),
+                                                version == 3 ? -1 : FindPadPattern(data, side, sideLength),
                                                 firstTrackBlock)
                 };
             }
@@ -166,7 +185,7 @@ public sealed partial class HFE
         if(_tracks.Count == 0) return ErrorNumber.InvalidArgument;
 
         _imageInfo.Application          = "HxC";
-        _imageInfo.Version              = "1";
+        _imageInfo.Version              = version.ToString(CultureInfo.InvariantCulture);
         _imageInfo.ImageSize            = (ulong)stream.Length;
         _imageInfo.CreationTime         = imageFilter.CreationTime;
         _imageInfo.LastModificationTime = imageFilter.LastWriteTime;
@@ -223,7 +242,7 @@ public sealed partial class HFE
 
         info         = stored.Info;
         bits         = (byte[])stored.Bits.Clone();
-        indexOffsets = [0];
+        indexOffsets = stored.Index is null ? [0] : (uint[])stored.Index.Clone();
 
         return ErrorNumber.NoError;
     }
@@ -233,7 +252,13 @@ public sealed partial class HFE
     {
         mask = null;
 
-        return subTrack == 0 && _tracks.ContainsKey((head, track)) ? ErrorNumber.NoData : ErrorNumber.SectorNotFound;
+        if(subTrack != 0 || !_tracks.TryGetValue((head, track), out Track stored)) return ErrorNumber.SectorNotFound;
+
+        if(stored.Weak is null) return ErrorNumber.NoData;
+
+        mask = (byte[])stored.Weak.Clone();
+
+        return ErrorNumber.NoError;
     }
 
     /// <inheritdoc />
@@ -241,7 +266,13 @@ public sealed partial class HFE
     {
         runs = null;
 
-        return subTrack == 0 && _tracks.ContainsKey((head, track)) ? ErrorNumber.NoData : ErrorNumber.SectorNotFound;
+        if(subTrack != 0 || !_tracks.TryGetValue((head, track), out Track stored)) return ErrorNumber.SectorNotFound;
+
+        if(stored.Runs is null) return ErrorNumber.NoData;
+
+        runs = (BitstreamCellRun[])stored.Runs.Clone();
+
+        return ErrorNumber.NoError;
     }
 
     /// <inheritdoc />

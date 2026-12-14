@@ -45,6 +45,7 @@ using Aaru.Flux.Decoders;
 using Aaru.Flux.Recovery;
 using Aaru.Helpers;
 using Aaru.CommonTypes.Enums;
+using Aaru.CommonTypes.Structs;
 
 namespace Aaru.Images;
 
@@ -87,6 +88,150 @@ public sealed partial class HFE
                                                                      FloppyEncoding.AtariMfm => HfeEncoding.IsoIbmMfm,
                                                                      _ => HfeEncoding.Unknown
                                                                  };
+
+    /// <summary>
+    ///     The version of an HFE header: 1 and 2 (HxC's "Rev 2", the layout of version 1) under the signature
+    ///     "HXCPICFE", 3 under "HXCHFEV3"; 0 if it is not an HFE header, or has no tracks, sides or bit rate
+    /// </summary>
+    static int HeaderVersion(Header header)
+    {
+        if(header.signature is null || header.numberOfTracks == 0 || header.numberOfSides is 0 or > 2 ||
+           header.bitRate == 0)
+            return 0;
+
+        if(header.signature.SequenceEqual(_signature))
+        {
+            return header.formatRevision switch
+                   {
+                       REVISION_1 => 1,
+                       REVISION_2 => 2,
+                       _          => 0
+                   };
+        }
+
+        return header.signature.SequenceEqual(_signatureV3) && header.formatRevision == REVISION_1 ? 3 : 0;
+    }
+
+    /// <summary>Cell time in picoseconds of the argument of a version 3 bit rate opcode</summary>
+    static ulong OpcodeCellTime(byte divisor) => (divisor * 1_000_000_000_000UL + EMULATOR_CLOCK / 2) / EMULATOR_CLOCK;
+
+    /// <summary>
+    ///     The cells of a side of a version 3 track, read as HxC reads them: opcodes are bytes at a byte boundary whose
+    ///     first four cells are set. An index opcode puts an index pulse at the next cell, a bit rate one changes the
+    ///     cell time from the next cell, a skip one leaves out the first cells of the byte after it, and a random one is
+    ///     eight cells, or those a skip left, of weak bits, stored as no flux.
+    /// </summary>
+    /// <param name="side">Bytes of the side, first cell in the most significant bit</param>
+    /// <param name="headerCellTime">Cell time of the header's bit rate, in picoseconds</param>
+    /// <param name="bitLength">Cells of the track</param>
+    /// <param name="weak">Weak mask, <c>null</c> if the track has no random opcode</param>
+    /// <param name="index">Cells at which index pulses fall, <c>null</c> if the track has no index opcode</param>
+    /// <param name="runs">Cell time runs, <c>null</c> if the cell time does not change along the track</param>
+    /// <param name="nominalCellTime">Cell time of the track: of its first cells, or the header's</param>
+    /// <returns>The cells, most significant bit first</returns>
+    static byte[] DecodeOpcodes(byte[] side, ulong headerCellTime, out uint bitLength, out byte[] weak,
+                                out uint[] index, out BitstreamCellRun[] runs, out ulong nominalCellTime)
+    {
+        byte[]                 cells     = new byte[side.Length];
+        byte[]                 mask      = new byte[side.Length];
+        List<uint>             pulses    = [];
+        List<BitstreamCellRun> rates     = [];
+        bool                   anyWeak   = false;
+        uint                   length    = 0;
+        int                    skip      = 0;
+
+        void Append(int value, int count, bool random)
+        {
+            for(int b = count - 1; b >= 0; b--)
+            {
+                if((value >> b & 1) != 0) cells[length >> 3] |= (byte)(0x80 >> (int)(length & 7));
+
+                if(random) mask[length >> 3] |= (byte)(0x80 >> (int)(length & 7));
+
+                length++;
+            }
+        }
+
+        for(int i = 0; i < side.Length; i++)
+        {
+            byte b = side[i];
+
+            if((b & OPCODE_MASK) != OPCODE_MASK)
+            {
+                Append(b, 8 - skip, false);
+                skip = 0;
+
+                continue;
+            }
+
+            switch(b)
+            {
+                case SETINDEX_OPCODE:
+                    pulses.Add(length);
+
+                    break;
+                case SETBITRATE_OPCODE when i + 1 < side.Length:
+                    // A divisor of 0 is ignored, as HxC does
+                    if(side[++i] != 0)
+                    {
+                        // A change at the same cell replaces the one before
+                        if(rates.Count > 0 && rates[^1].FirstCell == length) rates.RemoveAt(rates.Count - 1);
+
+                        rates.Add(new BitstreamCellRun
+                        {
+                            FirstCell = length,
+                            CellTime  = OpcodeCellTime(side[i])
+                        });
+                    }
+
+                    break;
+                case SKIPBITS_OPCODE when i + 1 < side.Length:
+                    skip = side[++i] & 7;
+
+                    break;
+                case RAND_OPCODE:
+                    Append(0, 8 - skip, true);
+                    skip    = 0;
+                    anyWeak = true;
+
+                    break;
+
+                // NOP, and opcodes HxC does not know, do nothing
+            }
+        }
+
+        bitLength       = length;
+        weak            = anyWeak ? mask[..(int)((length + 7) / 8)] : null;
+        index           = pulses.Count > 0 ? pulses.Where(p => p < length).ToArray() : null;
+        nominalCellTime = rates.Count > 0 && rates[0].FirstCell == 0 ? rates[0].CellTime : headerCellTime;
+
+        if(index is { Length: 0 }) index = null;
+
+        // Runs only when the cell time changes along the track, consecutive ones of the same time merged
+        List<BitstreamCellRun> merged = [];
+
+        foreach(BitstreamCellRun run in rates.Where(r => r.FirstCell < length))
+        {
+            ulong current = merged.Count > 0 ? merged[^1].CellTime : nominalCellTime;
+
+            if(run.CellTime == current) continue;
+
+            if(merged.Count == 0 && run.FirstCell > 0)
+            {
+                merged.Add(new BitstreamCellRun
+                {
+                    FirstCell = 0,
+                    CellTime  = nominalCellTime
+                });
+            }
+
+            merged.Add(run);
+        }
+
+        runs = merged.Count > 0 ? merged.ToArray() : null;
+
+        return cells[..(int)((length + 7) / 8)];
+    }
 
     /// <summary>Reverses the bit order of every byte: HFE stores the first cell in the least significant bit.</summary>
     static void ReverseBits(byte[] buffer)
@@ -268,7 +413,7 @@ public sealed partial class HFE
                       "{{\"format\":\"HFE\",\"version\":{0},\"bitRate\":{1},\"rpm\":{2},\"interfaceMode\":{3}," +
                       "\"trackEncoding\":{4},\"singleStep\":{5},\"writeAllowed\":{6},\"header\":\"{7}\"," +
                       "\"firstTrackBlock\":{8}{9}}}",
-                      header.formatRevision + 1,
+                      HeaderVersion(header),
                       header.bitRate,
                       header.rpm,
                       (byte)header.interfaceMode,
@@ -318,7 +463,7 @@ public sealed partial class HFE
             if(root.TryGetProperty("firstTrackBlock", out JsonElement first) && first.TryGetUInt16(out ushort block))
                 firstTrackBlock = block;
 
-            return header.signature.SequenceEqual(_signature) && header.formatRevision == REVISION_1 ? header : null;
+            return HeaderVersion(header) != 0 ? header : null;
         }
         catch(JsonException)
         {

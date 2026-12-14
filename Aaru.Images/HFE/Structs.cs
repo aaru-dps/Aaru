@@ -51,10 +51,10 @@ public sealed partial class HFE
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     struct Header
     {
-        /// <summary>"HXCPICFE"</summary>
+        /// <summary>"HXCPICFE", or "HXCHFEV3" for version 3</summary>
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 8)]
         public byte[] signature;
-        /// <summary>0 for version 1</summary>
+        /// <summary>0 for versions 1 and 3, 1 for version 2</summary>
         public byte formatRevision;
         public byte numberOfTracks;
         public byte numberOfSides;
@@ -103,6 +103,12 @@ public sealed partial class HFE
     {
         public BitstreamInfo Info;
         public byte[]        Bits;
+        /// <summary>Weak mask, one bit per cell, <c>null</c> if the track has no weak cells</summary>
+        public byte[] Weak;
+        /// <summary>Cells at which index pulses fall, <c>null</c> for one at the first cell</summary>
+        public uint[] Index;
+        /// <summary>Cell time runs, <c>null</c> if the cell time does not change along the track</summary>
+        public BitstreamCellRun[] Runs;
         /// <summary>How the bitstream was made, kept to restore the header of an image it was imported from</summary>
         public string Provenance;
     }

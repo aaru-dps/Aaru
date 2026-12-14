@@ -43,8 +43,10 @@ public sealed partial class HFE
     const int BLOCK_SIZE = 512;
     /// <summary>Bytes of one side in each block of a track</summary>
     const int SIDE_CHUNK = 256;
-    /// <summary>Format revision of version 1</summary>
+    /// <summary>Format revision of version 1, and of version 3 under its own signature</summary>
     const byte REVISION_1 = 0;
+    /// <summary>Format revision of version 2, HxC's "HFE Rev 2": the layout of version 1 under the same signature</summary>
+    const byte REVISION_2 = 1;
     /// <summary>
     ///     Most bytes of one side of a track: the track length is 16 bits and counts both sides, and HxC's writer
     ///     limits each side to this
@@ -53,5 +55,28 @@ public sealed partial class HFE
     /// <summary>Cell time in picoseconds for a bit rate of 1 kbit/s: cells run at twice the bit rate</summary>
     const ulong PICOSECONDS_PER_KBPS_CELL = 500_000_000;
 
-    static readonly byte[] _signature = "HXCPICFE"u8.ToArray();
+    /// <summary>
+    ///     Clock of HxC's floppy emulator, in Hz: the argument of a version 3 bit rate opcode divides it into the
+    ///     cells of a track
+    /// </summary>
+    const ulong EMULATOR_CLOCK = 36_000_000;
+
+    /// <summary>
+    ///     Version 3 opcodes, in the order of the cells (bits reversed from the file): a byte whose first four cells are
+    ///     all set, which no valid FM or MFM byte at a byte boundary of the track starts with
+    /// </summary>
+    const byte OPCODE_MASK = 0xF0;
+    /// <summary>Does nothing; pads tracks</summary>
+    const byte NOP_OPCODE = 0xF0;
+    /// <summary>The index pulse starts at the next cell</summary>
+    const byte SETINDEX_OPCODE = 0xF1;
+    /// <summary>The next byte divides <see cref="EMULATOR_CLOCK" /> into the cells that follow</summary>
+    const byte SETBITRATE_OPCODE = 0xF2;
+    /// <summary>The next byte, 1 to 7, is how many of the first cells of the byte after it are left out</summary>
+    const byte SKIPBITS_OPCODE = 0xF3;
+    /// <summary>Eight cells, or those a skip leaves, of random flux: weak bits</summary>
+    const byte RAND_OPCODE = 0xF4;
+
+    static readonly byte[] _signature   = "HXCPICFE"u8.ToArray();
+    static readonly byte[] _signatureV3 = "HXCHFEV3"u8.ToArray();
 }
