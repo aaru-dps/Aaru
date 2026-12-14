@@ -85,6 +85,13 @@ public sealed partial class D86F
     /// <summary>A side of a track as the file stores it, before 48 tpi disks are told apart</summary>
     struct Stored
     {
+        /// <summary>Offset of the side in the file</summary>
+        public uint               Offset;
+        /// <summary>
+        ///     Bytes of cells the file has room for before the next side, fewer than 86Box reads if another tool
+        ///     wrote it
+        /// </summary>
+        public int                Room;
         public ushort             Flags;
         public int?               Extra;
         public uint               Index;

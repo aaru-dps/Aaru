@@ -226,9 +226,9 @@ public sealed partial class D86F
 
         int    entries = TABLE_ENTRIES / 2 * sides;
         byte[] table   = new byte[entries * 4];
-        long   offset  = HEADER_SIZE + table.Length;
 
-        _writingStream.Seek(offset, SeekOrigin.Begin);
+        // Every record with its entry, in the order of the image the bitstreams were read from, else of the entries
+        List<(int entry, byte[] record, long order)> records = [];
 
         for(int position = 0; position < positions; position++)
         {
@@ -236,17 +236,35 @@ public sealed partial class D86F
             {
                 ushort number = (ushort)(thick is null ? position : position / 2);
                 bool   odd    = thick is not null && position % 2 == 1;
+                int    entry  = position * sides + h;
 
                 if(!_tracks.TryGetValue(((uint)h, number), out Track track)) continue;
 
+                FromProvenance(track.Provenance, out _, out _, out _, out _, out uint? offset, out uint? pairOffset,
+                               out _, out _);
+
+                // An image read has the odd tracks it had
+                if(odd && imported && pairOffset is null) continue;
+
+                long order = imported ? (odd ? pairOffset : offset) ?? long.MaxValue : entry;
+
                 byte[] record = odd && thick == "blank"
                                     ? BlankRecord(effective)
-                                    : TrackRecord(track, trackFlags[((uint)h, number)], effective);
+                                    : TrackRecord(track, trackFlags[((uint)h, number)], effective, imported);
 
-                BitConverter.GetBytes((uint)offset).CopyTo(table, (position * sides + h) * 4);
-                _writingStream.Write(record, 0, record.Length);
-                offset += record.Length;
+                records.Add((entry, record, order));
             }
+        }
+
+        long written = HEADER_SIZE + table.Length;
+
+        _writingStream.Seek(written, SeekOrigin.Begin);
+
+        foreach((int entry, byte[] record, long _) in records.OrderBy(static r => r.order).ThenBy(static r => r.entry))
+        {
+            BitConverter.GetBytes((uint)written).CopyTo(table, entry * 4);
+            _writingStream.Write(record, 0, record.Length);
+            written += record.Length;
         }
 
         _header = new Header
@@ -259,7 +277,7 @@ public sealed partial class D86F
         _writingStream.Seek(0, SeekOrigin.Begin);
         _writingStream.Write(Marshal.StructureToByteArrayLittleEndian(_header), 0, HEADER_SIZE);
         _writingStream.Write(table, 0, table.Length);
-        _writingStream.SetLength(offset);
+        _writingStream.SetLength(written);
         _writingStream.Flush();
         _writingStream.Close();
 
@@ -288,7 +306,8 @@ public sealed partial class D86F
     static ushort TrackFlagsFor(Track track)
     {
         TrackEncoding encoding = ToTrackEncoding(track.Info.Encoding);
-        bool read = FromProvenance(track.Provenance, out _, out DiskFlags original, out ushort flags, out _);
+        bool read = FromProvenance(track.Provenance, out _, out DiskFlags original, out ushort flags, out _, out _,
+                                   out _, out _, out _);
 
         if(read && ToFloppyEncoding(EncodingOf(flags), original) == track.Info.Encoding) encoding = EncodingOf(flags);
 
@@ -336,7 +355,8 @@ public sealed partial class D86F
 
         foreach(Track track in _tracks.Values)
         {
-            if(!FromProvenance(track.Provenance, out ushort v, out DiskFlags f, out _, out string t))
+            if(!FromProvenance(track.Provenance, out ushort v, out DiskFlags f, out _, out string t, out _, out _,
+                               out _, out _))
             {
                 same = false;
 
@@ -407,7 +427,14 @@ public sealed partial class D86F
     static uint BaseRate(Track track) => (uint)Math.Round(PICOSECONDS_PER_SECOND / track.Info.NominalCellTime);
 
     /// <summary>A side of a track as the file stores it</summary>
-    static byte[] TrackRecord(Track track, ushort trackFlags, DiskFlags effective)
+    /// <param name="track">Bitstream</param>
+    /// <param name="trackFlags">Flags of the track</param>
+    /// <param name="effective">Flags of the disk, as its version means them</param>
+    /// <param name="imported">
+    ///     Whether the bitstreams were read from this image: the cells past the track's length and the room the
+    ///     track had are restored
+    /// </param>
+    static byte[] TrackRecord(Track track, ushort trackFlags, DiskFlags effective, bool imported)
     {
         uint baseRate = BaseRate(track);
 
@@ -416,6 +443,15 @@ public sealed partial class D86F
                         : (int)(track.Info.BitLength - NominalCells(trackFlags, effective, baseRate));
 
         int arrayBytes = ArrayBytes(effective, extra);
+
+        byte[] tail = null;
+
+        if(imported)
+        {
+            FromProvenance(track.Provenance, out _, out _, out _, out _, out _, out _, out tail, out int? room);
+
+            if(room >= track.Bits.Length && room < arrayBytes) arrayBytes = room.Value;
+        }
 
         using MemoryStream record = new();
         record.Write(BitConverter.GetBytes(trackFlags));
@@ -426,6 +462,18 @@ public sealed partial class D86F
 
         byte[] cells = new byte[arrayBytes];
         Array.Copy(track.Bits, cells, Math.Min(track.Bits.Length, arrayBytes));
+
+        // What the cells held past the length, as the image it was read from had it
+        if(tail is not null)
+        {
+            int  first = (int)(track.Info.BitLength / 8);
+            byte keep  = (byte)(0xFF << (int)(8 - track.Info.BitLength % 8));
+
+            for(int i = 0; i < tail.Length && first + i < arrayBytes; i++)
+                cells[first + i] = i == 0 && track.Info.BitLength % 8 != 0
+                                       ? (byte)(cells[first] & keep | tail[0] & ~keep)
+                                       : tail[i];
+        }
 
         if(effective.HasFlag(DiskFlags.ReverseEndianness)) SwapPairs(cells);
 

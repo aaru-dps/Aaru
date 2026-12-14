@@ -221,18 +221,26 @@ public sealed partial class D86F
 
     /// <summary>
     ///     The provenance of a bitstream read: the format, its version, the disk's and the track's flags, the track's
-    ///     cell count and how a 48 tpi disk was stored, as a JSON object. Writing an 86F image from it restores them.
+    ///     cell count, how a 48 tpi disk was stored and where the side, and the odd track of the 96 tpi drive paired
+    ///     with it, were in the file, as a JSON object. Writing an 86F image from it restores them.
     /// </summary>
-    static string MakeProvenance(ushort version, DiskFlags flags, ushort trackFlags, int? extra, string thick) =>
+    static string MakeProvenance(ushort version, DiskFlags flags, ushort trackFlags, int? extra, string thick,
+                                 uint   offset,  uint?     pairOffset, string tail, int? room) =>
         string.Format(CultureInfo.InvariantCulture,
                       "{{\"format\":\"86F\",\"version\":\"{0}.{1:00}\",\"diskFlags\":{2},\"trackFlags\":{3}" +
-                      "{4}{5}}}",
+                      "{4}{5},\"offset\":{6}{7}{8}{9}}}",
                       version >> 8,
                       version & 0xFF,
                       (ushort)flags,
                       trackFlags,
                       extra is null ? "" : string.Format(CultureInfo.InvariantCulture, ",\"extraBitCells\":{0}", extra),
-                      thick is null ? "" : $",\"thick\":\"{thick}\"");
+                      thick is null ? "" : $",\"thick\":\"{thick}\"",
+                      offset,
+                      pairOffset is null
+                          ? ""
+                          : string.Format(CultureInfo.InvariantCulture, ",\"pairOffset\":{0}", pairOffset),
+                      tail is null ? "" : $",\"tail\":\"{tail}\"",
+                      room is null ? "" : string.Format(CultureInfo.InvariantCulture, ",\"room\":{0}", room));
 
     /// <summary>What a provenance string says of the 86F image a bitstream was read from, if it was</summary>
     /// <param name="provenance">Provenance string</param>
@@ -240,9 +248,18 @@ public sealed partial class D86F
     /// <param name="flags">Gets the disk's flags</param>
     /// <param name="trackFlags">Gets the track's flags</param>
     /// <param name="thick">Gets how a 48 tpi disk was stored, "doubled", "blank" or null</param>
+    /// <param name="offset">Gets where the side was in the file, null if not known</param>
+    /// <param name="pairOffset">Gets where the odd track paired with it was, null if there was none</param>
+    /// <param name="tail">Gets what the cells held past the side's length, from the byte with its last cell</param>
+    /// <param name="room">Gets the bytes of cells the side had room for, if fewer than 86Box reads</param>
     static bool FromProvenance(string     provenance, out ushort version, out DiskFlags flags, out ushort trackFlags,
-                               out string thick)
+                               out string thick,      out uint?  offset,  out uint?     pairOffset, out byte[] tail,
+                               out int?   room)
     {
+        offset     = null;
+        pairOffset = null;
+        tail       = null;
+        room       = null;
         version    = 0;
         flags      = DiskFlags.None;
         trackFlags = 0;
@@ -279,9 +296,25 @@ public sealed partial class D86F
             if(root.TryGetProperty("thick", out JsonElement layout) && layout.ValueKind == JsonValueKind.String)
                 thick = layout.GetString();
 
+            if(root.TryGetProperty("offset", out JsonElement at) && at.TryGetUInt32(out uint atValue))
+                offset = atValue;
+
+            if(root.TryGetProperty("pairOffset", out JsonElement pair) && pair.TryGetUInt32(out uint pairValue))
+                pairOffset = pairValue;
+
+            if(root.TryGetProperty("tail", out JsonElement bytes) && bytes.ValueKind == JsonValueKind.String)
+                tail = Convert.FromHexString(bytes.GetString() ?? "");
+
+            if(root.TryGetProperty("room", out JsonElement space) && space.TryGetInt32(out int spaceValue))
+                room = spaceValue;
+
             return true;
         }
         catch(JsonException)
+        {
+            return false;
+        }
+        catch(FormatException)
         {
             return false;
         }

@@ -86,6 +86,13 @@ public sealed partial class D86F
         // Sides of each track of a 96 tpi drive
         Dictionary<int, Stored?[]> stored = [];
 
+        // Where each side ends: at the next one in the file, or at its end
+        uint[] starts = Enumerable.Range(0, entries)
+                                  .Select(e => BitConverter.ToUInt32(table, e * 4))
+                                  .Where(static o => o != 0)
+                                  .Order()
+                                  .ToArray();
+
         for(int e = 0; e < entries; e++)
         {
             uint offset = BitConverter.ToUInt32(table, e * 4);
@@ -99,7 +106,9 @@ public sealed partial class D86F
                 return ErrorNumber.InvalidArgument;
             }
 
-            Stored? side = ReadTrack(stream, offset, flags);
+            int     next = Array.BinarySearch(starts, offset) + 1;
+            long    end  = next < starts.Length ? starts[next] : stream.Length;
+            Stored? side = ReadTrack(stream, offset, end, flags);
 
             if(side is null)
             {
@@ -127,11 +136,15 @@ public sealed partial class D86F
 
             ushort number = (ushort)(thick is null ? position : position / 2);
 
+            stored.TryGetValue(position + 1, out Stored?[] pair);
+
             for(int h = 0; h < sides; h++)
             {
                 if(track[h] is not { } side) continue;
 
-                _tracks[((uint)h, number)] = MakeTrack(side, (uint)h, number, flags, thick);
+                uint? pairOffset = thick is null ? null : pair?[h]?.Offset;
+
+                _tracks[((uint)h, number)] = MakeTrack(side, (uint)h, number, flags, thick, pairOffset);
             }
         }
 
@@ -229,7 +242,7 @@ public sealed partial class D86F
     /// <summary>
     ///     Reads a side of a track as the file stores it, null if the file ends before its flags and index
     /// </summary>
-    static Stored? ReadTrack(Stream stream, uint offset, DiskFlags flags)
+    static Stored? ReadTrack(Stream stream, uint offset, long end, DiskFlags flags)
     {
         bool   hasExtra = flags.HasFlag(DiskFlags.ExtraBitCells);
         int    head     = hasExtra ? 10 : 6;
@@ -277,8 +290,12 @@ public sealed partial class D86F
 
         cells = Math.Clamp(cells, 0, (long)bits.Length * 8);
 
+        long room = (end - dataStart) / (surface is null ? 1 : 2);
+
         return new Stored
         {
+            Offset    = offset,
+            Room      = (int)Math.Clamp(room, 0, arrayBytes),
             Flags     = trackFlags,
             Extra     = extra,
             Index     = index,
@@ -424,8 +441,26 @@ public sealed partial class D86F
                                             a.Bits.AsSpan().SequenceEqual(b.Bits) &&
                                             (a.Surface ?? []).AsSpan().SequenceEqual(b.Surface ?? []);
 
+    /// <summary>
+    ///     What a side's cells hold past its length, up to the room it has, if anything is set there: the bytes from
+    ///     the one with its last cell, in hexadecimal. Kept to write the image back as it was.
+    /// </summary>
+    static string Tail(Stored side)
+    {
+        int first = (int)(side.BitLength / 8);
+        int end   = Math.Min(side.Room, side.Bits.Length);
+
+        if(first >= end) return null;
+
+        byte[] tail = side.Bits[first..end];
+
+        if(side.BitLength % 8 != 0) tail[0] &= (byte)(0xFF >> (int)(side.BitLength % 8));
+
+        return tail.All(static b => b == 0) ? null : Convert.ToHexString(side.Bits[first..end]);
+    }
+
     /// <summary>A side as a bitstream</summary>
-    Track MakeTrack(Stored side, uint head, ushort track, DiskFlags flags, string thick)
+    Track MakeTrack(Stored side, uint head, ushort track, DiskFlags flags, string thick, uint? pairOffset)
     {
         TrackEncoding encoding = EncodingOf(side.Flags);
         int           length   = (int)((side.BitLength + 7) / 8);
@@ -472,7 +507,10 @@ public sealed partial class D86F
             Weak       = weak,
             Index      = side.BitLength == 0 ? 0 : side.Index % side.BitLength,
             CellTimes  = side.CellTimes,
-            Provenance = MakeProvenance(_header.version, _header.flags, side.Flags, side.Extra, thick)
+            Provenance = MakeProvenance(_header.version, _header.flags, side.Flags, side.Extra, thick, side.Offset,
+                                        pairOffset, Tail(side), side.Room < ArrayBytes(flags, side.Extra ?? 0)
+                                                                    ? side.Room
+                                                                    : null)
         };
     }
 }
