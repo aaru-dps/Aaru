@@ -32,6 +32,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
@@ -176,6 +177,7 @@ partial class Dump
             return;
         }
 
+        TimeSpan probing = _totalStopwatch.Elapsed;
         _dumpStopwatch.Restart();
 
         // A drive behind a board can not say what it is: only the user can
@@ -217,7 +219,54 @@ partial class Dump
 
         RemoveCopiedForward(closed);
 
-        if(FloppyDecodeAsked && !_aborted) DecodeFloppy();
+        Stopwatch decoding = new();
+
+        if(FloppyDecodeAsked && !_aborted)
+        {
+            decoding.Start();
+            DecodeFloppy();
+            decoding.Stop();
+        }
+
+        ReportFloppyDump(probing, decoding.Elapsed);
+    }
+
+    /// <summary>Tracks dumped that hold nothing recorded</summary>
+    int _unformattedTracks;
+
+    /// <summary>Sectors of the tracks dumped: read right, seen, weak and not read</summary>
+    (int read, int seen, int weak, int unread) _sectorsDumped;
+
+    /// <summary>Tells how the dump went, as the other dumpers do: its times, the tracks and the sectors</summary>
+    void ReportFloppyDump(TimeSpan probing, TimeSpan decoding)
+    {
+        UpdateStatus?.Invoke(string.Format(_aborted
+                                               ? Localization.Core.Dump_aborted_after_0
+                                               : Localization.Core.Dump_finished_in_0,
+                                           _dumpStopwatch.Elapsed.Humanize(minUnit: TimeUnit.Second)));
+
+        UpdateStatus?.Invoke(string.Format(Localization.Core.Closed_in_0,
+                                           _imageCloseStopwatch.Elapsed.Humanize(minUnit: TimeUnit.Second)));
+
+        if(decoding > TimeSpan.Zero)
+        {
+            UpdateStatus?.Invoke(string.Format(Localization.Core.Decoded_in_0_WithMarkup,
+                                               decoding.Humanize(minUnit: TimeUnit.Second)));
+        }
+
+        UpdateStatus?.Invoke(string.Format(Localization.Core.Floppy_0_tracks_dumped_1_unformatted_2_not_read_WithMarkup,
+                                           _dumpedTracks.Count, _unformattedTracks, _floppyFailed.Count));
+
+        UpdateStatus?.Invoke(string.Format(Localization.Core.Floppy_sectors_0_of_1_read_2_weak_3_not_read_WithMarkup,
+                                           _sectorsDumped.read, _sectorsDumped.seen, _sectorsDumped.weak,
+                                           _sectorsDumped.unread));
+
+        UpdateStatus?.Invoke(string.Format(Localization.Core.Took_0_1_probing_2_dumping_3_closing_4_decoding_WithMarkup,
+                                           _totalStopwatch.Elapsed.Humanize(minUnit: TimeUnit.Second),
+                                           probing.Humanize(minUnit: TimeUnit.Second),
+                                           _dumpStopwatch.Elapsed.Humanize(minUnit: TimeUnit.Second),
+                                           _imageCloseStopwatch.Elapsed.Humanize(minUnit: TimeUnit.Second),
+                                           decoding.Humanize(minUnit: TimeUnit.Second)));
     }
 
     /// <summary>Sector layouts of the tracks written, decoded as they are dumped, for the media type</summary>
@@ -767,6 +816,14 @@ partial class Dump
 
         foreach(string line in FloppyTrackLine.Lines(track, head, _lastJudged, revolutions, captures.Count))
             UpdateStatus?.Invoke(line);
+
+        if(_lastJudged.Signal.Content == TrackContent.NoRecordedData) _unformattedTracks++;
+
+        FloppyTrackLine.TrackSectors sectors = FloppyTrackLine.Count(_lastJudged);
+
+        _sectorsDumped = (_sectorsDumped.read   + sectors.Read.Count, _sectorsDumped.seen + sectors.Seen,
+                          _sectorsDumped.weak   + sectors.Weak.Count,
+                          _sectorsDumped.unread + sectors.Unread.Length);
 
         _lastJudged = null;
     }

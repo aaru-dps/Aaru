@@ -4256,6 +4256,18 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Floppy_0_1_flux_transitions_rev_unstable_WithMarkup" xml:space="preserve">
         <value>[olive][violet]{0}[/]–[violet]{1}[/] Flusswechsel/Umdrehung (instabil zwischen Umdrehungen)[/]</value>
     </data>
+    <data name="Floppy_0_tracks_dumped_1_unformatted_2_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1][teal]{0}[/] Spuren gesichert, davon [teal]{1}[/] unformatiert; [teal]{2}[/] konnten nicht gelesen werden.[/]</value>
+    </data>
+    <data name="Floppy_sectors_0_of_1_read_2_weak_3_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sektoren: [lime]{0}[/] von [lime]{1}[/] richtig gelesen, [lime]{2}[/] schwach, [lime]{3}[/] nicht gelesen.[/]</value>
+    </data>
+    <data name="Decoded_in_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Dekodiert in [aqua]{0}[/].[/]</value>
+    </data>
+    <data name="Took_0_1_probing_2_dumping_3_closing_4_decoding_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Insgesamt [aqua]{0}[/] ([aqua]{1}[/] Prüfen, [aqua]{2}[/] Sichern, [aqua]{3}[/] Schließen, [aqua]{4}[/] Dekodieren).[/]</value>
+    </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/]: [teal]{2}[/] Sektoren nicht gelesen, sie wird erneut gelesen (Versuch [teal]{3}[/]).[/]</value>
     </data>

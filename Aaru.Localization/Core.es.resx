@@ -4097,6 +4097,18 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Floppy_0_1_flux_transitions_rev_unstable_WithMarkup" xml:space="preserve">
         <value>[olive][violet]{0}[/]–[violet]{1}[/] transiciones de flujo/rev (inestable entre revoluciones)[/]</value>
     </data>
+    <data name="Floppy_0_tracks_dumped_1_unformatted_2_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1][teal]{0}[/] pistas volcadas, [teal]{1}[/] de ellas sin formato; [teal]{2}[/] no se pudieron leer.[/]</value>
+    </data>
+    <data name="Floppy_sectors_0_of_1_read_2_weak_3_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sectores: [lime]{0}[/] de [lime]{1}[/] leídos bien, [lime]{2}[/] débiles, [lime]{3}[/] sin leer.[/]</value>
+    </data>
+    <data name="Decoded_in_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Decodificado en [aqua]{0}[/].[/]</value>
+    </data>
+    <data name="Took_0_1_probing_2_dumping_3_closing_4_decoding_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Tardó un total de [aqua]{0}[/] ([aqua]{1}[/] sondeando, [aqua]{2}[/] volcando, [aqua]{3}[/] cerrando, [aqua]{4}[/] decodificando).[/]</value>
+    </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]Pista [teal]{0}[/] de la cabeza [teal]{1}[/]: [teal]{2}[/] sectores sin leer, se vuelve a leer (intento [teal]{3}[/]).[/]</value>
     </data>

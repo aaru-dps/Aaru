@@ -4256,6 +4256,18 @@
     <data name="Floppy_0_1_flux_transitions_rev_unstable_WithMarkup" xml:space="preserve">
         <value>[olive][violet]{0}[/]–[violet]{1}[/] 磁束反転/回転 (回転ごとに不安定)[/]</value>
     </data>
+    <data name="Floppy_0_tracks_dumped_1_unformatted_2_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1][teal]{0}[/] トラックをダンプしました (うち未フォーマット [teal]{1}[/])。[teal]{2}[/] トラックは読めませんでした。[/]</value>
+    </data>
+    <data name="Floppy_sectors_0_of_1_read_2_weak_3_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]セクター: [lime]{1}[/] 中 [lime]{0}[/] 正常に読み取り、弱い [lime]{2}[/]、未読 [lime]{3}[/]。[/]</value>
+    </data>
+    <data name="Decoded_in_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1][aqua]{0}[/] でデコードしました。[/]</value>
+    </data>
+    <data name="Took_0_1_probing_2_dumping_3_closing_4_decoding_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]合計 [aqua]{0}[/] かかりました (調査 [aqua]{1}[/]、ダンプ [aqua]{2}[/]、クローズ [aqua]{3}[/]、デコード [aqua]{4}[/])。[/]</value>
+    </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]ヘッド [teal]{1}[/] のトラック [teal]{0}[/]: [teal]{2}[/] セクタが読み取れないため再読み取りします (試行 [teal]{3}[/])。[/]</value>
     </data>

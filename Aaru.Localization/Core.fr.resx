@@ -4256,6 +4256,18 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Floppy_0_1_flux_transitions_rev_unstable_WithMarkup" xml:space="preserve">
         <value>[olive][violet]{0}[/]–[violet]{1}[/] transitions de flux/tour (instable d'un tour à l'autre)[/]</value>
     </data>
+    <data name="Floppy_0_tracks_dumped_1_unformatted_2_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1][teal]{0}[/] pistes copiées, dont [teal]{1}[/] non formatées ; [teal]{2}[/] n'ont pas pu être lues.[/]</value>
+    </data>
+    <data name="Floppy_sectors_0_of_1_read_2_weak_3_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Secteurs : [lime]{0}[/] sur [lime]{1}[/] lus correctement, [lime]{2}[/] faibles, [lime]{3}[/] non lus.[/]</value>
+    </data>
+    <data name="Decoded_in_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Décodé en [aqua]{0}[/].[/]</value>
+    </data>
+    <data name="Took_0_1_probing_2_dumping_3_closing_4_decoding_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Durée totale de [aqua]{0}[/] ([aqua]{1}[/] d'analyse, [aqua]{2}[/] de copie, [aqua]{3}[/] de fermeture, [aqua]{4}[/] de décodage).[/]</value>
+    </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]Piste [teal]{0}[/] de la tête [teal]{1}[/] : [teal]{2}[/] secteurs non lus, nouvelle lecture (essai [teal]{3}[/]).[/]</value>
     </data>

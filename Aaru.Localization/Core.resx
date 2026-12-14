@@ -4256,6 +4256,18 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Floppy_0_1_flux_transitions_rev_unstable_WithMarkup" xml:space="preserve">
         <value>[olive][violet]{0}[/]–[violet]{1}[/] flux transitions/rev (unstable between revolutions)[/]</value>
     </data>
+    <data name="Floppy_0_tracks_dumped_1_unformatted_2_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1][teal]{0}[/] tracks dumped, [teal]{1}[/] of them unformatted; [teal]{2}[/] could not be read.[/]</value>
+    </data>
+    <data name="Floppy_sectors_0_of_1_read_2_weak_3_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sectors: [lime]{0}[/] of [lime]{1}[/] read right, [lime]{2}[/] weak, [lime]{3}[/] not read.[/]</value>
+    </data>
+    <data name="Decoded_in_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Decoded in [aqua]{0}[/].[/]</value>
+    </data>
+    <data name="Took_0_1_probing_2_dumping_3_closing_4_decoding_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Took a total of [aqua]{0}[/] ([aqua]{1}[/] probing, [aqua]{2}[/] dumping, [aqua]{3}[/] closing, [aqua]{4}[/] decoding).[/]</value>
+    </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]Track [teal]{0}[/] of head [teal]{1}[/]: [teal]{2}[/] sectors not read, reading it again (try [teal]{3}[/]).[/]</value>
     </data>
