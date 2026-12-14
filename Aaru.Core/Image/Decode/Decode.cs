@@ -669,7 +669,7 @@ public sealed class Decode
             return ErrorNumber.WriteError;
         }
 
-        UpdateStatus?.Invoke(UI.Decode_writing_sectors);
+        UpdateStatus?.Invoke(UI.Decode_writing_sectors_WithMarkup);
         InitProgress?.Invoke();
 
         for(int i = 0; i < tracks.Count && !_aborted; i++)
@@ -770,7 +770,7 @@ public sealed class Decode
     /// <summary>Writes the bitstream of every track that has one</summary>
     ErrorNumber WriteBitstreams(IWritableBitstreamImage output, List<Decoded> tracks)
     {
-        UpdateStatus?.Invoke(UI.Decode_writing_bitstreams);
+        UpdateStatus?.Invoke(UI.Decode_writing_bitstreams_WithMarkup);
         InitProgress?.Invoke();
 
         for(int i = 0; i < tracks.Count && !_aborted; i++)
@@ -803,7 +803,7 @@ public sealed class Decode
         if(input.GetAllBitstreams(out List<BitstreamInfo> bitstreams) != ErrorNumber.NoError || bitstreams is null)
             return ErrorNumber.NoError;
 
-        UpdateStatus?.Invoke(UI.Decode_writing_bitstreams);
+        UpdateStatus?.Invoke(UI.Decode_writing_bitstreams_WithMarkup);
         InitProgress?.Invoke();
 
         for(int i = 0; i < bitstreams.Count && !_aborted; i++)
@@ -834,7 +834,7 @@ public sealed class Decode
         if(input.GetAllFluxCaptures(out List<FluxCapture> captures) != ErrorNumber.NoError || captures is null)
             return ErrorNumber.NoError;
 
-        UpdateStatus?.Invoke(UI.Decode_writing_flux);
+        UpdateStatus?.Invoke(UI.Decode_writing_flux_WithMarkup);
         InitProgress?.Invoke();
 
         for(int i = 0; i < captures.Count && !_aborted; i++)

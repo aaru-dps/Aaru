@@ -6780,14 +6780,14 @@ Möchten Sie fortfahren?</value>
     <data name="Decoding_track_0_of_head_1" xml:space="preserve">
         <value>Dekodiere Spur {0} von Kopf {1}</value>
     </data>
-    <data name="Decode_writing_sectors" xml:space="preserve">
-        <value>Schreibe Sektoren...</value>
+    <data name="Decode_writing_sectors_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Schreibe Sektoren...[/]</value>
     </data>
-    <data name="Decode_writing_bitstreams" xml:space="preserve">
-        <value>Schreibe Bitströme...</value>
+    <data name="Decode_writing_bitstreams_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Schreibe Bitströme...[/]</value>
     </data>
-    <data name="Decode_writing_flux" xml:space="preserve">
-        <value>Schreibe Flussaufnahmen...</value>
+    <data name="Decode_writing_flux_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Schreibe Flussaufnahmen...[/]</value>
     </data>
     <data name="Image_Decode_Flux_Command_Description" xml:space="preserve">
         <value>Dekodiert die Flussaufnahmen oder Bitströme eines Images in Bitströme, Sektoren oder beides.</value>

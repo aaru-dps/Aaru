@@ -6782,14 +6782,14 @@ Voulez-vous continuer ?</value>
     <data name="Decoding_track_0_of_head_1" xml:space="preserve">
         <value>Décodage de la piste {0} de la tête {1}</value>
     </data>
-    <data name="Decode_writing_sectors" xml:space="preserve">
-        <value>Écriture des secteurs...</value>
+    <data name="Decode_writing_sectors_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Écriture des secteurs...[/]</value>
     </data>
-    <data name="Decode_writing_bitstreams" xml:space="preserve">
-        <value>Écriture des trains de bits...</value>
+    <data name="Decode_writing_bitstreams_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Écriture des trains de bits...[/]</value>
     </data>
-    <data name="Decode_writing_flux" xml:space="preserve">
-        <value>Écriture des captures de flux...</value>
+    <data name="Decode_writing_flux_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Écriture des captures de flux...[/]</value>
     </data>
     <data name="Image_Decode_Flux_Command_Description" xml:space="preserve">
         <value>Décode les captures de flux ou les trains de bits d'une image en trains de bits, en secteurs ou les deux.</value>

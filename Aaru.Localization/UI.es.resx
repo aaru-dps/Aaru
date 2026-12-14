@@ -6695,14 +6695,14 @@ Probadores:
     <data name="Decoding_track_0_of_head_1" xml:space="preserve">
         <value>Decodificando la pista {0} de la cabeza {1}</value>
     </data>
-    <data name="Decode_writing_sectors" xml:space="preserve">
-        <value>Escribiendo sectores...</value>
+    <data name="Decode_writing_sectors_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Escribiendo sectores...[/]</value>
     </data>
-    <data name="Decode_writing_bitstreams" xml:space="preserve">
-        <value>Escribiendo flujos de bits...</value>
+    <data name="Decode_writing_bitstreams_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Escribiendo flujos de bits...[/]</value>
     </data>
-    <data name="Decode_writing_flux" xml:space="preserve">
-        <value>Escribiendo capturas de flujo...</value>
+    <data name="Decode_writing_flux_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Escribiendo capturas de flujo...[/]</value>
     </data>
     <data name="Image_Decode_Flux_Command_Description" xml:space="preserve">
         <value>Decodifica las capturas de flujo o los flujos de bits de una imagen en flujos de bits, sectores o ambos.</value>

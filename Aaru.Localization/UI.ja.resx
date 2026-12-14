@@ -6772,14 +6772,14 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Decoding_track_0_of_head_1" xml:space="preserve">
         <value>ヘッド {1} のトラック {0} をデコードしています</value>
     </data>
-    <data name="Decode_writing_sectors" xml:space="preserve">
-        <value>セクタを書き込んでいます...</value>
+    <data name="Decode_writing_sectors_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]セクタを書き込んでいます...[/]</value>
     </data>
-    <data name="Decode_writing_bitstreams" xml:space="preserve">
-        <value>ビットストリームを書き込んでいます...</value>
+    <data name="Decode_writing_bitstreams_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ビットストリームを書き込んでいます...[/]</value>
     </data>
-    <data name="Decode_writing_flux" xml:space="preserve">
-        <value>フラックスキャプチャを書き込んでいます...</value>
+    <data name="Decode_writing_flux_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]フラックスキャプチャを書き込んでいます...[/]</value>
     </data>
     <data name="Image_Decode_Flux_Command_Description" xml:space="preserve">
         <value>イメージのフラックスキャプチャまたはビットストリームを、ビットストリーム、セクタ、またはその両方にデコードします。</value>

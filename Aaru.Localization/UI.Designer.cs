@@ -13584,21 +13584,21 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Decode_writing_sectors {
+        public static string Decode_writing_sectors_WithMarkup {
             get {
-                return ResourceManager.GetString("Decode_writing_sectors", resourceCulture);
+                return ResourceManager.GetString("Decode_writing_sectors_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Decode_writing_bitstreams {
+        public static string Decode_writing_bitstreams_WithMarkup {
             get {
-                return ResourceManager.GetString("Decode_writing_bitstreams", resourceCulture);
+                return ResourceManager.GetString("Decode_writing_bitstreams_WithMarkup", resourceCulture);
             }
         }
         
-        public static string Decode_writing_flux {
+        public static string Decode_writing_flux_WithMarkup {
             get {
-                return ResourceManager.GetString("Decode_writing_flux", resourceCulture);
+                return ResourceManager.GetString("Decode_writing_flux_WithMarkup", resourceCulture);
             }
         }
         
