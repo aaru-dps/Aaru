@@ -763,10 +763,6 @@ public static class TrackRecovery
             (Attempt attempt, RecoverableField field) chosen = passed.MaxBy(Confirmations);
             int confirmed = Confirmations(chosen);
 
-            // An 8-bit check passes one wrong field in 256: a read is taken only when another revolution confirms it
-            // (calibration of 2026-12-13: 1% of the reads passing one were wrong)
-            if(confirmed == 0 && decoder.Strength == CheckStrength.Bits8) continue;
-
             // Unconfirmed, it may be wrong as often as the check lets a wrong field pass, once per revolution that read
             // it otherwise (calibration of 2026-12-13: 4 of 220,685 passing CRC-16 reads were wrong, on tracks where
             // the other reads failed)
@@ -775,7 +771,14 @@ public static class TrackRecovery
                                    .Distinct()
                                    .Count(r => passed.All(p => p.attempt.Revolution != r));
 
-            double risk = confirmed > 0 ? 0 : Math.Min(1, pass * disagreeing);
+            // An 8-bit check passes one wrong field in 256: when another revolution read the field otherwise, a read
+            // is taken only if a third confirms it (calibration of 2026-12-13: 1% of the reads passing one were wrong,
+            // on tracks where the other reads failed). Read on one revolution only, as captures of a single turn do,
+            // nothing contradicts it, and it is taken with the check's own chance of being wrong.
+            if(confirmed == 0 && decoder.Strength == CheckStrength.Bits8 && disagreeing > 0) continue;
+
+            double risk = confirmed > 0 ? 0 :
+                          decoder.Strength == CheckStrength.Bits8 ? pass : Math.Min(1, pass * disagreeing);
 
             fields[field.Key] = new RecoveredField(chosen.field, chosen.field.Bytes, RecoveryMethod.Direct, risk,
                                                    chosen.attempt.Revolution, chosen.attempt.Tier);

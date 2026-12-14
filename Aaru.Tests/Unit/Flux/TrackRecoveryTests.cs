@@ -293,8 +293,9 @@ public class TrackRecoveryTests
 
     /// <summary>
     ///     A field read as it is, its check passing, is right but for the chance the check lets a wrong one pass: none
-    ///     when another revolution reads it the same. An 8-bit check lets one in 256 pass, so its fields are taken only
-    ///     when another revolution confirms them.
+    ///     when another revolution reads it the same. An 8-bit check lets one in 256 pass: read on a single revolution,
+    ///     where nothing contradicts them, its fields are taken with that chance of being wrong, and with none once
+    ///     another revolution confirms them.
     /// </summary>
     [Test]
     public void Fields_read_as_they_are_are_confirmed_by_other_revolutions()
@@ -313,11 +314,15 @@ public class TrackRecoveryTests
 
         IRecoverableDecoder[] eightBit = [new EightBitDecoder()];
 
-        TrackRecovery.Recover([once], eightBit, new RecoveryOptions()).Fields.Should().BeEmpty();
+        TrackRecoveryResult single = TrackRecovery.Recover([once], eightBit, new RecoveryOptions());
 
-        TrackRecovery.Recover([once, twice], eightBit, new RecoveryOptions())
-                     .Fields.Keys.Should()
-                     .BeEquivalentTo(crc.Fields.Keys);
+        single.Fields.Keys.Should().BeEquivalentTo(crc.Fields.Keys);
+        single.Fields.Values.Should().OnlyContain(static f => f.Risk > 0 && f.Risk < 0.01);
+
+        TrackRecoveryResult confirmed = TrackRecovery.Recover([once, twice], eightBit, new RecoveryOptions());
+
+        confirmed.Fields.Keys.Should().BeEquivalentTo(crc.Fields.Keys);
+        confirmed.Fields.Values.Should().OnlyContain(static f => f.Risk == 0);
     }
 
     /// <summary>
