@@ -21,7 +21,7 @@ The repository is organized into multiple modules:
 | `Aaru.Archives/` | Archive format support (AMG, Arc, Ha, Stfs, Symbian, Zoo) |
 | `Aaru.Checksums/` | Checksum, hashing, and error correction algorithms |
 | `Aaru.CommonTypes/` | Shared interfaces, structures, and enumerations |
-| `Aaru.Compression/` | Compression algorithm implementations |
+| `Aaru.Compression/` | Compression algorithms (managed wrappers that P/Invoke `Aaru.Compression.Native`) |
 | `Aaru.Console/` | Console abstraction for CLI/GUI output |
 | `Aaru.Core/` | Core functionality: dumping, conversion, filesystem operations |
 | `Aaru.Database/` | Database models and access |
@@ -170,16 +170,56 @@ public event ErrorMessageHandler StoppingErrorMessage;
 3. Include XML documentation for new public APIs
 4. Add tests for new functionality when possible
 5. Do not include copyrighted content in test files
-6. Keep commits focused and well-described
+6. Follow the commit guidelines below
+
+## Commit Guidelines
+
+These rules are mandatory for every commit.
+
+### Message format
+
+Commit messages use the form `[Section] Feature`:
+
+- **`[Section]`:** The area of the codebase the commit touches, in square brackets. Use the image format, filesystem,
+  partition scheme, archive format, or component name (e.g. `[AaruFormat]`, `[HFS+]`, `[GPT]`, `[Zoo]`), or the
+  module name when the change is not specific to one of those (e.g. `[Aaru.Compression]`, `[Aaru.Gui]`).
+- **`Feature`:** A short description of the single thing the commit does.
+
+```
+[AaruFormat] Add support for reading flux captures
+[HFS+] Fix extent overflow lookup for fragmented files
+[Aaru.Compression] Add P/Invoke binding for native LZH decoder
+```
+
+### Commit size
+
+- **Always commit in small steps, one per feature.** Each commit contains one self-contained logical change.
+- **Never create big blob commits.** Do not bundle several features, fixes, or unrelated files into a single commit.
+- If a task involves several features or sections, split it into several commits, each with its own `[Section]`.
+- Keep refactoring, formatting, and renames in separate commits from functional changes.
+- Commit as each step is completed instead of accumulating work and committing everything at the end.
 
 ## External Dependencies
 
 - Dependencies are managed via central package management (`Directory.Packages.props`)
 - Minimize external library usage - prefer .NET built-in functionality
-- Compression: Use `SharpCompress` library
+- Compression: Prefer a native implementation in `Aaru.Compression.Native` (see [Compression Algorithms](#compression-algorithms)); otherwise use the `SharpCompress` library
 - Mac Resource Forks: Use `Claunia.RsrcFork`
 - Encodings: Use `Claunia.Encoding` for legacy codepages
 - Property Lists: Use `plist-cil`
+
+## Compression Algorithms
+
+When adding or reimplementing a compression or decompression algorithm, the preferred approach is:
+
+1. **Implement the algorithm in the sister library `Aaru.Compression.Native`** (native code, maintained separately
+   from this solution).
+2. **P/Invoke it from `Aaru.Compression`**, which only holds the interop declarations and a thin managed wrapper
+   exposing the algorithm to the rest of the codebase.
+
+Do not write a new managed (C#) implementation of an algorithm in `Aaru.Compression` when it can be implemented in
+`Aaru.Compression.Native`. Other modules must consume compression through `Aaru.Compression`, never by P/Invoking
+the native library directly.
 
 ## Common Patterns
 
@@ -203,4 +243,3 @@ IWritableImage outputFormat = FindOutputFormat(PluginRegister.Singleton, format,
 - Use `Metadata` class for image metadata
 - Use `DumpHardware` for recording dump device information
 - Use `Resume` for dump session resumption data
-
