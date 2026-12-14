@@ -235,8 +235,8 @@ public sealed partial class Decode
                                                _recovery.RiskThreshold, RecoveryOptions.CALIBRATED_RISK_THRESHOLD));
         }
 
-        // From the flux if the input holds any, else from its bitstreams
-        List<Decoded> tracks = HasFlux() ? FromFlux((IFluxImage)_input) : FromBitstreams((IBitstreamImage)_input);
+        // From the flux of the tracks that have any, else from their bitstreams
+        List<Decoded> tracks = FromInput();
 
         if(_aborted) return ErrorNumber.NoError;
 
@@ -361,16 +361,39 @@ public sealed partial class Decode
     }
 
     /// <summary>
-    ///     Decodes every track of the input into sectors, from its flux captures if it holds any, else from its
+    ///     Decodes every track of the input into sectors, from its flux captures where it holds any, else from its
     ///     bitstreams, writing nothing
     /// </summary>
     /// <returns>The tracks decoded, empty if the input holds neither flux nor bitstreams</returns>
     public List<DecodedTrack> DecodeTracks()
     {
-        List<Decoded> tracks = HasFlux()       ? FromFlux((IFluxImage)_input) :
-                               HasBitstreams() ? FromBitstreams((IBitstreamImage)_input) : [];
+        return InMemory(FromInput());
+    }
 
-        return InMemory(tracks);
+    /// <summary>
+    ///     Decodes every track of the input: from its flux captures, and from its bitstreams the tracks that have no
+    ///     flux, as images that store some tracks as flux and others as bitstreams (WOZ 2.1, MOOF) do
+    /// </summary>
+    List<Decoded> FromInput()
+    {
+        if(!HasFlux()) return HasBitstreams() ? FromBitstreams((IBitstreamImage)_input) : [];
+
+        List<Decoded> tracks = FromFlux((IFluxImage)_input);
+
+        if(_aborted || !HasBitstreams()) return tracks;
+
+        HashSet<(uint head, ushort track, byte subTrack)> flux =
+            tracks.Select(static t => (t.Head, t.Track, t.SubTrack)).ToHashSet();
+
+        List<Decoded> bitstreams = FromBitstreams((IBitstreamImage)_input, flux);
+
+        if(bitstreams.Count == 0) return tracks;
+
+        return tracks.Concat(bitstreams)
+                     .OrderBy(static t => t.Track)
+                     .ThenBy(static t => t.Head)
+                     .ThenBy(static t => t.SubTrack)
+                     .ToList();
     }
 
     /// <summary>
@@ -391,21 +414,23 @@ public sealed partial class Decode
                      .ToList();
     }
 
-    /// <summary>The physical tracks of the input: of its flux captures if it holds any, else of its bitstreams</summary>
+    /// <summary>The physical tracks of the input: of its flux captures and of its bitstreams</summary>
     IEnumerable<(uint head, ushort cylinder, byte subTrack)> ReadTracks()
     {
+        IEnumerable<(uint head, ushort cylinder, byte subTrack)> tracks = [];
+
         if(HasFlux())
         {
             ((IFluxImage)_input).GetAllFluxCaptures(out List<FluxCapture> captures);
 
-            return captures.Select(static c => (c.Head, c.Track, c.SubTrack));
+            tracks = captures.Select(static c => (c.Head, c.Track, c.SubTrack));
         }
 
-        if(!HasBitstreams()) return [];
+        if(!HasBitstreams()) return tracks;
 
         ((IBitstreamImage)_input).GetAllBitstreams(out List<BitstreamInfo> bitstreams);
 
-        return bitstreams.Select(static b => (b.Head, b.Track, b.SubTrack));
+        return tracks.Concat(bitstreams.Select(static b => (b.Head, b.Track, b.SubTrack))).Distinct();
     }
 
     /// <summary>Whether the input holds flux captures: an image may be able to and hold none</summary>
@@ -699,10 +724,16 @@ public sealed partial class Decode
     }
 
     /// <summary>Decodes the bitstreams of the input into sectors with the bitstream decoders</summary>
-    List<Decoded> FromBitstreams(IBitstreamImage input)
+    /// <param name="input">The input</param>
+    /// <param name="skip">Tracks not to decode, as they were from their flux</param>
+    List<Decoded> FromBitstreams(IBitstreamImage input,
+                                 IReadOnlySet<(uint head, ushort track, byte subTrack)> skip = null)
     {
         if(input.GetAllBitstreams(out List<BitstreamInfo> bitstreams) != ErrorNumber.NoError || bitstreams is null)
             return [];
+
+        if(skip is not null)
+            bitstreams = bitstreams.Where(b => !skip.Contains((b.Head, b.Track, b.SubTrack))).ToList();
 
         IBitstreamDecoder[] decoders = FloppyDecoders.All();
         List<Decoded>       decoded  = [];
