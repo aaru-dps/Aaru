@@ -1893,6 +1893,18 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Disc_view_WithMarkup {
+            get {
+                return ResourceManager.GetString("Disc_view_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_decoding_tracks_WithMarkup {
+            get {
+                return ResourceManager.GetString("Disc_view_decoding_tracks_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors {
             get {
                 return ResourceManager.GetString("Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors", resourceCulture);

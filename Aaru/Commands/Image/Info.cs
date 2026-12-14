@@ -112,6 +112,7 @@ sealed class ImageInfoCommand : Command<ImageInfoCommand.Settings>
                 }
 
                 ImageInfo.PrintImageInfo(imageFormat);
+                ImageInfo.PrintDiscView(imageFormat);
 
                 Statistics.AddMediaFormat(imageFormat.Format);
                 Statistics.AddMedia(imageFormat.Info.MediaType, false);

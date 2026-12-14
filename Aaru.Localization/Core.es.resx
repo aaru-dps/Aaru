@@ -777,6 +777,12 @@
     <data name="Drawing_disc_view_into_0_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Dibujando la vista del disco en [green]{0}[/]...[/]</value>
     </data>
+    <data name="Disc_view_WithMarkup" xml:space="preserve">
+        <value>[bold][blue]Vista del disco:[/][/]</value>
+    </data>
+    <data name="Disc_view_decoding_tracks_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Decodificando las pistas para dibujar la vista del disco...[/]</value>
+    </data>
     <data name="Disc_write_offset_is_unknown" xml:space="preserve">
         <value>[olive]El desplazamiento de escritura del disco es desconocido.[/]</value>
     </data>

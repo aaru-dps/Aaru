@@ -958,6 +958,12 @@
     <data name="Drawing_disc_view_into_0_WithMarkup" xml:space="preserve">
         <value>[slateblue1]ディスクビューを [green]{0}[/] に描画しています...[/]</value>
     </data>
+    <data name="Disc_view_WithMarkup" xml:space="preserve">
+        <value>[bold][blue]ディスクビュー:[/][/]</value>
+    </data>
+    <data name="Disc_view_decoding_tracks_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ディスクビューを描画するためにトラックをデコードしています...[/]</value>
+    </data>
     <data name="Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors" xml:space="preserve">
         <value>[red]ダンプするには [green]CD-i Ready[/] が出力イメージ形式でロングセクタをサポートしている必要があります。[/]</value>
     </data>

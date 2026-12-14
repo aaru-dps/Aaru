@@ -41,6 +41,7 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 using Aaru.CommonTypes.Structs.Devices.SCSI;
+using Aaru.Core.Graphics;
 using Aaru.Decoders.ATA;
 using Aaru.Decoders.Bluray;
 using Aaru.Decoders.CD;
@@ -407,6 +408,37 @@ public static class ImageInfo
                                                              .Collapse()
                                                              .RoundedBorder()
                                                              .BorderColor(Color.Yellow));
+    }
+
+    /// <summary>
+    ///     Prints the disc view of an image that holds flux captures or bitstreams: its floppy tracks as rings, a disc
+    ///     per side, with their sectors' statuses. An image that holds no sectors has its tracks decoded first.
+    /// </summary>
+    /// <param name="imageFormat">Image</param>
+    public static void PrintDiscView(IBaseImage imageFormat)
+    {
+        bool hasFlux = imageFormat is IFluxImage flux                                                 &&
+                       flux.GetAllFluxCaptures(out List<FluxCapture> captures) == ErrorNumber.NoError &&
+                       captures is { Count: > 0 };
+
+        bool hasBitstreams = imageFormat is IBitstreamImage bitstreamImage                                     &&
+                             bitstreamImage.GetAllBitstreams(out List<BitstreamInfo> bitstreams) ==
+                             ErrorNumber.NoError &&
+                             bitstreams is { Count: > 0 };
+
+        if(!hasFlux && !hasBitstreams) return;
+
+        if(imageFormat is not IFloppyImage { FloppyTracks.Count: > 0 })
+            AaruLogging.WriteLine(Localization.Core.Disc_view_decoding_tracks_WithMarkup);
+
+        DiscView view = DiscViewBuilder.FromImage(imageFormat);
+
+        if(view is null) return;
+
+        AaruLogging.WriteLine();
+        AaruLogging.WriteLine(Localization.Core.Disc_view_WithMarkup);
+        AnsiConsole.Write(DiscViewText.Render(view, AnsiConsole.Profile.Width));
+        AaruLogging.WriteLine();
     }
 
     /// <summary>Prints the information about the flux captures of an image</summary>
