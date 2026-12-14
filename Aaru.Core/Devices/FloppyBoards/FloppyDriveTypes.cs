@@ -2,14 +2,14 @@
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
-// Filename       : DriveTypes.cs
+// Filename       : FloppyDriveTypes.cs
 // Author(s)      : Natalia Portillo <claunia@claunia.com>
 //
-// Component      : Commands.
+// Component      : Devices.
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Reads the size of a floppy drive as the user gives it.
+//     The size of a floppy drive, as the user gives it.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -28,16 +28,16 @@
 //
 // ----------------------------------------------------------------------------
 // Copyright © 2011-2026 Natalia Portillo
-// Copyright © 2021-2026 Rebecca Wallander
+// ****************************************************************************/
 
 using System;
 using System.Globalization;
 using Aaru.CommonTypes.Enums;
 
-namespace Aaru.Commands;
+namespace Aaru.Core.Devices.FloppyBoards;
 
 /// <summary>The size of a floppy drive, as the user gives it: 2, 2.5, 3, 3.25, 3.5, 4, 5.25 or 8 (inches)</summary>
-static class DriveTypes
+public static class FloppyDriveTypes
 {
     /// <summary>Reads a drive size</summary>
     /// <param name="text">What the user gave: inches, with or without the inch mark, or the type's name</param>

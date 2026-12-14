@@ -39,6 +39,7 @@ using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.Core;
+using Aaru.Core.Devices.FloppyBoards;
 using Aaru.Flux.Recovery;
 using Aaru.Localization;
 using Aaru.Logging;
@@ -95,7 +96,7 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
             return (int)ErrorNumber.InvalidArgument;
         }
 
-        if(!DriveTypes.TryParse(settings.DriveType, out FloppyDriveType driveType))
+        if(!FloppyDriveTypes.TryParse(settings.DriveType, out FloppyDriveType driveType))
         {
             AaruLogging.Error(UI.Drive_type_must_be_an_inch_size_WithMarkup);
 

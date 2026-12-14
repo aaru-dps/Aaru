@@ -50,6 +50,7 @@ using Aaru.CommonTypes.Metadata;
 using Aaru.CommonTypes.Structs.Devices.SCSI;
 using Aaru.Core;
 using Aaru.Core.Devices.Dumping;
+using Aaru.Core.Devices.FloppyBoards;
 using Aaru.Core.Logging;
 using Aaru.Flux.Recovery;
 using Aaru.Images;
@@ -71,12 +72,6 @@ namespace Aaru.Commands.Media;
 sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 {
     const  string       MODULE_NAME = "Dump-Media command";
-    /// <summary>Most revolutions a floppy dump captures of a track</summary>
-    const int MAX_REVOLUTIONS = 50;
-    /// <summary>Most reads tried of a floppy track whose flux comes too fast</summary>
-    const int MAX_FLOPPY_TRIES = 20;
-    /// <summary>Last track of a standard 80-track disk: past it, the dump goes on while the tracks hold sectors</summary>
-    const int STANDARD_LAST_TRACK = 79;
     static ProgressTask _progressTask1;
     static ProgressTask _progressTask2;
 
@@ -761,127 +756,6 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
     }
 
     /// <summary>
-    ///     Reads the resume file of a floppy dump, if the user resumes one: the image it is for must be there and
-    ///     readable, and options differing from those it was dumped with are asked about, unless forced. An image
-    ///     with no resume file is not overwritten.
-    /// </summary>
-    /// <returns>Error number; the resume file, <c>null</c> if the dump starts anew</returns>
-    static int LoadFloppyResume(Settings settings, IBaseWritableImage outputFormat, string outputPrefix,
-                                ushort lastTrack, out Resume resume)
-    {
-        resume = null;
-        string resumePath = outputPrefix + ".resume.json";
-
-        if(settings.Resume && File.Exists(resumePath))
-        {
-            try
-            {
-                using FileStream fs = new(resumePath, FileMode.Open, FileAccess.Read);
-
-                resume = (JsonSerializer.Deserialize(fs, typeof(ResumeJson), ResumeJsonContext.Default) as ResumeJson)
-                       ?.Resume;
-            }
-            catch(Exception ex)
-            {
-                SentrySdk.CaptureException(ex);
-                AaruLogging.Error(UI.Incorrect_resume_file_not_continuing);
-
-                return (int)ErrorNumber.InvalidResume;
-            }
-
-            if(resume?.Floppy is null)
-            {
-                AaruLogging.Error(UI.Floppy_resume_file_not_of_a_floppy_dump_WithMarkup);
-
-                return (int)ErrorNumber.InvalidResume;
-            }
-        }
-
-        FloppyResume floppy = resume?.Floppy;
-        bool resuming = floppy is not null && (floppy.Dumped is { Count: > 0 } || floppy.Failed is { Count: > 0 });
-
-        if(!resuming)
-        {
-            if(!File.Exists(settings.OutputPath)) return (int)ErrorNumber.NoError;
-
-            AaruLogging.Error(UI.Output_file_already_exists);
-
-            return (int)ErrorNumber.FileExists;
-        }
-
-        if(!File.Exists(settings.OutputPath))
-        {
-            AaruLogging.Error(string.Format(UI.Floppy_resume_image_0_missing_WithMarkup,
-                                            Markup.Escape(settings.OutputPath)));
-
-            return (int)ErrorNumber.InvalidResume;
-        }
-
-        // AaruFormat appends to the image; other formats copy it forward, so it must be readable
-        if(outputFormat is not AaruFormat && !FluxImageReadable(settings.OutputPath))
-        {
-            if(!AnsiConsole.Confirm($"[italic]{UI.Floppy_resume_image_unreadable_start_over_Q}[/]", false))
-                return (int)ErrorNumber.InvalidResume;
-
-            File.Delete(settings.OutputPath);
-            File.Delete(resumePath);
-            resume = null;
-
-            return (int)ErrorNumber.NoError;
-        }
-
-        FloppyResumeParameters saved = floppy.Parameters;
-
-        List<(string option, string was, string now)> differences = [];
-
-        if(settings.Drive >= 0 && saved.Unit != settings.Drive)
-            differences.Add(("--drive", $"{saved.Unit}", $"{settings.Drive}"));
-
-        if(saved.FirstTrack != settings.FirstTrack)
-            differences.Add(("--first-track", $"{saved.FirstTrack}", $"{settings.FirstTrack}"));
-
-        if(saved.LastTrack != lastTrack || saved.FindLastTrack != settings.LastTrack < 0)
-            differences.Add(("--last-track", saved.FindLastTrack ? "" : $"{saved.LastTrack}",
-                             settings.LastTrack < 0 ? "" : $"{settings.LastTrack}"));
-
-        if(settings.Heads > 0 && saved.Heads != settings.Heads)
-            differences.Add(("--heads", $"{saved.Heads}", $"{settings.Heads}"));
-
-        if(saved.Revolutions != settings.Revolutions)
-            differences.Add(("--revolutions", $"{saved.Revolutions}", $"{settings.Revolutions}"));
-
-        // Resume files of dumps before these options were there have them all as their defaults, and no tries
-        if(saved.Step != settings.Step)
-            differences.Add(("--step", $"{saved.Step}".ToLowerInvariant(), $"{settings.Step}".ToLowerInvariant()));
-
-        if(saved.DensityLine != settings.Density)
-        {
-            differences.Add(("--density", $"{saved.DensityLine}".ToLowerInvariant(),
-                             $"{settings.Density}".ToLowerInvariant()));
-        }
-
-        if(saved.PackingMode != settings.Packed)
-        {
-            differences.Add(("--packed", $"{saved.PackingMode}".ToLowerInvariant(),
-                             $"{settings.Packed}".ToLowerInvariant()));
-        }
-
-        if(saved.Tries > 0 && saved.Tries != settings.Tries)
-            differences.Add(("--tries", $"{saved.Tries}", $"{settings.Tries}"));
-
-        if(differences.Count == 0 || settings.Force) return (int)ErrorNumber.NoError;
-
-        AaruLogging.WriteLine(UI.Floppy_resume_options_differ_WithMarkup);
-
-        foreach((string option, string was, string now) in differences)
-            AaruLogging.WriteLine(UI.Floppy_resume_option_0_was_1_now_2_WithMarkup, option, was, now);
-
-        return AnsiConsole.Confirm($"[italic]{UI.Floppy_resume_continue_with_new_options_Q}[/]", false)
-                   ? (int)ErrorNumber.NoError
-                   : (int)ErrorNumber.InvalidResume;
-    }
-
-    /// <summary>
     ///     Opens the board a floppy is dumped through: a KryoFlux board gets Ma'at, a Greaseweazle must run firmware
     ///     Aaru can work with
     /// </summary>
@@ -897,18 +771,19 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
         if(kryoFlux is { } board)
         {
-            ErrorNumber loaded = KryoFluxBoard.Open(board, out Board running, out connection);
+            ErrorNumber loaded = KryoFluxBoardOpener.Open(board, ConsoleBoardUser.Instance, out Board running, out connection);
 
             path = running.Path;
 
             return loaded;
         }
 
-        ErrorNumber errno = GreaseweazleConnection.Open(greaseweazle.Value, out connection, out FirmwareInfo firmware);
+        ErrorNumber errno = GreaseweazleBoardOpener.Open(greaseweazle.Value, ConsoleBoardUser.Instance, out connection,
+                                                     out FirmwareInfo firmware);
 
         if(errno != ErrorNumber.NoError) return errno;
 
-        if(!GreaseweazleConnection.IsUsable(firmware))
+        if(!GreaseweazleBoardOpener.IsUsable(firmware, ConsoleBoardUser.Instance))
         {
             connection.Dispose();
             connection = null;
@@ -919,46 +794,6 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         path = greaseweazle.Value.Path;
 
         return ErrorNumber.NoError;
-    }
-
-    /// <summary>
-    ///     The drive to dump when none is given (plan R46): the one holding a disk; when both do, the user is asked,
-    ///     or told to give it when nobody can be asked; when none does, the user is told why
-    /// </summary>
-    /// <returns>The drive, -1 if there is none to dump</returns>
-    static int ChooseFloppyDrive(Connection connection)
-    {
-        if(connection.GetFirmwareInfo(out FirmwareInfo firmware) != ErrorNumber.NoError) return -1;
-
-        DriveProbe[] drives = Drives.Probe(connection, firmware.SampleFrequency);
-
-        byte[] withDisk = drives.Where(static d => d is { Answers: true, Rpm: not null })
-                                .Select(static d => d.Unit)
-                                .ToArray();
-
-        switch(withDisk.Length)
-        {
-            case 1:
-                return withDisk[0];
-            case 0:
-                AaruLogging.Error(drives.Any(static d => d.Answers)
-                                      ? UI.Floppy_no_disk_in_drives_WithMarkup
-                                      : UI.Floppy_no_drive_answers_WithMarkup);
-
-                return -1;
-        }
-
-        if(Console.IsInputRedirected)
-        {
-            AaruLogging.Error(UI.Floppy_both_drives_hold_a_disk_WithMarkup);
-
-            return -1;
-        }
-
-        return AnsiConsole.Prompt(new SelectionPrompt<byte>().Title(UI.Floppy_both_drives_hold_a_disk_Q)
-                                                             .AddChoices(withDisk)
-                                                             .UseConverter(static u => string.Format(UI.Floppy_drive_0,
-                                                                               u)));
     }
 
     /// <summary>
@@ -984,28 +819,6 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         }
     }
 
-    /// <summary>Whether an image of flux captures opens and lists them, as copying it forward needs</summary>
-    static bool FluxImageReadable(string path)
-    {
-        try
-        {
-            IFilter filter = PluginRegister.Singleton.GetFilter(path);
-
-            return filter is not null                                                     &&
-                   ImageFormat.Detect(filter) is IFluxImage image                          &&
-                   image.Open(filter) == ErrorNumber.NoError                               &&
-                   image.GetAllFluxCaptures(out List<CommonTypes.Structs.FluxCapture> captures) ==
-                   ErrorNumber.NoError &&
-                   captures is not null;
-        }
-        catch(Exception ex)
-        {
-            AaruLogging.Debug(MODULE_NAME, "{0}", Markup.Escape(ex.Message));
-
-            return false;
-        }
-    }
-
     /// <summary>
     ///     Dumps a floppy disk as flux through a KryoFlux board, which is given back to its boot ROM at the end, or
     ///     through a Greaseweazle, which is left running its firmware; to an image that holds flux
@@ -1023,8 +836,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
         if(settings.Drive is < -1 or > 1                ||
            settings.Heads is < 0 or > 2                 ||
-           settings.Revolutions is < 1 or > MAX_REVOLUTIONS ||
-           settings.Tries is < 1 or > MAX_FLOPPY_TRIES      ||
+           settings.Revolutions is < 1 or > FloppyDrives.MAX_REVOLUTIONS ||
+           settings.Tries is < 1 or > FloppyDrives.MAX_FLOPPY_TRIES      ||
            settings.FirstTrack < 0                      ||
            settings.LastTrack < -1                      ||
            settings.LastTrack >= 0 && settings.FirstTrack > settings.LastTrack ||
@@ -1035,7 +848,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
             return (int)ErrorNumber.InvalidArgument;
         }
 
-        if(!DriveTypes.TryParse(settings.DriveType, out FloppyDriveType driveType))
+        if(!FloppyDriveTypes.TryParse(settings.DriveType, out FloppyDriveType driveType))
         {
             AaruLogging.Error(UI.Drive_type_must_be_an_inch_size_WithMarkup);
 
@@ -1084,12 +897,28 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                            Path.GetFileNameWithoutExtension(settings.OutputPath));
 
         ushort lastTrack = (ushort)(settings.LastTrack < 0
-                                        ? Math.Max(STANDARD_LAST_TRACK, settings.FirstTrack)
+                                        ? Math.Max(FloppyDrives.STANDARD_LAST_TRACK, settings.FirstTrack)
                                         : settings.LastTrack);
 
-        int resumed = LoadFloppyResume(settings, outputFormat, outputPrefix, lastTrack, out Resume resume);
+        ErrorNumber resumed = FloppyResumeLoader.Load(new FloppyResumeRequest(settings.OutputPath,
+                                                                              outputPrefix,
+                                                                              settings.Resume,
+                                                                              settings.Force,
+                                                                              outputFormat is AaruFormat,
+                                                                              settings.Drive,
+                                                                              settings.FirstTrack,
+                                                                              settings.LastTrack,
+                                                                              lastTrack,
+                                                                              settings.Heads,
+                                                                              settings.Revolutions,
+                                                                              settings.Step,
+                                                                              settings.Density,
+                                                                              settings.Packed,
+                                                                              settings.Tries),
+                                                      ConsoleBoardUser.Instance,
+                                                      out Resume resume);
 
-        if(resumed != (int)ErrorNumber.NoError) return resumed;
+        if(resumed != ErrorNumber.NoError) return (int)resumed;
 
         ErrorNumber opened = OpenFloppyBoard(kryoFlux, greaseweazle, out string boardPath, out Connection connection);
 
@@ -1117,7 +946,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
             if(drive < 0 && resume?.Floppy is { Dumped.Count: > 0 } started) drive = started.Parameters.Unit;
 
-            if(drive < 0) drive = ChooseFloppyDrive(connection);
+            if(drive < 0) drive = FloppyDrives.Choose(connection, ConsoleBoardUser.Instance);
 
             if(drive < 0)
             {

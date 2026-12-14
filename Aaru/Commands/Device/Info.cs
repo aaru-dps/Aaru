@@ -41,6 +41,7 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs.Devices.ATA;
 using Aaru.CommonTypes.Structs.Devices.SCSI;
 using Aaru.Core;
+using Aaru.Core.Devices.FloppyBoards;
 using Aaru.Core.Devices.KryoFlux;
 using Aaru.Core.Logging;
 using Aaru.Database;
@@ -1355,7 +1356,7 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
     /// </summary>
     static int KryoFluxInfo(Board board)
     {
-        ErrorNumber errno = KryoFluxBoard.Open(board, out board, out Connection connection);
+        ErrorNumber errno = KryoFluxBoardOpener.Open(board, ConsoleBoardUser.Instance, out board, out Connection connection);
 
         if(errno != ErrorNumber.NoError) return (int)errno;
 
@@ -1467,7 +1468,8 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
     /// </summary>
     static int GreaseweazleInfo(GreaseweazleBoard board)
     {
-        ErrorNumber errno = GreaseweazleConnection.Open(board, out Connection connection, out FirmwareInfo firmware);
+        ErrorNumber errno = GreaseweazleBoardOpener.Open(board, ConsoleBoardUser.Instance, out Connection connection,
+                                                     out FirmwareInfo firmware);
 
         if(errno != ErrorNumber.NoError) return (int)errno;
 
@@ -1523,7 +1525,7 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
 
             AnsiConsole.Write(table);
 
-            if(!GreaseweazleConnection.IsUsable(firmware)) return (int)ErrorNumber.NotSupported;
+            if(!GreaseweazleBoardOpener.IsUsable(firmware, ConsoleBoardUser.Instance)) return (int)ErrorNumber.NotSupported;
 
             ShowDrives(connection, firmware.SampleFrequency);
         }

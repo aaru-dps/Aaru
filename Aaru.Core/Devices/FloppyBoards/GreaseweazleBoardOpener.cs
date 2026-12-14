@@ -2,14 +2,14 @@
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
-// Filename       : GreaseweazleConnection.cs
+// Filename       : GreaseweazleBoardOpener.cs
 // Author(s)      : Natalia Portillo <claunia@claunia.com>
 //
-// Component      : Commands.
+// Component      : Devices.
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Opens a Greaseweazle board for a command, telling the user what keeps it from being used.
+//     Opens a Greaseweazle for a command or window, telling the user what goes wrong.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -31,25 +31,26 @@
 // ****************************************************************************/
 
 using Aaru.CommonTypes.Enums;
-using Aaru.Core;
 using Aaru.Devices.Greaseweazle;
 using Aaru.Localization;
 using Aaru.Logging;
 
-namespace Aaru.Commands;
+namespace Aaru.Core.Devices.FloppyBoards;
 
-/// <summary>Opens Greaseweazle boards for the commands that use them, telling the user what goes wrong</summary>
-static class GreaseweazleConnection
+/// <summary>Opens Greaseweazle boards for the commands and windows that use them, telling the user what goes wrong</summary>
+public static class GreaseweazleBoardOpener
 {
     /// <summary>
     ///     Connects to a Greaseweazle and asks its firmware what it is. Nothing is loaded into it, nor is its
     ///     firmware changed: a board in its bootloader, or with firmware too old, is opened as it is
     /// </summary>
     /// <param name="board">The board</param>
+    /// <param name="user">Whoever is told what goes wrong</param>
     /// <param name="connection">Connection to it, <c>null</c> on error</param>
     /// <param name="firmware">What its firmware says of itself</param>
     /// <returns>Error number; the user has been told what went wrong</returns>
-    public static ErrorNumber Open(GreaseweazleBoard board, out Connection connection, out FirmwareInfo firmware)
+    public static ErrorNumber Open(GreaseweazleBoard board, IFloppyBoardUser user, out Connection connection,
+                                   out FirmwareInfo firmware)
     {
         firmware = default(FirmwareInfo);
 
@@ -68,9 +69,9 @@ static class GreaseweazleConnection
 
         if(errno == ErrorNumber.NoError) return errno;
 
-        AaruLogging.Error(errno == ErrorNumber.AccessDenied
-                              ? string.Format(UI.Cannot_open_0_permission_denied_udev_WithMarkup, board.Path)
-                              : string.Format(UI.Could_not_open_device_error_0, Error.Print(errno)));
+        user.Error(errno == ErrorNumber.AccessDenied
+                       ? string.Format(UI.Cannot_open_0_permission_denied_udev_WithMarkup, board.Path)
+                       : string.Format(UI.Could_not_open_device_error_0, Error.Print(errno)));
 
         return ErrorNumber.CannotOpenDevice;
     }
@@ -80,15 +81,16 @@ static class GreaseweazleConnection
     ///     it, and firmware too old lacks commands Aaru sends
     /// </summary>
     /// <param name="firmware">What its firmware says of itself</param>
+    /// <param name="user">Whoever is told why not</param>
     /// <returns><c>true</c> if Aaru can work with it</returns>
-    public static bool IsUsable(FirmwareInfo firmware)
+    public static bool IsUsable(FirmwareInfo firmware, IFloppyBoardUser user)
     {
         if(Models.IsUsable(firmware)) return true;
 
-        AaruLogging.Error(firmware.IsMainFirmware == 0
-                              ? UI.Greaseweazle_in_bootloader_WithMarkup
-                              : string.Format(UI.Greaseweazle_firmware_0_too_old_WithMarkup,
-                                              $"{firmware.Major}.{firmware.Minor}"));
+        user.Error(firmware.IsMainFirmware == 0
+                       ? UI.Greaseweazle_in_bootloader_WithMarkup
+                       : string.Format(UI.Greaseweazle_firmware_0_too_old_WithMarkup,
+                                       $"{firmware.Major}.{firmware.Minor}"));
 
         return false;
     }

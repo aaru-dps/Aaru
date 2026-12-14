@@ -2,10 +2,10 @@
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
-// Filename       : KryoFluxBoard.cs
+// Filename       : KryoFluxBoardOpener.cs
 // Author(s)      : Natalia Portillo <claunia@claunia.com>
 //
-// Component      : Commands.
+// Component      : Devices.
 //
 // --[ Description ] ----------------------------------------------------------
 //
@@ -28,24 +28,21 @@
 //
 // ----------------------------------------------------------------------------
 // Copyright © 2011-2026 Natalia Portillo
-// Copyright © 2021-2026 Rebecca Wallander
 // ****************************************************************************/
 
 using System;
 using System.Linq;
 using Aaru.CommonTypes.Enums;
-using Aaru.Core;
 using Aaru.Core.Devices.KryoFlux;
 using Aaru.Devices.Greaseweazle;
 using Aaru.Devices.KryoFlux;
 using Aaru.Localization;
 using Aaru.Logging;
-using Spectre.Console;
 
-namespace Aaru.Commands;
+namespace Aaru.Core.Devices.FloppyBoards;
 
-/// <summary>Opens KryoFlux boards for the commands that use them, telling the user what happens</summary>
-static class KryoFluxBoard
+/// <summary>Opens KryoFlux boards for the commands and windows that use them, telling the user what happens</summary>
+public static class KryoFluxBoardOpener
 {
     /// <summary>Longest wait for the user to reset a board running the official firmware, in milliseconds</summary>
     const int RESET_TIMEOUT = 60000;
@@ -58,44 +55,42 @@ static class KryoFluxBoard
     ///     user resets it, and Ma'at is loaded into a board in its boot ROM, after warning and asking the first time
     /// </summary>
     /// <param name="board">The board, in any state</param>
+    /// <param name="user">Whoever is told what happens and asked what only they can answer</param>
     /// <param name="running">The board running Ma'at</param>
     /// <param name="connection">Connection to it, <c>null</c> on error</param>
     /// <returns>Error number; the user has been told what went wrong</returns>
-    public static ErrorNumber Open(Board board, out Board running, out Connection connection)
+    public static ErrorNumber Open(Board board, IFloppyBoardUser user, out Board running, out Connection connection)
     {
         running    = board;
         connection = null;
 
         if(board.State == BoardState.BootRomHeldByDriver)
         {
-            HeldByDriver();
+            HeldByDriver(user);
 
             return ErrorNumber.CannotOpenDevice;
         }
 
         if(board.State == BoardState.OfficialFirmware)
         {
-            AaruLogging.WriteLine(UI.KryoFlux_runs_official_firmware_press_RESET_WithMarkup);
+            user.Status(UI.KryoFlux_runs_official_firmware_press_RESET_WithMarkup);
 
             Board? reset = null;
 
-            Core.Spectre.ProgressSingleSpinner(ctx =>
-            {
-                ctx.AddTask(UI.Waiting_for_KryoFlux_board_reset_WithMarkup).IsIndeterminate();
-                reset = Boards.WaitFor(board.UsbPort, BoardState.BootRom, RESET_TIMEOUT);
-            });
+            user.Busy(UI.Waiting_for_KryoFlux_board_reset_WithMarkup,
+                      () => reset = Boards.WaitFor(board.UsbPort, BoardState.BootRom, RESET_TIMEOUT));
 
             if(reset is null)
             {
                 // Reset, but back as a boot ROM another driver holds
                 if(Boards.GetList().Any(b => b.UsbPort == board.UsbPort && b.State == BoardState.BootRomHeldByDriver))
                 {
-                    HeldByDriver();
+                    HeldByDriver(user);
 
                     return ErrorNumber.CannotOpenDevice;
                 }
 
-                AaruLogging.Error(UI.KryoFlux_board_was_not_reset_WithMarkup);
+                user.Error(UI.KryoFlux_board_was_not_reset_WithMarkup);
 
                 return ErrorNumber.CannotOpenDevice;
             }
@@ -106,9 +101,9 @@ static class KryoFluxBoard
 
             if(usable != ErrorNumber.NoError)
             {
-                AaruLogging.Error(usable == ErrorNumber.AccessDenied
-                                      ? string.Format(UI.Cannot_open_0_permission_denied_udev_WithMarkup, board.Path)
-                                      : string.Format(UI.Could_not_open_device_error_0, Error.Print(usable)));
+                user.Error(usable == ErrorNumber.AccessDenied
+                               ? string.Format(UI.Cannot_open_0_permission_denied_udev_WithMarkup, board.Path)
+                               : string.Format(UI.Could_not_open_device_error_0, Error.Print(usable)));
 
                 return ErrorNumber.CannotOpenDevice;
             }
@@ -123,15 +118,15 @@ static class KryoFluxBoard
                 case ErrorNumber.NoError:
                     break;
                 case ErrorNumber.NotSupported:
-                    AaruLogging.Error(string.Format(UI.Not_a_KryoFlux_chip_ID_0_WithMarkup, $"{chipId:X8}"));
+                    user.Error(string.Format(UI.Not_a_KryoFlux_chip_ID_0_WithMarkup, $"{chipId:X8}"));
 
                     return ErrorNumber.CannotOpenDevice;
                 case ErrorNumber.AccessDenied:
-                    AaruLogging.Error(string.Format(UI.Cannot_open_0_permission_denied_udev_WithMarkup, board.Path));
+                    user.Error(string.Format(UI.Cannot_open_0_permission_denied_udev_WithMarkup, board.Path));
 
                     return ErrorNumber.CannotOpenDevice;
                 default:
-                    AaruLogging.Error(string.Format(UI.Could_not_open_device_error_0, Error.Print(identified)));
+                    user.Error(string.Format(UI.Could_not_open_device_error_0, Error.Print(identified)));
 
                     return ErrorNumber.CannotOpenDevice;
             }
@@ -139,11 +134,11 @@ static class KryoFluxBoard
             // Its chip is a KryoFlux's, but other boards have it too: the first time, the user says what it is
             if(!Maat.IsConfirmed(board.UsbPort))
             {
-                AaruLogging.WriteLine(string.Format(UI.Possible_KryoFlux_on_port_0_warning_WithMarkup, board.UsbPort));
+                user.Status(string.Format(UI.Possible_KryoFlux_on_port_0_warning_WithMarkup, board.UsbPort));
 
-                if(!AnsiConsole.Confirm(UI.Is_this_a_KryoFlux_load_Maat_Q, false))
+                if(!user.Confirm(UI.Is_this_a_KryoFlux_load_Maat_Q))
                 {
-                    AaruLogging.WriteLine(UI.Maat_was_not_loaded_WithMarkup);
+                    user.Status(UI.Maat_was_not_loaded_WithMarkup);
 
                     return ErrorNumber.CannotOpenDevice;
                 }
@@ -154,11 +149,7 @@ static class KryoFluxBoard
             ErrorNumber loaded = ErrorNumber.NoError;
             Board       maat   = default(Board);
 
-            Core.Spectre.ProgressSingleSpinner(ctx =>
-            {
-                ctx.AddTask(UI.Loading_Maat_into_KryoFlux_board_WithMarkup).IsIndeterminate();
-                loaded = Maat.Load(board, out maat);
-            });
+            user.Busy(UI.Loading_Maat_into_KryoFlux_board_WithMarkup, () => loaded = Maat.Load(board, out maat));
 
             switch(loaded)
             {
@@ -167,16 +158,15 @@ static class KryoFluxBoard
 
                     break;
                 case ErrorNumber.AccessDenied:
-                    AaruLogging.Error(string.Format(UI.Cannot_open_0_permission_denied_udev_WithMarkup, board.Path));
+                    user.Error(string.Format(UI.Cannot_open_0_permission_denied_udev_WithMarkup, board.Path));
 
                     return ErrorNumber.CannotOpenDevice;
                 case ErrorNumber.InvalidArgument:
-                    AaruLogging.Error(UI.Maat_copy_in_Aaru_is_damaged_WithMarkup);
+                    user.Error(UI.Maat_copy_in_Aaru_is_damaged_WithMarkup);
 
                     return ErrorNumber.CannotOpenDevice;
                 default:
-                    AaruLogging.Error(string.Format(UI.Could_not_load_Maat_0_press_RESET_WithMarkup,
-                                                    Error.Print(loaded)));
+                    user.Error(string.Format(UI.Could_not_load_Maat_0_press_RESET_WithMarkup, Error.Print(loaded)));
 
                     return ErrorNumber.CannotOpenDevice;
             }
@@ -188,9 +178,9 @@ static class KryoFluxBoard
 
         if(errno != ErrorNumber.NoError)
         {
-            AaruLogging.Error(errno == ErrorNumber.AccessDenied
-                                  ? string.Format(UI.Cannot_open_0_permission_denied_udev_WithMarkup, board.Path)
-                                  : string.Format(UI.Could_not_open_device_error_0, Error.Print(errno)));
+            user.Error(errno == ErrorNumber.AccessDenied
+                           ? string.Format(UI.Cannot_open_0_permission_denied_udev_WithMarkup, board.Path)
+                           : string.Format(UI.Could_not_open_device_error_0, Error.Print(errno)));
 
             return ErrorNumber.CannotOpenDevice;
         }
@@ -202,10 +192,10 @@ static class KryoFluxBoard
     ///     Tells that the board's boot ROM has no serial port because another driver holds it, and on Windows, where
     ///     DTC's KryoFlux driver does, how to give it back to the serial driver
     /// </summary>
-    static void HeldByDriver()
+    static void HeldByDriver(IFloppyBoardUser user)
     {
-        AaruLogging.Error(OperatingSystem.IsWindows()
-                              ? UI.KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup
-                              : UI.KryoFlux_boot_ROM_held_by_another_driver_WithMarkup);
+        user.Error(OperatingSystem.IsWindows()
+                       ? UI.KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup
+                       : UI.KryoFlux_boot_ROM_held_by_another_driver_WithMarkup);
     }
 }
