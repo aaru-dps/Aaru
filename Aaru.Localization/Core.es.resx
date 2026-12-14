@@ -3890,6 +3890,12 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
         <value>[red]Error [orange3]{0}[/] leyendo la pista [teal]{1}[/] de la cabeza [teal]{2}[/].[/]</value>
     </data>
+    <data name="Error_0_reading_track_1_of_head_2_reading_again_WithMarkup" xml:space="preserve">
+        <value>[olive]Error [orange3]{0}[/] leyendo la pista [teal]{1}[/] de la cabeza [teal]{2}[/]: se ha recuperado la placa y se vuelve a leer la pista.[/]</value>
+    </data>
+    <data name="Floppy_retrying_0_tracks_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Volviendo a leer [teal]{0}[/] pistas que no se pudieron leer...[/]</value>
+    </data>
     <data name="Disk_is_write_protected_WithMarkup" xml:space="preserve">
         <value>[slateblue1]El disco está protegido contra escritura.[/]</value>
     </data>

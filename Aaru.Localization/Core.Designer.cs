@@ -7955,6 +7955,18 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Error_0_reading_track_1_of_head_2_reading_again_WithMarkup {
+            get {
+                return ResourceManager.GetString("Error_0_reading_track_1_of_head_2_reading_again_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_retrying_0_tracks_not_read_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_retrying_0_tracks_not_read_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Disk_is_write_protected_WithMarkup {
             get {
                 return ResourceManager.GetString("Disk_is_write_protected_WithMarkup", resourceCulture);

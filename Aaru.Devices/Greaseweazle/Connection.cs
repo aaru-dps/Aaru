@@ -274,6 +274,27 @@ public sealed class Connection : IDisposable
     }
 
     /// <summary>
+    ///     Brings the device back to waiting for a command after a transfer failed half way, as a flux read cut short
+    ///     leaves it: whatever it was doing is abandoned and what was left unread discarded (Greaseweazle's control
+    ///     channel, 10000 then 9600 baud). The drive stays as it was; the encoding flux is sent in is set again.
+    /// </summary>
+    /// <returns>Error number</returns>
+    public ErrorNumber Resynchronise()
+    {
+        ErrorNumber errno = _port.SetBaudRate(BAUD_CLEAR_COMMS);
+
+        if(errno == ErrorNumber.NoError) errno = _port.SetBaudRate(BAUD_NORMAL);
+
+        if(errno == ErrorNumber.NoError) errno = _port.DiscardInput();
+
+        if(errno != ErrorNumber.NoError || Packing is not { } packing) return errno;
+
+        errno = SetFluxEncoding(packing, out Ack ack);
+
+        return errno == ErrorNumber.NoError && ack != Ack.Okay ? ErrorNumber.InOutError : errno;
+    }
+
+    /// <summary>
     ///     How flux is sent: <c>null</c> for Greaseweazle's encoding, or the width and base of Ma'at's packed one, as
     ///     <see cref="SetFluxEncoding" /> last set it
     /// </summary>

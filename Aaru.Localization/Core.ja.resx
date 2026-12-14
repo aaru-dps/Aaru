@@ -4049,6 +4049,12 @@
     <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
         <value>[red]ヘッド [teal]{2}[/] のトラック [teal]{1}[/] の読み取り中にエラー [orange3]{0}[/] が発生しました。[/]</value>
     </data>
+    <data name="Error_0_reading_track_1_of_head_2_reading_again_WithMarkup" xml:space="preserve">
+        <value>[olive]ヘッド [teal]{2}[/] のトラック [teal]{1}[/] の読み取り中にエラー [orange3]{0}[/] が発生しました。ボードを復帰させ、トラックを再読み取りします。[/]</value>
+    </data>
+    <data name="Floppy_retrying_0_tracks_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]読み取れなかった [teal]{0}[/] トラックを再読み取りしています...[/]</value>
+    </data>
     <data name="Disk_is_write_protected_WithMarkup" xml:space="preserve">
         <value>[slateblue1]ディスクは書き込み禁止です。[/]</value>
     </data>

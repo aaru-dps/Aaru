@@ -379,19 +379,26 @@ partial class Dump
         WriteResumeFile();
     }
 
-    /// <summary>Retries the tracks that could not be read in earlier dump tries, once the others are dumped</summary>
-    void RetryFloppyFailedBefore(IWritableFluxImage output, ulong resolution, ref int done, ref int tracks)
+    /// <summary>
+    ///     Reads again, once the others are dumped, the tracks that could not be read: in earlier dump tries, which
+    ///     this one skipped until now, and in this one
+    /// </summary>
+    void RetryFloppyFailed(IWritableFluxImage output, ulong resolution, ref int done, ref int tracks)
     {
-        List<(uint head, ushort track, byte subTrack)> retry = _floppyFailedBefore.Where(_floppyFailed.ContainsKey)
-                                                                                  .OrderBy(static t => t.track)
-                                                                                  .ThenBy(static t => t.head)
-                                                                                  .ToList();
+        // Those not read by a dump before, skipped until now, and those this one could not read, read once more
+        bool before = _floppyFailedBefore.Count > 0;
+
+        List<(uint head, ushort track, byte subTrack)> retry = _floppyFailed.Keys.OrderBy(static t => t.track)
+                                                                            .ThenBy(static t => t.head)
+                                                                            .ToList();
 
         _floppyFailedBefore.Clear();
 
         if(retry.Count == 0) return;
 
-        UpdateStatus?.Invoke(string.Format(Localization.Core.Floppy_retrying_0_tracks_not_read_before_WithMarkup,
+        UpdateStatus?.Invoke(string.Format(before
+                                               ? Localization.Core.Floppy_retrying_0_tracks_not_read_before_WithMarkup
+                                               : Localization.Core.Floppy_retrying_0_tracks_not_read_WithMarkup,
                                            retry.Count));
 
         tracks += retry.Count;

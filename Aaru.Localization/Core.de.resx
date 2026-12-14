@@ -4049,6 +4049,12 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
         <value>[red]Fehler [orange3]{0}[/] beim Lesen von Spur [teal]{1}[/] von Kopf [teal]{2}[/].[/]</value>
     </data>
+    <data name="Error_0_reading_track_1_of_head_2_reading_again_WithMarkup" xml:space="preserve">
+        <value>[olive]Fehler [orange3]{0}[/] beim Lesen von Spur [teal]{1}[/] von Kopf [teal]{2}[/]: Die Platine wurde wiederhergestellt und die Spur wird erneut gelesen.[/]</value>
+    </data>
+    <data name="Floppy_retrying_0_tracks_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Erneutes Lesen von [teal]{0}[/] Spuren, die nicht gelesen werden konnten...[/]</value>
+    </data>
     <data name="Disk_is_write_protected_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Die Diskette ist schreibgeschützt.[/]</value>
     </data>

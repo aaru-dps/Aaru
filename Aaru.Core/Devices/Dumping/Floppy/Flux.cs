@@ -194,7 +194,7 @@ partial class Dump
 
         if(_floppy.FindLastTrack && !_aborted) DumpExtraTracks(output, resolution, ref done, ref tracks);
 
-        if(!_aborted) RetryFloppyFailedBefore(output, resolution, ref done, ref tracks);
+        if(!_aborted) RetryFloppyFailed(output, resolution, ref done, ref tracks);
 
         EndProgress?.Invoke();
         _dumpStopwatch.Stop();
@@ -628,6 +628,19 @@ partial class Dump
 
             if(errno != ErrorNumber.NoError)
             {
+                // A read cut short leaves the device half way through it: brought back, the track is read again
+                if(attempt < _floppy.Tries && _board.Resynchronise() == ErrorNumber.NoError &&
+                   _board.Seek((byte)track, out Ack seek) == ErrorNumber.NoError && seek == Ack.Okay)
+                {
+                    _board.Do(Command.Head, [head], out _);
+
+                    string again = Localization.Core.Error_0_reading_track_1_of_head_2_reading_again_WithMarkup;
+
+                    UpdateStatus?.Invoke(string.Format(again, errno, track, head));
+
+                    continue;
+                }
+
                 ErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_reading_track_1_of_head_2_WithMarkup,
                                                    errno, track,
                                                    head));
