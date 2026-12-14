@@ -149,6 +149,39 @@
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
+            <MenuItem Header="{x:Static gui:GUIDiscView.Menu_Floppy}"
+                      IsVisible="{Binding HasFloppyViews, Mode=OneWay}">
+                <MenuItem Command="{Binding FloppyDiscViewCommand, Mode=OneWay}"
+                          Header="{x:Static gui:GUIDiscView.Title_Disc_view}">
+                    <MenuItem.Icon>
+                        <ic:FluentIcon Icon="Circle" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Command="{Binding FloppyLayoutCommand, Mode=OneWay}"
+                          Header="{x:Static gui:GUIDiscView.Menu_Floppy_layout}">
+                    <MenuItem.Icon>
+                        <ic:FluentIcon Icon="Grid" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Command="{Binding FloppyFluxCommand, Mode=OneWay}"
+                          Header="{x:Static gui:GUIDiscView.Menu_Flux_viewer}">
+                    <MenuItem.Icon>
+                        <ic:FluentIcon Icon="DataHistogram" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Command="{Binding FloppyBitstreamCommand, Mode=OneWay}"
+                          Header="{x:Static gui:GUIDiscView.Menu_Bitstream_viewer}">
+                    <MenuItem.Icon>
+                        <ic:FluentIcon Icon="TextAlignLeft" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Command="{Binding FloppySectorsCommand, Mode=OneWay}"
+                          Header="{x:Static gui:GUIDiscView.Menu_Sector_viewer}">
+                    <MenuItem.Icon>
+                        <ic:FluentIcon Icon="TableSearch" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
             <MenuItem Header="{x:Static localization:UI.Menu_Metadata}">
                 <MenuItem Command="{Binding ImageMetadataCommand, Mode=OneWay}"
                           InputGesture="{OnPlatform 'Ctrl+Shift+M', macOS='Meta+M'}"
