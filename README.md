@@ -123,6 +123,12 @@ Flux formats we can read
 * FDSStick raw and raw03 flux dumps of Famicom Disk System disks (.raw)
 * FluxCopy / FLUXTEEN (FLX)
 * HxCStream
+* SPS CT Raw
+
+Bitstream formats we can read
+=============================
+
+* SPS Interchangeable Preservation Format (IPF)
 
 Floppy image formats we can read with their physical layout
 ============================================================
