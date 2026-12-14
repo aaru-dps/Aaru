@@ -204,11 +204,10 @@ public sealed partial class HxCStream
         /// </summary>
         public uint[] fluxPulses;
         /// <summary>
-        ///     Array of index positions. Each value is an index into the fluxPulses array
-        ///     indicating where an index signal occurs. These positions are extracted from
-        ///     the IO stream (bit 0 transitions) and mapped to flux stream positions.
+        ///     When each index pulse happens, in sample clocks since the capture start: when the index signal goes
+        ///     active in the I/O stream
         /// </summary>
-        public uint[] indexPositions;
+        public ulong[] indexTicks;
     }
 
 #endregion

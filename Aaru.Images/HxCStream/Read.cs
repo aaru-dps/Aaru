@@ -176,7 +176,7 @@ public sealed partial class HxCStream
     /// <summary>
     ///     Reads a track file: its chunks, each holding metadata, flux and I/O samples, and checked by its CRC32. The
     ///     flux and the I/O samples of the chunks follow each other; the index pulses are where the index signal goes
-    ///     active, as HxC's software takes them: at the first flux transition from there on.
+    ///     active.
     /// </summary>
     /// <param name="fileData">The file</param>
     /// <param name="capture">The capture it holds, but for its track, head and number</param>
@@ -334,13 +334,11 @@ public sealed partial class HxCStream
                           fluxPulses.Count,
                           ioStream.Count);
 
-        // The index pulses, where the index signal goes active (from the start too), at the first transition ending
-        // there or later, as HxC's software takes them. One after the last transition is left out.
-        List<uint> indexPositions = [];
-        bool       writeProtected = ioStream.Count > 0 && (ioStream[0] & WRITE_PROTECT_SIGNAL) != 0;
-        bool       oldIndex       = false;
-        ulong      totalTicks     = 0;
-        int        pulseIndex     = 0;
+        // The index pulses, when the index signal goes active (from the start too): Pauline samples its inputs with
+        // every 16 flux samples. One after the last transition still ends the revolution before it.
+        List<ulong> indexTicks     = [];
+        bool        writeProtected = ioStream.Count > 0 && (ioStream[0] & WRITE_PROTECT_SIGNAL) != 0;
+        bool        oldIndex       = false;
 
         for(int i = 0; i < ioStream.Count; i++)
         {
@@ -348,12 +346,7 @@ public sealed partial class HxCStream
 
             if(index && !oldIndex)
             {
-                ulong targetTicks = (ulong)i * TICKS_PER_IO_SAMPLE;
-
-                while(pulseIndex < fluxPulses.Count && totalTicks < targetTicks)
-                    totalTicks += fluxPulses[pulseIndex++];
-
-                if(pulseIndex < fluxPulses.Count) indexPositions.Add((uint)pulseIndex);
+                indexTicks.Add((ulong)i * TICKS_PER_IO_SAMPLE);
 
                 // HxC's software takes the disk as write protected when the signal is active at an index pulse
                 if((ioStream[i] & WRITE_PROTECT_SIGNAL) != 0) writeProtected = true;
@@ -362,13 +355,13 @@ public sealed partial class HxCStream
             oldIndex = index;
         }
 
-        AaruLogging.Debug(MODULE_NAME, "Extracted {0} index positions from IO stream", indexPositions.Count);
+        AaruLogging.Debug(MODULE_NAME, "Extracted {0} index pulses from IO stream", indexTicks.Count);
 
         capture = new TrackCapture
         {
             resolution     = samplePeriod,
             fluxPulses     = fluxPulses.ToArray(),
-            indexPositions = indexPositions.ToArray(),
+            indexTicks     = indexTicks.ToArray(),
             metadata       = metadata ?? [],
             writeProtected = writeProtected
         };
@@ -471,16 +464,12 @@ public sealed partial class HxCStream
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
-        // Each index pulse at the end of the transition it was found at, counted from the one before
+        // Each index pulse counted from the one before
         List<uint> deltas        = [];
-        ulong      ticks         = 0;
         ulong      previousTicks = 0;
-        uint       pulse         = 0;
 
-        foreach(uint indexPos in capture.indexPositions)
+        foreach(ulong ticks in capture.indexTicks)
         {
-            for(; pulse < indexPos && pulse < capture.fluxPulses.Length; pulse++) ticks += capture.fluxPulses[pulse];
-
             deltas.Add((uint)(ticks - previousTicks));
             previousTicks = ticks;
         }
