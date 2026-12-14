@@ -8579,12 +8579,6 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Floppy_decode_0_exists_not_decoding_WithMarkup {
-            get {
-                return ResourceManager.GetString("Floppy_decode_0_exists_not_decoding_WithMarkup", resourceCulture);
-            }
-        }
-        
         public static string Floppy_decoding_flux_dumped_WithMarkup {
             get {
                 return ResourceManager.GetString("Floppy_decoding_flux_dumped_WithMarkup", resourceCulture);

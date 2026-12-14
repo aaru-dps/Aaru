@@ -261,26 +261,45 @@ partial class Dump
         if(_outputPlugin is AaruFormat)
         {
             // Every capture of a track at once, as tracks read again have several
-            Dictionary<(uint head, ushort track), (ulong resolution, List<(byte[] index, byte[] data)> captures)>
-                tracks = [];
+            Dictionary<(uint head, ushort track, byte subTrack),
+                (ulong resolution, List<(uint capture, byte[] index, byte[] data)> captures)> tracks = [];
 
             ForEachCapture(_outputPath, (capture, resolution, index, data) =>
             {
-                if(!tracks.TryGetValue((capture.Head, capture.Track),
-                                      out (ulong resolution, List<(byte[] index, byte[] data)> captures) held))
+                (uint head, ushort track, byte subTrack) key = (capture.Head, capture.Track, capture.SubTrack);
+
+                if(!tracks.TryGetValue(key,
+                                       out (ulong resolution, List<(uint capture, byte[] index, byte[] data)> captures)
+                                           held))
                 {
-                    held                                    = (resolution, []);
-                    tracks[(capture.Head, capture.Track)] = held;
+                    held        = (resolution, []);
+                    tracks[key] = held;
                 }
 
-                held.captures.Add((index, data));
+                held.captures.Add((capture.CaptureIndex, index, data));
 
                 return true;
             });
 
-            foreach(KeyValuePair<(uint head, ushort track),
-                        (ulong resolution, List<(byte[] index, byte[] data)> captures)> track in tracks)
-                LayoutTrack(track.Key.head, track.Key.track, track.Value.resolution, track.Value.captures);
+            // In the order of the disk, as image decode takes them: the first is decoded first
+            foreach(KeyValuePair<(uint head, ushort track, byte subTrack),
+                        (ulong resolution, List<(uint capture, byte[] index, byte[] data)> captures)> track in tracks
+                       .OrderBy(static t => t.Key.track)
+                       .ThenBy(static t => t.Key.head)
+                       .ThenBy(static t => t.Key.subTrack))
+            {
+                List<(uint capture, byte[] index, byte[] data)> captures =
+                    track.Value.captures.OrderBy(static c => c.capture).ToList();
+
+                if(track.Key.subTrack == 0)
+                {
+                    LayoutTrack(track.Key.head, track.Key.track, track.Value.resolution,
+                                captures.Select(static c => (c.index, c.data)).ToList());
+                }
+
+                _floppyDecode?.AddTrack(track.Key.head, track.Key.track, track.Key.subTrack, track.Value.resolution,
+                                        captures);
+            }
 
             return _outputPlugin.Create(_outputPath, MediaType.Unknown, _formatOptions, 0, 0, 0, 512);
         }

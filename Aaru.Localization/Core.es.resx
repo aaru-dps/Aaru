@@ -4202,9 +4202,6 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Title_Subtracks" xml:space="preserve">
         <value>Subpistas</value>
     </data>
-    <data name="Floppy_decode_0_exists_not_decoding_WithMarkup" xml:space="preserve">
-        <value>[red]No se decodifica: [green]{0}[/] estorba. Se conserva la imagen de flujo, y [aqua]image decode[/] puede decodificarla.[/]</value>
-    </data>
     <data name="Floppy_decoding_flux_dumped_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Decodificando el flujo volcado, en la misma imagen...[/]</value>
     </data>

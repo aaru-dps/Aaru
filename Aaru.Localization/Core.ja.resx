@@ -4361,9 +4361,6 @@
     <data name="Title_Subtracks" xml:space="preserve">
         <value>サブトラック</value>
     </data>
-    <data name="Floppy_decode_0_exists_not_decoding_WithMarkup" xml:space="preserve">
-        <value>[red]デコードしません: [green]{0}[/] が既に存在します。フラックスイメージは保持され、[aqua]image decode[/] でデコードできます。[/]</value>
-    </data>
     <data name="Floppy_decoding_flux_dumped_WithMarkup" xml:space="preserve">
         <value>[slateblue1]ダンプしたフラックスを同じイメージにデコードしています...[/]</value>
     </data>

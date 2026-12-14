@@ -66,8 +66,8 @@ namespace Aaru.Core.Devices.Dumping;
 ///     Go on past <paramref name="LastTrack" /> while the tracks after it hold sectors of their own, as disks with more
 ///     cylinders than the standard do
 /// </param>
-/// <param name="DecodeBitstreams">After dumping, decode the flux into bitstreams in the same image</param>
-/// <param name="DecodeSectors">After dumping, decode the flux into sectors in the same image</param>
+/// <param name="DecodeBitstreams">Decode the flux into bitstreams, as it is dumped, in the same image</param>
+/// <param name="DecodeSectors">Decode the flux into sectors, as it is dumped, in the same image</param>
 /// <param name="Recovery">Switches of the recovery engine, for decoding</param>
 /// <param name="Step">How the head steps: every track, every other one, or every track telling which</param>
 /// <param name="Density">Level of the density line, or chosen from reads at both</param>
@@ -156,6 +156,8 @@ partial class Dump
         LoadFloppyResume();
         bool resuming = ResumingFloppy;
 
+        StartFloppyDecode();
+
         // What the disk is, before anything is written; a resumed dump reads it as it was read before
         if(resuming ? !ResumeProbe(resolution) : !ProbeDisk(resolution))
         {
@@ -207,9 +209,21 @@ partial class Dump
 
         Stop();
 
-        SetFloppyMetadata();
+        // The tracks were decoded while they were dumped: what was decoded is written into the same image, which keeps
+        // the flux whatever happens. A dump stopped keeps only its flux.
+        Stopwatch decoding    = new();
+        ulong     userSectors = 0;
 
-        // Decoding the image after the dump gives the media type with everything else
+        if(_floppyDecode is not null && !_aborted)
+        {
+            decoding.Start();
+            userSectors = WriteFloppyDecoded();
+            decoding.Stop();
+        }
+
+        SetFloppyMetadata(userSectors);
+
+        // Decoding gives the media type with everything else
         if(!FloppyDecodeAsked) SetFloppyMediaType();
 
         UpdateStatus?.Invoke(Localization.Core.Closing_output_file);
@@ -218,15 +232,6 @@ partial class Dump
         _imageCloseStopwatch.Stop();
 
         RemoveCopiedForward(closed);
-
-        Stopwatch decoding = new();
-
-        if(FloppyDecodeAsked && !_aborted)
-        {
-            decoding.Start();
-            DecodeFloppy();
-            decoding.Stop();
-        }
 
         WriteFloppyDiscView();
 
@@ -358,7 +363,8 @@ partial class Dump
     ///     Records the drive the floppy was read by, as the user described it, with the tracks it read and this program
     ///     as the software that read them
     /// </summary>
-    void SetFloppyMetadata()
+    /// <param name="userSectors">User sectors decoded into the image, 0 if none</param>
+    void SetFloppyMetadata(ulong userSectors)
     {
         CommonTypes.Structs.ImageInfo info = new()
         {
@@ -398,10 +404,12 @@ partial class Dump
             WriteResumeFile();
         }
 
+        SetFloppyMeasurements(hardware);
+
+        SetDecodedExtents(hardware, userSectors);
+
         // As the other dumpers: formats that keep no dump hardware refuse it
         _outputPlugin.SetDumpHardware(hardware);
-
-        SetFloppyMeasurements(hardware);
     }
 
     /// <summary>
@@ -666,6 +674,7 @@ partial class Dump
         ReportTrack(track, head, resolution, captures);
         _dumpedTracks.Add((head, track, 0));
         LayoutTrack(head, track, resolution, captures);
+        DecodeFloppyTrack(head, track, resolution, captures);
         FloppyTrackTried(head, track, true);
     }
 
