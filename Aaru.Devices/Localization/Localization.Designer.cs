@@ -1045,5 +1045,35 @@ namespace Aaru.Devices {
                 return ResourceManager.GetString("KryoFlux_official_firmware_press_RESET", resourceCulture);
             }
         }
+        
+        internal static string Greaseweazle_0_firmware_1 {
+            get {
+                return ResourceManager.GetString("Greaseweazle_0_firmware_1", resourceCulture);
+            }
+        }
+        
+        internal static string Greaseweazle_0_bootloader_1 {
+            get {
+                return ResourceManager.GetString("Greaseweazle_0_bootloader_1", resourceCulture);
+            }
+        }
+        
+        internal static string Greaseweazle_0_firmware_1_too_old {
+            get {
+                return ResourceManager.GetString("Greaseweazle_0_firmware_1_too_old", resourceCulture);
+            }
+        }
+        
+        internal static string Greaseweazle_unknown_model_0 {
+            get {
+                return ResourceManager.GetString("Greaseweazle_unknown_model_0", resourceCulture);
+            }
+        }
+        
+        internal static string Greaseweazle_not_answering {
+            get {
+                return ResourceManager.GetString("Greaseweazle_not_answering", resourceCulture);
+            }
+        }
     }
 }

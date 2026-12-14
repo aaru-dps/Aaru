@@ -529,4 +529,19 @@
     <data name="KryoFlux_official_firmware_press_RESET" xml:space="preserve">
         <value>Official firmware: press RESET</value>
     </data>
+    <data name="Greaseweazle_0_firmware_1" xml:space="preserve">
+        <value>{0} (firmware {1})</value>
+    </data>
+    <data name="Greaseweazle_0_bootloader_1" xml:space="preserve">
+        <value>{0} (bootloader {1}: update mode)</value>
+    </data>
+    <data name="Greaseweazle_0_firmware_1_too_old" xml:space="preserve">
+        <value>{0} (firmware {1}, too old)</value>
+    </data>
+    <data name="Greaseweazle_unknown_model_0" xml:space="preserve">
+        <value>unknown model {0}</value>
+    </data>
+    <data name="Greaseweazle_not_answering" xml:space="preserve">
+        <value>Could not be opened or does not answer</value>
+    </data>
 </root>

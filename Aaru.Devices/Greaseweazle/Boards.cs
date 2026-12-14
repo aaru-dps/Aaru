@@ -32,6 +32,7 @@
 
 using System;
 using System.Collections.Generic;
+using Aaru.CommonTypes.Enums;
 using Aaru.Devices.KryoFlux;
 using Aaru.Devices.Serial;
 
@@ -83,6 +84,54 @@ public static class GreaseweazleBoards
         }
 
         return boards.ToArray();
+    }
+
+    /// <summary>
+    ///     A Greaseweazle as a row of the list: its model and firmware, which only it can tell, so it is opened and
+    ///     asked. One that can not be opened, as one in use, is listed as such.
+    /// </summary>
+    internal static DeviceInfo Row(GreaseweazleBoard board)
+    {
+        DeviceInfo row = new()
+        {
+            Path   = board.Path,
+            Vendor = "Greaseweazle",
+            Model  = Localization.Greaseweazle_not_answering,
+            Serial = board.Serial,
+            Bus    = "USB"
+        };
+
+        if(Connection.Open(board.Path, out Connection connection) != ErrorNumber.NoError) return row;
+
+        using(connection)
+        {
+            if(connection.GetFirmwareInfo(out FirmwareInfo info) != ErrorNumber.NoError) return row;
+
+            row.Model     = Describe(info);
+            row.Supported = Models.IsUsable(info);
+        }
+
+        return row;
+    }
+
+    /// <summary>A Greaseweazle's model and firmware, as the list shows them</summary>
+    /// <param name="info">Its firmware's information</param>
+    /// <returns>Such as "F7 Lightning (firmware 1.6)"</returns>
+    public static string Describe(FirmwareInfo info)
+    {
+        string model = Models.Variant(info.HardwareModel, info.HardwareSubmodel) ??
+                       string.Format(Localization.Greaseweazle_unknown_model_0,
+                                     $"{info.HardwareModel}.{info.HardwareSubmodel}");
+
+        string version = $"{info.Major}.{info.Minor}";
+
+        if(info.IsMainFirmware == 0) return string.Format(Localization.Greaseweazle_0_bootloader_1, model, version);
+
+        return string.Format(Models.IsUsable(info)
+                                 ? Localization.Greaseweazle_0_firmware_1
+                                 : Localization.Greaseweazle_0_firmware_1_too_old,
+                             model,
+                             version);
     }
 
     /// <summary>The board a path names, as the board's own path or a link to it</summary>

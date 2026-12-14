@@ -109,7 +109,14 @@ public partial class Device
             if(OperatingSystem.IsLinux()) return Linux.ListDevices.GetList();
 
             // Aaru reaches no other device on macOS yet
-            if(OperatingSystem.IsMacOS()) return KryoFlux.Boards.GetList().Select(KryoFlux.Boards.Row).ToArray();
+            if(OperatingSystem.IsMacOS())
+            {
+                return
+                [
+                    .. KryoFlux.Boards.GetList().Select(KryoFlux.Boards.Row),
+                    .. Greaseweazle.GreaseweazleBoards.GetList().Select(Greaseweazle.GreaseweazleBoards.Row)
+                ];
+            }
 
             throw new InvalidOperationException(string.Format(Localization.Platform_0_not_yet_supported,
                                                               DetectOS.GetRealPlatformID()));

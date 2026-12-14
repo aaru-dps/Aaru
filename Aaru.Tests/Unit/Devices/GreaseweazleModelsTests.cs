@@ -137,4 +137,14 @@ public class GreaseweazleModelsTests
         unknown.McuId = 0x55;
         Models.Microcontroller(unknown).Should().BeNull();
     }
+
+    [Test]
+    public void The_list_describes_model_and_firmware()
+    {
+        string described = GreaseweazleBoards.Describe(Models.Parse(_f7V3));
+
+        described.Should().StartWith("F7 v3 \"Thunderbolt\" (").And.Contain("1.6");
+
+        GreaseweazleBoards.Describe(Models.Parse(_old)).Should().StartWith("F1 (").And.Contain("0.27");
+    }
 }

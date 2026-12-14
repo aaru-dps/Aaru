@@ -233,6 +233,7 @@ public static class ListDevices
         }
 
         devList.AddRange(KryoFlux.Boards.GetList().Select(KryoFlux.Boards.Row));
+        devList.AddRange(Greaseweazle.GreaseweazleBoards.GetList().Select(Greaseweazle.GreaseweazleBoards.Row));
 
         return devList.ToArray();
     }

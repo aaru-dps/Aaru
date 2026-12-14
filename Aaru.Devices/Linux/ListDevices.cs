@@ -36,6 +36,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Text;
+using Aaru.Devices.Greaseweazle;
 using Aaru.Devices.KryoFlux;
 using Sentry;
 
@@ -232,6 +233,10 @@ public static class ListDevices
             devices = [.. sgList];
         }
 
-        return [.. devices, .. Boards.GetList().Select(Boards.Row)];
+        return
+        [
+            .. devices, .. Boards.GetList().Select(Boards.Row),
+            .. GreaseweazleBoards.GetList().Select(GreaseweazleBoards.Row)
+        ];
     }
 }
