@@ -3687,4 +3687,7 @@
   <data name="IPF_release_0_revision_1" xml:space="preserve">
     <value>Publicación {0} de SPS, revisión {1}</value>
   </data>
+  <data name="CTRaw_Name" xml:space="preserve">
+    <value>SPS CT Raw</value>
+  </data>
 </root>

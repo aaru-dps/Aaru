@@ -7432,5 +7432,13 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("IPF_release_0_revision_1", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to SPS CT Raw.
+        /// </summary>
+        internal static string CTRaw_Name {
+            get {
+                return ResourceManager.GetString("CTRaw_Name", resourceCulture);
+            }
+        }
     }
 }
