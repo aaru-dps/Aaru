@@ -490,14 +490,48 @@ partial class Dump
                                            track - _lastCylinders.repeats * step));
     }
 
-    /// <summary>Dumps one head of the track the head is on, and records it in the resume file, read or not</summary>
+    /// <summary>
+    ///     Dumps one head of the track the head is on, and records it in the resume file, read or not; its reads have
+    ///     a progress bar of their own
+    /// </summary>
     void DumpHead(IWritableFluxImage output, ushort track, byte head, ulong resolution, ref int done, int tracks)
     {
         UpdateProgress?.Invoke(string.Format(Localization.Core.Reading_track_0_of_head_1_WithMarkup, track, head),
                                done++,
                                tracks);
 
+        InitProgress2?.Invoke();
+
+        try
+        {
+            ReadHead(output, track, head, resolution);
+        }
+        finally
+        {
+            EndProgress2?.Invoke();
+        }
+    }
+
+    /// <summary>Most times a track is read: once, and as many tries as asked for, or Aaru's most</summary>
+    int MostReads => 1 + (_floppy.Retries ?? _floppy.MaxRetries);
+
+    /// <summary>Tells a read of the track is starting: which, of how many at most, of how many revolutions</summary>
+    void ReadStarting(int read, ushort revolutions)
+    {
+        UpdateProgress2?.Invoke(string.Format(Localization.Core.Floppy_read_0_of_at_most_1_2_revolutions_WithMarkup,
+                                              read,
+                                              MostReads,
+                                              revolutions),
+                                read - 1,
+                                MostReads);
+    }
+
+    /// <summary>Reads one head of the track the head is on, again while sectors are not read</summary>
+    void ReadHead(IWritableFluxImage output, ushort track, byte head, ulong resolution)
+    {
         _board.Do(Command.Head, [head], out _);
+
+        ReadStarting(1, _floppy.Revolutions);
 
         int? captured = ReadTrack(track, head, out byte[] index, out byte[] data);
 
@@ -619,6 +653,8 @@ partial class Dump
                 asked = (ushort)Math.Min(_floppy.Revolutions * 2, MAX_REVOLUTIONS);
             else
                 SeekAwayAndBack(track, head, attempt / 2 % 2 == 1);
+
+            ReadStarting(attempt + 1, asked);
 
             if(ReadTrack(track, head, out byte[] index, out byte[] data, asked) is not > 0) continue;
 

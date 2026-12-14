@@ -4070,6 +4070,9 @@
     <data name="Reading_track_0_of_head_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] を読み取っています[/]</value>
     </data>
+    <data name="Floppy_read_0_of_at_most_1_2_revolutions_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]読み取り [teal]{0}[/] / 最大 [teal]{1}[/]、[teal]{2}[/] 回転[/]</value>
+    </data>
     <data name="No_drive_answers_as_drive_0_WithMarkup" xml:space="preserve">
         <value>[red]ドライブ [teal]{0}[/] として応答するドライブがありません。トラック 0 が見つかりませんでした。[/]</value>
     </data>

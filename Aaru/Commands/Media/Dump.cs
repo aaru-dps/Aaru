@@ -1184,6 +1184,23 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                 _progressTask1 = null;
                             };
 
+                            // The reads of the track being dumped
+                            dumper.InitProgress2 += () => { _progressTask2 = ctx.AddTask("Progress"); };
+
+                            dumper.EndProgress2 += static () =>
+                            {
+                                _progressTask2?.StopTask();
+                                _progressTask2 = null;
+                            };
+
+                            dumper.UpdateProgress2 += (text, current, maximum) =>
+                            {
+                                _progressTask2             ??= ctx.AddTask("Progress");
+                                _progressTask2.Description =   text;
+                                _progressTask2.Value       =   current;
+                                _progressTask2.MaxValue    =   maximum;
+                            };
+
                             Console.CancelKeyPress += (_, e) =>
                             {
                                 e.Cancel = true;

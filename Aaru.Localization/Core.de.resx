@@ -4070,6 +4070,9 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Reading_track_0_of_head_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Lese Spur [teal]{0}[/] von Kopf [teal]{1}[/][/]</value>
     </data>
+    <data name="Floppy_read_0_of_at_most_1_2_revolutions_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Lesevorgang [teal]{0}[/] von höchstens [teal]{1}[/], [teal]{2}[/] Umdrehungen[/]</value>
+    </data>
     <data name="No_drive_answers_as_drive_0_WithMarkup" xml:space="preserve">
         <value>[red]Kein Laufwerk antwortet als Laufwerk [teal]{0}[/]: keines hat Spur 0 gefunden.[/]</value>
     </data>

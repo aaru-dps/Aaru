@@ -4070,6 +4070,9 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Reading_track_0_of_head_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Reading track [teal]{0}[/] of head [teal]{1}[/][/]</value>
     </data>
+    <data name="Floppy_read_0_of_at_most_1_2_revolutions_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Read [teal]{0}[/] of at most [teal]{1}[/], [teal]{2}[/] revolutions[/]</value>
+    </data>
     <data name="No_drive_answers_as_drive_0_WithMarkup" xml:space="preserve">
         <value>[red]No drive answers as drive [teal]{0}[/]: none found track 0.[/]</value>
     </data>
