@@ -192,6 +192,7 @@ Flux formats we can write to
 * Applesauce MOOF (flux tracks)
 * Applesauce WOZ 2.1 (flux tracks)
 * FluxEngine flux file (reads every version, FL2 and the older SQLite ones; writes FL2)
+* PCE flux image (PFI)
 * SuperCardPro
 
 Floppy image formats we can write to with their physical layout
@@ -201,6 +202,8 @@ These also give the tracks of the floppy, each one's sectors in physical order w
 the sectors that do not fit the standard geometry.
 
 * Famicom Disk System disk images (.fds), with or without the fwNES header
+* PCE floppy disk container (PFDC)
+* PCE sector image (PSI)
 * TRS-80 DMK (David Keil's emulator, cw2dmk)
 
 Bitstream formats we can write to
@@ -210,6 +213,8 @@ Bitstream formats we can write to
 * Applesauce MOOF
 * Applesauce WOZ 1.0, 2.0 and 2.1
 * HxC Floppy Emulator (HFE) version 1
+* PCE bit image (PBIT)
+* PCE raw image (PRI)
 
 Supported archives
 ==================
