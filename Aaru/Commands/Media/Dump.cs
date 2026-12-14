@@ -189,8 +189,11 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         foreach(KeyValuePair<string, string> parsedOption in parsedOptions)
             AaruLogging.Debug(MODULE_NAME, "{0} = {1}", parsedOption.Key, parsedOption.Value);
 
-        // A floppy disk through a KryoFlux board has its own dumper
-        if(Boards.Find(settings.DevicePath) is { } board) return DumpFloppy(board, settings, parsedOptions);
+        // A floppy disk through a KryoFlux board or a Greaseweazle has its own dumper
+        if(Boards.Find(settings.DevicePath) is { } board) return DumpFloppy(board, null, settings, parsedOptions);
+
+        if(GreaseweazleBoards.Find(settings.DevicePath) is { } greaseweazle)
+            return DumpFloppy(null, greaseweazle, settings, parsedOptions);
 
         Encoding encodingClass = null;
 
@@ -879,6 +882,46 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
     }
 
     /// <summary>
+    ///     Opens the board a floppy is dumped through: a KryoFlux board gets Ma'at, a Greaseweazle must run firmware
+    ///     Aaru can work with
+    /// </summary>
+    /// <param name="kryoFlux">The KryoFlux board, <c>null</c> for a Greaseweazle</param>
+    /// <param name="greaseweazle">The Greaseweazle, when <paramref name="kryoFlux" /> is <c>null</c></param>
+    /// <param name="path">Path of the board as opened: a KryoFlux board's changes when Ma'at is loaded</param>
+    /// <param name="connection">Connection to it, <c>null</c> on error</param>
+    /// <returns>Error number; the user has been told what went wrong</returns>
+    static ErrorNumber OpenFloppyBoard(Board?         kryoFlux, GreaseweazleBoard? greaseweazle, out string path,
+                                       out Connection connection)
+    {
+        path = null;
+
+        if(kryoFlux is { } board)
+        {
+            ErrorNumber loaded = KryoFluxBoard.Open(board, out Board running, out connection);
+
+            path = running.Path;
+
+            return loaded;
+        }
+
+        ErrorNumber errno = GreaseweazleConnection.Open(greaseweazle.Value, out connection, out FirmwareInfo firmware);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        if(!GreaseweazleConnection.IsUsable(firmware))
+        {
+            connection.Dispose();
+            connection = null;
+
+            return ErrorNumber.NotSupported;
+        }
+
+        path = greaseweazle.Value.Path;
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>
     ///     The drive to dump when none is given (plan R46): the one holding a disk; when both do, the user is asked,
     ///     or told to give it when nobody can be asked; when none does, the user is told why
     /// </summary>
@@ -966,10 +1009,15 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
     }
 
     /// <summary>
-    ///     Dumps a floppy disk as flux through a KryoFlux board, to an image that holds flux; the board is given back
-    ///     to its boot ROM at the end
+    ///     Dumps a floppy disk as flux through a KryoFlux board, which is given back to its boot ROM at the end, or
+    ///     through a Greaseweazle, which is left running its firmware; to an image that holds flux
     /// </summary>
-    static int DumpFloppy(Board board, Settings settings, Dictionary<string, string> options)
+    /// <param name="kryoFlux">The KryoFlux board, <c>null</c> to dump through a Greaseweazle</param>
+    /// <param name="greaseweazle">The Greaseweazle, when <paramref name="kryoFlux" /> is <c>null</c></param>
+    /// <param name="settings">What the user asked for</param>
+    /// <param name="options">Options of the output image</param>
+    static int DumpFloppy(Board? kryoFlux, GreaseweazleBoard? greaseweazle, Settings settings,
+                          Dictionary<string, string> options)
     {
         if(settings.Drive is < -1 or > 1                ||
            settings.Heads is < 0 or > 2                 ||
@@ -1046,9 +1094,13 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
         if(resumed != (int)ErrorNumber.NoError) return resumed;
 
-        ErrorNumber opened = KryoFluxBoard.Open(board, out Board running, out Connection connection);
+        ErrorNumber opened = OpenFloppyBoard(kryoFlux, greaseweazle, out string boardPath, out Connection connection);
 
         if(opened != ErrorNumber.NoError) return (int)opened;
+
+        // Only a KryoFlux board runs Ma'at, loaded by Aaru, and is given back to its boot ROM; a Greaseweazle sent
+        // there would be left in its bootloader
+        bool maat = kryoFlux is not null;
 
         using(connection)
         {
@@ -1061,7 +1113,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
             if(drive < 0)
             {
-                Maat.Release(connection);
+                if(maat) Maat.Release(connection);
 
                 return (int)ErrorNumber.NoSuchDeviceOrAddress;
             }
@@ -1072,7 +1124,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                   outputFormat,
                                   new DumpOptions
                                   {
-                                      DevicePath    = running.Path,
+                                      DevicePath    = boardPath,
                                       Force         = settings.Force,
                                       OutputPrefix  = outputPrefix,
                                       OutputPath    = settings.OutputPath,
@@ -1141,8 +1193,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                             dumper.Start();
                         });
 
-            // The board is left as it is found when plugged in, for other software and the next session
-            Maat.Release(connection);
+            // A KryoFlux board is left as it is found when plugged in, for other software and the next session
+            if(maat) Maat.Release(connection);
         }
 
         return (int)ErrorNumber.NoError;
