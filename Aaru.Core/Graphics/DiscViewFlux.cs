@@ -252,7 +252,9 @@ public static partial class DiscViewBuilder
         return Assemble(measured, measures, 0, 0, null);
     }
 
-    /// <summary>The view of flux of whole tracks measured, with a given number of rings, step and heads if wanted</summary>
+    /// <summary>
+    ///     The view of flux of whole tracks measured, with a given number of rings, step and heads if wanted
+    /// </summary>
     /// <param name="measured">Head and track of each, maybe none</param>
     /// <param name="measures">What was measured of each, in the same order</param>
     /// <param name="minRings">Rings the view has at least, 0 for those the tracks need</param>

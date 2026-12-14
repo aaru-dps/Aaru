@@ -126,7 +126,9 @@ public sealed class DiscViewLive
         AddFlux(head, track, revolutions);
     }
 
-    /// <summary>Gives the revolutions captured of a track, the density of which fills its ring in a view of flux</summary>
+    /// <summary>
+    ///     Gives the revolutions captured of a track, the density of which fills its ring in a view of flux
+    /// </summary>
     /// <param name="head">Physical head</param>
     /// <param name="track">Physical track</param>
     /// <param name="revolutions">The revolutions, from index to index</param>
@@ -139,7 +141,9 @@ public sealed class DiscViewLive
     }
 
     /// <summary>Gives a track decoded, its sectors filling its ring in a view of sectors</summary>
-    /// <param name="track">The track; one given again replaces what was given of it before; part tracks are left out</param>
+    /// <param name="track">
+    ///     The track; one given again replaces what was given of it before; part tracks are left out
+    /// </param>
     public void AddSectors(DecodedTrack track)
     {
         if(track is null || track.SubTrack != 0) return;
@@ -208,6 +212,8 @@ public sealed class DiscViewLive
         return DiscViewBuilder.Assemble(keys, measures, _minRings, Step(), Heads(seenHeadsOnly));
     }
 
-    /// <summary>Physical tracks a ring stands for: 2 once two or more tracks are given, all even; called with the lock held</summary>
+    /// <summary>
+    ///     Physical tracks a ring stands for: 2 once two or more tracks are given, all even; called with the lock held
+    /// </summary>
     int Step() => DiscViewBuilder.RingStep(_flux.Keys.Union(_sectors.Keys).Select(static k => (int)k.track));
 }

@@ -60,7 +60,9 @@ public sealed class DiscViewLiveFeed : IDisposable
 
     /// <summary>Creates the feed of a pane</summary>
     /// <param name="pane">The pane to fill</param>
-    /// <param name="timer">Whether to refresh by itself every <see cref="INTERVAL_MS" />, as is wanted but for tests</param>
+    /// <param name="timer">
+    ///     Whether to refresh by itself every <see cref="INTERVAL_MS" />, as is wanted but for tests
+    /// </param>
     public DiscViewLiveFeed(DiscViewPaneViewModel pane, bool timer = true)
     {
         _pane = pane;
