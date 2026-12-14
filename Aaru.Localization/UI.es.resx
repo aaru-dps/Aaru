@@ -6779,6 +6779,9 @@ Probadores:
     <data name="Floppy_skew_tables_differ" xml:space="preserve">
         <value>Las tablas de sesgo del disquete difieren.</value>
     </data>
+    <data name="Floppy_piece_tables_differ" xml:space="preserve">
+        <value>Las tablas de piezas del disquete difieren.</value>
+    </data>
     <data name="Title_Floppy_tracks_compared" xml:space="preserve">
         <value>Pistas comparadas</value>
     </data>

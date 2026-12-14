@@ -6856,6 +6856,9 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Floppy_skew_tables_differ" xml:space="preserve">
         <value>フロッピーのスキューテーブルが異なります。</value>
     </data>
+    <data name="Floppy_piece_tables_differ" xml:space="preserve">
+        <value>フロッピーのピーステーブルが異なります。</value>
+    </data>
     <data name="Title_Floppy_tracks_compared" xml:space="preserve">
         <value>比較したトラック</value>
     </data>

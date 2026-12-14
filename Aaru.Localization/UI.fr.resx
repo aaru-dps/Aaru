@@ -6866,6 +6866,9 @@ Voulez-vous continuer ?</value>
     <data name="Floppy_skew_tables_differ" xml:space="preserve">
         <value>Les tables de décalage de la disquette diffèrent.</value>
     </data>
+    <data name="Floppy_piece_tables_differ" xml:space="preserve">
+        <value>Les tables de pièces de la disquette diffèrent.</value>
+    </data>
     <data name="Title_Floppy_tracks_compared" xml:space="preserve">
         <value>Pistes comparées</value>
     </data>

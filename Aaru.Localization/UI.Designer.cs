@@ -13752,6 +13752,12 @@ namespace Aaru.Localization {
             }
         }
 
+        public static string Floppy_piece_tables_differ {
+            get {
+                return ResourceManager.GetString("Floppy_piece_tables_differ", resourceCulture);
+            }
+        }
+
         public static string Title_Floppy_tracks_compared {
             get {
                 return ResourceManager.GetString("Title_Floppy_tracks_compared", resourceCulture);

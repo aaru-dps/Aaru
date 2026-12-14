@@ -6866,6 +6866,9 @@ Do you want to continue?</value>
     <data name="Floppy_skew_tables_differ" xml:space="preserve">
         <value>The floppy skew tables differ.</value>
     </data>
+    <data name="Floppy_piece_tables_differ" xml:space="preserve">
+        <value>The floppy piece tables differ.</value>
+    </data>
     <data name="Title_Floppy_tracks_compared" xml:space="preserve">
         <value>Tracks compared</value>
     </data>

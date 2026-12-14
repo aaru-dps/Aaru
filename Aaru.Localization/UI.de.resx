@@ -6864,6 +6864,9 @@ Möchten Sie fortfahren?</value>
     <data name="Floppy_skew_tables_differ" xml:space="preserve">
         <value>Die Versatztabellen der Diskette unterscheiden sich.</value>
     </data>
+    <data name="Floppy_piece_tables_differ" xml:space="preserve">
+        <value>Die Stücktabellen der Diskette unterscheiden sich.</value>
+    </data>
     <data name="Title_Floppy_tracks_compared" xml:space="preserve">
         <value>Verglichene Spuren</value>
     </data>

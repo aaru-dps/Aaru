@@ -769,6 +769,8 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
 
         if(result.SkewTablesDiffer) AaruLogging.WriteLine(UI.Floppy_skew_tables_differ);
 
+        if(result.PieceTablesDiffer) AaruLogging.WriteLine(UI.Floppy_piece_tables_differ);
+
         Table table = new();
         table.AddColumn("");
         table.AddColumn("");
