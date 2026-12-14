@@ -3646,4 +3646,7 @@
     <data name="PRI_Name" xml:space="preserve">
     <value>PCE 生イメージ (PRI)</value>
   </data>
+    <data name="PBIT_Name" xml:space="preserve">
+    <value>PCE ビットイメージ (PBIT)</value>
+  </data>
 </root>

@@ -3624,4 +3624,7 @@
     <data name="PRI_Name" xml:space="preserve">
     <value>Imagen en bruto de PCE (PRI)</value>
   </data>
+    <data name="PBIT_Name" xml:space="preserve">
+    <value>Imagen de bits de PCE (PBIT)</value>
+  </data>
 </root>

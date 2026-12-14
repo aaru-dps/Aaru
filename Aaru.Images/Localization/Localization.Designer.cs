@@ -7305,5 +7305,12 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("PRI_Name", resourceCulture);
             }
         }
+
+
+        internal static string PBIT_Name {
+            get {
+                return ResourceManager.GetString("PBIT_Name", resourceCulture);
+            }
+        }
     }
 }
