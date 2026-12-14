@@ -3640,4 +3640,7 @@
     <data name="PSI_Name" xml:space="preserve">
     <value>Image de secteurs PCE (PSI)</value>
   </data>
+    <data name="PFDC_Name" xml:space="preserve">
+    <value>Conteneur de disquettes PCE (PFDC)</value>
+  </data>
 </root>

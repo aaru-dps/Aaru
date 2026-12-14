@@ -3640,4 +3640,7 @@
     <data name="PSI_Name" xml:space="preserve">
     <value>PCE セクタイメージ (PSI)</value>
   </data>
+    <data name="PFDC_Name" xml:space="preserve">
+    <value>PCE フロッピーディスクコンテナ (PFDC)</value>
+  </data>
 </root>
