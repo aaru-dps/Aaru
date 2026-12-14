@@ -117,8 +117,10 @@ public static class FloppyTrackBuilder
         for(int i = 0; i < sectors.Count; i++)
         {
             FloppySectorInfo info = sectors[i].info;
-            info.Offset   = (uint)buffer.Count;
-            info.Encoding = encoding;
+            info.Offset = (uint)buffer.Count;
+
+            // A sector's own encoding is only given on tracks of several: unknown is the track's
+            info.Encoding = FloppyEncoding.Unknown;
 
             if(result.Bitstream != null && sectors[i].end > result.Bitstream.Length)
                 info.Flags |= FloppySectorFlags.DataWrapsIndex;
