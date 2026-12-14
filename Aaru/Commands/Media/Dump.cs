@@ -939,8 +939,6 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         switch(withDisk.Length)
         {
             case 1:
-                AaruLogging.WriteLine(UI.Floppy_dumping_disk_in_drive_0_WithMarkup, withDisk[0]);
-
                 return withDisk[0];
             case 0:
                 AaruLogging.Error(drives.Any(static d => d.Answers)
@@ -1130,6 +1128,9 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
                 return (int)ErrorNumber.NoSuchDeviceOrAddress;
             }
+
+            // Whether asked for, resumed or chosen, the user is told which drive is dumped
+            AaruLogging.WriteLine(UI.Floppy_dumping_disk_in_drive_0_WithMarkup, drive);
 
             var unit = (byte)drive;
 
