@@ -216,6 +216,7 @@ the sectors that do not fit the standard geometry.
 Bitstream formats we can write to
 =================================
 
+* 86Box floppy image (86F)
 * Aaru Format
 * Applesauce MOOF
 * Applesauce WOZ 1.0, 2.0 and 2.1
