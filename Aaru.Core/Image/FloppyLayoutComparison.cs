@@ -107,17 +107,27 @@ public static class FloppyLayoutComparison
     /// <returns>How many were compared, how many differ, and how many only one image has</returns>
     public static FloppyOverflowComparisonResult CompareOverflow(IFloppyImage image1, IFloppyImage image2)
     {
-        Dictionary<OverflowKey, (byte[] data, int onMedium)> sectors1 = OverflowSectors(image1);
-        Dictionary<OverflowKey, (byte[] data, int onMedium)> sectors2 = OverflowSectors(image2);
+        Dictionary<OverflowKey, (byte[] data, int onMedium, bool dumped)> sectors1 = OverflowSectors(image1);
+        Dictionary<OverflowKey, (byte[] data, int onMedium, bool dumped)> sectors2 = OverflowSectors(image2);
 
         ulong compared = 0;
         ulong differ   = 0;
 
-        foreach(KeyValuePair<OverflowKey, (byte[] data, int onMedium)> sector in sectors1)
+        foreach(KeyValuePair<OverflowKey, (byte[] data, int onMedium, bool dumped)> sector in sectors1)
         {
-            if(!sectors2.TryGetValue(sector.Key, out (byte[] data, int onMedium) other)) continue;
+            if(!sectors2.TryGetValue(sector.Key, out (byte[] data, int onMedium, bool dumped) other)) continue;
 
             compared++;
+
+            // A sector not dumped is not one of zeros, whatever its buffer holds
+            if(sector.Value.dumped != other.dumped)
+            {
+                differ++;
+
+                continue;
+            }
+
+            if(!sector.Value.dumped) continue;
 
             byte[] data1 = sector.Value.data ?? [];
             byte[] data2 = other.data        ?? [];
@@ -150,9 +160,9 @@ public static class FloppyLayoutComparison
         int    Occurrence);
 
     /// <summary>The overflow sectors of an image with their data, and how much of it is on the medium</summary>
-    static Dictionary<OverflowKey, (byte[] data, int onMedium)> OverflowSectors(IFloppyImage image)
+    static Dictionary<OverflowKey, (byte[] data, int onMedium, bool dumped)> OverflowSectors(IFloppyImage image)
     {
-        Dictionary<OverflowKey, (byte[] data, int onMedium)> sectors = [];
+        Dictionary<OverflowKey, (byte[] data, int onMedium, bool dumped)> sectors = [];
 
         foreach(FloppyTrackInfo track in image.FloppyTracks)
         {
@@ -177,10 +187,13 @@ public static class FloppyLayoutComparison
                 seen.TryGetValue(id, out int occurrence);
                 seen[id] = occurrence + 1;
 
-                image.ReadFloppySector(track.Head, track.Track, track.SubTrack, slot, out byte[] data, out _);
+                image.ReadFloppySector(track.Head, track.Track, track.SubTrack, slot, out byte[] data,
+                                       out FloppySectorInfo read);
 
                 sectors[new OverflowKey(track.Head, track.Track, track.SubTrack, sector.IdCylinder, sector.IdHead,
-                                        sector.IdSector, sector.IdSizeCode, occurrence)] = (data, sector.DataOnMedium);
+                                        sector.IdSector, sector.IdSizeCode, occurrence)] =
+                    (data, sector.DataOnMedium,
+                     read.Status != SectorStatus.NotDumped && sector.Status != SectorStatus.NotDumped);
             }
         }
 

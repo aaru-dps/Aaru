@@ -487,8 +487,9 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
                                                 ? input1MediaImage.ReadSectorLong(sector,
                                                     false,
                                                     out byte[] image1Sector,
-                                                    out _)
-                                                : input1MediaImage.ReadSector(sector, false, out image1Sector, out _);
+                                                    out SectorStatus status1)
+                                                : input1MediaImage.ReadSector(sector, false, out image1Sector,
+                                                                              out status1);
 
                                     bool read1 = errno == ErrorNumber.NoError && image1Sector is not null;
 
@@ -505,8 +506,9 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
                                                 ? input2MediaImage.ReadSectorLong(sector,
                                                     false,
                                                     out byte[] image2Sector,
-                                                    out _)
-                                                : input2MediaImage.ReadSector(sector, false, out image2Sector, out _);
+                                                    out SectorStatus status2)
+                                                : input2MediaImage.ReadSector(sector, false, out image2Sector,
+                                                                              out status2);
 
                                     bool read2 = errno == ErrorNumber.NoError && image2Sector is not null;
 
@@ -530,6 +532,25 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
 
                                         AaruLogging.Debug(MODULE_NAME,
                                                           "Sector {0} is only readable in one image",
+                                                          sector);
+
+                                        continue;
+                                    }
+
+                                    // A sector not dumped is not one of zeros, whatever its buffer holds
+                                    bool dumped1 = status1 != SectorStatus.NotDumped;
+                                    bool dumped2 = status2 != SectorStatus.NotDumped;
+
+                                    if(!dumped1 && !dumped2) continue;
+
+                                    if(dumped1 != dumped2)
+                                    {
+                                        imagesDiffer      = true;
+                                        differentContents = true;
+                                        differentSectors++;
+
+                                        AaruLogging.Debug(MODULE_NAME,
+                                                          "Sector {0} is only dumped in one image",
                                                           sector);
 
                                         continue;
