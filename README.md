@@ -198,6 +198,7 @@ Flux formats we can write to
 * Applesauce WOZ 2.1 (flux tracks)
 * FluxEngine flux file (reads every version, FL2 and the older SQLite ones; writes FL2)
 * KryoFlux STREAM
+* MAME floppy image (MFI)
 * PCE flux image (PFI)
 * SuperCardPro
 
