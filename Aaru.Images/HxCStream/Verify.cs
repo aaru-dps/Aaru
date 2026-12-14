@@ -30,7 +30,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using Aaru.Checksums;
 using Aaru.Helpers;
 
 namespace Aaru.Images;
@@ -63,15 +62,13 @@ public sealed partial class HxCStream
 
                 if(!_hxcStreamSignature.SequenceEqual(chunkHeader.signature)) return false;
 
-                if(chunkHeader.size > fileData.Length - fileOffset) return false;
-
-                // Verify CRC32 - calculate CRC of chunk data (excluding the CRC itself)
-                byte[] chunkData = new byte[chunkHeader.size - 4];
-                Array.Copy(fileData, (int)fileOffset, chunkData, 0, (int)(chunkHeader.size - 4));
+                // A chunk holds at least its header and its CRC, and fits in the file
+                if(chunkHeader.size < CHUNK_HEADER_SIZE + 4 || chunkHeader.size > fileData.Length - fileOffset)
+                    return false;
 
                 uint storedCrc = BitConverter.ToUInt32(fileData, (int)(fileOffset + chunkHeader.size - 4));
 
-                if(!VerifyChunkCrc32(chunkData, storedCrc)) return false;
+                if(ChunkCrc32(fileData, (int)fileOffset, (int)chunkHeader.size - 4) != storedCrc) return false;
 
                 fileOffset += chunkHeader.size;
             }

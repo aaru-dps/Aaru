@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System.Collections.Generic;
+using Aaru.CommonTypes.AaruMetadata;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
@@ -50,6 +51,9 @@ public sealed partial class HxCStream : IFluxImage, IVerifiableImage
     List<string> _trackFilePaths;
 
     Dictionary<MediaTagType, byte[]> _mediaTags;
+
+    /// <summary>The device that dumped the set, as its metadata says</summary>
+    List<DumpHardware> _dumpHardware;
 
     public HxCStream() => _imageInfo = new ImageInfo
     {

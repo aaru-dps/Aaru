@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 
@@ -183,6 +184,14 @@ public sealed partial class HxCStream
     {
         public uint   head;
         public ushort track;
+        /// <summary>Which capture of its track this is, numbered from 0 in the order of their files</summary>
+        public uint capture;
+        /// <summary>Path of the file the capture was read from</summary>
+        public string path;
+        /// <summary>The metadata of the file's first chunk, by key</summary>
+        public Dictionary<string, string> metadata;
+        /// <summary>Whether the write protect signal was active</summary>
+        public bool writeProtected;
         /// <summary>
         ///     Resolution (sample rate) of the flux capture in picoseconds.
         ///     Default is 40,000 picoseconds (40 nanoseconds = 25 MHz sample rate).

@@ -62,7 +62,7 @@ public sealed partial class HxCStream
     public string Format => "HxCStream";
 
     /// <inheritdoc />
-    public List<DumpHardware> DumpHardware => null;
+    public List<DumpHardware> DumpHardware => _dumpHardware;
 
     /// <inheritdoc />
     public Metadata AaruMetadata => null;
