@@ -284,7 +284,7 @@ partial class Dump
 
         layout.Complete();
 
-        MediaType mediaType = layout.GuessMediaType(_drive.Type);
+        MediaType mediaType = layout.GuessMediaType(_drive.Type, Image.FloppyPlatformHint.Of(layout));
 
         if(mediaType == MediaType.Unknown) return;
 

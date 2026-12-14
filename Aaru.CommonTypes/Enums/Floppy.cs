@@ -37,6 +37,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Linq;
 using System.Text.Json.Serialization;
 using Aaru.CommonTypes.AaruMetadata;
 using Aaru.Localization;
@@ -315,6 +316,86 @@ public static class FloppyDriveTypeExtensions
 
         // Sizes with no known height: anything but the sizes that have one
         return mediaHeight is not (94 or 133.3 or 203.2);
+    }
+}
+
+/// <summary>
+///     Family of machines a floppy media type is of, to tell it from the filesystem on the disk: several machines use
+///     one geometry, and Aaru's known geometries name one media type for it
+/// </summary>
+public enum FloppyPlatform : byte
+{
+    /// <summary>A standard's media type, of no one machine (ECMA, IBM)</summary>
+    Generic,
+    /// <summary>IBM PC and compatibles, MS-DOS and its extended formats</summary>
+    IbmPc,
+    /// <summary>Acorn</summary>
+    Acorn,
+    /// <summary>Atari</summary>
+    Atari,
+    /// <summary>Commodore 8-bit machines</summary>
+    Commodore,
+    /// <summary>Commodore Amiga</summary>
+    Amiga,
+    /// <summary>Apple</summary>
+    Apple,
+    /// <summary>NEC PC-98</summary>
+    Nec,
+    /// <summary>Sharp</summary>
+    Sharp,
+    /// <summary>Digital Equipment Corporation</summary>
+    Dec
+}
+
+/// <summary>Helpers of <see cref="FloppyPlatform" /></summary>
+public static class FloppyPlatformExtensions
+{
+    /// <summary>
+    ///     The family of machines a floppy media type is of, from the family its names begin with; <c>null</c> for one
+    ///     of no known family
+    /// </summary>
+    /// <param name="type">Media type</param>
+    /// <returns>Its family of machines</returns>
+    public static FloppyPlatform? Platform(this MediaType type)
+    {
+        // A value can have several names, as a standard's and a machine's: the machine's tells more
+        FloppyPlatform?[] platforms = Enum.GetNames<MediaType>()
+                                          .Where(name => Enum.Parse<MediaType>(name) == type)
+                                          .Select(PlatformOf)
+                                          .Where(static p => p is not null)
+                                          .ToArray();
+
+        return platforms.FirstOrDefault(static p => p != FloppyPlatform.Generic) ?? platforms.FirstOrDefault();
+    }
+
+    /// <summary>The family of machines a media type's name begins with</summary>
+    static FloppyPlatform? PlatformOf(string name)
+    {
+        if(name.StartsWith("CBM_AMIGA", StringComparison.Ordinal)) return FloppyPlatform.Amiga;
+
+        if(name.StartsWith("CBM_", StringComparison.Ordinal)) return FloppyPlatform.Commodore;
+
+        if(name.StartsWith("ACORN_", StringComparison.Ordinal)) return FloppyPlatform.Acorn;
+
+        if(name.StartsWith("ATARI_", StringComparison.Ordinal)) return FloppyPlatform.Atari;
+
+        if(name.StartsWith("NEC_", StringComparison.Ordinal)) return FloppyPlatform.Nec;
+
+        if(name.StartsWith("SHARP_", StringComparison.Ordinal)) return FloppyPlatform.Sharp;
+
+        if(name.StartsWith("Apple", StringComparison.Ordinal)) return FloppyPlatform.Apple;
+
+        if(name.StartsWith("RX", StringComparison.Ordinal)) return FloppyPlatform.Dec;
+
+        if(name.StartsWith("DOS_",     StringComparison.Ordinal) || name.StartsWith("DMF", StringComparison.Ordinal) ||
+           name.StartsWith("XDF",      StringComparison.Ordinal) ||
+           name.StartsWith("FDFORMAT", StringComparison.Ordinal))
+            return FloppyPlatform.IbmPc;
+
+        if(name.StartsWith("ECMA_", StringComparison.Ordinal) || name.StartsWith("IBM", StringComparison.Ordinal))
+            return FloppyPlatform.Generic;
+
+        return null;
     }
 }
 

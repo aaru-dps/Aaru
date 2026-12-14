@@ -48,4 +48,30 @@ public class FloppyMediaTypeTests
 
     [Test]
     public void Unknown_geometry_is_unknown() => Linear(4, 2, 9, 512).GuessMediaType().Should().Be(MediaType.Unknown);
+
+    [Test]
+    public void A_media_type_is_of_the_machine_its_names_say()
+    {
+        MediaType.DOS_35_DS_DD_9.Platform().Should().Be(FloppyPlatform.IbmPc, "ECMA_100 is another name of it");
+        MediaType.CBM_35_DD.Platform().Should().Be(FloppyPlatform.Commodore);
+        MediaType.ACORN_35_DS_DD.Platform().Should().Be(FloppyPlatform.Acorn);
+        MediaType.CBM_AMIGA_35_DD.Platform().Should().Be(FloppyPlatform.Amiga);
+    }
+
+    [Test]
+    public void The_filesystem_says_which_machine_the_geometry_is_of()
+    {
+        // 80 × 2 × 10 × 512 is known as Commodore's 1581: a FAT disk of that geometry is not one
+        Linear(80, 2, 10, 512).GuessMediaType().Should().Be(MediaType.CBM_35_DD);
+        Linear(80, 2, 10, 512).GuessMediaType(platforms: [FloppyPlatform.Commodore]).Should().Be(MediaType.CBM_35_DD);
+
+        Linear(80, 2, 10, 512).GuessMediaType(platforms: [FloppyPlatform.IbmPc, FloppyPlatform.Atari]).
+                               Should().
+                               Be(MediaType.Unknown);
+
+        // A 720K FAT disk is the PC's
+        Linear(80, 2, 9, 512).GuessMediaType(platforms: [FloppyPlatform.IbmPc]).
+                              Should().
+                              Be(MediaType.DOS_35_DS_DD_9);
+    }
 }

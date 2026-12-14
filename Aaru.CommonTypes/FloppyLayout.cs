@@ -104,11 +104,16 @@ public sealed class FloppyLayout
     ///     The media type known by the layout's geometry, sector size and encoding, once completed: the encoding most
     ///     tracks holding sectors are in, and the sectors per track on average when the user mappings differ in them,
     ///     as zoned disks do. Of the media types with that geometry, only those of the drive's size are kept when it is
-    ///     known.
+    ///     known. Of those, when the filesystem on the disk says which machines it is of, only those of these machines
+    ///     or of no one machine: several machines use one geometry, and none of the others may be named.
     /// </summary>
     /// <param name="driveType">Size of the drive the disk was read in, if known</param>
+    /// <param name="platforms">
+    ///     Machines the filesystem on the disk is of, the likeliest first; <c>null</c> or empty if none is known
+    /// </param>
     /// <returns>The media type, <see cref="MediaType.Unknown" /> if none of that size has that geometry</returns>
-    public MediaType GuessMediaType(FloppyDriveType driveType = FloppyDriveType.Unknown)
+    public MediaType GuessMediaType(FloppyDriveType driveType = FloppyDriveType.Unknown,
+                                    IReadOnlyCollection<FloppyPlatform> platforms = null)
     {
         if(!_completed || Geometry.sectorsPerTrack == 0 || Geometry.cylinders == 0 || Geometry.heads == 0)
             return MediaType.Unknown;
@@ -141,9 +146,22 @@ public sealed class FloppyLayout
                                      ? (ushort)(UserSectors / ((ulong)Geometry.cylinders * Geometry.heads))
                                      : Geometry.sectorsPerTrack;
 
-        return CommonTypes.Geometry.GetMediaTypes((Geometry.cylinders, Geometry.heads, sectorsPerTrack, SectorSize,
-                                                   mediaEncoding, variable))
-                          .FirstOrDefault(type => driveType.Fits(type));
+        MediaType[] types = CommonTypes.Geometry.GetMediaTypes((Geometry.cylinders, Geometry.heads, sectorsPerTrack,
+                                                                SectorSize, mediaEncoding, variable))
+                                       .Where(type => driveType.Fits(type))
+                                       .ToArray();
+
+        if(platforms is not { Count: > 0 }) return types.FirstOrDefault();
+
+        // The filesystem's machines first, in the order given, then a standard's type of no one machine
+        List<FloppyPlatform> order = platforms.ToList();
+
+        return types.Where(type => type.Platform() is { } platform &&
+                                   (platform == FloppyPlatform.Generic || order.Contains(platform)))
+                    .OrderBy(type => type.Platform() == FloppyPlatform.Generic
+                                         ? order.Count
+                                         : order.IndexOf(type.Platform()!.Value))
+                    .FirstOrDefault();
     }
 
 #region Building
