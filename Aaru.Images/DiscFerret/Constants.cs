@@ -42,6 +42,12 @@ public sealed partial class DiscFerret
     /// <summary>Size of a block header</summary>
     const int BLOCK_HEADER_SIZE = 10;
 
+    /// <summary>Highest cylinder a block may have for the file to be taken as a DiscFerret image</summary>
+    const ushort MAX_CYLINDER = 255;
+
+    /// <summary>Highest head a block may have for the file to be taken as a DiscFerret image</summary>
+    const ushort MAX_HEAD = 15;
+
     /// <summary>Value of the lower 7 bits of a byte that only carries 127 ticks over, in a DFE2 image</summary>
     const byte DFE2_CARRY = 0x7F;
 

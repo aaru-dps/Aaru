@@ -44,12 +44,24 @@ public sealed partial class DiscFerret
     /// <inheritdoc />
     public bool Identify(IFilter imageFilter)
     {
-        var    magicB = new byte[4];
         Stream stream = imageFilter.GetDataForkStream();
-        stream.EnsureRead(magicB, 0, 4);
-        var magic = BitConverter.ToUInt32(magicB, 0);
 
-        return magic is DFI_MAGIC or DFI_MAGIC2;
+        // The magic and the first block's header
+        if(stream.Length < 4 + BLOCK_HEADER_SIZE) return false;
+
+        stream.Position = 0;
+        byte[] header = new byte[4 + BLOCK_HEADER_SIZE];
+        stream.EnsureRead(header, 0, header.Length);
+
+        uint magic = BitConverter.ToUInt32(header, 0);
+
+        if(magic != DFI_MAGIC && magic != DFI_MAGIC2) return false;
+
+        BlockHeader block = Marshal.ByteArrayToStructureBigEndian<BlockHeader>(header, 4, BLOCK_HEADER_SIZE);
+
+        return block.cylinder <= MAX_CYLINDER &&
+               block.head     <= MAX_HEAD     &&
+               block.length   <= stream.Length - 4 - BLOCK_HEADER_SIZE;
     }
 
 #endregion
