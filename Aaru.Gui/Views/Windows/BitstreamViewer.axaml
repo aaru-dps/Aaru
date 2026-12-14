@@ -1,0 +1,279 @@
+<!--
+// /***************************************************************************
+// Aaru Data Preservation Suite
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+// Filename       : BitstreamViewer.axaml
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : Main window.
+//
+// ‐‐[ Description ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     Bitstream visualiser window.
+//
+// ‐‐[ License ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     This program is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU General public License as
+//     published by the Free Software Foundation, either version 3 of the
+//     License, or (at your option) any later version.
+//
+//     This program is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU General public License for more details.
+//
+//     You should have received a copy of the GNU General public License
+//     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:windows="clr-namespace:Aaru.Gui.ViewModels.Windows"
+        xmlns:controls="clr-namespace:Aaru.Gui.Controls"
+        xmlns:models="clr-namespace:Aaru.Gui.Models"
+        xmlns:gui="clr-namespace:Aaru.Gui.Localization"
+        xmlns:ic="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
+        mc:Ignorable="d"
+        Width="1400"
+        Height="800"
+        d:DesignWidth="1400"
+        d:DesignHeight="800"
+        x:Class="Aaru.Gui.Views.Windows.BitstreamViewer"
+        x:DataType="windows:BitstreamViewerViewModel"
+        Title="{Binding Title, Mode=OneWay}">
+    <Design.DataContext>
+        <windows:BitstreamViewerViewModel />
+    </Design.DataContext>
+    <Grid RowDefinitions="Auto,Auto,*,Auto"
+          ColumnDefinitions="*,Auto"
+          RowSpacing="4"
+          Margin="8">
+        <WrapPanel Grid.Row="0"
+                   Grid.ColumnSpan="2"
+                   Orientation="Horizontal"
+                   IsEnabled="{Binding HasView, Mode=OneWay}">
+            <Button Margin="2"
+                    Command="{Binding ZoomInCommand, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="4">
+                    <ic:FluentIcon Icon="ZoomIn" />
+                    <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Button_Zoom_in}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button Margin="2"
+                    Command="{Binding ZoomOutCommand, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="4">
+                    <ic:FluentIcon Icon="ZoomOut" />
+                    <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Button_Zoom_out}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button Margin="2"
+                    Command="{Binding FitCommand, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="4">
+                    <ic:FluentIcon Icon="ZoomFit" />
+                    <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Button_Whole_track}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <ToggleButton Margin="12,2,2,2"
+                          IsChecked="{Binding ShowFields, Mode=TwoWay}"
+                          Content="{x:Static gui:GUIBitstreamViewer.Toggle_Fields}" />
+            <ToggleButton Margin="2"
+                          IsChecked="{Binding ShowClock, Mode=TwoWay}"
+                          IsVisible="{Binding HasClock, Mode=OneWay}"
+                          Content="{x:Static gui:GUIBitstreamViewer.Toggle_Clock}" />
+            <ToggleButton Margin="2"
+                          IsChecked="{Binding ShowWeak, Mode=TwoWay}"
+                          IsVisible="{Binding HasWeak, Mode=OneWay}"
+                          Content="{x:Static gui:GUIBitstreamViewer.Toggle_Weak}" />
+            <ToggleButton Margin="2"
+                          IsChecked="{Binding ShowAgreement, Mode=TwoWay}"
+                          IsVisible="{Binding HasAgreement, Mode=OneWay}"
+                          Content="{x:Static gui:GUIBitstreamViewer.Toggle_Agreement}" />
+            <StackPanel Orientation="Horizontal"
+                        Spacing="4"
+                        Margin="12,2,2,2">
+                <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Label_Go_to}"
+                           VerticalAlignment="Center" />
+                <TextBox Width="220"
+                         Text="{Binding GoToText, Mode=TwoWay}"
+                         Watermark="{x:Static gui:GUIBitstreamViewer.Watermark_Go_to}"
+                         KeyDown="OnGoToKeyDown" />
+                <Button Command="{Binding GoToCommand, Mode=OneWay}"
+                        Content="{x:Static gui:GUIBitstreamViewer.Button_Go}" />
+                <TextBlock Text="{Binding GoToError, Mode=OneWay}"
+                           Foreground="{x:Static controls:BitstreamPalette.Failed}"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+        </WrapPanel>
+        <controls:BitstreamStrip Grid.Row="1"
+                                 Grid.ColumnSpan="2"
+                                 x:Name="Strip"
+                                 IsVisible="{Binding HasView, Mode=OneWay}"
+                                 View="{Binding View, Mode=OneWay}" />
+        <Grid Grid.Row="2"
+              Grid.Column="0"
+              ColumnDefinitions="*,Auto">
+            <controls:BitstreamCellView Grid.Column="0"
+                                        x:Name="Cells"
+                                        View="{Binding View, Mode=OneWay}"
+                                        ShowFields="{Binding ShowFields, Mode=OneWay}"
+                                        ShowClock="{Binding ShowClock, Mode=OneWay}"
+                                        ShowWeak="{Binding ShowWeak, Mode=OneWay}"
+                                        ShowAgreement="{Binding ShowAgreement, Mode=OneWay}" />
+            <Panel Grid.Column="1"
+                   IsVisible="{Binding HasView, Mode=OneWay}">
+                <ScrollBar x:Name="Scroll"
+                           Orientation="Vertical"
+                           AllowAutoHide="False" />
+            </Panel>
+            <StackPanel Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="8"
+                        IsVisible="{Binding !HasView, Mode=OneWay}">
+                <ProgressBar IsIndeterminate="True"
+                             Width="240"
+                             IsVisible="{Binding IsBusy, Mode=OneWay}" />
+                <TextBlock Text="{Binding Message, Mode=OneWay}"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           MaxWidth="560" />
+            </StackPanel>
+        </Grid>
+        <ScrollViewer Grid.Row="2"
+                      Grid.Column="1"
+                      Width="380"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto"
+                      IsVisible="{Binding HasView, Mode=OneWay}">
+            <StackPanel Spacing="4"
+                        Margin="8,0,0,0">
+                <Expander Header="{x:Static gui:GUIBitstreamViewer.Header_Track}"
+                          HorizontalAlignment="Stretch"
+                          IsExpanded="True">
+                    <ItemsControl ItemsSource="{Binding Summary, Mode=OneWay}"
+                                  Grid.IsSharedSizeScope="True">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:DpmSummaryModel">
+                                <Grid ColumnSpacing="8"
+                                      Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"
+                                                          SharedSizeGroup="Label" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding Label, Mode=OneWay}"
+                                               FontWeight="SemiBold" />
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Value, Mode=OneWay}"
+                                               TextWrapping="Wrap" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Expander>
+                <Expander Header="{x:Static gui:GUIBitstreamViewer.Header_Sectors}"
+                          HorizontalAlignment="Stretch"
+                          IsVisible="{Binding !!Sectors.Count, Mode=OneWay}"
+                          IsExpanded="True">
+                    <ListBox ItemsSource="{Binding Sectors, Mode=OneWay}"
+                             SelectedIndex="{Binding SelectedSectorIndex, Mode=TwoWay}"
+                             MaxHeight="260" />
+                </Expander>
+                <Expander Header="{x:Static gui:GUIBitstreamViewer.Legend_Field}"
+                          HorizontalAlignment="Stretch"
+                          IsExpanded="True">
+                    <StackPanel Spacing="3"
+                                Margin="4">
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6">
+                            <Border Width="14" Height="14" Background="{x:Static controls:BitstreamPalette.Gap}" />
+                            <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Gap}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6">
+                            <Border Width="14" Height="14" Background="{x:Static controls:BitstreamPalette.Sync}" />
+                            <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Sync}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6">
+                            <Border Width="14" Height="14" Background="{x:Static controls:BitstreamPalette.AddressMark}" />
+                            <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Address_mark}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6">
+                            <Border Width="14" Height="14" Background="{x:Static controls:BitstreamPalette.AddressField}" />
+                            <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Address_field}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6">
+                            <Border Width="14" Height="14" Background="{x:Static controls:BitstreamPalette.AddressCheck}" />
+                            <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Address_check}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6">
+                            <Border Width="14" Height="14" Background="{x:Static controls:BitstreamPalette.DataMark}" />
+                            <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Data_mark}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6">
+                            <Border Width="14" Height="14" Background="{x:Static controls:BitstreamPalette.Data}" />
+                            <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Data}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6">
+                            <Border Width="14" Height="14" Background="{x:Static controls:BitstreamPalette.DataCheck}" />
+                            <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Data_check}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6">
+                            <Border Width="14" Height="4" VerticalAlignment="Center" Background="{x:Static controls:BitstreamPalette.Failed}" />
+                            <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Check_failed}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6"
+                                    IsVisible="{Binding HasWeak, Mode=OneWay}">
+                            <Border Width="14" Height="14" BorderThickness="1.5" BorderBrush="{x:Static controls:BitstreamPalette.Weak}" />
+                            <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Weak}" />
+                        </StackPanel>
+                        <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Transition}"
+                                   TextWrapping="Wrap"
+                                   Opacity="0.8" />
+                        <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Clock}"
+                                   TextWrapping="Wrap"
+                                   Opacity="0.8"
+                                   IsVisible="{Binding HasClock, Mode=OneWay}" />
+                        <TextBlock Text="{x:Static gui:GUIBitstreamViewer.Legend_Agreement}"
+                                   TextWrapping="Wrap"
+                                   Opacity="0.8"
+                                   IsVisible="{Binding HasAgreement, Mode=OneWay}" />
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+        <Grid Grid.Row="3"
+              Grid.ColumnSpan="2"
+              ColumnDefinitions="Auto,*"
+              ColumnSpacing="16">
+            <TextBlock Grid.Column="0"
+                       Text="{Binding ViewText, Mode=OneWay}" />
+            <TextBlock Grid.Column="1"
+                       Text="{Binding HoverText, Mode=OneWay}"
+                       TextTrimming="CharacterEllipsis" />
+        </Grid>
+    </Grid>
+</Window>
