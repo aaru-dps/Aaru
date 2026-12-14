@@ -51,6 +51,8 @@ using Aaru.Devices.KryoFlux;
 using Aaru.Gui.Helpers;
 using Aaru.Gui.Localization;
 using Aaru.Gui.Models;
+using Aaru.Gui.ViewModels.Panels;
+using Aaru.Gui.Views.Panels;
 using Aaru.Images;
 using Aaru.Localization;
 using Aaru.Logging;
@@ -73,7 +75,9 @@ namespace Aaru.Gui.ViewModels.Windows;
 public sealed partial class FloppyDumpViewModel : ViewModelBase
 {
     readonly string _devicePath;
-    readonly Window _view;
+    readonly Window                _view;
+    readonly DiscViewPaneViewModel _discViewModel;
+    readonly DiscViewLiveFeed      _discViewFeed;
     [ObservableProperty]
     bool _closeVisible = true;
     [ObservableProperty]
@@ -189,6 +193,14 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
     {
         _view              = view;
         _devicePath        = devicePath;
+        _discViewModel     = new DiscViewPaneViewModel(view);
+        _discViewFeed      = new DiscViewLiveFeed(_discViewModel);
+
+        DiscViewPane = new DiscViewPane
+        {
+            DataContext = _discViewModel
+        };
+
         StartCommand       = new AsyncRelayCommand(StartAsync);
         StopCommand        = new RelayCommand(Stop);
         CloseCommand       = new RelayCommand(() => _view.Close());
@@ -251,6 +263,9 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
 
     /// <summary>Drives to dump</summary>
     public List<Choice<int>> Drives { get; }
+
+    /// <summary>The disc view of the disk being dumped, filled ring by ring as its tracks are dumped</summary>
+    public DiscViewPane DiscViewPane { get; }
 
     /// <summary>Heads to read</summary>
     public List<Choice<int>> HeadsList { get; }
@@ -439,6 +454,9 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
 
         IBaseWritableImage plugin = SelectedPlugin.Plugin;
 
+        // Every ring not dumped, filled as the tracks are
+        _discViewFeed.Begin(settings.Heads == 1 ? 1 : 2);
+
         _ = Task.Run(() => Work(settings, plugin, options));
     }
 
@@ -472,6 +490,7 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
 
             Dispatcher.UIThread.Post(() =>
             {
+                _discViewFeed.End();
                 CloseVisible     = true;
                 StopVisible      = false;
                 Progress1Visible = false;
@@ -569,6 +588,10 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
             dumper.ErrorMessage         += AppendError;
             dumper.StoppingErrorMessage += user.Error;
             dumper.Question             += question => user.Confirm(question);
+
+            // The disc view fills as tracks are dumped, and as they are decoded when decoding is on
+            dumper.TrackDumped  += _discViewFeed.AddFlux;
+            dumper.TrackDecoded += _discViewFeed.AddSectors;
 
             dumper.InitProgress   += () => Dispatcher.UIThread.Post(() => Progress1Visible = true);
             dumper.EndProgress    += () => Dispatcher.UIThread.Post(() => Progress1Visible = false);

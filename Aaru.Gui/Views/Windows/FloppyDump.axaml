@@ -425,7 +425,7 @@
             <TextBlock Grid.Row="1"
                        Text="{x:Static localization:UI.Title_Log}" />
             <Grid Grid.Row="2"
-                  ColumnDefinitions="*, Auto"
+                  ColumnDefinitions="*, 1.3*"
                   ColumnSpacing="8">
                 <Border Grid.Column="0"
                         VerticalAlignment="Stretch"
@@ -438,9 +438,15 @@
                                                    Text="{Binding Log, Mode=OneWay}" />
                     </ScrollViewer>
                 </Border>
-                <!-- The live disc view of the dump goes here -->
+                <!-- The live disc view of the dump -->
                 <Border x:Name="DiscViewPanel"
-                        Grid.Column="1" />
+                        Grid.Column="1"
+                        BorderThickness="1"
+                        BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                        CornerRadius="8"
+                        Padding="8">
+                    <ContentControl Content="{Binding DiscViewPane, Mode=OneWay}" />
+                </Border>
             </Grid>
             <StackPanel Grid.Row="3"
                         Orientation="Vertical"
