@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Window_title_0_1" xml:space="preserve">
+        <value>Flujo de bits: cabeza {0}, pista {1}</value>
+    </data>
+    <data name="Status_Reading" xml:space="preserve">
+        <value>Leyendo el flujo de bits...</value>
+    </data>
+    <data name="Status_Decoding_flux" xml:space="preserve">
+        <value>La imagen no guarda flujo de bits para esta pista: decodificando su flujo en memoria...</value>
+    </data>
+    <data name="Status_Nothing_for_track" xml:space="preserve">
+        <value>La imagen no tiene flujo de bits ni flujo magnético para esta pista.</value>
+    </data>
+    <data name="Status_Nothing_recorded" xml:space="preserve">
+        <value>El flujo magnético de esta pista no contiene datos grabados que se puedan decodificar.</value>
+    </data>
+    <data name="Status_Read_error_0" xml:space="preserve">
+        <value>Error al leer la pista: {0}</value>
+    </data>
+    <data name="Header_Track" xml:space="preserve">
+        <value>Pista</value>
+    </data>
+    <data name="Header_Encoding" xml:space="preserve">
+        <value>Codificación</value>
+    </data>
+    <data name="Header_Cells" xml:space="preserve">
+        <value>Celdas</value>
+    </data>
+    <data name="Header_Cell_time" xml:space="preserve">
+        <value>Tiempo de celda</value>
+    </data>
+    <data name="Header_Construction" xml:space="preserve">
+        <value>Construcción</value>
+    </data>
+    <data name="Header_Origin" xml:space="preserve">
+        <value>Origen</value>
+    </data>
+    <data name="Header_Weak_mask" xml:space="preserve">
+        <value>Máscara débil</value>
+    </data>
+    <data name="Header_Write_splice" xml:space="preserve">
+        <value>Empalme de escritura</value>
+    </data>
+    <data name="Header_Revolutions" xml:space="preserve">
+        <value>Revoluciones comparadas</value>
+    </data>
+    <data name="Header_Agreement" xml:space="preserve">
+        <value>Concordancia</value>
+    </data>
+    <data name="Header_Sources" xml:space="preserve">
+        <value>Fuentes</value>
+    </data>
+    <data name="Header_Sectors" xml:space="preserve">
+        <value>Sectores</value>
+    </data>
+    <data name="Value_None" xml:space="preserve">
+        <value>Ninguno</value>
+    </data>
+    <data name="Value_Unknown" xml:space="preserve">
+        <value>Desconocido</value>
+    </data>
+    <data name="Value_Cell_time_0" xml:space="preserve">
+        <value>{0:0.###} ns</value>
+    </data>
+    <data name="Value_Weak_0_1" xml:space="preserve">
+        <value>{0} celdas ({1:P2})</value>
+    </data>
+    <data name="Value_Write_splice_at_0" xml:space="preserve">
+        <value>En la celda {0}</value>
+    </data>
+    <data name="Value_Source_0_1_2_3" xml:space="preserve">
+        <value>Captura {0}, revolución {1}, celdas {2} a {3}</value>
+    </data>
+    <data name="Value_Origin_stored" xml:space="preserve">
+        <value>Guardado en la imagen</value>
+    </data>
+    <data name="Value_Origin_decoded" xml:space="preserve">
+        <value>Decodificado del flujo magnético, en memoria</value>
+    </data>
+    <data name="Value_Revolutions_0" xml:space="preserve">
+        <value>{0}, la propia de la pista incluida</value>
+    </data>
+    <data name="Value_Agreement_stored_0" xml:space="preserve">
+        <value>{0:P2} de las celdas idénticas en todas las revoluciones</value>
+    </data>
+    <data name="Value_Sectors_0_1" xml:space="preserve">
+        <value>{0} encontrados, {1} con la comprobación fallida</value>
+    </data>
+    <data name="Construction_Unknown" xml:space="preserve">
+        <value>Desconocida</value>
+    </data>
+    <data name="Construction_Single_revolution" xml:space="preserve">
+        <value>Una revolución</value>
+    </data>
+    <data name="Construction_Composite" xml:space="preserve">
+        <value>Compuesta</value>
+    </data>
+    <data name="Construction_Consensus" xml:space="preserve">
+        <value>Consenso</value>
+    </data>
+    <data name="Construction_Imported" xml:space="preserve">
+        <value>Importada</value>
+    </data>
+    <data name="Construction_Joint" xml:space="preserve">
+        <value>Unida</value>
+    </data>
+    <data name="Legend_Field" xml:space="preserve">
+        <value>Leyenda</value>
+    </data>
+    <data name="Legend_Gap" xml:space="preserve">
+        <value>Intervalo</value>
+    </data>
+    <data name="Legend_Sync" xml:space="preserve">
+        <value>Sincronismo</value>
+    </data>
+    <data name="Legend_Address_mark" xml:space="preserve">
+        <value>Marca de dirección</value>
+    </data>
+    <data name="Legend_Address_field" xml:space="preserve">
+        <value>Campo de dirección</value>
+    </data>
+    <data name="Legend_Address_check" xml:space="preserve">
+        <value>Comprobación de dirección</value>
+    </data>
+    <data name="Legend_Data_mark" xml:space="preserve">
+        <value>Marca de datos</value>
+    </data>
+    <data name="Legend_Data" xml:space="preserve">
+        <value>Datos</value>
+    </data>
+    <data name="Legend_Data_check" xml:space="preserve">
+        <value>Comprobación de datos</value>
+    </data>
+    <data name="Legend_Check_failed" xml:space="preserve">
+        <value>Comprobación fallida</value>
+    </data>
+    <data name="Legend_Weak" xml:space="preserve">
+        <value>Celda débil</value>
+    </data>
+    <data name="Legend_Clock" xml:space="preserve">
+        <value>Celda de reloj (subrayada)</value>
+    </data>
+    <data name="Legend_Transition" xml:space="preserve">
+        <value>Transición (rellena)</value>
+    </data>
+    <data name="Legend_Agreement" xml:space="preserve">
+        <value>Barra de concordancia: verde todas las revoluciones, roja ninguna</value>
+    </data>
+    <data name="Toggle_Clock" xml:space="preserve">
+        <value>Reloj y datos</value>
+    </data>
+    <data name="Toggle_Fields" xml:space="preserve">
+        <value>Campos</value>
+    </data>
+    <data name="Toggle_Weak" xml:space="preserve">
+        <value>Celdas débiles</value>
+    </data>
+    <data name="Toggle_Agreement" xml:space="preserve">
+        <value>Concordancia</value>
+    </data>
+    <data name="Button_Zoom_in" xml:space="preserve">
+        <value>Acercar</value>
+    </data>
+    <data name="Button_Zoom_out" xml:space="preserve">
+        <value>Alejar</value>
+    </data>
+    <data name="Button_Whole_track" xml:space="preserve">
+        <value>Pista completa</value>
+    </data>
+    <data name="Button_Go" xml:space="preserve">
+        <value>Ir</value>
+    </data>
+    <data name="Label_Go_to" xml:space="preserve">
+        <value>Ir a:</value>
+    </data>
+    <data name="Watermark_Go_to" xml:space="preserve">
+        <value>Celda, celda en hex 0x o s más número de sector</value>
+    </data>
+    <data name="Label_Sector" xml:space="preserve">
+        <value>Sector:</value>
+    </data>
+    <data name="Error_Not_a_cell_or_sector" xml:space="preserve">
+        <value>No es una celda ni un sector</value>
+    </data>
+    <data name="Error_Cell_out_of_range_0" xml:space="preserve">
+        <value>La pista tiene {0} celdas</value>
+    </data>
+    <data name="Error_Sector_not_found_0" xml:space="preserve">
+        <value>El sector {0} no está en la pista</value>
+    </data>
+    <data name="Sector_item_0_1_2" xml:space="preserve">
+        <value>Sector {0} (cilindro {1}, cabeza {2})</value>
+    </data>
+    <data name="Sector_failed" xml:space="preserve">
+        <value>comprobación fallida</value>
+    </data>
+    <data name="Sector_deleted" xml:space="preserve">
+        <value>borrado</value>
+    </data>
+    <data name="Sector_repeated_0" xml:space="preserve">
+        <value>aparición {0}</value>
+    </data>
+    <data name="Hover_Cell_0_1" xml:space="preserve">
+        <value>Celda {0} de {1}</value>
+    </data>
+    <data name="Hover_Clock" xml:space="preserve">
+        <value>reloj</value>
+    </data>
+    <data name="Hover_Data" xml:space="preserve">
+        <value>datos</value>
+    </data>
+    <data name="Hover_Transition" xml:space="preserve">
+        <value>transición</value>
+    </data>
+    <data name="Hover_No_transition" xml:space="preserve">
+        <value>sin transición</value>
+    </data>
+    <data name="Hover_Byte_0_1_2" xml:space="preserve">
+        <value>byte {0:X2} (celdas {1} a {2})</value>
+    </data>
+    <data name="Hover_Weak" xml:space="preserve">
+        <value>débil</value>
+    </data>
+    <data name="Hover_Agreement_0" xml:space="preserve">
+        <value>el {0}% de las otras revoluciones coincide</value>
+    </data>
+    <data name="Hover_Sector_0_1_2" xml:space="preserve">
+        <value>sector {0} (C {1}, H {2})</value>
+    </data>
+    <data name="View_Pixels_per_cell_0" xml:space="preserve">
+        <value>{0:0.##} px por celda</value>
+    </data>
+    <data name="View_Showing_0_1" xml:space="preserve">
+        <value>Mostrando celdas {0} a {1}</value>
+    </data>
+</root>

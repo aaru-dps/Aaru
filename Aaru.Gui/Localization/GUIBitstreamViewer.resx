@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Window_title_0_1" xml:space="preserve">
+        <value>Bitstream: head {0}, track {1}</value>
+    </data>
+    <data name="Status_Reading" xml:space="preserve">
+        <value>Reading the bitstream...</value>
+    </data>
+    <data name="Status_Decoding_flux" xml:space="preserve">
+        <value>The image stores no bitstream for this track: decoding its flux in memory...</value>
+    </data>
+    <data name="Status_Nothing_for_track" xml:space="preserve">
+        <value>The image has no bitstream or flux for this track.</value>
+    </data>
+    <data name="Status_Nothing_recorded" xml:space="preserve">
+        <value>The flux of this track holds no recorded data that could be decoded.</value>
+    </data>
+    <data name="Status_Read_error_0" xml:space="preserve">
+        <value>Error reading the track: {0}</value>
+    </data>
+    <data name="Header_Track" xml:space="preserve">
+        <value>Track</value>
+    </data>
+    <data name="Header_Encoding" xml:space="preserve">
+        <value>Encoding</value>
+    </data>
+    <data name="Header_Cells" xml:space="preserve">
+        <value>Cells</value>
+    </data>
+    <data name="Header_Cell_time" xml:space="preserve">
+        <value>Cell time</value>
+    </data>
+    <data name="Header_Construction" xml:space="preserve">
+        <value>Construction</value>
+    </data>
+    <data name="Header_Origin" xml:space="preserve">
+        <value>Origin</value>
+    </data>
+    <data name="Header_Weak_mask" xml:space="preserve">
+        <value>Weak mask</value>
+    </data>
+    <data name="Header_Write_splice" xml:space="preserve">
+        <value>Write splice</value>
+    </data>
+    <data name="Header_Revolutions" xml:space="preserve">
+        <value>Revolutions compared</value>
+    </data>
+    <data name="Header_Agreement" xml:space="preserve">
+        <value>Agreement</value>
+    </data>
+    <data name="Header_Sources" xml:space="preserve">
+        <value>Sources</value>
+    </data>
+    <data name="Header_Sectors" xml:space="preserve">
+        <value>Sectors</value>
+    </data>
+    <data name="Value_None" xml:space="preserve">
+        <value>None</value>
+    </data>
+    <data name="Value_Unknown" xml:space="preserve">
+        <value>Unknown</value>
+    </data>
+    <data name="Value_Cell_time_0" xml:space="preserve">
+        <value>{0:0.###} ns</value>
+    </data>
+    <data name="Value_Weak_0_1" xml:space="preserve">
+        <value>{0} cells ({1:P2})</value>
+    </data>
+    <data name="Value_Write_splice_at_0" xml:space="preserve">
+        <value>At cell {0}</value>
+    </data>
+    <data name="Value_Source_0_1_2_3" xml:space="preserve">
+        <value>Capture {0}, revolution {1}, cells {2} to {3}</value>
+    </data>
+    <data name="Value_Origin_stored" xml:space="preserve">
+        <value>Stored in the image</value>
+    </data>
+    <data name="Value_Origin_decoded" xml:space="preserve">
+        <value>Decoded from the flux, in memory</value>
+    </data>
+    <data name="Value_Revolutions_0" xml:space="preserve">
+        <value>{0}, the track's own included</value>
+    </data>
+    <data name="Value_Agreement_stored_0" xml:space="preserve">
+        <value>{0:P2} of the cells identical in every revolution</value>
+    </data>
+    <data name="Value_Sectors_0_1" xml:space="preserve">
+        <value>{0} found, {1} with a failed check</value>
+    </data>
+    <data name="Construction_Unknown" xml:space="preserve">
+        <value>Unknown</value>
+    </data>
+    <data name="Construction_Single_revolution" xml:space="preserve">
+        <value>Single revolution</value>
+    </data>
+    <data name="Construction_Composite" xml:space="preserve">
+        <value>Composite</value>
+    </data>
+    <data name="Construction_Consensus" xml:space="preserve">
+        <value>Consensus</value>
+    </data>
+    <data name="Construction_Imported" xml:space="preserve">
+        <value>Imported</value>
+    </data>
+    <data name="Construction_Joint" xml:space="preserve">
+        <value>Joint</value>
+    </data>
+    <data name="Legend_Field" xml:space="preserve">
+        <value>Legend</value>
+    </data>
+    <data name="Legend_Gap" xml:space="preserve">
+        <value>Gap</value>
+    </data>
+    <data name="Legend_Sync" xml:space="preserve">
+        <value>Sync</value>
+    </data>
+    <data name="Legend_Address_mark" xml:space="preserve">
+        <value>Address mark</value>
+    </data>
+    <data name="Legend_Address_field" xml:space="preserve">
+        <value>Address field</value>
+    </data>
+    <data name="Legend_Address_check" xml:space="preserve">
+        <value>Address check</value>
+    </data>
+    <data name="Legend_Data_mark" xml:space="preserve">
+        <value>Data mark</value>
+    </data>
+    <data name="Legend_Data" xml:space="preserve">
+        <value>Data</value>
+    </data>
+    <data name="Legend_Data_check" xml:space="preserve">
+        <value>Data check</value>
+    </data>
+    <data name="Legend_Check_failed" xml:space="preserve">
+        <value>Check failed</value>
+    </data>
+    <data name="Legend_Weak" xml:space="preserve">
+        <value>Weak cell</value>
+    </data>
+    <data name="Legend_Clock" xml:space="preserve">
+        <value>Clock cell (underlined)</value>
+    </data>
+    <data name="Legend_Transition" xml:space="preserve">
+        <value>Transition (filled)</value>
+    </data>
+    <data name="Legend_Agreement" xml:space="preserve">
+        <value>Agreement bar: green all revolutions, red none</value>
+    </data>
+    <data name="Toggle_Clock" xml:space="preserve">
+        <value>Clock and data</value>
+    </data>
+    <data name="Toggle_Fields" xml:space="preserve">
+        <value>Fields</value>
+    </data>
+    <data name="Toggle_Weak" xml:space="preserve">
+        <value>Weak cells</value>
+    </data>
+    <data name="Toggle_Agreement" xml:space="preserve">
+        <value>Agreement</value>
+    </data>
+    <data name="Button_Zoom_in" xml:space="preserve">
+        <value>Zoom in</value>
+    </data>
+    <data name="Button_Zoom_out" xml:space="preserve">
+        <value>Zoom out</value>
+    </data>
+    <data name="Button_Whole_track" xml:space="preserve">
+        <value>Whole track</value>
+    </data>
+    <data name="Button_Go" xml:space="preserve">
+        <value>Go</value>
+    </data>
+    <data name="Label_Go_to" xml:space="preserve">
+        <value>Go to:</value>
+    </data>
+    <data name="Watermark_Go_to" xml:space="preserve">
+        <value>Cell, 0x hex cell or s plus sector number</value>
+    </data>
+    <data name="Label_Sector" xml:space="preserve">
+        <value>Sector:</value>
+    </data>
+    <data name="Error_Not_a_cell_or_sector" xml:space="preserve">
+        <value>Not a cell or a sector</value>
+    </data>
+    <data name="Error_Cell_out_of_range_0" xml:space="preserve">
+        <value>The track has {0} cells</value>
+    </data>
+    <data name="Error_Sector_not_found_0" xml:space="preserve">
+        <value>Sector {0} is not on the track</value>
+    </data>
+    <data name="Sector_item_0_1_2" xml:space="preserve">
+        <value>Sector {0} (cylinder {1}, head {2})</value>
+    </data>
+    <data name="Sector_failed" xml:space="preserve">
+        <value>check failed</value>
+    </data>
+    <data name="Sector_deleted" xml:space="preserve">
+        <value>deleted</value>
+    </data>
+    <data name="Sector_repeated_0" xml:space="preserve">
+        <value>occurrence {0}</value>
+    </data>
+    <data name="Hover_Cell_0_1" xml:space="preserve">
+        <value>Cell {0} of {1}</value>
+    </data>
+    <data name="Hover_Clock" xml:space="preserve">
+        <value>clock</value>
+    </data>
+    <data name="Hover_Data" xml:space="preserve">
+        <value>data</value>
+    </data>
+    <data name="Hover_Transition" xml:space="preserve">
+        <value>transition</value>
+    </data>
+    <data name="Hover_No_transition" xml:space="preserve">
+        <value>no transition</value>
+    </data>
+    <data name="Hover_Byte_0_1_2" xml:space="preserve">
+        <value>byte {0:X2} (cells {1} to {2})</value>
+    </data>
+    <data name="Hover_Weak" xml:space="preserve">
+        <value>weak</value>
+    </data>
+    <data name="Hover_Agreement_0" xml:space="preserve">
+        <value>{0}% of the other revolutions agree</value>
+    </data>
+    <data name="Hover_Sector_0_1_2" xml:space="preserve">
+        <value>sector {0} (C {1}, H {2})</value>
+    </data>
+    <data name="View_Pixels_per_cell_0" xml:space="preserve">
+        <value>{0:0.##} px per cell</value>
+    </data>
+    <data name="View_Showing_0_1" xml:space="preserve">
+        <value>Showing cells {0} to {1}</value>
+    </data>
+</root>
