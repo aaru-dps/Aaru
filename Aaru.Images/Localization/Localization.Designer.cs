@@ -7246,5 +7246,47 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("FdsStickBin_side_0_1_blocks_2_check", resourceCulture);
             }
         }
+
+        internal static string Fds_Name {
+            get {
+                return ResourceManager.GetString("Fds_Name", resourceCulture);
+            }
+        }
+
+        internal static string Fds_option_header {
+            get {
+                return ResourceManager.GetString("Fds_option_header", resourceCulture);
+            }
+        }
+
+        internal static string Fds_side_0_has_1_blocks {
+            get {
+                return ResourceManager.GetString("Fds_side_0_has_1_blocks", resourceCulture);
+            }
+        }
+
+        internal static string Fds_invalid_value_for_header_option {
+            get {
+                return ResourceManager.GetString("Fds_invalid_value_for_header_option", resourceCulture);
+            }
+        }
+
+        internal static string Fds_is_written_from_a_floppy_layout_only {
+            get {
+                return ResourceManager.GetString("Fds_is_written_from_a_floppy_layout_only", resourceCulture);
+            }
+        }
+
+        internal static string Fds_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("Fds_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+
+        internal static string Fds_side_0_does_not_fit {
+            get {
+                return ResourceManager.GetString("Fds_side_0_does_not_fit", resourceCulture);
+            }
+        }
     }
 }

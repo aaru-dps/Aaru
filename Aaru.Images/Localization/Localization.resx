@@ -3616,4 +3616,25 @@
     <data name="FdsStickBin_side_0_1_blocks_2_check" xml:space="preserve">
     <value>Side {0}: {1} blocks, {2} of them check</value>
   </data>
+    <data name="Fds_Name" xml:space="preserve">
+    <value>Famicom Disk System</value>
+  </data>
+    <data name="Fds_option_header" xml:space="preserve">
+    <value>Write the 16-byte fwNES header before the sides</value>
+  </data>
+    <data name="Fds_side_0_has_1_blocks" xml:space="preserve">
+    <value>Side {0} has {1} blocks</value>
+  </data>
+    <data name="Fds_invalid_value_for_header_option" xml:space="preserve">
+    <value>Invalid value for the header option, it must be true or false</value>
+  </data>
+    <data name="Fds_is_written_from_a_floppy_layout_only" xml:space="preserve">
+    <value>Famicom Disk System images are written side by side from the blocks of a floppy layout, not sector by sector</value>
+  </data>
+    <data name="Fds_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>Famicom Disk System images cannot store track {0}, head {1}, sub-track {2}</value>
+  </data>
+    <data name="Fds_side_0_does_not_fit" xml:space="preserve">
+    <value>The blocks of side {0} do not fit in the 65500 bytes of a side</value>
+  </data>
 </root>

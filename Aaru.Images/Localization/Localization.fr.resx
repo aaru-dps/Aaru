@@ -3616,4 +3616,25 @@
     <data name="FdsStickBin_side_0_1_blocks_2_check" xml:space="preserve">
     <value>Face {0} : {1} blocs, dont {2} corrects</value>
   </data>
+    <data name="Fds_Name" xml:space="preserve">
+    <value>Famicom Disk System</value>
+  </data>
+    <data name="Fds_option_header" xml:space="preserve">
+    <value>Écrire l'en-tête fwNES de 16 octets avant les faces</value>
+  </data>
+    <data name="Fds_side_0_has_1_blocks" xml:space="preserve">
+    <value>La face {0} a {1} blocs</value>
+  </data>
+    <data name="Fds_invalid_value_for_header_option" xml:space="preserve">
+    <value>Valeur non valide pour l'option header, elle doit être true ou false</value>
+  </data>
+    <data name="Fds_is_written_from_a_floppy_layout_only" xml:space="preserve">
+    <value>Les images Famicom Disk System s'écrivent face par face à partir des blocs d'une disposition physique, pas secteur par secteur</value>
+  </data>
+    <data name="Fds_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>Les images Famicom Disk System ne peuvent pas stocker la piste {0}, tête {1}, sous-piste {2}</value>
+  </data>
+    <data name="Fds_side_0_does_not_fit" xml:space="preserve">
+    <value>Les blocs de la face {0} ne tiennent pas dans les 65500 octets d'une face</value>
+  </data>
 </root>

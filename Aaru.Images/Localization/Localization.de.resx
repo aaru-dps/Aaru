@@ -3616,4 +3616,25 @@
     <data name="FdsStickBin_side_0_1_blocks_2_check" xml:space="preserve">
     <value>Seite {0}: {1} Blöcke, davon {2} mit korrekter Prüfsumme</value>
   </data>
+    <data name="Fds_Name" xml:space="preserve">
+    <value>Famicom Disk System</value>
+  </data>
+    <data name="Fds_option_header" xml:space="preserve">
+    <value>Den 16-Byte-fwNES-Header vor die Seiten schreiben</value>
+  </data>
+    <data name="Fds_side_0_has_1_blocks" xml:space="preserve">
+    <value>Seite {0} hat {1} Blöcke</value>
+  </data>
+    <data name="Fds_invalid_value_for_header_option" xml:space="preserve">
+    <value>Ungültiger Wert für die Option header, er muss true oder false sein</value>
+  </data>
+    <data name="Fds_is_written_from_a_floppy_layout_only" xml:space="preserve">
+    <value>Famicom-Disk-System-Abbilder werden Seite für Seite aus den Blöcken eines physischen Aufbaus geschrieben, nicht Sektor für Sektor</value>
+  </data>
+    <data name="Fds_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>Famicom-Disk-System-Abbilder können Spur {0}, Kopf {1}, Unterspur {2} nicht speichern</value>
+  </data>
+    <data name="Fds_side_0_does_not_fit" xml:space="preserve">
+    <value>Die Blöcke von Seite {0} passen nicht in die 65500 Bytes einer Seite</value>
+  </data>
 </root>

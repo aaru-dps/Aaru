@@ -3616,4 +3616,25 @@
     <data name="FdsStickBin_side_0_1_blocks_2_check" xml:space="preserve">
     <value>面 {0}: {1} ブロック、うち {2} が正しい</value>
   </data>
+    <data name="Fds_Name" xml:space="preserve">
+    <value>ファミリーコンピュータ ディスクシステム</value>
+  </data>
+    <data name="Fds_option_header" xml:space="preserve">
+    <value>面の前に 16 バイトの fwNES ヘッダーを書き込む</value>
+  </data>
+    <data name="Fds_side_0_has_1_blocks" xml:space="preserve">
+    <value>面 {0} には {1} ブロックがあります</value>
+  </data>
+    <data name="Fds_invalid_value_for_header_option" xml:space="preserve">
+    <value>header オプションの値が無効です。true または false でなければなりません</value>
+  </data>
+    <data name="Fds_is_written_from_a_floppy_layout_only" xml:space="preserve">
+    <value>ディスクシステムのイメージはセクタ単位ではなく、物理レイアウトのブロックから面単位で書き込まれます</value>
+  </data>
+    <data name="Fds_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>ディスクシステムのイメージはトラック {0}、ヘッド {1}、サブトラック {2} を保存できません</value>
+  </data>
+    <data name="Fds_side_0_does_not_fit" xml:space="preserve">
+    <value>面 {0} のブロックが 1 面の 65500 バイトに収まりません</value>
+  </data>
 </root>
