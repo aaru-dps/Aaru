@@ -58,7 +58,11 @@ public class STREAM : FluxDecodeTest
         "md1sd_8_ibm3740_dfusax", "md1sd_8_ibm3740_saxap", "md1sd_8_ibm3740_soucom",
 
         // A single-sided reference of a double-sided disk
-        "md2sd_bbc_dfs_viglen"
+        "md2sd_bbc_dfs_viglen",
+
+        // DTC's own image of the disk: zeros for tracks 2 and 4, and disk bytes, not sector data, on tracks 5 to 7,
+        // where the flux reads 31 sectors whose checksums pass on more than one revolution
+        "md1dd_gcr_apple2_peanuts_maze_marathon_b"
     ];
 
     /// <remarks>
