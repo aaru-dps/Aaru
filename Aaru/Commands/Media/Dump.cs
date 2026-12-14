@@ -1019,6 +1019,10 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
     static int DumpFloppy(Board? kryoFlux, GreaseweazleBoard? greaseweazle, Settings settings,
                           Dictionary<string, string> options)
     {
+        AaruLogging.WriteLine(kryoFlux is not null
+                                  ? UI.Using_KryoFlux_device_WithMarkup
+                                  : UI.Using_Greaseweazle_device_WithMarkup);
+
         if(settings.Drive is < -1 or > 1                ||
            settings.Heads is < 0 or > 2                 ||
            settings.Revolutions is < 1 or > MAX_REVOLUTIONS ||
@@ -1081,8 +1085,6 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
             RiskThreshold     = settings.RiskThreshold
         };
 
-        AaruLogging.WriteLine(UI.Output_image_format_0, outputFormat.Name);
-
         string outputPrefix = Path.Combine(Path.GetDirectoryName(settings.OutputPath) ?? "",
                                            Path.GetFileNameWithoutExtension(settings.OutputPath));
 
@@ -1097,6 +1099,17 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         ErrorNumber opened = OpenFloppyBoard(kryoFlux, greaseweazle, out string boardPath, out Connection connection);
 
         if(opened != ErrorNumber.NoError) return (int)opened;
+
+        // A KryoFlux board runs Ma'at, loaded by Aaru; a Greaseweazle, its own firmware
+        if(connection.GetFirmwareInfo(out FirmwareInfo firmware) == ErrorNumber.NoError)
+        {
+            AaruLogging.WriteLine(kryoFlux is not null
+                                      ? UI.Using_Maat_firmware_version_0_WithMarkup
+                                      : UI.Using_Greaseweazle_firmware_version_0_WithMarkup,
+                                  $"{firmware.Major}.{firmware.Minor}");
+        }
+
+        AaruLogging.WriteLine(UI.Output_image_format_0, outputFormat.Name);
 
         // Only a KryoFlux board runs Ma'at, loaded by Aaru, and is given back to its boot ROM; a Greaseweazle sent
         // there would be left in its bootloader

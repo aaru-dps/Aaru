@@ -1162,6 +1162,18 @@ En cas de doute, appuyez sur N pour ne pas continuer.</value>
     <data name="Output_image_format_0" xml:space="preserve">
         <value>[slateblue1]Format d'image de sortie : [green]{0}[/].[/]</value>
     </data>
+    <data name="Using_KryoFlux_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Utilisation d'un périphérique KryoFlux.[/]</value>
+    </data>
+    <data name="Using_Greaseweazle_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Utilisation d'un périphérique Greaseweazle.[/]</value>
+    </data>
+    <data name="Using_Maat_firmware_version_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Utilisation du micrologiciel Ma'at version [pink1]{0}[/].[/]</value>
+    </data>
+    <data name="Using_Greaseweazle_firmware_version_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Utilisation du micrologiciel Greaseweazle version [pink1]{0}[/].[/]</value>
+    </data>
     <data name="Output_format_does_not_support_media_type" xml:space="preserve">
         <value>[red]Le format de sortie ne prend pas en charge le type de support, impossible de continuer...[/]</value>
     </data>

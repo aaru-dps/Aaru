@@ -1162,6 +1162,18 @@ Falls Sie unsicher sind, drücken Sie N zum Abbrechen.</value>
     <data name="Output_image_format_0" xml:space="preserve">
         <value>[slateblue1]Ausgabe-Imageformat: [green]{0}[/].[/]</value>
     </data>
+    <data name="Using_KryoFlux_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Verwende ein KryoFlux-Gerät.[/]</value>
+    </data>
+    <data name="Using_Greaseweazle_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Verwende ein Greaseweazle-Gerät.[/]</value>
+    </data>
+    <data name="Using_Maat_firmware_version_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Verwende Ma'at-Firmware Version [pink1]{0}[/].[/]</value>
+    </data>
+    <data name="Using_Greaseweazle_firmware_version_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Verwende Greaseweazle-Firmware Version [pink1]{0}[/].[/]</value>
+    </data>
     <data name="Output_format_does_not_support_media_type" xml:space="preserve">
         <value>[red]Ausgabeformat unterstützt Medientyp nicht, Fortsetzung nicht möglich...[/]</value>
     </data>

@@ -1843,6 +1843,18 @@
     <data name="Output_image_format_0" xml:space="preserve">
         <value>[slateblue1]Formato de la imagen de salida: [green]{0}[/].[/]</value>
     </data>
+    <data name="Using_KryoFlux_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Usando un dispositivo KryoFlux.[/]</value>
+    </data>
+    <data name="Using_Greaseweazle_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Usando un dispositivo Greaseweazle.[/]</value>
+    </data>
+    <data name="Using_Maat_firmware_version_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Usando el firmware Ma'at versión [pink1]{0}[/].[/]</value>
+    </data>
+    <data name="Using_Greaseweazle_firmware_version_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Usando el firmware Greaseweazle versión [pink1]{0}[/].[/]</value>
+    </data>
     <data name="Output_image_format_0_1" xml:space="preserve">
         <value>[slateblue1]Formato de la imagen de salida: [green]{0}[/] ([red]{1}[/]).[/]</value>
     </data>

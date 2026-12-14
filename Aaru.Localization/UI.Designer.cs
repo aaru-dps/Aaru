@@ -2301,6 +2301,30 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Using_KryoFlux_device_WithMarkup {
+            get {
+                return ResourceManager.GetString("Using_KryoFlux_device_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Using_Greaseweazle_device_WithMarkup {
+            get {
+                return ResourceManager.GetString("Using_Greaseweazle_device_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Using_Maat_firmware_version_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Using_Maat_firmware_version_0_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Using_Greaseweazle_firmware_version_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Using_Greaseweazle_firmware_version_0_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Output_format_does_not_support_media_type {
             get {
                 return ResourceManager.GetString("Output_format_does_not_support_media_type", resourceCulture);
