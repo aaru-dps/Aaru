@@ -3923,6 +3923,9 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
         <value>[olive]La pista [teal]{0}[/] de la cabeza [teal]{1}[/] se lee peor que las anteriores: se vuelve a sondear la línea de densidad en ella.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_missed_index_pulses_2_revolutions_estimated_WithMarkup" xml:space="preserve">
+        <value>[olive]Pista [teal]{0}[/] de la cabeza [teal]{1}[/]: la captura perdió pulsos de índice; [teal]{2}[/] revoluciones se situaron por estimación.[/]</value>
+    </data>
     <data name="Density_line_now_0_track_read_again_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Línea de densidad: ahora [green]{0}[/], donde la pista se lee mejor; se vuelve a leer.[/]</value>
     </data>

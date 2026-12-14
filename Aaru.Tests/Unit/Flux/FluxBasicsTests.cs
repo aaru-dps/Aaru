@@ -155,6 +155,33 @@ public class FluxBasicsTests
         revolutions[0].Transitions[0].Should().BeApproximately(4_000, 1e-6);
     }
 
+    [Test]
+    public void Missed_index_pulses_are_put_back()
+    {
+        // As above, but the pulse at 500 µs was missed: the 400 µs gap is two revolutions
+        uint[] data  = Enumerable.Repeat(160u, 250).ToArray();
+        uint[] index = [4000, 8000, 16000, 8000];
+
+        List<Revolution> revolutions = FluxTrack.Revolutions(25_000, data, 25_000, index);
+
+        revolutions.Should().HaveCount(4);
+        revolutions.Should().OnlyContain(static r => Math.Abs(r.Duration - 200_000) < 1e-6);
+        revolutions.Select(static r => r.IndexEstimated).Should().Equal(false, true, true, false);
+    }
+
+    [Test]
+    public void A_glitch_pulse_does_not_split_revolutions()
+    {
+        // A spurious pulse 1 µs after the one at 300 µs: no gap is taken as a multiple of that one
+        uint[] data  = Enumerable.Repeat(160u, 250).ToArray();
+        uint[] index = [4000, 8000, 40, 7960, 8000];
+
+        List<Revolution> revolutions = FluxTrack.Revolutions(25_000, data, 25_000, index);
+
+        revolutions.Should().HaveCount(4);
+        revolutions.Should().OnlyContain(static r => !r.IndexEstimated);
+    }
+
     [TestCase(2000, EncodingFamily.Mfm)]
     [TestCase(1000, EncodingFamily.Mfm)]
     [TestCase(500, EncodingFamily.Mfm)]

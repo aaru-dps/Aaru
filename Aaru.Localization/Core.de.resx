@@ -4082,6 +4082,9 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
         <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/] liest sich schlechter als die vorherigen: Die Dichteleitung wird auf ihr erneut geprüft.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_missed_index_pulses_2_revolutions_estimated_WithMarkup" xml:space="preserve">
+        <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/]: bei der Aufnahme fehlten Indeximpulse; [teal]{2}[/] Umdrehungen wurden geschätzt.[/]</value>
+    </data>
     <data name="Density_line_now_0_track_read_again_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Dichteleitung: jetzt [green]{0}[/], wo sich die Spur besser liest; sie wird erneut gelesen.[/]</value>
     </data>

@@ -4082,6 +4082,9 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
         <value>[olive]Track [teal]{0}[/] of head [teal]{1}[/] reads worse than the tracks before it: the density line is probed again on it.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_missed_index_pulses_2_revolutions_estimated_WithMarkup" xml:space="preserve">
+        <value>[olive]Track [teal]{0}[/] of head [teal]{1}[/]: the capture missed index pulses; [teal]{2}[/] revolutions were placed by estimate.[/]</value>
+    </data>
     <data name="Density_line_now_0_track_read_again_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Density line: now [green]{0}[/], where the track reads better; it is read again.[/]</value>
     </data>

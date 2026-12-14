@@ -585,6 +585,15 @@ partial class Dump
 
         foreach((byte[] index, byte[] data) in captures) revolutions.AddRange(Revolutions(resolution, index, data));
 
+        int estimated = revolutions.Count(static r => r.IndexEstimated);
+
+        if(estimated > 0)
+        {
+            string missed = Localization.Core.Track_0_of_head_1_missed_index_pulses_2_revolutions_estimated_WithMarkup;
+
+            UpdateStatus?.Invoke(string.Format(missed, track, head, estimated));
+        }
+
         (int missing, int seen, bool recorded, int[] cylinders, TrackRecoveryResult judged) = Judge(revolutions);
 
         int fieldsBefore = _fieldsBefore.GetValueOrDefault(head);

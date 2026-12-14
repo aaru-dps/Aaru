@@ -8021,6 +8021,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Track_0_of_head_1_missed_index_pulses_2_revolutions_estimated_WithMarkup {
+            get {
+                return ResourceManager.GetString("Track_0_of_head_1_missed_index_pulses_2_revolutions_estimated_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Density_line_now_0_track_read_again_WithMarkup {
             get {
                 return ResourceManager.GetString("Density_line_now_0_track_read_again_WithMarkup", resourceCulture);

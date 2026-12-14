@@ -4082,6 +4082,9 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
         <value>[olive]La piste [teal]{0}[/] de la tête [teal]{1}[/] se lit moins bien que les précédentes : la ligne de densité y est sondée à nouveau.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_missed_index_pulses_2_revolutions_estimated_WithMarkup" xml:space="preserve">
+        <value>[olive]Piste [teal]{0}[/] de la tête [teal]{1}[/] : la capture a manqué des impulsions d'index ; [teal]{2}[/] révolutions ont été placées par estimation.[/]</value>
+    </data>
     <data name="Density_line_now_0_track_read_again_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Ligne de densité : désormais [green]{0}[/], où la piste se lit mieux ; elle est relue.[/]</value>
     </data>

@@ -32,6 +32,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Aaru.Flux;
 
@@ -46,6 +47,11 @@ public sealed class Revolution
 
     /// <summary>Times of the other index pulses inside the revolution, the sector holes of hard-sectored media</summary>
     public double[] SectorHoles { get; init; } = [];
+    /// <summary>
+    ///     If the capture missed the index pulse that starts or ends the revolution, so its place is estimated from the
+    ///     pulses around it: the revolution's start and length are approximate
+    /// </summary>
+    public bool IndexEstimated { get; init; }
 
     /// <summary>
     ///     Times of the transitions after the index pulse that ends the revolution, up to one more revolution, as the
@@ -120,6 +126,12 @@ public sealed class Revolution
 /// <summary>Splits a flux capture in revolutions</summary>
 public static class FluxTrack
 {
+    /// <summary>
+    ///     Most a gap between index pulses can be from a whole number of revolutions, as a fraction of that number, to
+    ///     be taken as revolutions whose pulses were missed
+    /// </summary>
+    const double MISSING_PULSE_TOLERANCE = 0.02;
+
     /// <summary>Gets the whole revolutions of a capture: the flux between consecutive index pulses</summary>
     /// <param name="dataResolution">Duration of a tick of the flux stream, in picoseconds</param>
     /// <param name="dataTicks">Flux stream: ticks between consecutive transitions, the first from the capture start</param>
@@ -161,6 +173,10 @@ public static class FluxTrack
 
         int step  = Math.Max(1, holesPerRevolution);
         int first = step == 1 ? 0 : TrackIndexPulse(pulses, step);
+
+        HashSet<int> estimated = [];
+
+        if(step == 1) pulses = RestoreMissingPulses(pulses, estimated);
         int next  = 0;
 
         for(int p = first; p + step < pulses.Length; p += step)
@@ -219,13 +235,59 @@ public static class FluxTrack
                 Duration    = end - start,
                 SectorHoles = holes,
                 Overrun     = overrun,
-                LeadIn      = leadIn
+                LeadIn      = leadIn,
+                IndexEstimated = estimated.Contains(p) || estimated.Contains(p + step)
             });
 
             next = last;
         }
 
         return revolutions;
+    }
+
+    /// <summary>
+    ///     Puts back the index pulses a capture missed: a gap between pulses that is a whole multiple, two or more, of
+    ///     the shortest one is that many revolutions, so it is split evenly, the pulses in it estimated
+    /// </summary>
+    /// <param name="pulses">Times of the index pulses</param>
+    /// <param name="estimated">Gets the positions, in the pulses returned, of the estimated ones</param>
+    /// <returns>The pulses, with the estimated ones in place</returns>
+    internal static double[] RestoreMissingPulses(double[] pulses, HashSet<int> estimated)
+    {
+        if(pulses.Length < 3) return pulses;
+
+        // The revolution: the shortest gap, leaving out glitches shorter than half the median one
+        double[] gaps = new double[pulses.Length - 1];
+
+        for(int i = 1; i < pulses.Length; i++) gaps[i - 1] = pulses[i] - pulses[i - 1];
+
+        double[] sorted   = gaps.Order().ToArray();
+        double   median   = sorted[sorted.Length / 2];
+        double   shortest = sorted.FirstOrDefault(g => g >= median / 2);
+
+        if(shortest <= 0) return pulses;
+
+        List<double> restored = [pulses[0]];
+
+        for(int i = 1; i < pulses.Length; i++)
+        {
+            double gap   = pulses[i] - pulses[i - 1];
+            double ratio = gap / shortest;
+            int    turns = (int)Math.Round(ratio);
+
+            if(turns >= 2 && Math.Abs(ratio - turns) <= turns * MISSING_PULSE_TOLERANCE)
+            {
+                for(int t = 1; t < turns; t++)
+                {
+                    estimated.Add(restored.Count);
+                    restored.Add(pulses[i - 1] + gap * t / turns);
+                }
+            }
+
+            restored.Add(pulses[i]);
+        }
+
+        return restored.ToArray();
     }
 
     /// <summary>The index hole of hard-sectored media: the pulse that follows the shortest gap between pulses</summary>

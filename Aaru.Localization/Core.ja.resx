@@ -4082,6 +4082,9 @@
     <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
         <value>[olive]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] は前のトラックより読み取りが悪いため、このトラックで密度線を再度調べます。[/]</value>
     </data>
+    <data name="Track_0_of_head_1_missed_index_pulses_2_revolutions_estimated_WithMarkup" xml:space="preserve">
+        <value>[olive]ヘッド[teal]{1}[/]のトラック[teal]{0}[/]：キャプチャでインデックスパルスが欠落しました。[teal]{2}[/]回転分の位置を推定しました。[/]</value>
+    </data>
     <data name="Density_line_now_0_track_read_again_WithMarkup" xml:space="preserve">
         <value>[slateblue1]密度線: トラックをよりよく読み取れる [green]{0}[/] に変更し、再読み取りします。[/]</value>
     </data>
