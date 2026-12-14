@@ -175,9 +175,17 @@ public static class FluxTrack
         int first;
         int step;
 
+        bool   partial = false;
+        double sector  = 0;
+
         if(holesPerRevolution <= 0)
         {
             (step, first) = HardSectored(pulses);
+
+            // A capture with one index hole and no more than a revolution around it
+            if(step == 1) (step, first, sector) = PartialHardSectored(pulses);
+
+            partial = sector > 0;
         }
         else
         {
@@ -187,7 +195,11 @@ public static class FluxTrack
 
         HashSet<int> estimated = [];
 
-        if(step == 1) pulses = RestoreMissingPulses(pulses, estimated);
+        if(partial)
+            (pulses, first) = ExtendPartial(pulses, first, step, sector, estimated);
+        else if(step == 1)
+            pulses = RestoreMissingPulses(pulses, estimated);
+
         int next  = 0;
 
         for(int p = first; p + step < pulses.Length; p += step)
@@ -204,7 +216,7 @@ public static class FluxTrack
             // The capture ended before this revolution did. Formats that store whole revolutions end them at the last
             // transition before the index: a gap no longer than the revolution's own longest twice is that, not a
             // capture cut short
-            if(last == transitions.Length && (transitions.Length == 0 || transitions[^1] < end))
+            if(!partial && last == transitions.Length && (transitions.Length == 0 || transitions[^1] < end))
             {
                 double longest = 0;
 
@@ -355,6 +367,124 @@ public static class FluxTrack
 
         return (period, indexes[0]);
     }
+
+    /// <summary>
+    ///     Tells a hard-sectored capture of less than two revolutions, with a single index hole in it, from the spacing of
+    ///     its pulses: the sector holes are one gap apart, and the revolution is the number of gaps that makes 300 or 360
+    ///     rpm, if only one number does
+    /// </summary>
+    /// <param name="pulses">Times of the index pulses</param>
+    /// <returns>
+    ///     The pulses each revolution has, the position of the index hole and the gap between two sector holes; 1, 0 and 0
+    ///     if it is not one
+    /// </returns>
+    static (int pulsesPerRevolution, int first, double sector) PartialHardSectored(double[] pulses)
+    {
+        if(pulses.Length < 6) return (1, 0, 0);
+
+        double[] gaps = new double[pulses.Length - 1];
+
+        for(int i = 1; i < pulses.Length; i++) gaps[i - 1] = pulses[i] - pulses[i - 1];
+
+        double median = gaps.Order().ElementAt(gaps.Length / 2);
+
+        if(median <= 0) return (1, 0, 0);
+
+        // The index hole: two short gaps around it; every other gap is one sector
+        int index = -1;
+
+        for(int i = 1; i < gaps.Length; i++)
+        {
+            double before = gaps[i - 1];
+            double after  = gaps[i];
+
+            if(before >= median * HALF_GAP_MAX || after >= median * HALF_GAP_MAX || before <= median * HALF_GAP_MIN ||
+               after  <= median * HALF_GAP_MIN)
+                continue;
+
+            if(index >= 0) return (1, 0, 0);
+
+            index = i;
+        }
+
+        if(index < 0) return (1, 0, 0);
+
+        double[] full = gaps.Where((g, i) => i != index - 1 && i != index).ToArray();
+
+        if(full.Length < 3 || full.Any(g => Math.Abs(g - median) > median * SECTOR_GAP_TOLERANCE)) return (1, 0, 0);
+
+        double sector = full.Average();
+        int    sectors = 0;
+
+        foreach(double turn in TURNS)
+        {
+            int n = (int)Math.Round(turn / sector);
+
+            if(n >= 2 && Math.Abs(n * sector - turn) <= turn * TURN_TOLERANCE)
+            {
+                if(sectors != 0 && sectors != n) return (1, 0, 0);
+
+                sectors = n;
+            }
+        }
+
+        return sectors == 0 ? (1, 0, 0) : (sectors + 1, index, sector);
+    }
+
+    /// <summary>
+    ///     Adds the pulses a capture of less than two revolutions lacks, at the places the sector holes should be: the
+    ///     revolution before the index hole and the one after it are then both there, as far as the capture goes
+    /// </summary>
+    /// <param name="pulses">Times of the index pulses</param>
+    /// <param name="index">Position of the index hole</param>
+    /// <param name="step">Pulses a revolution has</param>
+    /// <param name="sector">Time between two sector holes</param>
+    /// <param name="estimated">Gets the positions, in the pulses returned, of the estimated ones</param>
+    /// <returns>The pulses, and the position of the first revolution's index hole in them</returns>
+    static (double[] pulses, int index) ExtendPartial(double[] pulses, int index, int step, double sector,
+                                                     HashSet<int> estimated)
+    {
+        int      sectors = step - 1;
+        double[] extended = new double[2 * step + 1];
+
+        for(int r = -step; r <= step; r++)
+        {
+            int position = r + index;
+
+            if(position >= 0 && position < pulses.Length)
+            {
+                extended[r + step] = pulses[position];
+
+                continue;
+            }
+
+            // After the index hole the sector holes are half a sector, then a sector apart, the next index hole the last
+            // sector's end; before it, the same mirrored
+            double offset = r switch
+            {
+                0 => 0,
+                _ when r == step  => sectors * sector,
+                _ when r == -step => -sectors * sector,
+                > 0               => (r - 0.5) * sector,
+                _                 => (r + 0.5) * sector
+            };
+
+            extended[r + step] = pulses[index] + offset;
+
+            estimated.Add(r + step);
+        }
+
+        return (extended, 0);
+    }
+
+    /// <summary>Rotations a hard-sectored drive spins at, in nanoseconds: 300 and 360 rpm</summary>
+    static readonly double[] TURNS = [200e6, 166.667e6];
+
+    /// <summary>Most the length of the gaps of a revolution may differ from the shortest number of them making a turn</summary>
+    const double TURN_TOLERANCE = 0.01;
+
+    /// <summary>Most a gap between sector holes may be from the usual one, as a fraction of it</summary>
+    const double SECTOR_GAP_TOLERANCE = 0.08;
 
     /// <summary>Shortest gap, as a fraction of the usual one, of the two a hard-sectored disk's index hole has</summary>
     const double HALF_GAP_MIN = 0.35;

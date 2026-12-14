@@ -221,6 +221,24 @@ public class FluxBasicsTests
         revolutions[0].SectorHoles[1].Should().BeApproximately(sector * 25.0 * 1.5, 1e-3);
     }
 
+    [TestCase(10, 800_000u)]
+    [TestCase(32, 250_000u)]
+    public void A_capture_of_one_index_hole_is_two_partial_revolutions(int sectors, uint sector)
+    {
+        // The end of one revolution, its index hole, and the start of the next: the capture has no whole revolution
+        List<uint> index = [sector / 4, ..Enumerable.Repeat(sector, sectors - 4), sector / 2, sector / 2,
+                            ..Enumerable.Repeat(sector, sectors / 2)];
+
+        uint[] data = Enumerable.Repeat(160u, (int)(sector / 160 * (sectors * 2 + 3))).ToArray();
+
+        List<Revolution> revolutions = FluxTrack.Revolutions(25_000, data, 25_000, index.ToArray());
+
+        revolutions.Should().HaveCount(2);
+        revolutions.Should().OnlyContain(r => r.IndexEstimated && r.SectorHoles.Length == sectors);
+        revolutions.Should().OnlyContain(r => Math.Abs(r.Duration - sector * 25.0 * sectors) < sector * 25.0 * 0.01);
+        revolutions[1].SectorHoles[0].Should().BeApproximately(sector * 25.0 / 2, sector * 25.0 * 0.05);
+    }
+
     [Test]
     public void Soft_sectored_revolutions_have_no_sector_holes()
     {
