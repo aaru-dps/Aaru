@@ -4,6 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:windows="clr-namespace:Aaru.Gui.ViewModels.Windows"
         xmlns:models="clr-namespace:Aaru.Gui.Models"
+        xmlns:gui="clr-namespace:Aaru.Gui.Localization"
         xmlns:localization="clr-namespace:Aaru.Localization;assembly=Aaru.Localization"
         xmlns:ic="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
         mc:Ignorable="d"
@@ -115,6 +116,12 @@
                           Header="{x:Static localization:UI.ButtonLabel_Convert_to}">
                     <MenuItem.Icon>
                         <ic:FluentIcon Icon="ArrowSwap" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Command="{Binding DecodeImageCommand, Mode=OneWay}"
+                          Header="{x:Static gui:GUIDecode.ButtonLabel_Decode_flux}">
+                    <MenuItem.Icon>
+                        <ic:FluentIcon Icon="Flowchart" />
                     </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem Command="{Binding CreateSidecarCommand, Mode=OneWay}"
@@ -249,6 +256,13 @@
                                         Header="{x:Static localization:UI.ButtonLabel_Convert_to}">
                                         <MenuItem.Icon>
                                             <ic:FluentIcon Icon="ArrowSwap" />
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem
+                                        Command="{Binding $parent[Window].DataContext.DecodeImageCommand, Mode=OneWay}"
+                                        Header="{x:Static gui:GUIDecode.ButtonLabel_Decode_flux}">
+                                        <MenuItem.Icon>
+                                            <ic:FluentIcon Icon="Flowchart" />
                                         </MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem

@@ -120,6 +120,7 @@ public partial class MainWindowViewModel : ViewModelBase
         VerifyImageCommand          = new RelayCommand(VerifyImage,          () => ImageLoaded && CanVerify);
         ChecksumImageCommand        = new RelayCommand(ChecksumImage,        () => ImageLoaded && !IsFluxOnly);
         ConvertImageCommand         = new RelayCommand(ConvertImage,         () => ImageLoaded);
+        DecodeImageCommand          = new RelayCommand(DecodeImage,          () => ImageLoaded && CanDecodeImage);
         CreateSidecarCommand        = new RelayCommand(CreateSidecar,        () => ImageLoaded && !IsFluxOnly);
         ViewImageSectorsCommand     = new RelayCommand(ViewImageSectors,     () => ImageLoaded && !IsFluxOnly);
         DecodeImageMediaTagsCommand = new RelayCommand(DecodeImageMediaTags, () => ImageLoaded && !IsFluxOnly);
@@ -182,6 +183,7 @@ public partial class MainWindowViewModel : ViewModelBase
     public ICommand VerifyImageCommand          { get; }
     public ICommand ChecksumImageCommand        { get; }
     public ICommand ConvertImageCommand         { get; }
+    public ICommand DecodeImageCommand          { get; }
     public ICommand CreateSidecarCommand        { get; }
     public ICommand ViewImageSectorsCommand     { get; }
     public ICommand DecodeImageMediaTagsCommand { get; }
@@ -1295,6 +1297,7 @@ public partial class MainWindowViewModel : ViewModelBase
         (VerifyImageCommand as IRelayCommand)?.NotifyCanExecuteChanged();
         (ChecksumImageCommand as IRelayCommand)?.NotifyCanExecuteChanged();
         (ConvertImageCommand as IRelayCommand)?.NotifyCanExecuteChanged();
+        (DecodeImageCommand as IRelayCommand)?.NotifyCanExecuteChanged();
         (CreateSidecarCommand as IRelayCommand)?.NotifyCanExecuteChanged();
         (ViewImageSectorsCommand as IRelayCommand)?.NotifyCanExecuteChanged();
         (DecodeImageMediaTagsCommand as IRelayCommand)?.NotifyCanExecuteChanged();
@@ -1352,6 +1355,20 @@ public partial class MainWindowViewModel : ViewModelBase
             new ImageConvertViewModel(imageModel.Image, imageModel.Path, imageConvertWindow);
 
         imageConvertWindow.Show();
+    }
+
+    /// <summary>Whether the opened image holds flux captures or bitstreams, so it can be decoded</summary>
+    bool CanDecodeImage => _image?.Image is {} image && Models.DecodeOptions.CanDecode(image);
+
+    void DecodeImage()
+    {
+        if(_image is not {} imageModel) return;
+
+        var imageDecodeWindow = new ImageDecode();
+
+        imageDecodeWindow.DataContext = new ImageDecodeViewModel(imageModel.Image, imageModel.Path, imageDecodeWindow);
+
+        imageDecodeWindow.Show();
     }
 
     void CreateSidecar()
