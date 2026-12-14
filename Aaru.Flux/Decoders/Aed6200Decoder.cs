@@ -74,13 +74,13 @@ public sealed class Aed6200Decoder : IbmDecoder
     }
 
     /// <inheritdoc />
-    public override FloppyEncoding[] Encodings => [FloppyEncoding.Mfm];
+    public override FloppyEncoding[] Encodings => [FloppyEncoding.Aed6200P];
 
     /// <inheritdoc />
     public override CellCode Code => CellCode.Mfm;
 
     /// <inheritdoc />
-    protected override FloppyEncoding Encoding => FloppyEncoding.Mfm;
+    protected override FloppyEncoding Encoding => FloppyEncoding.Aed6200P;
 
     /// <inheritdoc />
     protected override byte[] MarkSync => [];

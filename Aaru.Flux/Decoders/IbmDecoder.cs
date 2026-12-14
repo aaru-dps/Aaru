@@ -374,7 +374,8 @@ public abstract class IbmDecoder : IRecoverableDecoder
             Track        = info.Track,
             SubTrack     = info.SubTrack,
             Encoding     = Encoding,
-            Flags        = indexOffsets?.Length > 1 ? FloppyTrackFlags.HardSectored : FloppyTrackFlags.None,
+            Flags        = (indexOffsets?.Length > 1 ? FloppyTrackFlags.HardSectored : FloppyTrackFlags.None) |
+                           (Encoding.RecordsInverted() ? FloppyTrackFlags.Inverted : FloppyTrackFlags.None),
             SectorCount  = (ushort)found.Count,
             DataRateKbps = cellTime > 0 ? (ushort)Math.Round(1e6 / (2 * cellTime)) : (ushort)0,
             Rpm          = cellTime > 0 ? (ushort)Math.Round(60e9 / (info.BitLength * cellTime)) : (ushort)0

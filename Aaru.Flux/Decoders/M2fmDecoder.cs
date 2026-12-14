@@ -181,10 +181,10 @@ public sealed class HpM2fmDecoder : M2fmDecoder
         [(Cells(0x0A, 0x70), DATA_MARK), (Cells(0x0F, 0x70), DELETED_DATA_MARK)];
 
     /// <inheritdoc />
-    public override FloppyEncoding[] Encodings => [FloppyEncoding.M2fmIntel];
+    public override FloppyEncoding[] Encodings => [FloppyEncoding.M2fmHp];
 
     /// <inheritdoc />
-    protected override FloppyEncoding Encoding => FloppyEncoding.M2fmIntel;
+    protected override FloppyEncoding Encoding => FloppyEncoding.M2fmHp;
 
     /// <inheritdoc />
     protected override (ushort word, byte mark)[] DataWords => _dataWords;

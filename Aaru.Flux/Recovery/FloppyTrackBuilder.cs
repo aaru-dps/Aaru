@@ -153,6 +153,9 @@ public static class FloppyTrackBuilder
         // Sector holes: the sectors are told by them, not by the address marks alone
         if(result.Bitstream is { SectorHoles.Length: > 0 }) flags |= FloppyTrackFlags.HardSectored;
 
+        // Atari 8-bit drives record the data inverted: the sectors hold it as the system reads it
+        if(encoding.RecordsInverted()) flags |= FloppyTrackFlags.Inverted;
+
         FloppyTrackInfo trackInfo = new()
         {
             Head         = head,

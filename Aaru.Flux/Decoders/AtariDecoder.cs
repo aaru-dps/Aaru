@@ -32,6 +32,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using Aaru.CommonTypes.Enums;
 
 namespace Aaru.Flux.Decoders;
 
@@ -114,6 +115,12 @@ static class AtariLayout
 public sealed class AtariFmDecoder : IbmFmDecoder
 {
     /// <inheritdoc />
+    public override FloppyEncoding[] Encodings => [FloppyEncoding.AtariFm];
+
+    /// <inheritdoc />
+    protected override FloppyEncoding Encoding => FloppyEncoding.AtariFm;
+
+    /// <inheritdoc />
     protected override bool Accepts(IReadOnlyList<TrackSector> sectors) => AtariLayout.Fm(sectors);
 
     /// <inheritdoc />
@@ -128,6 +135,12 @@ public sealed class AtariFmDecoder : IbmFmDecoder
 /// </summary>
 public sealed class AtariMfmDecoder : IbmMfmDecoder
 {
+    /// <inheritdoc />
+    public override FloppyEncoding[] Encodings => [FloppyEncoding.AtariMfm];
+
+    /// <inheritdoc />
+    protected override FloppyEncoding Encoding => FloppyEncoding.AtariMfm;
+
     /// <inheritdoc />
     protected override bool Accepts(IReadOnlyList<TrackSector> sectors) => AtariLayout.Mfm(sectors);
 

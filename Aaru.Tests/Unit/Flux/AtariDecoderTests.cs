@@ -112,7 +112,8 @@ public class AtariDecoderTests
                             .Should()
                             .Be(ErrorNumber.NoError);
 
-        track.Encoding.Should().Be(FloppyEncoding.Fm);
+        track.Encoding.Should().Be(FloppyEncoding.AtariFm);
+        track.Flags.Should().HaveFlag(FloppyTrackFlags.Inverted);
         sectors.Select(static s => (int)s.IdSector).Should().Equal(order);
 
         for(int s = 0; s < sectors.Length; s++)
