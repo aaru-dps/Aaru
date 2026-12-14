@@ -52,11 +52,14 @@ public static class DiscViewPainter
     const float HUB = 0.22f;
 
     /// <summary>Part of a ring its track takes when the rings are wide enough to be told apart</summary>
-    const float RING_FILL = 0.85f;
+    const float RING_FILL = 0.7f;
+
+    /// <summary>Least width of the dark line between two rings, in pixels, when the rings are wide enough</summary>
+    const float RING_GAP = 1.5f;
 
     static readonly SKColor _background = SKColors.White;
     static readonly SKColor _ink        = new(0x20, 0x20, 0x20);
-    static readonly SKColor _medium     = new(0x18, 0x18, 0x18);
+    static readonly SKColor _medium     = new(0x05, 0x05, 0x05);
 
     /// <summary>Colour of each area of a track</summary>
     /// <param name="area">The area</param>
@@ -218,7 +221,7 @@ public static class DiscViewPainter
         canvas.DrawCircle(cx, cy, hub * 0.6f, paint);
 
         float ring  = (radius - hub) / Math.Max(1, rings);
-        float width = ring >= 3 ? ring * RING_FILL : ring;
+        float width = ring >= 3 ? Math.Min(ring * RING_FILL, ring - RING_GAP) : ring;
 
         paint.Style       = SKPaintStyle.Stroke;
         paint.StrokeWidth = width;
