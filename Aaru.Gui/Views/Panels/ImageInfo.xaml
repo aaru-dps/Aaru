@@ -38,6 +38,7 @@
              xmlns:panels="clr-namespace:Aaru.Gui.ViewModels.Panels"
              xmlns:localization="clr-namespace:Aaru.Localization;assembly=Aaru.Localization"
              xmlns:controls="clr-namespace:Aaru.Gui.Controls"
+             xmlns:guilocalization="clr-namespace:Aaru.Gui.Localization"
              xmlns:ic="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
              mc:Ignorable="d"
              d:DesignWidth="800"
@@ -751,6 +752,13 @@
                     <controls:SpectreTextBlock Text="Flux Captures" />
                 </TabItem.Header>
                 <ContentControl Content="{Binding FluxInfo, Mode=OneWay}"
+                                Margin="8" />
+            </TabItem>
+            <TabItem IsVisible="{Binding !!DiscViewPane, Mode=OneWay}">
+                <TabItem.Header>
+                    <TextBlock Text="{x:Static guilocalization:GUIDiscView.Title_Disc_view}" />
+                </TabItem.Header>
+                <ContentControl Content="{Binding DiscViewPane, Mode=OneWay}"
                                 Margin="8" />
             </TabItem>
             <TabItem IsVisible="{Binding !!DvdWritableInfo, Mode=OneWay}">

@@ -49,6 +49,7 @@ using Aaru.Decoders.Xbox;
 using Aaru.Gui.Models;
 using Aaru.Gui.ViewModels.Tabs;
 using Aaru.Gui.ViewModels.Windows;
+using Aaru.Gui.Views.Panels;
 using Aaru.Gui.Views.Tabs;
 using Aaru.Gui.Views.Windows;
 using Aaru.Helpers;
@@ -829,6 +830,19 @@ public sealed class ImageInfoViewModel : ViewModelBase
             }
         }
 
+        // The disc view of floppy images with bitstreams or flux, built in the background
+        if(DiscViewPaneViewModel.CanHaveView(imageFormat))
+        {
+            DiscViewPaneViewModel discViewModel = new(view);
+
+            DiscViewPane = new DiscViewPane
+            {
+                DataContext = discViewModel
+            };
+
+            _ = discViewModel.Load(imageFormat);
+        }
+
         if(imageFormat.DumpHardware is null) return;
 
         foreach(DumpHardware dump in imageFormat.DumpHardware)
@@ -860,6 +874,7 @@ public sealed class ImageInfoViewModel : ViewModelBase
     public PcmciaInfo                              PcmciaInfo                { get; }
     public SdMmcInfo                               SdMmcInfo                 { get; }
     public FluxInfo                                FluxInfo                  { get; }
+    public DiscViewPane                            DiscViewPane              { get; }
     public DpmInfo                                 DpmInfo                   { get; }
     public IImage                                  MediaLogo                 { get; }
     public string                                  ImagePathText             { get; }
