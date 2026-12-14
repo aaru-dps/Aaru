@@ -44,8 +44,9 @@ namespace Aaru.Flux.Decoders;
 ///     the same 4-to-5 GCR cells the Commodore drives use, each after a sync of ones: the header block is <c>07, track,
 ///     sector, track + sector</c>, the data block <c>08</c>, 512 bytes and the 16-bit sum of those bytes, low byte
 ///     first. The cell time of a track comes from its flux. Layout as in the Victor 9000 Technical Reference (Victor
-///     Business Products, 1982), checked on dumps of real disks; the head is taken from bit 7 of the track byte, which
-///     no single-sided fixture exercises.
+///     Business Products, 1982), checked on dumps of real disks. The head is bit 7 of the track byte, and the second
+///     side has fewer sectors per track (18 to 11, from zone 1): that is how MAME's victor9k_dsk.cpp documents the
+///     format; no double-sided dump was found to check it on.
 /// </summary>
 public sealed class VictorGcrDecoder : IRecoverableDecoder
 {
