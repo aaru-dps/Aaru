@@ -590,13 +590,35 @@ partial class Dump
         ushort last = _floppy.LastTrack;
         int    step = _floppy.Step == FloppyStepping.Double ? 2 : 1;
 
+        // A disk recorded on every other track, read on every one, has an empty track between each two: it ends the
+        // disk only if the one after it holds no new cylinder either
+        bool    between = _doubleStepped && step == 1;
+        ushort? empty   = null;
+
         for(int next = _floppy.LastTrack + step; next <= MAX_TRACK && !_aborted; next += step)
         {
             var track = (ushort)next;
 
             if(Sample(track, 0, _densityHigh, resolution, out _, out int[] cylinders) is null) break;
 
+            if(cylinders.Length == 0 && between && empty is null)
+            {
+                empty = track;
+
+                continue;
+            }
+
             if(cylinders.Length == 0 || cylinders.Order().SequenceEqual(previous.Order())) break;
+
+            // The empty track before it is dumped too, as every track of the disk is
+            if(empty is { } before)
+            {
+                tracks += _heads;
+
+                if(!DumpTrack(output, before, resolution, ref done, tracks)) break;
+
+                empty = null;
+            }
 
             tracks += _heads;
 
