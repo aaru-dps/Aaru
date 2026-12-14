@@ -81,7 +81,7 @@ public struct DiscViewSource
 ///     </para>
 ///     <para>Quarter and half tracks are left out: only whole steps are rings.</para>
 /// </remarks>
-public static class DiscViewBuilder
+public static partial class DiscViewBuilder
 {
     /// <summary>Revolution of a slot of an evenly spread sector its address field takes</summary>
     const double SPREAD_ID = 0.12;

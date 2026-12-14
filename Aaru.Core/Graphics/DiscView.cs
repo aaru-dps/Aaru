@@ -58,6 +58,20 @@ public enum DiscViewArea : byte
     NotDumped = 8
 }
 
+/// <summary>What a disc view shows</summary>
+public enum DiscViewKind : byte
+{
+    /// <summary>
+    ///     The fields of each track where they are on the medium, its sectors coloured by status: an image of
+    ///     bitstreams
+    /// </summary>
+    Sectors = 0,
+    /// <summary>
+    ///     The density of the flux along each track, nothing decoded: an image of flux captures with no bitstreams
+    /// </summary>
+    Flux = 1
+}
+
 /// <summary>
 ///     A part of a track, as the fractions of a revolution from the index where it starts and ends, clockwise. A part
 ///     that runs through the index is given as two.
@@ -108,6 +122,11 @@ public struct DiscViewTrack
     public int NotFound;
     /// <summary>Bytes of the sectors read right, reconstructed or not</summary>
     public ulong Bytes;
+    /// <summary>
+    ///     In a view of flux, the density of the flux along a recorded track, in bins of the same angle from the index,
+    ///     from 0, the lowest of the view, to 1, the highest; <c>null</c> otherwise
+    /// </summary>
+    public float[] Density;
 }
 
 /// <summary>A side of a disc view: a disc of rings, track 0 the innermost, and what its caption says</summary>
@@ -131,6 +150,10 @@ public struct DiscViewSide
     public ulong Bytes;
     /// <summary>Encodings of the tracks with sectors, the commonest first</summary>
     public FloppyEncoding[] Encodings;
+    /// <summary>In a view of flux, the average speed of the recorded tracks, in revolutions per minute</summary>
+    public double Rpm;
+    /// <summary>In a view of flux, the average flux transitions per revolution of the recorded tracks</summary>
+    public int TransitionsPerRevolution;
 }
 
 /// <summary>
@@ -140,6 +163,9 @@ public struct DiscViewSide
 /// </summary>
 public sealed class DiscView
 {
+    /// <summary>What the view shows</summary>
+    public DiscViewKind Kind { get; init; }
+
     /// <summary>The sides, by head</summary>
     public required DiscViewSide[] Sides { get; init; }
 
