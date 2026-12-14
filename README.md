@@ -117,6 +117,7 @@ Flux formats we can read
 ========================
 
 * A2R Disk Image 2.x
+* DiscFerret (DFI)
 * HxCStream
 * KryoFlux STREAM
 
