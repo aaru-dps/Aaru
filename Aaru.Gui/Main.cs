@@ -28,6 +28,7 @@
 
 using System;
 using System.Text;
+using System.Threading.Tasks;
 using Avalonia;
 using Sentry;
 
@@ -61,6 +62,13 @@ public static class Main
             options.IsGlobalModeEnabled = true;
         });
 
+        // Nothing that goes wrong may be swallowed silently: it is reported and also written to the error output
+        AppDomain.CurrentDomain.UnhandledException += static (_, e) =>
+            WriteError("Unhandled exception", e.ExceptionObject as Exception, e.ExceptionObject);
+
+        TaskScheduler.UnobservedTaskException += static (_, e) =>
+            WriteError("Unobserved exception of a task", e.Exception, null);
+
         try
         {
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
@@ -70,9 +78,27 @@ public static class Main
         catch(Exception ex)
         {
             SentrySdk.CaptureException(ex);
+            WriteError("The GUI stopped", ex, null);
         }
 
         return -1;
+    }
+
+    /// <summary>Writes an exception to the standard error, as the runtime would have when nothing handles it</summary>
+    /// <param name="what">What happened</param>
+    /// <param name="exception">The exception, if there is one</param>
+    /// <param name="other">What was thrown when it is not an exception</param>
+    static void WriteError(string what, Exception exception, object other)
+    {
+        try
+        {
+            Console.Error.WriteLine($"{what}: {exception?.ToString() ?? other?.ToString()}");
+            Console.Error.Flush();
+        }
+        catch(Exception)
+        {
+            // Nowhere to write to
+        }
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.
