@@ -3630,4 +3630,10 @@
     <data name="PFI_Name" xml:space="preserve">
     <value>Imagen de flujo de PCE (PFI)</value>
   </data>
+    <data name="PCE_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>Las imágenes de PCE no pueden almacenar los agujeros de sector de las pistas de sectorización física</value>
+  </data>
+    <data name="PCE_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>Las imágenes de PCE necesitan el tiempo de celda de la pista</value>
+  </data>
 </root>

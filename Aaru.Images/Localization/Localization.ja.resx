@@ -3652,4 +3652,10 @@
     <data name="PFI_Name" xml:space="preserve">
     <value>PCE フラックスイメージ (PFI)</value>
   </data>
+    <data name="PCE_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>PCE イメージはハードセクタのトラックのセクタ穴を保存できません</value>
+  </data>
+    <data name="PCE_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>PCE イメージにはトラックのセル時間が必要です</value>
+  </data>
 </root>

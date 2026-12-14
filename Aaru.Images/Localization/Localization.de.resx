@@ -3652,4 +3652,10 @@
     <data name="PFI_Name" xml:space="preserve">
     <value>PCE-Flussabbild (PFI)</value>
   </data>
+    <data name="PCE_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>PCE-Abbilder können die Sektorlöcher hartsektorierter Spuren nicht speichern</value>
+  </data>
+    <data name="PCE_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>PCE-Abbilder benötigen die Zellzeit der Spur</value>
+  </data>
 </root>

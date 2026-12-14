@@ -7318,5 +7318,17 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("PFI_Name", resourceCulture);
             }
         }
+
+        internal static string PCE_cannot_store_the_sector_holes_of_hard_sectored_tracks {
+            get {
+                return ResourceManager.GetString("PCE_cannot_store_the_sector_holes_of_hard_sectored_tracks", resourceCulture);
+            }
+        }
+
+        internal static string PCE_needs_the_cell_time_of_the_track {
+            get {
+                return ResourceManager.GetString("PCE_needs_the_cell_time_of_the_track", resourceCulture);
+            }
+        }
     }
 }

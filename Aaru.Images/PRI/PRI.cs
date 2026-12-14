@@ -38,26 +38,28 @@
 
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
 namespace Aaru.Images;
 
-/// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IBitstreamImage" />
-/// <summary>Implements reading of the PCE emulator's bitstream images (PRI)</summary>
+/// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IWritableBitstreamImage" />
+/// <summary>Implements reading and writing of the PCE emulator's bitstream images (PRI)</summary>
 /// <remarks>
 ///     A sequence of chunks: each track a TRAK chunk with its cylinder, head, length in cells and cell rate, then its
 ///     cells from the index, most significant bit first, its weak cells and the cells from which the cell rate
 ///     changes.
 /// </remarks>
 [SuppressMessage("ReSharper", "UnusedType.Global")]
-public sealed partial class PRI : IBitstreamImage
+public sealed partial class PRI : IWritableBitstreamImage
 {
     const string MODULE_NAME = "PRI plugin";
 
     /// <summary>Bitstreams read from the image, by head and track</summary>
     readonly SortedDictionary<(uint head, ushort track), Track> _tracks = new();
     ImageInfo                                                    _imageInfo;
+    FileStream                                                   _writingStream;
 
     public PRI() => _imageInfo = new ImageInfo
     {
