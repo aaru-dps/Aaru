@@ -79,7 +79,8 @@ public abstract class FluxDecodeTest : DecodeTest
             ParallelRevolutions = false
         };
 
-        (string line, List<byte[]> good) Track(int g, TrackRecoveryResult previous, out TrackRecoveryResult result)
+        (DecodedFluxTrack track, bool recorded) Track(int g, TrackRecoveryResult previous,
+                                                       out TrackRecoveryResult result)
         {
             (uint head, ushort track, byte subTrack) = groups[g].Key;
             List<Revolution> revolutions = [];
@@ -102,28 +103,39 @@ public abstract class FluxDecodeTest : DecodeTest
 
             result = TrackRecovery.Recover(revolutions, decoders, options, 0, previous);
 
-            FloppyTrack  floppy = FloppyTrackBuilder.Build(result, head, track, subTrack, revolutions);
-            List<byte[]> good   = [];
-            string line = Line($"{head}.{track}.{subTrack}", floppy,
-                               result.Signal.Content != TrackContent.NoRecordedData, good);
+            FloppyTrack floppy = FloppyTrackBuilder.Build(result, head, track, subTrack, revolutions);
 
-            return (line, good);
+            return (new DecodedFluxTrack(head, track, subTrack, floppy, result),
+                    result.Signal.Content != TrackContent.NoRecordedData);
         }
 
-        ConcurrentDictionary<int, (string line, List<byte[]> good)> decoded = [];
+        ConcurrentDictionary<int, (DecodedFluxTrack track, bool recorded)> decoded = [];
 
         if(groups.Count == 0) return new DecodeResult([], []);
 
         decoded[0] = Track(0, null, out TrackRecoveryResult first);
         Parallel.For(1, groups.Count, g => decoded[g] = Track(g, first, out _));
 
-        List<(string line, List<byte[]> good)> ordered = decoded.OrderBy(static d => d.Key)
-                                                                .Select(static d => d.Value)
-                                                                .ToList();
+        List<(DecodedFluxTrack track, bool recorded)> ordered = decoded.OrderBy(static d => d.Key)
+                                                                       .Select(static d => d.Value)
+                                                                       .ToList();
+
+        // As the decode command does, single reads the neighbouring tracks contradict are not taken
+        FloppyTrack[] checkedTracks = NeighbourReads.Check(ordered.Select(static d => d.track).ToList());
+
+        List<string> lines = [];
+        List<byte[]> good  = [];
+
+        for(int t = 0; t < ordered.Count; t++)
+        {
+            DecodedFluxTrack track = ordered[t].track;
+
+            lines.Add(Line($"{track.Head}.{track.Track}.{track.SubTrack}", checkedTracks[t], ordered[t].recorded,
+                           good));
+        }
 
         (image as IDisposable)?.Dispose();
 
-        return new DecodeResult(ordered.Select(static d => d.line).ToList(),
-                                ordered.SelectMany(static d => d.good).ToList());
+        return new DecodeResult(lines, good);
     }
 }
