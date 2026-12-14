@@ -63,7 +63,7 @@ public sealed class BrotherGcrDecoder : IRecoverableDecoder
     const int DATA_MARK = 23;
     /// <summary>Words of a header record after its sync and zero: mark, track, sector, end</summary>
     const int HEADER_WORDS = 6;
-    /// <summary>Words of a data record after its mark: 256 bytes and 24 bits of check, 3 bits of trailer, 2 words</summary>
+    /// <summary>Words of a data record after its mark: 256 bytes, 24 bits of check, 3 bits of trailer</summary>
     const int DATA_WORDS = 415;
     /// <summary>Words of the trailer that follow the payload, 24 then 26</summary>
     const int TRAILER_WORDS = 2;
@@ -114,7 +114,7 @@ public sealed class BrotherGcrDecoder : IRecoverableDecoder
         return numbers;
     }
 
-    /// <summary>The pair of words that record a track or a sector number, as found on 78 tracks of a real disk</summary>
+    /// <summary>The pair of words that record a track or a sector number, as found on a real disk</summary>
     /// <param name="v">The number</param>
     /// <returns>The first and the second word, as numbers from 0 to 31</returns>
     internal static (int first, int second) Pair(int v) =>

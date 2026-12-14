@@ -42,7 +42,8 @@ namespace Aaru.Flux.Decoders;
 ///     Decodes Commodore GCR tracks: the 1541, 1571 and 4040 (35 to 42 tracks of 17 to 21 sectors in four speed zones)
 ///     and the 8050, 8250 and SFD-1001 (77 tracks of 23 to 29 sectors in four zones). All of them record each sector as
 ///     a header block and a data block of 4-to-5 GCR cells, each after a sync of at least ten ones: the header block is
-///     <c>08, checksum, sector, track, id2, id1, 0F, 0F</c>, the data block <c>07</c>, 256 bytes, their XOR, <c>00 00</c>.
+///     <c>08, checksum, sector, track, id2, id1, 0F, 0F</c>, the data block <c>07</c>, 256 bytes, their XOR,
+///     <c>00 00</c>.
 ///     What differs between the drives is the number of sectors, the gaps and the cell time of each zone, which the
 ///     decoder does not need: the cell time of a track comes from its flux. Layout as in the Commodore 1541 and 8050
 ///     service manuals (Commodore Business Machines, 1981 to 1983).
@@ -61,7 +62,7 @@ public sealed class CommodoreGcrDecoder : IRecoverableDecoder
     const int DATA_BYTES = 256;
     /// <summary>Bytes of a data block that the check covers: id, data, checksum</summary>
     const int BLOCK_BYTES = 1 + DATA_BYTES + 1;
-    /// <summary>Most cells from the end of a header block to the sync of its data block; 1541s write 72 of gap</summary>
+    /// <summary>Most cells from the end of a header block to the sync of its data block; 1541s write 72</summary>
     const int MAX_GAP = 2000;
 
     /// <inheritdoc />
@@ -179,14 +180,16 @@ public sealed class CommodoreGcrDecoder : IRecoverableDecoder
     }
 
     /// <summary>A header block and the data block after it</summary>
-    readonly record struct Block(long HeaderSync, long DataCell, byte[] Header, byte[] Data, bool HeaderOk, bool DataOk);
+    readonly record struct Block(long HeaderSync, long DataCell, byte[] Header, byte[] Data, bool HeaderOk,
+                                 bool DataOk);
 
     /// <summary>Every header block of the track that has a data block after it, with both read</summary>
     static IEnumerable<Block> Blocks(Cells cells)
     {
         long c = 0;
 
-        while(c < cells.Length && GcrCells.NextSync(cells, c, cells.Length, SYNC_MINIMUM, out long sync, out long start))
+        while(c < cells.Length &&
+              GcrCells.NextSync(cells, c, cells.Length, SYNC_MINIMUM, out long sync, out long start))
         {
             byte[] header = GcrCells.Bytes(cells, start, HEADER_BYTES, out _);
 

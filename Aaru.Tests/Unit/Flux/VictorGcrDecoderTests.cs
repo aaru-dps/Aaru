@@ -52,8 +52,8 @@ public class VictorGcrDecoderTests
         Enumerable.Range(0, 512).Select(i => (byte)(i * 3 + sector * 17 + track)).ToArray();
 
     /// <summary>
-    ///     A track the way the drive writes it: sync, the header block, a gap, sync, the data block, a gap. Sector 4's data
-    ///     is damaged after its sum was made; the track is rotated so the last sector runs across the index.
+    ///     A track the way the drive writes it: sync, the header block, a gap, sync, the data block, a gap. Sector 4's
+    ///     data is damaged after its sum was made; the track is rotated so the last sector runs across the index.
     /// </summary>
     internal static List<bool> Cells(int track, int sectors, int length, int head = 0)
     {

@@ -178,14 +178,16 @@ public sealed class VictorGcrDecoder : IRecoverableDecoder
     }
 
     /// <summary>A header block and the data block after it</summary>
-    readonly record struct Block(long HeaderSync, long DataCell, byte[] Header, byte[] Data, bool HeaderOk, bool DataOk);
+    readonly record struct Block(long HeaderSync, long DataCell, byte[] Header, byte[] Data, bool HeaderOk,
+                                 bool DataOk);
 
     /// <summary>Every header block of the track that has a data block after it, with both read</summary>
     static IEnumerable<Block> Blocks(Cells cells)
     {
         long c = 0;
 
-        while(c < cells.Length && GcrCells.NextSync(cells, c, cells.Length, SYNC_MINIMUM, out long sync, out long start))
+        while(c < cells.Length &&
+              GcrCells.NextSync(cells, c, cells.Length, SYNC_MINIMUM, out long sync, out long start))
         {
             byte[] header = GcrCells.Bytes(cells, start, HEADER_BYTES, out _);
 

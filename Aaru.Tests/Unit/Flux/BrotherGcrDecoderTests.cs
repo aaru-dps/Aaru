@@ -43,7 +43,7 @@ using NUnit.Framework;
 
 namespace Aaru.Tests.Unit.Flux;
 
-/// <summary>Brother word processor tracks: five bits in eight cells, track and sector as pairs, a sector across the index</summary>
+/// <summary>Brother word processor tracks: five bits in eight cells, track and sector as pairs</summary>
 [TestFixture]
 [Category("Unit")]
 public class BrotherGcrDecoderTests
@@ -64,7 +64,7 @@ public class BrotherGcrDecoderTests
     static (int First, int Second) Pair(int v) =>
         ((9 * v + 25 + (v >= 47 ? 18 : 0)) & 31, (16 - 9 * v + (v >= 16 ? 23 : 0)) & 31);
 
-    /// <summary>A track of 12 sectors; sector 3's data record has a word that is no code; rotated across the index</summary>
+    /// <summary>A track of 12 sectors; sector 3 has a word that is no code; rotated across the index</summary>
     internal static List<bool> Cells(int track, int length)
     {
         List<bool> cells = [];

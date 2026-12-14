@@ -56,9 +56,9 @@ public class CommodoreGcrDecoderTests
         Enumerable.Range(0, 256).Select(i => (byte)(i * 5 + sector * 11 + track)).ToArray();
 
     /// <summary>
-    ///     A 1541 track of 21 sectors the way the drive writes it: five bytes of sync, the header block, nine bytes of gap,
-    ///     five of sync, the data block, a gap. Sector 7's data is damaged after its checksum; the track is rotated so the
-    ///     last sector runs across the index.
+    ///     A 1541 track the way the drive writes it: five bytes of sync, the header block, nine bytes of gap, five of
+    ///     sync, the data block, a gap. Sector 7's data is damaged after its checksum; the track is rotated so the last
+    ///     sector runs across the index.
     /// </summary>
     internal static List<bool> Cells(int track, int sectors, int length)
     {
