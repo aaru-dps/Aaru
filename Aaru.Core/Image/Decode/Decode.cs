@@ -252,7 +252,8 @@ public sealed class Decode
                                                     .FirstOrDefault(static t => t is not null) ??
                                               FloppyDriveType.Unknown;
 
-            mediaType = layout.GuessMediaType(driveType, FloppyPlatformHint.Of(layout));
+            mediaType = layout.GuessMediaType(driveType,
+                                              FloppyPlatformHint.Of(layout, tracks.Select(static t => t.Floppy)));
 
             if(mediaType != MediaType.Unknown)
                 UpdateStatus?.Invoke(string.Format(Localization.Core.Media_identified_as_0, mediaType.Humanize()));

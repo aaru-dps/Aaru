@@ -284,7 +284,10 @@ partial class Dump
 
         layout.Complete();
 
-        MediaType mediaType = layout.GuessMediaType(_drive.Type, Image.FloppyPlatformHint.Of(layout));
+        IEnumerable<FloppyTrack> decoded = _layoutTracks.Where(static t => t.IsCompletedSuccessfully)
+                                                        .Select(static t => t.Result);
+
+        MediaType mediaType = layout.GuessMediaType(_drive.Type, Image.FloppyPlatformHint.Of(layout, decoded));
 
         if(mediaType == MediaType.Unknown) return;
 

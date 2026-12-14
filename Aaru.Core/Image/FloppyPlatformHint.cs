@@ -37,6 +37,7 @@ using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
+using Aaru.Flux.Recovery;
 using Aaru.Logging;
 
 namespace Aaru.Core.Image;
@@ -145,6 +146,36 @@ public static class FloppyPlatformHint
 
         return platforms.Count > 0 ? platforms : null;
     }
+
+    /// <summary>
+    ///     The machines a decoded floppy is of, from the filesystems on it and the data marks of its sectors: the user
+    ///     defined marks F9 and FA, which only Western Digital's FM controllers write, are TRSDOS's, and tell a TRS-80
+    ///     disk from a BBC Micro DFS one of the same geometry
+    /// </summary>
+    /// <param name="layout">The decoded disk, completed</param>
+    /// <param name="tracks">Its tracks as decoded, with their sectors' tags</param>
+    /// <returns>The machines, the likeliest first; <c>null</c> if nothing tells them</returns>
+    public static IReadOnlyCollection<FloppyPlatform> Of(FloppyLayout layout, IEnumerable<FloppyTrack> tracks)
+    {
+        IReadOnlyCollection<FloppyPlatform> found = Of(layout);
+
+        bool userMarks = tracks.Where(static t => t?.Tags is not null)
+                               .SelectMany(static t => t.Tags.Values)
+                               .Any(static tags => tags.TryGetValue(SectorTagType.FloppyDataMark, out byte[] mark) &&
+                                                   mark is [USER_DATA_MARK_F9 or USER_DATA_MARK_FA]);
+
+        if(!userMarks) return found;
+
+        AaruLogging.Debug(MODULE_NAME, "User defined data marks: a TRS-80 disk");
+
+        return [FloppyPlatform.Tandy, ..(found ?? []).Where(static p => p != FloppyPlatform.Tandy)];
+    }
+
+    /// <summary>User defined data marks of Western Digital's FM controllers, as TRSDOS writes</summary>
+    const byte USER_DATA_MARK_F9 = 0xF9;
+
+    /// <summary>User defined data mark, as <see cref="USER_DATA_MARK_F9" /></summary>
+    const byte USER_DATA_MARK_FA = 0xFA;
 
     /// <summary>A floppy layout as an image filesystems can read: its user sectors, by address</summary>
     sealed class FloppyLayoutImage(FloppyLayout layout) : IMediaImage
