@@ -78,6 +78,8 @@ public class BlockMedia
     public List<BlockTrack>     Track                 { get; set; }
     public List<BlockFlux>      Fluxes                { get; set; }
     public List<BlockBitstream> Bitstreams            { get; set; }
+    /// <summary>How each floppy track read while it was dumped: what the dumper measured of it</summary>
+    public List<BlockFloppyTrack> FloppyTracks { get; set; }
     public string               CopyProtection        { get; set; }
     public Dimensions           Dimensions            { get; set; }
     public List<Partition>      FileSystemInformation { get; set; }
@@ -195,6 +197,38 @@ public class BlockFlux
     public List<Checksum> Checksums { get; set; }
     /// <summary>Checksums of the index pulses, as the image stores them</summary>
     public List<Checksum> IndexChecksums { get; set; }
+}
+
+/// <summary>
+///     How a floppy track read while it was dumped, as the dumper measured it from its flux: nothing of it is stored
+///     elsewhere, as it depends on the drive and the dump, not on the disk alone
+/// </summary>
+public class BlockFloppyTrack
+{
+    /// <summary>Physical head</summary>
+    public uint Head { get; set; }
+    /// <summary>Physical cylinder</summary>
+    public uint Cylinder { get; set; }
+    /// <summary>Quarter or half step, 0 normally</summary>
+    public byte SubTrack { get; set; }
+    /// <summary>Flux captures of the track the dump kept</summary>
+    public uint Captures { get; set; }
+    /// <summary>Rotation speed, from its index pulses</summary>
+    public double? Rpm { get; set; }
+    /// <summary>Cell time, in picoseconds</summary>
+    public ulong? CellTime { get; set; }
+    /// <summary>Signal quality: the share of flux intervals that fall in the encoding's bands, from 0 to 1</summary>
+    public double? SignalQuality { get; set; }
+    /// <summary>Encoding it was decoded as</summary>
+    public string Encoding { get; set; }
+    /// <summary>Level of the floppy's density line it was read at: Low or High</summary>
+    public string DensityLine { get; set; }
+    /// <summary>Why the density line was at that level</summary>
+    public string DensityReason { get; set; }
+    /// <summary>Decoder that read its sectors</summary>
+    public string Decoder { get; set; }
+    /// <summary>Version of the decoder</summary>
+    public string DecoderVersion { get; set; }
 }
 
 /// <summary>The bitstream of a track of a block media, as the image holds it</summary>

@@ -32,7 +32,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
@@ -133,6 +135,7 @@ partial class Dump
 
         // Picoseconds per sample tick, as images keep it
         ulong resolution = (ulong)Math.Round(1e12 / firmware.SampleFrequency);
+        _sampleClock = firmware.SampleFrequency;
 
         _board.SetBusType(BusType.IbmPc, out _);
         _board.Select(_floppy.Unit, out _);
@@ -325,6 +328,7 @@ partial class Dump
                 Serial       = _drive.Serial,
                 DriveType    = _drive.Type == FloppyDriveType.Unknown ? null : _drive.Type,
                 Tracks       = TrackExtent.FromTracks(_dumpedTracks),
+                SampleClock  = _sampleClock > 0 ? _sampleClock : null,
                 Software = new Software
                 {
                     Name            = "Aaru",
@@ -345,6 +349,70 @@ partial class Dump
 
         // As the other dumpers: formats that keep no dump hardware refuse it
         _outputPlugin.SetDumpHardware(hardware);
+
+        SetFloppyMeasurements(hardware);
+    }
+
+    /// <summary>
+    ///     Records how each track read (plan R48), with the dump hardware, in the image's metadata where the format
+    ///     keeps it, and in the metadata sidecar next to it. A resumed dump keeps the tracks the sidecar has of the
+    ///     dump tries before.
+    /// </summary>
+    void SetFloppyMeasurements(List<DumpHardware> hardware)
+    {
+        string sidecarPath = _outputPrefix + ".metadata.json";
+
+        SortedDictionary<(uint head, ushort track), BlockFloppyTrack> tracks = new(_measured);
+
+        if(FloppyResumed is not null && System.IO.File.Exists(sidecarPath))
+        {
+            try
+            {
+                using FileStream read = System.IO.File.OpenRead(sidecarPath);
+
+                var before = (MetadataJson)JsonSerializer.Deserialize(read, typeof(MetadataJson),
+                                                                     MetadataJsonContext.Default);
+
+                foreach(BlockFloppyTrack track in before?.AaruMetadata?.BlockMedias?.FirstOrDefault()?.FloppyTracks ??
+                                                  [])
+                    tracks.TryAdd((track.Head, (ushort)track.Cylinder), track);
+            }
+            catch(Exception ex)
+            {
+                AaruLogging.Exception(ex, Localization.Core.Error_0, ex.Message);
+            }
+        }
+
+        if(tracks.Count == 0) return;
+
+        Metadata metadata = new()
+        {
+            BlockMedias =
+            [
+                new BlockMedia
+                {
+                    FloppyTracks = tracks.Values.ToList(),
+                    DumpHardware = hardware
+                }
+            ]
+        };
+
+        // Formats that keep no metadata refuse it: the sidecar has it
+        _outputPlugin.SetMetadata(metadata);
+
+        try
+        {
+            using FileStream write = new(sidecarPath, FileMode.Create);
+
+            JsonSerializer.Serialize(write, new MetadataJson
+            {
+                AaruMetadata = metadata
+            }, typeof(MetadataJson), MetadataJsonContext.Default);
+        }
+        catch(Exception ex)
+        {
+            AaruLogging.Exception(ex, Localization.Core.Error_0, ex.Message);
+        }
     }
 
     /// <summary>Most physical tracks there can be: the board steps to 255 at most</summary>
@@ -517,7 +585,7 @@ partial class Dump
 
         foreach((byte[] index, byte[] data) in captures) revolutions.AddRange(Revolutions(resolution, index, data));
 
-        (int missing, int seen, bool recorded, int[] cylinders) = Judge(revolutions);
+        (int missing, int seen, bool recorded, int[] cylinders, TrackRecoveryResult judged) = Judge(revolutions);
 
         int fieldsBefore = _fieldsBefore.GetValueOrDefault(head);
         int lacking      = Lacking(fieldsBefore, seen, recorded);
@@ -552,7 +620,7 @@ partial class Dump
             captures.Add((index, data));
             revolutions.AddRange(Revolutions(resolution, index, data));
 
-            (missing, seen, recorded, cylinders) = Judge(revolutions);
+            (missing, seen, recorded, cylinders, judged) = Judge(revolutions);
 
             int now = missing + Lacking(fieldsBefore, seen, recorded);
 
@@ -572,7 +640,42 @@ partial class Dump
 
         if(seen > 0) _fieldsBefore[head] = seen;
 
+        Measure(head, track, captures.Count, judged);
+
         return (unread, seen, cylinders);
+    }
+
+    /// <summary>Frequency the board samples flux at, in hertz</summary>
+    uint _sampleClock;
+
+    /// <summary>Why the density line is at its level</summary>
+    DensityReason _densityReason;
+
+    /// <summary>How each track read, by head and track: its measurements for the metadata (plan R48)</summary>
+    readonly SortedDictionary<(uint head, ushort track), BlockFloppyTrack> _measured = [];
+
+    /// <summary>
+    ///     Records what a track's reads measured: rotation, cell time, signal, encoding, density line, decoder
+    /// </summary>
+    void Measure(byte head, ushort track, int captures, TrackRecoveryResult result)
+    {
+        Type decoder = result.Decoder?.GetType();
+
+        _measured[(head, track)] = new BlockFloppyTrack
+        {
+            Head          = head,
+            Cylinder      = track,
+            SubTrack      = 0,
+            Captures      = (uint)captures,
+            Rpm           = result.Statistics.Rpm > 0 ? Math.Round(result.Statistics.Rpm, 2) : null,
+            CellTime      = result.CellTime > 0 ? (ulong)Math.Round(result.CellTime * 1000) : null,
+            SignalQuality = Math.Round(result.Statistics.BandFit, 4),
+            Encoding = result.Decoder?.Encodings.FirstOrDefault().ToString() ?? result.Statistics.Family.ToString(),
+            DensityLine    = _densityHigh ? nameof(FloppyDensityLine.High) : nameof(FloppyDensityLine.Low),
+            DensityReason  = _densityReason.ToString(),
+            Decoder        = decoder?.Name,
+            DecoderVersion = decoder?.Assembly.GetName().Version?.ToString()
+        };
     }
 
     /// <summary>Whether the last track with sectors read every one of them right</summary>
@@ -597,7 +700,7 @@ partial class Dump
 
         foreach((byte[] index, byte[] data) in captures) revolutions.AddRange(Revolutions(resolution, index, data));
 
-        (int missing, int seen, bool recorded, _) = Judge(revolutions);
+        (int missing, int seen, bool recorded, _, _) = Judge(revolutions);
         int unread = missing + Lacking(_fieldsBefore.GetValueOrDefault(head), seen, recorded);
 
         if(_floppy.Density != FloppyDensityLine.Auto) return (unread, seen);
@@ -631,7 +734,8 @@ partial class Dump
             return (unread, seen);
         }
 
-        _densityHigh = densityHigh;
+        _densityHigh   = densityHigh;
+        _densityReason = DensityReason.ProbedAgain;
         SetFloppyResumeDensity(densityHigh);
         UpdateStatus?.Invoke(string.Format(Localization.Core.Density_line_now_0_track_read_again_WithMarkup, line));
 
@@ -643,7 +747,9 @@ partial class Dump
         captures.Add((again, againData));
         revolutions.AddRange(Revolutions(resolution, again, againData));
 
-        (missing, seen, recorded, _) = Judge(revolutions);
+        TrackRecoveryResult judged;
+        (missing, seen, recorded, _, judged) = Judge(revolutions);
+        Measure(head, track, captures.Count, judged);
 
         return (missing + Lacking(_fieldsBefore.GetValueOrDefault(head), seen, recorded), seen);
     }
@@ -693,7 +799,8 @@ partial class Dump
     ///     data did not, weak ones aside; sectors seen; whether anything is recorded on it; and the cylinders its IDs
     ///     say
     /// </summary>
-    static (int missing, int seen, bool recorded, int[] cylinders) Judge(List<Revolution> revolutions)
+    static (int missing, int seen, bool recorded, int[] cylinders, TrackRecoveryResult result) Judge(
+        List<Revolution> revolutions)
     {
         TrackRecoveryResult result = TrackRecovery.Recover(revolutions,
                                                            [new IbmMfmDecoder(), new IbmFmDecoder(),
@@ -731,7 +838,7 @@ partial class Dump
                                 .Order()
                                 .ToArray();
 
-        return (missing, seen, result.Signal.Content != TrackContent.NoRecordedData, cylinders);
+        return (missing, seen, result.Signal.Content != TrackContent.NoRecordedData, cylinders, result);
     }
 
     /// <summary>

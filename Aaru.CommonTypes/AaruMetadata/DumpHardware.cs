@@ -65,6 +65,11 @@ public class DumpHardware
     ///     known
     /// </summary>
     public FloppyDriveType? DriveType { get; set; }
+    /// <summary>
+    ///     Frequency the hardware samples flux at, in hertz, as it reported it: flux images store their resolution in
+    ///     whole picoseconds, which may round it; <c>null</c> if not hardware that reads flux
+    /// </summary>
+    public ulong? SampleClock { get; set; }
 
     [Obsolete("Will be removed in Aaru 7")]
     public static implicit operator DumpHardware(DumpHardwareType cicm)

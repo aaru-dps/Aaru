@@ -833,5 +833,9 @@ public sealed class Decode
 
         if(hardware.Count > 0 && !_output.SetDumpHardware(hardware))
             ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_dump_hardware, _output.ErrorMessage));
+
+        // What the input's metadata holds, as how each floppy track read when it was dumped
+        if(_input.AaruMetadata is { } metadata && !_output.SetMetadata(metadata))
+            ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_metadata, _output.ErrorMessage));
     }
 }

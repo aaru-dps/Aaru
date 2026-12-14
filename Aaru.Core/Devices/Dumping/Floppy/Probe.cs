@@ -71,7 +71,11 @@ public enum DensityReason
     /// <summary>The signal is cleaner at the level chosen</summary>
     CleanerSignal,
     /// <summary>The user asked for the level</summary>
-    AsAsked
+    AsAsked,
+    /// <summary>A resumed dump reads at the level the dump was started at</summary>
+    Resumed,
+    /// <summary>Probed again on a track that read worse than those before it, the other level reading better</summary>
+    ProbedAgain
 }
 
 /// <summary>Chooses the level of the density line from reads at both (plan §5.1.1): never asked of the user</summary>
@@ -187,7 +191,8 @@ partial class Dump
                                                        ? DensityProbe.Choose(low, high)
                                                        : (_floppy.Density == FloppyDensityLine.High,
                                                           DensityReason.AsAsked);
-        _densityHigh = densityHigh;
+        _densityHigh   = densityHigh;
+        _densityReason = reason;
         _board.SetPin(Pins.DENSITY, densityHigh, out _);
 
         IReadOnlyList<TrackSample> chosen = densityHigh ? high : low;

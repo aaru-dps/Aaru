@@ -131,6 +131,7 @@ partial class Dump
         FloppyResumeParameters saved = _resume.Floppy.Parameters;
 
         _densityHigh   = saved.DensityHigh;
+        _densityReason = DensityReason.Resumed;
         _heads         = saved.Heads;
         _doubleStepped = saved.DoubleStep;
         _board.SetPin(Pins.DENSITY, _densityHigh, out _);
