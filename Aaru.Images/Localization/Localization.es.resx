@@ -3510,4 +3510,40 @@
     <data name="Moof_Name" xml:space="preserve">
     <value>Applesauce MOOF</value>
   </data>
+    <data name="Applesauce_stores_one_side_of_525_and_two_of_35_disks" xml:space="preserve">
+    <value>WOZ y MOOF guardan una cara de los discos de 5,25" y dos de los de 3,5"</value>
+  </data>
+    <data name="Applesauce_stores_quarter_tracks_of_525_disks_only" xml:space="preserve">
+    <value>WOZ y MOOF sólo guardan cuartos de pista de los discos de 5,25"</value>
+  </data>
+    <data name="Applesauce_cannot_store_track_0" xml:space="preserve">
+    <value>WOZ y MOOF no pueden guardar la pista {0}</value>
+  </data>
+    <data name="Applesauce_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>WOZ y MOOF no pueden guardar los agujeros de sector de las pistas de sectorización física</value>
+  </data>
+    <data name="Applesauce_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>WOZ y MOOF no pueden guardar pistas cuyo tiempo de celda cambia</value>
+  </data>
+    <data name="Applesauce_cannot_store_0_tracks" xml:space="preserve">
+    <value>WOZ y MOOF no pueden guardar pistas {0}</value>
+  </data>
+    <data name="Applesauce_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>WOZ y MOOF necesitan el tiempo de celda de la pista</value>
+  </data>
+    <data name="Applesauce_stores_one_bit_timing_0_ns_differs_from_1_ns" xml:space="preserve">
+    <value>WOZ y MOOF guardan una sola temporización de bit para todo el disco: {0} ns difiere de {1} ns</value>
+  </data>
+    <data name="Applesauce_keeps_one_flux_capture_per_track" xml:space="preserve">
+    <value>WOZ y MOOF guardan una captura de flujo por pista</value>
+  </data>
+    <data name="Applesauce_needs_a_whole_revolution_between_index_pulses" xml:space="preserve">
+    <value>WOZ y MOOF necesitan una revolución completa entre pulsos de índice para guardar flujo</value>
+  </data>
+    <data name="Applesauce_stores_at_most_160_tracks" xml:space="preserve">
+    <value>WOZ y MOOF guardan como mucho 160 pistas distintas</value>
+  </data>
+    <data name="Image_is_too_large_for_Applesauce" xml:space="preserve">
+    <value>La imagen es demasiado grande para WOZ o MOOF</value>
+  </data>
 </root>

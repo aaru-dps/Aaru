@@ -3532,4 +3532,40 @@
     <data name="Moof_Name" xml:space="preserve">
     <value>Applesauce MOOF</value>
   </data>
+    <data name="Applesauce_stores_one_side_of_525_and_two_of_35_disks" xml:space="preserve">
+    <value>WOZ und MOOF speichern eine Seite von 5,25"-Disketten und zwei von 3,5"-Disketten</value>
+  </data>
+    <data name="Applesauce_stores_quarter_tracks_of_525_disks_only" xml:space="preserve">
+    <value>WOZ und MOOF speichern Viertelspuren nur von 5,25"-Disketten</value>
+  </data>
+    <data name="Applesauce_cannot_store_track_0" xml:space="preserve">
+    <value>WOZ und MOOF können Spur {0} nicht speichern</value>
+  </data>
+    <data name="Applesauce_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>WOZ und MOOF können die Sektorlöcher hartsektorierter Spuren nicht speichern</value>
+  </data>
+    <data name="Applesauce_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>WOZ und MOOF können keine Spuren speichern, deren Zellzeit sich ändert</value>
+  </data>
+    <data name="Applesauce_cannot_store_0_tracks" xml:space="preserve">
+    <value>WOZ und MOOF können keine {0}-Spuren speichern</value>
+  </data>
+    <data name="Applesauce_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>WOZ und MOOF benötigen die Zellzeit der Spur</value>
+  </data>
+    <data name="Applesauce_stores_one_bit_timing_0_ns_differs_from_1_ns" xml:space="preserve">
+    <value>WOZ und MOOF speichern ein Bit-Timing für die ganze Diskette: {0} ns weicht von {1} ns ab</value>
+  </data>
+    <data name="Applesauce_keeps_one_flux_capture_per_track" xml:space="preserve">
+    <value>WOZ und MOOF behalten eine Flusserfassung pro Spur</value>
+  </data>
+    <data name="Applesauce_needs_a_whole_revolution_between_index_pulses" xml:space="preserve">
+    <value>WOZ und MOOF benötigen eine ganze Umdrehung zwischen Indeximpulsen, um Fluss zu speichern</value>
+  </data>
+    <data name="Applesauce_stores_at_most_160_tracks" xml:space="preserve">
+    <value>WOZ und MOOF speichern höchstens 160 verschiedene Spuren</value>
+  </data>
+    <data name="Image_is_too_large_for_Applesauce" xml:space="preserve">
+    <value>Das Abbild ist zu groß für WOZ oder MOOF</value>
+  </data>
 </root>

@@ -7047,5 +7047,113 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("Moof_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF store one side of 5.25" disks and two of 3.5" d....
+        /// </summary>
+        internal static string Applesauce_stores_one_side_of_525_and_two_of_35_disks {
+            get {
+                return ResourceManager.GetString("Applesauce_stores_one_side_of_525_and_two_of_35_disks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF store quarter tracks of 5.25" disks only.
+        /// </summary>
+        internal static string Applesauce_stores_quarter_tracks_of_525_disks_only {
+            get {
+                return ResourceManager.GetString("Applesauce_stores_quarter_tracks_of_525_disks_only", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF cannot store track {0}.
+        /// </summary>
+        internal static string Applesauce_cannot_store_track_0 {
+            get {
+                return ResourceManager.GetString("Applesauce_cannot_store_track_0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF cannot store the sector holes of hard-sectored ....
+        /// </summary>
+        internal static string Applesauce_cannot_store_the_sector_holes_of_hard_sectored_tracks {
+            get {
+                return ResourceManager.GetString("Applesauce_cannot_store_the_sector_holes_of_hard_sectored_tracks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF cannot store tracks whose cell time changes.
+        /// </summary>
+        internal static string Applesauce_cannot_store_tracks_whose_cell_time_changes {
+            get {
+                return ResourceManager.GetString("Applesauce_cannot_store_tracks_whose_cell_time_changes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF cannot store {0} tracks.
+        /// </summary>
+        internal static string Applesauce_cannot_store_0_tracks {
+            get {
+                return ResourceManager.GetString("Applesauce_cannot_store_0_tracks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF need the cell time of the track.
+        /// </summary>
+        internal static string Applesauce_needs_the_cell_time_of_the_track {
+            get {
+                return ResourceManager.GetString("Applesauce_needs_the_cell_time_of_the_track", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF store one bit timing for the whole disk: {0} ns....
+        /// </summary>
+        internal static string Applesauce_stores_one_bit_timing_0_ns_differs_from_1_ns {
+            get {
+                return ResourceManager.GetString("Applesauce_stores_one_bit_timing_0_ns_differs_from_1_ns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF keep one flux capture per track.
+        /// </summary>
+        internal static string Applesauce_keeps_one_flux_capture_per_track {
+            get {
+                return ResourceManager.GetString("Applesauce_keeps_one_flux_capture_per_track", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF need a whole revolution between index pulses to....
+        /// </summary>
+        internal static string Applesauce_needs_a_whole_revolution_between_index_pulses {
+            get {
+                return ResourceManager.GetString("Applesauce_needs_a_whole_revolution_between_index_pulses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF store at most 160 different tracks.
+        /// </summary>
+        internal static string Applesauce_stores_at_most_160_tracks {
+            get {
+                return ResourceManager.GetString("Applesauce_stores_at_most_160_tracks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image is too large for WOZ or MOOF.
+        /// </summary>
+        internal static string Image_is_too_large_for_Applesauce {
+            get {
+                return ResourceManager.GetString("Image_is_too_large_for_Applesauce", resourceCulture);
+            }
+        }
     }
 }

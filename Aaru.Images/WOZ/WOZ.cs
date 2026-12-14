@@ -52,7 +52,7 @@ namespace Aaru.Images;
 ///     store tracks as flux. Images are always written as version 2.0, or 2.1 when they have flux tracks.
 /// </remarks>
 [SuppressMessage("ReSharper", "UnusedType.Global")]
-public sealed class Woz : ApplesauceBitstreamImage, IBitstreamImage, IFluxImage, IVerifiableImage
+public sealed class Woz : ApplesauceBitstreamImage, IWritableBitstreamImage, IWritableFluxImage, IVerifiableImage
 {
     /// <inheritdoc />
     protected override ApplesauceFamily Family => ApplesauceFamily.Woz;

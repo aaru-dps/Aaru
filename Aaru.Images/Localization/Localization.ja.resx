@@ -3532,4 +3532,40 @@
     <data name="Moof_Name" xml:space="preserve">
     <value>Applesauce MOOF</value>
   </data>
+    <data name="Applesauce_stores_one_side_of_525_and_two_of_35_disks" xml:space="preserve">
+    <value>WOZ と MOOF は 5.25 インチディスクの片面と 3.5 インチディスクの両面を保存します</value>
+  </data>
+    <data name="Applesauce_stores_quarter_tracks_of_525_disks_only" xml:space="preserve">
+    <value>WOZ と MOOF は 5.25 インチディスクのクォータートラックのみを保存します</value>
+  </data>
+    <data name="Applesauce_cannot_store_track_0" xml:space="preserve">
+    <value>WOZ と MOOF はトラック {0} を保存できません</value>
+  </data>
+    <data name="Applesauce_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>WOZ と MOOF はハードセクタトラックのセクタ穴を保存できません</value>
+  </data>
+    <data name="Applesauce_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>WOZ と MOOF はセル時間が変化するトラックを保存できません</value>
+  </data>
+    <data name="Applesauce_cannot_store_0_tracks" xml:space="preserve">
+    <value>WOZ と MOOF は {0} トラックを保存できません</value>
+  </data>
+    <data name="Applesauce_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>WOZ と MOOF にはトラックのセル時間が必要です</value>
+  </data>
+    <data name="Applesauce_stores_one_bit_timing_0_ns_differs_from_1_ns" xml:space="preserve">
+    <value>WOZ と MOOF はディスク全体で 1 つのビットタイミングを保存します: {0} ns は {1} ns と異なります</value>
+  </data>
+    <data name="Applesauce_keeps_one_flux_capture_per_track" xml:space="preserve">
+    <value>WOZ と MOOF はトラックごとに 1 つのフラックスキャプチャを保持します</value>
+  </data>
+    <data name="Applesauce_needs_a_whole_revolution_between_index_pulses" xml:space="preserve">
+    <value>WOZ と MOOF はフラックスを保存するためにインデックスパルス間の完全な 1 回転が必要です</value>
+  </data>
+    <data name="Applesauce_stores_at_most_160_tracks" xml:space="preserve">
+    <value>WOZ と MOOF は最大 160 の異なるトラックを保存します</value>
+  </data>
+    <data name="Image_is_too_large_for_Applesauce" xml:space="preserve">
+    <value>イメージは WOZ または MOOF には大きすぎます</value>
+  </data>
 </root>

@@ -52,7 +52,7 @@ namespace Aaru.Images;
 ///     flux.
 /// </remarks>
 [SuppressMessage("ReSharper", "UnusedType.Global")]
-public sealed class Moof : ApplesauceBitstreamImage, IBitstreamImage, IFluxImage, IVerifiableImage
+public sealed class Moof : ApplesauceBitstreamImage, IWritableBitstreamImage, IWritableFluxImage, IVerifiableImage
 {
     /// <inheritdoc />
     protected override ApplesauceFamily Family => ApplesauceFamily.Moof;
