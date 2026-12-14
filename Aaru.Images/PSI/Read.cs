@@ -231,8 +231,6 @@ public sealed partial class PSI
             }
         }
 
-        if(sectors.Count == 0) return ErrorNumber.InvalidArgument;
-
         _layout = PceSector.BuildLayout(sectors);
 
         List<PceSector> all = sectors.Concat(sectors.SelectMany(static s => s.Alternates)).ToList();
