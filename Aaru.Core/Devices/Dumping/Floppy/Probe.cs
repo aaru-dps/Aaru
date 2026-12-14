@@ -233,8 +233,8 @@ partial class Dump
 
     /// <summary>
     ///     Whether the disk was recorded on every other track, a 40-track disk in an 80-track drive: only the even
-    ///     physical tracks hold sectors, and their IDs say cylinder = track / 2. Every track is still dumped, as the
-    ///     odd ones may hold protection data or what the wider head of a 40-track drive left there; the user is told.
+    ///     physical tracks hold sectors, and their IDs say cylinder = track / 2. Only those are dumped then (user,
+    ///     2026-12-14): a 40-track drive could have written nothing between them; the user is told.
     /// </summary>
     void DoubleStepping(bool densityHigh, ulong resolution)
     {

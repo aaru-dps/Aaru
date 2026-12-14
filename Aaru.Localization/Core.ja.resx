@@ -4107,7 +4107,7 @@
         <value>[slateblue1]2 面目には何も記録されていません。片面をダンプします。[/]</value>
     </data>
     <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]ディスクは 1 トラックおきに記録されています ([teal]80[/] トラックドライブでの [teal]40[/] トラックディスク)。間のトラックも含め、すべてのトラックをダンプします。[/]</value>
+        <value>[slateblue1]ディスクは 1 トラックおきに記録されています ([teal]80[/] トラックドライブでの [teal]40[/] トラックディスク)。間には何も書き込めないため、それらのトラックのみをダンプします。[/]</value>
     </data>
     <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]トラック [teal]{0}[/] 以降にもセクタがあります。トラック [teal]{1}[/] までダンプしました。[/]</value>

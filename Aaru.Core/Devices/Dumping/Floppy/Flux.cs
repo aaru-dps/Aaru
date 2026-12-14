@@ -180,8 +180,9 @@ partial class Dump
            string.IsNullOrEmpty(_drive.Serial)       || _drive.Type == FloppyDriveType.Unknown)
             UpdateStatus?.Invoke(Localization.Core.Drive_not_described_consider_describing_it_WithMarkup);
 
-        // Double stepped as asked, every other physical track from the first
-        int step   = _floppy.Step == FloppyStepping.Double ? 2 : 1;
+        // Double stepped, found or asked for: every other physical track from the first, as the tracks between hold
+        // nothing a 40-track drive could have written
+        int step   = _doubleStepped ? 2 : 1;
         int tracks = ((_floppy.LastTrack - _floppy.FirstTrack) / step + 1) * _heads;
         int done   = 0;
 
@@ -592,40 +593,20 @@ partial class Dump
     /// </summary>
     void DumpExtraTracks(IWritableFluxImage output, ulong resolution, ref int done, ref int tracks)
     {
-        Sample(_floppy.LastTrack, 0, _densityHigh, resolution, out _, out int[] previous);
+        int step = _doubleStepped ? 2 : 1;
 
-        ushort last = _floppy.LastTrack;
-        int    step = _floppy.Step == FloppyStepping.Double ? 2 : 1;
+        // The last track dumped, on the step from the first: double stepped, the last asked for may be between two
+        var last = (ushort)(_floppy.FirstTrack + (_floppy.LastTrack - _floppy.FirstTrack) / step * step);
 
-        // A disk recorded on every other track, read on every one, has an empty track between each two: it ends the
-        // disk only if the one after it holds no new cylinder either
-        bool    between = _doubleStepped && step == 1;
-        ushort? empty   = null;
+        Sample(last, 0, _densityHigh, resolution, out _, out int[] previous);
 
-        for(int next = _floppy.LastTrack + step; next <= MAX_TRACK && !_aborted; next += step)
+        for(int next = last + step; next <= MAX_TRACK && !_aborted; next += step)
         {
             var track = (ushort)next;
 
             if(Sample(track, 0, _densityHigh, resolution, out _, out int[] cylinders) is null) break;
 
-            if(cylinders.Length == 0 && between && empty is null)
-            {
-                empty = track;
-
-                continue;
-            }
-
             if(cylinders.Length == 0 || cylinders.Order().SequenceEqual(previous.Order())) break;
-
-            // The empty track before it is dumped too, as every track of the disk is
-            if(empty is { } before)
-            {
-                tracks += _heads;
-
-                if(!DumpTrack(output, before, resolution, ref done, tracks)) break;
-
-                empty = null;
-            }
 
             tracks += _heads;
 

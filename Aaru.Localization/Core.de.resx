@@ -4107,7 +4107,7 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
         <value>[slateblue1]Die zweite Seite enthält keine Aufzeichnung: Es wird eine Seite gesichert.[/]</value>
     </data>
     <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Die Diskette wurde auf jeder zweiten Spur aufgezeichnet, wie eine [teal]40[/]-Spur-Diskette in einem [teal]80[/]-Spur-Laufwerk: Alle Spuren werden gesichert, auch die dazwischen.[/]</value>
+        <value>[slateblue1]Die Diskette wurde auf jeder zweiten Spur aufgezeichnet, wie eine [teal]40[/]-Spur-Diskette in einem [teal]80[/]-Spur-Laufwerk: Nur diese Spuren werden gesichert, da dazwischen nichts geschrieben werden konnte.[/]</value>
     </data>
     <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Spuren nach [teal]{0}[/] enthalten Sektoren: gesichert bis Spur [teal]{1}[/].[/]</value>
