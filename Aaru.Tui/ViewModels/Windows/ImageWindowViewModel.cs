@@ -29,9 +29,7 @@ using System.Collections.ObjectModel;
 using System.Text;
 using System.Windows.Input;
 using Aaru.CommonTypes;
-using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
-using Aaru.CommonTypes.Structs;
 using Aaru.Core.Graphics;
 using Aaru.Tui.Models;
 using Aaru.Tui.ViewModels.Dialogs;
@@ -298,22 +296,11 @@ public sealed partial class ImageWindowViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Builds the disc view of an image that holds flux captures or bitstreams, decoding its tracks if it holds no
-    ///     sectors, and shows it
+    ///     Builds the disc view of an image and shows it: of its sectors if it holds bitstreams, of the density of its
+    ///     flux if it holds flux and no bitstreams; an image of sectors alone has none
     /// </summary>
     void LoadDiscView()
     {
-        bool hasFlux = _imageFormat is IFluxImage flux                                                &&
-                       flux.GetAllFluxCaptures(out List<FluxCapture>? captures) == ErrorNumber.NoError &&
-                       captures is { Count: > 0 };
-
-        bool hasBitstreams = _imageFormat is IBitstreamImage bitstreamImage                                      &&
-                             bitstreamImage.GetAllBitstreams(out List<BitstreamInfo>? bitstreams) ==
-                             ErrorNumber.NoError &&
-                             bitstreams is { Count: > 0 };
-
-        if(!hasFlux && !hasBitstreams) return;
-
         Status = Localization.Resources.Drawing_disc_view;
 
         DiscView? view;

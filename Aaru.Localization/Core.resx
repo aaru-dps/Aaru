@@ -979,9 +979,6 @@
     <data name="Disc_view_WithMarkup" xml:space="preserve">
         <value>[bold][blue]Disc view:[/][/]</value>
     </data>
-    <data name="Disc_view_decoding_tracks_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Decoding the tracks to draw the disc view...[/]</value>
-    </data>
     <data name="Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors" xml:space="preserve">
         <value>[red]Dumping [green]CD-i Ready[/] requires the output image format to support long sectors.[/]</value>
     </data>

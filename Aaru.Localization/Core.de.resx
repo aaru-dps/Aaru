@@ -979,9 +979,6 @@
     <data name="Disc_view_WithMarkup" xml:space="preserve">
         <value>[bold][blue]Scheibenansicht:[/][/]</value>
     </data>
-    <data name="Disc_view_decoding_tracks_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Dekodiere die Spuren, um die Scheibenansicht zu zeichnen...[/]</value>
-    </data>
     <data name="Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors" xml:space="preserve">
         <value>[red]Das Auslesen von [green]CD-i Ready[/] erfordert, dass das Ausgabe-Imageformat lange Sektoren unterstützt.[/]</value>
     </data>

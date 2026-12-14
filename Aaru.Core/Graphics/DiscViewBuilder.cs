@@ -38,7 +38,6 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 using Aaru.Core.Image;
-using Aaru.Flux.Recovery;
 
 namespace Aaru.Core.Graphics;
 
@@ -93,22 +92,24 @@ public static partial class DiscViewBuilder
     const double DEFAULT_RPM = 300;
 
     /// <summary>
-    ///     Builds the view of an image: from its floppy track layouts if it has any, else from its bitstreams decoded
-    ///     in memory if it has any, never from its flux when it has bitstreams; else from its flux captures, decoded in
-    ///     memory as <c>image decode</c> does
+    ///     Builds the view of an image, the one what it holds allows. An image of bitstreams, with sectors or not, gets
+    ///     a view of sectors where they are on the tracks: from its floppy track layouts if it has any, so a format's
+    ///     own checks count, else from its bitstreams decoded in memory; never from its flux. An image of flux with no
+    ///     bitstreams gets a view of flux, its density along each track, nothing decoded. An image of sectors alone
+    ///     gets none: where its sectors are on the tracks is not known.
     /// </summary>
     /// <param name="image">The image</param>
-    /// <param name="recovery">Switches of the recovery engine to decode flux with, <c>null</c> for the defaults</param>
-    /// <returns>The view, <c>null</c> if the image has no tracks to show</returns>
-    public static DiscView FromImage(IBaseImage image, RecoveryOptions recovery = null)
+    /// <returns>The view, its kind telling which, <c>null</c> if the image has none</returns>
+    public static DiscView FromImage(IBaseImage image)
     {
-        if(image is IFloppyImage floppy && floppy.FloppyTracks is { Count: > 0 }) return FromFloppyImage(floppy);
+        if(HasBitstreams(image))
+        {
+            if(image is IFloppyImage floppy && floppy.FloppyTracks is { Count: > 0 }) return FromFloppyImage(floppy);
 
-        if(image is not (IFluxImage or IBitstreamImage)) return null;
+            return FromDecoded(new Decode(image, null).DecodeBitstreamTracks());
+        }
 
-        Decode decode = new(image, recovery);
-
-        return FromDecoded(HasBitstreams(image) ? decode.DecodeBitstreamTracks() : decode.DecodeTracks());
+        return HasFlux(image) ? FromFluxImage((IFluxImage)image) : null;
     }
 
     /// <summary>Whether an image holds bitstreams: an image may be able to and hold none</summary>

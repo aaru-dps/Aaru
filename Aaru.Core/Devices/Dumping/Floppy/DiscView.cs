@@ -45,8 +45,9 @@ partial class Dump
 {
     /// <summary>
     ///     Draws the disc view of the floppy just dumped into <c>.graph.png</c>, as the other dumpers name their
-    ///     graphs, when graphs are asked for: from the image written, its sectors if it was decoded, else its flux
-    ///     decoded again in memory with the dump's recovery switches. Nothing is drawn on screen.
+    ///     graphs, when graphs are asked for: from the image written, its sectors where they are on the tracks if it
+    ///     holds bitstreams, the density of its flux if it holds flux and no bitstreams, nothing if it holds sectors
+    ///     alone. Nothing is drawn on screen.
     /// </summary>
     void WriteFloppyDiscView()
     {
@@ -68,7 +69,7 @@ partial class Dump
 
             if(image is null || image.Open(filter) != ErrorNumber.NoError) return;
 
-            DiscView view = DiscViewBuilder.FromImage(image, _floppy.Recovery);
+            DiscView view = DiscViewBuilder.FromImage(image);
 
             if(view is null) return;
 
