@@ -30,6 +30,8 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System.Linq;
+using Aaru.CommonTypes.Enums;
 using Aaru.Flux.Recovery;
 
 namespace Aaru.Flux.Decoders;
@@ -52,4 +54,20 @@ public static class FloppyDecoders
         new MembrainDecoder(), new CenturionDecoder(), new QuickDiskMo5Decoder(),
         new DecRx02Decoder(), new CompucorpDecoder(), new MicralNDecoder(), new FamicomDiskDecoder()
     ];
+
+    /// <summary>
+    ///     A new instance of every decoder, in the order they are tried on a bitstream that states its encoding: the
+    ///     decoders of that encoding first. FM and MFM are read by many decoders, each of its own format, in an order
+    ///     that matters, so a bitstream stating them (or nothing) gets the usual order.
+    /// </summary>
+    /// <param name="encoding">Encoding the bitstream states</param>
+    /// <returns>The decoders</returns>
+    public static IRecoverableDecoder[] For(FloppyEncoding encoding)
+    {
+        IRecoverableDecoder[] all = All();
+
+        if(encoding is FloppyEncoding.Unknown or FloppyEncoding.Fm or FloppyEncoding.Mfm) return all;
+
+        return all.OrderBy(d => d.Encodings.Contains(encoding) ? 0 : 1).ToArray();
+    }
 }
