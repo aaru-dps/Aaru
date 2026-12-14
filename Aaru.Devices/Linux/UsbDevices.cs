@@ -2,14 +2,14 @@
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
-// Filename       : KryoFluxBoards.cs
+// Filename       : UsbDevices.cs
 // Author(s)      : Natalia Portillo <claunia@claunia.com>
 //
 // Component      : Linux direct device access.
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Finds KryoFlux boards in sysfs.
+//     Finds USB devices, and their serial ports, in sysfs.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -35,24 +35,24 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using Aaru.Devices.KryoFlux;
+using Aaru.Devices.Serial;
 
 namespace Aaru.Devices.Linux;
 
-/// <summary>Finds KryoFlux boards on Linux, from sysfs, without opening them</summary>
-public static class KryoFluxBoards
+/// <summary>Finds USB devices on Linux, from sysfs, without opening them</summary>
+public static class UsbDevices
 {
     const string SYS_USB_DEVICES = "/sys/bus/usb/devices";
 
-    /// <summary>Every KryoFlux board plugged in</summary>
+    /// <summary>Every USB device plugged in</summary>
     /// <param name="sysfs">Folder of the USB devices in sysfs, for tests</param>
     /// <param name="dev">Folder of the device nodes, for tests</param>
-    /// <returns>The boards, by USB port</returns>
-    public static Board[] GetList(string sysfs = SYS_USB_DEVICES, string dev = "/dev")
+    /// <returns>The devices, by USB port</returns>
+    public static UsbDevice[] GetList(string sysfs = SYS_USB_DEVICES, string dev = "/dev")
     {
         if(!Directory.Exists(sysfs)) return [];
 
-        List<Board> boards = [];
+        List<UsbDevice> devices = [];
 
         foreach(string device in Directory.GetDirectories(sysfs).Order(StringComparer.Ordinal))
         {
@@ -61,20 +61,14 @@ public static class KryoFluxBoards
 
             TryHex(device, "bcdDevice", out ushort bcd);
 
-            string productString = Read(device, "product");
-            string tty           = SerialPort(device);
+            string tty = SerialPort(device);
 
-            if(Boards.Classify(vendor, product, bcd, productString, tty != null) is not { } state) continue;
-
-            string path = tty != null
-                              ? Path.Combine(dev, tty)
-                              : UsbNode(device, dev);
-
-            boards.Add(new Board(path, state, state == BoardState.Maat ? Read(device, "serial") ?? "" : "",
-                                 Path.GetFileName(device), bcd));
+            devices.Add(new UsbDevice(vendor, product, bcd, Read(device, "product"), Read(device, "serial"),
+                                      tty != null ? Path.Combine(dev, tty) : null, UsbNode(device, dev),
+                                      Path.GetFileName(device)));
         }
 
-        return boards.ToArray();
+        return devices.ToArray();
     }
 
     /// <summary>The serial port the CDC-ACM driver made of a device, <c>null</c> if none</summary>

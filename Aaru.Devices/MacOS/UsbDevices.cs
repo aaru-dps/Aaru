@@ -2,14 +2,14 @@
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
-// Filename       : KryoFluxBoards.cs
+// Filename       : UsbDevices.cs
 // Author(s)      : Natalia Portillo <claunia@claunia.com>
 //
 // Component      : macOS direct device access.
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Finds KryoFlux boards in the IOKit registry.
+//     Finds USB devices, and their serial ports, in the IOKit registry.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -36,16 +36,16 @@ using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
 using System.Runtime.Versioning;
-using Aaru.Devices.KryoFlux;
+using Aaru.Devices.Serial;
 
 namespace Aaru.Devices.MacOS;
 
 /// <summary>
-///     Finds KryoFlux boards on macOS, in the IOKit registry, without opening them: each USB device's descriptors, and the
-///     callout serial port (/dev/cu.*) the CDC-ACM driver made of it
+///     Finds USB devices on macOS, in the IOKit registry, without opening them: each one's descriptors, and the callout
+///     serial port (/dev/cu.*) the CDC-ACM driver made of it
 /// </summary>
 [SupportedOSPlatform("macos")]
-public static partial class KryoFluxBoards
+public static partial class UsbDevices
 {
     const string IOKIT          = "/System/Library/Frameworks/IOKit.framework/IOKit";
     const string CORE_FOUNDATION = "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation";
@@ -55,11 +55,11 @@ public static partial class KryoFluxBoards
     const uint   ITERATE_RECURSIVELY      = 1;
     const string SERVICE_PLANE            = "IOService";
 
-    /// <summary>Every KryoFlux board plugged in</summary>
-    /// <returns>The boards, by USB location</returns>
-    public static Board[] GetList()
+    /// <summary>Every USB device plugged in</summary>
+    /// <returns>The devices, by USB location</returns>
+    public static UsbDevice[] GetList()
     {
-        List<Board> boards = [];
+        List<UsbDevice> devices = [];
 
         if(IOServiceGetMatchingServices(0, IOServiceMatching("IOUSBHostDevice"), out uint iterator) != 0) return [];
 
@@ -71,7 +71,7 @@ public static partial class KryoFluxBoards
             {
                 try
                 {
-                    if(Look(device) is { } board) boards.Add(board);
+                    if(Look(device) is { } found) devices.Add(found);
                 }
                 finally
                 {
@@ -84,33 +84,27 @@ public static partial class KryoFluxBoards
             IOObjectRelease(iterator);
         }
 
-        boards.Sort(static (a, b) => string.CompareOrdinal(a.UsbPort, b.UsbPort));
+        devices.Sort(static (a, b) => string.CompareOrdinal(a.UsbPort, b.UsbPort));
 
-        return boards.ToArray();
+        return devices.ToArray();
     }
 
-    /// <summary>The board a USB device is, if one</summary>
-    static Board? Look(uint device)
+    /// <summary>What a USB device is, if it has a vendor and product</summary>
+    static UsbDevice? Look(uint device)
     {
         if(Number(device, "idVendor") is not { } vendor || Number(device, "idProduct") is not { } product) return null;
 
         long   bcd           = Number(device, "bcdDevice") ?? 0;
         string productString = Text(device, "USB Product Name", false) ?? Text(device, "kUSBProductString", false);
+        string serial = Text(device, "USB Serial Number", false) ??
+                        Text(device, "kUSBSerialNumberString", false);
         string port          = Text(device, "IOCalloutDevice", true);
         long   location      = Number(device, "locationID") ?? 0;
+        string usbPort       = $"{location:x8}";
 
-        if(Boards.Classify((ushort)vendor, (ushort)product, (ushort)bcd, productString, port != null) is not
-           { } state)
-            return null;
-
-        string serial = state == BoardState.Maat
-                            ? Text(device, "USB Serial Number", false) ?? Text(device, "kUSBSerialNumberString", false)
-                            : null;
-
-        string usbPort = $"{location:x8}";
-
-        // The official firmware has no serial port: it is named by its USB location, never opened
-        return new Board(port ?? Boards.USB_LOCATION + usbPort, state, serial ?? "", usbPort, (ushort)bcd);
+        // A device with no serial port is named by its USB location
+        return new UsbDevice((ushort)vendor, (ushort)product, (ushort)bcd, productString, serial, port,
+                             Serial.UsbDevices.USB_LOCATION + usbPort, usbPort);
     }
 
     /// <summary>A number property of a device</summary>

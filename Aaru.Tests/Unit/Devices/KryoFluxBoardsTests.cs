@@ -71,7 +71,7 @@ public class KryoFluxBoardsTests
         if(tty != null) Directory.CreateDirectory(Path.Combine(device, port + ":1.0", "tty", tty));
     }
 
-    Board[] List() => KryoFluxBoards.GetList(Path.Combine(_root, "sys"), "/dev");
+    Board[] List() => Boards.From(UsbDevices.GetList(Path.Combine(_root, "sys"), "/dev"));
 
     [Test]
     public void Maat_is_found_by_its_serial_port()

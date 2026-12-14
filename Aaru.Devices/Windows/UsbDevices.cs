@@ -2,14 +2,14 @@
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
-// Filename       : KryoFluxBoards.cs
+// Filename       : UsbDevices.cs
 // Author(s)      : Natalia Portillo <claunia@claunia.com>
 //
 // Component      : Windows direct device access.
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Finds KryoFlux boards through SetupAPI.
+//     Finds USB devices, and their serial ports, through SetupAPI.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -36,18 +36,18 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
-using Aaru.Devices.KryoFlux;
+using Aaru.Devices.Serial;
 using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
 
 namespace Aaru.Devices.Windows;
 
 /// <summary>
-///     Finds KryoFlux boards on Windows through SetupAPI, without opening them: each present USB device's hardware ID,
-///     the COM port its serial driver made of it, and where it is plugged in
+///     Finds USB devices on Windows through SetupAPI, without opening them: each present one's hardware ID, the COM port
+///     its serial driver made of it, and where it is plugged in
 /// </summary>
 [SupportedOSPlatform("windows")]
-public static partial class KryoFluxBoards
+public static partial class UsbDevices
 {
     const uint DIGCF_PRESENT    = 0x02;
     const uint DIGCF_ALLCLASSES = 0x04;
@@ -66,11 +66,11 @@ public static partial class KryoFluxBoards
         Pid   = 4
     };
 
-    /// <summary>Every KryoFlux board plugged in</summary>
-    /// <returns>The boards, by USB location</returns>
-    public static Board[] GetList()
+    /// <summary>Every USB device plugged in</summary>
+    /// <returns>The devices, by USB location</returns>
+    public static UsbDevice[] GetList()
     {
-        List<Board> boards = [];
+        List<UsbDevice> devices = [];
 
         nint set = SetupDiGetClassDevs(0, "USB", 0, DIGCF_PRESENT | DIGCF_ALLCLASSES);
 
@@ -85,7 +85,7 @@ public static partial class KryoFluxBoards
 
             for(uint i = 0; SetupDiEnumDeviceInfo(set, i, ref data); i++)
             {
-                if(Look(set, ref data) is { } board) boards.Add(board);
+                if(Look(set, ref data) is { } found) devices.Add(found);
             }
         }
         finally
@@ -93,13 +93,13 @@ public static partial class KryoFluxBoards
             SetupDiDestroyDeviceInfoList(set);
         }
 
-        boards.Sort(static (a, b) => string.CompareOrdinal(a.UsbPort, b.UsbPort));
+        devices.Sort(static (a, b) => string.CompareOrdinal(a.UsbPort, b.UsbPort));
 
-        return boards.ToArray();
+        return devices.ToArray();
     }
 
-    /// <summary>The board a USB device is, if one</summary>
-    static Board? Look(nint set, ref DevInfoData data)
+    /// <summary>What a USB device is, if its hardware ID names its vendor and product</summary>
+    static UsbDevice? Look(nint set, ref DevInfoData data)
     {
         // USB\VID_vvvv&PID_pppp&REV_rrrr comes first
         string hardwareId = Strings(set, ref data, SPDRP_HARDWAREID).FirstOrDefault();
@@ -113,19 +113,15 @@ public static partial class KryoFluxBoards
 
         string port          = PortName(set, ref data);
         string productString = Property(set, ref data, _busReportedDescription);
-
-        if(Boards.Classify(vendor, product, revision, productString, port != null) is not { } state) return null;
-
-        string instance = InstanceId(set, ref data);
-        string usbPort  = Strings(set, ref data, SPDRP_LOCATION_PATHS).FirstOrDefault() ?? instance;
+        string instance      = InstanceId(set, ref data);
+        string usbPort       = Strings(set, ref data, SPDRP_LOCATION_PATHS).FirstOrDefault() ?? instance;
 
         // A device with a serial number is named by it: the last part of its instance ID
-        string serial = state == BoardState.Maat && instance != null
-                            ? instance[(instance.LastIndexOf('\\') + 1)..]
-                            : "";
+        string serial = instance?[(instance.LastIndexOf('\\') + 1)..];
 
-        // The official firmware has no serial port: it is named by where it is plugged in, never opened
-        return new Board(port ?? Boards.USB_LOCATION + usbPort, state, serial, usbPort, revision);
+        // A device with no serial port is named by where it is plugged in
+        return new UsbDevice(vendor, product, revision, productString, serial, port,
+                             Serial.UsbDevices.USB_LOCATION + usbPort, usbPort);
     }
 
     /// <summary>A hexadecimal field of a hardware ID, such as VID_03EB</summary>

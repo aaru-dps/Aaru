@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Threading;
@@ -82,9 +83,6 @@ public static class Boards
     /// <summary>Product of Ma'at</summary>
     public const ushort MAAT_PRODUCT = 0x0001;
 
-    /// <summary>Start of the path of a board with no serial port, which names it by its USB location</summary>
-    public const string USB_LOCATION = "usb:";
-
     /// <summary>bcdDevice of the official firmware, which the boot ROM reports as 1.10</summary>
     const ushort OFFICIAL_BCD = 0x0100;
 
@@ -92,13 +90,30 @@ public static class Boards
     /// <returns>The boards; none where Aaru can not look for them yet</returns>
     public static Board[] GetList()
     {
-        if(OperatingSystem.IsLinux()) return Linux.KryoFluxBoards.GetList();
+        return From(UsbDevices.GetList());
+    }
 
-        if(OperatingSystem.IsMacOS()) return MacOS.KryoFluxBoards.GetList();
+    /// <summary>The KryoFlux boards among USB devices</summary>
+    /// <param name="devices">USB devices</param>
+    /// <returns>The boards, in the order of the devices</returns>
+    public static Board[] From(IEnumerable<UsbDevice> devices)
+    {
+        List<Board> boards = [];
 
-        if(OperatingSystem.IsWindows()) return Windows.KryoFluxBoards.GetList();
+        foreach(UsbDevice device in devices)
+        {
+            if(Classify(device.Vendor, device.Product, device.Revision, device.ProductString,
+                        device.SerialPort != null) is not { } state)
+                continue;
 
-        return [];
+            // Only Ma'at's serial number is the board's: the one the host gave it at upload. The official firmware has
+            // no serial port: it is named by its USB location, never opened.
+            boards.Add(new Board(device.SerialPort ?? device.Location, state,
+                                 state == BoardState.Maat ? device.Serial ?? "" : "", device.UsbPort,
+                                 device.Revision));
+        }
+
+        return boards.ToArray();
     }
 
     /// <summary>A KryoFlux board as a row of the list, by what its firmware is</summary>
@@ -196,7 +211,7 @@ public static class Boards
 
     /// <summary>Whether a board's serial port exists yet: until it does, the board is named by its USB location</summary>
     static bool HasSerialPort(Board board) =>
-        !board.Path.StartsWith(USB_LOCATION, StringComparison.Ordinal) &&
+        !board.Path.StartsWith(UsbDevices.USB_LOCATION, StringComparison.Ordinal) &&
         (OperatingSystem.IsWindows() || File.Exists(board.Path));
 
     static string Resolve(string path)
