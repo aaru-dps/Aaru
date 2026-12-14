@@ -195,6 +195,26 @@ public class FamicomDiskDecoderTests
         }
     }
 
+    /// <summary>
+    ///     A single block whose CRC fails is what another track's data or noise gives by chance: the track is not taken
+    /// </summary>
+    [Test]
+    public void Track_of_a_single_bad_block_is_not_taken()
+    {
+        (byte[] bits, uint length) = SyntheticFamicomDisk.Side([SyntheticFamicomDisk.Blocks(0)[0]], 0);
+
+        BitstreamInfo info = new()
+        {
+            BitLength       = length,
+            NominalCellTime = (ulong)(SyntheticFamicomDisk.CELL_TIME * 1000),
+            Encoding        = FloppyEncoding.Mfm
+        };
+
+        new FamicomDiskDecoder().Decode(info, bits, [0], null, out _, out _, out _)
+                                .Should()
+                                .Be(ErrorNumber.NoData);
+    }
+
     /// <summary>A file data block whose header did not check has no known size, so it is not read</summary>
     [Test]
     public void File_data_after_a_bad_header_is_skipped()
