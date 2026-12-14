@@ -84,6 +84,15 @@ public struct DiscViewSpan
     public double End;
     /// <summary>What it is</summary>
     public DiscViewArea Area;
+    /// <summary>
+    ///     The sector the part belongs to, as its position in the track's physical order counted from 1; -1 for a
+    ///     sector the disk's format has that the track lacks; 0 if it belongs to none
+    /// </summary>
+    public int Sector;
+    /// <summary>Sector number of the ID field of the sector the part belongs to, 0 if it belongs to none</summary>
+    public ushort SectorId;
+    /// <summary>Bytes of the data of the sector the part belongs to, 0 if it belongs to none</summary>
+    public uint Length;
 }
 
 /// <summary>
@@ -171,4 +180,10 @@ public sealed class DiscView
 
     /// <summary>Rings of every side: the last track plus one, or the 80 of a disk read on every other track</summary>
     public required int Rings { get; init; }
+
+    /// <summary>
+    ///     Physical tracks a ring stands for: 2 for a disk recorded on every other track, as a 40-track disk read by
+    ///     an 80-track drive, else 1
+    /// </summary>
+    public int RingStep { get; init; } = 1;
 }

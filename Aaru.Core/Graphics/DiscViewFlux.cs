@@ -325,9 +325,10 @@ public static partial class DiscViewBuilder
 
         return new DiscView
         {
-            Kind  = DiscViewKind.Flux,
-            Sides = sides,
-            Rings = rings
+            Kind     = DiscViewKind.Flux,
+            Sides    = sides,
+            Rings    = rings,
+            RingStep = step
         };
     }
 

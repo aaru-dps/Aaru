@@ -284,8 +284,9 @@ public static partial class DiscViewBuilder
 
         return new DiscView
         {
-            Sides = sides,
-            Rings = rings
+            Sides    = sides,
+            Rings    = rings,
+            RingStep = step
         };
     }
 
@@ -452,7 +453,7 @@ public static partial class DiscViewBuilder
         else
         {
             track.PositionsKnown = false;
-            Spread(track.Spans, areas, missing);
+            Spread(track.Spans, sectors, areas, missing);
         }
 
         return track;
@@ -537,7 +538,7 @@ public static partial class DiscViewBuilder
             {
                 double idEnd = id < data ? Math.Min(id + idCells, data) : id + idCells;
 
-                Add(spans, id / cells, idEnd / cells, DiscViewArea.IdField);
+                Add(spans, id / cells, idEnd / cells, DiscViewArea.IdField, i + 1, sector.IdSector);
 
                 if(id >= data) data = idEnd;
             }
@@ -546,14 +547,14 @@ public static partial class DiscViewBuilder
             {
                 // No data field: the slot where it would be, up to the next sector
                 double after = hasId ? Math.Min(id + idCells * 4, NextStart(id)) : NextStart(id);
-                Add(spans, (id + idCells) / cells, after / cells, DiscViewArea.NotFound);
+                Add(spans, (id + idCells) / cells, after / cells, DiscViewArea.NotFound, i + 1, sector.IdSector);
 
                 continue;
             }
 
             double end = Math.Min(data + overhead + DataLength(sector) * cellsPerByte, NextStart(id));
 
-            Add(spans, data / cells, end / cells, areas[i]);
+            Add(spans, data / cells, end / cells, areas[i], i + 1, sector.IdSector, (uint)DataLength(sector));
         }
     }
 
@@ -567,7 +568,7 @@ public static partial class DiscViewBuilder
             : sector.DataBitOffset;
 
     /// <summary>Spreads the sectors evenly, in their order, the ones the track lacks after them</summary>
-    static void Spread(List<DiscViewSpan> spans, DiscViewArea[] areas, int missing)
+    static void Spread(List<DiscViewSpan> spans, FloppySectorInfo[] sectors, DiscViewArea[] areas, int missing)
     {
         int    count = areas.Length + missing;
         double slot  = 1.0 / count;
@@ -577,14 +578,20 @@ public static partial class DiscViewBuilder
             double       start = i * slot;
             DiscViewArea area  = i < areas.Length ? areas[i] : DiscViewArea.NotFound;
 
-            if(i < areas.Length) Add(spans, start, start + slot * SPREAD_ID, DiscViewArea.IdField);
+            // A sector the track lacks has no ID known: -1
+            int    number = i < areas.Length ? i + 1 : -1;
+            ushort id     = i < areas.Length ? sectors[i].IdSector : (ushort)0;
+            uint   length = i < areas.Length ? (uint)DataLength(sectors[i]) : 0;
 
-            Add(spans, start + slot * SPREAD_ID, start + slot * SPREAD_DATA_END, area);
+            if(i < areas.Length) Add(spans, start, start + slot * SPREAD_ID, DiscViewArea.IdField, number, id);
+
+            Add(spans, start + slot * SPREAD_ID, start + slot * SPREAD_DATA_END, area, number, id, length);
         }
     }
 
     /// <summary>Adds a span, as two if it runs through the index, and none if it is empty</summary>
-    static void Add(List<DiscViewSpan> spans, double start, double end, DiscViewArea area)
+    static void Add(List<DiscViewSpan> spans, double start, double end, DiscViewArea area, int sector = 0,
+                    ushort sectorId = 0, uint length = 0)
     {
         if(end <= start) return;
 
@@ -597,9 +604,12 @@ public static partial class DiscViewBuilder
         {
             spans.Add(new DiscViewSpan
             {
-                Start = start,
-                End   = 1,
-                Area  = area
+                Start    = start,
+                End      = 1,
+                Area     = area,
+                Sector   = sector,
+                SectorId = sectorId,
+                Length   = length
             });
 
             start = 0;
@@ -608,9 +618,12 @@ public static partial class DiscViewBuilder
 
         spans.Add(new DiscViewSpan
         {
-            Start = start,
-            End   = end,
-            Area  = area
+            Start    = start,
+            End      = end,
+            Area     = area,
+            Sector   = sector,
+            SectorId = sectorId,
+            Length   = length
         });
     }
 
