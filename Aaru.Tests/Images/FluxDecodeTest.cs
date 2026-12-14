@@ -120,7 +120,7 @@ public abstract class FluxDecodeTest : DecodeTest
                                                                        .Select(static d => d.Value)
                                                                        .ToList();
 
-        // As the decode command does, single reads the neighbouring tracks contradict are not taken
+        // As the decode command does, reads the neighbouring tracks outvote are not taken
         FloppyTrack[] checkedTracks = NeighbourReads.Check(ordered.Select(static d => d.track).ToList());
 
         List<string> lines = [];

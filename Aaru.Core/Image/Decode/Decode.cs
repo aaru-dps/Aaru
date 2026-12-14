@@ -512,7 +512,7 @@ public sealed partial class Decode
 
         List<int> order = decoded.Keys.Order().ToList();
 
-        // Single reads of sectors that the reads of the neighbouring tracks contradict are not taken
+        // Reads of sectors with an 8-bit check that the reads of the neighbouring tracks outvote are not taken
         List<DecodedFluxTrack> recovered = order.Select(g => new DecodedFluxTrack(decoded[g].Head, decoded[g].Track,
                                                                                   decoded[g].SubTrack,
                                                                                   decoded[g].Floppy, results[g]))

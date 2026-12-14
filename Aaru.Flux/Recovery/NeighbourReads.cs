@@ -9,8 +9,8 @@
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Checks single reads of sectors against the reads of the same sectors on
-//     neighbouring tracks.
+//     Checks reads of sectors with an 8-bit check against the reads of the same
+//     sectors on neighbouring tracks.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -53,15 +53,16 @@ public sealed record DecodedFluxTrack(
     TrackRecoveryResult Result);
 
 /// <summary>
-///     Checks the sectors of an 8-bit check read once, and taken because no other revolution read them differently,
-///     against the reads of the same sectors on the neighbouring tracks and quarter tracks. A head between two tracks
-///     reads the sectors of the track it is nearest to, so captures of quarter tracks hold each sector several times:
-///     a single read that every other read of its sector contradicts is a wrong read that passed its check, as one in
-///     256 does, and is marked errored.
+///     Checks the sectors of an 8-bit check against the reads of the same sectors on the neighbouring tracks, half and
+///     quarter tracks. A head between two tracks reads the sectors of the track it is nearest to, so such captures hold
+///     each sector several times. An 8-bit check passes one wrong read in 256, and a head between tracks can misread
+///     the same way on every revolution, in errors that cancel in the check: a read is wrong when more neighbouring
+///     reads give its sector other data than give it its own, or as many where the track the other data is read on is
+///     read better, more of its sectors read right. Such reads are marked errored.
 /// </summary>
 public static class NeighbourReads
 {
-    /// <summary>The tracks, the single reads every neighbouring read contradicts marked errored</summary>
+    /// <summary>The tracks, the reads their neighbouring reads outvote marked errored</summary>
     /// <param name="tracks">Every track decoded, any order</param>
     /// <returns>By track, in the order given, its sectors checked; the same track when none changed</returns>
     public static FloppyTrack[] Check(IReadOnlyList<DecodedFluxTrack> tracks)
@@ -69,11 +70,17 @@ public static class NeighbourReads
         // Every read of a sector: where it is, and its data
         Dictionary<SectorKey, List<(int track, ushort physical, string data)>> reads = [];
 
+        // By track, how much of it was read right
+        double[] quality = new double[tracks.Count];
+
         for(int t = 0; t < tracks.Count; t++)
         {
             FloppyTrack floppy = tracks[t].Floppy;
 
-            if(floppy is null) continue;
+            if(floppy is null || floppy.Sectors.Length == 0) continue;
+
+            quality[t] = floppy.Sectors.Count(static s => s.Status == SectorStatus.Dumped) /
+                         (double)floppy.Sectors.Length;
 
             foreach(FloppySectorInfo sector in floppy.Sectors.Where(static s => s.Status == SectorStatus.Dumped))
             {
@@ -92,15 +99,9 @@ public static class NeighbourReads
         {
             checkedTracks[t] = tracks[t].Floppy;
 
-            FloppyTrack         floppy = tracks[t].Floppy;
-            TrackRecoveryResult result = tracks[t].Result;
+            FloppyTrack floppy = tracks[t].Floppy;
 
-            if(floppy is null || result?.Decoder?.Strength != CheckStrength.Bits8) continue;
-
-            // Data fields read once, by the cell they start at
-            HashSet<long> single = result.Fields.Values.Where(static f => f.Risk > 0)
-                                         .Select(static f => f.Field.FirstCell)
-                                         .ToHashSet();
+            if(floppy is null || tracks[t].Result?.Decoder?.Strength != CheckStrength.Bits8) continue;
 
             FloppySectorInfo[] sectors = null;
 
@@ -108,25 +109,29 @@ public static class NeighbourReads
             {
                 FloppySectorInfo sector = floppy.Sectors[s];
 
-                if(sector.Status != SectorStatus.Dumped || !single.Contains(sector.DataBitOffset)) continue;
+                if(sector.Status != SectorStatus.Dumped) continue;
 
-                string data  = Data(floppy, sector);
-                int    same  = 0;
-                int    other = 0;
+                string data = Data(floppy, sector);
 
-                foreach((int track, ushort physical, string read) in
-                        reads[Key(tracks[t].Head, sector)])
+                // The reads of this sector the head could have made from here, itself included, by their data: how
+                // many, and how well the best track any is on was read
+                Dictionary<string, (int count, double quality)> values = [];
+
+                foreach((int track, ushort physical, string read) in reads[Key(tracks[t].Head, sector)])
                 {
-                    // Itself, and tracks too far for their head to read this one
-                    if(track == t || Math.Abs(physical - tracks[t].Track) > 1) continue;
+                    if(Math.Abs(physical - tracks[t].Track) > 1) continue;
 
-                    if(read == data)
-                        same++;
-                    else
-                        other++;
+                    (int count, double best) = values.GetValueOrDefault(read);
+                    values[read] = (count + 1, Math.Max(best, quality[track]));
                 }
 
-                if(same > 0 || other == 0) continue;
+                (int count, double quality) own = values[data];
+
+                bool outvoted = values.Where(v => v.Key != data)
+                                      .Any(v => v.Value.count > own.count ||
+                                                v.Value.count == own.count && v.Value.quality > own.quality);
+
+                if(!outvoted) continue;
 
                 sectors           ??= (FloppySectorInfo[])floppy.Sectors.Clone();
                 sectors[s].Status =   SectorStatus.Errored;
