@@ -30,9 +30,11 @@
 // Copyright © 2011-2026 Rebecca Wallander
 // ****************************************************************************/
 
+using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.Helpers;
 
@@ -46,16 +48,28 @@ public sealed partial class HxCStream
     /// <inheritdoc />
     public bool Identify(IFilter imageFilter)
     {
+        // Named as the files of a set are, and starting with a whole chunk whose CRC32 is right
+        if(!Regex.IsMatch(imageFilter.Filename, TRACK_FILE_PATTERN, RegexOptions.IgnoreCase)) return false;
+
         Stream stream = imageFilter.GetDataForkStream();
         stream.Seek(0, SeekOrigin.Begin);
 
-        if(stream.Length < 8) return false;
+        if(stream.Length < CHUNK_HEADER_SIZE + 4) return false;
 
-        var hdr = new byte[4];
+        byte[] header = new byte[CHUNK_HEADER_SIZE];
+        stream.EnsureRead(header, 0, CHUNK_HEADER_SIZE);
 
-        stream.EnsureRead(hdr, 0, 4);
+        if(!_hxcStreamSignature.SequenceEqual(header[..4])) return false;
 
-        return _hxcStreamSignature.SequenceEqual(hdr);
+        uint size = BitConverter.ToUInt32(header, 4);
+
+        if(size < CHUNK_HEADER_SIZE + 4 || size > stream.Length) return false;
+
+        byte[] chunk = new byte[size];
+        stream.Seek(0, SeekOrigin.Begin);
+        stream.EnsureRead(chunk, 0, (int)size);
+
+        return ChunkCrc32(chunk, 0, (int)size - 4) == BitConverter.ToUInt32(chunk, (int)size - 4);
     }
 
 #endregion
