@@ -47,6 +47,6 @@ public static class FloppyDecoders
         new AtariMfmDecoder(), new AtariFmDecoder(), new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder(),
         new Aed6200Decoder(), new IntelM2fmDecoder(), new HpM2fmDecoder(), new AppleGcr62Decoder(),
         new AppleGcr53Decoder(), new SonyGcrDecoder(), new CommodoreGcrDecoder(), new VictorGcrDecoder(),
-        new BrotherGcrDecoder(), new NorthStarFmDecoder(), new NorthStarMfmDecoder()
+        new BrotherGcrDecoder(), new NorthStarFmDecoder(), new NorthStarMfmDecoder(), new MicropolisDecoder()
     ];
 }
