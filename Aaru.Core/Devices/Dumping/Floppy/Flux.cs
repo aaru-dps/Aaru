@@ -469,7 +469,7 @@ partial class Dump
         (int missing, int seen, bool recorded) = Judge(revolutions);
 
         int fieldsBefore = _fieldsBefore.GetValueOrDefault(head);
-        int lacking      = recorded ? Math.Max(0, fieldsBefore - seen) : 0;
+        int lacking      = Lacking(fieldsBefore, seen, recorded);
         int unread       = missing + lacking;
         int tries        = _floppy.Retries ?? _floppy.MaxRetries;
         int fruitless    = 0;
@@ -502,7 +502,7 @@ partial class Dump
 
             (missing, seen, recorded) = Judge(revolutions);
 
-            int now = missing + (recorded ? Math.Max(0, fieldsBefore - seen) : 0);
+            int now = missing + Lacking(fieldsBefore, seen, recorded);
 
             fruitless = now < unread ? 0 : fruitless + 1;
             unread    = now;
@@ -520,6 +520,13 @@ partial class Dump
 
         if(seen > 0) _fieldsBefore[head] = seen;
     }
+
+    /// <summary>
+    ///     Sectors a track lacks of those the track before on its head had: none if nothing is recorded on it, or no
+    ///     sector at all is, as an unformatted track or one of another format, which no read again makes better
+    /// </summary>
+    static int Lacking(int before, int seen, bool recorded) =>
+        recorded && seen > 0 ? Math.Max(0, before - seen) : 0;
 
     /// <summary>The revolutions of a capture</summary>
     static List<Revolution> Revolutions(ulong resolution, byte[] index, byte[] data) =>
