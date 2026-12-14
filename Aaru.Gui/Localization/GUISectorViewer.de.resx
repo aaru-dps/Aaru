@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Track_0_head_1" xml:space="preserve">
+        <value>Sektoransicht: Spur {0}, Seite {1}</value>
+    </data>
+    <data name="Title_Track_0_head_1_step_2" xml:space="preserve">
+        <value>Sektoransicht: Spur {0}, Seite {1}, Schritt {2}</value>
+    </data>
+    <data name="Label_Encoding" xml:space="preserve">
+        <value>Kodierung:</value>
+    </data>
+    <data name="Label_Data_rate" xml:space="preserve">
+        <value>Datenrate:</value>
+    </data>
+    <data name="Label_Rotation" xml:space="preserve">
+        <value>Drehzahl:</value>
+    </data>
+    <data name="Label_Sectors" xml:space="preserve">
+        <value>Sektoren:</value>
+    </data>
+    <data name="Value_Unknown" xml:space="preserve">
+        <value>unbekannt</value>
+    </data>
+    <data name="Value_Data_rate_0" xml:space="preserve">
+        <value>{0} kbit/s</value>
+    </data>
+    <data name="Value_Rotation_0" xml:space="preserve">
+        <value>{0} U/min</value>
+    </data>
+    <data name="Value_Unformatted" xml:space="preserve">
+        <value>unformatierte Spur</value>
+    </data>
+    <data name="Summary_Counts_0_1_2_3_4_5" xml:space="preserve">
+        <value>{0} gut, {1} wiederhergestellt, {2} schwach, {3} fehlerhaft, {4} nicht gefunden, {5} überschrieben</value>
+    </data>
+    <data name="Status_Good" xml:space="preserve">
+        <value>Gut</value>
+    </data>
+    <data name="Status_Voted" xml:space="preserve">
+        <value>Wiederhergestellt (Mehrheit)</value>
+    </data>
+    <data name="Status_Spliced" xml:space="preserve">
+        <value>Wiederhergestellt (gespleißt)</value>
+    </data>
+    <data name="Status_Repaired" xml:space="preserve">
+        <value>Wiederhergestellt (repariert)</value>
+    </data>
+    <data name="Status_Weak" xml:space="preserve">
+        <value>Schwach</value>
+    </data>
+    <data name="Status_Bad" xml:space="preserve">
+        <value>Fehlerhaft</value>
+    </data>
+    <data name="Status_Not_found" xml:space="preserve">
+        <value>Nicht gefunden</value>
+    </data>
+    <data name="Status_Written_over" xml:space="preserve">
+        <value>Überschrieben</value>
+    </data>
+    <data name="Status_0_risk_1" xml:space="preserve">
+        <value>{0}, Risiko {1}</value>
+    </data>
+    <data name="Column_Slot" xml:space="preserve">
+        <value>#</value>
+    </data>
+    <data name="Column_Id" xml:space="preserve">
+        <value>ID (Z/K/S/N)</value>
+    </data>
+    <data name="Column_Status" xml:space="preserve">
+        <value>Status</value>
+    </data>
+    <data name="Column_Flags" xml:space="preserve">
+        <value>Flags</value>
+    </data>
+    <data name="Column_Address" xml:space="preserve">
+        <value>Adresse</value>
+    </data>
+    <data name="Column_Crc" xml:space="preserve">
+        <value>CRC</value>
+    </data>
+    <data name="Column_Bit_offset" xml:space="preserve">
+        <value>Bit-Offset</value>
+    </data>
+    <data name="Column_Length" xml:space="preserve">
+        <value>Länge</value>
+    </data>
+    <data name="Column_Source" xml:space="preserve">
+        <value>Gewonnen aus</value>
+    </data>
+    <data name="Flag_Deleted_mark" xml:space="preserve">
+        <value>Gelöscht-Marke</value>
+    </data>
+    <data name="Flag_No_data_field" xml:space="preserve">
+        <value>kein Datenfeld</value>
+    </data>
+    <data name="Flag_No_ID_field" xml:space="preserve">
+        <value>kein ID-Feld</value>
+    </data>
+    <data name="Flag_Weak" xml:space="preserve">
+        <value>schwach</value>
+    </data>
+    <data name="Flag_ID_mismatch" xml:space="preserve">
+        <value>ID abweichend</value>
+    </data>
+    <data name="Flag_No_size_code" xml:space="preserve">
+        <value>kein Größencode</value>
+    </data>
+    <data name="Flag_Data_wraps_index" xml:space="preserve">
+        <value>Daten überlaufen den Index</value>
+    </data>
+    <data name="Flag_Twin_0" xml:space="preserve">
+        <value>Zwilling Nr. {0}</value>
+    </data>
+    <data name="Address_None" xml:space="preserve">
+        <value>keine</value>
+    </data>
+    <data name="Address_User" xml:space="preserve">
+        <value>Benutzer</value>
+    </data>
+    <data name="Address_Overflow" xml:space="preserve">
+        <value>Überlauf</value>
+    </data>
+    <data name="Address_Negative" xml:space="preserve">
+        <value>negativ</value>
+    </data>
+    <data name="Crc_OK" xml:space="preserve">
+        <value>in Ordnung</value>
+    </data>
+    <data name="Crc_ID_error" xml:space="preserve">
+        <value>ID-Fehler</value>
+    </data>
+    <data name="Crc_Data_error" xml:space="preserve">
+        <value>Datenfehler</value>
+    </data>
+    <data name="Crc_ID_and_data_error" xml:space="preserve">
+        <value>ID- und Datenfehler</value>
+    </data>
+    <data name="Source_Unknown" xml:space="preserve">
+        <value>unbekannt</value>
+    </data>
+    <data name="Source_Several_revolutions" xml:space="preserve">
+        <value>mehrere Umdrehungen</value>
+    </data>
+    <data name="Source_Revolution_0" xml:space="preserve">
+        <value>Umdrehung {0}</value>
+    </data>
+    <data name="Source_Revolution_0_decoder_1" xml:space="preserve">
+        <value>Umdrehung {0}, {1}</value>
+    </data>
+    <data name="Source_Several_revolutions_decoder_0" xml:space="preserve">
+        <value>mehrere Umdrehungen, {0}</value>
+    </data>
+    <data name="Decoder_A" xml:space="preserve">
+        <value>Phasenregelschleife</value>
+    </data>
+    <data name="Decoder_B" xml:space="preserve">
+        <value>Entzerrer</value>
+    </data>
+    <data name="Decoder_E" xml:space="preserve">
+        <value>Sequenzerkennung</value>
+    </data>
+    <data name="Checkbox_Show_twins" xml:space="preserve">
+        <value>Zwillinge anzeigen</value>
+    </data>
+    <data name="Label_Reconstruction" xml:space="preserve">
+        <value>Beim Dekodieren des Flusses:</value>
+    </data>
+    <data name="Checkbox_Voting" xml:space="preserve">
+        <value>Mehrheitsentscheid</value>
+    </data>
+    <data name="Checkbox_Splice" xml:space="preserve">
+        <value>Spleißen</value>
+    </data>
+    <data name="Checkbox_Repair" xml:space="preserve">
+        <value>Reparatur</value>
+    </data>
+    <data name="Button_Decode_flux_again" xml:space="preserve">
+        <value>Fluss erneut dekodieren</value>
+    </data>
+    <data name="Header_Revolutions" xml:space="preserve">
+        <value>Wie jede Umdrehung diesen Sektor gelesen hat</value>
+    </data>
+    <data name="Column_Revolution" xml:space="preserve">
+        <value>Umdrehung</value>
+    </data>
+    <data name="Column_Capture" xml:space="preserve">
+        <value>Aufnahme</value>
+    </data>
+    <data name="Column_Read" xml:space="preserve">
+        <value>Lesung</value>
+    </data>
+    <data name="Column_Decoder" xml:space="preserve">
+        <value>Dekoder</value>
+    </data>
+    <data name="Column_Kept" xml:space="preserve">
+        <value>Übernommen</value>
+    </data>
+    <data name="Read_OK" xml:space="preserve">
+        <value>gelesen, CRC in Ordnung</value>
+    </data>
+    <data name="Read_CRC_error" xml:space="preserve">
+        <value>gelesen, CRC-Fehler</value>
+    </data>
+    <data name="Read_Not_seen" xml:space="preserve">
+        <value>nicht gesehen</value>
+    </data>
+    <data name="Read_Unknown" xml:space="preserve">
+        <value>unbekannt</value>
+    </data>
+    <data name="Value_Yes" xml:space="preserve">
+        <value>ja</value>
+    </data>
+    <data name="Note_Stored_sectors_only" xml:space="preserve">
+        <value>Nur die gespeicherten Sektoren sind verfügbar: Wie sie gewonnen wurden, ist unbekannt.</value>
+    </data>
+    <data name="Note_Decoding_flux" xml:space="preserve">
+        <value>Fluss wird dekodiert...</value>
+    </data>
+    <data name="Note_Flux_decoded_0_revolutions" xml:space="preserve">
+        <value>Fluss dekodiert: {0} Umdrehungen.</value>
+    </data>
+    <data name="Note_Flux_not_decoded" xml:space="preserve">
+        <value>Der Fluss dieser Spur konnte nicht dekodiert werden: Wie ihre Sektoren gewonnen wurden, ist unbekannt.</value>
+    </data>
+    <data name="Note_Sector_not_in_flux" xml:space="preserve">
+        <value>Die Dekodierung des Flusses hat diesen Sektor nicht gefunden: Wie er gewonnen wurde, ist unbekannt.</value>
+    </data>
+    <data name="Note_Reconstructed_may_be_wrong" xml:space="preserve">
+        <value>Rekonstruierte Sektoren können falsch sein; das Risiko ist die Wahrscheinlichkeit dafür.</value>
+    </data>
+    <data name="Note_Track_has_no_layout" xml:space="preserve">
+        <value>Das Abbild hat kein Layout für diese Spur.</value>
+    </data>
+    <data name="Header_Data_of_sector_0" xml:space="preserve">
+        <value>Daten von Sektor {0}</value>
+    </data>
+    <data name="Note_Sector_has_no_data" xml:space="preserve">
+        <value>Dieser Sektor hat keine Daten.</value>
+    </data>
+    <data name="Note_Weak_bytes_highlighted" xml:space="preserve">
+        <value>Schwache Bytes sind hervorgehoben.</value>
+    </data>
+</root>
