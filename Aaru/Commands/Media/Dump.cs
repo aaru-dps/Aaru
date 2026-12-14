@@ -1137,6 +1137,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                   {
                                       DevicePath    = boardPath,
                                       Force         = settings.Force,
+                                      CreateGraph   = settings.CreateGraph,
+                                      Dimensions    = (uint)settings.Dimensions,
                                       OutputPrefix  = outputPrefix,
                                       OutputPath    = settings.OutputPath,
                                       FormatOptions     = options,

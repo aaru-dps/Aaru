@@ -339,6 +339,8 @@ public partial class Dump
         _doResume            = options.DoResume;
         _resume              = options.Resume;
         _drive               = (options.DriveManufacturer, options.DriveModel, options.DriveSerial, options.DriveType);
+        _createGraph         = options.CreateGraph;
+        _dimensions          = options.Dimensions;
         _noRetrySectors      = [];
         _abortReason         = AbortReason.None;
         _dumpStopwatch       = new Stopwatch();
