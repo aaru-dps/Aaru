@@ -42,7 +42,9 @@ using Aaru.Flux.Recovery;
 
 namespace Aaru.Core.Graphics;
 
-/// <summary>A track to build a disc view from: its layout, the length of its bitstream, and how its sectors were read</summary>
+/// <summary>
+///     A track to build a disc view from: its layout, the length of its bitstream, and how its sectors were read
+/// </summary>
 public struct DiscViewSource
 {
     /// <summary>The track</summary>
@@ -59,8 +61,8 @@ public struct DiscViewSource
 }
 
 /// <summary>
-///     Builds a <see cref="DiscView" />: the tracks of a floppy as rings, track 0 the innermost, and each sector a wedge
-///     whose angle is the time from the index at which it passes under the head, clockwise from the top.
+///     Builds a <see cref="DiscView" />: the tracks of a floppy as rings, track 0 the innermost, and each sector a
+///     wedge whose angle is the time from the index at which it passes under the head, clockwise from the top.
 /// </summary>
 /// <remarks>
 ///     <para>
@@ -108,7 +110,9 @@ public static class DiscViewBuilder
         return FromDecoded(decoded);
     }
 
-    /// <summary>Builds the view of an image that has floppy track layouts, with its bitstreams' lengths if it has any</summary>
+    /// <summary>
+    ///     Builds the view of an image that has floppy track layouts, with its bitstreams' lengths if it has any
+    /// </summary>
     /// <param name="image">The image</param>
     /// <returns>The view, <c>null</c> if it has no tracks</returns>
     public static DiscView FromFloppyImage(IFloppyImage image)
@@ -253,7 +257,8 @@ public static class DiscViewBuilder
     }
 
     /// <summary>
-    ///     What part of the view a sector's data is, by its status and flags: errored is bad, whatever its CRC flags say
+    ///     What part of the view a sector's data is, by its status and flags: errored is bad, whatever its CRC flags
+    ///     say
     /// </summary>
     /// <param name="sector">The sector</param>
     /// <param name="reconstructed">Whether the recovery engine voted, spliced or repaired it</param>
@@ -484,8 +489,8 @@ public static class DiscViewBuilder
     }
 
     /// <summary>
-    ///     Cell where a sector starts: its address field, or its data field if it has none or the address is a header of
-    ///     the data, as the Amiga's
+    ///     Cell where a sector starts: its address field, or its data field if it has none or the address is a header
+    ///     of the data, as the Amiga's
     /// </summary>
     static double SectorStart(FloppySectorInfo sector) =>
         (sector.Flags & FloppySectorFlags.NoIdField) == 0 && sector.BitOffset < sector.DataBitOffset

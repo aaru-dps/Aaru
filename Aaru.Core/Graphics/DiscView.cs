@@ -81,8 +81,8 @@ public struct DiscViewTrack
     /// <summary>Physical track</summary>
     public ushort Track;
     /// <summary>
-    ///     The whole ring: <see cref="DiscViewArea.Gap" /> for a formatted track, <see cref="DiscViewArea.Unformatted" />
-    ///     or <see cref="DiscViewArea.NotDumped" />
+    ///     The whole ring: <see cref="DiscViewArea.Gap" /> for a formatted track,
+    ///     <see cref="DiscViewArea.Unformatted" /> or <see cref="DiscViewArea.NotDumped" />
     /// </summary>
     public DiscViewArea Background;
     /// <summary>Encoding of the track</summary>
