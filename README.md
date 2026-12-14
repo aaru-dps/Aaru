@@ -212,7 +212,7 @@ Bitstream formats we can write to
 * Aaru Format
 * Applesauce MOOF
 * Applesauce WOZ 1.0, 2.0 and 2.1
-* HxC Floppy Emulator (HFE) version 1
+* HxC Floppy Emulator (HFE) versions 1, 2 and 3
 * PCE bit image (PBIT)
 * PCE raw image (PRI)
 
