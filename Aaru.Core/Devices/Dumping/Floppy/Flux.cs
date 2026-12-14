@@ -515,15 +515,43 @@ partial class Dump
     /// <summary>Most times a track is read: once, and as many tries as asked for, or Aaru's most</summary>
     int MostReads => 1 + (_floppy.Retries ?? _floppy.MaxRetries);
 
-    /// <summary>Tells a read of the track is starting: which, of how many at most, of how many revolutions</summary>
+    /// <summary>Which read of the track is being made: 1 for the first, more for retries</summary>
+    int _readNumber;
+
+    /// <summary>Revolutions the read being made asks for</summary>
+    ushort _readRevolutions;
+
+    /// <summary>Tells a read of the track is starting: whether a retry, of how many, and its revolutions</summary>
     void ReadStarting(int read, ushort revolutions)
     {
-        UpdateProgress2?.Invoke(string.Format(Localization.Core.Floppy_read_0_of_at_most_1_2_revolutions_WithMarkup,
-                                              read,
-                                              MostReads,
-                                              revolutions),
-                                read - 1,
-                                MostReads);
+        _readNumber      = read;
+        _readRevolutions = revolutions;
+
+        RevolutionsRead(0);
+    }
+
+    /// <summary>Tells how many revolutions of the read being made have come</summary>
+    void RevolutionsRead(int done)
+    {
+        done = Math.Clamp(done, 0, _readRevolutions);
+
+        int current = Math.Min(done + 1, (int)_readRevolutions);
+
+        string text = _readNumber <= 1
+                          ? string.Format(Localization.Core.Floppy_revolution_0_of_1_WithMarkup, current,
+                                          _readRevolutions)
+                          : string.Format(Localization.Core.Floppy_retry_0_of_1_revolution_2_of_3_WithMarkup,
+                                          _readNumber - 1, MostReads - 1, current, _readRevolutions);
+
+        UpdateProgress2?.Invoke(text, done, _readRevolutions);
+    }
+
+    /// <summary>
+    ///     An index pulse of the read being made came: the first starts the first revolution, each after ends one
+    /// </summary>
+    void PulseCame(int pulses)
+    {
+        RevolutionsRead(pulses - 1);
     }
 
     /// <summary>Reads one head of the track the head is on, again while sectors are not read</summary>
@@ -1078,7 +1106,7 @@ partial class Dump
     /// </summary>
     ErrorNumber ReadFlux(ushort indexes, out List<uint> flux, out List<ulong> pulses, out Ack status)
     {
-        ErrorNumber errno = _board.ReadFlux(0, indexes, out flux, out pulses, out status);
+        ErrorNumber errno = _board.ReadFlux(0, indexes, out flux, out pulses, out status, PulseCame);
         _overrun = false;
 
         // Packed from the first read, as asked: its width and base from the flux of this one
@@ -1102,7 +1130,7 @@ partial class Dump
 
             SetFloppyResumePacking(asked);
 
-            return _board.ReadFlux(0, indexes, out flux, out pulses, out status);
+            return _board.ReadFlux(0, indexes, out flux, out pulses, out status, PulseCame);
         }
 
         if(errno != ErrorNumber.NoError || status != Ack.FluxOverflow || !_packable) return errno;
@@ -1126,7 +1154,7 @@ partial class Dump
 
         SetFloppyResumePacking(packing);
 
-        return _board.ReadFlux(0, indexes, out flux, out pulses, out status);
+        return _board.ReadFlux(0, indexes, out flux, out pulses, out status, PulseCame);
     }
 
     /// <summary>

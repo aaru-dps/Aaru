@@ -7997,9 +7997,15 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Floppy_read_0_of_at_most_1_2_revolutions_WithMarkup {
+        public static string Floppy_revolution_0_of_1_WithMarkup {
             get {
-                return ResourceManager.GetString("Floppy_read_0_of_at_most_1_2_revolutions_WithMarkup", resourceCulture);
+                return ResourceManager.GetString("Floppy_revolution_0_of_1_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_retry_0_of_1_revolution_2_of_3_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_retry_0_of_1_revolution_2_of_3_WithMarkup", resourceCulture);
             }
         }
         

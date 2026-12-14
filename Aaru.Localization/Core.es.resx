@@ -3911,8 +3911,11 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Reading_track_0_of_head_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Leyendo la pista [teal]{0}[/] de la cabeza [teal]{1}[/][/]</value>
     </data>
-    <data name="Floppy_read_0_of_at_most_1_2_revolutions_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Lectura [teal]{0}[/] de [teal]{1}[/] como máximo, [teal]{2}[/] revoluciones[/]</value>
+    <data name="Floppy_revolution_0_of_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Revolución [teal]{0}[/] de [teal]{1}[/][/]</value>
+    </data>
+    <data name="Floppy_retry_0_of_1_revolution_2_of_3_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Reintento [teal]{0}[/] de [teal]{1}[/] como máximo, revolución [teal]{2}[/] de [teal]{3}[/][/]</value>
     </data>
     <data name="No_drive_answers_as_drive_0_WithMarkup" xml:space="preserve">
         <value>[red]Ninguna unidad responde como unidad [teal]{0}[/]: ninguna encontró la pista 0.[/]</value>

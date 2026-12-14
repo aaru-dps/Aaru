@@ -4070,8 +4070,11 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Reading_track_0_of_head_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Lecture de la piste [teal]{0}[/] de la tête [teal]{1}[/][/]</value>
     </data>
-    <data name="Floppy_read_0_of_at_most_1_2_revolutions_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Lecture [teal]{0}[/] sur [teal]{1}[/] au plus, [teal]{2}[/] tours[/]</value>
+    <data name="Floppy_revolution_0_of_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Tour [teal]{0}[/] sur [teal]{1}[/][/]</value>
+    </data>
+    <data name="Floppy_retry_0_of_1_revolution_2_of_3_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Nouvel essai [teal]{0}[/] sur [teal]{1}[/] au plus, tour [teal]{2}[/] sur [teal]{3}[/][/]</value>
     </data>
     <data name="No_drive_answers_as_drive_0_WithMarkup" xml:space="preserve">
         <value>[red]Aucun lecteur ne répond comme lecteur [teal]{0}[/] : aucun n'a trouvé la piste 0.[/]</value>
