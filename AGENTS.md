@@ -191,6 +191,16 @@ Commit messages use the form `[Section] Feature`:
 [Aaru.Compression] Add P/Invoke binding for native LZH decoder
 ```
 
+The first line is only the `[Section] Feature` subject. A longer description (what changed and why, details,
+limitations) goes in the body, after a blank line:
+
+```
+[AaruFormat] Add support for reading flux captures
+
+Captures are read from the flux block and returned with their index and data streams. Images written by
+older versions have no flux block and report no captures.
+```
+
 ### Commit size
 
 - **Always commit in small steps, one per feature.** Each commit contains one self-contained logical change.
