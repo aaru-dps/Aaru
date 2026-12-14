@@ -425,8 +425,7 @@
             <TextBlock Grid.Row="1"
                        Text="{x:Static localization:UI.Title_Log}" />
             <Grid Grid.Row="2"
-                  ColumnDefinitions="*, 1.3*"
-                  ColumnSpacing="8">
+                  ColumnDefinitions="*">
                 <Border Grid.Column="0"
                         VerticalAlignment="Stretch"
                         HorizontalAlignment="Stretch"
@@ -437,15 +436,6 @@
                         <controls:SpectreTextBlock TextWrapping="Wrap"
                                                    Text="{Binding Log, Mode=OneWay}" />
                     </ScrollViewer>
-                </Border>
-                <!-- The live disc view of the dump -->
-                <Border x:Name="DiscViewPanel"
-                        Grid.Column="1"
-                        BorderThickness="1"
-                        BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-                        CornerRadius="8"
-                        Padding="8">
-                    <ContentControl Content="{Binding DiscViewPane, Mode=OneWay}" />
                 </Border>
             </Grid>
             <StackPanel Grid.Row="3"
@@ -470,6 +460,9 @@
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Spacing="8">
+            <Button Command="{Binding DiscViewCommand, Mode=OneWay}">
+                <TextBlock Text="{x:Static gui:GUIDiscView.Title_Disc_view}" />
+            </Button>
             <Button Command="{Binding StartCommand, Mode=OneWay}"
                     IsVisible="{Binding StartVisible, Mode=OneWay}">
                 <TextBlock Text="{x:Static localization:UI.ButtonLabel_Start}" />

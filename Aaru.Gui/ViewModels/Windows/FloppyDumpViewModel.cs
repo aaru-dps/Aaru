@@ -52,7 +52,7 @@ using Aaru.Gui.Helpers;
 using Aaru.Gui.Localization;
 using Aaru.Gui.Models;
 using Aaru.Gui.ViewModels.Panels;
-using Aaru.Gui.Views.Panels;
+using Aaru.Gui.Views.Windows;
 using Aaru.Images;
 using Aaru.Localization;
 using Aaru.Logging;
@@ -196,14 +196,10 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
         _discViewModel     = new DiscViewPaneViewModel(view);
         _discViewFeed      = new DiscViewLiveFeed(_discViewModel);
 
-        DiscViewPane = new DiscViewPane
-        {
-            DataContext = _discViewModel
-        };
-
         StartCommand       = new AsyncRelayCommand(StartAsync);
         StopCommand        = new RelayCommand(Stop);
         CloseCommand       = new RelayCommand(() => _view.Close());
+        DiscViewCommand    = new RelayCommand(() => DiscViewWindow.Open(_view, _discViewModel));
         DestinationCommand = new AsyncRelayCommand(DestinationAsync);
 
         PluginsList = [];
@@ -264,8 +260,8 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
     /// <summary>Drives to dump</summary>
     public List<Choice<int>> Drives { get; }
 
-    /// <summary>The disc view of the disk being dumped, filled ring by ring as its tracks are dumped</summary>
-    public DiscViewPane DiscViewPane { get; }
+    /// <summary>Opens the disc view of the disk being dumped in a window, filled ring by ring as its tracks are dumped</summary>
+    public ICommand DiscViewCommand { get; }
 
     /// <summary>Heads to read</summary>
     public List<Choice<int>> HeadsList { get; }
