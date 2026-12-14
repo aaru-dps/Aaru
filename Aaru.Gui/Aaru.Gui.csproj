@@ -321,6 +321,10 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>GUIDecode.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Update="Localization\GUIDiscView.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>GUIDiscView.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Update="Localization\GUIBitstreamViewer.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>GUIBitstreamViewer.Designer.cs</LastGenOutput>
@@ -435,6 +439,11 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>GUIDecode.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Localization\GUIDiscView.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>GUIDiscView.resx</DependentUpon>
     </Compile>
     <Compile Update="Localization\GUIBitstreamViewer.Designer.cs">
       <DesignTime>True</DesignTime>
