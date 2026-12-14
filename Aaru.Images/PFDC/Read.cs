@@ -76,8 +76,6 @@ public sealed partial class PFDC
 
         if(errno != ErrorNumber.NoError) return errno;
 
-        if(sectors.Count == 0) return ErrorNumber.InvalidArgument;
-
         _layout = PceSector.BuildLayout(sectors);
 
         List<PceSector>     all  = sectors.Concat(sectors.SelectMany(static s => s.Alternates)).ToList();
