@@ -258,9 +258,59 @@ public static class Geometry
     public static readonly (ushort cylinders, byte heads, ushort sectorsPerTrack, uint bytesPerSector, MediaEncoding
         encoding, bool variableSectorsPerTrack, MediaType type)[] OtherSizeGeometries =
         [
-            (77, 2, 8, 1024, MediaEncoding.MFM, false, MediaType.NEC_35_HD_8), // NEC 2HD, as NEC_525_HD
-            (80, 2, 15, 512, MediaEncoding.MFM, false, MediaType.NEC_35_HD_15) // 1.2 MB, as DOS_525_HD
+            (77, 2, 8, 1024, MediaEncoding.MFM, false, MediaType.NEC_35_HD_8),  // NEC 2HD, as NEC_525_HD
+            (80, 2, 15, 512, MediaEncoding.MFM, false, MediaType.NEC_35_HD_15), // 1.2 MB, as DOS_525_HD
+            (40, 1, 9, 512, MediaEncoding.MFM, false, MediaType.CompactFloppy), // Amstrad PCW, Spectrum +3, as DOS
+            (80, 2, 9, 512, MediaEncoding.MFM, false, MediaType.CompactFloppy)  // Amstrad PCW 720K (CF2DD)
         ];
+
+    /// <summary>
+    ///     Geometries of machines that share them with others, told apart by the number their sectors count from: the
+    ///     sector ID of the first sector of a track. They come before the geometries alone.
+    /// </summary>
+    public static readonly (ushort cylinders, byte heads, ushort sectorsPerTrack, uint bytesPerSector, MediaEncoding
+        encoding, ushort firstSectorId, MediaType type)[] NumberedGeometries =
+        [
+            (80, 1, 16, 256, MediaEncoding.MFM, 1, MediaType.THOMSON_35_SS_DD),  // Acorn ADFS counts from 0
+            (40, 1, 16, 256, MediaEncoding.MFM, 1, MediaType.THOMSON_525_SS_DD), // Acorn ADFS counts from 0
+            (40, 1, 16, 128, MediaEncoding.FM, 1, MediaType.THOMSON_525_SS_SD),
+            (80, 2, 16, 256, MediaEncoding.MFM, 1, MediaType.TRDOS_525_DS_DD), // Acorn ADFS counts from 0
+            (80, 2, 16, 256, MediaEncoding.MFM, 1, MediaType.TRDOS_35_DS_DD),
+            (35, 1, 10, 256, MediaEncoding.FM, 0, MediaType.TRS80_525_SS_SD_35),
+            (40, 1, 18, 256, MediaEncoding.MFM, 0, MediaType.TRS80_525_SS_DD), // Atari counts from 1
+            (40, 2, 18, 256, MediaEncoding.MFM, 0, MediaType.TRS80_525_DS_DD),
+            (66, 1, 16, 256, MediaEncoding.MFM, 0, MediaType.HP_35_SS_DD),
+            (77, 2, 16, 256, MediaEncoding.MFM, 0, MediaType.HP_35_DS_DD),
+            (40, 1, 10, 512, MediaEncoding.MFM, 0, MediaType.KAYPRO_525_SS_DD), // DOS extended formats count from 1
+            (40, 1, 10, 256, MediaEncoding.FM, 1, MediaType.OSBORNE_525_SS_SD),  // Acorn DFS counts from 0
+            (40, 1, 5, 1024, MediaEncoding.MFM, 1, MediaType.OSBORNE_525_SS_DD),
+            (40, 1, 9, 512, MediaEncoding.MFM, 0xC1, MediaType.CompactFloppy), // Amstrad CPC data format
+            (40, 1, 9, 512, MediaEncoding.MFM, 0x41, MediaType.CompactFloppy), // Amstrad CPC system format
+
+            // Acorn DFS counts from 0 as the TRS-80 Model I does: nothing tells them apart but what is on the disk
+            (40, 1, 10, 256, MediaEncoding.FM, 0, MediaType.ACORN_525_SS_SD_40),
+            (40, 1, 10, 256, MediaEncoding.FM, 0, MediaType.TRS80_525_SS_SD_40)
+        ];
+
+    /// <summary>
+    ///     Gets the media types known by a geometry whose sectors count from a given number, then those known by the
+    ///     geometry alone
+    /// </summary>
+    /// <param name="geometry">Geometry</param>
+    /// <param name="firstSectorId">Sector ID the sectors of a track count from</param>
+    /// <returns>Media types</returns>
+    public static IEnumerable<MediaType> GetMediaTypes(
+        (ushort cylinders, byte heads, ushort sectorsPerTrack, uint bytesPerSector, MediaEncoding encoding, bool
+            variableSectorsPerTrack) geometry, ushort firstSectorId) =>
+        (from numbered in NumberedGeometries
+         where !geometry.variableSectorsPerTrack                        &&
+               numbered.cylinders       == geometry.cylinders       &&
+               numbered.heads           == geometry.heads           &&
+               numbered.sectorsPerTrack == geometry.sectorsPerTrack &&
+               numbered.bytesPerSector  == geometry.bytesPerSector  &&
+               numbered.encoding        == geometry.encoding        &&
+               numbered.firstSectorId   == firstSectorId
+         select numbered.type).Concat(GetMediaTypes(geometry)).Distinct();
 
     /// <summary>
     ///     Gets every media type known by a given geometry, the most usual first, those of disks of other sizes with

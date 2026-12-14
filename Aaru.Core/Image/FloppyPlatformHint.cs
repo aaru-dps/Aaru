@@ -89,8 +89,11 @@ public static class FloppyPlatformHint
         [new Guid("DB3E2F98-8F98-463C-8126-E937843DA024")] = [FloppyPlatform.Dec],
         [new Guid("de20633c-8021-4384-aeb0-83b0df14491f")] = [FloppyPlatform.Dec],
 
-        // CP/M: of many machines, none with media types of its own; the standards' types only
-        [new Guid("AA2B8585-41DF-4E3B-8A35-D1A935E2F8A1")] = [FloppyPlatform.Generic],
+        // CP/M is not here: it ran on almost any machine, and is found by guessing at its directory, which other
+        // disks' sectors pass now and then (a Thomson disk did)
+
+        // HP's Logical Interchange Format
+        [new Guid("41535647-77A5-477B-9206-DA727ACDC704")] = [FloppyPlatform.Hp],
 
         // MicroDOS (Electronika BK), Agat DOS: machines with no media types of their own
         [new Guid("9F9A364A-1A27-48A3-B730-7A7122000324")] = [FloppyPlatform.Generic],

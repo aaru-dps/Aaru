@@ -344,7 +344,21 @@ public enum FloppyPlatform : byte
     /// <summary>Sharp</summary>
     Sharp,
     /// <summary>Digital Equipment Corporation</summary>
-    Dec
+    Dec,
+    /// <summary>Thomson TO and MO</summary>
+    Thomson,
+    /// <summary>Sinclair ZX Spectrum (TR-DOS)</summary>
+    Sinclair,
+    /// <summary>Tandy TRS-80</summary>
+    Tandy,
+    /// <summary>Hewlett-Packard</summary>
+    Hp,
+    /// <summary>Amstrad CPC and PCW, and the ZX Spectrum +3, on 3" Compact Floppies</summary>
+    Amstrad,
+    /// <summary>Kaypro</summary>
+    Kaypro,
+    /// <summary>Osborne</summary>
+    Osborne
 }
 
 /// <summary>Helpers of <see cref="FloppyPlatform" /></summary>
@@ -386,6 +400,20 @@ public static class FloppyPlatformExtensions
         if(name.StartsWith("Apple", StringComparison.Ordinal)) return FloppyPlatform.Apple;
 
         if(name.StartsWith("RX", StringComparison.Ordinal)) return FloppyPlatform.Dec;
+
+        if(name.StartsWith("THOMSON_", StringComparison.Ordinal)) return FloppyPlatform.Thomson;
+
+        if(name.StartsWith("TRDOS_", StringComparison.Ordinal)) return FloppyPlatform.Sinclair;
+
+        if(name.StartsWith("TRS80_", StringComparison.Ordinal)) return FloppyPlatform.Tandy;
+
+        if(name.StartsWith("HP_", StringComparison.Ordinal)) return FloppyPlatform.Hp;
+
+        if(name.StartsWith("KAYPRO_", StringComparison.Ordinal)) return FloppyPlatform.Kaypro;
+
+        if(name.StartsWith("OSBORNE_", StringComparison.Ordinal)) return FloppyPlatform.Osborne;
+
+        if(name == nameof(MediaType.CompactFloppy)) return FloppyPlatform.Amstrad;
 
         if(name.StartsWith("DOS_",     StringComparison.Ordinal) || name.StartsWith("DMF", StringComparison.Ordinal) ||
            name.StartsWith("XDF",      StringComparison.Ordinal) ||

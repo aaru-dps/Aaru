@@ -2561,6 +2561,76 @@ public static class MediaType
                 discSubType = "HyperFlex (24Mb)";
 
                 break;
+            case CommonTypes.MediaType.THOMSON_35_SS_DD:
+                discType    = "3.5\" floppy";
+                discSubType = "Thomson TO/MO 320K";
+
+                break;
+            case CommonTypes.MediaType.THOMSON_525_SS_DD:
+                discType    = "5.25\" floppy";
+                discSubType = "Thomson TO/MO 160K";
+
+                break;
+            case CommonTypes.MediaType.THOMSON_525_SS_SD:
+                discType    = "5.25\" floppy";
+                discSubType = "Thomson TO/MO 80K";
+
+                break;
+            case CommonTypes.MediaType.TRDOS_525_DS_DD:
+                discType    = "5.25\" floppy";
+                discSubType = "ZX Spectrum TR-DOS 640K";
+
+                break;
+            case CommonTypes.MediaType.TRDOS_35_DS_DD:
+                discType    = "3.5\" floppy";
+                discSubType = "ZX Spectrum TR-DOS 640K";
+
+                break;
+            case CommonTypes.MediaType.TRS80_525_SS_SD_35:
+                discType    = "5.25\" floppy";
+                discSubType = "TRS-80 Model I 87.5K";
+
+                break;
+            case CommonTypes.MediaType.TRS80_525_SS_SD_40:
+                discType    = "5.25\" floppy";
+                discSubType = "TRS-80 Model I 100K";
+
+                break;
+            case CommonTypes.MediaType.TRS80_525_SS_DD:
+                discType    = "5.25\" floppy";
+                discSubType = "TRS-80 180K";
+
+                break;
+            case CommonTypes.MediaType.TRS80_525_DS_DD:
+                discType    = "5.25\" floppy";
+                discSubType = "TRS-80 360K";
+
+                break;
+            case CommonTypes.MediaType.HP_35_SS_DD:
+                discType    = "3.5\" floppy";
+                discSubType = "HP 9121 264K";
+
+                break;
+            case CommonTypes.MediaType.HP_35_DS_DD:
+                discType    = "3.5\" floppy";
+                discSubType = "HP 9122 616K";
+
+                break;
+            case CommonTypes.MediaType.KAYPRO_525_SS_DD:
+                discType    = "5.25\" floppy";
+                discSubType = "Kaypro II 200K";
+
+                break;
+            case CommonTypes.MediaType.OSBORNE_525_SS_SD:
+                discType    = "5.25\" floppy";
+                discSubType = "Osborne 1 100K";
+
+                break;
+            case CommonTypes.MediaType.OSBORNE_525_SS_DD:
+                discType    = "5.25\" floppy";
+                discSubType = "Osborne 200K";
+
+                break;
             default:
                 discType    = "Unknown";
                 discSubType = "Unknown";

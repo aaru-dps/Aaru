@@ -1314,6 +1314,8 @@ public enum MediaType : uint
 
 #region Other floppy standards, types 660 to 689
 
+    /// <summary>3" Compact Floppy (CF2), as Amstrad CPC, PCW and ZX Spectrum +3 use</summary>
+    [Description("3\" Compact Floppy")]
     CompactFloppy = 660,
     DemiDiskette  = 661,
     /// <summary>3.5", 652 tracks, 2 sides, 512 bytes/sector, Floptical, ECMA-207, ISO 14169</summary>
@@ -1641,6 +1643,48 @@ public enum MediaType : uint
     /// <summary>HyperFlex (24Mb), 5.25", DS, 506 tracks, 78 spt, 256 bytes/sector, MFM, 666 tpi, 720rpm</summary>
     [Description("HyperFlex (24Mb)")]
     HF24 = 824,
+    /// <summary>Thomson TO/MO 3.5", SS, DD, 80 tracks, 16 spt, 256 bytes/sector, MFM, sectors from 1</summary>
+    [Description("Thomson 3.5\" double density floppy")]
+    THOMSON_35_SS_DD = 825,
+    /// <summary>Thomson TO/MO 5.25", SS, DD, 40 tracks, 16 spt, 256 bytes/sector, MFM, sectors from 1</summary>
+    [Description("Thomson 5.25\" double density floppy")]
+    THOMSON_525_SS_DD = 826,
+    /// <summary>Thomson TO/MO 5.25", SS, SD, 40 tracks, 16 spt, 128 bytes/sector, FM, sectors from 1</summary>
+    [Description("Thomson 5.25\" single density floppy")]
+    THOMSON_525_SS_SD = 827,
+    /// <summary>ZX Spectrum TR-DOS 5.25", DS, DD, 80 tracks, 16 spt, 256 bytes/sector, MFM, sectors from 1</summary>
+    [Description("ZX Spectrum TR-DOS 5.25\" floppy")]
+    TRDOS_525_DS_DD = 828,
+    /// <summary>ZX Spectrum TR-DOS 3.5", DS, DD, 80 tracks, 16 spt, 256 bytes/sector, MFM, sectors from 1</summary>
+    [Description("ZX Spectrum TR-DOS 3.5\" floppy")]
+    TRDOS_35_DS_DD = 829,
+    /// <summary>TRS-80 Model I 5.25", SS, SD, 35 tracks, 10 spt, 256 bytes/sector, FM, sectors from 0</summary>
+    [Description("TRS-80 5.25\" single density (35 tracks) floppy")]
+    TRS80_525_SS_SD_35 = 830,
+    /// <summary>TRS-80 Model I 5.25", SS, SD, 40 tracks, 10 spt, 256 bytes/sector, FM, sectors from 0</summary>
+    [Description("TRS-80 5.25\" single density (40 tracks) floppy")]
+    TRS80_525_SS_SD_40 = 831,
+    /// <summary>TRS-80 Model III and 4 5.25", SS, DD, 40 tracks, 18 spt, 256 bytes/sector, MFM, from 0</summary>
+    [Description("TRS-80 5.25\" double density floppy")]
+    TRS80_525_SS_DD = 832,
+    /// <summary>TRS-80 Model 4 5.25", DS, DD, 40 tracks, 18 spt, 256 bytes/sector, MFM, sectors from 0</summary>
+    [Description("TRS-80 5.25\" double-sided double density floppy")]
+    TRS80_525_DS_DD = 833,
+    /// <summary>HP 9121 3.5", SS, DD, 66 tracks, 16 spt, 256 bytes/sector, MFM, sectors from 0</summary>
+    [Description("HP 9121 3.5\" single-sided floppy")]
+    HP_35_SS_DD = 834,
+    /// <summary>HP 9122 3.5", DS, DD, 77 tracks, 16 spt, 256 bytes/sector, MFM, sectors from 0</summary>
+    [Description("HP 9122 3.5\" double-sided floppy")]
+    HP_35_DS_DD = 835,
+    /// <summary>Kaypro II 5.25", SS, DD, 40 tracks, 10 spt, 512 bytes/sector, MFM, sectors from 0</summary>
+    [Description("Kaypro II 5.25\" floppy")]
+    KAYPRO_525_SS_DD = 836,
+    /// <summary>Osborne 1 5.25", SS, SD, 40 tracks, 10 spt, 256 bytes/sector, FM, sectors from 1</summary>
+    [Description("Osborne 1 5.25\" single density floppy")]
+    OSBORNE_525_SS_SD = 837,
+    /// <summary>Osborne 5.25", SS, DD, 40 tracks, 5 spt, 1024 bytes/sector, MFM, sectors from 1</summary>
+    [Description("Osborne 5.25\" double density floppy")]
+    OSBORNE_525_SS_DD = 838,
 
 #endregion
 

@@ -104,8 +104,9 @@ public sealed class FloppyLayout
     ///     The media type known by the layout's geometry, sector size and encoding, once completed: the encoding most
     ///     tracks holding sectors are in, and the sectors per track on average when the user mappings differ in them,
     ///     as zoned disks do. Of the media types with that geometry, only those of the drive's size are kept when it is
-    ///     known. Of those, when the filesystem on the disk says which machines it is of, only those of these machines
-    ///     or of no one machine: several machines use one geometry, and none of the others may be named.
+    ///     known. Those of machines that count their sectors from the number the disk's do come first. Of those, when
+    ///     the filesystem on the disk says which machines it is of, only those of these machines or of no one machine:
+    ///     several machines use one geometry, and none of the others may be named.
     /// </summary>
     /// <param name="driveType">Size of the drive the disk was read in, if known</param>
     /// <param name="platforms">
@@ -146,8 +147,14 @@ public sealed class FloppyLayout
                                      ? (ushort)(UserSectors / ((ulong)Geometry.cylinders * Geometry.heads))
                                      : Geometry.sectorsPerTrack;
 
+        // The number the sectors count from, of the mapping that covers the most: it tells machines of one geometry
+        ushort firstSectorId = _mappings.Where(static m => m.Region == FloppyMappingRegion.User)
+                                        .OrderByDescending(static m => MappingSectors(m))
+                                        .Select(static m => m.FirstSectorId)
+                                        .FirstOrDefault();
+
         MediaType[] types = CommonTypes.Geometry.GetMediaTypes((Geometry.cylinders, Geometry.heads, sectorsPerTrack,
-                                                                SectorSize, mediaEncoding, variable))
+                                                                SectorSize, mediaEncoding, variable), firstSectorId)
                                        .Where(type => driveType.Fits(type))
                                        .ToArray();
 

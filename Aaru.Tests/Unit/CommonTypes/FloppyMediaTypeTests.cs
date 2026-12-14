@@ -10,11 +10,12 @@ namespace Aaru.Tests.Unit.CommonTypes;
 [TestFixture]
 public class FloppyMediaTypeTests
 {
-    static FloppyLayout Linear(ushort cylinders, byte heads, ushort sectorsPerTrack, uint sectorSize)
+    static FloppyLayout Linear(ushort cylinders, byte heads, ushort sectorsPerTrack, uint sectorSize,
+                               ushort firstSectorId = 1)
     {
         FloppyLayout layout = new();
 
-        layout.AddLinearImage(cylinders, heads, sectorsPerTrack, 1, sectorSize, FloppyEncoding.Mfm, 250,
+        layout.AddLinearImage(cylinders, heads, sectorsPerTrack, firstSectorId, sectorSize, FloppyEncoding.Mfm, 250,
                               _ => new byte[sectorSize]);
 
         layout.Complete();
@@ -25,7 +26,7 @@ public class FloppyMediaTypeTests
     [TestCase(FloppyDriveType.Unknown, MediaType.DOS_35_DS_DD_9)]
     [TestCase(FloppyDriveType.ThreeAndHalfInch, MediaType.DOS_35_DS_DD_9)]
     [TestCase(FloppyDriveType.FiveAndQuarterInch, MediaType.Unknown)]
-    [TestCase(FloppyDriveType.ThreeInch, MediaType.Unknown)]
+    [TestCase(FloppyDriveType.ThreeInch, MediaType.CompactFloppy)]
     public void Pc_720K_by_drive_size(FloppyDriveType drive, MediaType expected) =>
         Linear(80, 2, 9, 512).GuessMediaType(drive).Should().Be(expected);
 
@@ -73,5 +74,21 @@ public class FloppyMediaTypeTests
         Linear(80, 2, 9, 512).GuessMediaType(platforms: [FloppyPlatform.IbmPc]).
                               Should().
                               Be(MediaType.DOS_35_DS_DD_9);
+    }
+
+    [Test]
+    public void Machines_of_one_geometry_are_told_by_the_number_their_sectors_count_from()
+    {
+        // 80 × 1 × 16 × 256: Thomson counts from 1, Acorn ADFS from 0
+        Linear(80, 1, 16, 256).GuessMediaType().Should().Be(MediaType.THOMSON_35_SS_DD);
+        Linear(80, 1, 16, 256, 0).GuessMediaType().Should().Be(MediaType.ACORN_525_SS_DD_80);
+
+        // 40 × 1 × 9 × 512: the Amstrad CPC's data format counts from C1, the PC from 1
+        Linear(40, 1, 9, 512, 0xC1).GuessMediaType().Should().Be(MediaType.CompactFloppy);
+        Linear(40, 1, 9, 512).GuessMediaType().Should().Be(MediaType.DOS_525_SS_DD_9);
+        Linear(40, 1, 9, 512).GuessMediaType(FloppyDriveType.ThreeInch).Should().Be(MediaType.CompactFloppy);
+
+        // 40 × 1 × 10 × 512: Kaypro II counts from 0, DOS extended formats from 1
+        Linear(40, 1, 10, 512, 0).GuessMediaType().Should().Be(MediaType.KAYPRO_525_SS_DD);
     }
 }
