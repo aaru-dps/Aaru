@@ -7299,5 +7299,11 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("PFDC_Name", resourceCulture);
             }
         }
+
+        internal static string PRI_Name {
+            get {
+                return ResourceManager.GetString("PRI_Name", resourceCulture);
+            }
+        }
     }
 }

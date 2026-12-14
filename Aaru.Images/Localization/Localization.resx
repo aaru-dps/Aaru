@@ -3643,4 +3643,7 @@
     <data name="PFDC_Name" xml:space="preserve">
     <value>PCE Floppy Disk Container (PFDC)</value>
   </data>
+    <data name="PRI_Name" xml:space="preserve">
+    <value>PCE Raw Image (PRI)</value>
+  </data>
 </root>

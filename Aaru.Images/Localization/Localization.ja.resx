@@ -3643,4 +3643,7 @@
     <data name="PFDC_Name" xml:space="preserve">
     <value>PCE フロッピーディスクコンテナ (PFDC)</value>
   </data>
+    <data name="PRI_Name" xml:space="preserve">
+    <value>PCE 生イメージ (PRI)</value>
+  </data>
 </root>

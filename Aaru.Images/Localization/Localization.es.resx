@@ -3621,4 +3621,7 @@
     <data name="PFDC_Name" xml:space="preserve">
     <value>Contenedor de disquetes de PCE (PFDC)</value>
   </data>
+    <data name="PRI_Name" xml:space="preserve">
+    <value>Imagen en bruto de PCE (PRI)</value>
+  </data>
 </root>
