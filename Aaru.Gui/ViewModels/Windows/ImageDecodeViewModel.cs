@@ -77,6 +77,8 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
     readonly DiscViewPaneViewModel _discViewModel;
     readonly DiscViewLiveFeed      _discViewFeed;
     readonly Window     _view;
+    readonly List<ImagePluginModel> _allPlugins = [];
+    bool                            _rebuildingPlugins;
     volatile bool       _aborted;
     Decode              _decoder;
     bool                _refreshing;
@@ -190,22 +192,22 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
         // The tracks of the image are what a click on the disc view opens, as it fills while they are decoded
         _discViewModel.SetImage(input);
 
-        // Only the formats that can hold something a decode writes
+        // Only the formats that can hold something a decode writes; what is asked for narrows them down further
         foreach(IBaseWritableImage plugin in PluginRegister.Singleton.WritableImages.Values)
         {
             if(plugin is null || !DecodeCapabilities.Of(input, plugin).OutputUseful) continue;
 
-            PluginsList.Add(new ImagePluginModel
+            _allPlugins.Add(new ImagePluginModel
             {
                 Plugin = plugin
             });
         }
 
-        SelectedPlugin = PluginsList.FirstOrDefault(static p => p.Plugin is AaruFormat) ?? PluginsList.FirstOrDefault();
-
         // Sectors, and bitstreams too from flux; what the output cannot hold is dropped by Refresh
         SectorsChecked    = true;
         BitstreamsChecked = DecodeOptions.HasFlux(input);
+
+        RefreshPlugins();
 
         DestinationCommand = new AsyncRelayCommand(DestinationAsync);
         StartCommand       = new AsyncRelayCommand(StartAsync);
@@ -254,13 +256,78 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
 
     partial void OnSelectedPluginChanged(ImagePluginModel value)
     {
+        // The list is being rebuilt: the selector goes through no format on its way, and what is asked for is kept
+        if(_rebuildingPlugins) return;
+
         ListSupportedOptions();
         Refresh();
     }
-    partial void OnBitstreamsCheckedChanged(bool value) => Refresh();
-    partial void OnKeepBitstreamCheckedChanged(bool value) => Refresh();
-    partial void OnSectorsCheckedChanged(bool value) => Refresh();
-    partial void OnKeepFluxCheckedChanged(bool value) => Refresh();
+
+    partial void OnBitstreamsCheckedChanged(bool value)
+    {
+        RefreshPlugins();
+        Refresh();
+    }
+
+    partial void OnKeepBitstreamCheckedChanged(bool value)
+    {
+        RefreshPlugins();
+        Refresh();
+    }
+
+    partial void OnSectorsCheckedChanged(bool value)
+    {
+        RefreshPlugins();
+        Refresh();
+    }
+
+    partial void OnKeepFluxCheckedChanged(bool value)
+    {
+        RefreshPlugins();
+        Refresh();
+    }
+
+    /// <summary>
+    ///     Offers only the formats that can hold everything asked for: bitstreams, sectors, and the flux or bitstreams
+    ///     kept. The format chosen stays chosen if it is still offered.
+    /// </summary>
+    void RefreshPlugins()
+    {
+        if(_refreshing) return;
+
+        List<ImagePluginModel> wanted = _allPlugins.Where(p =>
+        {
+            DecodeCapabilities caps = DecodeCapabilities.Of(_input, p.Plugin);
+
+            return (!BitstreamsChecked && !KeepBitstreamChecked || caps.OutputHoldsBitstreams) &&
+                   (!SectorsChecked    || caps.OutputHoldsSectors)                             &&
+                   (!KeepFluxChecked   || caps.OutputHoldsFlux);
+        }).ToList();
+
+        // Nothing holds all of it: leave the list as it is, Refresh drops what the format chosen cannot hold
+        if(wanted.Count == 0 || wanted.SequenceEqual(PluginsList)) return;
+
+        ImagePluginModel previous = SelectedPlugin;
+
+        _rebuildingPlugins = true;
+
+        try
+        {
+            PluginsList.Clear();
+
+            foreach(ImagePluginModel plugin in wanted) PluginsList.Add(plugin);
+
+            SelectedPlugin = previous is not null && wanted.Contains(previous)
+                                 ? previous
+                                 : wanted.FirstOrDefault(static p => p.Plugin is AaruFormat) ?? wanted[0];
+        }
+        finally
+        {
+            _rebuildingPlugins = false;
+        }
+
+        if(_ready) ListSupportedOptions();
+    }
     partial void OnDestinationTextChanged(string value) => Refresh();
     partial void OnRiskThresholdTextChanged(string value) => Refresh();
     partial void OnVotingCheckedChanged(bool value) => Refresh();
