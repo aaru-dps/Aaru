@@ -117,7 +117,10 @@ Flux formats we can read
 ========================
 
 * A2R Disk Image 2.x
+* Catweasel flux file (CWF)
+* Catweasel raw captures (cw2dmk dumps)
 * DiscFerret (DFI)
+* FluxCopy / FLUXTEEN (FLX)
 * HxCStream
 * KryoFlux STREAM
 
@@ -184,6 +187,7 @@ Flux formats we can write to
 
 * A2R Disk Image 3.x
 * Aaru Format
+* FluxEngine flux file (reads every version, FL2 and the older SQLite ones; writes FL2)
 * SuperCardPro
 
 Bitstream formats we can write to
