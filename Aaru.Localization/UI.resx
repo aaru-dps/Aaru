@@ -7194,10 +7194,10 @@ Do you want to continue?</value>
         <value>[red]Decoding after dumping needs an [teal]AaruFormat[/] image: no other holds flux, bitstreams and sectors at once. Dump to another format and use [aqua]image decode[/] afterwards.[/]</value>
     </data>
     <data name="Dump_decode_bitstreams_help" xml:space="preserve">
-        <value>Floppy dumping only: after dumping, decode the flux into bitstreams in the same image (AaruFormat only).</value>
+        <value>Floppy dumping only: after dumping, decode the flux into bitstreams in the same image (AaruFormat only). Decoded by default; set it to false not to.</value>
     </data>
     <data name="Dump_decode_sectors_help" xml:space="preserve">
-        <value>Floppy dumping only: after dumping, decode the flux into sectors in the same image (AaruFormat only).</value>
+        <value>Floppy dumping only: after dumping, decode the flux into sectors in the same image (AaruFormat only). Decoded by default; set it to false not to.</value>
     </data>
     <data name="Floppy_resume_file_not_of_a_floppy_dump_WithMarkup" xml:space="preserve">
         <value>[red]The resume file is not of a floppy dump: not continuing.[/]</value>

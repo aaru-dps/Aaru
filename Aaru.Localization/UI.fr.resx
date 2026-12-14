@@ -7194,10 +7194,10 @@ Voulez-vous continuer ?</value>
         <value>[red]Décoder après la copie nécessite une image [teal]AaruFormat[/] : aucune autre ne contient flux, bitstreams et secteurs à la fois. Copiez dans un autre format et utilisez [aqua]image decode[/] ensuite.[/]</value>
     </data>
     <data name="Dump_decode_bitstreams_help" xml:space="preserve">
-        <value>Copie de disquettes uniquement : après la copie, décoder le flux en bitstreams dans la même image (AaruFormat uniquement).</value>
+        <value>Copie de disquettes uniquement : après la copie, décoder le flux en bitstreams dans la même image (AaruFormat uniquement). Décodé par défaut ; donnez false pour ne pas le faire.</value>
     </data>
     <data name="Dump_decode_sectors_help" xml:space="preserve">
-        <value>Copie de disquettes uniquement : après la copie, décoder le flux en secteurs dans la même image (AaruFormat uniquement).</value>
+        <value>Copie de disquettes uniquement : après la copie, décoder le flux en secteurs dans la même image (AaruFormat uniquement). Décodé par défaut ; donnez false pour ne pas le faire.</value>
     </data>
     <data name="Floppy_resume_file_not_of_a_floppy_dump_WithMarkup" xml:space="preserve">
         <value>[red]Le fichier de reprise n'est pas celui d'une copie de disquette : pas de poursuite.[/]</value>

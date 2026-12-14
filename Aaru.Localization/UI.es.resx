@@ -7107,10 +7107,10 @@ Probadores:
         <value>[red]Decodificar tras volcar requiere una imagen [teal]AaruFormat[/]: ninguna otra contiene flujo, bitstreams y sectores a la vez. Vuelque a otro formato y use [aqua]image decode[/] después.[/]</value>
     </data>
     <data name="Dump_decode_bitstreams_help" xml:space="preserve">
-        <value>Solo volcado de disquetes: tras volcar, decodificar el flujo en bitstreams en la misma imagen (solo AaruFormat).</value>
+        <value>Solo volcado de disquetes: tras volcar, decodificar el flujo en bitstreams en la misma imagen (solo AaruFormat). Se decodifica por defecto; indique false para no hacerlo.</value>
     </data>
     <data name="Dump_decode_sectors_help" xml:space="preserve">
-        <value>Solo volcado de disquetes: tras volcar, decodificar el flujo en sectores en la misma imagen (solo AaruFormat).</value>
+        <value>Solo volcado de disquetes: tras volcar, decodificar el flujo en sectores en la misma imagen (solo AaruFormat). Se decodifica por defecto; indique false para no hacerlo.</value>
     </data>
     <data name="Floppy_resume_file_not_of_a_floppy_dump_WithMarkup" xml:space="preserve">
         <value>[red]El archivo de reanudación no es de un volcado de disquete: no se continúa.[/]</value>

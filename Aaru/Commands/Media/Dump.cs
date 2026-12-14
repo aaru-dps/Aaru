@@ -1055,15 +1055,12 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
             return (int)ErrorNumber.InvalidArgument;
         }
 
-        // Decoding goes into the same image, and only AaruFormat holds flux, bitstreams and sectors at once
-        bool decode = settings.DecodeBitstreams || settings.DecodeSectors;
-
-        if(decode && outputFormat is not AaruFormat)
-        {
-            AaruLogging.Error(UI.Dump_decode_needs_AaruFormat_WithMarkup);
-
-            return (int)ErrorNumber.InvalidArgument;
-        }
+        // Decoding goes into the same image, and only AaruFormat holds flux, bitstreams and sectors at once: to it,
+        // both are decoded unless the user turns them off; other formats keep the flux only
+        bool aaruFormat = outputFormat is AaruFormat;
+        bool bitstreams = aaruFormat && settings.DecodeBitstreams;
+        bool sectors    = aaruFormat && settings.DecodeSectors;
+        bool decode     = bitstreams || sectors;
 
         if(decode && settings.RiskThreshold is <= 0 or >= 1)
         {
@@ -1157,8 +1154,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                                                      (ushort)settings.Revolutions,
                                                                      (ushort)settings.Tries,
                                                                      settings.LastTrack < 0,
-                                                                     settings.DecodeBitstreams,
-                                                                     settings.DecodeSectors,
+                                                                     bitstreams,
+                                                                     sectors,
                                                                      recovery,
                                                                      settings.Step,
                                                                      settings.Density,
@@ -1509,11 +1506,11 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         [CommandOption("--drive-type")]
         public string DriveType { get; init; }
         [LocalizedDescription(nameof(UI.Dump_decode_bitstreams_help))]
-        [DefaultValue(false)]
+        [DefaultValue(true)]
         [CommandOption("--decode-bitstreams")]
         public bool DecodeBitstreams { get; init; }
         [LocalizedDescription(nameof(UI.Dump_decode_sectors_help))]
-        [DefaultValue(false)]
+        [DefaultValue(true)]
         [CommandOption("--decode-sectors")]
         public bool DecodeSectors { get; init; }
         [LocalizedDescription(nameof(UI.Decode_reconstruct_help))]

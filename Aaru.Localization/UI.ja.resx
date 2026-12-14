@@ -7184,10 +7184,10 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
         <value>[red]ダンプ後のデコードには [teal]AaruFormat[/] イメージが必要です: フラックス、ビットストリーム、セクターを同時に保持できる形式は他にありません。別の形式にダンプし、後で [aqua]image decode[/] を使用してください。[/]</value>
     </data>
     <data name="Dump_decode_bitstreams_help" xml:space="preserve">
-        <value>フロッピーのダンプ専用: ダンプ後、フラックスを同じイメージ内でビットストリームにデコードします (AaruFormat のみ)。</value>
+        <value>フロッピーのダンプ専用: ダンプ後、フラックスを同じイメージ内でビットストリームにデコードします (AaruFormat のみ)。 既定でデコードします。しない場合は false を指定してください。</value>
     </data>
     <data name="Dump_decode_sectors_help" xml:space="preserve">
-        <value>フロッピーのダンプ専用: ダンプ後、フラックスを同じイメージ内でセクターにデコードします (AaruFormat のみ)。</value>
+        <value>フロッピーのダンプ専用: ダンプ後、フラックスを同じイメージ内でセクターにデコードします (AaruFormat のみ)。 既定でデコードします。しない場合は false を指定してください。</value>
     </data>
     <data name="Floppy_resume_file_not_of_a_floppy_dump_WithMarkup" xml:space="preserve">
         <value>[red]再開ファイルはフロッピーのダンプのものではありません: 続行しません。[/]</value>

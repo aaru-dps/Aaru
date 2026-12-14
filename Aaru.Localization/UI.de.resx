@@ -7192,10 +7192,10 @@ Möchten Sie fortfahren?</value>
         <value>[red]Dekodieren nach dem Sichern erfordert ein [teal]AaruFormat[/]-Abbild: Kein anderes enthält Fluss, Bitstreams und Sektoren zugleich. Sichern Sie in ein anderes Format und verwenden Sie danach [aqua]image decode[/].[/]</value>
     </data>
     <data name="Dump_decode_bitstreams_help" xml:space="preserve">
-        <value>Nur Diskettenabbild: Nach dem Sichern den Fluss im selben Abbild in Bitstreams dekodieren (nur AaruFormat).</value>
+        <value>Nur Diskettenabbild: Nach dem Sichern den Fluss im selben Abbild in Bitstreams dekodieren (nur AaruFormat). Standardmäßig dekodiert; mit false abschalten.</value>
     </data>
     <data name="Dump_decode_sectors_help" xml:space="preserve">
-        <value>Nur Diskettenabbild: Nach dem Sichern den Fluss im selben Abbild in Sektoren dekodieren (nur AaruFormat).</value>
+        <value>Nur Diskettenabbild: Nach dem Sichern den Fluss im selben Abbild in Sektoren dekodieren (nur AaruFormat). Standardmäßig dekodiert; mit false abschalten.</value>
     </data>
     <data name="Floppy_resume_file_not_of_a_floppy_dump_WithMarkup" xml:space="preserve">
         <value>[red]Die Fortsetzungsdatei gehört nicht zu einem Diskettenabbild: keine Fortsetzung.[/]</value>
