@@ -192,6 +192,14 @@ Flux formats we can write to
 * FluxEngine flux file (reads every version, FL2 and the older SQLite ones; writes FL2)
 * SuperCardPro
 
+Floppy image formats we can write to with their physical layout
+===============================================================
+
+These also give the tracks of the floppy, each one's sectors in physical order with their ID fields as recorded, and
+the sectors that do not fit the standard geometry.
+
+* TRS-80 DMK (David Keil's emulator, cw2dmk)
+
 Bitstream formats we can write to
 =================================
 
