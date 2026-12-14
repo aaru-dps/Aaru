@@ -33,9 +33,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
+using Aaru.Flux;
 using Aaru.Helpers;
 using Aaru.Logging;
 
@@ -43,37 +45,43 @@ namespace Aaru.Images;
 
 public sealed partial class DiscFerret
 {
+#region IFluxImage Members
+
     /// <inheritdoc />
     public ErrorNumber Open(IFilter imageFilter)
     {
-        var    magicB = new byte[4];
         Stream stream = imageFilter.GetDataForkStream();
+
+        if(stream.Length < 4) return ErrorNumber.InvalidArgument;
+
+        stream.Position = 0;
+        byte[] magicB = new byte[4];
         stream.EnsureRead(magicB, 0, 4);
-        var magic = BitConverter.ToUInt32(magicB, 0);
+        uint magic = BitConverter.ToUInt32(magicB, 0);
 
         if(magic != DFI_MAGIC && magic != DFI_MAGIC2) return ErrorNumber.InvalidArgument;
 
-        TrackOffsets = new SortedDictionary<int, long>();
-        TrackLengths = new SortedDictionary<int, long>();
-        int    t            = -1;
-        ushort lastCylinder = 0, lastHead = 0;
-        long   offset       = 0;
+        _newStyle            = magic == DFI_MAGIC2;
+        _captures            = [];
+        _imageInfo.Cylinders = 0;
+        _imageInfo.Heads     = 0;
 
-        while(stream.Position < stream.Length)
+        byte[] blk = new byte[BLOCK_HEADER_SIZE];
+
+        while(stream.Position + BLOCK_HEADER_SIZE <= stream.Length)
         {
             long thisOffset = stream.Position;
 
-            var blk = new byte[Marshal.SizeOf<BlockHeader>()];
-            stream.EnsureRead(blk, 0, Marshal.SizeOf<BlockHeader>());
+            stream.EnsureRead(blk, 0, BLOCK_HEADER_SIZE);
             BlockHeader blockHeader = Marshal.ByteArrayToStructureBigEndian<BlockHeader>(blk);
 
-            AaruLogging.Debug(MODULE_NAME, "block@{0}.cylinder = {1}", thisOffset, blockHeader.cylinder);
-
-            AaruLogging.Debug(MODULE_NAME, "block@{0}.head = {1}", thisOffset, blockHeader.head);
-
-            AaruLogging.Debug(MODULE_NAME, "block@{0}.sector = {1}", thisOffset, blockHeader.sector);
-
-            AaruLogging.Debug(MODULE_NAME, "block@{0}.length = {1}", thisOffset, blockHeader.length);
+            AaruLogging.Debug(MODULE_NAME,
+                              "block@{0}: cylinder = {1}, head = {2}, sector = {3}, length = {4}",
+                              thisOffset,
+                              blockHeader.cylinder,
+                              blockHeader.head,
+                              blockHeader.sector,
+                              blockHeader.length);
 
             if(stream.Position + blockHeader.length > stream.Length)
             {
@@ -82,76 +90,224 @@ public sealed partial class DiscFerret
                 break;
             }
 
-            stream.Position += blockHeader.length;
+            byte[] samples = new byte[blockHeader.length];
+            stream.EnsureRead(samples, 0, samples.Length);
 
-            if(blockHeader.cylinder > 0 && blockHeader.cylinder > lastCylinder)
+            List<ulong> indexPositions = [];
+            ulong       ticks          = DecodeSamples(samples, _newStyle, null, indexPositions);
+
+            _captures.Add(new Capture
             {
-                lastCylinder = blockHeader.cylinder;
-                lastHead     = 0;
-                t++;
-                TrackOffsets.Add(t, offset);
-                TrackLengths.Add(t, thisOffset - offset);
-                offset = thisOffset;
-            }
-            else if(blockHeader.head > 0 && blockHeader.head > lastHead)
-            {
-                lastHead = blockHeader.head;
-                t++;
-                TrackOffsets.Add(t, offset);
-                TrackLengths.Add(t, thisOffset - offset);
-                offset = thisOffset;
-            }
+                Cylinder     = blockHeader.cylinder,
+                Head         = blockHeader.head,
+                Sector       = blockHeader.sector,
+                CaptureIndex = (uint)_captures.Count(c => c.Cylinder == blockHeader.cylinder &&
+                                                          c.Head     == blockHeader.head),
+                DataOffset           = thisOffset + BLOCK_HEADER_SIZE,
+                DataLength           = blockHeader.length,
+                Ticks                = ticks,
+                StoredIndexPositions = indexPositions.ToArray()
+            });
 
-            if(blockHeader.cylinder > _imageInfo.Cylinders) _imageInfo.Cylinders = blockHeader.cylinder;
+            if(blockHeader.cylinder + 1u > _imageInfo.Cylinders) _imageInfo.Cylinders = blockHeader.cylinder + 1u;
 
-            if(blockHeader.head > _imageInfo.Heads) _imageInfo.Heads = blockHeader.head;
+            if(blockHeader.head + 1u > _imageInfo.Heads) _imageInfo.Heads = blockHeader.head + 1u;
         }
 
-        // Close the final track
-        if(offset < stream.Length)
+        if(_captures.Count == 0) return ErrorNumber.NoData;
+
+        double period = RevolutionPeriod(_captures);
+
+        SampleClock = ForcedSampleClock > 0 ? ForcedSampleClock : InferSampleClock(period);
+        _resolution = PICOSECONDS_PER_SECOND / SampleClock;
+
+        AaruLogging.Debug(MODULE_NAME,
+                          "Revolution period = {0} ticks, sample clock = {1} Hz{2}, {3:F1} rpm",
+                          period,
+                          SampleClock,
+                          ForcedSampleClock > 0 ? " (forced)" : " (inferred)",
+                          period > 0 ? 60.0 * SampleClock / period : 0);
+
+        foreach(Capture capture in _captures)
         {
-            t++;
-            TrackOffsets.Add(t, offset);
-            TrackLengths.Add(t, stream.Length - offset);
+            capture.IndexPositions = CaptureIndexPositions(capture, period);
+
+            AaruLogging.Debug(MODULE_NAME,
+                              "Capture {0} of cylinder {1}, head {2}: {3} ticks, {4} index pulses stored, {5} in all",
+                              capture.CaptureIndex,
+                              capture.Cylinder,
+                              capture.Head,
+                              capture.Ticks,
+                              capture.StoredIndexPositions.Length,
+                              capture.IndexPositions.Length);
         }
 
-        _imageInfo.Heads++;
-        _imageInfo.Cylinders++;
+        _imageStream = stream;
 
-        _imageInfo.Application        = "DiscFerret";
-        _imageInfo.ApplicationVersion = magic == DFI_MAGIC2 ? "2.0" : "1.0";
+        _imageInfo.Application          = "DiscFerret";
+        _imageInfo.ApplicationVersion   = _newStyle ? "2.0" : "1.0";
+        _imageInfo.Version              = _newStyle ? "2" : "1";
+        _imageInfo.CreationTime         = imageFilter.CreationTime;
+        _imageInfo.LastModificationTime = imageFilter.LastWriteTime;
+        _imageInfo.MetadataMediaType    = MetadataMediaType.BlockMedia;
 
-        AaruLogging.Error(Localization.Flux_decoding_is_not_yet_implemented);
+        return ErrorNumber.NoError;
+    }
 
-        return ErrorNumber.NotImplemented;
+    /// <summary>Finds a capture</summary>
+    Capture FindCapture(uint head, ushort track, byte subTrack, uint captureIndex) => subTrack != 0
+        ? null
+        : _captures?.Find(c => c.Head == head && c.Cylinder == track && c.CaptureIndex == captureIndex);
+
+    /// <inheritdoc />
+    public ErrorNumber CapturesLength(uint head, ushort track, byte subTrack, out uint length)
+    {
+        length = 0;
+
+        if(_captures == null) return ErrorNumber.NotOpened;
+
+        if(subTrack != 0) return ErrorNumber.OutOfRange;
+
+        length = (uint)_captures.Count(c => c.Head == head && c.Cylinder == track);
+
+        return ErrorNumber.NoError;
     }
 
     /// <inheritdoc />
-    public ErrorNumber CapturesLength(uint head, ushort track, byte subTrack, out uint length) => throw new NotImplementedException();
+    public ErrorNumber ReadFluxIndexResolution(uint      head, ushort track, byte subTrack, uint captureIndex,
+                                               out ulong resolution)
+    {
+        resolution = 0;
+
+        if(_captures == null) return ErrorNumber.NotOpened;
+
+        if(FindCapture(head, track, subTrack, captureIndex) is null) return ErrorNumber.OutOfRange;
+
+        resolution = _resolution;
+
+        return ErrorNumber.NoError;
+    }
 
     /// <inheritdoc />
-    public ErrorNumber ReadFluxIndexResolution(uint head, ushort track, byte subTrack, uint captureIndex, out ulong resolution) => throw new NotImplementedException();
+    public ErrorNumber ReadFluxDataResolution(uint      head, ushort track, byte subTrack, uint captureIndex,
+                                              out ulong resolution) =>
+        ReadFluxIndexResolution(head, track, subTrack, captureIndex, out resolution);
 
     /// <inheritdoc />
-    public ErrorNumber ReadFluxDataResolution(uint head, ushort track, byte subTrack, uint captureIndex, out ulong resolution) => throw new NotImplementedException();
+    public ErrorNumber ReadFluxResolution(uint      head,            ushort    track, byte subTrack, uint captureIndex,
+                                          out ulong indexResolution, out ulong dataResolution)
+    {
+        ErrorNumber errno = ReadFluxIndexResolution(head, track, subTrack, captureIndex, out indexResolution);
+        dataResolution = indexResolution;
+
+        return errno;
+    }
 
     /// <inheritdoc />
-    public ErrorNumber ReadFluxResolution(uint      head, ushort track, byte subTrack, uint captureIndex, out ulong indexResolution,
-                                          out ulong dataResolution) => throw new NotImplementedException();
+    public ErrorNumber ReadFluxCapture(uint       head,            ushort    track, byte subTrack, uint captureIndex,
+                                       out ulong  indexResolution, out ulong dataResolution, out byte[] indexBuffer,
+                                       out byte[] dataBuffer)
+    {
+        indexBuffer = dataBuffer = null;
+
+        ErrorNumber errno =
+            ReadFluxResolution(head, track, subTrack, captureIndex, out indexResolution, out dataResolution);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        errno = ReadFluxDataCapture(head, track, subTrack, captureIndex, out dataBuffer);
+
+        return errno != ErrorNumber.NoError
+                   ? errno
+                   : ReadFluxIndexCapture(head, track, subTrack, captureIndex, out indexBuffer);
+    }
 
     /// <inheritdoc />
-    public ErrorNumber ReadFluxCapture(uint      head,           ushort     track,       byte       subTrack, uint captureIndex, out ulong indexResolution,
-                                       out ulong dataResolution, out byte[] indexBuffer, out byte[] dataBuffer) => throw new NotImplementedException();
+    public ErrorNumber ReadFluxIndexCapture(uint       head, ushort track, byte subTrack, uint captureIndex,
+                                            out byte[] buffer)
+    {
+        buffer = null;
+
+        if(_captures == null) return ErrorNumber.NotOpened;
+
+        Capture capture = FindCapture(head, track, subTrack, captureIndex);
+
+        if(capture is null) return ErrorNumber.OutOfRange;
+
+        List<uint> deltas   = new(capture.IndexPositions.Length);
+        ulong      previous = 0;
+
+        foreach(ulong position in capture.IndexPositions)
+        {
+            deltas.Add((uint)(position - previous));
+            previous = position;
+        }
+
+        buffer = FluxCodec.Encode(deltas);
+
+        return ErrorNumber.NoError;
+    }
 
     /// <inheritdoc />
-    public ErrorNumber ReadFluxIndexCapture(uint head, ushort track, byte subTrack, uint captureIndex, out byte[] buffer) => throw new NotImplementedException();
+    public ErrorNumber ReadFluxDataCapture(uint head, ushort track, byte subTrack, uint captureIndex, out byte[] buffer)
+    {
+        buffer = null;
+
+        if(_captures == null) return ErrorNumber.NotOpened;
+
+        Capture capture = FindCapture(head, track, subTrack, captureIndex);
+
+        if(capture is null) return ErrorNumber.OutOfRange;
+
+        byte[] samples = new byte[capture.DataLength];
+
+        lock(_streamLock)
+        {
+            _imageStream.Position = capture.DataOffset;
+            _imageStream.EnsureRead(samples, 0, samples.Length);
+        }
+
+        List<uint> flux = new(samples.Length);
+        DecodeSamples(samples, _newStyle, flux, null);
+
+        buffer = FluxCodec.Encode(flux);
+
+        return ErrorNumber.NoError;
+    }
 
     /// <inheritdoc />
-    public ErrorNumber ReadFluxDataCapture(uint head, ushort track, byte subTrack, uint captureIndex, out byte[] buffer) => throw new NotImplementedException();
+    public ErrorNumber SubTrackLength(uint head, ushort track, out byte length)
+    {
+        length = 0;
+
+        if(_captures == null) return ErrorNumber.NotOpened;
+
+        if(!_captures.Any(c => c.Head == head && c.Cylinder == track)) return ErrorNumber.OutOfRange;
+
+        length = 1;
+
+        return ErrorNumber.NoError;
+    }
 
     /// <inheritdoc />
-    public ErrorNumber SubTrackLength(uint head, ushort track, out byte length) => throw new NotImplementedException();
+    public ErrorNumber GetAllFluxCaptures(out List<FluxCapture> captures)
+    {
+        captures = [];
 
-    /// <inheritdoc />
-    public ErrorNumber GetAllFluxCaptures(out List<FluxCapture> captures) => throw new NotImplementedException();
+        if(_captures == null) return ErrorNumber.NotOpened;
+
+        captures.AddRange(_captures.Select(c => new FluxCapture
+        {
+            Head            = c.Head,
+            Track           = c.Cylinder,
+            SubTrack        = 0,
+            CaptureIndex    = c.CaptureIndex,
+            IndexResolution = _resolution,
+            DataResolution  = _resolution
+        }));
+
+        return ErrorNumber.NoError;
+    }
+
+#endregion
 }
