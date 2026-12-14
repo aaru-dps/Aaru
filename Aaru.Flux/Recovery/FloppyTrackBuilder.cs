@@ -142,6 +142,9 @@ public static class FloppyTrackBuilder
             if(sectors[i].tags is { Count: > 0 }) tags[(uint)i] = sectors[i].tags;
         }
 
+        // A bit is two cells in FM and MFM, whose cell is a half bit, and one in GCR
+        int cellsPerBit = decoder?.Code.Family == EncodingFamily.Gcr ? 1 : 2;
+
         FloppyTrackFlags flags = result.Signal.Content == TrackContent.NoRecordedData
                                      ? FloppyTrackFlags.Unformatted
                                      : FloppyTrackFlags.None;
@@ -154,7 +157,7 @@ public static class FloppyTrackBuilder
             Encoding     = encoding,
             Flags        = flags,
             SectorCount  = (ushort)infos.Length,
-            DataRateKbps = result.CellTime > 0 ? NominalDataRate(1e6 / (2 * result.CellTime)) : (ushort)0,
+            DataRateKbps = result.CellTime > 0 ? NominalDataRate(1e6 / (cellsPerBit * result.CellTime)) : (ushort)0,
             Rpm          = turn > 0 ? NominalRpm(60e9 / turn) : (ushort)0
         };
 
