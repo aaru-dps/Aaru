@@ -37,14 +37,18 @@
 // ****************************************************************************/
 
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
 namespace Aaru.Images;
 
-/// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IFloppyImage" />
-/// <summary>Implements reading of the PCE emulator's older sector images (PFDC), versions 0, 1, 2 and 4</summary>
+/// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IWritableFloppyImage" />
+/// <summary>
+///     Implements reading of the PCE emulator's older sector images (PFDC), versions 0, 1, 2 and 4, and writing of
+///     version 4
+/// </summary>
 /// <remarks>
 ///     Versions 0 and 1 are a header and a list of sectors, each with its physical cylinder and head, ID field,
 ///     size, encoding, data rate and flags, and its data. Version 2 makes them chunks with a 16-bit ID and size, adds
@@ -52,11 +56,14 @@ namespace Aaru.Images;
 ///     physical order; an alternate one is another reading of the sector before.
 /// </remarks>
 [SuppressMessage("ReSharper", "UnusedType.Global")]
-public sealed partial class PFDC : IFloppyImage, ITwinSectorsImage
+public sealed partial class PFDC : IWritableFloppyImage, ITwinSectorsImage
 {
-    const string MODULE_NAME = "PFDC plugin";
-    ImageInfo    _imageInfo;
-    FloppyLayout _layout;
+    const string    MODULE_NAME = "PFDC plugin";
+    ImageInfo       _imageInfo;
+    FloppyLayout    _layout;
+    /// <summary>What is given to write, written when the image is closed</summary>
+    PceFloppyWriter _writer;
+    FileStream      _writingStream;
 
     public PFDC() => _imageInfo = new ImageInfo
     {
