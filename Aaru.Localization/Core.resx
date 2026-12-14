@@ -4127,6 +4127,12 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Density line: [green]{0}[/], as asked.[/]</value>
     </data>
+    <data name="Density_line_0_as_when_dump_started_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Density line: [green]{0}[/], as when the dump started.[/]</value>
+    </data>
+    <data name="Dumping_one_side_as_when_dump_started_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Dumping one side, as when the dump started.[/]</value>
+    </data>
     <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
         <value>[olive]Track [teal]{0}[/] of head [teal]{1}[/] reads worse than the tracks before it: the density line is probed again on it.[/]</value>
     </data>

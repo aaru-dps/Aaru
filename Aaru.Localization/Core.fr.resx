@@ -4127,6 +4127,12 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Ligne de densité : [green]{0}[/], comme demandé.[/]</value>
     </data>
+    <data name="Density_line_0_as_when_dump_started_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : [green]{0}[/], comme au début de la copie.[/]</value>
+    </data>
+    <data name="Dumping_one_side_as_when_dump_started_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Copie d'une seule face, comme au début de la copie.[/]</value>
+    </data>
     <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
         <value>[olive]La piste [teal]{0}[/] de la tête [teal]{1}[/] se lit moins bien que les précédentes : la ligne de densité y est sondée à nouveau.[/]</value>
     </data>

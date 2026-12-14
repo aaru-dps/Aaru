@@ -8111,6 +8111,18 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Density_line_0_as_when_dump_started_WithMarkup {
+            get {
+                return ResourceManager.GetString("Density_line_0_as_when_dump_started_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Dumping_one_side_as_when_dump_started_WithMarkup {
+            get {
+                return ResourceManager.GetString("Dumping_one_side_as_when_dump_started_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup {
             get {
                 return ResourceManager.GetString("Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup", resourceCulture);

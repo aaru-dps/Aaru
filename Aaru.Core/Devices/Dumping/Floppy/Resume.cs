@@ -168,6 +168,22 @@ partial class Dump
 
         _probed = sample;
 
+        // What the probe told when the dump started, told again: measured now where it can be, else as it was found
+        TellWriteProtection();
+        TellRotation(sample.Rpm);
+
+        string line = _densityHigh ? Localization.Core.Density_high : Localization.Core.Density_low;
+
+        UpdateStatus?.Invoke(string.Format(Localization.Core.Density_line_0_as_when_dump_started_WithMarkup, line));
+
+        TellRecording(sample);
+
+        UpdateStatus?.Invoke(_heads > 1
+                                 ? Localization.Core.Recorded_on_both_sides_WithMarkup
+                                 : Localization.Core.Dumping_one_side_as_when_dump_started_WithMarkup);
+
+        if(_doubleStepped) UpdateStatus?.Invoke(Localization.Core.Disk_recorded_on_every_other_track_WithMarkup);
+
         UpdateStatus?.Invoke(string.Format(Localization.Core.Floppy_resuming_at_track_0_of_head_1_2_dumped_WithMarkup,
                                            last.Track, last.Head, _floppyDumped.Count));
 

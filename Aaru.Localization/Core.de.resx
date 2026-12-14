@@ -4127,6 +4127,12 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Dichteleitung: [green]{0}[/], wie verlangt.[/]</value>
     </data>
+    <data name="Density_line_0_as_when_dump_started_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Dichteleitung: [green]{0}[/], wie zu Beginn der Sicherung.[/]</value>
+    </data>
+    <data name="Dumping_one_side_as_when_dump_started_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sichere eine Seite, wie zu Beginn der Sicherung.[/]</value>
+    </data>
     <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
         <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/] liest sich schlechter als die vorherigen: Die Dichteleitung wird auf ihr erneut geprüft.[/]</value>
     </data>

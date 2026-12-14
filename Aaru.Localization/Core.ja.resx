@@ -4127,6 +4127,12 @@
     <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]密度線: [green]{0}[/] (指定どおり)。[/]</value>
     </data>
+    <data name="Density_line_0_as_when_dump_started_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]密度ライン: [green]{0}[/]、ダンプ開始時と同じです。[/]</value>
+    </data>
+    <data name="Dumping_one_side_as_when_dump_started_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ダンプ開始時と同じく片面をダンプします。[/]</value>
+    </data>
     <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
         <value>[olive]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] は前のトラックより読み取りが悪いため、このトラックで密度線を再度調べます。[/]</value>
     </data>

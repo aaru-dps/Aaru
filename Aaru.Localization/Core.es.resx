@@ -3968,6 +3968,12 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Línea de densidad: [green]{0}[/], como se pidió.[/]</value>
     </data>
+    <data name="Density_line_0_as_when_dump_started_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Línea de densidad: [green]{0}[/], como cuando empezó el volcado.[/]</value>
+    </data>
+    <data name="Dumping_one_side_as_when_dump_started_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Volcando una cara, como cuando empezó el volcado.[/]</value>
+    </data>
     <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
         <value>[olive]La pista [teal]{0}[/] de la cabeza [teal]{1}[/] se lee peor que las anteriores: se vuelve a sondear la línea de densidad en ella.[/]</value>
     </data>
