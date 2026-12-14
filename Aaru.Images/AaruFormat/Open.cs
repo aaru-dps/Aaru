@@ -1,10 +1,12 @@
 using System;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Structs;
 using Aaru.Helpers;
 using Aaru.Logging;
 using Marshal = System.Runtime.InteropServices.Marshal;
@@ -52,6 +54,14 @@ public sealed partial class AaruFormat
         _imageInfo.SectorSize           = imageInfo.SectorSize;
         _imageInfo.Sectors              = imageInfo.Sectors;
         _imageInfo.MetadataMediaType    = imageInfo.MetadataMediaType;
+
+        // A floppy's sectors are those of its user mappings, as the geometry is: overflow sectors, such as the stream
+        // sectors of 2MGUI or a copy protection's long sector, may be bigger
+        FloppyMapping largest = FloppyMappings.Where(static m => m.Region == FloppyMappingRegion.User).
+                                               OrderByDescending(static m => FloppyLayout.MappingSectors(m)).
+                                               FirstOrDefault();
+
+        if(largest.SectorSize > 0) _imageInfo.SectorSize = largest.SectorSize;
 
         nuint sizet_length = 0;
 
