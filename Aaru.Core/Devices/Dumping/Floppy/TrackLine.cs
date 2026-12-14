@@ -132,9 +132,27 @@ static class FloppyTrackLine
                    : string.Format(Localization.Core.Floppy_encoding_0_density_1_WithMarkup, name, density);
     }
 
-    /// <summary>The sectors read right of those seen, and those weak, longer than the track or not read</summary>
-    /// <returns>Whether any could not be read</returns>
-    static bool Sectors(TrackRecoveryResult result, int reads, List<string> parts)
+    /// <summary>
+    ///     A track's sectors by address, each in one state only: read right first, then weak, then written over
+    /// </summary>
+    /// <param name="Read">Read right</param>
+    /// <param name="Weak">Weak, not read right</param>
+    /// <param name="Overwritten">Longer than the track or written over, neither read right nor weak</param>
+    /// <param name="Unread">Not read, the rest</param>
+    internal readonly record struct TrackSectors(
+        HashSet<string> Read,
+        HashSet<string> Weak,
+        HashSet<string> Overwritten,
+        string[]        Unread)
+    {
+        /// <summary>Every sector seen on the track</summary>
+        public int Seen => Read.Union(Weak).Union(Overwritten).Union(Unread).Count();
+    }
+
+    /// <summary>Sorts a track's sectors by how they read</summary>
+    /// <param name="result">What its reads recovered</param>
+    /// <returns>Its sectors, by address</returns>
+    internal static TrackSectors Count(TrackRecoveryResult result)
     {
         // Keys are cylinder/head/sector/size#copy: a sector is its address, read right if any copy of it was
         static string Address(string key) => key[..key.LastIndexOf('#')];
@@ -148,7 +166,19 @@ static class FloppyTrackLine
                                 .Distinct()
                                 .ToArray();
 
-        int seen = read.Union(weak).Union(overwritten).Union(unread).Count();
+        return new TrackSectors(read, weak, overwritten, unread);
+    }
+
+    /// <summary>The sectors read right of those seen, and those weak, longer than the track or not read</summary>
+    /// <returns>Whether any could not be read</returns>
+    static bool Sectors(TrackRecoveryResult result, int reads, List<string> parts)
+    {
+        TrackSectors    sectors     = Count(result);
+        HashSet<string> read        = sectors.Read;
+        HashSet<string> weak        = sectors.Weak;
+        HashSet<string> overwritten = sectors.Overwritten;
+        string[]        unread      = sectors.Unread;
+        int             seen        = sectors.Seen;
 
         // Green when every sector read right, red when any did not
         parts.Add(string.Format(unread.Length == 0
