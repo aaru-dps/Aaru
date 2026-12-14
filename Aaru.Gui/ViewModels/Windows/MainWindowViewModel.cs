@@ -1364,7 +1364,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         if(_image is not {} imageModel) return;
 
-        var imageDecodeWindow = new ImageDecode();
+        ImageDecode imageDecodeWindow = new();
 
         imageDecodeWindow.DataContext = new ImageDecodeViewModel(imageModel.Image, imageModel.Path, imageDecodeWindow);
 

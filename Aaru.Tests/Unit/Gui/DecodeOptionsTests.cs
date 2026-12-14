@@ -221,7 +221,7 @@ public class DecodeOptionsTests
     [Test]
     public void OutputOptionsAreParsed()
     {
-        var options = new DecodeOptions { OutputOptions = "compress=true,deduplicate=false" };
+        DecodeOptions options = new() { OutputOptions = "compress=true,deduplicate=false" };
 
         options.ParseOutputOptions().Should().Contain("compress", "true").And.Contain("deduplicate", "false");
         new DecodeOptions().ParseOutputOptions().Should().BeEmpty();
