@@ -42,8 +42,9 @@ public static class FloppyDecoders
 {
     /// <summary>A new instance of every decoder, in the order they are tried on a track</summary>
     /// <returns>The decoders</returns>
-    public static IRecoverableDecoder[] All() => [
-        new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder(), new AppleGcr62Decoder(), new AppleGcr53Decoder(),
-        new SonyGcrDecoder()
+    public static IRecoverableDecoder[] All() =>
+    [
+        new AtariMfmDecoder(), new AtariFmDecoder(), new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder(),
+        new AppleGcr62Decoder(), new AppleGcr53Decoder(), new SonyGcrDecoder()
     ];
 }
