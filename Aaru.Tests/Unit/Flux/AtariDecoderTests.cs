@@ -160,6 +160,28 @@ public class AtariDecoderTests
         }
     }
 
+    /// <summary>
+    ///     A track of fewer than 18 sectors of 128 bytes, as the CP/M boot track of a Toshiba T-200, is not Atari's when
+    ///     its data does not show the inversion
+    /// </summary>
+    [Test]
+    public void Short_single_density_track_with_format_filler_is_not_atari()
+    {
+        (byte[] bits, uint length) = Track(false, Enumerable.Range(1, 16).ToArray(), 0, false, 0xE5);
+
+        new AtariFmDecoder().Decode(Info(false, length), bits, [0], null, out _, out _, out _)
+                            .Should()
+                            .Be(ErrorNumber.NoData);
+
+        new IbmFmDecoder().Decode(Info(false, length), bits, [0], null, out _, out FloppySectorInfo[] sectors,
+                                  out byte[] data)
+                          .Should()
+                          .Be(ErrorNumber.NoError);
+
+        sectors.Should().HaveCount(16);
+        data.AsSpan((int)sectors[4].Offset, 128).ToArray().Should().AllBeEquivalentTo((byte)0xE5);
+    }
+
     /// <summary>An 8" IBM 3740 track, 26 sectors of 128 bytes, is not Atari's: it is read as recorded</summary>
     [Test]
     public void Eight_inch_tracks_are_left_to_the_ibm_decoder()

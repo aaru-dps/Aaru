@@ -47,7 +47,11 @@ static class AtariLayout
     /// <summary>Highest cylinder of an Atari disk: 40 tracks, one side</summary>
     const int LAST_CYLINDER = 39;
 
-    /// <summary>Single density: 18 sectors of 128 bytes, FM</summary>
+    /// <summary>
+    ///     Single density: 18 sectors of 128 bytes, FM. A track with fewer is also a layout of other systems (the CP/M
+    ///     boot track of a Toshiba T-200 has 16 sectors of 128), so it is claimed only where the data shows the
+    ///     inversion, as <see cref="Inverted" /> tells; a whole track of 18 is Atari's whatever its data
+    /// </summary>
     public static bool Fm(IReadOnlyList<TrackSector> sectors)
     {
         List<TrackSector> good = sectors.Where(static s => s.IdValid).ToList();
@@ -55,7 +59,8 @@ static class AtariLayout
         return good.Count > 0                                                                  &&
                good.Select(static s => s.Sector).Distinct().Count() <= 18                      &&
                good.All(static s => s.Head == 0 && s.SizeCode == 0 && s.Sector is >= 1 and <= 18 &&
-                                    s.Cylinder <= LAST_CYLINDER);
+                                    s.Cylinder <= LAST_CYLINDER)                               &&
+               (good.Select(static s => s.Sector).Distinct().Count() == 18 || Inverted(good));
     }
 
     /// <summary>
