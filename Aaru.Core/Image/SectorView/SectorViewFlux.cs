@@ -48,6 +48,12 @@ public sealed class SectorViewDecoding
 
     /// <summary>By revolution, the capture it comes from and its number in it</summary>
     public List<(uint capture, uint revolution)> Origins { get; init; } = [];
+
+    /// <summary>
+    ///     The track as <c>image decode</c> would store it: its layout and data, for images that hold flux but no
+    ///     sectors
+    /// </summary>
+    public FloppyTrack Floppy { get; init; }
 }
 
 /// <summary>Decodes the flux of one track of an image, for the sector visualiser</summary>
@@ -140,7 +146,8 @@ public static class SectorViewFlux
         {
             Result        = result,
             PerRevolution = perRevolution,
-            Origins       = origins
+            Origins       = origins,
+            Floppy        = FloppyTrackBuilder.Build(result, head, track, subTrack, revolutions)
         };
     }
 
