@@ -49,6 +49,6 @@ public static class FloppyDecoders
         new AppleGcr53Decoder(), new SonyGcrDecoder(), new CommodoreGcrDecoder(), new VictorGcrDecoder(),
         new BrotherGcrDecoder(), new NorthStarFmDecoder(), new NorthStarMfmDecoder(), new MicropolisDecoder(),
         new TekdosDecoder(), new HeathH17Decoder(), new ZilogMczDecoder(), new TycomDecoder(),
-        new MembrainDecoder()
+        new MembrainDecoder(), new CenturionDecoder()
     ];
 }
