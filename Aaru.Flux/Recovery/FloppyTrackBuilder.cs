@@ -35,6 +35,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs;
+using Aaru.Flux.Decoders;
 
 namespace Aaru.Flux.Recovery;
 
@@ -91,7 +92,7 @@ public static class FloppyTrackBuilder
         foreach((string key, RecoveredField field) in result.Fields)
         {
             sectors.Add(Sector(key, field.Field, field.Bytes, SectorStatus.Dumped, FloppySectorFlags.None, null,
-                               decoder, field.Bytes.Length));
+                               decoder, field.Bytes.Length, head, track));
         }
 
         foreach((string key, WeakField weak) in result.Weak)
@@ -107,13 +108,13 @@ public static class FloppyTrackBuilder
 
             sectors.Add(Sector(key, weak.Field, weak.Bytes, SectorStatus.Errored,
                                FloppySectorFlags.DataCrcError | FloppySectorFlags.Weak, mask, decoder,
-                               weak.Bytes.Length));
+                               weak.Bytes.Length, head, track));
         }
 
         foreach((string key, UnrecoveredField data) in result.Unrecovered)
         {
             sectors.Add(Sector(key, data.Field, data.Bytes, SectorStatus.Errored, FloppySectorFlags.DataCrcError,
-                               null, decoder, data.OnMedium));
+                               null, decoder, data.OnMedium, head, track));
         }
 
         sectors.Sort(static (x, y) => x.at.CompareTo(y.at));
@@ -221,7 +222,7 @@ public static class FloppyTrackBuilder
     static (long at, long end, FloppySectorInfo info, byte[] data, byte[] weak,
         IReadOnlyDictionary<SectorTagType, byte[]> tags) Sector(string key,
         RecoverableField field, byte[] bytes, SectorStatus status, FloppySectorFlags flags, byte[] weak,
-        IRecoverableDecoder decoder, int onMedium)
+        IRecoverableDecoder decoder, int onMedium, uint physicalHead, ushort physicalTrack)
     {
         string[] address        = Address(key);
         (int offset, int size)  = Range(decoder, field, bytes);
@@ -246,8 +247,12 @@ public static class FloppyTrackBuilder
             BitOffset     = (uint)Math.Max(0, at),
             DataBitOffset = (uint)field.FirstCell,
             TwinIndex     = uint.Parse(key[(key.LastIndexOf('#') + 1)..]),
-            IdCylinder    = ushort.Parse(address[0]),
-            IdHead        = byte.Parse(address[1]),
+            IdCylinder    = ushort.Parse(address[0]) is var cylinder && cylinder == HardSectorDecoder.NO_CYLINDER
+                                ? physicalTrack
+                                : cylinder,
+            IdHead        = byte.Parse(address[1]) is var recorded && recorded == HardSectorDecoder.NO_HEAD
+                                ? (byte)physicalHead
+                                : recorded,
             IdSector      = ushort.Parse(address[2]),
             IdSizeCode    = byte.Parse(address[3]),
             Flags         = flags,
