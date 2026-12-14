@@ -475,6 +475,12 @@ public static class FloppyPlatformExtensions
 /// <summary>Helpers of <see cref="FloppyEncoding" /></summary>
 public static class FloppyEncodingExtensions
 {
+    /// <summary>Whether an encoding records the sector data inverted on the medium, as Atari 8-bit drives do</summary>
+    /// <param name="encoding">Floppy encoding</param>
+    /// <returns><c>true</c> if its tracks get the <see cref="FloppyTrackFlags.Inverted" /> flag</returns>
+    public static bool RecordsInverted(this FloppyEncoding encoding) =>
+        encoding is FloppyEncoding.AtariFm or FloppyEncoding.AtariMfm;
+
     /// <summary>Gets the coarse encoding <see cref="Geometry" /> keys its known geometries by</summary>
     /// <param name="encoding">Floppy encoding</param>
     /// <returns>The media encoding</returns>
