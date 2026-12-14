@@ -348,6 +348,34 @@ public class FloppyLayoutTests
     }
 
     [Test]
+    public void InfersTracksNumberedFromOne()
+    {
+        // Rule 1: a Commodore disk, 35 tracks of 17 sectors from 0, whose IDs number the tracks from 1
+        List<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks = [];
+
+        for(ushort track = 0; track < 35; track++)
+        {
+            ushort[] ids = Enumerable.Range(0, 17).Select(static r => (ushort)r).ToArray();
+
+            tracks.Add((new FloppyTrackInfo
+            {
+                Track = track
+            }, ids.Select(r => Sector((ushort)(track + 1), 0, r, 1)).ToArray(),
+                ids.Select(r => Pattern(256, (byte)(track + r))).ToArray()));
+        }
+
+        FloppyMapping[] mappings = FloppyMappingInference.Infer(tracks, out _, out _);
+
+        mappings.Should().HaveCount(1);
+        mappings[0].Flags.Should().Be(FloppyMappingFlags.IdCylinderFromOne);
+        mappings[0].FirstCylinder.Should().Be(0);
+        mappings[0].LastCylinder.Should().Be(34);
+        mappings[0].SectorsPerTrack.Should().Be(17);
+        mappings[0].FirstSectorId.Should().Be(0);
+        FloppyLayout.MappingIdCylinder(mappings[0], 4).Should().Be(5);
+    }
+
+    [Test]
     public void InfersZonesThroughTracksWithSectorsMissing()
     {
         // Rule 4: a CPC system disk (40 tracks of 9 sectors from 65) whose last track lacks its last sector

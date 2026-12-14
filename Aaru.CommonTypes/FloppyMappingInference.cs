@@ -211,7 +211,7 @@ public static class FloppyMappingInference
                                             t.head     <= zone.LastHead)
                              ? FloppyMappingFlags.AnyIdHead
                              : FloppyMappingFlags.None) |
-                        (offset > 0 ? FloppyMappingFlags.AnyIdCylinder : FloppyMappingFlags.None)
+                        CylinderFlags(offset)
             };
 
             mappings.Add(mapping);
@@ -300,9 +300,22 @@ public static class FloppyMappingInference
         return halves >= 2 && halves > sames;
     }
 
+    /// <summary>How the mappings check the ID cylinder, from the cylinder offset of the tracks</summary>
+    /// <param name="offset">Cylinders the tracks are past their IDs</param>
+    /// <returns>
+    ///     Not at all when the tracks are past their IDs, counted from 1 when one before them, else as recorded
+    /// </returns>
+    static FloppyMappingFlags CylinderFlags(int offset) => offset switch
+    {
+        > 0 => FloppyMappingFlags.AnyIdCylinder,
+        -1  => FloppyMappingFlags.IdCylinderFromOne,
+        _   => FloppyMappingFlags.None
+    };
+
     /// <summary>
     ///     Rule 1: how many cylinders past their ID cylinder most tracks are, as a disk imaged on a drive whose track 0
-    ///     was not the disk's gives; 0 when most tracks are where their IDs say
+    ///     was not the disk's gives; -1 when the IDs count the tracks from 1; 0 when most tracks are where their IDs
+    ///     say
     /// </summary>
     static int CylinderOffset(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
     {
@@ -320,7 +333,8 @@ public static class FloppyMappingInference
 
         IGrouping<int, int> common = offsets.GroupBy(static o => o).OrderByDescending(static g => g.Count()).First();
 
-        return common.Key > 0 && common.Count() * 2 > offsets.Length ? common.Key : 0;
+        // Systems that number their tracks from 1, as Commodore's, are one cylinder before their IDs
+        return (common.Key > 0 || common.Key == -1) && common.Count() * 2 > offsets.Length ? common.Key : 0;
     }
 
     /// <summary>
@@ -522,7 +536,7 @@ public static class FloppyMappingInference
             Order           = FloppyTrackOrder.Interleaved,
             SkewTable       = 1,
             Flags           = FloppyMappingFlags.Pieces |
-                              (offset > 0 ? FloppyMappingFlags.AnyIdCylinder : FloppyMappingFlags.None)
+                              CylinderFlags(offset)
         };
     }
 
