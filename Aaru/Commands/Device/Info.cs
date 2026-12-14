@@ -1401,52 +1401,61 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
 
             AnsiConsole.Write(table);
 
-            DriveProbe[] drives = [];
-
-            Core.Spectre.ProgressSingleSpinner(ctx =>
-            {
-                ctx.AddTask(UI.Looking_for_drives_on_board_WithMarkup).IsIndeterminate();
-                drives = Drives.Probe(connection, firmware.SampleFrequency);
-            });
-
-            Table drivesTable = new()
-            {
-                Title = new TableTitle(UI.Title_Drives)
-            };
-
-            drivesTable.AddColumn(UI.Title_Drive);
-            drivesTable.AddColumn("");
-            drivesTable.AddColumn(UI.Title_Rotation);
-            drivesTable.AddColumn(UI.Title_Disk);
-            drivesTable.Border(TableBorder.Rounded);
-
-            foreach(DriveProbe drive in drives)
-            {
-                drivesTable.AddRow(drive.Unit.ToString(),
-                                   drive.Answers ? UI.Drive_found : UI.No_drive,
-                                   !drive.Answers
-                                       ? ""
-                                       : drive.Rpm is {} rpm
-                                           ? string.Format(UI.Rpm_0, rpm)
-                                           : UI.No_index_pulses_no_disk,
-                                   drive.WriteProtected switch
-                                   {
-                                       true  => UI.Write_protected,
-                                       false => UI.Writable,
-                                       _     => ""
-                                   });
-            }
-
-            AnsiConsole.Write(drivesTable);
-
-            if(drives.Any(static d => d.Overflowed))
-                AaruLogging.Error(UI.Flux_overflowed_try_another_USB_port_WithMarkup);
+            ShowDrives(connection, firmware.SampleFrequency);
 
             // The board is left as it is found when plugged in, for other software and the next session
             if(maat) Maat.Release(connection);
         }
 
         return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Shows the drives a board has on each select line of a PC cable, and what they hold: nothing is written, and
+    ///     every drive is left stopped
+    /// </summary>
+    static void ShowDrives(Connection connection, uint sampleFrequency)
+    {
+        DriveProbe[] drives = [];
+
+        Core.Spectre.ProgressSingleSpinner(ctx =>
+        {
+            ctx.AddTask(UI.Looking_for_drives_on_board_WithMarkup).IsIndeterminate();
+            drives = Drives.Probe(connection, sampleFrequency);
+        });
+
+        Table drivesTable = new()
+        {
+            Title = new TableTitle(UI.Title_Drives)
+        };
+
+        drivesTable.AddColumn(UI.Title_Drive);
+        drivesTable.AddColumn("");
+        drivesTable.AddColumn(UI.Title_Rotation);
+        drivesTable.AddColumn(UI.Title_Disk);
+        drivesTable.Border(TableBorder.Rounded);
+
+        foreach(DriveProbe drive in drives)
+        {
+            drivesTable.AddRow(drive.Unit.ToString(),
+                               drive.Answers ? UI.Drive_found : UI.No_drive,
+                               !drive.Answers
+                                   ? ""
+                                   : drive.Rpm is {} rpm
+                                       ? string.Format(UI.Rpm_0, rpm)
+                                       : UI.No_index_pulses_no_disk,
+                               drive.WriteProtected switch
+                               {
+                                   true  => UI.Write_protected,
+                                   false => UI.Writable,
+                                   _     => ""
+                               });
+        }
+
+        AnsiConsole.Write(drivesTable);
+
+        if(drives.Any(static d => d.Overflowed))
+            AaruLogging.Error(UI.Flux_overflowed_try_another_USB_port_WithMarkup);
     }
 
 #region Nested type: Settings
