@@ -3703,4 +3703,10 @@
     <data name="HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it" xml:space="preserve">
     <value>トラック {0} ヘッド {1} は HFE バージョン 3 を必要としますが、以前に書き込まれたトラックが収まりません</value>
   </data>
+  <data name="IPF_Name" xml:space="preserve">
+    <value>SPS Interchangeable Preservation Format (IPF)</value>
+  </data>
+  <data name="IPF_release_0_revision_1" xml:space="preserve">
+    <value>SPS リリース {0}、リビジョン {1}</value>
+  </data>
 </root>

@@ -7416,5 +7416,21 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to SPS Interchangeable Preservation Format (IPF).
+        /// </summary>
+        internal static string IPF_Name {
+            get {
+                return ResourceManager.GetString("IPF_Name", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to SPS release {0}, revision {1}.
+        /// </summary>
+        internal static string IPF_release_0_revision_1 {
+            get {
+                return ResourceManager.GetString("IPF_release_0_revision_1", resourceCulture);
+            }
+        }
     }
 }
