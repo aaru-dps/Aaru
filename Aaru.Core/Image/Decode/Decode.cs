@@ -436,9 +436,10 @@ public sealed partial class Decode
 
         IRecoverableDecoder[] decoders = FluxDecoders();
 
-        ConcurrentDictionary<int, Decoded> decoded = [];
-        TrackRecoveryResult                first   = null;
-        int                                done    = 0;
+        ConcurrentDictionary<int, Decoded>             decoded = [];
+        ConcurrentDictionary<int, TrackRecoveryResult> results = [];
+        TrackRecoveryResult                            first   = null;
+        int                                            done    = 0;
 
         Decoded One(int g, TrackRecoveryResult previous, out TrackRecoveryResult result)
         {
@@ -474,6 +475,7 @@ public sealed partial class Decode
             Decoded decodedTrack = DecodeRevolutions(head, track, subTrack, revolutions, origins, decoders, _recovery,
                                                      previous, out result);
 
+            results[g] = result;
             Count(result);
             RaiseTrackDecoded(decodedTrack);
 
@@ -508,7 +510,17 @@ public sealed partial class Decode
 
         EndProgress?.Invoke();
 
-        return decoded.OrderBy(static d => d.Key).Select(static d => d.Value).ToList();
+        List<int> order = decoded.Keys.Order().ToList();
+
+        // Single reads of sectors that the reads of the neighbouring tracks contradict are not taken
+        List<DecodedFluxTrack> recovered = order.Select(g => new DecodedFluxTrack(decoded[g].Head, decoded[g].Track,
+                                                                                  decoded[g].SubTrack,
+                                                                                  decoded[g].Floppy, results[g]))
+                                                .ToList();
+
+        FloppyTrack[] checkedTracks = NeighbourReads.Check(recovered);
+
+        return order.Select((g, i) => decoded[g] with { Floppy = checkedTracks[i] }).ToList();
     }
 
     /// <summary>The decoders the recovery engine tries on a track's flux</summary>
