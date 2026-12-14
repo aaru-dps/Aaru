@@ -93,8 +93,9 @@ public static partial class DiscViewBuilder
     const double DEFAULT_RPM = 300;
 
     /// <summary>
-    ///     Builds the view of an image: from its floppy track layouts if it has any, else from its flux captures or
-    ///     bitstreams, decoded in memory as <c>image decode</c> does
+    ///     Builds the view of an image: from its floppy track layouts if it has any, else from its bitstreams decoded
+    ///     in memory if it has any, never from its flux when it has bitstreams; else from its flux captures, decoded in
+    ///     memory as <c>image decode</c> does
     /// </summary>
     /// <param name="image">The image</param>
     /// <param name="recovery">Switches of the recovery engine to decode flux with, <c>null</c> for the defaults</param>
@@ -105,9 +106,29 @@ public static partial class DiscViewBuilder
 
         if(image is not (IFluxImage or IBitstreamImage)) return null;
 
-        List<DecodedTrack> decoded = new Decode(image, recovery).DecodeTracks();
+        Decode decode = new(image, recovery);
 
-        return FromDecoded(decoded);
+        return FromDecoded(HasBitstreams(image) ? decode.DecodeBitstreamTracks() : decode.DecodeTracks());
+    }
+
+    /// <summary>Whether an image holds bitstreams: an image may be able to and hold none</summary>
+    /// <param name="image">The image</param>
+    /// <returns><c>true</c> if it holds any</returns>
+    public static bool HasBitstreams(IBaseImage image)
+    {
+        return image is IBitstreamImage bitstreams                                                   &&
+               bitstreams.GetAllBitstreams(out List<BitstreamInfo> infos) == ErrorNumber.NoError &&
+               infos is { Count: > 0 };
+    }
+
+    /// <summary>Whether an image holds flux captures: an image may be able to and hold none</summary>
+    /// <param name="image">The image</param>
+    /// <returns><c>true</c> if it holds any</returns>
+    public static bool HasFlux(IBaseImage image)
+    {
+        return image is IFluxImage flux                                                         &&
+               flux.GetAllFluxCaptures(out List<FluxCapture> captures) == ErrorNumber.NoError &&
+               captures is { Count: > 0 };
     }
 
     /// <summary>
