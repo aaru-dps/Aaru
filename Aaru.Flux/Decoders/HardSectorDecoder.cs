@@ -45,7 +45,8 @@ namespace Aaru.Flux.Decoders;
 ///     a one, then the sector's bytes and a check. The holes number the sectors where the sector has no address of its
 ///     own (North Star), and tell where to look for the sync: the first one after a hole is the sector's, whatever its
 ///     data holds. Without the holes, as in an image that did not store them, the syncs are taken in order and only
-///     those whose check passes are read, as any run of zeros followed by a one would be one.
+///     those whose check passes are read, as any run of zeros followed by a one would be one, and so is a track with
+///     holes none of whose sectors check.
 /// </summary>
 public abstract class HardSectorDecoder : IRecoverableDecoder
 {
@@ -172,7 +173,9 @@ public abstract class HardSectorDecoder : IRecoverableDecoder
                 }
             }
 
-            return fields.ToArray();
+            // A run of zeros and a sync-like byte is not rare in other encodings: a track none of whose sectors check is
+            // not this format's, or is too damaged to tell
+            return fields.Any(static f => f.Valid) ? fields.ToArray() : [];
         }
 
         for(long at = 0; at < length;)

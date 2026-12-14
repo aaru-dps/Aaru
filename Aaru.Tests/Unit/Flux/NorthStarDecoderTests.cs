@@ -144,6 +144,26 @@ public class NorthStarDecoderTests
         sectors.Should().OnlyContain(static s => s.Status == SectorStatus.Dumped);
     }
 
+    [Test]
+    public void A_track_none_of_whose_sectors_check_is_not_north_star()
+    {
+        (bool[] cells, uint[] holes) =
+            HardSectorWriter.Track(false,
+                                   10,
+                                   5_000,
+                                   (w, s) =>
+                                   {
+                                       w.Zeros(15);
+                                       w.Byte(0xFB);
+                                       w.Bytes(Data(s, 256));
+                                       w.Byte((byte)(Check(Data(s, 256)) ^ 0x01));
+                                   });
+
+        new NorthStarFmDecoder().Fields(HardSectorWriter.Pack(cells), (uint)cells.Length, 0, holes)
+                                .Should()
+                                .BeEmpty();
+    }
+
     [TestCase(false)]
     [TestCase(true)]
     public void Flux_with_jitter_is_recovered_by_the_engine(bool mfm)
