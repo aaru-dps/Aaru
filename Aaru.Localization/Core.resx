@@ -3986,6 +3986,36 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Floppy_mapping_stream_0_1" xml:space="preserve">
         <value>stream {0}, {1} bytes/track</value>
     </data>
+    <data name="Title_Floppy_piece_table_0" xml:space="preserve">
+        <value>Piece table {0}</value>
+    </data>
+    <data name="Title_Piece_kind" xml:space="preserve">
+        <value>Kind</value>
+    </data>
+    <data name="Title_Head" xml:space="preserve">
+        <value>Head</value>
+    </data>
+    <data name="Title_Sector_ID" xml:space="preserve">
+        <value>Sector ID</value>
+    </data>
+    <data name="Title_Size_code" xml:space="preserve">
+        <value>Size code</value>
+    </data>
+    <data name="Title_Skip" xml:space="preserve">
+        <value>Skipped</value>
+    </data>
+    <data name="Title_Positions" xml:space="preserve">
+        <value>Positions</value>
+    </data>
+    <data name="Title_Source" xml:space="preserve">
+        <value>Source</value>
+    </data>
+    <data name="Floppy_piece_kind_Sector" xml:space="preserve">
+        <value>Sector</value>
+    </data>
+    <data name="Floppy_piece_kind_Alias" xml:space="preserve">
+        <value>Alias</value>
+    </data>
     <data name="Floppy_mapping_any_id_cylinder" xml:space="preserve">
         <value>any ID cylinder</value>
     </data>

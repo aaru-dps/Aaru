@@ -3986,6 +3986,36 @@
     <data name="Floppy_mapping_stream_0_1" xml:space="preserve">
         <value>ストリーム {0}、{1} バイト/トラック</value>
     </data>
+    <data name="Title_Floppy_piece_table_0" xml:space="preserve">
+        <value>ピーステーブル {0}</value>
+    </data>
+    <data name="Title_Piece_kind" xml:space="preserve">
+        <value>種類</value>
+    </data>
+    <data name="Title_Head" xml:space="preserve">
+        <value>ヘッド</value>
+    </data>
+    <data name="Title_Sector_ID" xml:space="preserve">
+        <value>セクターID</value>
+    </data>
+    <data name="Title_Size_code" xml:space="preserve">
+        <value>サイズコード</value>
+    </data>
+    <data name="Title_Skip" xml:space="preserve">
+        <value>スキップ</value>
+    </data>
+    <data name="Title_Positions" xml:space="preserve">
+        <value>位置</value>
+    </data>
+    <data name="Title_Source" xml:space="preserve">
+        <value>ソース</value>
+    </data>
+    <data name="Floppy_piece_kind_Sector" xml:space="preserve">
+        <value>セクター</value>
+    </data>
+    <data name="Floppy_piece_kind_Alias" xml:space="preserve">
+        <value>エイリアス</value>
+    </data>
     <data name="Floppy_mapping_any_id_cylinder" xml:space="preserve">
         <value>任意のIDシリンダー</value>
     </data>

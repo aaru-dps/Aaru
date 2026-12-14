@@ -3986,6 +3986,36 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Floppy_mapping_stream_0_1" xml:space="preserve">
         <value>Strom {0}, {1} Bytes/Spur</value>
     </data>
+    <data name="Title_Floppy_piece_table_0" xml:space="preserve">
+        <value>Stücktabelle {0}</value>
+    </data>
+    <data name="Title_Piece_kind" xml:space="preserve">
+        <value>Art</value>
+    </data>
+    <data name="Title_Head" xml:space="preserve">
+        <value>Kopf</value>
+    </data>
+    <data name="Title_Sector_ID" xml:space="preserve">
+        <value>Sektor-ID</value>
+    </data>
+    <data name="Title_Size_code" xml:space="preserve">
+        <value>Größencode</value>
+    </data>
+    <data name="Title_Skip" xml:space="preserve">
+        <value>Übersprungen</value>
+    </data>
+    <data name="Title_Positions" xml:space="preserve">
+        <value>Positionen</value>
+    </data>
+    <data name="Title_Source" xml:space="preserve">
+        <value>Quelle</value>
+    </data>
+    <data name="Floppy_piece_kind_Sector" xml:space="preserve">
+        <value>Sektor</value>
+    </data>
+    <data name="Floppy_piece_kind_Alias" xml:space="preserve">
+        <value>Alias</value>
+    </data>
     <data name="Floppy_mapping_any_id_cylinder" xml:space="preserve">
         <value>beliebiger ID-Zylinder</value>
     </data>

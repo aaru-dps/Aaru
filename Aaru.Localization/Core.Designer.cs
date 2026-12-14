@@ -7913,6 +7913,66 @@ namespace Aaru.Localization {
             }
         }
 
+        public static string Title_Floppy_piece_table_0 {
+            get {
+                return ResourceManager.GetString("Title_Floppy_piece_table_0", resourceCulture);
+            }
+        }
+
+        public static string Title_Piece_kind {
+            get {
+                return ResourceManager.GetString("Title_Piece_kind", resourceCulture);
+            }
+        }
+
+        public static string Title_Head {
+            get {
+                return ResourceManager.GetString("Title_Head", resourceCulture);
+            }
+        }
+
+        public static string Title_Sector_ID {
+            get {
+                return ResourceManager.GetString("Title_Sector_ID", resourceCulture);
+            }
+        }
+
+        public static string Title_Size_code {
+            get {
+                return ResourceManager.GetString("Title_Size_code", resourceCulture);
+            }
+        }
+
+        public static string Title_Skip {
+            get {
+                return ResourceManager.GetString("Title_Skip", resourceCulture);
+            }
+        }
+
+        public static string Title_Positions {
+            get {
+                return ResourceManager.GetString("Title_Positions", resourceCulture);
+            }
+        }
+
+        public static string Title_Source {
+            get {
+                return ResourceManager.GetString("Title_Source", resourceCulture);
+            }
+        }
+
+        public static string Floppy_piece_kind_Sector {
+            get {
+                return ResourceManager.GetString("Floppy_piece_kind_Sector", resourceCulture);
+            }
+        }
+
+        public static string Floppy_piece_kind_Alias {
+            get {
+                return ResourceManager.GetString("Floppy_piece_kind_Alias", resourceCulture);
+            }
+        }
+
         public static string Floppy_mapping_any_id_cylinder {
             get {
                 return ResourceManager.GetString("Floppy_mapping_any_id_cylinder", resourceCulture);

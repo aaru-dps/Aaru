@@ -592,7 +592,75 @@ public static class ImageInfo
                                                                                      ? "-"
                                                                                      : e.ToString())));
 
+        PrintFloppyPieceTables(floppyImage.FloppyPieceTables);
+
         AaruLogging.WriteLine();
+    }
+
+    /// <summary>
+    ///     Prints the piece tables of a floppy image: for each piece, its kind, the physical sector it is, and the
+    ///     positions of the cylinder it covers or reads
+    /// </summary>
+    /// <param name="pieceTables">The piece tables</param>
+    static void PrintFloppyPieceTables(IReadOnlyDictionary<byte, FloppyPiece[]> pieceTables)
+    {
+        if(pieceTables is not { Count: > 0 }) return;
+
+        foreach(KeyValuePair<byte, FloppyPiece[]> pieceTable in pieceTables.OrderBy(static t => t.Key))
+        {
+            string title = string.Format(Localization.Core.Title_Floppy_piece_table_0, pieceTable.Key);
+
+            var table = new Table
+            {
+                Title = new TableTitle(Markup.Escape(title))
+            };
+
+            AaruLogging.Information(title);
+
+            table.AddColumn(Localization.Core.Title_Piece_kind);
+            table.AddColumn(Localization.Core.Title_Head);
+            table.AddColumn(Localization.Core.Title_Sector_ID);
+            table.AddColumn(Localization.Core.Title_Size_code);
+            table.AddColumn(Localization.Core.Title_Skip);
+            table.AddColumn(Localization.Core.Title_Positions);
+            table.AddColumn(Localization.Core.Title_Source);
+            table.Border(TableBorder.Rounded);
+            table.BorderColor(Color.Yellow);
+
+            foreach(FloppyPiece piece in pieceTable.Value)
+            {
+                bool   sector    = piece.Kind == FloppyPieceKind.Sector;
+                string positions = $"{piece.FirstPosition}-{piece.FirstPosition + piece.Count - 1}";
+
+                string source = sector ? "-" : $"{piece.Source}-{piece.Source + piece.Count - 1}";
+
+                string kind = piece.Kind switch
+                              {
+                                  FloppyPieceKind.Sector => Localization.Core.Floppy_piece_kind_Sector,
+                                  FloppyPieceKind.Alias  => Localization.Core.Floppy_piece_kind_Alias,
+                                  _                      => ((byte)piece.Kind).ToString()
+                              };
+
+                table.AddRow($"[navy]{Markup.Escape(kind)}[/]",
+                             sector ? $"[teal]{piece.Head}[/]" : "-",
+                             sector ? $"[teal]0x{piece.SectorId:X2}[/]" : "-",
+                             sector ? $"[teal]{piece.SizeCode}[/]" : "-",
+                             sector ? $"[teal]{piece.Skip}[/]" : "-",
+                             $"[lime]{positions}[/]",
+                             sector ? "-" : $"[lime]{source}[/]");
+
+                AaruLogging.Information("{Kind} {Head} {SectorId} {SizeCode} {Skip} {Positions} {Source}",
+                                        kind,
+                                        piece.Head,
+                                        piece.SectorId,
+                                        piece.SizeCode,
+                                        piece.Skip,
+                                        positions,
+                                        source);
+            }
+
+            AnsiConsole.Write(table);
+        }
     }
 
     static void PrintBlockImageInfo(IMediaImage imageFormat)

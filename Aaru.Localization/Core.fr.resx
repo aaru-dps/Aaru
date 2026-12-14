@@ -3986,6 +3986,36 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Floppy_mapping_stream_0_1" xml:space="preserve">
         <value>flux {0}, {1} octets/piste</value>
     </data>
+    <data name="Title_Floppy_piece_table_0" xml:space="preserve">
+        <value>Table de pièces {0}</value>
+    </data>
+    <data name="Title_Piece_kind" xml:space="preserve">
+        <value>Type</value>
+    </data>
+    <data name="Title_Head" xml:space="preserve">
+        <value>Tête</value>
+    </data>
+    <data name="Title_Sector_ID" xml:space="preserve">
+        <value>ID de secteur</value>
+    </data>
+    <data name="Title_Size_code" xml:space="preserve">
+        <value>Code de taille</value>
+    </data>
+    <data name="Title_Skip" xml:space="preserve">
+        <value>Ignorés</value>
+    </data>
+    <data name="Title_Positions" xml:space="preserve">
+        <value>Positions</value>
+    </data>
+    <data name="Title_Source" xml:space="preserve">
+        <value>Source</value>
+    </data>
+    <data name="Floppy_piece_kind_Sector" xml:space="preserve">
+        <value>Secteur</value>
+    </data>
+    <data name="Floppy_piece_kind_Alias" xml:space="preserve">
+        <value>Alias</value>
+    </data>
     <data name="Floppy_mapping_any_id_cylinder" xml:space="preserve">
         <value>tout cylindre d'ID</value>
     </data>
