@@ -47,7 +47,7 @@ using Aaru.Gui.Localization;
 using Aaru.Gui.Helpers;
 using Aaru.Gui.Models;
 using Aaru.Gui.ViewModels.Panels;
-using Aaru.Gui.Views.Panels;
+using Aaru.Gui.Views.Windows;
 using Aaru.Images;
 using Aaru.Localization;
 using Avalonia.Controls;
@@ -190,11 +190,6 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
         // The tracks of the image are what a click on the disc view opens, as it fills while they are decoded
         _discViewModel.SetImage(input);
 
-        DiscViewPane = new DiscViewPane
-        {
-            DataContext = _discViewModel
-        };
-
         // Only the formats that can hold something a decode writes
         foreach(IBaseWritableImage plugin in PluginRegister.Singleton.WritableImages.Values)
         {
@@ -216,6 +211,7 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
         StartCommand       = new AsyncRelayCommand(StartAsync);
         StopCommand        = new RelayCommand(Stop);
         CloseCommand       = new RelayCommand(Close);
+        DiscViewCommand    = new RelayCommand(() => DiscViewWindow.Open(_view, _discViewModel));
 
         _ready = true;
         ListSupportedOptions();
@@ -227,8 +223,8 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
     /// <summary>The formats the output can be written in</summary>
     public ObservableCollection<ImagePluginModel> PluginsList { get; }
 
-    /// <summary>The disc view of the decode, filled ring by ring as its tracks are decoded</summary>
-    public DiscViewPane DiscViewPane { get; }
+    /// <summary>Opens the disc view of the decode in a window, filled ring by ring as its tracks are decoded</summary>
+    public ICommand DiscViewCommand { get; }
 
     /// <summary>The sizes of the drive that captured the flux, the first meaning none was given</summary>
     public ObservableCollection<string> DriveTypes { get; }

@@ -227,25 +227,17 @@
         </ScrollViewer>
         <Grid Grid.Row="0"
               Grid.Column="1"
-              RowDefinitions="*,Auto,*">
-            <Border x:Name="DiscViewPanel"
-                    Grid.Row="0"
-                    BorderThickness="1"
-                    BorderBrush="Gray"
-                    CornerRadius="4"
-                    Padding="4">
-                <ContentControl Content="{Binding DiscViewPane, Mode=OneWay}" />
-            </Border>
-            <StackPanel Grid.Row="1"
+              RowDefinitions="Auto,*">
+            <StackPanel Grid.Row="0"
                         Spacing="4"
-                        Margin="0,8,0,8"
+                        Margin="0,0,0,8"
                         IsVisible="{Binding ProgressVisible, Mode=OneWay}">
                 <TextBlock Text="{Binding ProgressText, Mode=OneWay}" />
                 <ProgressBar Minimum="0"
                              Maximum="{Binding ProgressMaxValue, Mode=OneWay}"
                              Value="{Binding ProgressValue, Mode=OneWay}" />
             </StackPanel>
-            <ScrollViewer Grid.Row="2"
+            <ScrollViewer Grid.Row="1"
                           HorizontalScrollBarVisibility="Disabled"
                           VerticalScrollBarVisibility="Auto">
                 <controls:SpectreTextBlock Text="{Binding Log, Mode=OneWay}"
@@ -255,7 +247,7 @@
         <Grid Grid.Row="1"
               Grid.Column="0"
               Grid.ColumnSpan="2"
-              ColumnDefinitions="*,Auto,Auto,Auto"
+              ColumnDefinitions="*,Auto,Auto,Auto,Auto"
               ColumnSpacing="8">
             <TextBlock Grid.Column="0"
                        VerticalAlignment="Center"
@@ -263,14 +255,17 @@
                        TextWrapping="Wrap"
                        Text="{Binding ValidationText, Mode=OneWay}" />
             <Button Grid.Column="1"
+                    Command="{Binding DiscViewCommand, Mode=OneWay}"
+                    Content="{x:Static gui:GUIDiscView.Title_Disc_view}" />
+            <Button Grid.Column="2"
                     IsEnabled="{Binding StartEnabled, Mode=OneWay}"
                     Command="{Binding StartCommand, Mode=OneWay}"
                     Content="{x:Static localization:UI.ButtonLabel_Start}" />
-            <Button Grid.Column="2"
+            <Button Grid.Column="3"
                     IsEnabled="{Binding StopEnabled, Mode=OneWay}"
                     Command="{Binding StopCommand, Mode=OneWay}"
                     Content="{x:Static localization:UI.ButtonLabel_Stop}" />
-            <Button Grid.Column="3"
+            <Button Grid.Column="4"
                     Command="{Binding CloseCommand, Mode=OneWay}"
                     Content="{x:Static localization:UI.ButtonLabel_Close}" />
         </Grid>
