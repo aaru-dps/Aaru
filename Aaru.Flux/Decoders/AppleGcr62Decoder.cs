@@ -88,7 +88,7 @@ public sealed class AppleGcr62Decoder : AppleGcrDecoder
             ? new Dictionary<SectorTagType, byte[]>
             {
                 [SectorTagType.AppleIIVolume] = [field.Bytes[^1]],
-                [SectorTagType.FloppyDataMark] = [0xD5, 0xAA, field.Mark]
+                [SectorTagType.FloppyDataMark] = DataPrologue(field)
             }
             : new Dictionary<SectorTagType, byte[]>();
 

@@ -146,6 +146,25 @@ public class AppleGcrDecoderTests
         decoder.Tags(fields[0])[SectorTagType.AppleIIVolume].Should().Equal(254);
     }
 
+    /// <summary>
+    ///     A protection that swaps the bytes of the data prologue, D5 AD AA, after plain FF bytes, as on the corpus's
+    ///     DSKA0231
+    /// </summary>
+    [Test]
+    public void Apple_II_track_with_another_data_prologue_is_read()
+    {
+        (byte[] bits, uint length) =
+            AppleGcrEncoder.AppleII(5, true, 0x96, 0xAA, -1, 7000, 0xAD, true);
+
+        AppleGcr62Decoder  decoder = new();
+        RecoverableField[] fields  = decoder.Fields(bits, length);
+
+        fields.Should().HaveCount(16).And.OnlyContain(static f => f.Valid);
+        decoder.Tags(fields[0])[SectorTagType.FloppyDataMark].Should().Equal(0xD5, 0xAD, 0xAA);
+
+        new AppleGcr53Decoder().Fields(bits, length).Should().NotContain(static f => f.Valid);
+    }
+
     [Test]
     public void Apple_II_fields_verify_and_carry_their_data()
     {

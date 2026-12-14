@@ -122,6 +122,9 @@ public abstract class AppleGcrDecoder : IRecoverableDecoder
     {
         /// <summary>Third byte of the prologue of the data field</summary>
         public byte Mark { get; init; } = DATA_MARK;
+
+        /// <summary>Second byte of the prologue of the data field</summary>
+        public byte Second { get; init; } = PROLOGUE_2;
     }
 
     /// <inheritdoc />
@@ -181,6 +184,10 @@ public abstract class AppleGcrDecoder : IRecoverableDecoder
     public virtual IReadOnlyDictionary<SectorTagType, byte[]> Tags(RecoverableField field) =>
         new Dictionary<SectorTagType, byte[]>();
 
+    /// <summary>The prologue of a field's data as recorded: D5 AA and its mark, unless the track changes them</summary>
+    protected static byte[] DataPrologue(RecoverableField field) =>
+        field.MarkBytes ?? [PROLOGUE_1, PROLOGUE_2, field.Mark];
+
     /// <summary>Reads a disk byte, skipping the zero cells before it; -1 if there is no byte there</summary>
     protected static int Nibble(Cells cells, ref long cell)
     {
@@ -203,10 +210,11 @@ public abstract class AppleGcrDecoder : IRecoverableDecoder
     }
 
     /// <summary>
-    ///     The prologues of the track, D5 AA and any third byte: where each starts, its third byte, and where the next
-    ///     byte starts
+    ///     The prologues of the track, D5 and any two disk bytes: where each starts, its second and third bytes, and
+    ///     where the next byte starts. D5 is in no table of disk bytes, so it is only found in prologues, or where a
+    ///     reader lost the cells; the standard prologues have AA second.
     /// </summary>
-    IEnumerable<(long start, byte third, long after)> Prologues(Cells cells)
+    IEnumerable<(long start, byte second, byte third, long after)> Prologues(Cells cells)
     {
         long end      = cells.Length + MAX_FIELD_CELLS;
         uint register = 0;
@@ -217,21 +225,24 @@ public abstract class AppleGcrDecoder : IRecoverableDecoder
 
             if((register & 0xFF) != PROLOGUE_1 || c < 7) continue;
 
-            long next = c + 1;
+            long next   = c + 1;
+            int  second = Nibble(cells, ref next);
 
-            if(Nibble(cells, ref next) != PROLOGUE_2) continue;
+            if(second < 0) continue;
 
             int third = Nibble(cells, ref next);
 
             if(third < 0) continue;
 
-            yield return (c - 7, (byte)third, next);
+            yield return (c - 7, (byte)second, (byte)third, next);
         }
     }
 
     /// <summary>
     ///     Whether the decoder learns the prologues of a track that has none of the standard ones. Copy protected Apple
-    ///     II disks change them, per track or per sector, keeping the layout of the fields.
+    ///     II disks change them, per track or per sector, keeping the layout of the fields: the third byte of the
+    ///     address prologue, or the second and third of the data one (D5 AD AA instead of D5 AA AD, on a DOS 3.3 disk
+    ///     of the corpus, the Gotek DSKA0231).
     /// </summary>
     protected virtual bool LearnMarks => false;
 
@@ -239,12 +250,12 @@ public abstract class AppleGcrDecoder : IRecoverableDecoder
     ///     The sectors of the track, as they are found: an address field with the data field that follows it, or
     ///     alone if none does. A data field with no address field before it has no address to be read by. If the
     ///     format allows (<see cref="LearnMarks" />) and the track has no address field with the standard third byte,
-    ///     the third byte that precedes the most address fields that check is the one of the track, and any other third
-    ///     byte after an address field starts its data field.
+    ///     the third byte that precedes the most address fields that check is the one of the track, and any other
+    ///     prologue after sync bytes and an address field starts its data field.
     /// </summary>
     protected IEnumerable<Sector> Sectors(Cells cells)
     {
-        List<(long start, byte third, long after)> hits = Prologues(cells).ToList();
+        List<(long start, byte second, byte third, long after)> hits = Prologues(cells).ToList();
 
         byte mark = AddressMark;
 
@@ -253,9 +264,9 @@ public abstract class AppleGcrDecoder : IRecoverableDecoder
             Dictionary<byte, int> checks = [];
             bool                  usual  = false;
 
-            foreach((long start, byte third, long after) in hits)
+            foreach((long start, byte second, byte third, long after) in hits)
             {
-                if(start >= cells.Length || third == DATA_MARK) continue;
+                if(start >= cells.Length || second != PROLOGUE_2 || third == DATA_MARK) continue;
 
                 if(!ReadAddress(cells, after, out _, out bool ok, out _) || !ok) continue;
 
@@ -276,15 +287,17 @@ public abstract class AppleGcrDecoder : IRecoverableDecoder
         (AppleAddress address, bool ok, long cell, long after, long end)? pending = null;
         long                                                           skipTo  = 0;
 
-        foreach((long start, byte third, long after) in hits)
+        foreach((long start, byte second, byte third, long after) in hits)
         {
+            bool isAddress = second == PROLOGUE_2 && third == mark;
+
             // Marks found past the end belong to fields that start after the index again, but for the data field of an
             // address field before it: tracks are not aligned to the index, so a sector may be written across it
-            if(start >= cells.Length && (third == mark || pending is null)) break;
+            if(start >= cells.Length && (isAddress || pending is null)) break;
 
             if(start < skipTo) continue;
 
-            if(third == mark)
+            if(isAddress)
             {
                 if(pending is { } alone)
                 {
@@ -301,9 +314,9 @@ public abstract class AppleGcrDecoder : IRecoverableDecoder
                 continue;
             }
 
-            // Without learning, only the standard third byte starts a data field; with it, any other that follows
-            // sync bytes, as those that happen in the data of the fields are not preceded by them
-            if(third != DATA_MARK && (!LearnMarks || !AfterSync(cells, start))) continue;
+            // Without learning, only the standard prologue starts a data field; with it, any other that follows sync
+            // bytes, as those that happen in the data of the fields are not preceded by them
+            if((second != PROLOGUE_2 || third != DATA_MARK) && (!LearnMarks || !AfterSync(cells, start))) continue;
 
             if(pending is not { } id || start - id.cell > MAX_ID_TO_DATA_CELLS)
             {
@@ -319,7 +332,11 @@ public abstract class AppleGcrDecoder : IRecoverableDecoder
 
             byte[] bytes = ReadData(cells, after, Extra(id.address), out bool dataOk, out long end);
 
-            yield return new Sector(id.address, id.ok, id.cell, start, after, bytes, dataOk, end) { Mark = third };
+            yield return new Sector(id.address, id.ok, id.cell, start, after, bytes, dataOk, end)
+            {
+                Mark   = third,
+                Second = second
+            };
 
             pending = null;
             skipTo  = end;
@@ -329,10 +346,16 @@ public abstract class AppleGcrDecoder : IRecoverableDecoder
             yield return new Sector(last.address, last.ok, last.cell, -1, -1, null, false, last.after);
     }
 
-    /// <summary>Whether a self-sync byte, FF and its zero cells, ends right before a cell</summary>
+    /// <summary>
+    ///     Whether a self-sync byte, FF and its zero cells, ends right before a cell. Tracks made by software, as HxC's
+    ///     images, may write the sync bytes as plain FF, with no zero cells.
+    /// </summary>
     static bool AfterSync(Cells cells, long cell)
     {
-        for(int zeros = 1; zeros <= MAX_SLIP; zeros++)
+        // The sync bytes before the first cells were read before the index, at the end of the revolution
+        if(cell < MAX_SLIP + NIBBLE_CELLS) cell += cells.Length;
+
+        for(int zeros = 0; zeros <= MAX_SLIP; zeros++)
         {
             bool sync = true;
 
@@ -370,7 +393,8 @@ public abstract class AppleGcrDecoder : IRecoverableDecoder
             fields.Add(new RecoverableField($"{key}#{n}", sector.DataCell, sector.DataStart, FieldByteCells,
                                             sector.Mark, sector.Bytes, sector.DataOk)
             {
-                IdCell = sector.AddressCell
+                IdCell    = sector.AddressCell,
+                MarkBytes = [PROLOGUE_1, sector.Second, sector.Mark]
             });
         }
 

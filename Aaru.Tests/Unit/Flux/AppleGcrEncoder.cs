@@ -207,8 +207,11 @@ internal static class AppleGcrEncoder
     /// <param name="dataMark">Third byte of the data prologue</param>
     /// <param name="ruined">Sector whose data is damaged after its check was made, -1 if none</param>
     /// <param name="rotate">Cells the track is rotated by, from where it was made</param>
+    /// <param name="dataSecond">Second byte of the data prologue</param>
+    /// <param name="plainSync">Whether the sync bytes before the data field are FF with no zero cells</param>
     internal static (byte[] bits, uint length) AppleII(int track, bool sixAndTwo, byte addressMark, byte dataMark,
-                                                        int ruined = -1, int rotate = 7000)
+                                                        int ruined = -1, int rotate = 7000, byte dataSecond = 0xAA,
+                                                        bool plainSync = false)
     {
         List<bool> cells   = [];
         int        sectors = sixAndTwo ? 16 : 13;
@@ -225,8 +228,12 @@ internal static class AppleGcrEncoder
             FourAndFour(cells, s);
             FourAndFour(cells, volume ^ track ^ s);
             Bytes(cells, [0xDE, 0xAA, 0xEB]);
-            Sync(cells, 6);
-            Bytes(cells, [0xD5, 0xAA, dataMark]);
+            if(plainSync)
+                Bytes(cells, [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]);
+            else
+                Sync(cells, 6);
+
+            Bytes(cells, [0xD5, dataSecond, dataMark]);
 
             byte[] field = sixAndTwo ? Encode62(Data(track, s)) : Encode53(Data(track, s));
 

@@ -69,6 +69,12 @@ public readonly record struct RecoverableField(
 {
     /// <summary>Cell where the address field that names it starts, its sync included; -1 if not known</summary>
     public long IdCell { get; init; } = -1;
+
+    /// <summary>
+    ///     The bytes of the field's mark as recorded, where the format's mark is more than <see cref="Mark" /> and the
+    ///     others vary, as the prologues of copy protected Apple II disks; <c>null</c> if <see cref="Mark" /> tells it
+    /// </summary>
+    public byte[] MarkBytes { get; init; }
 }
 
 /// <summary>
