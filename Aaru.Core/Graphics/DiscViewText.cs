@@ -77,17 +77,32 @@ public static class DiscViewText
     /// <param name="rings">Rings of the view</param>
     /// <param name="size">Pixels across the disc</param>
     /// <returns>The pixels, by column and row</returns>
-    public static DiscViewArea?[,] Pixels(DiscViewSide side, int rings, int size)
-    {
-        DiscViewArea?[,] pixels = new DiscViewArea?[size, size];
-        double           radius = size / 2.0;
-        double           hub    = radius * HUB;
-        double           ring   = (radius - hub) / Math.Max(1, rings);
-        int[]            counts = new int[Enum.GetValues<DiscViewArea>().Length];
+    public static DiscViewArea?[,] Pixels(DiscViewSide side, int rings, int size) =>
+        Pixels(side, rings, size, size);
 
-        for(int y = 0; y < size; y++)
+    /// <summary>
+    ///     What each pixel of a side's disc shows, for pixels that are not square: the disc fills the width and the
+    ///     height, as on a terminal whose cells are twice as high as wide a disc of twice as many columns as rows does
+    /// </summary>
+    /// <param name="side">The side</param>
+    /// <param name="rings">Rings of the view</param>
+    /// <param name="width">Pixels across the disc</param>
+    /// <param name="height">Pixels down the disc</param>
+    /// <returns>The pixels, by column and row, <c>null</c> outside the disc and in its hub</returns>
+    public static DiscViewArea?[,] Pixels(DiscViewSide side, int rings, int width, int height)
+    {
+        DiscViewArea?[,] pixels = new DiscViewArea?[width, height];
+
+        // In units of the disc's width: a pixel is a unit wide and height / width units high
+        double radius = width / 2.0;
+        double scale  = (double)width / height;
+        double hub    = radius * HUB;
+        double ring   = (radius - hub) / Math.Max(1, rings);
+        int[]  counts = new int[Enum.GetValues<DiscViewArea>().Length];
+
+        for(int y = 0; y < height; y++)
         {
-            for(int x = 0; x < size; x++)
+            for(int x = 0; x < width; x++)
             {
                 Array.Clear(counts);
                 int  samples = 0;
@@ -98,7 +113,7 @@ public static class DiscViewText
                     for(int sx = 0; sx < SAMPLES; sx++)
                     {
                         double dx       = x + (sx + 0.5) / SAMPLES - radius;
-                        double dy       = y + (sy + 0.5) / SAMPLES - radius;
+                        double dy       = (y + (sy + 0.5) / SAMPLES) * scale - radius;
                         double distance = Math.Sqrt(dx * dx + dy * dy);
 
                         if(distance < hub || distance >= radius) continue;

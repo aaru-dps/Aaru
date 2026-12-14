@@ -98,6 +98,20 @@ public class DiscViewTextTests
     }
 
     [Test]
+    public void PixelsTwiceAsHighAsWideMakeARoundDisc()
+    {
+        DiscViewArea?[,] pixels = DiscViewText.Pixels(View(SectorStatus.Dumped).Sides[0], 4, SIZE, SIZE / 2);
+
+        pixels.GetLength(0).Should().Be(SIZE);
+        pixels.GetLength(1).Should().Be(SIZE / 2);
+        pixels[SIZE / 2, SIZE / 4].Should().BeNull();
+
+        // The edge is as far left as it is up
+        pixels[1, SIZE / 4].Should().Be(DiscViewArea.Unformatted);
+        pixels[SIZE / 2, 0].Should().Be(DiscViewArea.Unformatted);
+    }
+
+    [Test]
     public void TheOutermostRingIsTheLastTrack()
     {
         DiscViewArea?[,] pixels = DiscViewText.Pixels(View(SectorStatus.Dumped).Sides[0], 4, SIZE);
