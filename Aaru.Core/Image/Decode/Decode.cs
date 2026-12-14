@@ -578,6 +578,17 @@ public sealed class Decode
             return ErrorNumber.WriteError;
         }
 
+        foreach(KeyValuePair<byte, FloppyPiece[]> table in layout.FloppyPieceTables.OrderBy(static t => t.Key))
+        {
+            if(output.SetFloppyPieceTable(table.Key, table.Value)) continue;
+
+            StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_setting_floppy_piece_table_1_not_continuing,
+                                                       output.ErrorMessage,
+                                                       table.Key));
+
+            return ErrorNumber.WriteError;
+        }
+
         if(layout.FloppyMappings.Count > 0 && !output.SetFloppyMappings(layout.FloppyMappings.ToArray()))
         {
             StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_setting_floppy_address_mappings_not_continuing,
