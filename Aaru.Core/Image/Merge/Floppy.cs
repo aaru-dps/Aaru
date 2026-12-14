@@ -62,7 +62,10 @@ public sealed partial class Merger
             return ErrorNumber.NoError;
         }
 
-        if(primaryFloppy.FloppyMappings.SequenceEqual(secondaryFloppy.FloppyMappings)) return ErrorNumber.NoError;
+        // Mappings with pieces give their addresses by their piece tables, that must be the same too
+        if(primaryFloppy.FloppyMappings.SequenceEqual(secondaryFloppy.FloppyMappings) &&
+           FloppyLayoutComparison.SamePieceTables(primaryFloppy.FloppyPieceTables, secondaryFloppy.FloppyPieceTables))
+            return ErrorNumber.NoError;
 
         if(!force)
         {
