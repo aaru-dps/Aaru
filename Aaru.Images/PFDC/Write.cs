@@ -98,13 +98,6 @@ public sealed partial class PFDC
             return false;
         }
 
-        if(sectors.Count == 0)
-        {
-            ErrorMessage = Localization.There_are_no_tracks_to_write;
-
-            return false;
-        }
-
         // Version 4, the last one, in two 16-bit words
         _writingStream.Seek(0, SeekOrigin.Begin);
         PceChunks.Write(_writingStream, CHUNK_PFDC, [0, 4, 0, 0]);

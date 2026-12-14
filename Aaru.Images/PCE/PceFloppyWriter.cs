@@ -285,7 +285,8 @@ sealed class PceFloppyWriter
     /// <returns>The sectors, each with its alternates; <c>null</c> if one cannot be stored</returns>
     public List<PceSector> Collect()
     {
-        if(_tracks.Count == 0) return CollectAddresses();
+        // Nothing written is a blank disk, as PCE writes it: no sectors at all
+        if(_tracks.Count == 0) return _addressData.Count == 0 ? [] : CollectAddresses();
 
         List<PceSector> sectors = [];
 

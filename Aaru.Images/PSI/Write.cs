@@ -98,15 +98,8 @@ public sealed partial class PSI
             return false;
         }
 
-        if(sectors.Count == 0)
-        {
-            ErrorMessage = Localization.There_are_no_tracks_to_write;
-
-            return false;
-        }
-
         // The default format is the first sector's, as PCE takes it
-        ushort defaultEncoding = sectors[0].Encoding;
+        ushort defaultEncoding = sectors.Count > 0 ? sectors[0].Encoding : PceSector.ENCODING_UNKNOWN;
 
         byte[] header = new byte[4];
         BinaryPrimitives.WriteUInt16BigEndian(header,             VERSION);

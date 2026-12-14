@@ -360,6 +360,17 @@ public class PsiTests
     }
 
     [Test]
+    public void BlankDiskRoundTrips()
+    {
+        PSI image = Create(out string path);
+        image.Close().Should().BeTrue(image.ErrorMessage);
+
+        image = Open(path);
+        image.Info.Sectors.Should().Be(0);
+        image.FloppyTracks.Should().BeEmpty();
+    }
+
+    [Test]
     public void IdentifyIsStrict()
     {
         string path = Path.Combine(_directory, "other.psi");
