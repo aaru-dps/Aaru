@@ -34,6 +34,7 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs;
 using Aaru.Core.Graphics;
 using FluentAssertions;
+using SkiaSharp;
 using NUnit.Framework;
 
 using Spectre.Console;
@@ -195,5 +196,77 @@ public class DiscViewTextTests
 
         text.Should().Contain("▀");
         text.Should().Contain("12");
+    }
+
+    /// <summary>A view of flux of two tracks: the inner one unformatted, the outer one dense in its second half</summary>
+    static DiscView FluxView()
+    {
+        float[] density = new float[DiscViewBuilder.FLUX_BINS];
+
+        for(int i = density.Length / 2; i < density.Length; i++) density[i] = 1;
+
+        return new DiscView
+        {
+            Kind  = DiscViewKind.Flux,
+            Rings = 2,
+            Sides =
+            [
+                new DiscViewSide
+                {
+                    Tracks =
+                    [
+                        new DiscViewTrack
+                        {
+                            Track      = 0,
+                            Background = DiscViewArea.Unformatted
+                        },
+                        new DiscViewTrack
+                        {
+                            Track      = 1,
+                            Background = DiscViewArea.Gap,
+                            Density    = density
+                        }
+                    ],
+                    DumpedTracks             = 2,
+                    UnformattedTracks        = 1,
+                    Rpm                      = 300.04,
+                    TransitionsPerRevolution = 33333
+                }
+            ]
+        };
+    }
+
+    [Test]
+    public void FluxIsDrawnByItsDensityAndUnformattedTracksByTheirColour()
+    {
+        DiscView    view    = FluxView();
+        SKColor?[,] colours = DiscViewText.Colours(view, view.Sides[0], SIZE, SIZE);
+
+        // The outer ring: low density right of the index, high density left of it
+        colours[SIZE / 2 + 4, 1].Should().Be(DiscViewPainter.DensityColor(0));
+        colours[SIZE / 2 - 5, 1].Should().Be(DiscViewPainter.DensityColor(1));
+
+        // The inner ring, just outside the hub
+        colours[SIZE / 2, SIZE / 2 - 7].Should().Be(DiscViewPainter.Color(DiscViewArea.Unformatted));
+
+        colours[0, 0].Should().BeNull();
+        colours[SIZE / 2, SIZE / 2].Should().BeNull();
+    }
+
+    [Test]
+    public void ViewOfFluxHasNoSectorsInItsCaptionAndADensityScale()
+    {
+        DiscView     view  = FluxView();
+        List<string> lines = DiscViewText.CaptionMarkup(view.Sides[0], view.Kind);
+
+        lines.Should().HaveCount(4);
+        lines[1].Should().Contain("[teal]2[/]").And.Contain("[teal]1[/]");
+        lines[3].Should().Contain("[teal]33333[/]");
+
+        string legend = DiscViewText.LegendMarkup(view.Kind);
+
+        legend.Should().Contain(Aaru.Localization.Core.Disc_view_flux_density);
+        legend.Should().Contain(Aaru.Localization.Core.Disc_view_unformatted);
+        legend.Should().NotContain(Aaru.Localization.Core.Disc_view_good);
     }
 }

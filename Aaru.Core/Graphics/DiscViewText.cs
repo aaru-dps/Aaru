@@ -160,6 +160,109 @@ public static class DiscViewText
         return pixels;
     }
 
+    /// <summary>Levels the flux density is shown in, so that few colours, and few brushes, are needed</summary>
+    const int DENSITY_LEVELS = 16;
+
+    /// <summary>Squares in the density scale of the legend</summary>
+    const int SCALE_SQUARES = 8;
+
+    /// <summary>
+    ///     What colour each pixel of a side's disc is: those of <see cref="Pixels(DiscViewSide,int,int,int)" /> in a
+    ///     view of sectors; in a view of flux, a recorded track shows its density averaged over the pixel, in
+    ///     <see cref="DENSITY_LEVELS" /> levels, and other tracks their background
+    /// </summary>
+    /// <param name="view">The view</param>
+    /// <param name="side">The side, of the view</param>
+    /// <param name="width">Pixels across the disc</param>
+    /// <param name="height">Pixels down the disc</param>
+    /// <returns>The colours, by column and row, <c>null</c> outside the disc and in its hub</returns>
+    public static SKColor?[,] Colours(DiscView view, DiscViewSide side, int width, int height)
+    {
+        SKColor?[,] colours = new SKColor?[width, height];
+
+        if(view.Kind != DiscViewKind.Flux)
+        {
+            DiscViewArea?[,] pixels = Pixels(side, view.Rings, width, height);
+
+            for(int y = 0; y < height; y++)
+            {
+                for(int x = 0; x < width; x++)
+                    if(pixels[x, y] is { } area)
+                        colours[x, y] = DiscViewPainter.Color(area);
+            }
+
+            return colours;
+        }
+
+        double radius = width / 2.0;
+        double scale  = (double)width / height;
+        double hub    = radius * HUB;
+        double ring   = (radius - hub) / Math.Max(1, view.Rings);
+        int[]  counts = new int[Enum.GetValues<DiscViewArea>().Length];
+
+        for(int y = 0; y < height; y++)
+        {
+            for(int x = 0; x < width; x++)
+            {
+                Array.Clear(counts);
+                int    samples = 0;
+                int    dense   = 0;
+                double sum     = 0;
+
+                for(int sy = 0; sy < SAMPLES; sy++)
+                {
+                    for(int sx = 0; sx < SAMPLES; sx++)
+                    {
+                        double dx       = x + (sx + 0.5) / SAMPLES - radius;
+                        double dy       = (y + (sy + 0.5) / SAMPLES) * scale - radius;
+                        double distance = Math.Sqrt(dx * dx + dy * dy);
+
+                        if(distance < hub || distance >= radius) continue;
+
+                        int track = Math.Min((int)((distance - hub) / ring), side.Tracks.Length - 1);
+
+                        if(track < 0) continue;
+
+                        samples++;
+
+                        if(side.Tracks[track].Density is { Length: > 0 } density)
+                        {
+                            // Clockwise from the top
+                            double angle = Math.Atan2(dx, -dy) / (2 * Math.PI);
+
+                            if(angle < 0) angle += 1;
+
+                            sum += density[Math.Min((int)(angle * density.Length), density.Length - 1)];
+                            dense++;
+
+                            continue;
+                        }
+
+                        counts[(int)side.Tracks[track].Background]++;
+                    }
+                }
+
+                if(samples * 2 < SAMPLES * SAMPLES) continue;
+
+                int most = 0;
+
+                for(int a = 1; a < counts.Length; a++)
+                    if(counts[a] > counts[most])
+                        most = a;
+
+                if(dense >= counts[most])
+                {
+                    double level = Math.Round(sum / dense * (DENSITY_LEVELS - 1)) / (DENSITY_LEVELS - 1);
+                    colours[x, y] = DiscViewPainter.DensityColor(level);
+                }
+                else
+                    colours[x, y] = DiscViewPainter.Color((DiscViewArea)most);
+            }
+        }
+
+        return colours;
+    }
+
     /// <summary>
     ///     What a track shows at a fraction of the revolution: the last part drawn there, else its background
     /// </summary>
@@ -180,13 +283,13 @@ public static class DiscViewText
     }
 
     /// <summary>A side's disc as a canvas</summary>
-    /// <param name="side">The side</param>
-    /// <param name="rings">Rings of the view</param>
+    /// <param name="view">The view</param>
+    /// <param name="side">The side, of the view</param>
     /// <param name="size">Pixels across the disc: as many columns, and half as many rows</param>
     /// <returns>The canvas</returns>
-    public static Canvas Canvas(DiscViewSide side, int rings, int size)
+    public static Canvas Canvas(DiscView view, DiscViewSide side, int size)
     {
-        DiscViewArea?[,] pixels = Pixels(side, rings, size);
+        SKColor?[,] pixels = Colours(view, side, size, size);
 
         Canvas canvas = new(size, size)
         {
@@ -196,8 +299,8 @@ public static class DiscViewText
         for(int y = 0; y < size; y++)
         {
             for(int x = 0; x < size; x++)
-                if(pixels[x, y] is { } area)
-                    canvas.SetPixel(x, y, Colour(area));
+                if(pixels[x, y] is { } colour)
+                    canvas.SetPixel(x, y, new Color(colour.Red, colour.Green, colour.Blue));
         }
 
         return canvas;
@@ -205,9 +308,10 @@ public static class DiscViewText
 
     /// <summary>The caption of a side, a line of markup each, its numbers in teal</summary>
     /// <param name="side">The side</param>
+    /// <param name="kind">What the view the side is of shows</param>
     /// <returns>The lines</returns>
-    public static List<string> CaptionMarkup(DiscViewSide side) =>
-        DiscViewCaption.Parts(side)
+    public static List<string> CaptionMarkup(DiscViewSide side, DiscViewKind kind = DiscViewKind.Sectors) =>
+        DiscViewCaption.Parts(side, kind)
                        .Select(static p => string.Format(Markup.Escape(p.format),
                                                          p.arguments.Select(static a => a is string text
                                                                                 ? Markup.Escape(text)
@@ -215,13 +319,38 @@ public static class DiscViewText
                                                           .ToArray<object>()))
                        .ToList();
 
-    /// <summary>The legend: a swatch of each colour and its name, as markup</summary>
+    /// <summary>
+    ///     The legend, as markup: a swatch of each colour and its name; of a view of flux, the density scale from low
+    ///     to high, and the colours of the tracks with no density
+    /// </summary>
+    /// <param name="kind">What the view shows</param>
     /// <returns>The legend</returns>
-    public static string LegendMarkup() =>
-        string.Join("  ",
-                    Enum.GetValues<DiscViewArea>()
-                        .Select(static a =>
-                                    $"[{Colour(a).ToMarkup()}]██[/] {Markup.Escape(DiscViewCaption.AreaName(a))}"));
+    public static string LegendMarkup(DiscViewKind kind = DiscViewKind.Sectors)
+    {
+        if(kind != DiscViewKind.Flux)
+            return string.Join("  ", Enum.GetValues<DiscViewArea>().Select(static a => Swatch(a)));
+
+        string scale = string.Concat(Enumerable.Range(0, SCALE_SQUARES).Select(static i => DensitySquare(i)));
+        string name  = Markup.Escape(Localization.Core.Disc_view_flux_density);
+        string low   = Markup.Escape(Localization.Core.Disc_view_density_low);
+        string high  = Markup.Escape(Localization.Core.Disc_view_density_high);
+
+        return $"{name}: {low} {scale} {high}  {Swatch(DiscViewArea.Unformatted)}  {Swatch(DiscViewArea.NotDumped)}";
+    }
+
+    /// <summary>A square of the density scale of the legend, as markup</summary>
+    static string DensitySquare(int square)
+    {
+        SKColor colour = DiscViewPainter.DensityColor(square / (SCALE_SQUARES - 1.0));
+
+        return $"[{new Color(colour.Red, colour.Green, colour.Blue).ToMarkup()}]█[/]";
+    }
+
+    /// <summary>A swatch of an area's colour and its name, as markup</summary>
+    static string Swatch(DiscViewArea area)
+    {
+        return $"[{Colour(area).ToMarkup()}]██[/] {Markup.Escape(DiscViewCaption.AreaName(area))}";
+    }
 
     /// <summary>Size of the discs that fits a width, in pixels</summary>
     /// <param name="view">The view</param>
@@ -249,9 +378,9 @@ public static class DiscViewText
 
         foreach(DiscViewSide side in view.Sides)
         {
-            List<IRenderable> rows = [Canvas(side, view.Rings, size)];
+            List<IRenderable> rows = [Canvas(view, side, size)];
 
-            rows.AddRange(CaptionMarkup(side).Select(static l => new Markup(l).Centered()));
+            rows.AddRange(CaptionMarkup(side, view.Kind).Select(static l => new Markup(l).Centered()));
 
             discs.Add(new Rows(rows));
         }
@@ -268,6 +397,6 @@ public static class DiscViewText
 
         grid.AddRow(discs.ToArray());
 
-        return new Rows(grid, new Markup(LegendMarkup()));
+        return new Rows(grid, new Markup(LegendMarkup(view.Kind)));
     }
 }
