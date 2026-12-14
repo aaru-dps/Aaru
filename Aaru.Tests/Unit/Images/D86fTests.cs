@@ -356,6 +356,43 @@ public class D86fTests
         File.ReadAllBytes(Copy(image, "copy.86f")).Should().Equal(File.ReadAllBytes(path));
     }
 
+    /// <summary>
+    ///     Images written by other tools keep, written back, what their arrays hold past each track's length, a track
+    ///     with less room than 86Box reads for it and the order of the tracks in the file
+    /// </summary>
+    [Test]
+    public void ImagesOfOtherToolsRoundTripByteForByte()
+    {
+        string path = Path.Combine(_directory, "other.86f");
+
+        // Whole cell counts: 99,992 cells in 6,250 words with a stray cell after them, 49,864 cells in 6,233 bytes
+        // where 86Box reads 3,117 words
+        byte[] first = new byte[12_500];
+        Cells(99_992, 1).CopyTo(first, 0);
+        first[^1] = 0x40;
+
+        byte[] second = Cells(49_864, 2);
+
+        File.WriteAllBytes(path,
+                           Build(0x020C, 0x1080, [((ushort)0x0A, 99_992, first), ((ushort)0x02, 49_864, second)]));
+
+        // The second track first in the file
+        byte[] file   = File.ReadAllBytes(path);
+        int    start  = 8 + 1024;
+        int    length = 10 + first.Length;
+        byte[] moved  = [..file[..start], ..file[(start + length)..], ..file[start..(start + length)]];
+        BitConverter.GetBytes((uint)(start + file.Length - start - length)).CopyTo(moved, 8);
+        BitConverter.GetBytes((uint)start).CopyTo(moved, 12);
+        File.WriteAllBytes(path, moved);
+
+        D86F image = Open(path);
+        image.ReadBitstream(0, 1, 0, out BitstreamInfo info, out byte[] bits, out _).Should().Be(ErrorNumber.NoError);
+        info.BitLength.Should().Be(49_864);
+        bits.Should().Equal(second);
+
+        File.ReadAllBytes(Copy(image, "copy.86f")).Should().Equal(moved);
+    }
+
     [Test]
     public void TracksItCannotStoreAreRefused()
     {
