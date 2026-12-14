@@ -44,10 +44,11 @@ namespace Aaru.Flux.Decoders;
 ///     that start with a one, in ascending order. A sector is a header record and a data record, each after a sync of
 ///     more than twenty ones and a zero: the header is the words 1, the track, the sector and 18, the data record the
 ///     word 23, 256 bytes and a 24-bit check followed by three bits <c>010</c> and the words 24 and 26. The track and
-///     the sector are each a pair of words, built from the number as <see cref="Pair" /> does. The layout was worked
-///     out from SuperCard Pro dumps of a WP-3400 disk against its sector image; no document of it is known. The check
-///     of the data record is not a CRC of any common form and is not known, so the decoder only says whether every
-///     word of the record is a code and the trailer is there.
+///     the sector are each a pair of words, built from the number as <see cref="Pair" /> does. The 24-bit check is a
+///     CRC with the polynomial 0x000201 over the 256 bytes that starts from the first byte, not from zero, and is
+///     stored most significant byte first. The layout was worked out from SuperCard Pro dumps of a WP-3400 disk against
+///     its sector image; the check was found by the user 202729 on Stack Overflow and is documented in the FluxEngine
+///     project's Brother notes (GPL-2.0, read for the facts only).
 /// </summary>
 public sealed class BrotherGcrDecoder : IRecoverableDecoder
 {
@@ -73,6 +74,8 @@ public sealed class BrotherGcrDecoder : IRecoverableDecoder
     const int FIELD_BYTES = DATA_BYTES + 3;
     /// <summary>Most cells from the end of a header record to the sync of its data record</summary>
     const int MAX_GAP = 1500;
+    /// <summary>Polynomial of the 24-bit CRC of a data record</summary>
+    const uint CRC_POLYNOMIAL = 0x000201;
     /// <summary>Cells per byte, 12.8 really: 5 bits are 8 cells; only used to place cells of a byte</summary>
     const int BYTE_CELLS = 13;
 
@@ -124,7 +127,7 @@ public sealed class BrotherGcrDecoder : IRecoverableDecoder
     public FloppyEncoding[] Encodings => [FloppyEncoding.BrotherGcr];
 
     /// <inheritdoc />
-    public CheckStrength Strength => CheckStrength.None;
+    public CheckStrength Strength => CheckStrength.Crc16;
 
     /// <inheritdoc />
     public CellCode Code => CellCode.Gcr;
@@ -162,7 +165,7 @@ public sealed class BrotherGcrDecoder : IRecoverableDecoder
         ReadData(new Cells(bits, length, available), field.DataCell, out _);
 
     /// <inheritdoc />
-    public bool Verify(RecoverableField field, byte[] bytes) => false;
+    public bool Verify(RecoverableField field, byte[] bytes) => CrcOk(bytes);
 
     /// <inheritdoc />
     public ErrorNumber Decode(BitstreamInfo info, byte[] bits, uint[] indexOffsets, byte[] weakMask,
@@ -288,7 +291,27 @@ public sealed class BrotherGcrDecoder : IRecoverableDecoder
            Word(cells, cell + (DATA_WORDS + 2) * WORD_CELLS) != 26)
             ok = false;
 
+        if(!CrcOk(bytes)) ok = false;
+
         return bytes;
+    }
+
+    /// <summary>Whether the 24 bits after the data are the CRC of the data</summary>
+    static bool CrcOk(byte[] bytes)
+    {
+        if(bytes.Length < FIELD_BYTES) return false;
+
+        // The register starts as the first byte; each following byte is shifted in after eight steps of the polynomial
+        uint crc = bytes[0];
+
+        for(int i = 1; i < DATA_BYTES; i++)
+        {
+            for(int bit = 0; bit < 8; bit++) crc = (crc & 0x800000) != 0 ? crc << 1 ^ CRC_POLYNOMIAL : crc << 1;
+
+            crc = (crc ^ bytes[i]) & 0xFFFFFF;
+        }
+
+        return crc == (uint)(bytes[DATA_BYTES] << 16 | bytes[DATA_BYTES + 1] << 8 | bytes[DATA_BYTES + 2]);
     }
 
     /// <summary>Every sector of the track whose header record has a data record after it, with both read</summary>

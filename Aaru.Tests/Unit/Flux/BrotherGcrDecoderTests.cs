@@ -64,7 +64,25 @@ public class BrotherGcrDecoderTests
     static (int First, int Second) Pair(int v) =>
         ((9 * v + 25 + (v >= 47 ? 18 : 0)) & 31, (16 - 9 * v + (v >= 16 ? 23 : 0)) & 31);
 
-    /// <summary>A track of 12 sectors; sector 3 has a word that is no code; rotated across the index</summary>
+    /// <summary>The 24-bit check of a data record: the register starts as the first byte, polynomial 0x000201</summary>
+    static uint Crc(byte[] data)
+    {
+        uint crc = data[0];
+
+        for(int i = 1; i < data.Length; i++)
+        {
+            for(int bit = 0; bit < 8; bit++) crc = (crc & 0x800000) != 0 ? crc << 1 ^ 0x201 : crc << 1;
+
+            crc = (crc ^ data[i]) & 0xFFFFFF;
+        }
+
+        return crc;
+    }
+
+    /// <summary>
+    ///     A track of 12 sectors; sector 3 has a word that is no code, sector 8 one that is a code but not the right
+    ///     one; rotated across the index
+    /// </summary>
     internal static List<bool> Cells(int track, int length)
     {
         List<bool> cells = [];
@@ -93,7 +111,7 @@ public class BrotherGcrDecoderTests
 
             foreach(byte b2 in Data(track, s)) GcrTracks.Bits(payload, b2, 8);
 
-            GcrTracks.Bits(payload, 0, 24);
+            GcrTracks.Bits(payload, Crc(Data(track, s)), 24);
             GcrTracks.Bits(payload, 0b010, 3);
 
             for(int w = 0; w < 415; w++)
@@ -104,6 +122,8 @@ public class BrotherGcrDecoderTests
 
                 if(s == 3 && w == 50)
                     GcrTracks.Bits(cells, 0b10000001, 8);
+                else if(s == 8 && w == 70)
+                    Word(cells, number ^ 1);
                 else
                     Word(cells, number);
             }
@@ -152,7 +172,7 @@ public class BrotherGcrDecoderTests
             sector.IdCylinder.Should().Be(60);
             sector.Length.Should().Be(256);
 
-            if(sector.IdSector == 3)
+            if(sector.IdSector is 3 or 8)
             {
                 sector.Status.Should().Be(SectorStatus.Errored);
 
@@ -162,6 +182,28 @@ public class BrotherGcrDecoderTests
             sector.Status.Should().Be(SectorStatus.Dumped, $"sector {sector.IdSector}");
             data.AsSpan((int)sector.Offset, 256).ToArray().Should().Equal(Data(60, sector.IdSector));
         }
+    }
+
+    [Test]
+    public void Fields_check_with_the_crc()
+    {
+        List<bool>        cells   = Cells(12, 51_400);
+        BrotherGcrDecoder decoder = new();
+
+        RecoverableField[] fields = decoder.Fields(GcrTracks.Pack(cells), (uint)cells.Count);
+
+        fields.Should().HaveCount(12);
+        fields.Where(static f => !f.Valid).Select(static f => f.Key).Order().Should().Equal("12/0/3/1#0", "12/0/8/1#0");
+
+        foreach(RecoverableField field in fields.Where(static f => f.Valid))
+        {
+            decoder.Verify(field, field.Bytes).Should().BeTrue();
+            ((IRecoverableDecoder)decoder).DataRange(field).Should().Be((0, 256));
+        }
+
+        // A code in the wrong place fails the check whatever its word
+        RecoverableField bad = fields.Single(static f => f.Key.StartsWith("12/0/8/", StringComparison.Ordinal));
+        decoder.Verify(bad, bad.Bytes).Should().BeFalse();
     }
 
     [Test]
@@ -178,7 +220,7 @@ public class BrotherGcrDecoderTests
         FloppyTrack floppy = FloppyTrackBuilder.Build(result, 0, 32, 0, [GcrTracks.Flux(cells, 3890, 5)]);
 
         floppy.Info.Encoding.Should().Be(FloppyEncoding.BrotherGcr);
-        floppy.Sectors.Where(static s => s.Status == SectorStatus.Dumped).Should().HaveCount(11);
+        floppy.Sectors.Where(static s => s.Status == SectorStatus.Dumped).Should().HaveCount(10);
 
         foreach(FloppySectorInfo sector in floppy.Sectors.Where(static s => s.Status == SectorStatus.Dumped))
             floppy.Data.AsSpan((int)sector.Offset, 256).ToArray().Should().Equal(Data(30, sector.IdSector));
