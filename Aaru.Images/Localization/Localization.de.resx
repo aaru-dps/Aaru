@@ -3661,4 +3661,10 @@
     <data name="PBIT_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
     <value>PBIT-Abbilder können keine Spuren speichern, deren Zellzeit sich ändert</value>
   </data>
+    <data name="PFI_holds_one_capture_per_track_0_head_1" xml:space="preserve">
+    <value>PFI-Abbilder enthalten nur eine Aufnahme pro Spur, Spur {0}, Kopf {1} hat bereits eine</value>
+  </data>
+    <data name="PFI_capture_of_track_0_head_1_is_too_long" xml:space="preserve">
+    <value>Die Aufnahme von Spur {0}, Kopf {1} ist für ein PFI-Abbild zu lang</value>
+  </data>
 </root>

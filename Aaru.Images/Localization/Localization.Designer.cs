@@ -7336,5 +7336,17 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("PBIT_cannot_store_tracks_whose_cell_time_changes", resourceCulture);
             }
         }
+
+        internal static string PFI_holds_one_capture_per_track_0_head_1 {
+            get {
+                return ResourceManager.GetString("PFI_holds_one_capture_per_track_0_head_1", resourceCulture);
+            }
+        }
+
+        internal static string PFI_capture_of_track_0_head_1_is_too_long {
+            get {
+                return ResourceManager.GetString("PFI_capture_of_track_0_head_1_is_too_long", resourceCulture);
+            }
+        }
     }
 }

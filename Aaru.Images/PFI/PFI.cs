@@ -44,22 +44,25 @@ using Aaru.CommonTypes.Structs;
 
 namespace Aaru.Images;
 
-/// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IFluxImage" />
-/// <summary>Implements reading of the PCE emulator's flux images (PFI)</summary>
+/// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IWritableFluxImage" />
+/// <summary>Implements reading and writing of the PCE emulator's flux images (PFI)</summary>
 /// <remarks>
 ///     A sequence of chunks: each track a TRAK chunk with its cylinder, head and clock rate, then the positions of its
 ///     index pulses and its flux, both in clock ticks from the start of the capture, which can hold several
 ///     revolutions. Named Pfi as the DVD physical format information decoder other plugins use is PFI.
 /// </remarks>
 [SuppressMessage("ReSharper", "UnusedType.Global")]
-public sealed partial class Pfi : IFluxImage
+public sealed partial class Pfi : IWritableFluxImage
 {
     const string MODULE_NAME = "PFI plugin";
 
     /// <summary>Captures of the image being read, by head and track</summary>
     readonly SortedDictionary<(uint head, ushort track), Capture> _captures = new();
+    /// <summary>Captures given to write, written when the image is closed</summary>
+    readonly SortedDictionary<(uint head, ushort track), CaptureToWrite> _capturesToWrite = new();
     ImageInfo                                                      _imageInfo;
     Stream                                                         _stream;
+    FileStream                                                     _writingStream;
 
     public Pfi() => _imageInfo = new ImageInfo
     {

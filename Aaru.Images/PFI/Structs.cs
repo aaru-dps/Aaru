@@ -52,4 +52,15 @@ public sealed partial class Pfi
         /// <summary>Clock rate, in Hz</summary>
         public uint Clock;
     }
+
+    /// <summary>A capture given to write</summary>
+    struct CaptureToWrite
+    {
+        /// <summary>Clock rate, in Hz</summary>
+        public uint Clock;
+        /// <summary>Positions of the index pulses, in ticks from the start of the capture</summary>
+        public uint[] Index;
+        /// <summary>Ticks between transitions</summary>
+        public uint[] Flux;
+    }
 }

@@ -50,4 +50,10 @@ public sealed partial class Pfi
 
     /// <summary>Picoseconds in a second, to turn clock rates into resolutions</summary>
     const ulong PICOSECONDS_PER_SECOND = 1000000000000;
+
+    /// <summary>
+    ///     Clock rates of flux devices, preferred when writing to the rate a resolution in whole picoseconds rounds
+    ///     back to: KryoFlux's sample clock and twice it, Greaseweazle F1 and F7
+    /// </summary>
+    static readonly uint[] _knownClocks = [24027428, 48054857, 72000000, 84000000];
 }

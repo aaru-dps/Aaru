@@ -3661,4 +3661,10 @@
     <data name="PBIT_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
     <value>Les images PBIT ne peuvent pas stocker de pistes dont la durée de cellule change</value>
   </data>
+    <data name="PFI_holds_one_capture_per_track_0_head_1" xml:space="preserve">
+    <value>Les images PFI ne contiennent qu'une capture par piste, la piste {0}, tête {1} en a déjà une</value>
+  </data>
+    <data name="PFI_capture_of_track_0_head_1_is_too_long" xml:space="preserve">
+    <value>La capture de la piste {0}, tête {1} est trop longue pour une image PFI</value>
+  </data>
 </root>
