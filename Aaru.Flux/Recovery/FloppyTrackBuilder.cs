@@ -221,6 +221,8 @@ public static class FloppyTrackBuilder
         (int offset, int size)  = Range(decoder, field, bytes);
         byte[]   data           = bytes.AsSpan(offset, size).ToArray();
 
+        if(decoder != null) data = decoder.SectorData(field with { Bytes = bytes }, data);
+
         // Of the field's bytes on the medium, those of its data; 0 if all of them are, as images store it
         int    ownData      = Math.Clamp(onMedium - offset, 0, size);
         ushort dataOnMedium = ownData >= size ? (ushort)0 : (ushort)Math.Min(ownData, ushort.MaxValue);

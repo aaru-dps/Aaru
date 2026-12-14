@@ -40,6 +40,16 @@ using Aaru.Flux.Recovery;
 
 namespace Aaru.Flux.Decoders;
 
+/// <summary>A sector of a track as the layout checks of the decoders that claim tracks see it</summary>
+/// <param name="Cylinder">Cylinder of its ID field</param>
+/// <param name="Head">Head of its ID field</param>
+/// <param name="Sector">Sector number of its ID field</param>
+/// <param name="SizeCode">Size code of its ID field</param>
+/// <param name="IdValid">Whether the CRC of its ID field is right</param>
+/// <param name="Recorded">Its data as recorded; <c>null</c> if no data field follows the ID field</param>
+public readonly record struct TrackSector(int Cylinder, int Head, int Sector, int SizeCode, bool IdValid,
+                                          byte[] Recorded);
+
 /// <summary>
 ///     Decodes IBM tracks: an ID field (C, H, R, N) and a data field per sector, each after an address mark and closed
 ///     by a CRC-16. The track is circular: a field that runs past the end of the revolution continues at its start.
@@ -80,6 +90,23 @@ public abstract class IbmDecoder : IRecoverableDecoder
 
     /// <summary>Sync bytes recorded before an address mark: A1 A1 A1 in MFM, none in FM</summary>
     protected abstract byte[] MarkSync { get; }
+
+    /// <summary>
+    ///     Whether this decoder reads a track with these sectors. IBM tracks are all read; a decoder of a layout that is
+    ///     IBM's with a twist, such as the Atari 8-bit's inverted data, claims only the tracks it recognises, so the
+    ///     IBM decoders read the rest.
+    /// </summary>
+    /// <param name="sectors">The sectors found on the track, in physical order</param>
+    /// <returns><c>true</c> if the decoder reads the track</returns>
+    protected virtual bool Accepts(IReadOnlyList<TrackSector> sectors) => true;
+
+    /// <summary>The data of a sector as an image keeps it, from the data as recorded</summary>
+    /// <param name="recorded">The data as recorded, which its CRC covers</param>
+    /// <returns>The data of the sector; as recorded unless a layout says otherwise</returns>
+    protected virtual byte[] Logical(byte[] recorded) => recorded;
+
+    /// <inheritdoc />
+    public byte[] SectorData(RecoverableField field, byte[] data) => Logical(data);
 
     /// <summary>Whether an address mark starts a data field</summary>
     static bool IsDataMark(byte value) =>
@@ -267,6 +294,26 @@ public abstract class IbmDecoder : IRecoverableDecoder
 
         if(found.Count == 0) return ErrorNumber.NoData;
 
+        byte[] recorded = buffer.ToArray();
+
+        List<TrackSector> layout = found.Select(s => new TrackSector(s.IdCylinder, s.IdHead, s.IdSector,
+                                                                    s.IdSizeCode,
+                                                                    (s.Flags & FloppySectorFlags.IdCrcError) == 0,
+                                                                    s.Length > 0
+                                                                        ? recorded.AsSpan((int)s.Offset,
+                                                                                          (int)s.Length)
+                                                                                  .ToArray()
+                                                                        : null))
+                                        .ToList();
+
+        if(!Accepts(layout)) return ErrorNumber.NoData;
+
+        // The data as the image keeps it
+        foreach(FloppySectorInfo s in found.Where(static s => s.Length > 0))
+        {
+            Logical(recorded.AsSpan((int)s.Offset, (int)s.Length).ToArray()).CopyTo(recorded, (int)s.Offset);
+        }
+
         double cellTime = info.NominalCellTime > 0 ? info.NominalCellTime / 1000.0 : 0;
 
         track = new FloppyTrackInfo
@@ -282,7 +329,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
         };
 
         sectors = found.ToArray();
-        data    = buffer.ToArray();
+        data    = recorded;
 
         return ErrorNumber.NoError;
     }
@@ -304,6 +351,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
         Dictionary<string, int>     occurrences = [];
         string                      pendingKey  = null;
         long                        pendingAt   = 0;
+        List<TrackSector>           layout      = [];
 
         foreach((long sync, long mark, byte value, byte[] prefix) in FindMarks(cells))
         {
@@ -314,8 +362,12 @@ public abstract class IbmDecoder : IRecoverableDecoder
                 byte[] id = cells.ReadBytes(mark + BYTE_CELLS, 6);
 
                 // Only a data field after a good ID field has an address to vote and repair by
-                pendingKey = Crc16(prefix, ID_MARK, id) == 0 ? $"{id[0]}/{id[1]}/{id[2]}/{id[3]}" : null;
+                bool idOk = Crc16(prefix, ID_MARK, id) == 0;
+
+                pendingKey = idOk ? $"{id[0]}/{id[1]}/{id[2]}/{id[3]}" : null;
                 pendingAt  = sync;
+
+                layout.Add(new TrackSector(id[0], id[1], id[2], id[3], idOk, null));
 
                 continue;
             }
@@ -335,6 +387,8 @@ public abstract class IbmDecoder : IRecoverableDecoder
             occurrences.TryGetValue(pendingKey, out int n);
             occurrences[pendingKey] = n + 1;
 
+            layout[^1] = layout[^1] with { Recorded = bytes[..size] };
+
             fields.Add(new RecoverableField($"{pendingKey}#{n}",
                                             sync,
                                             mark + BYTE_CELLS,
@@ -349,7 +403,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
             pendingKey = null;
         }
 
-        return fields.ToArray();
+        return Accepts(layout) ? fields.ToArray() : [];
     }
 
     /// <summary>
@@ -458,7 +512,7 @@ public sealed class Cells
 }
 
 /// <summary>Decodes IBM System 34 tracks: MFM, three A1 sync bytes with a missing clock before each address mark</summary>
-public sealed class IbmMfmDecoder : IbmDecoder
+public class IbmMfmDecoder : IbmDecoder
 {
     /// <summary>A1 with the clock between bits 4 and 5 missing</summary>
     const ushort SYNC_A1 = 0x4489;
@@ -508,7 +562,7 @@ public sealed class IbmMfmDecoder : IbmDecoder
 }
 
 /// <summary>Decodes IBM 3740 tracks: FM, address marks with missing clocks (C7 for ID and data marks)</summary>
-public sealed class IbmFmDecoder : IbmDecoder
+public class IbmFmDecoder : IbmDecoder
 {
     /// <inheritdoc />
     public override FloppyEncoding[] Encodings => [FloppyEncoding.Fm];

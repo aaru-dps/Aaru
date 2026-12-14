@@ -115,6 +115,15 @@ public interface IRecoverableDecoder : IBitstreamDecoder
     /// <returns>Offset and length of the data; by default all but the last two bytes, a CRC-16</returns>
     (int Offset, int Length) DataRange(RecoverableField field) => (0, Math.Max(0, field.Bytes.Length - 2));
 
+    /// <summary>
+    ///     The data of a field as an image keeps it, from the data as recorded: a format may store its sectors inverted
+    ///     or scrambled, and its check covers them as recorded
+    /// </summary>
+    /// <param name="field">The field</param>
+    /// <param name="data">The field's data as recorded, the range <see cref="DataRange" /> gives</param>
+    /// <returns>The sector's data; by default as recorded</returns>
+    byte[] SectorData(RecoverableField field, byte[] data) => data;
+
     /// <summary>The tags a field holds besides its data, such as the label of an Amiga sector</summary>
     /// <param name="field">The field, with its bytes</param>
     /// <returns>Each tag the field holds; by default none</returns>
