@@ -169,6 +169,22 @@ public class FluxBasicsTests
         revolutions.Select(static r => r.IndexEstimated).Should().Equal(false, true, true, false);
     }
 
+    [TestCase(0)]
+    [TestCase(1)]
+    public void A_capture_without_two_index_pulses_is_one_revolution(int pulses)
+    {
+        // 25 ns ticks: transitions every 4 µs for 1.2 revolutions of 200 µs, read without waiting for the index
+        uint[] data  = Enumerable.Repeat(160u, 60).ToArray();
+        uint[] index = pulses == 0 ? [] : [3000];
+
+        List<Revolution> revolutions = FluxTrack.Revolutions(25_000, data, 25_000, index);
+
+        revolutions.Should().ContainSingle();
+        revolutions[0].IndexEstimated.Should().BeTrue();
+        revolutions[0].Transitions.Should().HaveCount(60);
+        revolutions[0].Duration.Should().BeApproximately(240_000, 1e-6);
+    }
+
     [Test]
     public void A_glitch_pulse_does_not_split_revolutions()
     {

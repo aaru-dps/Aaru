@@ -149,8 +149,11 @@ public static class FluxTrack
     {
         List<Revolution> revolutions = [];
 
-        if(dataTicks is null || indexTicks is null || dataTicks.Length == 0 || indexTicks.Length < 2)
-            return revolutions;
+        if(dataTicks is null || dataTicks.Length == 0) return revolutions;
+
+        // Without two index pulses there is no revolution to cut: the whole capture is taken as one whose index is
+        // not known, as reads that start anywhere, made by drives or tools that do not wait for the index, hold them
+        if(indexTicks is null || indexTicks.Length < 2) return [WholeCapture(dataResolution, dataTicks)];
 
         double dataTick  = dataResolution  / 1000.0;
         double indexTick = indexResolution / 1000.0;
@@ -267,6 +270,29 @@ public static class FluxTrack
         }
 
         return revolutions;
+    }
+
+    /// <summary>Takes a whole capture as one revolution, its index estimated at the capture start</summary>
+    /// <param name="dataResolution">Duration of a tick of the flux stream, in picoseconds</param>
+    /// <param name="dataTicks">Flux stream: ticks between transitions, the first from the capture start</param>
+    static Revolution WholeCapture(ulong dataResolution, uint[] dataTicks)
+    {
+        double   dataTick    = dataResolution / 1000.0;
+        double[] transitions = new double[dataTicks.Length];
+        double   time        = 0;
+
+        for(int i = 0; i < dataTicks.Length; i++)
+        {
+            time           += dataTicks[i] * dataTick;
+            transitions[i] =  time;
+        }
+
+        return new Revolution
+        {
+            Transitions    = transitions,
+            Duration       = time,
+            IndexEstimated = true
+        };
     }
 
     /// <summary>
