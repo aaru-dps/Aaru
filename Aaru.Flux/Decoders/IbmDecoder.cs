@@ -92,13 +92,17 @@ public abstract class IbmDecoder : IRecoverableDecoder
     protected abstract byte[] MarkSync { get; }
 
     /// <summary>
-    ///     Whether this decoder reads a track with these sectors. IBM tracks are all read; a decoder of a layout that is
-    ///     IBM's with a twist, such as the Atari 8-bit's inverted data, claims only the tracks it recognises, so the
-    ///     IBM decoders read the rest.
+    ///     Whether this decoder reads a track with these sectors. IBM tracks are all read; a decoder of a layout that
+    ///     is IBM's with a twist, such as the Atari 8-bit's inverted data, claims only the tracks it recognises, so
+    ///     the IBM decoders read the rest.
     /// </summary>
     /// <param name="sectors">The sectors found on the track, in physical order</param>
     /// <returns><c>true</c> if the decoder reads the track</returns>
     protected virtual bool Accepts(IReadOnlyList<TrackSector> sectors) => true;
+
+    /// <inheritdoc />
+    public FloppySectorFlags SectorFlags(RecoverableField field) =>
+        HasSizeCode ? FloppySectorFlags.None : FloppySectorFlags.NoSizeCode;
 
     /// <summary>The data of a sector as an image keeps it, from the data as recorded</summary>
     /// <param name="recorded">The data as recorded, which its CRC covers</param>
@@ -108,15 +112,55 @@ public abstract class IbmDecoder : IRecoverableDecoder
     /// <inheritdoc />
     public byte[] SectorData(RecoverableField field, byte[] data) => Logical(data);
 
+    /// <summary>Whether an address mark starts an ID field</summary>
+    protected virtual bool IsIdMark(byte value) => value == ID_MARK;
+
     /// <summary>Whether an address mark starts a data field</summary>
-    static bool IsDataMark(byte value) =>
+    protected virtual bool IsDataMark(byte value) =>
         value is DATA_MARK or DELETED_DATA_MARK or USER_DATA_MARK_F9 or USER_DATA_MARK_FA;
+
+    /// <summary>Whether an address mark is a deleted data one</summary>
+    protected virtual bool IsDeletedMark(byte value) => value == DELETED_DATA_MARK;
+
+    /// <summary>Bytes of an ID field after its address mark, its CRC included</summary>
+    protected virtual int IdBytes => 6;
+
+    /// <summary>Whether the ID field has a size code: if not, the one stored is derived from the size</summary>
+    protected virtual bool HasSizeCode => true;
+
+    /// <summary>
+    ///     The address of a sector as an image stores it, from the bytes of its ID field: cylinder, head, sector and
+    ///     size code. IBM's ID fields hold exactly those.
+    /// </summary>
+    /// <param name="id">The bytes of the ID field after the mark</param>
+    /// <returns>Cylinder, head, sector and size code</returns>
+    protected virtual (int cylinder, int head, int sector, int sizeCode) Address(byte[] id) =>
+        (id[0], id[1], id[2], id[3]);
+
+    /// <summary>
+    ///     Bytes of data a field holds, from its ID field. IBM's ID has a size code. Codes past 7 name no size of their
+    ///     own: Western Digital controllers read only their two low bits (a CP/M 8" disk has 0x80 for 128 bytes),
+    ///     others take the largest. The first is taken where the data's check passes with it, the second otherwise.
+    /// </summary>
+    protected virtual int DataLength(Cells cells, long mark, byte[] prefix, byte value, byte[] id)
+    {
+        int sizeCode = id[3];
+
+        if(sizeCode <= 7) return 128 << sizeCode;
+
+        int low = 128 << (sizeCode & 3);
+
+        return Crc16(prefix, value, cells.ReadBytes(mark + BYTE_CELLS, low + 2)) == 0 ? low : 128 << 7;
+    }
+
+    /// <summary>The data mark of a data field as it is recorded, from the one the decoder works with</summary>
+    protected virtual byte RecordedMark(byte value) => value;
 
     /// <summary>The data mark of a data field as recorded, with its sync bytes</summary>
     public IReadOnlyDictionary<SectorTagType, byte[]> Tags(RecoverableField field) =>
         new Dictionary<SectorTagType, byte[]>
         {
-            [SectorTagType.FloppyDataMark] = [..MarkSync, field.Mark]
+            [SectorTagType.FloppyDataMark] = [..MarkSync, RecordedMark(field.Mark)]
         };
 
     /// <inheritdoc />
@@ -203,6 +247,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
         List<byte>             buffer = [];
 
         FloppySectorInfo? pending    = null;
+        byte[]            pendingId  = null;
         long              pendingAt  = 0;
         long              firstField = -1;
 
@@ -221,25 +266,32 @@ public abstract class IbmDecoder : IRecoverableDecoder
             // Marks found past the end belong to fields that start after the index again
             if(sync >= info.BitLength) break;
 
-            if(value == ID_MARK)
+            if(IsIdMark(value))
             {
                 Flush();
 
-                byte[] id    = cells.ReadBytes(mark + BYTE_CELLS, 6);
-                bool   idOk  = Crc16(prefix, ID_MARK, id) == 0;
+                byte[] id   = cells.ReadBytes(mark + BYTE_CELLS, IdBytes);
+                bool   idOk = Crc16(prefix, value, id) == 0;
 
                 if(idOk && firstField < 0) firstField = sync;
+
+                (int cylinder, int head, int number, int sizeCode) = Address(id);
+
+                FloppySectorFlags idFlags = idOk ? FloppySectorFlags.None : FloppySectorFlags.IdCrcError;
+
+                if(!HasSizeCode) idFlags |= FloppySectorFlags.NoSizeCode;
 
                 pending = new FloppySectorInfo
                 {
                     BitOffset  = (uint)sync,
-                    IdCylinder = id[0],
-                    IdHead     = id[1],
-                    IdSector   = id[2],
-                    IdSizeCode = id[3],
-                    Flags      = idOk ? FloppySectorFlags.None : FloppySectorFlags.IdCrcError
+                    IdCylinder = (ushort)cylinder,
+                    IdHead     = (byte)head,
+                    IdSector   = (ushort)number,
+                    IdSizeCode = (byte)sizeCode,
+                    Flags      = idFlags
                 };
 
+                pendingId = id;
                 pendingAt = sync;
 
                 continue;
@@ -255,7 +307,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
                 continue;
             }
 
-            int    size     = DataLength(cells, mark, prefix, value, sector.IdSizeCode);
+            int    size     = DataLength(cells, mark, prefix, value, pendingId);
             byte[] field    = cells.ReadBytes(mark + BYTE_CELLS, size + 2);
             bool   dataOk   = Crc16(prefix, value, field) == 0;
             long   fieldEnd = mark + BYTE_CELLS * (size + 3);
@@ -263,13 +315,13 @@ public abstract class IbmDecoder : IRecoverableDecoder
             sector.DataBitOffset = (uint)sync;
             sector.Offset        = (uint)buffer.Count;
             sector.Length        = (uint)size;
-            sector.Status        = dataOk && sector.Flags == FloppySectorFlags.None
+            sector.Status        = dataOk && (sector.Flags & ~FloppySectorFlags.NoSizeCode) == FloppySectorFlags.None
                                        ? SectorStatus.Dumped
                                        : SectorStatus.Errored;
 
             if(!dataOk) sector.Flags |= FloppySectorFlags.DataCrcError;
 
-            if(value == DELETED_DATA_MARK) sector.Flags |= FloppySectorFlags.DeletedMark;
+            if(IsDeletedMark(value)) sector.Flags |= FloppySectorFlags.DeletedMark;
 
             if(fieldEnd > info.BitLength) sector.Flags |= FloppySectorFlags.DataWrapsIndex;
 
@@ -350,6 +402,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
         List<RecoverableField>      fields      = [];
         Dictionary<string, int>     occurrences = [];
         string                      pendingKey  = null;
+        byte[]                      pendingId   = null;
         long                        pendingAt   = 0;
         List<TrackSector>           layout      = [];
 
@@ -357,17 +410,20 @@ public abstract class IbmDecoder : IRecoverableDecoder
         {
             if(sync >= length) break;
 
-            if(value == ID_MARK)
+            if(IsIdMark(value))
             {
-                byte[] id = cells.ReadBytes(mark + BYTE_CELLS, 6);
+                byte[] id = cells.ReadBytes(mark + BYTE_CELLS, IdBytes);
 
                 // Only a data field after a good ID field has an address to vote and repair by
-                bool idOk = Crc16(prefix, ID_MARK, id) == 0;
+                bool idOk = Crc16(prefix, value, id) == 0;
 
-                pendingKey = idOk ? $"{id[0]}/{id[1]}/{id[2]}/{id[3]}" : null;
+                (int cylinder, int head, int number, int sizeCode) = Address(id);
+
+                pendingKey = idOk ? $"{cylinder}/{head}/{number}/{sizeCode}" : null;
+                pendingId  = id;
                 pendingAt  = sync;
 
-                layout.Add(new TrackSector(id[0], id[1], id[2], id[3], idOk, null));
+                layout.Add(new TrackSector(cylinder, head, number, sizeCode, idOk, null));
 
                 continue;
             }
@@ -380,8 +436,7 @@ public abstract class IbmDecoder : IRecoverableDecoder
                 continue;
             }
 
-            int    sizeCode = int.Parse(pendingKey[(pendingKey.LastIndexOf('/') + 1)..]);
-            int    size     = DataLength(cells, mark, prefix, value, sizeCode);
+            int    size     = DataLength(cells, mark, prefix, value, pendingId);
             byte[] bytes    = cells.ReadBytes(mark + BYTE_CELLS, size + 2);
 
             occurrences.TryGetValue(pendingKey, out int n);
@@ -406,30 +461,15 @@ public abstract class IbmDecoder : IRecoverableDecoder
         return Accepts(layout) ? fields.ToArray() : [];
     }
 
-    /// <summary>
-    ///     Bytes of data a field holds, from the size code of its address. Codes past 7 name no size of their own:
-    ///     Western Digital controllers read only their two low bits (a CP/M 8" disk has 0x80 for 128 bytes), others take
-    ///     the largest. The first is taken where the data's check passes with it, the second otherwise.
-    /// </summary>
-    static int DataLength(Cells cells, long mark, byte[] prefix, byte value, int sizeCode)
-    {
-        if(sizeCode <= 7) return 128 << sizeCode;
-
-        int low = 128 << (sizeCode & 3);
-
-        return Crc16(prefix, value, cells.ReadBytes(mark + BYTE_CELLS, low + 2)) == 0 ? low : 128 << 7;
-    }
-
     /// <inheritdoc />
     public byte[] ReadField(byte[] bits, uint length, RecoverableField field, long available = 0) =>
         new Cells(bits, length, available).ReadBytes(field.DataCell, field.Bytes.Length);
 
     /// <inheritdoc />
-    public bool Verify(RecoverableField field, byte[] bytes) =>
-        Crc16(Encoding == FloppyEncoding.Mfm ? [0xA1, 0xA1, 0xA1] : [], field.Mark, bytes) == 0;
+    public bool Verify(RecoverableField field, byte[] bytes) => Crc16(MarkSync, field.Mark, bytes) == 0;
 
     /// <summary>CRC-16 CCITT of the sync bytes, the mark and the field, its stored CRC included: 0 when right</summary>
-    protected static ushort Crc16(byte[] prefix, byte mark, byte[] field)
+    protected virtual ushort Crc16(byte[] prefix, byte mark, byte[] field)
     {
         return FloppyCrc.Update(FloppyCrc.Update(FloppyCrc.Compute(prefix), mark), field);
     }

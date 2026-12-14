@@ -229,6 +229,8 @@ public static class FloppyTrackBuilder
 
         if(field.Mark == 0xF8) flags |= FloppySectorFlags.DeletedMark;
 
+        if(decoder != null) flags |= decoder.SectorFlags(field);
+
         long at  = field.IdCell >= 0 ? field.IdCell : field.FirstCell;
         long end = field.DataCell + (long)bytes.Length * field.ByteCells;
 
