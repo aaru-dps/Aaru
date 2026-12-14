@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System.Collections.Generic;
+using System.Linq;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
@@ -97,6 +98,23 @@ public sealed class DiscViewTrackData
         DiscViewTarget.Bitstream => _bitstreams.Contains((head, track, subTrack)),
         _                        => _sectors.Contains((head, track, subTrack))
     };
+
+    /// <summary>The first track, by track number then head, a visualiser has something to show for</summary>
+    /// <param name="target">The visualiser</param>
+    /// <returns>The track, or <c>null</c> if the image holds nothing for the visualiser</returns>
+    public (uint head, ushort track, byte subTrack)? First(DiscViewTarget target)
+    {
+        HashSet<(uint head, ushort track, byte subTrack)> set = target switch
+        {
+            DiscViewTarget.Flux      => _flux,
+            DiscViewTarget.Bitstream => _bitstreams,
+            _                        => _sectors
+        };
+
+        if(set.Count == 0) return null;
+
+        return set.OrderBy(static t => t.track).ThenBy(static t => t.head).ThenBy(static t => t.subTrack).First();
+    }
 
     /// <summary>Whether any track has flux</summary>
     public bool AnyFlux => _flux.Count > 0;
