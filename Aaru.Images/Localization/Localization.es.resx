@@ -3588,4 +3588,10 @@
     <data name="FdsStick_side_0_1_intervals_2_ps_per_tick" xml:space="preserve">
     <value>Cara {0}: {1} intervalos, {2} ps por tick</value>
   </data>
+    <data name="FdsStickBin_Name" xml:space="preserve">
+    <value>FDSStick binario</value>
+  </data>
+    <data name="FdsStickBin_side_0_1_blocks_2_check" xml:space="preserve">
+    <value>Cara {0}: {1} bloques, {2} de ellos correctos</value>
+  </data>
 </root>

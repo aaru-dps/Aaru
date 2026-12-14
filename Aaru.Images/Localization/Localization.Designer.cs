@@ -7234,5 +7234,17 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("FdsStick_side_0_1_intervals_2_ps_per_tick", resourceCulture);
             }
         }
+
+        internal static string FdsStickBin_Name {
+            get {
+                return ResourceManager.GetString("FdsStickBin_Name", resourceCulture);
+            }
+        }
+
+        internal static string FdsStickBin_side_0_1_blocks_2_check {
+            get {
+                return ResourceManager.GetString("FdsStickBin_side_0_1_blocks_2_check", resourceCulture);
+            }
+        }
     }
 }

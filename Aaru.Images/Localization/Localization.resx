@@ -3610,4 +3610,10 @@
     <data name="FdsStick_side_0_1_intervals_2_ps_per_tick" xml:space="preserve">
     <value>Side {0}: {1} intervals, {2} ps per tick</value>
   </data>
+    <data name="FdsStickBin_Name" xml:space="preserve">
+    <value>FDSStick binary</value>
+  </data>
+    <data name="FdsStickBin_side_0_1_blocks_2_check" xml:space="preserve">
+    <value>Side {0}: {1} blocks, {2} of them check</value>
+  </data>
 </root>

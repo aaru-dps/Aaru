@@ -3610,4 +3610,10 @@
     <data name="FdsStick_side_0_1_intervals_2_ps_per_tick" xml:space="preserve">
     <value>面 {0}: {1} 個の間隔、ティックあたり {2} ps</value>
   </data>
+    <data name="FdsStickBin_Name" xml:space="preserve">
+    <value>FDSStick バイナリ</value>
+  </data>
+    <data name="FdsStickBin_side_0_1_blocks_2_check" xml:space="preserve">
+    <value>面 {0}: {1} ブロック、うち {2} が正しい</value>
+  </data>
 </root>
