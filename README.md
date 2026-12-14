@@ -122,7 +122,6 @@ Flux formats we can read
 * DiscFerret (DFI)
 * FDSStick raw and raw03 flux dumps of Famicom Disk System disks (.raw)
 * FluxCopy / FLUXTEEN (FLX)
-* HxCStream
 * SPS CT Raw
 
 Bitstream formats we can read
@@ -197,6 +196,7 @@ Flux formats we can write to
 * Applesauce MOOF (flux tracks)
 * Applesauce WOZ 2.1 (flux tracks)
 * FluxEngine flux file (reads every version, FL2 and the older SQLite ones; writes FL2)
+* HxCStream (Pauline)
 * KryoFlux STREAM
 * MAME floppy image (MFI)
 * PCE flux image (PFI)
