@@ -38,6 +38,7 @@
     <ProjectReference Include="..\Aaru.Core\Aaru.Core.csproj"/>
     <ProjectReference Include="..\Aaru.Filesystems\Aaru.Filesystems.csproj"/>
     <ProjectReference Include="..\Aaru.Filters\Aaru.Filters.csproj"/>
+    <ProjectReference Include="..\Aaru.Gui\Aaru.Gui.csproj"/>
     <ProjectReference Include="..\Aaru.Images\Aaru.Images.csproj"/>
   </ItemGroup>
 
