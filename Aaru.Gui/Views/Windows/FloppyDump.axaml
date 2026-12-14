@@ -432,7 +432,8 @@
                         BorderThickness="1"
                         BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
                         CornerRadius="8">
-                    <ScrollViewer Padding="8">
+                    <ScrollViewer x:Name="LogScroll"
+                                  Padding="8">
                         <controls:SpectreTextBlock TextWrapping="Wrap"
                                                    Text="{Binding Log, Mode=OneWay}" />
                     </ScrollViewer>

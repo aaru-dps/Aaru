@@ -30,8 +30,11 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System.ComponentModel;
 using Aaru.Gui.ViewModels.Windows;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Threading;
 
 namespace Aaru.Gui.Views.Windows;
 
@@ -40,6 +43,22 @@ public partial class FloppyDump : Window
     public FloppyDump()
     {
         InitializeComponent();
+
+        DataContextChanged += (_, _) =>
+        {
+            if(DataContext is INotifyPropertyChanged model) model.PropertyChanged += OnModelPropertyChanged;
+        };
+    }
+
+    /// <summary>Keeps the log scrolled to its end as lines are added, unless the user scrolled up to read it</summary>
+    void OnModelPropertyChanged(object sender, PropertyChangedEventArgs e)
+    {
+        if(e.PropertyName != nameof(FloppyDumpViewModel.Log)) return;
+
+        // Decided before the new lines make the content taller
+        bool atEnd = LogScroll.Offset.Y + LogScroll.Viewport.Height >= LogScroll.Extent.Height - 1;
+
+        if(atEnd) Dispatcher.UIThread.Post(() => LogScroll.ScrollToEnd(), DispatcherPriority.Background);
     }
 
     /// <inheritdoc />
