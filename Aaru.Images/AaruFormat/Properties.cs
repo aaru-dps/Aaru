@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.Linq;
 using Aaru.CommonTypes;
@@ -60,6 +61,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             if(IsTape)
             {
                 if(TapePartitions is null) return null;

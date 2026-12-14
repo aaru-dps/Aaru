@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -25,6 +26,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber GetAllBitstreams(out List<BitstreamInfo> bitstreams)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         bitstreams = [];
 
         nuint  count = 0;
@@ -59,6 +61,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadBitstream(uint head, ushort track, byte subTrack, out BitstreamInfo info, out byte[] bits,
                                      out uint[] indexOffsets)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         bits         = null;
         indexOffsets = null;
 
@@ -99,6 +102,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber ReadBitstreamWeakMask(uint head, ushort track, byte subTrack, out byte[] mask)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         mask = null;
 
         nuint  bitsLength = 0, indexCount = 0, weakLength = 0;
@@ -133,6 +137,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber ReadBitstreamCellTimes(uint head, ushort track, byte subTrack, out BitstreamCellRun[] runs)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         runs = null;
 
         nuint  count = 0;
@@ -165,6 +170,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber ReadBitstreamSources(uint head, ushort track, byte subTrack, out BitstreamSource[] sources)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         sources = null;
 
         nuint  count = 0;
@@ -197,6 +203,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber ReadBitstreamProvenance(uint head, ushort track, byte subTrack, out string provenance)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         provenance = null;
 
         nuint  length = 0;
@@ -231,6 +238,7 @@ public sealed partial class AaruFormat
     public ErrorNumber WriteBitstream(BitstreamInfo info, byte[] bits, uint[] indexOffsets, byte[] weakMask,
                                       BitstreamCellRun[] cellTimes, BitstreamSource[] sources, string provenance)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         // libaaruformat refuses it when the image is not open for writing
         if(bits is null || (ulong)bits.Length * 8 < info.BitLength)
         {

@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -287,6 +288,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetMetadata(Metadata metadata)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         var jsonMs = new MemoryStream();
 
         JsonSerializer.Serialize(jsonMs,
@@ -310,6 +312,7 @@ public sealed partial class AaruFormat
     /// <returns><c>true</c> if it was changed</returns>
     public bool SetMediaType(MediaType mediaType)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_set_media_type(_context, (uint)mediaType);
 
         if(res != Status.Ok)
@@ -333,6 +336,7 @@ public sealed partial class AaruFormat
     /// <returns><c>true</c> if it was changed, or already was that</returns>
     public bool SetUserSectors(ulong userSectors)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_set_user_sectors(_context, userSectors);
 
         if(res != Status.Ok)
@@ -355,6 +359,7 @@ public sealed partial class AaruFormat
     /// <returns><c>true</c> if it was changed, or already was that</returns>
     public bool SetOverflowSectors(uint overflowSectors)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_set_overflow_sectors(_context, overflowSectors);
 
         if(res != Status.Ok)
@@ -377,6 +382,7 @@ public sealed partial class AaruFormat
     /// <returns><c>true</c> if it was changed, or already was that</returns>
     public bool SetSectorSize(uint sectorSize)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_set_sector_size(_context, sectorSize);
 
         if(res != Status.Ok)
@@ -394,6 +400,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetGeometry(uint cylinders, uint heads, uint sectorsPerTrack)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         _imageInfo.Cylinders       = cylinders;
         _imageInfo.Heads           = heads;
         _imageInfo.SectorsPerTrack = sectorsPerTrack;
@@ -404,6 +411,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetImageInfo(ImageInfo imageInfo)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         _imageInfo.MediaSequence         = imageInfo.MediaSequence;
         _imageInfo.LastMediaSequence     = imageInfo.LastMediaSequence;
         _imageInfo.Creator               = imageInfo.Creator;
@@ -528,6 +536,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             nuint  length = 0;
             Status res    = aaruf_get_aaru_json_metadata(_context, null, ref length);
 

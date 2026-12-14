@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -274,6 +275,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             nuint count = 0;
 
             if(aaruf_get_floppy_mappings(_context, null, ref count) != Status.BufferTooSmall || count == 0) return [];
@@ -291,6 +293,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             var tables = new Dictionary<byte, ushort[]>();
 
             // Only the tables the mappings name exist; a mapping with pieces names a piece table instead, and a
@@ -323,6 +326,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             var tables = new Dictionary<byte, FloppyPiece[]>();
 
             // Only the tables the mappings with pieces name exist. Without such mappings the library is not asked, so
@@ -353,6 +357,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             nuint count = 0;
 
             if(aaruf_get_floppy_tracks(_context, null, ref count) != Status.BufferTooSmall || count == 0) return [];
@@ -369,6 +374,7 @@ public sealed partial class AaruFormat
     public ErrorNumber GetFloppyTrackLayout(uint                   head, ushort track, byte subTrack, out FloppyTrackInfo info,
                                             out FloppySectorInfo[] sectors)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         sectors = null;
         nuint count     = 0;
         var   infoBytes = new byte[Unsafe.SizeOf<FloppyTrackInfo>()];
@@ -401,6 +407,7 @@ public sealed partial class AaruFormat
     public ErrorNumber FindFloppySector(uint head, ushort track, byte subTrack, ushort idSector, uint occurrence,
                                         out uint slot)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return StatusToErrorNumber(aaruf_find_floppy_sector(_context, head, track, subTrack, idSector, occurrence,
                                                             out slot));
     }
@@ -409,6 +416,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadFloppySector(uint                 head, ushort track, byte subTrack, uint slot, out byte[] buffer,
                                         out FloppySectorInfo info)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return ReadFloppySlot(head, track, subTrack, slot, false, out buffer, out info);
     }
 
@@ -416,6 +424,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadFloppySectorLong(uint                 head, ushort track, byte subTrack, uint slot,
                                             out byte[]           buffer, out FloppySectorInfo info)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return ReadFloppySlot(head, track, subTrack, slot, true, out buffer, out info);
     }
 
@@ -423,6 +432,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadFloppySectorTag(uint       head, ushort track, byte subTrack, uint slot, SectorTagType tag,
                                            out byte[] buffer)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         buffer = null;
         uint   length = 0;
         Status res    = aaruf_read_floppy_sector_tag(_context, head, track, subTrack, slot, tag, null, ref length);
@@ -441,6 +451,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadFloppyTrack(uint head, ushort track, byte subTrack, out byte[] buffer,
                                        out FloppySectorInfo[] sectors)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return ReadWholeFloppyTrack(head, track, subTrack, false, out buffer, out sectors);
     }
 
@@ -448,6 +459,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadFloppyTrackLong(uint head, ushort track, byte subTrack, out byte[] buffer,
                                            out FloppySectorInfo[] sectors)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return ReadWholeFloppyTrack(head, track, subTrack, true, out buffer, out sectors);
     }
 
@@ -455,6 +467,7 @@ public sealed partial class AaruFormat
     public ErrorNumber FloppyAddressToSlot(ulong sectorAddress, bool negative, uint twinIndex, out uint head,
                                            out ushort track, out byte subTrack, out uint slot)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return StatusToErrorNumber(aaruf_floppy_address_to_slot(_context,
                                                                 sectorAddress,
                                                                 negative ? (byte)1 : (byte)0,
@@ -472,6 +485,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetFloppyMappings(FloppyMapping[] mappings)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return FloppyWriteResult(aaruf_set_floppy_mappings(_context, StructBytes(mappings),
                                                            (nuint)(mappings?.Length ?? 0)));
     }
@@ -479,12 +493,14 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetFloppySkewTable(byte table, ushort[] entries)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return FloppyWriteResult(aaruf_set_floppy_skew_table(_context, table, entries, (nuint)(entries?.Length ?? 0)));
     }
 
     /// <inheritdoc />
     public bool SetFloppyPieceTable(byte table, FloppyPiece[] pieces)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return FloppyWriteResult(aaruf_set_floppy_piece_table(_context, table, StructBytes(pieces),
                                                               (nuint)(pieces?.Length ?? 0)));
     }
@@ -492,6 +508,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool WriteFloppyTrack(FloppyTrackInfo info, FloppySectorInfo[] sectors, byte[] data)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return FloppyWriteResult(aaruf_write_floppy_track(_context,
                                                           StructBytes(info),
                                                           StructBytes(sectors),
@@ -503,6 +520,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool WriteFloppyTrackLong(FloppyTrackInfo info, FloppySectorInfo[] sectors, byte[] data)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return FloppyWriteResult(aaruf_write_floppy_track_long(_context,
                                                                StructBytes(info),
                                                                StructBytes(sectors),
@@ -514,6 +532,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool WriteFloppySector(uint head, ushort track, byte subTrack, uint slot, FloppySectorInfo info, byte[] data)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return FloppyWriteResult(aaruf_write_floppy_sector(_context,
                                                            head,
                                                            track,
@@ -528,6 +547,7 @@ public sealed partial class AaruFormat
     public bool WriteFloppySectorLong(uint head, ushort track, byte subTrack, uint slot, FloppySectorInfo info,
                                       byte[] data)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return FloppyWriteResult(aaruf_write_floppy_sector_long(_context,
                                                                 head,
                                                                 track,
@@ -541,6 +561,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool WriteFloppySectorTag(uint head, ushort track, byte subTrack, uint slot, SectorTagType tag, byte[] data)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return FloppyWriteResult(aaruf_write_floppy_sector_tag(_context,
                                                                head,
                                                                track,
@@ -554,12 +575,14 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetFloppyTrackInfo(FloppyTrackInfo info)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return FloppyWriteResult(aaruf_set_floppy_track_info(_context, StructBytes(info)));
     }
 
     /// <inheritdoc />
     public bool ClearFloppyTrack(uint head, ushort track, byte subTrack)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return FloppyWriteResult(aaruf_clear_floppy_track(_context, head, track, subTrack));
     }
 

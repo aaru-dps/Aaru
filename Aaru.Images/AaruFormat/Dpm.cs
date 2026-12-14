@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Buffers.Binary;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -38,6 +39,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber ReadDpm(out DataPositionMeasurement dpm)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         dpm = default(DataPositionMeasurement);
 
         nuint  length = 0;
@@ -58,6 +60,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetDpm(DataPositionMeasurement dpm)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         if(!Dpm.Validate(dpm))
         {
             ErrorMessage = Localization.Invalid_DPM;
@@ -77,6 +80,7 @@ public sealed partial class AaruFormat
     /// <returns><c>true</c> if operating completed successfully, <c>false</c> otherwise</returns>
     public bool ClearDpm()
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_clear_dpm(_context);
 
         ErrorMessage = StatusToErrorMessage(res);

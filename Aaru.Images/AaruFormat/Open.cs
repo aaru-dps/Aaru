@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -20,6 +21,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber Open(IFilter imageFilter)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         string imagePath = imageFilter.BasePath;
 
         _context = aaruf_open(imagePath, false, null);

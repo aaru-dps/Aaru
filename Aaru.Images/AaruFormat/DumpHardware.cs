@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -156,6 +157,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetDumpHardware(List<DumpHardware> dumpHardware)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         if(dumpHardware == null || dumpHardware.Count == 0) return true;
 
         var    blockMs = new MemoryStream();
@@ -295,6 +297,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             nuint  length = 0;
             Status res    = aaruf_get_dumphw(_context, null, ref length);
 

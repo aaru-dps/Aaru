@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -68,6 +69,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool WriteSector(byte[] data, ulong sectorAddress, bool negative, SectorStatus sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_write_sector(_context, sectorAddress, negative, data, sectorStatus, (uint)data.Length);
 
         if(res == Status.Ok) return true;
@@ -80,6 +82,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool WriteSectorLong(byte[] data, ulong sectorAddress, bool negative, SectorStatus sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_write_sector_long(_context, sectorAddress, negative, data, sectorStatus, (uint)data.Length);
 
         if(res == Status.Ok) return true;
@@ -92,6 +95,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool WriteMediaTag(byte[] data, MediaTagType tag)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_write_media_tag(_context, data, tag, (uint)data.Length);
 
         if(res == Status.Ok) return true;
@@ -104,6 +108,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool WriteSectorTag(byte[] data, ulong sectorAddress, bool negative, SectorTagType tag)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         switch(tag)
         {
             // Due to how we cache the tracks, we need to handle ISRC tags ourselves
@@ -138,6 +143,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool WriteSectors(byte[] data, ulong sectorAddress, bool negative, uint length, SectorStatus[] sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         var sectorSize = (uint)(data.Length / length);
 
         for(uint i = 0; i < length; i++)
@@ -155,6 +161,7 @@ public sealed partial class AaruFormat
     public bool WriteSectorsLong(byte[]         data, ulong sectorAddress, bool negative, uint length,
                                  SectorStatus[] sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         var sectorSize = (uint)(data.Length / length);
 
         for(uint i = 0; i < length; i++)
@@ -171,6 +178,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool WriteSectorsTag(byte[] data, ulong sectorAddress, bool negative, uint length, SectorTagType tag)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         var sectorSize = (uint)(data.Length / length);
 
         for(uint i = 0; i < length; i++)
@@ -188,6 +196,7 @@ public sealed partial class AaruFormat
     public bool Create(string path,            MediaType mediaType, Dictionary<string, string> options, ulong sectors,
                        uint   negativeSectors, uint      overflowSectors, uint sectorSize)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         // Convert options dictionary to string format
         string optionsString = options is { Count: > 0 }
                                    ? string.Join(";", options.Select(static kvp => $"{kvp.Key}={kvp.Value}"))

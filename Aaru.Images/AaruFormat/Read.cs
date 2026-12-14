@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -55,6 +56,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber ReadMediaTag(MediaTagType tag, out byte[] buffer)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         buffer = null;
 
         uint length = 0;
@@ -92,6 +94,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         buffer = null;
         uint length = 0;
         sectorStatus = SectorStatus.NotDumped;
@@ -131,6 +134,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber ReadSector(ulong sectorAddress, uint track, out byte[] buffer, out SectorStatus sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         buffer = null;
         uint length = 0;
         sectorStatus = SectorStatus.NotDumped;
@@ -176,6 +180,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadSectorLong(ulong            sectorAddress, bool negative, out byte[] buffer,
                                       out SectorStatus sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         buffer = null;
         uint length = 0;
         sectorStatus = SectorStatus.NotDumped;
@@ -215,6 +220,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber ReadSectorTag(ulong sectorAddress, bool negative, SectorTagType tag, out byte[] buffer)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         buffer = null;
 
         switch(tag)
@@ -273,6 +279,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
                                    out SectorStatus[] sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         List<byte[]> sectors = new((int)length);
         var          total   = 0;
         sectorStatus = new SectorStatus[length];
@@ -306,6 +313,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadSectorsLong(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
                                        out SectorStatus[] sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         List<byte[]> sectors = new((int)length);
         var          total   = 0;
         sectorStatus = new SectorStatus[length];
@@ -339,6 +347,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadSectorsTag(ulong      sectorAddress, bool negative, uint length, SectorTagType tag,
                                       out byte[] buffer)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         List<byte[]> sectors = new((int)length);
         var          total   = 0;
 
@@ -379,6 +388,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber ReadSectorTag(ulong sectorAddress, uint track, SectorTagType tag, out byte[] buffer)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         buffer = null;
 
         if(_imageInfo.MetadataMediaType != MetadataMediaType.OpticalDisc) return ErrorNumber.NotSupported;
@@ -396,6 +406,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadSectors(ulong              sectorAddress, uint length, uint track, out byte[] buffer,
                                    out SectorStatus[] sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         buffer       = null;
         sectorStatus = null;
 
@@ -416,6 +427,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadSectorsTag(ulong      sectorAddress, uint length, uint track, SectorTagType tag,
                                       out byte[] buffer)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         buffer = null;
 
         if(_imageInfo.MetadataMediaType != MetadataMediaType.OpticalDisc) return ErrorNumber.NotSupported;
@@ -434,6 +446,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber ReadSectorLong(ulong sectorAddress, uint track, out byte[] buffer, out SectorStatus sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         buffer       = null;
         sectorStatus = SectorStatus.NotDumped;
 
@@ -452,6 +465,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadSectorsLong(ulong              sectorAddress, uint length, uint track, out byte[] buffer,
                                        out SectorStatus[] sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         buffer       = null;
         sectorStatus = null;
 

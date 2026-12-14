@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -19,6 +20,12 @@ public sealed partial class AaruFormat : IWritableOpticalImage,
     IntPtr       _context;
     ImageInfo    _imageInfo;
     string       _umdPfiPath;
+
+    /// <summary>
+    ///     libaaruformat keeps its state, such as the sector cache, in the context and is not safe to call from several
+    ///     threads at once, while a GUI reads the same image from several: every call into it holds this lock
+    /// </summary>
+    readonly Lock _nativeLock = new();
 
     public AaruFormat() => _imageInfo = new ImageInfo
     {

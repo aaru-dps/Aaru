@@ -1,3 +1,4 @@
+using System.Threading;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aaru.CommonTypes.Interfaces;
@@ -11,6 +12,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool Identify(IFilter imageFilter)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         string imagePath = imageFilter.BasePath;
 
         int ret = aaruf_identify(imagePath);
