@@ -292,8 +292,7 @@ partial class Dump
             foreach((byte[] index, byte[] data) in captures) revolutions.AddRange(Revolutions(resolution, index, data));
 
             TrackRecoveryResult result = TrackRecovery.Recover(revolutions,
-                                                               [new IbmMfmDecoder(), new IbmFmDecoder(),
-                                                                   new AmigaDecoder()],
+                                                               FloppyDecoders.All(),
                                                                new RecoveryOptions
                                                                {
                                                                    ParallelRevolutions = false
@@ -968,8 +967,7 @@ partial class Dump
         List<Revolution> revolutions)
     {
         TrackRecoveryResult result = TrackRecovery.Recover(revolutions,
-                                                           [new IbmMfmDecoder(), new IbmFmDecoder(),
-                                                               new AmigaDecoder()],
+                                                           FloppyDecoders.All(),
                                                            new RecoveryOptions
                                                            {
                                                                SequenceDetection = false

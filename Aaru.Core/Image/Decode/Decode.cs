@@ -513,7 +513,7 @@ public sealed partial class Decode
     /// <summary>The decoders the recovery engine tries on a track's flux</summary>
     internal static IRecoverableDecoder[] FluxDecoders()
     {
-        return [new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder()];
+        return FloppyDecoders.All();
     }
 
     /// <summary>
@@ -686,7 +686,7 @@ public sealed partial class Decode
         if(input.GetAllBitstreams(out List<BitstreamInfo> bitstreams) != ErrorNumber.NoError || bitstreams is null)
             return [];
 
-        IBitstreamDecoder[] decoders = [new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder()];
+        IBitstreamDecoder[] decoders = FloppyDecoders.All();
         List<Decoded>       decoded  = [];
 
         InitProgress?.Invoke();

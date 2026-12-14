@@ -173,10 +173,7 @@ public sealed partial class HFE
         bool[] covered = new bool[length];
         bool   any     = false;
 
-        foreach(IRecoverableDecoder decoder in new IRecoverableDecoder[]
-                {
-                    new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder()
-                })
+        foreach(IRecoverableDecoder decoder in FloppyDecoders.All())
         {
             foreach(RecoverableField field in decoder.Fields(bits, length))
             {

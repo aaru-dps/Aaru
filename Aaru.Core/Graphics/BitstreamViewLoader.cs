@@ -80,7 +80,7 @@ public static class BitstreamViewLoader
         list != null && list.Any(c => c.Head == head && c.Track == track && c.SubTrack == subTrack);
 
     /// <summary>The decoders that read the tracks of the image decode, in the order it tries them</summary>
-    public static IRecoverableDecoder[] Decoders() => [new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder()];
+    public static IRecoverableDecoder[] Decoders() => FloppyDecoders.All();
 
     /// <summary>Loads the cells of a track</summary>
     /// <param name="image">Image</param>

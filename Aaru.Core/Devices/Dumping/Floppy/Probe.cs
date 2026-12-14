@@ -415,8 +415,7 @@ partial class Dump
                 FluxTrack.Revolutions(resolution, flux.ToArray(), resolution, pulses.ToArray());
 
             TrackRecoveryResult result = TrackRecovery.Recover(revolutions,
-                                                               [new IbmMfmDecoder(), new IbmFmDecoder(),
-                                                                   new AmigaDecoder()],
+                                                               FloppyDecoders.All(),
                                                                new RecoveryOptions
                                                                {
                                                                    SequenceDetection   = false,
