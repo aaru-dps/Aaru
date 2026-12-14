@@ -2196,6 +2196,9 @@
     <data name="Catweasel_file_is_truncated" xml:space="preserve">
     <value>The Catweasel flux file is truncated</value>
   </data>
+    <data name="CatweaselRaw_Name" xml:space="preserve">
+    <value>Catweasel raw captures</value>
+  </data>
     <data name="Track_title_0" xml:space="preserve">
     <value>Track title = {0}</value>
   </data>

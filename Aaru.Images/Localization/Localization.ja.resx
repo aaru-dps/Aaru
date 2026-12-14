@@ -2196,6 +2196,9 @@
     <data name="Catweasel_file_is_truncated" xml:space="preserve">
     <value>Catweasel フラックスファイルが途中で切れています</value>
   </data>
+    <data name="CatweaselRaw_Name" xml:space="preserve">
+    <value>Catweasel 生キャプチャ</value>
+  </data>
     <data name="Track_title_0" xml:space="preserve">
     <value>トラックタイトル = {0}</value>
   </data>

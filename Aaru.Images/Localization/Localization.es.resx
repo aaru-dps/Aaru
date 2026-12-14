@@ -737,6 +737,9 @@
     <data name="Catweasel_file_is_truncated" xml:space="preserve">
     <value>El fichero de flujo Catweasel está truncado</value>
   </data>
+    <data name="CatweaselRaw_Name" xml:space="preserve">
+    <value>Capturas en bruto de Catweasel</value>
+  </data>
     <data name="Disc_At_Once_entry_0" xml:space="preserve">
     <value>Entrada Disc-At-Once {0}</value>
   </data>

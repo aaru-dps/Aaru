@@ -2196,6 +2196,9 @@
     <data name="Catweasel_file_is_truncated" xml:space="preserve">
     <value>Die Catweasel-Flussdatei ist abgeschnitten</value>
   </data>
+    <data name="CatweaselRaw_Name" xml:space="preserve">
+    <value>Catweasel-Rohaufnahmen</value>
+  </data>
     <data name="Track_title_0" xml:space="preserve">
     <value>Spurtitel = {0}</value>
   </data>
