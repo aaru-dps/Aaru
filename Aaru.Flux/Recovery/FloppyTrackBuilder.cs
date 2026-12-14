@@ -174,6 +174,17 @@ public static class FloppyTrackBuilder
     /// <returns>The standard data rate, or the measured one rounded if none is near</returns>
     internal static ushort NominalDataRate(double measured) => Nominal(measured, _dataRates);
 
+    /// <summary>Whether a measured data rate is a floppy controller's, and the controller's rate nearest to it</summary>
+    /// <param name="measured">Measured data rate, in kbit/s</param>
+    /// <param name="nearest">The controller's data rate nearest to it</param>
+    /// <returns><c>true</c> if it is within the tolerance of one</returns>
+    public static bool IsStandardDataRate(double measured, out ushort nearest)
+    {
+        nearest = _dataRates.MinBy(rate => Math.Abs(measured - rate));
+
+        return Math.Abs(measured - nearest) <= nearest * NOMINAL_TOLERANCE;
+    }
+
     /// <summary>The rotation speed a measured one stands for</summary>
     /// <param name="measured">Measured speed, in revolutions per minute</param>
     /// <returns>The standard speed, or the measured one rounded if none is near</returns>

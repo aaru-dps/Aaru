@@ -57,4 +57,14 @@ public class FloppyTrackBuilderTests
     {
         FloppyTrackBuilder.NominalRpm(measured).Should().Be(expected);
     }
+
+    [TestCase(501.2, true,  (ushort)500)]
+    [TestCase(285.0, false, (ushort)300)]
+    [TestCase(270.0, false, (ushort)250)]
+    [TestCase(1004.0, true, (ushort)1000)]
+    public void StandardDataRateIsTold(double measured, bool standard, ushort nearest)
+    {
+        FloppyTrackBuilder.IsStandardDataRate(measured, out ushort found).Should().Be(standard);
+        found.Should().Be(nearest);
+    }
 }
