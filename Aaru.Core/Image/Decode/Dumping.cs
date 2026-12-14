@@ -203,6 +203,8 @@ public sealed partial class Decode
 
         long ended = Stopwatch.GetTimestamp();
 
+        RaiseTrackDecoded(decoded);
+
         lock(_dumpLock)
         {
             if(_decodeFirst == 0 || began < _decodeFirst) _decodeFirst = began;

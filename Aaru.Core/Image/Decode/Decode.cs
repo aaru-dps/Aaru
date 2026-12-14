@@ -160,6 +160,19 @@ public sealed partial class Decode
     /// <summary>Event raised to update the progress bar</summary>
     public event UpdateProgressHandler UpdateProgress;
 
+    /// <summary>
+    ///     Event raised, from any thread, as each track is decoded, with its sectors: tracks may be decoded many at a
+    ///     time, in any order
+    /// </summary>
+    public event Action<DecodedTrack> TrackDecoded;
+
+    /// <summary>Tells that a track was decoded</summary>
+    void RaiseTrackDecoded(Decoded decoded)
+    {
+        TrackDecoded?.Invoke(new DecodedTrack(decoded.Head, decoded.Track, decoded.SubTrack, decoded.Floppy,
+                                              decoded.BitstreamInfo?.BitLength ?? 0, decoded.Reconstructed));
+    }
+
     /// <summary>Stops the decode, unless it is writing the tracks of a dump into the image dumped into</summary>
     public void Abort()
     {
@@ -461,6 +474,7 @@ public sealed partial class Decode
                                                      previous, out result);
 
             Count(result);
+            RaiseTrackDecoded(decodedTrack);
 
             return decodedTrack;
         }
@@ -707,6 +721,7 @@ public sealed partial class Decode
             }
 
             decoded.Add(new Decoded(info.Head, info.Track, info.SubTrack, floppy, info, bits, weak, null, null));
+            RaiseTrackDecoded(decoded[^1]);
         }
 
         EndProgress?.Invoke();
