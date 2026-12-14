@@ -339,6 +339,24 @@ namespace Aaru.Tui.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Drawing the disc view....
+        /// </summary>
+        public static string Drawing_disc_view {
+            get {
+                return ResourceManager.GetString("Drawing_disc_view", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disc view.
+        /// </summary>
+        public static string DiscView_Text {
+            get {
+                return ResourceManager.GetString("DiscView.Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Loading partitions....
         /// </summary>
         public static string Loading_partitions {

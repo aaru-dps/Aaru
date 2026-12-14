@@ -29,7 +29,10 @@ using System.Collections.ObjectModel;
 using System.Text;
 using System.Windows.Input;
 using Aaru.CommonTypes;
+using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Structs;
+using Aaru.Core.Graphics;
 using Aaru.Tui.Models;
 using Aaru.Tui.ViewModels.Dialogs;
 using Aaru.Tui.Views.Dialogs;
@@ -37,6 +40,8 @@ using Aaru.Tui.Views.Windows;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Media;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Humanizer;
@@ -81,6 +86,18 @@ public sealed partial class ImageWindowViewModel : ViewModelBase
     string _partitionType = string.Empty;
     [ObservableProperty]
     string? _status;
+    [ObservableProperty]
+    ObservableCollection<DiscSideModel> _discSides = [];
+    [ObservableProperty]
+    ObservableCollection<DiscLegendModel> _discLegend = [];
+    [ObservableProperty]
+    bool _hasDiscView;
+
+    /// <summary>
+    ///     Whether the floppy disc view is shown: when the image has one, in place of the information of a partition or
+    ///     filesystem, while none is selected
+    /// </summary>
+    public bool IsDiscViewVisible => HasDiscView && !IsPartitionInformationVisible && !IsFilesystemInformationVisible;
 
     public ImageWindowViewModel(IRegionManager regionManager)
     {
@@ -140,6 +157,7 @@ public sealed partial class ImageWindowViewModel : ViewModelBase
 
             OnPropertyChanged(nameof(IsPartitionInformationVisible));
             OnPropertyChanged(nameof(IsFilesystemInformationVisible));
+            OnPropertyChanged(nameof(IsDiscViewVisible));
         }
     }
 
@@ -259,7 +277,75 @@ public sealed partial class ImageWindowViewModel : ViewModelBase
             sequence++;
         }
 
+        LoadDiscView();
+
         Status          = Localization.Resources.Done;
         IsStatusVisible = false;
+    }
+
+    /// <summary>
+    ///     Builds the disc view of an image that holds flux captures or bitstreams, decoding its tracks if it holds no
+    ///     sectors, and shows it
+    /// </summary>
+    void LoadDiscView()
+    {
+        bool hasFlux = _imageFormat is IFluxImage flux                                                &&
+                       flux.GetAllFluxCaptures(out List<FluxCapture>? captures) == ErrorNumber.NoError &&
+                       captures is { Count: > 0 };
+
+        bool hasBitstreams = _imageFormat is IBitstreamImage bitstreamImage                                      &&
+                             bitstreamImage.GetAllBitstreams(out List<BitstreamInfo>? bitstreams) ==
+                             ErrorNumber.NoError &&
+                             bitstreams is { Count: > 0 };
+
+        if(!hasFlux && !hasBitstreams) return;
+
+        Status = Localization.Resources.Drawing_disc_view;
+
+        DiscView? view;
+
+        try
+        {
+            view = DiscViewBuilder.FromImage(_imageFormat);
+        }
+        catch(Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
+
+            return;
+        }
+
+        if(view is null) return;
+
+        List<DiscSideModel> sides = view.Sides.Select(side => new DiscSideModel
+                                         {
+                                             Side    = side,
+                                             Rings   = view.Rings,
+                                             Caption = string.Join('\n', DiscViewCaption.Lines(side))
+                                         })
+                                        .ToList();
+
+        // Brushes belong to the thread that makes them: the interface's
+        Dispatcher.UIThread.Post(() =>
+        {
+            List<DiscLegendModel> legend = Enum.GetValues<DiscViewArea>()
+                                               .Select(static area =>
+                                                {
+                                                    Spectre.Console.Color colour = DiscViewText.Colour(area);
+
+                                                    return new DiscLegendModel
+                                                    {
+                                                        Brush = new SolidColorBrush(Color.FromRgb(colour.R,
+                                                            colour.G, colour.B)),
+                                                        Name = DiscViewCaption.AreaName(area)
+                                                    };
+                                                })
+                                               .ToList();
+
+            DiscSides   = new ObservableCollection<DiscSideModel>(sides);
+            DiscLegend  = new ObservableCollection<DiscLegendModel>(legend);
+            HasDiscView = true;
+            OnPropertyChanged(nameof(IsDiscViewVisible));
+        });
     }
 }
