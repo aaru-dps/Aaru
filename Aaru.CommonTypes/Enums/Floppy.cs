@@ -186,7 +186,14 @@ public enum FloppyMappingFlags : byte
     ///     The mapping gives addresses to logical sectors that its piece table places in the physical sectors of each
     ///     cylinder: <see cref="Structs.FloppyMapping.SkewTable" /> names that piece table instead of a skew table
     /// </summary>
-    Pieces = 0x08
+    Pieces = 0x08,
+    /// <summary>
+    ///     The mapping cuts logical sectors from a byte stream: the first
+    ///     <see cref="Structs.FloppyMapping.StreamBytes" /> of the one stream sector of each track it covers, in
+    ///     cylinder order, every head of a cylinder before the next. <see cref="Structs.FloppyMapping.SkewTable" /> is
+    ///     the stream's number: the mappings of one number are zones of one stream
+    /// </summary>
+    Stream = 0x10
 }
 
 /// <summary>Kind of an entry of a floppy piece table</summary>

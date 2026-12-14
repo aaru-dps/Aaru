@@ -62,6 +62,16 @@ namespace Aaru.CommonTypes.Structs;
 ///         <see cref="SkewTable" /> names says which physical sector holds each one (see <see cref="FloppyPiece" />).
 ///         Such a mapping is Interleaved, and its <see cref="SizeCode" /> and <see cref="FirstSectorId" /> are 0.
 ///     </para>
+///     <para>
+///         A mapping with <see cref="FloppyMappingFlags.Stream" /> cuts logical sectors of <see cref="SectorSize" />
+///         bytes from a byte stream instead, as 2MGUI does: each track it covers has one stream sector, of ID
+///         <see cref="FirstSectorId" /> and size code <see cref="SizeCode" /> (up to 8), whose first
+///         <see cref="StreamBytes" /> are the track's part of the stream, in cylinder order, every head of a cylinder
+///         before the next (Interleaved); <see cref="SectorsPerTrack" /> is 1. <see cref="SkewTable" /> is the stream's
+///         number: the mappings of one number, by their first cylinder, are zones of one stream, with the same region,
+///         FirstLba, SectorSize and heads. The stream's addresses start at FirstLba and count its whole logical
+///         sectors, that can cross tracks and zones. The stream sectors themselves have loose overflow addresses.
+///     </para>
 /// </remarks>
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
 [SuppressMessage("ReSharper", "PrivateFieldCanBeConvertedToLocalVariable")]
@@ -91,16 +101,19 @@ public struct FloppyMapping
     public byte SizeCode;
     /// <summary>
     ///     Sector skew table (from 1) giving each sector ID its position in the track, for soft-interleaved formats; 0
-    ///     for none. With <see cref="FloppyMappingFlags.Pieces" />, the piece table (from 1) of the mapping instead.
+    ///     for none. With <see cref="FloppyMappingFlags.Pieces" />, the piece table (from 1) of the mapping instead;
+    ///     with <see cref="FloppyMappingFlags.Stream" />, the number (from 1) of its byte stream.
     /// </summary>
     public byte SkewTable;
     /// <summary>ID fields of the sectors the mapping does not check, and how it gives its addresses</summary>
     public FloppyMappingFlags Flags;
     byte _reserved2;
-    byte _reserved3;
-    byte _reserved4;
-    byte _reserved5;
-    byte _reserved6;
+    /// <summary>
+    ///     With <see cref="FloppyMappingFlags.Stream" />: bytes of each track's stream sector that are in the stream;
+    ///     else 0
+    /// </summary>
+    public ushort StreamBytes;
+    ushort _reserved3;
 }
 
 /// <summary>

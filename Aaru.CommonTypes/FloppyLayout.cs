@@ -769,12 +769,23 @@ public sealed class FloppyLayout
 
 #region Mappings
 
-    /// <summary>Number of addresses a mapping gives</summary>
+    /// <summary>
+    ///     Number of addresses a mapping gives. For a mapping with <see cref="FloppyMappingFlags.Stream" />, the whole
+    ///     logical sectors of its own stream bytes: the addresses of a stream of several zones, that can cross from one
+    ///     to the next, are <see cref="StreamAddresses" />, all given by its first zone (see
+    ///     <see cref="MappingAddresses" />).
+    /// </summary>
     /// <param name="mapping">Mapping</param>
     /// <returns>Number of addresses</returns>
-    public static ulong MappingSectors(FloppyMapping mapping) => MappingCylinders(mapping)                         *
-                                                                  (ulong)(mapping.LastHead - mapping.FirstHead + 1) *
-                                                                  mapping.SectorsPerTrack;
+    public static ulong MappingSectors(FloppyMapping mapping) => (mapping.Flags & FloppyMappingFlags.Stream) != 0
+                                                                     ? mapping.SectorSize == 0
+                                                                           ? 0
+                                                                           : StreamMappingBytes(mapping) /
+                                                                             mapping.SectorSize
+                                                                     : MappingCylinders(mapping)                    *
+                                                                       (ulong)(mapping.LastHead - mapping.FirstHead +
+                                                                               1)                                   *
+                                                                       mapping.SectorsPerTrack;
 
     /// <summary>
     ///     Cylinders a mapping covers: every physical track of its range, or every other one, double stepped
@@ -814,14 +825,15 @@ public sealed class FloppyLayout
     /// <param name="address">The address</param>
     /// <returns>
     ///     <c>true</c> if the mapping covers the sector; always <c>false</c> for a mapping with
-    ///     <see cref="FloppyMappingFlags.Pieces" />, whose addresses <see cref="PieceAddress" /> gives
+    ///     <see cref="FloppyMappingFlags.Pieces" />, whose addresses <see cref="PieceAddress" /> gives, and for one
+    ///     with <see cref="FloppyMappingFlags.Stream" />, whose stream sectors have loose addresses
     /// </returns>
     public static bool MappingAddress(FloppyMapping mapping, ushort[] skew, uint head, ushort track, ushort idSector,
                                       out ulong address)
     {
         address = 0;
 
-        if((mapping.Flags & FloppyMappingFlags.Pieces) != 0) return false;
+        if((mapping.Flags & (FloppyMappingFlags.Pieces | FloppyMappingFlags.Stream)) != 0) return false;
         if(!MappingCoversTrack(mapping, track)) return false;
         if(head < mapping.FirstHead || head > mapping.LastHead) return false;
         // Sector IDs a mapping covers: one per sector, or one per entry of its skew table, gaps included
@@ -975,9 +987,9 @@ public sealed class FloppyLayout
 
     /// <summary>
     ///     Checks a set of mappings as libaaruformat does: at most 255; each well formed (ranges in order, sizes not 0,
-    ///     the last ID in 16 bits, known region and order, a size code up to 7); mappings with pieces fitting their
-    ///     piece table; no track, head and sector ID covered twice; and within each region, addresses in one run from 0
-    ///     with no gaps or overlaps.
+    ///     the last ID in 16 bits, known region and order, a size code up to 7, or 8 for a stream sector); mappings
+    ///     with pieces fitting their piece table, and the zones of a byte stream agreeing; no track, head and sector ID
+    ///     covered twice; and within each region, addresses in one run from 0 with no gaps or overlaps.
     /// </summary>
     /// <param name="mappings">The mappings</param>
     /// <param name="userEnd">End of the user run</param>
@@ -1007,25 +1019,63 @@ public sealed class FloppyLayout
             if(m.SectorsPerTrack == 0 || m.SectorSize == 0) return false;
             if(m.FirstSectorId + m.SectorsPerTrack - 1 > 0xFFFF) return false;
             if(m.Region > FloppyMappingRegion.Overflow || m.Order > FloppyTrackOrder.SidesSerpentine) return false;
-            if(m.SizeCode > 7) return false;
+            bool stream = (m.Flags & FloppyMappingFlags.Stream) != 0;
+            bool pieces = (m.Flags & FloppyMappingFlags.Pieces) != 0;
+
+            // A stream sector can be of 32 KiB, size code 8, as 2MGUI's on extra density disks
+            if(m.SizeCode > (stream ? 8 : 7)) return false;
+
             if((m.Flags & ~(FloppyMappingFlags.AnyIdCylinder | FloppyMappingFlags.AnyIdHead |
-                            FloppyMappingFlags.DoubleStep    | FloppyMappingFlags.Pieces)) !=
+                            FloppyMappingFlags.DoubleStep    | FloppyMappingFlags.Pieces    |
+                            FloppyMappingFlags.Stream)) !=
                0)
                 return false;
 
-            bool pieces = (m.Flags & FloppyMappingFlags.Pieces) != 0;
+            // A Stream mapping takes from each track's stream sector, one sector ID, at least a byte and at most all of
+            // it, in cylinder order; its skew table is its stream's number
+            if(stream &&
+               (pieces                                 ||
+                m.Order != FloppyTrackOrder.Interleaved ||
+                m.SectorsPerTrack != 1                 ||
+                m.SkewTable       == 0                 ||
+                m.StreamBytes     == 0                 ||
+                m.StreamBytes > 128u << m.SizeCode))
+                return false;
+
+            if(!stream && m.StreamBytes != 0) return false;
 
             // Double stepped, the last track is on the step of the first
             if((m.Flags & FloppyMappingFlags.DoubleStep) != 0 && (m.LastCylinder - m.FirstCylinder) % 2 != 0)
                 return false;
 
-            if(m.FirstLba > ulong.MaxValue - MappingSectors(m)) return false;
+            if(m.FirstLba > ulong.MaxValue - (stream ? StreamMappingBytes(m) : MappingSectors(m))) return false;
 
             // A piece table must exist and fit the mapping
             if(pieces && !PiecesFit(m, pieceTables)) return false;
 
+            // The zones of a stream: same region, first address, logical sector size and heads, cylinders apart, and
+            // at least one logical sector in all
+            if(stream)
+            {
+                FloppyMapping[] members = StreamMembers(mappings, m.SkewTable);
+
+                if(StreamAddresses(members) == 0) return false;
+
+                for(int z = 1; z < members.Length; z++)
+                {
+                    if(members[z].Region     != members[0].Region     ||
+                       members[z].FirstLba   != members[0].FirstLba   ||
+                       members[z].SectorSize != members[0].SectorSize ||
+                       members[z].FirstHead  != members[0].FirstHead  ||
+                       members[z].LastHead   != members[0].LastHead   ||
+                       members[z - 1].LastCylinder >= members[z].FirstCylinder)
+                        return false;
+                }
+            }
+
             // A skew table must exist, have a position for every sector of the mapping, and its last ID fit in 16 bits
             if(!pieces           &&
+               !stream           &&
                m.SkewTable != 0 &&
                (skewTables == null                                       ||
                 !skewTables.TryGetValue(m.SkewTable, out ushort[] skew) ||
@@ -1049,18 +1099,21 @@ public sealed class FloppyLayout
             ulong end     = 0;
             int   reached = 0;
 
+            // The zones of a stream after its first add no addresses: the first holds the stream's
             while(true)
             {
-                FloppyMapping[] next = mappings.Where(m => m.Region == region && m.FirstLba == end).ToArray();
+                FloppyMapping[] next = mappings.Where(m => m.Region == region && m.FirstLba == end &&
+                                                           MappingAddresses(mappings, m) > 0).
+                                                ToArray();
 
                 if(next.Length > 1) return false;
                 if(next.Length == 0) break;
 
-                end += MappingSectors(next[0]);
+                end += MappingAddresses(mappings, next[0]);
                 reached++;
             }
 
-            int inRegion = mappings.Count(m => m.Region == region);
+            int inRegion = mappings.Count(m => m.Region == region && MappingAddresses(mappings, m) > 0);
 
             if(reached != inRegion) return false;
 
@@ -1077,11 +1130,56 @@ public sealed class FloppyLayout
     }
 
     static int IdSpan(FloppyMapping mapping, IReadOnlyDictionary<byte, ushort[]> skewTables) =>
-        mapping.SkewTable != 0                           &&
-        (mapping.Flags & FloppyMappingFlags.Pieces) == 0 &&
+        mapping.SkewTable != 0                                                                       &&
+        (mapping.Flags & (FloppyMappingFlags.Pieces | FloppyMappingFlags.Stream)) == 0              &&
         skewTables != null && skewTables.TryGetValue(mapping.SkewTable, out ushort[] skew)
             ? skew.Length
             : mapping.SectorsPerTrack;
+
+    /// <summary>The mappings of a byte stream, its zones, in stream order: by their first cylinder</summary>
+    /// <param name="mappings">Every mapping</param>
+    /// <param name="number">Number of the stream</param>
+    /// <returns>The mappings with <see cref="FloppyMappingFlags.Stream" /> of that number</returns>
+    public static FloppyMapping[] StreamMembers(IReadOnlyList<FloppyMapping> mappings, byte number) =>
+        mappings.Where(m => (m.Flags & FloppyMappingFlags.Stream) != 0 && m.SkewTable == number).
+                 OrderBy(static m => m.FirstCylinder).
+                 ToArray();
+
+    /// <summary>Bytes of its stream a mapping with <see cref="FloppyMappingFlags.Stream" /> holds</summary>
+    /// <param name="mapping">Mapping</param>
+    /// <returns>Its stream bytes of every track it covers</returns>
+    public static ulong StreamMappingBytes(FloppyMapping mapping) =>
+        MappingCylinders(mapping) * (ulong)(mapping.LastHead - mapping.FirstHead + 1) * mapping.StreamBytes;
+
+    /// <summary>Addresses of a byte stream: its whole logical sectors; a last partial one has none</summary>
+    /// <param name="members">The stream's mappings, in stream order</param>
+    /// <returns>Number of addresses</returns>
+    public static ulong StreamAddresses(IReadOnlyList<FloppyMapping> members)
+    {
+        if(members is not { Count: > 0 } || members[0].SectorSize == 0) return 0;
+
+        ulong bytes = 0;
+
+        foreach(FloppyMapping member in members) bytes += StreamMappingBytes(member);
+
+        return bytes / members[0].SectorSize;
+    }
+
+    /// <summary>
+    ///     Addresses a mapping adds to its region's run: those of its stream for the first mapping of a stream, none
+    ///     for the other zones of it, and <see cref="MappingSectors" /> for any other mapping
+    /// </summary>
+    /// <param name="mappings">Every mapping</param>
+    /// <param name="mapping">The mapping</param>
+    /// <returns>Number of addresses</returns>
+    public static ulong MappingAddresses(IReadOnlyList<FloppyMapping> mappings, FloppyMapping mapping)
+    {
+        if((mapping.Flags & FloppyMappingFlags.Stream) == 0) return MappingSectors(mapping);
+
+        FloppyMapping[] members = StreamMembers(mappings, mapping.SkewTable);
+
+        return members.Length > 0 && members[0].Equals(mapping) ? StreamAddresses(members) : 0;
+    }
 
     /// <summary>
     ///     Infers address mappings from the records of the tracks' sectors, with <see cref="FloppyMappingInference" />,
@@ -1182,6 +1280,22 @@ public sealed class FloppyLayout
         slot     = 0;
 
         if(negative) return ErrorNumber.SectorNotFound;
+
+        // A logical sector of a byte stream is in the stream sector holding its first byte
+        if(twinIndex == 0 && StreamLocation(sectorAddress, out FloppyMapping[] members, out ulong logical))
+        {
+            if(!StreamByte(members, logical * members[0].SectorSize, out FloppyMapping zone, out ushort streamTrack,
+                           out uint streamHead, out _) ||
+               !_tracks.TryGetValue((streamHead, streamTrack, 0), out TrackEntry streamEntry) ||
+               StreamSlot(zone, streamEntry) is not { } streamSlot)
+                return ErrorNumber.SectorNotFound;
+
+            head  = streamHead;
+            track = streamTrack;
+            slot  = (uint)streamSlot;
+
+            return ErrorNumber.NoError;
+        }
 
         // A logical sector of a piece is in the physical sector holding it, or in the one its alias reads; an absent
         // one is in none
@@ -1381,6 +1495,9 @@ public sealed class FloppyLayout
 
         if(!negative && sectorAddress < UserSectors + OverflowSectors)
         {
+            if(StreamLocation(sectorAddress, out FloppyMapping[] members, out ulong logical))
+                return ReadStream(members, logical, twin, out buffer, out sectorStatus);
+
             PieceHolding holding = ResolvePiece(sectorAddress, out ulong holder, out int index, out uint size, out _);
 
             if(holding != PieceHolding.None)
@@ -1435,6 +1552,158 @@ public sealed class FloppyLayout
         Array.Copy(sector.Data, offset, buffer, 0, Math.Min(size, sector.Data.Length - offset));
 
         sectorStatus = sector.Info.Status;
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>Finds the byte stream an address is a logical sector of</summary>
+    /// <param name="sectorAddress">Address, overflow ones after the user sectors</param>
+    /// <param name="members">The stream's mappings, in stream order</param>
+    /// <param name="logical">Logical sector of the stream the address is</param>
+    /// <returns><c>true</c> if a stream has the address</returns>
+    bool StreamLocation(ulong sectorAddress, out FloppyMapping[] members, out ulong logical)
+    {
+        members = null;
+        logical = 0;
+
+        bool  overflow = sectorAddress >= UserSectors;
+        ulong relative = overflow ? sectorAddress - UserSectors : sectorAddress;
+
+        foreach(FloppyMapping mapping in _mappings)
+        {
+            if((mapping.Flags & FloppyMappingFlags.Stream) == 0          ||
+               mapping.Region == FloppyMappingRegion.Overflow != overflow ||
+               relative < mapping.FirstLba)
+                continue;
+
+            FloppyMapping[] zones = StreamMembers(_mappings, mapping.SkewTable);
+
+            // Each stream once, through its first zone
+            if(!zones[0].Equals(mapping) || relative - mapping.FirstLba >= StreamAddresses(zones)) continue;
+
+            members = zones;
+            logical = relative - mapping.FirstLba;
+
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///     The zone, physical track and head of a byte of a stream, and its offset in that track's stream sector
+    /// </summary>
+    static bool StreamByte(FloppyMapping[] members, ulong streamByte, out FloppyMapping zone, out ushort track,
+                           out uint head, out uint offset)
+    {
+        zone   = default(FloppyMapping);
+        track  = 0;
+        head   = 0;
+        offset = 0;
+
+        foreach(FloppyMapping mapping in members)
+        {
+            ulong bytes = StreamMappingBytes(mapping);
+
+            if(streamByte >= bytes)
+            {
+                streamByte -= bytes;
+
+                continue;
+            }
+
+            ulong heads = (ulong)(mapping.LastHead - mapping.FirstHead + 1);
+            ulong index = streamByte / mapping.StreamBytes;
+
+            zone   = mapping;
+            track  = (ushort)(mapping.FirstCylinder + index / heads * MappingStep(mapping));
+            head   = (uint)(mapping.FirstHead + index % heads);
+            offset = (uint)(streamByte % mapping.StreamBytes);
+
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///     Slot of the stream sector of a track a stream mapping covers: the first in physical order with ID and data
+    ///     fields whose ID has the mapping's sector ID and size code, and its cylinder and head unless the mapping does
+    ///     not check them
+    /// </summary>
+    static int? StreamSlot(FloppyMapping mapping, TrackEntry entry)
+    {
+        for(int i = 0; i < entry.Sectors.Count; i++)
+        {
+            FloppySectorInfo info = entry.Sectors[i].Info;
+
+            if((info.Flags & (FloppySectorFlags.NoIdField | FloppySectorFlags.NoDataField)) != 0) continue;
+            if(info.IdSector != mapping.FirstSectorId || info.IdSizeCode != mapping.SizeCode) continue;
+
+            if((mapping.Flags & FloppyMappingFlags.AnyIdCylinder) == 0 &&
+               info.IdCylinder != MappingIdCylinder(mapping, entry.Info.Track))
+                continue;
+
+            if((mapping.Flags & FloppyMappingFlags.AnyIdHead) == 0 && info.IdHead != entry.Info.Head) continue;
+
+            return i;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    ///     Reads a logical sector of a byte stream from the stream sectors of the tracks it crosses: zeros not dumped
+    ///     if any of them is missing, not dumped, or shorter than the bytes the stream takes from it; otherwise with
+    ///     their status when they all have the same one, or errored when they differ, as libaaruformat does. Its long
+    ///     form is its data.
+    /// </summary>
+    ErrorNumber ReadStream(FloppyMapping[] members, ulong logical, uint twin, out byte[] buffer,
+                           out SectorStatus sectorStatus)
+    {
+        buffer       = null;
+        sectorStatus = SectorStatus.NotDumped;
+
+        // Logical sectors have no twins
+        if(twin != 0) return ErrorNumber.OutOfRange;
+
+        uint         size       = members[0].SectorSize;
+        byte[]       data       = new byte[size];
+        ulong        streamByte = logical * size;
+        uint         done       = 0;
+        SectorStatus first      = SectorStatus.NotDumped;
+        bool         differ     = false;
+
+        buffer = new byte[size];
+
+        while(done < size)
+        {
+            if(!StreamByte(members, streamByte, out FloppyMapping zone, out ushort track, out uint head,
+                           out uint offset) ||
+               !_tracks.TryGetValue((head, track, 0), out TrackEntry entry) ||
+               StreamSlot(zone, entry) is not { } slot)
+                return ErrorNumber.NoError;
+
+            SectorEntry sector = entry.Sectors[slot];
+            uint        chunk  = Math.Min(size - done, zone.StreamBytes - offset);
+
+            if(sector.Data                == null                   ||
+               sector.Info.Status         == SectorStatus.NotDumped ||
+               sector.Data.Length < offset + chunk)
+                return ErrorNumber.NoError;
+
+            Array.Copy(sector.Data, offset, data, done, chunk);
+
+            if(done == 0)
+                first = sector.Info.Status;
+            else if(sector.Info.Status != first) differ = true;
+
+            done       += chunk;
+            streamByte += chunk;
+        }
+
+        buffer       = data;
+        sectorStatus = differ ? SectorStatus.Errored : first;
 
         return ErrorNumber.NoError;
     }
@@ -1531,6 +1800,9 @@ public sealed class FloppyLayout
         ErrorNumber errno = Instance(sectorAddress, negative, 0, out _);
 
         if(errno != ErrorNumber.NoError) return errno;
+
+        // A logical sector of a byte stream has no physical sector of its own
+        if(StreamLocation(sectorAddress, out _, out _)) return ErrorNumber.NoError;
 
         // A logical sector of a piece is one, if a physical sector holds it; an alias or an absent one is none
         switch(ResolvePiece(sectorAddress, out ulong holder, out _, out _, out bool alias))
