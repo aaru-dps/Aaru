@@ -68,6 +68,8 @@ public sealed class FloppyLayoutComparisonResult
     public bool MappingsDiffer { get; init; }
     /// <summary>If the sector skew tables differ</summary>
     public bool SkewTablesDiffer { get; init; }
+    /// <summary>If the piece tables differ</summary>
+    public bool PieceTablesDiffer { get; init; }
     /// <summary>Tracks present in both images</summary>
     public int TracksCompared { get; init; }
     /// <summary>Tracks only the first image has</summary>
@@ -87,6 +89,7 @@ public sealed class FloppyLayoutComparisonResult
     /// <summary>If both images have the same physical layout and data</summary>
     public bool Match => !MappingsDiffer        &&
                          !SkewTablesDiffer      &&
+                         !PieceTablesDiffer     &&
                          OnlyInFirst.Length  == 0 &&
                          OnlyInSecond.Length == 0 &&
                          Differences.Length  == 0;
@@ -267,14 +270,15 @@ public static class FloppyLayoutComparison
 
         return new FloppyLayoutComparisonResult
         {
-            MappingsDiffer   = !image1.FloppyMappings.SequenceEqual(image2.FloppyMappings),
-            SkewTablesDiffer = !SameSkewTables(image1.FloppySkewTables, image2.FloppySkewTables),
-            TracksCompared   = compared,
+            MappingsDiffer    = !image1.FloppyMappings.SequenceEqual(image2.FloppyMappings),
+            SkewTablesDiffer  = !SameSkewTables(image1.FloppySkewTables, image2.FloppySkewTables),
+            PieceTablesDiffer = !SamePieceTables(image1.FloppyPieceTables, image2.FloppyPieceTables),
+            TracksCompared    = compared,
             OnlyInFirst             = OnlyIn(tracks1, tracks2, false),
             OnlyInSecond            = OnlyIn(tracks2, tracks1, false),
             UnformattedOnlyInFirst  = OnlyIn(tracks1, tracks2, true),
             UnformattedOnlyInSecond = OnlyIn(tracks2, tracks1, true),
-            Differences      = differences.ToArray()
+            Differences       = differences.ToArray()
         };
     }
 
@@ -283,6 +287,18 @@ public static class FloppyLayoutComparison
         if(tables1.Count != tables2.Count) return false;
 
         return tables1.All(t => tables2.TryGetValue(t.Key, out ushort[] other) && t.Value.SequenceEqual(other));
+    }
+
+    /// <summary>If two sets of piece tables have the same tables, with the same pieces in the same order</summary>
+    /// <param name="tables1">Piece tables of one image</param>
+    /// <param name="tables2">Piece tables of the other</param>
+    /// <returns><c>true</c> if they are the same</returns>
+    public static bool SamePieceTables(IReadOnlyDictionary<byte, FloppyPiece[]> tables1,
+                                       IReadOnlyDictionary<byte, FloppyPiece[]> tables2)
+    {
+        if(tables1.Count != tables2.Count) return false;
+
+        return tables1.All(t => tables2.TryGetValue(t.Key, out FloppyPiece[] other) && t.Value.SequenceEqual(other));
     }
 
     /// <summary>Tracks one image has and the other does not, either the unformatted ones or the others</summary>
