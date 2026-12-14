@@ -45,6 +45,6 @@ public static class FloppyDecoders
     public static IRecoverableDecoder[] All() =>
     [
         new AtariMfmDecoder(), new AtariFmDecoder(), new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder(),
-        new AppleGcr62Decoder(), new AppleGcr53Decoder(), new SonyGcrDecoder()
+        new Aed6200Decoder(), new AppleGcr62Decoder(), new AppleGcr53Decoder(), new SonyGcrDecoder()
     ];
 }
