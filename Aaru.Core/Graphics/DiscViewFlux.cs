@@ -160,8 +160,8 @@ public static partial class DiscViewBuilder
     ///     Index stream: ticks between consecutive index pulses, the first from the capture start
     /// </param>
     /// <returns>The revolutions</returns>
-    static List<Revolution> FirstRevolutions(ulong dataResolution, uint[] dataTicks, ulong indexResolution,
-                                             uint[] indexTicks)
+    internal static List<Revolution> FirstRevolutions(ulong dataResolution, uint[] dataTicks, ulong indexResolution,
+                                                      uint[] indexTicks)
     {
         List<Revolution> revolutions = [];
 
@@ -249,12 +249,27 @@ public static partial class DiscViewBuilder
     /// <returns>The view</returns>
     static DiscView Assemble(List<(uint head, ushort track)> measured, FluxMeasure[] measures)
     {
+        return Assemble(measured, measures, 0, 0, null);
+    }
+
+    /// <summary>The view of flux of whole tracks measured, with a given number of rings, step and heads if wanted</summary>
+    /// <param name="measured">Head and track of each, maybe none</param>
+    /// <param name="measures">What was measured of each, in the same order</param>
+    /// <param name="minRings">Rings the view has at least, 0 for those the tracks need</param>
+    /// <param name="forcedStep">Physical tracks a ring stands for, 0 to tell from the tracks</param>
+    /// <param name="forcedHeads">Heads of the view, <c>null</c> for those the tracks have</param>
+    /// <returns>The view</returns>
+    internal static DiscView Assemble(List<(uint head, ushort track)> measured, FluxMeasure[] measures, int minRings,
+                                      int forcedStep, uint[] forcedHeads)
+    {
         (double low, double high) = DensityRange(measures);
 
         // A disk recorded on every other track is drawn as the DiscViewBuilder draws it
-        int    step  = DiscViewBuilder.RingStep(measured.Select(static t => (int)t.track));
-        int    rings = DiscViewBuilder.RingCount(measured.Max(static t => t.track), step);
-        uint[] heads = measured.Select(static t => t.head).Distinct().Order().ToArray();
+        int step = forcedStep > 0 ? forcedStep : RingStep(measured.Select(static t => (int)t.track));
+
+        int rings = Math.Max(minRings, measured.Count > 0 ? RingCount(measured.Max(static t => t.track), step) : 0);
+
+        uint[] heads = forcedHeads ?? measured.Select(static t => t.head).Distinct().Order().ToArray();
 
         DiscViewSide[] sides = new DiscViewSide[heads.Length];
 
@@ -336,7 +351,7 @@ public static partial class DiscViewBuilder
     ///     Measures a track: its flux transitions per microsecond in each bin, averaged over its first whole
     ///     revolutions, its speed and transitions per revolution, and whether it has recorded data
     /// </summary>
-    static FluxMeasure Measure(IReadOnlyList<Revolution> revolutions)
+    internal static FluxMeasure Measure(IReadOnlyList<Revolution> revolutions)
     {
         if(revolutions is not { Count: > 0 }) return default(FluxMeasure);
 
@@ -447,7 +462,7 @@ public static partial class DiscViewBuilder
     }
 
     /// <summary>What was measured of a track's flux</summary>
-    struct FluxMeasure
+    internal struct FluxMeasure
     {
         /// <summary>Flux transitions per microsecond of each bin</summary>
         public double[] Density;

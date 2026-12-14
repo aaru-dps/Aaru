@@ -243,12 +243,31 @@ public static partial class DiscViewBuilder
 
         if(whole.Count == 0) return null;
 
+        return BuildRings(whole, mappings, skewTables, pieceTables, 0, 0, null);
+    }
+
+    /// <summary>Builds the view of whole tracks, with a given number of rings, step and heads if wanted</summary>
+    /// <param name="whole">The whole tracks, of any heads, in any order, maybe none</param>
+    /// <param name="mappings">Address mappings of the disk, or <c>null</c></param>
+    /// <param name="skewTables">Skew tables the mappings name</param>
+    /// <param name="pieceTables">Piece tables the mappings name</param>
+    /// <param name="minRings">Rings the view has at least, 0 for those the tracks need</param>
+    /// <param name="forcedStep">Physical tracks a ring stands for, 0 to tell from the tracks</param>
+    /// <param name="forcedHeads">Heads of the view, <c>null</c> for those the tracks have</param>
+    /// <returns>The view</returns>
+    internal static DiscView BuildRings(IReadOnlyList<DiscViewSource> whole, IReadOnlyList<FloppyMapping> mappings,
+                                        IReadOnlyDictionary<byte, ushort[]> skewTables,
+                                        IReadOnlyDictionary<byte, FloppyPiece[]> pieceTables, int minRings,
+                                        int forcedStep, uint[] forcedHeads)
+    {
         // A disk recorded on every other track, as a 40-track disk in an 80-track drive, is the same medium as an
         // 80-track one: its tracks are drawn side by side from the hub, half their physical number, and the rest of it
         // is unformatted
-        int    step  = RingStep(whole.Select(static s => (int)s.Info.Track));
-        int    rings = RingCount(whole.Max(static s => s.Info.Track), step);
-        uint[] heads = whole.Select(static s => s.Info.Head).Distinct().Order().ToArray();
+        int step = forcedStep > 0 ? forcedStep : RingStep(whole.Select(static s => (int)s.Info.Track));
+
+        int rings = Math.Max(minRings, whole.Count > 0 ? RingCount(whole.Max(static s => s.Info.Track), step) : 0);
+
+        uint[] heads = forcedHeads ?? whole.Select(static s => s.Info.Head).Distinct().Order().ToArray();
 
         DiscViewSide[] sides = new DiscViewSide[heads.Length];
 
@@ -347,7 +366,7 @@ public static partial class DiscViewBuilder
     }
 
     /// <summary>Totals a side for its caption</summary>
-    static DiscViewSide Side(uint head, DiscViewTrack[] tracks, ISet<int> dumped)
+    internal static DiscViewSide Side(uint head, DiscViewTrack[] tracks, ISet<int> dumped)
     {
         DiscViewSide side = new()
         {
@@ -383,7 +402,7 @@ public static partial class DiscViewBuilder
     /// <summary>The ring of a dumped track</summary>
     /// <param name="source">The track</param>
     /// <param name="missing">Sectors the disk's format has that the track lacks</param>
-    static DiscViewTrack BuildTrack(DiscViewSource source, int missing)
+    internal static DiscViewTrack BuildTrack(DiscViewSource source, int missing)
     {
         FloppySectorInfo[] sectors = source.Sectors ?? [];
 
