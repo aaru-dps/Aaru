@@ -468,6 +468,27 @@ static class FloppyKnownFormats
         return true;
     }
 
+    /// <summary>
+    ///     If a 2MGUI track's stream sector is whole: its data CRC is never right, as 2MGUI cuts the transfer short,
+    ///     but the word after the track's bytes is the inverse of their sum, as 16-bit little-endian words, an odd last
+    ///     byte added alone
+    /// </summary>
+    /// <param name="data">The stream sector's data</param>
+    /// <param name="bytes">The bytes of the stream it holds</param>
+    /// <returns>If the sum checks</returns>
+    internal static bool TwoMGuiTrackChecks(byte[] data, int bytes)
+    {
+        if(data is null || bytes <= 0 || data.Length < bytes + 2) return false;
+
+        var sum = 0;
+
+        for(int i = 0; i + 1 < bytes; i += 2) sum += data[i] | data[i + 1] << 8;
+
+        if(bytes % 2 != 0) sum += data[bytes - 1];
+
+        return (ushort)~sum == Word(data, bytes);
+    }
+
     /// <summary>A Pieces mapping of both heads</summary>
     static FloppyMapping PiecesMapping(ulong firstLba, ushort firstCylinder, ushort lastCylinder,
                                        ushort sectorsPerTrack, byte table) => new()

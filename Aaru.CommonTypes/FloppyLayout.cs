@@ -594,6 +594,36 @@ public sealed class FloppyLayout
         _mappingsSet = true;
     }
 
+    /// <summary>
+    ///     Gives a 2MGUI disk's stream sectors, inferred as such, the status their own sum says: their data CRC never
+    ///     checks, as 2MGUI cuts each transfer short, so every one reads as errored until its sum says it is whole
+    /// </summary>
+    void CheckTwoMGuiTracks()
+    {
+        foreach(FloppyMapping mapping in _mappings.Where(static m => (m.Flags & FloppyMappingFlags.Stream) != 0))
+        {
+            foreach(TrackEntry track in _sorted)
+            {
+                if(track.Info.SubTrack != 0                    ||
+                   track.Info.Head      < mapping.FirstHead    ||
+                   track.Info.Head      > mapping.LastHead     ||
+                   !MappingCoversTrack(mapping, track.Info.Track))
+                    continue;
+
+                foreach(SectorEntry sector in track.Sectors)
+                {
+                    if(sector.Info.IdSector   != mapping.FirstSectorId ||
+                       sector.Info.IdSizeCode != mapping.SizeCode      ||
+                       sector.Info.Status     != SectorStatus.Errored  ||
+                       !FloppyKnownFormats.TwoMGuiTrackChecks(sector.Data, mapping.StreamBytes))
+                        continue;
+
+                    sector.Info.Status = SectorStatus.Dumped;
+                }
+            }
+        }
+    }
+
     /// <summary>Freezes the layout: infers the mappings if none were set, then gives every sector its address.</summary>
     public void Complete()
     {
@@ -617,6 +647,8 @@ public sealed class FloppyLayout
             foreach(KeyValuePair<byte, ushort[]> table in inferredTables) _skewTables[table.Key] = table.Value;
 
             foreach(KeyValuePair<byte, FloppyPiece[]> table in inferredPieces) _pieceTables[table.Key] = table.Value;
+
+            CheckTwoMGuiTracks();
         }
 
         ValidateMappings(_mappings, out ulong userEnd, out ulong mappedOverflow, out bool hasUser, _skewTables,
