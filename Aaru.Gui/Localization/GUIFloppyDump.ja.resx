@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Floppy_board" xml:space="preserve">
+        <value>フロッピーボード</value>
+    </data>
+    <data name="Title_Floppy_dump" xml:space="preserve">
+        <value>フロッピーディスクのダンプ</value>
+    </data>
+    <data name="Message_Opening_board" xml:space="preserve">
+        <value>ボードを開いています...</value>
+    </data>
+    <data name="Message_Board_not_found" xml:space="preserve">
+        <value>ボードは接続されていません。</value>
+    </data>
+    <data name="Button_Dump" xml:space="preserve">
+        <value>ダンプ...</value>
+    </data>
+    <data name="Button_Refresh" xml:space="preserve">
+        <value>更新</value>
+    </data>
+    <data name="Title_Question" xml:space="preserve">
+        <value>質問</value>
+    </data>
+    <data name="Tab_Image" xml:space="preserve">
+        <value>イメージ</value>
+    </data>
+    <data name="Tab_Drive" xml:space="preserve">
+        <value>ドライブ</value>
+    </data>
+    <data name="Tab_Tracks" xml:space="preserve">
+        <value>トラック</value>
+    </data>
+    <data name="Tab_Decoding" xml:space="preserve">
+        <value>デコード</value>
+    </data>
+    <data name="Tab_Recovery" xml:space="preserve">
+        <value>リカバリー</value>
+    </data>
+    <data name="Label_Image_options" xml:space="preserve">
+        <value>イメージのオプション</value>
+    </data>
+    <data name="Label_Drive" xml:space="preserve">
+        <value>ドライブ</value>
+    </data>
+    <data name="Option_Drive_automatic" xml:space="preserve">
+        <value>自動(ディスクが入っているもの)</value>
+    </data>
+    <data name="Label_First_track" xml:space="preserve">
+        <value>最初のトラック</value>
+    </data>
+    <data name="Label_Last_track" xml:space="preserve">
+        <value>最後のトラック</value>
+    </data>
+    <data name="Check_Find_last_track" xml:space="preserve">
+        <value>最後のトラックを探す</value>
+    </data>
+    <data name="Label_Heads" xml:space="preserve">
+        <value>ヘッド</value>
+    </data>
+    <data name="Option_Heads_automatic" xml:space="preserve">
+        <value>自動</value>
+    </data>
+    <data name="Label_Revolutions" xml:space="preserve">
+        <value>トラックごとの回転数</value>
+    </data>
+    <data name="Label_Tries" xml:space="preserve">
+        <value>試行回数</value>
+    </data>
+    <data name="Label_Retry_passes" xml:space="preserve">
+        <value>リトライパス</value>
+    </data>
+    <data name="Check_Retry_automatic" xml:space="preserve">
+        <value>自動で決定する</value>
+    </data>
+    <data name="Label_Max_retry_passes" xml:space="preserve">
+        <value>自動時の最大リトライパス数</value>
+    </data>
+    <data name="Label_Step" xml:space="preserve">
+        <value>ヘッドのステップ</value>
+    </data>
+    <data name="Label_Density" xml:space="preserve">
+        <value>密度ライン</value>
+    </data>
+    <data name="Label_Packed" xml:space="preserve">
+        <value>パックされたフラックス符号化</value>
+    </data>
+    <data name="Label_Drive_manufacturer" xml:space="preserve">
+        <value>ドライブのメーカー</value>
+    </data>
+    <data name="Label_Drive_model" xml:space="preserve">
+        <value>ドライブのモデル</value>
+    </data>
+    <data name="Label_Drive_serial" xml:space="preserve">
+        <value>ドライブのシリアル番号</value>
+    </data>
+    <data name="Label_Drive_type" xml:space="preserve">
+        <value>ドライブのサイズ</value>
+    </data>
+    <data name="Option_Drive_type_unknown" xml:space="preserve">
+        <value>不明</value>
+    </data>
+    <data name="Check_Decode_bitstreams" xml:space="preserve">
+        <value>ビットストリームをデコードする</value>
+    </data>
+    <data name="Check_Decode_sectors" xml:space="preserve">
+        <value>セクターをデコードする</value>
+    </data>
+    <data name="Note_Decode_needs_AaruFormat" xml:space="preserve">
+        <value>ビットストリームとセクターをフラックスと一緒に保存できるのはAaruFormatのみです。他の形式ではフラックスのみが保存されます。</value>
+    </data>
+    <data name="Check_Reconstruct" xml:space="preserve">
+        <value>セクターを再構築する</value>
+    </data>
+    <data name="Check_Voting" xml:space="preserve">
+        <value>回転間で投票する</value>
+    </data>
+    <data name="Check_Splice" xml:space="preserve">
+        <value>回転をつなぎ合わせる</value>
+    </data>
+    <data name="Check_Repair" xml:space="preserve">
+        <value>チェックで修復する</value>
+    </data>
+    <data name="Check_Repair_weak_checks" xml:space="preserve">
+        <value>弱いチェックも修復する</value>
+    </data>
+    <data name="Check_No_sequence_detection" xml:space="preserve">
+        <value>シーケンス検出を行わない</value>
+    </data>
+    <data name="Label_Risk_threshold" xml:space="preserve">
+        <value>リスクしきい値</value>
+    </data>
+    <data name="Check_Resume" xml:space="preserve">
+        <value>前回のダンプを再開する</value>
+    </data>
+    <data name="Check_Force" xml:space="preserve">
+        <value>可能な限り続行する</value>
+    </data>
+    <data name="Check_Create_graph" xml:space="preserve">
+        <value>ディスクビューを作成する</value>
+    </data>
+    <data name="Label_Dimensions" xml:space="preserve">
+        <value>ディスクビューの高さ(ピクセル)</value>
+    </data>
+    <data name="Message_Choose_destination" xml:space="preserve">
+        <value>先にイメージの書き込み先を選択してください。</value>
+    </data>
+    <data name="Message_Resume_found" xml:space="preserve">
+        <value>このイメージの以前のダンプの再開ファイルが見つかりました。ダンプはそこから続行されます。</value>
+    </data>
+    <data name="Message_Resume_not_floppy" xml:space="preserve">
+        <value>このイメージの隣にある再開ファイルはフロッピーのダンプのものではありません。</value>
+    </data>
+    <data name="Message_Resume_invalid" xml:space="preserve">
+        <value>このイメージの隣にある再開ファイルを読み取れません。</value>
+    </data>
+    <data name="Message_Stopping" xml:space="preserve">
+        <value>停止しています...</value>
+    </data>
+</root>

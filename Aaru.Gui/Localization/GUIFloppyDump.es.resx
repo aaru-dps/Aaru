@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Floppy_board" xml:space="preserve">
+        <value>Placa de disquete</value>
+    </data>
+    <data name="Title_Floppy_dump" xml:space="preserve">
+        <value>Volcar disquete</value>
+    </data>
+    <data name="Message_Opening_board" xml:space="preserve">
+        <value>Abriendo la placa...</value>
+    </data>
+    <data name="Message_Board_not_found" xml:space="preserve">
+        <value>La placa ya no está conectada.</value>
+    </data>
+    <data name="Button_Dump" xml:space="preserve">
+        <value>Volcar...</value>
+    </data>
+    <data name="Button_Refresh" xml:space="preserve">
+        <value>Actualizar</value>
+    </data>
+    <data name="Title_Question" xml:space="preserve">
+        <value>Pregunta</value>
+    </data>
+    <data name="Tab_Image" xml:space="preserve">
+        <value>Imagen</value>
+    </data>
+    <data name="Tab_Drive" xml:space="preserve">
+        <value>Unidad</value>
+    </data>
+    <data name="Tab_Tracks" xml:space="preserve">
+        <value>Pistas</value>
+    </data>
+    <data name="Tab_Decoding" xml:space="preserve">
+        <value>Decodificación</value>
+    </data>
+    <data name="Tab_Recovery" xml:space="preserve">
+        <value>Recuperación</value>
+    </data>
+    <data name="Label_Image_options" xml:space="preserve">
+        <value>Opciones de la imagen</value>
+    </data>
+    <data name="Label_Drive" xml:space="preserve">
+        <value>Unidad</value>
+    </data>
+    <data name="Option_Drive_automatic" xml:space="preserve">
+        <value>Automática (la que tenga un disco)</value>
+    </data>
+    <data name="Label_First_track" xml:space="preserve">
+        <value>Primera pista</value>
+    </data>
+    <data name="Label_Last_track" xml:space="preserve">
+        <value>Última pista</value>
+    </data>
+    <data name="Check_Find_last_track" xml:space="preserve">
+        <value>Buscar la última pista</value>
+    </data>
+    <data name="Label_Heads" xml:space="preserve">
+        <value>Cabezas</value>
+    </data>
+    <data name="Option_Heads_automatic" xml:space="preserve">
+        <value>Automático</value>
+    </data>
+    <data name="Label_Revolutions" xml:space="preserve">
+        <value>Revoluciones por pista</value>
+    </data>
+    <data name="Label_Tries" xml:space="preserve">
+        <value>Intentos</value>
+    </data>
+    <data name="Label_Retry_passes" xml:space="preserve">
+        <value>Pasadas de reintento</value>
+    </data>
+    <data name="Check_Retry_automatic" xml:space="preserve">
+        <value>Decidir automáticamente</value>
+    </data>
+    <data name="Label_Max_retry_passes" xml:space="preserve">
+        <value>Máximo de pasadas si es automático</value>
+    </data>
+    <data name="Label_Step" xml:space="preserve">
+        <value>Paso de cabeza</value>
+    </data>
+    <data name="Label_Density" xml:space="preserve">
+        <value>Línea de densidad</value>
+    </data>
+    <data name="Label_Packed" xml:space="preserve">
+        <value>Codificación de flujo empaquetada</value>
+    </data>
+    <data name="Label_Drive_manufacturer" xml:space="preserve">
+        <value>Fabricante de la unidad</value>
+    </data>
+    <data name="Label_Drive_model" xml:space="preserve">
+        <value>Modelo de la unidad</value>
+    </data>
+    <data name="Label_Drive_serial" xml:space="preserve">
+        <value>Número de serie de la unidad</value>
+    </data>
+    <data name="Label_Drive_type" xml:space="preserve">
+        <value>Tamaño de la unidad</value>
+    </data>
+    <data name="Option_Drive_type_unknown" xml:space="preserve">
+        <value>Desconocido</value>
+    </data>
+    <data name="Check_Decode_bitstreams" xml:space="preserve">
+        <value>Decodificar flujos de bits</value>
+    </data>
+    <data name="Check_Decode_sectors" xml:space="preserve">
+        <value>Decodificar sectores</value>
+    </data>
+    <data name="Note_Decode_needs_AaruFormat" xml:space="preserve">
+        <value>Solo AaruFormat guarda flujos de bits y sectores junto al flujo: los demás formatos guardan solo el flujo.</value>
+    </data>
+    <data name="Check_Reconstruct" xml:space="preserve">
+        <value>Reconstruir sectores</value>
+    </data>
+    <data name="Check_Voting" xml:space="preserve">
+        <value>Votar entre revoluciones</value>
+    </data>
+    <data name="Check_Splice" xml:space="preserve">
+        <value>Empalmar revoluciones</value>
+    </data>
+    <data name="Check_Repair" xml:space="preserve">
+        <value>Reparar con las comprobaciones</value>
+    </data>
+    <data name="Check_Repair_weak_checks" xml:space="preserve">
+        <value>Reparar también comprobaciones débiles</value>
+    </data>
+    <data name="Check_No_sequence_detection" xml:space="preserve">
+        <value>Sin detección de secuencias</value>
+    </data>
+    <data name="Label_Risk_threshold" xml:space="preserve">
+        <value>Umbral de riesgo</value>
+    </data>
+    <data name="Check_Resume" xml:space="preserve">
+        <value>Reanudar un volcado anterior</value>
+    </data>
+    <data name="Check_Force" xml:space="preserve">
+        <value>Continuar siempre que sea posible</value>
+    </data>
+    <data name="Check_Create_graph" xml:space="preserve">
+        <value>Crear la vista del disco</value>
+    </data>
+    <data name="Label_Dimensions" xml:space="preserve">
+        <value>Altura de la vista del disco (píxeles)</value>
+    </data>
+    <data name="Message_Choose_destination" xml:space="preserve">
+        <value>Elige primero dónde escribir la imagen.</value>
+    </data>
+    <data name="Message_Resume_found" xml:space="preserve">
+        <value>Se encontró un archivo de reanudación de un volcado anterior de esta imagen: el volcado continúa desde él.</value>
+    </data>
+    <data name="Message_Resume_not_floppy" xml:space="preserve">
+        <value>El archivo de reanudación junto a esta imagen no es de un volcado de disquete.</value>
+    </data>
+    <data name="Message_Resume_invalid" xml:space="preserve">
+        <value>No se puede leer el archivo de reanudación junto a esta imagen.</value>
+    </data>
+    <data name="Message_Stopping" xml:space="preserve">
+        <value>Deteniendo...</value>
+    </data>
+</root>

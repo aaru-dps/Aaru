@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Floppy_board" xml:space="preserve">
+        <value>Diskettenplatine</value>
+    </data>
+    <data name="Title_Floppy_dump" xml:space="preserve">
+        <value>Diskette sichern</value>
+    </data>
+    <data name="Message_Opening_board" xml:space="preserve">
+        <value>Platine wird geöffnet...</value>
+    </data>
+    <data name="Message_Board_not_found" xml:space="preserve">
+        <value>Die Platine ist nicht mehr angeschlossen.</value>
+    </data>
+    <data name="Button_Dump" xml:space="preserve">
+        <value>Sichern...</value>
+    </data>
+    <data name="Button_Refresh" xml:space="preserve">
+        <value>Aktualisieren</value>
+    </data>
+    <data name="Title_Question" xml:space="preserve">
+        <value>Frage</value>
+    </data>
+    <data name="Tab_Image" xml:space="preserve">
+        <value>Image</value>
+    </data>
+    <data name="Tab_Drive" xml:space="preserve">
+        <value>Laufwerk</value>
+    </data>
+    <data name="Tab_Tracks" xml:space="preserve">
+        <value>Spuren</value>
+    </data>
+    <data name="Tab_Decoding" xml:space="preserve">
+        <value>Dekodierung</value>
+    </data>
+    <data name="Tab_Recovery" xml:space="preserve">
+        <value>Wiederherstellung</value>
+    </data>
+    <data name="Label_Image_options" xml:space="preserve">
+        <value>Image-Optionen</value>
+    </data>
+    <data name="Label_Drive" xml:space="preserve">
+        <value>Laufwerk</value>
+    </data>
+    <data name="Option_Drive_automatic" xml:space="preserve">
+        <value>Automatisch (das mit einer Diskette)</value>
+    </data>
+    <data name="Label_First_track" xml:space="preserve">
+        <value>Erste Spur</value>
+    </data>
+    <data name="Label_Last_track" xml:space="preserve">
+        <value>Letzte Spur</value>
+    </data>
+    <data name="Check_Find_last_track" xml:space="preserve">
+        <value>Letzte Spur suchen</value>
+    </data>
+    <data name="Label_Heads" xml:space="preserve">
+        <value>Köpfe</value>
+    </data>
+    <data name="Option_Heads_automatic" xml:space="preserve">
+        <value>Automatisch</value>
+    </data>
+    <data name="Label_Revolutions" xml:space="preserve">
+        <value>Umdrehungen pro Spur</value>
+    </data>
+    <data name="Label_Tries" xml:space="preserve">
+        <value>Versuche</value>
+    </data>
+    <data name="Label_Retry_passes" xml:space="preserve">
+        <value>Wiederholungsdurchläufe</value>
+    </data>
+    <data name="Check_Retry_automatic" xml:space="preserve">
+        <value>Automatisch entscheiden</value>
+    </data>
+    <data name="Label_Max_retry_passes" xml:space="preserve">
+        <value>Höchstzahl der Durchläufe bei Automatik</value>
+    </data>
+    <data name="Label_Step" xml:space="preserve">
+        <value>Kopfschritt</value>
+    </data>
+    <data name="Label_Density" xml:space="preserve">
+        <value>Dichteleitung</value>
+    </data>
+    <data name="Label_Packed" xml:space="preserve">
+        <value>Gepackte Flusskodierung</value>
+    </data>
+    <data name="Label_Drive_manufacturer" xml:space="preserve">
+        <value>Laufwerkshersteller</value>
+    </data>
+    <data name="Label_Drive_model" xml:space="preserve">
+        <value>Laufwerksmodell</value>
+    </data>
+    <data name="Label_Drive_serial" xml:space="preserve">
+        <value>Seriennummer des Laufwerks</value>
+    </data>
+    <data name="Label_Drive_type" xml:space="preserve">
+        <value>Laufwerksgröße</value>
+    </data>
+    <data name="Option_Drive_type_unknown" xml:space="preserve">
+        <value>Unbekannt</value>
+    </data>
+    <data name="Check_Decode_bitstreams" xml:space="preserve">
+        <value>Bitströme dekodieren</value>
+    </data>
+    <data name="Check_Decode_sectors" xml:space="preserve">
+        <value>Sektoren dekodieren</value>
+    </data>
+    <data name="Note_Decode_needs_AaruFormat" xml:space="preserve">
+        <value>Nur AaruFormat speichert Bitströme und Sektoren zusammen mit dem Fluss: andere Formate behalten nur den Fluss.</value>
+    </data>
+    <data name="Check_Reconstruct" xml:space="preserve">
+        <value>Sektoren rekonstruieren</value>
+    </data>
+    <data name="Check_Voting" xml:space="preserve">
+        <value>Über Umdrehungen abstimmen</value>
+    </data>
+    <data name="Check_Splice" xml:space="preserve">
+        <value>Umdrehungen zusammenfügen</value>
+    </data>
+    <data name="Check_Repair" xml:space="preserve">
+        <value>Mit Prüfsummen reparieren</value>
+    </data>
+    <data name="Check_Repair_weak_checks" xml:space="preserve">
+        <value>Auch schwache Prüfsummen reparieren</value>
+    </data>
+    <data name="Check_No_sequence_detection" xml:space="preserve">
+        <value>Keine Sequenzerkennung</value>
+    </data>
+    <data name="Label_Risk_threshold" xml:space="preserve">
+        <value>Risikoschwelle</value>
+    </data>
+    <data name="Check_Resume" xml:space="preserve">
+        <value>Vorherige Sicherung fortsetzen</value>
+    </data>
+    <data name="Check_Force" xml:space="preserve">
+        <value>Wenn möglich fortfahren</value>
+    </data>
+    <data name="Check_Create_graph" xml:space="preserve">
+        <value>Plattenansicht erstellen</value>
+    </data>
+    <data name="Label_Dimensions" xml:space="preserve">
+        <value>Höhe der Plattenansicht (Pixel)</value>
+    </data>
+    <data name="Message_Choose_destination" xml:space="preserve">
+        <value>Wählen Sie zuerst, wohin das Image geschrieben wird.</value>
+    </data>
+    <data name="Message_Resume_found" xml:space="preserve">
+        <value>Eine Fortsetzungsdatei einer früheren Sicherung dieses Images wurde gefunden: die Sicherung wird daraus fortgesetzt.</value>
+    </data>
+    <data name="Message_Resume_not_floppy" xml:space="preserve">
+        <value>Die Fortsetzungsdatei neben diesem Image gehört nicht zu einer Diskettensicherung.</value>
+    </data>
+    <data name="Message_Resume_invalid" xml:space="preserve">
+        <value>Die Fortsetzungsdatei neben diesem Image kann nicht gelesen werden.</value>
+    </data>
+    <data name="Message_Stopping" xml:space="preserve">
+        <value>Wird angehalten...</value>
+    </data>
+</root>
