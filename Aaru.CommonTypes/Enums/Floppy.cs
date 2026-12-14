@@ -126,7 +126,12 @@ public enum FloppyTrackFlags : ushort
     /// <summary>The sectors are sorted by ID because their physical order is unknown</summary>
     LogicalOrder = 0x0010,
     /// <summary>Sectors are located by sector holes, not by address marks</summary>
-    HardSectored = 0x0020
+    HardSectored = 0x0020,
+    /// <summary>
+    ///     The sector data is recorded inverted on the medium (Atari 8-bit): the image stores it as the system reads it,
+    ///     the checks were computed on the bytes as recorded, and a writer inverts the data again before recording it
+    /// </summary>
+    Inverted = 0x0040
 }
 
 /// <summary>Flags of a physical floppy sector. Same values as libaaruformat, stored in images.</summary>
