@@ -6783,6 +6783,12 @@ Möchten Sie fortfahren?</value>
     <data name="Decode_writing_sectors_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Schreibe Sektoren...[/]</value>
     </data>
+    <data name="Decode_image_cannot_hold_sectors_0_WithMarkup" xml:space="preserve">
+        <value>[red]Das Abbild kann die dekodierten Sektoren nicht aufnehmen: {0}[/]</value>
+    </data>
+    <data name="Decode_image_holds_sectors_laid_out_otherwise_WithMarkup" xml:space="preserve">
+        <value>[red]Das Abbild enthält Sektoren, die ein früherer Dump anders angeordnet hat: Sie können nicht verschoben werden, daher werden die dekodierten Sektoren nicht geschrieben.[/]</value>
+    </data>
     <data name="Decode_writing_bitstreams_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Schreibe Bitströme...[/]</value>
     </data>

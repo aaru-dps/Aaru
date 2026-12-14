@@ -6785,6 +6785,12 @@ Do you want to continue?</value>
     <data name="Decode_writing_sectors_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Writing sectors...[/]</value>
     </data>
+    <data name="Decode_image_cannot_hold_sectors_0_WithMarkup" xml:space="preserve">
+        <value>[red]The image cannot hold the sectors decoded: {0}[/]</value>
+    </data>
+    <data name="Decode_image_holds_sectors_laid_out_otherwise_WithMarkup" xml:space="preserve">
+        <value>[red]The image holds sectors laid out otherwise, by an earlier dump: they cannot move, so the sectors decoded are not written.[/]</value>
+    </data>
     <data name="Decode_writing_bitstreams_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Writing bitstreams...[/]</value>
     </data>

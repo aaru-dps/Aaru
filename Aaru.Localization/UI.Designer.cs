@@ -13590,6 +13590,18 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Decode_image_cannot_hold_sectors_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Decode_image_cannot_hold_sectors_0_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Decode_image_holds_sectors_laid_out_otherwise_WithMarkup {
+            get {
+                return ResourceManager.GetString("Decode_image_holds_sectors_laid_out_otherwise_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Decode_writing_bitstreams_WithMarkup {
             get {
                 return ResourceManager.GetString("Decode_writing_bitstreams_WithMarkup", resourceCulture);

@@ -6775,6 +6775,12 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Decode_writing_sectors_WithMarkup" xml:space="preserve">
         <value>[slateblue1]セクタを書き込んでいます...[/]</value>
     </data>
+    <data name="Decode_image_cannot_hold_sectors_0_WithMarkup" xml:space="preserve">
+        <value>[red]イメージにデコードしたセクタを格納できません: {0}[/]</value>
+    </data>
+    <data name="Decode_image_holds_sectors_laid_out_otherwise_WithMarkup" xml:space="preserve">
+        <value>[red]イメージには以前のダンプによって異なる配置のセクタが含まれています。移動できないため、デコードしたセクタは書き込まれません。[/]</value>
+    </data>
     <data name="Decode_writing_bitstreams_WithMarkup" xml:space="preserve">
         <value>[slateblue1]ビットストリームを書き込んでいます...[/]</value>
     </data>

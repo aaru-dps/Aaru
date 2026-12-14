@@ -6698,6 +6698,12 @@ Probadores:
     <data name="Decode_writing_sectors_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Escribiendo sectores...[/]</value>
     </data>
+    <data name="Decode_image_cannot_hold_sectors_0_WithMarkup" xml:space="preserve">
+        <value>[red]La imagen no puede contener los sectores decodificados: {0}[/]</value>
+    </data>
+    <data name="Decode_image_holds_sectors_laid_out_otherwise_WithMarkup" xml:space="preserve">
+        <value>[red]La imagen contiene sectores dispuestos de otra forma, por un volcado anterior: no pueden moverse, así que los sectores decodificados no se escriben.[/]</value>
+    </data>
     <data name="Decode_writing_bitstreams_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Escribiendo flujos de bits...[/]</value>
     </data>

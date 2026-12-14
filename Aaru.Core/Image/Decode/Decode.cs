@@ -55,7 +55,7 @@ namespace Aaru.Core.Image;
 ///     Decodes an image of flux captures or bitstreams into one of bitstreams, sectors or both: the flux into cells with
 ///     the recovery engine, the cells into sectors. Plan R24.
 /// </summary>
-public sealed class Decode
+public sealed partial class Decode
 {
     readonly IBaseWritableImage         _output;
     readonly IBaseImage                 _input;
@@ -160,8 +160,11 @@ public sealed class Decode
     /// <summary>Event raised to update the progress bar</summary>
     public event UpdateProgressHandler UpdateProgress;
 
-    /// <summary>Stops the decode</summary>
-    public void Abort() => _aborted = true;
+    /// <summary>Stops the decode, unless it is writing the tracks of a dump into the image dumped into</summary>
+    public void Abort()
+    {
+        if(!_writing) _aborted = true;
+    }
 
     /// <summary>
     ///     Checks that what was asked can be done: a layer to make, an input to make it from, and an output that can hold

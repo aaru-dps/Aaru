@@ -6785,6 +6785,12 @@ Voulez-vous continuer ?</value>
     <data name="Decode_writing_sectors_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Écriture des secteurs...[/]</value>
     </data>
+    <data name="Decode_image_cannot_hold_sectors_0_WithMarkup" xml:space="preserve">
+        <value>[red]L'image ne peut pas contenir les secteurs décodés : {0}[/]</value>
+    </data>
+    <data name="Decode_image_holds_sectors_laid_out_otherwise_WithMarkup" xml:space="preserve">
+        <value>[red]L'image contient des secteurs disposés autrement, par un dump précédent : ils ne peuvent pas être déplacés, donc les secteurs décodés ne sont pas écrits.[/]</value>
+    </data>
     <data name="Decode_writing_bitstreams_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Écriture des trains de bits...[/]</value>
     </data>
