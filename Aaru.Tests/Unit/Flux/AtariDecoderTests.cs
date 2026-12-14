@@ -180,6 +180,28 @@ public class AtariDecoderTests
     }
 
     /// <summary>
+    ///     26 sectors of 128 bytes in MFM is also the layout of other systems, as an 8" System 34 or DEC RX01 track: one
+    ///     whose sectors hold the E5 they format with is not inverted
+    /// </summary>
+    [Test]
+    public void Enhanced_density_with_format_filler_is_not_atari()
+    {
+        (byte[] bits, uint length) = Track(true, Enumerable.Range(1, 26).ToArray(), 0, false, 0xE5);
+
+        new AtariMfmDecoder().Decode(Info(true, length), bits, [0], null, out _, out _, out _)
+                             .Should()
+                             .Be(ErrorNumber.NoData);
+
+        new IbmMfmDecoder().Decode(Info(true, length), bits, [0], null, out _, out FloppySectorInfo[] sectors,
+                                   out byte[] data)
+                           .Should()
+                           .Be(ErrorNumber.NoError);
+
+        sectors.Should().HaveCount(26);
+        data.AsSpan((int)sectors[4].Offset, 128).ToArray().Should().AllBeEquivalentTo((byte)0xE5);
+    }
+
+    /// <summary>
     ///     18 sectors of 256 bytes is also the layout of other systems: one whose sectors hold the E5 a PC formats with
     ///     is not inverted
     /// </summary>
