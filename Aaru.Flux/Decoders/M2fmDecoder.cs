@@ -48,7 +48,9 @@ public abstract class M2fmDecoder : IbmDecoder
     /// <summary>Runs of an M2FM cell code: two to five cells between transitions</summary>
     public static readonly CellCode M2fmCode = new(EncodingFamily.Mfm, [2, 3, 4, 5], [1, 6]);
 
-    /// <summary>The 16 cells of an ID mark as Intel and HP write it: data 0E, clock 70 (iSBC 202 manual, 1977)</summary>
+    /// <summary>
+    ///     The 16 cells of an ID mark as Intel and HP write it: data 0E, clock 70 (iSBC 202 manual, 1977)
+    /// </summary>
     protected const ushort ID_WORD = 0x2A54;
 
     /// <summary>The 16 cells of an FF byte, which syncs the marks</summary>

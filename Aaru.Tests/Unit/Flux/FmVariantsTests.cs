@@ -79,8 +79,8 @@ public class FmVariantsTests
 
     /// <summary>
     ///     Layouts of the FM systems of the plan: TRS-80 (10 sectors of 256 bytes, the directory with the F8 to FA
-    ///     marks the 1771 writes), Acorn DFS (sectors 0 to 9, 256 bytes, the track as ID cylinder), TI-99/4A (9 sectors of
-    ///     256 bytes), DEC RX01 and IBM 3740 (26 sectors of 128)
+    ///     marks the 1771 writes), Acorn DFS (sectors 0 to 9, 256 bytes, the track as ID cylinder), TI-99/4A (9
+    ///     sectors of 256 bytes), DEC RX01 and IBM 3740 (26 sectors of 128)
     /// </summary>
     [TestCase("TRS-80", 10, 1, 0, new byte[] { 0xFB, 0xFB, 0xFA, 0xF9, 0xF8, 0xFB, 0xFB, 0xFB, 0xFB, 0xFB })]
     [TestCase("Acorn DFS", 10, 1, 0, new byte[] { 0xFB, 0xFB, 0xFB, 0xFB, 0xFB, 0xFB, 0xFB, 0xFB, 0xFB, 0xFB })]

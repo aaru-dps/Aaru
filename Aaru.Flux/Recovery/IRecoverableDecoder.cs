@@ -124,7 +124,9 @@ public interface IRecoverableDecoder : IBitstreamDecoder
     /// <returns>The sector's data; by default as recorded</returns>
     byte[] SectorData(RecoverableField field, byte[] data) => data;
 
-    /// <summary>Flags a field gives its sector besides those the engine finds, as that its ID has no size code</summary>
+    /// <summary>
+    ///     Flags a field gives its sector besides those the engine finds, as that its ID has no size code
+    /// </summary>
     /// <param name="field">The field</param>
     /// <returns>The flags; by default none</returns>
     FloppySectorFlags SectorFlags(RecoverableField field) => FloppySectorFlags.None;
