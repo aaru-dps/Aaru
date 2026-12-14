@@ -333,7 +333,8 @@ public sealed partial class SectorViewerViewModel : ViewModelBase
         else
         {
             SectorViewFlux.Apply(_track0, decoding);
-            ProvenanceText = string.Format(GUISectorViewer.Note_Flux_decoded_0_revolutions, decoding.PerRevolution.Count);
+            ProvenanceText = string.Format(GUISectorViewer.Note_Flux_decoded_0_revolutions,
+                                           decoding.PerRevolution.Count);
         }
 
         ShowHeader();
@@ -491,7 +492,9 @@ public sealed partial class SectorViewerViewModel : ViewModelBase
                         };
 
         if(row.Status is SectorViewStatus.Voted or SectorViewStatus.Spliced or SectorViewStatus.Repaired)
-            status = string.Format(GUISectorViewer.Status_0_risk_1, status, row.Risk.ToString("0.0e+0", CultureInfo.CurrentCulture));
+            status = string.Format(GUISectorViewer.Status_0_risk_1,
+                                   status,
+                                   row.Risk.ToString("0.0e+0", CultureInfo.CurrentCulture));
 
         string source = !row.ProvenanceKnown
                             ? GUISectorViewer.Source_Unknown

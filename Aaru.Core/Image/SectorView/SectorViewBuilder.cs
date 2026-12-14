@@ -55,7 +55,9 @@ public static class SectorViewBuilder
     ///     whatever its CRC flags say
     /// </summary>
     /// <param name="sector">The sector</param>
-    /// <returns>The status; stored sectors never say how they were obtained, so none is voted, spliced or repaired</returns>
+    /// <returns>
+    ///     The status; stored sectors never say how they were obtained, so none is voted, spliced or repaired
+    /// </returns>
     public static SectorViewStatus StatusOf(FloppySectorInfo sector)
     {
         if((sector.Flags & FloppySectorFlags.NoDataField) != 0 ||

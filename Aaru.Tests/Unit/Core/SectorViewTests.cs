@@ -178,8 +178,10 @@ public class SectorViewTests
     public void Apply_KeepsStoredErrorsAndMarksWrittenOver()
     {
         SectorViewTrack track = SectorViewBuilder.Build(new FloppyTrackInfo(),
-                                                        [Sector(1, SectorStatus.Errored), Sector(2, SectorStatus.Errored),
-                                                         Sector(3)]);
+                                                        [
+                                                            Sector(1, SectorStatus.Errored),
+                                                            Sector(2, SectorStatus.Errored), Sector(3)
+                                                        ]);
 
         // The decoding recovers sector 1, which the image holds as errored: the image is what was kept
         TrackRecoveryResult result = Result(Recovered("5/1/1/2#0", RecoveryMethod.Voted, 1e-5, -1, 'A'));

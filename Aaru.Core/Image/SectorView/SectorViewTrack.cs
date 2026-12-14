@@ -76,7 +76,9 @@ public enum SectorViewRead
 /// <param name="Capture">Capture it comes from</param>
 /// <param name="CaptureRevolution">Its number in that capture</param>
 /// <param name="Read">What the revolution read</param>
-/// <param name="Tier">Decoder that read it: A phase-locked loop, B equalized, E sequence detection; 0 if none did</param>
+/// <param name="Tier">
+///     Decoder that read it: A phase-locked loop, B equalized, E sequence detection; 0 if none did
+/// </param>
 /// <param name="Kept">Whether the sector's data are this revolution's read</param>
 public sealed record SectorRevolutionRead(int Index, uint Capture, uint CaptureRevolution, SectorViewRead Read,
                                           char Tier, bool Kept);
@@ -116,7 +118,9 @@ public sealed class SectorViewRow
     /// <summary>Revolution the data come from, -1 for several; -2 if not known</summary>
     public int Revolution { get; set; } = -2;
 
-    /// <summary>Decoder the data come from: A phase-locked loop, B equalized, E sequence detection; 0 if not known</summary>
+    /// <summary>
+    ///     Decoder the data come from: A phase-locked loop, B equalized, E sequence detection; 0 if not known
+    /// </summary>
     public char Tier { get; set; }
 
     /// <summary>How each revolution read the sector, empty if not known</summary>
@@ -138,7 +142,9 @@ public sealed class SectorViewTrack
     /// <summary>Its sectors, in physical order</summary>
     public List<SectorViewRow> Rows { get; init; } = [];
 
-    /// <summary>Whether the flux was decoded, and so every row's provenance is known where its field was found</summary>
+    /// <summary>
+    ///     Whether the flux was decoded, and so every row's provenance is known where its field was found
+    /// </summary>
     public bool ProvenanceKnown { get; set; }
 
     /// <summary>Revolutions the flux of the track has, 0 if there is none or it was not decoded</summary>
