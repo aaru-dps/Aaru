@@ -214,7 +214,8 @@ public static class Boards
         !board.Path.StartsWith(UsbDevices.USB_LOCATION, StringComparison.Ordinal) &&
         (OperatingSystem.IsWindows() || File.Exists(board.Path));
 
-    static string Resolve(string path)
+    /// <summary>A path with the links to it followed, as the same device can be named by several</summary>
+    internal static string Resolve(string path)
     {
         try
         {
