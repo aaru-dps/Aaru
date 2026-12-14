@@ -38,6 +38,8 @@ using System.Net.Sockets;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Aaru.Devices;
+using Aaru.Devices.Greaseweazle;
+using Aaru.Devices.KryoFlux;
 using Aaru.Devices.Remote;
 using Aaru.Devices.Windows;
 using Aaru.Gui.Models;
@@ -89,6 +91,22 @@ public partial class DeviceListViewModel : ViewModelBase
     void OpenDevice()
     {
         if(_selectedDevice == null) return;
+
+        // A floppy board is a serial port, not a storage device: it leads to the floppy side
+        if(_remotePath == null                                                                       &&
+           (Boards.Find(_selectedDevice.Path) is not null ||
+            GreaseweazleBoards.Find(_selectedDevice.Path) is not null))
+        {
+            var boardView = new FloppyBoardView
+            {
+                WindowStartupLocation = WindowStartupLocation.CenterScreen
+            };
+
+            boardView.DataContext = new FloppyBoardViewModel(boardView, _selectedDevice.Path);
+            boardView.Show();
+
+            return;
+        }
 
         var deviceView = new DeviceView
         {
