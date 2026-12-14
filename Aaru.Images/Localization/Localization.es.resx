@@ -3615,4 +3615,7 @@
     <data name="Fds_side_0_does_not_fit" xml:space="preserve">
     <value>Los bloques de la cara {0} no caben en los 65500 bytes de una cara</value>
   </data>
+    <data name="PSI_Name" xml:space="preserve">
+    <value>Imagen de sectores de PCE (PSI)</value>
+  </data>
 </root>

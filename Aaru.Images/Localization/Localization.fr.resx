@@ -3637,4 +3637,7 @@
     <data name="Fds_side_0_does_not_fit" xml:space="preserve">
     <value>Les blocs de la face {0} ne tiennent pas dans les 65500 octets d'une face</value>
   </data>
+    <data name="PSI_Name" xml:space="preserve">
+    <value>Image de secteurs PCE (PSI)</value>
+  </data>
 </root>

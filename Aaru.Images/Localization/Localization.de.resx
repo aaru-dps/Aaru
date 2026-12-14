@@ -3637,4 +3637,7 @@
     <data name="Fds_side_0_does_not_fit" xml:space="preserve">
     <value>Die Blöcke von Seite {0} passen nicht in die 65500 Bytes einer Seite</value>
   </data>
+    <data name="PSI_Name" xml:space="preserve">
+    <value>PCE-Sektorabbild (PSI)</value>
+  </data>
 </root>

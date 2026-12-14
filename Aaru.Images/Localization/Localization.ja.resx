@@ -3637,4 +3637,7 @@
     <data name="Fds_side_0_does_not_fit" xml:space="preserve">
     <value>面 {0} のブロックが 1 面の 65500 バイトに収まりません</value>
   </data>
+    <data name="PSI_Name" xml:space="preserve">
+    <value>PCE セクタイメージ (PSI)</value>
+  </data>
 </root>

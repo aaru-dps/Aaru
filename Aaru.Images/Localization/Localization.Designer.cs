@@ -7288,5 +7288,10 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("Fds_side_0_does_not_fit", resourceCulture);
             }
         }
+        internal static string PSI_Name {
+            get {
+                return ResourceManager.GetString("PSI_Name", resourceCulture);
+            }
+        }
     }
 }
