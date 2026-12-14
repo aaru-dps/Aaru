@@ -116,6 +116,21 @@ public sealed partial class AaruFormat
     [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
     private static partial Status aaruf_set_media_type(IntPtr context, uint mediaType);
 
+    // AARU_EXPORT int32_t AARU_CALL aaruf_set_user_sectors(void *context, uint64_t sectors)
+    [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_user_sectors", SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
+    private static partial Status aaruf_set_user_sectors(IntPtr context, ulong sectors);
+
+    // AARU_EXPORT int32_t AARU_CALL aaruf_set_overflow_sectors(void *context, uint32_t sectors)
+    [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_overflow_sectors", SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
+    private static partial Status aaruf_set_overflow_sectors(IntPtr context, uint sectors);
+
+    // AARU_EXPORT int32_t AARU_CALL aaruf_set_sector_size(void *context, uint32_t sector_size)
+    [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_sector_size", SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
+    private static partial Status aaruf_set_sector_size(IntPtr context, uint sectorSize);
+
     // AARU_EXPORT int32_t AARU_CALL aaruf_set_creator(void *context, const uint8_t *data, const int32_t length)
     [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_creator", SetLastError = true)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
@@ -305,6 +320,73 @@ public sealed partial class AaruFormat
         }
 
         _imageInfo.MediaType = mediaType;
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Changes the number of user sectors of the image being written, given when it was created: a floppy disk dumped
+    ///     as flux is created with none, and its sectors are known once its tracks are decoded. Once sectors are written
+    ///     the same number is accepted, a bigger one only while the overflow area holds nothing, and a smaller one never.
+    /// </summary>
+    /// <param name="userSectors">Number of user sectors</param>
+    /// <returns><c>true</c> if it was changed, or already was that</returns>
+    public bool SetUserSectors(ulong userSectors)
+    {
+        Status res = aaruf_set_user_sectors(_context, userSectors);
+
+        if(res != Status.Ok)
+        {
+            ErrorMessage = StatusToErrorMessage(res);
+
+            return false;
+        }
+
+        _imageInfo.Sectors = userSectors;
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Changes the number of overflow sectors of the image being written, given when it was created. Once sectors
+    ///     are written the same number or a bigger one is accepted, a smaller one never.
+    /// </summary>
+    /// <param name="overflowSectors">Number of overflow sectors</param>
+    /// <returns><c>true</c> if it was changed, or already was that</returns>
+    public bool SetOverflowSectors(uint overflowSectors)
+    {
+        Status res = aaruf_set_overflow_sectors(_context, overflowSectors);
+
+        if(res != Status.Ok)
+        {
+            ErrorMessage = StatusToErrorMessage(res);
+
+            return false;
+        }
+
+        _imageInfo.OverflowSectors = overflowSectors;
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Changes the sector size of the image being written, given when it was created; once sectors are written it
+    ///     can not change
+    /// </summary>
+    /// <param name="sectorSize">Size of the sectors, in bytes</param>
+    /// <returns><c>true</c> if it was changed, or already was that</returns>
+    public bool SetSectorSize(uint sectorSize)
+    {
+        Status res = aaruf_set_sector_size(_context, sectorSize);
+
+        if(res != Status.Ok)
+        {
+            ErrorMessage = StatusToErrorMessage(res);
+
+            return false;
+        }
+
+        _imageInfo.SectorSize = sectorSize;
 
         return true;
     }
