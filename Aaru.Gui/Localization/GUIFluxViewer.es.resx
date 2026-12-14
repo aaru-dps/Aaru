@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Flux_viewer" xml:space="preserve">
+        <value>Visor de flujo, cabeza {0}, pista {1}</value>
+    </data>
+    <data name="Label_Head" xml:space="preserve">
+        <value>Cabeza</value>
+    </data>
+    <data name="Label_Track" xml:space="preserve">
+        <value>Pista</value>
+    </data>
+    <data name="Label_Sub_track" xml:space="preserve">
+        <value>Subpista</value>
+    </data>
+    <data name="Label_Capture" xml:space="preserve">
+        <value>Captura</value>
+    </data>
+    <data name="Label_Revolution" xml:space="preserve">
+        <value>Revolución</value>
+    </data>
+    <data name="Label_Measure" xml:space="preserve">
+        <value>Radio</value>
+    </data>
+    <data name="Item_All_revolutions" xml:space="preserve">
+        <value>Todas las revoluciones</value>
+    </data>
+    <data name="Item_Revolution_0" xml:space="preserve">
+        <value>Revolución {0}</value>
+    </data>
+    <data name="Item_Interval_length" xml:space="preserve">
+        <value>Longitud del intervalo</value>
+    </data>
+    <data name="Item_Density" xml:space="preserve">
+        <value>Densidad</value>
+    </data>
+    <data name="CheckBox_Overlay_revolutions" xml:space="preserve">
+        <value>Superponer revoluciones</value>
+    </data>
+    <data name="CheckBox_Logarithmic_scale" xml:space="preserve">
+        <value>Escala logarítmica</value>
+    </data>
+    <data name="Tab_Histogram" xml:space="preserve">
+        <value>Histograma de intervalos</value>
+    </data>
+    <data name="Tab_Intervals_against_time" xml:space="preserve">
+        <value>Intervalos contra tiempo</value>
+    </data>
+    <data name="Tab_Polar_view" xml:space="preserve">
+        <value>Vista polar del disco</value>
+    </data>
+    <data name="Message_No_flux" xml:space="preserve">
+        <value>Esta pista no tiene datos de flujo.</value>
+    </data>
+    <data name="Message_Not_flux_image" xml:space="preserve">
+        <value>Esta imagen no contiene capturas de flujo.</value>
+    </data>
+    <data name="Message_Loading_flux" xml:space="preserve">
+        <value>Cargando flujo...</value>
+    </data>
+    <data name="Message_Error_reading_flux_0" xml:space="preserve">
+        <value>No se pudo leer el flujo: {0}</value>
+    </data>
+    <data name="Header_Track_0_1" xml:space="preserve">
+        <value>Cabeza {0}, pista {1}</value>
+    </data>
+    <data name="Header_Captures_0" xml:space="preserve">
+        <value>Capturas: {0}</value>
+    </data>
+    <data name="Header_Revolutions_0" xml:space="preserve">
+        <value>Revoluciones: {0}</value>
+    </data>
+    <data name="Header_Rotation_0" xml:space="preserve">
+        <value>{0:F2} rpm</value>
+    </data>
+    <data name="Header_Transitions_0" xml:space="preserve">
+        <value>Transiciones de flujo por revolución: {0}</value>
+    </data>
+    <data name="Header_Resolution_0" xml:space="preserve">
+        <value>Resolución: {0} ps</value>
+    </data>
+    <data name="Header_Family_0_1_2" xml:space="preserve">
+        <value>Familia: {0}, celda {1:F0} ns, ajuste de bandas {2:P0}</value>
+    </data>
+    <data name="Family_None" xml:space="preserve">
+        <value>ninguna (sin estructura)</value>
+    </data>
+    <data name="Family_Fm" xml:space="preserve">
+        <value>FM</value>
+    </data>
+    <data name="Family_Mfm" xml:space="preserve">
+        <value>MFM</value>
+    </data>
+    <data name="Family_Gcr" xml:space="preserve">
+        <value>GCR</value>
+    </data>
+    <data name="Family_Unknown" xml:space="preserve">
+        <value>desconocida</value>
+    </data>
+    <data name="Axis_Interval_ns" xml:space="preserve">
+        <value>Intervalo (ns)</value>
+    </data>
+    <data name="Axis_Count" xml:space="preserve">
+        <value>Intervalos</value>
+    </data>
+    <data name="Axis_Time_us" xml:space="preserve">
+        <value>Tiempo desde el índice (µs)</value>
+    </data>
+    <data name="Label_Index" xml:space="preserve">
+        <value>Índice</value>
+    </data>
+    <data name="Label_Sector_hole" xml:space="preserve">
+        <value>Agujero de sector</value>
+    </data>
+    <data name="Label_Peak_0" xml:space="preserve">
+        <value>Pico {0:F0} ns</value>
+    </data>
+    <data name="Label_Run_0" xml:space="preserve">
+        <value>{0} celdas</value>
+    </data>
+    <data name="Hover_Histogram_0_1_2" xml:space="preserve">
+        <value>{0:F0} a {1:F0} ns: {2} intervalos</value>
+    </data>
+    <data name="Hover_Interval_0_1_2" xml:space="preserve">
+        <value>Revolución {0}, {1:F2} µs desde el índice: intervalo de {2:F0} ns</value>
+    </data>
+    <data name="Hover_Polar_interval_0_1_2" xml:space="preserve">
+        <value>Revolución {0}, {1:F1} grados: intervalo medio {2:F0} ns</value>
+    </data>
+    <data name="Hover_Polar_density_0_1_2" xml:space="preserve">
+        <value>Revolución {0}, {1:F1} grados: {2:F3} transiciones por µs</value>
+    </data>
+    <data name="Hint_Time_plot" xml:space="preserve">
+        <value>Rueda: ampliar tiempo. Ctrl+rueda: ampliar intervalos. Arrastrar: desplazar. Doble clic: restablecer.</value>
+    </data>
+</root>
