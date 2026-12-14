@@ -89,6 +89,9 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
         // A KryoFlux board is a serial port, not a storage device
         if(Boards.Find(devicePath) is { } board) return KryoFluxInfo(board);
 
+        // So is a Greaseweazle
+        if(GreaseweazleBoards.Find(devicePath) is { } greaseweazle) return GreaseweazleInfo(greaseweazle);
+
         var dev = Devices.Device.Create(devicePath, out ErrorNumber devErrno);
 
         switch(dev)
@@ -1456,6 +1459,77 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
 
         if(drives.Any(static d => d.Overflowed))
             AaruLogging.Error(UI.Flux_overflowed_try_another_USB_port_WithMarkup);
+    }
+
+    /// <summary>
+    ///     Information of a Greaseweazle board, and the drives it has. A board in its bootloader, or with firmware too
+    ///     old, is only described; it is left as it is found.
+    /// </summary>
+    static int GreaseweazleInfo(GreaseweazleBoard board)
+    {
+        ErrorNumber errno = GreaseweazleConnection.Open(board, out Connection connection, out FirmwareInfo firmware);
+
+        if(errno != ErrorNumber.NoError) return (int)errno;
+
+        using(connection)
+        {
+            Table table = new()
+            {
+                Title = new TableTitle(UI.Title_Greaseweazle_board)
+            };
+
+            table.HideHeaders();
+            table.AddColumn("");
+            table.AddColumn("");
+            table.Columns[0].RightAligned();
+            table.Border(TableBorder.Rounded);
+
+            string model = Models.Name(firmware.HardwareModel, firmware.HardwareSubmodel) ??
+                           string.Format(UI.Unknown_number_0, $"{firmware.HardwareModel}.{firmware.HardwareSubmodel}");
+
+            string version = $"{firmware.Major}.{firmware.Minor}";
+
+            string mcu = Models.Microcontroller(firmware) ?? string.Format(UI.Unknown_number_0, firmware.McuId);
+
+            table.AddRow(UI.Title_Path,               Markup.Escape(board.Path));
+            table.AddRow(UI.Title_USB_port,           Markup.Escape(board.UsbPort));
+            table.AddRow(UI.Title_Serial_number,      Markup.Escape(board.Serial));
+            table.AddRow(UI.Title_Greaseweazle_model, Markup.Escape(model));
+
+            table.AddRow(UI.Title_Firmware,
+                         Markup.Escape(firmware.IsMainFirmware != 0
+                                           ? version
+                                           : string.Format(UI.Firmware_0_bootloader, version)));
+
+            table.AddRow(UI.Title_USB_speed,
+                         Markup.Escape(firmware.UsbSpeed switch
+                                       {
+                                           0 => UI.Usb_full_speed,
+                                           1 => UI.Usb_high_speed,
+                                           _ => string.Format(UI.Unknown_number_0, firmware.UsbSpeed)
+                                       }));
+
+            table.AddRow(UI.Title_Microcontroller,
+                         Markup.Escape(string.Format(UI.Microcontroller_0_at_1_MHz_2_KiB_of_SRAM, mcu,
+                                                     firmware.McuMhz, firmware.McuSramKb)));
+
+            // The bootloader sends no sample clock: its place holds whether the update jumper is fitted
+            if(firmware.IsMainFirmware != 0)
+                table.AddRow(UI.Title_Sample_clock, $"{firmware.SampleFrequency / 1e6:F6} MHz");
+
+            table.AddRow(UI.Title_Flux_buffer, $"{firmware.UsbBufferKb} KiB");
+            table.AddRow(UI.Title_Floppy_bus,  Markup.Escape(UI.Floppy_bus_IBM_PC_drives_0_and_1));
+            table.AddRow(UI.Title_Packed_flux_encoding, UI.Not_supported);
+
+            AnsiConsole.Write(table);
+
+            if(!GreaseweazleConnection.IsUsable(firmware)) return (int)ErrorNumber.NotSupported;
+
+            ShowDrives(connection, firmware.SampleFrequency);
+        }
+
+        // The board is left in its main firmware: sending it to its bootloader would leave it updating, not idle
+        return (int)ErrorNumber.NoError;
     }
 
 #region Nested type: Settings

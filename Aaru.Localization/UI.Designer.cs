@@ -14243,5 +14243,77 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Floppy_resume_continue_with_new_options_Q", resourceCulture);
             }
         }
+        
+        public static string Title_Greaseweazle_board {
+            get {
+                return ResourceManager.GetString("Title_Greaseweazle_board", resourceCulture);
+            }
+        }
+        
+        public static string Title_USB_speed {
+            get {
+                return ResourceManager.GetString("Title_USB_speed", resourceCulture);
+            }
+        }
+        
+        public static string Title_Microcontroller {
+            get {
+                return ResourceManager.GetString("Title_Microcontroller", resourceCulture);
+            }
+        }
+        
+        public static string Title_Floppy_bus {
+            get {
+                return ResourceManager.GetString("Title_Floppy_bus", resourceCulture);
+            }
+        }
+        
+        public static string Usb_full_speed {
+            get {
+                return ResourceManager.GetString("Usb_full_speed", resourceCulture);
+            }
+        }
+        
+        public static string Usb_high_speed {
+            get {
+                return ResourceManager.GetString("Usb_high_speed", resourceCulture);
+            }
+        }
+        
+        public static string Unknown_number_0 {
+            get {
+                return ResourceManager.GetString("Unknown_number_0", resourceCulture);
+            }
+        }
+        
+        public static string Microcontroller_0_at_1_MHz_2_KiB_of_SRAM {
+            get {
+                return ResourceManager.GetString("Microcontroller_0_at_1_MHz_2_KiB_of_SRAM", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_bus_IBM_PC_drives_0_and_1 {
+            get {
+                return ResourceManager.GetString("Floppy_bus_IBM_PC_drives_0_and_1", resourceCulture);
+            }
+        }
+        
+        public static string Firmware_0_bootloader {
+            get {
+                return ResourceManager.GetString("Firmware_0_bootloader", resourceCulture);
+            }
+        }
+        
+        public static string Greaseweazle_in_bootloader_WithMarkup {
+            get {
+                return ResourceManager.GetString("Greaseweazle_in_bootloader_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Greaseweazle_firmware_0_too_old_WithMarkup {
+            get {
+                return ResourceManager.GetString("Greaseweazle_firmware_0_too_old_WithMarkup", resourceCulture);
+            }
+        }
     }
 }

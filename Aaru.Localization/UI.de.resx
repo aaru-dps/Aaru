@@ -7203,4 +7203,40 @@ Möchten Sie fortfahren?</value>
     <data name="Floppy_resume_continue_with_new_options_Q" xml:space="preserve">
         <value>Das Sichern mit den neuen Optionen fortsetzen? Bereits gesicherte Spuren bleiben erhalten.</value>
     </data>
+    <data name="Title_Greaseweazle_board" xml:space="preserve">
+        <value>Greaseweazle-Platine</value>
+    </data>
+    <data name="Title_USB_speed" xml:space="preserve">
+        <value>USB-Geschwindigkeit</value>
+    </data>
+    <data name="Title_Microcontroller" xml:space="preserve">
+        <value>Mikrocontroller</value>
+    </data>
+    <data name="Title_Floppy_bus" xml:space="preserve">
+        <value>Diskettenbus</value>
+    </data>
+    <data name="Usb_full_speed" xml:space="preserve">
+        <value>Full Speed (12 Mbit/s)</value>
+    </data>
+    <data name="Usb_high_speed" xml:space="preserve">
+        <value>High Speed (480 Mbit/s)</value>
+    </data>
+    <data name="Unknown_number_0" xml:space="preserve">
+        <value>unbekannt ({0})</value>
+    </data>
+    <data name="Microcontroller_0_at_1_MHz_2_KiB_of_SRAM" xml:space="preserve">
+        <value>{0}, {1} MHz, {2} KiB SRAM</value>
+    </data>
+    <data name="Floppy_bus_IBM_PC_drives_0_and_1" xml:space="preserve">
+        <value>IBM PC: Laufwerke 0 und 1, jedes mit eigener Motorleitung</value>
+    </data>
+    <data name="Firmware_0_bootloader" xml:space="preserve">
+        <value>{0} (Bootloader)</value>
+    </data>
+    <data name="Greaseweazle_in_bootloader_WithMarkup" xml:space="preserve">
+        <value>[red]Das Greaseweazle ist in seinem Bootloader, der nur seine Firmware aktualisiert. Entfernen Sie den Update-Jumper oder aktualisieren Sie die Firmware mit den offiziellen Werkzeugen ([aqua]gw update[/]) und versuchen Sie es erneut.[/]</value>
+    </data>
+    <data name="Greaseweazle_firmware_0_too_old_WithMarkup" xml:space="preserve">
+        <value>[red]Die Firmware [teal]{0}[/] des Greaseweazle ist älter, als Aaru benötigt. Aktualisieren Sie sie mit den offiziellen Werkzeugen ([aqua]gw update[/]) und versuchen Sie es erneut.[/]</value>
+    </data>
 </root>

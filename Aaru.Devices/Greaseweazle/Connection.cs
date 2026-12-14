@@ -64,7 +64,8 @@ public sealed class Connection : IDisposable
 
     readonly ISerialPort _port;
 
-    Connection(ISerialPort port) => _port = port;
+    /// <summary>A connection through a port already open, for tests</summary>
+    internal Connection(ISerialPort port) => _port = port;
 
     /// <inheritdoc />
     public void Dispose() => _port.Dispose();

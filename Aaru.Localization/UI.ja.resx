@@ -7195,4 +7195,40 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Floppy_resume_continue_with_new_options_Q" xml:space="preserve">
         <value>新しいオプションでダンプを続行しますか? ダンプ済みのトラックは保持されます。</value>
     </data>
+    <data name="Title_Greaseweazle_board" xml:space="preserve">
+        <value>Greaseweazle ボード</value>
+    </data>
+    <data name="Title_USB_speed" xml:space="preserve">
+        <value>USB 速度</value>
+    </data>
+    <data name="Title_Microcontroller" xml:space="preserve">
+        <value>マイクロコントローラー</value>
+    </data>
+    <data name="Title_Floppy_bus" xml:space="preserve">
+        <value>フロッピーバス</value>
+    </data>
+    <data name="Usb_full_speed" xml:space="preserve">
+        <value>フルスピード (12 Mbit/s)</value>
+    </data>
+    <data name="Usb_high_speed" xml:space="preserve">
+        <value>ハイスピード (480 Mbit/s)</value>
+    </data>
+    <data name="Unknown_number_0" xml:space="preserve">
+        <value>不明 ({0})</value>
+    </data>
+    <data name="Microcontroller_0_at_1_MHz_2_KiB_of_SRAM" xml:space="preserve">
+        <value>{0}、{1} MHz、SRAM {2} KiB</value>
+    </data>
+    <data name="Floppy_bus_IBM_PC_drives_0_and_1" xml:space="preserve">
+        <value>IBM PC: ドライブ 0 と 1、それぞれ専用のモーター線</value>
+    </data>
+    <data name="Firmware_0_bootloader" xml:space="preserve">
+        <value>{0} (ブートローダー)</value>
+    </data>
+    <data name="Greaseweazle_in_bootloader_WithMarkup" xml:space="preserve">
+        <value>[red]Greaseweazle はブートローダー状態で、ファームウェアの更新しかできません。更新用ジャンパーを外すか、公式ツール ([aqua]gw update[/]) でファームウェアを更新してから、もう一度お試しください。[/]</value>
+    </data>
+    <data name="Greaseweazle_firmware_0_too_old_WithMarkup" xml:space="preserve">
+        <value>[red]Greaseweazle のファームウェア [teal]{0}[/] は Aaru が必要とするものより古いです。公式ツール ([aqua]gw update[/]) で更新してから、もう一度お試しください。[/]</value>
+    </data>
 </root>
