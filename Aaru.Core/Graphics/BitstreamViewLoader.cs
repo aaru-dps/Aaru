@@ -90,7 +90,8 @@ public static class BitstreamViewLoader
     /// <returns>The view, or why there is none</returns>
     public static BitstreamViewResult Load(IBaseImage image, uint head, ushort track, byte subTrack)
     {
-        if(HasBitstream(image, head, track, subTrack)) return FromBitstream((IBitstreamImage)image, head, track, subTrack);
+        if(HasBitstream(image, head, track, subTrack))
+            return FromBitstream((IBitstreamImage)image, head, track, subTrack);
 
         if(HasFlux(image, head, track, subTrack)) return FromFlux((IFluxImage)image, head, track, subTrack);
 

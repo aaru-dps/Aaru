@@ -143,7 +143,7 @@ public sealed class BitstreamView
     public byte[] WeakMask { get; }
 
     /// <summary>
-    ///     For each cell, the share of the other revolutions, 0 to 100, that decided it as the track's bitstream has it;
+    ///     For each cell, the share of the other revolutions, 0 to 100, that decided it as the bitstream has it;
     ///     255 where it is not known. <c>null</c> if no revolutions were compared.
     /// </summary>
     public byte[] Agreement { get; }
@@ -166,7 +166,7 @@ public sealed class BitstreamView
     /// <summary>Whether cells are told apart as clock and data: FM and MFM encodings</summary>
     public bool HasClock { get; }
 
-    /// <summary>The parity of the clock cells: those at an even distance from this one are clock, the rest data</summary>
+    /// <summary>The parity of the clock cells: cells an even distance from this one are clock, the rest data</summary>
     public int Phase { get; }
 
     /// <summary>Fields of the track, sorted and not overlapping</summary>
@@ -263,8 +263,8 @@ public sealed class BitstreamView
     }
 
     /// <summary>
-    ///     Reads what a user typed to go to: a cell number, decimal or hexadecimal with a 0x prefix, or an s followed by
-    ///     a sector number
+    ///     Reads what a user typed to go to: a cell number, decimal or hexadecimal with a 0x prefix, or an s
+    ///     followed by a sector number
     /// </summary>
     /// <param name="text">What was typed</param>
     /// <param name="cell">The cell, when it is a cell or a sector that is on the track</param>
@@ -394,9 +394,9 @@ public sealed class BitstreamView
         if(count > 0) parts.Add((first, count, kind, sector, valid));
     }
 
-    /// <summary>Wraps what runs past the index, sorts, and trims overlaps so every cell is in one region at most</summary>
-    static BitstreamRegion[] Normalize(List<(long first, long count, BitstreamRegionKind kind, int sector, bool valid)> parts,
-                                       uint length)
+    /// <summary>Wraps what runs past the index, sorts, and trims overlaps so a cell is in one region at most</summary>
+    static BitstreamRegion[] Normalize(
+        List<(long first, long count, BitstreamRegionKind kind, int sector, bool valid)> parts, uint length)
     {
         List<BitstreamRegion> wrapped = [];
 

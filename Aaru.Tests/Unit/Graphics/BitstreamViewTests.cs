@@ -117,7 +117,8 @@ public class BitstreamViewTests
     {
         BitstreamView view = Build(true, out _);
 
-        for(int i = 1; i < view.Regions.Count; i++) view.Regions[i].First.Should().BeGreaterThanOrEqualTo(view.Regions[i - 1].End);
+        for(int i = 1; i < view.Regions.Count; i++)
+            view.Regions[i].First.Should().BeGreaterThanOrEqualTo(view.Regions[i - 1].End);
 
         view.Regions[^1].End.Should().BeLessThanOrEqualTo(view.Length);
     }
