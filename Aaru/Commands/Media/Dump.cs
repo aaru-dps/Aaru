@@ -1014,7 +1014,9 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                                                      recovery,
                                                                      settings.Step,
                                                                      settings.Density,
-                                                                     settings.Packed)
+                                                                     settings.Packed,
+                                                                     (ushort?)settings.RetryPasses,
+                                                                     (ushort)settings.MaxRetryPasses)
                                   });
 
             AnsiConsole.Progress()

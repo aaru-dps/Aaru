@@ -225,12 +225,27 @@ partial class Dump
     {
         if(_outputPlugin is AaruFormat)
         {
+            // Every capture of a track at once, as tracks read again have several
+            Dictionary<(uint head, ushort track), (ulong resolution, List<(byte[] index, byte[] data)> captures)>
+                tracks = [];
+
             ForEachCapture(_outputPath, (capture, resolution, index, data) =>
             {
-                LayoutTrack(capture.Head, capture.Track, resolution, index, data);
+                if(!tracks.TryGetValue((capture.Head, capture.Track),
+                                      out (ulong resolution, List<(byte[] index, byte[] data)> captures) held))
+                {
+                    held                                    = (resolution, []);
+                    tracks[(capture.Head, capture.Track)] = held;
+                }
+
+                held.captures.Add((index, data));
 
                 return true;
             });
+
+            foreach(KeyValuePair<(uint head, ushort track),
+                        (ulong resolution, List<(byte[] index, byte[] data)> captures)> track in tracks)
+                LayoutTrack(track.Key.head, track.Key.track, track.Value.resolution, track.Value.captures);
 
             return _outputPlugin.Create(_outputPath, MediaType.Unknown, _formatOptions, 0, 0, 0, 512);
         }

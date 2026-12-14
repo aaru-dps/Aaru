@@ -8081,6 +8081,24 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup {
+            get {
+                return ResourceManager.GetString("Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Track_0_of_head_1_read_after_2_more_reads_WithMarkup {
+            get {
+                return ResourceManager.GetString("Track_0_of_head_1_read_after_2_more_reads_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Track_0_of_head_1_2_sectors_still_not_read_after_3_more_reads_WithMarkup {
+            get {
+                return ResourceManager.GetString("Track_0_of_head_1_2_sectors_still_not_read_after_3_more_reads_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Second_side_not_read_cleanly_dumping_both_WithMarkup {
             get {
                 return ResourceManager.GetString("Second_side_not_read_cleanly_dumping_both_WithMarkup", resourceCulture);

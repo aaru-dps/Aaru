@@ -4112,6 +4112,15 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
         <value>[olive]La piste [teal]{0}[/] de la tête [teal]{1}[/] n'est pas formatée : ses transitions sont plus rapprochées que la carte ne peut les distinguer, comme dans du bruit. Rien n'en est conservé.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
+        <value>[olive]Piste [teal]{0}[/] de la tête [teal]{1}[/] : [teal]{2}[/] secteurs non lus, nouvelle lecture (essai [teal]{3}[/]).[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_read_after_2_more_reads_WithMarkup" xml:space="preserve">
+        <value>[green]Piste [teal]{0}[/] de la tête [teal]{1}[/] : tous les secteurs lus après [teal]{2}[/] lectures de plus.[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_2_sectors_still_not_read_after_3_more_reads_WithMarkup" xml:space="preserve">
+        <value>[olive]Piste [teal]{0}[/] de la tête [teal]{1}[/] : [teal]{2}[/] secteurs toujours non lus après [teal]{3}[/] lectures de plus ; toutes les lectures sont conservées.[/]</value>
+    </data>
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]La seconde face n'a pas pu être lue proprement, comme une face vierge ou endommagée : les deux faces sont copiées.[/]</value>
     </data>

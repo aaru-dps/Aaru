@@ -4112,6 +4112,15 @@
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
         <value>[olive]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] は未フォーマットです。遷移の間隔がボードで区別できないほど狭く、ノイズと同様です。何も保存されません。[/]</value>
     </data>
+    <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
+        <value>[olive]ヘッド [teal]{1}[/] のトラック [teal]{0}[/]: [teal]{2}[/] セクタが読み取れないため再読み取りします (試行 [teal]{3}[/])。[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_read_after_2_more_reads_WithMarkup" xml:space="preserve">
+        <value>[green]ヘッド [teal]{1}[/] のトラック [teal]{0}[/]: さらに [teal]{2}[/] 回の読み取りで全セクタを読み取りました。[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_2_sectors_still_not_read_after_3_more_reads_WithMarkup" xml:space="preserve">
+        <value>[olive]ヘッド [teal]{1}[/] のトラック [teal]{0}[/]: さらに [teal]{3}[/] 回読み取っても [teal]{2}[/] セクタが読み取れません。すべての読み取りを保存します。[/]</value>
+    </data>
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]2 面目をきれいに読み取れませんでした (空白または損傷した面と同様)。両面をダンプします。[/]</value>
     </data>

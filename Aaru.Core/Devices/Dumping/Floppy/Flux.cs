@@ -69,6 +69,11 @@ namespace Aaru.Core.Devices.Dumping;
 /// <param name="Step">How the head steps: every track, every other one, or every track telling which</param>
 /// <param name="Density">Level of the density line, or chosen from reads at both</param>
 /// <param name="Packing">When the board sends the flux in Ma'at's packed encoding</param>
+/// <param name="Retries">
+///     Reads tried again of a track whose sectors do not all read right; <c>null</c> to go on until two in a row read
+///     nothing more, at most <paramref name="MaxRetries" />
+/// </param>
+/// <param name="MaxRetries">Most reads tried again of a track when <paramref name="Retries" /> is left to Aaru</param>
 public sealed record FloppyDumpOptions(
     byte            Unit,
     ushort          FirstTrack,
@@ -82,7 +87,9 @@ public sealed record FloppyDumpOptions(
     RecoveryOptions   Recovery         = null,
     FloppyStepping    Step             = FloppyStepping.Auto,
     FloppyDensityLine Density          = FloppyDensityLine.Auto,
-    FloppyFluxPacking Packing          = FloppyFluxPacking.Auto);
+    FloppyFluxPacking Packing          = FloppyFluxPacking.Auto,
+    ushort?           Retries          = null,
+    ushort            MaxRetries       = 5);
 
 partial class Dump
 {
@@ -216,14 +223,15 @@ partial class Dump
     ///     Decodes a track just dumped, in the background, for its sectors' layout: the media type is known by them.
     ///     Nothing decoded is written, and only an AaruFormat image records the media type of a flux dump.
     /// </summary>
-    void LayoutTrack(uint head, ushort track, ulong resolution, byte[] index, byte[] data)
+    void LayoutTrack(uint head, ushort track, ulong resolution, List<(byte[] index, byte[] data)> captures)
     {
         if(FloppyDecodeAsked || _outputPlugin is not AaruFormat) return;
 
         _layoutTracks.Add(Task.Run(() =>
         {
-            List<Revolution> revolutions =
-                FluxTrack.Revolutions(resolution, FluxCodec.Decode(data), resolution, FluxCodec.Decode(index));
+            List<Revolution> revolutions = [];
+
+            foreach((byte[] index, byte[] data) in captures) revolutions.AddRange(Revolutions(resolution, index, data));
 
             TrackRecoveryResult result = TrackRecovery.Recover(revolutions,
                                                                [new IbmMfmDecoder(), new IbmFmDecoder(),
@@ -338,6 +346,9 @@ partial class Dump
     /// <summary>Most physical tracks there can be: the board steps to 255 at most</summary>
     const ushort MAX_TRACK = 255;
 
+    /// <summary>Most revolutions a read of a track captures, as `media dump` takes them</summary>
+    const ushort MAX_REVOLUTIONS = 50;
+
     /// <summary>Dumps every head of a track, but those dumped already or retried later</summary>
     /// <returns><c>false</c> if the head could not be moved there</returns>
     bool DumpTrack(IWritableFluxImage output, ushort track, ulong resolution, ref int done, int tracks)
@@ -407,22 +418,162 @@ partial class Dump
 
         if(captured == 0) return;
 
-        ErrorNumber written = output.WriteFluxCapture(resolution, resolution, index, data, head, track, 0, 0);
+        if(!WriteCapture(output, resolution, index, data, head, track, 0)) return;
 
-        if(written == ErrorNumber.NoError)
-        {
-            _dumpedTracks.Add((head, track, 0));
-            LayoutTrack(head, track, resolution, index, data);
-            FloppyTrackTried(head, track, true);
+        List<(byte[] index, byte[] data)> captures = [(index, data)];
 
-            return;
-        }
+        RetryTrack(output, resolution, head, track, captures);
+
+        if(_aborted) return;
+
+        _dumpedTracks.Add((head, track, 0));
+        LayoutTrack(head, track, resolution, captures);
+        FloppyTrackTried(head, track, true);
+    }
+
+    /// <summary>Writes a capture of a track; a write that fails stops the dump</summary>
+    bool WriteCapture(IWritableFluxImage output, ulong resolution, byte[] index, byte[] data, byte head,
+                      ushort track, uint capture)
+    {
+        ErrorNumber written = output.WriteFluxCapture(resolution, resolution, index, data, head, track, 0, capture);
+
+        if(written == ErrorNumber.NoError) return true;
 
         string message = Localization.Core.Error_0_writing_flux_of_track_1_of_head_2_WithMarkup;
 
         StoppingErrorMessage?.Invoke(string.Format(message, output.ErrorMessage ?? written.ToString(), track, head));
         _aborted     = true;
         _abortReason = AbortReason.FatalError;
+
+        return false;
+    }
+
+    /// <summary>Sectors the tracks before on each head held, read right or not: what a track may lack</summary>
+    readonly Dictionary<byte, int> _fieldsBefore = [];
+
+    /// <summary>
+    ///     Reads a track again while sectors of it are not read right, or it lacks sectors the track before on its head
+    ///     had (plan R44): with twice the revolutions, then after seeking away and back, from either side in turn, so
+    ///     the head comes to the track from elsewhere. Every read is kept, as another capture of the track, and the
+    ///     sectors are judged on all of them at once, as decoding later reads them. Weak sectors are not read again:
+    ///     no read is more right than another. As many tries as asked for, or, left to Aaru, until two in a row read
+    ///     nothing more, at most the most retry passes.
+    /// </summary>
+    void RetryTrack(IWritableFluxImage output, ulong resolution, byte head, ushort track,
+                    List<(byte[] index, byte[] data)> captures)
+    {
+        List<Revolution> revolutions = [];
+
+        foreach((byte[] index, byte[] data) in captures) revolutions.AddRange(Revolutions(resolution, index, data));
+
+        (int missing, int seen, bool recorded) = Judge(revolutions);
+
+        int fieldsBefore = _fieldsBefore.GetValueOrDefault(head);
+        int lacking      = recorded ? Math.Max(0, fieldsBefore - seen) : 0;
+        int unread       = missing + lacking;
+        int tries        = _floppy.Retries ?? _floppy.MaxRetries;
+        int fruitless    = 0;
+        int tried        = 0;
+
+        for(int attempt = 1; unread > 0 && attempt <= tries && !_aborted; attempt++)
+        {
+            if(_floppy.Retries is null && fruitless >= 2) break;
+
+            string retrying = Localization.Core.Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup;
+
+            UpdateStatus?.Invoke(string.Format(retrying, track, head, unread, attempt));
+
+            ushort asked = _floppy.Revolutions;
+
+            // Odd tries read more revolutions; even ones come back to the track from another one first
+            if(attempt % 2 == 1)
+                asked = (ushort)Math.Min(_floppy.Revolutions * 2, MAX_REVOLUTIONS);
+            else
+                SeekAwayAndBack(track, head, attempt / 2 % 2 == 1);
+
+            if(ReadTrack(track, head, out byte[] index, out byte[] data, asked) is not > 0) continue;
+
+            tried++;
+
+            if(!WriteCapture(output, resolution, index, data, head, track, (uint)attempt)) return;
+
+            captures.Add((index, data));
+            revolutions.AddRange(Revolutions(resolution, index, data));
+
+            (missing, seen, recorded) = Judge(revolutions);
+
+            int now = missing + (recorded ? Math.Max(0, fieldsBefore - seen) : 0);
+
+            fruitless = now < unread ? 0 : fruitless + 1;
+            unread    = now;
+        }
+
+        if(tried > 0)
+        {
+            string read    = Localization.Core.Track_0_of_head_1_read_after_2_more_reads_WithMarkup;
+            string notRead = Localization.Core.Track_0_of_head_1_2_sectors_still_not_read_after_3_more_reads_WithMarkup;
+
+            UpdateStatus?.Invoke(unread == 0
+                                     ? string.Format(read,    track, head, tried)
+                                     : string.Format(notRead, track, head, unread, tried));
+        }
+
+        if(seen > 0) _fieldsBefore[head] = seen;
+    }
+
+    /// <summary>The revolutions of a capture</summary>
+    static List<Revolution> Revolutions(ulong resolution, byte[] index, byte[] data) =>
+        FluxTrack.Revolutions(resolution, FluxCodec.Decode(data), resolution, FluxCodec.Decode(index));
+
+    /// <summary>
+    ///     How a track's revolutions read, quickly, as the probe reads tracks: sectors whose ID read right but whose
+    ///     data did not, weak ones aside; sectors seen; and whether anything is recorded on it
+    /// </summary>
+    static (int missing, int seen, bool recorded) Judge(List<Revolution> revolutions)
+    {
+        TrackRecoveryResult result = TrackRecovery.Recover(revolutions,
+                                                           [new IbmMfmDecoder(), new IbmFmDecoder(),
+                                                               new AmigaDecoder()],
+                                                           new RecoveryOptions
+                                                           {
+                                                               SequenceDetection = false
+                                                           });
+
+        // Keys are cylinder/head/sector/size#copy: a sector is its address, read right if any copy of it was
+        static string Address(string key) => key[..key.LastIndexOf('#')];
+
+        HashSet<string> read = result.Fields.Keys.Select(Address).ToHashSet();
+        HashSet<string> weak = result.Weak.Keys.Select(Address).ToHashSet();
+
+        int missing = result.Failed.Select(Address)
+                            .Where(a => !read.Contains(a) && !weak.Contains(a))
+                            .Distinct()
+                            .Count();
+
+        int seen = result.Fields.Keys.Concat(result.Failed)
+                         .Concat(result.Overwritten)
+                         .Concat(result.Weak.Keys)
+                         .Select(Address)
+                         .Distinct()
+                         .Count();
+
+        return (missing, seen, result.Signal.Content != TrackContent.NoRecordedData);
+    }
+
+    /// <summary>
+    ///     Seeks two tracks away, above or below, and back, so the head comes to the track from elsewhere
+    /// </summary>
+    void SeekAwayAndBack(ushort track, byte head, bool above)
+    {
+        int away = above ? track + 2 : track - 2;
+
+        if(away < 0) away = track + 2;
+
+        if(away > MAX_TRACK) away = track - 2;
+
+        _board.Seek((byte)away, out _);
+        _board.Seek((byte)track, out _);
+        _board.Do(Command.Head, [head], out _);
     }
 
     /// <summary>
@@ -462,15 +613,17 @@ partial class Dump
 
     /// <summary>Reads a track, retrying a read the computer did not keep up with</summary>
     /// <returns>Revolutions captured, 0 if none; <c>null</c> if the track could not be read</returns>
-    int? ReadTrack(ushort track, byte head, out byte[] index, out byte[] data)
+    int? ReadTrack(ushort track, byte head, out byte[] index, out byte[] data, ushort revolutions = 0)
     {
         index = null;
         data  = null;
 
+        if(revolutions == 0) revolutions = _floppy.Revolutions;
+
         for(int attempt = 1; attempt <= _floppy.Tries && !_aborted; attempt++)
         {
             // One index pulse more than revolutions: the first starts the first revolution
-            ErrorNumber errno = ReadFlux((ushort)(_floppy.Revolutions + 1), out List<uint> flux,
+            ErrorNumber errno = ReadFlux((ushort)(revolutions + 1), out List<uint> flux,
                                          out List<ulong> indexes, out Ack status);
 
             if(errno != ErrorNumber.NoError)

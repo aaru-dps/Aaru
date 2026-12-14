@@ -3953,6 +3953,15 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
         <value>[olive]La pista [teal]{0}[/] de la cabeza [teal]{1}[/] no tiene formato: sus transiciones están más juntas de lo que la placa puede distinguir, como en el ruido. No se guarda nada de ella.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
+        <value>[olive]Pista [teal]{0}[/] de la cabeza [teal]{1}[/]: [teal]{2}[/] sectores sin leer, se vuelve a leer (intento [teal]{3}[/]).[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_read_after_2_more_reads_WithMarkup" xml:space="preserve">
+        <value>[green]Pista [teal]{0}[/] de la cabeza [teal]{1}[/]: todos los sectores leídos tras [teal]{2}[/] lecturas más.[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_2_sectors_still_not_read_after_3_more_reads_WithMarkup" xml:space="preserve">
+        <value>[olive]Pista [teal]{0}[/] de la cabeza [teal]{1}[/]: [teal]{2}[/] sectores siguen sin leerse tras [teal]{3}[/] lecturas más; se guardan todas las lecturas.[/]</value>
+    </data>
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]La segunda cara no se pudo leer limpiamente, como ocurre con una en blanco o dañada: se vuelcan ambas caras.[/]</value>
     </data>

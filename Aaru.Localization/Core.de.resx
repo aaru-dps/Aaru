@@ -4112,6 +4112,15 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
         <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/] ist unformatiert: Ihre Übergänge liegen enger, als die Platine unterscheiden kann, wie bei Rauschen. Nichts davon wird behalten.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
+        <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/]: [teal]{2}[/] Sektoren nicht gelesen, sie wird erneut gelesen (Versuch [teal]{3}[/]).[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_read_after_2_more_reads_WithMarkup" xml:space="preserve">
+        <value>[green]Spur [teal]{0}[/] von Kopf [teal]{1}[/]: alle Sektoren nach [teal]{2}[/] weiteren Lesevorgängen gelesen.[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_2_sectors_still_not_read_after_3_more_reads_WithMarkup" xml:space="preserve">
+        <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/]: [teal]{2}[/] Sektoren nach [teal]{3}[/] weiteren Lesevorgängen noch nicht gelesen; alle Lesevorgänge werden behalten.[/]</value>
+    </data>
     <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
         <value>[olive]Die zweite Seite konnte nicht sauber gelesen werden, wie eine leere oder beschädigte: Beide Seiten werden gesichert.[/]</value>
     </data>
