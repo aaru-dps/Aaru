@@ -74,6 +74,10 @@ public sealed class Decode
     int                                 _direct, _voted, _spliced, _repaired, _notRead, _writtenOver, _weak;
 
     /// <summary>A track decoded: what the engine made of it, as sectors and as a bitstream</summary>
+    /// <param name="Reconstructed">
+    ///     By sector of <paramref name="Floppy" />, whether the engine voted, spliced or repaired it; <c>null</c> when
+    ///     decoded from a bitstream
+    /// </param>
     sealed record Decoded(
         uint                     Head,
         ushort                   Track,
@@ -82,7 +86,8 @@ public sealed class Decode
         BitstreamInfo?           BitstreamInfo,
         byte[]                   Bits,
         byte[]                   WeakMask,
-        BitstreamSource[]        Sources);
+        BitstreamSource[]        Sources,
+        bool[]                   Reconstructed);
 
     /// <summary>Creates a decode</summary>
     /// <param name="input">Image of flux captures or bitstreams</param>
@@ -130,6 +135,12 @@ public sealed class Decode
         _driveSerial       = driveSerial;
         _driveType         = driveType;
     }
+
+    /// <summary>Creates a decode that only decodes the tracks in memory, with <see cref="DecodeTracks" /></summary>
+    /// <param name="input">Image of flux captures or bitstreams</param>
+    /// <param name="recovery">Switches of the recovery engine</param>
+    public Decode(IBaseImage input, RecoveryOptions recovery) : this(input, null, null, null, false, true, false,
+                                                                     false, recovery, null, null, null) {}
 
     /// <summary>Event raised when the progress bar is no longer needed</summary>
     public event EndProgressHandler EndProgress;
@@ -296,6 +307,21 @@ public sealed class Decode
         return ErrorNumber.WriteError;
     }
 
+    /// <summary>
+    ///     Decodes every track of the input into sectors, from its flux captures if it holds any, else from its
+    ///     bitstreams, writing nothing
+    /// </summary>
+    /// <returns>The tracks decoded, empty if the input holds neither flux nor bitstreams</returns>
+    public List<DecodedTrack> DecodeTracks()
+    {
+        List<Decoded> tracks = HasFlux()       ? FromFlux((IFluxImage)_input) :
+                               HasBitstreams() ? FromBitstreams((IBitstreamImage)_input) : [];
+
+        return tracks.Select(static t => new DecodedTrack(t.Head, t.Track, t.SubTrack, t.Floppy,
+                                                          t.BitstreamInfo?.BitLength ?? 0, t.Reconstructed))
+                     .ToList();
+    }
+
     /// <summary>The physical tracks of the input: of its flux captures if it holds any, else of its bitstreams</summary>
     IEnumerable<(uint head, ushort cylinder, byte subTrack)> ReadTracks()
     {
@@ -381,7 +407,15 @@ public sealed class Decode
 
             FloppyTrack floppy = FloppyTrackBuilder.Build(result, head, track, subTrack, revolutions);
 
-            if(result.Bitstream is null) return new Decoded(head, track, subTrack, floppy, null, null, null, null);
+            // Sectors start at the first cell of the field they were recovered from
+            HashSet<long> rebuilt = result.Fields.Values.Where(static f => f.Method != RecoveryMethod.Direct)
+                                          .Select(static f => f.Field.FirstCell)
+                                          .ToHashSet();
+
+            bool[] reconstructed = floppy.Sectors.Select(s => rebuilt.Contains(s.DataBitOffset)).ToArray();
+
+            if(result.Bitstream is null)
+                return new Decoded(head, track, subTrack, floppy, null, null, null, null, reconstructed);
 
             // The bitstream: the revolution's cells from index to index, without those read past it, as many as join
             // its end to its start as the medium does, for fields that wrap the index to read across the join
@@ -423,7 +457,7 @@ public sealed class Decode
                 }
             ];
 
-            return new Decoded(head, track, subTrack, floppy, info, bits, weak, sources);
+            return new Decoded(head, track, subTrack, floppy, info, bits, weak, sources, reconstructed);
         }
 
         InitProgress?.Invoke();
@@ -584,7 +618,7 @@ public sealed class Decode
                 break;
             }
 
-            decoded.Add(new Decoded(info.Head, info.Track, info.SubTrack, floppy, info, bits, weak, null));
+            decoded.Add(new Decoded(info.Head, info.Track, info.SubTrack, floppy, info, bits, weak, null, null));
         }
 
         EndProgress?.Invoke();
@@ -897,3 +931,21 @@ public sealed class Decode
             ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_metadata, _output.ErrorMessage));
     }
 }
+
+/// <summary>A track decoded in memory by <see cref="Decode.DecodeTracks" /></summary>
+/// <param name="Head">Physical head</param>
+/// <param name="Track">Physical track</param>
+/// <param name="SubTrack">Quarter or half step, 0 normally</param>
+/// <param name="Floppy">Its sectors, <c>null</c> if no decoder read the track</param>
+/// <param name="Cells">Cells of the track's bitstream from index to index, 0 if it has none</param>
+/// <param name="Reconstructed">
+///     By sector of <paramref name="Floppy" />, whether the recovery engine voted, spliced or repaired it; <c>null</c>
+///     when decoded from a bitstream, which tells nothing of it
+/// </param>
+public sealed record DecodedTrack(
+    uint        Head,
+    ushort      Track,
+    byte        SubTrack,
+    FloppyTrack Floppy,
+    uint        Cells,
+    bool[]      Reconstructed);
