@@ -3682,4 +3682,13 @@
     <data name="PCE_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
     <value>PCE イメージはトラック {0}、ヘッド {1}、サブトラック {2} を保存できません</value>
   </data>
+    <data name="KryoFlux_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>フラックスの分解能をゼロにすることはできません</value>
+  </data>
+    <data name="KryoFlux_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>KryoFlux ストリームはヘッド 0 と 1 のトラック 0〜99 のみを保持し、サブトラックは保持できません: トラック {0}、ヘッド {1}、サブトラック {2} は保存できません</value>
+  </data>
+    <data name="KryoFlux_could_not_write_0_1" xml:space="preserve">
+    <value>{0} を書き込めませんでした: {1}</value>
+  </data>
 </root>

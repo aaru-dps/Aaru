@@ -3682,4 +3682,13 @@
     <data name="PCE_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
     <value>Les images PCE ne peuvent pas stocker la piste {0}, tête {1}, sous-piste {2}</value>
   </data>
+    <data name="KryoFlux_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>La résolution du flux ne peut pas être nulle</value>
+  </data>
+    <data name="KryoFlux_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>Les flux KryoFlux contiennent les pistes 0 à 99 des têtes 0 et 1, sans sous-pistes : la piste {0}, tête {1}, sous-piste {2} ne peut pas être stockée</value>
+  </data>
+    <data name="KryoFlux_could_not_write_0_1" xml:space="preserve">
+    <value>Impossible d'écrire {0} : {1}</value>
+  </data>
 </root>

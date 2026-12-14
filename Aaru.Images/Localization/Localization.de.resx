@@ -3682,4 +3682,13 @@
     <data name="PCE_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
     <value>PCE-Abbilder können Spur {0}, Kopf {1}, Unterspur {2} nicht speichern</value>
   </data>
+    <data name="KryoFlux_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>Die Auflösung des Flusses darf nicht null sein</value>
+  </data>
+    <data name="KryoFlux_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>KryoFlux-Streams enthalten die Spuren 0 bis 99 der Köpfe 0 und 1, ohne Unterspuren: Spur {0}, Kopf {1}, Unterspur {2} kann nicht gespeichert werden</value>
+  </data>
+    <data name="KryoFlux_could_not_write_0_1" xml:space="preserve">
+    <value>{0} konnte nicht geschrieben werden: {1}</value>
+  </data>
 </root>

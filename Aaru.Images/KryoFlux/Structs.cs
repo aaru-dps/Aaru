@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.Runtime.InteropServices;
 
 namespace Aaru.Images;
@@ -122,6 +123,21 @@ public sealed partial class KryoFlux
         ///     of the flux transition before it plus the samples the device counted since that transition
         /// </summary>
         public ulong[] indexTicks;
+    }
+
+#endregion
+
+#region Nested type: StreamToWrite
+
+    /// <summary>A capture laid out as the flux part of a stream file, waiting for the image to be closed</summary>
+    struct StreamToWrite
+    {
+        /// <summary>
+        ///     The blocks after the information blocks: flux, NOP, stream information, index and stream end blocks
+        /// </summary>
+        public byte[] Blocks;
+        /// <summary>When the capture was given to write, for the host date and time of its file</summary>
+        public DateTime Written;
     }
 
 #endregion
