@@ -130,7 +130,7 @@ public abstract class DecodeTest
     public void InitTest() => PluginBase.Init();
 
     /// <summary>The decoders every image is decoded with</summary>
-    protected static IRecoverableDecoder[] Decoders => [new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder()];
+    protected static IRecoverableDecoder[] Decoders => FloppyDecoders.All();
 
     /// <summary>A short digest of bytes</summary>
     protected static string Hash(ReadOnlySpan<byte> bytes) => Convert.ToHexString(SHA256.HashData(bytes))[..16];
