@@ -78,15 +78,18 @@ internal sealed class AvaloniaBoardUser : IFloppyBoardUser
     public void Error(string markup)
     {
         _error?.Invoke(markup);
-        Show(MessageBoxManager.GetMessageBoxStandard(UI.Title_Error, Markup.Remove(markup), ButtonEnum.Ok, Icon.Error));
+        Show(() => MessageBoxManager.GetMessageBoxStandard(UI.Title_Error,
+                                                           Markup.Remove(markup),
+                                                           ButtonEnum.Ok,
+                                                           Icon.Error));
     }
 
     /// <inheritdoc />
     public bool Confirm(string question) =>
-        Show(MessageBoxManager.GetMessageBoxStandard(GUIFloppyDump.Title_Question,
-                                                     question,
-                                                     ButtonEnum.YesNo,
-                                                     Icon.Question)) == ButtonResult.Yes;
+        Show(() => MessageBoxManager.GetMessageBoxStandard(GUIFloppyDump.Title_Question,
+                                                           question,
+                                                           ButtonEnum.YesNo,
+                                                           Icon.Question)) == ButtonResult.Yes;
 
     /// <inheritdoc />
     public void Busy(string markup, Action work)
@@ -123,7 +126,7 @@ internal sealed class AvaloniaBoardUser : IFloppyBoardUser
             IsCancel = true
         };
 
-        string chosen = Show(MessageBoxManager.GetMessageBoxCustom(new MessageBoxCustomParams
+        string chosen = Show(() => MessageBoxManager.GetMessageBoxCustom(new MessageBoxCustomParams
         {
             ContentTitle      = GUIFloppyDump.Title_Question,
             ContentMessage    = UI.Floppy_both_drives_hold_a_disk_Q,
@@ -140,7 +143,10 @@ internal sealed class AvaloniaBoardUser : IFloppyBoardUser
         return -1;
     }
 
-    /// <summary>Shows a message box from the worker thread and waits for the answer</summary>
-    T Show<T>(MsBox.Avalonia.Base.IMsBox<T> box) =>
-        Dispatcher.UIThread.InvokeAsync(() => box.ShowWindowDialogAsync(_owner)).GetAwaiter().GetResult();
+    /// <summary>
+    ///     Shows a message box from the worker thread and waits for the answer. The box is made on the UI thread: its
+    ///     controls belong to the thread that creates them.
+    /// </summary>
+    T Show<T>(Func<MsBox.Avalonia.Base.IMsBox<T>> make) =>
+        Dispatcher.UIThread.InvokeAsync(() => make().ShowWindowDialogAsync(_owner)).GetAwaiter().GetResult();
 }
