@@ -3649,4 +3649,7 @@
     <data name="PBIT_Name" xml:space="preserve">
     <value>PCE-Bitabbild (PBIT)</value>
   </data>
+    <data name="PFI_Name" xml:space="preserve">
+    <value>PCE-Flussabbild (PFI)</value>
+  </data>
 </root>

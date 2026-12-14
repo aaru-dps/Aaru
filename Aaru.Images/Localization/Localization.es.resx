@@ -3627,4 +3627,7 @@
     <data name="PBIT_Name" xml:space="preserve">
     <value>Imagen de bits de PCE (PBIT)</value>
   </data>
+    <data name="PFI_Name" xml:space="preserve">
+    <value>Imagen de flujo de PCE (PFI)</value>
+  </data>
 </root>
