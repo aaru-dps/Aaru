@@ -7330,5 +7330,11 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("PCE_needs_the_cell_time_of_the_track", resourceCulture);
             }
         }
+
+        internal static string PBIT_cannot_store_tracks_whose_cell_time_changes {
+            get {
+                return ResourceManager.GetString("PBIT_cannot_store_tracks_whose_cell_time_changes", resourceCulture);
+            }
+        }
     }
 }

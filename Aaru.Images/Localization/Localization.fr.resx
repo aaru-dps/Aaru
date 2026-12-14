@@ -3658,4 +3658,7 @@
     <data name="PCE_needs_the_cell_time_of_the_track" xml:space="preserve">
     <value>Les images PCE ont besoin de la durée de cellule de la piste</value>
   </data>
+    <data name="PBIT_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>Les images PBIT ne peuvent pas stocker de pistes dont la durée de cellule change</value>
+  </data>
 </root>

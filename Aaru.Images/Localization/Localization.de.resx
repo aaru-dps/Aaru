@@ -3658,4 +3658,7 @@
     <data name="PCE_needs_the_cell_time_of_the_track" xml:space="preserve">
     <value>PCE-Abbilder benötigen die Zellzeit der Spur</value>
   </data>
+    <data name="PBIT_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>PBIT-Abbilder können keine Spuren speichern, deren Zellzeit sich ändert</value>
+  </data>
 </root>

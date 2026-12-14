@@ -3658,4 +3658,7 @@
     <data name="PCE_needs_the_cell_time_of_the_track" xml:space="preserve">
     <value>PCE images need the cell time of the track</value>
   </data>
+    <data name="PBIT_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>PBIT images cannot store tracks whose cell time changes</value>
+  </data>
 </root>

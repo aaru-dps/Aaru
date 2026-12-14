@@ -3658,4 +3658,7 @@
     <data name="PCE_needs_the_cell_time_of_the_track" xml:space="preserve">
     <value>PCE イメージにはトラックのセル時間が必要です</value>
   </data>
+    <data name="PBIT_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>PBIT イメージはセル時間が変化するトラックを保存できません</value>
+  </data>
 </root>
