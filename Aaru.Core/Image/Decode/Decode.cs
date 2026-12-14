@@ -225,21 +225,7 @@ public sealed class Decode
 
         if(HasFlux()) Report();
 
-        // The address mappings, and the sectors they give, from the tracks decoded
-        FloppyLayout layout = new();
-
-        foreach(Decoded track in tracks.Where(static t => t.Floppy != null))
-        {
-            layout.AddTrack(track.Floppy.Info);
-
-            foreach(FloppySectorInfo sector in track.Floppy.Sectors)
-                layout.AddSector(track.Head, track.Track, track.SubTrack, sector,
-                                 track.Floppy.Data.AsSpan((int)sector.Offset, (int)sector.Length).ToArray());
-        }
-
-        layout.Complete();
-
-        ReportLogical(layout);
+        FloppyLayout layout = Layout(tracks);
 
         ulong userSectors     = _sectors ? layout.UserSectors : 0;
         ulong overflowSectors = _sectors ? layout.OverflowSectors : 0;
@@ -265,8 +251,7 @@ public sealed class Decode
                                                     .FirstOrDefault(static t => t is not null) ??
                                               FloppyDriveType.Unknown;
 
-            mediaType = layout.GuessMediaType(driveType,
-                                              FloppyPlatformHint.Of(layout, tracks.Select(static t => t.Floppy)));
+            mediaType = GuessMediaType(layout, tracks, driveType);
 
             if(mediaType != MediaType.Unknown)
                 UpdateStatus?.Invoke(string.Format(Localization.Core.Media_identified_as_0, mediaType.Humanize()));
@@ -281,12 +266,7 @@ public sealed class Decode
             return ErrorNumber.CannotCreateFormat;
         }
 
-        ErrorNumber errno = ErrorNumber.NoError;
-
-        if(_sectors) errno = WriteSectors((IWritableFloppyImage)_output, tracks, layout);
-
-        if(errno == ErrorNumber.NoError && _bitstreams)
-            errno = WriteBitstreams((IWritableBitstreamImage)_output, tracks);
+        ErrorNumber errno = WriteTracks(_output, tracks, layout);
 
         if(errno == ErrorNumber.NoError && _keepBitstream)
             errno = KeepBitstreams((IBitstreamImage)_input, (IWritableBitstreamImage)_output);
@@ -305,6 +285,62 @@ public sealed class Decode
                                                    _output.ErrorMessage));
 
         return ErrorNumber.WriteError;
+    }
+
+    /// <summary>
+    ///     The address mappings, and the sectors they give, from the tracks decoded; tells how many of the disk's
+    ///     logical sectors were read
+    /// </summary>
+    /// <param name="tracks">Tracks decoded</param>
+    /// <returns>The layout, completed</returns>
+    internal FloppyLayout Layout(List<Decoded> tracks)
+    {
+        FloppyLayout layout = new();
+
+        foreach(Decoded track in tracks.Where(static t => t.Floppy != null))
+        {
+            layout.AddTrack(track.Floppy.Info);
+
+            foreach(FloppySectorInfo sector in track.Floppy.Sectors)
+                layout.AddSector(track.Head, track.Track, track.SubTrack, sector,
+                                 track.Floppy.Data.AsSpan((int)sector.Offset, (int)sector.Length).ToArray());
+        }
+
+        layout.Complete();
+
+        ReportLogical(layout);
+
+        return layout;
+    }
+
+    /// <summary>The media type the tracks decoded are known as</summary>
+    /// <param name="layout">Layout of the tracks</param>
+    /// <param name="tracks">Tracks decoded</param>
+    /// <param name="driveType">Size of the drive that read them: it tells apart media types of one geometry</param>
+    /// <returns>The media type, <see cref="MediaType.Unknown" /> if none is known</returns>
+    internal static MediaType GuessMediaType(FloppyLayout layout, List<Decoded> tracks, FloppyDriveType driveType)
+    {
+        return layout.GuessMediaType(driveType, FloppyPlatformHint.Of(layout, tracks.Select(static t => t.Floppy)));
+    }
+
+    /// <summary>
+    ///     Writes what was asked of the tracks decoded into an image already created: their sectors, the address
+    ///     mappings and tables first, and their bitstreams
+    /// </summary>
+    /// <param name="output">Image to write, created</param>
+    /// <param name="tracks">Tracks decoded</param>
+    /// <param name="layout">Their layout, from <see cref="Layout" /></param>
+    /// <returns>Error number</returns>
+    internal ErrorNumber WriteTracks(IBaseWritableImage output, List<Decoded> tracks, FloppyLayout layout)
+    {
+        ErrorNumber errno = ErrorNumber.NoError;
+
+        if(_sectors) errno = WriteSectors((IWritableFloppyImage)output, tracks, layout);
+
+        if(errno == ErrorNumber.NoError && _bitstreams)
+            errno = WriteBitstreams((IWritableBitstreamImage)output, tracks);
+
+        return errno;
     }
 
     /// <summary>
