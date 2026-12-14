@@ -3727,4 +3727,19 @@
   <data name="MFI_needs_a_whole_turn_track_0_head_1_sub_track_2" xml:space="preserve">
     <value>MFI benötigt eine ganze Umdrehung zwischen Indeximpulsen; die Aufnahme von Spur {0} Kopf {1} Unterspur {2} hat keine</value>
   </data>
+  <data name="D86F_Name" xml:space="preserve">
+    <value>86Box-Diskettenabbild (86F)</value>
+  </data>
+  <data name="D86F_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>86F kann Spur {0} Kopf {1} Unterspur {2} nicht speichern: es hat nur ganze Spuren zweier Köpfe, höchstens 256 eines 96-tpi-Laufwerks</value>
+  </data>
+  <data name="D86F_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>86F kann die Sektorlöcher hartsektorierter Spuren nicht speichern</value>
+  </data>
+  <data name="D86F_track_0_head_1_has_2_cells_but_stores_at_most_3" xml:space="preserve">
+    <value>Spur {0} Kopf {1} hat {2} Zellen, aber 86F speichert höchstens {3}</value>
+  </data>
+  <data name="D86F_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>86F benötigt die Zellzeit der Spur</value>
+  </data>
 </root>

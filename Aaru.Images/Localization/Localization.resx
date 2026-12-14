@@ -3727,4 +3727,19 @@
   <data name="MFI_needs_a_whole_turn_track_0_head_1_sub_track_2" xml:space="preserve">
     <value>MFI needs a whole turn between index pulses; the capture of track {0} head {1} sub-track {2} has none</value>
   </data>
+  <data name="D86F_Name" xml:space="preserve">
+    <value>86Box floppy image (86F)</value>
+  </data>
+  <data name="D86F_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>86F cannot store track {0} head {1} sub-track {2}: it has whole tracks of two heads only, at most 256 of a 96 tpi drive</value>
+  </data>
+  <data name="D86F_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>86F cannot store the sector holes of hard-sectored tracks</value>
+  </data>
+  <data name="D86F_track_0_head_1_has_2_cells_but_stores_at_most_3" xml:space="preserve">
+    <value>Track {0} head {1} has {2} cells, but 86F stores at most {3}</value>
+  </data>
+  <data name="D86F_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>86F needs the cell time of the track</value>
+  </data>
 </root>

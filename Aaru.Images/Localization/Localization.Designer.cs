@@ -7465,5 +7465,35 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("MFI_needs_a_whole_turn_track_0_head_1_sub_track_2", resourceCulture);
             }
         }
+
+        internal static string D86F_Name {
+            get {
+                return ResourceManager.GetString("D86F_Name", resourceCulture);
+            }
+        }
+
+        internal static string D86F_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("D86F_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+
+        internal static string D86F_cannot_store_the_sector_holes_of_hard_sectored_tracks {
+            get {
+                return ResourceManager.GetString("D86F_cannot_store_the_sector_holes_of_hard_sectored_tracks", resourceCulture);
+            }
+        }
+
+        internal static string D86F_track_0_head_1_has_2_cells_but_stores_at_most_3 {
+            get {
+                return ResourceManager.GetString("D86F_track_0_head_1_has_2_cells_but_stores_at_most_3", resourceCulture);
+            }
+        }
+
+        internal static string D86F_needs_the_cell_time_of_the_track {
+            get {
+                return ResourceManager.GetString("D86F_needs_the_cell_time_of_the_track", resourceCulture);
+            }
+        }
     }
 }

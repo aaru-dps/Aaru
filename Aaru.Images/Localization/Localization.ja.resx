@@ -3727,4 +3727,19 @@
   <data name="MFI_needs_a_whole_turn_track_0_head_1_sub_track_2" xml:space="preserve">
     <value>MFI にはインデックスパルス間の 1 回転全体が必要ですが、トラック {0} ヘッド {1} サブトラック {2} のキャプチャにはありません</value>
   </data>
+  <data name="D86F_Name" xml:space="preserve">
+    <value>86Box フロッピーイメージ (86F)</value>
+  </data>
+  <data name="D86F_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>86F はトラック {0} ヘッド {1} サブトラック {2} を保存できません: 2 ヘッドのフルトラックのみ、96 tpi ドライブで最大 256 トラックです</value>
+  </data>
+  <data name="D86F_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>86F はハードセクタートラックのセクター穴を保存できません</value>
+  </data>
+  <data name="D86F_track_0_head_1_has_2_cells_but_stores_at_most_3" xml:space="preserve">
+    <value>トラック {0} ヘッド {1} には {2} セルありますが、86F は最大 {3} セルまでしか保存できません</value>
+  </data>
+  <data name="D86F_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>86F にはトラックのセル時間が必要です</value>
+  </data>
 </root>

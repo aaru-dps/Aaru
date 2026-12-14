@@ -3727,4 +3727,19 @@
   <data name="MFI_needs_a_whole_turn_track_0_head_1_sub_track_2" xml:space="preserve">
     <value>MFI a besoin d'un tour entier entre impulsions d'index ; la capture de la piste {0} tête {1} sous-piste {2} n'en a pas</value>
   </data>
+  <data name="D86F_Name" xml:space="preserve">
+    <value>Image de disquette 86Box (86F)</value>
+  </data>
+  <data name="D86F_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>86F ne peut pas stocker la piste {0} tête {1} sous-piste {2} : il n'a que des pistes entières de deux têtes, au plus 256 d'un lecteur 96 tpi</value>
+  </data>
+  <data name="D86F_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>86F ne peut pas stocker les trous de secteur des pistes à sectorisation matérielle</value>
+  </data>
+  <data name="D86F_track_0_head_1_has_2_cells_but_stores_at_most_3" xml:space="preserve">
+    <value>La piste {0} tête {1} a {2} cellules, mais 86F en stocke au plus {3}</value>
+  </data>
+  <data name="D86F_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>86F a besoin de la durée de cellule de la piste</value>
+  </data>
 </root>
