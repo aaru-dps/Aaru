@@ -70,7 +70,7 @@ public static class DiscViewPainter
         DiscViewArea.Weak        => new SKColor(0xFF, 0xA0, 0x00),
         DiscViewArea.Bad         => new SKColor(0xE0, 0x20, 0x20),
         DiscViewArea.NotFound    => new SKColor(0xB0, 0x30, 0xD0),
-        DiscViewArea.Unformatted => new SKColor(0x00, 0x00, 0x00),
+        DiscViewArea.Unformatted => new SKColor(0x8A, 0x73, 0x50),
         _                        => new SKColor(0xD8, 0xD8, 0xD8)
     };
 
