@@ -210,7 +210,12 @@ public enum FloppyMappingFlags : byte
     ///     cylinder order, every head of a cylinder before the next. <see cref="Structs.FloppyMapping.SkewTable" /> is
     ///     the stream's number: the mappings of one number are zones of one stream
     /// </summary>
-    Stream = 0x10
+    Stream = 0x10,
+    /// <summary>
+    ///     The ID cylinder counts from 1: it is the physical track plus one, or half of it plus one when double stepped
+    ///     (Commodore drives number their tracks from 1)
+    /// </summary>
+    IdCylinderFromOne = 0x20
 }
 
 /// <summary>Kind of an entry of a floppy piece table</summary>

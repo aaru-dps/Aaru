@@ -843,13 +843,18 @@ public sealed class FloppyLayout
         (ulong)(track - mapping.FirstCylinder) % MappingStep(mapping) == 0;
 
     /// <summary>
-    ///     Cylinder the ID fields of a physical track a mapping covers give: the track, or half of it, double stepped
+    ///     Cylinder the ID fields of a physical track a mapping covers give: the track, or half of it, double stepped;
+    ///     one more when the system counts its tracks from 1
     /// </summary>
     /// <param name="mapping">Mapping</param>
     /// <param name="track">Physical track</param>
     /// <returns>The ID cylinder</returns>
-    public static ushort MappingIdCylinder(FloppyMapping mapping, ushort track) =>
-        (mapping.Flags & FloppyMappingFlags.DoubleStep) != 0 ? (ushort)(track / 2) : track;
+    public static ushort MappingIdCylinder(FloppyMapping mapping, ushort track)
+    {
+        ushort cylinder = (mapping.Flags & FloppyMappingFlags.DoubleStep) != 0 ? (ushort)(track / 2) : track;
+
+        return (mapping.Flags & FloppyMappingFlags.IdCylinderFromOne) != 0 ? (ushort)(cylinder + 1) : cylinder;
+    }
 
     /// <summary>Address a mapping gives a sector of a physical track, relative to its region, if it covers it.</summary>
     /// <param name="mapping">Mapping</param>
@@ -1062,7 +1067,7 @@ public sealed class FloppyLayout
 
             if((m.Flags & ~(FloppyMappingFlags.AnyIdCylinder | FloppyMappingFlags.AnyIdHead |
                             FloppyMappingFlags.DoubleStep    | FloppyMappingFlags.Pieces    |
-                            FloppyMappingFlags.Stream)) !=
+                            FloppyMappingFlags.Stream        | FloppyMappingFlags.IdCylinderFromOne)) !=
                0)
                 return false;
 
