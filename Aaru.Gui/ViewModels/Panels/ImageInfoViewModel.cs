@@ -71,6 +71,7 @@ namespace Aaru.Gui.ViewModels.Panels;
 public sealed class ImageInfoViewModel : ViewModelBase
 {
     readonly IFilter     _filter;
+    DiscViewPaneViewModel _discViewModel;
     readonly IMediaImage _imageFormat;
     readonly string      _imagePath;
     DecodeMediaTags      _decodeMediaTags;
@@ -94,6 +95,7 @@ public sealed class ImageInfoViewModel : ViewModelBase
         DumpHardwareList      = [];
         EntropyCommand        = new RelayCommand(Entropy);
         VerifyCommand         = new RelayCommand(Verify);
+        DiscViewCommand       = new RelayCommand(() => DiscViewWindow.Open(view, _discViewModel));
         ChecksumCommand       = new RelayCommand(Checksum);
         ConvertCommand        = new RelayCommand(Convert);
         CreateSidecarCommand  = new RelayCommand(CreateSidecar);
@@ -833,14 +835,10 @@ public sealed class ImageInfoViewModel : ViewModelBase
         // The disc view of floppy images with bitstreams or flux, built in the background
         if(DiscViewPaneViewModel.CanHaveView(imageFormat))
         {
-            DiscViewPaneViewModel discViewModel = new(view);
+            _discViewModel = new DiscViewPaneViewModel(view);
+            HasDiscView    = true;
 
-            DiscViewPane = new DiscViewPane
-            {
-                DataContext = discViewModel
-            };
-
-            _ = discViewModel.Load(imageFormat);
+            _ = _discViewModel.Load(imageFormat);
         }
 
         if(imageFormat.DumpHardware is null) return;
@@ -874,7 +872,7 @@ public sealed class ImageInfoViewModel : ViewModelBase
     public PcmciaInfo                              PcmciaInfo                { get; }
     public SdMmcInfo                               SdMmcInfo                 { get; }
     public FluxInfo                                FluxInfo                  { get; }
-    public DiscViewPane                            DiscViewPane              { get; }
+    public bool                                    HasDiscView               { get; }
     public DpmInfo                                 DpmInfo                   { get; }
     public IImage                                  MediaLogo                 { get; }
     public string                                  ImagePathText             { get; }
@@ -910,6 +908,7 @@ public sealed class ImageInfoViewModel : ViewModelBase
     public ObservableCollection<DumpHardwareModel> DumpHardwareList          { get; }
     public ICommand                                EntropyCommand            { get; }
     public ICommand                                VerifyCommand             { get; }
+    public ICommand                                DiscViewCommand           { get; }
     public ICommand                                ChecksumCommand           { get; }
     public ICommand                                ConvertCommand            { get; }
     public ICommand                                CreateSidecarCommand      { get; }

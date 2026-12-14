@@ -754,13 +754,6 @@
                 <ContentControl Content="{Binding FluxInfo, Mode=OneWay}"
                                 Margin="8" />
             </TabItem>
-            <TabItem IsVisible="{Binding !!DiscViewPane, Mode=OneWay}">
-                <TabItem.Header>
-                    <TextBlock Text="{x:Static guilocalization:GUIDiscView.Title_Disc_view}" />
-                </TabItem.Header>
-                <ContentControl Content="{Binding DiscViewPane, Mode=OneWay}"
-                                Margin="8" />
-            </TabItem>
             <TabItem IsVisible="{Binding !!DvdWritableInfo, Mode=OneWay}">
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal"
@@ -834,6 +827,16 @@
                             Spacing="4">
                     <ic:FluentIcon Icon="CalculatorArrowClockwise" />
                     <TextBlock Text="{x:Static localization:UI.ButtonLabel_Calculate_entropy}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button Command="{Binding DiscViewCommand, Mode=OneWay}"
+                    IsVisible="{Binding HasDiscView, Mode=OneWay}"
+                    Margin="4">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="4">
+                    <ic:FluentIcon Icon="Circle" />
+                    <TextBlock Text="{x:Static guilocalization:GUIDiscView.Title_Disc_view}"
                                VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
