@@ -142,11 +142,30 @@ public static class DiscViewBuilder
         return Build(sources, image.FloppyMappings, image.FloppySkewTables, image.FloppyPieceTables);
     }
 
-    /// <summary>Builds the view of tracks decoded in memory, with the address mappings their sectors give</summary>
+    /// <summary>
+    ///     Builds the view of tracks decoded in memory, their sectors judged and their address mappings given as
+    ///     <c>image decode</c> does, by a floppy layout of them: a format's own check, as 2MGUI's sums, may tell a
+    ///     sector right that its CRC does not
+    /// </summary>
     /// <param name="decoded">The tracks</param>
     /// <returns>The view, <c>null</c> if there are no tracks</returns>
     public static DiscView FromDecoded(IReadOnlyList<DecodedTrack> decoded)
     {
+        FloppyLayout layout = new();
+
+        foreach(DecodedTrack track in decoded.Where(static t => t.Floppy is not null))
+        {
+            layout.AddTrack(track.Floppy.Info);
+
+            foreach(FloppySectorInfo sector in track.Floppy.Sectors)
+            {
+                layout.AddSector(track.Head, track.Track, track.SubTrack, sector,
+                                 track.Floppy.Data.AsSpan((int)sector.Offset, (int)sector.Length).ToArray());
+            }
+        }
+
+        layout.Complete();
+
         List<DiscViewSource> sources = [];
 
         foreach(DecodedTrack track in decoded)
@@ -159,25 +178,27 @@ public static class DiscViewBuilder
                 SubTrack = track.SubTrack
             };
 
+            FloppySectorInfo[] sectors = (FloppySectorInfo[])(track.Floppy?.Sectors ?? []).Clone();
+
+            if(sectors.Length > 0                                                                             &&
+               layout.GetFloppyTrackLayout(track.Head, track.Track, track.SubTrack, out _,
+                                           out FloppySectorInfo[] judged) ==
+               ErrorNumber.NoError &&
+               judged.Length == sectors.Length)
+            {
+                for(int s = 0; s < judged.Length; s++) sectors[s].Status = judged[s].Status;
+            }
+
             sources.Add(new DiscViewSource
             {
                 Info          = info,
-                Sectors       = track.Floppy?.Sectors ?? [],
+                Sectors       = sectors,
                 Cells         = track.Cells,
                 Reconstructed = track.Reconstructed
             });
         }
 
-        List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)> withSectors =
-            sources.Where(static s => s.Sectors.Length > 0).Select(static s => (s.Info, s.Sectors)).ToList();
-
-        if(withSectors.Count == 0) return Build(sources);
-
-        FloppyMapping[] mappings = FloppyLayout.InferMappings(withSectors,
-                                                              out IReadOnlyDictionary<byte, ushort[]> skew,
-                                                              out IReadOnlyDictionary<byte, FloppyPiece[]> pieces);
-
-        return Build(sources, mappings, skew, pieces);
+        return Build(sources, layout.FloppyMappings, layout.FloppySkewTables, layout.FloppyPieceTables);
     }
 
     /// <summary>Builds the view of some tracks</summary>
@@ -231,7 +252,9 @@ public static class DiscViewBuilder
         };
     }
 
-    /// <summary>What part of the view a sector's data is, by its status and flags</summary>
+    /// <summary>
+    ///     What part of the view a sector's data is, by its status and flags: errored is bad, whatever its CRC flags say
+    /// </summary>
     /// <param name="sector">The sector</param>
     /// <param name="reconstructed">Whether the recovery engine voted, spliced or repaired it</param>
     /// <returns>The area</returns>
@@ -243,9 +266,8 @@ public static class DiscViewBuilder
 
         if((sector.Flags & FloppySectorFlags.Weak) != 0) return DiscViewArea.Weak;
 
-        if(sector.Status == SectorStatus.Errored ||
-           (sector.Flags & (FloppySectorFlags.DataCrcError | FloppySectorFlags.IdCrcError)) != 0)
-            return DiscViewArea.Bad;
+        // The status, not the CRC flags: a format's own check, as 2MGUI's sums, may tell right a sector whose CRC fails
+        if(sector.Status == SectorStatus.Errored) return DiscViewArea.Bad;
 
         return reconstructed ? DiscViewArea.Recovered : DiscViewArea.Good;
     }

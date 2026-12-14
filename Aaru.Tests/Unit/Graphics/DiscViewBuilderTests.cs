@@ -186,7 +186,7 @@ public class DiscViewBuilderTests
     [TestCase(SectorStatus.Errored, FloppySectorFlags.DataCrcError, false, DiscViewArea.Bad)]
     [TestCase(SectorStatus.Errored, FloppySectorFlags.DataCrcError | FloppySectorFlags.Weak, false,
               DiscViewArea.Weak)]
-    [TestCase(SectorStatus.Dumped, FloppySectorFlags.IdCrcError, false, DiscViewArea.Bad)]
+    [TestCase(SectorStatus.Dumped, FloppySectorFlags.DataCrcError, false, DiscViewArea.Good)]
     [TestCase(SectorStatus.Dumped, FloppySectorFlags.NoDataField, false, DiscViewArea.NotFound)]
     [TestCase(SectorStatus.NotDumped, FloppySectorFlags.None, false, DiscViewArea.NotFound)]
     public void SectorStatusGivesItsArea(SectorStatus status, FloppySectorFlags flags, bool reconstructed,
