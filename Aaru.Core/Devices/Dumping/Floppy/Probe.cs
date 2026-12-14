@@ -437,7 +437,7 @@ partial class Dump
                               .Concat(result.Weak.Keys)
                               .Concat(result.Unrecovered.Keys)
                               .Select(static k => int.TryParse(k[..k.IndexOf('/')], out int c) ? c : -1)
-                              .Where(static c => c >= 0)
+                              .Where(static c => c >= 0 && c != HardSectorDecoder.NO_CYLINDER)
                               .Distinct()
                               .ToArray();
 
