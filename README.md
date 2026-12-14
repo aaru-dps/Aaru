@@ -120,6 +120,7 @@ Flux formats we can read
 * Catweasel flux file (CWF)
 * Catweasel raw captures (cw2dmk dumps)
 * DiscFerret (DFI)
+* FDSStick raw and raw03 flux dumps of Famicom Disk System disks (.raw)
 * FluxCopy / FLUXTEEN (FLX)
 * HxCStream
 * KryoFlux STREAM
@@ -139,6 +140,7 @@ the sectors that do not fit the standard geometry.
 * CPCEMU Disk file and Extended Disk File
 * Dave Dunfield IMD
 * DiskDupe (DDI)
+* FDSStick binary dumps of Famicom Disk System disks (.bin)
 * HD-Copy disk images
 * Quasi88 disk images (.D77/.D88)
 * Spectrum floppy disk image (.FDI)
