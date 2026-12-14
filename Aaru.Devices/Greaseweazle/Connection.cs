@@ -334,9 +334,10 @@ public sealed class Connection : IDisposable
     ///     How the read ended: <see cref="Ack.NoIndex" /> if no index pulse came, <see cref="Ack.FluxOverflow" /> if
     ///     flux came faster than it could be sent, and the read must be repeated
     /// </param>
+    /// <param name="pulseCame">Called with the index pulses come so far, as each comes; <c>null</c> for none</param>
     /// <returns>Error number of the transfer</returns>
     public ErrorNumber ReadFlux(uint ticks, ushort indexes, out List<uint> flux, out List<ulong> pulses,
-                               out Ack status)
+                               out Ack status, Action<int> pulseCame = null)
     {
         FluxDecoder decoder = Packing is { } packing ? new FluxDecoder(packing.Width, packing.Base) : new FluxDecoder();
         flux   = decoder.Intervals;
@@ -364,7 +365,11 @@ public sealed class Connection : IDisposable
 
             if(read == 0) return ErrorNumber.InOutError;
 
+            int before = decoder.Indexes.Count;
+
             decoder.Feed(buffer.AsSpan(0, read));
+
+            if(decoder.Indexes.Count != before) pulseCame?.Invoke(decoder.Indexes.Count);
         }
 
         if(decoder.Invalid) return ErrorNumber.InOutError;
