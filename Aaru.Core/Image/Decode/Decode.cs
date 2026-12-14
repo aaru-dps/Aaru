@@ -317,6 +317,22 @@ public sealed class Decode
         List<Decoded> tracks = HasFlux()       ? FromFlux((IFluxImage)_input) :
                                HasBitstreams() ? FromBitstreams((IBitstreamImage)_input) : [];
 
+        return InMemory(tracks);
+    }
+
+    /// <summary>
+    ///     Decodes the bitstreams of the input into sectors with the bitstream decoders, writing nothing; its flux
+    ///     captures, if it holds any, are not looked at
+    /// </summary>
+    /// <returns>The tracks decoded, empty if the input holds no bitstreams</returns>
+    public List<DecodedTrack> DecodeBitstreamTracks()
+    {
+        return InMemory(HasBitstreams() ? FromBitstreams((IBitstreamImage)_input) : []);
+    }
+
+    /// <summary>Tracks decoded, as given to callers that decode in memory</summary>
+    static List<DecodedTrack> InMemory(List<Decoded> tracks)
+    {
         return tracks.Select(static t => new DecodedTrack(t.Head, t.Track, t.SubTrack, t.Floppy,
                                                           t.BitstreamInfo?.BitLength ?? 0, t.Reconstructed))
                      .ToList();
@@ -932,7 +948,9 @@ public sealed class Decode
     }
 }
 
-/// <summary>A track decoded in memory by <see cref="Decode.DecodeTracks" /></summary>
+/// <summary>
+///     A track decoded in memory by <see cref="Decode.DecodeTracks" /> or <see cref="Decode.DecodeBitstreamTracks" />
+/// </summary>
 /// <param name="Head">Physical head</param>
 /// <param name="Track">Physical track</param>
 /// <param name="SubTrack">Quarter or half step, 0 normally</param>
