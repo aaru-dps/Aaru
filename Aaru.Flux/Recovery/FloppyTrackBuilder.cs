@@ -57,6 +57,15 @@ public sealed record FloppyTrack(
 /// <summary>Builds the track an image stores from what the recovery engine made of it</summary>
 public static class FloppyTrackBuilder
 {
+    /// <summary>Most a measured rate or speed can be from a standard one, as a fraction of it, to be taken as it</summary>
+    const double NOMINAL_TOLERANCE = 0.03;
+
+    /// <summary>Data rates of floppy controllers, in kbit/s</summary>
+    static readonly ushort[] _dataRates = [125, 150, 250, 300, 500, 1000];
+
+    /// <summary>Standard rotation speeds, in revolutions per minute</summary>
+    static readonly ushort[] _speeds = [150, 300, 360];
+
     /// <summary>
     ///     The track, its sectors in physical order with their address fields as recorded. Recovered sectors are dumped;
     ///     weak, failed and written over ones are errored, their data as read on the revolution and by the decoder the
@@ -145,11 +154,38 @@ public static class FloppyTrackBuilder
             Encoding     = encoding,
             Flags        = flags,
             SectorCount  = (ushort)infos.Length,
-            DataRateKbps = result.CellTime > 0 ? (ushort)Math.Round(1e6 / (2 * result.CellTime)) : (ushort)0,
-            Rpm          = turn > 0 ? (ushort)Math.Round(60e9 / turn) : (ushort)0
+            DataRateKbps = result.CellTime > 0 ? NominalDataRate(1e6 / (2 * result.CellTime)) : (ushort)0,
+            Rpm          = turn > 0 ? NominalRpm(60e9 / turn) : (ushort)0
         };
 
         return new FloppyTrack(trackInfo, infos, buffer.ToArray(), masks, tags);
+    }
+
+    /// <summary>
+    ///     The standard value a measured one stands for, the track info keeping the controller's data rate and the drive's
+    ///     speed as the image formats do; the measurement itself is the dump's metadata. A value far from every standard
+    ///     one, as a variable speed drive's, is kept as measured.
+    /// </summary>
+    /// <param name="measured">The measured value</param>
+    /// <param name="standards">The standard values</param>
+    /// <returns>The standard value within the tolerance, or the measured one rounded</returns>
+    /// <summary>The controller data rate a measured one stands for</summary>
+    /// <param name="measured">Measured data rate, in kbit/s</param>
+    /// <returns>The standard data rate, or the measured one rounded if none is near</returns>
+    internal static ushort NominalDataRate(double measured) => Nominal(measured, _dataRates);
+
+    /// <summary>The rotation speed a measured one stands for</summary>
+    /// <param name="measured">Measured speed, in revolutions per minute</param>
+    /// <returns>The standard speed, or the measured one rounded if none is near</returns>
+    internal static ushort NominalRpm(double measured) => Nominal(measured, _speeds);
+
+    static ushort Nominal(double measured, ushort[] standards)
+    {
+        foreach(ushort standard in standards)
+            if(Math.Abs(measured - standard) <= standard * NOMINAL_TOLERANCE)
+                return standard;
+
+        return (ushort)Math.Round(measured);
     }
 
     /// <summary>Where a field's data is in its bytes, as its decoder says; all but a CRC-16 if no decoder is known</summary>
