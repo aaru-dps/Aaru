@@ -34,6 +34,7 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 using Aaru.Core;
+using Aaru.Flux.Decoders;
 using Aaru.Flux.Recovery;
 using FluentAssertions;
 
@@ -79,7 +80,8 @@ public abstract class BitstreamDecodeTest : DecodeTest
             // The sectors of the first decoder that finds any
             FloppyTrack floppy = null;
 
-            foreach(IBitstreamDecoder decoder in Decoders)
+            // As image decode does: the decoders of the encoding the image states first
+            foreach(IBitstreamDecoder decoder in FloppyDecoders.For(info.Encoding))
             {
                 if(decoder.Decode(info, bits, index, weak, out FloppyTrackInfo track, out FloppySectorInfo[] sectors,
                                   out byte[] data) !=
