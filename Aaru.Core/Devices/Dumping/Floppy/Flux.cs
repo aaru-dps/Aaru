@@ -128,7 +128,7 @@ partial class Dump
 
         if(_floppy.Packing == FloppyFluxPacking.On && !_packable)
         {
-            StoppingErrorMessage?.Invoke(Localization.Core.Packed_flux_needs_Maat_WithMarkup);
+            StoppingErrorMessage?.Invoke(Localization.Core.Device_has_no_packed_flux_encoding_WithMarkup);
 
             return;
         }
@@ -980,14 +980,24 @@ partial class Dump
         // Transitions too close on every try: told by the caller, as unformatted
         if(_overrun) return null;
 
-        // With the packed encoding turned off on a board that has it, packing is the way, not another port
-        string overflowed = _floppy.Packing == FloppyFluxPacking.Off && _packable
-                                ? Localization.Core.Track_0_of_head_1_overflowed_2_tries_packing_off_WithMarkup
-                                : Localization.Core.Track_0_of_head_1_overflowed_2_tries_WithMarkup;
-
-        ErrorMessage?.Invoke(string.Format(overflowed, track, head, _floppy.Tries));
+        ErrorMessage?.Invoke(string.Format(OverflowMessage(_floppy.Packing, _packable), track, head, _floppy.Tries));
 
         return null;
+    }
+
+    /// <summary>Why a track whose flux overflowed on every try could not be read, and what to do</summary>
+    /// <param name="packing">When the packed encoding is used, as asked</param>
+    /// <param name="packable">Whether the board has the packed encoding</param>
+    /// <returns>The message, taking the track, the head and the tries</returns>
+    internal static string OverflowMessage(FloppyFluxPacking packing, bool packable)
+    {
+        // A board without the packed encoding can only be given a faster port; with it turned off on a board that has
+        // it, packing is the way, not another port
+        if(!packable) return Localization.Core.Track_0_of_head_1_overflowed_2_tries_no_packing_WithMarkup;
+
+        return packing == FloppyFluxPacking.Off
+                   ? Localization.Core.Track_0_of_head_1_overflowed_2_tries_packing_off_WithMarkup
+                   : Localization.Core.Track_0_of_head_1_overflowed_2_tries_WithMarkup;
     }
 
     /// <summary>
@@ -996,7 +1006,10 @@ partial class Dump
     /// </summary>
     static readonly (byte Width, ushort Base) _hdPacking = (6, 40);
 
-    /// <summary>Whether the board sends flux in Ma'at's packed encoding when asked: only Ma'at has it</summary>
+    /// <summary>
+    ///     Whether the board sends flux in Ma'at's packed encoding when asked: only Ma'at has it, a Greaseweazle does
+    ///     not. Without it, no read switches to it, whatever <see cref="FloppyDumpOptions.Packing" /> says.
+    /// </summary>
     bool _packable;
 
     /// <summary>Whether the last read ended because transitions came closer than the board can tell apart</summary>

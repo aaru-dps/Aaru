@@ -4148,9 +4148,6 @@
     <data name="Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
         <value>[slateblue1]指定どおりフラックスをパック形式で送信します (遷移ごとに [teal]{0}[/] ビット、[teal]{1}[/] ティックから)。[/]</value>
     </data>
-    <data name="Packed_flux_needs_Maat_WithMarkup" xml:space="preserve">
-        <value>[red]パック形式が指定されましたが、対応しているのは Ma'at だけで、このボードでは動作していません。[/]</value>
-    </data>
     <data name="Packed_flux_not_set_WithMarkup" xml:space="preserve">
         <value>[red]ボードが指定されたパック形式を受け付けませんでした。[/]</value>
     </data>
@@ -4246,5 +4243,14 @@
     </data>
     <data name="Floppy_resume_0_in_the_way_WithMarkup" xml:space="preserve">
         <value>[red]再開しません: [green]{0}[/] が既に存在します。[/]</value>
+    </data>
+    <data name="Device_has_no_packed_flux_encoding_WithMarkup" xml:space="preserve">
+        <value>[red]パック形式のエンコーディングが指定されました ([aqua]--packed on[/]) が、このデバイスはパック形式のエンコーディングに対応していません。[aqua]--packed auto[/] または [aqua]--packed off[/] でダンプしてください。[/]</value>
+    </data>
+    <data name="Floppy_resume_packed_no_packed_encoding_WithMarkup" xml:space="preserve">
+        <value>[red]このダンプはパック形式のエンコーディングで読み取られましたが、このデバイスはパック形式のエンコーディングに対応していないため、再開しません。開始時と同じボードで再開してください。[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_overflowed_2_tries_no_packing_WithMarkup" xml:space="preserve">
+        <value>[red]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] は [teal]{2}[/] 回試行しても読み取れませんでした: ボードはフラックスを届く速さでコンピューターに送れず、このデバイスにはより少ないバイト数で送るためのパック形式のエンコーディングがありません。ハブを介さずに別の USB ポートにボードを接続して、もう一度お試しください。[/]</value>
     </data>
 </root>

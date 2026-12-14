@@ -4148,9 +4148,6 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Der Flux wird gepackt gesendet, wie verlangt, [teal]{0}[/] Bits pro Übergang ab [teal]{1}[/] Ticks.[/]</value>
     </data>
-    <data name="Packed_flux_needs_Maat_WithMarkup" xml:space="preserve">
-        <value>[red]Die gepackte Kodierung wurde verlangt, aber nur Ma'at hat sie, und diese Platine führt es nicht aus.[/]</value>
-    </data>
     <data name="Packed_flux_not_set_WithMarkup" xml:space="preserve">
         <value>[red]Die Platine hat die verlangte gepackte Kodierung nicht angenommen.[/]</value>
     </data>
@@ -4246,5 +4243,14 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     </data>
     <data name="Floppy_resume_0_in_the_way_WithMarkup" xml:space="preserve">
         <value>[red]Keine Fortsetzung: [green]{0}[/] steht im Weg.[/]</value>
+    </data>
+    <data name="Device_has_no_packed_flux_encoding_WithMarkup" xml:space="preserve">
+        <value>[red]Die gepackte Kodierung wurde angefordert ([aqua]--packed on[/]), aber dieses Gerät unterstützt die gepackte Kodierung nicht. Sichern Sie mit [aqua]--packed auto[/] oder [aqua]--packed off[/].[/]</value>
+    </data>
+    <data name="Floppy_resume_packed_no_packed_encoding_WithMarkup" xml:space="preserve">
+        <value>[red]Die Sicherung wurde in der gepackten Kodierung gelesen, aber dieses Gerät unterstützt die gepackte Kodierung nicht: keine Fortsetzung. Setzen Sie sie mit der Platine fort, mit der sie begonnen wurde.[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_overflowed_2_tries_no_packing_WithMarkup" xml:space="preserve">
+        <value>[red]Spur [teal]{0}[/] von Kopf [teal]{1}[/] konnte in [teal]{2}[/] Versuchen nicht gelesen werden: Die Platine kann den Fluss nicht so schnell an den Computer senden, wie er kommt, und dieses Gerät hat keine gepackte Kodierung, um ihn in weniger Bytes zu senden. Schließen Sie die Platine an einen anderen USB-Anschluss an, nicht über einen Hub, und versuchen Sie es erneut.[/]</value>
     </data>
 </root>

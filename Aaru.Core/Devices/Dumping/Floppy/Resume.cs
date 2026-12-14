@@ -138,6 +138,14 @@ partial class Dump
 
         if(saved.PackingWidth > 0)
         {
+            // Read packed before, through a board that had it: this one can not read the same way
+            if(!_packable)
+            {
+                StoppingErrorMessage?.Invoke(Localization.Core.Floppy_resume_packed_no_packed_encoding_WithMarkup);
+
+                return false;
+            }
+
             if(_board.SetFluxEncoding((saved.PackingWidth, saved.PackingBase), out Ack set) != ErrorNumber.NoError ||
                set != Ack.Okay)
             {

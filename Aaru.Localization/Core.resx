@@ -4148,9 +4148,6 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
         <value>[slateblue1]The flux is sent packed, as asked, [teal]{0}[/] bits a transition from [teal]{1}[/] ticks.[/]</value>
     </data>
-    <data name="Packed_flux_needs_Maat_WithMarkup" xml:space="preserve">
-        <value>[red]The packed encoding was asked for, but only Ma'at has it, and this board does not run it.[/]</value>
-    </data>
     <data name="Packed_flux_not_set_WithMarkup" xml:space="preserve">
         <value>[red]The board did not take the packed encoding asked for.[/]</value>
     </data>
@@ -4246,5 +4243,14 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     </data>
     <data name="Floppy_resume_0_in_the_way_WithMarkup" xml:space="preserve">
         <value>[red]Not resuming: [green]{0}[/] is in the way.[/]</value>
+    </data>
+    <data name="Device_has_no_packed_flux_encoding_WithMarkup" xml:space="preserve">
+        <value>[red]The packed encoding was asked for ([aqua]--packed on[/]), but this device does not support the packed encoding. Dump with [aqua]--packed auto[/] or [aqua]--packed off[/].[/]</value>
+    </data>
+    <data name="Floppy_resume_packed_no_packed_encoding_WithMarkup" xml:space="preserve">
+        <value>[red]The dump was read in the packed encoding, but this device does not support the packed encoding: not resuming. Resume it through the board it was started on.[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_overflowed_2_tries_no_packing_WithMarkup" xml:space="preserve">
+        <value>[red]Track [teal]{0}[/] of head [teal]{1}[/] could not be read in [teal]{2}[/] tries: the board can not send the flux to the computer as fast as it comes, and this device has no packed encoding to send it in fewer bytes. Plug the board into another USB port, not through a hub, and try again.[/]</value>
     </data>
 </root>

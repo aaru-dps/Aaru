@@ -3989,9 +3989,6 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
         <value>[slateblue1]El flujo se envía empaquetado, como se pidió, [teal]{0}[/] bits por transición desde [teal]{1}[/] ticks.[/]</value>
     </data>
-    <data name="Packed_flux_needs_Maat_WithMarkup" xml:space="preserve">
-        <value>[red]Se pidió la codificación empaquetada, pero solo Ma'at la tiene, y esta placa no lo ejecuta.[/]</value>
-    </data>
     <data name="Packed_flux_not_set_WithMarkup" xml:space="preserve">
         <value>[red]La placa no aceptó la codificación empaquetada pedida.[/]</value>
     </data>
@@ -4087,5 +4084,14 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     </data>
     <data name="Floppy_resume_0_in_the_way_WithMarkup" xml:space="preserve">
         <value>[red]No se reanuda: [green]{0}[/] estorba.[/]</value>
+    </data>
+    <data name="Device_has_no_packed_flux_encoding_WithMarkup" xml:space="preserve">
+        <value>[red]Se pidió la codificación empaquetada ([aqua]--packed on[/]), pero este dispositivo no admite la codificación empaquetada. Vuelque con [aqua]--packed auto[/] o [aqua]--packed off[/].[/]</value>
+    </data>
+    <data name="Floppy_resume_packed_no_packed_encoding_WithMarkup" xml:space="preserve">
+        <value>[red]El volcado se leyó con la codificación empaquetada, pero este dispositivo no admite la codificación empaquetada: no se reanuda. Reanúdelo con la placa con la que se empezó.[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_overflowed_2_tries_no_packing_WithMarkup" xml:space="preserve">
+        <value>[red]La pista [teal]{0}[/] de la cabeza [teal]{1}[/] no se pudo leer en [teal]{2}[/] intentos: la placa no puede enviar el flujo al ordenador tan rápido como llega, y este dispositivo no tiene codificación empaquetada para enviarlo en menos bytes. Conecte la placa a otro puerto USB, no a través de un concentrador, y vuelva a intentarlo.[/]</value>
     </data>
 </root>

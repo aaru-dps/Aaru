@@ -8153,12 +8153,6 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Packed_flux_needs_Maat_WithMarkup {
-            get {
-                return ResourceManager.GetString("Packed_flux_needs_Maat_WithMarkup", resourceCulture);
-            }
-        }
-        
         public static string Packed_flux_not_set_WithMarkup {
             get {
                 return ResourceManager.GetString("Packed_flux_not_set_WithMarkup", resourceCulture);
@@ -8348,6 +8342,24 @@ namespace Aaru.Localization {
         public static string Floppy_resume_0_in_the_way_WithMarkup {
             get {
                 return ResourceManager.GetString("Floppy_resume_0_in_the_way_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Device_has_no_packed_flux_encoding_WithMarkup {
+            get {
+                return ResourceManager.GetString("Device_has_no_packed_flux_encoding_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_packed_no_packed_encoding_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_packed_no_packed_encoding_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Track_0_of_head_1_overflowed_2_tries_no_packing_WithMarkup {
+            get {
+                return ResourceManager.GetString("Track_0_of_head_1_overflowed_2_tries_no_packing_WithMarkup", resourceCulture);
             }
         }
     }
