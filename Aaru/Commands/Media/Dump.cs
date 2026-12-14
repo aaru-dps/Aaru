@@ -877,6 +877,29 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                    : (int)ErrorNumber.InvalidResume;
     }
 
+    /// <summary>
+    ///     Asks a question while a dump shows its progress, where no prompt can be shown: the answer is a key, y or n.
+    ///     Nobody can be asked when the input is not a terminal.
+    /// </summary>
+    /// <returns><c>true</c> for yes; <c>null</c> if nobody can be asked</returns>
+    static bool? AskYesOrNo(string question)
+    {
+        if(Console.IsInputRedirected) return null;
+
+        AaruLogging.WriteLine($"[italic]{Markup.Escape(question)}[/] [aqua][[y/n]][/]");
+
+        while(true)
+        {
+            char key = char.ToLowerInvariant(Console.ReadKey(true).KeyChar);
+
+            if(key is not ('y' or 'n')) continue;
+
+            AaruLogging.WriteLine($"[aqua]{key}[/]");
+
+            return key == 'y';
+        }
+    }
+
     /// <summary>Whether an image of flux captures opens and lists them, as copying it forward needs</summary>
     static bool FluxImageReadable(string path)
     {
@@ -1031,6 +1054,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                             dumper.UpdateStatus         += static text => AaruLogging.WriteLine(text);
                             dumper.ErrorMessage         += static text => AaruLogging.Error(text);
                             dumper.StoppingErrorMessage += static text => AaruLogging.Error(text);
+                            dumper.Question             += AskYesOrNo;
 
                             dumper.UpdateProgress += (text, current, maximum) =>
                             {

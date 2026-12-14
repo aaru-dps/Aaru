@@ -4079,6 +4079,27 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Dichteleitung: [green]{0}[/], wie verlangt.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
+        <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/] liest sich schlechter als die vorherigen: Die Dichteleitung wird auf ihr erneut geprüft.[/]</value>
+    </data>
+    <data name="Density_line_now_0_track_read_again_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Dichteleitung: jetzt [green]{0}[/], wo sich die Spur besser liest; sie wird erneut gelesen.[/]</value>
+    </data>
+    <data name="Density_line_stays_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Dichteleitung: bleibt [green]{0}[/]; der andere Pegel liest nicht besser.[/]</value>
+    </data>
+    <data name="Floppy_head_may_be_clogging_WithMarkup" xml:space="preserve">
+        <value>[red]Spuren, die sich gut lasen, schlagen erneut fehl, bei Spur [teal]{0}[/] von Kopf [teal]{1}[/]. Der Kopf des Laufwerks verschmutzt möglicherweise mit Oxid, das sich von der Diskette löst, und ein verschmutzter Kopf kann die Diskette irreparabel beschädigen.[/]</value>
+    </data>
+    <data name="Floppy_stop_to_clean_head_Q" xml:space="preserve">
+        <value>Die Sicherung anhalten, um den Kopf zu reinigen? Sie kann danach fortgesetzt werden.</value>
+    </data>
+    <data name="Floppy_dump_stopped_to_clean_head_WithMarkup" xml:space="preserve">
+        <value>[olive]Sicherung angehalten: Reinigen Sie den Kopf des Laufwerks und setzen Sie die Sicherung dann fort.[/]</value>
+    </data>
+    <data name="Floppy_head_clogging_nobody_to_ask_WithMarkup" xml:space="preserve">
+        <value>[olive]Hier kann niemand gefragt werden: Die Sicherung hält an, um nach der Reinigung des Kopfes fortgesetzt zu werden. Eine erzwungene Sicherung läuft weiter.[/]</value>
+    </data>
     <data name="Disk_read_on_every_other_track_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Jede zweite Spur wird gelesen, wie verlangt, wie bei einer [teal]40[/]-Spur-Diskette in einem [teal]80[/]-Spur-Laufwerk: Die dazwischen werden nicht gesichert.[/]</value>
     </data>

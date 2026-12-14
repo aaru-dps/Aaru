@@ -216,6 +216,16 @@ partial class Dump
         floppy.Parameters       = parameters;
     }
 
+    /// <summary>Records a level of the density line chosen again during the dump, for a resume to read at it</summary>
+    void SetFloppyResumeDensity(bool densityHigh)
+    {
+        if(FloppyResumed is not { } floppy) return;
+
+        FloppyResumeParameters parameters = floppy.Parameters;
+        parameters.DensityHigh = densityHigh;
+        floppy.Parameters      = parameters;
+    }
+
     /// <summary>
     ///     Opens the image to resume: AaruFormat appends to it, after its tracks are decoded for the media type; any
     ///     other format is moved aside, created again, and the flux it held copied forward into it

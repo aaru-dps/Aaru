@@ -4079,6 +4079,27 @@
     <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]密度線: [green]{0}[/] (指定どおり)。[/]</value>
     </data>
+    <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
+        <value>[olive]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] は前のトラックより読み取りが悪いため、このトラックで密度線を再度調べます。[/]</value>
+    </data>
+    <data name="Density_line_now_0_track_read_again_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]密度線: トラックをよりよく読み取れる [green]{0}[/] に変更し、再読み取りします。[/]</value>
+    </data>
+    <data name="Density_line_stays_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]密度線: [green]{0}[/] のままです。もう一方のレベルでもよく読み取れません。[/]</value>
+    </data>
+    <data name="Floppy_head_may_be_clogging_WithMarkup" xml:space="preserve">
+        <value>[red]正常に読めていたトラックが再び失敗し始めました (ヘッド [teal]{1}[/] のトラック [teal]{0}[/])。ディスクから剥がれた磁性体でドライブのヘッドが汚れている可能性があり、汚れたヘッドはディスクを修復不能なほど損傷させることがあります。[/]</value>
+    </data>
+    <data name="Floppy_stop_to_clean_head_Q" xml:space="preserve">
+        <value>ヘッドを清掃するためにダンプを停止しますか? 後で再開できます。</value>
+    </data>
+    <data name="Floppy_dump_stopped_to_clean_head_WithMarkup" xml:space="preserve">
+        <value>[olive]ダンプを停止しました。ドライブのヘッドを清掃してからダンプを再開してください。[/]</value>
+    </data>
+    <data name="Floppy_head_clogging_nobody_to_ask_WithMarkup" xml:space="preserve">
+        <value>[olive]ここでは確認できないため、ダンプを停止します。ヘッドの清掃後に再開してください。強制ダンプの場合は続行します。[/]</value>
+    </data>
     <data name="Disk_read_on_every_other_track_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]指定どおり 1 トラックおきに読み取ります ([teal]80[/] トラックドライブでの [teal]40[/] トラックディスク)。間のトラックはダンプしません。[/]</value>
     </data>

@@ -4079,6 +4079,27 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Ligne de densité : [green]{0}[/], comme demandé.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
+        <value>[olive]La piste [teal]{0}[/] de la tête [teal]{1}[/] se lit moins bien que les précédentes : la ligne de densité y est sondée à nouveau.[/]</value>
+    </data>
+    <data name="Density_line_now_0_track_read_again_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : désormais [green]{0}[/], où la piste se lit mieux ; elle est relue.[/]</value>
+    </data>
+    <data name="Density_line_stays_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : reste [green]{0}[/] ; l'autre niveau ne lit pas mieux.[/]</value>
+    </data>
+    <data name="Floppy_head_may_be_clogging_WithMarkup" xml:space="preserve">
+        <value>[red]Des pistes qui se lisaient bien recommencent à échouer, à la piste [teal]{0}[/] de la tête [teal]{1}[/]. La tête du lecteur s'encrasse peut-être avec l'oxyde perdu par le disque, et une tête encrassée peut endommager le disque de façon irréparable.[/]</value>
+    </data>
+    <data name="Floppy_stop_to_clean_head_Q" xml:space="preserve">
+        <value>Arrêter la copie pour nettoyer la tête ? Elle peut être reprise ensuite.</value>
+    </data>
+    <data name="Floppy_dump_stopped_to_clean_head_WithMarkup" xml:space="preserve">
+        <value>[olive]Copie arrêtée : nettoyez la tête du lecteur, puis reprenez la copie.[/]</value>
+    </data>
+    <data name="Floppy_head_clogging_nobody_to_ask_WithMarkup" xml:space="preserve">
+        <value>[olive]Personne ne peut être interrogé ici : la copie s'arrête, à reprendre une fois la tête nettoyée. Une copie forcée continue.[/]</value>
+    </data>
     <data name="Disk_read_on_every_other_track_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Une piste sur deux est lue, comme demandé, comme pour un disque de [teal]40[/] pistes dans un lecteur de [teal]80[/] : celles du milieu ne sont pas copiées.[/]</value>
     </data>

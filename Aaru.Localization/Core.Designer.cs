@@ -8015,6 +8015,48 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup {
+            get {
+                return ResourceManager.GetString("Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Density_line_now_0_track_read_again_WithMarkup {
+            get {
+                return ResourceManager.GetString("Density_line_now_0_track_read_again_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Density_line_stays_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Density_line_stays_0_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_head_may_be_clogging_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_head_may_be_clogging_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_stop_to_clean_head_Q {
+            get {
+                return ResourceManager.GetString("Floppy_stop_to_clean_head_Q", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_dump_stopped_to_clean_head_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_dump_stopped_to_clean_head_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_head_clogging_nobody_to_ask_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_head_clogging_nobody_to_ask_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Disk_read_on_every_other_track_as_asked_WithMarkup {
             get {
                 return ResourceManager.GetString("Disk_read_on_every_other_track_as_asked_WithMarkup", resourceCulture);

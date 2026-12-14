@@ -423,7 +423,21 @@ partial class Dump
 
         List<(byte[] index, byte[] data)> captures = [(index, data)];
 
-        RetryTrack(output, resolution, head, track, captures);
+        (int unread, int seen) = RetryTrack(output, resolution, head, track, captures);
+
+        if(_aborted) return;
+
+        // Tracks that read well, then one that does not (plan R45)
+        if(unread > 0 && seen > 0 && _readingWell)
+        {
+            _failingStarts++;
+
+            if(_failingStarts == 1)
+                (unread, seen) = ProbeDensityAgain(output, resolution, head, track, captures);
+            else if(!_askedAboutClogging) AskAboutClogging(track, head);
+        }
+
+        if(seen > 0) _readingWell = unread == 0;
 
         if(_aborted) return;
 
@@ -460,8 +474,8 @@ partial class Dump
     ///     no read is more right than another. As many tries as asked for, or, left to Aaru, until two in a row read
     ///     nothing more, at most the most retry passes.
     /// </summary>
-    void RetryTrack(IWritableFluxImage output, ulong resolution, byte head, ushort track,
-                    List<(byte[] index, byte[] data)> captures)
+    (int unread, int seen) RetryTrack(IWritableFluxImage output, ulong resolution, byte head, ushort track,
+                                      List<(byte[] index, byte[] data)> captures)
     {
         List<Revolution> revolutions = [];
 
@@ -496,7 +510,8 @@ partial class Dump
 
             tried++;
 
-            if(!WriteCapture(output, resolution, index, data, head, track, (uint)attempt)) return;
+            if(!WriteCapture(output, resolution, index, data, head, track, (uint)captures.Count))
+                return (unread, seen);
 
             captures.Add((index, data));
             revolutions.AddRange(Revolutions(resolution, index, data));
@@ -520,6 +535,110 @@ partial class Dump
         }
 
         if(seen > 0) _fieldsBefore[head] = seen;
+
+        return (unread, seen);
+    }
+
+    /// <summary>Whether the last track with sectors read every one of them right</summary>
+    bool _readingWell;
+
+    /// <summary>Times tracks that read well were followed by one that did not</summary>
+    int _failingStarts;
+
+    /// <summary>Whether the user was asked about a clogging head: once a dump, user 2026-12-14</summary>
+    bool _askedAboutClogging;
+
+    /// <summary>
+    ///     Probes the density line again on a track that reads worse than those before it, for disks that change
+    ///     density (plan R45): read at both levels, as the probe does, and if the other level is better the dump goes
+    ///     on at it and the track is read again there, that read kept too. A level asked for is not probed.
+    /// </summary>
+    /// <returns>The track's sectors not read, and seen, after it</returns>
+    (int unread, int seen) ProbeDensityAgain(IWritableFluxImage output, ulong resolution, byte head, ushort track,
+                                             List<(byte[] index, byte[] data)> captures)
+    {
+        List<Revolution> revolutions = [];
+
+        foreach((byte[] index, byte[] data) in captures) revolutions.AddRange(Revolutions(resolution, index, data));
+
+        (int missing, int seen, bool recorded) = Judge(revolutions);
+        int unread = missing + Lacking(_fieldsBefore.GetValueOrDefault(head), seen, recorded);
+
+        if(_floppy.Density != FloppyDensityLine.Auto) return (unread, seen);
+
+        string worse = Localization.Core.Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup;
+
+        UpdateStatus?.Invoke(string.Format(worse, track, head));
+
+        List<TrackSample> low  = [];
+        List<TrackSample> high = [];
+
+        foreach(bool level in new[] { false, true })
+        {
+            _board.SetPin(Pins.DENSITY, level, out _);
+
+            if(Sample(track, head, level, resolution, out _, out _) is { } sample) (level ? high : low).Add(sample);
+        }
+
+        bool densityHigh = low.Count > 0 && high.Count > 0 ? DensityProbe.Choose(low, high).High : _densityHigh;
+
+        _board.SetPin(Pins.DENSITY, densityHigh, out _);
+        _board.Seek((byte)track, out _);
+        _board.Do(Command.Head, [head], out _);
+
+        string line = densityHigh ? Localization.Core.Density_high : Localization.Core.Density_low;
+
+        if(densityHigh == _densityHigh)
+        {
+            UpdateStatus?.Invoke(string.Format(Localization.Core.Density_line_stays_0_WithMarkup, line));
+
+            return (unread, seen);
+        }
+
+        _densityHigh = densityHigh;
+        SetFloppyResumeDensity(densityHigh);
+        UpdateStatus?.Invoke(string.Format(Localization.Core.Density_line_now_0_track_read_again_WithMarkup, line));
+
+        if(ReadTrack(track, head, out byte[] again, out byte[] againData) is not > 0) return (unread, seen);
+
+        if(!WriteCapture(output, resolution, again, againData, head, track, (uint)captures.Count))
+            return (unread, seen);
+
+        captures.Add((again, againData));
+        revolutions.AddRange(Revolutions(resolution, again, againData));
+
+        (missing, seen, recorded) = Judge(revolutions);
+
+        return (missing + Lacking(_fieldsBefore.GetValueOrDefault(head), seen, recorded), seen);
+    }
+
+    /// <summary>
+    ///     Tracks that read well failing a second time: the drive's head may be clogging with oxide the disk sheds,
+    ///     and a clogged head can damage the disk beyond repair. The user is told and asked whether to stop to clean
+    ///     it; the dump can be resumed after. With nobody to ask, the dump stops, unless forced. Asked once a dump
+    ///     (user).
+    /// </summary>
+    void AskAboutClogging(ushort track, byte head)
+    {
+        _askedAboutClogging = true;
+
+        ErrorMessage?.Invoke(string.Format(Localization.Core.Floppy_head_may_be_clogging_WithMarkup, track, head));
+
+        bool? stop = Question?.Invoke(Localization.Core.Floppy_stop_to_clean_head_Q);
+
+        if(stop is null)
+        {
+            if(_force) return;
+
+            UpdateStatus?.Invoke(Localization.Core.Floppy_head_clogging_nobody_to_ask_WithMarkup);
+            stop = true;
+        }
+
+        if(stop != true) return;
+
+        UpdateStatus?.Invoke(Localization.Core.Floppy_dump_stopped_to_clean_head_WithMarkup);
+        _aborted     = true;
+        _abortReason = AbortReason.User;
     }
 
     /// <summary>

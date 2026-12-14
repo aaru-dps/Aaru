@@ -698,6 +698,9 @@ public partial class Dump
     /// <summary>Event raised when a progress bar is needed</summary>
     public event InitProgressHandler InitProgress;
 
+    /// <summary>Event raised to ask the user a question, which the dump waits on</summary>
+    public event QuestionHandler Question;
+
     /// <summary>Event raised to report status updates</summary>
     public event UpdateStatusHandler UpdateStatus;
 

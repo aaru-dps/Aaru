@@ -4079,6 +4079,27 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Density line: [green]{0}[/], as asked.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
+        <value>[olive]Track [teal]{0}[/] of head [teal]{1}[/] reads worse than the tracks before it: the density line is probed again on it.[/]</value>
+    </data>
+    <data name="Density_line_now_0_track_read_again_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Density line: now [green]{0}[/], where the track reads better; it is read again.[/]</value>
+    </data>
+    <data name="Density_line_stays_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Density line: stays [green]{0}[/]; the other level reads no better.[/]</value>
+    </data>
+    <data name="Floppy_head_may_be_clogging_WithMarkup" xml:space="preserve">
+        <value>[red]Tracks that read well have started failing again, at track [teal]{0}[/] of head [teal]{1}[/]. The drive's head may be clogging with oxide shed by the disk, and a clogged head can damage the disk beyond repair.[/]</value>
+    </data>
+    <data name="Floppy_stop_to_clean_head_Q" xml:space="preserve">
+        <value>Stop the dump to clean the head? It can be resumed afterwards.</value>
+    </data>
+    <data name="Floppy_dump_stopped_to_clean_head_WithMarkup" xml:space="preserve">
+        <value>[olive]Dump stopped: clean the drive's head, then resume the dump.[/]</value>
+    </data>
+    <data name="Floppy_head_clogging_nobody_to_ask_WithMarkup" xml:space="preserve">
+        <value>[olive]Nobody can be asked here: the dump stops, to be resumed once the head is clean. A forced dump goes on instead.[/]</value>
+    </data>
     <data name="Disk_read_on_every_other_track_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Every other track is read, as asked, as for a [teal]40[/]-track disk in an [teal]80[/]-track drive: the ones in between are not dumped.[/]</value>
     </data>

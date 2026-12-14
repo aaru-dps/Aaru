@@ -3920,6 +3920,27 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Línea de densidad: [green]{0}[/], como se pidió.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
+        <value>[olive]La pista [teal]{0}[/] de la cabeza [teal]{1}[/] se lee peor que las anteriores: se vuelve a sondear la línea de densidad en ella.[/]</value>
+    </data>
+    <data name="Density_line_now_0_track_read_again_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Línea de densidad: ahora [green]{0}[/], donde la pista se lee mejor; se vuelve a leer.[/]</value>
+    </data>
+    <data name="Density_line_stays_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Línea de densidad: sigue [green]{0}[/]; el otro nivel no lee mejor.[/]</value>
+    </data>
+    <data name="Floppy_head_may_be_clogging_WithMarkup" xml:space="preserve">
+        <value>[red]Pistas que se leían bien han vuelto a fallar, en la pista [teal]{0}[/] de la cabeza [teal]{1}[/]. El cabezal de la unidad puede estar obstruyéndose con óxido desprendido del disco, y un cabezal obstruido puede dañar el disco sin remedio.[/]</value>
+    </data>
+    <data name="Floppy_stop_to_clean_head_Q" xml:space="preserve">
+        <value>¿Detener el volcado para limpiar el cabezal? Se puede reanudar después.</value>
+    </data>
+    <data name="Floppy_dump_stopped_to_clean_head_WithMarkup" xml:space="preserve">
+        <value>[olive]Volcado detenido: limpie el cabezal de la unidad y reanude el volcado.[/]</value>
+    </data>
+    <data name="Floppy_head_clogging_nobody_to_ask_WithMarkup" xml:space="preserve">
+        <value>[olive]Aquí no se puede preguntar a nadie: el volcado se detiene, para reanudarlo una vez limpio el cabezal. Un volcado forzado continúa.[/]</value>
+    </data>
     <data name="Disk_read_on_every_other_track_as_asked_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Se lee una pista de cada dos, como se pidió, como para un disco de [teal]40[/] pistas en una unidad de [teal]80[/]: las intermedias no se vuelcan.[/]</value>
     </data>
