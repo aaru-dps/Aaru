@@ -45,7 +45,9 @@ public sealed partial class HFE
     const int SIDE_CHUNK = 256;
     /// <summary>Format revision of version 1, and of version 3 under its own signature</summary>
     const byte REVISION_1 = 0;
-    /// <summary>Format revision of version 2, HxC's "HFE Rev 2": the layout of version 1 under the same signature</summary>
+    /// <summary>
+    ///     Format revision of version 2, HxC's "HFE Rev 2": the layout of version 1 under the same signature
+    /// </summary>
     const byte REVISION_2 = 1;
     /// <summary>
     ///     Most bytes of one side of a track: the track length is 16 bits and counts both sides, and HxC's writer
@@ -62,8 +64,8 @@ public sealed partial class HFE
     const ulong EMULATOR_CLOCK = 36_000_000;
 
     /// <summary>
-    ///     Version 3 opcodes, in the order of the cells (bits reversed from the file): a byte whose first four cells are
-    ///     all set, which no valid FM or MFM byte at a byte boundary of the track starts with
+    ///     Version 3 opcodes, in the order of the cells (bits reversed from the file): a byte whose first four cells
+    ///     are all set, which no valid MFM byte at a byte boundary of the track starts with
     /// </summary>
     const byte OPCODE_MASK = 0xF0;
     /// <summary>Does nothing; pads tracks</summary>

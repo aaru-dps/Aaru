@@ -226,8 +226,8 @@ public sealed partial class KryoFlux
     ///     Gets when each interval of a capture's stream ends, since the capture start, in KryoFlux sample clocks
     /// </summary>
     /// <remarks>
-    ///     Flux taken with the KryoFlux clock is kept as it is. Other flux is converted from the sum of its intervals, so
-    ///     rounding errors do not add up.
+    ///     Flux taken with the KryoFlux clock is kept as it is. Other flux is converted from the sum of its intervals,
+    ///     so rounding errors do not add up.
     /// </remarks>
     static ulong[] ToSampleTimes(byte[] stream, ulong resolution)
     {
@@ -255,8 +255,8 @@ public sealed partial class KryoFlux
 
     /// <summary>
     ///     Lays out a capture as DTC writes it after the information blocks: the stream information at its start, the
-    ///     flux in transfers of <see cref="TRANSFER_SIZE" /> bytes, each ended by a NOP and followed by the index pulses
-    ///     it holds and the stream information, then the last index pulses, the stream end and the end of file
+    ///     flux in transfers of <see cref="TRANSFER_SIZE" /> bytes, each ended by a NOP and followed by the index
+    ///     pulses it holds and the stream information, then the last index pulses, the stream end and the end of file
     /// </summary>
     /// <param name="flux">When each flux transition happens, in sample clocks since the capture start</param>
     /// <param name="indexes">When each index pulse happens, in sample clocks since the capture start</param>
@@ -386,8 +386,8 @@ public sealed partial class KryoFlux
                                                      true);
 
     /// <summary>
-    ///     What the information block of the device says: the KryoFlux firmware, as the KryoFlux that read the flux gave
-    ///     it, else this software, as other tools that write streams name themselves; and the clocks
+    ///     What the information block of the device says: the KryoFlux firmware, as the KryoFlux that read the flux
+    ///     gave it, else this software, as other tools that write streams name themselves; and the clocks
     /// </summary>
     string DeviceInformation()
     {
@@ -398,7 +398,8 @@ public sealed partial class KryoFlux
             // The firmware as the reader puts it together: its name, version, build date and time
             Match firmware = Regex.Match(kryoFlux.Firmware,
                                          @"^(?<name>KryoFlux \S+)(?: (?<version>\S+))?" +
-                                         @"(?: (?<date>[A-Z][a-z]{2} +\d{1,2} \d{4}))?(?: (?<time>\d{2}:\d{2}:\d{2}))?$");
+                                         @"(?: (?<date>[A-Z][a-z]{2} +\d{1,2} \d{4}))?" +
+                                         @"(?: (?<time>\d{2}:\d{2}:\d{2}))?$");
 
             if(firmware.Success)
             {

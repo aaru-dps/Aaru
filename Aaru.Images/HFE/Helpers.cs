@@ -118,8 +118,8 @@ public sealed partial class HFE
     /// <summary>
     ///     The cells of a side of a version 3 track, read as HxC reads them: opcodes are bytes at a byte boundary whose
     ///     first four cells are set. An index opcode puts an index pulse at the next cell, a bit rate one changes the
-    ///     cell time from the next cell, a skip one leaves out the first cells of the byte after it, and a random one is
-    ///     eight cells, or those a skip left, of weak bits, stored as no flux.
+    ///     cell time from the next cell, a skip one leaves out the first cells of the byte after it, and a random one
+    ///     is eight cells, or those a skip left, of weak bits, stored as no flux.
     /// </summary>
     /// <param name="side">Bytes of the side, first cell in the most significant bit</param>
     /// <param name="headerCellTime">Cell time of the header's bit rate, in picoseconds</param>
@@ -544,8 +544,8 @@ public sealed partial class HFE
     ///     HxC writes them, then its cells. Index pulses and bit rate changes along it go before their cell, and weak
     ///     cells are random opcodes. Opcodes go at byte boundaries, so cells are put in place with skip opcodes, which
     ///     leave out the first cells of the byte after them: before a cell an opcode goes at, at the end of the track,
-    ///     and in a byte whose first four cells are set, which would read as an opcode (FM and GCR have those). The cells
-    ///     left out are no flux, so that byte is never an opcode.
+    ///     and in a byte whose first four cells are set, which would read as an opcode (FM and GCR have those). The
+    ///     cells left out are no flux, so that byte is never an opcode.
     /// </summary>
     static byte[] EncodeVersion3(Track track)
     {
@@ -558,7 +558,11 @@ public sealed partial class HFE
         List<(uint cell, byte divisor)> rates = [(0, OpcodeDivisor(track.Info.NominalCellTime))];
 
         if(track.Runs is not null)
-            rates = track.Runs.Where(r => r.FirstCell < length).Select(r => (r.FirstCell, OpcodeDivisor(r.CellTime))).ToList();
+        {
+            rates = track.Runs.Where(r => r.FirstCell < length)
+                         .Select(static r => (r.FirstCell, OpcodeDivisor(r.CellTime)))
+                         .ToList();
+        }
 
         if(rates.Count == 0 || rates[0].cell != 0) rates.Insert(0, (0, OpcodeDivisor(track.Info.NominalCellTime)));
 

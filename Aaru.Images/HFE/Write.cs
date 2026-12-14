@@ -96,10 +96,10 @@ public sealed partial class HFE
 
     /// <inheritdoc />
     /// <remarks>
-    ///     HFE stores whole tracks of heads 0 and 1, from the index, and at most 32767 bytes a side in every version: an
-    ///     extra-density track does not fit and is refused. Versions 1 and 2 have one bit rate for the whole disk and
-    ///     nothing but the cells. Version 3 adds opcodes: index pulses (sector holes), bit rates (each track its own,
-    ///     and cell times that change along a track, in steps of 1/36 µs) and random cells (weak masks). Left to
+    ///     HFE stores whole tracks of heads 0 and 1, from the index, and at most 32767 bytes a side in every version:
+    ///     an extra-density track does not fit and is refused. Versions 1 and 2 have one bit rate for the whole disk
+    ///     and nothing but the cells. Version 3 adds opcodes: index pulses (sector holes), bit rates (each track its
+    ///     own, and cell times that change along a track, in steps of 1/36 µs) and random cells (weak masks). Left to
     ///     choose (version 0), version 1 is written unless a track needs version 3. Sources and provenance are not
     ///     kept; weak masks are not kept in versions 1 and 2.
     /// </remarks>
@@ -207,8 +207,11 @@ public sealed partial class HFE
         Track stored = new()
         {
             Bits       = index == 0 ? bits[..(int)sideLength] : Rotate(bits, info.BitLength, index),
-            Weak       = !weak ? null : index == 0 ? weakMask[..(int)sideLength] : Rotate(weakMask, info.BitLength, index),
-            Index      = holes ? indexOffsets.Select(o => (o + info.BitLength - index) % info.BitLength).Order().ToArray() : null,
+            Weak = !weak ? null :
+                   index == 0 ? weakMask[..(int)sideLength] : Rotate(weakMask, info.BitLength, index),
+            Index = holes
+                        ? indexOffsets.Select(o => (o + info.BitLength - index) % info.BitLength).Order().ToArray()
+                        : null,
             Runs       = varying ? RotateRuns(cellTimes, cellTime, info.BitLength, index) : null,
             Provenance = provenance
         };
@@ -236,8 +239,9 @@ public sealed partial class HFE
 
         if(v3Allowed && !fits && (_writeVersion == 3 || needs || _needsVersion3))
         {
-            ErrorMessage = string.Format(Localization.HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3,
-                                         info.Track,
+            ErrorMessage =
+                string.Format(Localization.HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3,
+                              info.Track,
                                          info.Head,
                                          v3,
                                          MAX_SIDE_LENGTH);

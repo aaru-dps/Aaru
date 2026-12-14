@@ -446,7 +446,9 @@ public class HfeTests
         return rotated;
     }
 
-    /// <summary>Left to choose, tracks version 1 holds are written as version 1; versions 2 and 3 when asked for</summary>
+    /// <summary>
+    ///     Left to choose, tracks version 1 holds are written as version 1; versions 2 and 3 when asked for
+    /// </summary>
     [TestCase(null, "HXCPICFE", 0, "1")]
     [TestCase("1", "HXCPICFE", 0, "1")]
     [TestCase("2", "HXCPICFE", 1, "2")]
@@ -535,7 +537,7 @@ public class HfeTests
         provenance.Should().Contain("\"version\":3");
 
         string copy  = Path.Combine(_directory, "copy.hfe");
-        var    again = new HFE();
+        HFE    again = new();
         again.Create(copy, MediaType.Unknown, [], 0, 0, 0, 0).Should().BeTrue();
         (BitstreamInfo info, byte[] bits, uint[] index, _, _) = ReadBack(source, 0, 0);
         again.WriteBitstream(info, bits, index, null, null, null, provenance).Should().Be(ErrorNumber.NoError);
