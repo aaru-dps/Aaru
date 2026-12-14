@@ -232,7 +232,10 @@
                     Grid.Row="0"
                     BorderThickness="1"
                     BorderBrush="Gray"
-                    CornerRadius="4" />
+                    CornerRadius="4"
+                    Padding="4">
+                <ContentControl Content="{Binding DiscViewPane, Mode=OneWay}" />
+            </Border>
             <StackPanel Grid.Row="1"
                         Spacing="4"
                         Margin="0,8,0,8"

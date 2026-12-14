@@ -44,7 +44,10 @@ using Aaru.CommonTypes.Interfaces;
 using Aaru.Core;
 using Aaru.Flux.Recovery;
 using Aaru.Gui.Localization;
+using Aaru.Gui.Helpers;
 using Aaru.Gui.Models;
+using Aaru.Gui.ViewModels.Panels;
+using Aaru.Gui.Views.Panels;
 using Aaru.Images;
 using Aaru.Localization;
 using Avalonia.Controls;
@@ -70,7 +73,9 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
         (4, FloppyDriveType.FourInch), (5.25, FloppyDriveType.FiveAndQuarterInch), (8, FloppyDriveType.EightInch)
     ];
 
-    readonly IBaseImage _input;
+    readonly IBaseImage            _input;
+    readonly DiscViewPaneViewModel _discViewModel;
+    readonly DiscViewLiveFeed      _discViewFeed;
     readonly Window     _view;
     volatile bool       _aborted;
     Decode              _decoder;
@@ -169,6 +174,8 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
     {
         _input            = input;
         _view             = view;
+        _discViewModel    = new DiscViewPaneViewModel(view);
+        _discViewFeed     = new DiscViewLiveFeed(_discViewModel);
         SourceText        = imageSource;
         RiskThresholdText = RecoveryOptions.CALIBRATED_RISK_THRESHOLD.ToString("G", Culture);
         Log               = "";
@@ -179,6 +186,14 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
             DriveTypes.Add(string.Format(GUIDecode.Label_Drive_type_inches_0, inches.ToString("G", Culture)));
 
         SelectedDriveType = DriveTypes[0];
+
+        // The tracks of the image are what a click on the disc view opens, as it fills while they are decoded
+        _discViewModel.SetImage(input);
+
+        DiscViewPane = new DiscViewPane
+        {
+            DataContext = _discViewModel
+        };
 
         // Only the formats that can hold something a decode writes
         foreach(IBaseWritableImage plugin in PluginRegister.Singleton.WritableImages.Values)
@@ -211,6 +226,9 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
 
     /// <summary>The formats the output can be written in</summary>
     public ObservableCollection<ImagePluginModel> PluginsList { get; }
+
+    /// <summary>The disc view of the decode, filled ring by ring as its tracks are decoded</summary>
+    public DiscViewPane DiscViewPane { get; }
 
     /// <summary>The sizes of the drive that captured the flux, the first meaning none was given</summary>
     public ObservableCollection<string> DriveTypes { get; }
@@ -464,6 +482,10 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
         decoder.InitProgress         += InitProgress;
         decoder.UpdateProgress       += UpdateProgress;
         decoder.EndProgress          += EndProgress;
+        decoder.TrackDecoded         += _discViewFeed.AddSectors;
+
+        // Every ring not dumped, filled as the tracks are decoded
+        _discViewFeed.Begin(DiscViewLiveFeed.HeadsOf(_input));
 
         await Task.Run(() => Work(decoder));
     }
@@ -490,6 +512,7 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
         decoder.InitProgress         -= InitProgress;
         decoder.UpdateProgress       -= UpdateProgress;
         decoder.EndProgress          -= EndProgress;
+        decoder.TrackDecoded         -= _discViewFeed.AddSectors;
 
         // The report is among the status messages, before this one
         if(_aborted)
@@ -501,6 +524,7 @@ public sealed partial class ImageDecodeViewModel : ViewModelBase
 
         Dispatcher.UIThread.Post(() =>
         {
+            _discViewFeed.End();
             ProgressVisible = false;
             _decoder        = null;
             Running         = false;
