@@ -299,7 +299,9 @@ public class DiscFerretTests
         subTracks.Should().Be(1);
         image.ReadFluxDataCapture(0, 0, 1, 0, out _).Should().Be(ErrorNumber.OutOfRange);
         image.ReadFluxDataCapture(0, 2, 0, 0, out _).Should().Be(ErrorNumber.OutOfRange);
-        DataTicks(image, 0, 0, 1).Should().HaveCount((int)(REVOLUTION_25 / CELL)).And.OnlyContain(static t => t == CELL);
+        DataTicks(image, 0, 0, 1).Should()
+                                 .HaveCount((int)(REVOLUTION_25 / CELL))
+                                 .And.OnlyContain(static t => t == CELL);
     }
 
     [Test]
