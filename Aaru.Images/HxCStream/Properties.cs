@@ -78,10 +78,7 @@ public sealed partial class HxCStream
     };
 
     /// <inheritdoc />
-    public IEnumerable<MediaTagType> SupportedMediaTags => new[]
-    {
-        MediaTagType.Floppy_WriteProtection
-    };
+    public IEnumerable<MediaTagType> SupportedMediaTags => [];
 
     /// <inheritdoc />
     public IEnumerable<MediaType> SupportedMediaTypes => new[]

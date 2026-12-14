@@ -39,8 +39,8 @@ using Aaru.CommonTypes.Structs;
 namespace Aaru.Images;
 
 /// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IMediaImage" />
-/// <summary>Implements reading HxCStream flux images</summary>
-public sealed partial class HxCStream : IFluxImage, IVerifiableImage
+/// <summary>Implements reading and writing HxC stream flux images, as Pauline dumps them</summary>
+public sealed partial class HxCStream : IWritableFluxImage, IVerifiableImage
 {
     const string MODULE_NAME = "HxCStream plugin";
 
@@ -54,6 +54,18 @@ public sealed partial class HxCStream : IFluxImage, IVerifiableImage
 
     /// <summary>The device that dumped the set, as its metadata says</summary>
     List<DumpHardware> _dumpHardware;
+
+    /// <summary>Path and name of the files of the set being written, up to the track number</summary>
+    string _writingPrefix;
+
+    /// <summary>Each capture given to write, by track, head and capture</summary>
+    SortedDictionary<(ushort track, uint head, uint capture), CaptureToWrite> _capturesToWrite;
+
+    /// <summary>What was given of the image being written, for the metadata of its files</summary>
+    ImageInfo _writingInfo;
+
+    /// <summary>The hardware that read the image being written, for the metadata of its files</summary>
+    List<DumpHardware> _writingHardware;
 
     public HxCStream() => _imageInfo = new ImageInfo
     {

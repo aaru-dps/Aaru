@@ -3742,4 +3742,16 @@
   <data name="D86F_needs_the_cell_time_of_the_track" xml:space="preserve">
     <value>86F a besoin de la durée de cellule de la piste</value>
   </data>
+    <data name="HxCStream_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>La résolution du flux ne peut pas être nulle</value>
+  </data>
+    <data name="HxCStream_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>Les flux HxC contiennent les pistes 0 à 999 des têtes 0 et 1, sans sous-pistes : impossible de stocker la piste {0}, tête {1}, sous-piste {2}</value>
+  </data>
+    <data name="HxCStream_could_not_compress_the_flux" xml:space="preserve">
+    <value>Impossible de compresser le flux avec LZ4</value>
+  </data>
+    <data name="HxCStream_could_not_write_0_1" xml:space="preserve">
+    <value>Impossible d'écrire {0} : {1}</value>
+  </data>
 </root>

@@ -3742,4 +3742,16 @@
   <data name="D86F_needs_the_cell_time_of_the_track" xml:space="preserve">
     <value>86F にはトラックのセル時間が必要です</value>
   </data>
+    <data name="HxCStream_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>フラックスの分解能をゼロにすることはできません</value>
+  </data>
+    <data name="HxCStream_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>HxCストリームはヘッド0と1のトラック0から999までをサブトラックなしで保持します: トラック {0}、ヘッド {1}、サブトラック {2} は保存できません</value>
+  </data>
+    <data name="HxCStream_could_not_compress_the_flux" xml:space="preserve">
+    <value>フラックスをLZ4で圧縮できませんでした</value>
+  </data>
+    <data name="HxCStream_could_not_write_0_1" xml:space="preserve">
+    <value>{0} を書き込めませんでした: {1}</value>
+  </data>
 </root>

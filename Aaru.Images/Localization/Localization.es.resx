@@ -3720,4 +3720,16 @@
   <data name="D86F_needs_the_cell_time_of_the_track" xml:space="preserve">
     <value>86F necesita el tiempo de celda de la pista</value>
   </data>
+    <data name="HxCStream_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>La resolución del flujo no puede ser cero</value>
+  </data>
+    <data name="HxCStream_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>Los streams de HxC guardan las pistas 0 a 999 de las cabezas 0 y 1, sin subpistas: no se puede guardar la pista {0}, cabeza {1}, subpista {2}</value>
+  </data>
+    <data name="HxCStream_could_not_compress_the_flux" xml:space="preserve">
+    <value>No se pudo comprimir el flujo con LZ4</value>
+  </data>
+    <data name="HxCStream_could_not_write_0_1" xml:space="preserve">
+    <value>No se pudo escribir {0}: {1}</value>
+  </data>
 </root>

@@ -211,4 +211,55 @@ public sealed partial class HxCStream
     }
 
 #endregion
+
+#region Nested type: CaptureToWrite
+
+    /// <summary>A capture given to write, laid out in chunks as Pauline cuts them</summary>
+    struct CaptureToWrite
+    {
+        /// <summary>Sample period, in picoseconds</summary>
+        public uint Resolution;
+        /// <summary>When it was given to write, as Pauline dates each chunk</summary>
+        public DateTime Written;
+        /// <summary>The flux of each chunk</summary>
+        public List<FluxChunk> Chunks;
+        /// <summary>I/O samples of the capture</summary>
+        public ulong IoSamples;
+        /// <summary>The I/O sample each index pulse starts in</summary>
+        public List<ulong> IndexSamples;
+    }
+
+#endregion
+
+#region Nested type: FluxChunk
+
+    /// <summary>The flux of a chunk to write</summary>
+    struct FluxChunk
+    {
+        /// <summary>The flux values, compressed</summary>
+        public byte[] Packed;
+        /// <summary>Size of the flux values before compressing them</summary>
+        public uint UnpackedSize;
+        /// <summary>How many flux values</summary>
+        public uint Pulses;
+        /// <summary>Samples from the last transition of the chunk before to the last one of this</summary>
+        public ulong DataSamples;
+    }
+
+#endregion
+
+#region Nested type: SetInfo
+
+    /// <summary>What every file of a set being written says of the set</summary>
+    struct SetInfo
+    {
+        /// <summary>Tracks the head moves from a file to the next: 2 when dumped stepping twice</summary>
+        public int Step;
+        /// <summary>First and last tracks, as the files are named</summary>
+        public int FirstTrack, LastTrack;
+        /// <summary>First and last sides</summary>
+        public uint FirstSide, LastSide;
+    }
+
+#endregion
 }

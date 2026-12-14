@@ -7393,6 +7393,30 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string HxCStream_flux_resolution_cannot_be_zero {
+            get {
+                return ResourceManager.GetString("HxCStream_flux_resolution_cannot_be_zero", resourceCulture);
+            }
+        }
+
+        internal static string HxCStream_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("HxCStream_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+
+        internal static string HxCStream_could_not_compress_the_flux {
+            get {
+                return ResourceManager.GetString("HxCStream_could_not_compress_the_flux", resourceCulture);
+            }
+        }
+
+        internal static string HxCStream_could_not_write_0_1 {
+            get {
+                return ResourceManager.GetString("HxCStream_could_not_write_0_1", resourceCulture);
+            }
+        }
+
         internal static string HFE_version_option {
             get {
                 return ResourceManager.GetString("HFE_version_option", resourceCulture);

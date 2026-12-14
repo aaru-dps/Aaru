@@ -94,6 +94,35 @@ public sealed partial class HxCStream
         return pulses;
     }
 
+    /// <summary>Encodes a flux value as Pauline does: in as few bytes as it fits, at most 28 bits</summary>
+    /// <param name="value">Sample clocks since the transition before</param>
+    /// <param name="output">Where to add it</param>
+    static void EncodePulse(uint value, List<byte> output)
+    {
+        if(value < 0x80)
+            output.Add((byte)value);
+        else if(value < 0x4000)
+        {
+            output.Add((byte)(0x80 | value >> 8));
+            output.Add((byte)value);
+        }
+        else if(value < 0x200000)
+        {
+            output.Add((byte)(0xC0 | value >> 16));
+            output.Add((byte)(value >> 8));
+            output.Add((byte)value);
+        }
+        else
+        {
+            value = Math.Min(value, MAX_FLUX_VALUE);
+
+            output.Add((byte)(0xE0 | value >> 24));
+            output.Add((byte)(value >> 16));
+            output.Add((byte)(value >> 8));
+            output.Add((byte)value);
+        }
+    }
+
     /// <summary>
     ///     Decodes a raw 16-bit IO stream value into a readable IoStreamState structure.
     ///     This provides named properties for known signals (index, write protect) and

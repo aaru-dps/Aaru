@@ -3742,4 +3742,16 @@
   <data name="D86F_needs_the_cell_time_of_the_track" xml:space="preserve">
     <value>86F benötigt die Zellzeit der Spur</value>
   </data>
+    <data name="HxCStream_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>Die Auflösung des Flusses darf nicht null sein</value>
+  </data>
+    <data name="HxCStream_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>HxC-Streams enthalten die Spuren 0 bis 999 der Köpfe 0 und 1, ohne Unterspuren: Spur {0}, Kopf {1}, Unterspur {2} kann nicht gespeichert werden</value>
+  </data>
+    <data name="HxCStream_could_not_compress_the_flux" xml:space="preserve">
+    <value>Der Fluss konnte nicht mit LZ4 komprimiert werden</value>
+  </data>
+    <data name="HxCStream_could_not_write_0_1" xml:space="preserve">
+    <value>{0} konnte nicht geschrieben werden: {1}</value>
+  </data>
 </root>
