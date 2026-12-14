@@ -42,9 +42,12 @@ public class SuperCardProDecode : FluxDecodeTest
     /// <inheritdoc />
     /// <remarks>
     ///     The TRS-80 disk's IMD, from the same Internet Archive item, is of another copy: 174 of its 400 sectors differ
-    ///     from those the flux reads right in a few bytes (the BIOS built for other addresses)
+    ///     from those the flux reads right in a few bytes (the BIOS built for other addresses). The Brother disk's
+    ///     image has sector 11 of track 77 as zeros, where the flux holds text ("CHECK CODE") its CRC accepts, read the
+    ///     same on several revolutions; the images published of other Brother disks leave out the same sector.
     /// </remarks>
-    public override IEnumerable<string> InexactReferences => ["md1dd_trs80_model3_cpm.scp.lz"];
+    public override IEnumerable<string> InexactReferences =>
+        ["md1dd_trs80_model3_cpm.scp.lz", "mf1dd_gcr_brother_wp3400.scp.lz"];
 
     /// <inheritdoc />
     public override IEnumerable<string> Images() => Find("*.scp.lz");
