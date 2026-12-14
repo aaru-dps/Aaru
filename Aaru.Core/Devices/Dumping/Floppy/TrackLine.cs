@@ -116,7 +116,7 @@ static class FloppyTrackLine
         string name = encoding.Humanize();
 
         // FM is single density at any rate; the others are told by the controller's rate they are read at
-        string density = encoding is FloppyEncoding.Fm or FloppyEncoding.EmuFm
+        string density = encoding is FloppyEncoding.Fm or FloppyEncoding.EmuFm or FloppyEncoding.AtariFm
                              ? Localization.Core.Floppy_density_single
                              : rate switch
                                {

@@ -510,7 +510,7 @@ public static partial class DiscViewBuilder
     /// </summary>
     static (double cellsPerByte, double idCells, double overhead) Timing(FloppyEncoding encoding) => encoding switch
     {
-        FloppyEncoding.Fm or FloppyEncoding.EmuFm => (16, 7 * 16, 3 * 16),
+        FloppyEncoding.Fm or FloppyEncoding.EmuFm or FloppyEncoding.AtariFm => (16, 7 * 16, 3 * 16),
 
         // The Amiga's header is part of its sector, with no address field of its own
         FloppyEncoding.AmigaMfm => (16, 32 * 16, 0),
