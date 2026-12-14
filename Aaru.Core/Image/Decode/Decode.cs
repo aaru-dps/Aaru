@@ -735,8 +735,7 @@ public sealed partial class Decode
         if(skip is not null)
             bitstreams = bitstreams.Where(b => !skip.Contains((b.Head, b.Track, b.SubTrack))).ToList();
 
-        IBitstreamDecoder[] decoders = FloppyDecoders.All();
-        List<Decoded>       decoded  = [];
+        List<Decoded> decoded = [];
 
         InitProgress?.Invoke();
 
@@ -756,7 +755,8 @@ public sealed partial class Decode
 
             FloppyTrack floppy = null;
 
-            foreach(IBitstreamDecoder decoder in decoders)
+            // The decoders of the encoding the image states first
+            foreach(IBitstreamDecoder decoder in FloppyDecoders.For(info.Encoding))
             {
                 if(decoder.Decode(info, bits, indexOffsets, weak, out FloppyTrackInfo track,
                                   out FloppySectorInfo[] sectors, out byte[] data) !=
