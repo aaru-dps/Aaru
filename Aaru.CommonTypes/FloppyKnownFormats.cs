@@ -9,7 +9,7 @@
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Address mappings of floppy formats known by their boot sector: XDF, 2M.
+//     Address mappings of floppy formats known by their boot sector: XDF, 2M, 2MGUI.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -47,8 +47,8 @@ namespace Aaru.CommonTypes;
 
 /// <summary>
 ///     Address mappings of the floppy formats whose logical disk is not one sector per address: IBM XDF and 2M, whose
-///     tracks hold sectors of several sizes, some on the other head. Each is known by its boot sector, which says the
-///     logical geometry.
+///     tracks hold sectors of several sizes, some on the other head, and 2MGUI, whose tracks are a byte stream. Each is
+///     known by its boot sector, which says the logical geometry.
 /// </summary>
 static class FloppyKnownFormats
 {
@@ -84,7 +84,8 @@ static class FloppyKnownFormats
     {
         pieceTables = [];
 
-        return TryXdf(tracks, out mappings, pieceTables) || TryTwoM(tracks, out mappings, pieceTables);
+        return TryXdf(tracks, out mappings, pieceTables) || TryTwoM(tracks, out mappings, pieceTables) ||
+               TryTwoMGui(tracks, out mappings);
     }
 
     /// <summary>
@@ -396,6 +397,75 @@ static class FloppyKnownFormats
         }
 
         return pieces.ToArray();
+    }
+
+    /// <summary>
+    ///     2MGUI: each track has one sector, numbered 0, whose first bytes, as many as its boot block says for the
+    ///     track, are the disk's bytes in turn, cut in logical sectors that cross tracks. Its boot sector, the first
+    ///     bytes of cylinder 0, head 0, says "2MGUI" and has that block at 74h
+    /// </summary>
+    static bool TryTwoMGui(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks,
+                           out FloppyMapping[] mappings)
+    {
+        mappings = [];
+
+        (FloppySectorInfo info, byte[] boot) = Sector(tracks, 0, 0, 0);
+
+        if(boot is not { Length: >= 128 }                         ||
+           Encoding.ASCII.GetString(boot, 3, 5) != "2MGUI"        ||
+           Word(boot, 0x7E)                     != 0xAA55)
+            return false;
+
+        ushort sectorSize = Word(boot, 11);
+        uint   total      = Word(boot, 19);
+
+        if(total == 0) total = BitConverter.ToUInt32(boot, 32);
+
+        byte   boundary = boot[0x79];
+        ushort first    = Word(boot, 0x7A);
+        ushort second   = Word(boot, 0x7C);
+        byte   sizeCode = info.IdSizeCode;
+
+        if(sectorSize is not (128 or 256 or 512) || total == 0 || first == 0 || sizeCode > 8 ||
+           first > 128 << sizeCode)
+            return false;
+
+        ulong needed    = (ulong)total * sectorSize;
+        ulong firstPart = (ulong)first * 2 * boundary;
+
+        FloppyMapping Zone(ushort firstCylinder, ushort lastCylinder, ushort bytes) => new()
+        {
+            FirstLba        = 0,
+            Region          = FloppyMappingRegion.User,
+            FirstCylinder   = firstCylinder,
+            LastCylinder    = lastCylinder,
+            FirstHead       = 0,
+            LastHead        = 1,
+            SectorsPerTrack = 1,
+            FirstSectorId   = 0,
+            SectorSize      = sectorSize,
+            SizeCode        = sizeCode,
+            Order           = FloppyTrackOrder.Interleaved,
+            SkewTable       = 1,
+            Flags           = FloppyMappingFlags.Stream,
+            StreamBytes     = bytes
+        };
+
+        if(boundary == 0 || needed <= firstPart)
+        {
+            var cylinders = (ushort)((needed + (ulong)first * 2 - 1) / ((ulong)first * 2));
+            mappings = [Zone(0, (ushort)(cylinders - 1), first)];
+
+            return true;
+        }
+
+        if(second == 0 || second > 128 << sizeCode) return false;
+
+        var rest = (ushort)((needed - firstPart + (ulong)second * 2 - 1) / ((ulong)second * 2));
+
+        mappings = [Zone(0, (ushort)(boundary - 1), first), Zone(boundary, (ushort)(boundary + rest - 1), second)];
+
+        return true;
     }
 
     /// <summary>A Pieces mapping of both heads</summary>
