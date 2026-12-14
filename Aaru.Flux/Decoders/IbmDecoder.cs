@@ -676,7 +676,7 @@ public class IbmFmDecoder : IbmDecoder
             // reads there are only those whose CRC it finds right
             bool synced = (register >> 16 & CLOCK_CELLS) == CLOCK_CELLS;
 
-            if(!synced && mark == ID_MARK && Crc16([], ID_MARK, cells.ReadBytes(start + BYTE_CELLS, 6)) != 0)
+            if(!synced && mark == ID_MARK && Crc16([], ID_MARK, cells.ReadBytes(start + BYTE_CELLS, IdBytes)) != 0)
                 continue;
 
             yield return (start, start, mark, []);
