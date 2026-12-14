@@ -48,7 +48,8 @@ public class AtariDecoderTests
     const int MFM_CELLS = 112_000;
 
     /// <summary>The sectors an ATR image holds, as the computer sees them</summary>
-    static byte[] Logical(int sector, int size) => IbmDecoderTests.Data(sector, size);
+    static byte[] Logical(int sector, int size) =>
+        IbmDecoderTests.Data(sector, size).Select(static (b, i) => i < 48 ? b : (byte)0).ToArray();
 
     /// <summary>
     ///     A track as the drive writes it: the sector data inverted, with the CRC on the bytes as recorded
@@ -197,5 +198,16 @@ public class AtariDecoderTests
 
         sectors.Should().HaveCount(18);
         data.Should().OnlyContain(static b => b == 0xE5);
+    }
+
+    /// <summary>A PC-88 boot track, 16 sectors of 256 bytes of ordinary data, is not Atari's either</summary>
+    [Test]
+    public void Sixteen_sectors_of_ordinary_data_are_not_atari()
+    {
+        (byte[] bits, uint length) = Track(true, Enumerable.Range(1, 16).ToArray(), 1, false);
+
+        new AtariMfmDecoder().Decode(Info(true, length), bits, [0], null, out _, out _, out _)
+                             .Should()
+                             .Be(ErrorNumber.NoData);
     }
 }

@@ -59,8 +59,9 @@ static class AtariLayout
 
     /// <summary>
     ///     Enhanced density (26 sectors of 128 bytes) and double density (18 sectors of 256 bytes), MFM. The second is
-    ///     also a layout of other systems, whose format filler (E5, F6) is not inverted: tracks whose data is mostly
-    ///     filler are not claimed.
+    ///     also a layout of other systems (a PC-88 boot track has 16 sectors of 256), so it is claimed only where the
+    ///     data shows the inversion: Atari DOS pads with zeros, recorded as FF, and the E5 or F6 other systems format
+    ///     with is not inverted. A track of dense binary data does not show it, and is read as recorded.
     /// </summary>
     public static bool Mfm(IReadOnlyList<TrackSector> sectors)
     {
@@ -78,6 +79,7 @@ static class AtariLayout
         long total  = 0;
         long filler = 0;
         long ones   = 0;
+        long zeros  = 0;
 
         foreach(byte[] data in good.Where(static s => s.Recorded != null).Select(static s => s.Recorded))
         {
@@ -87,10 +89,11 @@ static class AtariLayout
             {
                 if(b is 0xE5 or 0xF6) filler++;
                 else if(b == 0xFF) ones++;
+                else if(b == 0x00) zeros++;
             }
         }
 
-        return !(filler > ones * 2 && filler * 4 > total);
+        return zeros < ones && ones * 8 >= total && filler < ones;
     }
 
     /// <summary>The data of a sector as the computer sees it</summary>
