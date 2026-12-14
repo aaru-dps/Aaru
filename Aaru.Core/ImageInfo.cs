@@ -545,6 +545,17 @@ public static class ImageInfo
                                      ? floppyImage.Info.Sectors + mapping.FirstLba
                                      : mapping.FirstLba;
 
+            // A mapping with pieces names a piece table instead of a skew table, and a stream mapping its stream
+            string skewTable = (mapping.Flags & FloppyMappingFlags.Pieces) != 0
+                                   ? string.Format(Localization.Core.Floppy_mapping_pieces_0, mapping.SkewTable)
+                                   : (mapping.Flags & FloppyMappingFlags.Stream) != 0
+                                       ? string.Format(Localization.Core.Floppy_mapping_stream_0_1,
+                                                       mapping.SkewTable,
+                                                       mapping.StreamBytes)
+                                       : mapping.SkewTable == 0
+                                           ? "-"
+                                           : mapping.SkewTable.ToString();
+
             table.AddRow($"[navy]{Markup.Escape(region)}[/]",
                          $"[teal]{mapping.FirstCylinder}-{mapping.LastCylinder}[/]",
                          $"[teal]{mapping.FirstHead}-{mapping.LastHead}[/]",
@@ -552,7 +563,7 @@ public static class ImageInfo
                          $"[teal]{mapping.FirstSectorId}[/]",
                          $"[teal]{mapping.SectorSize}[/]",
                          $"[lime]{firstAddress}[/]",
-                         mapping.SkewTable == 0 ? "-" : $"[teal]{mapping.SkewTable}[/]");
+                         skewTable == "-" ? "-" : $"[teal]{Markup.Escape(skewTable)}[/]");
 
             AaruLogging.Information("{Region} {FirstCylinder}-{LastCylinder} {FirstHead}-{LastHead} {SectorsPerTrack} {FirstSectorId} {SectorSize} {FirstAddress} {SkewTable}",
                                     region,
@@ -564,7 +575,7 @@ public static class ImageInfo
                                     mapping.FirstSectorId,
                                     mapping.SectorSize,
                                     firstAddress,
-                                    mapping.SkewTable);
+                                    skewTable);
         }
 
         AnsiConsole.Write(table);

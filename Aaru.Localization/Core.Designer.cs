@@ -7901,6 +7901,18 @@ namespace Aaru.Localization {
             }
         }
 
+        public static string Floppy_mapping_pieces_0 {
+            get {
+                return ResourceManager.GetString("Floppy_mapping_pieces_0", resourceCulture);
+            }
+        }
+
+        public static string Floppy_mapping_stream_0_1 {
+            get {
+                return ResourceManager.GetString("Floppy_mapping_stream_0_1", resourceCulture);
+            }
+        }
+
         public static string Floppy_mapping_any_id_cylinder {
             get {
                 return ResourceManager.GetString("Floppy_mapping_any_id_cylinder", resourceCulture);

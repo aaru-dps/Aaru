@@ -3821,6 +3821,12 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Floppy_skew_table_0_1" xml:space="preserve">
         <value>[bold][blue]Tabla de sesgo {0}:[/][/] {1}</value>
     </data>
+    <data name="Floppy_mapping_pieces_0" xml:space="preserve">
+        <value>piezas {0}</value>
+    </data>
+    <data name="Floppy_mapping_stream_0_1" xml:space="preserve">
+        <value>flujo {0}, {1} bytes/pista</value>
+    </data>
     <data name="Floppy_mapping_any_id_cylinder" xml:space="preserve">
         <value>cualquier cilindro de ID</value>
     </data>

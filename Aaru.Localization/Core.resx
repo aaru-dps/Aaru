@@ -3980,6 +3980,12 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Floppy_skew_table_0_1" xml:space="preserve">
         <value>[bold][blue]Skew table {0}:[/][/] {1}</value>
     </data>
+    <data name="Floppy_mapping_pieces_0" xml:space="preserve">
+        <value>pieces {0}</value>
+    </data>
+    <data name="Floppy_mapping_stream_0_1" xml:space="preserve">
+        <value>stream {0}, {1} bytes/track</value>
+    </data>
     <data name="Floppy_mapping_any_id_cylinder" xml:space="preserve">
         <value>any ID cylinder</value>
     </data>
