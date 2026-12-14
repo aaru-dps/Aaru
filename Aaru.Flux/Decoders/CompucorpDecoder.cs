@@ -39,9 +39,9 @@ namespace Aaru.Flux.Decoders;
 ///     Decodes the tracks of the Compucorp 655, 665 and 675 word processors' disks: 5.25", 16 hard sectors, MFM at 250
 ///     kbit/s and 300 rpm, written by a Z80 SIO in synchronous mode, so every byte is recorded least significant bit
 ///     first. A sector has a header block (zeros, the sync byte A5, the track, the sector, three bytes of a disk
-///     identifier made when the disk is formatted, and a CRC) and, a short gap later, a data block (zeros, A5, 256 bytes
-///     and a CRC). The CRC is the SIO's CRC-16 (polynomial 8005, least significant bit first, seeded with 0) over the
-///     bytes after the sync, stored low byte first.
+///     identifier made when the disk is formatted, and a CRC) and, a short gap later, a data block (zeros, A5, 256
+///     bytes and a CRC). The CRC is the SIO's CRC-16 (polynomial 8005, least significant bit first, seeded with 0) over
+///     the bytes after the sync, stored low byte first.
 /// </summary>
 /// <remarks>
 ///     Layout found on the corpus's KryoFlux dumps of Compucorp disks (<c>md1dd_hard_sector_compucorp_*</c>, the

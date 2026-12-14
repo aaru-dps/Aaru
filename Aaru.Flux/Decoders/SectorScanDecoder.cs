@@ -48,7 +48,9 @@ namespace Aaru.Flux.Decoders;
 public abstract class SectorScanDecoder : IRecoverableDecoder
 {
     /// <summary>A data field found by the scan</summary>
-    /// <param name="Cylinder">Cylinder of its address, <see cref="HardSectorDecoder.NO_CYLINDER" /> if none recorded</param>
+    /// <param name="Cylinder">
+    ///     Cylinder of its address, <see cref="HardSectorDecoder.NO_CYLINDER" /> if none recorded
+    /// </param>
     /// <param name="Head">Head of its address, <see cref="HardSectorDecoder.NO_HEAD" /> if none recorded</param>
     /// <param name="Sector">Sector number</param>
     /// <param name="SizeCode">Size code, the recorded one or the one of its size</param>

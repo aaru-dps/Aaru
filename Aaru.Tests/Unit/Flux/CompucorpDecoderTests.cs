@@ -41,7 +41,9 @@ using NUnit.Framework;
 
 namespace Aaru.Tests.Unit.Flux;
 
-/// <summary>Compucorp tracks: 16 hard sectors, a header and a data block each, MFM, bytes least significant bit first</summary>
+/// <summary>
+///     Compucorp tracks: 16 hard sectors, a header and a data block each, MFM, bytes least significant bit first
+/// </summary>
 [TestFixture]
 [Category("Unit")]
 public class CompucorpDecoderTests
@@ -64,7 +66,7 @@ public class CompucorpDecoderTests
         foreach(byte b in (byte[])[..bytes, (byte)crc, (byte)(crc >> 8)]) writer.Byte(HpM2fmDecoder.Reverse(b));
     }
 
-    /// <summary>A track at 300 rpm, 12.5 ms sectors, a write splice after every header; sector 5's data spoiled</summary>
+    /// <summary>A track at 300 rpm, 12.5 ms sectors, a splice after every header; sector 5's data spoiled</summary>
     static (bool[] cells, uint[] holes) Track() =>
         HardSectorWriter.Track(true,
                                16,

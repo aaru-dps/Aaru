@@ -40,11 +40,11 @@ namespace Aaru.Flux.Decoders;
 /// <summary>
 ///     Decodes DEC RX02 tracks. Every ID field is FM (4 µs bit cells on the 8" disk at 360 rpm): FE with the C7 clock,
 ///     track, 0, sector (1 to 26), 0 and the IBM CRC. The data mark says the density of the data field: FB (F8 deleted)
-///     for 128 bytes of FM, as the RX01 writes; FD (F9 deleted) for 256 bytes of DEC's modified MFM at twice the rate (2
-///     µs bit cells), right after the mark. That modified MFM is MFM but for one rule: a run of exactly four one bits
-///     between zeros, 011110, is recorded as the cells 0 10 00 10 00 10 instead of MFM's 0 01 01 01 01 00 (the first
-///     cell being the data cell of the leading zero). The CRC is IBM's over the mark, the data and the CRC, in either
-///     density. The track is read as cells of the double density (1 µs), each FM cell two of them.
+///     for 128 bytes of FM, as the RX01 writes; FD (F9 deleted) for 256 bytes of DEC's modified MFM at twice the rate
+///     (2 µs bit cells), right after the mark. That modified MFM is MFM but for one rule: a run of exactly four one
+///     bits between zeros, 011110, is recorded as the cells 0 10 00 10 00 10 instead of MFM's 0 01 01 01 01 00 (the
+///     first cell being the data cell of the leading zero). The CRC is IBM's over the mark, the data and the CRC, in
+///     either density. The track is read as cells of the double density (1 µs), each FM cell two of them.
 /// </summary>
 /// <remarks>
 ///     From DEC's RX02 Floppy Disk System User's Guide (EK-RX02-UG-001) and Technical Manual (EK-0RX02-TM-001), with
