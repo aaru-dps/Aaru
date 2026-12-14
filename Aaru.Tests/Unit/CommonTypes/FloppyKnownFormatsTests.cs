@@ -180,4 +180,39 @@ public class FloppyKnownFormatsTests
         Is(Read(layout, 45), 1, 0, 1, 1);
         Is(Read(layout, 66), 1, 1, 1, 0);
     }
+
+    [Test]
+    public void Sides_numbered_apart_are_one_mapping()
+    {
+        // A Kaypro 4: side 0 numbered 0 to 9, side 1 10 to 19; side 1 formatted only on the first 5 cylinders
+        var layout = new FloppyLayout();
+
+        for(ushort cylinder = 0; cylinder < 40; cylinder++)
+        for(byte head = 0; head < 2; head++)
+        {
+            if(head == 1 && cylinder >= 5) continue;
+
+            layout.AddTrack(new FloppyTrackInfo
+            {
+                Head     = head,
+                Track    = cylinder,
+                Encoding = FloppyEncoding.Mfm
+            });
+
+            for(ushort i = 0; i < 10; i++) Add(layout, cylinder, head, (ushort)(head * 10 + i), 2);
+        }
+
+        layout.Complete();
+
+        layout.FloppyMappings.Should().ContainSingle().Which.Flags.Should().Be(FloppyMappingFlags.Pieces);
+        layout.UserSectors.Should().Be(800);
+
+        Is(Read(layout, 9), 0, 0, 9, 0);
+        Is(Read(layout, 10), 0, 1, 10, 0);
+        Is(Read(layout, 20), 1, 0, 0, 0);
+        Is(Read(layout, 100), 5, 0, 0, 0);
+
+        layout.ReadSector(110, false, out _, out SectorStatus status);
+        status.Should().Be(SectorStatus.NotDumped);
+    }
 }

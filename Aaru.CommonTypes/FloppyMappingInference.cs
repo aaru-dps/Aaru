@@ -102,7 +102,8 @@ public static class FloppyMappingInference
             return known;
         }
 
-        pieceTables = new Dictionary<byte, FloppyPiece[]>();
+        var inferredPieces = new Dictionary<byte, FloppyPiece[]>();
+        pieceTables = inferredPieces;
 
         int offset = CylinderOffset(tracks);
 
@@ -122,6 +123,14 @@ public static class FloppyMappingInference
         if(signatures.Count == 0) return [];
 
         byte heads = (byte)(signatures.Keys.Max(static k => k.head) + 1);
+
+        // Sides numbered apart, as a Kaypro 4's: one mapping, each side's sectors after the other's
+        if(heads == 2 && otherHead.Count == 0 && SidesApart(signatures, offset, out FloppyPiece[] apart) is { } sides)
+        {
+            inferredPieces[1] = apart;
+
+            return [sides];
+        }
 
         List<Zone> zones = Zones(signatures, heads);
 
@@ -449,6 +458,74 @@ public static class FloppyMappingInference
     ///     Rule 4: runs of cylinders whose heads have the same signature; a track without one does not break a run, and a
     ///     cylinder whose heads disagree gives one zone per head
     /// </summary>
+    /// <summary>
+    ///     Whether the two sides of the disk number their sectors apart, the second's after the first's, as a Kaypro 4
+    ///     does (0 to 9, then 10 to 19): every track of a side is its side's geometry or one with sectors missing, the
+    ///     sides have as many sectors of the same size, without skew, and their IDs do not overlap. Its mapping has a
+    ///     piece table putting each side's sectors in turn, so a cylinder lacking a side keeps the addresses of the other
+    /// </summary>
+    /// <param name="signatures">Geometry of each track</param>
+    /// <param name="offset">Cylinders the tracks are past their IDs</param>
+    /// <param name="pieces">The piece table of the mapping</param>
+    /// <returns>The mapping, or <c>null</c> if the sides are not numbered apart</returns>
+    static FloppyMapping? SidesApart(Dictionary<(ushort cylinder, byte head), Signature> signatures, int offset,
+                                     out FloppyPiece[] pieces)
+    {
+        pieces = null;
+
+        var sides = new Signature[2];
+
+        for(byte head = 0; head < 2; head++)
+        {
+            Signature[] side = signatures.Where(s => s.Key.head == head).Select(static s => s.Value).ToArray();
+
+            sides[head] = side.OrderByDescending(static s => s.Count).FirstOrDefault(s => side.All(s.Covers));
+
+            if(sides[head] is not { Skew: null }) return null;
+        }
+
+        if(sides[0].Count      != sides[1].Count      ||
+           sides[0].SizeCode   != sides[1].SizeCode   ||
+           sides[0].SectorSize != sides[1].SectorSize ||
+           sides[0].SizeCode   > 7                    ||
+           sides[0].SectorSize != 128u << sides[0].SizeCode ||
+           IdsOverlap(sides[0], sides[1]))
+            return null;
+
+        ushort count = sides[0].Count;
+
+        pieces = Enumerable.Range(0, 2).
+                            SelectMany(head => Enumerable.Range(0, count).
+                                                          Select(i => new FloppyPiece
+                                                           {
+                                                               Kind          = FloppyPieceKind.Sector,
+                                                               Head          = (byte)head,
+                                                               SectorId      = (ushort)(sides[head].FirstId + i),
+                                                               SizeCode      = sides[head].SizeCode,
+                                                               FirstPosition = (ushort)(head * count + i),
+                                                               Count         = 1
+                                                           })).
+                            ToArray();
+
+        return new FloppyMapping
+        {
+            FirstLba        = 0,
+            Region          = FloppyMappingRegion.User,
+            FirstCylinder   = signatures.Keys.Min(static k => k.cylinder),
+            LastCylinder    = signatures.Keys.Max(static k => k.cylinder),
+            FirstHead       = 0,
+            LastHead        = 1,
+            SectorsPerTrack = count,
+            FirstSectorId   = 0,
+            SectorSize      = sides[0].SectorSize,
+            SizeCode        = 0,
+            Order           = FloppyTrackOrder.Interleaved,
+            SkewTable       = 1,
+            Flags           = FloppyMappingFlags.Pieces |
+                              (offset > 0 ? FloppyMappingFlags.AnyIdCylinder : FloppyMappingFlags.None)
+        };
+    }
+
     static List<Zone> Zones(Dictionary<(ushort cylinder, byte head), Signature> signatures, byte heads)
     {
         var    zones        = new List<Zone>();
