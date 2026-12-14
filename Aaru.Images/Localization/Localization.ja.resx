@@ -2169,6 +2169,27 @@
     <data name="DiscJuggler_Name" xml:space="preserve">
     <value>DiscJuggler</value>
   </data>
+    <data name="FluxEngine_Name" xml:space="preserve">
+    <value>FluxEngine</value>
+  </data>
+    <data name="FluxEngine_file_is_damaged" xml:space="preserve">
+    <value>FluxEngine フラックスファイルが破損しています</value>
+  </data>
+    <data name="FluxEngine_file_has_no_flux" xml:space="preserve">
+    <value>FluxEngine フラックスファイルにフラックスがありません</value>
+  </data>
+    <data name="FluxEngine_unsupported_version_0" xml:space="preserve">
+    <value>サポートされていない FluxEngine フラックスファイルのバージョン {0}</value>
+  </data>
+    <data name="FluxEngine_unsupported_compression_0" xml:space="preserve">
+    <value>FluxEngine フラックスファイルでサポートされていない圧縮 {0}</value>
+  </data>
+    <data name="FluxEngine_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>フラックスの分解能を 0 にすることはできません</value>
+  </data>
+    <data name="FluxEngine_cannot_store_sub_track_0_of_track_1_head_2" xml:space="preserve">
+    <value>FluxEngine フラックスファイルにはトラック {1}、ヘッド {2} のサブトラック {0} を保存できません</value>
+  </data>
     <data name="Track_title_0" xml:space="preserve">
     <value>トラックタイトル = {0}</value>
   </data>

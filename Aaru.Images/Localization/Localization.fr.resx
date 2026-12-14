@@ -2169,6 +2169,27 @@
     <data name="DiscJuggler_Name" xml:space="preserve">
     <value>DiscJuggler</value>
   </data>
+    <data name="FluxEngine_Name" xml:space="preserve">
+    <value>FluxEngine</value>
+  </data>
+    <data name="FluxEngine_file_is_damaged" xml:space="preserve">
+    <value>Le fichier de flux FluxEngine est endommagé</value>
+  </data>
+    <data name="FluxEngine_file_has_no_flux" xml:space="preserve">
+    <value>Le fichier de flux FluxEngine ne contient aucun flux</value>
+  </data>
+    <data name="FluxEngine_unsupported_version_0" xml:space="preserve">
+    <value>Version {0} de fichier de flux FluxEngine non prise en charge</value>
+  </data>
+    <data name="FluxEngine_unsupported_compression_0" xml:space="preserve">
+    <value>Compression {0} non prise en charge dans le fichier de flux FluxEngine</value>
+  </data>
+    <data name="FluxEngine_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>La résolution du flux ne peut pas être zéro</value>
+  </data>
+    <data name="FluxEngine_cannot_store_sub_track_0_of_track_1_head_2" xml:space="preserve">
+    <value>Les fichiers de flux FluxEngine ne peuvent pas stocker la sous-piste {0} de la piste {1}, tête {2}</value>
+  </data>
     <data name="Track_title_0" xml:space="preserve">
     <value>Titre de la piste = {0}</value>
   </data>

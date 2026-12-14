@@ -4323,6 +4323,48 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string FluxEngine_Name {
+            get {
+                return ResourceManager.GetString("FluxEngine_Name", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_file_is_damaged {
+            get {
+                return ResourceManager.GetString("FluxEngine_file_is_damaged", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_file_has_no_flux {
+            get {
+                return ResourceManager.GetString("FluxEngine_file_has_no_flux", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_unsupported_version_0 {
+            get {
+                return ResourceManager.GetString("FluxEngine_unsupported_version_0", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_unsupported_compression_0 {
+            get {
+                return ResourceManager.GetString("FluxEngine_unsupported_compression_0", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_flux_resolution_cannot_be_zero {
+            get {
+                return ResourceManager.GetString("FluxEngine_flux_resolution_cannot_be_zero", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_cannot_store_sub_track_0_of_track_1_head_2 {
+            get {
+                return ResourceManager.GetString("FluxEngine_cannot_store_sub_track_0_of_track_1_head_2", resourceCulture);
+            }
+        }
+
         internal static string Track_title_0 {
             get {
                 return ResourceManager.GetString("Track_title_0", resourceCulture);

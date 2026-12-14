@@ -2169,6 +2169,27 @@
     <data name="DiscJuggler_Name" xml:space="preserve">
     <value>DiscJuggler</value>
   </data>
+    <data name="FluxEngine_Name" xml:space="preserve">
+    <value>FluxEngine</value>
+  </data>
+    <data name="FluxEngine_file_is_damaged" xml:space="preserve">
+    <value>The FluxEngine flux file is damaged</value>
+  </data>
+    <data name="FluxEngine_file_has_no_flux" xml:space="preserve">
+    <value>The FluxEngine flux file holds no flux</value>
+  </data>
+    <data name="FluxEngine_unsupported_version_0" xml:space="preserve">
+    <value>Unsupported FluxEngine flux file version {0}</value>
+  </data>
+    <data name="FluxEngine_unsupported_compression_0" xml:space="preserve">
+    <value>Unsupported compression {0} in FluxEngine flux file</value>
+  </data>
+    <data name="FluxEngine_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>Flux resolution cannot be zero</value>
+  </data>
+    <data name="FluxEngine_cannot_store_sub_track_0_of_track_1_head_2" xml:space="preserve">
+    <value>FluxEngine flux files cannot store sub-track {0} of track {1}, head {2}</value>
+  </data>
     <data name="Track_title_0" xml:space="preserve">
     <value>Track title = {0}</value>
   </data>

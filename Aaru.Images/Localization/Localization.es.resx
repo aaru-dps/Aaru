@@ -710,6 +710,27 @@
     <data name="DiscJuggler_Name" xml:space="preserve">
     <value>DiscJuggler</value>
   </data>
+    <data name="FluxEngine_Name" xml:space="preserve">
+    <value>FluxEngine</value>
+  </data>
+    <data name="FluxEngine_file_is_damaged" xml:space="preserve">
+    <value>El fichero de flujo FluxEngine está dañado</value>
+  </data>
+    <data name="FluxEngine_file_has_no_flux" xml:space="preserve">
+    <value>El fichero de flujo FluxEngine no contiene flujo</value>
+  </data>
+    <data name="FluxEngine_unsupported_version_0" xml:space="preserve">
+    <value>Versión {0} de fichero de flujo FluxEngine no soportada</value>
+  </data>
+    <data name="FluxEngine_unsupported_compression_0" xml:space="preserve">
+    <value>Compresión {0} no soportada en fichero de flujo FluxEngine</value>
+  </data>
+    <data name="FluxEngine_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>La resolución del flujo no puede ser cero</value>
+  </data>
+    <data name="FluxEngine_cannot_store_sub_track_0_of_track_1_head_2" xml:space="preserve">
+    <value>Los ficheros de flujo FluxEngine no pueden guardar la subpista {0} de la pista {1}, cabeza {2}</value>
+  </data>
     <data name="Disc_At_Once_entry_0" xml:space="preserve">
     <value>Entrada Disc-At-Once {0}</value>
   </data>
