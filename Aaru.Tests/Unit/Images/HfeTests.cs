@@ -80,7 +80,7 @@ public class HfeTests
     HFE Create(out string path, string version = null)
     {
         path = Path.Combine(_directory, "test.hfe");
-        var image = new HFE();
+        HFE image = new();
 
         Dictionary<string, string> options = version is null ? [] : new Dictionary<string, string>
         {
@@ -96,10 +96,10 @@ public class HfeTests
 
     static HFE Open(string path)
     {
-        var filter = new ZZZNoFilter();
+        ZZZNoFilter filter = new();
         filter.Open(path).Should().Be(ErrorNumber.NoError);
 
-        var image = new HFE();
+        HFE image = new();
         image.Identify(filter).Should().BeTrue();
         image.Open(filter).Should().Be(ErrorNumber.NoError);
 
@@ -294,7 +294,7 @@ public class HfeTests
         source.GetAllBitstreams(out List<BitstreamInfo> list).Should().Be(ErrorNumber.NoError);
 
         string copyPath = Path.Combine(_directory, "copy.hfe");
-        var    copy     = new HFE();
+        HFE    copy     = new();
         copy.Create(copyPath, MediaType.Unknown, new Dictionary<string, string>(), 0, 0, 0, 0).Should().BeTrue();
 
         foreach(BitstreamInfo b in list)
@@ -508,7 +508,7 @@ public class HfeTests
     [Test]
     public void VersionOtherThan0To3IsRefused()
     {
-        var image = new HFE();
+        HFE image = new();
 
         image.Create(Path.Combine(_directory, "bad.hfe"), MediaType.Unknown,
                      new Dictionary<string, string> { ["version"] = "4" }, 0, 0, 0, 0)
