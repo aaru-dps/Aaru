@@ -6734,6 +6734,9 @@ Voulez-vous continuer ?</value>
     <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
         <value>Erreur {0} lors de la définition de la table de décalage {1} de la disquette, abandon...</value>
     </data>
+    <data name="Error_0_setting_floppy_piece_table_1_not_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de la définition de la table de pièces {1} de la disquette, abandon...</value>
+    </data>
     <data name="Decode_choose_bitstreams_sectors_or_both" xml:space="preserve">
         <value>Choisissez de décoder en trains de bits, en secteurs ou les deux.</value>
     </data>

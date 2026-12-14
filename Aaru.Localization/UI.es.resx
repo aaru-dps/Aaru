@@ -6647,6 +6647,9 @@ Probadores:
     <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
         <value>Error {0} estableciendo la tabla de sesgo {1} del disquete, no se continuará...</value>
     </data>
+    <data name="Error_0_setting_floppy_piece_table_1_not_continuing" xml:space="preserve">
+        <value>Error {0} estableciendo la tabla de piezas {1} del disquete, no se continuará...</value>
+    </data>
     <data name="Decode_choose_bitstreams_sectors_or_both" xml:space="preserve">
         <value>Elija decodificar en flujos de bits, sectores o ambos.</value>
     </data>

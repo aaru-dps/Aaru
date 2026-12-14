@@ -6734,6 +6734,9 @@ Do you want to continue?</value>
     <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
         <value>Error {0} setting floppy skew table {1}, not continuing...</value>
     </data>
+    <data name="Error_0_setting_floppy_piece_table_1_not_continuing" xml:space="preserve">
+        <value>Error {0} setting floppy piece table {1}, not continuing...</value>
+    </data>
     <data name="Decode_choose_bitstreams_sectors_or_both" xml:space="preserve">
         <value>Choose to decode into bitstreams, sectors or both.</value>
     </data>

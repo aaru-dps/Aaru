@@ -13488,6 +13488,12 @@ namespace Aaru.Localization {
             }
         }
 
+        public static string Error_0_setting_floppy_piece_table_1_not_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_setting_floppy_piece_table_1_not_continuing", resourceCulture);
+            }
+        }
+
         public static string Decode_choose_bitstreams_sectors_or_both {
             get {
                 return ResourceManager.GetString("Decode_choose_bitstreams_sectors_or_both", resourceCulture);

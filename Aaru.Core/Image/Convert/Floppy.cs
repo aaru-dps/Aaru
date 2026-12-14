@@ -17,9 +17,9 @@ public partial class Convert
         _inputImage is IFloppyImage { FloppyTracks.Count: > 0 } && _outputImage is IWritableFloppyImage;
 
     /// <summary>
-    ///     Copies the physical layout of a floppy: its address mappings and skew tables, then every track whole, with its
-    ///     sectors in physical order, their IDs and flags, and their tags. Twins, sectors outside the geometry and
-    ///     sectors with no data field are in the tracks, so they need no other pass.
+    ///     Copies the physical layout of a floppy: its address mappings, skew and piece tables, then every track whole,
+    ///     with its sectors in physical order, their IDs and flags, and their tags. Twins, sectors outside the geometry
+    ///     and sectors with no data field are in the tracks, so they need no other pass.
     /// </summary>
     /// <param name="input">Input floppy image</param>
     /// <param name="output">Output floppy image</param>
@@ -35,6 +35,17 @@ public partial class Convert
             if(output.SetFloppySkewTable(table.Key, table.Value)) continue;
 
             StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_setting_floppy_skew_table_1_not_continuing,
+                                                       output.ErrorMessage,
+                                                       table.Key));
+
+            return ErrorNumber.WriteError;
+        }
+
+        foreach(KeyValuePair<byte, FloppyPiece[]> table in input.FloppyPieceTables.OrderBy(static t => t.Key))
+        {
+            if(output.SetFloppyPieceTable(table.Key, table.Value)) continue;
+
+            StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_setting_floppy_piece_table_1_not_continuing,
                                                        output.ErrorMessage,
                                                        table.Key));
 

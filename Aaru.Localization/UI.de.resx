@@ -6732,6 +6732,9 @@ Möchten Sie fortfahren?</value>
     <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
         <value>Fehler {0} beim Festlegen der Versatztabelle {1} der Diskette, wird nicht fortgesetzt...</value>
     </data>
+    <data name="Error_0_setting_floppy_piece_table_1_not_continuing" xml:space="preserve">
+        <value>Fehler {0} beim Festlegen der Stücktabelle {1} der Diskette, wird nicht fortgesetzt...</value>
+    </data>
     <data name="Decode_choose_bitstreams_sectors_or_both" xml:space="preserve">
         <value>Wählen Sie die Dekodierung in Bitströme, Sektoren oder beides.</value>
     </data>
