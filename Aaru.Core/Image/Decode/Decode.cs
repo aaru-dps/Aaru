@@ -609,6 +609,15 @@ public sealed class Decode
             UpdateProgress?.Invoke(string.Format(UI.Converting_track_0_of_head_1, track.Track, track.Head), i + 1,
                                    tracks.Count);
 
+            // The layout may have judged sectors better than their CRC: a format's own check (2MGUI's sums)
+            if(layout.GetFloppyTrackLayout(track.Head, track.Track, track.SubTrack, out _,
+                                           out FloppySectorInfo[] judged) ==
+               ErrorNumber.NoError &&
+               judged.Length == track.Floppy.Sectors.Length)
+            {
+                for(int s = 0; s < judged.Length; s++) track.Floppy.Sectors[s].Status = judged[s].Status;
+            }
+
             bool written = track.Floppy.Sectors.Length > 0
                                ? output.WriteFloppyTrack(track.Floppy.Info, track.Floppy.Sectors, track.Floppy.Data)
                                : output.SetFloppyTrackInfo(track.Floppy.Info);
