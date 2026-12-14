@@ -50,6 +50,6 @@ public static class FloppyDecoders
         new BrotherGcrDecoder(), new NorthStarFmDecoder(), new NorthStarMfmDecoder(), new MicropolisDecoder(),
         new TekdosDecoder(), new HeathH17Decoder(), new ZilogMczDecoder(), new TycomDecoder(),
         new MembrainDecoder(), new CenturionDecoder(), new QuickDiskMo5Decoder(),
-        new DecRx02Decoder(), new CompucorpDecoder(), new MicralNDecoder()
+        new DecRx02Decoder(), new CompucorpDecoder(), new MicralNDecoder(), new FamicomDiskDecoder()
     ];
 }
