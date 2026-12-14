@@ -955,6 +955,9 @@
     <data name="Disc_view_0_tracks_positions_not_known" xml:space="preserve">
         <value>Sector positions not known on {0} tracks: spread evenly</value>
     </data>
+    <data name="Drawing_disc_view_into_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Drawing the disc view into [green]{0}[/]...[/]</value>
+    </data>
     <data name="Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors" xml:space="preserve">
         <value>[red]Dumping [green]CD-i Ready[/] requires the output image format to support long sectors.[/]</value>
     </data>

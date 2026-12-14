@@ -955,6 +955,9 @@
     <data name="Disc_view_0_tracks_positions_not_known" xml:space="preserve">
         <value>{0} トラックでセクター位置が不明: 均等に配置</value>
     </data>
+    <data name="Drawing_disc_view_into_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ディスクビューを [green]{0}[/] に描画しています...[/]</value>
+    </data>
     <data name="Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors" xml:space="preserve">
         <value>[red]ダンプするには [green]CD-i Ready[/] が出力イメージ形式でロングセクタをサポートしている必要があります。[/]</value>
     </data>

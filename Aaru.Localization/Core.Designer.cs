@@ -1887,6 +1887,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Drawing_disc_view_into_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Drawing_disc_view_into_0_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors {
             get {
                 return ResourceManager.GetString("Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors", resourceCulture);

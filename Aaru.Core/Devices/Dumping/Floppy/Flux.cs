@@ -228,6 +228,8 @@ partial class Dump
             decoding.Stop();
         }
 
+        WriteFloppyDiscView();
+
         ReportFloppyDump(probing, decoding.Elapsed);
     }
 
