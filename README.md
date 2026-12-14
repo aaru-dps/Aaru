@@ -123,7 +123,6 @@ Flux formats we can read
 * FDSStick raw and raw03 flux dumps of Famicom Disk System disks (.raw)
 * FluxCopy / FLUXTEEN (FLX)
 * HxCStream
-* KryoFlux STREAM
 
 Floppy image formats we can read with their physical layout
 ============================================================
@@ -192,6 +191,7 @@ Flux formats we can write to
 * Applesauce MOOF (flux tracks)
 * Applesauce WOZ 2.1 (flux tracks)
 * FluxEngine flux file (reads every version, FL2 and the older SQLite ones; writes FL2)
+* KryoFlux STREAM
 * PCE flux image (PFI)
 * SuperCardPro
 
