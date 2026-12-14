@@ -30,19 +30,21 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System.Collections.Generic;
 using System.IO;
 using System.Threading;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
 namespace Aaru.Images;
 
-/// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IFluxImage" />
+/// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IWritableFluxImage" />
 /// <summary>
-///     Implements reading FluxEngine flux files: the protocol buffer ones (FL2) and the SQLite databases FluxEngine
-///     wrote before them
+///     Implements reading and writing FluxEngine flux files: the protocol buffer ones (FL2) and the SQLite databases
+///     FluxEngine wrote before them
 /// </summary>
-public sealed partial class FluxEngine : IFluxImage
+public sealed partial class FluxEngine : IWritableFluxImage
 {
     const string MODULE_NAME = "FluxEngine plugin";
 
@@ -53,6 +55,14 @@ public sealed partial class FluxEngine : IFluxImage
     Stream _stream;
     /// <summary>Serialises the reads of <see cref="_stream" /></summary>
     readonly Lock _streamLock = new();
+
+    /// <summary>Captures given to write, the bytecode of each read by track, head and capture index</summary>
+    SortedDictionary<(ushort track, uint head), SortedDictionary<uint, byte[]>> _capturesToWrite;
+    /// <summary>Medium type of the image being written</summary>
+    MediaType _writingMediaType;
+    /// <summary>Revolutions, in milliseconds, of the captures given to write</summary>
+    List<double> _writingRevolutions;
+    FileStream _writingStream;
 
     public FluxEngine() => _imageInfo = new ImageInfo
     {

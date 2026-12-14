@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Buffers.Binary;
 using System.IO;
 
 namespace Aaru.Images;
@@ -131,5 +132,47 @@ public sealed partial class FluxEngine
             default:
                 return false;
         }
+    }
+
+    /// <summary>Writes a protocol buffer varint</summary>
+    static void WriteVarint(Stream stream, ulong value)
+    {
+        while(value >= 0x80)
+        {
+            stream.WriteByte((byte)(value | 0x80));
+            value >>= 7;
+        }
+
+        stream.WriteByte((byte)value);
+    }
+
+    /// <summary>Writes the tag of a field</summary>
+    static void WriteTag(Stream stream, int field, int wireType)
+    {
+        WriteVarint(stream, (ulong)(field << 3 | wireType));
+    }
+
+    /// <summary>Writes a varint field, as an <c>int32</c> or enumeration field takes it</summary>
+    static void WriteVarintField(Stream stream, int field, long value)
+    {
+        WriteTag(stream, field, WIRE_VARINT);
+        WriteVarint(stream, (ulong)value);
+    }
+
+    /// <summary>Writes a length-delimited field</summary>
+    static void WriteBytesField(Stream stream, int field, ReadOnlySpan<byte> value)
+    {
+        WriteTag(stream, field, WIRE_LENGTH_DELIMITED);
+        WriteVarint(stream, (ulong)value.Length);
+        stream.Write(value);
+    }
+
+    /// <summary>Writes a <c>double</c> field</summary>
+    static void WriteDoubleField(Stream stream, int field, double value)
+    {
+        WriteTag(stream, field, WIRE_FIXED64);
+        Span<byte> bytes = stackalloc byte[8];
+        BinaryPrimitives.WriteDoubleLittleEndian(bytes, value);
+        stream.Write(bytes);
     }
 }

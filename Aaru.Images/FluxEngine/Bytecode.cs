@@ -167,4 +167,70 @@ public sealed partial class FluxEngine
 
         return reads;
     }
+
+    /// <summary>Gets when each interval of a stream ends, since the capture start, in FluxEngine ticks</summary>
+    /// <remarks>
+    ///     A stream at <see cref="TICK_RESOLUTION" /> is in FluxEngine ticks already. Other times are rounded from the
+    ///     sum of the intervals, so rounding errors do not add up.
+    /// </remarks>
+    static ulong[] ToFluxEngineTimes(uint[] ticks, ulong resolution)
+    {
+        ulong[] times = new ulong[ticks.Length];
+        UInt128 sum   = 0;
+
+        for(int i = 0; i < ticks.Length; i++)
+        {
+            sum += ticks[i];
+
+            times[i] = resolution == TICK_RESOLUTION
+                           ? (ulong)sum
+                           : (ulong)((sum * resolution * TICK_FREQUENCY + PICOSECONDS / 2) / PICOSECONDS);
+        }
+
+        return times;
+    }
+
+    /// <summary>Writes a read as six-bit bytecode</summary>
+    /// <param name="transitions">Time of each transition since the capture start, in FluxEngine ticks</param>
+    /// <param name="pulses">Time of each index pulse since the capture start, in FluxEngine ticks</param>
+    /// <returns>Bytecode, as FL2 files store each read</returns>
+    static byte[] EncodeSixBit(ulong[] transitions, ulong[] pulses)
+    {
+        List<byte> bytecode = new(transitions.Length + transitions.Length / 4);
+        ulong      now      = 0;
+        int        t        = 0;
+        int        p        = 0;
+
+        // Events in time order, a transition before an index pulse at the same time
+        while(t < transitions.Length || p < pulses.Length)
+        {
+            bool  isPulse = t >= transitions.Length || p < pulses.Length && pulses[p] < transitions[t];
+            ulong time    = isPulse ? pulses[p] : transitions[t];
+
+            // An index pulse at the time of the byte before is marked in it; transitions always take a byte, even when
+            // they come at the time of the one before
+            if(!isPulse || time > now || bytecode.Count == 0)
+            {
+                ulong interval = time - now;
+
+                while(interval >= TICKS_MASK)
+                {
+                    bytecode.Add(TICKS_MASK);
+                    interval -= TICKS_MASK;
+                }
+
+                bytecode.Add((byte)interval);
+                now = time;
+            }
+
+            bytecode[^1] |= isPulse ? BIT_INDEX : BIT_PULSE;
+
+            if(isPulse)
+                p++;
+            else
+                t++;
+        }
+
+        return bytecode.ToArray();
+    }
 }
