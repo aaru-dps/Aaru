@@ -35,6 +35,20 @@ public sealed partial class AaruFormat
     private static partial Status aaruf_get_floppy_skew_table(IntPtr context, byte table, [Out] ushort[] entries,
                                                               ref nuint count);
 
+    // AARU_EXPORT int32_t AARU_CALL aaruf_set_floppy_piece_table(void *context, uint8_t table, const TrackLayoutPiece
+    // *pieces, size_t count)
+    [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_floppy_piece_table", SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
+    private static partial Status aaruf_set_floppy_piece_table(IntPtr context, byte table, [In] byte[] pieces,
+                                                               nuint count);
+
+    // AARU_EXPORT int32_t AARU_CALL aaruf_get_floppy_piece_table(const void *context, uint8_t table, TrackLayoutPiece
+    // *pieces, size_t *count)
+    [LibraryImport("libaaruformat", EntryPoint = "aaruf_get_floppy_piece_table", SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
+    private static partial Status aaruf_get_floppy_piece_table(IntPtr context, byte table, [Out] byte[] pieces,
+                                                               ref nuint count);
+
     // AARU_EXPORT int32_t AARU_CALL aaruf_write_floppy_track(void *context, const FloppyTrackInfo *info, const
     // FloppySectorInfo *sectors, size_t count, const uint8_t *data, size_t length)
     [LibraryImport("libaaruformat", EntryPoint = "aaruf_write_floppy_track", SetLastError = true)]
@@ -279,10 +293,14 @@ public sealed partial class AaruFormat
         {
             var tables = new Dictionary<byte, ushort[]>();
 
-            // Only the tables the mappings name exist
+            // Only the tables the mappings name exist; a mapping with pieces names a piece table instead, and a
+            // stream mapping its stream
             foreach(FloppyMapping mapping in FloppyMappings)
             {
-                if(mapping.SkewTable == 0 || tables.ContainsKey(mapping.SkewTable)) continue;
+                if(mapping.SkewTable == 0                                                         ||
+                   (mapping.Flags & (FloppyMappingFlags.Pieces | FloppyMappingFlags.Stream)) != 0 ||
+                   tables.ContainsKey(mapping.SkewTable))
+                    continue;
 
                 nuint count = 0;
 
@@ -301,7 +319,34 @@ public sealed partial class AaruFormat
     }
 
     /// <inheritdoc />
-    public IReadOnlyDictionary<byte, FloppyPiece[]> FloppyPieceTables => new Dictionary<byte, FloppyPiece[]>();
+    public IReadOnlyDictionary<byte, FloppyPiece[]> FloppyPieceTables
+    {
+        get
+        {
+            var tables = new Dictionary<byte, FloppyPiece[]>();
+
+            // Only the tables the mappings with pieces name exist. Without such mappings the library is not asked, so
+            // one without piece tables still opens every other image
+            foreach(FloppyMapping mapping in FloppyMappings)
+            {
+                if((mapping.Flags & FloppyMappingFlags.Pieces) == 0 || tables.ContainsKey(mapping.SkewTable)) continue;
+
+                nuint count = 0;
+
+                Status res = aaruf_get_floppy_piece_table(_context, mapping.SkewTable, null, ref count);
+
+                if(res != Status.BufferTooSmall || count == 0)
+                    continue;
+
+                var bytes = new byte[count * (nuint)Unsafe.SizeOf<FloppyPiece>()];
+
+                if(aaruf_get_floppy_piece_table(_context, mapping.SkewTable, bytes, ref count) == Status.Ok)
+                    tables[mapping.SkewTable] = FromStructBytes<FloppyPiece>(bytes, count);
+            }
+
+            return tables;
+        }
+    }
 
     /// <inheritdoc />
     public IReadOnlyList<FloppyTrackInfo> FloppyTracks
@@ -440,10 +485,8 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetFloppyPieceTable(byte table, FloppyPiece[] pieces)
     {
-        // Piece tables are not stored yet
-        ErrorMessage = Localization.Unsupported_feature;
-
-        return false;
+        return FloppyWriteResult(aaruf_set_floppy_piece_table(_context, table, StructBytes(pieces),
+                                                              (nuint)(pieces?.Length ?? 0)));
     }
 
     /// <inheritdoc />
