@@ -241,7 +241,7 @@ public class FloppyLayoutTests
             }, sectors));
         }
 
-        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _, out _);
 
         mappings.Should().HaveCount(2);
         // Rule 5.4: 84 cylinders of 18 sectors, no known layout, are a 1.494 MB disk (83 cylinders) formatted past its end
@@ -296,7 +296,7 @@ public class FloppyLayoutTests
                 return boot;
             }
 
-            FloppyMapping[] mappings = FloppyMappingInference.Infer(Disk(84, 2, 18, Boot), out _);
+            FloppyMapping[] mappings = FloppyMappingInference.Infer(Disk(84, 2, 18, Boot), out _, out _);
 
             mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, (ushort)(userCylinders - 1), 0, 1, 18, 1));
             mappings.Should().HaveCount(userCylinders == 84 ? 1 : 2);
@@ -307,7 +307,7 @@ public class FloppyLayoutTests
     public void InfersKnownExtendedLayouts()
     {
         // Rule 5.2: 1.743 MB, 83 cylinders of 21 sectors, has no tracks past its geometry
-        FloppyMapping[] mappings = FloppyMappingInference.Infer(Disk(83, 2, 21), out _);
+        FloppyMapping[] mappings = FloppyMappingInference.Infer(Disk(83, 2, 21), out _, out _);
 
         mappings.Should().HaveCount(1);
         mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 82, 0, 1, 21, 1));
@@ -317,7 +317,7 @@ public class FloppyLayoutTests
     public void InfersTheLayoutOfADiskImagedWithoutItsLastCylinder()
     {
         // Rule 5.3: 81 cylinders of 20 sectors are a 1.64 MB disk (82 cylinders) without its last one
-        FloppyMapping[] mappings = FloppyMappingInference.Infer(Disk(81, 2, 20), out _);
+        FloppyMapping[] mappings = FloppyMappingInference.Infer(Disk(81, 2, 20), out _, out _);
 
         mappings.Should().HaveCount(1);
         mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 81, 0, 1, 20, 1));
@@ -341,7 +341,7 @@ public class FloppyLayoutTests
                                                             ToArray(), tracks[i].data);
         }
 
-        FloppyMapping[] mappings = FloppyMappingInference.Infer(tracks, out _);
+        FloppyMapping[] mappings = FloppyMappingInference.Infer(tracks, out _, out _);
 
         mappings.Should().HaveCount(1);
         mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 0, 9, 1));
@@ -363,7 +363,7 @@ public class FloppyLayoutTests
             }, ids.Select(r => Sector(cylinder, 0, r)).ToArray(), null));
         }
 
-        FloppyMapping[] mappings = FloppyMappingInference.Infer(tracks, out _);
+        FloppyMapping[] mappings = FloppyMappingInference.Infer(tracks, out _, out _);
 
         mappings.Should().HaveCount(1);
         mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 39, 0, 0, 9, 65));
@@ -386,7 +386,7 @@ public class FloppyLayoutTests
             }, Enumerable.Range(first, 19 - first).Select(r => Sector(cylinder, 0, (ushort)r, 1)).ToArray()));
         }
 
-        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _, out _);
 
         mappings.Should().HaveCount(1);
         mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 34, 0, 0, 18, 1, 256, 1));
@@ -455,7 +455,7 @@ public class FloppyLayoutTests
 
         foreach(Dictionary<(ushort cylinder, byte head), ushort[]> disk in disks)
         {
-            FloppyMapping[] mappings = FloppyLayout.InferMappings(Dos720(disk), out _);
+            FloppyMapping[] mappings = FloppyLayout.InferMappings(Dos720(disk), out _, out _);
 
             mappings.Should().HaveCount(1, "tracks {0}", string.Join(", ", disk.Keys));
             mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 1, 9, 1));
@@ -485,7 +485,7 @@ public class FloppyLayoutTests
                     same, varying, some
                 })
         {
-            FloppyMapping[] mappings = FloppyLayout.InferMappings(Dos720(disk), out _);
+            FloppyMapping[] mappings = FloppyLayout.InferMappings(Dos720(disk), out _, out _);
 
             mappings.Should().HaveCount(1);
             mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 1, 9, 1));
@@ -498,7 +498,7 @@ public class FloppyLayoutTests
         for(byte head = 0; head < 2; head++)
             gap[(cylinder, head)] = [1, 2, 3, 4, 9];
 
-        FloppyMapping[] holes = FloppyLayout.InferMappings(Dos720(gap), out IReadOnlyDictionary<byte, ushort[]> tables);
+        FloppyMapping[] holes = FloppyLayout.InferMappings(Dos720(gap), out IReadOnlyDictionary<byte, ushort[]> tables, out _);
 
         holes.Should().HaveCount(1);
         holes[0].SectorsPerTrack.Should().Be(5);
@@ -522,7 +522,7 @@ public class FloppyLayoutTests
             }, Enumerable.Range(1, 26).Select(r => Sector(cylinder, 0, (ushort)r, 0)).ToArray()));
         }
 
-        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _, out _);
 
         mappings.Should().HaveCount(1);
 
@@ -552,7 +552,7 @@ public class FloppyLayoutTests
                           ToArray()));
         }
 
-        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _, out _);
 
         mappings.Should().HaveCount(2);
         mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 76, 0, 1, 8, 1, 1024, 3));
@@ -575,7 +575,7 @@ public class FloppyLayoutTests
             }, Enumerable.Range(1, 16).Select(r => Sector(cylinder, head, (ushort)r, 1)).ToArray()));
         }
 
-        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _, out _);
 
         mappings.Should().HaveCount(1);
         mappings[0].Region.Should().Be(FloppyMappingRegion.User);
@@ -602,7 +602,7 @@ public class FloppyLayoutTests
             }, ids.Select(r => Sector(cylinder, head, (ushort)r)).ToArray()));
         }
 
-        FloppyLayout.InferMappings(tracks, out _).Should().BeEmpty();
+        FloppyLayout.InferMappings(tracks, out _, out _).Should().BeEmpty();
     }
 
     [Test]
@@ -752,7 +752,7 @@ public class FloppyLayoutTests
             }, sectors));
         }
 
-        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _);
+        FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _, out _);
 
         mappings.Should().HaveCount(3);
         mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 0, 0, 0, 19, 1));

@@ -59,9 +59,11 @@ public static class FloppyMappingInference
     /// <summary>Infers the mappings of a floppy</summary>
     /// <param name="tracks">Every track, its sectors in physical order and their data (<c>null</c> if unknown)</param>
     /// <param name="skewTables">The skew tables the mappings name</param>
+    /// <param name="pieceTables">The piece tables the mappings name</param>
     /// <returns>The mappings; none if the tracks give none, or more than 255 mappings or skew tables</returns>
     public static FloppyMapping[] Infer(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)>
-                                            tracks, out IReadOnlyDictionary<byte, ushort[]> skewTables)
+                                            tracks, out IReadOnlyDictionary<byte, ushort[]> skewTables,
+                                        out IReadOnlyDictionary<byte, FloppyPiece[]> pieceTables)
     {
         // A disk recorded on every other track: its mappings are those of its own cylinders, double stepped
         if(DoubleStepped(tracks))
@@ -77,7 +79,7 @@ public static class FloppyMappingInference
                 cylinders.Add((cylinder, sectors, data));
             }
 
-            FloppyMapping[] stepped = Infer(cylinders, out skewTables);
+            FloppyMapping[] stepped = Infer(cylinders, out skewTables, out pieceTables);
 
             for(int i = 0; i < stepped.Length; i++)
             {
@@ -91,6 +93,8 @@ public static class FloppyMappingInference
 
         var tables = new Dictionary<byte, ushort[]>();
         skewTables = tables;
+
+        pieceTables = new Dictionary<byte, FloppyPiece[]>();
 
         int offset = CylinderOffset(tracks);
 

@@ -610,10 +610,13 @@ public sealed class FloppyLayout
                                                                          t.Sectors.Select(static s => s.Info).ToArray(),
                                                                          t.Sectors.Select(static s => s.Data).ToArray())).
                                                              ToList(),
-                                                     out IReadOnlyDictionary<byte, ushort[]> inferredTables).
+                                                     out IReadOnlyDictionary<byte, ushort[]> inferredTables,
+                                                     out IReadOnlyDictionary<byte, FloppyPiece[]> inferredPieces).
                 ToList();
 
             foreach(KeyValuePair<byte, ushort[]> table in inferredTables) _skewTables[table.Key] = table.Value;
+
+            foreach(KeyValuePair<byte, FloppyPiece[]> table in inferredPieces) _pieceTables[table.Key] = table.Value;
         }
 
         ValidateMappings(_mappings, out ulong userEnd, out ulong mappedOverflow, out bool hasUser, _skewTables,
@@ -1187,11 +1190,13 @@ public sealed class FloppyLayout
     /// </summary>
     /// <param name="tracks">Every track and its sectors in physical order</param>
     /// <param name="skewTables">The skew tables the mappings name</param>
+    /// <param name="pieceTables">The piece tables the mappings name</param>
     /// <returns>The mappings</returns>
     public static FloppyMapping[] InferMappings(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors)> tracks,
-                                                out IReadOnlyDictionary<byte, ushort[]> skewTables) =>
+                                                out IReadOnlyDictionary<byte, ushort[]> skewTables,
+                                                out IReadOnlyDictionary<byte, FloppyPiece[]> pieceTables) =>
         FloppyMappingInference.Infer(tracks.Select(static t => (t.track, t.sectors, (byte[][])null)).ToList(),
-                                     out skewTables);
+                                     out skewTables, out pieceTables);
 
 #endregion
 
