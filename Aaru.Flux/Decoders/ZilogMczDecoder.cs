@@ -43,7 +43,8 @@ namespace Aaru.Flux.Decoders;
 ///     Z-80 Development System ZDS 1/40 Hardware Reference Manual (May 1979), 6.7.1 Data Format. The manual does not
 ///     give the CRC's polynomial or which bytes it covers: CRC-16 with polynomial 0x1021 seeded with zero over the
 ///     track, the data and the linkage, or over the sector address too, is taken, as the Tektronix disks of the same
-///     controller family have it. No MCZ disk was available to verify it. The 132 bytes the image keeps are the data and
+///     controller family have it. No MCZ disk was available to verify it. The 132 bytes the image keeps are the data
+///     and
 ///     the linkage.
 /// </summary>
 public sealed class ZilogMczDecoder : HardSectorDecoder

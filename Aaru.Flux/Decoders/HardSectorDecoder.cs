@@ -80,7 +80,8 @@ public abstract class HardSectorDecoder : IRecoverableDecoder
     /// <param name="cells">The cells of the track</param>
     /// <param name="start">Cell where the sync starts: the first one bit after the zeros</param>
     /// <param name="ordinal">
-    ///     Sector holes counted from the index to the one this sector starts at, or <c>-1</c> if the holes are not known
+    ///     Sector holes counted from the index to the one this sector starts at, or <c>-1</c> if the holes are not
+    ///     known
     /// </param>
     /// <param name="limit">Cell where the sector's window ends, the next hole or the end of the track</param>
     /// <returns>The sector, or <c>null</c> if what starts there is not one of this format</returns>
@@ -173,7 +174,8 @@ public abstract class HardSectorDecoder : IRecoverableDecoder
                 }
             }
 
-            // A run of zeros and a sync-like byte is not rare in other encodings: a track none of whose sectors check is
+            // A run of zeros and a sync-like byte is not rare in other encodings: a track none of whose sectors check
+            // is
             // not this format's, or is too damaged to tell
             return fields.Any(static f => f.Valid) ? fields.ToArray() : [];
         }
@@ -206,8 +208,10 @@ public abstract class HardSectorDecoder : IRecoverableDecoder
         new Cells(bits, length, available).ReadBytes(field.DataCell, field.Bytes.Length);
 
     /// <summary>
-    ///     Finds the first sync after a run of zero bits: FM and MFM alike write a zero as a clock and a data cell 1 and
-    ///     0, so a run of zeros is cells 10 10 10, and the first one bit after it is the first cell pair with a 1 in its
+    ///     Finds the first sync after a run of zero bits: FM and MFM alike write a zero as a clock and a data cell 1
+    ///     and
+    ///     0, so a run of zeros is cells 10 10 10, and the first one bit after it is the first cell pair with a 1 in
+    ///     its
     ///     data cell. The run is counted in both phases of the cells, as the byte boundary is not known.
     /// </summary>
     /// <param name="cells">The cells</param>
@@ -275,7 +279,10 @@ public abstract class HardSectorDecoder : IRecoverableDecoder
         return (byte)check;
     }
 
-    /// <summary>The sum with carry of Micropolis: each byte added to the accumulator and the carry of the last add</summary>
+    /// <summary>
+    ///     The sum with carry of Micropolis: each byte added to the accumulator and the carry of the last
+    ///     add
+    /// </summary>
     /// <param name="bytes">The bytes</param>
     /// <returns>The check</returns>
     protected static byte SumWithCarry(ReadOnlySpan<byte> bytes)

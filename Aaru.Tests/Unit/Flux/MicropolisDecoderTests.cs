@@ -124,7 +124,8 @@ public class MicropolisDecoderTests
         (bool[] cells, uint[] holes) = Track();
 
         TrackRecoveryResult result =
-            TrackRecovery.Recover([HardSectorWriter.Flux(cells, holes, 2000, 1), HardSectorWriter.Flux(cells, holes, 2000, 2),
+            TrackRecovery.Recover([HardSectorWriter.Flux(cells, holes, 2000, 1),
+                                   HardSectorWriter.Flux(cells, holes, 2000, 2),
                                    HardSectorWriter.Flux(cells, holes, 2000, 3)],
                                   [new IbmMfmDecoder(), new IbmFmDecoder(), new MicropolisDecoder()],
                                   new RecoveryOptions());

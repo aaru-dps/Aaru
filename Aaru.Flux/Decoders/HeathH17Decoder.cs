@@ -40,7 +40,8 @@ namespace Aaru.Flux.Decoders;
 ///     Decodes Heathkit H-17 tracks, 10 hard sectors of 256 bytes on 5.25" disks (40 or 80 tracks, one or two sides):
 ///     FM at 300 rpm. A sector has a header, zeros, the sync byte FD, the volume number, the track number, the sector
 ///     number and a check, then, a short distance later, a data field: zeros, FD, 256 bytes and a check. The check is
-///     zero, then each byte after the sync exclusive ORed into it and the result rotated one bit to the left. Layout and
+///     zero, then each byte after the sync exclusive ORed into it and the result rotated one bit to the left. Layout
+///     and
 ///     check from the Heath8080A project's H-17 Disk System description and the H17Disk specification (version 2.0.0,
 ///     Heathkit disk formats archive). The image keeps the data; the volume number the header holds is not kept.
 /// </summary>
@@ -80,7 +81,8 @@ public sealed class HeathH17Decoder : HardSectorDecoder
         bool headerOk = RotateXor(header.AsSpan(1, 3)) == header[4];
 
         long headerEnd = start + 5 * BYTE_CELLS;
-        long sync      = FindSync(cells, headerEnd, Math.Min(limit, headerEnd + MAX_GAP_BYTES * BYTE_CELLS), PreambleBits);
+        long gapEnd    = Math.Min(limit, headerEnd + MAX_GAP_BYTES * BYTE_CELLS);
+        long sync      = FindSync(cells, headerEnd, gapEnd, PreambleBits);
 
         if(sync < 0 || cells.ReadBytes(sync, 1)[0] != SYNC) return null;
 

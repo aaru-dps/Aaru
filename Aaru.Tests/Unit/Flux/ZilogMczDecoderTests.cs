@@ -80,7 +80,8 @@ public class ZilogMczDecoderTests
 
         track.Flags.Should().HaveFlag(FloppyTrackFlags.HardSectored);
         sectors.Select(static s => (int)s.IdSector).Should().Equal(Enumerable.Range(0, 32));
-        sectors.Should().OnlyContain(static s => s.IdCylinder == TRACK && s.Length == 132 && s.Status == SectorStatus.Dumped);
+        sectors.Should()
+               .OnlyContain(static s => s.IdCylinder == TRACK && s.Length == 132 && s.Status == SectorStatus.Dumped);
 
         for(int s = 0; s < 32; s++) data.AsSpan((int)sectors[s].Offset, 132).ToArray().Should().Equal(Data(s));
     }

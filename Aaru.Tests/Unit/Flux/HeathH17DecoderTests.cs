@@ -114,7 +114,8 @@ public class HeathH17DecoderTests
         (bool[] cells, uint[] holes) = Track();
 
         TrackRecoveryResult result =
-            TrackRecovery.Recover([HardSectorWriter.Flux(cells, holes, 4000, 1), HardSectorWriter.Flux(cells, holes, 4000, 2),
+            TrackRecovery.Recover([HardSectorWriter.Flux(cells, holes, 4000, 1),
+                                   HardSectorWriter.Flux(cells, holes, 4000, 2),
                                    HardSectorWriter.Flux(cells, holes, 4000, 3)],
                                   [new IbmMfmDecoder(), new IbmFmDecoder(), new HeathH17Decoder()],
                                   new RecoveryOptions());

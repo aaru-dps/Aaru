@@ -311,7 +311,8 @@ public static class TrackRecovery
         if(previous?.Decoder != null && previous.CellTime > 0 && decoders.Contains(previous.Decoder))
         {
             CellStream         stream = Pll.Recover(revolutions[0], previous.CellTime);
-            RecoverableField[] found  = previous.Decoder.Fields(stream.Bits, stream.Length, stream.Available, stream.SectorHoles);
+            RecoverableField[] found = previous.Decoder.Fields(stream.Bits, stream.Length, stream.Available,
+                                                               stream.SectorHoles);
 
             if(found.Length > 0 && found.Length >= expectedFields && found.All(static f => f.Valid))
             {
@@ -331,7 +332,8 @@ public static class TrackRecovery
                 foreach(Revolution revolution in revolutions.Take(2))
                 {
                     CellStream         stream = Pll.Recover(revolution, hypothesis.CellTime);
-                    RecoverableField[] found  = candidate.Fields(stream.Bits, stream.Length, stream.Available, stream.SectorHoles);
+                    RecoverableField[] found = candidate.Fields(stream.Bits, stream.Length, stream.Available,
+                                                                stream.SectorHoles);
 
                     score += found.Count(static f => f.Valid) * 1000L + found.Length;
                     marks += found.Length;

@@ -111,7 +111,8 @@ internal sealed class HardSectorWriter(bool mfm)
             write(writer, s);
             writer.PadTo(sectorCells - 1);
 
-            for(int i = 0; i < writer.Cells.Count && i < sectorCells - 4; i++) cells[(hole + i) % cells.Length] = writer.Cells[i];
+            for(int i = 0; i < writer.Cells.Count && i < sectorCells - 4; i++)
+                cells[(hole + i) % cells.Length] = writer.Cells[i];
         }
 
         return (cells, holes.OrderBy(static h => h).ToArray());

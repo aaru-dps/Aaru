@@ -138,7 +138,8 @@ public static class FluxTrack
     /// <param name="indexResolution">Duration of a tick of the index stream, in picoseconds</param>
     /// <param name="indexTicks">Index stream: ticks between consecutive index pulses, the first from the capture start</param>
     /// <param name="holesPerRevolution">
-    ///     Index pulses each revolution has: 1 for soft-sectored media; for hard-sectored media the track's index pulse is
+    ///     Index pulses each revolution has: 1 for soft-sectored media; for hard-sectored media the track's index
+    ///     pulse is
     ///     taken as the one after the shortest gap, the index hole that sits between two sector holes. 0, the default,
     ///     tells them from the spacing of the pulses (see <see cref="HolesPerRevolution" />)
     /// </param>
@@ -315,13 +316,16 @@ public static class FluxTrack
 
     /// <summary>
     ///     Tells hard-sectored media from the spacing of the index pulses. The index hole of such a disk sits half way
-    ///     between two sector holes, so the pulse that has a short gap, about half a sector, on both sides is the index,
-    ///     and the pulses between two of them are the holes of one revolution. Soft-sectored media, and captures where the
+    ///     between two sector holes, so the pulse that has a short gap, about half a sector, on both sides is the
+    ///     index,
+    ///     and the pulses between two of them are the holes of one revolution. Soft-sectored media, and captures where
+    ///     the
     ///     pattern does not repeat, are one pulse per revolution.
     /// </summary>
     /// <param name="pulses">Times of the index pulses</param>
     /// <returns>
-    ///     The pulses each revolution has, the index hole and the sector holes (1 if soft-sectored), and the position of
+    ///     The pulses each revolution has, the index hole and the sector holes (1 if soft-sectored), and the position
+    ///     of
     ///     the first index hole
     /// </returns>
     public static (int pulsesPerRevolution, int first) HardSectored(double[] pulses)
@@ -369,13 +373,16 @@ public static class FluxTrack
     }
 
     /// <summary>
-    ///     Tells a hard-sectored capture of less than two revolutions, with a single index hole in it, from the spacing of
-    ///     its pulses: the sector holes are one gap apart, and the revolution is the number of gaps that makes 300 or 360
+    ///     Tells a hard-sectored capture of less than two revolutions, with a single index hole in it, from the
+    ///     spacing of
+    ///     its pulses: the sector holes are one gap apart, and the revolution is the number of gaps that makes 300 or
+    ///     360
     ///     rpm, if only one number does
     /// </summary>
     /// <param name="pulses">Times of the index pulses</param>
     /// <returns>
-    ///     The pulses each revolution has, the position of the index hole and the gap between two sector holes; 1, 0 and 0
+    ///     The pulses each revolution has, the position of the index hole and the gap between two sector holes; 1, 0
+    ///     and 0
     ///     if it is not one
     /// </returns>
     static (int pulsesPerRevolution, int first, double sector) PartialHardSectored(double[] pulses)
@@ -458,7 +465,8 @@ public static class FluxTrack
                 continue;
             }
 
-            // After the index hole the sector holes are half a sector, then a sector apart, the next index hole the last
+            // After the index hole the sector holes are half a sector, then a sector apart, the next index hole the
+            // last
             // sector's end; before it, the same mirrored
             double offset = r switch
             {
@@ -480,13 +488,19 @@ public static class FluxTrack
     /// <summary>Rotations a hard-sectored drive spins at, in nanoseconds: 300 and 360 rpm</summary>
     static readonly double[] TURNS = [200e6, 166.667e6];
 
-    /// <summary>Most the length of the gaps of a revolution may differ from the shortest number of them making a turn</summary>
+    /// <summary>
+    ///     Most the length of the gaps of a revolution may differ from the shortest number of them making a
+    ///     turn
+    /// </summary>
     const double TURN_TOLERANCE = 0.01;
 
     /// <summary>Most a gap between sector holes may be from the usual one, as a fraction of it</summary>
     const double SECTOR_GAP_TOLERANCE = 0.08;
 
-    /// <summary>Shortest gap, as a fraction of the usual one, of the two a hard-sectored disk's index hole has</summary>
+    /// <summary>
+    ///     Shortest gap, as a fraction of the usual one, of the two a hard-sectored disk's index hole
+    ///     has
+    /// </summary>
     const double HALF_GAP_MIN = 0.35;
 
     /// <summary>Longest gap, as a fraction of the usual one, of the two a hard-sectored disk's index hole has</summary>

@@ -726,7 +726,8 @@ public sealed partial class Decode
                 break;
             }
 
-            decoded.Add(new Decoded(info.Head, info.Track, info.SubTrack, floppy, info, bits, weak, null, null, indexOffsets));
+            decoded.Add(new Decoded(info.Head, info.Track, info.SubTrack, floppy, info, bits, weak, null, null,
+                                    indexOffsets));
             RaiseTrackDecoded(decoded[^1]);
         }
 
@@ -891,7 +892,8 @@ public sealed partial class Decode
             UpdateProgress?.Invoke(string.Format(UI.Converting_track_0_of_head_1, track.Track, track.Head), i + 1,
                                    tracks.Count);
 
-            ErrorNumber errno = output.WriteBitstream(info, track.Bits, track.IndexOffsets ?? [0], track.WeakMask, null, track.Sources, null);
+            ErrorNumber errno = output.WriteBitstream(info, track.Bits, track.IndexOffsets ?? [0], track.WeakMask, null,
+                                                      track.Sources, null);
 
             if(errno == ErrorNumber.NoError) continue;
 

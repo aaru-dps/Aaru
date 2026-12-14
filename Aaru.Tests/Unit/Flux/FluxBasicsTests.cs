@@ -182,7 +182,10 @@ public class FluxBasicsTests
         revolutions.Should().OnlyContain(static r => !r.IndexEstimated);
     }
 
-    /// <summary>Index pulses of a hard-sectored disk: sector holes every sector, the index hole half way between two</summary>
+    /// <summary>
+    ///     Index pulses of a hard-sectored disk: sector holes every sector, the index hole half way between
+    ///     two
+    /// </summary>
     /// <param name="sectors">Sector holes of a revolution</param>
     /// <param name="turns">Revolutions</param>
     /// <param name="sector">Ticks between two sector holes</param>

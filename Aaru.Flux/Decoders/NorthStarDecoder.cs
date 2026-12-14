@@ -40,7 +40,8 @@ namespace Aaru.Flux.Decoders;
 /// <summary>
 ///     Decodes North Star MICRO-DISK tracks, 10 hard sectors of 5.25" disks. The sector has no address field: its
 ///     number is its place after the index hole. It holds zeros (16 bytes in single density, 32 in double density), the
-///     sync byte FB (twice in double density), 256 bytes of data in single density or 512 in double density, and a check
+///     sync byte FB (twice in double density), 256 bytes of data in single density or 512 in double density, and a
+///     check
 ///     character: zero, each data byte exclusive ORed into it and the result rotated one bit to the left. Layout and
 ///     check from the North Star MICRO-DISK System MDS-A-D manual (1978), "Disk controller data format".
 /// </summary>
