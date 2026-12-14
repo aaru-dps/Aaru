@@ -2190,6 +2190,12 @@
     <data name="FluxEngine_cannot_store_sub_track_0_of_track_1_head_2" xml:space="preserve">
     <value>FluxEngine flux files cannot store sub-track {0} of track {1}, head {2}</value>
   </data>
+    <data name="Catweasel_Name" xml:space="preserve">
+    <value>Catweasel</value>
+  </data>
+    <data name="Catweasel_file_is_truncated" xml:space="preserve">
+    <value>The Catweasel flux file is truncated</value>
+  </data>
     <data name="Track_title_0" xml:space="preserve">
     <value>Track title = {0}</value>
   </data>

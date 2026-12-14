@@ -4365,6 +4365,18 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string Catweasel_Name {
+            get {
+                return ResourceManager.GetString("Catweasel_Name", resourceCulture);
+            }
+        }
+
+        internal static string Catweasel_file_is_truncated {
+            get {
+                return ResourceManager.GetString("Catweasel_file_is_truncated", resourceCulture);
+            }
+        }
+
         internal static string Track_title_0 {
             get {
                 return ResourceManager.GetString("Track_title_0", resourceCulture);

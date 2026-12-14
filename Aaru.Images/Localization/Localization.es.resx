@@ -731,6 +731,12 @@
     <data name="FluxEngine_cannot_store_sub_track_0_of_track_1_head_2" xml:space="preserve">
     <value>Los ficheros de flujo FluxEngine no pueden guardar la subpista {0} de la pista {1}, cabeza {2}</value>
   </data>
+    <data name="Catweasel_Name" xml:space="preserve">
+    <value>Catweasel</value>
+  </data>
+    <data name="Catweasel_file_is_truncated" xml:space="preserve">
+    <value>El fichero de flujo Catweasel está truncado</value>
+  </data>
     <data name="Disc_At_Once_entry_0" xml:space="preserve">
     <value>Entrada Disc-At-Once {0}</value>
   </data>
