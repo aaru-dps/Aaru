@@ -734,6 +734,18 @@ public sealed class FloppyLayout
         return true;
     }
 
+    /// <summary>Whether two mappings covering a track in common cover a head and sector ID in common</summary>
+    static bool IdsOverlap(FloppyMapping m, FloppyMapping o, IReadOnlyDictionary<byte, ushort[]> skewTables)
+    {
+        if(m.FirstHead > o.LastHead || o.FirstHead > m.LastHead) return false;
+
+        // The sector IDs a mapping spans: its skew table's entries, gaps included
+        int idsM = IdSpan(m, skewTables);
+        int idsO = IdSpan(o, skewTables);
+
+        return m.FirstSectorId <= o.FirstSectorId + idsO - 1 && o.FirstSectorId <= m.FirstSectorId + idsM - 1;
+    }
+
     /// <summary>
     ///     Whether two mappings cover a physical track in common: double stepped ones every other track only
     /// </summary>
@@ -803,16 +815,7 @@ public sealed class FloppyLayout
             {
                 FloppyMapping o = mappings[j];
 
-                // The sector IDs a mapping spans: its skew table's entries, gaps included
-                int idsM = IdSpan(m, skewTables);
-                int idsO = IdSpan(o, skewTables);
-
-                if(TracksOverlap(m, o)                         &&
-                   m.FirstHead     <= o.LastHead               &&
-                   o.FirstHead     <= m.LastHead               &&
-                   m.FirstSectorId <= o.FirstSectorId + idsO - 1 &&
-                   o.FirstSectorId <= m.FirstSectorId + idsM - 1)
-                    return false;
+                if(TracksOverlap(m, o) && IdsOverlap(m, o, skewTables)) return false;
             }
         }
 
