@@ -4317,12 +4317,6 @@ namespace Aaru.Images {
             }
         }
 
-        internal static string Flux_decoding_is_not_yet_implemented {
-            get {
-                return ResourceManager.GetString("Flux_decoding_is_not_yet_implemented", resourceCulture);
-            }
-        }
-
         internal static string DiscJuggler_Name {
             get {
                 return ResourceManager.GetString("DiscJuggler_Name", resourceCulture);

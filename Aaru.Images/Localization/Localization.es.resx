@@ -947,9 +947,6 @@
     <data name="KryoFlux_track_0_head_1_2" xml:space="preserve">
         <value>KryoFlux pista {0} cabeza {1}: {2}</value>
     </data>
-    <data name="Flux_decoding_is_not_yet_implemented" xml:space="preserve">
-    <value>La descodificación de flujos todavía no está implementada.</value>
-  </data>
     <data name="Found_0_compact_disc_indexes_at_position_1" xml:space="preserve">
     <value>Encontrados {0} índices de disco compacto en la posición {1}</value>
   </data>

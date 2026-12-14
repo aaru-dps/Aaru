@@ -2166,9 +2166,6 @@
     <data name="KryoFlux_track_0_head_1_2" xml:space="preserve">
         <value>KryoFlux piste {0} tête {1} : {2}</value>
     </data>
-    <data name="Flux_decoding_is_not_yet_implemented" xml:space="preserve">
-    <value>Le décodage de flux n'est pas encore implémenté.</value>
-  </data>
     <data name="DiscJuggler_Name" xml:space="preserve">
     <value>DiscJuggler</value>
   </data>
