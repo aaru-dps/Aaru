@@ -13908,6 +13908,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Waiting_for_KryoFlux_board_reset_WithMarkup {
+            get {
+                return ResourceManager.GetString("Waiting_for_KryoFlux_board_reset_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Maat_copy_in_Aaru_is_damaged_WithMarkup {
             get {
                 return ResourceManager.GetString("Maat_copy_in_Aaru_is_damaged_WithMarkup", resourceCulture);

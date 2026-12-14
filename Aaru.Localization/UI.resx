@@ -7037,6 +7037,9 @@ Do you want to continue?</value>
     <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Loading Ma'at into the KryoFlux board...[/]</value>
     </data>
+    <data name="Waiting_for_KryoFlux_board_reset_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Waiting for the board to be reset...[/]</value>
+    </data>
     <data name="Maat_copy_in_Aaru_is_damaged_WithMarkup" xml:space="preserve">
         <value>[red]The copy of Ma'at inside Aaru is damaged: reinstall Aaru.[/]</value>
     </data>

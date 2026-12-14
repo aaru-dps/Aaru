@@ -81,7 +81,7 @@ static class KryoFluxBoard
 
             Core.Spectre.ProgressSingleSpinner(ctx =>
             {
-                ctx.AddTask(UI.KryoFlux_runs_official_firmware_press_RESET_WithMarkup).IsIndeterminate();
+                ctx.AddTask(UI.Waiting_for_KryoFlux_board_reset_WithMarkup).IsIndeterminate();
                 reset = Boards.WaitFor(board.UsbPort, BoardState.BootRom, RESET_TIMEOUT);
             });
 

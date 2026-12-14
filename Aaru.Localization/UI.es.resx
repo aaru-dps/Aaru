@@ -6950,6 +6950,9 @@ Probadores:
     <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Cargando Ma'at en la placa KryoFlux...[/]</value>
     </data>
+    <data name="Waiting_for_KryoFlux_board_reset_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Esperando a que se reinicie la placa...[/]</value>
+    </data>
     <data name="Maat_copy_in_Aaru_is_damaged_WithMarkup" xml:space="preserve">
         <value>[red]La copia de Ma'at dentro de Aaru está dañada: reinstale Aaru.[/]</value>
     </data>

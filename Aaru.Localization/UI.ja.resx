@@ -7027,6 +7027,9 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
         <value>[slateblue1]KryoFlux ボードに Ma'at を読み込んでいます...[/]</value>
     </data>
+    <data name="Waiting_for_KryoFlux_board_reset_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ボードのリセットを待っています...[/]</value>
+    </data>
     <data name="Maat_copy_in_Aaru_is_damaged_WithMarkup" xml:space="preserve">
         <value>[red]Aaru に含まれる Ma'at のコピーが破損しています。Aaru を再インストールしてください。[/]</value>
     </data>

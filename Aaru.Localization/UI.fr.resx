@@ -7037,6 +7037,9 @@ Voulez-vous continuer ?</value>
     <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Chargement de Ma'at dans la carte KryoFlux...[/]</value>
     </data>
+    <data name="Waiting_for_KryoFlux_board_reset_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]En attente de la réinitialisation de la carte...[/]</value>
+    </data>
     <data name="Maat_copy_in_Aaru_is_damaged_WithMarkup" xml:space="preserve">
         <value>[red]La copie de Ma'at incluse dans Aaru est endommagée : réinstallez Aaru.[/]</value>
     </data>

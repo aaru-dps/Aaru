@@ -7035,6 +7035,9 @@ Möchten Sie fortfahren?</value>
     <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Ma'at wird in die KryoFlux-Platine geladen...[/]</value>
     </data>
+    <data name="Waiting_for_KryoFlux_board_reset_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Warten, bis die Platine zurückgesetzt wird...[/]</value>
+    </data>
     <data name="Maat_copy_in_Aaru_is_damaged_WithMarkup" xml:space="preserve">
         <value>[red]Die in Aaru enthaltene Kopie von Ma'at ist beschädigt: Installieren Sie Aaru neu.[/]</value>
     </data>
