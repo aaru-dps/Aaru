@@ -3690,4 +3690,19 @@
   <data name="CTRaw_Name" xml:space="preserve">
     <value>SPS CT Raw</value>
   </data>
+  <data name="MFI_Name" xml:space="preserve">
+    <value>Imagen de disquete de MAME (MFI)</value>
+  </data>
+  <data name="MFI_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI no puede almacenar la pista {0} cabeza {1} subpista {2}: tiene como mucho 84 pistas, dos cabezas y cuartos de pista</value>
+  </data>
+  <data name="MFI_stores_one_turn_per_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI almacena una vuelta por pista; no se guarda otra captura de la pista {0} cabeza {1} subpista {2}</value>
+  </data>
+  <data name="MFI_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>La resolución del flujo no puede ser cero</value>
+  </data>
+  <data name="MFI_needs_a_whole_turn_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI necesita una vuelta completa entre pulsos de índice; la captura de la pista {0} cabeza {1} subpista {2} no la tiene</value>
+  </data>
 </root>

@@ -3712,4 +3712,19 @@
   <data name="CTRaw_Name" xml:space="preserve">
     <value>SPS CT Raw</value>
   </data>
+  <data name="MFI_Name" xml:space="preserve">
+    <value>MAME フロッピーイメージ (MFI)</value>
+  </data>
+  <data name="MFI_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI はトラック {0} ヘッド {1} サブトラック {2} を保存できません: 最大 84 トラック、2 ヘッド、1/4 トラックまでです</value>
+  </data>
+  <data name="MFI_stores_one_turn_per_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI はトラックごとに 1 回転を保存します。トラック {0} ヘッド {1} サブトラック {2} の別のキャプチャは保持されません</value>
+  </data>
+  <data name="MFI_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>フラックスの分解能は 0 にできません</value>
+  </data>
+  <data name="MFI_needs_a_whole_turn_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI にはインデックスパルス間の 1 回転全体が必要ですが、トラック {0} ヘッド {1} サブトラック {2} のキャプチャにはありません</value>
+  </data>
 </root>

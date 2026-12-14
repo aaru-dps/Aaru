@@ -3712,4 +3712,19 @@
   <data name="CTRaw_Name" xml:space="preserve">
     <value>SPS CT Raw</value>
   </data>
+  <data name="MFI_Name" xml:space="preserve">
+    <value>MAME-Diskettenabbild (MFI)</value>
+  </data>
+  <data name="MFI_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI kann Spur {0} Kopf {1} Unterspur {2} nicht speichern: es hat höchstens 84 Spuren, zwei Köpfe und Viertelspuren</value>
+  </data>
+  <data name="MFI_stores_one_turn_per_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI speichert eine Umdrehung pro Spur; eine weitere Aufnahme von Spur {0} Kopf {1} Unterspur {2} wird nicht behalten</value>
+  </data>
+  <data name="MFI_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>Die Auflösung des Flusses darf nicht null sein</value>
+  </data>
+  <data name="MFI_needs_a_whole_turn_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI benötigt eine ganze Umdrehung zwischen Indeximpulsen; die Aufnahme von Spur {0} Kopf {1} Unterspur {2} hat keine</value>
+  </data>
 </root>

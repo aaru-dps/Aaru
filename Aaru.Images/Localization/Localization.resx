@@ -3712,4 +3712,19 @@
   <data name="CTRaw_Name" xml:space="preserve">
     <value>SPS CT Raw</value>
   </data>
+  <data name="MFI_Name" xml:space="preserve">
+    <value>MAME floppy image (MFI)</value>
+  </data>
+  <data name="MFI_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI cannot store track {0} head {1} sub-track {2}: it has at most 84 tracks, two heads and quarter tracks</value>
+  </data>
+  <data name="MFI_stores_one_turn_per_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI stores one turn per track; another capture of track {0} head {1} sub-track {2} is not kept</value>
+  </data>
+  <data name="MFI_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>The resolution of the flux cannot be zero</value>
+  </data>
+  <data name="MFI_needs_a_whole_turn_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI needs a whole turn between index pulses; the capture of track {0} head {1} sub-track {2} has none</value>
+  </data>
 </root>

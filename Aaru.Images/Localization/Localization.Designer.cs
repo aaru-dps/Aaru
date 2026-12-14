@@ -7440,5 +7440,30 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("CTRaw_Name", resourceCulture);
             }
         }
+        internal static string MFI_Name {
+            get {
+                return ResourceManager.GetString("MFI_Name", resourceCulture);
+            }
+        }
+        internal static string MFI_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("MFI_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+        internal static string MFI_stores_one_turn_per_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("MFI_stores_one_turn_per_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+        internal static string MFI_flux_resolution_cannot_be_zero {
+            get {
+                return ResourceManager.GetString("MFI_flux_resolution_cannot_be_zero", resourceCulture);
+            }
+        }
+        internal static string MFI_needs_a_whole_turn_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("MFI_needs_a_whole_turn_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
     }
 }
