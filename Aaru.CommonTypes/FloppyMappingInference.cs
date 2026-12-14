@@ -94,6 +94,14 @@ public static class FloppyMappingInference
         var tables = new Dictionary<byte, ushort[]>();
         skewTables = tables;
 
+        // Formats whose logical disk is not one sector per address, known by their boot sector
+        if(FloppyKnownFormats.TryInfer(tracks, out FloppyMapping[] known, out Dictionary<byte, FloppyPiece[]> pieces))
+        {
+            pieceTables = pieces;
+
+            return known;
+        }
+
         pieceTables = new Dictionary<byte, FloppyPiece[]>();
 
         int offset = CylinderOffset(tracks);
