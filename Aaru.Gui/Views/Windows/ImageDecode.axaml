@@ -1,0 +1,275 @@
+<!--
+// /***************************************************************************
+// Aaru Data Preservation Suite
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+// Filename       : ImageDecode.axaml
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : GUI windows.
+//
+// ‐‐[ Description ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     Window that decodes the flux captures and bitstreams of an image.
+//
+// ‐‐[ License ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     This program is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU General public License as
+//     published by the Free Software Foundation, either version 3 of the
+//     License, or (at your option) any later version.
+//
+//     This program is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU General public License for more details.
+//
+//     You should have received a copy of the GNU General public License
+//     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+// Copyright © 2011‐2026 Natalia Portillo
+// ****************************************************************************/
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:windows="clr-namespace:Aaru.Gui.ViewModels.Windows"
+        xmlns:models="clr-namespace:Aaru.Gui.Models"
+        xmlns:localization="clr-namespace:Aaru.Localization;assembly=Aaru.Localization"
+        xmlns:gui="clr-namespace:Aaru.Gui.Localization"
+        xmlns:controls="clr-namespace:Aaru.Gui.Controls"
+        Width="1100"
+        Height="800"
+        MinWidth="800"
+        MinHeight="560"
+        x:Class="Aaru.Gui.Views.Windows.ImageDecode"
+        Icon="/Assets/aaru.png"
+        x:DataType="windows:ImageDecodeViewModel"
+        Title="{x:Static gui:GUIDecode.Title_Decode_image}">
+    <Grid RowDefinitions="*,Auto"
+          ColumnDefinitions="*,*"
+          Margin="12"
+          RowSpacing="8"
+          ColumnSpacing="12">
+        <ScrollViewer Grid.Row="0"
+                      Grid.Column="0"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="8"
+                        Margin="0,0,12,0"
+                        IsEnabled="{Binding OptionsEnabled, Mode=OneWay}">
+                <TextBlock Text="{x:Static gui:GUIDecode.Label_Input_image}"
+                           FontWeight="Bold" />
+                <TextBlock Text="{Binding SourceText, Mode=OneWay}"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="{x:Static gui:GUIDecode.GroupHeader_Write}"
+                           FontWeight="Bold"
+                           Margin="0,8,0,0" />
+                <StackPanel>
+                    <CheckBox IsEnabled="{Binding BitstreamsEnabled, Mode=OneWay}"
+                              IsChecked="{Binding BitstreamsChecked, Mode=TwoWay}"
+                              Content="{x:Static localization:UI.Decode_bitstreams_help}" />
+                    <TextBlock Text="{Binding BitstreamsReason, Mode=OneWay}"
+                               IsVisible="{Binding BitstreamsReason, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                               Foreground="Gray"
+                               TextWrapping="Wrap"
+                               Margin="28,0,0,0" />
+                </StackPanel>
+                <StackPanel>
+                    <CheckBox IsEnabled="{Binding SectorsEnabled, Mode=OneWay}"
+                              IsChecked="{Binding SectorsChecked, Mode=TwoWay}"
+                              Content="{x:Static localization:UI.Decode_sectors_help}" />
+                    <TextBlock Text="{Binding SectorsReason, Mode=OneWay}"
+                               IsVisible="{Binding SectorsReason, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                               Foreground="Gray"
+                               TextWrapping="Wrap"
+                               Margin="28,0,0,0" />
+                </StackPanel>
+                <StackPanel>
+                    <CheckBox IsEnabled="{Binding KeepFluxEnabled, Mode=OneWay}"
+                              IsChecked="{Binding KeepFluxChecked, Mode=TwoWay}"
+                              Content="{x:Static localization:UI.Decode_keep_flux_help}" />
+                    <TextBlock Text="{Binding KeepFluxReason, Mode=OneWay}"
+                               IsVisible="{Binding KeepFluxReason, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                               Foreground="Gray"
+                               TextWrapping="Wrap"
+                               Margin="28,0,0,0" />
+                </StackPanel>
+                <StackPanel>
+                    <CheckBox IsEnabled="{Binding KeepBitstreamEnabled, Mode=OneWay}"
+                              IsChecked="{Binding KeepBitstreamChecked, Mode=TwoWay}"
+                              Content="{x:Static localization:UI.Decode_keep_bitstream_help}" />
+                    <TextBlock Text="{Binding KeepBitstreamReason, Mode=OneWay}"
+                               IsVisible="{Binding KeepBitstreamReason, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                               Foreground="Gray"
+                               TextWrapping="Wrap"
+                               Margin="28,0,0,0" />
+                </StackPanel>
+                <TextBlock Text="{x:Static gui:GUIDecode.GroupHeader_Output}"
+                           FontWeight="Bold"
+                           Margin="0,8,0,0" />
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      RowSpacing="8"
+                      ColumnSpacing="8">
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="0"
+                               VerticalAlignment="Center"
+                               Text="{x:Static gui:GUIDecode.Label_Format}" />
+                    <ComboBox Grid.Row="0"
+                              Grid.Column="1"
+                              HorizontalAlignment="Stretch"
+                              ItemsSource="{Binding PluginsList, Mode=OneWay}"
+                              SelectedItem="{Binding SelectedPlugin, Mode=TwoWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:ImagePluginModel">
+                                <TextBlock Text="{Binding Name, Mode=OneWay}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Grid.Row="1"
+                               Grid.Column="0"
+                               VerticalAlignment="Center"
+                               Text="{x:Static gui:GUIDecode.Label_Output_image}" />
+                    <Grid Grid.Row="1"
+                          Grid.Column="1"
+                          ColumnDefinitions="*,Auto"
+                          ColumnSpacing="8">
+                        <TextBox Grid.Column="0"
+                                 Text="{Binding DestinationText, Mode=TwoWay}" />
+                        <Button Grid.Column="1"
+                                Command="{Binding DestinationCommand, Mode=OneWay}"
+                                Content="{x:Static localization:UI.ButtonLabel_Choose}" />
+                    </Grid>
+                </Grid>
+                <TextBlock Text="{x:Static gui:GUIDecode.Label_Output_options}"
+                           TextWrapping="Wrap" />
+                <TextBox Text="{Binding OutputOptionsText, Mode=TwoWay}" />
+                <ScrollViewer MaxHeight="120"
+                              HorizontalScrollBarVisibility="Disabled"
+                              VerticalScrollBarVisibility="Auto"
+                              IsVisible="{Binding SupportedOptionsVisible, Mode=OneWay}">
+                    <TextBlock Text="{Binding SupportedOptionsText, Mode=OneWay}"
+                               Foreground="Gray"
+                               TextWrapping="Wrap" />
+                </ScrollViewer>
+                <TextBlock Text="{x:Static gui:GUIDecode.GroupHeader_Drive}"
+                           FontWeight="Bold"
+                           Margin="0,8,0,0" />
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto"
+                      RowSpacing="8"
+                      ColumnSpacing="8">
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="0"
+                               VerticalAlignment="Center"
+                               Text="{x:Static gui:GUIDecode.Label_Drive_manufacturer}" />
+                    <TextBox Grid.Row="0"
+                             Grid.Column="1"
+                             Text="{Binding DriveManufacturerText, Mode=TwoWay}" />
+                    <TextBlock Grid.Row="1"
+                               Grid.Column="0"
+                               VerticalAlignment="Center"
+                               Text="{x:Static gui:GUIDecode.Label_Drive_model}" />
+                    <TextBox Grid.Row="1"
+                             Grid.Column="1"
+                             Text="{Binding DriveModelText, Mode=TwoWay}" />
+                    <TextBlock Grid.Row="2"
+                               Grid.Column="0"
+                               VerticalAlignment="Center"
+                               Text="{x:Static gui:GUIDecode.Label_Drive_serial_number}" />
+                    <TextBox Grid.Row="2"
+                             Grid.Column="1"
+                             Text="{Binding DriveSerialNumberText, Mode=TwoWay}" />
+                    <TextBlock Grid.Row="3"
+                               Grid.Column="0"
+                               VerticalAlignment="Center"
+                               Text="{x:Static gui:GUIDecode.Label_Drive_type}" />
+                    <ComboBox Grid.Row="3"
+                              Grid.Column="1"
+                              HorizontalAlignment="Stretch"
+                              ItemsSource="{Binding DriveTypes, Mode=OneWay}"
+                              SelectedItem="{Binding SelectedDriveType, Mode=TwoWay}" />
+                </Grid>
+                <TextBlock Text="{x:Static gui:GUIDecode.GroupHeader_Recovery}"
+                           FontWeight="Bold"
+                           Margin="0,8,0,0" />
+                <CheckBox IsChecked="{Binding ReconstructChecked, Mode=TwoWay}"
+                          Content="{x:Static gui:GUIDecode.Label_Reconstruct_all}" />
+                <StackPanel Margin="0,0,0,0">
+                    <CheckBox IsChecked="{Binding VotingChecked, Mode=TwoWay}"
+                              Content="{x:Static localization:UI.Decode_voting_help}" />
+                    <CheckBox IsChecked="{Binding SpliceChecked, Mode=TwoWay}"
+                              Content="{x:Static localization:UI.Decode_splice_help}" />
+                    <CheckBox IsChecked="{Binding RepairChecked, Mode=TwoWay}"
+                              Content="{x:Static localization:UI.Decode_repair_help}" />
+                    <CheckBox IsEnabled="{Binding RepairWeakChecksEnabled, Mode=OneWay}"
+                              IsChecked="{Binding RepairWeakChecksChecked, Mode=TwoWay}"
+                              Margin="28,0,0,0"
+                              Content="{x:Static localization:UI.Decode_repair_weak_checks_help}" />
+                    <CheckBox IsChecked="{Binding SequenceDetectionChecked, Mode=TwoWay}"
+                              Content="{x:Static gui:GUIDecode.Label_Sequence_detection}" />
+                    <TextBlock Text="{x:Static gui:GUIDecode.Label_Sequence_detection_help}"
+                               Foreground="Gray"
+                               TextWrapping="Wrap"
+                               Margin="28,0,0,0" />
+                </StackPanel>
+                <TextBlock Text="{x:Static gui:GUIDecode.Label_Risk_threshold}"
+                           TextWrapping="Wrap" />
+                <TextBox Text="{Binding RiskThresholdText, Mode=TwoWay}" />
+                <TextBlock Text="{x:Static localization:UI.Decode_risk_threshold_help}"
+                           Foreground="Gray"
+                           TextWrapping="Wrap" />
+                <controls:SpectreTextBlock Text="{Binding RiskWarningText, Mode=OneWay}"
+                                           IsVisible="{Binding RiskWarningVisible, Mode=OneWay}"
+                                           TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+        <Grid Grid.Row="0"
+              Grid.Column="1"
+              RowDefinitions="*,Auto,*">
+            <Border x:Name="DiscViewPanel"
+                    Grid.Row="0"
+                    BorderThickness="1"
+                    BorderBrush="Gray"
+                    CornerRadius="4" />
+            <StackPanel Grid.Row="1"
+                        Spacing="4"
+                        Margin="0,8,0,8"
+                        IsVisible="{Binding ProgressVisible, Mode=OneWay}">
+                <TextBlock Text="{Binding ProgressText, Mode=OneWay}" />
+                <ProgressBar Minimum="0"
+                             Maximum="{Binding ProgressMaxValue, Mode=OneWay}"
+                             Value="{Binding ProgressValue, Mode=OneWay}" />
+            </StackPanel>
+            <ScrollViewer Grid.Row="2"
+                          HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto">
+                <controls:SpectreTextBlock Text="{Binding Log, Mode=OneWay}"
+                                           TextWrapping="Wrap" />
+            </ScrollViewer>
+        </Grid>
+        <Grid Grid.Row="1"
+              Grid.Column="0"
+              Grid.ColumnSpan="2"
+              ColumnDefinitions="*,Auto,Auto,Auto"
+              ColumnSpacing="8">
+            <TextBlock Grid.Column="0"
+                       VerticalAlignment="Center"
+                       Foreground="OrangeRed"
+                       TextWrapping="Wrap"
+                       Text="{Binding ValidationText, Mode=OneWay}" />
+            <Button Grid.Column="1"
+                    IsEnabled="{Binding StartEnabled, Mode=OneWay}"
+                    Command="{Binding StartCommand, Mode=OneWay}"
+                    Content="{x:Static localization:UI.ButtonLabel_Start}" />
+            <Button Grid.Column="2"
+                    IsEnabled="{Binding StopEnabled, Mode=OneWay}"
+                    Command="{Binding StopCommand, Mode=OneWay}"
+                    Content="{x:Static localization:UI.ButtonLabel_Stop}" />
+            <Button Grid.Column="3"
+                    Command="{Binding CloseCommand, Mode=OneWay}"
+                    Content="{x:Static localization:UI.ButtonLabel_Close}" />
+        </Grid>
+    </Grid>
+</Window>
