@@ -1,0 +1,482 @@
+<!--
+// /***************************************************************************
+// Aaru Data Preservation Suite
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+// Filename       : FloppyDump.axaml
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : GUI windows.
+//
+// ‐‐[ Description ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     Floppy dumping window.
+//
+// ‐‐[ License ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     This program is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU General public License as
+//     published by the Free Software Foundation, either version 3 of the
+//     License, or (at your option) any later version.
+//
+//     This program is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU General public License for more details.
+//
+//     You should have received a copy of the GNU General public License
+//     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:windows="clr-namespace:Aaru.Gui.ViewModels.Windows"
+        xmlns:localization="clr-namespace:Aaru.Localization;assembly=Aaru.Localization"
+        xmlns:gui="clr-namespace:Aaru.Gui.Localization"
+        xmlns:controls="clr-namespace:Aaru.Gui.Controls"
+        mc:Ignorable="d"
+        d:DesignWidth="900"
+        d:DesignHeight="650"
+        Width="900"
+        Height="680"
+        x:Class="Aaru.Gui.Views.Windows.FloppyDump"
+        Icon="/Assets/aaru.png"
+        x:DataType="windows:FloppyDumpViewModel"
+        Title="{Binding Title, Mode=OneWay}">
+    <Grid Margin="12"
+          RowSpacing="8"
+          RowDefinitions="Auto, *, Auto">
+        <ScrollViewer Grid.Row="0"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto"
+                      IsVisible="{Binding OptionsVisible, Mode=OneWay}">
+            <TabControl>
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="{x:Static gui:GUIFloppyDump.Tab_Image}" />
+                </TabItem.Header>
+                <StackPanel Orientation="Vertical"
+                            Margin="8"
+                            Spacing="8">
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static localization:UI.Output_format}"
+                                   VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding PluginsList, Mode=OneWay}"
+                                  SelectedItem="{Binding SelectedPlugin, Mode=TwoWay}"
+                                  HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name, Mode=OneWay}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto, *"
+                          ColumnSpacing="8">
+                        <Button Grid.Column="0"
+                                Command="{Binding DestinationCommand, Mode=OneWay}">
+                            <TextBlock Text="{x:Static localization:UI.ButtonLabel_Choose}" />
+                        </Button>
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding Destination, Mode=OneWay}"
+                                 IsReadOnly="True" />
+                    </Grid>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Comma_separated_name_value_pairs_of_image_options}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Image_options}"
+                                   VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding ImageOptions, Mode=TwoWay}" />
+                    </Grid>
+                    <CheckBox IsChecked="{Binding Resume, Mode=TwoWay}"
+                              ToolTip.Tip="{x:Static localization:UI.Create_or_use_resume_mapfile}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_Resume}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <TextBlock Text="{Binding ResumeNote, Mode=OneWay}"
+                               TextWrapping="Wrap"
+                               IsVisible="{Binding ResumeNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}, Mode=OneWay}" />
+                    <CheckBox IsChecked="{Binding Force, Mode=TwoWay}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_Force}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding CreateGraph, Mode=TwoWay}"
+                              ToolTip.Tip="{x:Static localization:UI.Dump_graph_dimensions_argument_help}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_Create_graph}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_graph_dimensions_argument_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Dimensions}"
+                                   VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Column="1"
+                                       HorizontalAlignment="Stretch"
+                                       Value="{Binding Dimensions, Mode=TwoWay}"
+                                       Increment="10"
+                                       Minimum="64"
+                                       Maximum="16384"
+                                       IsEnabled="{Binding CreateGraph, Mode=OneWay}" />
+                    </Grid>
+                    <CheckBox IsChecked="{Binding PlaySound, Mode=TwoWay}">
+                        <TextBlock Text="{x:Static localization:UI.Play_sound_when_finished}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                </StackPanel>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="{x:Static gui:GUIFloppyDump.Tab_Drive}" />
+                </TabItem.Header>
+                <StackPanel Orientation="Vertical"
+                            Margin="8"
+                            Spacing="8">
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_drive_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Drive}"
+                                   VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding Drives, Mode=OneWay}"
+                                  SelectedItem="{Binding SelectedDrive, Mode=TwoWay}"
+                                  HorizontalAlignment="Stretch" />
+                    </Grid>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Drive_type_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Drive_type}"
+                                   VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding DriveTypes, Mode=OneWay}"
+                                  SelectedItem="{Binding SelectedDriveType, Mode=TwoWay}"
+                                  HorizontalAlignment="Stretch" />
+                    </Grid>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_drive_manufacturer_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Drive_manufacturer}"
+                                   VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding DriveManufacturer, Mode=TwoWay}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_drive_model_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Drive_model}"
+                                   VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding DriveModel, Mode=TwoWay}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_drive_serial_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Drive_serial}"
+                                   VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding DriveSerial, Mode=TwoWay}" />
+                    </Grid>
+                </StackPanel>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="{x:Static gui:GUIFloppyDump.Tab_Tracks}" />
+                </TabItem.Header>
+                <StackPanel Orientation="Vertical"
+                            Margin="8"
+                            Spacing="8">
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_first_track_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_First_track}"
+                                   VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Column="1"
+                                       HorizontalAlignment="Stretch"
+                                       Value="{Binding FirstTrack, Mode=TwoWay}"
+                                       Increment="1"
+                                       Minimum="0"
+                                       Maximum="255" />
+                    </Grid>
+                    <CheckBox IsChecked="{Binding FindLastTrack, Mode=TwoWay}"
+                              ToolTip.Tip="{x:Static localization:UI.Dump_last_track_help}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_Find_last_track}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_last_track_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Last_track}"
+                                   VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Column="1"
+                                       HorizontalAlignment="Stretch"
+                                       Value="{Binding LastTrack, Mode=TwoWay}"
+                                       Increment="1"
+                                       Minimum="0"
+                                       Maximum="255"
+                                       IsEnabled="{Binding !FindLastTrack, Mode=OneWay}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_heads_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Heads}"
+                                   VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding HeadsList, Mode=OneWay}"
+                                  SelectedItem="{Binding SelectedHeads, Mode=TwoWay}"
+                                  HorizontalAlignment="Stretch" />
+                    </Grid>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_revolutions_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Revolutions}"
+                                   VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Column="1"
+                                       HorizontalAlignment="Stretch"
+                                       Value="{Binding Revolutions, Mode=TwoWay}"
+                                       Increment="1"
+                                       Minimum="1"
+                                       Maximum="50" />
+                    </Grid>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_tries_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Tries}"
+                                   VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Column="1"
+                                       HorizontalAlignment="Stretch"
+                                       Value="{Binding Tries, Mode=TwoWay}"
+                                       Increment="1"
+                                       Minimum="1"
+                                       Maximum="20" />
+                    </Grid>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_step_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Step}"
+                                   VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding Steps, Mode=OneWay}"
+                                  SelectedItem="{Binding SelectedStep, Mode=TwoWay}"
+                                  HorizontalAlignment="Stretch" />
+                    </Grid>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_density_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Density}"
+                                   VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding Densities, Mode=OneWay}"
+                                  SelectedItem="{Binding SelectedDensity, Mode=TwoWay}"
+                                  HorizontalAlignment="Stretch" />
+                    </Grid>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Dump_packed_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Packed}"
+                                   VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding Packings, Mode=OneWay}"
+                                  SelectedItem="{Binding SelectedPacking, Mode=TwoWay}"
+                                  HorizontalAlignment="Stretch" />
+                    </Grid>
+                </StackPanel>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="{x:Static gui:GUIFloppyDump.Tab_Decoding}" />
+                </TabItem.Header>
+                <StackPanel Orientation="Vertical"
+                            Margin="8"
+                            Spacing="8">
+                    <CheckBox IsChecked="{Binding DecodeBitstreams, Mode=TwoWay}"
+                              ToolTip.Tip="{x:Static localization:UI.Dump_decode_bitstreams_help}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_Decode_bitstreams}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding DecodeSectors, Mode=TwoWay}"
+                              ToolTip.Tip="{x:Static localization:UI.Dump_decode_sectors_help}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_Decode_sectors}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <TextBlock Text="{x:Static gui:GUIFloppyDump.Note_Decode_needs_AaruFormat}"
+                               TextWrapping="Wrap"
+                               IsVisible="{Binding DecodeNoteVisible, Mode=OneWay}" />
+                    <CheckBox IsChecked="{Binding Reconstruct, Mode=TwoWay}"
+                              ToolTip.Tip="{x:Static localization:UI.Decode_reconstruct_help}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_Reconstruct}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Voting, Mode=TwoWay}"
+                              ToolTip.Tip="{x:Static localization:UI.Decode_voting_help}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_Voting}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Splice, Mode=TwoWay}"
+                              ToolTip.Tip="{x:Static localization:UI.Decode_splice_help}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_Splice}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding Repair, Mode=TwoWay}"
+                              ToolTip.Tip="{x:Static localization:UI.Decode_repair_help}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_Repair}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding RepairWeakChecks, Mode=TwoWay}"
+                              ToolTip.Tip="{x:Static localization:UI.Decode_repair_weak_checks_help}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_Repair_weak_checks}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <CheckBox IsChecked="{Binding NoSequenceDetection, Mode=TwoWay}"
+                              ToolTip.Tip="{x:Static localization:UI.Decode_no_sequence_detection_help}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_No_sequence_detection}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Decode_risk_threshold_help}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Risk_threshold}"
+                                   VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding RiskThreshold, Mode=TwoWay}" />
+                    </Grid>
+                </StackPanel>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="{x:Static gui:GUIFloppyDump.Tab_Recovery}" />
+                </TabItem.Header>
+                <StackPanel Orientation="Vertical"
+                            Margin="8"
+                            Spacing="8">
+                    <CheckBox IsChecked="{Binding RetryPassesAutomatic, Mode=TwoWay}"
+                              ToolTip.Tip="{x:Static localization:UI.How_many_retry_passes_to_do}">
+                        <TextBlock Text="{x:Static gui:GUIFloppyDump.Check_Retry_automatic}"
+                                   TextWrapping="Wrap" />
+                    </CheckBox>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.How_many_retry_passes_to_do}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Retry_passes}"
+                                   VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Column="1"
+                                       HorizontalAlignment="Stretch"
+                                       Value="{Binding RetryPasses, Mode=TwoWay}"
+                                       Increment="1"
+                                       Minimum="0"
+                                       Maximum="65535"
+                                       IsEnabled="{Binding !RetryPassesAutomatic, Mode=OneWay}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="220, *"
+                          ColumnSpacing="8"
+                          ToolTip.Tip="{x:Static localization:UI.Maximum_retry_passes_when_deciding_automatically}">
+                        <TextBlock Grid.Column="0"
+                                   Text="{x:Static gui:GUIFloppyDump.Label_Max_retry_passes}"
+                                   VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Column="1"
+                                       HorizontalAlignment="Stretch"
+                                       Value="{Binding MaxRetryPasses, Mode=TwoWay}"
+                                       Increment="1"
+                                       Minimum="2"
+                                       Maximum="65535"
+                                       IsEnabled="{Binding RetryPassesAutomatic, Mode=OneWay}" />
+                    </Grid>
+                </StackPanel>
+            </TabItem>
+            </TabControl>
+        </ScrollViewer>
+        <Grid Grid.Row="1"
+              RowDefinitions="Auto,Auto,*,Auto,Auto"
+              VerticalAlignment="Stretch"
+              IsVisible="{Binding ProgressVisible, Mode=OneWay}"
+              RowSpacing="8">
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="Auto, *"
+                  ColumnSpacing="8">
+                <TextBlock Grid.Column="0"
+                           Text="{x:Static localization:UI.Writing_image_to}" />
+                <TextBlock Grid.Column="1"
+                           Text="{Binding Destination, Mode=OneWay}" />
+            </Grid>
+            <TextBlock Grid.Row="1"
+                       Text="{x:Static localization:UI.Title_Log}" />
+            <Grid Grid.Row="2"
+                  ColumnDefinitions="*, Auto"
+                  ColumnSpacing="8">
+                <Border Grid.Column="0"
+                        VerticalAlignment="Stretch"
+                        HorizontalAlignment="Stretch"
+                        BorderThickness="1"
+                        BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                        CornerRadius="8">
+                    <ScrollViewer Padding="8">
+                        <controls:SpectreTextBlock TextWrapping="Wrap"
+                                                   Text="{Binding Log, Mode=OneWay}" />
+                    </ScrollViewer>
+                </Border>
+                <!-- The live disc view of the dump goes here -->
+                <Border x:Name="DiscViewPanel"
+                        Grid.Column="1" />
+            </Grid>
+            <StackPanel Grid.Row="3"
+                        Orientation="Vertical"
+                        IsVisible="{Binding Progress1Visible, Mode=OneWay}"
+                        Spacing="8">
+                <controls:SpectreTextBlock Text="{Binding ProgressText, Mode=OneWay}" />
+                <ProgressBar Value="{Binding ProgressValue, Mode=OneWay}"
+                             Maximum="{Binding ProgressMaxValue, Mode=OneWay}"
+                             IsIndeterminate="{Binding ProgressIndeterminate, Mode=OneWay}" />
+            </StackPanel>
+            <StackPanel Grid.Row="4"
+                        Orientation="Vertical"
+                        IsVisible="{Binding Progress2Visible, Mode=OneWay}"
+                        Spacing="8">
+                <controls:SpectreTextBlock Text="{Binding Progress2Text, Mode=OneWay}" />
+                <ProgressBar Value="{Binding Progress2Value, Mode=OneWay}"
+                             Maximum="{Binding Progress2MaxValue, Mode=OneWay}" />
+            </StackPanel>
+        </Grid>
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="8">
+            <Button Command="{Binding StartCommand, Mode=OneWay}"
+                    IsVisible="{Binding StartVisible, Mode=OneWay}">
+                <TextBlock Text="{x:Static localization:UI.ButtonLabel_Start}" />
+            </Button>
+            <Button Command="{Binding CloseCommand, Mode=OneWay}"
+                    IsVisible="{Binding CloseVisible, Mode=OneWay}">
+                <TextBlock Text="{x:Static localization:UI.ButtonLabel_Close}" />
+            </Button>
+            <Button Command="{Binding StopCommand, Mode=OneWay}"
+                    IsVisible="{Binding StopVisible, Mode=OneWay}"
+                    IsEnabled="{Binding StopEnabled, Mode=OneWay}">
+                <TextBlock Text="{x:Static localization:UI.ButtonLabel_Stop}" />
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>
