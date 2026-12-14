@@ -48,6 +48,9 @@ public sealed partial class Apridisk
     public IReadOnlyDictionary<byte, ushort[]> FloppySkewTables => Layout.FloppySkewTables;
 
     /// <inheritdoc />
+    public IReadOnlyDictionary<byte, FloppyPiece[]> FloppyPieceTables => Layout.FloppyPieceTables;
+
+    /// <inheritdoc />
     public IReadOnlyList<FloppyTrackInfo> FloppyTracks => Layout.FloppyTracks;
 
     /// <inheritdoc />

@@ -48,6 +48,9 @@ public sealed partial class DiskDupe
     public IReadOnlyDictionary<byte, ushort[]> FloppySkewTables => _layout.FloppySkewTables;
 
     /// <inheritdoc />
+    public IReadOnlyDictionary<byte, FloppyPiece[]> FloppyPieceTables => _layout.FloppyPieceTables;
+
+    /// <inheritdoc />
     public IReadOnlyList<FloppyTrackInfo> FloppyTracks => _layout.FloppyTracks;
 
     /// <inheritdoc />

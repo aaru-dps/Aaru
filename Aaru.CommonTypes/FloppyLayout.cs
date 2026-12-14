@@ -66,6 +66,7 @@ namespace Aaru.CommonTypes;
 public sealed class FloppyLayout
 {
     readonly Dictionary<ulong, List<SectorEntry>>                 _byAddress = [];
+    readonly Dictionary<byte, FloppyPiece[]>                      _pieceTables = [];
     readonly Dictionary<byte, ushort[]>                           _skewTables = [];
     readonly Dictionary<(uint head, ushort track, byte subTrack), TrackEntry> _tracks    = [];
     bool                                                          _completed;
@@ -78,6 +79,12 @@ public sealed class FloppyLayout
 
     /// <summary>Sector skew tables, by number (from 1), that mappings name to give each sector ID its position</summary>
     public IReadOnlyDictionary<byte, ushort[]> FloppySkewTables => _skewTables;
+
+    /// <summary>
+    ///     Piece tables, by number (from 1), that mappings with <see cref="FloppyMappingFlags.Pieces" /> name to
+    ///     place their logical sectors in the physical sectors of each cylinder
+    /// </summary>
+    public IReadOnlyDictionary<byte, FloppyPiece[]> FloppyPieceTables => _pieceTables;
 
     /// <summary>Entry of a sector skew table for a sector ID the format does not have</summary>
     public const ushort SKEW_NO_SECTOR = 0xFFFF;
@@ -481,6 +488,96 @@ public sealed class FloppyLayout
         return true;
     }
 
+    /// <summary>
+    ///     Sets a piece table: where the logical sectors of each cylinder of the mappings with
+    ///     <see cref="FloppyMappingFlags.Pieces" /> that name it are, for formats whose sectors are of several sizes
+    ///     such as XDF. Set the tables before the mappings that name them.
+    /// </summary>
+    /// <param name="table">Table number, from 1</param>
+    /// <param name="pieces">The pieces (see <see cref="IsValidPieceTable" />)</param>
+    /// <exception cref="ArgumentException">The table is not valid</exception>
+    public void SetPieceTable(byte table, FloppyPiece[] pieces)
+    {
+        CheckNotCompleted();
+
+        if(table == 0 || !IsValidPieceTable(pieces))
+            throw new ArgumentException("Invalid floppy piece table", nameof(pieces));
+
+        _pieceTables[table] = (FloppyPiece[])pieces.Clone();
+    }
+
+    /// <summary>
+    ///     Checks a piece table on its own, as libaaruformat does: at least one piece and at most 65535; known kinds;
+    ///     pieces of at least one logical sector, whose positions fit in 16 bits and do not overlap; Sector pieces with
+    ///     a size code up to 7, a source of 0, and no two with the same head and sector ID; Alias pieces with head,
+    ///     sector ID, size code and skip 0, reading positions that Sector pieces hold. What depends on the mappings
+    ///     that name it is checked with them, by <see cref="ValidateMappings" />.
+    /// </summary>
+    /// <param name="pieces">The pieces</param>
+    /// <returns><c>true</c> if the table is valid</returns>
+    public static bool IsValidPieceTable(FloppyPiece[] pieces)
+    {
+        if(pieces is not { Length: > 0 } || pieces.Length > ushort.MaxValue) return false;
+
+        HashSet<(byte head, ushort sectorId)> ids = [];
+
+        foreach(FloppyPiece piece in pieces)
+        {
+            if(piece.Count == 0 || piece.FirstPosition + piece.Count > 0x10000) return false;
+
+            switch(piece.Kind)
+            {
+                case FloppyPieceKind.Sector:
+                    if(piece.SizeCode > 7 || piece.Source != 0 || !ids.Add((piece.Head, piece.SectorId)))
+                        return false;
+
+                    break;
+                case FloppyPieceKind.Alias:
+                    if(piece.Head != 0 || piece.SectorId != 0 || piece.SizeCode != 0 || piece.Skip != 0)
+                        return false;
+
+                    break;
+                default:
+                    return false;
+            }
+        }
+
+        // No position is covered twice
+        FloppyPiece[] sorted = pieces.OrderBy(static p => p.FirstPosition).ToArray();
+
+        for(int i = 1; i < sorted.Length; i++)
+        {
+            if(sorted[i - 1].FirstPosition + sorted[i - 1].Count > sorted[i].FirstPosition) return false;
+        }
+
+        // An alias reads positions that Sector pieces hold
+        foreach(FloppyPiece alias in pieces.Where(static p => p.Kind == FloppyPieceKind.Alias))
+        {
+            for(int position = alias.Source; position < alias.Source + alias.Count; position++)
+            {
+                if(PieceAt(pieces, position) is not { Kind: FloppyPieceKind.Sector }) return false;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>The piece of a table that covers a position of a cylinder, if any</summary>
+    /// <param name="pieces">The table</param>
+    /// <param name="position">Position in the cylinder</param>
+    /// <returns>The piece, <c>null</c> if none covers it</returns>
+    public static FloppyPiece? PieceAt(FloppyPiece[] pieces, int position)
+    {
+        if(pieces == null) return null;
+
+        foreach(FloppyPiece piece in pieces)
+        {
+            if(position >= piece.FirstPosition && position < piece.FirstPosition + piece.Count) return piece;
+        }
+
+        return null;
+    }
+
     /// <summary>Sets the address mappings. Without them, <see cref="Complete" /> infers them.</summary>
     /// <param name="mappings">The mappings</param>
     /// <exception cref="ArgumentException">The mappings are not a valid set (see <see cref="ValidateMappings" />)</exception>
@@ -490,7 +587,7 @@ public sealed class FloppyLayout
 
         List<FloppyMapping> list = mappings.ToList();
 
-        if(!ValidateMappings(list, out _, out _, out _, _skewTables))
+        if(!ValidateMappings(list, out _, out _, out _, _skewTables, _pieceTables))
             throw new ArgumentException("Invalid floppy address mappings", nameof(mappings));
 
         _mappings    = list;
@@ -519,7 +616,8 @@ public sealed class FloppyLayout
             foreach(KeyValuePair<byte, ushort[]> table in inferredTables) _skewTables[table.Key] = table.Value;
         }
 
-        ValidateMappings(_mappings, out ulong userEnd, out ulong mappedOverflow, out bool hasUser, _skewTables);
+        ValidateMappings(_mappings, out ulong userEnd, out ulong mappedOverflow, out bool hasUser, _skewTables,
+                         _pieceTables);
 
         UserSectors = hasUser ? userEnd : 0;
         ulong nextLoose = mappedOverflow;
@@ -541,7 +639,9 @@ public sealed class FloppyLayout
                     info.SectorAddress = 0;
                     info.AddressKind   = FloppyAddressKind.None;
                 }
-                else if(CanonicalAddress(track.Info, info, out ulong address))
+                // A physical sector holding logical sectors has no twins: another one with its address is loose
+                else if(CanonicalAddress(track.Info, info, out ulong address, out bool piece) &&
+                        !(piece && seen.ContainsKey(address)))
                 {
                     seen.TryGetValue(address, out uint twin);
                     seen[address] = twin + 1;
@@ -619,9 +719,10 @@ public sealed class FloppyLayout
         if(_completed) throw new InvalidOperationException("The floppy layout is already completed");
     }
 
-    bool CanonicalAddress(FloppyTrackInfo track, FloppySectorInfo sector, out ulong address)
+    bool CanonicalAddress(FloppyTrackInfo track, FloppySectorInfo sector, out ulong address, out bool piece)
     {
         address = 0;
+        piece   = false;
 
         if(track.SubTrack != 0 || (sector.Flags & FloppySectorFlags.NoIdField) != 0) return false;
 
@@ -634,9 +735,24 @@ public sealed class FloppyLayout
 
             if((mapping.Flags & FloppyMappingFlags.AnyIdHead)     == 0 && sector.IdHead     != track.Head) continue;
 
-            _skewTables.TryGetValue(mapping.SkewTable, out ushort[] skew);
+            ulong relative;
 
-            if(!MappingAddress(mapping, skew, track.Head, track.Track, sector.IdSector, out ulong relative)) continue;
+            if((mapping.Flags & FloppyMappingFlags.Pieces) != 0)
+            {
+                _pieceTables.TryGetValue(mapping.SkewTable, out FloppyPiece[] pieces);
+
+                if(!PieceAddress(mapping, pieces, track.Head, track.Track, sector.IdSector, sector.IdSizeCode,
+                                 out relative, out _))
+                    continue;
+
+                piece = true;
+            }
+            else
+            {
+                _skewTables.TryGetValue(mapping.SkewTable, out ushort[] skew);
+
+                if(!MappingAddress(mapping, skew, track.Head, track.Track, sector.IdSector, out relative)) continue;
+            }
 
             address = mapping.Region == FloppyMappingRegion.Overflow ? UserSectors + relative : relative;
 
@@ -647,7 +763,7 @@ public sealed class FloppyLayout
     }
 
     bool IsCanonical(FloppyTrackInfo track, FloppySectorInfo sector) =>
-        CanonicalAddress(track, sector, out ulong address) && address == sector.SectorAddress;
+        CanonicalAddress(track, sector, out ulong address, out _) && address == sector.SectorAddress;
 
 #endregion
 
@@ -696,12 +812,16 @@ public sealed class FloppyLayout
     /// <param name="track">Physical track</param>
     /// <param name="idSector">Sector number of the ID</param>
     /// <param name="address">The address</param>
-    /// <returns><c>true</c> if the mapping covers the sector</returns>
+    /// <returns>
+    ///     <c>true</c> if the mapping covers the sector; always <c>false</c> for a mapping with
+    ///     <see cref="FloppyMappingFlags.Pieces" />, whose addresses <see cref="PieceAddress" /> gives
+    /// </returns>
     public static bool MappingAddress(FloppyMapping mapping, ushort[] skew, uint head, ushort track, ushort idSector,
                                       out ulong address)
     {
         address = 0;
 
+        if((mapping.Flags & FloppyMappingFlags.Pieces) != 0) return false;
         if(!MappingCoversTrack(mapping, track)) return false;
         if(head < mapping.FirstHead || head > mapping.LastHead) return false;
         // Sector IDs a mapping covers: one per sector, or one per entry of its skew table, gaps included
@@ -734,10 +854,100 @@ public sealed class FloppyLayout
         return true;
     }
 
-    /// <summary>Whether two mappings covering a track in common cover a head and sector ID in common</summary>
+    /// <summary>
+    ///     Address a mapping with <see cref="FloppyMappingFlags.Pieces" /> gives a physical sector of a track,
+    ///     relative to its region, if a Sector piece of its piece table is that sector: the address of the first of the
+    ///     logical sectors it holds.
+    /// </summary>
+    /// <param name="mapping">Mapping</param>
+    /// <param name="pieces">The mapping's piece table</param>
+    /// <param name="head">Physical head</param>
+    /// <param name="track">Physical track</param>
+    /// <param name="idSector">Sector number of the ID</param>
+    /// <param name="sizeCode">Size code of the ID</param>
+    /// <param name="address">The address</param>
+    /// <param name="count">Logical sectors the sector holds, at consecutive addresses</param>
+    /// <returns><c>true</c> if the mapping covers the sector</returns>
+    public static bool PieceAddress(FloppyMapping mapping, FloppyPiece[] pieces, uint head, ushort track,
+                                    ushort idSector, byte sizeCode, out ulong address, out ushort count)
+    {
+        address = 0;
+        count   = 0;
+
+        if((mapping.Flags & FloppyMappingFlags.Pieces) == 0 || pieces == null) return false;
+        if(!MappingCoversTrack(mapping, track)) return false;
+        if(head < mapping.FirstHead || head > mapping.LastHead) return false;
+
+        foreach(FloppyPiece piece in pieces)
+        {
+            if(piece.Kind     != FloppyPieceKind.Sector     ||
+               piece.Head     != head - mapping.FirstHead ||
+               piece.SectorId != idSector                 ||
+               piece.SizeCode != sizeCode)
+                continue;
+
+            address = mapping.FirstLba + CylinderOrdinal(mapping, track) * PiecePositions(mapping) +
+                      piece.FirstPosition;
+
+            count = piece.Count;
+
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Logical sectors of a cylinder of a mapping with <see cref="FloppyMappingFlags.Pieces" /></summary>
+    /// <param name="mapping">Mapping</param>
+    /// <returns>Sectors per track times its heads</returns>
+    public static ulong PiecePositions(FloppyMapping mapping) =>
+        (ulong)mapping.SectorsPerTrack * (ulong)(mapping.LastHead - mapping.FirstHead + 1);
+
+    /// <summary>Cylinder of a mapping a physical track it covers is, from 0</summary>
+    static ulong CylinderOrdinal(FloppyMapping mapping, ushort track) =>
+        (ulong)(track - mapping.FirstCylinder) / MappingStep(mapping);
+
+    /// <summary>
+    ///     Whether a mapping with <see cref="FloppyMappingFlags.Pieces" /> fits its piece table: it is Interleaved with
+    ///     size code and first sector ID 0, its table exists, the pieces' positions are within a cylinder, the Sector
+    ///     pieces' heads within the mapping, and each holds its size in logical sectors less the ones it skips.
+    /// </summary>
+    static bool PiecesFit(FloppyMapping m, IReadOnlyDictionary<byte, FloppyPiece[]> pieceTables)
+    {
+        if(m.Order != FloppyTrackOrder.Interleaved || m.SizeCode != 0 || m.FirstSectorId != 0 || m.SkewTable == 0)
+            return false;
+
+        if(pieceTables == null || !pieceTables.TryGetValue(m.SkewTable, out FloppyPiece[] pieces)) return false;
+
+        ulong positions = PiecePositions(m);
+
+        if(positions > 0x10000) return false;
+
+        foreach(FloppyPiece piece in pieces)
+        {
+            if((ulong)piece.FirstPosition + piece.Count > positions) return false;
+
+            if(piece.Kind != FloppyPieceKind.Sector) continue;
+
+            uint size = 128u << piece.SizeCode;
+
+            if(piece.Head > m.LastHead - m.FirstHead || size % m.SectorSize != 0) return false;
+
+            if(size / m.SectorSize != (ulong)piece.Skip + piece.Count) return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Whether two mappings covering a track in common cover a head and sector ID in common: a mapping with pieces
+    ///     spans every sector ID of its tracks and heads, as libaaruformat checks
+    /// </summary>
     static bool IdsOverlap(FloppyMapping m, FloppyMapping o, IReadOnlyDictionary<byte, ushort[]> skewTables)
     {
         if(m.FirstHead > o.LastHead || o.FirstHead > m.LastHead) return false;
+
+        if((m.Flags & FloppyMappingFlags.Pieces) != 0 || (o.Flags & FloppyMappingFlags.Pieces) != 0) return true;
 
         // The sector IDs a mapping spans: its skew table's entries, gaps included
         int idsM = IdSpan(m, skewTables);
@@ -765,17 +975,23 @@ public sealed class FloppyLayout
 
     /// <summary>
     ///     Checks a set of mappings as libaaruformat does: at most 255; each well formed (ranges in order, sizes not 0,
-    ///     the last ID in 16 bits, known region and order, a size code up to 7); no track, head and sector ID covered
-    ///     twice; and within each region, addresses in one run from 0 with no gaps or overlaps.
+    ///     the last ID in 16 bits, known region and order, a size code up to 7); mappings with pieces fitting their
+    ///     piece table; no track, head and sector ID covered twice; and within each region, addresses in one run from 0
+    ///     with no gaps or overlaps.
     /// </summary>
     /// <param name="mappings">The mappings</param>
     /// <param name="userEnd">End of the user run</param>
     /// <param name="overflowEnd">End of the overflow run</param>
     /// <param name="hasUser">If there are user mappings</param>
     /// <param name="skewTables">Skew tables the mappings can name; a mapping naming another one is invalid</param>
+    /// <param name="pieceTables">
+    ///     Piece tables the mappings with <see cref="FloppyMappingFlags.Pieces" /> can name; such a mapping naming
+    ///     another one, or one it does not fit, is invalid
+    /// </param>
     /// <returns><c>true</c> if the set is valid</returns>
     public static bool ValidateMappings(IReadOnlyList<FloppyMapping> mappings, out ulong userEnd, out ulong overflowEnd,
-                                        out bool hasUser, IReadOnlyDictionary<byte, ushort[]> skewTables = null)
+                                        out bool hasUser, IReadOnlyDictionary<byte, ushort[]> skewTables = null,
+                                        IReadOnlyDictionary<byte, FloppyPiece[]> pieceTables = null)
     {
         userEnd     = 0;
         overflowEnd = 0;
@@ -793,9 +1009,11 @@ public sealed class FloppyLayout
             if(m.Region > FloppyMappingRegion.Overflow || m.Order > FloppyTrackOrder.SidesSerpentine) return false;
             if(m.SizeCode > 7) return false;
             if((m.Flags & ~(FloppyMappingFlags.AnyIdCylinder | FloppyMappingFlags.AnyIdHead |
-                            FloppyMappingFlags.DoubleStep)) !=
+                            FloppyMappingFlags.DoubleStep    | FloppyMappingFlags.Pieces)) !=
                0)
                 return false;
+
+            bool pieces = (m.Flags & FloppyMappingFlags.Pieces) != 0;
 
             // Double stepped, the last track is on the step of the first
             if((m.Flags & FloppyMappingFlags.DoubleStep) != 0 && (m.LastCylinder - m.FirstCylinder) % 2 != 0)
@@ -803,8 +1021,12 @@ public sealed class FloppyLayout
 
             if(m.FirstLba > ulong.MaxValue - MappingSectors(m)) return false;
 
+            // A piece table must exist and fit the mapping
+            if(pieces && !PiecesFit(m, pieceTables)) return false;
+
             // A skew table must exist, have a position for every sector of the mapping, and its last ID fit in 16 bits
-            if(m.SkewTable != 0 &&
+            if(!pieces           &&
+               m.SkewTable != 0 &&
                (skewTables == null                                       ||
                 !skewTables.TryGetValue(m.SkewTable, out ushort[] skew) ||
                 SkewPositions(skew)            != m.SectorsPerTrack       ||
@@ -855,7 +1077,9 @@ public sealed class FloppyLayout
     }
 
     static int IdSpan(FloppyMapping mapping, IReadOnlyDictionary<byte, ushort[]> skewTables) =>
-        mapping.SkewTable != 0 && skewTables != null && skewTables.TryGetValue(mapping.SkewTable, out ushort[] skew)
+        mapping.SkewTable != 0                           &&
+        (mapping.Flags & FloppyMappingFlags.Pieces) == 0 &&
+        skewTables != null && skewTables.TryGetValue(mapping.SkewTable, out ushort[] skew)
             ? skew.Length
             : mapping.SectorsPerTrack;
 
@@ -958,6 +1182,20 @@ public sealed class FloppyLayout
         slot     = 0;
 
         if(negative) return ErrorNumber.SectorNotFound;
+
+        // A logical sector of a piece is in the physical sector holding it, or in the one its alias reads; an absent
+        // one is in none
+        switch(ResolvePiece(sectorAddress, out ulong holder, out _, out _, out _))
+        {
+            case PieceHolding.Absent:
+                return ErrorNumber.SectorNotFound;
+            case PieceHolding.Held:
+                if(twinIndex != 0) return ErrorNumber.SectorNotFound;
+
+                sectorAddress = holder;
+
+                break;
+        }
 
         foreach(TrackEntry entry in _sorted)
         {
@@ -1141,6 +1379,14 @@ public sealed class FloppyLayout
         buffer       = null;
         sectorStatus = SectorStatus.NotDumped;
 
+        if(!negative && sectorAddress < UserSectors + OverflowSectors)
+        {
+            PieceHolding holding = ResolvePiece(sectorAddress, out ulong holder, out int index, out uint size, out _);
+
+            if(holding != PieceHolding.None)
+                return ReadPiece(holding, holder, index, size, twin, out buffer, out sectorStatus);
+        }
+
         ErrorNumber errno = Instance(sectorAddress, negative, twin, out SectorEntry sector);
 
         if(errno != ErrorNumber.NoError) return errno;
@@ -1158,6 +1404,94 @@ public sealed class FloppyLayout
         sectorStatus = sector.Info.Status;
 
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Reads a logical sector of a Pieces mapping: its part of the data of the physical sector holding it, the same
+    ///     in long form, with that sector's status; zeros not dumped if no physical sector holds it or it was not read
+    /// </summary>
+    ErrorNumber ReadPiece(PieceHolding holding, ulong holder, int index, uint size, uint twin, out byte[] buffer,
+                          out SectorStatus sectorStatus)
+    {
+        buffer       = null;
+        sectorStatus = SectorStatus.NotDumped;
+
+        // Logical sectors have no twins
+        if(twin != 0) return ErrorNumber.OutOfRange;
+
+        buffer = new byte[size];
+
+        if(holding != PieceHolding.Held                                         ||
+           !_byAddress.TryGetValue(holder, out List<SectorEntry> instances) ||
+           instances[0].Data == null)
+            return ErrorNumber.NoError;
+
+        SectorEntry sector = instances[0];
+        long        offset = (long)index * size;
+
+        // Data shorter than the sector does not reach the logical sector
+        if(offset >= sector.Data.Length) return ErrorNumber.NoError;
+
+        Array.Copy(sector.Data, offset, buffer, 0, Math.Min(size, sector.Data.Length - offset));
+
+        sectorStatus = sector.Info.Status;
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Finds which physical sector holds an address of a mapping with <see cref="FloppyMappingFlags.Pieces" />,
+    ///     following an alias to the position it reads
+    /// </summary>
+    /// <param name="sectorAddress">Address, overflow ones after the user sectors</param>
+    /// <param name="holder">Address of the physical sector holding it, the first of its logical sectors</param>
+    /// <param name="index">Logical sector of the physical sector's data it is, its skipped ones included</param>
+    /// <param name="size">Bytes of the logical sector</param>
+    /// <param name="alias">If the address is of an alias piece</param>
+    /// <returns>If no Pieces mapping gives the address, if no piece covers it, or the piece holding it</returns>
+    PieceHolding ResolvePiece(ulong sectorAddress, out ulong holder, out int index, out uint size, out bool alias)
+    {
+        holder = 0;
+        index  = 0;
+        size   = 0;
+        alias  = false;
+
+        bool  overflow = sectorAddress >= UserSectors;
+        ulong relative = overflow ? sectorAddress - UserSectors : sectorAddress;
+
+        foreach(FloppyMapping mapping in _mappings)
+        {
+            if((mapping.Flags & FloppyMappingFlags.Pieces) == 0          ||
+               mapping.Region == FloppyMappingRegion.Overflow != overflow ||
+               relative < mapping.FirstLba                               ||
+               relative >= mapping.FirstLba + MappingSectors(mapping))
+                continue;
+
+            size = mapping.SectorSize;
+
+            if(!_pieceTables.TryGetValue(mapping.SkewTable, out FloppyPiece[] pieces)) return PieceHolding.Absent;
+
+            ulong positions     = PiecePositions(mapping);
+            ulong cylinderStart = sectorAddress - (relative - mapping.FirstLba) % positions;
+            var   position      = (int)((relative - mapping.FirstLba) % positions);
+            FloppyPiece? piece  = PieceAt(pieces, position);
+
+            if(piece is { Kind: FloppyPieceKind.Alias })
+            {
+                alias    = true;
+                position = piece.Value.Source + position - piece.Value.FirstPosition;
+                piece    = PieceAt(pieces, position);
+            }
+
+            if(piece is not { Kind: FloppyPieceKind.Sector }) return PieceHolding.Absent;
+
+            holder = cylinderStart + piece.Value.FirstPosition;
+            index  = piece.Value.Skip + position - piece.Value.FirstPosition;
+
+            return PieceHolding.Held;
+        }
+
+        return PieceHolding.None;
     }
 
     ErrorNumber ReadMany(ulong              sectorAddress, bool negative, uint length, bool longSectors, out byte[] buffer,
@@ -1197,6 +1531,17 @@ public sealed class FloppyLayout
         ErrorNumber errno = Instance(sectorAddress, negative, 0, out _);
 
         if(errno != ErrorNumber.NoError) return errno;
+
+        // A logical sector of a piece is one, if a physical sector holds it; an alias or an absent one is none
+        switch(ResolvePiece(sectorAddress, out ulong holder, out _, out _, out bool alias))
+        {
+            case PieceHolding.Absent:
+                return ErrorNumber.NoError;
+            case PieceHolding.Held:
+                if(!alias && _byAddress.ContainsKey(holder)) count = 1;
+
+                return ErrorNumber.NoError;
+        }
 
         if(_byAddress.TryGetValue(sectorAddress, out List<SectorEntry> instances)) count = (uint)instances.Count;
 
@@ -1251,6 +1596,17 @@ public sealed class FloppyLayout
         public FloppySectorInfo                  Info;
         public byte[]                            LongData;
         public Dictionary<SectorTagType, byte[]> Tags;
+    }
+
+    /// <summary>What holds an address</summary>
+    enum PieceHolding
+    {
+        /// <summary>No mapping with pieces gives it</summary>
+        None,
+        /// <summary>A mapping with pieces gives it, but no physical sector holds it</summary>
+        Absent,
+        /// <summary>A physical sector holds it</summary>
+        Held
     }
 
     struct TrackEntry

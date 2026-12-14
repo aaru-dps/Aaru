@@ -55,6 +55,13 @@ namespace Aaru.CommonTypes.Structs;
 ///     <para>address = FirstLba + ordinal * SectorsPerTrack + position(sector ID - FirstSectorId)</para>
 ///     <para>position(n) is n, or entry n of the mapping's <see cref="SkewTable" />.</para>
 ///     <para>In the overflow region the address is relative to the overflow area, after the user sectors.</para>
+///     <para>
+///         A mapping with <see cref="FloppyMappingFlags.Pieces" /> gives addresses to logical sectors of
+///         <see cref="SectorSize" /> bytes instead: a cylinder has SectorsPerTrack * heads of them, the one at
+///         position p having address FirstLba + cylinder * SectorsPerTrack * heads + p, and the piece table
+///         <see cref="SkewTable" /> names says which physical sector holds each one (see <see cref="FloppyPiece" />).
+///         Such a mapping is Interleaved, and its <see cref="SizeCode" /> and <see cref="FirstSectorId" /> are 0.
+///     </para>
 /// </remarks>
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
 [SuppressMessage("ReSharper", "PrivateFieldCanBeConvertedToLocalVariable")]
@@ -84,16 +91,67 @@ public struct FloppyMapping
     public byte SizeCode;
     /// <summary>
     ///     Sector skew table (from 1) giving each sector ID its position in the track, for soft-interleaved formats; 0
-    ///     for none
+    ///     for none. With <see cref="FloppyMappingFlags.Pieces" />, the piece table (from 1) of the mapping instead.
     /// </summary>
     public byte SkewTable;
-    /// <summary>ID fields of the sectors the mapping does not check</summary>
+    /// <summary>ID fields of the sectors the mapping does not check, and how it gives its addresses</summary>
     public FloppyMappingFlags Flags;
     byte _reserved2;
     byte _reserved3;
     byte _reserved4;
     byte _reserved5;
     byte _reserved6;
+}
+
+/// <summary>
+///     An entry of a floppy piece table, that a mapping with <see cref="FloppyMappingFlags.Pieces" /> names: where the
+///     logical sectors of each cylinder it covers are. Laid out as libaaruformat's TrackLayoutPiece (12 bytes), so it
+///     is passed to it as is.
+/// </summary>
+/// <remarks>
+///     <para>
+///         Positions count the logical sectors of a cylinder of the mapping, SectorsPerTrack times its number of heads.
+///     </para>
+///     <para>
+///         A <see cref="FloppyPieceKind.Sector" /> piece says that the physical sector of ID
+///         <see cref="SectorId" /> and size code <see cref="SizeCode" />, on physical head FirstHead +
+///         <see cref="Head" /> of every cylinder the mapping covers, holds the logical sectors at positions
+///         <see cref="FirstPosition" /> to FirstPosition + <see cref="Count" /> - 1, Count being its size divided by
+///         the mapping's sector size, less the
+///         <see cref="Skip" /> logical sectors at its start that belong to no position.
+///     </para>
+///     <para>
+///         An <see cref="FloppyPieceKind.Alias" /> piece says that those positions read the data of the positions
+///         <see cref="Source" /> to Source + Count - 1 of the same cylinder, which Sector pieces hold; they have no
+///         physical sector, and cannot be written.
+///     </para>
+///     <para>
+///         Positions no piece covers are logical sectors no physical sector holds: they were never on the disk.
+///     </para>
+/// </remarks>
+[StructLayout(LayoutKind.Sequential, Pack = 1)]
+[SuppressMessage("ReSharper", "PrivateFieldCanBeConvertedToLocalVariable")]
+public struct FloppyPiece
+{
+    /// <summary>Kind of the piece</summary>
+    public FloppyPieceKind Kind;
+    /// <summary>Sector: physical head, relative to the mapping's first head. Alias: 0.</summary>
+    public byte Head;
+    /// <summary>Sector: sector number (R) of the ID. Alias: 0.</summary>
+    public ushort SectorId;
+    /// <summary>Sector: size code (N) of the ID. Alias: 0.</summary>
+    public byte SizeCode;
+    /// <summary>
+    ///     Sector: logical sectors at the start of the physical sector that belong to no position; the piece's start at
+    ///     byte Skip * the mapping's sector size of it. Alias: 0.
+    /// </summary>
+    public byte Skip;
+    /// <summary>First position, in the cylinder, of the logical sectors</summary>
+    public ushort FirstPosition;
+    /// <summary>Number of logical sectors</summary>
+    public ushort Count;
+    /// <summary>Alias: first position it reads. Sector: 0.</summary>
+    public ushort Source;
 }
 
 /// <summary>A physical floppy track. Laid out as libaaruformat's FloppyTrackInfo (24 bytes).</summary>

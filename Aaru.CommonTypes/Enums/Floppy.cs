@@ -181,7 +181,23 @@ public enum FloppyMappingFlags : byte
     ///     Every other physical track, from the first, as a 40-track disk read in an 80-track drive: the ID cylinder is
     ///     half the physical track, and the tracks in between are not covered
     /// </summary>
-    DoubleStep = 0x04
+    DoubleStep = 0x04,
+    /// <summary>
+    ///     The mapping gives addresses to logical sectors that its piece table places in the physical sectors of each
+    ///     cylinder: <see cref="Structs.FloppyMapping.SkewTable" /> names that piece table instead of a skew table
+    /// </summary>
+    Pieces = 0x08
+}
+
+/// <summary>Kind of an entry of a floppy piece table</summary>
+public enum FloppyPieceKind : byte
+{
+    /// <summary>A physical sector holding consecutive logical sectors</summary>
+    Sector = 0,
+    /// <summary>
+    ///     Logical sectors that read the data of others of the same cylinder; they have no physical sector
+    /// </summary>
+    Alias = 1
 }
 
 /// <summary>Kind of address a physical floppy sector has</summary>

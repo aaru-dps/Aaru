@@ -301,6 +301,9 @@ public sealed partial class AaruFormat
     }
 
     /// <inheritdoc />
+    public IReadOnlyDictionary<byte, FloppyPiece[]> FloppyPieceTables => new Dictionary<byte, FloppyPiece[]>();
+
+    /// <inheritdoc />
     public IReadOnlyList<FloppyTrackInfo> FloppyTracks
     {
         get
@@ -432,6 +435,15 @@ public sealed partial class AaruFormat
     public bool SetFloppySkewTable(byte table, ushort[] entries)
     {
         return FloppyWriteResult(aaruf_set_floppy_skew_table(_context, table, entries, (nuint)(entries?.Length ?? 0)));
+    }
+
+    /// <inheritdoc />
+    public bool SetFloppyPieceTable(byte table, FloppyPiece[] pieces)
+    {
+        // Piece tables are not stored yet
+        ErrorMessage = Localization.Unsupported_feature;
+
+        return false;
     }
 
     /// <inheritdoc />

@@ -64,6 +64,13 @@ public interface IFloppyImage : IMediaImage
     IReadOnlyDictionary<byte, ushort[]> FloppySkewTables { get; }
 
     /// <summary>
+    ///     Piece tables, by number (from 1), that mappings with <see cref="FloppyMappingFlags.Pieces" /> name to
+    ///     place their logical sectors in the physical sectors of each cylinder, for formats whose sectors are of
+    ///     several sizes such as XDF. Empty if no mapping names one.
+    /// </summary>
+    IReadOnlyDictionary<byte, FloppyPiece[]> FloppyPieceTables { get; }
+
+    /// <summary>
     ///     Every track that has a layout, sorted by head, track and subtrack. A track missing here was not decoded; an
     ///     unformatted track is listed with <see cref="FloppyTrackFlags.Unformatted" />.
     /// </summary>

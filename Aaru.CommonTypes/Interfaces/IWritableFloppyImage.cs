@@ -66,6 +66,15 @@ public interface IWritableFloppyImage : IFloppyImage, IWritableImage
     /// <returns><c>true</c> if it was set</returns>
     bool SetFloppySkewTable(byte table, ushort[] entries);
 
+    /// <summary>
+    ///     Sets a piece table that mappings with <see cref="FloppyMappingFlags.Pieces" /> can name: which physical
+    ///     sector of each cylinder holds each of its logical sectors. Call it before setting the mappings that name it.
+    /// </summary>
+    /// <param name="table">Table number, from 1</param>
+    /// <param name="pieces">The pieces</param>
+    /// <returns><c>true</c> if it was set</returns>
+    bool SetFloppyPieceTable(byte table, FloppyPiece[] pieces);
+
     /// <summary>Writes a whole physical track, replacing what it had.</summary>
     /// <param name="info">The track</param>
     /// <param name="sectors">Its sectors in physical order; their offset and length locate each one's data in data</param>
