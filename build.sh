@@ -4,31 +4,17 @@ OS_NAME=$(uname)
 
 mkdir -p build
 
-# Create standalone versions
-cd Aaru
+RIDS="linux-arm64 linux-arm linux-x64 osx-x64 osx-arm64 win-arm64 win-x64 win-x86"
+
+# Create standalone versions of the command line and of the TUI
 for conf in Debug Release;
 do
- for distro in linux-arm64 linux-arm linux-x64 osx-x64 osx-arm64 win-arm64 win-x64 win-x86;
+ for distro in ${RIDS};
  do
-  dotnet publish -f net10.0 -r ${distro} -c ${conf}
-
-# Package the Linux packages (stopped working)
-#  if [[ ${distro} == alpine* ]] || [[ ${distro} == linux* ]]; then
-#    dotnet tarball -f net10.0 -r ${distro} -c ${conf} -o ../build
-#    dotnet rpm -f net10.0 -r ${distro} -c ${conf} -o ../build
-#    dotnet deb -f net10.0 -r ${distro} -c ${conf} -o ../build
-#  elif [[ ${distro} == win* ]] || [[ ${distro} == osx* ]]; then
-#    dotnet zip -f net10.0 -r ${distro} -c ${conf} -o ../build
-#  elif [[ ${distro} == rhel* ]] || [[ ${distro} == sles* ]]; then
-#    pkg="rpm"
-#  else
-#    pkg="deb"
-#  fi
-
-  done
+  dotnet publish Aaru/Aaru.csproj -f net10.0 -r ${distro} -c ${conf}
+  dotnet publish Aaru.Tui/Aaru.Tui.csproj -f net10.0 -r ${distro} -c ${conf}
+ done
 done
-
-cd ..
 
 # If we are compiling on Linux, create distro-specific packages
 if [[ ${OS_NAME} == Linux ]]; then
@@ -221,42 +207,78 @@ if [[ ${OS_NAME} == Linux ]]; then
 fi
 
 # Remove stray files from published folders
-rm -R Aaru/bin/*/net10.0/*/publish/BuildHost-net* Aaru/bin/*/net10.0/*/publish/*.xml Aaru/bin/*/net10.0/*/publish/*.pdb
+rm -Rf Aaru/bin/*/net10.0/*/publish/BuildHost-net* Aaru.Tui/bin/*/net10.0/*/publish/BuildHost-net*
+rm -f Aaru/bin/*/net10.0/*/publish/*.xml Aaru/bin/*/net10.0/*/publish/*.pdb
+rm -f Aaru.Tui/bin/*/net10.0/*/publish/*.xml Aaru.Tui/bin/*/net10.0/*/publish/*.pdb
 
-# Package tarballs
-cd Aaru/bin/Debug/net10.0/linux-arm/publish/
-tar cvf ../../../../../../build/aaru-${AARU_VERSION}_linux_armhf-dbg.tar -- *
-cd ../../linux-arm64/publish/
-tar cvf ../../../../../../build/aaru-${AARU_VERSION}_linux_arm64-dbg.tar -- *
-cd ../../linux-x64/publish/
-tar cvf ../../../../../../build/aaru-${AARU_VERSION}_linux_amd64-dbg.tar -- *
-cd ../../osx-arm64/publish/
-7z a ../../../../../../build/aaru-${AARU_VERSION}_macos_aarch64-dbg.zip *
-cd ../../osx-x64/publish/
-7z a ../../../../../../build/aaru-${AARU_VERSION}_macos-dbg.zip *
-cd ../../win-arm64/publish/
-7z a ../../../../../../build/aaru-${AARU_VERSION}_windows_aarch64-dbg.zip *
-cd ../../win-x64/publish/
-7z a ../../../../../../build/aaru-${AARU_VERSION}_windows_x64-dbg.zip *
-cd ../../win-x86/publish/
-7z a ../../../../../../build/aaru-${AARU_VERSION}_windows_x86-dbg.zip *
-cd ../../../../Release/net10.0/linux-arm/publish/
-tar cvf ../../../../../../build/aaru-${AARU_VERSION}_linux_armhf.tar -- *
-cd ../../linux-arm64/publish/
-tar cvf ../../../../../../build/aaru-${AARU_VERSION}_linux_arm64.tar -- *
-cd ../../linux-x64/publish/
-tar cvf ../../../../../../build/aaru-${AARU_VERSION}_linux_amd64.tar -- *
-cd ../../osx-arm64/publish/
-7z a ../../../../../../build/aaru-${AARU_VERSION}_macos_aarch64.zip *
-cd ../../osx-x64/publish/
-7z a ../../../../../../build/aaru-${AARU_VERSION}_macos.zip *
-cd ../../win-arm64/publish/
-7z a ../../../../../../build/aaru-${AARU_VERSION}_windows_aarch64.zip *
-cd ../../win-x64/publish/
-7z a ../../../../../../build/aaru-${AARU_VERSION}_windows_x64.zip *
-cd ../../win-x86/publish/
-7z a ../../../../../../build/aaru-${AARU_VERSION}_windows_x86.zip *
-cd ../../../../../../
+# Package a published project in a tarball (Linux) or a zip (macOS and Windows) per runtime and configuration
+# $1: project folder, $2: published executable name, $3: name to give the executable, $4: package name prefix
+package_published() {
+ local project=$1 exe=$2 target=$3 prefix=$4
+ local build_dir
+ build_dir="$(pwd)/build"
+
+ for conf in Debug Release;
+ do
+  local suffix=""
+  if [[ ${conf} == Debug ]]; then
+   suffix="-dbg"
+  fi
+
+  for distro in ${RIDS};
+  do
+   local platform format ext=""
+   case ${distro} in
+    linux-arm) platform=linux_armhf; format=tar ;;
+    linux-arm64) platform=linux_arm64; format=tar ;;
+    linux-x64) platform=linux_amd64; format=tar ;;
+    osx-arm64) platform=macos_aarch64; format=zip ;;
+    osx-x64) platform=macos; format=zip ;;
+    win-arm64) platform=windows_aarch64; format=zip; ext=.exe ;;
+    win-x64) platform=windows_x64; format=zip; ext=.exe ;;
+    win-x86) platform=windows_x86; format=zip; ext=.exe ;;
+   esac
+
+   local publish="${project}/bin/${conf}/net10.0/${distro}/publish"
+   local package="${prefix}-${AARU_VERSION}_${platform}${suffix}"
+   local staging="${build_dir}/staging/${package}"
+
+   if [ ! -f "${publish}/${exe}${ext}" ]; then
+    echo "WARNING: ${publish}/${exe}${ext} not found, skipping ${package}"
+    continue
+   fi
+
+   # Copy to a staging folder so the executable can be renamed without touching the published folder
+   rm -Rf "${staging}"
+   mkdir -p "${staging}"
+   cp -r "${publish}"/. "${staging}"
+   if [[ ${exe} != "${target}" ]]; then
+    mv "${staging}/${exe}${ext}" "${staging}/${target}${ext}"
+   fi
+
+   # Ship the documentation and licenses with every package, whether the project copies them or not
+   for doc in README.md Changelog.md CONTRIBUTING.md LICENSE LICENSE.MIT LICENSE.LGPL;
+   do
+    if [ ! -f "${staging}/${doc}" ]; then
+     cp "${doc}" "${staging}/"
+    fi
+   done
+
+   rm -f "${build_dir}/${package}.${format}" "${build_dir}/${package}.tar.xz"
+   if [[ ${format} == tar ]]; then
+    (cd "${staging}" && tar cvf "${build_dir}/${package}.tar" -- *)
+   else
+    (cd "${staging}" && 7z a "${build_dir}/${package}.zip" -- *)
+   fi
+  done
+ done
+
+ rm -Rf "${build_dir}/staging"
+}
+
+# Package tarballs and zips
+package_published Aaru aaru aaru aaru
+package_published Aaru.Tui Aaru.Tui aaru-tui aaru-tui
 
 cd build
 xz -9e -- *.tar
