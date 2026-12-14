@@ -60,6 +60,7 @@ public sealed partial class SectorViewerViewModel : ViewModelBase
     readonly ushort     _track;
     readonly byte       _subTrack;
 
+    FloppyTrack          _decoded;
     SectorViewTrack      _track0;
     byte[]               _trackData;
     FloppySectorInfo[]   _trackSectors;
@@ -210,8 +211,11 @@ public sealed partial class SectorViewerViewModel : ViewModelBase
 
         if(!HasLayout)
         {
-            ProvenanceText = GUISectorViewer.Note_Track_has_no_layout;
-            SectorsText    = "0";
+            ProvenanceText = _fluxAvailable ? GUISectorViewer.Note_Decoding_flux
+                                            : GUISectorViewer.Note_Track_has_no_layout;
+
+            SectorsText = "0";
+
             return;
         }
 
@@ -309,8 +313,20 @@ public sealed partial class SectorViewerViewModel : ViewModelBase
 
         IsDecoding = false;
 
-        // The rows are rebuilt from the layout, so a previous decoding's refinements do not stay
-        _track0 = SectorViewBuilder.Build(_track0.Info, _trackSectors is null ? [] : LayoutSectors());
+        // An image with flux and no sectors: the layout and the data are what decoding the flux gives
+        if(!HasLayout && decoding?.Floppy is { } floppy)
+        {
+            _decoded      = floppy;
+            _trackData    = floppy.Data;
+            _trackSectors = floppy.Sectors;
+            HasLayout     = true;
+            _track0       = SectorViewBuilder.Build(floppy.Info, floppy.Sectors);
+        }
+        else
+        {
+            // The rows are rebuilt from the layout, so a previous decoding's refinements do not stay
+            _track0 = SectorViewBuilder.Build(_track0.Info, _decoded?.Sectors ?? LayoutSectors());
+        }
 
         if(decoding is null)
             ProvenanceText = GUISectorViewer.Note_Flux_not_decoded;
@@ -403,14 +419,22 @@ public sealed partial class SectorViewerViewModel : ViewModelBase
         byte[]      mask = null;
         ErrorNumber errno;
 
-        lock(_image)
+        if(_decoded is not null)
         {
-            errno = _image is IFloppyImage floppy
-                        ? floppy.ReadFloppySectorTag(_head, _track, _subTrack, (uint)slot,
-                                                     SectorTagType.FloppyWeakMask, out mask)
-                        : ErrorNumber.NotSupported;
+            _decoded.WeakMasks.TryGetValue((uint)slot, out mask);
+            errno = ErrorNumber.NoError;
+        }
+        else
+        {
+            lock(_image)
+            {
+                errno = _image is IFloppyImage floppy
+                            ? floppy.ReadFloppySectorTag(_head, _track, _subTrack, (uint)slot,
+                                                         SectorTagType.FloppyWeakMask, out mask)
+                            : ErrorNumber.NotSupported;
 
-            if(errno != ErrorNumber.NoError) mask = null;
+                if(errno != ErrorNumber.NoError) mask = null;
+            }
         }
 
         if(mask is null) return ranges;

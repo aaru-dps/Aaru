@@ -86,10 +86,12 @@
                        Margin="0,0,8,0" />
             <CheckBox IsChecked="{Binding Voting, Mode=TwoWay}"
                       IsVisible="{Binding FluxAvailable, Mode=OneWay}"
-                      Content="{x:Static gui:GUISectorViewer.Checkbox_Voting}" />
+                      Content="{x:Static gui:GUISectorViewer.Checkbox_Voting}"
+                      Margin="0,0,8,0" />
             <CheckBox IsChecked="{Binding Splice, Mode=TwoWay}"
                       IsVisible="{Binding FluxAvailable, Mode=OneWay}"
-                      Content="{x:Static gui:GUISectorViewer.Checkbox_Splice}" />
+                      Content="{x:Static gui:GUISectorViewer.Checkbox_Splice}"
+                      Margin="0,0,8,0" />
             <CheckBox IsChecked="{Binding Repair, Mode=TwoWay}"
                       IsVisible="{Binding FluxAvailable, Mode=OneWay}"
                       Content="{x:Static gui:GUISectorViewer.Checkbox_Repair}"
@@ -186,7 +188,7 @@
                           ResizeDirection="Rows"
                           HorizontalAlignment="Stretch" />
             <Grid Grid.Row="2"
-                  ColumnDefinitions="*,6,480">
+                  ColumnDefinitions="*,6,560">
                 <Grid Grid.Column="0"
                       RowDefinitions="Auto,*,Auto">
                     <TextBlock Grid.Row="0"
@@ -240,7 +242,7 @@
                                 </DataGridTextColumn.Header>
                             </DataGridTextColumn>
                             <DataGridTextColumn Binding="{Binding Decoder, Mode=OneWay}"
-                                                Width="*"
+                                                Width="Auto"
                                                 IsReadOnly="True">
                                 <DataGridTextColumn.Header>
                                     <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Decoder}" />
