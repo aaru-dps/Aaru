@@ -187,6 +187,8 @@ Flux formats we can write to
 
 * A2R Disk Image 3.x
 * Aaru Format
+* Applesauce MOOF (flux tracks)
+* Applesauce WOZ 2.1 (flux tracks)
 * FluxEngine flux file (reads every version, FL2 and the older SQLite ones; writes FL2)
 * SuperCardPro
 
@@ -194,6 +196,8 @@ Bitstream formats we can write to
 =================================
 
 * Aaru Format
+* Applesauce MOOF
+* Applesauce WOZ 1.0, 2.0 and 2.1
 * HxC Floppy Emulator (HFE) version 1
 
 Supported archives
