@@ -282,6 +282,7 @@ public static class Geometry
             (66, 1, 16, 256, MediaEncoding.MFM, 0, MediaType.HP_35_SS_DD),
             (77, 2, 16, 256, MediaEncoding.MFM, 0, MediaType.HP_35_DS_DD),
             (40, 1, 10, 512, MediaEncoding.MFM, 0, MediaType.KAYPRO_525_SS_DD), // DOS extended formats count from 1
+            (40, 2, 10, 512, MediaEncoding.MFM, 0, MediaType.KAYPRO_525_DS_DD), // side 1 numbered from 10
             (40, 1, 10, 256, MediaEncoding.FM, 1, MediaType.OSBORNE_525_SS_SD),  // Acorn DFS counts from 0
             (40, 1, 5, 1024, MediaEncoding.MFM, 1, MediaType.OSBORNE_525_SS_DD),
             (40, 1, 9, 512, MediaEncoding.MFM, 0xC1, MediaType.CompactFloppy), // Amstrad CPC data format

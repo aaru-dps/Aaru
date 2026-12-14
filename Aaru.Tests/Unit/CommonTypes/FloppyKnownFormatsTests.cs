@@ -206,6 +206,7 @@ public class FloppyKnownFormatsTests
 
         layout.FloppyMappings.Should().ContainSingle().Which.Flags.Should().Be(FloppyMappingFlags.Pieces);
         layout.UserSectors.Should().Be(800);
+        layout.GuessMediaType().Should().Be(MediaType.KAYPRO_525_DS_DD);
 
         Is(Read(layout, 9), 0, 0, 9, 0);
         Is(Read(layout, 10), 0, 1, 10, 0);

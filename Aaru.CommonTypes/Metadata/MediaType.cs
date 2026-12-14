@@ -2621,6 +2621,11 @@ public static class MediaType
                 discSubType = "Kaypro II 200K";
 
                 break;
+            case CommonTypes.MediaType.KAYPRO_525_DS_DD:
+                discType    = "5.25\" floppy";
+                discSubType = "Kaypro 4 400K";
+
+                break;
             case CommonTypes.MediaType.OSBORNE_525_SS_SD:
                 discType    = "5.25\" floppy";
                 discSubType = "Osborne 1 100K";

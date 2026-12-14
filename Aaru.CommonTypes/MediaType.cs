@@ -1685,6 +1685,9 @@ public enum MediaType : uint
     /// <summary>Osborne 5.25", SS, DD, 40 tracks, 5 spt, 1024 bytes/sector, MFM, sectors from 1</summary>
     [Description("Osborne 5.25\" double density floppy")]
     OSBORNE_525_SS_DD = 838,
+    /// <summary>Kaypro 4 5.25", DS, DD, 40 tracks, 10 spt, 512 bytes/sector, MFM, side 0 from 0, side 1 from 10</summary>
+    [Description("Kaypro 4 5.25\" floppy")]
+    KAYPRO_525_DS_DD = 839,
 
 #endregion
 
