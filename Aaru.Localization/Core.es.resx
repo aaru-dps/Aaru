@@ -3920,6 +3920,9 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Track_0_of_head_1_overflowed_2_tries_WithMarkup" xml:space="preserve">
         <value>[red]La pista [teal]{0}[/] de la cabeza [teal]{1}[/] no se pudo leer en [teal]{2}[/] intentos: el ordenador no recibió el flujo tan rápido como llegaba. Conecte la placa a otro puerto USB.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_overflowed_2_tries_packing_off_WithMarkup" xml:space="preserve">
+        <value>[red]La pista [teal]{0}[/] de la cabeza [teal]{1}[/] no se pudo leer en [teal]{2}[/] intentos: el flujo llega más rápido de lo que la placa puede enviarlo sin empaquetar, y la codificación empaquetada se desactivó. Vuélquela con [aqua]--packed auto[/].[/]</value>
+    </data>
     <data name="Error_0_writing_flux_of_track_1_of_head_2_WithMarkup" xml:space="preserve">
         <value>[red]Error [orange3]{0}[/] escribiendo el flujo de la pista [teal]{1}[/] de la cabeza [teal]{2}[/].[/]</value>
     </data>

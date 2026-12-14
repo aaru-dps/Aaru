@@ -8015,6 +8015,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Track_0_of_head_1_overflowed_2_tries_packing_off_WithMarkup {
+            get {
+                return ResourceManager.GetString("Track_0_of_head_1_overflowed_2_tries_packing_off_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Error_0_writing_flux_of_track_1_of_head_2_WithMarkup {
             get {
                 return ResourceManager.GetString("Error_0_writing_flux_of_track_1_of_head_2_WithMarkup", resourceCulture);

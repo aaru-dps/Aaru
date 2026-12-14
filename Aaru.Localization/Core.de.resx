@@ -4079,6 +4079,9 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Track_0_of_head_1_overflowed_2_tries_WithMarkup" xml:space="preserve">
         <value>[red]Spur [teal]{0}[/] von Kopf [teal]{1}[/] konnte in [teal]{2}[/] Versuchen nicht gelesen werden: Der Computer hat den Flux nicht so schnell aufgenommen, wie er kam. Schließen Sie die Platine an einen anderen USB-Anschluss an.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_overflowed_2_tries_packing_off_WithMarkup" xml:space="preserve">
+        <value>[red]Spur [teal]{0}[/] von Kopf [teal]{1}[/] konnte in [teal]{2}[/] Versuchen nicht gelesen werden: Der Flux kommt schneller, als die Platine ihn ungepackt senden kann, und die gepackte Kodierung wurde abgeschaltet. Sichern Sie sie mit [aqua]--packed auto[/].[/]</value>
+    </data>
     <data name="Error_0_writing_flux_of_track_1_of_head_2_WithMarkup" xml:space="preserve">
         <value>[red]Fehler [orange3]{0}[/] beim Schreiben des Flux von Spur [teal]{1}[/] von Kopf [teal]{2}[/].[/]</value>
     </data>

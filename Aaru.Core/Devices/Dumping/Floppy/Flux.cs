@@ -980,8 +980,12 @@ partial class Dump
         // Transitions too close on every try: told by the caller, as unformatted
         if(_overrun) return null;
 
-        ErrorMessage?.Invoke(string.Format(Localization.Core.Track_0_of_head_1_overflowed_2_tries_WithMarkup, track,
-                                           head, _floppy.Tries));
+        // With the packed encoding turned off on a board that has it, packing is the way, not another port
+        string overflowed = _floppy.Packing == FloppyFluxPacking.Off && _packable
+                                ? Localization.Core.Track_0_of_head_1_overflowed_2_tries_packing_off_WithMarkup
+                                : Localization.Core.Track_0_of_head_1_overflowed_2_tries_WithMarkup;
+
+        ErrorMessage?.Invoke(string.Format(overflowed, track, head, _floppy.Tries));
 
         return null;
     }

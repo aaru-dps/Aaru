@@ -4079,6 +4079,9 @@
     <data name="Track_0_of_head_1_overflowed_2_tries_WithMarkup" xml:space="preserve">
         <value>[red]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] は [teal]{2}[/] 回の試行で読み取れませんでした。コンピューターがフラックスを十分な速さで受け取れませんでした。ボードを別の USB ポートに接続してください。[/]</value>
     </data>
+    <data name="Track_0_of_head_1_overflowed_2_tries_packing_off_WithMarkup" xml:space="preserve">
+        <value>[red]ヘッド [teal]{1}[/] のトラック [teal]{0}[/] は [teal]{2}[/] 回の試行で読み取れませんでした。フラックスはボードが圧縮なしで送れるより速く届き、圧縮エンコードは無効にされています。[aqua]--packed auto[/] でダンプしてください。[/]</value>
+    </data>
     <data name="Error_0_writing_flux_of_track_1_of_head_2_WithMarkup" xml:space="preserve">
         <value>[red]ヘッド [teal]{2}[/] のトラック [teal]{1}[/] のフラックスの書き込み中にエラー [orange3]{0}[/] が発生しました。[/]</value>
     </data>

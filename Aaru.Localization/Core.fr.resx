@@ -4079,6 +4079,9 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Track_0_of_head_1_overflowed_2_tries_WithMarkup" xml:space="preserve">
         <value>[red]La piste [teal]{0}[/] de la tête [teal]{1}[/] n'a pas pu être lue en [teal]{2}[/] essais : l'ordinateur n'a pas reçu le flux aussi vite qu'il arrivait. Branchez la carte sur un autre port USB.[/]</value>
     </data>
+    <data name="Track_0_of_head_1_overflowed_2_tries_packing_off_WithMarkup" xml:space="preserve">
+        <value>[red]La piste [teal]{0}[/] de la tête [teal]{1}[/] n'a pas pu être lue en [teal]{2}[/] essais : le flux arrive plus vite que la carte ne peut l'envoyer non compacté, et le codage compacté a été désactivé. Copiez-la avec [aqua]--packed auto[/].[/]</value>
+    </data>
     <data name="Error_0_writing_flux_of_track_1_of_head_2_WithMarkup" xml:space="preserve">
         <value>[red]Erreur [orange3]{0}[/] lors de l'écriture du flux de la piste [teal]{1}[/] de la tête [teal]{2}[/].[/]</value>
     </data>
