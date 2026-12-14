@@ -182,6 +182,54 @@ public class FluxBasicsTests
         revolutions.Should().OnlyContain(static r => !r.IndexEstimated);
     }
 
+    /// <summary>Index pulses of a hard-sectored disk: sector holes every sector, the index hole half way between two</summary>
+    /// <param name="sectors">Sector holes of a revolution</param>
+    /// <param name="turns">Revolutions</param>
+    /// <param name="sector">Ticks between two sector holes</param>
+    static uint[] HardSectorIndex(int sectors, int turns, uint sector)
+    {
+        List<uint> index = [sector / 4];
+
+        for(int t = 0; t < turns; t++)
+        {
+            // Index hole to the first sector hole, half a sector; the sector holes; the last one to the index hole
+            index.Add(sector / 2);
+
+            for(int s = 1; s < sectors; s++) index.Add(sector);
+
+            index.Add(sector / 2);
+        }
+
+        return index.ToArray();
+    }
+
+    [TestCase(10, 800_000u)]
+    [TestCase(16, 500_000u)]
+    [TestCase(32, 250_000u)]
+    public void Hard_sectored_revolutions_are_told_from_the_holes(int sectors, uint sector)
+    {
+        uint[] index = HardSectorIndex(sectors, 3, sector);
+        uint[] data  = Enumerable.Repeat(160u, (int)(sector / 160 * (sectors + 1) * 4)).ToArray();
+
+        List<Revolution> revolutions = FluxTrack.Revolutions(25_000, data, 25_000, index);
+
+        // The first index hole is the one between two short gaps; every revolution has its sector holes
+        revolutions.Should().HaveCountGreaterThan(1);
+        revolutions.Should().OnlyContain(r => r.SectorHoles.Length == sectors);
+        revolutions.Should().OnlyContain(r => Math.Abs(r.Duration - sector * 25.0 * sectors) < 1e-3);
+        revolutions[0].SectorHoles[0].Should().BeApproximately(sector * 25.0 / 2, 1e-3);
+        revolutions[0].SectorHoles[1].Should().BeApproximately(sector * 25.0 * 1.5, 1e-3);
+    }
+
+    [Test]
+    public void Soft_sectored_revolutions_have_no_sector_holes()
+    {
+        uint[] data  = Enumerable.Repeat(160u, 2000).ToArray();
+        uint[] index = [4000, 8000, 8000, 8000, 8000, 8000, 8000];
+
+        FluxTrack.Revolutions(25_000, data, 25_000, index).Should().OnlyContain(static r => r.SectorHoles.Length == 0);
+    }
+
     [TestCase(2000, EncodingFamily.Mfm)]
     [TestCase(1000, EncodingFamily.Mfm)]
     [TestCase(500, EncodingFamily.Mfm)]

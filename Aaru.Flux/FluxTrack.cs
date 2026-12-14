@@ -138,12 +138,13 @@ public static class FluxTrack
     /// <param name="indexResolution">Duration of a tick of the index stream, in picoseconds</param>
     /// <param name="indexTicks">Index stream: ticks between consecutive index pulses, the first from the capture start</param>
     /// <param name="holesPerRevolution">
-    ///     Index pulses each revolution has, 1 for soft-sectored media; for hard-sectored media the track's index pulse is
-    ///     taken as the one after the shortest gap, the index hole that sits between two sector holes
+    ///     Index pulses each revolution has: 1 for soft-sectored media; for hard-sectored media the track's index pulse is
+    ///     taken as the one after the shortest gap, the index hole that sits between two sector holes. 0, the default,
+    ///     tells them from the spacing of the pulses (see <see cref="HolesPerRevolution" />)
     /// </param>
     /// <returns>Revolutions, in the order they were captured</returns>
     public static List<Revolution> Revolutions(ulong dataResolution, uint[] dataTicks, ulong indexResolution,
-                                               uint[] indexTicks, int holesPerRevolution = 1)
+                                               uint[] indexTicks, int holesPerRevolution = 0)
     {
         List<Revolution> revolutions = [];
 
@@ -171,8 +172,18 @@ public static class FluxTrack
             pulses[i] =  time;
         }
 
-        int step  = Math.Max(1, holesPerRevolution);
-        int first = step == 1 ? 0 : TrackIndexPulse(pulses, step);
+        int first;
+        int step;
+
+        if(holesPerRevolution <= 0)
+        {
+            (step, first) = HardSectored(pulses);
+        }
+        else
+        {
+            step  = holesPerRevolution;
+            first = step == 1 ? 0 : TrackIndexPulse(pulses, step);
+        }
 
         HashSet<int> estimated = [];
 
@@ -289,6 +300,73 @@ public static class FluxTrack
 
         return restored.ToArray();
     }
+
+    /// <summary>
+    ///     Tells hard-sectored media from the spacing of the index pulses. The index hole of such a disk sits half way
+    ///     between two sector holes, so the pulse that has a short gap, about half a sector, on both sides is the index,
+    ///     and the pulses between two of them are the holes of one revolution. Soft-sectored media, and captures where the
+    ///     pattern does not repeat, are one pulse per revolution.
+    /// </summary>
+    /// <param name="pulses">Times of the index pulses</param>
+    /// <returns>
+    ///     The pulses each revolution has, the index hole and the sector holes (1 if soft-sectored), and the position of
+    ///     the first index hole
+    /// </returns>
+    public static (int pulsesPerRevolution, int first) HardSectored(double[] pulses)
+    {
+        if(pulses.Length < 5) return (1, 0);
+
+        double[] gaps = new double[pulses.Length - 1];
+
+        for(int i = 1; i < pulses.Length; i++) gaps[i - 1] = pulses[i] - pulses[i - 1];
+
+        double median = gaps.Order().ElementAt(gaps.Length / 2);
+
+        if(median <= 0) return (1, 0);
+
+        // Index holes: short gaps on both sides that add up to a sector
+        List<int> indexes = [];
+
+        for(int i = 1; i < gaps.Length; i++)
+        {
+            double before = gaps[i - 1];
+            double after  = gaps[i];
+
+            if(before < median * HALF_GAP_MAX && after < median * HALF_GAP_MAX && before > median * HALF_GAP_MIN &&
+               after  > median * HALF_GAP_MIN)
+                indexes.Add(i);
+        }
+
+        if(indexes.Count < 2) return (1, 0);
+
+        int period = indexes[1] - indexes[0];
+
+        if(period < 3) return (1, 0);
+
+        for(int i = 1; i < indexes.Count; i++)
+        {
+            if(indexes[i] - indexes[i - 1] != period) return (1, 0);
+        }
+
+        // A revolution of a drive: 100 to 500 ms
+        double turn = pulses[indexes[1]] - pulses[indexes[0]];
+
+        if(turn < MIN_TURN || turn > MAX_TURN) return (1, 0);
+
+        return (period, indexes[0]);
+    }
+
+    /// <summary>Shortest gap, as a fraction of the usual one, of the two a hard-sectored disk's index hole has</summary>
+    const double HALF_GAP_MIN = 0.35;
+
+    /// <summary>Longest gap, as a fraction of the usual one, of the two a hard-sectored disk's index hole has</summary>
+    const double HALF_GAP_MAX = 0.65;
+
+    /// <summary>Shortest revolution a hard-sectored disk is taken to have, in nanoseconds</summary>
+    const double MIN_TURN = 100e6;
+
+    /// <summary>Longest revolution a hard-sectored disk is taken to have, in nanoseconds</summary>
+    const double MAX_TURN = 500e6;
 
     /// <summary>The index hole of hard-sectored media: the pulse that follows the shortest gap between pulses</summary>
     static int TrackIndexPulse(double[] pulses, int holesPerRevolution)
