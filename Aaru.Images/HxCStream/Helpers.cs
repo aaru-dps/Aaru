@@ -97,8 +97,9 @@ public sealed partial class HxCStream
             l++;
         }
 
-        // Add dummy pulse (300 ticks)
-        pulses.Add(300);
+        // HxC's loader leaves room for a dummy transition after the last one, but never counts it: it is not flux.
+        // Each packet holds the transitions of its part of the capture, the first counting from the last of the
+        // packet before, so nothing goes between them.
         numberOfPulses = (uint)pulses.Count;
 
         return pulses.ToArray();
