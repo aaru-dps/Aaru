@@ -7092,7 +7092,25 @@ Voulez-vous continuer ?</value>
         <value>[red]L'ordinateur n'a pas pu recevoir le flux aussi vite que le lecteur le fournissait, et le tampon de la carte a débordé. Certains ports USB sont trop lents pour cela : branchez la carte sur un autre port USB et réessayez.[/]</value>
     </data>
     <data name="Dump_drive_help" xml:space="preserve">
-        <value>Copie de disquettes uniquement : lecteur de la carte à copier, tel qu'un câble PC les numérote (0 ou 1).</value>
+        <value>Copie de disquettes uniquement : lecteur de la carte à copier, tel qu'un câble PC les numérote (0 ou 1). Par défaut, celui qui contient un disque.</value>
+    </data>
+    <data name="Floppy_drive_0_holds_a_disk_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Le lecteur [teal]{0}[/] contient un disque : il est copié.[/]</value>
+    </data>
+    <data name="Floppy_no_drive_answers_WithMarkup" xml:space="preserve">
+        <value>[red]Aucun lecteur ne répond sur la carte : vérifiez le câble et l'alimentation du lecteur.[/]</value>
+    </data>
+    <data name="Floppy_no_disk_in_drives_WithMarkup" xml:space="preserve">
+        <value>[red]Il n'y a pas de disque dans le lecteur : insérez-en un.[/]</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_Q" xml:space="preserve">
+        <value>Les deux lecteurs contiennent un disque. Lequel copier ?</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_WithMarkup" xml:space="preserve">
+        <value>[red]Les deux lecteurs contiennent un disque : indiquez lequel copier avec [aqua]--drive[/].[/]</value>
+    </data>
+    <data name="Floppy_drive_0" xml:space="preserve">
+        <value>Lecteur {0}</value>
     </data>
     <data name="Dump_first_track_help" xml:space="preserve">
         <value>Copie de disquettes uniquement : première piste physique à lire.</value>

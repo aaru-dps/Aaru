@@ -7092,7 +7092,25 @@ Do you want to continue?</value>
         <value>[red]The computer could not take the flux as fast as the drive gave it, and the board's buffer overflowed. Some USB ports are too slow for this: plug the board into another USB port and try again.[/]</value>
     </data>
     <data name="Dump_drive_help" xml:space="preserve">
-        <value>Floppy dumping only: drive of the board to dump, as a PC cable numbers them (0 or 1).</value>
+        <value>Floppy dumping only: drive of the board to dump, as a PC cable numbers them (0 or 1). By default, the one holding a disk.</value>
+    </data>
+    <data name="Floppy_drive_0_holds_a_disk_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Drive [teal]{0}[/] holds a disk: it is dumped.[/]</value>
+    </data>
+    <data name="Floppy_no_drive_answers_WithMarkup" xml:space="preserve">
+        <value>[red]No drive answers on the board: check the cable and the drive's power.[/]</value>
+    </data>
+    <data name="Floppy_no_disk_in_drives_WithMarkup" xml:space="preserve">
+        <value>[red]There is no disk in the drive: insert one.[/]</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_Q" xml:space="preserve">
+        <value>Both drives hold a disk. Which one to dump?</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_WithMarkup" xml:space="preserve">
+        <value>[red]Both drives hold a disk: say which one to dump with [aqua]--drive[/].[/]</value>
+    </data>
+    <data name="Floppy_drive_0" xml:space="preserve">
+        <value>Drive {0}</value>
     </data>
     <data name="Dump_first_track_help" xml:space="preserve">
         <value>Floppy dumping only: first physical track to read.</value>

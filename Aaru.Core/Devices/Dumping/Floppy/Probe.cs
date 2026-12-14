@@ -261,6 +261,14 @@ partial class Dump
         {
             Sample(track, 0, densityHigh, resolution, out _, out int[] cylinders);
 
+            // Twice its number: an 80-track disk in a 40-track drive, which steps two of its tracks at a time (R46)
+            if(track > 0 && cylinders.Length > 0 && cylinders.All(c => c == track * 2))
+            {
+                ErrorMessage?.Invoke(Localization.Core.Floppy_80_track_disk_in_40_track_drive_WithMarkup);
+
+                return;
+            }
+
             if(track % 2 == 0)
             {
                 if(cylinders.Any(c => c != track / 2)) return;

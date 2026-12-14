@@ -4130,6 +4130,12 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
         <value>[slateblue1]The disk was recorded on every other track, as a [teal]40[/]-track disk in an [teal]80[/]-track drive: only those tracks are dumped, as nothing could be written in between.[/]</value>
     </data>
+    <data name="Floppy_head_stops_at_track_0_WithMarkup" xml:space="preserve">
+        <value>[olive]The drive's head goes no further than track [teal]{0}[/]: the tracks after it read the same, as past the last track of a [teal]40[/]-track drive. The dump stops there.[/]</value>
+    </data>
+    <data name="Floppy_80_track_disk_in_40_track_drive_WithMarkup" xml:space="preserve">
+        <value>[red]Each track of the drive reads every other track of the disk: an [teal]80[/]-track disk in a [teal]40[/]-track drive, which can not read the tracks in between. Dump it in an [teal]80[/]-track drive.[/]</value>
+    </data>
     <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Tracks past [teal]{0}[/] hold sectors: dumped up to track [teal]{1}[/].[/]</value>
     </data>

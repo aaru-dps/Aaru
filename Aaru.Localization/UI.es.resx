@@ -7005,7 +7005,25 @@ Probadores:
         <value>[red]El ordenador no pudo recibir el flujo tan rápido como lo entregaba la unidad, y el búfer de la placa se desbordó. Algunos puertos USB son demasiado lentos para esto: conecte la placa a otro puerto USB e inténtelo de nuevo.[/]</value>
     </data>
     <data name="Dump_drive_help" xml:space="preserve">
-        <value>Solo volcado de disquetes: unidad de la placa a volcar, según las numera un cable de PC (0 o 1).</value>
+        <value>Solo volcado de disquetes: unidad de la placa a volcar, según las numera un cable de PC (0 o 1). Por defecto, la que tenga un disco.</value>
+    </data>
+    <data name="Floppy_drive_0_holds_a_disk_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]La unidad [teal]{0}[/] tiene un disco: se vuelca.[/]</value>
+    </data>
+    <data name="Floppy_no_drive_answers_WithMarkup" xml:space="preserve">
+        <value>[red]Ninguna unidad responde en la placa: compruebe el cable y la alimentación de la unidad.[/]</value>
+    </data>
+    <data name="Floppy_no_disk_in_drives_WithMarkup" xml:space="preserve">
+        <value>[red]No hay ningún disco en la unidad: inserte uno.[/]</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_Q" xml:space="preserve">
+        <value>Las dos unidades tienen un disco. ¿Cuál volcar?</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_WithMarkup" xml:space="preserve">
+        <value>[red]Las dos unidades tienen un disco: indique cuál volcar con [aqua]--drive[/].[/]</value>
+    </data>
+    <data name="Floppy_drive_0" xml:space="preserve">
+        <value>Unidad {0}</value>
     </data>
     <data name="Dump_first_track_help" xml:space="preserve">
         <value>Solo volcado de disquetes: primera pista física a leer.</value>

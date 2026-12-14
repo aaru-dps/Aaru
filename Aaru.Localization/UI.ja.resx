@@ -7082,7 +7082,25 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
         <value>[red]コンピューターがドライブからのフラックスを十分な速さで受け取れず、ボードのバッファがあふれました。USB ポートによってはこれに対して遅すぎることがあります。ボードを別の USB ポートに接続して、もう一度お試しください。[/]</value>
     </data>
     <data name="Dump_drive_help" xml:space="preserve">
-        <value>フロッピーのダンプ専用: ダンプするボードのドライブ (PC ケーブルの番号で 0 または 1)。</value>
+        <value>フロッピーのダンプ専用: ダンプするボードのドライブ (PC ケーブルの番号で 0 または 1)。既定ではディスクが入っているドライブ。</value>
+    </data>
+    <data name="Floppy_drive_0_holds_a_disk_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ドライブ [teal]{0}[/] にディスクがあります。これをダンプします。[/]</value>
+    </data>
+    <data name="Floppy_no_drive_answers_WithMarkup" xml:space="preserve">
+        <value>[red]ボードに応答するドライブがありません。ケーブルとドライブの電源を確認してください。[/]</value>
+    </data>
+    <data name="Floppy_no_disk_in_drives_WithMarkup" xml:space="preserve">
+        <value>[red]ドライブにディスクがありません。ディスクを挿入してください。[/]</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_Q" xml:space="preserve">
+        <value>両方のドライブにディスクがあります。どちらをダンプしますか?</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_WithMarkup" xml:space="preserve">
+        <value>[red]両方のドライブにディスクがあります。[aqua]--drive[/] でダンプするドライブを指定してください。[/]</value>
+    </data>
+    <data name="Floppy_drive_0" xml:space="preserve">
+        <value>ドライブ {0}</value>
     </data>
     <data name="Dump_first_track_help" xml:space="preserve">
         <value>フロッピーのダンプ専用: 読み取る最初の物理トラック。</value>

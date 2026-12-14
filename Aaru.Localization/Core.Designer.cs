@@ -8117,6 +8117,18 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Floppy_head_stops_at_track_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_head_stops_at_track_0_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_80_track_disk_in_40_track_drive_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_80_track_disk_in_40_track_drive_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup {
             get {
                 return ResourceManager.GetString("Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup", resourceCulture);

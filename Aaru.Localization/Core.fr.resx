@@ -4130,6 +4130,12 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Le disque a été enregistré une piste sur deux, comme un disque de [teal]40[/] pistes dans un lecteur de [teal]80[/] : seules ces pistes sont copiées, car rien n'a pu être écrit entre elles.[/]</value>
     </data>
+    <data name="Floppy_head_stops_at_track_0_WithMarkup" xml:space="preserve">
+        <value>[olive]La tête du lecteur ne va pas au-delà de la piste [teal]{0}[/] : les pistes suivantes se lisent pareil, comme après la dernière piste d'un lecteur de [teal]40[/] pistes. La copie s'arrête là.[/]</value>
+    </data>
+    <data name="Floppy_80_track_disk_in_40_track_drive_WithMarkup" xml:space="preserve">
+        <value>[red]Chaque piste du lecteur lit une piste sur deux du disque : un disque de [teal]80[/] pistes dans un lecteur de [teal]40[/], qui ne peut pas lire les pistes du milieu. Copiez-le dans un lecteur de [teal]80[/] pistes.[/]</value>
+    </data>
     <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Les pistes au-delà de la [teal]{0}[/] contiennent des secteurs : copiées jusqu'à la piste [teal]{1}[/].[/]</value>
     </data>

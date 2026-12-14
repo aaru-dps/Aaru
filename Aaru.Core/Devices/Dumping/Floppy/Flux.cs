@@ -385,7 +385,38 @@ partial class Dump
             DumpHead(output, track, head, resolution, ref done, tracks);
         }
 
-        return true;
+        return !_headStopped;
+    }
+
+    /// <summary>Whether the drive's head was found to go no further: the tracks after its last read the same</summary>
+    bool _headStopped;
+
+    /// <summary>
+    ///     Cylinders the IDs of the last track of head 0 said, and how many tracks in a row said the same
+    /// </summary>
+    (int[] cylinders, int repeats) _lastCylinders = ([], 0);
+
+    /// <summary>Tracks from which a head that goes no further is told: a 40-track drive stops past its 40th</summary>
+    const ushort HEAD_STOP_FROM = 40;
+
+    /// <summary>
+    ///     Tells a drive whose head goes no further, as a 40-track one stepped past its last track (plan R46): the
+    ///     tracks after it read the same cylinders as it does. Two in a row are needed, as a disk may repeat a track's
+    ///     IDs on the next; then the dump stops, rather than step the head against its stop for the rest of the disk.
+    /// </summary>
+    void HeadStops(ushort track, int[] cylinders)
+    {
+        bool same = cylinders.Length > 0 && cylinders.SequenceEqual(_lastCylinders.cylinders);
+
+        _lastCylinders = (cylinders, same ? _lastCylinders.repeats + 1 : 0);
+
+        if(track < HEAD_STOP_FROM || _lastCylinders.repeats < 2) return;
+
+        int step = _doubleStepped ? 2 : 1;
+        _headStopped = true;
+
+        UpdateStatus?.Invoke(string.Format(Localization.Core.Floppy_head_stops_at_track_0_WithMarkup,
+                                           track - _lastCylinders.repeats * step));
     }
 
     /// <summary>Dumps one head of the track the head is on, and records it in the resume file, read or not</summary>
@@ -423,9 +454,11 @@ partial class Dump
 
         List<(byte[] index, byte[] data)> captures = [(index, data)];
 
-        (int unread, int seen) = RetryTrack(output, resolution, head, track, captures);
+        (int unread, int seen, int[] cylinders) = RetryTrack(output, resolution, head, track, captures);
 
         if(_aborted) return;
+
+        if(head == 0) HeadStops(track, cylinders);
 
         // Tracks that read well, then one that does not (plan R45)
         if(unread > 0 && seen > 0 && _readingWell)
@@ -474,14 +507,14 @@ partial class Dump
     ///     no read is more right than another. As many tries as asked for, or, left to Aaru, until two in a row read
     ///     nothing more, at most the most retry passes.
     /// </summary>
-    (int unread, int seen) RetryTrack(IWritableFluxImage output, ulong resolution, byte head, ushort track,
-                                      List<(byte[] index, byte[] data)> captures)
+    (int unread, int seen, int[] cylinders) RetryTrack(IWritableFluxImage output, ulong resolution, byte head,
+                                                       ushort track, List<(byte[] index, byte[] data)> captures)
     {
         List<Revolution> revolutions = [];
 
         foreach((byte[] index, byte[] data) in captures) revolutions.AddRange(Revolutions(resolution, index, data));
 
-        (int missing, int seen, bool recorded) = Judge(revolutions);
+        (int missing, int seen, bool recorded, int[] cylinders) = Judge(revolutions);
 
         int fieldsBefore = _fieldsBefore.GetValueOrDefault(head);
         int lacking      = Lacking(fieldsBefore, seen, recorded);
@@ -511,12 +544,12 @@ partial class Dump
             tried++;
 
             if(!WriteCapture(output, resolution, index, data, head, track, (uint)captures.Count))
-                return (unread, seen);
+                return (unread, seen, cylinders);
 
             captures.Add((index, data));
             revolutions.AddRange(Revolutions(resolution, index, data));
 
-            (missing, seen, recorded) = Judge(revolutions);
+            (missing, seen, recorded, cylinders) = Judge(revolutions);
 
             int now = missing + Lacking(fieldsBefore, seen, recorded);
 
@@ -536,7 +569,7 @@ partial class Dump
 
         if(seen > 0) _fieldsBefore[head] = seen;
 
-        return (unread, seen);
+        return (unread, seen, cylinders);
     }
 
     /// <summary>Whether the last track with sectors read every one of them right</summary>
@@ -561,7 +594,7 @@ partial class Dump
 
         foreach((byte[] index, byte[] data) in captures) revolutions.AddRange(Revolutions(resolution, index, data));
 
-        (int missing, int seen, bool recorded) = Judge(revolutions);
+        (int missing, int seen, bool recorded, _) = Judge(revolutions);
         int unread = missing + Lacking(_fieldsBefore.GetValueOrDefault(head), seen, recorded);
 
         if(_floppy.Density != FloppyDensityLine.Auto) return (unread, seen);
@@ -607,7 +640,7 @@ partial class Dump
         captures.Add((again, againData));
         revolutions.AddRange(Revolutions(resolution, again, againData));
 
-        (missing, seen, recorded) = Judge(revolutions);
+        (missing, seen, recorded, _) = Judge(revolutions);
 
         return (missing + Lacking(_fieldsBefore.GetValueOrDefault(head), seen, recorded), seen);
     }
@@ -654,9 +687,10 @@ partial class Dump
 
     /// <summary>
     ///     How a track's revolutions read, quickly, as the probe reads tracks: sectors whose ID read right but whose
-    ///     data did not, weak ones aside; sectors seen; and whether anything is recorded on it
+    ///     data did not, weak ones aside; sectors seen; whether anything is recorded on it; and the cylinders its IDs
+    ///     say
     /// </summary>
-    static (int missing, int seen, bool recorded) Judge(List<Revolution> revolutions)
+    static (int missing, int seen, bool recorded, int[] cylinders) Judge(List<Revolution> revolutions)
     {
         TrackRecoveryResult result = TrackRecovery.Recover(revolutions,
                                                            [new IbmMfmDecoder(), new IbmFmDecoder(),
@@ -684,7 +718,17 @@ partial class Dump
                          .Distinct()
                          .Count();
 
-        return (missing, seen, result.Signal.Content != TrackContent.NoRecordedData);
+        // Cylinders the IDs read right say the track is on
+        int[] cylinders = result.Fields.Keys.Concat(result.Failed)
+                                .Concat(result.Overwritten)
+                                .Concat(result.Weak.Keys)
+                                .Select(static k => int.TryParse(k[..k.IndexOf('/')], out int c) ? c : -1)
+                                .Where(static c => c >= 0)
+                                .Distinct()
+                                .Order()
+                                .ToArray();
+
+        return (missing, seen, result.Signal.Content != TrackContent.NoRecordedData, cylinders);
     }
 
     /// <summary>

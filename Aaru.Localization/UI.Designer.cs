@@ -14022,6 +14022,42 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Floppy_drive_0_holds_a_disk_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_drive_0_holds_a_disk_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_no_drive_answers_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_no_drive_answers_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_no_disk_in_drives_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_no_disk_in_drives_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_both_drives_hold_a_disk_Q {
+            get {
+                return ResourceManager.GetString("Floppy_both_drives_hold_a_disk_Q", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_both_drives_hold_a_disk_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_both_drives_hold_a_disk_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_drive_0 {
+            get {
+                return ResourceManager.GetString("Floppy_drive_0", resourceCulture);
+            }
+        }
+        
         public static string Dump_first_track_help {
             get {
                 return ResourceManager.GetString("Dump_first_track_help", resourceCulture);

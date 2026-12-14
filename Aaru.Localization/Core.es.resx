@@ -3971,6 +3971,12 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
         <value>[slateblue1]El disco se grabó en pistas alternas, como un disco de [teal]40[/] pistas en una unidad de [teal]80[/]: solo se vuelcan esas pistas, ya que entre ellas no se pudo grabar nada.[/]</value>
     </data>
+    <data name="Floppy_head_stops_at_track_0_WithMarkup" xml:space="preserve">
+        <value>[olive]El cabezal de la unidad no pasa de la pista [teal]{0}[/]: las pistas siguientes se leen igual, como tras la última pista de una unidad de [teal]40[/] pistas. El volcado se detiene ahí.[/]</value>
+    </data>
+    <data name="Floppy_80_track_disk_in_40_track_drive_WithMarkup" xml:space="preserve">
+        <value>[red]Cada pista de la unidad lee una de cada dos pistas del disco: un disco de [teal]80[/] pistas en una unidad de [teal]40[/], que no puede leer las pistas intermedias. Vuélquelo en una unidad de [teal]80[/] pistas.[/]</value>
+    </data>
     <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Las pistas más allá de la [teal]{0}[/] contienen sectores: volcadas hasta la pista [teal]{1}[/].[/]</value>
     </data>

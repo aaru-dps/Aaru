@@ -7090,7 +7090,25 @@ Möchten Sie fortfahren?</value>
         <value>[red]Der Computer konnte den Flux nicht so schnell aufnehmen, wie das Laufwerk ihn lieferte, und der Puffer der Platine ist übergelaufen. Manche USB-Anschlüsse sind dafür zu langsam: Schließen Sie die Platine an einen anderen USB-Anschluss an und versuchen Sie es erneut.[/]</value>
     </data>
     <data name="Dump_drive_help" xml:space="preserve">
-        <value>Nur Diskettenabbild: Laufwerk der Platine, wie ein PC-Kabel sie nummeriert (0 oder 1).</value>
+        <value>Nur Diskettenabbild: Laufwerk der Platine, wie ein PC-Kabel sie nummeriert (0 oder 1). Standardmäßig das, in dem eine Diskette liegt.</value>
+    </data>
+    <data name="Floppy_drive_0_holds_a_disk_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Laufwerk [teal]{0}[/] enthält eine Diskette: sie wird gesichert.[/]</value>
+    </data>
+    <data name="Floppy_no_drive_answers_WithMarkup" xml:space="preserve">
+        <value>[red]Kein Laufwerk antwortet an der Platine: Prüfen Sie das Kabel und die Stromversorgung des Laufwerks.[/]</value>
+    </data>
+    <data name="Floppy_no_disk_in_drives_WithMarkup" xml:space="preserve">
+        <value>[red]Es ist keine Diskette im Laufwerk: Legen Sie eine ein.[/]</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_Q" xml:space="preserve">
+        <value>Beide Laufwerke enthalten eine Diskette. Welche soll gesichert werden?</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_WithMarkup" xml:space="preserve">
+        <value>[red]Beide Laufwerke enthalten eine Diskette: Geben Sie mit [aqua]--drive[/] an, welche gesichert werden soll.[/]</value>
+    </data>
+    <data name="Floppy_drive_0" xml:space="preserve">
+        <value>Laufwerk {0}</value>
     </data>
     <data name="Dump_first_track_help" xml:space="preserve">
         <value>Nur Diskettenabbild: erste zu lesende physische Spur.</value>

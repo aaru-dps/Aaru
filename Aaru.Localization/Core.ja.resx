@@ -4130,6 +4130,12 @@
     <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
         <value>[slateblue1]ディスクは 1 トラックおきに記録されています ([teal]80[/] トラックドライブでの [teal]40[/] トラックディスク)。間には何も書き込めないため、それらのトラックのみをダンプします。[/]</value>
     </data>
+    <data name="Floppy_head_stops_at_track_0_WithMarkup" xml:space="preserve">
+        <value>[olive]ドライブのヘッドはトラック [teal]{0}[/] より先に進みません。以降のトラックは [teal]40[/] トラックドライブの最終トラックの先と同様に同じ内容を読み取ります。ダンプはそこで終了します。[/]</value>
+    </data>
+    <data name="Floppy_80_track_disk_in_40_track_drive_WithMarkup" xml:space="preserve">
+        <value>[red]ドライブの各トラックがディスクの 1 トラックおきを読み取っています。[teal]40[/] トラックドライブに [teal]80[/] トラックディスクが入っており、間のトラックを読み取れません。[teal]80[/] トラックドライブでダンプしてください。[/]</value>
+    </data>
     <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]トラック [teal]{0}[/] 以降にもセクタがあります。トラック [teal]{1}[/] までダンプしました。[/]</value>
     </data>

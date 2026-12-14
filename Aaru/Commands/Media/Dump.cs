@@ -831,7 +831,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
         List<(string option, string was, string now)> differences = [];
 
-        if(saved.Unit != settings.Drive) differences.Add(("--drive", $"{saved.Unit}", $"{settings.Drive}"));
+        if(settings.Drive >= 0 && saved.Unit != settings.Drive)
+            differences.Add(("--drive", $"{saved.Unit}", $"{settings.Drive}"));
 
         if(saved.FirstTrack != settings.FirstTrack)
             differences.Add(("--first-track", $"{saved.FirstTrack}", $"{settings.FirstTrack}"));
@@ -875,6 +876,48 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         return AnsiConsole.Confirm($"[italic]{UI.Floppy_resume_continue_with_new_options_Q}[/]", false)
                    ? (int)ErrorNumber.NoError
                    : (int)ErrorNumber.InvalidResume;
+    }
+
+    /// <summary>
+    ///     The drive to dump when none is given (plan R46): the one holding a disk; when both do, the user is asked,
+    ///     or told to give it when nobody can be asked; when none does, the user is told why
+    /// </summary>
+    /// <returns>The drive, -1 if there is none to dump</returns>
+    static int ChooseFloppyDrive(Connection connection)
+    {
+        if(connection.GetFirmwareInfo(out FirmwareInfo firmware) != ErrorNumber.NoError) return -1;
+
+        DriveProbe[] drives = Drives.Probe(connection, firmware.SampleFrequency);
+
+        byte[] withDisk = drives.Where(static d => d is { Answers: true, Rpm: not null })
+                                .Select(static d => d.Unit)
+                                .ToArray();
+
+        switch(withDisk.Length)
+        {
+            case 1:
+                AaruLogging.WriteLine(UI.Floppy_drive_0_holds_a_disk_WithMarkup, withDisk[0]);
+
+                return withDisk[0];
+            case 0:
+                AaruLogging.Error(drives.Any(static d => d.Answers)
+                                      ? UI.Floppy_no_disk_in_drives_WithMarkup
+                                      : UI.Floppy_no_drive_answers_WithMarkup);
+
+                return -1;
+        }
+
+        if(Console.IsInputRedirected)
+        {
+            AaruLogging.Error(UI.Floppy_both_drives_hold_a_disk_WithMarkup);
+
+            return -1;
+        }
+
+        return AnsiConsole.Prompt(new SelectionPrompt<byte>().Title(UI.Floppy_both_drives_hold_a_disk_Q)
+                                                             .AddChoices(withDisk)
+                                                             .UseConverter(static u => string.Format(UI.Floppy_drive_0,
+                                                                               u)));
     }
 
     /// <summary>
@@ -928,7 +971,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
     /// </summary>
     static int DumpFloppy(Board board, Settings settings, Dictionary<string, string> options)
     {
-        if(settings.Drive is < 0 or > 1                 ||
+        if(settings.Drive is < -1 or > 1                ||
            settings.Heads is < 0 or > 2                 ||
            settings.Revolutions is < 1 or > MAX_REVOLUTIONS ||
            settings.Tries is < 1 or > MAX_FLOPPY_TRIES      ||
@@ -1009,6 +1052,22 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
         using(connection)
         {
+            // The drive asked for; when resuming, the one the dump was started on; else the one holding a disk
+            int drive = settings.Drive;
+
+            if(drive < 0 && resume?.Floppy is { Dumped.Count: > 0 } started) drive = started.Parameters.Unit;
+
+            if(drive < 0) drive = ChooseFloppyDrive(connection);
+
+            if(drive < 0)
+            {
+                Maat.Release(connection);
+
+                return (int)ErrorNumber.NoSuchDeviceOrAddress;
+            }
+
+            var unit = (byte)drive;
+
             var dumper = new Dump(connection,
                                   outputFormat,
                                   new DumpOptions
@@ -1025,7 +1084,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                                       ErrorLog      = new ErrorLog(outputPrefix + ".error.log"),
                                       DoResume      = settings.Resume,
                                       Resume        = resume,
-                                      Floppy = new FloppyDumpOptions((byte)settings.Drive,
+                                      Floppy = new FloppyDumpOptions(unit,
                                                                      (ushort)settings.FirstTrack,
                                                                      lastTrack,
                                                                      (byte)settings.Heads,
@@ -1335,7 +1394,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         [DefaultValue(false)]
         public bool Raw { get; init; }
         [LocalizedDescription(nameof(UI.Dump_drive_help))]
-        [DefaultValue(0)]
+        [DefaultValue(-1)]
         [CommandOption("--drive")]
         public int Drive { get; init; }
         [LocalizedDescription(nameof(UI.Dump_first_track_help))]
