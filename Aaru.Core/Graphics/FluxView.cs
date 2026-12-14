@@ -66,7 +66,9 @@ public sealed class FluxHistogram
     public double Limit { get; private init; }
 
     /// <summary>Builds the histogram of the intervals of some revolutions</summary>
-    /// <remarks>The first interval of a revolution runs from the index, not from a transition, and is left out</remarks>
+    /// <remarks>
+    ///     The first interval of a revolution runs from the index, not from a transition, and is left out
+    /// </remarks>
     /// <param name="revolutions">Revolutions</param>
     /// <returns>The histogram</returns>
     public static FluxHistogram Build(IEnumerable<FluxRevolutionSeries> revolutions)

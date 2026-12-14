@@ -115,8 +115,12 @@ public sealed class FluxRevolutionSeries
         return time - Times[next - 1] <= Times[next] - time ? next - 1 : next;
     }
 
-    /// <summary>Reduces the intervals of a span of time to the shortest and longest of each of a number of columns</summary>
-    /// <remarks>Drawing every column as the span between its extremes shows outliers however far out the view is zoomed</remarks>
+    /// <summary>
+    ///     Reduces the intervals of a span of time to the shortest and longest of each of a number of columns
+    /// </summary>
+    /// <remarks>
+    ///     Drawing every column as the span between its extremes shows outliers however far out the view is zoomed
+    /// </remarks>
     /// <param name="start">Start of the span, in nanoseconds</param>
     /// <param name="end">End of the span, in nanoseconds</param>
     /// <param name="columns">Number of columns, typically the pixels across</param>
