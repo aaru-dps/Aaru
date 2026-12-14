@@ -102,6 +102,17 @@ public sealed partial class Merger
             return ErrorNumber.WriteError;
         }
 
+        foreach(KeyValuePair<byte, FloppyPiece[]> table in primary.FloppyPieceTables.OrderBy(static t => t.Key))
+        {
+            if(output.SetFloppyPieceTable(table.Key, table.Value)) continue;
+
+            StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_setting_floppy_piece_table_1_not_continuing,
+                                                       output.ErrorMessage,
+                                                       table.Key));
+
+            return ErrorNumber.WriteError;
+        }
+
         if(primary.FloppyMappings.Count > 0 && !output.SetFloppyMappings(primary.FloppyMappings.ToArray()))
         {
             StoppingErrorMessage?.Invoke(string.Format(UI.Error_0_setting_floppy_address_mappings_not_continuing,
