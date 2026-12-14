@@ -200,6 +200,7 @@ Floppy image formats we can write to with their physical layout
 These also give the tracks of the floppy, each one's sectors in physical order with their ID fields as recorded, and
 the sectors that do not fit the standard geometry.
 
+* Famicom Disk System disk images (.fds), with or without the fwNES header
 * TRS-80 DMK (David Keil's emulator, cw2dmk)
 
 Bitstream formats we can write to
