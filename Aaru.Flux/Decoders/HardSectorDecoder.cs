@@ -204,7 +204,7 @@ public abstract class HardSectorDecoder : IRecoverableDecoder
     }
 
     /// <inheritdoc />
-    public byte[] ReadField(byte[] bits, uint length, RecoverableField field, long available = 0) =>
+    public virtual byte[] ReadField(byte[] bits, uint length, RecoverableField field, long available = 0) =>
         new Cells(bits, length, available).ReadBytes(field.DataCell, field.Bytes.Length);
 
     /// <summary>
