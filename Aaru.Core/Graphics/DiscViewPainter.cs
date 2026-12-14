@@ -118,9 +118,52 @@ public static class DiscViewPainter
     /// <returns>The picture</returns>
     public static SKBitmap Paint(DiscView view, int height)
     {
+        Size(view, height, out int width, out height);
+
+        SKBitmap bitmap = new(width, height);
+
+        using SKCanvas canvas = new(bitmap);
+        Draw(canvas, view, width, height);
+
+        return bitmap;
+    }
+
+    /// <summary>Size of the picture of a view for a height</summary>
+    static void Size(DiscView view, int height, out int width, out int adjusted)
+    {
         int sides = Math.Max(1, view.Sides.Length);
-        height = Math.Max(MIN_DISC, height);
-        int width = (int)Math.Round(height * SIDE_ASPECT * sides);
+        adjusted = Math.Max(MIN_DISC, height);
+        width    = (int)Math.Round(adjusted * SIDE_ASPECT * sides);
+    }
+
+    /// <summary>Draws the view as an SVG into a stream</summary>
+    /// <param name="view">The view</param>
+    /// <param name="height">Height of the picture, in pixels; its width is 8:9 of it for each side</param>
+    /// <param name="stream">The stream</param>
+    public static void WriteSvg(DiscView view, int height, Stream stream)
+    {
+        Size(view, height, out int width, out height);
+
+        using(SKCanvas canvas = SKSvgCanvas.Create(new SKRect(0, 0, width, height), stream))
+            Draw(canvas, view, width, height);
+
+        stream.Flush();
+    }
+
+    /// <summary>Draws the view as an SVG file</summary>
+    /// <param name="view">The view</param>
+    /// <param name="height">Height of the picture, in pixels; its width is 8:9 of it for each side</param>
+    /// <param name="path">Path of the file</param>
+    public static void WriteSvg(DiscView view, int height, string path)
+    {
+        using FileStream fs = new(path, FileMode.Create);
+        WriteSvg(view, height, fs);
+    }
+
+    /// <summary>Draws the view on a canvas of a size</summary>
+    static void Draw(SKCanvas canvas, DiscView view, int width, int height)
+    {
+        int sides = Math.Max(1, view.Sides.Length);
 
         float fontSize = Math.Max(11, height / 40f);
         float line     = fontSize * 1.35f;
@@ -141,9 +184,6 @@ public static class DiscViewPainter
         float left0 = (width - disc * sides) / 2f;
         float top0  = Math.Max(0, (height - disc - text) / 2f);
 
-        SKBitmap bitmap = new(width, height);
-
-        using SKCanvas canvas = new(bitmap);
         canvas.Clear(_background);
 
         using SKPaint ink = new();
@@ -193,7 +233,6 @@ public static class DiscViewPainter
             }
         }
 
-        return bitmap;
     }
 
     /// <summary>Draws the view as a PNG file</summary>

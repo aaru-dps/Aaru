@@ -26,7 +26,9 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System.IO;
 using System.Linq;
+using System.Text;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs;
 using Aaru.Core.Graphics;
@@ -104,5 +106,18 @@ public class DiscViewSectorSpanTests
     {
         DiscViewBuilder.Build([Track(0, 9), Track(1, 9)]).RingStep.Should().Be(1);
         DiscViewBuilder.Build([Track(0, 9), Track(2, 9)]).RingStep.Should().Be(2);
+    }
+
+    [Test]
+    public void TheViewCanBeDrawnAsSvg()
+    {
+        using MemoryStream stream = new();
+
+        DiscViewPainter.WriteSvg(DiscViewBuilder.Build([Track(0, 9), Track(1, 9)]), 400, stream);
+
+        string svg = Encoding.UTF8.GetString(stream.ToArray());
+
+        svg.Should().Contain("<svg");
+        svg.Should().Contain("</svg>");
     }
 }
