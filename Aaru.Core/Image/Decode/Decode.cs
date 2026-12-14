@@ -78,7 +78,7 @@ public sealed class Decode
     ///     By sector of <paramref name="Floppy" />, whether the engine voted, spliced or repaired it; <c>null</c> when
     ///     decoded from a bitstream
     /// </param>
-    sealed record Decoded(
+    internal sealed record Decoded(
         uint                     Head,
         ushort                   Track,
         byte                     SubTrack,
@@ -381,7 +381,7 @@ public sealed class Decode
                     .ThenBy(static g => g.Key.SubTrack)
                     .ToList();
 
-        IRecoverableDecoder[] decoders = [new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder()];
+        IRecoverableDecoder[] decoders = FluxDecoders();
 
         ConcurrentDictionary<int, Decoded> decoded = [];
         TrackRecoveryResult                first   = null;
@@ -392,7 +392,7 @@ public sealed class Decode
             (uint head, ushort track, byte subTrack) = groups[g].Key;
 
             // Every revolution of every capture of the track, and where each comes from
-            List<Revolution>                       revolutions = [];
+            List<Revolution>                      revolutions = [];
             List<(uint capture, uint revolution)> origins     = [];
 
             foreach(FluxCapture capture in groups[g].OrderBy(static c => c.CaptureIndex))
@@ -418,62 +418,12 @@ public sealed class Decode
                 revolutions.AddRange(captured);
             }
 
-            result = TrackRecovery.Recover(revolutions, decoders, _recovery, 0, previous);
+            Decoded decodedTrack = DecodeRevolutions(head, track, subTrack, revolutions, origins, decoders, _recovery,
+                                                     previous, out result);
+
             Count(result);
 
-            FloppyTrack floppy = FloppyTrackBuilder.Build(result, head, track, subTrack, revolutions);
-
-            // Sectors start at the first cell of the field they were recovered from
-            HashSet<long> rebuilt = result.Fields.Values.Where(static f => f.Method != RecoveryMethod.Direct)
-                                          .Select(static f => f.Field.FirstCell)
-                                          .ToHashSet();
-
-            bool[] reconstructed = floppy.Sectors.Select(s => rebuilt.Contains(s.DataBitOffset)).ToArray();
-
-            if(result.Bitstream is null)
-                return new Decoded(head, track, subTrack, floppy, null, null, null, null, reconstructed);
-
-            // The bitstream: the revolution's cells from index to index, without those read past it, as many as join
-            // its end to its start as the medium does, for fields that wrap the index to read across the join
-            uint   length = result.Bitstream.SeamlessLength();
-            byte[] bits   = Trim(result.Bitstream.Bits, length);
-            byte[] weak   = result.WeakMask is null ? null : Trim(result.WeakMask, length);
-
-            BitstreamFlags flags = BitstreamFlags.None;
-
-            if(weak != null) flags |= BitstreamFlags.HasWeakMask;
-
-            if(result.WriteSplice is { } splice && splice.Cell < length) flags |= BitstreamFlags.HasWriteSplice;
-
-            BitstreamInfo info = new()
-            {
-                Head            = head,
-                Track           = track,
-                SubTrack        = subTrack,
-                Construction    = BitstreamConstruction.SingleRevolution,
-                Encoding        = result.Decoder?.Encodings.FirstOrDefault() ?? FloppyEncoding.Unknown,
-                Flags           = flags,
-                BitLength       = length,
-                NominalCellTime = (ulong)Math.Round(result.CellTime * 1000),
-                WriteSplice     = (flags & BitstreamFlags.HasWriteSplice) != 0 ? (uint)result.WriteSplice!.Value.Cell : 0,
-                Agreement       = 0xFFFF
-            };
-
-            (uint capture, uint revolution) origin =
-                result.Revolution < origins.Count ? origins[result.Revolution] : (0, 0);
-
-            BitstreamSource[] sources =
-            [
-                new()
-                {
-                    CaptureIndex = origin.capture,
-                    Revolution   = origin.revolution,
-                    FirstCell    = 0,
-                    LastCell     = length - 1
-                }
-            ];
-
-            return new Decoded(head, track, subTrack, floppy, info, bits, weak, sources, reconstructed);
+            return decodedTrack;
         }
 
         InitProgress?.Invoke();
@@ -505,6 +455,89 @@ public sealed class Decode
         EndProgress?.Invoke();
 
         return decoded.OrderBy(static d => d.Key).Select(static d => d.Value).ToList();
+    }
+
+    /// <summary>The decoders the recovery engine tries on a track's flux</summary>
+    internal static IRecoverableDecoder[] FluxDecoders()
+    {
+        return [new IbmMfmDecoder(), new IbmFmDecoder(), new AmigaDecoder()];
+    }
+
+    /// <summary>
+    ///     Decodes the revolutions of a track with the recovery engine, into its sectors and its bitstream
+    /// </summary>
+    /// <param name="head">Physical head</param>
+    /// <param name="track">Physical track</param>
+    /// <param name="subTrack">Quarter or half step, 0 normally</param>
+    /// <param name="revolutions">Every revolution of every capture of the track, in capture order</param>
+    /// <param name="origins">By revolution, the capture it comes from and its number in it</param>
+    /// <param name="decoders">Decoders to try</param>
+    /// <param name="recovery">Switches of the recovery engine</param>
+    /// <param name="previous">
+    ///     A track decoded before, whose decoder and cell time are tried first; <c>null</c> if none
+    /// </param>
+    /// <param name="result">What the recovery engine made of the track</param>
+    /// <returns>The track decoded</returns>
+    internal static Decoded DecodeRevolutions(uint head, ushort track, byte subTrack, List<Revolution> revolutions,
+                                              IReadOnlyList<(uint capture, uint revolution)> origins,
+                                              IRecoverableDecoder[] decoders, RecoveryOptions recovery,
+                                              TrackRecoveryResult previous, out TrackRecoveryResult result)
+    {
+        result = TrackRecovery.Recover(revolutions, decoders, recovery, 0, previous);
+
+        FloppyTrack floppy = FloppyTrackBuilder.Build(result, head, track, subTrack, revolutions);
+
+        // Sectors start at the first cell of the field they were recovered from
+        HashSet<long> rebuilt = result.Fields.Values.Where(static f => f.Method != RecoveryMethod.Direct)
+                                      .Select(static f => f.Field.FirstCell)
+                                      .ToHashSet();
+
+        bool[] reconstructed = floppy.Sectors.Select(s => rebuilt.Contains(s.DataBitOffset)).ToArray();
+
+        if(result.Bitstream is null)
+            return new Decoded(head, track, subTrack, floppy, null, null, null, null, reconstructed);
+
+        // The bitstream: the revolution's cells from index to index, without those read past it, as many as join
+        // its end to its start as the medium does, for fields that wrap the index to read across the join
+        uint   length = result.Bitstream.SeamlessLength();
+        byte[] bits   = Trim(result.Bitstream.Bits, length);
+        byte[] weak   = result.WeakMask is null ? null : Trim(result.WeakMask, length);
+
+        BitstreamFlags flags = BitstreamFlags.None;
+
+        if(weak != null) flags |= BitstreamFlags.HasWeakMask;
+
+        if(result.WriteSplice is { } splice && splice.Cell < length) flags |= BitstreamFlags.HasWriteSplice;
+
+        BitstreamInfo info = new()
+        {
+            Head            = head,
+            Track           = track,
+            SubTrack        = subTrack,
+            Construction    = BitstreamConstruction.SingleRevolution,
+            Encoding        = result.Decoder?.Encodings.FirstOrDefault() ?? FloppyEncoding.Unknown,
+            Flags           = flags,
+            BitLength       = length,
+            NominalCellTime = (ulong)Math.Round(result.CellTime * 1000),
+            WriteSplice     = (flags & BitstreamFlags.HasWriteSplice) != 0 ? (uint)result.WriteSplice!.Value.Cell : 0,
+            Agreement       = 0xFFFF
+        };
+
+        (uint capture, uint revolution) origin =
+            result.Revolution < origins.Count ? origins[result.Revolution] : (0, 0);
+
+        BitstreamSource[] sources =
+        [
+            new()
+            {
+                CaptureIndex = origin.capture,
+                Revolution   = origin.revolution,
+                FirstCell    = 0,
+                LastCell     = length - 1
+            }
+        ];
+
+        return new Decoded(head, track, subTrack, floppy, info, bits, weak, sources, reconstructed);
     }
 
     /// <summary>Counts how the sectors of a track were obtained, and those not read</summary>
