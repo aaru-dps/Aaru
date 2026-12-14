@@ -247,10 +247,10 @@ public static class FloppyTrackBuilder
             BitOffset     = (uint)Math.Max(0, at),
             DataBitOffset = (uint)field.FirstCell,
             TwinIndex     = uint.Parse(key[(key.LastIndexOf('#') + 1)..]),
-            IdCylinder    = ushort.Parse(address[0]) is var cylinder && cylinder == HardSectorDecoder.NO_CYLINDER
+            IdCylinder    = ushort.Parse(address[0]) is ushort cylinder && cylinder == HardSectorDecoder.NO_CYLINDER
                                 ? physicalTrack
                                 : cylinder,
-            IdHead        = byte.Parse(address[1]) is var recorded && recorded == HardSectorDecoder.NO_HEAD
+            IdHead        = byte.Parse(address[1]) is byte recorded && recorded == HardSectorDecoder.NO_HEAD
                                 ? (byte)physicalHead
                                 : recorded,
             IdSector      = ushort.Parse(address[2]),
