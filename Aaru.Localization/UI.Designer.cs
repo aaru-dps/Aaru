@@ -13890,6 +13890,18 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup {
+            get {
+                return ResourceManager.GetString("KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string KryoFlux_boot_ROM_held_by_another_driver_WithMarkup {
+            get {
+                return ResourceManager.GetString("KryoFlux_boot_ROM_held_by_another_driver_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Loading_Maat_into_KryoFlux_board_WithMarkup {
             get {
                 return ResourceManager.GetString("Loading_Maat_into_KryoFlux_board_WithMarkup", resourceCulture);

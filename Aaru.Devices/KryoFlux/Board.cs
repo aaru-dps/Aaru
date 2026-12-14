@@ -47,7 +47,12 @@ public enum BoardState
     /// <summary>Ma'at, Aaru's firmware: a Greaseweazle-compatible serial port</summary>
     Maat,
     /// <summary>The official firmware, loaded by another program: no serial port, the board must be reset</summary>
-    OfficialFirmware
+    OfficialFirmware,
+    /// <summary>
+    ///     The SAM-BA boot ROM with no serial port: another driver holds it, as the KryoFlux driver DTC installs does
+    ///     on Windows, so Ma'at cannot be uploaded until the serial driver has it again
+    /// </summary>
+    BootRomHeldByDriver
 }
 
 /// <summary>A KryoFlux board found on the bus</summary>
@@ -103,15 +108,17 @@ public static class Boards
         Vendor = "KryoFlux",
         Model = board.State switch
                 {
-                    BoardState.Maat     => Localization.KryoFlux_running_Maat,
-                    BoardState.BootRom  => Localization.KryoFlux_boot_ROM_firmware_not_loaded,
-                    _                   => Localization.KryoFlux_official_firmware_press_RESET
+                    BoardState.Maat                => Localization.KryoFlux_running_Maat,
+                    BoardState.BootRom             => Localization.KryoFlux_boot_ROM_firmware_not_loaded,
+                    BoardState.BootRomHeldByDriver => Localization.KryoFlux_boot_ROM_held_by_another_driver,
+                    _                              => Localization.KryoFlux_official_firmware_press_RESET
                 },
         Serial = board.Serial,
         Bus    = "USB",
 
-        // Aaru talks to the boot ROM and to Ma'at; the official firmware must be reset first
-        Supported = board.State != BoardState.OfficialFirmware
+        // Aaru talks to the boot ROM and to Ma'at; the official firmware must be reset first, and a boot ROM another
+        // driver holds given back to the serial driver
+        Supported = board.State is BoardState.BootRom or BoardState.Maat
     };
 
     /// <summary>The board a path names, as the board's own path or a link to it</summary>
@@ -222,8 +229,10 @@ public static class Boards
         // and is a serial port. Where the two disagree, the serial port decides: it is what Aaru can talk through.
         if(hasSerialPort) return BoardState.BootRom;
 
-        return bcdDevice == OFFICIAL_BCD || productString == "KryoFlux DiskSystem"
-                   ? BoardState.OfficialFirmware
-                   : null;
+        if(bcdDevice == OFFICIAL_BCD || productString == "KryoFlux DiskSystem") return BoardState.OfficialFirmware;
+
+        // No strings, as the boot ROM, but no serial port: another driver holds it. Firmware of another SAM chip names
+        // itself, and is no board
+        return string.IsNullOrEmpty(productString) ? BoardState.BootRomHeldByDriver : null;
     }
 }

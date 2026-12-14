@@ -7028,6 +7028,12 @@ Do you want to continue?</value>
     <data name="KryoFlux_board_was_not_reset_WithMarkup" xml:space="preserve">
         <value>[red]The KryoFlux board was not reset.[/]</value>
     </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup" xml:space="preserve">
+        <value>[red]The KryoFlux board's boot ROM has no serial port: another driver holds it, as the KryoFlux driver that DTC installs does. In Device Manager, choose the board, [aqua]Update driver[/], [aqua]Browse my computer for drivers[/], [aqua]Let me pick from a list of available drivers on my computer[/], and pick [aqua]USB Serial Device[/]. To use DTC again, pick its KryoFlux driver the same way.[/]</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_WithMarkup" xml:space="preserve">
+        <value>[red]The KryoFlux board's boot ROM has no serial port: another driver holds it.[/]</value>
+    </data>
     <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Loading Ma'at into the KryoFlux board...[/]</value>
     </data>

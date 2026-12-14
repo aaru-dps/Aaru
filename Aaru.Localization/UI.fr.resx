@@ -7028,6 +7028,12 @@ Voulez-vous continuer ?</value>
     <data name="KryoFlux_board_was_not_reset_WithMarkup" xml:space="preserve">
         <value>[red]La carte KryoFlux n'a pas été réinitialisée.[/]</value>
     </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup" xml:space="preserve">
+        <value>[red]La ROM de démarrage de la carte KryoFlux n'a pas de port série : un autre pilote la tient, comme le pilote KryoFlux qu'installe DTC. Dans le Gestionnaire de périphériques, choisissez la carte, [aqua]Mettre à jour le pilote[/], [aqua]Parcourir mon poste de travail pour rechercher des pilotes[/], [aqua]Choisir parmi une liste de pilotes disponibles sur mon ordinateur[/], et prenez [aqua]Périphérique série USB[/]. Pour utiliser de nouveau DTC, choisissez son pilote KryoFlux de la même façon.[/]</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_WithMarkup" xml:space="preserve">
+        <value>[red]La ROM de démarrage de la carte KryoFlux n'a pas de port série : un autre pilote la tient.[/]</value>
+    </data>
     <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Chargement de Ma'at dans la carte KryoFlux...[/]</value>
     </data>

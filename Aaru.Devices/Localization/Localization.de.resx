@@ -523,6 +523,9 @@
     <data name="KryoFlux_boot_ROM_firmware_not_loaded" xml:space="preserve">
         <value>Boot-ROM, Firmware nicht geladen</value>
     </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver" xml:space="preserve">
+        <value>Boot-ROM, von einem anderen Treiber belegt</value>
+    </data>
     <data name="KryoFlux_official_firmware_press_RESET" xml:space="preserve">
         <value>Offizielle Firmware: RESET drücken</value>
     </data>

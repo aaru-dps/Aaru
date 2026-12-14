@@ -7026,6 +7026,12 @@ Möchten Sie fortfahren?</value>
     <data name="KryoFlux_board_was_not_reset_WithMarkup" xml:space="preserve">
         <value>[red]Die KryoFlux-Platine wurde nicht zurückgesetzt.[/]</value>
     </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup" xml:space="preserve">
+        <value>[red]Das Boot-ROM der KryoFlux-Platine hat keinen seriellen Anschluss: Ein anderer Treiber belegt es, wie der KryoFlux-Treiber, den DTC installiert. Wählen Sie im Geräte-Manager die Platine, [aqua]Treiber aktualisieren[/], [aqua]Auf meinem Computer nach Treibern suchen[/], [aqua]Aus einer Liste verfügbarer Treiber auf meinem Computer auswählen[/] und dann [aqua]Serielles USB-Gerät[/]. Um DTC wieder zu verwenden, wählen Sie auf dieselbe Weise seinen KryoFlux-Treiber.[/]</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_WithMarkup" xml:space="preserve">
+        <value>[red]Das Boot-ROM der KryoFlux-Platine hat keinen seriellen Anschluss: Ein anderer Treiber belegt es.[/]</value>
+    </data>
     <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Ma'at wird in die KryoFlux-Platine geladen...[/]</value>
     </data>

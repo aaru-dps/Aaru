@@ -523,6 +523,9 @@
     <data name="KryoFlux_boot_ROM_firmware_not_loaded" xml:space="preserve">
         <value>ROM de démarrage, micrologiciel non chargé</value>
     </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver" xml:space="preserve">
+        <value>ROM de démarrage, tenue par un autre pilote</value>
+    </data>
     <data name="KryoFlux_official_firmware_press_RESET" xml:space="preserve">
         <value>Micrologiciel officiel : appuyez sur RESET</value>
     </data>

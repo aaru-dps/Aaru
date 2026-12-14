@@ -99,6 +99,15 @@ public class KryoFluxBoardsTests
     }
 
     [Test]
+    public void Boot_rom_without_serial_port_is_held_by_another_driver()
+    {
+        Device("3-9.3.2.3", "03eb", "6124", "0110", null, null, null, 3, 26);
+
+        List().Should()
+              .Equal(new Board("/dev/bus/usb/003/026", BoardState.BootRomHeldByDriver, "", "3-9.3.2.3", 0x0110));
+    }
+
+    [Test]
     public void Other_devices_are_not_boards()
     {
         Device("1-1", "046d", "c52b", "1211", "USB Receiver", null, null);

@@ -31,6 +31,8 @@
 // Copyright © 2021-2026 Rebecca Wallander
 // ****************************************************************************/
 
+using System;
+using System.Linq;
 using Aaru.CommonTypes.Enums;
 using Aaru.Core;
 using Aaru.Core.Devices.KryoFlux;
@@ -64,6 +66,13 @@ static class KryoFluxBoard
         running    = board;
         connection = null;
 
+        if(board.State == BoardState.BootRomHeldByDriver)
+        {
+            HeldByDriver();
+
+            return ErrorNumber.CannotOpenDevice;
+        }
+
         if(board.State == BoardState.OfficialFirmware)
         {
             AaruLogging.WriteLine(UI.KryoFlux_runs_official_firmware_press_RESET_WithMarkup);
@@ -78,6 +87,14 @@ static class KryoFluxBoard
 
             if(reset is null)
             {
+                // Reset, but back as a boot ROM another driver holds
+                if(Boards.GetList().Any(b => b.UsbPort == board.UsbPort && b.State == BoardState.BootRomHeldByDriver))
+                {
+                    HeldByDriver();
+
+                    return ErrorNumber.CannotOpenDevice;
+                }
+
                 AaruLogging.Error(UI.KryoFlux_board_was_not_reset_WithMarkup);
 
                 return ErrorNumber.CannotOpenDevice;
@@ -179,5 +196,16 @@ static class KryoFluxBoard
         }
 
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Tells that the board's boot ROM has no serial port because another driver holds it, and on Windows, where
+    ///     DTC's KryoFlux driver does, how to give it back to the serial driver
+    /// </summary>
+    static void HeldByDriver()
+    {
+        AaruLogging.Error(OperatingSystem.IsWindows()
+                              ? UI.KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup
+                              : UI.KryoFlux_boot_ROM_held_by_another_driver_WithMarkup);
     }
 }

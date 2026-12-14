@@ -516,6 +516,9 @@
     <data name="KryoFlux_boot_ROM_firmware_not_loaded" xml:space="preserve">
         <value>ROM de arranque, firmware sin cargar</value>
     </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver" xml:space="preserve">
+        <value>ROM de arranque, en manos de otro controlador</value>
+    </data>
     <data name="KryoFlux_official_firmware_press_RESET" xml:space="preserve">
         <value>Firmware oficial: pulse RESET</value>
     </data>

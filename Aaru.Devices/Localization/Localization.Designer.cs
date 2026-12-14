@@ -1034,6 +1034,12 @@ namespace Aaru.Devices {
             }
         }
         
+        internal static string KryoFlux_boot_ROM_held_by_another_driver {
+            get {
+                return ResourceManager.GetString("KryoFlux_boot_ROM_held_by_another_driver", resourceCulture);
+            }
+        }
+        
         internal static string KryoFlux_official_firmware_press_RESET {
             get {
                 return ResourceManager.GetString("KryoFlux_official_firmware_press_RESET", resourceCulture);

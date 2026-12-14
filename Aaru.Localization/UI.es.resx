@@ -6941,6 +6941,12 @@ Probadores:
     <data name="KryoFlux_board_was_not_reset_WithMarkup" xml:space="preserve">
         <value>[red]La placa KryoFlux no se reinició.[/]</value>
     </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup" xml:space="preserve">
+        <value>[red]La ROM de arranque de la placa KryoFlux no tiene puerto serie: otro controlador la tiene, como hace el controlador de KryoFlux que instala DTC. En el Administrador de dispositivos, elija la placa, [aqua]Actualizar controlador[/], [aqua]Buscar controladores en mi equipo[/], [aqua]Elegir en una lista de controladores disponibles en el equipo[/] y escoja [aqua]Dispositivo serie USB[/]. Para volver a usar DTC, escoja su controlador de KryoFlux de la misma manera.[/]</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_WithMarkup" xml:space="preserve">
+        <value>[red]La ROM de arranque de la placa KryoFlux no tiene puerto serie: otro controlador la tiene.[/]</value>
+    </data>
     <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Cargando Ma'at en la placa KryoFlux...[/]</value>
     </data>

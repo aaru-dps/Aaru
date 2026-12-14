@@ -7018,6 +7018,12 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="KryoFlux_board_was_not_reset_WithMarkup" xml:space="preserve">
         <value>[red]KryoFlux ボードはリセットされませんでした。[/]</value>
     </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup" xml:space="preserve">
+        <value>[red]KryoFlux ボードのブート ROM にシリアル ポートがありません。DTC がインストールする KryoFlux ドライバーのように、別のドライバーが使用しています。デバイス マネージャーでボードを選び、[aqua]ドライバーの更新[/]、[aqua]コンピューターを参照してドライバーを検索[/]、[aqua]コンピューター上の利用可能なドライバーの一覧から選択します[/] の順に進み、[aqua]USB シリアル デバイス[/] を選んでください。DTC を再び使うには、同じ手順で KryoFlux ドライバーを選んでください。[/]</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_WithMarkup" xml:space="preserve">
+        <value>[red]KryoFlux ボードのブート ROM にシリアル ポートがありません。別のドライバーが使用しています。[/]</value>
+    </data>
     <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
         <value>[slateblue1]KryoFlux ボードに Ma'at を読み込んでいます...[/]</value>
     </data>
