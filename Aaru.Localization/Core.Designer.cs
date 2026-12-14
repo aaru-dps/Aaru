@@ -8063,6 +8063,18 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Drive_speed_0_rpm_1_slower_than_2_WithMarkup {
+            get {
+                return ResourceManager.GetString("Drive_speed_0_rpm_1_slower_than_2_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Drive_speed_0_rpm_1_faster_than_2_WithMarkup {
+            get {
+                return ResourceManager.GetString("Drive_speed_0_rpm_1_faster_than_2_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Density_low {
             get {
                 return ResourceManager.GetString("Density_low", resourceCulture);

@@ -205,6 +205,8 @@ partial class Dump
 
         UpdateStatus?.Invoke(string.Format(Localization.Core.Disk_rotates_at_0_rpm_WithMarkup, first.Rpm));
 
+        if(DriveSpeedWarning(first.Rpm) is { } speed) ErrorMessage?.Invoke(speed);
+
         UpdateStatus?.Invoke(reason switch
                              {
                                  DensityReason.DriveIgnoresIt =>
@@ -231,6 +233,35 @@ partial class Dump
         DoubleStepping(densityHigh, resolution);
 
         return true;
+    }
+
+    /// <summary>Most a drive's speed can be from the standard one, as a share of it, before the user is told</summary>
+    const double SPEED_TOLERANCE = 0.02;
+
+    /// <summary>Standard speeds of floppy drives, in revolutions per minute</summary>
+    static readonly double[] _driveSpeeds = [300, 360];
+
+    /// <summary>
+    ///     What to tell of a drive turning the disk away from the standard speed nearest to it (plan §4.3): slow or
+    ///     fast by how much, and what to check
+    /// </summary>
+    /// <param name="rpm">Speed measured, in revolutions per minute</param>
+    /// <returns>The warning, <c>null</c> if the speed is standard or not known</returns>
+    internal static string DriveSpeedWarning(double rpm)
+    {
+        if(rpm <= 0) return null;
+
+        double standard = _driveSpeeds.MinBy(s => Math.Abs(rpm - s));
+        double off      = (rpm - standard) / standard;
+
+        if(Math.Abs(off) <= SPEED_TOLERANCE) return null;
+
+        return string.Format(off < 0
+                                 ? Localization.Core.Drive_speed_0_rpm_1_slower_than_2_WithMarkup
+                                 : Localization.Core.Drive_speed_0_rpm_1_faster_than_2_WithMarkup,
+                             rpm,
+                             Math.Abs(off) * 100,
+                             standard);
     }
 
     /// <summary>Physical tracks read to tell a disk recorded on every other one (plan R12)</summary>

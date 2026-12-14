@@ -4103,6 +4103,12 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Disk_rotates_at_0_rpm_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Die Diskette dreht sich mit [aqua]{0:F1}[/] U/min.[/]</value>
     </data>
+    <data name="Drive_speed_0_rpm_1_slower_than_2_WithMarkup" xml:space="preserve">
+        <value>[olive]Laufwerksgeschwindigkeit: [teal]{0:F1}[/] U/min, [teal]{1:F1}[/] % langsamer als der Standard von [teal]{2}[/] U/min. Abbilder bleiben brauchbar, da der Fluss mit Zeitstempeln versehen ist, aber ein langsames Laufwerk kann bei grenzwertigen Disketten versagen. Prüfen Sie den Antriebsriemen oder die Drehzahleinstellung.[/]</value>
+    </data>
+    <data name="Drive_speed_0_rpm_1_faster_than_2_WithMarkup" xml:space="preserve">
+        <value>[olive]Laufwerksgeschwindigkeit: [teal]{0:F1}[/] U/min, [teal]{1:F1}[/] % schneller als der Standard von [teal]{2}[/] U/min. Abbilder bleiben brauchbar, da der Fluss mit Zeitstempeln versehen ist, aber ein schnelles Laufwerk kann bei grenzwertigen Disketten versagen. Prüfen Sie die Drehzahleinstellung.[/]</value>
+    </data>
     <data name="Density_low" xml:space="preserve">
         <value>niedrig</value>
     </data>

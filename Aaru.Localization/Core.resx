@@ -4103,6 +4103,12 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Disk_rotates_at_0_rpm_WithMarkup" xml:space="preserve">
         <value>[slateblue1]The disk turns at [aqua]{0:F1}[/] rpm.[/]</value>
     </data>
+    <data name="Drive_speed_0_rpm_1_slower_than_2_WithMarkup" xml:space="preserve">
+        <value>[olive]Drive speed: [teal]{0:F1}[/] rpm, [teal]{1:F1}[/]% slower than the [teal]{2}[/] rpm standard. Dumps will still be usable, as flux is time-stamped, but a slow drive may fail on marginal disks. Check the drive belt or its speed adjustment.[/]</value>
+    </data>
+    <data name="Drive_speed_0_rpm_1_faster_than_2_WithMarkup" xml:space="preserve">
+        <value>[olive]Drive speed: [teal]{0:F1}[/] rpm, [teal]{1:F1}[/]% faster than the [teal]{2}[/] rpm standard. Dumps will still be usable, as flux is time-stamped, but a fast drive may fail on marginal disks. Check its speed adjustment.[/]</value>
+    </data>
     <data name="Density_low" xml:space="preserve">
         <value>low</value>
     </data>
