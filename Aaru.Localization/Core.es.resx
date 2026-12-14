@@ -4037,8 +4037,11 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Floppy_track_0_of_head_1_WithMarkup" xml:space="preserve">
         <value>Pista [teal]{0}[/] de la cabeza [teal]{1}[/]</value>
     </data>
-    <data name="Floppy_encoding_0_density_1" xml:space="preserve">
-        <value>{0} de {1}</value>
+    <data name="Floppy_encoding_0_density_1_WithMarkup" xml:space="preserve">
+        <value>[fuchsia]{0}[/] de {1}</value>
+    </data>
+    <data name="Floppy_encoding_0_WithMarkup" xml:space="preserve">
+        <value>[fuchsia]{0}[/]</value>
     </data>
     <data name="Floppy_density_single" xml:space="preserve">
         <value>simple densidad</value>
@@ -4053,13 +4056,16 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
         <value>densidad extra</value>
     </data>
     <data name="Floppy_0_of_1_sectors_OK_WithMarkup" xml:space="preserve">
-        <value>[teal]{0}[/] de [teal]{1}[/] sectores bien</value>
+        <value>[lime]{0}[/] de [lime]{1}[/] sectores [green]bien[/]</value>
+    </data>
+    <data name="Floppy_0_of_1_sectors_OK_not_all_WithMarkup" xml:space="preserve">
+        <value>[lime]{0}[/] de [lime]{1}[/] sectores [red]bien[/]</value>
     </data>
     <data name="Floppy_0_weak_WithMarkup" xml:space="preserve">
-        <value>[olive]{0} débiles[/]</value>
+        <value>[olive][lime]{0}[/] débiles[/]</value>
     </data>
     <data name="Floppy_0_longer_than_track_WithMarkup" xml:space="preserve">
-        <value>[teal]{0}[/] más largos que la pista</value>
+        <value>[lime]{0}[/] más largos que la pista</value>
     </data>
     <data name="Floppy_0_unreadable_after_1_reads_sectors_2_WithMarkup" xml:space="preserve">
         <value>[red]{0} ilegibles tras {1} lecturas (sectores {2}), flujo guardado[/]</value>
@@ -4074,13 +4080,13 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
         <value>[olive]tasa de datos no estándar (≈{0} kbit/s, se esperaba {1}), posible protección anticopia[/]</value>
     </data>
     <data name="Floppy_0_rpm_WithMarkup" xml:space="preserve">
-        <value>[teal]{0}[/] rpm</value>
+        <value>[aqua]{0}[/] rpm</value>
     </data>
     <data name="Floppy_0_flux_transitions_rev_WithMarkup" xml:space="preserve">
-        <value>[teal]{0}[/] transiciones de flujo/rev</value>
+        <value>[violet]{0}[/] transiciones de flujo/rev</value>
     </data>
     <data name="Floppy_0_1_flux_transitions_rev_unstable_WithMarkup" xml:space="preserve">
-        <value>[olive]{0}–{1} transiciones de flujo/rev (inestable entre revoluciones)[/]</value>
+        <value>[olive][violet]{0}[/]–[violet]{1}[/] transiciones de flujo/rev (inestable entre revoluciones)[/]</value>
     </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]Pista [teal]{0}[/] de la cabeza [teal]{1}[/]: [teal]{2}[/] sectores sin leer, se vuelve a leer (intento [teal]{3}[/]).[/]</value>

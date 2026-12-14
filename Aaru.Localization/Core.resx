@@ -4196,8 +4196,11 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Floppy_track_0_of_head_1_WithMarkup" xml:space="preserve">
         <value>Track [teal]{0}[/] of head [teal]{1}[/]</value>
     </data>
-    <data name="Floppy_encoding_0_density_1" xml:space="preserve">
-        <value>{0} {1}</value>
+    <data name="Floppy_encoding_0_density_1_WithMarkup" xml:space="preserve">
+        <value>[fuchsia]{0}[/] {1}</value>
+    </data>
+    <data name="Floppy_encoding_0_WithMarkup" xml:space="preserve">
+        <value>[fuchsia]{0}[/]</value>
     </data>
     <data name="Floppy_density_single" xml:space="preserve">
         <value>single density</value>
@@ -4212,13 +4215,16 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
         <value>extra density</value>
     </data>
     <data name="Floppy_0_of_1_sectors_OK_WithMarkup" xml:space="preserve">
-        <value>[teal]{0}[/] of [teal]{1}[/] sectors OK</value>
+        <value>[lime]{0}[/] of [lime]{1}[/] sectors [green]OK[/]</value>
+    </data>
+    <data name="Floppy_0_of_1_sectors_OK_not_all_WithMarkup" xml:space="preserve">
+        <value>[lime]{0}[/] of [lime]{1}[/] sectors [red]OK[/]</value>
     </data>
     <data name="Floppy_0_weak_WithMarkup" xml:space="preserve">
-        <value>[olive]{0} weak[/]</value>
+        <value>[olive][lime]{0}[/] weak[/]</value>
     </data>
     <data name="Floppy_0_longer_than_track_WithMarkup" xml:space="preserve">
-        <value>[teal]{0}[/] longer than the track</value>
+        <value>[lime]{0}[/] longer than the track</value>
     </data>
     <data name="Floppy_0_unreadable_after_1_reads_sectors_2_WithMarkup" xml:space="preserve">
         <value>[red]{0} unreadable after {1} reads (sectors {2}), flux kept[/]</value>
@@ -4233,13 +4239,13 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
         <value>[olive]non-standard data rate (≈{0} kbit/s, expected {1}), possible copy protection[/]</value>
     </data>
     <data name="Floppy_0_rpm_WithMarkup" xml:space="preserve">
-        <value>[teal]{0}[/] rpm</value>
+        <value>[aqua]{0}[/] rpm</value>
     </data>
     <data name="Floppy_0_flux_transitions_rev_WithMarkup" xml:space="preserve">
-        <value>[teal]{0}[/] flux transitions/rev</value>
+        <value>[violet]{0}[/] flux transitions/rev</value>
     </data>
     <data name="Floppy_0_1_flux_transitions_rev_unstable_WithMarkup" xml:space="preserve">
-        <value>[olive]{0}–{1} flux transitions/rev (unstable between revolutions)[/]</value>
+        <value>[olive][violet]{0}[/]–[violet]{1}[/] flux transitions/rev (unstable between revolutions)[/]</value>
     </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]Track [teal]{0}[/] of head [teal]{1}[/]: [teal]{2}[/] sectors not read, reading it again (try [teal]{3}[/]).[/]</value>

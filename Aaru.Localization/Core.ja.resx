@@ -4196,8 +4196,11 @@
     <data name="Floppy_track_0_of_head_1_WithMarkup" xml:space="preserve">
         <value>ヘッド [teal]{1}[/] のトラック [teal]{0}[/]</value>
     </data>
-    <data name="Floppy_encoding_0_density_1" xml:space="preserve">
-        <value>{0} {1}</value>
+    <data name="Floppy_encoding_0_density_1_WithMarkup" xml:space="preserve">
+        <value>[fuchsia]{0}[/] {1}</value>
+    </data>
+    <data name="Floppy_encoding_0_WithMarkup" xml:space="preserve">
+        <value>[fuchsia]{0}[/]</value>
     </data>
     <data name="Floppy_density_single" xml:space="preserve">
         <value>単密度</value>
@@ -4212,13 +4215,16 @@
         <value>超高密度</value>
     </data>
     <data name="Floppy_0_of_1_sectors_OK_WithMarkup" xml:space="preserve">
-        <value>[teal]{1}[/] セクター中 [teal]{0}[/] 正常</value>
+        <value>[lime]{1}[/] セクター中 [lime]{0}[/] [green]正常[/]</value>
+    </data>
+    <data name="Floppy_0_of_1_sectors_OK_not_all_WithMarkup" xml:space="preserve">
+        <value>[lime]{1}[/] セクター中 [lime]{0}[/] [red]正常[/]</value>
     </data>
     <data name="Floppy_0_weak_WithMarkup" xml:space="preserve">
-        <value>[olive]{0} 弱い[/]</value>
+        <value>[olive][lime]{0}[/] 弱い[/]</value>
     </data>
     <data name="Floppy_0_longer_than_track_WithMarkup" xml:space="preserve">
-        <value>[teal]{0}[/] トラックより長い</value>
+        <value>[lime]{0}[/] トラックより長い</value>
     </data>
     <data name="Floppy_0_unreadable_after_1_reads_sectors_2_WithMarkup" xml:space="preserve">
         <value>[red]{1} 回読み取っても {0} 個読めません (セクター {2})、フラックスは保持[/]</value>
@@ -4233,13 +4239,13 @@
         <value>[olive]標準外のデータレート (≈{0} kbit/s、想定 {1})、コピープロテクトの可能性[/]</value>
     </data>
     <data name="Floppy_0_rpm_WithMarkup" xml:space="preserve">
-        <value>[teal]{0}[/] rpm</value>
+        <value>[aqua]{0}[/] rpm</value>
     </data>
     <data name="Floppy_0_flux_transitions_rev_WithMarkup" xml:space="preserve">
-        <value>[teal]{0}[/] 磁束反転/回転</value>
+        <value>[violet]{0}[/] 磁束反転/回転</value>
     </data>
     <data name="Floppy_0_1_flux_transitions_rev_unstable_WithMarkup" xml:space="preserve">
-        <value>[olive]{0}–{1} 磁束反転/回転 (回転ごとに不安定)[/]</value>
+        <value>[olive][violet]{0}[/]–[violet]{1}[/] 磁束反転/回転 (回転ごとに不安定)[/]</value>
     </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]ヘッド [teal]{1}[/] のトラック [teal]{0}[/]: [teal]{2}[/] セクタが読み取れないため再読み取りします (試行 [teal]{3}[/])。[/]</value>

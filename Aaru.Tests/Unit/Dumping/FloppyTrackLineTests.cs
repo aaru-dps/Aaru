@@ -102,8 +102,10 @@ public class FloppyTrackLineTests
         string[] lines = FloppyTrackLine.Lines(70, 1, Track(Sectors(9)), Revolutions(40966, 40970), 1);
 
         lines.Should().HaveCount(1);
-        lines[0].Should().Contain("MFM double density").And.Contain("[teal]9[/] of [teal]9[/] sectors OK");
-        lines[0].Should().Contain("[teal]300.2[/] rpm").And.Contain("[teal]40,968[/] flux transitions/rev");
+        lines[0].Should().StartWith("[slateblue1]").And.EndWith("[/]");
+        lines[0].Should().Contain("[fuchsia]MFM[/] double density");
+        lines[0].Should().Contain("[lime]9[/] of [lime]9[/] sectors [green]OK[/]");
+        lines[0].Should().Contain("[aqua]300.2[/] rpm").And.Contain("[violet]40,968[/] flux transitions/rev");
     }
 
     [Test]
@@ -114,9 +116,9 @@ public class FloppyTrackLineTests
                                                Revolutions(40966), 6);
 
         lines.Should().HaveCount(2);
-        lines[0].Should().Contain("[teal]7[/] of [teal]9[/] sectors OK");
+        lines[0].Should().Contain("[lime]7[/] of [lime]9[/] sectors [red]OK[/]");
         lines[0].Should().Contain("2 unreadable after 6 reads (sectors 3, 7)");
-        lines[1].Should().StartWith("    ").And.Contain("rpm");
+        lines[1].Should().StartWith("[slateblue1]    ").And.Contain("rpm");
     }
 
     [Test]
@@ -125,7 +127,8 @@ public class FloppyTrackLineTests
         string[] lines = FloppyTrackLine.Lines(71, 0, Track(Sectors(9)), Revolutions(39870, 40412), 1);
 
         lines.Should().HaveCount(2);
-        lines[1].Should().Contain("39,870–40,412 flux transitions/rev (unstable between revolutions)");
+        lines[1].Should()
+                .Contain("[violet]39,870[/]–[violet]40,412[/] flux transitions/rev (unstable between revolutions)");
     }
 
     [Test]
@@ -150,6 +153,6 @@ public class FloppyTrackLineTests
         string[] lines = FloppyTrackLine.Lines(79, 1, blank, Revolutions(500, 700), 1);
 
         lines.Should().HaveCount(1);
-        lines[0].Should().Contain("No data (unformatted)").And.Contain("[teal]600[/] flux transitions/rev");
+        lines[0].Should().Contain("No data (unformatted)").And.Contain("[violet]600[/] flux transitions/rev");
     }
 }

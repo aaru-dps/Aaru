@@ -8249,9 +8249,15 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Floppy_encoding_0_density_1 {
+        public static string Floppy_encoding_0_density_1_WithMarkup {
             get {
-                return ResourceManager.GetString("Floppy_encoding_0_density_1", resourceCulture);
+                return ResourceManager.GetString("Floppy_encoding_0_density_1_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_encoding_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_encoding_0_WithMarkup", resourceCulture);
             }
         }
         
@@ -8282,6 +8288,12 @@ namespace Aaru.Localization {
         public static string Floppy_0_of_1_sectors_OK_WithMarkup {
             get {
                 return ResourceManager.GetString("Floppy_0_of_1_sectors_OK_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_0_of_1_sectors_OK_not_all_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_0_of_1_sectors_OK_not_all_WithMarkup", resourceCulture);
             }
         }
         

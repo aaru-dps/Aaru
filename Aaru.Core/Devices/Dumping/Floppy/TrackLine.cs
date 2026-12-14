@@ -99,9 +99,15 @@ static class FloppyTrackLine
         bool   recorded = result.Signal.Content != TrackContent.NoRecordedData;
         string measures = Measures(result.Statistics.Rpm, revolutions, recorded, ref off);
 
-        if(!off) return [where + SEPARATOR + string.Join(SEPARATOR, parts) + SEPARATOR + measures];
+        if(!off) return [Status(where + SEPARATOR + string.Join(SEPARATOR, parts) + SEPARATOR + measures)];
 
-        return [where + SEPARATOR + string.Join(SEPARATOR, parts), INDENT + measures];
+        return [Status(where + SEPARATOR + string.Join(SEPARATOR, parts)), Status(INDENT + measures)];
+    }
+
+    /// <summary>A line in the colour of status messages, its parts keeping their own</summary>
+    static string Status(string line)
+    {
+        return $"[slateblue1]{line}[/]";
     }
 
     /// <summary>The encoding and density, as a user knows them: "MFM double density"</summary>
@@ -121,7 +127,9 @@ static class FloppyTrackLine
                                    _       => Localization.Core.Floppy_density_extra
                                };
 
-        return density is null ? name : string.Format(Localization.Core.Floppy_encoding_0_density_1, name, density);
+        return density is null
+                   ? string.Format(Localization.Core.Floppy_encoding_0_WithMarkup,           name)
+                   : string.Format(Localization.Core.Floppy_encoding_0_density_1_WithMarkup, name, density);
     }
 
     /// <summary>The sectors read right of those seen, and those weak, longer than the track or not read</summary>
@@ -142,7 +150,12 @@ static class FloppyTrackLine
 
         int seen = read.Union(weak).Union(overwritten).Union(unread).Count();
 
-        parts.Add(string.Format(Localization.Core.Floppy_0_of_1_sectors_OK_WithMarkup, read.Count, seen));
+        // Green when every sector read right, red when any did not
+        parts.Add(string.Format(unread.Length == 0
+                                    ? Localization.Core.Floppy_0_of_1_sectors_OK_WithMarkup
+                                    : Localization.Core.Floppy_0_of_1_sectors_OK_not_all_WithMarkup,
+                                read.Count,
+                                seen));
 
         if(weak.Count > 0) parts.Add(string.Format(Localization.Core.Floppy_0_weak_WithMarkup, weak.Count));
 
