@@ -134,9 +134,12 @@ public sealed class FloppyLayout
 
         MediaEncoding mediaEncoding = encoding switch
                                       {
-                                          FloppyEncoding.Fm or FloppyEncoding.EmuFm             => MediaEncoding.FM,
-                                          FloppyEncoding.Mfm or FloppyEncoding.AmigaMfm         => MediaEncoding.MFM,
-                                          FloppyEncoding.M2fmIntel or FloppyEncoding.M2fmDec    => MediaEncoding.M2FM,
+                                          FloppyEncoding.Fm or FloppyEncoding.EmuFm or FloppyEncoding.AtariFm =>
+                                              MediaEncoding.FM,
+                                          FloppyEncoding.Mfm or FloppyEncoding.AmigaMfm or FloppyEncoding.Aed6200P or
+                                              FloppyEncoding.AtariMfm => MediaEncoding.MFM,
+                                          FloppyEncoding.M2fmIntel or FloppyEncoding.M2fmDec or FloppyEncoding.M2fmHp =>
+                                              MediaEncoding.M2FM,
                                           FloppyEncoding.AppleGcr53 or FloppyEncoding.AppleGcr62 or
                                               FloppyEncoding.SonyGcr => MediaEncoding.AppleGCR,
                                           FloppyEncoding.CommodoreGcr => MediaEncoding.CommodoreGCR,
