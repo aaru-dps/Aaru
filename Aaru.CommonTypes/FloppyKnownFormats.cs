@@ -9,7 +9,7 @@
 //
 // --[ Description ] ----------------------------------------------------------
 //
-//     Address mappings of floppy formats known by their boot sector: XDF.
+//     Address mappings of floppy formats known by their boot sector: XDF, 2M.
 //
 // --[ License ] --------------------------------------------------------------
 //
@@ -39,15 +39,16 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs;
 
 namespace Aaru.CommonTypes;
 
 /// <summary>
-///     Address mappings of the floppy formats whose logical disk is not one sector per address: IBM XDF, whose tracks
-///     hold sectors of several sizes, some on the other head. Each is known by its boot sector, which says the logical
-///     geometry.
+///     Address mappings of the floppy formats whose logical disk is not one sector per address: IBM XDF and 2M, whose
+///     tracks hold sectors of several sizes, some on the other head. Each is known by its boot sector, which says the
+///     logical geometry.
 /// </summary>
 static class FloppyKnownFormats
 {
@@ -83,7 +84,7 @@ static class FloppyKnownFormats
     {
         pieceTables = [];
 
-        return TryXdf(tracks, out mappings, pieceTables);
+        return TryXdf(tracks, out mappings, pieceTables) || TryTwoM(tracks, out mappings, pieceTables);
     }
 
     /// <summary>
@@ -239,6 +240,159 @@ static class FloppyKnownFormats
             }
 
             if(position != (logicalHead + 1) * sectorsPerTrack) return null;
+        }
+
+        return pieces.ToArray();
+    }
+
+    /// <summary>
+    ///     2M: its boot sector, sector 1 of cylinder 0, head 0, says "2M-STV" and points to the size code of each
+    ///     sector of the tracks past cylinder 0 head 0. Logical sector 0 is the boot sector 2M reads, sector (FAT size
+    ///     + 2); the second FAT is not on the disk, 2M reads the first
+    /// </summary>
+    static bool TryTwoM(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks,
+                        out FloppyMapping[] mappings, Dictionary<byte, FloppyPiece[]> pieceTables)
+    {
+        mappings = [];
+
+        byte[] boot = SectorData(tracks, 0, 0, 1);
+
+        if(boot is not { Length: >= 512 } || Encoding.ASCII.GetString(boot, 3, 6) != "2M-STV" ||
+           Word(boot, 11) != LOGICAL_SIZE || Word(boot, 26) != 2)
+            return false;
+
+        ushort fatSectors      = Word(boot, 22);
+        ushort sectorsPerTrack = Word(boot, 24);
+        ushort total           = Word(boot, 19);
+        ushort sizes           = Word(boot, 74);
+
+        if(sectorsPerTrack == 0 || total == 0 || total % (sectorsPerTrack * 2) != 0 || sizes + 13 > 512) return false;
+
+        int    cylinders = total / (sectorsPerTrack * 2);
+        byte[] sizeCodes = boot.Skip(sizes).Take(13).ToArray();
+
+        FloppyPiece[] first = TwoMPieces(sizeCodes, sectorsPerTrack, fatSectors, true);
+        FloppyPiece[] rest  = TwoMPieces(sizeCodes, sectorsPerTrack, fatSectors, false);
+
+        if(first is null || rest is null || cylinders < 2) return false;
+
+        pieceTables[1] = first;
+        pieceTables[2] = rest;
+
+        mappings =
+        [
+            PiecesMapping(0, 0, 0, sectorsPerTrack, 1),
+            PiecesMapping((ulong)sectorsPerTrack * 2, 1, (ushort)(cylinders - 1), sectorsPerTrack, 2)
+        ];
+
+        return true;
+    }
+
+    /// <summary>
+    ///     2M's pieces of a cylinder, as its driver translates logical sectors: cylinder 0, head 0 has 512-byte sectors
+    ///     numbered from 1, the others the sectors of the size table, each holding as many logical sectors as it is
+    ///     long
+    /// </summary>
+    static FloppyPiece[] TwoMPieces(byte[] sizeCodes, ushort sectorsPerTrack, ushort fatSectors, bool cylinder0)
+    {
+        int positions = sectorsPerTrack * 2;
+        var where     = new (byte head, ushort id, byte sizeCode, int offset)?[positions];
+        var alias     = new int[positions];
+
+        Array.Fill(alias, -1);
+
+        for(int position = 0; position < positions; position++)
+        {
+            int head = position / sectorsPerTrack;
+            int v    = position % sectorsPerTrack + 1;
+
+            if(cylinder0 && position == 0)
+            {
+                where[position] = (0, (ushort)(fatSectors + 2), 2, 0);
+
+                continue;
+            }
+
+            if(cylinder0 && position > fatSectors && position <= fatSectors * 2)
+            {
+                alias[position] = position - fatSectors;
+
+                continue;
+            }
+
+            if(cylinder0 && head == 0)
+            {
+                where[position] = (0, (ushort)v, 2, 0);
+
+                continue;
+            }
+
+            var k = 1;
+
+            while(k <= sizeCodes.Length && sizeCodes[k - 1] >= 2 && v > 1 << sizeCodes[k - 1] - 2)
+            {
+                v -= 1 << sizeCodes[k - 1] - 2;
+                k++;
+            }
+
+            if(k > sizeCodes.Length || sizeCodes[k - 1] < 2) return null;
+
+            where[position] = ((byte)head, (ushort)k, sizeCodes[k - 1], v - 1);
+        }
+
+        List<FloppyPiece> pieces = [];
+
+        for(int position = 0; position < positions; position++)
+        {
+            if(alias[position] >= 0)
+            {
+                if(pieces.Count > 0                              &&
+                   pieces[^1].Kind                               == FloppyPieceKind.Alias &&
+                   pieces[^1].FirstPosition + pieces[^1].Count   == position              &&
+                   pieces[^1].Source        + pieces[^1].Count   == alias[position])
+                {
+                    FloppyPiece run = pieces[^1];
+                    run.Count++;
+                    pieces[^1] = run;
+                }
+                else
+                {
+                    pieces.Add(new FloppyPiece
+                    {
+                        Kind          = FloppyPieceKind.Alias,
+                        FirstPosition = (ushort)position,
+                        Count         = 1,
+                        Source        = (ushort)alias[position]
+                    });
+                }
+
+                continue;
+            }
+
+            if(where[position] is not { } sector) continue;
+
+            // The logical sectors after it in the same physical sector join its piece
+            int count = 1;
+
+            while(position + count < positions && where[position + count] is { } next && next.head == sector.head &&
+                  next.id == sector.id && next.offset == sector.offset + count)
+                count++;
+
+            // A piece holds the physical sector to its end
+            if((sector.offset + count) * LOGICAL_SIZE != 128 << sector.sizeCode) return null;
+
+            pieces.Add(new FloppyPiece
+            {
+                Kind          = FloppyPieceKind.Sector,
+                Head          = sector.head,
+                SectorId      = sector.id,
+                SizeCode      = sector.sizeCode,
+                Skip          = (byte)sector.offset,
+                FirstPosition = (ushort)position,
+                Count         = (ushort)count
+            });
+
+            position += count - 1;
         }
 
         return pieces.ToArray();

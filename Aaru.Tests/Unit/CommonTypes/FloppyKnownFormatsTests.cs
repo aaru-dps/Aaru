@@ -129,4 +129,55 @@ public class FloppyKnownFormatsTests
         Is(Read(layout, 70), 1, 0, 0x86, 0);
         Is(Read(layout, 91), 1, 1, 0x83, 1);
     }
+
+    [Test]
+    public void TwoM_maps_its_logical_disk()
+    {
+        var layout = new FloppyLayout();
+
+        // 3.5" HD, 2MF's default /F: 22 logical sectors per track, FAT of 11, eleven 1 KiB sectors past C0 H0
+        byte[] boot = Data(0, 0, 1, 2);
+        "2M-STV08"u8.ToArray().CopyTo(boot, 3);
+        BitConverter.GetBytes((ushort)512).CopyTo(boot, 11);
+        BitConverter.GetBytes((ushort)3608).CopyTo(boot, 19);
+        BitConverter.GetBytes((ushort)11).CopyTo(boot, 22);
+        BitConverter.GetBytes((ushort)22).CopyTo(boot, 24);
+        BitConverter.GetBytes((ushort)2).CopyTo(boot, 26);
+        BitConverter.GetBytes((ushort)106).CopyTo(boot, 74);
+
+        for(int i = 0; i < 11; i++) boot[106 + i] = 3;
+
+        for(ushort id = 1; id <= 19; id++) Add(layout, 0, 0, id, 2, id == 1 ? boot : null);
+
+        for(ushort cylinder = 0; cylinder < 82; cylinder++)
+        for(byte head = 0; head < 2; head++)
+        {
+            if(cylinder == 0 && head == 0) continue;
+
+            for(ushort id = 1; id <= 11; id++) Add(layout, cylinder, head, id, 3);
+        }
+
+        layout.Complete();
+
+        layout.UserSectors.Should().Be(3608);
+
+        // Logical sector 0 is the boot 2M reads, sector 13; the second FAT reads the first
+        Is(Read(layout, 0), 0, 0, 13, 0);
+        Is(Read(layout, 1), 0, 0, 2, 0);
+        Read(layout, 12).Should().Equal(Read(layout, 1));
+        Read(layout, 22).Should().Equal(Read(layout, 11));
+
+        // Cylinder 0 head 1: sector 1's first half is the second FAT's place, its second half logical sector 23
+        Is(Read(layout, 23), 0, 1, 1, 1);
+        Is(Read(layout, 24), 0, 1, 2, 0);
+
+        // The physical sector reads whole, its first half included
+        layout.FindFloppySector(1, 0, 0, 1, 0, out uint slot).Should().Be(ErrorNumber.NoError);
+        layout.ReadFloppySector(1, 0, 0, slot, out byte[] whole, out _).Should().Be(ErrorNumber.NoError);
+        whole.Should().Equal(Data(0, 1, 1, 3));
+
+        Is(Read(layout, 44), 1, 0, 1, 0);
+        Is(Read(layout, 45), 1, 0, 1, 1);
+        Is(Read(layout, 66), 1, 1, 1, 0);
+    }
 }
