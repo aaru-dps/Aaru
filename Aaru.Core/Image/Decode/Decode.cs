@@ -87,7 +87,8 @@ public sealed partial class Decode
         byte[]                   Bits,
         byte[]                   WeakMask,
         BitstreamSource[]        Sources,
-        bool[]                   Reconstructed);
+        bool[]                   Reconstructed,
+        uint[]                   IndexOffsets = null);
 
     /// <summary>Creates a decode</summary>
     /// <param name="input">Image of flux captures or bitstreams</param>
@@ -590,7 +591,12 @@ public sealed partial class Decode
             }
         ];
 
-        return new Decoded(head, track, subTrack, floppy, info, bits, weak, sources, reconstructed);
+        // The index first, then the sector holes of hard-sectored media
+        uint[] indexOffsets = result.Bitstream.SectorHoles.Length > 0
+                                  ? [0, ..result.Bitstream.SectorHoles.Where(h => h < length)]
+                                  : [0];
+
+        return new Decoded(head, track, subTrack, floppy, info, bits, weak, sources, reconstructed, indexOffsets);
     }
 
     /// <summary>Counts how the sectors of a track were obtained, and those not read</summary>
@@ -720,7 +726,7 @@ public sealed partial class Decode
                 break;
             }
 
-            decoded.Add(new Decoded(info.Head, info.Track, info.SubTrack, floppy, info, bits, weak, null, null));
+            decoded.Add(new Decoded(info.Head, info.Track, info.SubTrack, floppy, info, bits, weak, null, null, indexOffsets));
             RaiseTrackDecoded(decoded[^1]);
         }
 
@@ -885,7 +891,7 @@ public sealed partial class Decode
             UpdateProgress?.Invoke(string.Format(UI.Converting_track_0_of_head_1, track.Track, track.Head), i + 1,
                                    tracks.Count);
 
-            ErrorNumber errno = output.WriteBitstream(info, track.Bits, [0], track.WeakMask, null, track.Sources, null);
+            ErrorNumber errno = output.WriteBitstream(info, track.Bits, track.IndexOffsets ?? [0], track.WeakMask, null, track.Sources, null);
 
             if(errno == ErrorNumber.NoError) continue;
 

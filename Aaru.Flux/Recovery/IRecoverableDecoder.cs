@@ -93,6 +93,18 @@ public interface IRecoverableDecoder : IBitstreamDecoder
     /// <returns>Fields</returns>
     RecoverableField[] Fields(byte[] bits, uint length, long available = 0);
 
+    /// <summary>
+    ///     Data fields of a revolution of a hard-sectored disk, whose sectors are told by the holes: the same fields as
+    ///     <see cref="Fields(byte[], uint, long)" />, for the decoders that need the holes to number them
+    /// </summary>
+    /// <param name="bits">Cells, most significant bit first, from the index</param>
+    /// <param name="length">Number of cells of the revolution</param>
+    /// <param name="available">Cells in <paramref name="bits" />, as for the other overload</param>
+    /// <param name="sectorHoles">Cell where each sector hole falls, in order from the index; none if soft-sectored</param>
+    /// <returns>Fields; by default those of the overload without holes</returns>
+    RecoverableField[] Fields(byte[] bits, uint length, long available, uint[] sectorHoles) =>
+        Fields(bits, length, available);
+
     /// <summary>Reads a field's bytes again, at the same cells, from other cells of the revolution</summary>
     /// <param name="bits">Cells, most significant bit first, from the index</param>
     /// <param name="length">Number of cells of the revolution</param>

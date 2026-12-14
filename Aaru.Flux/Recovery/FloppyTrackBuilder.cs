@@ -149,6 +149,9 @@ public static class FloppyTrackBuilder
                                      ? FloppyTrackFlags.Unformatted
                                      : FloppyTrackFlags.None;
 
+        // Sector holes: the sectors are told by them, not by the address marks alone
+        if(result.Bitstream is { SectorHoles.Length: > 0 }) flags |= FloppyTrackFlags.HardSectored;
+
         FloppyTrackInfo trackInfo = new()
         {
             Head         = head,
