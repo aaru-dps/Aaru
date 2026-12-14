@@ -69,6 +69,14 @@ public enum DumpSubchannel
     None
 }
 
+/// <summary>Handler of the event raised after a floppy track is dumped</summary>
+/// <param name="head">Physical head</param>
+/// <param name="track">Physical track</param>
+/// <param name="resolution">Picoseconds per tick of the index pulses and the flux</param>
+/// <param name="captures">Every capture of the track: its index pulses and its flux, as stored</param>
+public delegate void TrackDumpedHandler(uint head, ushort track, ulong resolution,
+                                        IReadOnlyList<(byte[] index, byte[] data)> captures);
+
 public partial class Dump
 {
     /// <summary>
@@ -726,4 +734,16 @@ public partial class Dump
 
     /// <summary>Event raised to update the values of a determinate progress bar</summary>
     public event UpdateProgressHandler2 UpdateProgress2;
+
+    /// <summary>
+    ///     Event raised by the floppy dumper, from the dumping thread, after each track is dumped, with every capture
+    ///     of it. Nothing is written by it: it tells a view what the track holds as it arrives.
+    /// </summary>
+    public event TrackDumpedHandler TrackDumped;
+
+    /// <summary>
+    ///     Event raised by the floppy dumper, from any thread, as each track dumped is decoded in the background, when
+    ///     decoding is asked for: tracks may be decoded many at a time, in any order, and again at the end
+    /// </summary>
+    public event Action<Image.DecodedTrack> TrackDecoded;
 }

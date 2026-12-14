@@ -67,6 +67,7 @@ partial class Dump
         decode.UpdateStatus         += text => UpdateStatus?.Invoke(text);
         decode.ErrorMessage         += text => ErrorMessage?.Invoke(text);
         decode.StoppingErrorMessage += text => ErrorMessage?.Invoke(text);
+        decode.TrackDecoded         += track => TrackDecoded?.Invoke(track);
         decode.InitProgress         += () => InitProgress?.Invoke();
         decode.EndProgress          += () => EndProgress?.Invoke();
 

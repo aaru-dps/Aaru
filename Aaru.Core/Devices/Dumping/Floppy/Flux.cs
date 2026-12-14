@@ -673,6 +673,7 @@ partial class Dump
         _dumpedTracks.Add((head, track, 0));
         LayoutTrack(head, track, resolution, captures);
         DecodeFloppyTrack(head, track, resolution, captures);
+        TrackDumped?.Invoke(head, track, resolution, captures);
         FloppyTrackTried(head, track, true);
     }
 
