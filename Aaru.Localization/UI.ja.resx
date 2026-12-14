@@ -6815,7 +6815,10 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
         <value>デコードが完了しました。</value>
     </data>
     <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]セクタ: 読み取り [lime]{0}[/]、多数決 [darkorange]{1}[/]、継ぎ合わせ [darkorange]{2}[/]、修復 [darkorange]{3}[/]、未読 [red]{4}[/]。[/]</value>
+        <value>[slateblue1]物理セクタ: 読み取り [lime]{0}[/]、多数決 [darkorange]{1}[/]、継ぎ合わせ [darkorange]{2}[/]、修復 [darkorange]{3}[/]、未読 [red]{4}[/]。[/]</value>
+    </data>
+    <data name="Decode_sectors_0_of_1_read_2_not_read_3_not_found_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]セクタ: [teal]{1}[/] 中 [lime]{0}[/] 読み取り、未読 [red]{2}[/]、未検出 [olive]{3}[/]。[/]</value>
     </data>
     <data name="Decode_0_sectors_not_read_reconstruction_off_WithMarkup" xml:space="preserve">
         <value>[olive][teal]{0}[/] 個のセクタを読み取れませんでした。多数決、継ぎ合わせ、修復は指定しない限り無効です。これらで一部を回復できる可能性がありますが、誤ったデータを保持する危険があります。測定では、多数決によるセクタの約 40,000 個に 1 個、修復されたセクタの約 13,000 個に 1 個が誤っています。継ぎ合わせたセクタはテスト数が少なすぎて判断できません。[/]</value>

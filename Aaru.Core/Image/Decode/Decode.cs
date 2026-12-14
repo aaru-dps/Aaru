@@ -228,6 +228,8 @@ public sealed class Decode
 
         layout.Complete();
 
+        ReportLogical(layout);
+
         ulong userSectors     = _sectors ? layout.UserSectors : 0;
         ulong overflowSectors = _sectors ? layout.OverflowSectors : 0;
         uint  sectorSize      = _sectors && layout.SectorSize > 0 ? layout.SectorSize : 512;
@@ -504,6 +506,39 @@ public sealed class Decode
 
         if(_notRead > 0 && !allOn)
             UpdateStatus?.Invoke(string.Format(UI.Decode_0_sectors_not_read_reconstruction_off_WithMarkup, _notRead));
+    }
+
+    /// <summary>
+    ///     Tells how many of the disk's logical sectors were read: those its mappings give, which a physical sector may
+    ///     hold several of (XDF, 2M) or part of (2MGUI), and that may not be on the disk at all
+    /// </summary>
+    void ReportLogical(FloppyLayout layout)
+    {
+        ulong read     = 0;
+        ulong notFound = 0;
+
+        for(ulong address = 0; address < layout.UserSectors; address++)
+        {
+            layout.ReadSector(address, false, out _, out SectorStatus status);
+
+            switch(status)
+            {
+                case SectorStatus.Dumped:
+                    read++;
+
+                    break;
+                case SectorStatus.NotDumped:
+                    notFound++;
+
+                    break;
+            }
+        }
+
+        UpdateStatus?.Invoke(string.Format(UI.Decode_sectors_0_of_1_read_2_not_read_3_not_found_WithMarkup,
+                                           read,
+                                           layout.UserSectors,
+                                           layout.UserSectors - read - notFound,
+                                           notFound));
     }
 
     /// <summary>Decodes the bitstreams of the input into sectors with the bitstream decoders</summary>

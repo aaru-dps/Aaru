@@ -6823,7 +6823,10 @@ Möchten Sie fortfahren?</value>
         <value>Dekodierung abgeschlossen.</value>
     </data>
     <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Sektoren: [lime]{0}[/] gelesen, [darkorange]{1}[/] abgestimmt, [darkorange]{2}[/] zusammengesetzt, [darkorange]{3}[/] repariert, [red]{4}[/] nicht gelesen.[/]</value>
+        <value>[slateblue1]Physische Sektoren: [lime]{0}[/] gelesen, [darkorange]{1}[/] abgestimmt, [darkorange]{2}[/] zusammengesetzt, [darkorange]{3}[/] repariert, [red]{4}[/] nicht gelesen.[/]</value>
+    </data>
+    <data name="Decode_sectors_0_of_1_read_2_not_read_3_not_found_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sektoren: [lime]{0}[/] von [teal]{1}[/] gelesen, [red]{2}[/] nicht gelesen, [olive]{3}[/] nicht gefunden.[/]</value>
     </data>
     <data name="Decode_0_sectors_not_read_reconstruction_off_WithMarkup" xml:space="preserve">
         <value>[olive][teal]{0}[/] Sektoren konnten nicht gelesen werden. Abstimmung, Zusammensetzen und Reparatur sind nur auf Wunsch aktiv: sie können einige davon wiederherstellen, mit dem Risiko, falsche Daten zu behalten. Gemessen ist etwa 1 von 40.000 abgestimmten und 1 von 13.000 reparierten Sektoren falsch; zu wenige zusammengesetzte Sektoren wurden getestet, um es zu wissen.[/]</value>

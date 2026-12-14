@@ -6825,7 +6825,10 @@ Voulez-vous continuer ?</value>
         <value>Décodage terminé.</value>
     </data>
     <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Secteurs : [lime]{0}[/] lus, [darkorange]{1}[/] votés, [darkorange]{2}[/] raccordés, [darkorange]{3}[/] réparés, [red]{4}[/] non lus.[/]</value>
+        <value>[slateblue1]Secteurs physiques : [lime]{0}[/] lus, [darkorange]{1}[/] votés, [darkorange]{2}[/] raccordés, [darkorange]{3}[/] réparés, [red]{4}[/] non lus.[/]</value>
+    </data>
+    <data name="Decode_sectors_0_of_1_read_2_not_read_3_not_found_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Secteurs : [lime]{0}[/] sur [teal]{1}[/] lus, [red]{2}[/] non lus, [olive]{3}[/] introuvables.[/]</value>
     </data>
     <data name="Decode_0_sectors_not_read_reconstruction_off_WithMarkup" xml:space="preserve">
         <value>[olive][teal]{0}[/] secteurs n'ont pas pu être lus. Le vote, le raccord et la réparation sont désactivés sauf demande : ils peuvent en récupérer certains, au risque de garder des données fausses. Mesuré, environ 1 secteur voté sur 40 000 et 1 réparé sur 13 000 est faux ; trop peu de secteurs raccordés ont été testés pour le savoir.[/]</value>
