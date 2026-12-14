@@ -3601,4 +3601,13 @@
     <data name="Dmk_cannot_store_0_sectors" xml:space="preserve">
     <value>DMK-Abbilder speichern nur FM- und MFM-Sektoren, nicht {0}</value>
   </data>
+    <data name="FdsStick_Name" xml:space="preserve">
+    <value>FDSStick raw</value>
+  </data>
+    <data name="FdsStick_side_0_holds_no_block_that_checks" xml:space="preserve">
+    <value>Seite {0} enthält keinen Block mit korrekter Prüfsumme</value>
+  </data>
+    <data name="FdsStick_side_0_1_intervals_2_ps_per_tick" xml:space="preserve">
+    <value>Seite {0}: {1} Intervalle, {2} ps pro Tick</value>
+  </data>
 </root>

@@ -3601,4 +3601,13 @@
     <data name="Dmk_cannot_store_0_sectors" xml:space="preserve">
     <value>DMK images store FM and MFM sectors only, not {0}</value>
   </data>
+    <data name="FdsStick_Name" xml:space="preserve">
+    <value>FDSStick raw</value>
+  </data>
+    <data name="FdsStick_side_0_holds_no_block_that_checks" xml:space="preserve">
+    <value>Side {0} holds no block that checks</value>
+  </data>
+    <data name="FdsStick_side_0_1_intervals_2_ps_per_tick" xml:space="preserve">
+    <value>Side {0}: {1} intervals, {2} ps per tick</value>
+  </data>
 </root>

@@ -3601,4 +3601,13 @@
     <data name="Dmk_cannot_store_0_sectors" xml:space="preserve">
     <value>DMK イメージは FM と MFM のセクタのみを保存します。{0} は保存できません</value>
   </data>
+    <data name="FdsStick_Name" xml:space="preserve">
+    <value>FDSStick raw</value>
+  </data>
+    <data name="FdsStick_side_0_holds_no_block_that_checks" xml:space="preserve">
+    <value>面 {0} には正しいブロックがありません</value>
+  </data>
+    <data name="FdsStick_side_0_1_intervals_2_ps_per_tick" xml:space="preserve">
+    <value>面 {0}: {1} 個の間隔、ティックあたり {2} ps</value>
+  </data>
 </root>
