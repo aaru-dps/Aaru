@@ -6822,8 +6822,8 @@ Möchten Sie fortfahren?</value>
     <data name="Decode_done" xml:space="preserve">
         <value>Dekodierung abgeschlossen.</value>
     </data>
-    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Physische Sektoren: [lime]{0}[/] gelesen, [darkorange]{1}[/] abgestimmt, [darkorange]{2}[/] zusammengesetzt, [darkorange]{3}[/] repariert, [red]{4}[/] nicht gelesen.[/]</value>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_5_written_over_6_weak_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Physische Sektoren: [lime]{0}[/] gelesen, [darkorange]{1}[/] abgestimmt, [darkorange]{2}[/] zusammengesetzt, [darkorange]{3}[/] repariert, [red]{4}[/] nicht gelesen, [olive]{5}[/] überschrieben, [olive]{6}[/] schwach.[/]</value>
     </data>
     <data name="Decode_sectors_0_of_1_read_2_not_read_3_not_found_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Sektoren: [lime]{0}[/] von [teal]{1}[/] gelesen, [red]{2}[/] nicht gelesen, [olive]{3}[/] nicht gefunden.[/]</value>

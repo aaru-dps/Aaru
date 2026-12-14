@@ -13668,9 +13668,9 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup {
+        public static string Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_5_written_over_6_weak_WithMarkup {
             get {
-                return ResourceManager.GetString("Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup", resourceCulture);
+                return ResourceManager.GetString("Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_5_written_over_6_weak_WithMarkup", resourceCulture);
             }
         }
         

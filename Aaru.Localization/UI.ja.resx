@@ -6814,8 +6814,8 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Decode_done" xml:space="preserve">
         <value>デコードが完了しました。</value>
     </data>
-    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]物理セクタ: 読み取り [lime]{0}[/]、多数決 [darkorange]{1}[/]、継ぎ合わせ [darkorange]{2}[/]、修復 [darkorange]{3}[/]、未読 [red]{4}[/]。[/]</value>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_5_written_over_6_weak_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]物理セクタ: 読み取り [lime]{0}[/]、多数決 [darkorange]{1}[/]、継ぎ合わせ [darkorange]{2}[/]、修復 [darkorange]{3}[/]、未読 [red]{4}[/]、上書き [olive]{5}[/]、弱い [olive]{6}[/]。[/]</value>
     </data>
     <data name="Decode_sectors_0_of_1_read_2_not_read_3_not_found_WithMarkup" xml:space="preserve">
         <value>[slateblue1]セクタ: [teal]{1}[/] 中 [lime]{0}[/] 読み取り、未読 [red]{2}[/]、未検出 [olive]{3}[/]。[/]</value>

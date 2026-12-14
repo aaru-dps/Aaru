@@ -6824,8 +6824,8 @@ Do you want to continue?</value>
     <data name="Decode_done" xml:space="preserve">
         <value>Decoding finished.</value>
     </data>
-    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Physical sectors: [lime]{0}[/] read, [darkorange]{1}[/] voted, [darkorange]{2}[/] spliced, [darkorange]{3}[/] repaired, [red]{4}[/] not read.[/]</value>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_5_written_over_6_weak_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Physical sectors: [lime]{0}[/] read, [darkorange]{1}[/] voted, [darkorange]{2}[/] spliced, [darkorange]{3}[/] repaired, [red]{4}[/] not read, [olive]{5}[/] written over, [olive]{6}[/] weak.[/]</value>
     </data>
     <data name="Decode_sectors_0_of_1_read_2_not_read_3_not_found_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Sectors: [lime]{0}[/] of [teal]{1}[/] read, [red]{2}[/] not read, [olive]{3}[/] not found.[/]</value>

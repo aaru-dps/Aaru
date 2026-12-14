@@ -71,7 +71,7 @@ public sealed class Decode
     readonly string                     _driveSerial;
     readonly FloppyDriveType            _driveType;
     volatile bool                       _aborted;
-    int                                 _direct, _voted, _spliced, _repaired, _notRead;
+    int                                 _direct, _voted, _spliced, _repaired, _notRead, _writtenOver, _weak;
 
     /// <summary>A track decoded: what the engine made of it, as sectors and as a bitstream</summary>
     sealed record Decoded(
@@ -484,6 +484,8 @@ public sealed class Decode
         }
 
         Interlocked.Add(ref _notRead, result.Failed.Count);
+        Interlocked.Add(ref _writtenOver, result.Overwritten.Count);
+        Interlocked.Add(ref _weak, result.Weak.Count);
     }
 
     /// <summary>
@@ -492,9 +494,10 @@ public sealed class Decode
     /// </summary>
     void Report()
     {
-        UpdateStatus?.Invoke(string.Format(UI.Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup,
-                                           _direct,
-                                           _voted, _spliced, _repaired, _notRead));
+        string physical = UI.Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_5_written_over_6_weak_WithMarkup;
+
+        UpdateStatus?.Invoke(string.Format(physical, _direct, _voted, _spliced, _repaired, _notRead, _writtenOver,
+                                           _weak));
 
         int reconstructed = _voted + _spliced + _repaired;
 

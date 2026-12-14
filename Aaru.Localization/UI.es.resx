@@ -6737,8 +6737,8 @@ Probadores:
     <data name="Decode_done" xml:space="preserve">
         <value>Decodificación terminada.</value>
     </data>
-    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Sectores físicos: [lime]{0}[/] leídos, [darkorange]{1}[/] votados, [darkorange]{2}[/] empalmados, [darkorange]{3}[/] reparados, [red]{4}[/] sin leer.[/]</value>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_5_written_over_6_weak_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sectores físicos: [lime]{0}[/] leídos, [darkorange]{1}[/] votados, [darkorange]{2}[/] empalmados, [darkorange]{3}[/] reparados, [red]{4}[/] sin leer, [olive]{5}[/] sobrescritos, [olive]{6}[/] débiles.[/]</value>
     </data>
     <data name="Decode_sectors_0_of_1_read_2_not_read_3_not_found_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Sectores: [lime]{0}[/] de [teal]{1}[/] leídos, [red]{2}[/] sin leer, [olive]{3}[/] no encontrados.[/]</value>
