@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Aaru.CommonTypes.Enums;
@@ -57,13 +58,28 @@ public static class DiscViewCaption
     };
 
     /// <summary>
-    ///     The caption of a side, as format strings and their arguments: side, tracks, sectors read and bad, bytes,
-    ///     encodings, and the tracks whose sectors' positions are not known
+    ///     The caption of a side, as format strings and their arguments. Of a view of sectors: side, tracks, sectors
+    ///     read and bad, bytes, encodings, and the tracks whose sectors' positions are not known. Of a view of flux:
+    ///     side, tracks captured and unformatted, speed and flux transitions per revolution.
     /// </summary>
     /// <param name="side">The side</param>
+    /// <param name="kind">What the view the side is of shows</param>
     /// <returns>Each line's format and arguments</returns>
-    public static List<(string format, object[] arguments)> Parts(DiscViewSide side)
+    public static List<(string format, object[] arguments)> Parts(DiscViewSide side,
+                                                                  DiscViewKind kind = DiscViewKind.Sectors)
     {
+        if(kind == DiscViewKind.Flux)
+        {
+            return
+            [
+                (Localization.Core.Disc_view_side_0, [side.Head]),
+                (Localization.Core.Disc_view_0_tracks_captured_1_unformatted,
+                 [side.DumpedTracks, side.UnformattedTracks]),
+                (Localization.Core.Disc_view_0_rpm, [Math.Round(side.Rpm, 1)]),
+                (Localization.Core.Disc_view_0_flux_transitions_per_revolution, [side.TransitionsPerRevolution])
+            ];
+        }
+
         int spread = side.Tracks.Count(static t => t.Background == DiscViewArea.Gap && !t.PositionsKnown);
 
         string encodings = side.Encodings is { Length: > 0 }
@@ -86,7 +102,8 @@ public static class DiscViewCaption
 
     /// <summary>The caption of a side, a line each</summary>
     /// <param name="side">The side</param>
+    /// <param name="kind">What the view the side is of shows</param>
     /// <returns>The lines</returns>
-    public static List<string> Lines(DiscViewSide side) =>
-        Parts(side).Select(static p => string.Format(p.format, p.arguments)).ToList();
+    public static List<string> Lines(DiscViewSide side, DiscViewKind kind = DiscViewKind.Sectors) =>
+        Parts(side, kind).Select(static p => string.Format(p.format, p.arguments)).ToList();
 }

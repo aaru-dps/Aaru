@@ -955,6 +955,24 @@
     <data name="Disc_view_0_tracks_positions_not_known" xml:space="preserve">
         <value>Sector positions not known on {0} tracks: spread evenly</value>
     </data>
+    <data name="Disc_view_0_tracks_captured_1_unformatted" xml:space="preserve">
+        <value>{0} tracks captured, {1} unformatted</value>
+    </data>
+    <data name="Disc_view_0_rpm" xml:space="preserve">
+        <value>{0} rpm</value>
+    </data>
+    <data name="Disc_view_0_flux_transitions_per_revolution" xml:space="preserve">
+        <value>{0} flux transitions per revolution</value>
+    </data>
+    <data name="Disc_view_flux_density" xml:space="preserve">
+        <value>Flux density</value>
+    </data>
+    <data name="Disc_view_density_low" xml:space="preserve">
+        <value>low</value>
+    </data>
+    <data name="Disc_view_density_high" xml:space="preserve">
+        <value>high</value>
+    </data>
     <data name="Drawing_disc_view_into_0_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Drawing the disc view into [green]{0}[/]...[/]</value>
     </data>

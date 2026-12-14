@@ -955,6 +955,24 @@
     <data name="Disc_view_0_tracks_positions_not_known" xml:space="preserve">
         <value>{0} トラックでセクター位置が不明: 均等に配置</value>
     </data>
+    <data name="Disc_view_0_tracks_captured_1_unformatted" xml:space="preserve">
+        <value>{0} トラックをキャプチャ、未フォーマット {1}</value>
+    </data>
+    <data name="Disc_view_0_rpm" xml:space="preserve">
+        <value>{0} rpm</value>
+    </data>
+    <data name="Disc_view_0_flux_transitions_per_revolution" xml:space="preserve">
+        <value>1 回転あたりの磁束反転 {0}</value>
+    </data>
+    <data name="Disc_view_flux_density" xml:space="preserve">
+        <value>磁束密度</value>
+    </data>
+    <data name="Disc_view_density_low" xml:space="preserve">
+        <value>低</value>
+    </data>
+    <data name="Disc_view_density_high" xml:space="preserve">
+        <value>高</value>
+    </data>
     <data name="Drawing_disc_view_into_0_WithMarkup" xml:space="preserve">
         <value>[slateblue1]ディスクビューを [green]{0}[/] に描画しています...[/]</value>
     </data>

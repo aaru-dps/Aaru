@@ -955,6 +955,24 @@
     <data name="Disc_view_0_tracks_positions_not_known" xml:space="preserve">
         <value>Sektorpositionen auf {0} Spuren unbekannt: gleichmäßig verteilt</value>
     </data>
+    <data name="Disc_view_0_tracks_captured_1_unformatted" xml:space="preserve">
+        <value>{0} Spuren erfasst, {1} unformatiert</value>
+    </data>
+    <data name="Disc_view_0_rpm" xml:space="preserve">
+        <value>{0} U/min</value>
+    </data>
+    <data name="Disc_view_0_flux_transitions_per_revolution" xml:space="preserve">
+        <value>{0} Flusswechsel pro Umdrehung</value>
+    </data>
+    <data name="Disc_view_flux_density" xml:space="preserve">
+        <value>Flussdichte</value>
+    </data>
+    <data name="Disc_view_density_low" xml:space="preserve">
+        <value>niedrig</value>
+    </data>
+    <data name="Disc_view_density_high" xml:space="preserve">
+        <value>hoch</value>
+    </data>
     <data name="Drawing_disc_view_into_0_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Zeichne die Scheibenansicht in [green]{0}[/]...[/]</value>
     </data>

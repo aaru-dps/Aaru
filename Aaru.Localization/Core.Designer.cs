@@ -1887,6 +1887,42 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Disc_view_0_tracks_captured_1_unformatted {
+            get {
+                return ResourceManager.GetString("Disc_view_0_tracks_captured_1_unformatted", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_0_rpm {
+            get {
+                return ResourceManager.GetString("Disc_view_0_rpm", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_0_flux_transitions_per_revolution {
+            get {
+                return ResourceManager.GetString("Disc_view_0_flux_transitions_per_revolution", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_flux_density {
+            get {
+                return ResourceManager.GetString("Disc_view_flux_density", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_density_low {
+            get {
+                return ResourceManager.GetString("Disc_view_density_low", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_density_high {
+            get {
+                return ResourceManager.GetString("Disc_view_density_high", resourceCulture);
+            }
+        }
+        
         public static string Drawing_disc_view_into_0_WithMarkup {
             get {
                 return ResourceManager.GetString("Drawing_disc_view_into_0_WithMarkup", resourceCulture);
