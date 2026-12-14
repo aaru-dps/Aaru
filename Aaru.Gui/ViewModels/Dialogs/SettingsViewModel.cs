@@ -114,6 +114,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         Settings.Settings.Current.SaveReportsGlobally = SaveReportsGloballyChecked;
         Settings.Settings.Current.ShareReports        = ShareReportsChecked;
         Settings.Settings.Current.ShareCrashReports   = ShareCrashReportsChecked;
+        Settings.Settings.Current.HasConsentBeenAsked = true;
 
         if(SaveStatsChecked)
         {
