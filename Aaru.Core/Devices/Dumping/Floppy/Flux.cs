@@ -559,6 +559,8 @@ partial class Dump
         }
         finally
         {
+            // Reads after it, as the probe's, have no bar to follow
+            _readRevolutions = 0;
             EndProgress2?.Invoke();
         }
     }
@@ -569,7 +571,7 @@ partial class Dump
     /// <summary>Which read of the track is being made: 1 for the first, more for retries</summary>
     int _readNumber;
 
-    /// <summary>Revolutions the read being made asks for</summary>
+    /// <summary>Revolutions the read being made asks for; 0 when no track is being dumped</summary>
     ushort _readRevolutions;
 
     /// <summary>Tells a read of the track is starting: whether a retry, of how many, and its revolutions</summary>
@@ -602,6 +604,9 @@ partial class Dump
     /// </summary>
     void PulseCame(int pulses)
     {
+        // Only the reads of a track being dumped have a bar
+        if(_readRevolutions == 0) return;
+
         RevolutionsRead(pulses - 1);
     }
 
