@@ -65,6 +65,8 @@ public sealed partial class HFE
                                                                            .ArburgSys,
                                                                         HfeEncoding.DecRx02M2fm => FloppyEncoding
                                                                            .M2fmDec,
+                                                                        HfeEncoding.Aed6200pMfm => FloppyEncoding
+                                                                           .Aed6200P,
                                                                         _ => FloppyEncoding.Unknown
                                                                     };
 
@@ -78,6 +80,11 @@ public sealed partial class HFE
                                                                      FloppyEncoding.ArburgData => HfeEncoding.ArburgData,
                                                                      FloppyEncoding.ArburgSys => HfeEncoding.ArburgSystem,
                                                                      FloppyEncoding.M2fmDec => HfeEncoding.DecRx02M2fm,
+                                                                     FloppyEncoding.Aed6200P => HfeEncoding.Aed6200pMfm,
+
+                                                                     // HxC has no Atari encodings: FM and MFM cells
+                                                                     FloppyEncoding.AtariFm  => HfeEncoding.IsoIbmFm,
+                                                                     FloppyEncoding.AtariMfm => HfeEncoding.IsoIbmMfm,
                                                                      _ => HfeEncoding.Unknown
                                                                  };
 
