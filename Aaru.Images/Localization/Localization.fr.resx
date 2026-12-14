@@ -3526,4 +3526,10 @@
     <data name="SuperCardPro_only_one_capture_per_track_0_head_1_sub_track_2" xml:space="preserve">
     <value>Les images SuperCard Pro ne contiennent qu'une capture par piste, la piste {0}, tête {1}, sous-piste {2} en a déjà une</value>
   </data>
+    <data name="Woz_Name" xml:space="preserve">
+    <value>Applesauce WOZ</value>
+  </data>
+    <data name="Moof_Name" xml:space="preserve">
+    <value>Applesauce MOOF</value>
+  </data>
 </root>

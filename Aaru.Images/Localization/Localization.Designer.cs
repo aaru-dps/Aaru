@@ -7029,5 +7029,23 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("SuperCardPro_only_one_capture_per_track_0_head_1_sub_track_2", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Applesauce WOZ.
+        /// </summary>
+        internal static string Woz_Name {
+            get {
+                return ResourceManager.GetString("Woz_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Applesauce MOOF.
+        /// </summary>
+        internal static string Moof_Name {
+            get {
+                return ResourceManager.GetString("Moof_Name", resourceCulture);
+            }
+        }
     }
 }

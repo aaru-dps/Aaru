@@ -3526,4 +3526,10 @@
     <data name="SuperCardPro_only_one_capture_per_track_0_head_1_sub_track_2" xml:space="preserve">
     <value>SuperCard Pro イメージはトラックごとに 1 つのキャプチャしか保持できません。トラック {0}、ヘッド {1}、サブトラック {2} にはすでにあります</value>
   </data>
+    <data name="Woz_Name" xml:space="preserve">
+    <value>Applesauce WOZ</value>
+  </data>
+    <data name="Moof_Name" xml:space="preserve">
+    <value>Applesauce MOOF</value>
+  </data>
 </root>
