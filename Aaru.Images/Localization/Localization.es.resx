@@ -740,6 +740,12 @@
     <data name="CatweaselRaw_Name" xml:space="preserve">
     <value>Capturas en bruto de Catweasel</value>
   </data>
+    <data name="FluxCopy_Name" xml:space="preserve">
+    <value>FluxCopy</value>
+  </data>
+    <data name="FluxCopy_unknown_opcode_in_0" xml:space="preserve">
+    <value>Código de operación desconocido en el flujo FluxCopy {0}</value>
+  </data>
     <data name="Disc_At_Once_entry_0" xml:space="preserve">
     <value>Entrada Disc-At-Once {0}</value>
   </data>

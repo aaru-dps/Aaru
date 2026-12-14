@@ -4383,6 +4383,18 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string FluxCopy_Name {
+            get {
+                return ResourceManager.GetString("FluxCopy_Name", resourceCulture);
+            }
+        }
+
+        internal static string FluxCopy_unknown_opcode_in_0 {
+            get {
+                return ResourceManager.GetString("FluxCopy_unknown_opcode_in_0", resourceCulture);
+            }
+        }
+
         internal static string Track_title_0 {
             get {
                 return ResourceManager.GetString("Track_title_0", resourceCulture);

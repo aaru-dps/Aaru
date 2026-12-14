@@ -2199,6 +2199,12 @@
     <data name="CatweaselRaw_Name" xml:space="preserve">
     <value>Captures brutes Catweasel</value>
   </data>
+    <data name="FluxCopy_Name" xml:space="preserve">
+    <value>FluxCopy</value>
+  </data>
+    <data name="FluxCopy_unknown_opcode_in_0" xml:space="preserve">
+    <value>Code d'opération inconnu dans le flux FluxCopy {0}</value>
+  </data>
     <data name="Track_title_0" xml:space="preserve">
     <value>Titre de la piste = {0}</value>
   </data>

@@ -2199,6 +2199,12 @@
     <data name="CatweaselRaw_Name" xml:space="preserve">
     <value>Catweasel raw captures</value>
   </data>
+    <data name="FluxCopy_Name" xml:space="preserve">
+    <value>FluxCopy</value>
+  </data>
+    <data name="FluxCopy_unknown_opcode_in_0" xml:space="preserve">
+    <value>Unknown opcode in FluxCopy stream {0}</value>
+  </data>
     <data name="Track_title_0" xml:space="preserve">
     <value>Track title = {0}</value>
   </data>

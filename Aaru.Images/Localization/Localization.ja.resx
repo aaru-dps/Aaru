@@ -2199,6 +2199,12 @@
     <data name="CatweaselRaw_Name" xml:space="preserve">
     <value>Catweasel 生キャプチャ</value>
   </data>
+    <data name="FluxCopy_Name" xml:space="preserve">
+    <value>FluxCopy</value>
+  </data>
+    <data name="FluxCopy_unknown_opcode_in_0" xml:space="preserve">
+    <value>FluxCopy ストリーム {0} に不明なオペコードがあります</value>
+  </data>
     <data name="Track_title_0" xml:space="preserve">
     <value>トラックタイトル = {0}</value>
   </data>
