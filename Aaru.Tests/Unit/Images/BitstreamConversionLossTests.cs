@@ -180,9 +180,9 @@ public class BitstreamConversionLossTests
                                           .Where(static l => l.Kind == ConversionLossKind.BitstreamDetails)
                                           .ToList();
 
-        // One each: weak mask, cell times, sources, provenance of a decoded bitstream, sub-track, sector holes, no
-        // index, write splice. The imported bitstream's provenance is not a loss.
-        details.Should().HaveCount(8);
+        // One each: sources, provenance of a decoded bitstream, sub-track, no index, write splice. HFE version 3 keeps
+        // weak masks, cell times and sector holes. The imported bitstream's provenance is not a loss.
+        details.Should().HaveCount(5);
         details.Should().OnlyContain(static l => !l.Blocking);
         details.Should().OnlyContain(static l => l.Description.Contains('1'));
 

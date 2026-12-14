@@ -151,13 +151,20 @@ public sealed partial class HFE
     ];
 
     /// <inheritdoc />
-    public IEnumerable<(string name, Type type, string description, object @default)> SupportedOptions => [];
+    public IEnumerable<(string name, Type type, string description, object @default)> SupportedOptions =>
+    [
+        ("version", typeof(uint), Localization.HFE_version_option, 0u)
+    ];
 
     /// <inheritdoc />
     public IEnumerable<SectorTagType> SupportedSectorTags => [];
 
     /// <inheritdoc />
-    public BitstreamImageCapabilities BitstreamCapabilities => BitstreamImageCapabilities.None;
+    public BitstreamImageCapabilities BitstreamCapabilities => _writeVersion is 1 or 2
+                                                                   ? BitstreamImageCapabilities.None
+                                                                   : BitstreamImageCapabilities.CanStoreWeakMasks |
+                                                                     BitstreamImageCapabilities.CanStoreCellTimes |
+                                                                     BitstreamImageCapabilities.CanStoreSectorHoles;
 
     /// <inheritdoc />
     public bool IsWriting { get; private set; }

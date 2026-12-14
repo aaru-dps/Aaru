@@ -3506,7 +3506,7 @@
     <value>HFE needs the cell time of the track to set its bit rate</value>
   </data>
     <data name="HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3" xml:space="preserve">
-    <value>Track {0} head {1} needs {2} bytes, but HFE version 1 stores at most {3} bytes per side: extra-density tracks do not fit</value>
+    <value>Track {0} head {1} needs {2} bytes, but HFE stores at most {3} bytes per side in every version: extra-density tracks do not fit</value>
   </data>
     <data name="HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps" xml:space="preserve">
     <value>HFE stores one bit rate for the whole disk: {0} kbit/s differs from {1} kbit/s</value>
@@ -3690,5 +3690,17 @@
   </data>
     <data name="KryoFlux_could_not_write_0_1" xml:space="preserve">
     <value>Could not write {0}: {1}</value>
+  </data>
+    <data name="HFE_version_option" xml:space="preserve">
+    <value>HFE version to write: 1, 2 or 3; 0 writes version 1 unless the tracks need version 3 (weak bits, sector holes, cell times that change, tracks of other bit rates)</value>
+  </data>
+    <data name="HFE_version_must_be_0_1_2_or_3" xml:space="preserve">
+    <value>The HFE version must be 0, 1, 2 or 3</value>
+  </data>
+    <data name="HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3" xml:space="preserve">
+    <value>Track {0} head {1} needs {2} bytes in HFE version 3, which stores at most {3} bytes per side, as versions 1 and 2 do</value>
+  </data>
+    <data name="HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it" xml:space="preserve">
+    <value>Track {0} head {1} needs HFE version 3, but tracks written before do not fit in it</value>
   </data>
 </root>

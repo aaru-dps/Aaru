@@ -63,6 +63,15 @@ public sealed partial class HFE : IWritableBitstreamImage
     ImageInfo                                                    _imageInfo;
     FileStream                                                   _writingStream;
 
+    /// <summary>Version to write, 1 to 3, or 0 to choose</summary>
+    int _writeVersion;
+
+    /// <summary>Whether a track written needs version 3: weak cells, sector holes or cell times</summary>
+    bool _needsVersion3;
+
+    /// <summary>Whether a track written does not fit in version 3, its cells escaped from opcodes</summary>
+    bool _unfitForVersion3;
+
     public HFE() => _imageInfo = new ImageInfo
     {
         ReadableSectorTags    = [],

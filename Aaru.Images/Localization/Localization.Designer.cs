@@ -7392,5 +7392,29 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("KryoFlux_could_not_write_0_1", resourceCulture);
             }
         }
+
+        internal static string HFE_version_option {
+            get {
+                return ResourceManager.GetString("HFE_version_option", resourceCulture);
+            }
+        }
+
+        internal static string HFE_version_must_be_0_1_2_or_3 {
+            get {
+                return ResourceManager.GetString("HFE_version_must_be_0_1_2_or_3", resourceCulture);
+            }
+        }
+
+        internal static string HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3 {
+            get {
+                return ResourceManager.GetString("HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3", resourceCulture);
+            }
+        }
+
+        internal static string HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it {
+            get {
+                return ResourceManager.GetString("HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it", resourceCulture);
+            }
+        }
     }
 }

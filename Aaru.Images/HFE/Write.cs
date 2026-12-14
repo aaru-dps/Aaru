@@ -71,7 +71,22 @@ public sealed partial class HFE
             return false;
         }
 
+        _writeVersion = 0;
+
+        if(options?.TryGetValue("version", out string version) == true &&
+           (!uint.TryParse(version, out uint asked) || asked > 3))
+        {
+            ErrorMessage = Localization.HFE_version_must_be_0_1_2_or_3;
+            _writingStream.Close();
+
+            return false;
+        }
+
+        if(options?.TryGetValue("version", out version) == true) _writeVersion = int.Parse(version);
+
         _tracks.Clear();
+        _needsVersion3       = false;
+        _unfitForVersion3    = false;
         _imageInfo.MediaType = mediaType;
         IsWriting            = true;
         ErrorMessage         = null;
@@ -81,9 +96,12 @@ public sealed partial class HFE
 
     /// <inheritdoc />
     /// <remarks>
-    ///     HFE version 1 stores whole tracks of heads 0 and 1, from the index, at one bit rate for the whole disk, and
-    ///     at most 32767 bytes a side: an extra-density track does not fit and is refused. It has no place for weak
-    ///     masks, sources or provenance, which are not kept.
+    ///     HFE stores whole tracks of heads 0 and 1, from the index, and at most 32767 bytes a side in every version: an
+    ///     extra-density track does not fit and is refused. Versions 1 and 2 have one bit rate for the whole disk and
+    ///     nothing but the cells. Version 3 adds opcodes: index pulses (sector holes), bit rates (each track its own,
+    ///     and cell times that change along a track, in steps of 1/36 µs) and random cells (weak masks). Left to
+    ///     choose (version 0), version 1 is written unless a track needs version 3. Sources and provenance are not
+    ///     kept; weak masks are not kept in versions 1 and 2.
     /// </remarks>
     public ErrorNumber WriteBitstream(BitstreamInfo info, byte[] bits, uint[] indexOffsets, byte[] weakMask,
                                       BitstreamCellRun[] cellTimes, BitstreamSource[] sources, string provenance)
@@ -123,23 +141,9 @@ public sealed partial class HFE
             return ErrorNumber.NotSupported;
         }
 
-        if(indexOffsets?.Length > 1)
-        {
-            ErrorMessage = Localization.HFE_cannot_store_the_sector_holes_of_hard_sectored_tracks;
-
-            return ErrorNumber.NotSupported;
-        }
-
-        if(cellTimes?.Select(static r => r.CellTime).Distinct().Count() > 1)
-        {
-            ErrorMessage = Localization.HFE_cannot_store_tracks_whose_cell_time_changes;
-
-            return ErrorNumber.NotSupported;
-        }
-
         ulong cellTime = info.NominalCellTime != 0 ? info.NominalCellTime : cellTimes?.FirstOrDefault().CellTime ?? 0;
 
-        if(cellTime == 0)
+        if(cellTime == 0 || (PICOSECONDS_PER_KBPS_CELL + cellTime / 2) / cellTime is 0 or > ushort.MaxValue)
         {
             ErrorMessage = Localization.HFE_needs_the_cell_time_of_the_track;
 
@@ -159,51 +163,101 @@ public sealed partial class HFE
             return ErrorNumber.NotSupported;
         }
 
-        ulong bitRate = (PICOSECONDS_PER_KBPS_CELL + cellTime / 2) / cellTime;
+        bool v3Allowed = _writeVersion is 0 or 3;
 
-        if(bitRate is 0 or > ushort.MaxValue)
+        // What only version 3 stores
+        bool holes   = indexOffsets?.Length > 1;
+        bool varying = cellTimes?.Select(static r => r.CellTime).Distinct().Count() > 1;
+        bool weak    = weakMask is not null && AnyCell(weakMask, info.BitLength);
+
+        ulong first     = _tracks.Count > 0 ? _tracks.Values.First().Info.NominalCellTime : cellTime;
+        bool  otherRate = Math.Abs((double)cellTime - first) > first / 100.0;
+
+        if(!v3Allowed)
         {
-            ErrorMessage = Localization.HFE_needs_the_cell_time_of_the_track;
+            if(holes)
+            {
+                ErrorMessage = Localization.HFE_cannot_store_the_sector_holes_of_hard_sectored_tracks;
+
+                return ErrorNumber.NotSupported;
+            }
+
+            if(varying)
+            {
+                ErrorMessage = Localization.HFE_cannot_store_tracks_whose_cell_time_changes;
+
+                return ErrorNumber.NotSupported;
+            }
+
+            if(otherRate)
+            {
+                ErrorMessage = string.Format(Localization.HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps,
+                                             (PICOSECONDS_PER_KBPS_CELL + cellTime / 2) / cellTime,
+                                             (PICOSECONDS_PER_KBPS_CELL + first    / 2) / first);
+
+                return ErrorNumber.NotSupported;
+            }
+
+            weak = false;
+        }
+
+        // HFE tracks start at the index: the cells, the weak mask, the other pulses and the cell times turn with it
+        uint index = indexOffsets?.Length > 0 ? indexOffsets[0] % info.BitLength : 0;
+
+        Track stored = new()
+        {
+            Bits       = index == 0 ? bits[..(int)sideLength] : Rotate(bits, info.BitLength, index),
+            Weak       = !weak ? null : index == 0 ? weakMask[..(int)sideLength] : Rotate(weakMask, info.BitLength, index),
+            Index      = holes ? indexOffsets.Select(o => (o + info.BitLength - index) % info.BitLength).Order().ToArray() : null,
+            Runs       = varying ? RotateRuns(cellTimes, cellTime, info.BitLength, index) : null,
+            Provenance = provenance
+        };
+
+        // Cells past the bitstream's length are stored as no flux
+        if(info.BitLength % 8 != 0)
+        {
+            stored.Bits[^1] &= (byte)(0xFF << (int)(8 - info.BitLength % 8));
+
+            if(stored.Weak is not null) stored.Weak[^1] &= (byte)(0xFF << (int)(8 - info.BitLength % 8));
+        }
+
+        stored.Info                 = info;
+        stored.Info.NominalCellTime = cellTime;
+        stored.Info.IndexCount      = (ushort)(stored.Index?.Length ?? 1);
+        stored.Info.CellRunCount    = (uint)(stored.Runs?.Length ?? 0);
+        stored.Info.SourceCount     = 0;
+        stored.Info.Flags           = stored.Weak is null ? BitstreamFlags.None : BitstreamFlags.HasWeakMask;
+        stored.Info.WriteSplice     = 0;
+
+        // Version 3 escapes cells that look like opcodes, so a track may need more bytes there
+        bool needs = holes || varying || weak || otherRate;
+        int  v3    = v3Allowed ? EncodeVersion3(stored).Length : 0;
+        bool fits  = v3 <= MAX_SIDE_LENGTH;
+
+        if(v3Allowed && !fits && (_writeVersion == 3 || needs || _needsVersion3))
+        {
+            ErrorMessage = string.Format(Localization.HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3,
+                                         info.Track,
+                                         info.Head,
+                                         v3,
+                                         MAX_SIDE_LENGTH);
 
             return ErrorNumber.NotSupported;
         }
 
-        // One bit rate for the whole disk: tracks within 1% of the first one's
-        if(_tracks.Count > 0)
+        if(_writeVersion == 0 && needs && _unfitForVersion3)
         {
-            ulong first = _tracks.Values.First().Info.NominalCellTime;
+            ErrorMessage = string.Format(Localization.HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it,
+                                         info.Track,
+                                         info.Head);
 
-            if(Math.Abs((double)cellTime - first) > first / 100.0)
-            {
-                ErrorMessage = string.Format(Localization.HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps,
-                                             bitRate,
-                                             (PICOSECONDS_PER_KBPS_CELL + first / 2) / first);
-
-                return ErrorNumber.NotSupported;
-            }
+            return ErrorNumber.NotSupported;
         }
 
-        // HFE tracks start at the index
-        uint   index  = indexOffsets?.Length == 1 ? indexOffsets[0] : 0;
-        byte[] stored = index == 0 ? bits[..(int)sideLength] : Rotate(bits, info.BitLength, index);
+        _needsVersion3    |= needs;
+        _unfitForVersion3 |= v3Allowed && !fits;
 
-        // Cells past the bitstream's length are stored as no flux
-        if(info.BitLength % 8 != 0) stored[^1] &= (byte)(0xFF << (int)(8 - info.BitLength % 8));
-
-        BitstreamInfo kept = info;
-        kept.NominalCellTime = cellTime;
-        kept.IndexCount      = 1;
-        kept.CellRunCount    = 0;
-        kept.SourceCount     = 0;
-        kept.Flags           = BitstreamFlags.None;
-        kept.WriteSplice     = 0;
-
-        _tracks[(info.Head, info.Track)] = new Track
-        {
-            Info       = kept,
-            Bits       = stored,
-            Provenance = provenance
-        };
+        _tracks[(info.Head, info.Track)] = stored;
 
         ErrorMessage = null;
 
@@ -249,6 +303,38 @@ public sealed partial class HFE
             lengths[t] = length == 0 ? common : length;
         }
 
+        int version = ChooseVersion();
+
+        // Version 3 sides are opcodes and cells; a missing one is an unformatted track as long as the most common
+        Dictionary<(uint head, int track), byte[]> encoded = [];
+
+        if(version == 3)
+        {
+            Track first = _tracks.Values.First();
+
+            Track blank = new()
+            {
+                Info = first.Info,
+                Bits = new byte[common]
+            };
+
+            blank.Info.BitLength = (uint)common * 8;
+
+            for(int t = 0; t < tracks; t++)
+            {
+                int length = 0;
+
+                for(uint h = 0; h < sides; h++)
+                {
+                    byte[] side = EncodeVersion3(_tracks.TryGetValue((h, (ushort)t), out Track track) ? track : blank);
+                    encoded[(h, t)] = side;
+                    length          = Math.Max(length, side.Length);
+                }
+
+                lengths[t] = length;
+            }
+        }
+
         Track         reference = _tracks.Values.First();
         ulong         cellTime  = reference.Info.NominalCellTime;
         ushort        bitRate   = (ushort)((PICOSECONDS_PER_KBPS_CELL + cellTime / 2) / cellTime);
@@ -260,8 +346,8 @@ public sealed partial class HFE
 
         _header = new Header
         {
-            signature              = _signature,
-            formatRevision         = REVISION_1,
+            signature              = version == 3 ? _signatureV3 : _signature,
+            formatRevision         = version == 2 ? REVISION_2 : REVISION_1,
             numberOfTracks         = (byte)tracks,
             numberOfSides          = (byte)sides,
             trackEncoding          = encoding,
@@ -366,7 +452,19 @@ public sealed partial class HFE
             int    blocks = (lengths[t] + SIDE_CHUNK - 1) / SIDE_CHUNK;
             byte[] data   = new byte[blocks * BLOCK_SIZE];
 
-            for(uint h = 0; h < sides; h++)
+            for(uint h = 0; h < sides && version == 3; h++)
+            {
+                // The rest of the side does nothing, as HxC pads it
+                byte[] side = new byte[blocks * SIDE_CHUNK];
+                Array.Fill(side, NOP_OPCODE);
+                encoded[(h, t)].CopyTo(side, 0);
+                ReverseBits(side);
+
+                for(int k = 0; k < blocks; k++)
+                    Array.Copy(side, k * SIDE_CHUNK, data, k * BLOCK_SIZE + (int)h * SIDE_CHUNK, SIDE_CHUNK);
+            }
+
+            for(uint h = 0; h < sides && version != 3; h++)
             {
                 if(!_tracks.TryGetValue((h, (ushort)t), out Track track)) continue;
 

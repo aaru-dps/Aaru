@@ -3506,7 +3506,7 @@
     <value>HFE benötigt die Zellenzeit der Spur, um ihre Bitrate festzulegen</value>
   </data>
     <data name="HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3" xml:space="preserve">
-    <value>Spur {0} Kopf {1} benötigt {2} Bytes, aber HFE Version 1 speichert höchstens {3} Bytes pro Seite: Spuren mit extra hoher Dichte passen nicht</value>
+    <value>Spur {0} Kopf {1} benötigt {2} Bytes, aber HFE speichert in allen Versionen höchstens {3} Bytes pro Seite: Spuren mit extra hoher Dichte passen nicht</value>
   </data>
     <data name="HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps" xml:space="preserve">
     <value>HFE speichert eine Bitrate für die ganze Diskette: {0} kbit/s weicht von {1} kbit/s ab</value>
@@ -3690,5 +3690,17 @@
   </data>
     <data name="KryoFlux_could_not_write_0_1" xml:space="preserve">
     <value>{0} konnte nicht geschrieben werden: {1}</value>
+  </data>
+    <data name="HFE_version_option" xml:space="preserve">
+    <value>Zu schreibende HFE-Version: 1, 2 oder 3; 0 schreibt Version 1, außer die Spuren benötigen Version 3 (schwache Bits, Sektorlöcher, wechselnde Zellzeiten, Spuren mit anderer Bitrate)</value>
+  </data>
+    <data name="HFE_version_must_be_0_1_2_or_3" xml:space="preserve">
+    <value>Die HFE-Version muss 0, 1, 2 oder 3 sein</value>
+  </data>
+    <data name="HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3" xml:space="preserve">
+    <value>Spur {0} Kopf {1} benötigt {2} Bytes in HFE-Version 3, die wie die Versionen 1 und 2 höchstens {3} Bytes pro Seite speichert</value>
+  </data>
+    <data name="HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it" xml:space="preserve">
+    <value>Spur {0} Kopf {1} benötigt HFE-Version 3, aber zuvor geschriebene Spuren passen nicht hinein</value>
   </data>
 </root>

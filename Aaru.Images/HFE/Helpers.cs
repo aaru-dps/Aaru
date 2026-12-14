@@ -474,4 +474,195 @@ public sealed partial class HFE
             return null;
         }
     }
+
+    /// <summary>Whether any of the first cells of a mask is set</summary>
+    static bool AnyCell(byte[] mask, uint length)
+    {
+        for(uint i = 0; i < length && i >> 3 < mask.Length; i += 8)
+        {
+            byte bits = mask[i >> 3];
+
+            if(length - i < 8) bits &= (byte)(0xFF << (int)(8 - (length - i)));
+
+            if(bits != 0) return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Cell time runs of a track turned to start at one of its cells</summary>
+    /// <param name="runs">Runs, by increasing first cell</param>
+    /// <param name="nominal">Cell time of the cells before the first run</param>
+    /// <param name="length">Cells of the track</param>
+    /// <param name="first">Cell that becomes the first</param>
+    static BitstreamCellRun[] RotateRuns(BitstreamCellRun[] runs, ulong nominal, uint length, uint first)
+    {
+        ulong TimeAt(uint cell)
+        {
+            ulong time = nominal;
+
+            foreach(BitstreamCellRun run in runs)
+            {
+                if(run.FirstCell > cell) break;
+
+                time = run.CellTime;
+            }
+
+            return time;
+        }
+
+        List<BitstreamCellRun> rotated = [];
+
+        IEnumerable<uint> starts = runs.Where(r => r.FirstCell < length)
+                                       .Select(r => (r.FirstCell + length - first) % length)
+                                       .Append(0u)
+                                       .Distinct()
+                                       .Order();
+
+        foreach(uint start in starts)
+        {
+            ulong time = TimeAt((start + first) % length);
+
+            if(rotated.Count > 0 && rotated[^1].CellTime == time) continue;
+
+            rotated.Add(new BitstreamCellRun
+            {
+                FirstCell = start,
+                CellTime  = time
+            });
+        }
+
+        return rotated.ToArray();
+    }
+
+    /// <summary>Argument of a version 3 bit rate opcode for a cell time in picoseconds, the nearest HxC has</summary>
+    static byte OpcodeDivisor(ulong cellTime) =>
+        (byte)Math.Clamp((cellTime * EMULATOR_CLOCK + 500_000_000_000UL) / 1_000_000_000_000UL, 1UL, 255UL);
+
+    /// <summary>
+    ///     A side of a version 3 track, first cell in the most significant bit: the index and bit rate at its start, as
+    ///     HxC writes them, then its cells. Index pulses and bit rate changes along it go before their cell, and weak
+    ///     cells are random opcodes. Opcodes go at byte boundaries, so cells are put in place with skip opcodes, which
+    ///     leave out the first cells of the byte after them: before a cell an opcode goes at, at the end of the track,
+    ///     and in a byte whose first four cells are set, which would read as an opcode (FM and GCR have those). The cells
+    ///     left out are no flux, so that byte is never an opcode.
+    /// </summary>
+    static byte[] EncodeVersion3(Track track)
+    {
+        uint       length = track.Info.BitLength;
+        byte[]     bits   = track.Bits;
+        byte[]     weak   = track.Weak;
+        uint[]     index  = track.Index ?? [0];
+        List<byte> side   = new((int)(length / 8 + 64));
+
+        List<(uint cell, byte divisor)> rates = [(0, OpcodeDivisor(track.Info.NominalCellTime))];
+
+        if(track.Runs is not null)
+            rates = track.Runs.Where(r => r.FirstCell < length).Select(r => (r.FirstCell, OpcodeDivisor(r.CellTime))).ToList();
+
+        if(rates.Count == 0 || rates[0].cell != 0) rates.Insert(0, (0, OpcodeDivisor(track.Info.NominalCellTime)));
+
+        bool Cell(uint i) => (bits[i >> 3] & 0x80 >> (int)(i & 7)) != 0;
+        bool Weak(uint i) => weak is not null && (weak[i >> 3] & 0x80 >> (int)(i & 7)) != 0;
+
+        int  pulse = 0, rate = 0;
+        uint at    = 0;
+
+        while(true)
+        {
+            while(pulse < index.Length && index[pulse] <= at)
+            {
+                if(index[pulse] == at) side.Add(SETINDEX_OPCODE);
+
+                pulse++;
+            }
+
+            while(rate < rates.Count && rates[rate].cell <= at)
+            {
+                // The last change for a cell is the one that holds
+                if(rate + 1 >= rates.Count || rates[rate + 1].cell > at)
+                {
+                    side.Add(SETBITRATE_OPCODE);
+                    side.Add(rates[rate].divisor);
+                }
+
+                rate++;
+            }
+
+            if(at >= length) break;
+
+            uint next = length;
+
+            if(pulse < index.Length) next = Math.Min(next, index[pulse]);
+
+            if(rate < rates.Count) next = Math.Min(next, rates[rate].cell);
+
+            bool random = Weak(at);
+            uint end    = at + 1;
+
+            while(end < next && Weak(end) == random) end++;
+
+            if(random)
+            {
+                for(; end - at >= 8; at += 8) side.Add(RAND_OPCODE);
+
+                if(end > at)
+                {
+                    side.Add(SKIPBITS_OPCODE);
+                    side.Add((byte)(8 - (end - at)));
+                    side.Add(RAND_OPCODE);
+                    at = end;
+                }
+
+                continue;
+            }
+
+            while(at < end)
+            {
+                uint count = Math.Min(8, end - at);
+                int  value = 0;
+
+                for(uint i = 0; i < count; i++) value = value << 1 | (Cell(at + i) ? 1 : 0);
+
+                if(count == 8 && (value & OPCODE_MASK) != OPCODE_MASK)
+                {
+                    side.Add((byte)value);
+                    at += 8;
+
+                    continue;
+                }
+
+                // Fewer cells than a byte, or a byte that reads as an opcode: seven of its cells after one left out
+                if(count == 8)
+                {
+                    count =   7;
+                    value >>= 1;
+                }
+
+                side.Add(SKIPBITS_OPCODE);
+                side.Add((byte)(8 - count));
+                side.Add((byte)value);
+                at += count;
+            }
+        }
+
+        return side.ToArray();
+    }
+
+    /// <summary>
+    ///     The version written: the one asked for; else 3 if a track needs it, else the version of the HFE image the
+    ///     bitstreams were imported from, if they fit it, else 1
+    /// </summary>
+    int ChooseVersion()
+    {
+        if(_writeVersion != 0) return _writeVersion;
+
+        if(_needsVersion3) return 3;
+
+        int imported = HeaderFromProvenance(_tracks.Values.First().Provenance, out _, out _) is { } original
+                           ? HeaderVersion(original)
+                           : 1;
+
+        return imported == 3 && _unfitForVersion3 ? 1 : imported;
+    }
 }

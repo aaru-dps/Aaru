@@ -77,11 +77,17 @@ public class HfeTests
         return bits;
     }
 
-    HFE Create(out string path)
+    HFE Create(out string path, string version = null)
     {
         path = Path.Combine(_directory, "test.hfe");
         var image = new HFE();
-        image.Create(path, MediaType.Unknown, new Dictionary<string, string>(), 0, 0, 0, 0)
+
+        Dictionary<string, string> options = version is null ? [] : new Dictionary<string, string>
+        {
+            ["version"] = version
+        };
+
+        image.Create(path, MediaType.Unknown, options, 0, 0, 0, 0)
              .Should()
              .BeTrue(image.ErrorMessage);
 
@@ -198,7 +204,7 @@ public class HfeTests
     [Test]
     public void TracksHfeCannotStoreAreRefused()
     {
-        HFE image = Create(out _);
+        HFE image = Create(out _, "1");
 
         // Extra density: 200 ms at 1 Mbit/s is 400 000 cells, 50 000 bytes a side
         image.WriteBitstream(Info(0, 0, 400_000, cellTime: 500_000), Cells(400_000, 1), [0], null, null, null, null)
@@ -312,5 +318,229 @@ public class HfeTests
         HFE image = Create(out _);
         image.Close().Should().BeFalse();
         image.ErrorMessage.Should().NotBeNullOrEmpty();
+    }
+
+    /// <summary>A track of FM cells: bytes of 0xFF data are all set cells, which version 3 must escape</summary>
+    static byte[] FmCells(uint bitLength, int seed)
+    {
+        byte[] bits = Cells(bitLength, seed);
+
+        for(int i = 100; i < 400; i++) bits[i] = 0xFF;
+
+        return bits;
+    }
+
+    static (BitstreamInfo info, byte[] bits, uint[] index, byte[] weak, BitstreamCellRun[] runs) ReadBack(HFE image,
+        uint head, ushort track)
+    {
+        image.ReadBitstream(head, track, 0, out BitstreamInfo info, out byte[] bits, out uint[] index)
+             .Should()
+             .Be(ErrorNumber.NoError);
+
+        image.ReadBitstreamWeakMask(head, track, 0, out byte[] weak);
+        image.ReadBitstreamCellTimes(head, track, 0, out BitstreamCellRun[] runs);
+
+        return (info, bits, index, weak, runs);
+    }
+
+    /// <summary>
+    ///     Version 3 keeps what version 1 cannot: weak cells, sector holes, cell times that change along a track and
+    ///     tracks of another bit rate; cells that look like opcodes and lengths that are not whole bytes too. Left to
+    ///     choose, the writer writes version 3 for them.
+    /// </summary>
+    [Test]
+    public void Version3RoundTrips()
+    {
+        HFE image = Create(out string path);
+
+        image.BitstreamCapabilities.Should()
+             .HaveFlag(BitstreamImageCapabilities.CanStoreWeakMasks)
+             .And.HaveFlag(BitstreamImageCapabilities.CanStoreCellTimes)
+             .And.HaveFlag(BitstreamImageCapabilities.CanStoreSectorHoles);
+
+        // Weak cells from 1001 to 1203 and from 5000 to 5007, not at byte boundaries
+        byte[] weak = new byte[100_003 / 8 + 1];
+
+        for(int c = 1001; c < 1204; c++) weak[c >> 3] |= (byte)(0x80 >> (c & 7));
+
+        for(int c = 5000; c < 5008; c++) weak[c >> 3] |= (byte)(0x80 >> (c & 7));
+
+        byte[] fm = FmCells(100_003, 1);
+
+        image.WriteBitstream(Info(0, 0, 100_003, FloppyEncoding.Fm), fm, [0], weak, null, null, null)
+             .Should()
+             .Be(ErrorNumber.NoError, image.ErrorMessage);
+
+        // Index not at the first cell, and the sector holes of a hard-sectored disk
+        image.WriteBitstream(Info(1, 0, 100_000), Cells(100_000, 2), [40_000, 52_501, 65_000], null, null, null, null)
+             .Should()
+             .Be(ErrorNumber.NoError, image.ErrorMessage);
+
+        // Cell time changing along the track, as zoned GCR
+        BitstreamCellRun[] runs =
+        [
+            new() { FirstCell = 0, CellTime      = DD_CELL },
+            new() { FirstCell = 30_001, CellTime = 1_750_000 },
+            new() { FirstCell = 60_000, CellTime = 1_500_000 }
+        ];
+
+        image.WriteBitstream(Info(0, 1, 90_000), Cells(90_000, 3), [0], null, runs, null, null)
+             .Should()
+             .Be(ErrorNumber.NoError, image.ErrorMessage);
+
+        // Another bit rate: a high density track
+        image.WriteBitstream(Info(0, 2, 200_000, cellTime: DD_CELL / 2), Cells(200_000, 4), [0], null, null, null,
+                             null)
+             .Should()
+             .Be(ErrorNumber.NoError, image.ErrorMessage);
+
+        image.Close().Should().BeTrue(image.ErrorMessage);
+
+        File.ReadAllBytes(path)[..8].Should().Equal("HXCHFEV3"u8.ToArray());
+
+        HFE back = Open(path);
+        back.Info.Version.Should().Be("3");
+
+        (BitstreamInfo info, byte[] bits, uint[] index, byte[] readWeak, BitstreamCellRun[] readRuns) =
+            ReadBack(back, 0, 0);
+
+        info.BitLength.Should().Be(100_003);
+        info.Encoding.Should().Be(FloppyEncoding.Fm);
+        index.Should().Equal(0u);
+        readWeak.Should().Equal(weak);
+        readRuns.Should().BeNull();
+
+        // Weak cells are no flux; the others as written
+        for(int i = 0; i < bits.Length; i++) bits[i].Should().Be((byte)(fm[i] & ~weak[i]), $"byte {i}");
+
+        // Stored from the first index: the holes are where they were from it
+        (info, bits, index, _, _) = ReadBack(back, 1, 0);
+        info.BitLength.Should().Be(100_000);
+        index.Should().Equal(0u, 12_501u, 25_000u);
+        bits.Should().Equal(Rotate(Cells(100_000, 2), 100_000, 40_000));
+
+        (info, bits, _, _, readRuns) = ReadBack(back, 0, 1);
+        bits.Should().Equal(Cells(90_000, 3));
+        info.NominalCellTime.Should().Be(DD_CELL);
+        readRuns.Select(static r => r.FirstCell).Should().Equal(0u, 30_001u, 60_000u);
+
+        // In steps of 1/36 µs: 2 µs, 1.75 µs (63/36) and 1.5 µs are exact
+        readRuns.Select(static r => r.CellTime).Should().Equal(DD_CELL, 1_750_000UL, 1_500_000UL);
+
+        (info, bits, _, _, _) = ReadBack(back, 0, 2);
+        info.NominalCellTime.Should().Be(DD_CELL / 2);
+        bits.Should().Equal(Cells(200_000, 4));
+    }
+
+    static byte[] Rotate(byte[] bits, uint length, uint first)
+    {
+        byte[] rotated = new byte[(length + 7) / 8];
+
+        for(uint i = 0; i < length; i++)
+        {
+            uint from = (first + i) % length;
+
+            if((bits[from >> 3] & 0x80 >> (int)(from & 7)) != 0) rotated[i >> 3] |= (byte)(0x80 >> (int)(i & 7));
+        }
+
+        return rotated;
+    }
+
+    /// <summary>Left to choose, tracks version 1 holds are written as version 1; versions 2 and 3 when asked for</summary>
+    [TestCase(null, "HXCPICFE", 0, "1")]
+    [TestCase("1", "HXCPICFE", 0, "1")]
+    [TestCase("2", "HXCPICFE", 1, "2")]
+    [TestCase("3", "HXCHFEV3", 0, "3")]
+    public void VersionAskedForIsWritten(string version, string signature, byte revision, string read)
+    {
+        HFE image = Create(out string path, version);
+
+        for(ushort t = 0; t < 3; t++)
+        {
+            for(uint h = 0; h < 2; h++)
+            {
+                image.WriteBitstream(Info(h, t, 100_000), Cells(100_000, t * 2 + (int)h), [0], null, null, null, null)
+                     .Should()
+                     .Be(ErrorNumber.NoError, image.ErrorMessage);
+            }
+        }
+
+        image.Close().Should().BeTrue(image.ErrorMessage);
+
+        byte[] file = File.ReadAllBytes(path);
+        file[..8].Should().Equal(System.Text.Encoding.ASCII.GetBytes(signature));
+        file[8].Should().Be(revision);
+
+        HFE back = Open(path);
+        back.Info.Version.Should().Be(read);
+
+        for(ushort t = 0; t < 3; t++)
+        {
+            for(uint h = 0; h < 2; h++)
+            {
+                (BitstreamInfo info, byte[] bits, uint[] index, byte[] weak, _) = ReadBack(back, h, t);
+                info.BitLength.Should().Be(100_000);
+                bits.Should().Equal(Cells(100_000, t * 2 + (int)h));
+                index.Should().Equal(0u);
+                weak.Should().BeNull();
+            }
+        }
+    }
+
+    /// <summary>
+    ///     An extra-density track does not fit any version: the track list counts both sides of a track in 16 bits in
+    ///     all of them, as HxC's and FlashFloppy's readers take it
+    /// </summary>
+    [TestCase("1")]
+    [TestCase("3")]
+    [TestCase(null)]
+    public void ExtraDensityTrackFitsNoVersion(string version)
+    {
+        HFE image = Create(out _, version);
+
+        image.WriteBitstream(Info(0, 0, 400_000, cellTime: 500_000), Cells(400_000, 1), [0], null, null, null, null)
+             .Should()
+             .Be(ErrorNumber.NotSupported);
+    }
+
+    [Test]
+    public void VersionOtherThan0To3IsRefused()
+    {
+        var image = new HFE();
+
+        image.Create(Path.Combine(_directory, "bad.hfe"), MediaType.Unknown,
+                     new Dictionary<string, string> { ["version"] = "4" }, 0, 0, 0, 0)
+             .Should()
+             .BeFalse();
+
+        image.ErrorMessage.Should().NotBeNullOrEmpty();
+    }
+
+    /// <summary>
+    ///     The bitstreams of a version 3 image, written again with their provenance and left to choose, give a
+    ///     version 3 image
+    /// </summary>
+    [Test]
+    public void ImportedVersion3StaysVersion3()
+    {
+        HFE image = Create(out string path, "3");
+        image.WriteBitstream(Info(0, 0, 100_000), Cells(100_000, 1), [0], null, null, null, null)
+             .Should()
+             .Be(ErrorNumber.NoError);
+
+        image.Close().Should().BeTrue();
+
+        HFE source = Open(path);
+        source.ReadBitstreamProvenance(0, 0, 0, out string provenance).Should().Be(ErrorNumber.NoError);
+        provenance.Should().Contain("\"version\":3");
+
+        string copy  = Path.Combine(_directory, "copy.hfe");
+        var    again = new HFE();
+        again.Create(copy, MediaType.Unknown, [], 0, 0, 0, 0).Should().BeTrue();
+        (BitstreamInfo info, byte[] bits, uint[] index, _, _) = ReadBack(source, 0, 0);
+        again.WriteBitstream(info, bits, index, null, null, null, provenance).Should().Be(ErrorNumber.NoError);
+        again.Close().Should().BeTrue();
+
+        Open(copy).Info.Version.Should().Be("3");
     }
 }

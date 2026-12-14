@@ -3506,7 +3506,7 @@
     <value>HFE はビットレートを決めるためにトラックのセル時間を必要とします</value>
   </data>
     <data name="HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3" xml:space="preserve">
-    <value>トラック {0} ヘッド {1} は {2} バイト必要ですが、HFE バージョン 1 は片面最大 {3} バイトしか保存できません。拡張密度トラックは収まりません</value>
+    <value>トラック {0} ヘッド {1} は {2} バイト必要ですが、HFE はどのバージョンでも片面最大 {3} バイトしか保存できません。拡張密度トラックは収まりません</value>
   </data>
     <data name="HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps" xml:space="preserve">
     <value>HFE はディスク全体で 1 つのビットレートしか保存できません。{0} kbit/s は {1} kbit/s と異なります</value>
@@ -3690,5 +3690,17 @@
   </data>
     <data name="KryoFlux_could_not_write_0_1" xml:space="preserve">
     <value>{0} を書き込めませんでした: {1}</value>
+  </data>
+    <data name="HFE_version_option" xml:space="preserve">
+    <value>書き込む HFE のバージョン: 1、2 または 3。0 はトラックがバージョン 3 を必要としない限りバージョン 1 を書き込みます (ウィークビット、セクター穴、変化するセル時間、他のビットレートのトラック)</value>
+  </data>
+    <data name="HFE_version_must_be_0_1_2_or_3" xml:space="preserve">
+    <value>HFE のバージョンは 0、1、2 または 3 でなければなりません</value>
+  </data>
+    <data name="HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3" xml:space="preserve">
+    <value>トラック {0} ヘッド {1} は HFE バージョン 3 で {2} バイトを必要としますが、バージョン 1 と 2 と同様に片面あたり最大 {3} バイトしか保存できません</value>
+  </data>
+    <data name="HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it" xml:space="preserve">
+    <value>トラック {0} ヘッド {1} は HFE バージョン 3 を必要としますが、以前に書き込まれたトラックが収まりません</value>
   </data>
 </root>

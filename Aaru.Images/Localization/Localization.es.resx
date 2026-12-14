@@ -3484,7 +3484,7 @@
     <value>HFE necesita el tiempo de celda de la pista para fijar su tasa de bits</value>
   </data>
     <data name="HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3" xml:space="preserve">
-    <value>La pista {0} cabeza {1} necesita {2} bytes, pero HFE versión 1 guarda como mucho {3} bytes por cara: las pistas de densidad extra no caben</value>
+    <value>La pista {0} cabeza {1} necesita {2} bytes, pero HFE guarda como mucho {3} bytes por cara en todas sus versiones: las pistas de densidad extra no caben</value>
   </data>
     <data name="HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps" xml:space="preserve">
     <value>HFE guarda una sola tasa de bits para todo el disco: {0} kbit/s difiere de {1} kbit/s</value>
@@ -3668,5 +3668,17 @@
   </data>
     <data name="KryoFlux_could_not_write_0_1" xml:space="preserve">
     <value>No se pudo escribir {0}: {1}</value>
+  </data>
+    <data name="HFE_version_option" xml:space="preserve">
+    <value>Versión de HFE a escribir: 1, 2 o 3; 0 escribe la versión 1 salvo que las pistas necesiten la versión 3 (bits débiles, agujeros de sector, tiempos de celda que cambian, pistas de otras velocidades)</value>
+  </data>
+    <data name="HFE_version_must_be_0_1_2_or_3" xml:space="preserve">
+    <value>La versión de HFE debe ser 0, 1, 2 o 3</value>
+  </data>
+    <data name="HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3" xml:space="preserve">
+    <value>La pista {0} cabeza {1} necesita {2} bytes en la versión 3 de HFE, que guarda como mucho {3} bytes por cara, como las versiones 1 y 2</value>
+  </data>
+    <data name="HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it" xml:space="preserve">
+    <value>La pista {0} cabeza {1} necesita la versión 3 de HFE, pero pistas escritas antes no caben en ella</value>
   </data>
 </root>
