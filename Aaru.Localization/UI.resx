@@ -6872,6 +6872,12 @@ Do you want to continue?</value>
     <data name="Title_Floppy_tracks_only_in_second_image" xml:space="preserve">
         <value>Tracks only in the second image</value>
     </data>
+    <data name="Title_Floppy_unformatted_tracks_only_in_first_image" xml:space="preserve">
+        <value>Unformatted tracks only in the first image</value>
+    </data>
+    <data name="Title_Floppy_unformatted_tracks_only_in_second_image" xml:space="preserve">
+        <value>Unformatted tracks only in the second image</value>
+    </data>
     <data name="Title_Floppy_tracks_that_differ" xml:space="preserve">
         <value>Tracks that differ</value>
     </data>

@@ -74,6 +74,13 @@ public sealed class FloppyLayoutComparisonResult
     public (uint head, ushort track, byte subTrack)[] OnlyInFirst { get; init; } = [];
     /// <summary>Tracks only the second image has</summary>
     public (uint head, ushort track, byte subTrack)[] OnlyInSecond { get; init; } = [];
+    /// <summary>
+    ///     Unformatted tracks only the first image has: the second does not say what is there, so they do not make the
+    ///     layouts differ
+    /// </summary>
+    public (uint head, ushort track, byte subTrack)[] UnformattedOnlyInFirst { get; init; } = [];
+    /// <summary>Unformatted tracks only the second image has, that do not make the layouts differ either</summary>
+    public (uint head, ushort track, byte subTrack)[] UnformattedOnlyInSecond { get; init; } = [];
     /// <summary>Tracks present in both images that differ</summary>
     public FloppyTrackDifference[] Differences { get; init; } = [];
 
@@ -263,8 +270,10 @@ public static class FloppyLayoutComparison
             MappingsDiffer   = !image1.FloppyMappings.SequenceEqual(image2.FloppyMappings),
             SkewTablesDiffer = !SameSkewTables(image1.FloppySkewTables, image2.FloppySkewTables),
             TracksCompared   = compared,
-            OnlyInFirst      = tracks1.Keys.Except(tracks2.Keys).Order().ToArray(),
-            OnlyInSecond     = tracks2.Keys.Except(tracks1.Keys).Order().ToArray(),
+            OnlyInFirst             = OnlyIn(tracks1, tracks2, false),
+            OnlyInSecond            = OnlyIn(tracks2, tracks1, false),
+            UnformattedOnlyInFirst  = OnlyIn(tracks1, tracks2, true),
+            UnformattedOnlyInSecond = OnlyIn(tracks2, tracks1, true),
             Differences      = differences.ToArray()
         };
     }
@@ -274,6 +283,22 @@ public static class FloppyLayoutComparison
         if(tables1.Count != tables2.Count) return false;
 
         return tables1.All(t => tables2.TryGetValue(t.Key, out ushort[] other) && t.Value.SequenceEqual(other));
+    }
+
+    /// <summary>Tracks one image has and the other does not, either the unformatted ones or the others</summary>
+    /// <param name="tracks">Tracks of the image</param>
+    /// <param name="other">Tracks of the other image</param>
+    /// <param name="unformatted">To give the unformatted tracks instead of the others</param>
+    /// <returns>The tracks, sorted</returns>
+    static (uint head, ushort track, byte subTrack)[] OnlyIn(
+        Dictionary<(uint head, ushort track, byte subTrack), FloppyTrackInfo> tracks,
+        Dictionary<(uint head, ushort track, byte subTrack), FloppyTrackInfo> other, bool unformatted)
+    {
+        return tracks.Where(t => !other.ContainsKey(t.Key) &&
+                                 (t.Value.Flags & FloppyTrackFlags.Unformatted) != 0 == unformatted).
+                      Select(static t => t.Key).
+                      Order().
+                      ToArray();
     }
 
     static FloppyTrackDifference? CompareTrack(IFloppyImage image1, IFloppyImage image2, FloppyTrackInfo track1,

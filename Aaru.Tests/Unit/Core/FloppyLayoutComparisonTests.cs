@@ -68,9 +68,21 @@ public class FloppyLayoutComparisonTests
     }
 
     /// <summary>A DOS 360K disk; the given cylinders, its sector 3 of cylinder 5 with the given seed</summary>
-    static FloppyLayout Disk(ushort cylinders, byte seed = 0, bool deletedSector = false)
+    static FloppyLayout Disk(ushort cylinders, byte seed = 0, bool deletedSector = false, ushort unformatted = 0)
     {
         var layout = new FloppyLayout();
+
+        for(ushort cylinder = cylinders; cylinder < cylinders + unformatted; cylinder++)
+        for(byte head = 0; head < 2; head++)
+        {
+            layout.AddTrack(new FloppyTrackInfo
+            {
+                Head     = head,
+                Track    = cylinder,
+                Encoding = FloppyEncoding.Mfm,
+                Flags    = FloppyTrackFlags.Unformatted
+            });
+        }
 
         for(ushort cylinder = 0; cylinder < cylinders; cylinder++)
         for(byte head = 0; head < 2; head++)
@@ -106,6 +118,18 @@ public class FloppyLayoutComparisonTests
 
         result.Match.Should().BeTrue();
         result.TracksCompared.Should().Be(80);
+    }
+
+    [Test]
+    public void Unformatted_tracks_only_one_image_has_do_not_differ()
+    {
+        FloppyLayoutComparisonResult result =
+            FloppyLayoutComparison.Compare(Image(Disk(40, unformatted: 40)), Image(Disk(40)));
+
+        result.Match.Should().BeTrue();
+        result.OnlyInFirst.Should().BeEmpty();
+        result.UnformattedOnlyInFirst.Should().HaveCount(80);
+        result.UnformattedOnlyInSecond.Should().BeEmpty();
     }
 
     [Test]

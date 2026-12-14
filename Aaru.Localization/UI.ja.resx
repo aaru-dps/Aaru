@@ -6862,6 +6862,12 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Title_Floppy_tracks_only_in_second_image" xml:space="preserve">
         <value>2番目のイメージにのみあるトラック</value>
     </data>
+    <data name="Title_Floppy_unformatted_tracks_only_in_first_image" xml:space="preserve">
+        <value>1番目のイメージにのみあるフォーマットされていないトラック</value>
+    </data>
+    <data name="Title_Floppy_unformatted_tracks_only_in_second_image" xml:space="preserve">
+        <value>2番目のイメージにのみあるフォーマットされていないトラック</value>
+    </data>
     <data name="Title_Floppy_tracks_that_differ" xml:space="preserve">
         <value>異なるトラック</value>
     </data>

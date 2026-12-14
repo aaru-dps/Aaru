@@ -6870,6 +6870,12 @@ Möchten Sie fortfahren?</value>
     <data name="Title_Floppy_tracks_only_in_second_image" xml:space="preserve">
         <value>Spuren nur im zweiten Abbild</value>
     </data>
+    <data name="Title_Floppy_unformatted_tracks_only_in_first_image" xml:space="preserve">
+        <value>Unformatierte Spuren nur im ersten Abbild</value>
+    </data>
+    <data name="Title_Floppy_unformatted_tracks_only_in_second_image" xml:space="preserve">
+        <value>Unformatierte Spuren nur im zweiten Abbild</value>
+    </data>
     <data name="Title_Floppy_tracks_that_differ" xml:space="preserve">
         <value>Abweichende Spuren</value>
     </data>

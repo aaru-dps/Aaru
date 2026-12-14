@@ -6785,6 +6785,12 @@ Probadores:
     <data name="Title_Floppy_tracks_only_in_second_image" xml:space="preserve">
         <value>Pistas solo en la segunda imagen</value>
     </data>
+    <data name="Title_Floppy_unformatted_tracks_only_in_first_image" xml:space="preserve">
+        <value>Pistas sin formato solo en la primera imagen</value>
+    </data>
+    <data name="Title_Floppy_unformatted_tracks_only_in_second_image" xml:space="preserve">
+        <value>Pistas sin formato solo en la segunda imagen</value>
+    </data>
     <data name="Title_Floppy_tracks_that_differ" xml:space="preserve">
         <value>Pistas que difieren</value>
     </data>

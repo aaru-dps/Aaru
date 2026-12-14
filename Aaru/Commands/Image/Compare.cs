@@ -785,6 +785,14 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
         table.AddRow(UI.Title_Floppy_tracks_only_in_second_image,
                      result.OnlyInSecond.Length > 0 ? $"[red]{result.OnlyInSecond.Length}[/]" : "[green]0[/]");
 
+        if(result.UnformattedOnlyInFirst.Length > 0)
+            table.AddRow(UI.Title_Floppy_unformatted_tracks_only_in_first_image,
+                         $"[teal]{result.UnformattedOnlyInFirst.Length}[/]");
+
+        if(result.UnformattedOnlyInSecond.Length > 0)
+            table.AddRow(UI.Title_Floppy_unformatted_tracks_only_in_second_image,
+                         $"[teal]{result.UnformattedOnlyInSecond.Length}[/]");
+
         table.AddRow(UI.Title_Floppy_tracks_that_differ,
                      result.Differences.Length > 0 ? $"[red]{result.Differences.Length}[/]" : "[green]0[/]");
 

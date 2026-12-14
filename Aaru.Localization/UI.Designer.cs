@@ -13764,6 +13764,18 @@ namespace Aaru.Localization {
             }
         }
 
+        public static string Title_Floppy_unformatted_tracks_only_in_first_image {
+            get {
+                return ResourceManager.GetString("Title_Floppy_unformatted_tracks_only_in_first_image", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_unformatted_tracks_only_in_second_image {
+            get {
+                return ResourceManager.GetString("Title_Floppy_unformatted_tracks_only_in_second_image", resourceCulture);
+            }
+        }
+
         public static string Title_Floppy_tracks_that_differ {
             get {
                 return ResourceManager.GetString("Title_Floppy_tracks_that_differ", resourceCulture);
