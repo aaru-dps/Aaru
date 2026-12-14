@@ -90,7 +90,7 @@
                                         <DataTemplate x:DataType="models:DiscSideModel">
                                             <StackPanel Margin="1,0">
                                                 <controls:DiscViewControl Side="{Binding Side, Mode=OneWay}"
-                                                                          Rings="{Binding Rings, Mode=OneWay}"
+                                                                          View="{Binding View, Mode=OneWay}"
                                                                           HorizontalAlignment="Center" />
                                                 <TextBlock Text="{Binding Caption, Mode=OneWay}"
                                                            Foreground="{DynamicResource CyberNeonCyanBrush}"
@@ -100,6 +100,28 @@
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            IsVisible="{Binding HasDiscScale, Mode=OneWay}">
+                                    <TextBlock Text="{Binding DiscScaleLow, Mode=OneWay}"
+                                               Foreground="{DynamicResource CyberNeonCyanBrush}" />
+                                    <ItemsControl ItemsSource="{Binding DiscScale, Mode=OneWay}"
+                                                  Margin="1,0">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="IBrush">
+                                                <TextBlock Text="█"
+                                                           Foreground="{Binding Mode=OneWay}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="{Binding DiscScaleHigh, Mode=OneWay}"
+                                               Foreground="{DynamicResource CyberNeonCyanBrush}" />
+                                </StackPanel>
                                 <ItemsControl ItemsSource="{Binding DiscLegend, Mode=OneWay}"
                                               HorizontalAlignment="Center">
                                     <ItemsControl.ItemsPanel>

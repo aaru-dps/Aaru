@@ -36,12 +36,14 @@ using Aaru.Core.Graphics;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using SkiaSharp;
 
 namespace Aaru.Tui.Controls;
 
 /// <summary>
 ///     Draws a side of a <see cref="DiscView" /> as rings, a character cell per pixel: twice as many columns as rows,
-///     as a cell is twice as high as wide, so the disc looks round. Its pixels and colours are those of the text view.
+///     as a cell is twice as high as wide, so the disc looks round. Its pixels and colours are those of the text view,
+///     of sectors or of flux.
 /// </summary>
 public sealed class DiscViewControl : Control
 {
@@ -49,14 +51,14 @@ public sealed class DiscViewControl : Control
     public static readonly StyledProperty<DiscViewSide?> SideProperty =
         AvaloniaProperty.Register<DiscViewControl, DiscViewSide?>(nameof(Side));
 
-    /// <summary>Rings of the view the side is of</summary>
-    public static readonly StyledProperty<int> RingsProperty =
-        AvaloniaProperty.Register<DiscViewControl, int>(nameof(Rings));
+    /// <summary>The view the side is of</summary>
+    public static readonly StyledProperty<DiscView?> ViewProperty =
+        AvaloniaProperty.Register<DiscViewControl, DiscView?>(nameof(View));
 
-    /// <summary>Brushes of the areas, by area</summary>
-    static readonly Dictionary<DiscViewArea, IBrush> _brushes = [];
+    /// <summary>Brushes of the colours drawn, by colour</summary>
+    static readonly Dictionary<SKColor, IBrush> _brushes = [];
 
-    static DiscViewControl() => AffectsRender<DiscViewControl>(SideProperty, RingsProperty);
+    static DiscViewControl() => AffectsRender<DiscViewControl>(SideProperty, ViewProperty);
 
     /// <summary>The side to draw</summary>
     public DiscViewSide? Side
@@ -65,23 +67,22 @@ public sealed class DiscViewControl : Control
         set => SetValue(SideProperty, value);
     }
 
-    /// <summary>Rings of the view the side is of</summary>
-    public int Rings
+    /// <summary>The view the side is of</summary>
+    public DiscView? View
     {
-        get => GetValue(RingsProperty);
-        set => SetValue(RingsProperty, value);
+        get => GetValue(ViewProperty);
+        set => SetValue(ViewProperty, value);
     }
 
-    /// <summary>The brush of an area, of the colour the picture gives it</summary>
-    static IBrush Brush(DiscViewArea area)
+    /// <summary>The brush of a colour</summary>
+    static IBrush Brush(SKColor colour)
     {
         lock(_brushes)
         {
-            if(_brushes.TryGetValue(area, out IBrush? brush)) return brush;
+            if(_brushes.TryGetValue(colour, out IBrush? brush)) return brush;
 
-            Spectre.Console.Color colour = DiscViewText.Colour(area);
-            brush = new SolidColorBrush(Color.FromRgb(colour.R, colour.G, colour.B));
-            _brushes[area] = brush;
+            brush              = new SolidColorBrush(Color.FromRgb(colour.Red, colour.Green, colour.Blue));
+            _brushes[colour] = brush;
 
             return brush;
         }
@@ -104,22 +105,22 @@ public sealed class DiscViewControl : Control
     {
         base.Render(context);
 
-        if(Side is not { } side) return;
+        if(Side is not { } side || View is not { } view) return;
 
         int rows    = (int)Math.Min(Bounds.Height, Math.Floor(Bounds.Width / 2));
         int columns = rows * 2;
 
         if(rows <= 0) return;
 
-        DiscViewArea?[,] pixels = DiscViewText.Pixels(side, Rings, columns, rows);
+        SKColor?[,] pixels = DiscViewText.Colours(view, side, columns, rows);
 
         for(int y = 0; y < rows; y++)
         {
             for(int x = 0; x < columns; x++)
             {
-                if(pixels[x, y] is not { } area) continue;
+                if(pixels[x, y] is not { } colour) continue;
 
-                context.FillRectangle(Brush(area), new Rect(x, y, 1, 1));
+                context.FillRectangle(Brush(colour), new Rect(x, y, 1, 1));
             }
         }
     }

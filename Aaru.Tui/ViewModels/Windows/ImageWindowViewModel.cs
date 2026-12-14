@@ -52,6 +52,9 @@ namespace Aaru.Tui.ViewModels.Windows;
 
 public sealed partial class ImageWindowViewModel : ViewModelBase
 {
+    /// <summary>Squares of the density scale of a disc view of flux</summary>
+    const int DISC_SCALE_SQUARES = 8;
+
     readonly IRegionManager _regionManager;
     [ObservableProperty]
     public string _filePath = string.Empty;
@@ -92,6 +95,17 @@ public sealed partial class ImageWindowViewModel : ViewModelBase
     ObservableCollection<DiscLegendModel> _discLegend = [];
     [ObservableProperty]
     bool _hasDiscView;
+    [ObservableProperty]
+    ObservableCollection<IBrush> _discScale = [];
+    [ObservableProperty]
+    bool _hasDiscScale;
+
+    /// <summary>What the density scale of a disc view of flux says before its colours</summary>
+    public string DiscScaleLow =>
+        $"{Aaru.Localization.Core.Disc_view_flux_density}: {Aaru.Localization.Core.Disc_view_density_low}";
+
+    /// <summary>What the density scale of a disc view of flux says after its colours</summary>
+    public string DiscScaleHigh => Aaru.Localization.Core.Disc_view_density_high;
 
     /// <summary>
     ///     Whether the floppy disc view is shown: when the image has one, in place of the information of a partition or
@@ -320,16 +334,20 @@ public sealed partial class ImageWindowViewModel : ViewModelBase
         List<DiscSideModel> sides = view.Sides.Select(side => new DiscSideModel
                                          {
                                              Side    = side,
-                                             Rings   = view.Rings,
-                                             Caption = string.Join('\n', DiscViewCaption.Lines(side))
+                                             View    = view,
+                                             Caption = string.Join('\n', DiscViewCaption.Lines(side, view.Kind))
                                          })
                                         .ToList();
 
         // Brushes belong to the thread that makes them: the interface's
         Dispatcher.UIThread.Post(() =>
         {
-            List<DiscLegendModel> legend = Enum.GetValues<DiscViewArea>()
-                                               .Select(static area =>
+            // A view of flux shows densities, and only the tracks with none in these colours
+            DiscViewArea[] areas = view.Kind == DiscViewKind.Flux
+                                       ? [DiscViewArea.Unformatted, DiscViewArea.NotDumped]
+                                       : Enum.GetValues<DiscViewArea>();
+
+            List<DiscLegendModel> legend = areas.Select(static area =>
                                                 {
                                                     Spectre.Console.Color colour = DiscViewText.Colour(area);
 
@@ -342,10 +360,22 @@ public sealed partial class ImageWindowViewModel : ViewModelBase
                                                 })
                                                .ToList();
 
-            DiscSides   = new ObservableCollection<DiscSideModel>(sides);
-            DiscLegend  = new ObservableCollection<DiscLegendModel>(legend);
-            HasDiscView = true;
+            DiscScale = new ObservableCollection<IBrush>(Enumerable.Range(0, DISC_SCALE_SQUARES)
+                                                                  .Select(static i => DensityBrush(i)));
+
+            DiscSides    = new ObservableCollection<DiscSideModel>(sides);
+            DiscLegend   = new ObservableCollection<DiscLegendModel>(legend);
+            HasDiscScale = view.Kind == DiscViewKind.Flux;
+            HasDiscView  = true;
             OnPropertyChanged(nameof(IsDiscViewVisible));
         });
+    }
+
+    /// <summary>The brush of a square of the density scale of a disc view of flux, low to high</summary>
+    static IBrush DensityBrush(int square)
+    {
+        SkiaSharp.SKColor colour = DiscViewPainter.DensityColor(square / (DISC_SCALE_SQUARES - 1.0));
+
+        return new SolidColorBrush(Color.FromRgb(colour.Red, colour.Green, colour.Blue));
     }
 }

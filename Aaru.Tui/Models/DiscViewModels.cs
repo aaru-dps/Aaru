@@ -37,8 +37,8 @@ public sealed class DiscSideModel
     /// <summary>The side</summary>
     public DiscViewSide? Side { get; init; }
 
-    /// <summary>Rings of the view the side is of</summary>
-    public int Rings { get; init; }
+    /// <summary>The view the side is of</summary>
+    public DiscView? View { get; init; }
 
     /// <summary>Its caption, a line each</summary>
     public required string Caption { get; init; }
