@@ -4335,7 +4335,7 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
         <value>[slateblue1]Décodé en [aqua]{0}[/].[/]</value>
     </data>
     <data name="Took_0_1_probing_2_dumping_3_closing_4_decoding_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Durée totale de [aqua]{0}[/] ([aqua]{1}[/] d'analyse, [aqua]{2}[/] de copie, [aqua]{3}[/] de fermeture, [aqua]{4}[/] de décodage).[/]</value>
+        <value>[slateblue1]Durée totale de [aqua]{0}[/] ([aqua]{1}[/] d'analyse, [aqua]{2}[/] de copie, [aqua]{3}[/] de fermeture, [aqua]{4}[/] de décodage, en grande partie pendant la copie).[/]</value>
     </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]Piste [teal]{0}[/] de la tête [teal]{1}[/] : [teal]{2}[/] secteurs non lus, nouvelle lecture (essai [teal]{3}[/]).[/]</value>

@@ -34,6 +34,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -78,6 +79,29 @@ public sealed partial class Decode
 
     /// <summary>Whether <see cref="_hintTrack" /> was given again after the others were decoded with it</summary>
     bool _hintReplaced;
+
+    /// <summary>When the first track began decoding and the last one ended, in <see cref="Stopwatch" /> ticks</summary>
+    long _decodeFirst, _decodeLast;
+
+    /// <summary>
+    ///     How long decoding the tracks took, from the first track beginning to the last ending: most of it while the
+    ///     dump goes on
+    /// </summary>
+    public TimeSpan DecodingTime
+    {
+        get
+        {
+            lock(_dumpLock)
+            {
+                return _decodeLast > _decodeFirst
+                           ? Stopwatch.GetElapsedTime(_decodeFirst, _decodeLast)
+                           : TimeSpan.Zero;
+            }
+        }
+    }
+
+    /// <summary>How long writing the tracks into the image took</summary>
+    public TimeSpan WritingTime { get; private set; }
 
     /// <summary>Set while the tracks are written: stopping then would leave the image half written</summary>
     volatile bool _writing;
@@ -170,10 +194,21 @@ public sealed partial class Decode
                                                                  List<(uint capture, uint revolution)> origins)> read,
                                                              TrackRecoveryResult previous)
     {
+        long began = Stopwatch.GetTimestamp();
+
         (List<Revolution> revolutions, List<(uint capture, uint revolution)> origins) = read();
 
         Decoded decoded = DecodeRevolutions(key.head, key.track, key.subTrack, revolutions, origins, _dumpDecoders,
                                             _recovery, previous, out TrackRecoveryResult result);
+
+        long ended = Stopwatch.GetTimestamp();
+
+        lock(_dumpLock)
+        {
+            if(_decodeFirst == 0 || began < _decodeFirst) _decodeFirst = began;
+
+            if(ended > _decodeLast) _decodeLast = ended;
+        }
 
         return (decoded, result);
     }
@@ -382,7 +417,9 @@ public sealed partial class Decode
 
         try
         {
+            long        began = Stopwatch.GetTimestamp();
             ErrorNumber errno = WriteTracks(output, tracks, layout);
+            WritingTime = Stopwatch.GetElapsedTime(began);
 
             if(errno == ErrorNumber.NoError) userSectors = user;
 

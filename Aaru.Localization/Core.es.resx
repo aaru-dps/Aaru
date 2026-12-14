@@ -4176,7 +4176,7 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
         <value>[slateblue1]Decodificado en [aqua]{0}[/].[/]</value>
     </data>
     <data name="Took_0_1_probing_2_dumping_3_closing_4_decoding_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Tardó un total de [aqua]{0}[/] ([aqua]{1}[/] sondeando, [aqua]{2}[/] volcando, [aqua]{3}[/] cerrando, [aqua]{4}[/] decodificando).[/]</value>
+        <value>[slateblue1]Tardó un total de [aqua]{0}[/] ([aqua]{1}[/] sondeando, [aqua]{2}[/] volcando, [aqua]{3}[/] cerrando, [aqua]{4}[/] decodificando, en su mayor parte mientras se vuelca).[/]</value>
     </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]Pista [teal]{0}[/] de la cabeza [teal]{1}[/]: [teal]{2}[/] sectores sin leer, se vuelve a leer (intento [teal]{3}[/]).[/]</value>

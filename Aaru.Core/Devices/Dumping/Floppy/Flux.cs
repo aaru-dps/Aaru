@@ -211,15 +211,9 @@ partial class Dump
 
         // The tracks were decoded while they were dumped: what was decoded is written into the same image, which keeps
         // the flux whatever happens. A dump stopped keeps only its flux.
-        Stopwatch decoding    = new();
-        ulong     userSectors = 0;
+        ulong userSectors = 0;
 
-        if(_floppyDecode is not null && !_aborted)
-        {
-            decoding.Start();
-            userSectors = WriteFloppyDecoded();
-            decoding.Stop();
-        }
+        if(_floppyDecode is not null && !_aborted) userSectors = WriteFloppyDecoded();
 
         SetFloppyMetadata(userSectors);
 
@@ -235,7 +229,11 @@ partial class Dump
 
         WriteFloppyDiscView();
 
-        ReportFloppyDump(probing, decoding.Elapsed);
+        // Decoding goes on while the dump does: its time is from the first track beginning to the last ending, and the
+        // writing of what it made
+        TimeSpan decodingTime = _floppyDecode is { } decode ? decode.DecodingTime + decode.WritingTime : TimeSpan.Zero;
+
+        ReportFloppyDump(probing, decodingTime);
     }
 
     /// <summary>Tracks dumped that hold nothing recorded</summary>

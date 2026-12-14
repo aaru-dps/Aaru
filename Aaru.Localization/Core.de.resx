@@ -4335,7 +4335,7 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
         <value>[slateblue1]Dekodiert in [aqua]{0}[/].[/]</value>
     </data>
     <data name="Took_0_1_probing_2_dumping_3_closing_4_decoding_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Insgesamt [aqua]{0}[/] ([aqua]{1}[/] Prüfen, [aqua]{2}[/] Sichern, [aqua]{3}[/] Schließen, [aqua]{4}[/] Dekodieren).[/]</value>
+        <value>[slateblue1]Insgesamt [aqua]{0}[/] ([aqua]{1}[/] Prüfen, [aqua]{2}[/] Sichern, [aqua]{3}[/] Schließen, [aqua]{4}[/] Dekodieren, größtenteils während des Sicherns).[/]</value>
     </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/]: [teal]{2}[/] Sektoren nicht gelesen, sie wird erneut gelesen (Versuch [teal]{3}[/]).[/]</value>

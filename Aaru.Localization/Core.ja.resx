@@ -4335,7 +4335,7 @@
         <value>[slateblue1][aqua]{0}[/] でデコードしました。[/]</value>
     </data>
     <data name="Took_0_1_probing_2_dumping_3_closing_4_decoding_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]合計 [aqua]{0}[/] かかりました (調査 [aqua]{1}[/]、ダンプ [aqua]{2}[/]、クローズ [aqua]{3}[/]、デコード [aqua]{4}[/])。[/]</value>
+        <value>[slateblue1]合計 [aqua]{0}[/] かかりました (調査 [aqua]{1}[/]、ダンプ [aqua]{2}[/]、クローズ [aqua]{3}[/]、デコード [aqua]{4}[/]、大半はダンプ中)。[/]</value>
     </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]ヘッド [teal]{1}[/] のトラック [teal]{0}[/]: [teal]{2}[/] セクタが読み取れないため再読み取りします (試行 [teal]{3}[/])。[/]</value>
