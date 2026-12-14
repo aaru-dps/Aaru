@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Decode_image" xml:space="preserve">
+        <value>Decodificar flujo y flujos de bits</value>
+    </data>
+    <data name="ButtonLabel_Decode_flux" xml:space="preserve">
+        <value>Decodificar flujo y flujos de bits...</value>
+    </data>
+    <data name="GroupHeader_Output" xml:space="preserve">
+        <value>Salida</value>
+    </data>
+    <data name="GroupHeader_Write" xml:space="preserve">
+        <value>Qué escribir</value>
+    </data>
+    <data name="GroupHeader_Drive" xml:space="preserve">
+        <value>Unidad que capturó el flujo</value>
+    </data>
+    <data name="GroupHeader_Recovery" xml:space="preserve">
+        <value>Recuperación</value>
+    </data>
+    <data name="Label_Input_image" xml:space="preserve">
+        <value>Imagen de entrada:</value>
+    </data>
+    <data name="Label_Output_image" xml:space="preserve">
+        <value>Imagen de salida:</value>
+    </data>
+    <data name="Label_Format" xml:space="preserve">
+        <value>Formato:</value>
+    </data>
+    <data name="Label_Output_options" xml:space="preserve">
+        <value>Opciones del formato (nombre=valor, separadas por comas):</value>
+    </data>
+    <data name="Label_Supported_options_0" xml:space="preserve">
+        <value>Opciones admitidas: {0}</value>
+    </data>
+    <data name="Label_Drive_manufacturer" xml:space="preserve">
+        <value>Fabricante:</value>
+    </data>
+    <data name="Label_Drive_model" xml:space="preserve">
+        <value>Modelo:</value>
+    </data>
+    <data name="Label_Drive_serial_number" xml:space="preserve">
+        <value>Número de serie:</value>
+    </data>
+    <data name="Label_Drive_type" xml:space="preserve">
+        <value>Tamaño:</value>
+    </data>
+    <data name="Label_Drive_type_not_given" xml:space="preserve">
+        <value>No indicado</value>
+    </data>
+    <data name="Label_Drive_type_inches_0" xml:space="preserve">
+        <value>{0} pulgadas</value>
+    </data>
+    <data name="Label_Reconstruct_all" xml:space="preserve">
+        <value>Activar votación, empalme y reparación</value>
+    </data>
+    <data name="Label_Risk_threshold" xml:space="preserve">
+        <value>Umbral de riesgo (mayor que 0, menor que 1):</value>
+    </data>
+    <data name="Label_Sequence_detection" xml:space="preserve">
+        <value>Detección de secuencias</value>
+    </data>
+    <data name="Label_Sequence_detection_help" xml:space="preserve">
+        <value>Se usa en las revoluciones con sectores aún sin leer. Desactívela para ir más rápido en discos dañados.</value>
+    </data>
+    <data name="Message_Choose_output_file" xml:space="preserve">
+        <value>Elija el archivo a escribir.</value>
+    </data>
+    <data name="Message_Output_file_exists" xml:space="preserve">
+        <value>El archivo de salida ya existe.</value>
+    </data>
+    <data name="Message_Risk_threshold_must_be_a_number" xml:space="preserve">
+        <value>El umbral de riesgo debe ser un número mayor que 0 y menor que 1.</value>
+    </data>
+    <data name="Message_Decode_failed_0" xml:space="preserve">
+        <value>La decodificación falló con el error {0}.</value>
+    </data>
+    <data name="Message_Decode_aborted" xml:space="preserve">
+        <value>Decodificación abortada.</value>
+    </data>
+    <data name="Message_Decode_exception_0" xml:space="preserve">
+        <value>La decodificación se detuvo: {0}</value>
+    </data>
+    <data name="Message_Unable_to_create_output_format" xml:space="preserve">
+        <value>No se encontró el formato de salida.</value>
+    </data>
+</root>

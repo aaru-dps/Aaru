@@ -317,6 +317,10 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>GUI.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Update="Localization\GUIDecode.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>GUIDecode.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Assets"/>
@@ -418,6 +422,11 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>GUI.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Localization\GUIDecode.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>GUIDecode.resx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
