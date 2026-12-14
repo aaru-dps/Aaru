@@ -47,7 +47,9 @@ public static class FloppyDrives
     /// <summary>Most reads tried of a floppy track whose flux comes too fast</summary>
     public const int MAX_FLOPPY_TRIES = 20;
 
-    /// <summary>Last track of a standard 80-track disk: past it, the dump goes on while the tracks hold sectors</summary>
+    /// <summary>
+    ///     Last track of a standard 80-track disk: past it, the dump goes on while the tracks hold sectors
+    /// </summary>
     public const int STANDARD_LAST_TRACK = 79;
 
     /// <summary>

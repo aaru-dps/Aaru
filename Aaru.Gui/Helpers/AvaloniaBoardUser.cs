@@ -60,7 +60,9 @@ internal sealed class AvaloniaBoardUser : IFloppyBoardUser
     /// <param name="owner">Window the message boxes belong to</param>
     /// <param name="status">Called with what is told, markup; on any thread</param>
     /// <param name="error">Called with what went wrong, markup; on any thread</param>
-    /// <param name="busy">Called with what is being done, plain text, <c>null</c> when it is done; on any thread</param>
+    /// <param name="busy">
+    ///     Called with what is being done, plain text, <c>null</c> when it is done; on any thread
+    /// </param>
     public AvaloniaBoardUser(Window owner, Action<string> status, Action<string> error, Action<string> busy)
     {
         _owner  = owner;

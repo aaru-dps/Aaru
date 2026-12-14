@@ -8,6 +8,8 @@ using System.Collections.Generic;
 using System.IO;
 using Aaru.CommonTypes.Enums;
 using Aaru.Core.Devices.Dumping;
+using Aaru.Core.Devices.FloppyBoards;
+using Aaru.Flux.Recovery;
 using Aaru.Gui.Models;
 using FluentAssertions;
 using NUnit.Framework;
@@ -21,7 +23,7 @@ public class FloppyDumpSettingsTests
     [Test]
     public void DefaultsAreTheCommandsDefaults()
     {
-        var settings = new FloppyDumpSettings();
+        FloppyDumpSettings settings = new();
 
         settings.Drive.Should().Be(-1);
         settings.FirstTrack.Should().Be(0);
@@ -60,7 +62,7 @@ public class FloppyDumpSettingsTests
     public void OutOfRangeOptionsAreRejected(int drive, int heads, int revolutions, int tries, int firstTrack,
                                              int lastTrack)
     {
-        var settings = new FloppyDumpSettings
+        FloppyDumpSettings settings = new()
         {
             Drive       = drive,
             Heads       = heads,
@@ -80,7 +82,7 @@ public class FloppyDumpSettingsTests
     public void InRangeOptionsAreAccepted(int drive, int heads, int revolutions, int tries, int firstTrack,
                                           int lastTrack)
     {
-        var settings = new FloppyDumpSettings
+        FloppyDumpSettings settings = new()
         {
             Drive       = drive,
             Heads       = heads,
@@ -159,7 +161,7 @@ public class FloppyDumpSettingsTests
     [Test]
     public void DecodingNeedsAaruFormat()
     {
-        var settings = new FloppyDumpSettings
+        FloppyDumpSettings settings = new()
         {
             AaruFormat = false
         };
@@ -176,7 +178,7 @@ public class FloppyDumpSettingsTests
     [Test]
     public void RecoveryTechniquesAreOffUnlessAskedFor()
     {
-        var recovery = new FloppyDumpSettings().ToRecovery();
+        RecoveryOptions recovery = new FloppyDumpSettings().ToRecovery();
 
         recovery.Voting.Should().BeFalse();
         recovery.Splice.Should().BeFalse();
@@ -189,7 +191,7 @@ public class FloppyDumpSettingsTests
     [Test]
     public void ReconstructTurnsOnVotingSplicingAndRepair()
     {
-        var recovery = new FloppyDumpSettings
+        RecoveryOptions recovery = new FloppyDumpSettings
         {
             Reconstruct = true
         }.ToRecovery();
@@ -203,7 +205,7 @@ public class FloppyDumpSettingsTests
     [Test]
     public void RepairWeakChecksImpliesRepairOnly()
     {
-        var recovery = new FloppyDumpSettings
+        RecoveryOptions recovery = new FloppyDumpSettings
         {
             RepairWeakChecks    = true,
             NoSequenceDetection = true
@@ -235,7 +237,7 @@ public class FloppyDumpSettingsTests
     [Test]
     public void FloppyOptionsCarryEverything()
     {
-        var settings = new FloppyDumpSettings
+        FloppyDumpSettings settings = new()
         {
             FirstTrack     = 2,
             LastTrack      = -1,
@@ -273,7 +275,7 @@ public class FloppyDumpSettingsTests
         string dir = Path.Combine(Path.GetTempPath(), $"floppy-settings-{Path.GetRandomFileName()}");
         Directory.CreateDirectory(dir);
 
-        var settings = new FloppyDumpSettings
+        FloppyDumpSettings settings = new()
         {
             OutputPath        = Path.Combine(dir, "disk.aaruf"),
             DriveManufacturer = "Teac",
@@ -312,7 +314,7 @@ public class FloppyDumpSettingsTests
     [Test]
     public void ResumeRequestCarriesTheOptionsTheResumeFileIsComparedWith()
     {
-        var settings = new FloppyDumpSettings
+        FloppyDumpSettings settings = new()
         {
             OutputPath  = "/tmp/x/disk.aaruf",
             Drive       = 1,
@@ -320,7 +322,7 @@ public class FloppyDumpSettingsTests
             Step        = FloppyStepping.Single
         };
 
-        var request = settings.ToResumeRequest();
+        FloppyResumeRequest request = settings.ToResumeRequest();
 
         request.OutputPath.Should().Be("/tmp/x/disk.aaruf");
         request.Drive.Should().Be(1);

@@ -226,7 +226,8 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
 
         DriveTypes = [new Choice<FloppyDriveType>(GUIFloppyDump.Option_Drive_type_unknown, FloppyDriveType.Unknown)];
 
-        foreach(FloppyDriveType type in Enum.GetValues<FloppyDriveType>().Where(static t => t != FloppyDriveType.Unknown))
+        foreach(FloppyDriveType type in Enum.GetValues<FloppyDriveType>()
+                                            .Where(static t => t != FloppyDriveType.Unknown))
             DriveTypes.Add(new Choice<FloppyDriveType>($"{type.Inches()}\"", type));
 
         Steps     = LocalizedEnumHelper.GetLocalizedValues<FloppyStepping>().ToList();
@@ -456,7 +457,9 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
         ProgressText          = text;
     });
 
-    /// <summary>The dump, on a worker thread: the board is opened, dumped through and given back as the command does</summary>
+    /// <summary>
+    ///     The dump, on a worker thread: the board is opened, dumped through and given back as the command does
+    /// </summary>
     void Work(FloppyDumpSettings settings, IBaseWritableImage plugin, Dictionary<string, string> options)
     {
         try
@@ -479,7 +482,7 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
 
     void DumpDisk(FloppyDumpSettings settings, IBaseWritableImage plugin, Dictionary<string, string> options)
     {
-        var user = new AvaloniaBoardUser(_view, AppendLog, AppendError, SetBusy);
+        AvaloniaBoardUser user = new(_view, AppendLog, AppendError, SetBusy);
 
         ErrorNumber resumed = FloppyResumeLoader.Load(settings.ToResumeRequest(), user, out Resume resume);
 
@@ -560,7 +563,7 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
 
             AppendLog(string.Format(UI.Floppy_dumping_disk_in_drive_0_WithMarkup, drive));
 
-            var dumper = new Dump(connection, plugin, settings.ToDumpOptions(boardPath, (byte)drive, options, resume));
+            Dump dumper = new(connection, plugin, settings.ToDumpOptions(boardPath, (byte)drive, options, resume));
 
             dumper.UpdateStatus         += AppendLog;
             dumper.ErrorMessage         += AppendError;

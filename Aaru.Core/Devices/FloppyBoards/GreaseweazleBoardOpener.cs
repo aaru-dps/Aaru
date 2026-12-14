@@ -37,7 +37,9 @@ using Aaru.Logging;
 
 namespace Aaru.Core.Devices.FloppyBoards;
 
-/// <summary>Opens Greaseweazle boards for the commands and windows that use them, telling the user what goes wrong</summary>
+/// <summary>
+///     Opens Greaseweazle boards for the commands and windows that use them, telling the user what goes wrong
+/// </summary>
 public static class GreaseweazleBoardOpener
 {
     /// <summary>

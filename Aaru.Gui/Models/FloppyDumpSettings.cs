@@ -160,7 +160,9 @@ internal sealed class FloppyDumpSettings
     public ushort LastTrackResolved =>
         (ushort)(LastTrack < 0 ? Math.Max(FloppyDrives.STANDARD_LAST_TRACK, FirstTrack) : LastTrack);
 
-    /// <summary>The path of the image without its extension, which the logs and the resume file are named from</summary>
+    /// <summary>
+    ///     The path of the image without its extension, which the logs and the resume file are named from
+    /// </summary>
     public string OutputPrefix => Path.Combine(Path.GetDirectoryName(OutputPath) ?? "",
                                                Path.GetFileNameWithoutExtension(OutputPath) ?? "");
 
@@ -192,7 +194,9 @@ internal sealed class FloppyDumpSettings
         return null;
     }
 
-    /// <summary>The recovery techniques the decoding uses: those that can keep a wrong sector are off unless asked for</summary>
+    /// <summary>
+    ///     The recovery techniques the decoding uses: those that can keep a wrong sector are off unless asked for
+    /// </summary>
     /// <returns>The recovery options</returns>
     public RecoveryOptions ToRecovery() => new()
     {

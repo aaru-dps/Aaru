@@ -97,7 +97,7 @@ public partial class DeviceListViewModel : ViewModelBase
            (Boards.Find(_selectedDevice.Path) is not null ||
             GreaseweazleBoards.Find(_selectedDevice.Path) is not null))
         {
-            var boardView = new FloppyBoardView
+            FloppyBoardView boardView = new()
             {
                 WindowStartupLocation = WindowStartupLocation.CenterScreen
             };

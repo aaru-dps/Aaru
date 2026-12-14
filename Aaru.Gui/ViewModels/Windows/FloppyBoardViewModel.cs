@@ -118,7 +118,7 @@ public sealed partial class FloppyBoardViewModel : ViewModelBase
 
     void Dump()
     {
-        var dumpView = new FloppyDump
+        FloppyDump dumpView = new()
         {
             WindowStartupLocation = WindowStartupLocation.CenterOwner
         };
@@ -141,7 +141,7 @@ public sealed partial class FloppyBoardViewModel : ViewModelBase
 
         try
         {
-            var user = new AvaloniaBoardUser(_view, AppendLog, AppendLog, SetBusy);
+            AvaloniaBoardUser user = new(_view, AppendLog, AppendLog, SetBusy);
 
             if(Boards.Find(_devicePath) is { } kryoFlux)
                 LoadKryoFlux(kryoFlux, user);
@@ -231,7 +231,8 @@ public sealed partial class FloppyBoardViewModel : ViewModelBase
                            string.Format(UI.Unknown_number_0, $"{firmware.HardwareModel}.{firmware.HardwareSubmodel}");
 
             string version = $"{firmware.Major}.{firmware.Minor}";
-            string mcu     = GreaseweazleModels.Microcontroller(firmware) ?? string.Format(UI.Unknown_number_0, firmware.McuId);
+            string mcu = GreaseweazleModels.Microcontroller(firmware) ??
+                         string.Format(UI.Unknown_number_0, firmware.McuId);
 
             List<FloppyBoardInfoRow> rows =
             [
@@ -255,7 +256,8 @@ public sealed partial class FloppyBoardViewModel : ViewModelBase
 
             // The bootloader sends no sample clock
             if(firmware.IsMainFirmware != 0)
-                rows.Add(new FloppyBoardInfoRow(Plain(UI.Title_Sample_clock), $"{firmware.SampleFrequency / 1e6:F6} MHz"));
+                rows.Add(new FloppyBoardInfoRow(Plain(UI.Title_Sample_clock),
+                                                $"{firmware.SampleFrequency / 1e6:F6} MHz"));
 
             rows.Add(new FloppyBoardInfoRow(Plain(UI.Title_Flux_buffer), $"{firmware.UsbBufferKb} KiB"));
             rows.Add(new FloppyBoardInfoRow(Plain(UI.Title_Floppy_bus), UI.Floppy_bus_IBM_PC_drives_0_and_1));
