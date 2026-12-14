@@ -910,6 +910,51 @@
     <data name="Disc_offset_is_0_bytes_1_samples" xml:space="preserve">
         <value>[slateblue1]Disc offset is [lime]{0}[/] bytes ([teal]{1}[/] samples)[/]</value>
     </data>
+    <data name="Disc_view_gap" xml:space="preserve">
+        <value>Gap</value>
+    </data>
+    <data name="Disc_view_address_field" xml:space="preserve">
+        <value>Address field</value>
+    </data>
+    <data name="Disc_view_good" xml:space="preserve">
+        <value>Good</value>
+    </data>
+    <data name="Disc_view_recovered" xml:space="preserve">
+        <value>Recovered</value>
+    </data>
+    <data name="Disc_view_weak" xml:space="preserve">
+        <value>Weak</value>
+    </data>
+    <data name="Disc_view_bad" xml:space="preserve">
+        <value>Bad</value>
+    </data>
+    <data name="Disc_view_not_found" xml:space="preserve">
+        <value>Not found</value>
+    </data>
+    <data name="Disc_view_unformatted" xml:space="preserve">
+        <value>Unformatted</value>
+    </data>
+    <data name="Disc_view_not_dumped" xml:space="preserve">
+        <value>Not dumped</value>
+    </data>
+    <data name="Disc_view_side_0" xml:space="preserve">
+        <value>Side {0}</value>
+    </data>
+    <data name="Disc_view_0_tracks_1_unformatted" xml:space="preserve">
+        <value>{0} tracks, {1} unformatted</value>
+    </data>
+    <data name="Disc_view_0_sectors_1_read_2_bad" xml:space="preserve">
+        <value>{0} sectors: {1} read, {2} bad</value>
+    </data>
+    <data name="Disc_view_0_bytes" xml:space="preserve">
+        <value>{0} bytes read</value>
+    </data>
+    <data name="Disc_view_encoding_0" xml:space="preserve">
+        <value>Encoding: {0}</value>
+    </data>
+    <data name="Disc_view_0_tracks_positions_not_known" xml:space="preserve">
+        <value>Sector positions not known on {0} tracks: spread evenly</value>
+    </data>
     <data name="Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors" xml:space="preserve">
         <value>[red]Dumping [green]CD-i Ready[/] requires the output image format to support long sectors.[/]</value>
     </data>

@@ -1797,6 +1797,96 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Disc_view_gap {
+            get {
+                return ResourceManager.GetString("Disc_view_gap", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_address_field {
+            get {
+                return ResourceManager.GetString("Disc_view_address_field", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_good {
+            get {
+                return ResourceManager.GetString("Disc_view_good", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_recovered {
+            get {
+                return ResourceManager.GetString("Disc_view_recovered", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_weak {
+            get {
+                return ResourceManager.GetString("Disc_view_weak", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_bad {
+            get {
+                return ResourceManager.GetString("Disc_view_bad", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_not_found {
+            get {
+                return ResourceManager.GetString("Disc_view_not_found", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_unformatted {
+            get {
+                return ResourceManager.GetString("Disc_view_unformatted", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_not_dumped {
+            get {
+                return ResourceManager.GetString("Disc_view_not_dumped", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_side_0 {
+            get {
+                return ResourceManager.GetString("Disc_view_side_0", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_0_tracks_1_unformatted {
+            get {
+                return ResourceManager.GetString("Disc_view_0_tracks_1_unformatted", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_0_sectors_1_read_2_bad {
+            get {
+                return ResourceManager.GetString("Disc_view_0_sectors_1_read_2_bad", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_0_bytes {
+            get {
+                return ResourceManager.GetString("Disc_view_0_bytes", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_encoding_0 {
+            get {
+                return ResourceManager.GetString("Disc_view_encoding_0", resourceCulture);
+            }
+        }
+        
+        public static string Disc_view_0_tracks_positions_not_known {
+            get {
+                return ResourceManager.GetString("Disc_view_0_tracks_positions_not_known", resourceCulture);
+            }
+        }
+        
         public static string Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors {
             get {
                 return ResourceManager.GetString("Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors", resourceCulture);

@@ -910,6 +910,51 @@
     <data name="Disc_offset_is_0_bytes_1_samples" xml:space="preserve">
         <value>[slateblue1]L'offset du disque est de [lime]{0}[/] octets ([teal]{1}[/] échantillons)[/]</value>
     </data>
+    <data name="Disc_view_gap" xml:space="preserve">
+        <value>Intervalle</value>
+    </data>
+    <data name="Disc_view_address_field" xml:space="preserve">
+        <value>Champ d'adresse</value>
+    </data>
+    <data name="Disc_view_good" xml:space="preserve">
+        <value>Bon</value>
+    </data>
+    <data name="Disc_view_recovered" xml:space="preserve">
+        <value>Récupéré</value>
+    </data>
+    <data name="Disc_view_weak" xml:space="preserve">
+        <value>Faible</value>
+    </data>
+    <data name="Disc_view_bad" xml:space="preserve">
+        <value>Erroné</value>
+    </data>
+    <data name="Disc_view_not_found" xml:space="preserve">
+        <value>Introuvable</value>
+    </data>
+    <data name="Disc_view_unformatted" xml:space="preserve">
+        <value>Non formatée</value>
+    </data>
+    <data name="Disc_view_not_dumped" xml:space="preserve">
+        <value>Non extraite</value>
+    </data>
+    <data name="Disc_view_side_0" xml:space="preserve">
+        <value>Face {0}</value>
+    </data>
+    <data name="Disc_view_0_tracks_1_unformatted" xml:space="preserve">
+        <value>{0} pistes, {1} non formatées</value>
+    </data>
+    <data name="Disc_view_0_sectors_1_read_2_bad" xml:space="preserve">
+        <value>{0} secteurs : {1} lus, {2} erronés</value>
+    </data>
+    <data name="Disc_view_0_bytes" xml:space="preserve">
+        <value>{0} octets lus</value>
+    </data>
+    <data name="Disc_view_encoding_0" xml:space="preserve">
+        <value>Codage : {0}</value>
+    </data>
+    <data name="Disc_view_0_tracks_positions_not_known" xml:space="preserve">
+        <value>Positions des secteurs inconnues sur {0} pistes : répartis uniformément</value>
+    </data>
     <data name="Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors" xml:space="preserve">
         <value>[red]Le dump de [green]CD-i Ready[/] nécessite que le format d'image de sortie prenne en charge les secteurs longs.[/]</value>
     </data>
