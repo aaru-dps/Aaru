@@ -4184,6 +4184,54 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
         <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/] ist unformatiert: Ihre Übergänge liegen enger, als die Platine unterscheiden kann, wie bei Rauschen. Nichts davon wird behalten.[/]</value>
     </data>
+    <data name="Floppy_track_0_of_head_1_WithMarkup" xml:space="preserve">
+        <value>Spur [teal]{0}[/] von Kopf [teal]{1}[/]</value>
+    </data>
+    <data name="Floppy_encoding_0_density_1" xml:space="preserve">
+        <value>{0} mit {1}</value>
+    </data>
+    <data name="Floppy_density_single" xml:space="preserve">
+        <value>einfacher Dichte</value>
+    </data>
+    <data name="Floppy_density_double" xml:space="preserve">
+        <value>doppelter Dichte</value>
+    </data>
+    <data name="Floppy_density_high" xml:space="preserve">
+        <value>hoher Dichte</value>
+    </data>
+    <data name="Floppy_density_extra" xml:space="preserve">
+        <value>extra hoher Dichte</value>
+    </data>
+    <data name="Floppy_0_of_1_sectors_OK_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] von [teal]{1}[/] Sektoren in Ordnung</value>
+    </data>
+    <data name="Floppy_0_weak_WithMarkup" xml:space="preserve">
+        <value>[olive]{0} schwach[/]</value>
+    </data>
+    <data name="Floppy_0_longer_than_track_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] länger als die Spur</value>
+    </data>
+    <data name="Floppy_0_unreadable_after_1_reads_sectors_2_WithMarkup" xml:space="preserve">
+        <value>[red]{0} unlesbar nach {1} Lesevorgängen (Sektoren {2}), Fluss behalten[/]</value>
+    </data>
+    <data name="Floppy_no_data_unformatted_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Keine Daten (unformatiert)[/]</value>
+    </data>
+    <data name="Floppy_unknown_encoding_WithMarkup" xml:space="preserve">
+        <value>[olive]In einer Kodierung aufgezeichnet, die Aaru noch nicht dekodieren kann, Fluss behalten[/]</value>
+    </data>
+    <data name="Floppy_nonstandard_rate_0_expected_1_WithMarkup" xml:space="preserve">
+        <value>[olive]nicht standardmäßige Datenrate (≈{0} kbit/s, erwartet {1}), möglicher Kopierschutz[/]</value>
+    </data>
+    <data name="Floppy_0_rpm_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] U/min</value>
+    </data>
+    <data name="Floppy_0_flux_transitions_rev_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] Flusswechsel/Umdrehung</value>
+    </data>
+    <data name="Floppy_0_1_flux_transitions_rev_unstable_WithMarkup" xml:space="preserve">
+        <value>[olive]{0}–{1} Flusswechsel/Umdrehung (instabil zwischen Umdrehungen)[/]</value>
+    </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]Spur [teal]{0}[/] von Kopf [teal]{1}[/]: [teal]{2}[/] Sektoren nicht gelesen, sie wird erneut gelesen (Versuch [teal]{3}[/]).[/]</value>
     </data>

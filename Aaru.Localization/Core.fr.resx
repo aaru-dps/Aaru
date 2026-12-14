@@ -4184,6 +4184,54 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
         <value>[olive]La piste [teal]{0}[/] de la tête [teal]{1}[/] n'est pas formatée : ses transitions sont plus rapprochées que la carte ne peut les distinguer, comme dans du bruit. Rien n'en est conservé.[/]</value>
     </data>
+    <data name="Floppy_track_0_of_head_1_WithMarkup" xml:space="preserve">
+        <value>Piste [teal]{0}[/] de la tête [teal]{1}[/]</value>
+    </data>
+    <data name="Floppy_encoding_0_density_1" xml:space="preserve">
+        <value>{0} {1}</value>
+    </data>
+    <data name="Floppy_density_single" xml:space="preserve">
+        <value>simple densité</value>
+    </data>
+    <data name="Floppy_density_double" xml:space="preserve">
+        <value>double densité</value>
+    </data>
+    <data name="Floppy_density_high" xml:space="preserve">
+        <value>haute densité</value>
+    </data>
+    <data name="Floppy_density_extra" xml:space="preserve">
+        <value>densité extra</value>
+    </data>
+    <data name="Floppy_0_of_1_sectors_OK_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] secteurs sur [teal]{1}[/] corrects</value>
+    </data>
+    <data name="Floppy_0_weak_WithMarkup" xml:space="preserve">
+        <value>[olive]{0} faibles[/]</value>
+    </data>
+    <data name="Floppy_0_longer_than_track_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] plus longs que la piste</value>
+    </data>
+    <data name="Floppy_0_unreadable_after_1_reads_sectors_2_WithMarkup" xml:space="preserve">
+        <value>[red]{0} illisibles après {1} lectures (secteurs {2}), flux conservé[/]</value>
+    </data>
+    <data name="Floppy_no_data_unformatted_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Aucune donnée (non formatée)[/]</value>
+    </data>
+    <data name="Floppy_unknown_encoding_WithMarkup" xml:space="preserve">
+        <value>[olive]Enregistrée dans un codage qu'Aaru ne sait pas encore décoder, flux conservé[/]</value>
+    </data>
+    <data name="Floppy_nonstandard_rate_0_expected_1_WithMarkup" xml:space="preserve">
+        <value>[olive]débit non standard (≈{0} kbit/s, {1} attendu), protection contre la copie possible[/]</value>
+    </data>
+    <data name="Floppy_0_rpm_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] tr/min</value>
+    </data>
+    <data name="Floppy_0_flux_transitions_rev_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] transitions de flux/tour</value>
+    </data>
+    <data name="Floppy_0_1_flux_transitions_rev_unstable_WithMarkup" xml:space="preserve">
+        <value>[olive]{0}–{1} transitions de flux/tour (instable d'un tour à l'autre)[/]</value>
+    </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]Piste [teal]{0}[/] de la tête [teal]{1}[/] : [teal]{2}[/] secteurs non lus, nouvelle lecture (essai [teal]{3}[/]).[/]</value>
     </data>

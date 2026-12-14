@@ -4025,6 +4025,54 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
         <value>[olive]La pista [teal]{0}[/] de la cabeza [teal]{1}[/] no tiene formato: sus transiciones están más juntas de lo que la placa puede distinguir, como en el ruido. No se guarda nada de ella.[/]</value>
     </data>
+    <data name="Floppy_track_0_of_head_1_WithMarkup" xml:space="preserve">
+        <value>Pista [teal]{0}[/] de la cabeza [teal]{1}[/]</value>
+    </data>
+    <data name="Floppy_encoding_0_density_1" xml:space="preserve">
+        <value>{0} de {1}</value>
+    </data>
+    <data name="Floppy_density_single" xml:space="preserve">
+        <value>simple densidad</value>
+    </data>
+    <data name="Floppy_density_double" xml:space="preserve">
+        <value>doble densidad</value>
+    </data>
+    <data name="Floppy_density_high" xml:space="preserve">
+        <value>alta densidad</value>
+    </data>
+    <data name="Floppy_density_extra" xml:space="preserve">
+        <value>densidad extra</value>
+    </data>
+    <data name="Floppy_0_of_1_sectors_OK_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] de [teal]{1}[/] sectores bien</value>
+    </data>
+    <data name="Floppy_0_weak_WithMarkup" xml:space="preserve">
+        <value>[olive]{0} débiles[/]</value>
+    </data>
+    <data name="Floppy_0_longer_than_track_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] más largos que la pista</value>
+    </data>
+    <data name="Floppy_0_unreadable_after_1_reads_sectors_2_WithMarkup" xml:space="preserve">
+        <value>[red]{0} ilegibles tras {1} lecturas (sectores {2}), flujo guardado[/]</value>
+    </data>
+    <data name="Floppy_no_data_unformatted_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sin datos (sin formato)[/]</value>
+    </data>
+    <data name="Floppy_unknown_encoding_WithMarkup" xml:space="preserve">
+        <value>[olive]Grabada en una codificación que Aaru aún no puede decodificar, flujo guardado[/]</value>
+    </data>
+    <data name="Floppy_nonstandard_rate_0_expected_1_WithMarkup" xml:space="preserve">
+        <value>[olive]tasa de datos no estándar (≈{0} kbit/s, se esperaba {1}), posible protección anticopia[/]</value>
+    </data>
+    <data name="Floppy_0_rpm_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] rpm</value>
+    </data>
+    <data name="Floppy_0_flux_transitions_rev_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] transiciones de flujo/rev</value>
+    </data>
+    <data name="Floppy_0_1_flux_transitions_rev_unstable_WithMarkup" xml:space="preserve">
+        <value>[olive]{0}–{1} transiciones de flujo/rev (inestable entre revoluciones)[/]</value>
+    </data>
     <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
         <value>[olive]Pista [teal]{0}[/] de la cabeza [teal]{1}[/]: [teal]{2}[/] sectores sin leer, se vuelve a leer (intento [teal]{3}[/]).[/]</value>
     </data>

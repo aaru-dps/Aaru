@@ -8225,6 +8225,102 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Floppy_track_0_of_head_1_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_track_0_of_head_1_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_encoding_0_density_1 {
+            get {
+                return ResourceManager.GetString("Floppy_encoding_0_density_1", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_density_single {
+            get {
+                return ResourceManager.GetString("Floppy_density_single", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_density_double {
+            get {
+                return ResourceManager.GetString("Floppy_density_double", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_density_high {
+            get {
+                return ResourceManager.GetString("Floppy_density_high", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_density_extra {
+            get {
+                return ResourceManager.GetString("Floppy_density_extra", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_0_of_1_sectors_OK_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_0_of_1_sectors_OK_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_0_weak_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_0_weak_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_0_longer_than_track_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_0_longer_than_track_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_0_unreadable_after_1_reads_sectors_2_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_0_unreadable_after_1_reads_sectors_2_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_no_data_unformatted_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_no_data_unformatted_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_unknown_encoding_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_unknown_encoding_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_nonstandard_rate_0_expected_1_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_nonstandard_rate_0_expected_1_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_0_rpm_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_0_rpm_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_0_flux_transitions_rev_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_0_flux_transitions_rev_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_0_1_flux_transitions_rev_unstable_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_0_1_flux_transitions_rev_unstable_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup {
             get {
                 return ResourceManager.GetString("Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup", resourceCulture);

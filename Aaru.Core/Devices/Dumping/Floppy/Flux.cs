@@ -545,6 +545,7 @@ partial class Dump
 
         if(_aborted) return;
 
+        ReportTrack(track, head, resolution, captures);
         _dumpedTracks.Add((head, track, 0));
         LayoutTrack(head, track, resolution, captures);
         FloppyTrackTried(head, track, true);
@@ -668,6 +669,7 @@ partial class Dump
     /// </summary>
     void Measure(byte head, ushort track, int captures, TrackRecoveryResult result)
     {
+        _lastJudged = result;
         Type decoder = result.Decoder?.GetType();
 
         _measured[(head, track)] = new BlockFloppyTrack
@@ -685,6 +687,24 @@ partial class Dump
             Decoder        = decoder?.Name,
             DecoderVersion = decoder?.Assembly.GetName().Version?.ToString()
         };
+    }
+
+    /// <summary>What the reads of the last track measured recovered, judged on all of them</summary>
+    TrackRecoveryResult _lastJudged;
+
+    /// <summary>Tells how a track dumped read, in plain words (plan §4.3)</summary>
+    void ReportTrack(ushort track, byte head, ulong resolution, List<(byte[] index, byte[] data)> captures)
+    {
+        if(_lastJudged is null) return;
+
+        List<Revolution> revolutions = [];
+
+        foreach((byte[] index, byte[] data) in captures) revolutions.AddRange(Revolutions(resolution, index, data));
+
+        foreach(string line in FloppyTrackLine.Lines(track, head, _lastJudged, revolutions, captures.Count))
+            UpdateStatus?.Invoke(line);
+
+        _lastJudged = null;
     }
 
     /// <summary>Whether the last track with sectors read every one of them right</summary>
