@@ -38,7 +38,9 @@
 
 using System;
 using System.Collections.Generic;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
+using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs;
 
 namespace Aaru.Images;
@@ -69,6 +71,32 @@ public sealed partial class PSI
 
     /// <inheritdoc />
     public Metadata AaruMetadata => null;
+
+#endregion
+
+#region IWritableFloppyImage Members
+
+    /// <inheritdoc />
+    public IEnumerable<string> KnownExtensions => [".psi"];
+
+    /// <inheritdoc />
+    public IEnumerable<MediaTagType> SupportedMediaTags => [];
+
+    /// <inheritdoc />
+    public IEnumerable<MediaType> SupportedMediaTypes => PceBits.FloppyMediaTypes;
+
+    /// <inheritdoc />
+    public IEnumerable<(string name, Type type, string description, object @default)> SupportedOptions => [];
+
+    /// <inheritdoc />
+    public IEnumerable<SectorTagType> SupportedSectorTags =>
+        [SectorTagType.AppleSonyTag, SectorTagType.FloppyWeakMask];
+
+    /// <inheritdoc />
+    public bool IsWriting { get; private set; }
+
+    /// <inheritdoc />
+    public string ErrorMessage { get; private set; }
 
 #endregion
 }

@@ -3667,4 +3667,19 @@
     <data name="PFI_capture_of_track_0_head_1_is_too_long" xml:space="preserve">
     <value>トラック {0}、ヘッド {1} のキャプチャは PFI イメージには長すぎます</value>
   </data>
+    <data name="Sector_data_is_outside_the_track_data" xml:space="preserve">
+    <value>セクタのデータがトラックのデータの範囲外です</value>
+  </data>
+    <data name="Sector_slot_is_past_the_end_of_the_track" xml:space="preserve">
+    <value>セクタの位置がトラックの終わりを超えています</value>
+  </data>
+    <data name="PCE_cannot_store_0_sectors" xml:space="preserve">
+    <value>PCE イメージは {0} セクタを保存できません</value>
+  </data>
+    <data name="PCE_needs_the_geometry_to_lay_out_the_sectors" xml:space="preserve">
+    <value>PCE イメージはセクタを配置するためにディスクのジオメトリが必要です</value>
+  </data>
+    <data name="PCE_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>PCE イメージはトラック {0}、ヘッド {1}、サブトラック {2} を保存できません</value>
+  </data>
 </root>

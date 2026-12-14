@@ -37,14 +37,15 @@
 // ****************************************************************************/
 
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
 namespace Aaru.Images;
 
-/// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IFloppyImage" />
-/// <summary>Implements reading of the PCE emulator's sector images (PSI)</summary>
+/// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IWritableFloppyImage" />
+/// <summary>Implements reading and writing of the PCE emulator's sector images (PSI)</summary>
 /// <remarks>
 ///     A sequence of chunks, each sector a SECT chunk with its physical cylinder and head, sector number, size and
 ///     flags, followed by the chunks that describe it: its ID field when it is not the default one, its data, weak
@@ -52,11 +53,14 @@ namespace Aaru.Images;
 ///     before.
 /// </remarks>
 [SuppressMessage("ReSharper", "UnusedType.Global")]
-public sealed partial class PSI : IFloppyImage, ITwinSectorsImage
+public sealed partial class PSI : IWritableFloppyImage, ITwinSectorsImage
 {
-    const string MODULE_NAME = "PSI plugin";
-    ImageInfo    _imageInfo;
-    FloppyLayout _layout;
+    const string    MODULE_NAME = "PSI plugin";
+    ImageInfo       _imageInfo;
+    FloppyLayout    _layout;
+    /// <summary>What is given to write, written when the image is closed</summary>
+    PceFloppyWriter _writer;
+    FileStream      _writingStream;
 
     public PSI() => _imageInfo = new ImageInfo
     {

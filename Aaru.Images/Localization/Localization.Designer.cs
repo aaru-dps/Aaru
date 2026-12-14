@@ -7348,5 +7348,35 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("PFI_capture_of_track_0_head_1_is_too_long", resourceCulture);
             }
         }
+
+        internal static string Sector_data_is_outside_the_track_data {
+            get {
+                return ResourceManager.GetString("Sector_data_is_outside_the_track_data", resourceCulture);
+            }
+        }
+
+        internal static string Sector_slot_is_past_the_end_of_the_track {
+            get {
+                return ResourceManager.GetString("Sector_slot_is_past_the_end_of_the_track", resourceCulture);
+            }
+        }
+
+        internal static string PCE_cannot_store_0_sectors {
+            get {
+                return ResourceManager.GetString("PCE_cannot_store_0_sectors", resourceCulture);
+            }
+        }
+
+        internal static string PCE_needs_the_geometry_to_lay_out_the_sectors {
+            get {
+                return ResourceManager.GetString("PCE_needs_the_geometry_to_lay_out_the_sectors", resourceCulture);
+            }
+        }
+
+        internal static string PCE_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("PCE_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
     }
 }

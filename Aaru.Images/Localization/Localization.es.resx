@@ -3645,4 +3645,19 @@
     <data name="PFI_capture_of_track_0_head_1_is_too_long" xml:space="preserve">
     <value>La captura de la pista {0}, cabeza {1} es demasiado larga para una imagen PFI</value>
   </data>
+    <data name="Sector_data_is_outside_the_track_data" xml:space="preserve">
+    <value>Los datos del sector están fuera de los datos de la pista</value>
+  </data>
+    <data name="Sector_slot_is_past_the_end_of_the_track" xml:space="preserve">
+    <value>La posición del sector está más allá del final de la pista</value>
+  </data>
+    <data name="PCE_cannot_store_0_sectors" xml:space="preserve">
+    <value>Las imágenes de PCE no pueden almacenar sectores {0}</value>
+  </data>
+    <data name="PCE_needs_the_geometry_to_lay_out_the_sectors" xml:space="preserve">
+    <value>Las imágenes de PCE necesitan la geometría del disco para colocar sus sectores</value>
+  </data>
+    <data name="PCE_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>Las imágenes de PCE no pueden almacenar la pista {0}, cabeza {1}, subpista {2}</value>
+  </data>
 </root>

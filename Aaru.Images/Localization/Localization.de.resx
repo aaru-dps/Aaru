@@ -3667,4 +3667,19 @@
     <data name="PFI_capture_of_track_0_head_1_is_too_long" xml:space="preserve">
     <value>Die Aufnahme von Spur {0}, Kopf {1} ist für ein PFI-Abbild zu lang</value>
   </data>
+    <data name="Sector_data_is_outside_the_track_data" xml:space="preserve">
+    <value>Die Sektordaten liegen außerhalb der Spurdaten</value>
+  </data>
+    <data name="Sector_slot_is_past_the_end_of_the_track" xml:space="preserve">
+    <value>Die Position des Sektors liegt hinter dem Ende der Spur</value>
+  </data>
+    <data name="PCE_cannot_store_0_sectors" xml:space="preserve">
+    <value>PCE-Abbilder können keine {0}-Sektoren speichern</value>
+  </data>
+    <data name="PCE_needs_the_geometry_to_lay_out_the_sectors" xml:space="preserve">
+    <value>PCE-Abbilder benötigen die Geometrie der Diskette, um ihre Sektoren anzuordnen</value>
+  </data>
+    <data name="PCE_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>PCE-Abbilder können Spur {0}, Kopf {1}, Unterspur {2} nicht speichern</value>
+  </data>
 </root>

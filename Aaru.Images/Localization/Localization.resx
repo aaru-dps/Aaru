@@ -3667,4 +3667,19 @@
     <data name="PFI_capture_of_track_0_head_1_is_too_long" xml:space="preserve">
     <value>The capture of track {0}, head {1} is too long for a PFI image</value>
   </data>
+    <data name="Sector_data_is_outside_the_track_data" xml:space="preserve">
+    <value>Sector data is outside the track's data</value>
+  </data>
+    <data name="Sector_slot_is_past_the_end_of_the_track" xml:space="preserve">
+    <value>The sector's position is past the end of the track</value>
+  </data>
+    <data name="PCE_cannot_store_0_sectors" xml:space="preserve">
+    <value>PCE images cannot store {0} sectors</value>
+  </data>
+    <data name="PCE_needs_the_geometry_to_lay_out_the_sectors" xml:space="preserve">
+    <value>PCE images need the disk's geometry to lay out its sectors</value>
+  </data>
+    <data name="PCE_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>PCE images cannot store track {0}, head {1}, sub-track {2}</value>
+  </data>
 </root>
