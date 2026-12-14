@@ -163,34 +163,49 @@ public sealed class DiscViewLive
     }
 
     /// <summary>The view as it is now: of sectors if any track was decoded, else of flux</summary>
+    /// <param name="seenHeadsOnly">
+    ///     Only the heads a track was given of have a disc, as in the view of an image; else every head the disk was
+    ///     given as having, as a dump shows its disk before it is known to be one-sided
+    /// </param>
     /// <returns>A view of its own, which later tracks do not change</returns>
-    public DiscView Snapshot()
+    public DiscView Snapshot(bool seenHeadsOnly = false)
     {
         lock(_lock)
         {
-            if(_sectors.Count == 0) return FluxView();
+            if(_sectors.Count == 0) return FluxView(seenHeadsOnly);
 
             // The tracks seen as a whole, as the ring step is told from them
             List<DiscViewSource> sources = _sectors.Values.ToList();
 
-            return DiscViewBuilder.BuildRings(sources, null, null, null, _minRings, Step(), _heads);
+            return DiscViewBuilder.BuildRings(sources, null, null, null, _minRings, Step(), Heads(seenHeadsOnly));
         }
     }
 
     /// <summary>The view of the flux given so far</summary>
+    /// <param name="seenHeadsOnly">Only the heads a track was given of have a disc</param>
     /// <returns>The view, <c>null</c> if no flux was given</returns>
-    public DiscView FluxSnapshot()
+    public DiscView FluxSnapshot(bool seenHeadsOnly = false)
     {
-        lock(_lock) return _flux.Count == 0 ? null : FluxView();
+        lock(_lock) return _flux.Count == 0 ? null : FluxView(seenHeadsOnly);
+    }
+
+    /// <summary>The heads of the view; called with the lock held</summary>
+    uint[] Heads(bool seenHeadsOnly)
+    {
+        if(!seenHeadsOnly) return _heads;
+
+        uint[] seen = _flux.Keys.Union(_sectors.Keys).Select(static k => k.head).Distinct().Order().ToArray();
+
+        return seen.Length > 0 ? seen : _heads;
     }
 
     /// <summary>The view of flux; called with the lock held</summary>
-    DiscView FluxView()
+    DiscView FluxView(bool seenHeadsOnly)
     {
         List<(uint head, ushort track)> keys     = _flux.Keys.ToList();
         DiscViewBuilder.FluxMeasure[]   measures = keys.Select(k => _flux[k]).ToArray();
 
-        return DiscViewBuilder.Assemble(keys, measures, _minRings, Step(), _heads);
+        return DiscViewBuilder.Assemble(keys, measures, _minRings, Step(), Heads(seenHeadsOnly));
     }
 
     /// <summary>Physical tracks a ring stands for: 2 once two or more tracks are given, all even; called with the lock held</summary>

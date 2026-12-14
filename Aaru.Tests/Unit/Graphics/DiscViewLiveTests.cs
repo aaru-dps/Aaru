@@ -235,4 +235,19 @@ public class DiscViewLiveTests
 
         live.Snapshot().Sides.Sum(static s => s.DumpedTracks).Should().Be(40);
     }
+
+    [Test]
+    public void OnlyHeadsSeenCanBeAskedFor()
+    {
+        DiscViewLive live = new();
+
+        live.AddSectors(Decoded(0, 0));
+
+        live.Snapshot().Sides.Should().HaveCount(2);
+        live.Snapshot(true).Sides.Should().HaveCount(1);
+        live.Snapshot(true).Rings.Should().Be(80);
+
+        // Nothing given yet: the heads the disk was given as having
+        new DiscViewLive().Snapshot(true).Sides.Should().HaveCount(2);
+    }
 }
