@@ -74,6 +74,35 @@ public static class DiscViewPainter
         _                        => new SKColor(0xD8, 0xD8, 0xD8)
     };
 
+    /// <summary>
+    ///     Stops of the scale of flux density, low to high, evenly spaced: viridis from a fifth of its way,
+    ///     perceptually even and bright enough at its low end to be seen on a dark background
+    /// </summary>
+    static readonly SKColor[] _density =
+    [
+        new(0x41, 0x44, 0x87), new(0x2A, 0x78, 0x8E), new(0x22, 0xA8, 0x84), new(0x7A, 0xD1, 0x51),
+        new(0xFD, 0xE7, 0x25)
+    ];
+
+    /// <summary>Areas the legend of a view of flux shows besides the density scale</summary>
+    static readonly DiscViewArea[] _fluxAreas = [DiscViewArea.Unformatted, DiscViewArea.NotDumped];
+
+    /// <summary>Colour of a flux density on the scale</summary>
+    /// <param name="density">The density, from 0, the lowest of the view, to 1, the highest</param>
+    /// <returns>Its colour</returns>
+    public static SKColor DensityColor(double density)
+    {
+        double position = Math.Clamp(density, 0, 1) * (_density.Length - 1);
+        int    stop     = Math.Min((int)position, _density.Length - 2);
+        double part     = position - stop;
+        SKColor from    = _density[stop];
+        SKColor to      = _density[stop + 1];
+
+        return new SKColor((byte)Math.Round(from.Red   + (to.Red   - from.Red)   * part),
+                           (byte)Math.Round(from.Green + (to.Green - from.Green) * part),
+                           (byte)Math.Round(from.Blue  + (to.Blue  - from.Blue)  * part));
+    }
+
     /// <summary>Draws the view</summary>
     /// <param name="view">The view</param>
     /// <param name="size">Width of the picture, in pixels; its height follows from it</param>
@@ -89,11 +118,11 @@ public static class DiscViewPainter
 
         using SKFont font = new(SKTypeface.Default, fontSize);
 
-        List<string>[] captions = view.Sides.Select(s => DiscViewCaption.Lines(s)).ToArray();
+        List<string>[] captions = view.Sides.Select(s => DiscViewCaption.Lines(s, view.Kind)).ToArray();
         int            lines    = captions.Length > 0 ? captions.Max(static c => c.Count) : 0;
 
-        // The legend, wrapped to the picture's width
-        List<List<DiscViewArea>> legend = Legend(font, width, fontSize);
+        // The legend, wrapped to the picture's width; the density scale, if any, is the first entry
+        List<List<DiscViewArea?>> legend = Legend(font, width, fontSize, view.Kind);
 
         int height = (int)Math.Ceiling(disc + line * (lines + legend.Count) + line);
 
@@ -129,8 +158,16 @@ public static class DiscViewPainter
             float left     = (width - rowWidth) / 2;
             float y        = top + line * row;
 
-            foreach(DiscViewArea area in legend[row])
+            foreach(DiscViewArea? entry in legend[row])
             {
+                if(entry is not { } area)
+                {
+                    DrawScale(canvas, font, ink, left, y + (line - fontSize) / 2, fontSize);
+                    left += LegendWidth(font, null, fontSize);
+
+                    continue;
+                }
+
                 swatch.Color = Color(area);
                 canvas.DrawRect(left, y + (line - fontSize) / 2, fontSize, fontSize, swatch);
 
@@ -194,6 +231,13 @@ public static class DiscViewPainter
             paint.Color = Color(track.Background);
             canvas.DrawCircle(cx, cy, middle, paint);
 
+            if(track.Density is { Length: > 0 } density)
+            {
+                DrawDensity(canvas, paint, oval, density);
+
+                continue;
+            }
+
             foreach(DiscViewSpan span in track.Spans)
             {
                 paint.Color = Color(span.Area);
@@ -220,17 +264,87 @@ public static class DiscViewPainter
         canvas.DrawPath(triangle, paint);
     }
 
-    /// <summary>Width an entry of the legend takes: swatch, name and the space after it</summary>
-    static float LegendWidth(SKFont font, DiscViewArea area, float fontSize) =>
-        fontSize * 1.4f + font.MeasureText(DiscViewCaption.AreaName(area)) + fontSize * 1.5f;
-
-    /// <summary>The areas of the legend, in rows that fit the width</summary>
-    static List<List<DiscViewArea>> Legend(SKFont font, int width, float fontSize)
+    /// <summary>
+    ///     Draws the flux density of a track along its ring: a run of bins of the same colour as one arc
+    /// </summary>
+    static void DrawDensity(SKCanvas canvas, SKPaint paint, SKRect oval, float[] density)
     {
-        List<List<DiscViewArea>> rows    = [[]];
-        float                    current = 0;
+        int bins  = density.Length;
+        int start = 0;
 
-        foreach(DiscViewArea area in Enum.GetValues<DiscViewArea>())
+        while(start < bins)
+        {
+            SKColor colour = DensityColor(density[start]);
+            int     end    = start + 1;
+
+            while(end < bins && DensityColor(density[end]) == colour) end++;
+
+            paint.Color = colour;
+
+            // Skia's angles run clockwise from 3 o'clock: the index is at 12
+            canvas.DrawArc(oval, start * 360f / bins - 90, (end - start) * 360f / bins, false, paint);
+
+            start = end;
+        }
+    }
+
+    /// <summary>Width of the bar of the density scale in the legend, in font sizes</summary>
+    const float SCALE_BAR = 6;
+
+    /// <summary>What the density scale of the legend says before its bar: its name and its low end</summary>
+    static string ScaleLow => $"{Localization.Core.Disc_view_flux_density}: {Localization.Core.Disc_view_density_low}";
+
+    /// <summary>Draws the density scale of the legend: its name, low, a bar from low to high, and high</summary>
+    static void DrawScale(SKCanvas canvas, SKFont font, SKPaint ink, float left, float top, float fontSize)
+    {
+        string low = ScaleLow;
+
+        canvas.DrawText(low, left, top + fontSize * 0.85f, SKTextAlign.Left, font, ink);
+        left += font.MeasureText(low) + fontSize * 0.5f;
+
+        float bar = fontSize * SCALE_BAR;
+
+        using SKPaint paint = new();
+
+        for(int x = 0; x < (int)Math.Ceiling(bar); x++)
+        {
+            paint.Color = DensityColor(x / bar);
+            canvas.DrawRect(left + x, top, 1.5f, fontSize, paint);
+        }
+
+        left += bar + fontSize * 0.5f;
+
+        canvas.DrawText(Localization.Core.Disc_view_density_high, left, top + fontSize * 0.85f, SKTextAlign.Left,
+                        font, ink);
+    }
+
+    /// <summary>
+    ///     Width an entry of the legend takes: swatch, name and the space after it; the density scale, if
+    ///     <c>null</c>
+    /// </summary>
+    static float LegendWidth(SKFont font, DiscViewArea? area, float fontSize)
+    {
+        if(area is { } known)
+            return fontSize * 1.4f + font.MeasureText(DiscViewCaption.AreaName(known)) + fontSize * 1.5f;
+
+        return font.MeasureText(ScaleLow) + fontSize * (SCALE_BAR + 1) +
+               font.MeasureText(Localization.Core.Disc_view_density_high) + fontSize * 1.5f;
+    }
+
+    /// <summary>
+    ///     The entries of the legend, in rows that fit the width: the areas, or for a view of flux the density scale,
+    ///     as <c>null</c>, and the areas its tracks may have besides
+    /// </summary>
+    static List<List<DiscViewArea?>> Legend(SKFont font, int width, float fontSize, DiscViewKind kind)
+    {
+        List<List<DiscViewArea?>> rows    = [[]];
+        float                     current = 0;
+
+        IEnumerable<DiscViewArea?> entries = kind == DiscViewKind.Flux
+                                                 ? _fluxAreas.Select(static a => (DiscViewArea?)a).Prepend(null)
+                                                 : Enum.GetValues<DiscViewArea>().Select(static a => (DiscViewArea?)a);
+
+        foreach(DiscViewArea? area in entries)
         {
             float entry = LegendWidth(font, area, fontSize);
 
