@@ -1225,6 +1225,8 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
             // A KryoFlux board is left as it is found when plugged in, for other software and the next session
             if(maat) Maat.Release(connection);
+
+            if(settings.Sound) Sound.PlayTaDa();
         }
 
         return (int)ErrorNumber.NoError;
