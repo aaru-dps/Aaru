@@ -28,6 +28,24 @@
     <data name="Title_Disc_view" xml:space="preserve">
         <value>Vista del disco</value>
     </data>
+    <data name="Menu_Floppy" xml:space="preserve">
+        <value>Disquete</value>
+    </data>
+    <data name="Menu_Flux_viewer" xml:space="preserve">
+        <value>Visor de flujo</value>
+    </data>
+    <data name="Menu_Bitstream_viewer" xml:space="preserve">
+        <value>Visor de bitstream</value>
+    </data>
+    <data name="Menu_Sector_viewer" xml:space="preserve">
+        <value>Visor de sectores</value>
+    </data>
+    <data name="Menu_Floppy_layout" xml:space="preserve">
+        <value>Asignaciones del formato</value>
+    </data>
+    <data name="Message_No_layout_tables" xml:space="preserve">
+        <value>La imagen no tiene asignaciones de direcciones, tablas de sesgo ni tablas de piezas.</value>
+    </data>
     <data name="Title_Layers" xml:space="preserve">
         <value>Capas</value>
     </data>

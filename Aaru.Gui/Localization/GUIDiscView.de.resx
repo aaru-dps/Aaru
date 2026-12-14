@@ -28,6 +28,24 @@
     <data name="Title_Disc_view" xml:space="preserve">
         <value>Plattenansicht</value>
     </data>
+    <data name="Menu_Floppy" xml:space="preserve">
+        <value>Diskette</value>
+    </data>
+    <data name="Menu_Flux_viewer" xml:space="preserve">
+        <value>Flux-Betrachter</value>
+    </data>
+    <data name="Menu_Bitstream_viewer" xml:space="preserve">
+        <value>Bitstream-Betrachter</value>
+    </data>
+    <data name="Menu_Sector_viewer" xml:space="preserve">
+        <value>Sektor-Betrachter</value>
+    </data>
+    <data name="Menu_Floppy_layout" xml:space="preserve">
+        <value>Layout-Zuordnungen</value>
+    </data>
+    <data name="Message_No_layout_tables" xml:space="preserve">
+        <value>Das Abbild hat keine Adresszuordnungen, Versatztabellen oder Stücktabellen.</value>
+    </data>
     <data name="Title_Layers" xml:space="preserve">
         <value>Ebenen</value>
     </data>

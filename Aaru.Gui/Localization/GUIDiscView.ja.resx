@@ -28,6 +28,24 @@
     <data name="Title_Disc_view" xml:space="preserve">
         <value>ディスクビュー</value>
     </data>
+    <data name="Menu_Floppy" xml:space="preserve">
+        <value>フロッピー</value>
+    </data>
+    <data name="Menu_Flux_viewer" xml:space="preserve">
+        <value>フラックスビューア</value>
+    </data>
+    <data name="Menu_Bitstream_viewer" xml:space="preserve">
+        <value>ビットストリームビューア</value>
+    </data>
+    <data name="Menu_Sector_viewer" xml:space="preserve">
+        <value>セクタビューア</value>
+    </data>
+    <data name="Menu_Floppy_layout" xml:space="preserve">
+        <value>レイアウトのマッピング</value>
+    </data>
+    <data name="Message_No_layout_tables" xml:space="preserve">
+        <value>イメージにはアドレスマッピング、スキューテーブル、ピーステーブルがありません。</value>
+    </data>
     <data name="Title_Layers" xml:space="preserve">
         <value>レイヤー</value>
     </data>

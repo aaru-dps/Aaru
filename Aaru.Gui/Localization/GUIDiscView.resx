@@ -28,6 +28,24 @@
     <data name="Title_Disc_view" xml:space="preserve">
         <value>Disc view</value>
     </data>
+    <data name="Menu_Floppy" xml:space="preserve">
+        <value>Floppy</value>
+    </data>
+    <data name="Menu_Flux_viewer" xml:space="preserve">
+        <value>Flux viewer</value>
+    </data>
+    <data name="Menu_Bitstream_viewer" xml:space="preserve">
+        <value>Bitstream viewer</value>
+    </data>
+    <data name="Menu_Sector_viewer" xml:space="preserve">
+        <value>Sector viewer</value>
+    </data>
+    <data name="Menu_Floppy_layout" xml:space="preserve">
+        <value>Layout mappings</value>
+    </data>
+    <data name="Message_No_layout_tables" xml:space="preserve">
+        <value>The image has no address mappings, skew tables or piece tables.</value>
+    </data>
     <data name="Title_Layers" xml:space="preserve">
         <value>Layers</value>
     </data>

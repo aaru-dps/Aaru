@@ -51,6 +51,42 @@ namespace Aaru.Gui.Localization {
             }
         }
         
+        public static string Menu_Floppy {
+            get {
+                return ResourceManager.GetString("Menu_Floppy", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Flux_viewer {
+            get {
+                return ResourceManager.GetString("Menu_Flux_viewer", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Bitstream_viewer {
+            get {
+                return ResourceManager.GetString("Menu_Bitstream_viewer", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Sector_viewer {
+            get {
+                return ResourceManager.GetString("Menu_Sector_viewer", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Floppy_layout {
+            get {
+                return ResourceManager.GetString("Menu_Floppy_layout", resourceCulture);
+            }
+        }
+        
+        public static string Message_No_layout_tables {
+            get {
+                return ResourceManager.GetString("Message_No_layout_tables", resourceCulture);
+            }
+        }
+        
         public static string Title_Layers {
             get {
                 return ResourceManager.GetString("Title_Layers", resourceCulture);
