@@ -105,6 +105,8 @@ public sealed partial class KryoFlux
     {
         public uint   head;
         public ushort track;
+        /// <summary>Capture of the track, counted from 0 in the order of its files</summary>
+        public uint capture;
         /// <summary>
         ///     Resolution (sample rate) of the flux capture in picoseconds.
         ///     Calculated from KryoFlux clock frequencies (sck).

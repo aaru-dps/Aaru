@@ -78,17 +78,19 @@ public sealed partial class KryoFlux
 
         // Every track file of the set: the name ends in two digits of the track the head was on and one of the head.
         // Which tracks were dumped (every one, or every other one of a 40-track disk in an 80-track drive) is what the
-        // files say, not a guess. A set may be compressed file by file: each goes through the filter it needs.
+        // files say, not a guess. A set may be compressed file by file: each goes through the filter it needs. Further
+        // captures of a track, as Aaru writes the reads of a dump read again, have their number after the head.
         string prefix = imageFilter.Filename[..^8];
         string folder = Directory.Exists(Path.Combine(imageFilter.ParentFolder, prefix))
                             ? Path.Combine(imageFilter.ParentFolder, prefix)
                             : imageFilter.ParentFolder;
 
         Regex name = new($"^{(folder == imageFilter.ParentFolder ? Regex.Escape(prefix) : "")}" +
-                         "(?<track>\\d{2})\\.(?<head>[01])\\.raw(\\.(gz|lz|xz|bz2|zst|zstd))?$",
+                         "(?<track>\\d{2})\\.(?<head>[01])(\\.(?<capture>[1-9]\\d{0,5}))?\\.raw" +
+                         "(\\.(gz|lz|xz|bz2|zst|zstd))?$",
                          RegexOptions.IgnoreCase);
 
-        List<(int track, int head, string path)> files = [];
+        List<(int track, int head, int capture, string path)> files = [];
 
         foreach(string file in Directory.EnumerateFiles(folder))
         {
@@ -96,35 +98,50 @@ public sealed partial class KryoFlux
 
             if(!match.Success) continue;
 
-            int track = int.Parse(match.Groups["track"].Value);
-            int head  = int.Parse(match.Groups["head"].Value);
+            int track   = int.Parse(match.Groups["track"].Value);
+            int head    = int.Parse(match.Groups["head"].Value);
+            int capture = match.Groups["capture"].Success ? int.Parse(match.Groups["capture"].Value) : 0;
 
             // The same track, compressed and not: the first found is taken
-            if(files.Any(f => f.track == track && f.head == head)) continue;
+            if(files.Any(f => f.track == track && f.head == head && f.capture == capture)) continue;
 
-            files.Add((track, head, file));
+            files.Add((track, head, capture, file));
         }
 
-        files.Sort(static (x, y) => x.track != y.track ? x.track.CompareTo(y.track) : x.head.CompareTo(y.head));
+        files.Sort(static (x, y) => x.track != y.track ? x.track.CompareTo(y.track) :
+                                    x.head  != y.head  ? x.head.CompareTo(y.head) : x.capture.CompareTo(y.capture));
+
+        // Further captures are read only with the first one of their track
+        files.RemoveAll(f => f.capture > 0 &&
+                             !files.Any(g => g.track == f.track && g.head == f.head && g.capture == 0));
 
         _imageInfo.CreationTime         = DateTime.MaxValue;
         _imageInfo.LastModificationTime = DateTime.MinValue;
 
-        foreach((int track, int head, string path) in files)
+        foreach((int track, int head, int capture, string path) in files)
         {
             // Through the filter its compression needs
             IFilter trackFilter = PluginRegister.Singleton.GetFilter(path);
 
             if(trackFilter is null) return ErrorNumber.InvalidArgument;
 
-            ErrorNumber processError = ProcessTrackFile(path, (uint)head, (ushort)track, trackFilter);
+            ErrorNumber processError = ProcessTrackFile(path, (uint)head, (ushort)track, (uint)capture, trackFilter);
 
             if(processError != ErrorNumber.NoError) return processError;
 
-            _tracks[(byte)(track * 2 + head)] = trackFilter;
+            if(capture == 0) _tracks[(byte)(track * 2 + head)] = trackFilter;
         }
 
         if(files.Count == 0) return ErrorNumber.InvalidArgument;
+
+        // The captures of each track are numbered from 0 in the order of their files
+        foreach(IGrouping<(uint head, ushort track), TrackCapture> group in
+                _trackCaptures.GroupBy(static c => (c.head, c.track)))
+        {
+            uint number = 0;
+
+            foreach(TrackCapture capture in group.OrderBy(static c => c.capture)) capture.capture = number++;
+        }
 
         StreamFiles = files.Select(static f => f.path).ToList();
 
@@ -155,9 +172,14 @@ public sealed partial class KryoFlux
         return ErrorNumber.NoError;
     }
 
-    ErrorNumber ProcessTrackFile(string trackfile, uint head, ushort track, IFilter trackFilter)
+    ErrorNumber ProcessTrackFile(string trackfile, uint head, ushort track, uint capture, IFilter trackFilter)
     {
-        AaruLogging.Debug(MODULE_NAME, "Processing track file: {0} (head {1}, track {2})", trackfile, head, track);
+        AaruLogging.Debug(MODULE_NAME,
+                          "Processing track file: {0} (head {1}, track {2}, capture {3})",
+                          trackfile,
+                          head,
+                          track,
+                          capture);
 
         Stream trackStream = trackFilter.GetDataForkStream();
         trackStream.Seek(0, SeekOrigin.Begin);
@@ -436,6 +458,7 @@ public sealed partial class KryoFlux
         {
             head       = head,
             track      = track,
+            capture    = capture,
             resolution = resolution,
             fluxPulses = fluxPulses.ToArray(),
             indexTicks = indexTicks
@@ -443,6 +466,10 @@ public sealed partial class KryoFlux
 
         return ErrorNumber.NoError;
     }
+
+    /// <summary>A capture of a track, <c>null</c> if the set has none</summary>
+    TrackCapture FindCapture(uint head, ushort track, uint captureIndex) =>
+        _trackCaptures?.Find(c => c.head == head && c.track == track && c.capture == captureIndex);
 
 #region IFluxImage Members
 
@@ -456,10 +483,8 @@ public sealed partial class KryoFlux
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // KryoFlux has one file per track/head, which results in exactly one capture
-        bool hasCapture = _trackCaptures.Any(c => c.head == head && c.track == track);
-
-        length = hasCapture ? 1u : 0u;
+        // One file per capture: the first one of each track and head, and those of the track read again
+        length = (uint)_trackCaptures.Count(c => c.head == head && c.track == track);
 
         return ErrorNumber.NoError;
     }
@@ -473,10 +498,7 @@ public sealed partial class KryoFlux
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // KryoFlux has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
@@ -494,10 +516,7 @@ public sealed partial class KryoFlux
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // KryoFlux has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
@@ -515,10 +534,7 @@ public sealed partial class KryoFlux
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // KryoFlux has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
@@ -537,9 +553,6 @@ public sealed partial class KryoFlux
 
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
-
-        // KryoFlux has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
 
         ErrorNumber error =
             ReadFluxResolution(head, track, subTrack, captureIndex, out indexResolution, out dataResolution);
@@ -564,10 +577,7 @@ public sealed partial class KryoFlux
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // KryoFlux has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
@@ -594,10 +604,7 @@ public sealed partial class KryoFlux
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // KryoFlux has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
@@ -654,31 +661,18 @@ public sealed partial class KryoFlux
 
         if(_trackCaptures is { Count: > 0 })
         {
-            // Group captures by head/track to assign capture indices
-            // Note: KryoFlux doesn't support subtracks, so subTrack is always 0
-            var grouped = _trackCaptures.GroupBy(c => new
-                                         {
-                                             c.head,
-                                             c.track
-                                         })
-                                        .ToList();
-
-            foreach(var group in grouped)
+            // KryoFlux streams have no sub-tracks
+            foreach(TrackCapture trackCapture in _trackCaptures)
             {
-                uint captureIndex = 0;
-
-                foreach(TrackCapture trackCapture in group)
+                captures.Add(new FluxCapture
                 {
-                    captures.Add(new FluxCapture
-                    {
-                        Head            = trackCapture.head,
-                        Track           = trackCapture.track,
-                        SubTrack        = 0, // KryoFlux doesn't support subtracks
-                        CaptureIndex    = captureIndex++,
-                        IndexResolution = trackCapture.resolution,
-                        DataResolution  = trackCapture.resolution
-                    });
-                }
+                    Head            = trackCapture.head,
+                    Track           = trackCapture.track,
+                    SubTrack        = 0,
+                    CaptureIndex    = trackCapture.capture,
+                    IndexResolution = trackCapture.resolution,
+                    DataResolution  = trackCapture.resolution
+                });
             }
         }
 
