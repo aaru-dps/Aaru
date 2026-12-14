@@ -7180,5 +7180,41 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("Dmk_track_0_head_1_has_an_invalid_table", resourceCulture);
             }
         }
+
+        internal static string Dmk_is_written_from_a_floppy_layout_only {
+            get {
+                return ResourceManager.GetString("Dmk_is_written_from_a_floppy_layout_only", resourceCulture);
+            }
+        }
+
+        internal static string Dmk_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("Dmk_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+
+        internal static string Dmk_sector_tag_before_its_sector {
+            get {
+                return ResourceManager.GetString("Dmk_sector_tag_before_its_sector", resourceCulture);
+            }
+        }
+
+        internal static string Dmk_track_too_long {
+            get {
+                return ResourceManager.GetString("Dmk_track_too_long", resourceCulture);
+            }
+        }
+
+        internal static string Dmk_track_0_head_1_has_more_than_64_sectors {
+            get {
+                return ResourceManager.GetString("Dmk_track_0_head_1_has_more_than_64_sectors", resourceCulture);
+            }
+        }
+
+        internal static string Dmk_cannot_store_0_sectors {
+            get {
+                return ResourceManager.GetString("Dmk_cannot_store_0_sectors", resourceCulture);
+            }
+        }
     }
 }

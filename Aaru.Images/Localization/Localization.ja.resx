@@ -3583,4 +3583,22 @@
     <data name="Dmk_track_0_head_1_has_an_invalid_table" xml:space="preserve">
     <value>ヘッド {1} のトラック {0} の ID アドレスマークの表が無効です</value>
   </data>
+    <data name="Dmk_is_written_from_a_floppy_layout_only" xml:space="preserve">
+    <value>DMK イメージはセクタ単位ではなく、フロッピーの物理レイアウトからトラック単位で書き込まれます</value>
+  </data>
+    <data name="Dmk_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>DMK イメージはトラック {0}、ヘッド {1}、サブトラック {2} を保存できません</value>
+  </data>
+    <data name="Dmk_sector_tag_before_its_sector" xml:space="preserve">
+    <value>セクタタグがそのセクタより前に書き込まれました</value>
+  </data>
+    <data name="Dmk_track_too_long" xml:space="preserve">
+    <value>トラックが DMK イメージには長すぎます</value>
+  </data>
+    <data name="Dmk_track_0_head_1_has_more_than_64_sectors" xml:space="preserve">
+    <value>ヘッド {1} のトラック {0} には DMK トラックが指せる 64 セクタを超えるセクタがあります</value>
+  </data>
+    <data name="Dmk_cannot_store_0_sectors" xml:space="preserve">
+    <value>DMK イメージは FM と MFM のセクタのみを保存します。{0} は保存できません</value>
+  </data>
 </root>

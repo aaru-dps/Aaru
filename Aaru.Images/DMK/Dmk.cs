@@ -44,7 +44,7 @@ namespace Aaru.Images;
 ///     of each track. Single and double density may share a track. The sectors are exposed with their physical layout;
 ///     the bytes are never offered as a bitstream, as the cells of the track cannot be told from them.
 /// </summary>
-public sealed partial class Dmk : IFloppyImage, ITwinSectorsImage, IVerifiableSectorsImage
+public sealed partial class Dmk : IWritableFloppyImage, ITwinSectorsImage, IVerifiableSectorsImage
 {
     const string              MODULE_NAME = "DMK plugin";
     ImageInfo                _imageInfo;

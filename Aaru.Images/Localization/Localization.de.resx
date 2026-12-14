@@ -3583,4 +3583,22 @@
     <data name="Dmk_track_0_head_1_has_an_invalid_table" xml:space="preserve">
     <value>Spur {0} von Kopf {1} hat eine ungültige Tabelle der ID-Adressmarken</value>
   </data>
+    <data name="Dmk_is_written_from_a_floppy_layout_only" xml:space="preserve">
+    <value>DMK-Abbilder werden Spur für Spur aus dem physischen Aufbau einer Diskette geschrieben, nicht Sektor für Sektor</value>
+  </data>
+    <data name="Dmk_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>DMK-Abbilder können Spur {0}, Kopf {1}, Unterspur {2} nicht speichern</value>
+  </data>
+    <data name="Dmk_sector_tag_before_its_sector" xml:space="preserve">
+    <value>Ein Sektor-Tag wurde vor seinem Sektor geschrieben</value>
+  </data>
+    <data name="Dmk_track_too_long" xml:space="preserve">
+    <value>Eine Spur ist zu lang für ein DMK-Abbild</value>
+  </data>
+    <data name="Dmk_track_0_head_1_has_more_than_64_sectors" xml:space="preserve">
+    <value>Spur {0} von Kopf {1} hat mehr als die 64 Sektoren, auf die eine DMK-Spur verweisen kann</value>
+  </data>
+    <data name="Dmk_cannot_store_0_sectors" xml:space="preserve">
+    <value>DMK-Abbilder speichern nur FM- und MFM-Sektoren, nicht {0}</value>
+  </data>
 </root>

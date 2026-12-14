@@ -3561,4 +3561,22 @@
     <data name="Dmk_track_0_head_1_has_an_invalid_table" xml:space="preserve">
     <value>La pista {0} de la cabeza {1} tiene una tabla de marcas de dirección de ID no válida</value>
   </data>
+    <data name="Dmk_is_written_from_a_floppy_layout_only" xml:space="preserve">
+    <value>Las imágenes DMK se escriben pista a pista a partir de la disposición física de un disquete, no sector a sector</value>
+  </data>
+    <data name="Dmk_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>Las imágenes DMK no pueden guardar la pista {0}, cabeza {1}, subpista {2}</value>
+  </data>
+    <data name="Dmk_sector_tag_before_its_sector" xml:space="preserve">
+    <value>Se escribió una etiqueta de sector antes que su sector</value>
+  </data>
+    <data name="Dmk_track_too_long" xml:space="preserve">
+    <value>Una pista es demasiado larga para una imagen DMK</value>
+  </data>
+    <data name="Dmk_track_0_head_1_has_more_than_64_sectors" xml:space="preserve">
+    <value>La pista {0} de la cabeza {1} tiene más de los 64 sectores a los que puede apuntar una pista DMK</value>
+  </data>
+    <data name="Dmk_cannot_store_0_sectors" xml:space="preserve">
+    <value>Las imágenes DMK solo guardan sectores FM y MFM, no {0}</value>
+  </data>
 </root>

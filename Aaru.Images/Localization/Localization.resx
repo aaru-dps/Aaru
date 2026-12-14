@@ -3583,4 +3583,22 @@
     <data name="Dmk_track_0_head_1_has_an_invalid_table" xml:space="preserve">
     <value>Track {0} of head {1} has an invalid table of ID address marks</value>
   </data>
+    <data name="Dmk_is_written_from_a_floppy_layout_only" xml:space="preserve">
+    <value>DMK images are written track by track from the physical layout of a floppy, not sector by sector</value>
+  </data>
+    <data name="Dmk_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>DMK images cannot store track {0}, head {1}, sub-track {2}</value>
+  </data>
+    <data name="Dmk_sector_tag_before_its_sector" xml:space="preserve">
+    <value>A sector tag was written before its sector</value>
+  </data>
+    <data name="Dmk_track_too_long" xml:space="preserve">
+    <value>A track is too long for a DMK image</value>
+  </data>
+    <data name="Dmk_track_0_head_1_has_more_than_64_sectors" xml:space="preserve">
+    <value>Track {0} of head {1} has more than the 64 sectors a DMK track can point to</value>
+  </data>
+    <data name="Dmk_cannot_store_0_sectors" xml:space="preserve">
+    <value>DMK images store FM and MFM sectors only, not {0}</value>
+  </data>
 </root>
