@@ -7128,8 +7128,8 @@ Möchten Sie fortfahren?</value>
     <data name="Dump_drive_help" xml:space="preserve">
         <value>Nur Diskettenabbild: Laufwerk der Platine, wie ein PC-Kabel sie nummeriert (0 oder 1). Standardmäßig das, in dem eine Diskette liegt.</value>
     </data>
-    <data name="Floppy_drive_0_holds_a_disk_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Laufwerk [teal]{0}[/] enthält eine Diskette: sie wird gesichert.[/]</value>
+    <data name="Floppy_dumping_disk_in_drive_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sichere die Diskette in Laufwerk [teal]{0}[/].[/]</value>
     </data>
     <data name="Floppy_no_drive_answers_WithMarkup" xml:space="preserve">
         <value>[red]Kein Laufwerk antwortet an der Platine: Prüfen Sie das Kabel und die Stromversorgung des Laufwerks.[/]</value>

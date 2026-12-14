@@ -7130,8 +7130,8 @@ Voulez-vous continuer ?</value>
     <data name="Dump_drive_help" xml:space="preserve">
         <value>Copie de disquettes uniquement : lecteur de la carte à copier, tel qu'un câble PC les numérote (0 ou 1). Par défaut, celui qui contient un disque.</value>
     </data>
-    <data name="Floppy_drive_0_holds_a_disk_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Le lecteur [teal]{0}[/] contient un disque : il est copié.[/]</value>
+    <data name="Floppy_dumping_disk_in_drive_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Copie du disque du lecteur [teal]{0}[/].[/]</value>
     </data>
     <data name="Floppy_no_drive_answers_WithMarkup" xml:space="preserve">
         <value>[red]Aucun lecteur ne répond sur la carte : vérifiez le câble et l'alimentation du lecteur.[/]</value>

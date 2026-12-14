@@ -939,7 +939,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         switch(withDisk.Length)
         {
             case 1:
-                AaruLogging.WriteLine(UI.Floppy_drive_0_holds_a_disk_WithMarkup, withDisk[0]);
+                AaruLogging.WriteLine(UI.Floppy_dumping_disk_in_drive_0_WithMarkup, withDisk[0]);
 
                 return withDisk[0];
             case 0:

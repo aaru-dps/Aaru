@@ -7043,8 +7043,8 @@ Probadores:
     <data name="Dump_drive_help" xml:space="preserve">
         <value>Solo volcado de disquetes: unidad de la placa a volcar, según las numera un cable de PC (0 o 1). Por defecto, la que tenga un disco.</value>
     </data>
-    <data name="Floppy_drive_0_holds_a_disk_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]La unidad [teal]{0}[/] tiene un disco: se vuelca.[/]</value>
+    <data name="Floppy_dumping_disk_in_drive_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Volcando el disco de la unidad [teal]{0}[/].[/]</value>
     </data>
     <data name="Floppy_no_drive_answers_WithMarkup" xml:space="preserve">
         <value>[red]Ninguna unidad responde en la placa: compruebe el cable y la alimentación de la unidad.[/]</value>

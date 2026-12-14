@@ -14094,9 +14094,9 @@ namespace Aaru.Localization {
             }
         }
         
-        public static string Floppy_drive_0_holds_a_disk_WithMarkup {
+        public static string Floppy_dumping_disk_in_drive_0_WithMarkup {
             get {
-                return ResourceManager.GetString("Floppy_drive_0_holds_a_disk_WithMarkup", resourceCulture);
+                return ResourceManager.GetString("Floppy_dumping_disk_in_drive_0_WithMarkup", resourceCulture);
             }
         }
         

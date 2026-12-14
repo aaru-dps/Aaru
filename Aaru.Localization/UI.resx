@@ -7130,8 +7130,8 @@ Do you want to continue?</value>
     <data name="Dump_drive_help" xml:space="preserve">
         <value>Floppy dumping only: drive of the board to dump, as a PC cable numbers them (0 or 1). By default, the one holding a disk.</value>
     </data>
-    <data name="Floppy_drive_0_holds_a_disk_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]Drive [teal]{0}[/] holds a disk: it is dumped.[/]</value>
+    <data name="Floppy_dumping_disk_in_drive_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Dumping the disk in drive [teal]{0}[/].[/]</value>
     </data>
     <data name="Floppy_no_drive_answers_WithMarkup" xml:space="preserve">
         <value>[red]No drive answers on the board: check the cable and the drive's power.[/]</value>

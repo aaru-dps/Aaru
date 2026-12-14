@@ -7120,8 +7120,8 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Dump_drive_help" xml:space="preserve">
         <value>フロッピーのダンプ専用: ダンプするボードのドライブ (PC ケーブルの番号で 0 または 1)。既定ではディスクが入っているドライブ。</value>
     </data>
-    <data name="Floppy_drive_0_holds_a_disk_WithMarkup" xml:space="preserve">
-        <value>[slateblue1]ドライブ [teal]{0}[/] にディスクがあります。これをダンプします。[/]</value>
+    <data name="Floppy_dumping_disk_in_drive_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ドライブ [teal]{0}[/] のディスクをダンプしています。[/]</value>
     </data>
     <data name="Floppy_no_drive_answers_WithMarkup" xml:space="preserve">
         <value>[red]ボードに応答するドライブがありません。ケーブルとドライブの電源を確認してください。[/]</value>
