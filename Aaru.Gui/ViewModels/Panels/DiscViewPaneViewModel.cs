@@ -164,6 +164,17 @@ public sealed partial class DiscViewPaneViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    ///     Tells which image the tracks clicked are opened from, and which of them it can show: the view itself is not
+    ///     changed
+    /// </summary>
+    /// <param name="image">The image</param>
+    public void SetImage(IBaseImage image)
+    {
+        _image    = image;
+        TrackData = new DiscViewTrackData(image);
+    }
+
     /// <summary>Shows a view: its caption and legend are made, and the layers that apply are chosen</summary>
     /// <param name="view">The view, <c>null</c> to show nothing</param>
     /// <param name="density">A view of the flux of the same image for the flux density layer, or <c>null</c></param>
