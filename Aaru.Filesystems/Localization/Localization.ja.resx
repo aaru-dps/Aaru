@@ -4223,4 +4223,10 @@
   <data name="Directory_has_no_BLOCKS_LEFT_entry" xml:space="preserve">
     <value>ディレクトリに BLOCKS LEFT エントリがありません。</value>
   </data>
+  <data name="HPUXIntegral_Name" xml:space="preserve">
+    <value>Integral PC の HP-UX ファイルシステム</value>
+  </data>
+  <data name="HPUXIntegral_Free_block_interleave_0" xml:space="preserve">
+    <value>空きブロックリストのインターリーブ: {0}</value>
+  </data>
 </root>

@@ -63,6 +63,18 @@ namespace Aaru.Filesystems {
             }
         }
 
+        internal static string HPUXIntegral_Name {
+            get {
+                return ResourceManager.GetString("HPUXIntegral_Name", resourceCulture);
+            }
+        }
+
+        internal static string HPUXIntegral_Free_block_interleave_0 {
+            get {
+                return ResourceManager.GetString("HPUXIntegral_Free_block_interleave_0", resourceCulture);
+            }
+        }
+
         internal static string HTFS_Name {
             get {
                 return ResourceManager.GetString("HTFS_Name", resourceCulture);

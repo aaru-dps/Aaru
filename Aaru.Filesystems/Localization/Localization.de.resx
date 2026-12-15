@@ -4223,4 +4223,10 @@
   <data name="Directory_has_no_BLOCKS_LEFT_entry" xml:space="preserve">
     <value>Das Verzeichnis hat keinen BLOCKS-LEFT-Eintrag.</value>
   </data>
+  <data name="HPUXIntegral_Name" xml:space="preserve">
+    <value>HP-UX-Dateisystem des Integral PC</value>
+  </data>
+  <data name="HPUXIntegral_Free_block_interleave_0" xml:space="preserve">
+    <value>Interleave der Liste freier Blöcke: {0}</value>
+  </data>
 </root>
