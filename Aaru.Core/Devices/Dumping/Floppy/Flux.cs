@@ -156,6 +156,14 @@ partial class Dump
         LoadFloppyResume();
         bool resuming = ResumingFloppy;
 
+        // A resume file whose image is not there, as a set of stream files whose writer was never closed, which writes
+        // them only then: the tracks it says were dumped are not in any image, and are read again
+        if(!resuming)
+        {
+            _floppyDumped.Clear();
+            _floppyFailedBefore.Clear();
+        }
+
         StartFloppyDecode();
 
         // What the disk is, before anything is written; a resumed dump reads it as it was read before
