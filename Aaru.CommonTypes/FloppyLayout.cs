@@ -662,8 +662,9 @@ public sealed class FloppyLayout
 
         for(int t = 0; t < _sorted.Length; t++)
         {
-            TrackEntry track = _sorted[t];
-            var        seen  = new Dictionary<ulong, uint>();
+            TrackEntry track     = _sorted[t];
+            var        seen      = new Dictionary<ulong, uint>();
+            int[]      positions = NoIdPositions(track);
 
             for(int slot = 0; slot < track.Sectors.Count; slot++)
             {
@@ -678,7 +679,7 @@ public sealed class FloppyLayout
                     info.AddressKind   = FloppyAddressKind.None;
                 }
                 // A physical sector holding logical sectors has no twins: another one with its address is loose
-                else if(CanonicalAddress(track.Info, info, out ulong address, out bool piece) &&
+                else if(CanonicalAddress(track.Info, info, positions[slot], out ulong address, out bool piece) &&
                         !(piece && seen.ContainsKey(address)))
                 {
                     seen.TryGetValue(address, out uint twin);
@@ -720,8 +721,9 @@ public sealed class FloppyLayout
 
             if(track.Sectors.Count == 0)
                 trackInfo.Flags |= FloppyTrackFlags.Unformatted;
-            else if(track.Sectors.All(s => s.Info.AddressKind == FloppyAddressKind.None ||
-                                           s.Info.TwinIndex == 0 && IsCanonical(trackInfo, s.Info)))
+            else if(track.Sectors.Select((s, slot) => (s, slot)).
+                           All(e => e.s.Info.AddressKind == FloppyAddressKind.None ||
+                                    e.s.Info.TwinIndex == 0 && IsCanonical(trackInfo, e.s.Info, positions[e.slot])))
                 trackInfo.Flags |= FloppyTrackFlags.Mapped;
 
             // Tracks are values: both the sorted array and the lookup keep the updated one
@@ -757,15 +759,55 @@ public sealed class FloppyLayout
         if(_completed) throw new InvalidOperationException("The floppy layout is already completed");
     }
 
-    bool CanonicalAddress(FloppyTrackInfo track, FloppySectorInfo sector, out ulong address, out bool piece)
+    /// <summary>
+    ///     Position of each sector of a track among its sectors with no ID field and a data field, the number a
+    ///     <see cref="FloppyMappingFlags.NoIdFields" /> mapping gives it; 0 for the others
+    /// </summary>
+    static int[] NoIdPositions(TrackEntry track)
+    {
+        int[] positions = new int[track.Sectors.Count];
+        var   next      = 0;
+
+        for(int slot = 0; slot < positions.Length; slot++)
+        {
+            if((track.Sectors[slot].Info.Flags & (FloppySectorFlags.NoIdField | FloppySectorFlags.NoDataField)) ==
+               FloppySectorFlags.NoIdField)
+                positions[slot] = next++;
+        }
+
+        return positions;
+    }
+
+    bool CanonicalAddress(FloppyTrackInfo track, FloppySectorInfo sector, int noIdPosition, out ulong address,
+                          out bool piece)
     {
         address = 0;
         piece   = false;
 
-        if(track.SubTrack != 0 || (sector.Flags & FloppySectorFlags.NoIdField) != 0) return false;
+        if(track.SubTrack != 0) return false;
+
+        bool noId = (sector.Flags & FloppySectorFlags.NoIdField) != 0;
 
         foreach(FloppyMapping mapping in _mappings)
         {
+            // A sector with no ID field is covered only by a NoIdFields mapping, numbered by its order on the track
+            if(noId != ((mapping.Flags & FloppyMappingFlags.NoIdFields) != 0)) continue;
+
+            if(noId)
+            {
+                if(noIdPosition > ushort.MaxValue - mapping.FirstSectorId) continue;
+
+                _skewTables.TryGetValue(mapping.SkewTable, out ushort[] noIdSkew);
+
+                if(!MappingAddress(mapping, noIdSkew, track.Head, track.Track,
+                                   (ushort)(mapping.FirstSectorId + noIdPosition), out ulong noIdRelative))
+                    continue;
+
+                address = mapping.Region == FloppyMappingRegion.Overflow ? UserSectors + noIdRelative : noIdRelative;
+
+                return true;
+            }
+
             // The ID's cylinder and head must be the physical ones, unless the mapping does not check them
             if((mapping.Flags & FloppyMappingFlags.AnyIdCylinder) == 0 &&
                sector.IdCylinder != MappingIdCylinder(mapping, track.Track, track.Head))
@@ -800,8 +842,8 @@ public sealed class FloppyLayout
         return false;
     }
 
-    bool IsCanonical(FloppyTrackInfo track, FloppySectorInfo sector) =>
-        CanonicalAddress(track, sector, out ulong address, out _) && address == sector.SectorAddress;
+    bool IsCanonical(FloppyTrackInfo track, FloppySectorInfo sector, int noIdPosition) =>
+        CanonicalAddress(track, sector, noIdPosition, out ulong address, out _) && address == sector.SectorAddress;
 
 #endregion
 
@@ -1075,8 +1117,14 @@ public sealed class FloppyLayout
             if((m.Flags & ~(FloppyMappingFlags.AnyIdCylinder | FloppyMappingFlags.AnyIdHead |
                             FloppyMappingFlags.DoubleStep    | FloppyMappingFlags.Pieces    |
                             FloppyMappingFlags.Stream        | FloppyMappingFlags.IdCylinderFromOne |
-                            FloppyMappingFlags.IdCylinderIsTrack)) !=
+                            FloppyMappingFlags.IdCylinderIsTrack | FloppyMappingFlags.NoIdFields)) !=
                0)
+                return false;
+
+            // The sectors of a NoIdFields mapping have no ID to check, nor pieces or a stream: it can only be double
+            // stepped
+            if((m.Flags & FloppyMappingFlags.NoIdFields) != 0 &&
+               (m.Flags & ~(FloppyMappingFlags.NoIdFields | FloppyMappingFlags.DoubleStep)) != 0)
                 return false;
 
             // A Stream mapping takes from each track's stream sector, one sector ID, at least a byte and at most all of

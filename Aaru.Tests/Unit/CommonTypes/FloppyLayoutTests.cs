@@ -398,6 +398,40 @@ public class FloppyLayoutTests
     }
 
     [Test]
+    public void MapsSectorsWithNoIdField()
+    {
+        // A NoIdFields mapping covers the sectors with no ID field, by their order on the track, and none with one
+        FloppyMapping mapping = Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 0, 1, 1, 2560, 5);
+        mapping.Flags = FloppyMappingFlags.NoIdFields;
+
+        var layout = new FloppyLayout();
+        layout.SetMappings([mapping]);
+        layout.AddSector(0, 9, 0, Sector(9, 0, 1, 5), Pattern(2560, 1));
+        layout.AddSector(0, 9, 0, Sector(9, 0, 1, 5, FloppySectorFlags.NoIdField), Pattern(2560, 2));
+        layout.AddSector(0, 9, 0, Sector(9, 0, 1, 5, FloppySectorFlags.NoIdField), Pattern(2560, 3));
+        layout.AddSector(0, 10, 0, Sector(10, 0, 1, 5, FloppySectorFlags.NoIdField), Pattern(2560, 4));
+        layout.Complete();
+
+        layout.UserSectors.Should().Be(80);
+        layout.GetFloppyTrackLayout(0, 9, 0, out FloppyTrackInfo info, out FloppySectorInfo[] sectors);
+        sectors[0].AddressKind.Should().Be(FloppyAddressKind.Overflow);
+        sectors[1].AddressKind.Should().Be(FloppyAddressKind.User);
+        sectors[1].SectorAddress.Should().Be(9);
+        sectors[2].AddressKind.Should().Be(FloppyAddressKind.Overflow);
+        info.Flags.Should().NotHaveFlag(FloppyTrackFlags.Mapped);
+
+        layout.GetFloppyTrackLayout(0, 10, 0, out info, out _);
+        info.Flags.Should().HaveFlag(FloppyTrackFlags.Mapped);
+
+        layout.ReadSector(10, false, out byte[] data, out _);
+        data.Should().Equal(Pattern(2560, 4));
+
+        // Its sectors have no ID to check
+        mapping.Flags |= FloppyMappingFlags.AnyIdHead;
+        FloppyLayout.ValidateMappings([mapping], out _, out _, out _).Should().BeFalse();
+    }
+
+    [Test]
     public void InfersLogicalTrackNumbers()
     {
         // An E-mu Emulator II disk: 80 cylinders of two heads, one 3584-byte sector a track, whose ID cylinder is the

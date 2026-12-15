@@ -221,7 +221,14 @@ public enum FloppyMappingFlags : byte
     ///     of it when double stepped (E-mu Emulator II and SP-1200 number their tracks so); one more with
     ///     <see cref="IdCylinderFromOne" />
     /// </summary>
-    IdCylinderIsTrack = 0x40
+    IdCylinderIsTrack = 0x40,
+    /// <summary>
+    ///     The mapping covers the sectors with no ID field of its tracks, and only them, numbered from its first sector ID
+    ///     by their order among the track's sectors with no ID field and a data field; their cylinder and head are the
+    ///     physical ones (Arburg disks have one block a track and no ID field). It can only be combined with
+    ///     <see cref="DoubleStep" />
+    /// </summary>
+    NoIdFields = 0x80
 }
 
 /// <summary>Kind of an entry of a floppy piece table</summary>
