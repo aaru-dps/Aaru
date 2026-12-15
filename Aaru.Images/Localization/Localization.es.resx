@@ -3732,4 +3732,19 @@
     <data name="HxCStream_could_not_write_0_1" xml:space="preserve">
     <value>No se pudo escribir {0}: {1}</value>
   </data>
+  <data name="A2R_could_not_scale_index_signals_to_data_resolution" xml:space="preserve">
+    <value>No se pudieron escalar los tiempos de la señal de índice a la resolución de la captura de flujo (resolución no válida o desbordamiento).</value>
+  </data>
+  <data name="A2R_cannot_index_align_without_index_signals" xml:space="preserve">
+    <value>No se puede escribir la captura A2R: no se proporcionaron señales de índice; el flujo alineado al índice requiere al menos un pulso de índice.</value>
+  </data>
+  <data name="A2R_index_alignment_trim_removed_entire_capture" xml:space="preserve">
+    <value>No se puede escribir la captura A2R: alinear el flujo al primer pulso de índice eliminaría todo el flujo (tiempos de índice y de flujo incoherentes).</value>
+  </data>
+  <data name="Cannot_write_a_Mode_2_sector_to_an_ISO_image" xml:space="preserve">
+    <value>No se puede escribir un sector Mode 2 en una imagen ISO.</value>
+  </data>
+  <data name="HxCStream_Name" xml:space="preserve">
+    <value>HxCStream</value>
+  </data>
 </root>
