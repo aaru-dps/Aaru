@@ -117,24 +117,13 @@ public static class Boards
     }
 
     /// <summary>A KryoFlux board as a row of the list, by what its firmware is</summary>
-    internal static DeviceInfo Row(Board board) => new()
-    {
-        Path   = board.Path,
-        Vendor = "KryoFlux",
-        Model = board.State switch
-                {
-                    BoardState.Maat                => Localization.KryoFlux_running_Maat,
-                    BoardState.BootRom             => Localization.KryoFlux_boot_ROM_firmware_not_loaded,
-                    BoardState.BootRomHeldByDriver => Localization.KryoFlux_boot_ROM_held_by_another_driver,
-                    _                              => Localization.KryoFlux_official_firmware_press_RESET
-                },
-        Serial = board.Serial,
-        Bus    = "USB",
+    internal static DeviceInfo Row(Board board) =>
+        FloppyBoardDescriptions.Row(board.Path, FloppyBoardDescriptions.KRYOFLUX_VENDOR,
+                                    FloppyBoardDescriptions.KryoFlux(board.State), board.Serial,
 
-        // Aaru talks to the boot ROM and to Ma'at; the official firmware must be reset first, and a boot ROM another
-        // driver holds given back to the serial driver
-        Supported = board.State is BoardState.BootRom or BoardState.Maat
-    };
+                                    // Aaru talks to the boot ROM and to Ma'at; the official firmware must be reset
+                                    // first, and a boot ROM another driver holds given back to the serial driver
+                                    board.State is BoardState.BootRom or BoardState.Maat);
 
     /// <summary>The board a path names, as the board's own path or a link to it</summary>
     /// <param name="path">Path given by the user</param>

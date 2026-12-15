@@ -132,14 +132,9 @@ public static class SuperCardProBoards
     /// </summary>
     internal static DeviceInfo Row(SuperCardProBoard board)
     {
-        DeviceInfo row = new()
-        {
-            Path   = board.Path,
-            Vendor = "SuperCard Pro",
-            Model  = Localization.SuperCard_Pro_not_answering,
-            Serial = board.Serial,
-            Bus    = "USB"
-        };
+        DeviceInfo row = FloppyBoardDescriptions.Row(board.Path, FloppyBoardDescriptions.SUPERCARD_PRO_VENDOR,
+                                                     FloppyBoardDescriptions.SuperCardProNotAnswering, board.Serial,
+                                                     false);
 
         if(Connection.Open(board.Path, out Connection connection) != ErrorNumber.NoError) return row;
 
@@ -159,8 +154,7 @@ public static class SuperCardProBoards
     /// <param name="firmware">Firmware version, as the board answers it</param>
     /// <returns>Such as "Hardware 1.0, firmware 1.3"</returns>
     public static string Describe(byte hardware, byte firmware) =>
-        string.Format(Localization.SuperCard_Pro_hardware_0_firmware_1, Protocol.Version(hardware),
-                      Protocol.Version(firmware));
+        FloppyBoardDescriptions.SuperCardPro(Protocol.Version(hardware), Protocol.Version(firmware));
 
     /// <summary>The board a path names, as the board's own path or a link to it</summary>
     /// <param name="path">Path given by the user</param>

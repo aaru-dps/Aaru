@@ -92,14 +92,9 @@ public static class GreaseweazleBoards
     /// </summary>
     internal static DeviceInfo Row(GreaseweazleBoard board)
     {
-        DeviceInfo row = new()
-        {
-            Path   = board.Path,
-            Vendor = "Greaseweazle",
-            Model  = Localization.Greaseweazle_not_answering,
-            Serial = board.Serial,
-            Bus    = "USB"
-        };
+        DeviceInfo row = FloppyBoardDescriptions.Row(board.Path, FloppyBoardDescriptions.GREASEWEAZLE_VENDOR,
+                                                     FloppyBoardDescriptions.GreaseweazleNotAnswering, board.Serial,
+                                                     false);
 
         if(Connection.Open(board.Path, out Connection connection) != ErrorNumber.NoError) return row;
 
@@ -117,22 +112,9 @@ public static class GreaseweazleBoards
     /// <summary>A Greaseweazle's model and firmware, as the list shows them</summary>
     /// <param name="info">Its firmware's information</param>
     /// <returns>Such as "F7 Lightning (firmware 1.6)"</returns>
-    public static string Describe(FirmwareInfo info)
-    {
-        string model = Models.Variant(info.HardwareModel, info.HardwareSubmodel) ??
-                       string.Format(Localization.Greaseweazle_unknown_model_0,
-                                     $"{info.HardwareModel}.{info.HardwareSubmodel}");
-
-        string version = $"{info.Major}.{info.Minor}";
-
-        if(info.IsMainFirmware == 0) return string.Format(Localization.Greaseweazle_0_bootloader_1, model, version);
-
-        return string.Format(Models.IsUsable(info)
-                                 ? Localization.Greaseweazle_0_firmware_1
-                                 : Localization.Greaseweazle_0_firmware_1_too_old,
-                             model,
-                             version);
-    }
+    public static string Describe(FirmwareInfo info) =>
+        FloppyBoardDescriptions.Greaseweazle(info.HardwareModel, info.HardwareSubmodel, $"{info.Major}.{info.Minor}",
+                                             info.IsMainFirmware == 0, Models.IsUsable(info));
 
     /// <summary>The board a path names, as the board's own path or a link to it</summary>
     /// <param name="path">Path given by the user</param>
