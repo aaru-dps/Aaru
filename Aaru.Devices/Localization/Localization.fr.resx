@@ -544,4 +544,10 @@
     <data name="Greaseweazle_not_answering" xml:space="preserve">
         <value>Impossible d'ouvrir ou ne répond pas</value>
     </data>
+    <data name="SuperCard_Pro_hardware_0_firmware_1" xml:space="preserve">
+        <value>Matériel {0}, firmware {1}</value>
+    </data>
+    <data name="SuperCard_Pro_not_answering" xml:space="preserve">
+        <value>Impossible d'ouvrir ou ne répond pas</value>
+    </data>
 </root>

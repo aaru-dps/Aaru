@@ -1075,5 +1075,17 @@ namespace Aaru.Devices {
                 return ResourceManager.GetString("Greaseweazle_not_answering", resourceCulture);
             }
         }
+        
+        internal static string SuperCard_Pro_hardware_0_firmware_1 {
+            get {
+                return ResourceManager.GetString("SuperCard_Pro_hardware_0_firmware_1", resourceCulture);
+            }
+        }
+        
+        internal static string SuperCard_Pro_not_answering {
+            get {
+                return ResourceManager.GetString("SuperCard_Pro_not_answering", resourceCulture);
+            }
+        }
     }
 }

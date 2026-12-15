@@ -544,4 +544,10 @@
     <data name="Greaseweazle_not_answering" xml:space="preserve">
         <value>開けないか、応答しません</value>
     </data>
+    <data name="SuperCard_Pro_hardware_0_firmware_1" xml:space="preserve">
+        <value>ハードウェア {0}、ファームウェア {1}</value>
+    </data>
+    <data name="SuperCard_Pro_not_answering" xml:space="preserve">
+        <value>開けないか、応答しません</value>
+    </data>
 </root>
