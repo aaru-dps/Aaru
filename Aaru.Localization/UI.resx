@@ -7277,4 +7277,10 @@ Do you want to continue?</value>
     <data name="Title_Hardware_version" xml:space="preserve">
         <value>Hardware version</value>
     </data>
+    <data name="Using_SuperCard_Pro_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Using a SuperCard Pro device.[/]</value>
+    </data>
+    <data name="Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Using SuperCard Pro hardware [pink1]{0}[/], firmware version [pink1]{1}[/].[/]</value>
+    </data>
 </root>

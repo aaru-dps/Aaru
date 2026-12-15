@@ -65,6 +65,10 @@ using Spectre.Console;
 using Spectre.Console.Cli;
 using Dump = Aaru.Core.Devices.Dumping.Dump;
 using File = System.IO.File;
+using SuperCardProBoard = Aaru.Devices.SuperCardPro.SuperCardProBoard;
+using SuperCardProBoards = Aaru.Devices.SuperCardPro.SuperCardProBoards;
+using SuperCardProConnection = Aaru.Devices.SuperCardPro.Connection;
+using SuperCardProProtocol = Aaru.Devices.SuperCardPro.Protocol;
 
 namespace Aaru.Commands.Media;
 
@@ -184,11 +188,15 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         foreach(KeyValuePair<string, string> parsedOption in parsedOptions)
             AaruLogging.Debug(MODULE_NAME, "{0} = {1}", parsedOption.Key, parsedOption.Value);
 
-        // A floppy disk through a KryoFlux board or a Greaseweazle has its own dumper
-        if(Boards.Find(settings.DevicePath) is { } board) return DumpFloppy(board, null, settings, parsedOptions);
+        // A floppy disk through a KryoFlux board, a Greaseweazle or a SuperCard Pro has its own dumper
+        if(Boards.Find(settings.DevicePath) is { } board)
+            return DumpFloppy(board, null, null, settings, parsedOptions);
 
         if(GreaseweazleBoards.Find(settings.DevicePath) is { } greaseweazle)
-            return DumpFloppy(null, greaseweazle, settings, parsedOptions);
+            return DumpFloppy(null, greaseweazle, null, settings, parsedOptions);
+
+        if(SuperCardProBoards.Find(settings.DevicePath) is { } superCardPro)
+            return DumpFloppy(null, null, superCardPro, settings, parsedOptions);
 
         Encoding encodingClass = null;
 
@@ -757,41 +765,63 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
     /// <summary>
     ///     Opens the board a floppy is dumped through: a KryoFlux board gets Ma'at, a Greaseweazle must run firmware
-    ///     Aaru can work with
+    ///     Aaru can work with, a SuperCard Pro is opened as it is
     /// </summary>
-    /// <param name="kryoFlux">The KryoFlux board, <c>null</c> for a Greaseweazle</param>
+    /// <param name="kryoFlux">The KryoFlux board, <c>null</c> for a Greaseweazle or a SuperCard Pro</param>
     /// <param name="greaseweazle">The Greaseweazle, when <paramref name="kryoFlux" /> is <c>null</c></param>
+    /// <param name="superCardPro">The SuperCard Pro, when the others are <c>null</c></param>
     /// <param name="path">Path of the board as opened: a KryoFlux board's changes when Ma'at is loaded</param>
-    /// <param name="connection">Connection to it, <c>null</c> on error</param>
+    /// <param name="board">Connection to it, <c>null</c> on error</param>
     /// <returns>Error number; the user has been told what went wrong</returns>
-    static ErrorNumber OpenFloppyBoard(Board?         kryoFlux, GreaseweazleBoard? greaseweazle, out string path,
-                                       out Connection connection)
+    static ErrorNumber OpenFloppyBoard(Board?             kryoFlux, GreaseweazleBoard? greaseweazle,
+                                       SuperCardProBoard? superCardPro, out string path, out IFloppyBoard board)
     {
-        path = null;
+        path  = null;
+        board = null;
 
-        if(kryoFlux is { } board)
+        if(kryoFlux is { } kryoFluxBoard)
         {
-            ErrorNumber loaded = KryoFluxBoardOpener.Open(board, ConsoleBoardUser.Instance, out Board running, out connection);
+            ErrorNumber loaded = KryoFluxBoardOpener.Open(kryoFluxBoard, ConsoleBoardUser.Instance, out Board running,
+                                                          out Connection maat);
 
-            path = running.Path;
+            path  = running.Path;
+            board = maat;
 
             return loaded;
         }
 
-        ErrorNumber errno = GreaseweazleBoardOpener.Open(greaseweazle.Value, ConsoleBoardUser.Instance, out connection,
-                                                     out FirmwareInfo firmware);
+        if(superCardPro is { } scp)
+        {
+            ErrorNumber opened = SuperCardProBoardOpener.Open(scp, ConsoleBoardUser.Instance,
+                                                              out SuperCardProConnection superCardProConnection,
+                                                              out byte hardware, out byte firmwareVersion);
+
+            if(opened != ErrorNumber.NoError) return opened;
+
+            AaruLogging.WriteLine(UI.Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup,
+                                  SuperCardProProtocol.Version(hardware),
+                                  SuperCardProProtocol.Version(firmwareVersion));
+
+            path  = scp.Path;
+            board = superCardProConnection;
+
+            return ErrorNumber.NoError;
+        }
+
+        ErrorNumber errno = GreaseweazleBoardOpener.Open(greaseweazle.Value, ConsoleBoardUser.Instance,
+                                                         out Connection connection, out FirmwareInfo firmware);
 
         if(errno != ErrorNumber.NoError) return errno;
 
         if(!GreaseweazleBoardOpener.IsUsable(firmware, ConsoleBoardUser.Instance))
         {
             connection.Dispose();
-            connection = null;
 
             return ErrorNumber.NotSupported;
         }
 
-        path = greaseweazle.Value.Path;
+        path  = greaseweazle.Value.Path;
+        board = connection;
 
         return ErrorNumber.NoError;
     }
@@ -821,18 +851,21 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
     /// <summary>
     ///     Dumps a floppy disk as flux through a KryoFlux board, which is given back to its boot ROM at the end, or
-    ///     through a Greaseweazle, which is left running its firmware; to an image that holds flux
+    ///     through a Greaseweazle, which is left running its firmware, or a SuperCard Pro; to an image that holds flux
     /// </summary>
-    /// <param name="kryoFlux">The KryoFlux board, <c>null</c> to dump through a Greaseweazle</param>
+    /// <param name="kryoFlux">The KryoFlux board, <c>null</c> to dump through another board</param>
     /// <param name="greaseweazle">The Greaseweazle, when <paramref name="kryoFlux" /> is <c>null</c></param>
+    /// <param name="superCardPro">The SuperCard Pro, when the others are <c>null</c></param>
     /// <param name="settings">What the user asked for</param>
     /// <param name="options">Options of the output image</param>
-    static int DumpFloppy(Board? kryoFlux, GreaseweazleBoard? greaseweazle, Settings settings,
-                          Dictionary<string, string> options)
+    static int DumpFloppy(Board?             kryoFlux, GreaseweazleBoard? greaseweazle, SuperCardProBoard? superCardPro,
+                          Settings           settings, Dictionary<string, string> options)
     {
         AaruLogging.WriteLine(kryoFlux is not null
                                   ? UI.Using_KryoFlux_device_WithMarkup
-                                  : UI.Using_Greaseweazle_device_WithMarkup);
+                                  : greaseweazle is not null
+                                      ? UI.Using_Greaseweazle_device_WithMarkup
+                                      : UI.Using_SuperCard_Pro_device_WithMarkup);
 
         if(settings.Drive is < -1 or > 1                ||
            settings.Heads is < 0 or > 2                 ||
@@ -920,12 +953,14 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
         if(resumed != ErrorNumber.NoError) return (int)resumed;
 
-        ErrorNumber opened = OpenFloppyBoard(kryoFlux, greaseweazle, out string boardPath, out Connection connection);
+        ErrorNumber opened = OpenFloppyBoard(kryoFlux, greaseweazle, superCardPro, out string boardPath,
+                                             out IFloppyBoard connection);
 
         if(opened != ErrorNumber.NoError) return (int)opened;
 
-        // A KryoFlux board runs Ma'at, loaded by Aaru; a Greaseweazle, its own firmware
-        if(connection.GetFirmwareInfo(out FirmwareInfo firmware) == ErrorNumber.NoError)
+        // A KryoFlux board runs Ma'at, loaded by Aaru; a Greaseweazle, its own firmware; a SuperCard Pro was told
+        if(connection is Connection greaseweazleProtocol &&
+           greaseweazleProtocol.GetFirmwareInfo(out FirmwareInfo firmware) == ErrorNumber.NoError)
         {
             AaruLogging.WriteLine(kryoFlux is not null
                                       ? UI.Using_Maat_firmware_version_0_WithMarkup
@@ -937,7 +972,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
         // Only a KryoFlux board runs Ma'at, loaded by Aaru, and is given back to its boot ROM; a Greaseweazle sent
         // there would be left in its bootloader
-        bool maat = kryoFlux is not null;
+        Connection maat = kryoFlux is not null ? connection as Connection : null;
 
         using(connection)
         {
@@ -950,7 +985,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
             if(drive < 0)
             {
-                if(maat) Maat.Release(connection);
+                if(maat is not null) Maat.Release(maat);
 
                 return (int)ErrorNumber.NoSuchDeviceOrAddress;
             }
@@ -1053,7 +1088,7 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
                         });
 
             // A KryoFlux board is left as it is found when plugged in, for other software and the next session
-            if(maat) Maat.Release(connection);
+            if(maat is not null) Maat.Release(maat);
 
             if(settings.Sound) Sound.PlayTaDa();
         }

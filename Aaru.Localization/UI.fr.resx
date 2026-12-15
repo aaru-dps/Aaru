@@ -7277,4 +7277,10 @@ Voulez-vous continuer ?</value>
     <data name="Title_Hardware_version" xml:space="preserve">
         <value>Version du matériel</value>
     </data>
+    <data name="Using_SuperCard_Pro_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Utilisation d'un périphérique SuperCard Pro.[/]</value>
+    </data>
+    <data name="Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Utilisation du matériel SuperCard Pro [pink1]{0}[/], micrologiciel version [pink1]{1}[/].[/]</value>
+    </data>
 </root>

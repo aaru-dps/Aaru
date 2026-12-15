@@ -7267,4 +7267,10 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Title_Hardware_version" xml:space="preserve">
         <value>ハードウェア バージョン</value>
     </data>
+    <data name="Using_SuperCard_Pro_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]SuperCard Pro デバイスを使用します。[/]</value>
+    </data>
+    <data name="Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]SuperCard Pro ハードウェア [pink1]{0}[/]、ファームウェア バージョン [pink1]{1}[/] を使用します。[/]</value>
+    </data>
 </root>

@@ -7196,4 +7196,10 @@ Probadores:
     <data name="Title_Hardware_version" xml:space="preserve">
         <value>Versión del hardware</value>
     </data>
+    <data name="Using_SuperCard_Pro_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Usando un dispositivo SuperCard Pro.[/]</value>
+    </data>
+    <data name="Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Usando el hardware SuperCard Pro [pink1]{0}[/], firmware versión [pink1]{1}[/].[/]</value>
+    </data>
 </root>

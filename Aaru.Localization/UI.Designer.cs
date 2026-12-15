@@ -14387,5 +14387,17 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Title_Hardware_version", resourceCulture);
             }
         }
+        
+        public static string Using_SuperCard_Pro_device_WithMarkup {
+            get {
+                return ResourceManager.GetString("Using_SuperCard_Pro_device_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup {
+            get {
+                return ResourceManager.GetString("Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup", resourceCulture);
+            }
+        }
     }
 }
