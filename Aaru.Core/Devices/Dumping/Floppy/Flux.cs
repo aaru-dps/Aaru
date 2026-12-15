@@ -626,7 +626,7 @@ partial class Dump
     /// <summary>Reads one head of the track the head is on, again while sectors are not read</summary>
     void ReadHead(IWritableFluxImage output, ushort track, byte head, ulong resolution)
     {
-        _board.Do(Command.Head, [head], out _);
+        _board.Head(head, out _);
 
         ReadStarting(1, _floppy.Revolutions);
 
@@ -895,7 +895,7 @@ partial class Dump
 
         _board.SetPin(Pins.DENSITY, densityHigh, out _);
         _board.Seek((byte)track, out _);
-        _board.Do(Command.Head, [head], out _);
+        _board.Head(head, out _);
 
         string line = densityHigh ? Localization.Core.Density_high : Localization.Core.Density_low;
 
@@ -1025,7 +1025,7 @@ partial class Dump
 
         _board.Seek((byte)away, out _);
         _board.Seek((byte)track, out _);
-        _board.Do(Command.Head, [head], out _);
+        _board.Head(head, out _);
     }
 
     /// <summary>
@@ -1086,7 +1086,7 @@ partial class Dump
                 if(attempt < _floppy.Tries && _board.Resynchronise() == ErrorNumber.NoError &&
                    _board.Seek((byte)track, out Ack seek) == ErrorNumber.NoError && seek == Ack.Okay)
                 {
-                    _board.Do(Command.Head, [head], out _);
+                    _board.Head(head, out _);
 
                     string again = Localization.Core.Error_0_reading_track_1_of_head_2_reading_again_WithMarkup;
 

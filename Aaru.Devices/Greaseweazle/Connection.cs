@@ -252,6 +252,12 @@ public sealed class Connection : IDisposable
     public ErrorNumber Seek(byte cylinder, out Ack ack) =>
         Send(Command.Seek, cylinder <= sbyte.MaxValue ? [cylinder] : [cylinder, 0], 0, SEEK_TIMEOUT, out ack, out _);
 
+    /// <summary>Selects the head of the selected drive that is read</summary>
+    /// <param name="head">Head, 0 or 1</param>
+    /// <param name="ack">The answer</param>
+    /// <returns>Error number of the transfer</returns>
+    public ErrorNumber Head(byte head, out Ack ack) => Do(Command.Head, [head], out ack);
+
     /// <summary>Drives a pin of the floppy cable: only the outputs the firmware allows, never a write line</summary>
     /// <param name="pin">Pin, as the cable numbers it</param>
     /// <param name="high">Whether to drive it high</param>

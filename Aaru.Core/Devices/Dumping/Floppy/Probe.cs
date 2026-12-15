@@ -397,7 +397,7 @@ partial class Dump
         cylinders = [];
 
         if(_board.Seek((byte)track, out Ack seek) != ErrorNumber.NoError || seek != Ack.Okay) return null;
-        _board.Do(Command.Head, [head], out _);
+        _board.Head(head, out _);
 
         // Overflows are retried: the probe needs the index pulses
         for(int attempt = 0; attempt < _floppy.Tries; attempt++)
