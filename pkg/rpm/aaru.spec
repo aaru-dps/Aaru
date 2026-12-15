@@ -145,6 +145,9 @@ install -D -m 0644 pkg/udev/70-aaru-maat.rules \
     %{buildroot}%{_prefix}/lib/udev/rules.d/70-aaru-maat.rules
 install -D -m 0644 pkg/udev/70-aaru-kryoflux-bootrom.rules \
     %{buildroot}%{_prefix}/lib/udev/rules.d/70-aaru-kryoflux-bootrom.rules
+# Install udev rules for SuperCard Pro boards
+install -D -m 0644 pkg/udev/70-aaru-supercardpro.rules \
+    %{buildroot}%{_prefix}/lib/udev/rules.d/70-aaru-supercardpro.rules
 
 # Create symlink in /usr/bin
 install -d %{buildroot}%{_bindir}
@@ -154,7 +157,7 @@ ln -sf /opt/Aaru/aaru %{buildroot}%{_bindir}/aaru
 # Update icon cache
 touch --no-create %{_datadir}/icons/hicolor &>/dev/null || :
 
-# Apply the udev rules to KryoFlux boards already plugged in
+# Apply the udev rules to KryoFlux and SuperCard Pro boards already plugged in
 udevadm control --reload-rules &>/dev/null || :
 udevadm trigger --subsystem-match=usb --subsystem-match=tty --action=add &>/dev/null || :
 
@@ -198,6 +201,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/icons/hicolor/512x512/apps/aaru.png
 %{_prefix}/lib/udev/rules.d/70-aaru-maat.rules
 %{_prefix}/lib/udev/rules.d/70-aaru-kryoflux-bootrom.rules
+%{_prefix}/lib/udev/rules.d/70-aaru-supercardpro.rules
 
 %changelog
 * Thu Dec 03 2026 Natalia Portillo <claunia@claunia.com> - 6.0.0~beta.4-1

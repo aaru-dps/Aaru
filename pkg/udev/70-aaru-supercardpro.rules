@@ -1,0 +1,6 @@
+# Lets the user at the computer, and members of the "floppy" group, use a SuperCard Pro: an FTDI FT240X (USB ID
+# 0403:6015) whose product string is "SuperCard Pro", as other devices use the same chip. The USB device and the serial
+# port the ftdi_sio driver makes of it, which otherwise only root and the "uucp" or "dialout" group can open. Numbered
+# before 73-seat-late.rules, which turns the "uaccess" tag into the user's access.
+SUBSYSTEM=="usb", ATTR{idVendor}=="0403", ATTR{idProduct}=="6015", ATTR{product}=="SuperCard Pro", MODE="0660", GROUP="floppy", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", ATTRS{product}=="SuperCard Pro", MODE="0660", GROUP="floppy", TAG+="uaccess"

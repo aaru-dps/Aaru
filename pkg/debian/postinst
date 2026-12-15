@@ -18,7 +18,7 @@ case "$1" in
             update-desktop-database -q || true
         fi
 
-        # Apply the udev rules to KryoFlux boards already plugged in
+        # Apply the udev rules to KryoFlux and SuperCard Pro boards already plugged in
         if which udevadm >/dev/null 2>&1; then
             udevadm control --reload-rules || true
             udevadm trigger --subsystem-match=usb --subsystem-match=tty --action=add || true
