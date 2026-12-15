@@ -40,5 +40,11 @@ public class MFI : FluxDecodeTest
     public override string DataFolder => Path.Combine(Consts.TestFilesRoot, "Media image formats", "MAME", "mfi");
 
     /// <inheritdoc />
+    /// <remarks>
+    ///     The sector image of Dive Bomber lacks the extra sector its copy protection track holds
+    /// </remarks>
+    public override IEnumerable<string> InexactReferences => ["md2dd_pc_dive_bomber.mfi.lz"];
+
+    /// <inheritdoc />
     public override IEnumerable<string> Images() => Find("*.mfi.lz");
 }

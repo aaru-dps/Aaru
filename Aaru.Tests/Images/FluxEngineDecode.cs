@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -38,6 +38,13 @@ public class FluxEngineDecode : FluxDecodeTest
 {
     /// <inheritdoc />
     public override string DataFolder => Path.Combine(Consts.TestFilesRoot, "Media image formats", "FluxEngine");
+
+    /// <inheritdoc />
+    /// <remarks>
+    ///     The sector image of the Victor 9000 MS-DOS 1.25 disk holds a damaged copy of sector 14 of track 38: from
+    ///     byte 141 on, bytes the flux reads as x86 code, its checksum passing on more than one revolution
+    /// </remarks>
+    public override IEnumerable<string> InexactReferences => ["md1dd_gcr_victor9k_msdos_hd_125.flux.lz"];
 
     /// <inheritdoc />
     public override IEnumerable<string> Images() => Find("*.flux.lz");
