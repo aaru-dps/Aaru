@@ -66,6 +66,9 @@ public sealed partial class Connection : IFloppyBoard
     /// <summary>Longest quiet on the port that tells an interrupted answer has ended, in milliseconds</summary>
     const int QUIET = 250;
 
+    /// <summary>Recalibrations tried again when track 0 is not found: enough for a head at cylinder 255</summary>
+    const int RECALIBRATIONS = 4;
+
     /// <summary>Most bytes read after an interrupted answer before giving up on it ending</summary>
     const int MAX_DISCARDED = Protocol.RAM_SIZE * 2;
 
@@ -427,12 +430,22 @@ public sealed partial class Connection : IFloppyBoard
         return errno;
     }
 
-    /// <summary>Recalibrates for cylinder 0, steps to any other</summary>
+    /// <summary>
+    ///     Recalibrates for cylinder 0, steps to any other. The board gives up recalibrating after fewer steps than a
+    ///     head can be away, as one left at cylinder 255 by direct access to a Gotek, and answers that track 0 was not
+    ///     found: it is asked again, each time stepping the head further out.
+    /// </summary>
     ErrorNumber SendSeek(byte cylinder, out Response response)
     {
-        return cylinder == 0
-                   ? Send(Command.Seek0,  [],         SEEK_TIMEOUT, out response)
-                   : Send(Command.StepTo, [cylinder], SEEK_TIMEOUT, out response);
+        if(cylinder != 0) return Send(Command.StepTo, [cylinder], SEEK_TIMEOUT, out response);
+
+        ErrorNumber errno = Send(Command.Seek0, [], SEEK_TIMEOUT, out response);
+
+        for(int again = 0; again < RECALIBRATIONS && errno == ErrorNumber.NoError && response == Response.NoTrack0;
+            again++)
+            errno = Send(Command.Seek0, [], SEEK_TIMEOUT, out response);
+
+        return errno;
     }
 
     /// <inheritdoc />
