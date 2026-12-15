@@ -65,6 +65,10 @@ using MsBox.Avalonia;
 using MsBox.Avalonia.Enums;
 using Spectre.Console;
 using Dump = Aaru.Core.Devices.Dumping.Dump;
+using SuperCardProBoard = Aaru.Devices.SuperCardPro.SuperCardProBoard;
+using SuperCardProBoards = Aaru.Devices.SuperCardPro.SuperCardProBoards;
+using SuperCardProConnection = Aaru.Devices.SuperCardPro.Connection;
+using SuperCardProProtocol = Aaru.Devices.SuperCardPro.Protocol;
 
 namespace Aaru.Gui.ViewModels.Windows;
 
@@ -503,10 +507,13 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
 
         if(resumed != ErrorNumber.NoError) return;
 
-        Board?            kryoFlux     = Boards.Find(_devicePath);
+        Board?             kryoFlux     = Boards.Find(_devicePath);
         GreaseweazleBoard? greaseweazle = kryoFlux is null ? GreaseweazleBoards.Find(_devicePath) : null;
 
-        if(kryoFlux is null && greaseweazle is null)
+        SuperCardProBoard? superCardPro =
+            kryoFlux is null && greaseweazle is null ? SuperCardProBoards.Find(_devicePath) : null;
+
+        if(kryoFlux is null && greaseweazle is null && superCardPro is null)
         {
             user.Error(GUIFloppyDump.Message_Board_not_found);
 
@@ -515,39 +522,61 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
 
         AppendLog(kryoFlux is not null
                       ? UI.Using_KryoFlux_device_WithMarkup
-                      : UI.Using_Greaseweazle_device_WithMarkup);
+                      : greaseweazle is not null
+                          ? UI.Using_Greaseweazle_device_WithMarkup
+                          : UI.Using_SuperCard_Pro_device_WithMarkup);
 
         SetBusy(GUIFloppyDump.Message_Opening_board);
 
-        string      boardPath  = null;
-        Connection  connection = null;
-        ErrorNumber opened;
+        string       boardPath  = null;
+        IFloppyBoard connection = null;
+        ErrorNumber  opened;
 
         if(kryoFlux is { } board)
         {
-            opened    = KryoFluxBoardOpener.Open(board, user, out Board running, out connection);
-            boardPath = running.Path;
+            opened     = KryoFluxBoardOpener.Open(board, user, out Board running, out Connection maatConnection);
+            boardPath  = running.Path;
+            connection = maatConnection;
         }
-        else
+        else if(greaseweazle is { } greaseweazleBoard)
         {
-            opened = GreaseweazleBoardOpener.Open(greaseweazle.Value, user, out connection, out FirmwareInfo firmware);
+            opened = GreaseweazleBoardOpener.Open(greaseweazleBoard, user, out Connection greaseweazleConnection,
+                                                  out FirmwareInfo firmware);
 
             if(opened == ErrorNumber.NoError && !GreaseweazleBoardOpener.IsUsable(firmware, user))
             {
-                connection.Dispose();
-                connection = null;
-                opened     = ErrorNumber.NotSupported;
+                greaseweazleConnection.Dispose();
+                greaseweazleConnection = null;
+                opened                 = ErrorNumber.NotSupported;
             }
 
-            boardPath = greaseweazle.Value.Path;
+            boardPath  = greaseweazleBoard.Path;
+            connection = greaseweazleConnection;
+        }
+        else
+        {
+            opened = SuperCardProBoardOpener.Open(superCardPro.Value, user,
+                                                  out SuperCardProConnection superCardProConnection,
+                                                  out byte hardware, out byte firmware);
+
+            if(opened == ErrorNumber.NoError)
+            {
+                AppendLog(string.Format(UI.Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup,
+                                        SuperCardProProtocol.Version(hardware),
+                                        SuperCardProProtocol.Version(firmware)));
+            }
+
+            boardPath  = superCardPro.Value.Path;
+            connection = superCardProConnection;
         }
 
         SetBusy(null);
 
         if(opened != ErrorNumber.NoError) return;
 
-        // A KryoFlux board runs Ma'at, loaded by Aaru; a Greaseweazle, its own firmware
-        if(connection.GetFirmwareInfo(out FirmwareInfo version) == ErrorNumber.NoError)
+        // A KryoFlux board runs Ma'at, loaded by Aaru; a Greaseweazle, its own firmware; a SuperCard Pro was told
+        if(connection is Connection greaseweazleProtocol &&
+           greaseweazleProtocol.GetFirmwareInfo(out FirmwareInfo version) == ErrorNumber.NoError)
         {
             AppendLog(string.Format(kryoFlux is not null
                                         ? UI.Using_Maat_firmware_version_0_WithMarkup
@@ -558,7 +587,7 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
         AppendLog(string.Format(UI.Output_image_format_0, plugin.Name));
 
         // Only a KryoFlux board runs Ma'at, loaded by Aaru, and is given back to its boot ROM
-        bool maat = kryoFlux is not null;
+        Connection maat = kryoFlux is not null ? connection as Connection : null;
 
         using(connection)
         {
@@ -571,7 +600,7 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
 
             if(drive < 0)
             {
-                if(maat) Maat.Release(connection);
+                if(maat is not null) Maat.Release(maat);
 
                 return;
             }
@@ -616,7 +645,7 @@ public sealed partial class FloppyDumpViewModel : ViewModelBase
             dumper.Start();
 
             // A KryoFlux board is left as it is found when plugged in, for other software and the next session
-            if(maat) Maat.Release(connection);
+            if(maat is not null) Maat.Release(maat);
 
             if(settings.Sound) Sound.PlayTaDa();
         }

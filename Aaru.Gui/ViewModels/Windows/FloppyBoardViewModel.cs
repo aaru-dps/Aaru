@@ -56,6 +56,10 @@ using MsBox.Avalonia.Enums;
 using Spectre.Console;
 using DriveProber = Aaru.Core.Devices.KryoFlux.Drives;
 using GreaseweazleModels = Aaru.Devices.Greaseweazle.Models;
+using SuperCardProBoard = Aaru.Devices.SuperCardPro.SuperCardProBoard;
+using SuperCardProBoards = Aaru.Devices.SuperCardPro.SuperCardProBoards;
+using SuperCardProConnection = Aaru.Devices.SuperCardPro.Connection;
+using SuperCardProProtocol = Aaru.Devices.SuperCardPro.Protocol;
 
 namespace Aaru.Gui.ViewModels.Windows;
 
@@ -147,6 +151,8 @@ public sealed partial class FloppyBoardViewModel : ViewModelBase
                 LoadKryoFlux(kryoFlux, user);
             else if(GreaseweazleBoards.Find(_devicePath) is { } greaseweazle)
                 LoadGreaseweazle(greaseweazle, user);
+            else if(SuperCardProBoards.Find(_devicePath) is { } superCardPro)
+                LoadSuperCardPro(superCardPro, user);
             else
                 user.Error(GUIFloppyDump.Message_Board_not_found);
         }
@@ -268,6 +274,37 @@ public sealed partial class FloppyBoardViewModel : ViewModelBase
             if(!GreaseweazleBoardOpener.IsUsable(firmware, user)) return;
 
             ShowDrives(connection, firmware.SampleFrequency);
+        }
+
+        Dispatcher.UIThread.Post(() => CanDump = true);
+    }
+
+    void LoadSuperCardPro(SuperCardProBoard board, AvaloniaBoardUser user)
+    {
+        SetBusy(GUIFloppyDump.Message_Opening_board);
+
+        ErrorNumber errno = SuperCardProBoardOpener.Open(board, user, out SuperCardProConnection connection,
+                                                         out byte hardware, out byte firmware);
+
+        if(errno != ErrorNumber.NoError) return;
+
+        using(connection)
+        {
+            List<FloppyBoardInfoRow> rows =
+            [
+                new(Plain(UI.Title_Path), board.Path),
+                new(Plain(UI.Title_USB_port), board.UsbPort),
+                new(Plain(UI.Title_Serial_number), board.Serial),
+                new(Plain(UI.Title_Hardware_version), SuperCardProProtocol.Version(hardware)),
+                new(Plain(UI.Title_Firmware), SuperCardProProtocol.Version(firmware)),
+                new(Plain(UI.Title_Sample_clock), $"{SuperCardProProtocol.SAMPLE_FREQUENCY / 1e6:F6} MHz"),
+                new(Plain(UI.Title_Flux_buffer), $"{SuperCardProProtocol.RAM_SIZE / 1024} KiB"),
+                new(Plain(UI.Title_Floppy_bus), UI.Floppy_bus_IBM_PC_drives_0_and_1),
+                new(Plain(UI.Title_Packed_flux_encoding), UI.Not_supported)
+            ];
+
+            Publish(UI.Title_SuperCard_Pro_board, rows);
+            ShowDrives(connection, SuperCardProProtocol.SAMPLE_FREQUENCY);
         }
 
         Dispatcher.UIThread.Post(() => CanDump = true);
