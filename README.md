@@ -130,6 +130,7 @@ Flux formats we can read
 ========================
 
 * A2R Disk Image 2.x
+* bbc-fdc Raw Flux Image (RFI)
 * Catweasel flux file (CWF)
 * Catweasel raw captures (cw2dmk dumps)
 * DiscFerret (DFI)
