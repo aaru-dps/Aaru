@@ -418,5 +418,5 @@ Supported filters
 
 License
 =======
-Aaru is licensed under the GNU General Public License v2 license. Some components may be licensed under different
+Aaru is licensed under the GNU General Public License v3 license. Some components may be licensed under different
 licenses; see their respective documentation for details.
