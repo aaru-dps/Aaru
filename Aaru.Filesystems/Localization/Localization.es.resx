@@ -4169,4 +4169,31 @@
   <data name="NSS_Pool_has_64_bit_block_numbers" xml:space="preserve">
     <value>El pool tiene números de bloque de 64 bits</value>
   </data>
+  <data name="GDFX_Name" xml:space="preserve">
+    <value>Sistema de archivos de DVD de Xbox</value>
+  </data>
+  <data name="Xbox_DVD_File_System" xml:space="preserve">
+    <value>Sistema de archivos de DVD de Xbox</value>
+  </data>
+  <data name="Disc_type_0" xml:space="preserve">
+    <value>Tipo de disco: {0}</value>
+  </data>
+  <data name="Root_directory_sector_0" xml:space="preserve">
+    <value>Sector del directorio raíz: {0}</value>
+  </data>
+  <data name="Rebuilt_XISO" xml:space="preserve">
+    <value>XISO reconstruida</value>
+  </data>
+  <data name="XGD1" xml:space="preserve">
+    <value>XGD1</value>
+  </data>
+  <data name="XGD2" xml:space="preserve">
+    <value>XGD2</value>
+  </data>
+  <data name="XGD3" xml:space="preserve">
+    <value>XGD3</value>
+  </data>
+  <data name="Standard_Xbox_image" xml:space="preserve">
+    <value>Imagen estándar de Xbox</value>
+  </data>
 </root>
