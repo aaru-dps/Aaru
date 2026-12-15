@@ -701,8 +701,11 @@ partial class Dump
         return false;
     }
 
-    /// <summary>Sectors the tracks before on each head held, read right or not: what a track may lack</summary>
-    readonly Dictionary<byte, int> _fieldsBefore = [];
+    /// <summary>
+    ///     Sectors the tracks before on each head held, read right or not, and the bytes they hold: what a track may
+    ///     lack
+    /// </summary>
+    readonly Dictionary<byte, (int sectors, long bytes)> _fieldsBefore = [];
 
     /// <summary>
     ///     Reads a track again while sectors of it are not read right, or it lacks sectors the track before on its head
@@ -728,10 +731,11 @@ partial class Dump
             UpdateStatus?.Invoke(string.Format(missed, track, head, estimated));
         }
 
-        (int missing, int seen, bool recorded, int[] cylinders, TrackRecoveryResult judged) = Judge(revolutions);
+        (int missing, int seen, long seenBytes, bool recorded, int[] cylinders, TrackRecoveryResult judged) =
+            Judge(revolutions);
 
-        int fieldsBefore = _fieldsBefore.GetValueOrDefault(head);
-        int lacking      = Lacking(fieldsBefore, seen, recorded);
+        (int sectors, long bytes) fieldsBefore = _fieldsBefore.GetValueOrDefault(head);
+        int                       lacking      = Lacking(fieldsBefore, seen, seenBytes, recorded);
         int unread       = missing + lacking;
         int tries        = _floppy.Retries ?? _floppy.MaxRetries;
         int fruitless    = 0;
@@ -765,9 +769,9 @@ partial class Dump
             captures.Add((index, data));
             revolutions.AddRange(Revolutions(resolution, index, data));
 
-            (missing, seen, recorded, cylinders, judged) = Judge(revolutions);
+            (missing, seen, seenBytes, recorded, cylinders, judged) = Judge(revolutions);
 
-            int now = missing + Lacking(fieldsBefore, seen, recorded);
+            int now = missing + Lacking(fieldsBefore, seen, seenBytes, recorded);
 
             fruitless = now < unread ? 0 : fruitless + 1;
             unread    = now;
@@ -783,7 +787,7 @@ partial class Dump
                                      : string.Format(notRead, track, head, unread, tried));
         }
 
-        if(seen > 0) _fieldsBefore[head] = seen;
+        if(seen > 0) _fieldsBefore[head] = (seen, seenBytes);
 
         Measure(head, track, captures.Count, judged);
 
@@ -872,8 +876,8 @@ partial class Dump
 
         foreach((byte[] index, byte[] data) in captures) revolutions.AddRange(Revolutions(resolution, index, data));
 
-        (int missing, int seen, bool recorded, _, _) = Judge(revolutions);
-        int unread = missing + Lacking(_fieldsBefore.GetValueOrDefault(head), seen, recorded);
+        (int missing, int seen, long seenBytes, bool recorded, _, _) = Judge(revolutions);
+        int unread = missing + Lacking(_fieldsBefore.GetValueOrDefault(head), seen, seenBytes, recorded);
 
         if(_floppy.Density != FloppyDensityLine.Auto) return (unread, seen);
 
@@ -920,10 +924,10 @@ partial class Dump
         revolutions.AddRange(Revolutions(resolution, again, againData));
 
         TrackRecoveryResult judged;
-        (missing, seen, recorded, _, judged) = Judge(revolutions);
+        (missing, seen, seenBytes, recorded, _, judged) = Judge(revolutions);
         Measure(head, track, captures.Count, judged);
 
-        return (missing + Lacking(_fieldsBefore.GetValueOrDefault(head), seen, recorded), seen);
+        return (missing + Lacking(_fieldsBefore.GetValueOrDefault(head), seen, seenBytes, recorded), seen);
     }
 
     /// <summary>
@@ -957,10 +961,25 @@ partial class Dump
 
     /// <summary>
     ///     Sectors a track lacks of those the track before on its head had: none if nothing is recorded on it, or no
-    ///     sector at all is, as an unformatted track or one of another format, which no read again makes better
+    ///     sector at all is, as an unformatted track or one of another format, which no read again makes better; and
+    ///     none if its sectors hold as many bytes as those before, as XDF's few big sectors after a track of many small
+    ///     ones
     /// </summary>
-    static int Lacking(int before, int seen, bool recorded) =>
-        recorded && seen > 0 ? Math.Max(0, before - seen) : 0;
+    /// <param name="before">Sectors the track before on the head held, and their bytes</param>
+    /// <param name="seen">Sectors seen on this track</param>
+    /// <param name="seenBytes">Bytes the sectors seen on this track hold</param>
+    /// <param name="recorded">If anything is recorded on the track</param>
+    /// <returns>Sectors the track lacks</returns>
+    internal static int Lacking((int sectors, long bytes) before, int seen, long seenBytes, bool recorded) =>
+        recorded && seen > 0 && seenBytes < before.bytes ? Math.Max(0, before.sectors - seen) : 0;
+
+    /// <summary>Bytes the sectors of some field addresses, cylinder/head/sector/size code, hold</summary>
+    /// <param name="addresses">The addresses</param>
+    /// <returns>Their bytes</returns>
+    internal static long Bytes(IEnumerable<string> addresses) =>
+        addresses.Sum(static a => int.TryParse(a[(a.LastIndexOf('/') + 1)..], out int code)
+                                      ? 128L << Math.Clamp(code, 0, 8)
+                                      : 0L);
 
     /// <summary>The revolutions of a capture</summary>
     static List<Revolution> Revolutions(ulong resolution, byte[] index, byte[] data) =>
@@ -971,8 +990,8 @@ partial class Dump
     ///     data did not, weak ones aside; sectors seen; whether anything is recorded on it; and the cylinders its IDs
     ///     say
     /// </summary>
-    static (int missing, int seen, bool recorded, int[] cylinders, TrackRecoveryResult result) Judge(
-        List<Revolution> revolutions)
+    static (int missing, int seen, long seenBytes, bool recorded, int[] cylinders, TrackRecoveryResult result)
+        Judge(List<Revolution> revolutions)
     {
         TrackRecoveryResult result = TrackRecovery.Recover(revolutions,
                                                            FloppyDecoders.All(),
@@ -992,12 +1011,14 @@ partial class Dump
                             .Distinct()
                             .Count();
 
-        int seen = result.Fields.Keys.Concat(result.Failed)
-                         .Concat(result.Overwritten)
-                         .Concat(result.Weak.Keys)
-                         .Select(Address)
-                         .Distinct()
-                         .Count();
+        string[] addresses = result.Fields.Keys.Concat(result.Failed)
+                                   .Concat(result.Overwritten)
+                                   .Concat(result.Weak.Keys)
+                                   .Select(Address)
+                                   .Distinct()
+                                   .ToArray();
+
+        int seen = addresses.Length;
 
         // Cylinders the IDs read right say the track is on
         int[] cylinders = result.Fields.Keys.Concat(result.Failed)
@@ -1009,7 +1030,8 @@ partial class Dump
                                 .Order()
                                 .ToArray();
 
-        return (missing, seen, result.Signal.Content != TrackContent.NoRecordedData, cylinders, result);
+        return (missing, seen, Bytes(addresses), result.Signal.Content != TrackContent.NoRecordedData, cylinders,
+                result);
     }
 
     /// <summary>
