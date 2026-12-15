@@ -4205,4 +4205,22 @@
   <data name="NSS_Pool_has_64_bit_block_numbers" xml:space="preserve">
     <value>プールは 64 ビットのブロック番号を使用します</value>
   </data>
+  <data name="EOS_Name" xml:space="preserve">
+    <value>Coleco Adam EOS ファイルシステム</value>
+  </data>
+  <data name="Coleco_Adam_EOS_filesystem" xml:space="preserve">
+    <value>Coleco Adam の Elementary Operating System (EOS) ファイルシステム</value>
+  </data>
+  <data name="Directory_takes_0_blocks" xml:space="preserve">
+    <value>ディレクトリは {0} ブロックを占めます</value>
+  </data>
+  <data name="Volume_is_delete_protected" xml:space="preserve">
+    <value>ボリュームは削除から保護されています。</value>
+  </data>
+  <data name="Free_space_starts_at_block_0" xml:space="preserve">
+    <value>空き領域はブロック {0} から始まります</value>
+  </data>
+  <data name="Directory_has_no_BLOCKS_LEFT_entry" xml:space="preserve">
+    <value>ディレクトリに BLOCKS LEFT エントリがありません。</value>
+  </data>
 </root>

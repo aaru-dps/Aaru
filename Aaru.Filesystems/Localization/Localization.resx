@@ -4205,4 +4205,22 @@
   <data name="NSS_Pool_has_64_bit_block_numbers" xml:space="preserve">
     <value>Pool has 64-bit block numbers</value>
   </data>
+  <data name="EOS_Name" xml:space="preserve">
+    <value>Coleco Adam EOS filesystem</value>
+  </data>
+  <data name="Coleco_Adam_EOS_filesystem" xml:space="preserve">
+    <value>Coleco Adam Elementary Operating System (EOS) filesystem</value>
+  </data>
+  <data name="Directory_takes_0_blocks" xml:space="preserve">
+    <value>Directory takes {0} blocks</value>
+  </data>
+  <data name="Volume_is_delete_protected" xml:space="preserve">
+    <value>Volume is delete protected.</value>
+  </data>
+  <data name="Free_space_starts_at_block_0" xml:space="preserve">
+    <value>Free space starts at block {0}</value>
+  </data>
+  <data name="Directory_has_no_BLOCKS_LEFT_entry" xml:space="preserve">
+    <value>Directory has no BLOCKS LEFT entry.</value>
+  </data>
 </root>

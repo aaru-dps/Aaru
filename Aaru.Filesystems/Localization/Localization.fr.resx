@@ -4205,4 +4205,22 @@
   <data name="NSS_Pool_has_64_bit_block_numbers" xml:space="preserve">
     <value>Le pool a des numéros de bloc de 64 bits</value>
   </data>
+  <data name="EOS_Name" xml:space="preserve">
+    <value>Système de fichiers EOS du Coleco Adam</value>
+  </data>
+  <data name="Coleco_Adam_EOS_filesystem" xml:space="preserve">
+    <value>Système de fichiers de l'Elementary Operating System (EOS) du Coleco Adam</value>
+  </data>
+  <data name="Directory_takes_0_blocks" xml:space="preserve">
+    <value>Le répertoire occupe {0} blocs</value>
+  </data>
+  <data name="Volume_is_delete_protected" xml:space="preserve">
+    <value>Le volume est protégé contre la suppression.</value>
+  </data>
+  <data name="Free_space_starts_at_block_0" xml:space="preserve">
+    <value>L'espace libre commence au bloc {0}</value>
+  </data>
+  <data name="Directory_has_no_BLOCKS_LEFT_entry" xml:space="preserve">
+    <value>Le répertoire n'a pas d'entrée BLOCKS LEFT.</value>
+  </data>
 </root>
