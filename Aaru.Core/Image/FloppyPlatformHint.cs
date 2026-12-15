@@ -96,6 +96,9 @@ public static class FloppyPlatformHint
         // HP's Logical Interchange Format
         [new Guid("41535647-77A5-477B-9206-DA727ACDC704")] = [FloppyPlatform.Hp],
 
+        // Coleco Adam's Elementary Operating System
+        [new Guid("F661AC0D-B8B4-45E3-BB63-687F515D6DB4")] = [FloppyPlatform.Coleco],
+
         // MicroDOS (Electronika BK), Agat DOS: machines with no media types of their own
         [new Guid("9F9A364A-1A27-48A3-B730-7A7122000324")] = [FloppyPlatform.Generic],
         [new Guid("668E5039-9DDD-442A-BE1B-A315D6E38E26")] = [FloppyPlatform.Generic]
