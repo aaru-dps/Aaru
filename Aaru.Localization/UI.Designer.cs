@@ -14453,5 +14453,17 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Floppy_boards_not_supported_needs_protocol_3", resourceCulture);
             }
         }
+        
+        public static string Revolution_too_long_for_board {
+            get {
+                return ResourceManager.GetString("Revolution_too_long_for_board", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_revolution_too_long_for_board_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_revolution_too_long_for_board_WithMarkup", resourceCulture);
+            }
+        }
     }
 }

@@ -74,9 +74,11 @@ public static class FloppyDrives
             case 1:
                 return withDisk[0];
             case 0:
-                user.Error(drives.Any(static d => d.Answers)
-                               ? UI.Floppy_no_disk_in_drives_WithMarkup
-                               : UI.Floppy_no_drive_answers_WithMarkup);
+                user.Error(drives.Any(static d => d.RevolutionTooLong)
+                               ? UI.Floppy_revolution_too_long_for_board_WithMarkup
+                               : drives.Any(static d => d.Answers)
+                                   ? UI.Floppy_no_disk_in_drives_WithMarkup
+                                   : UI.Floppy_no_drive_answers_WithMarkup);
 
                 return -1;
         }

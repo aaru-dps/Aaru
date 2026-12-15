@@ -46,7 +46,12 @@ namespace Aaru.Core.Devices.KryoFlux;
 ///     Whether the read ended because the computer did not take the flux as fast as it came: some USB ports are too
 ///     slow
 /// </param>
-public readonly record struct DriveProbe(byte Unit, bool Answers, bool? WriteProtected, double? Rpm, bool Overflowed);
+/// <param name="RevolutionTooLong">
+///     Whether flux came but no index pulse in the time the board waits for one: its revolution is longer than the board
+///     can time, as a 150 rpm drive's on a SuperCard Pro
+/// </param>
+public readonly record struct DriveProbe(byte Unit, bool Answers, bool? WriteProtected, double? Rpm, bool Overflowed,
+                                         bool RevolutionTooLong = false);
 
 /// <summary>Finds the drives connected to a board, and what they hold (plan R7)</summary>
 public static class Drives
@@ -85,6 +90,7 @@ public static class Drives
 
             double? rpm        = null;
             bool    overflowed = false;
+            bool    tooLong    = false;
 
             if(connection.Motor(unit, true, out Ack motor) == ErrorNumber.NoError && motor == Ack.Okay)
             {
@@ -104,10 +110,14 @@ public static class Drives
                     rpm = 60.0 * sampleFrequency / ticks;
                 }
 
+                // A SuperCard Pro waits about 400 ms for an index pulse: a 150 rpm drive's comes later
+                if(rpm is null && read == Ack.NoIndex && connection is Aaru.Devices.SuperCardPro.Connection scp)
+                    tooLong = scp.FluxWithoutIndex();
+
                 connection.Motor(unit, false, out _);
             }
 
-            drives.Add(new DriveProbe(unit, true, !writable, rpm, overflowed));
+            drives.Add(new DriveProbe(unit, true, !writable, rpm, overflowed, tooLong));
         }
 
         connection.Deselect();

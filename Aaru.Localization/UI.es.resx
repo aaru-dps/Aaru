@@ -7229,4 +7229,10 @@ Probadores:
     <data name="Floppy_boards_not_supported_needs_protocol_3" xml:space="preserve">
         <value>no admitidas, necesita el protocolo 3</value>
     </data>
+    <data name="Revolution_too_long_for_board" xml:space="preserve">
+        <value>gira, pero su revolución es más larga de lo que esta placa puede medir</value>
+    </data>
+    <data name="Floppy_revolution_too_long_for_board_WithMarkup" xml:space="preserve">
+        <value>[red]El disco gira, pero una revolución tarda más de lo que la SuperCard Pro espera un pulso de índice (unos 400 ms), como en una unidad de 150 rpm: no se puede volcar con esta placa. Use una placa KryoFlux o una Greaseweazle.[/]</value>
+    </data>
 </root>

@@ -7310,4 +7310,10 @@ Do you want to continue?</value>
     <data name="Floppy_boards_not_supported_needs_protocol_3" xml:space="preserve">
         <value>not supported, needs protocol 3</value>
     </data>
+    <data name="Revolution_too_long_for_board" xml:space="preserve">
+        <value>turning, but its revolution is longer than this board can time</value>
+    </data>
+    <data name="Floppy_revolution_too_long_for_board_WithMarkup" xml:space="preserve">
+        <value>[red]The disk turns, but a revolution takes longer than the SuperCard Pro waits for an index pulse (about 400 ms), as on a 150 rpm drive: it can not be dumped with this board. Use a KryoFlux board or a Greaseweazle.[/]</value>
+    </data>
 </root>

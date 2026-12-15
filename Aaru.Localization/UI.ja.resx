@@ -7300,4 +7300,10 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Floppy_boards_not_supported_needs_protocol_3" xml:space="preserve">
         <value>非対応 (プロトコル 3 が必要)</value>
     </data>
+    <data name="Revolution_too_long_for_board" xml:space="preserve">
+        <value>回転していますが、1 回転がこのボードで計測できる時間より長いです</value>
+    </data>
+    <data name="Floppy_revolution_too_long_for_board_WithMarkup" xml:space="preserve">
+        <value>[red]ディスクは回転していますが、1 回転が SuperCard Pro がインデックス パルスを待つ時間（約 400 ms）より長く、150 rpm のドライブのようです。このボードではダンプできません。KryoFlux ボードか Greaseweazle を使ってください。[/]</value>
+    </data>
 </root>

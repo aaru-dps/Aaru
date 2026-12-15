@@ -7308,4 +7308,10 @@ Möchten Sie fortfahren?</value>
     <data name="Floppy_boards_not_supported_needs_protocol_3" xml:space="preserve">
         <value>nicht unterstützt, benötigt Protokoll 3</value>
     </data>
+    <data name="Revolution_too_long_for_board" xml:space="preserve">
+        <value>dreht sich, aber eine Umdrehung dauert länger, als diese Platine messen kann</value>
+    </data>
+    <data name="Floppy_revolution_too_long_for_board_WithMarkup" xml:space="preserve">
+        <value>[red]Die Diskette dreht sich, aber eine Umdrehung dauert länger, als die SuperCard Pro auf einen Indeximpuls wartet (etwa 400 ms), wie bei einem Laufwerk mit 150 U/min: Mit dieser Platine kann sie nicht ausgelesen werden. Verwenden Sie eine KryoFlux-Platine oder einen Greaseweazle.[/]</value>
+    </data>
 </root>

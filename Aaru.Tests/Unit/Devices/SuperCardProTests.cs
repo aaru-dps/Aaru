@@ -83,6 +83,12 @@ sealed class FakeSuperCardPro : ISerialPort
     /// <summary>Whether a disk turns in the drive</summary>
     public bool Disk { get; init; } = true;
 
+    /// <summary>
+    ///     Whether its revolution is longer than the board waits for an index pulse, as a 150 rpm drive's: reads from an
+    ///     index pulse find none, reads that do not wait for one get flux
+    /// </summary>
+    public bool SlowRevolution { get; init; }
+
     /// <summary>Drive status word: not write protected, ready, at track 0, high density</summary>
     public ushort Status { get; set; } = 0x01C0;
 
@@ -236,7 +242,7 @@ sealed class FakeSuperCardPro : ISerialPort
             return;
         }
 
-        if(!Disk)
+        if(!Disk || SlowRevolution && (flags & FluxFlags.Index) != 0)
         {
             Answer(Command.ReadFlux, Response.NoIndex);
 
@@ -668,5 +674,30 @@ public class SuperCardProTests
 
         // Neither write flux (0xA2) nor load memory (0xAA)
         fake.Received.Should().NotContain(static p => p[0] == 0xA2 || p[0] == 0xAA);
+    }
+
+    [Test]
+    public void A_revolution_longer_than_the_index_wait_is_told_from_no_disk()
+    {
+        using Connection slow = new(new FakeSuperCardPro
+        {
+            SlowRevolution = true
+        });
+
+        Aaru.Core.Devices.KryoFlux.DriveProbe[] drives =
+            Aaru.Core.Devices.KryoFlux.Drives.Probe(slow, Protocol.SAMPLE_FREQUENCY);
+
+        drives[0].Rpm.Should().BeNull();
+        drives[0].RevolutionTooLong.Should().BeTrue();
+
+        using Connection empty = new(new FakeSuperCardPro
+        {
+            Disk = false
+        });
+
+        drives = Aaru.Core.Devices.KryoFlux.Drives.Probe(empty, Protocol.SAMPLE_FREQUENCY);
+
+        drives[0].Rpm.Should().BeNull();
+        drives[0].RevolutionTooLong.Should().BeFalse();
     }
 }

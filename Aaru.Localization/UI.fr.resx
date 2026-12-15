@@ -7310,4 +7310,10 @@ Voulez-vous continuer ?</value>
     <data name="Floppy_boards_not_supported_needs_protocol_3" xml:space="preserve">
         <value>non prises en charge, il faut le protocole 3</value>
     </data>
+    <data name="Revolution_too_long_for_board" xml:space="preserve">
+        <value>tourne, mais sa révolution est plus longue que ce que cette carte peut mesurer</value>
+    </data>
+    <data name="Floppy_revolution_too_long_for_board_WithMarkup" xml:space="preserve">
+        <value>[red]Le disque tourne, mais une révolution dure plus longtemps que la SuperCard Pro n’attend une impulsion d’index (environ 400 ms), comme sur un lecteur à 150 tr/min : il ne peut pas être copié avec cette carte. Utilisez une carte KryoFlux ou une Greaseweazle.[/]</value>
+    </data>
 </root>

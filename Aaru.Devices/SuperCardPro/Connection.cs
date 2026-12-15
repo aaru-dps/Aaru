@@ -69,6 +69,9 @@ public sealed class Connection : IFloppyBoard
     /// <summary>Recalibrations tried again when track 0 is not found: enough for a head at cylinder 255</summary>
     const int RECALIBRATIONS = 4;
 
+    /// <summary>Transitions a read with no index pulse must hold to tell a turning disk from noise</summary>
+    const uint MIN_FLUX_WITHOUT_INDEX = 1000;
+
     /// <summary>Most bytes read after an interrupted answer before giving up on it ending</summary>
     const int MAX_DISCARDED = Protocol.RAM_SIZE * 2;
 
@@ -243,6 +246,20 @@ public sealed class Connection : IFloppyBoard
         read = FluxCapture.ParseInfo(info);
 
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Whether flux comes from the selected drive when a read does not wait for an index pulse: a read from an index
+    ///     pulse that answers there was none, while flux comes, is of a revolution longer than the board waits for (about
+    ///     400 ms, firmware 1.2), as a 150 rpm drive's, not of an empty drive
+    /// </summary>
+    /// <returns><c>true</c> if flux comes</returns>
+    public bool FluxWithoutIndex()
+    {
+        ErrorNumber errno = ReadFluxToRam(1, out RevolutionInfo[] read, out Response response, FluxFlags.None);
+
+        return errno == ErrorNumber.NoError && response == Response.Ok && read.Length > 0 &&
+               read[0].Cells > MIN_FLUX_WITHOUT_INDEX;
     }
 
     /// <summary>Takes part of the board's memory</summary>

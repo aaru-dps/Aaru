@@ -1460,7 +1460,9 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
                                    ? ""
                                    : drive.Rpm is {} rpm
                                        ? string.Format(UI.Rpm_0, rpm)
-                                       : UI.No_index_pulses_no_disk,
+                                       : drive.RevolutionTooLong
+                                           ? UI.Revolution_too_long_for_board
+                                           : UI.No_index_pulses_no_disk,
                                drive.WriteProtected switch
                                {
                                    true  => UI.Write_protected,
