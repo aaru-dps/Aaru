@@ -557,6 +557,15 @@ public static class ImageInfo
             if(mapping.Flags.HasFlag(FloppyMappingFlags.DoubleStep))
                 notChecked.Add(Localization.Core.Floppy_mapping_double_step);
 
+            if(mapping.Flags.HasFlag(FloppyMappingFlags.IdCylinderFromOne))
+                notChecked.Add(Localization.Core.Floppy_mapping_id_cylinder_from_one);
+
+            if(mapping.Flags.HasFlag(FloppyMappingFlags.IdCylinderIsTrack))
+                notChecked.Add(Localization.Core.Floppy_mapping_id_cylinder_is_track);
+
+            if(mapping.Flags.HasFlag(FloppyMappingFlags.NoIdFields))
+                notChecked.Add(Localization.Core.Floppy_mapping_no_id_fields);
+
             if(notChecked.Count > 0) region = $"{region} ({string.Join(", ", notChecked)})";
 
             // Overflow addresses come after the user sectors

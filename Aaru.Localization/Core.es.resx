@@ -3935,6 +3935,15 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Floppy_mapping_double_step" xml:space="preserve">
         <value>doble paso</value>
     </data>
+    <data name="Floppy_mapping_id_cylinder_from_one" xml:space="preserve">
+        <value>cilindro de ID desde 1</value>
+    </data>
+    <data name="Floppy_mapping_id_cylinder_is_track" xml:space="preserve">
+        <value>el cilindro de ID es el número de pista</value>
+    </data>
+    <data name="Floppy_mapping_no_id_fields" xml:space="preserve">
+        <value>sin campos de ID</value>
+    </data>
     <data name="Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads" xml:space="preserve">
         <value>[bold][blue]La imagen tiene [teal]{0}[/] flujos de bits, de las pistas [teal]{1}[/] a [teal]{2}[/] en [teal]{3}[/] cabezas.[/][/]</value>
     </data>

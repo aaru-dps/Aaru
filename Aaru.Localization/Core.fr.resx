@@ -4094,6 +4094,15 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Floppy_mapping_double_step" xml:space="preserve">
         <value>double pas</value>
     </data>
+    <data name="Floppy_mapping_id_cylinder_from_one" xml:space="preserve">
+        <value>cylindre d'ID à partir de 1</value>
+    </data>
+    <data name="Floppy_mapping_id_cylinder_is_track" xml:space="preserve">
+        <value>le cylindre d'ID est le numéro de piste</value>
+    </data>
+    <data name="Floppy_mapping_no_id_fields" xml:space="preserve">
+        <value>sans champs d'ID</value>
+    </data>
     <data name="Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads" xml:space="preserve">
         <value>[bold][blue]L'image a [teal]{0}[/] flux de bits, des pistes [teal]{1}[/] à [teal]{2}[/] sur [teal]{3}[/] têtes.[/][/]</value>
     </data>

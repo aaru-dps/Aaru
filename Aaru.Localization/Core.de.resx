@@ -4094,6 +4094,15 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Floppy_mapping_double_step" xml:space="preserve">
         <value>doppelter Schritt</value>
     </data>
+    <data name="Floppy_mapping_id_cylinder_from_one" xml:space="preserve">
+        <value>ID-Zylinder ab 1</value>
+    </data>
+    <data name="Floppy_mapping_id_cylinder_is_track" xml:space="preserve">
+        <value>ID-Zylinder ist die Spurnummer</value>
+    </data>
+    <data name="Floppy_mapping_no_id_fields" xml:space="preserve">
+        <value>keine ID-Felder</value>
+    </data>
     <data name="Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads" xml:space="preserve">
         <value>[bold][blue]Das Abbild hat [teal]{0}[/] Bitströme, der Spuren [teal]{1}[/] bis [teal]{2}[/] auf [teal]{3}[/] Köpfen.[/][/]</value>
     </data>

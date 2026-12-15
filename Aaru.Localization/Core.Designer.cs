@@ -8129,6 +8129,24 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Floppy_mapping_id_cylinder_from_one {
+            get {
+                return ResourceManager.GetString("Floppy_mapping_id_cylinder_from_one", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_mapping_id_cylinder_is_track {
+            get {
+                return ResourceManager.GetString("Floppy_mapping_id_cylinder_is_track", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_mapping_no_id_fields {
+            get {
+                return ResourceManager.GetString("Floppy_mapping_no_id_fields", resourceCulture);
+            }
+        }
+        
         public static string Reading_track_0_of_head_1_WithMarkup {
             get {
                 return ResourceManager.GetString("Reading_track_0_of_head_1_WithMarkup", resourceCulture);

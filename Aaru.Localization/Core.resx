@@ -4094,6 +4094,15 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Floppy_mapping_double_step" xml:space="preserve">
         <value>double stepped</value>
     </data>
+    <data name="Floppy_mapping_id_cylinder_from_one" xml:space="preserve">
+        <value>ID cylinder from 1</value>
+    </data>
+    <data name="Floppy_mapping_id_cylinder_is_track" xml:space="preserve">
+        <value>ID cylinder is the track number</value>
+    </data>
+    <data name="Floppy_mapping_no_id_fields" xml:space="preserve">
+        <value>no ID fields</value>
+    </data>
     <data name="Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads" xml:space="preserve">
         <value>[bold][blue]Image has [teal]{0}[/] bitstreams, of tracks [teal]{1}[/] to [teal]{2}[/] on [teal]{3}[/] heads.[/][/]</value>
     </data>
