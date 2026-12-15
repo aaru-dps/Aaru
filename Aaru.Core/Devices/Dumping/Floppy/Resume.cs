@@ -36,6 +36,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
 using Aaru.CommonTypes.Enums;
@@ -45,6 +46,7 @@ using Aaru.CommonTypes.Structs;
 using Aaru.Devices.Greaseweazle;
 using Aaru.Images;
 using Aaru.Logging;
+using Directory = System.IO.Directory;
 using File = System.IO.File;
 using MediaType = Aaru.CommonTypes.MediaType;
 
@@ -73,7 +75,49 @@ partial class Dump
     /// <summary>Whether the dump resumes one stopped before, with tracks in the image already</summary>
     bool ResumingFloppy => FloppyResumed is { } floppy &&
                            (floppy.Dumped is { Count: > 0 } || floppy.Failed is { Count: > 0 }) &&
-                           File.Exists(_outputPath);
+                           DumpedImagePath() is not null;
+
+    /// <summary>
+    ///     Whether the output is a set of stream files, one a track, named from the output path as a prefix, as
+    ///     KryoFlux's and Pauline's: written track by track, so a resumed dump adds to the files there
+    /// </summary>
+    bool StreamSetOutput => _outputPlugin is Images.KryoFlux or HxCStream;
+
+    /// <summary>
+    ///     The image the dump writes, as it is on disk: the output file, or for a set of stream files the first of
+    ///     them; <c>null</c> if there is none yet
+    /// </summary>
+    string DumpedImagePath()
+    {
+        if(File.Exists(_outputPath)) return _outputPath;
+
+        if(!StreamSetOutput) return null;
+
+        // The prefix as the set's writer takes it: a folder gets "track"; a path loses its extension and any track
+        // and side it ends in
+        string folder = _outputPath;
+        string name   = "";
+
+        if(!Directory.Exists(_outputPath))
+        {
+            folder = Path.GetDirectoryName(_outputPath) ?? "";
+            name   = Path.GetFileName(_outputPath);
+            name   = Regex.Replace(name, @"\.(raw|hxcstream)$", "", RegexOptions.IgnoreCase);
+            name   = Regex.Replace(name, @"\d{2,3}\.[01]$", "");
+        }
+
+        if(name.Length == 0) name = "track";
+
+        if(!Directory.Exists(folder.Length > 0 ? folder : ".")) return null;
+
+        Regex file = new("^" + Regex.Escape(name) + @"\d{2,3}\.[01](\.\d+)?\.(raw|hxcstream)$",
+                         RegexOptions.IgnoreCase);
+
+        return Directory.EnumerateFiles(folder.Length > 0 ? folder : ".")
+                        .Where(f => file.IsMatch(Path.GetFileName(f)))
+                        .Order(StringComparer.Ordinal)
+                        .FirstOrDefault();
+    }
 
     /// <summary>
     ///     Reads the floppy part of the resume file: the tracks already dumped are not read again, and those that
@@ -258,6 +302,15 @@ partial class Dump
     /// <returns><c>false</c> if the image could not be opened or created</returns>
     bool OpenFloppyResumedImage(IWritableFluxImage output)
     {
+        // A set of stream files is written a file a track: the files there stay, and those of the tracks dumped now
+        // are added to them
+        if(StreamSetOutput)
+        {
+            LoadDumpedTracks(DumpedImagePath());
+
+            return _outputPlugin.Create(_outputPath, MediaType.Unknown, _formatOptions, 0, 0, 0, 512);
+        }
+
         if(_outputPlugin is AaruFormat)
         {
             LoadDumpedTracks(_outputPath);
