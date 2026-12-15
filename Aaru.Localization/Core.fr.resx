@@ -4178,6 +4178,9 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Disk_rotates_at_0_rpm_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Le disque tourne à [aqua]{0:F1}[/] tr/min.[/]</value>
     </data>
+    <data name="Disk_is_hard_sectored_0_sectors_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Disquette à secteurs matériels, [aqua]{0}[/] secteurs par piste.[/]</value>
+    </data>
     <data name="Drive_speed_0_rpm_1_slower_than_2_WithMarkup" xml:space="preserve">
         <value>[olive]Vitesse du lecteur : [teal]{0:F1}[/] tr/min, [teal]{1:F1}[/] % plus lent que la norme de [teal]{2}[/] tr/min. Les copies resteront utilisables, car le flux est horodaté, mais un lecteur lent peut échouer sur des disques limites. Vérifiez la courroie du lecteur ou son réglage de vitesse.[/]</value>
     </data>

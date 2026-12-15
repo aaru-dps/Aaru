@@ -4178,6 +4178,9 @@
     <data name="Disk_rotates_at_0_rpm_WithMarkup" xml:space="preserve">
         <value>[slateblue1]ディスクは [aqua]{0:F1}[/] rpm で回転しています。[/]</value>
     </data>
+    <data name="Disk_is_hard_sectored_0_sectors_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ハードセクタディスク、1トラックあたり [aqua]{0}[/] セクタ。[/]</value>
+    </data>
     <data name="Drive_speed_0_rpm_1_slower_than_2_WithMarkup" xml:space="preserve">
         <value>[olive]ドライブ速度: [teal]{0:F1}[/] rpm、標準の [teal]{2}[/] rpm より [teal]{1:F1}[/]% 遅いです。フラックスにはタイムスタンプがあるためダンプは使えますが、遅いドライブは状態の悪いディスクで失敗することがあります。ドライブのベルトや速度調整を確認してください。[/]</value>
     </data>

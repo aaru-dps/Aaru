@@ -4019,6 +4019,9 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Disk_rotates_at_0_rpm_WithMarkup" xml:space="preserve">
         <value>[slateblue1]El disco gira a [aqua]{0:F1}[/] rpm.[/]</value>
     </data>
+    <data name="Disk_is_hard_sectored_0_sectors_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Disco de sectores físicos, [aqua]{0}[/] sectores por pista.[/]</value>
+    </data>
     <data name="Drive_speed_0_rpm_1_slower_than_2_WithMarkup" xml:space="preserve">
         <value>[olive]Velocidad de la unidad: [teal]{0:F1}[/] rpm, un [teal]{1:F1}[/]% más lenta que el estándar de [teal]{2}[/] rpm. Los volcados seguirán siendo útiles, pues el flujo lleva marcas de tiempo, pero una unidad lenta puede fallar con discos dudosos. Compruebe la correa de la unidad o su ajuste de velocidad.[/]</value>
     </data>

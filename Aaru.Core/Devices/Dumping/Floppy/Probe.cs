@@ -48,12 +48,14 @@ namespace Aaru.Core.Devices.Dumping;
 /// <param name="BandFit">Share of the intervals that fit the encoding: the quality of the signal</param>
 /// <param name="Sectors">Sectors read right</param>
 /// <param name="Family">Family of encodings it is recorded in</param>
+/// <param name="SectorHoles">Sector holes a revolution, those of hard-sectored media; 0 for soft-sectored media</param>
 public readonly record struct TrackSample(
     double         Rpm,
     double         CellTime,
     double         BandFit,
     int            Sectors,
-    EncodingFamily Family)
+    EncodingFamily Family,
+    int            SectorHoles = 0)
 {
     /// <summary>Data rate, in kbit/s: two cells a bit</summary>
     public double RateKbps => CellTime > 0 ? 1e6 / (2 * CellTime) : 0;
@@ -200,6 +202,12 @@ partial class Dump
         string line = densityHigh ? Localization.Core.Density_high : Localization.Core.Density_low;
 
         TellRotation(first.Rpm);
+
+        // Every track has the same holes: the most any sample saw, as a revolution cut short shows fewer
+        int holes = chosen.Max(static s => s.SectorHoles);
+
+        if(holes > 0)
+            UpdateStatus?.Invoke(string.Format(Localization.Core.Disk_is_hard_sectored_0_sectors_WithMarkup, holes));
 
         UpdateStatus?.Invoke(reason switch
                              {
@@ -443,7 +451,8 @@ partial class Dump
 
             return new TrackSample(result.Statistics.Rpm, result.CellTime, result.Statistics.BandFit,
                                    result.Fields.Count,
-                                   result.Decoder?.Code.Family ?? result.Statistics.Family);
+                                   result.Decoder?.Code.Family ?? result.Statistics.Family,
+                                   revolutions.Count > 0 ? revolutions[0].SectorHoles.Length : 0);
         }
 
         return null;

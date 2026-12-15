@@ -8213,6 +8213,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Disk_is_hard_sectored_0_sectors_WithMarkup {
+            get {
+                return ResourceManager.GetString("Disk_is_hard_sectored_0_sectors_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Drive_speed_0_rpm_1_slower_than_2_WithMarkup {
             get {
                 return ResourceManager.GetString("Drive_speed_0_rpm_1_slower_than_2_WithMarkup", resourceCulture);
