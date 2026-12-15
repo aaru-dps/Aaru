@@ -7184,4 +7184,10 @@ Probadores:
     <data name="Greaseweazle_firmware_0_too_old_WithMarkup" xml:space="preserve">
         <value>[red]El firmware [teal]{0}[/] de la Greaseweazle es más antiguo de lo que Aaru necesita. Actualícelo con las herramientas oficiales ([aqua]gw update[/]) y vuelva a intentarlo.[/]</value>
     </data>
+  <data name="Do_you_want_to_try_ReadBuffer3C_commands" xml:space="preserve">
+    <value>¿Quiere probar los comandos ReadBuffer 3C?</value>
+  </data>
+  <data name="Raw_dumping_experimental_help" xml:space="preserve">
+    <value>[olive][bold]EXPERIMENTAL:[/] Activa el modo de volcado en crudo. Esta función es experimental y puede no funcionar bien con todos los dispositivos o tipos de medio. Úsela bajo su propia responsabilidad.[/]</value>
+  </data>
 </root>

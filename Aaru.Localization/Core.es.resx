@@ -4244,4 +4244,136 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
     <data name="Track_0_of_head_1_overflowed_2_tries_no_packing_WithMarkup" xml:space="preserve">
         <value>[red]La pista [teal]{0}[/] de la cabeza [teal]{1}[/] no se pudo leer en [teal]{2}[/] intentos: la placa no puede enviar el flujo al ordenador tan rápido como llega, y este dispositivo no tiene codificación empaquetada para enviarlo en menos bytes. Conecte la placa a otro puerto USB, no a través de un concentrador, y vuelva a intentarlo.[/]</value>
     </data>
+  <data name="Image_has_0_leadin_and_1_leadout_sectors_WithMarkup" xml:space="preserve">
+    <value>[slateblue1]Tiene [lime]{0}[/] sectores de lead-in y (hasta) [lime]{1}[/] sectores de lead-out.[/]</value>
+  </data>
+  <data name="Operation_aborted_by_user" xml:space="preserve">
+    <value>[red]Operación cancelada por el usuario.[/]</value>
+  </data>
+  <data name="Dump_aborted_due_to_fatal_error" xml:space="preserve">
+    <value>[red]Volcado cancelado por un error fatal, vea los mensajes anteriores.[/]</value>
+  </data>
+  <data name="Dump_aborted_after_0" xml:space="preserve">
+    <value>[red]Volcado cancelado tras [aqua]{0}[/].[/]</value>
+  </data>
+  <data name="Scan_aborted_partial_results" xml:space="preserve">
+    <value>[red]Análisis cancelado; los resultados siguientes son parciales.[/]</value>
+  </data>
+  <data name="Sidecar_aborted_partial_metadata" xml:space="preserve">
+    <value>[red]Generación del sidecar cancelada; los metadatos están incompletos.[/]</value>
+  </data>
+  <data name="Cannot_write_retried_sector_0_no_writable_output_image" xml:space="preserve">
+    <value>[red]No se puede escribir el sector reintentado [lime]{0}[/]: la salida no es una imagen escribible.[/]</value>
+  </data>
+  <data name="Trying_ReadBuffer_3C_trick_to_raw_read_DVDs" xml:space="preserve">
+    <value>Probando el truco de ReadBuffer 3C para leer DVDs en crudo...</value>
+  </data>
+  <data name="Sector_0_marked_as_errored_1" xml:space="preserve">
+    <value>Sector {0} marcado como erróneo: {1}.</value>
+  </data>
+  <data name="Reason_ECC_EDC_could_not_be_fixed" xml:space="preserve">
+    <value>no se pudo corregir el sector (ECC/EDC incorregible)</value>
+  </data>
+  <data name="Reason_scrambled_but_not_data" xml:space="preserve">
+    <value>el sector se desaleatorizó a un contenido parecido a datos, pero falló la validación de sincronía, modo o forma</value>
+  </data>
+  <data name="Reason_expected_data_not_scrambled" xml:space="preserve">
+    <value>se esperaba que el sector contuviera datos, pero no parece aleatorizado ni con forma de datos</value>
+  </data>
+  <data name="Reason_pregap_track_type_mismatch" xml:space="preserve">
+    <value>el tipo de pista del sector de pregap difiere del de la pista anterior tras reindexar el subcanal</value>
+  </data>
+  <data name="Reason_EDC_mismatch" xml:space="preserve">
+    <value>EDC no coincide</value>
+  </data>
+  <data name="Reason_ECC_P_mismatch" xml:space="preserve">
+    <value>ECC P no coincide</value>
+  </data>
+  <data name="Reason_ECC_Q_mismatch" xml:space="preserve">
+    <value>ECC Q no coincide</value>
+  </data>
+  <data name="Using_ReadBuffer_3C_raw_DVD_reading" xml:space="preserve">
+    <value>[slateblue1]Usando la lectura de [fuchsia]DVD en crudo con ReadBuffer 3C[/][/]</value>
+  </data>
+  <data name="Reading_lead_in_sectors" xml:space="preserve">
+    <value>[slateblue1]Leyendo los sectores de lead-in...[/]</value>
+  </data>
+  <data name="Reading_lead_out_sectors" xml:space="preserve">
+    <value>[slateblue1]Leyendo los sectores de lead-out...[/]</value>
+  </data>
+  <data name="Reading_data_sectors" xml:space="preserve">
+    <value>[slateblue1]Leyendo los sectores de datos...[/]</value>
+  </data>
+  <data name="Output_format_not_initialized" xml:space="preserve">
+    <value>[red]El formato de salida no está inicializado.[/]</value>
+  </data>
+  <data name="Aacs_missing_volume_unique_key" xml:space="preserve">
+    <value>El descifrado AACS de Blu-ray necesita la etiqueta de medio AACS_VolumeUniqueKey, o ambas AACS_MediaKey y AACS_VolumeIdentifier.</value>
+  </data>
+  <data name="Aacs_missing_unit_keys" xml:space="preserve">
+    <value>El descifrado AACS de Blu-ray necesita las claves de unidad CPS: AACS/Unit_Key_RO.inf en una partición UDF/ISO montada, o la etiqueta de medio AACS_DataKeys.</value>
+  </data>
+  <data name="Aacs_unit_key_inf_invalid" xml:space="preserve">
+    <value>No se pudo interpretar AACS/Unit_Key_RO.inf.</value>
+  </data>
+  <data name="Aacs_encrypted_unit_key_invalid_length" xml:space="preserve">
+    <value>Longitud no válida de la clave de unidad CPS cifrada (se esperaban 16 bytes).</value>
+  </data>
+  <data name="Aacs2_unit_keys_not_supported" xml:space="preserve">
+    <value>Las claves de unidad AACS2 (Ultra HD Blu-ray) no están admitidas en esta versión.</value>
+  </data>
+  <data name="Aacs_hddvd_not_supported" xml:space="preserve">
+    <value>Falló la operación AACS de HD DVD.</value>
+  </data>
+  <data name="Aacs_incomplete_cps_unit_at_track_end" xml:space="preserve">
+    <value>Unidad CPS de AACS incompleta al final de la pista ({0} sector(es) pendiente(s), desde el LBA {1}).</value>
+  </data>
+  <data name="Aacs_incomplete_cps_unit_at_track_end_continuing" xml:space="preserve">
+    <value>Unidad CPS de AACS incompleta ({0} sector(es) pendiente(s), desde el LBA {1}); se escriben los sectores pendientes tal cual y se continúa.</value>
+  </data>
+  <data name="Aacs_incomplete_cps_unit_pending_before_read_error" xml:space="preserve">
+    <value>No se pueden leer sectores mientras haya pendiente una unidad CPS de AACS incompleta (iniciada en el LBA {0}).</value>
+  </data>
+  <data name="Aacs_incomplete_cps_unit_after_read_error_continuing" xml:space="preserve">
+    <value>Falló la lectura con una unidad CPS de AACS incompleta pendiente ({0} sector(es) desde el LBA {1}); se escriben los sectores pendientes tal cual y se continúa.</value>
+  </data>
+  <data name="Aacs_could_not_decrypt_cps_unit_starting_at_0" xml:space="preserve">
+    <value>No se pudo descifrar la unidad CPS de AACS que empieza en el LBA {0}.</value>
+  </data>
+  <data name="Aacs_could_not_decrypt_cps_unit_starting_at_0_continuing" xml:space="preserve">
+    <value>No se pudo descifrar la unidad CPS de AACS que empieza en el LBA {0}; se escribe el texto cifrado y se continúa.</value>
+  </data>
+  <data name="Aacs_bd_decrypt_requires_0_byte_sectors" xml:space="preserve">
+    <value>El descifrado AACS de Blu-ray necesita sectores de usuario de {0} bytes; esta imagen indica otro tamaño de sector.</value>
+  </data>
+  <data name="Aacs_hddvd_missing_unit_keys" xml:space="preserve">
+    <value>El descifrado AACS de HD DVD necesita las claves de título: AACS/VTKF*.AACS o AACS/ATKF*.AACS (o la etiqueta de medio AACS_DataKeys).</value>
+  </data>
+  <data name="Aacs_hddvd_unit_keys_invalid" xml:space="preserve">
+    <value>No se pudo interpretar el archivo de claves de título AACS de HD DVD.</value>
+  </data>
+  <data name="Aacs_hddvd_udf_mount_failed" xml:space="preserve">
+    <value>No se pudo montar el UDF para localizar las extensiones EVO del HD DVD.</value>
+  </data>
+  <data name="Aacs_hddvd_no_evo_extents" xml:space="preserve">
+    <value>No se encontraron archivos de flujo .EVO en /HVDVD_TS para localizar las extensiones AACS del HD DVD.</value>
+  </data>
+  <data name="Aacs_hddvd_decrypt_requires_2048_byte_sectors" xml:space="preserve">
+    <value>El descifrado AACS de HD DVD necesita sectores de usuario de 2048 bytes; esta imagen indica sectores de {0} bytes.</value>
+  </data>
+  <data name="Aacs_hddvd_broad_decrypt_scope_continuing" xml:space="preserve">
+    <value>Se continúa con el alcance amplio de descifrado AACS de HD DVD (todos los LBA).</value>
+  </data>
+  <data name="Aacs_hddvd_no_cpi_for_encrypted_pack_at_lba_0" xml:space="preserve">
+    <value>AACS de HD DVD: paquete cifrado en el LBA {0}, pero aún no se ha visto el CPI de ningún paquete de navegación.</value>
+  </data>
+  <data name="Aacs_hddvd_no_cpi_for_encrypted_pack_at_lba_0_continuing" xml:space="preserve">
+    <value>AACS de HD DVD: paquete cifrado en el LBA {0}, pero no hay CPI disponible; se escribe el sector cifrado.</value>
+  </data>
+  <data name="Aacs_hddvd_no_title_key_for_pack_at_lba_0" xml:space="preserve">
+    <value>AACS de HD DVD: no hay una clave de título válida para el paquete cifrado en el LBA {0}.</value>
+  </data>
+  <data name="Aacs_hddvd_no_title_key_for_pack_at_lba_0_continuing" xml:space="preserve">
+    <value>AACS de HD DVD: no hay una clave de título válida para el paquete en el LBA {0}; se escribe el sector cifrado.</value>
+  </data>
 </root>
