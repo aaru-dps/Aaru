@@ -86,26 +86,29 @@ public sealed class FluxCapture
 
     /// <summary>Bytes of the board's memory the flux of some revolutions takes</summary>
     /// <param name="revolutions">The revolutions</param>
-    /// <returns>The bytes: 2 a cell</returns>
-    public static long Bytes(IEnumerable<RevolutionInfo> revolutions)
+    /// <param name="cellBytes">Bytes a cell takes: 2, or 1 in 8-bit cells</param>
+    /// <returns>The bytes</returns>
+    public static long Bytes(IEnumerable<RevolutionInfo> revolutions, int cellBytes = 2)
     {
         long bytes = 0;
 
-        foreach(RevolutionInfo revolution in revolutions) bytes += revolution.Cells * 2L;
+        foreach(RevolutionInfo revolution in revolutions) bytes += revolution.Cells * (long)cellBytes;
 
         return bytes;
     }
 
     /// <summary>
-    ///     Adds a read to the capture. Each 16-bit big-endian entry is the ticks from the previous transition; 0 adds
-    ///     65536 ticks to the next. The index pulses come from the revolutions' index times.
+    ///     Adds a read to the capture. Each 16-bit big-endian entry, or byte in 8-bit cells, is the ticks from the
+    ///     previous transition; 0 adds 65536 ticks, or 256, to the next. The index pulses come from the revolutions'
+    ///     index times.
     /// </summary>
     /// <param name="ram">The board's memory from the start, as many bytes as the revolutions' cells take</param>
     /// <param name="revolutions">The revolutions read</param>
+    /// <param name="cellBytes">Bytes a cell takes: 2, or 1 in 8-bit cells</param>
     /// <returns><c>false</c> if the memory holds less than the revolutions take</returns>
-    public bool Append(ReadOnlySpan<byte> ram, IReadOnlyList<RevolutionInfo> revolutions)
+    public bool Append(ReadOnlySpan<byte> ram, IReadOnlyList<RevolutionInfo> revolutions, int cellBytes = 2)
     {
-        long bytes = Bytes(revolutions);
+        long bytes = Bytes(revolutions, cellBytes);
 
         if(bytes > ram.Length) return false;
 
@@ -118,13 +121,13 @@ public sealed class FluxCapture
 
         foreach(RevolutionInfo revolution in revolutions)
         {
-            for(uint cell = 0; cell < revolution.Cells; cell++, offset += 2)
+            for(uint cell = 0; cell < revolution.Cells; cell++, offset += cellBytes)
             {
-                ushort ticks = BinaryPrimitives.ReadUInt16BigEndian(ram[offset..]);
+                ushort ticks = cellBytes == 1 ? ram[offset] : BinaryPrimitives.ReadUInt16BigEndian(ram[offset..]);
 
                 if(ticks == 0)
                 {
-                    pending += 0x10000;
+                    pending += cellBytes == 1 ? 0x100UL : 0x10000UL;
 
                     continue;
                 }

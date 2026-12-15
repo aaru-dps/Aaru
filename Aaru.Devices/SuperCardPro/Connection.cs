@@ -78,6 +78,12 @@ public sealed partial class Connection : IFloppyBoard
     int _perRead = Protocol.MAX_REVOLUTIONS;
 
     /// <summary>
+    ///     Cells of the revolution that made reads go to 8-bit cells, 0 while they are 16-bit: once one revolution
+    ///     crosses <see cref="Protocol.FAULTY_OFFSET" /> in 16-bit cells, the next tracks are as dense
+    /// </summary>
+    uint _cells8;
+
+    /// <summary>
     ///     The drive selected, its motors, side and density, as last set: the board turns every motor off and
     ///     deselects every drive by itself after 20 seconds without commands, and they are set again when it did
     /// </summary>
@@ -219,12 +225,14 @@ public sealed partial class Connection : IFloppyBoard
     /// <param name="revolutions">Revolutions, 1 to 5</param>
     /// <param name="read">The revolutions read, empty if the read failed</param>
     /// <param name="response">How the read ended</param>
+    /// <param name="flags">How to read: from an index pulse unless told otherwise</param>
     /// <returns>Error number of the transfer</returns>
-    public ErrorNumber ReadFluxToRam(byte revolutions, out RevolutionInfo[] read, out Response response)
+    public ErrorNumber ReadFluxToRam(byte revolutions, out RevolutionInfo[] read, out Response response,
+                                     FluxFlags flags = FluxFlags.Index)
     {
         read = [];
 
-        ErrorNumber errno = Send(Command.ReadFlux, [revolutions, (byte)FluxFlags.Index], READ_TIMEOUT, out response);
+        ErrorNumber errno = Send(Command.ReadFlux, [revolutions, (byte)flags], READ_TIMEOUT, out response);
 
         if(errno != ErrorNumber.NoError || response != Response.Ok) return errno;
 
@@ -553,8 +561,9 @@ public sealed partial class Connection : IFloppyBoard
     /// <remarks>
     ///     The SuperCard Pro reads from an index pulse, up to five revolutions at a time, into its memory: more
     ///     revolutions are read in several reads, each going on from the index pulse the one before ended at, and a
-    ///     read too big for its memory is read again in fewer. A read by ticks alone is not possible. A read that does
-    ///     not fit with one revolution ends in <see cref="Ack.FluxOverflow" />.
+    ///     read too big for its memory is read again in fewer. A revolution that crosses the cell the board stores wrong,
+    ///     at 256 KiB, is read again in 8-bit cells, as are the tracks after it. A read by ticks alone is not possible.
+    ///     A read that does not fit with one revolution ends in <see cref="Ack.FluxOverflow" />.
     /// </remarks>
     public ErrorNumber ReadFlux(uint ticks, ushort indexes, out List<uint> flux, out List<ulong> pulses,
                                 out Ack status, Action<int> pulseCame = null)
@@ -572,9 +581,19 @@ public sealed partial class Connection : IFloppyBoard
 
         while(capture.Revolutions < wanted)
         {
-            byte asked = (byte)Math.Min(_perRead, wanted - capture.Revolutions);
+            byte      asked = (byte)Math.Min(_perRead, wanted - capture.Revolutions);
+            FluxFlags flags = FluxFlags.Index;
+            int       width = 2;
 
-            ErrorNumber errno = ReadFluxToRam(asked, out RevolutionInfo[] read, out Response response);
+            // In 8-bit cells, as many revolutions as end before the faulty cell
+            if(_cells8 > 0)
+            {
+                flags |= FluxFlags.BitCellSize8;
+                width =  1;
+                asked =  (byte)Math.Clamp(Protocol.FAULTY_OFFSET / _cells8, 1, asked);
+            }
+
+            ErrorNumber errno = ReadFluxToRam(asked, out RevolutionInfo[] read, out Response response, flags);
 
             if(errno != ErrorNumber.NoError) return errno;
 
@@ -608,11 +627,19 @@ public sealed partial class Connection : IFloppyBoard
                 return ErrorNumber.NoError;
             }
 
-            errno = ReadRam(0, (uint)FluxCapture.Bytes(read), out byte[] ram, out response);
+            // One revolution of 16-bit cells crossing the faulty cell: read again, and from now on, in 8-bit cells
+            if(_cells8 == 0 && read.Length == 1 && FluxCapture.Bytes(read) > Protocol.FAULTY_OFFSET)
+            {
+                _cells8 = Math.Max(1, read[0].Cells);
+
+                continue;
+            }
+
+            errno = ReadRam(0, (uint)FluxCapture.Bytes(read, width), out byte[] ram, out response);
 
             if(errno != ErrorNumber.NoError) return errno;
 
-            if(response != Response.Ok || !capture.Append(ram, read)) return ErrorNumber.InOutError;
+            if(response != Response.Ok || !capture.Append(ram, read, width)) return ErrorNumber.InOutError;
 
             pulseCame?.Invoke(capture.Indexes.Count);
         }

@@ -68,6 +68,12 @@ sealed class FakeSuperCardPro : ISerialPort
     /// <summary>Most revolutions a read fits in the board's memory</summary>
     public int Fits { get; init; } = Protocol.MAX_REVOLUTIONS;
 
+    /// <summary>Ticks between transitions of the track</summary>
+    public ushort Cell { get; init; } = CELL;
+
+    /// <summary>Whether the cell stored at 256 KiB comes out wrong, as on the real board with fast flux</summary>
+    public bool Faulty { get; init; }
+
     /// <summary>Whether a drive answers on unit 0</summary>
     public bool Drive { get; init; } = true;
 
@@ -156,7 +162,7 @@ sealed class FakeSuperCardPro : ISerialPort
 
                 break;
             case Command.ReadFlux:
-                ReadFlux(payload[0]);
+                ReadFlux(payload[0], (FluxFlags)payload[1]);
 
                 break;
             case Command.GetFluxInfo:
@@ -213,8 +219,8 @@ sealed class FakeSuperCardPro : ISerialPort
     /// <summary>Commands received, in order</summary>
     public IEnumerable<Command> Commands => Received.Select(static p => (Command)p[0]);
 
-    /// <summary>Reads revolutions of a track whose transitions are all <see cref="CELL" /> ticks apart</summary>
-    void ReadFlux(byte revolutions)
+    /// <summary>Reads revolutions of a track whose transitions are all <see cref="Cell" /> ticks apart</summary>
+    void ReadFlux(byte revolutions, FluxFlags flags)
     {
         if(AutoOff)
         {
@@ -244,19 +250,33 @@ sealed class FakeSuperCardPro : ISerialPort
             return;
         }
 
-        uint         cells = REVOLUTION / CELL;
-        List<byte>   ram   = [];
+        uint       cells = REVOLUTION / Cell;
+        bool       bits8 = (flags & FluxFlags.BitCellSize8) != 0;
+        List<byte> ram   = [];
         _read = new RevolutionInfo[revolutions];
 
         for(int r = 0; r < revolutions; r++)
         {
             for(int c = 0; c < cells; c++)
             {
-                ram.Add(CELL >> 8);
-                ram.Add(CELL & 0xFF);
+                if(bits8)
+                {
+                    ram.Add((byte)Cell);
+
+                    continue;
+                }
+
+                ram.Add((byte)(Cell >> 8));
+                ram.Add((byte)Cell);
             }
 
             _read[r] = new RevolutionInfo(REVOLUTION, cells);
+        }
+
+        if(Faulty && ram.Count > Protocol.FAULTY_OFFSET + 1)
+        {
+            ram[Protocol.FAULTY_OFFSET]     = (byte)(Cell * 2 >> 8);
+            ram[Protocol.FAULTY_OFFSET + 1] = (byte)(Cell * 2);
         }
 
         _ram = ram.ToArray();
@@ -356,6 +376,46 @@ public class SuperCardProTests
 
         capture.Intervals.Should().Equal(100u, 70u, 100u);
         capture.Indexes.Should().Equal(0ul, 130ul, 270ul);
+    }
+
+    [Test]
+    public void Eight_bit_cells_are_bytes_and_zero_adds_256()
+    {
+        FluxCapture capture = new();
+
+        // 40, then an overflow and 16: 272 ticks; then 80
+        capture.Append([0x28, 0x00, 0x10, 0x50], [new RevolutionInfo(500, 4)], 1).Should().BeTrue();
+
+        capture.Intervals.Should().Equal(40u, 272u, 80u);
+        capture.Indexes.Should().Equal(0ul, 500ul);
+    }
+
+    [Test]
+    public void A_revolution_crossing_the_faulty_cell_is_read_in_8_bit_cells()
+    {
+        // 1 µs apart: a revolution of 200000 cells, 400000 bytes in 16-bit cells
+        FakeSuperCardPro fake = new()
+        {
+            Cell   = 40,
+            Fits   = 1,
+            Faulty = true
+        };
+
+        using Connection connection = new(fake);
+
+        connection.ReadFlux(0, 3, out List<uint> flux, out List<ulong> pulses, out Ack status).Should()
+                  .Be(ErrorNumber.NoError);
+
+        status.Should().Be(Ack.Okay);
+        pulses.Should().HaveCount(3);
+        flux.Should().HaveCount((int)(2 * FakeSuperCardPro.REVOLUTION / 40));
+        flux.Should().OnlyContain(static f => f == 40);
+
+        // 2 too long, 1 in 16-bit cells crossing the faulty cell, then two in 8-bit cells
+        fake.Received.Where(static p => p[0] == (byte)Command.ReadFlux)
+            .Select(static p => ((int)p[2], (int)p[3]))
+            .Should()
+            .Equal((2, 1), (1, 1), (1, 3), (1, 3));
     }
 
     [Test]

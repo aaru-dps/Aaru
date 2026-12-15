@@ -177,6 +177,14 @@ public static class Protocol
     /// <summary>The board's memory, which a read fills and the host then takes</summary>
     public const int RAM_SIZE = 512 * 1024;
 
+    /// <summary>
+    ///     Where in the board's memory a read of fast flux goes wrong: the cell stored there, at 256 KiB, is too long by
+    ///     about a microsecond, seen on extra density tracks (hardware 1.1, firmware 1.2). A read of 16-bit cells longer
+    ///     than one revolution can hold avoids it by fewer revolutions; one revolution that crosses it is read in 8-bit
+    ///     cells.
+    /// </summary>
+    public const int FAULTY_OFFSET = 256 * 1024;
+
     /// <summary>Value the checksum starts from: 'J'</summary>
     const byte CHECKSUM_SEED = 0x4A;
 
