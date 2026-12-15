@@ -35,6 +35,7 @@ using System.Security.Cryptography;
 using Aaru.CommonTypes.Enums;
 using Aaru.Devices.Greaseweazle;
 using Aaru.Devices.KryoFlux;
+using Aaru.Devices.Remote;
 using Aaru.Logging;
 
 namespace Aaru.Core.Devices.KryoFlux;
@@ -150,5 +151,21 @@ public static class Maat
         if(errno != ErrorNumber.NoError) return errno;
 
         return ack == Ack.Okay ? ErrorNumber.NoError : ErrorNumber.InOutError;
+    }
+
+    /// <summary>
+    ///     Sends a board running Ma'at back to its boot ROM, be it plugged in here or into an aaruremote server, which
+    ///     sends the command itself
+    /// </summary>
+    /// <param name="board">The board</param>
+    /// <returns>Error number: <see cref="ErrorNumber.NotSupported" /> for a board that does not run Ma'at</returns>
+    public static ErrorNumber Release(IFloppyBoard board)
+    {
+        return board switch
+        {
+            Connection connection    => Release(connection),
+            RemoteFloppyBoard remote => remote.Release(),
+            _                        => ErrorNumber.NotSupported
+        };
     }
 }
