@@ -236,7 +236,8 @@ public static class ListDevices
         return
         [
             .. devices, .. Boards.GetList().Select(Boards.Row),
-            .. GreaseweazleBoards.GetList().Select(GreaseweazleBoards.Row)
+            .. GreaseweazleBoards.GetList().Select(GreaseweazleBoards.Row),
+            .. SuperCardPro.SuperCardProBoards.GetList().Select(SuperCardPro.SuperCardProBoards.Row)
         ];
     }
 }

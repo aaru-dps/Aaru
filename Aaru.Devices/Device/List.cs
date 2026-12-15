@@ -114,7 +114,8 @@ public partial class Device
                 return
                 [
                     .. KryoFlux.Boards.GetList().Select(KryoFlux.Boards.Row),
-                    .. Greaseweazle.GreaseweazleBoards.GetList().Select(Greaseweazle.GreaseweazleBoards.Row)
+                    .. Greaseweazle.GreaseweazleBoards.GetList().Select(Greaseweazle.GreaseweazleBoards.Row),
+                    .. SuperCardPro.SuperCardProBoards.GetList().Select(SuperCardPro.SuperCardProBoards.Row)
                 ];
             }
 
