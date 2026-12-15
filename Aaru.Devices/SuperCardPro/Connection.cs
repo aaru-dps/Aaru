@@ -44,9 +44,9 @@ namespace Aaru.Devices.SuperCardPro;
 ///     with a checksum, answered by the command and a response code once done. A flux read goes into the board's
 ///     memory, and is then sent to the host, so nothing overflows during the read. The floppy dumper drives it through
 ///     <see cref="IFloppyBoard" />, its answers told in the Greaseweazle protocol's terms. No command that writes to a
-///     disk is sent, but by <see cref="GotekDirectAccess" />, which only writes FlashFloppy's direct access track.
+///     disk is ever sent.
 /// </summary>
-public sealed partial class Connection : IFloppyBoard
+public sealed class Connection : IFloppyBoard
 {
     /// <summary>Longest wait for an answer, in milliseconds</summary>
     const int TIMEOUT = 2000;
@@ -440,7 +440,7 @@ public sealed partial class Connection : IFloppyBoard
 
     /// <summary>
     ///     Recalibrates for cylinder 0, steps to any other. The board gives up recalibrating after fewer steps than a
-    ///     head can be away, as one left at cylinder 255 by direct access to a Gotek, and answers that track 0 was not
+    ///     head can be away, as one left at cylinder 255 by other software, and answers that track 0 was not
     ///     found: it is asked again, each time stepping the head further out.
     /// </summary>
     ErrorNumber SendSeek(byte cylinder, out Response response)

@@ -73,18 +73,8 @@ public enum Command : byte
     ReadFlux = 0xA0,
     /// <summary>Index time and flux count of each revolution of the last read, after the answer</summary>
     GetFluxInfo = 0xA1,
-    /// <summary>
-    ///     Writes flux from the board's memory to the disk: entries and flags. Only
-    ///     <see cref="Connection.GotekDirectAccess" /> sends it, to FlashFloppy's direct access track
-    /// </summary>
-    WriteFlux = 0xA2,
     /// <summary>Sends part of the board's memory to the host: offset and length, big-endian</summary>
     SendRamUsb = 0xA9,
-    /// <summary>
-    ///     Loads part of the board's memory from the host: offset and length, big-endian, then the bytes. Only
-    ///     <see cref="Connection.GotekDirectAccess" /> sends it
-    /// </summary>
-    LoadRamUsb = 0xAA,
     /// <summary>Hardware and firmware versions, two bytes after the answer</summary>
     Info = 0xD0
 }
@@ -136,7 +126,7 @@ public enum Response : byte
     Ok = 0x4F
 }
 
-/// <summary>Flags of <see cref="Command.ReadFlux" /> and <see cref="Command.WriteFlux" /></summary>
+/// <summary>Flags of <see cref="Command.ReadFlux" /></summary>
 [Flags]
 public enum FluxFlags : byte
 {
@@ -146,8 +136,6 @@ public enum FluxFlags : byte
     Index = 0x01,
     /// <summary>8-bit cells instead of 16-bit ones</summary>
     BitCellSize8 = 0x02,
-    /// <summary>Erases the track before writing</summary>
-    Wipe = 0x04,
     /// <summary>The drive turns at 360 rpm</summary>
     Rpm360 = 0x08
 }
