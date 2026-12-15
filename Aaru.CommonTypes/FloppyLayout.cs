@@ -768,7 +768,7 @@ public sealed class FloppyLayout
         {
             // The ID's cylinder and head must be the physical ones, unless the mapping does not check them
             if((mapping.Flags & FloppyMappingFlags.AnyIdCylinder) == 0 &&
-               sector.IdCylinder != MappingIdCylinder(mapping, track.Track))
+               sector.IdCylinder != MappingIdCylinder(mapping, track.Track, track.Head))
                 continue;
 
             if((mapping.Flags & FloppyMappingFlags.AnyIdHead)     == 0 && sector.IdHead     != track.Head) continue;
@@ -846,15 +846,19 @@ public sealed class FloppyLayout
         (ulong)(track - mapping.FirstCylinder) % MappingStep(mapping) == 0;
 
     /// <summary>
-    ///     Cylinder the ID fields of a physical track a mapping covers give: the track, or half of it, double stepped;
-    ///     one more when the system counts its tracks from 1
+    ///     Cylinder the ID fields of a physical track and head a mapping covers give: the track, or half of it, double
+    ///     stepped; the logical track number, 2 × cylinder + head, when the system numbers its tracks so; one more when
+    ///     it counts its tracks from 1
     /// </summary>
     /// <param name="mapping">Mapping</param>
     /// <param name="track">Physical track</param>
+    /// <param name="head">Physical head</param>
     /// <returns>The ID cylinder</returns>
-    public static ushort MappingIdCylinder(FloppyMapping mapping, ushort track)
+    public static ushort MappingIdCylinder(FloppyMapping mapping, ushort track, uint head)
     {
         ushort cylinder = (mapping.Flags & FloppyMappingFlags.DoubleStep) != 0 ? (ushort)(track / 2) : track;
+
+        if((mapping.Flags & FloppyMappingFlags.IdCylinderIsTrack) != 0) cylinder = (ushort)(cylinder * 2 + head);
 
         return (mapping.Flags & FloppyMappingFlags.IdCylinderFromOne) != 0 ? (ushort)(cylinder + 1) : cylinder;
     }
@@ -1070,7 +1074,8 @@ public sealed class FloppyLayout
 
             if((m.Flags & ~(FloppyMappingFlags.AnyIdCylinder | FloppyMappingFlags.AnyIdHead |
                             FloppyMappingFlags.DoubleStep    | FloppyMappingFlags.Pieces    |
-                            FloppyMappingFlags.Stream        | FloppyMappingFlags.IdCylinderFromOne)) !=
+                            FloppyMappingFlags.Stream        | FloppyMappingFlags.IdCylinderFromOne |
+                            FloppyMappingFlags.IdCylinderIsTrack)) !=
                0)
                 return false;
 
@@ -1686,7 +1691,7 @@ public sealed class FloppyLayout
             if(info.IdSector != mapping.FirstSectorId || info.IdSizeCode != mapping.SizeCode) continue;
 
             if((mapping.Flags & FloppyMappingFlags.AnyIdCylinder) == 0 &&
-               info.IdCylinder != MappingIdCylinder(mapping, entry.Info.Track))
+               info.IdCylinder != MappingIdCylinder(mapping, entry.Info.Track, entry.Info.Head))
                 continue;
 
             if((mapping.Flags & FloppyMappingFlags.AnyIdHead) == 0 && info.IdHead != entry.Info.Head) continue;

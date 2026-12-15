@@ -215,7 +215,13 @@ public enum FloppyMappingFlags : byte
     ///     The ID cylinder counts from 1: it is the physical track plus one, or half of it plus one when double stepped
     ///     (Commodore drives number their tracks from 1)
     /// </summary>
-    IdCylinderFromOne = 0x20
+    IdCylinderFromOne = 0x20,
+    /// <summary>
+    ///     The ID cylinder is the logical track number, 2 × cylinder + head, the cylinder being the physical track or half
+    ///     of it when double stepped (E-mu Emulator II and SP-1200 number their tracks so); one more with
+    ///     <see cref="IdCylinderFromOne" />
+    /// </summary>
+    IdCylinderIsTrack = 0x40
 }
 
 /// <summary>Kind of an entry of a floppy piece table</summary>

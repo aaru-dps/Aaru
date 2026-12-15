@@ -372,7 +372,29 @@ public class FloppyLayoutTests
         mappings[0].LastCylinder.Should().Be(34);
         mappings[0].SectorsPerTrack.Should().Be(17);
         mappings[0].FirstSectorId.Should().Be(0);
-        FloppyLayout.MappingIdCylinder(mappings[0], 4).Should().Be(5);
+        FloppyLayout.MappingIdCylinder(mappings[0], 4, 0).Should().Be(5);
+    }
+
+    [Test]
+    public void MapsIdCylinderIsTrack()
+    {
+        // An E-mu Emulator II disk: one sector a track, its ID cylinder the logical track number 2 × cylinder + head; a
+        // sector whose ID gives the physical cylinder, as an Emulator I's, is not covered
+        FloppyMapping mapping = Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 1, 1, 1, 3584, 5);
+        mapping.Flags = FloppyMappingFlags.IdCylinderIsTrack;
+
+        var layout = new FloppyLayout();
+        layout.SetMappings([mapping]);
+        layout.AddSector(1, 40, 0, Sector(81, 1, 1, 5), Pattern(3584, 81));
+        layout.AddSector(1, 40, 0, Sector(40, 1, 1, 5), Pattern(3584, 40));
+        layout.Complete();
+
+        FloppyLayout.MappingIdCylinder(mapping, 40, 1).Should().Be(81);
+        layout.UserSectors.Should().Be(160);
+        layout.GetFloppyTrackLayout(1, 40, 0, out _, out FloppySectorInfo[] sectors);
+        sectors[0].AddressKind.Should().Be(FloppyAddressKind.User);
+        sectors[0].SectorAddress.Should().Be(81);
+        sectors[1].AddressKind.Should().Be(FloppyAddressKind.Overflow);
     }
 
     [Test]
@@ -728,7 +750,7 @@ public class FloppyLayoutTests
         layout.FloppyMappings[0].FirstCylinder.Should().Be(0);
         layout.FloppyMappings[0].LastCylinder.Should().Be(68);
         layout.UserSectors.Should().Be(35 * 17);
-        FloppyLayout.MappingIdCylinder(layout.FloppyMappings[0], 8).Should().Be(5);
+        FloppyLayout.MappingIdCylinder(layout.FloppyMappings[0], 8, 0).Should().Be(5);
 
         layout.ReadSector(4 * 17 + 3, false, out byte[] data, out _);
         data.Should().Equal(Pattern(256, 4 + 3));
