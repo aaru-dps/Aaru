@@ -247,8 +247,11 @@ partial class Dump
     /// <summary>Tracks dumped that hold nothing recorded</summary>
     int _unformattedTracks;
 
-    /// <summary>Sectors of the tracks dumped: read right, seen, weak and not read</summary>
-    (int read, int seen, int weak, int unread) _sectorsDumped;
+    /// <summary>
+    ///     Sectors of the tracks dumped: read right, seen, weak, not read, and longer than their track or written over,
+    ///     as the sectors 2M and 2MGUI write longer than their track on purpose
+    /// </summary>
+    (int read, int seen, int weak, int unread, int longer) _sectorsDumped;
 
     /// <summary>Tells how the dump went, as the other dumpers do: its times, the tracks and the sectors</summary>
     void ReportFloppyDump(TimeSpan probing, TimeSpan decoding)
@@ -270,9 +273,16 @@ partial class Dump
         UpdateStatus?.Invoke(string.Format(Localization.Core.Floppy_0_tracks_dumped_1_unformatted_2_not_read_WithMarkup,
                                            _dumpedTracks.Count, _unformattedTracks, _floppyFailed.Count));
 
-        UpdateStatus?.Invoke(string.Format(Localization.Core.Floppy_sectors_0_of_1_read_2_weak_3_not_read_WithMarkup,
-                                           _sectorsDumped.read, _sectorsDumped.seen, _sectorsDumped.weak,
-                                           _sectorsDumped.unread));
+        // Sectors longer than their track, as 2M and 2MGUI write on purpose, are told apart from those not read
+        string sectorsLine = _sectorsDumped.longer > 0
+                                 ? Localization.Core.Floppy_sectors_0_of_1_read_2_longer_3_weak_4_not_read_WithMarkup
+                                 : Localization.Core.Floppy_sectors_0_of_1_read_2_weak_3_not_read_WithMarkup;
+
+        UpdateStatus?.Invoke(_sectorsDumped.longer > 0
+                                 ? string.Format(sectorsLine, _sectorsDumped.read, _sectorsDumped.seen,
+                                                 _sectorsDumped.longer, _sectorsDumped.weak, _sectorsDumped.unread)
+                                 : string.Format(sectorsLine, _sectorsDumped.read, _sectorsDumped.seen,
+                                                 _sectorsDumped.weak, _sectorsDumped.unread));
 
         UpdateStatus?.Invoke(string.Format(Localization.Core.Took_0_1_probing_2_dumping_3_closing_4_decoding_WithMarkup,
                                            _totalStopwatch.Elapsed.Humanize(minUnit: TimeUnit.Second),
@@ -849,7 +859,8 @@ partial class Dump
 
         _sectorsDumped = (_sectorsDumped.read   + sectors.Read.Count, _sectorsDumped.seen + sectors.Seen,
                           _sectorsDumped.weak   + sectors.Weak.Count,
-                          _sectorsDumped.unread + sectors.Unread.Length);
+                          _sectorsDumped.unread + sectors.Unread.Length,
+                          _sectorsDumped.longer + sectors.Overwritten.Except(sectors.Weak).Count());
 
         _lastJudged = null;
     }

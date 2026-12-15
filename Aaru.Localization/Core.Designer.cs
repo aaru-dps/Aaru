@@ -8537,6 +8537,12 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Floppy_sectors_0_of_1_read_2_longer_3_weak_4_not_read_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_sectors_0_of_1_read_2_longer_3_weak_4_not_read_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Floppy_sectors_0_of_1_read_2_weak_3_not_read_WithMarkup {
             get {
                 return ResourceManager.GetString("Floppy_sectors_0_of_1_read_2_weak_3_not_read_WithMarkup", resourceCulture);

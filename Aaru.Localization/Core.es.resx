@@ -4388,4 +4388,7 @@ No tiene sentido hacerlo y supondría demasiado esfuerzo para la cinta.</value>
   <data name="Aacs_hddvd_no_title_key_for_pack_at_lba_0_continuing" xml:space="preserve">
     <value>AACS de HD DVD: no hay una clave de título válida para el paquete en el LBA {0}; se escribe el sector cifrado.</value>
   </data>
+    <data name="Floppy_sectors_0_of_1_read_2_longer_3_weak_4_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sectores: [lime]{0}[/] de [lime]{1}[/] leídos bien, [lime]{2}[/] más largos que su pista, [lime]{3}[/] débiles, [lime]{4}[/] sin leer.[/]</value>
+    </data>
 </root>

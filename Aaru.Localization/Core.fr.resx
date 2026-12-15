@@ -4415,4 +4415,7 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Track_0_of_head_1_overflowed_2_tries_no_packing_WithMarkup" xml:space="preserve">
         <value>[red]La piste [teal]{0}[/] de la tête [teal]{1}[/] n'a pas pu être lue en [teal]{2}[/] essais : la carte ne peut pas envoyer le flux à l'ordinateur aussi vite qu'il arrive, et ce périphérique n'a pas d'encodage compacté pour l'envoyer en moins d'octets. Branchez la carte sur un autre port USB, sans concentrateur, puis réessayez.[/]</value>
     </data>
+    <data name="Floppy_sectors_0_of_1_read_2_longer_3_weak_4_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Secteurs : [lime]{0}[/] sur [lime]{1}[/] lus correctement, [lime]{2}[/] plus longs que leur piste, [lime]{3}[/] faibles, [lime]{4}[/] non lus.[/]</value>
+    </data>
 </root>

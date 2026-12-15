@@ -4415,4 +4415,7 @@ It has no sense to do it, and it will put too much strain on the tape.</value>
     <data name="Track_0_of_head_1_overflowed_2_tries_no_packing_WithMarkup" xml:space="preserve">
         <value>[red]Track [teal]{0}[/] of head [teal]{1}[/] could not be read in [teal]{2}[/] tries: the board can not send the flux to the computer as fast as it comes, and this device has no packed encoding to send it in fewer bytes. Plug the board into another USB port, not through a hub, and try again.[/]</value>
     </data>
+    <data name="Floppy_sectors_0_of_1_read_2_longer_3_weak_4_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sectors: [lime]{0}[/] of [lime]{1}[/] read right, [lime]{2}[/] longer than their track, [lime]{3}[/] weak, [lime]{4}[/] not read.[/]</value>
+    </data>
 </root>

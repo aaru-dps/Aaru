@@ -4415,4 +4415,7 @@ Es hat keinen Sinn, dies zu tun, und würde das Band übermäßig belasten.</val
     <data name="Track_0_of_head_1_overflowed_2_tries_no_packing_WithMarkup" xml:space="preserve">
         <value>[red]Spur [teal]{0}[/] von Kopf [teal]{1}[/] konnte in [teal]{2}[/] Versuchen nicht gelesen werden: Die Platine kann den Fluss nicht so schnell an den Computer senden, wie er kommt, und dieses Gerät hat keine gepackte Kodierung, um ihn in weniger Bytes zu senden. Schließen Sie die Platine an einen anderen USB-Anschluss an, nicht über einen Hub, und versuchen Sie es erneut.[/]</value>
     </data>
+    <data name="Floppy_sectors_0_of_1_read_2_longer_3_weak_4_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Sektoren: [lime]{0}[/] von [lime]{1}[/] richtig gelesen, [lime]{2}[/] länger als ihre Spur, [lime]{3}[/] schwach, [lime]{4}[/] nicht gelesen.[/]</value>
+    </data>
 </root>
