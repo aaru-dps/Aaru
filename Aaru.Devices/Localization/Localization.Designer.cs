@@ -1093,5 +1093,11 @@ namespace Aaru.Devices {
                 return ResourceManager.GetString("SuperCard_Pro_not_answering", resourceCulture);
             }
         }
+        
+        internal static string Remote_did_not_answer_in_0_seconds {
+            get {
+                return ResourceManager.GetString("Remote_did_not_answer_in_0_seconds", resourceCulture);
+            }
+        }
     }
 }

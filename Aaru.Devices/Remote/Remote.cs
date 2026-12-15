@@ -55,6 +55,7 @@ public class Remote : IDisposable
 {
     readonly string _host;
     readonly Socket _socket;
+    int             _receiveTimeout;
 
     /// <summary>Connects using TCP/IP to the specified remote</summary>
     /// <param name="uri">URI of the remote</param>
@@ -1603,6 +1604,10 @@ public class Remote : IDisposable
         }
         catch(SocketException ex)
         {
+            // A remote that stops answering is taken as lost: what it sends later would answer another command
+            if(ex.SocketErrorCode == SocketError.TimedOut)
+                AaruLogging.Error(Localization.Remote_did_not_answer_in_0_seconds, _receiveTimeout / 1000.0);
+
             LoseConnection(ex);
 
             return 0;
@@ -1612,6 +1617,30 @@ public class Remote : IDisposable
             LoseConnection(ex);
 
             return 0;
+        }
+    }
+
+    /// <summary>
+    ///     Sets how long each receive waits for the remote before the connection is taken as lost. Floppy commands set
+    ///     it, as a remote that stops answering would hang Aaru otherwise; the other commands wait forever.
+    /// </summary>
+    /// <param name="milliseconds">Longest wait, in milliseconds; 0 to wait forever</param>
+    internal void SetReceiveTimeout(int milliseconds)
+    {
+        if(ConnectionLost || _receiveTimeout == milliseconds) return;
+
+        try
+        {
+            _socket.ReceiveTimeout = milliseconds;
+            _receiveTimeout        = milliseconds;
+        }
+        catch(SocketException ex)
+        {
+            LoseConnection(ex);
+        }
+        catch(ObjectDisposedException ex)
+        {
+            LoseConnection(ex);
         }
     }
 

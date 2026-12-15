@@ -553,4 +553,7 @@
     <data name="SuperCard_Pro_has_no_COM_port_enable_Load_VCP" xml:space="preserve">
         <value>COM ポートがありません。デバイス マネージャーでその「USB Serial Converter」のプロパティの［詳細設定］タブにある「Load VCP」をオンにし、接続し直してください</value>
     </data>
+    <data name="Remote_did_not_answer_in_0_seconds" xml:space="preserve">
+        <value>リモートが {0} 秒以内に応答しませんでした</value>
+    </data>
 </root>

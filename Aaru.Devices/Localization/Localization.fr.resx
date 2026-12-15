@@ -553,4 +553,7 @@
     <data name="SuperCard_Pro_has_no_COM_port_enable_Load_VCP" xml:space="preserve">
         <value>Pas de port COM : cochez « Load VCP » dans l’onglet Avancé des propriétés de son « USB Serial Converter », dans le Gestionnaire de périphériques, puis rebranchez-la</value>
     </data>
+    <data name="Remote_did_not_answer_in_0_seconds" xml:space="preserve">
+        <value>Le distant n'a pas répondu en {0} secondes</value>
+    </data>
 </root>
