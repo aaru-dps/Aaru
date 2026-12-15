@@ -3750,4 +3750,31 @@
   <data name="HxCStream_Name" xml:space="preserve">
     <value>HxCStream</value>
   </data>
+    <data name="EzDisKlonePlus_Name" xml:space="preserve">
+    <value>Archivo de disquete de EZ-DisKlone Plus</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_goes_beyond_end_of_file" xml:space="preserve">
+    <value>La pista {0} de EZ-DisKlone Plus va más allá del final del archivo.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_storage_1_length_2_crc_3" xml:space="preserve">
+    <value>Pista {0}: almacenamiento {1}, {2} bytes, CRC 0x{3:X4}</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_fails_its_CRC" xml:space="preserve">
+    <value>La pista {0} de EZ-DisKlone Plus no supera su CRC.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_is_not_a_whole_track" xml:space="preserve">
+    <value>La pista {0} de EZ-DisKlone Plus no es una pista completa.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_decompresses_to_1_bytes" xml:space="preserve">
+    <value>La pista {0} de EZ-DisKlone Plus se descomprime en {1} bytes, solo se conservan los primeros, que forman la pista.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_has_unknown_storage_1" xml:space="preserve">
+    <value>La pista {0} de EZ-DisKlone Plus está almacenada de una forma desconocida ({1}).</value>
+  </data>
+    <data name="EzDisKlonePlus_0_bytes_after_last_track" xml:space="preserve">
+    <value>Se ignoran {0} bytes tras la última pista de la imagen de EZ-DisKlone Plus.</value>
+  </data>
+    <data name="EzDisKlonePlus_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>La imagen de EZ-DisKlone Plus contiene un disco de tipo {0}</value>
+  </data>
 </root>

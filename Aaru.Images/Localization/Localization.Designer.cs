@@ -7525,5 +7525,59 @@ namespace Aaru.Images {
                 return ResourceManager.GetString("D86F_needs_the_cell_time_of_the_track", resourceCulture);
             }
         }
+        
+        internal static string EzDisKlonePlus_Name {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_Name", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_track_0_goes_beyond_end_of_file {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_track_0_goes_beyond_end_of_file", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_track_0_storage_1_length_2_crc_3 {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_track_0_storage_1_length_2_crc_3", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_track_0_fails_its_CRC {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_track_0_fails_its_CRC", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_track_0_is_not_a_whole_track {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_track_0_is_not_a_whole_track", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_track_0_decompresses_to_1_bytes {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_track_0_decompresses_to_1_bytes", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_track_0_has_unknown_storage_1 {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_track_0_has_unknown_storage_1", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_0_bytes_after_last_track {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_0_bytes_after_last_track", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_image_contains_a_disk_of_type_0 {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_image_contains_a_disk_of_type_0", resourceCulture);
+            }
+        }
     }
 }

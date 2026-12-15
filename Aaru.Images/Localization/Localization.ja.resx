@@ -3757,4 +3757,31 @@
     <data name="HxCStream_could_not_write_0_1" xml:space="preserve">
     <value>{0} を書き込めませんでした: {1}</value>
   </data>
+    <data name="EzDisKlonePlus_Name" xml:space="preserve">
+    <value>EZ-DisKlone Plus フロッピーディスクファイル</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_goes_beyond_end_of_file" xml:space="preserve">
+    <value>EZ-DisKlone Plus のトラック {0} がファイルの終端を越えています。</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_storage_1_length_2_crc_3" xml:space="preserve">
+    <value>トラック {0}: 格納方式 {1}、{2} バイト、CRC 0x{3:X4}</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_fails_its_CRC" xml:space="preserve">
+    <value>EZ-DisKlone Plus のトラック {0} の CRC が一致しません。</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_is_not_a_whole_track" xml:space="preserve">
+    <value>EZ-DisKlone Plus のトラック {0} は完全なトラックではありません。</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_decompresses_to_1_bytes" xml:space="preserve">
+    <value>EZ-DisKlone Plus のトラック {0} は {1} バイトに展開されます。トラックを構成する先頭のバイトのみを保持します。</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_has_unknown_storage_1" xml:space="preserve">
+    <value>EZ-DisKlone Plus のトラック {0} は不明な方式 ({1}) で格納されています。</value>
+  </data>
+    <data name="EzDisKlonePlus_0_bytes_after_last_track" xml:space="preserve">
+    <value>EZ-DisKlone Plus イメージの最後のトラックの後の {0} バイトは無視されます。</value>
+  </data>
+    <data name="EzDisKlonePlus_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>EZ-DisKlone Plus イメージには種類 {0} のディスクが含まれています</value>
+  </data>
 </root>

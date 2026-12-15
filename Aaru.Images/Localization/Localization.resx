@@ -3757,4 +3757,31 @@
     <data name="HxCStream_could_not_write_0_1" xml:space="preserve">
     <value>Could not write {0}: {1}</value>
   </data>
+    <data name="EzDisKlonePlus_Name" xml:space="preserve">
+    <value>EZ-DisKlone Plus floppy disk file</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_goes_beyond_end_of_file" xml:space="preserve">
+    <value>EZ-DisKlone Plus track {0} goes beyond the end of the file.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_storage_1_length_2_crc_3" xml:space="preserve">
+    <value>Track {0}: storage {1}, {2} bytes, CRC 0x{3:X4}</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_fails_its_CRC" xml:space="preserve">
+    <value>EZ-DisKlone Plus track {0} fails its CRC.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_is_not_a_whole_track" xml:space="preserve">
+    <value>EZ-DisKlone Plus track {0} is not a whole track.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_decompresses_to_1_bytes" xml:space="preserve">
+    <value>EZ-DisKlone Plus track {0} decompresses to {1} bytes, only the first ones that make the track are kept.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_has_unknown_storage_1" xml:space="preserve">
+    <value>EZ-DisKlone Plus track {0} is stored in an unknown way ({1}).</value>
+  </data>
+    <data name="EzDisKlonePlus_0_bytes_after_last_track" xml:space="preserve">
+    <value>{0} bytes after the last track of the EZ-DisKlone Plus image are ignored.</value>
+  </data>
+    <data name="EzDisKlonePlus_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>EZ-DisKlone Plus image contains a disk of type {0}</value>
+  </data>
 </root>

@@ -3757,4 +3757,31 @@
     <data name="HxCStream_could_not_write_0_1" xml:space="preserve">
     <value>{0} konnte nicht geschrieben werden: {1}</value>
   </data>
+    <data name="EzDisKlonePlus_Name" xml:space="preserve">
+    <value>EZ-DisKlone-Plus-Diskettendatei</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_goes_beyond_end_of_file" xml:space="preserve">
+    <value>EZ-DisKlone-Plus-Spur {0} reicht über das Dateiende hinaus.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_storage_1_length_2_crc_3" xml:space="preserve">
+    <value>Spur {0}: Speicherung {1}, {2} Bytes, CRC 0x{3:X4}</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_fails_its_CRC" xml:space="preserve">
+    <value>EZ-DisKlone-Plus-Spur {0} besteht ihre CRC nicht.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_is_not_a_whole_track" xml:space="preserve">
+    <value>EZ-DisKlone-Plus-Spur {0} ist keine vollständige Spur.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_decompresses_to_1_bytes" xml:space="preserve">
+    <value>EZ-DisKlone-Plus-Spur {0} wird zu {1} Bytes entpackt, nur die ersten, die die Spur bilden, werden behalten.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_has_unknown_storage_1" xml:space="preserve">
+    <value>EZ-DisKlone-Plus-Spur {0} ist auf unbekannte Weise gespeichert ({1}).</value>
+  </data>
+    <data name="EzDisKlonePlus_0_bytes_after_last_track" xml:space="preserve">
+    <value>{0} Bytes nach der letzten Spur des EZ-DisKlone-Plus-Abbilds werden ignoriert.</value>
+  </data>
+    <data name="EzDisKlonePlus_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>EZ-DisKlone-Plus-Abbild enthält einen Datenträger vom Typ {0}</value>
+  </data>
 </root>

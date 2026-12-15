@@ -3757,4 +3757,31 @@
     <data name="HxCStream_could_not_write_0_1" xml:space="preserve">
     <value>Impossible d'écrire {0} : {1}</value>
   </data>
+    <data name="EzDisKlonePlus_Name" xml:space="preserve">
+    <value>Fichier de disquette EZ-DisKlone Plus</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_goes_beyond_end_of_file" xml:space="preserve">
+    <value>La piste {0} EZ-DisKlone Plus dépasse la fin du fichier.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_storage_1_length_2_crc_3" xml:space="preserve">
+    <value>Piste {0} : stockage {1}, {2} octets, CRC 0x{3:X4}</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_fails_its_CRC" xml:space="preserve">
+    <value>La piste {0} EZ-DisKlone Plus échoue à son CRC.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_is_not_a_whole_track" xml:space="preserve">
+    <value>La piste {0} EZ-DisKlone Plus n'est pas une piste entière.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_decompresses_to_1_bytes" xml:space="preserve">
+    <value>La piste {0} EZ-DisKlone Plus se décompresse en {1} octets, seuls les premiers, qui forment la piste, sont conservés.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_has_unknown_storage_1" xml:space="preserve">
+    <value>La piste {0} EZ-DisKlone Plus est stockée d'une manière inconnue ({1}).</value>
+  </data>
+    <data name="EzDisKlonePlus_0_bytes_after_last_track" xml:space="preserve">
+    <value>{0} octets après la dernière piste de l'image EZ-DisKlone Plus sont ignorés.</value>
+  </data>
+    <data name="EzDisKlonePlus_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>L'image EZ-DisKlone Plus contient un disque de type {0}</value>
+  </data>
 </root>
