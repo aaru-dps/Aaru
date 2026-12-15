@@ -265,6 +265,18 @@ public static class Geometry
         ];
 
     /// <summary>
+    ///     Media types with the geometry of one in <see cref="KnownGeometries" /> on disks of the same size, their
+    ///     sectors numbered alike: only what is recorded on the disk tells them apart, so <see cref="GetMediaType" />
+    ///     never gives them, and they come after the usual one
+    /// </summary>
+    public static readonly (ushort cylinders, byte heads, ushort sectorsPerTrack, uint bytesPerSector, MediaEncoding
+        encoding, bool variableSectorsPerTrack, MediaType type)[] SharedGeometries =
+        [
+            (40, 1, 8, 512, MediaEncoding.MFM, false, MediaType.ADAM_525_SS_DD), // Coleco Adam, as DOS_525_SS_DD_8
+            (40, 2, 8, 512, MediaEncoding.MFM, false, MediaType.ADAM_525_DS_DD)  // Coleco Adam, as DOS_525_DS_DD_8
+        ];
+
+    /// <summary>
     ///     Geometries of machines that share them with others, told apart by the number their sectors count from: the
     ///     sector ID of the first sector of a track. They come before the geometries alone.
     /// </summary>
@@ -330,6 +342,15 @@ public static class Geometry
                                                          geom.variableSectorsPerTrack ==
                                                          geometry.variableSectorsPerTrack
                                                    select geom.type).
+                                                  Concat(from geom in SharedGeometries
+                                                         where geom.cylinders       == geometry.cylinders       &&
+                                                               geom.heads           == geometry.heads           &&
+                                                               geom.sectorsPerTrack == geometry.sectorsPerTrack &&
+                                                               geom.bytesPerSector  == geometry.bytesPerSector  &&
+                                                               geom.encoding        == geometry.encoding        &&
+                                                               geom.variableSectorsPerTrack ==
+                                                               geometry.variableSectorsPerTrack
+                                                         select geom.type).
                                                   Concat(from geom in OtherSizeGeometries
                                                          where geom.cylinders       == geometry.cylinders       &&
                                                                geom.heads           == geometry.heads           &&
@@ -380,6 +401,8 @@ public static class Geometry
     /// <returns>Geometry</returns>
     public static (ushort cylinders, byte heads, ushort sectorsPerTrack, uint bytesPerSector, MediaEncoding encoding,
         bool variableSectorsPerTrack, MediaType type) GetGeometry(MediaType mediaType) =>
-        (from geom in KnownGeometries.Concat(OtherSizeGeometries) where geom.type == mediaType select geom)
+        (from geom in KnownGeometries.Concat(SharedGeometries).Concat(OtherSizeGeometries)
+         where geom.type == mediaType
+         select geom)
        .FirstOrDefault();
 }

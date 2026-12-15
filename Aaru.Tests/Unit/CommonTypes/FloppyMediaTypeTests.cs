@@ -91,4 +91,27 @@ public class FloppyMediaTypeTests
         // 40 × 1 × 10 × 512: Kaypro II counts from 0, DOS extended formats from 1
         Linear(40, 1, 10, 512, 0).GuessMediaType().Should().Be(MediaType.KAYPRO_525_SS_DD);
     }
+
+    [Test]
+    public void A_Coleco_Adam_disk_is_told_from_a_PC_one_by_its_filesystem()
+    {
+        // 40 × 1 × 8 × 512 and 40 × 2 × 8 × 512, numbered from 1 on both machines: the PC's without a filesystem
+        Linear(40, 1, 8, 512).GuessMediaType().Should().Be(MediaType.DOS_525_SS_DD_8);
+        Linear(40, 2, 8, 512).GuessMediaType().Should().Be(MediaType.DOS_525_DS_DD_8);
+
+        Linear(40, 1, 8, 512).GuessMediaType(FloppyDriveType.FiveAndQuarterInch, [FloppyPlatform.Coleco]).
+                              Should().
+                              Be(MediaType.ADAM_525_SS_DD);
+
+        Linear(40, 2, 8, 512).GuessMediaType(platforms: [FloppyPlatform.Coleco]).
+                              Should().
+                              Be(MediaType.ADAM_525_DS_DD);
+
+        Linear(40, 1, 8, 512).GuessMediaType(platforms: [FloppyPlatform.IbmPc]).
+                              Should().
+                              Be(MediaType.DOS_525_SS_DD_8);
+
+        MediaType.ADAM_525_SS_DD.Platform().Should().Be(FloppyPlatform.Coleco);
+        Geometry.GetGeometry(MediaType.ADAM_525_DS_DD).heads.Should().Be(2);
+    }
 }

@@ -403,7 +403,9 @@ public enum FloppyPlatform : byte
     /// <summary>Kaypro</summary>
     Kaypro,
     /// <summary>Osborne</summary>
-    Osborne
+    Osborne,
+    /// <summary>Coleco Adam</summary>
+    Coleco
 }
 
 /// <summary>Helpers of <see cref="FloppyPlatform" /></summary>
@@ -457,6 +459,8 @@ public static class FloppyPlatformExtensions
         if(name.StartsWith("KAYPRO_", StringComparison.Ordinal)) return FloppyPlatform.Kaypro;
 
         if(name.StartsWith("OSBORNE_", StringComparison.Ordinal)) return FloppyPlatform.Osborne;
+
+        if(name.StartsWith("ADAM_", StringComparison.Ordinal)) return FloppyPlatform.Coleco;
 
         if(name == nameof(MediaType.CompactFloppy)) return FloppyPlatform.Amstrad;
 

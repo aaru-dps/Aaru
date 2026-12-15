@@ -1688,6 +1688,12 @@ public enum MediaType : uint
     /// <summary>Kaypro 4 5.25", DS, DD, 40 tracks, 10 spt, 512 bytes/sector, MFM, side 0 from 0, side 1 from 10</summary>
     [Description("Kaypro 4 5.25\" floppy")]
     KAYPRO_525_DS_DD = 839,
+    /// <summary>Coleco Adam 5.25", SS, DD, 40 tracks, 8 spt, 512 bytes/sector, MFM, sectors from 1</summary>
+    [Description("Coleco Adam 5.25\" single-sided floppy")]
+    ADAM_525_SS_DD = 840,
+    /// <summary>Coleco Adam 5.25", DS, DD, 40 tracks, 8 spt, 512 bytes/sector, MFM, sectors from 1</summary>
+    [Description("Coleco Adam 5.25\" double-sided floppy")]
+    ADAM_525_DS_DD = 841,
 
 #endregion
 

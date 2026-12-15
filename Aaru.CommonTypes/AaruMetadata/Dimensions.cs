@@ -100,6 +100,8 @@ public class Dimensions
             case MediaType.TRS80_525_DS_DD:
             case MediaType.KAYPRO_525_SS_DD:
             case MediaType.KAYPRO_525_DS_DD:
+            case MediaType.ADAM_525_SS_DD:
+            case MediaType.ADAM_525_DS_DD:
             case MediaType.OSBORNE_525_SS_SD:
             case MediaType.OSBORNE_525_SS_DD:
             case MediaType.ACORN_525_SS_SD_40:
