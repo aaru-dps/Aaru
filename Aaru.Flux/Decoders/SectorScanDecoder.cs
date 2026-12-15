@@ -225,8 +225,10 @@ public abstract class SectorScanDecoder : IRecoverableDecoder
         RecoverableField[] fields = Fields(bits, info.BitLength);
 
         // A lone field whose check fails is what another encoding's data, or a protection track's noise, gives by
-        // chance: a track is taken when a field checks, or when more than one is found, as on a damaged track
-        if(fields.Length == 0 || fields.Length == 1 && !fields[0].Valid) return ErrorNumber.NoData;
+        // chance: a track is taken when a field checks, when more than one is found, as on a damaged track, or when
+        // its address field checked, as on a damaged track of formats of one sector a track
+        if(fields.Length == 0 || fields.Length == 1 && !fields[0].Valid && fields[0].IdCell < 0)
+            return ErrorNumber.NoData;
 
         List<FloppySectorInfo> found  = [];
         List<byte>             buffer = [];
