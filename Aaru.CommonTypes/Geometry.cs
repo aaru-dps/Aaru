@@ -49,6 +49,7 @@ public static class Geometry
         encoding, bool variableSectorsPerTrack, MediaType type)[] KnownGeometries =
         [
             (32, 1, 8, 319, MediaEncoding.FM, false, MediaType.IBM23FD),
+            (35, 1, 1, 3584, MediaEncoding.FM, false, MediaType.EMU_525_SS_SD),
             (35, 1, 9, 256, MediaEncoding.FM, false, MediaType.ECMA_66),
             (35, 1, 13, 256, MediaEncoding.AppleGCR, false, MediaType.Apple32SS),
             (35, 1, 16, 256, MediaEncoding.MFM, false, MediaType.MetaFloppy_Mod_I),
@@ -91,6 +92,7 @@ public static class Geometry
             (80, 1, 10, 512, MediaEncoding.MFM, false, MediaType.RX50),
             (80, 1, 11, 512, MediaEncoding.MFM, false, MediaType.ATARI_35_SS_DD_11),
             (80, 1, 16, 256, MediaEncoding.MFM, false, MediaType.ACORN_525_SS_DD_80),
+            (80, 2, 1, 3584, MediaEncoding.FM, false, MediaType.EMU_525_DS_SD),
             (80, 2, 5, 1024, MediaEncoding.MFM, false, MediaType.ACORN_35_DS_DD),
             (80, 2, 8, 512, MediaEncoding.MFM, false, MediaType.DOS_35_DS_DD_8),
             (80, 2, 9, 512, MediaEncoding.MFM, false, MediaType.DOS_35_DS_DD_9),
@@ -261,7 +263,8 @@ public static class Geometry
             (77, 2, 8, 1024, MediaEncoding.MFM, false, MediaType.NEC_35_HD_8),  // NEC 2HD, as NEC_525_HD
             (80, 2, 15, 512, MediaEncoding.MFM, false, MediaType.NEC_35_HD_15), // 1.2 MB, as DOS_525_HD
             (40, 1, 9, 512, MediaEncoding.MFM, false, MediaType.CompactFloppy), // Amstrad PCW, Spectrum +3, as DOS
-            (80, 2, 9, 512, MediaEncoding.MFM, false, MediaType.CompactFloppy)  // Amstrad PCW 720K (CF2DD)
+            (80, 2, 9, 512, MediaEncoding.MFM, false, MediaType.CompactFloppy), // Amstrad PCW 720K (CF2DD)
+            (80, 2, 1, 3584, MediaEncoding.FM, false, MediaType.EMU_35_DS_SD)   // E-mu SP-1200, as the Emulator II
         ];
 
     /// <summary>

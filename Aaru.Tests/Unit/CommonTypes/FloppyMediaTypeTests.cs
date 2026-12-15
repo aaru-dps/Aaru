@@ -1,6 +1,7 @@
 using System;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
+using Aaru.CommonTypes.Structs;
 using FluentAssertions;
 using NUnit.Framework;
 
@@ -114,4 +115,61 @@ public class FloppyMediaTypeTests
         MediaType.ADAM_525_SS_DD.Platform().Should().Be(FloppyPlatform.Coleco);
         Geometry.GetGeometry(MediaType.ADAM_525_DS_DD).heads.Should().Be(2);
     }
+
+    /// <summary>A disk of one sector a track, as decoded: its encoding, size and ID by track</summary>
+    static FloppyLayout OneSectorDisk(ushort cylinders, byte heads, Func<ushort, byte, FloppyEncoding> encoding,
+                                      Func<ushort, byte, int> size, Func<ushort, byte, ushort> idCylinder,
+                                      FloppySectorFlags flags)
+    {
+        FloppyLayout layout = new();
+
+        for(ushort track = 0; track < cylinders; track++)
+        {
+            for(byte head = 0; head < heads; head++)
+            {
+                layout.AddTrack(new FloppyTrackInfo
+                {
+                    Head     = head,
+                    Track    = track,
+                    Encoding = encoding(track, head)
+                });
+
+                layout.AddSector(head, track, 0, new FloppySectorInfo
+                {
+                    IdCylinder = idCylinder(track, head),
+                    IdHead     = head,
+                    IdSector   = 1,
+                    IdSizeCode = 5,
+                    Flags      = flags | FloppySectorFlags.NoSizeCode,
+                    Status     = SectorStatus.Dumped
+                }, new byte[size(track, head)]);
+            }
+        }
+
+        layout.Complete();
+
+        return layout;
+    }
+
+    [Test]
+    public void E_mu_disks_are_known_by_their_geometry()
+    {
+        // Emulator I: 35 tracks of one side, the ID holding the track
+        OneSectorDisk(35, 1, static (_, _) => FloppyEncoding.EmuFm, static (_, _) => 3584, static (t, _) => t,
+                      FloppySectorFlags.None).
+            GuessMediaType().
+            Should().
+            Be(MediaType.EMU_525_SS_SD);
+
+        // Emulator II and SP-1200: 80 tracks of two sides, the ID holding 2 × cylinder + head; the drive tells them
+        FloppyLayout emulatorII = OneSectorDisk(80, 2, static (_, _) => FloppyEncoding.EmuFm, static (_, _) => 3584,
+                                                static (t, h) => (ushort)(t * 2 + h), FloppySectorFlags.None);
+
+        emulatorII.GuessMediaType().Should().Be(MediaType.EMU_525_DS_SD);
+        emulatorII.GuessMediaType(FloppyDriveType.ThreeAndHalfInch).Should().Be(MediaType.EMU_35_DS_SD);
+        emulatorII.UserSectors.Should().Be(160);
+
+        MediaType.EMU_35_DS_SD.Platform().Should().Be(FloppyPlatform.Emu);
+    }
+
 }

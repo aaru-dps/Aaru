@@ -2636,6 +2636,21 @@ public static class MediaType
                 discSubType = "Coleco Adam 320K";
 
                 break;
+            case CommonTypes.MediaType.EMU_525_SS_SD:
+                discType    = "5.25\" floppy";
+                discSubType = "E-mu Emulator";
+
+                break;
+            case CommonTypes.MediaType.EMU_525_DS_SD:
+                discType    = "5.25\" floppy";
+                discSubType = "E-mu Emulator II";
+
+                break;
+            case CommonTypes.MediaType.EMU_35_DS_SD:
+                discType    = "3.5\" floppy";
+                discSubType = "E-mu SP-1200";
+
+                break;
             case CommonTypes.MediaType.OSBORNE_525_SS_SD:
                 discType    = "5.25\" floppy";
                 discSubType = "Osborne 1 100K";

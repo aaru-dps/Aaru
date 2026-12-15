@@ -1694,6 +1694,17 @@ public enum MediaType : uint
     /// <summary>Coleco Adam 5.25", DS, DD, 40 tracks, 8 spt, 512 bytes/sector, MFM, sectors from 1</summary>
     [Description("Coleco Adam 5.25\" double-sided floppy")]
     ADAM_525_DS_DD = 841,
+    /// <summary>E-mu Emulator 5.25", SS, SD, 35 tracks, 1 spt, 3584 bytes/sector, E-mu FM, ID holding the track</summary>
+    [Description("E-mu Emulator 5.25\" floppy")]
+    EMU_525_SS_SD = 842,
+    /// <summary>
+    ///     E-mu Emulator II 5.25", DS, SD, 80 tracks, 1 spt, 3584 bytes/sector, E-mu FM, ID holding 2 × cylinder + head
+    /// </summary>
+    [Description("E-mu Emulator II 5.25\" floppy")]
+    EMU_525_DS_SD = 843,
+    /// <summary>E-mu SP-1200 3.5", DS, SD, 80 tracks, 1 spt, 3584 bytes/sector, E-mu FM, as the Emulator II's</summary>
+    [Description("E-mu SP-1200 3.5\" floppy")]
+    EMU_35_DS_SD = 844,
 
 #endregion
 

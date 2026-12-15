@@ -418,7 +418,9 @@ public enum FloppyPlatform : byte
     /// <summary>Osborne</summary>
     Osborne,
     /// <summary>Coleco Adam</summary>
-    Coleco
+    Coleco,
+    /// <summary>E-mu Systems samplers (Emulator, Emulator II, SP-1200)</summary>
+    Emu
 }
 
 /// <summary>Helpers of <see cref="FloppyPlatform" /></summary>
@@ -474,6 +476,8 @@ public static class FloppyPlatformExtensions
         if(name.StartsWith("OSBORNE_", StringComparison.Ordinal)) return FloppyPlatform.Osborne;
 
         if(name.StartsWith("ADAM_", StringComparison.Ordinal)) return FloppyPlatform.Coleco;
+
+        if(name.StartsWith("EMU_", StringComparison.Ordinal)) return FloppyPlatform.Emu;
 
         if(name == nameof(MediaType.CompactFloppy)) return FloppyPlatform.Amstrad;
 

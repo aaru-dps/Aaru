@@ -102,6 +102,8 @@ public class Dimensions
             case MediaType.KAYPRO_525_DS_DD:
             case MediaType.ADAM_525_SS_DD:
             case MediaType.ADAM_525_DS_DD:
+            case MediaType.EMU_525_SS_SD:
+            case MediaType.EMU_525_DS_SD:
             case MediaType.OSBORNE_525_SS_SD:
             case MediaType.OSBORNE_525_SS_DD:
             case MediaType.ACORN_525_SS_SD_40:
@@ -150,6 +152,7 @@ public class Dimensions
             case MediaType.HP_35_SS_DD:
             case MediaType.HP_35_DS_DD:
             case MediaType.DOS_35_DS_DD_9:
+            case MediaType.EMU_35_DS_SD:
             case MediaType.DOS_35_HD:
             case MediaType.DOS_35_ED:
             case MediaType.DMF:
