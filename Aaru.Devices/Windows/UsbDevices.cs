@@ -59,6 +59,10 @@ public static partial class UsbDevices
     const uint DIREG_DEV        = 1;
     const uint KEY_READ         = 0x20019;
 
+    const uint CR_SUCCESS                    = 0;
+    const uint REG_DISPOSITION_OPEN_EXISTING = 1;
+    const uint CM_REGISTRY_HARDWARE          = 0;
+
     /// <summary>DEVPKEY_Device_BusReportedDeviceDesc: the product string the device reports</summary>
     static readonly DevPropKey _busReportedDescription = new()
     {
@@ -111,7 +115,7 @@ public static partial class UsbDevices
 
         Field(hardwareId, "REV_", out ushort revision);
 
-        string port          = PortName(set, ref data);
+        string port          = PortName(set, ref data) ?? ChildPortName(data.DevInst);
         string productString = Property(set, ref data, _busReportedDescription);
         string instance      = InstanceId(set, ref data);
         string usbPort       = Strings(set, ref data, SPDRP_LOCATION_PATHS).FirstOrDefault() ?? instance;
@@ -147,6 +151,29 @@ public static partial class UsbDevices
         using RegistryKey registry = RegistryKey.FromHandle(new SafeRegistryHandle(key, true));
 
         return registry.GetValue("PortName") as string;
+    }
+
+    /// <summary>
+    ///     The COM port the serial driver made of a child of a device, <c>null</c> if none: USB serial converters' bus
+    ///     drivers, as FTDI's, make the port of a child device of their own (FTDIBUS\...), not of the USB device
+    /// </summary>
+    static string ChildPortName(uint devInst)
+    {
+        if(CM_Get_Child(out uint child, devInst, 0) != CR_SUCCESS) return null;
+
+        do
+        {
+            if(CM_Open_DevNode_Key(child, KEY_READ, 0, REG_DISPOSITION_OPEN_EXISTING, out nint key,
+                                   CM_REGISTRY_HARDWARE) !=
+               CR_SUCCESS)
+                continue;
+
+            using RegistryKey registry = RegistryKey.FromHandle(new SafeRegistryHandle(key, true));
+
+            if(registry.GetValue("PortName") is string port) return port;
+        } while(CM_Get_Sibling(out child, child, 0) == CR_SUCCESS);
+
+        return null;
     }
 
     static string InstanceId(nint set, ref DevInfoData data)
@@ -232,6 +259,16 @@ public static partial class UsbDevices
     [LibraryImport("setupapi.dll", SetLastError = true)]
     private static partial nint SetupDiOpenDevRegKey(nint set, ref DevInfoData data, uint scope, uint profile,
                                                      uint keyType, uint access);
+
+    [LibraryImport("cfgmgr32.dll")]
+    private static partial uint CM_Get_Child(out uint child, uint devInst, uint flags);
+
+    [LibraryImport("cfgmgr32.dll")]
+    private static partial uint CM_Get_Sibling(out uint sibling, uint devInst, uint flags);
+
+    [LibraryImport("cfgmgr32.dll")]
+    private static partial uint CM_Open_DevNode_Key(uint     devInst, uint access, uint profile, uint disposition,
+                                                    out nint key,     uint flags);
 
 #endregion
 }
