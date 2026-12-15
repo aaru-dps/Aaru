@@ -242,7 +242,9 @@ public sealed partial class MFI
     /// </summary>
     static MediaTypeCode MediaTypeToCode(MediaType mediaType)
     {
-        string name = mediaType.ToString();
+        // A value can have several names (DOS_35_DS_DD_9 is ECMA_100), and which one ToString gives changes as the
+        // enumeration grows: every name is looked at
+        string[] names = Enum.GetNames<MediaType>().Where(n => Enum.Parse<MediaType>(n) == mediaType).ToArray();
 
         FormFactor formFactor = mediaType switch
         {
@@ -257,10 +259,10 @@ public sealed partial class MFI
              or MediaType.IBM43FD_128 or MediaType.IBM43FD_256 or MediaType.IBM53FD_256 or MediaType.IBM53FD_512
              or MediaType.IBM53FD_1024 or MediaType.RX01 or MediaType.RX02 or MediaType.RX03 or MediaType.ECMA_99_8
              or MediaType.ECMA_69_8 => FormFactor.Inch8,
-            _ when name.Contains("_8_")  => FormFactor.Inch8,
-            _ when name.Contains("_525") => FormFactor.Inch525,
-            _ when name.Contains("_35")  => FormFactor.Inch35,
-            _                            => FormFactor.Unknown
+            _ when names.Any(static n => n.Contains("_8_"))  => FormFactor.Inch8,
+            _ when names.Any(static n => n.Contains("_525")) => FormFactor.Inch525,
+            _ when names.Any(static n => n.Contains("_35"))  => FormFactor.Inch35,
+            _                                                => FormFactor.Unknown
         };
 
         uint variant = mediaType switch
