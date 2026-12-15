@@ -71,17 +71,21 @@ public static class UsbDevices
         return devices.ToArray();
     }
 
-    /// <summary>The serial port the CDC-ACM driver made of a device, <c>null</c> if none</summary>
+    /// <summary>
+    ///     The serial port a driver made of a device, <c>null</c> if none: the CDC-ACM driver puts it in a tty folder of
+    ///     the interface (ttyACM0), USB serial converters' drivers, as ftdi_sio, in a folder of its own name (ttyUSB0)
+    /// </summary>
     static string SerialPort(string device)
     {
-        foreach(string iface in Directory.GetDirectories(device, "*:*"))
+        foreach(string iface in Directory.GetDirectories(device, "*:*").Order(StringComparer.Ordinal))
         {
             string tty = Path.Combine(iface, "tty");
 
-            if(!Directory.Exists(tty)) continue;
-
-            string port = Directory.GetDirectories(tty).Select(Path.GetFileName).Order(StringComparer.Ordinal)
-                                   .FirstOrDefault();
+            string port = Directory.Exists(tty)
+                              ? Directory.GetDirectories(tty).Select(Path.GetFileName).Order(StringComparer.Ordinal)
+                                         .FirstOrDefault()
+                              : Directory.GetDirectories(iface, "ttyUSB*").Select(Path.GetFileName)
+                                         .Order(StringComparer.Ordinal).FirstOrDefault();
 
             if(port != null) return port;
         }
