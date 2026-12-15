@@ -4383,6 +4383,12 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string RFI_Name {
+            get {
+                return ResourceManager.GetString("RFI_Name", resourceCulture);
+            }
+        }
+
         internal static string FluxCopy_Name {
             get {
                 return ResourceManager.GetString("FluxCopy_Name", resourceCulture);

@@ -2199,6 +2199,9 @@
     <data name="CatweaselRaw_Name" xml:space="preserve">
     <value>Catweasel 生キャプチャ</value>
   </data>
+    <data name="RFI_Name" xml:space="preserve">
+    <value>bbc-fdc 生フラックスイメージ (RFI)</value>
+  </data>
     <data name="FluxCopy_Name" xml:space="preserve">
     <value>FluxCopy</value>
   </data>

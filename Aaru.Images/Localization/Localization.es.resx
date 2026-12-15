@@ -740,6 +740,9 @@
     <data name="CatweaselRaw_Name" xml:space="preserve">
     <value>Capturas en bruto de Catweasel</value>
   </data>
+    <data name="RFI_Name" xml:space="preserve">
+    <value>Imagen de flujo en bruto de bbc-fdc (RFI)</value>
+  </data>
     <data name="FluxCopy_Name" xml:space="preserve">
     <value>FluxCopy</value>
   </data>
