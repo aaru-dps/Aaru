@@ -7202,4 +7202,13 @@ Probadores:
     <data name="Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Usando el hardware SuperCard Pro [pink1]{0}[/], firmware versión [pink1]{1}[/].[/]</value>
     </data>
+    <data name="KryoFlux_runs_official_firmware_remote_WithMarkup" xml:space="preserve">
+        <value>[olive]Esta placa KryoFlux, en la máquina remota, está ejecutando software cargado por otro programa. Pulse el botón RESET de la placa, o desconéctela y vuelva a conectarla, en la máquina remota: Aaru continuará por sí solo.[/]</value>
+    </data>
+    <data name="Cannot_open_0_permission_denied_remote_WithMarkup" xml:space="preserve">
+        <value>[red]No se puede abrir [blue]{0}[/]: permiso denegado en la máquina remota. Instale allí las reglas udev de Aaru (pkg/udev en su código fuente) o ejecute aaruremote en el grupo propietario del puerto.[/]</value>
+    </data>
+    <data name="Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup" xml:space="preserve">
+        <value>[red]El servidor remoto es demasiado antiguo para placas de disquete (protocolo {0}, necesita 3).[/]</value>
+    </data>
 </root>

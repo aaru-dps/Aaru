@@ -14399,5 +14399,23 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string KryoFlux_runs_official_firmware_remote_WithMarkup {
+            get {
+                return ResourceManager.GetString("KryoFlux_runs_official_firmware_remote_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Cannot_open_0_permission_denied_remote_WithMarkup {
+            get {
+                return ResourceManager.GetString("Cannot_open_0_permission_denied_remote_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup", resourceCulture);
+            }
+        }
     }
 }

@@ -7281,4 +7281,13 @@ Möchten Sie fortfahren?</value>
     <data name="Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]Verwende SuperCard Pro-Hardware [pink1]{0}[/], Firmware Version [pink1]{1}[/].[/]</value>
     </data>
+    <data name="KryoFlux_runs_official_firmware_remote_WithMarkup" xml:space="preserve">
+        <value>[olive]Auf dieser KryoFlux-Platine am entfernten Rechner läuft Software, die ein anderes Programm geladen hat. Drücken Sie am entfernten Rechner die RESET-Taste der Platine oder ziehen Sie sie ab und stecken Sie sie wieder ein: Aaru fährt von selbst fort.[/]</value>
+    </data>
+    <data name="Cannot_open_0_permission_denied_remote_WithMarkup" xml:space="preserve">
+        <value>[red][blue]{0}[/] kann nicht geöffnet werden: Zugriff auf dem entfernten Rechner verweigert. Installieren Sie dort die udev-Regeln von Aaru (pkg/udev in den Quellen) oder führen Sie aaruremote in der Gruppe aus, der der Anschluss gehört.[/]</value>
+    </data>
+    <data name="Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup" xml:space="preserve">
+        <value>[red]Der entfernte Server ist zu alt für Diskettenplatinen (Protokoll {0}, benötigt 3).[/]</value>
+    </data>
 </root>

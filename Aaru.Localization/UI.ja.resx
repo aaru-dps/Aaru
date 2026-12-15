@@ -7273,4 +7273,13 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup" xml:space="preserve">
         <value>[slateblue1]SuperCard Pro ハードウェア [pink1]{0}[/]、ファームウェア バージョン [pink1]{1}[/] を使用します。[/]</value>
     </data>
+    <data name="KryoFlux_runs_official_firmware_remote_WithMarkup" xml:space="preserve">
+        <value>[olive]リモート マシン上のこの KryoFlux ボードでは、別のプログラムが読み込んだソフトウェアが動作しています。リモート マシンで、ボードの RESET ボタンを押すか、抜いて差し直してください。Aaru は自動的に続行します。[/]</value>
+    </data>
+    <data name="Cannot_open_0_permission_denied_remote_WithMarkup" xml:space="preserve">
+        <value>[red][blue]{0}[/] を開けません: リモート マシンでアクセスが拒否されました。そこに Aaru の udev ルール (ソースの pkg/udev) をインストールするか、ポートを所有するグループで aaruremote を実行してください。[/]</value>
+    </data>
+    <data name="Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup" xml:space="preserve">
+        <value>[red]リモート サーバーはフロッピー ボードには古すぎます (プロトコル {0}、3 が必要です)。[/]</value>
+    </data>
 </root>
