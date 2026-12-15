@@ -420,7 +420,9 @@ public enum FloppyPlatform : byte
     /// <summary>Coleco Adam</summary>
     Coleco,
     /// <summary>E-mu Systems samplers (Emulator, Emulator II, SP-1200)</summary>
-    Emu
+    Emu,
+    /// <summary>Arburg injection moulding machine controllers</summary>
+    Arburg
 }
 
 /// <summary>Helpers of <see cref="FloppyPlatform" /></summary>
@@ -479,6 +481,8 @@ public static class FloppyPlatformExtensions
 
         if(name.StartsWith("EMU_", StringComparison.Ordinal)) return FloppyPlatform.Emu;
 
+        if(name.StartsWith("ARBURG_", StringComparison.Ordinal)) return FloppyPlatform.Arburg;
+
         if(name == nameof(MediaType.CompactFloppy)) return FloppyPlatform.Amstrad;
 
         if(name.StartsWith("DOS_",     StringComparison.Ordinal) || name.StartsWith("DMF", StringComparison.Ordinal) ||
@@ -515,6 +519,7 @@ public static class FloppyEncodingExtensions
                    FloppyEncoding.M2fmIntel or FloppyEncoding.M2fmDec or FloppyEncoding.M2fmHp  => MediaEncoding.M2FM,
                    FloppyEncoding.AppleGcr53 or FloppyEncoding.AppleGcr62 or FloppyEncoding.SonyGcr => MediaEncoding.AppleGCR,
                    FloppyEncoding.CommodoreGcr                                                  => MediaEncoding.CommodoreGCR,
+                   FloppyEncoding.ArburgData or FloppyEncoding.ArburgSys                        => MediaEncoding.Arburg,
                    _                                                                            => MediaEncoding.Unknown
                };
     }

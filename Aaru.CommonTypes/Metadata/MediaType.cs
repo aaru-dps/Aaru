@@ -2651,6 +2651,16 @@ public static class MediaType
                 discSubType = "E-mu SP-1200";
 
                 break;
+            case CommonTypes.MediaType.ARBURG_DATA:
+                discType    = "Floppy";
+                discSubType = "Arburg data";
+
+                break;
+            case CommonTypes.MediaType.ARBURG_SYSTEM:
+                discType    = "Floppy";
+                discSubType = "Arburg system";
+
+                break;
             case CommonTypes.MediaType.OSBORNE_525_SS_SD:
                 discType    = "5.25\" floppy";
                 discSubType = "Osborne 1 100K";

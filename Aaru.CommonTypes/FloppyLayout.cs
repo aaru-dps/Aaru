@@ -143,6 +143,8 @@ public sealed class FloppyLayout
                                           FloppyEncoding.AppleGcr53 or FloppyEncoding.AppleGcr62 or
                                               FloppyEncoding.SonyGcr => MediaEncoding.AppleGCR,
                                           FloppyEncoding.CommodoreGcr => MediaEncoding.CommodoreGCR,
+                                          FloppyEncoding.ArburgData or FloppyEncoding.ArburgSys =>
+                                              MediaEncoding.Arburg,
                                           _                           => MediaEncoding.Unknown
                                       };
 

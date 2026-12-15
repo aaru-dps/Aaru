@@ -172,4 +172,24 @@ public class FloppyMediaTypeTests
         MediaType.EMU_35_DS_SD.Platform().Should().Be(FloppyPlatform.Emu);
     }
 
+    [Test]
+    public void Arburg_disks_are_known_by_their_encoding_and_block_size()
+    {
+        OneSectorDisk(80, 2, static (_, _) => FloppyEncoding.ArburgData, static (_, _) => 2560, static (t, _) => t,
+                      FloppySectorFlags.NoIdField).
+            GuessMediaType().
+            Should().
+            Be(MediaType.ARBURG_DATA);
+
+        // Side 0 of cylinders 0 to 9 of a system disk holds data blocks
+        OneSectorDisk(80, 2,
+                      static (t, h) => t < 10 && h == 0 ? FloppyEncoding.ArburgData : FloppyEncoding.ArburgSys,
+                      static (t, h) => t < 10 && h == 0 ? 2560 : 3840, static (t, _) => t,
+                      FloppySectorFlags.NoIdField).
+            GuessMediaType().
+            Should().
+            Be(MediaType.ARBURG_SYSTEM);
+
+        MediaType.ARBURG_SYSTEM.Platform().Should().Be(FloppyPlatform.Arburg);
+    }
 }
