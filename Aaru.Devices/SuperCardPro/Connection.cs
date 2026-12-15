@@ -44,9 +44,9 @@ namespace Aaru.Devices.SuperCardPro;
 ///     with a checksum, answered by the command and a response code once done. A flux read goes into the board's
 ///     memory, and is then sent to the host, so nothing overflows during the read. The floppy dumper drives it through
 ///     <see cref="IFloppyBoard" />, its answers told in the Greaseweazle protocol's terms. No command that writes to a
-///     disk is sent.
+///     disk is sent, but by <see cref="GotekDirectAccess" />, which only writes FlashFloppy's direct access track.
 /// </summary>
-public sealed class Connection : IFloppyBoard
+public sealed partial class Connection : IFloppyBoard
 {
     /// <summary>Longest wait for an answer, in milliseconds</summary>
     const int TIMEOUT = 2000;
