@@ -14435,5 +14435,23 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Remote_0_1_on_2_3_4_protocol_5", resourceCulture);
             }
         }
+        
+        public static string Server_floppy_boards {
+            get {
+                return ResourceManager.GetString("Server_floppy_boards", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_boards_supported {
+            get {
+                return ResourceManager.GetString("Floppy_boards_supported", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_boards_not_supported_needs_protocol_3 {
+            get {
+                return ResourceManager.GetString("Floppy_boards_not_supported_needs_protocol_3", resourceCulture);
+            }
+        }
     }
 }

@@ -7220,4 +7220,13 @@ Probadores:
     <data name="Remote_0_1_on_2_3_4_protocol_5" xml:space="preserve">
         <value>{0} {1} en {2} {3} ({4}), protocolo {5}</value>
     </data>
+    <data name="Server_floppy_boards" xml:space="preserve">
+        <value>[slateblue1]Placas de disquete[/]</value>
+    </data>
+    <data name="Floppy_boards_supported" xml:space="preserve">
+        <value>admitidas</value>
+    </data>
+    <data name="Floppy_boards_not_supported_needs_protocol_3" xml:space="preserve">
+        <value>no admitidas, necesita el protocolo 3</value>
+    </data>
 </root>
