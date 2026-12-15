@@ -144,7 +144,7 @@ public class MergeBitstreamTests
 
     /// <summary>A weak mask the output format cannot store stops the merge, unless forced</summary>
     [Test]
-    public void Weak_masks_hfe_cannot_store_need_force()
+    public void Weak_masks_go_to_hfe_version_3()
     {
         string primary = Path.Combine(_directory, "primary.aif");
         var    image   = new AaruFormat();
@@ -157,8 +157,8 @@ public class MergeBitstreamTests
         string secondary = Hfe("secondary.hfe", 2, 1);
         string output    = Path.Combine(_directory, "merged.hfe");
 
-        Merge(primary, secondary, output).Should().Be(ErrorNumber.DataWillBeLost);
-        Merge(primary, secondary, output, true).Should().Be(ErrorNumber.NoError);
+        // HFE holds weak masks since version 3, which the writer chooses for them: nothing is lost
+        Merge(primary, secondary, output).Should().Be(ErrorNumber.NoError);
 
         Open(output).GetAllBitstreams(out List<BitstreamInfo> list).Should().Be(ErrorNumber.NoError);
         list.Should().HaveCount(2);
