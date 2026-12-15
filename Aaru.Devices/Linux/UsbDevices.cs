@@ -72,8 +72,9 @@ public static class UsbDevices
     }
 
     /// <summary>
-    ///     The serial port a driver made of a device, <c>null</c> if none: the CDC-ACM driver puts it in a tty folder of
-    ///     the interface (ttyACM0), USB serial converters' drivers, as ftdi_sio, in a folder of its own name (ttyUSB0)
+    ///     The serial port a driver made of a device, <c>null</c> if none: the CDC-ACM driver puts it in a tty folder
+    ///     of the interface (ttyACM0), USB serial converters' drivers, as ftdi_sio, in a folder of its own name
+    ///     (ttyUSB0)
     /// </summary>
     static string SerialPort(string device)
     {
