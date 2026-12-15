@@ -186,7 +186,7 @@ public enum FloppyTrackOrder : byte
 ///     them
 /// </summary>
 [Flags]
-public enum FloppyMappingFlags : byte
+public enum FloppyMappingFlags : ushort
 {
     /// <summary>ID cylinder and head must be the physical ones</summary>
     None = 0x00,

@@ -107,7 +107,6 @@ public struct FloppyMapping
     public byte SkewTable;
     /// <summary>ID fields of the sectors the mapping does not check, and how it gives its addresses</summary>
     public FloppyMappingFlags Flags;
-    byte _reserved2;
     /// <summary>
     ///     With <see cref="FloppyMappingFlags.Stream" />: bytes of each track's stream sector that are in the stream;
     ///     else 0

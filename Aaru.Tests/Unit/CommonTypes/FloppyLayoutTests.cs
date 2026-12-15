@@ -103,6 +103,9 @@ public class FloppyLayoutTests
         Marshal.SizeOf<FloppyTrackInfo>().Should().Be(24);
         Marshal.SizeOf<FloppySectorInfo>().Should().Be(48);
         Marshal.OffsetOf<FloppyMapping>(nameof(FloppyMapping.Region)).ToInt32().Should().Be(22);
+        Marshal.OffsetOf<FloppyMapping>(nameof(FloppyMapping.Flags)).ToInt32().Should().Be(26);
+        Marshal.OffsetOf<FloppyMapping>(nameof(FloppyMapping.StreamBytes)).ToInt32().Should().Be(28);
+        Marshal.SizeOf(Enum.GetUnderlyingType(typeof(FloppyMappingFlags))).Should().Be(2);
         Marshal.OffsetOf<FloppyTrackInfo>(nameof(FloppyTrackInfo.Encoding)).ToInt32().Should().Be(8);
         Marshal.OffsetOf<FloppySectorInfo>(nameof(FloppySectorInfo.IdCylinder)).ToInt32().Should().Be(28);
         Marshal.OffsetOf<FloppySectorInfo>(nameof(FloppySectorInfo.Status)).ToInt32().Should().Be(39);
@@ -373,6 +376,17 @@ public class FloppyLayoutTests
         mappings[0].SectorsPerTrack.Should().Be(17);
         mappings[0].FirstSectorId.Should().Be(0);
         FloppyLayout.MappingIdCylinder(mappings[0], 4, 0).Should().Be(5);
+    }
+
+    [Test]
+    public void RefusesUndefinedMappingFlags()
+    {
+        // The flags are 16 bits: those of the high byte are not defined
+        FloppyMapping mapping = Mapping(0, FloppyMappingRegion.User, 0, 39, 0, 1, 9, 1);
+        FloppyLayout.ValidateMappings([mapping], out _, out _, out _).Should().BeTrue();
+
+        mapping.Flags = (FloppyMappingFlags)0x0100;
+        FloppyLayout.ValidateMappings([mapping], out _, out _, out _).Should().BeFalse();
     }
 
     [Test]
