@@ -7269,4 +7269,10 @@ Möchten Sie fortfahren?</value>
     <data name="Greaseweazle_firmware_0_too_old_WithMarkup" xml:space="preserve">
         <value>[red]Die Firmware [teal]{0}[/] des Greaseweazle ist älter, als Aaru benötigt. Aktualisieren Sie sie mit den offiziellen Werkzeugen ([aqua]gw update[/]) und versuchen Sie es erneut.[/]</value>
     </data>
+    <data name="Title_SuperCard_Pro_board" xml:space="preserve">
+        <value>SuperCard Pro-Platine</value>
+    </data>
+    <data name="Title_Hardware_version" xml:space="preserve">
+        <value>Hardware-Version</value>
+    </data>
 </root>

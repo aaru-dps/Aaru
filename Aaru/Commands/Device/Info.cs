@@ -62,6 +62,10 @@ using Spectre.Console;
 using Spectre.Console.Cli;
 using DeviceInfo = Aaru.Core.Devices.Info.DeviceInfo;
 using Inquiry = Aaru.Decoders.SCSI.Inquiry;
+using SuperCardProBoard = Aaru.Devices.SuperCardPro.SuperCardProBoard;
+using SuperCardProBoards = Aaru.Devices.SuperCardPro.SuperCardProBoards;
+using SuperCardProConnection = Aaru.Devices.SuperCardPro.Connection;
+using SuperCardProProtocol = Aaru.Devices.SuperCardPro.Protocol;
 using Tuple = Aaru.Decoders.PCMCIA.Tuple;
 
 namespace Aaru.Commands.Device;
@@ -92,6 +96,9 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
 
         // So is a Greaseweazle
         if(GreaseweazleBoards.Find(devicePath) is { } greaseweazle) return GreaseweazleInfo(greaseweazle);
+
+        // And a SuperCard Pro
+        if(SuperCardProBoards.Find(devicePath) is { } superCardPro) return SuperCardProInfo(superCardPro);
 
         var dev = Devices.Device.Create(devicePath, out ErrorNumber devErrno);
 
@@ -1531,6 +1538,49 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
         }
 
         // The board is left in its main firmware: sending it to its bootloader would leave it updating, not idle
+        return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Information of a SuperCard Pro, and the drives it has. Nothing is written, and the board is left as it is
+    ///     found.
+    /// </summary>
+    static int SuperCardProInfo(SuperCardProBoard board)
+    {
+        ErrorNumber errno = SuperCardProBoardOpener.Open(board, ConsoleBoardUser.Instance,
+                                                         out SuperCardProConnection connection, out byte hardware,
+                                                         out byte firmware);
+
+        if(errno != ErrorNumber.NoError) return (int)errno;
+
+        using(connection)
+        {
+            Table table = new()
+            {
+                Title = new TableTitle(UI.Title_SuperCard_Pro_board)
+            };
+
+            table.HideHeaders();
+            table.AddColumn("");
+            table.AddColumn("");
+            table.Columns[0].RightAligned();
+            table.Border(TableBorder.Rounded);
+
+            table.AddRow(UI.Title_Path,             Markup.Escape(board.Path));
+            table.AddRow(UI.Title_USB_port,         Markup.Escape(board.UsbPort));
+            table.AddRow(UI.Title_Serial_number,    Markup.Escape(board.Serial));
+            table.AddRow(UI.Title_Hardware_version, SuperCardProProtocol.Version(hardware));
+            table.AddRow(UI.Title_Firmware,         SuperCardProProtocol.Version(firmware));
+            table.AddRow(UI.Title_Sample_clock,     $"{SuperCardProProtocol.SAMPLE_FREQUENCY / 1e6:F6} MHz");
+            table.AddRow(UI.Title_Flux_buffer,      $"{SuperCardProProtocol.RAM_SIZE / 1024} KiB");
+            table.AddRow(UI.Title_Floppy_bus,       Markup.Escape(UI.Floppy_bus_IBM_PC_drives_0_and_1));
+            table.AddRow(UI.Title_Packed_flux_encoding, UI.Not_supported);
+
+            AnsiConsole.Write(table);
+
+            ShowDrives(connection, SuperCardProProtocol.SAMPLE_FREQUENCY);
+        }
+
         return (int)ErrorNumber.NoError;
     }
 

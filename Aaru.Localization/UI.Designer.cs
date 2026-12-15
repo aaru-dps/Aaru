@@ -14375,5 +14375,17 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Greaseweazle_firmware_0_too_old_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string Title_SuperCard_Pro_board {
+            get {
+                return ResourceManager.GetString("Title_SuperCard_Pro_board", resourceCulture);
+            }
+        }
+        
+        public static string Title_Hardware_version {
+            get {
+                return ResourceManager.GetString("Title_Hardware_version", resourceCulture);
+            }
+        }
     }
 }

@@ -7271,4 +7271,10 @@ Do you want to continue?</value>
     <data name="Greaseweazle_firmware_0_too_old_WithMarkup" xml:space="preserve">
         <value>[red]The Greaseweazle's firmware [teal]{0}[/] is older than Aaru needs. Update it with the official tools ([aqua]gw update[/]) and try again.[/]</value>
     </data>
+    <data name="Title_SuperCard_Pro_board" xml:space="preserve">
+        <value>SuperCard Pro board</value>
+    </data>
+    <data name="Title_Hardware_version" xml:space="preserve">
+        <value>Hardware version</value>
+    </data>
 </root>

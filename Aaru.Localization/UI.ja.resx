@@ -7261,4 +7261,10 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Greaseweazle_firmware_0_too_old_WithMarkup" xml:space="preserve">
         <value>[red]Greaseweazle のファームウェア [teal]{0}[/] は Aaru が必要とするものより古いです。公式ツール ([aqua]gw update[/]) で更新してから、もう一度お試しください。[/]</value>
     </data>
+    <data name="Title_SuperCard_Pro_board" xml:space="preserve">
+        <value>SuperCard Pro ボード</value>
+    </data>
+    <data name="Title_Hardware_version" xml:space="preserve">
+        <value>ハードウェア バージョン</value>
+    </data>
 </root>

@@ -7190,4 +7190,10 @@ Probadores:
   <data name="Raw_dumping_experimental_help" xml:space="preserve">
     <value>[olive][bold]EXPERIMENTAL:[/] Activa el modo de volcado en crudo. Esta función es experimental y puede no funcionar bien con todos los dispositivos o tipos de medio. Úsela bajo su propia responsabilidad.[/]</value>
   </data>
+    <data name="Title_SuperCard_Pro_board" xml:space="preserve">
+        <value>Placa SuperCard Pro</value>
+    </data>
+    <data name="Title_Hardware_version" xml:space="preserve">
+        <value>Versión del hardware</value>
+    </data>
 </root>
