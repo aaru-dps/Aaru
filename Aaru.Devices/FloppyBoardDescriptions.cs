@@ -49,6 +49,9 @@ public static class FloppyBoardDescriptions
     /// <summary>Bus every floppy board is listed on</summary>
     public const string BUS = "USB";
 
+    /// <summary>A board that could not be opened or does not answer</summary>
+    public static string NotAnswering => Localization.Greaseweazle_not_answering;
+
     /// <summary>A Greaseweazle that could not be opened or does not answer</summary>
     public static string GreaseweazleNotAnswering => Localization.Greaseweazle_not_answering;
 

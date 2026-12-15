@@ -143,7 +143,8 @@ public partial class Device
             serverOperatingSystemVersion = remote.ServerOperatingSystemVersion;
             serverArchitecture           = remote.ServerArchitecture;
 
-            return remote.ListDevices();
+            // Floppy boards are listed apart, and only by servers that speak their protocol
+            return [..remote.ListDevices(), ..Remote.RemoteFloppyBoards.Rows(remote, aaruUri.Authority)];
         }
         catch(Exception ex)
         {
