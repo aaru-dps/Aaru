@@ -320,6 +320,7 @@ Fully supported file-systems (identify and extraction)
 * Commodore 1540/1541/1571/1581 filesystems
 * CP/M file system
 * Coherent UNIX file system
+* Coleco Adam Elementary Operating System (EOS) file system
 * Cram file system
 * DEC Files-11 (aka ODS)
 * DEC RT-11 file system
