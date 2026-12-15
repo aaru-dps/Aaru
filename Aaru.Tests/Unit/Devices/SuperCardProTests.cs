@@ -62,11 +62,17 @@ sealed class FakeSuperCardPro : ISerialPort
 
     int _selected = -1;
 
+    /// <summary>Whether every drive was turned off, until one is selected again</summary>
+    bool _off;
+
     /// <summary>Most revolutions a read fits in the board's memory</summary>
     public int Fits { get; init; } = Protocol.MAX_REVOLUTIONS;
 
     /// <summary>Whether a drive answers on unit 0</summary>
     public bool Drive { get; init; } = true;
+
+    /// <summary>Whether the board turned everything off by itself before the first read, as after 20 s idle</summary>
+    public bool AutoOff { get; set; }
 
     /// <summary>Whether a disk turns in the drive</summary>
     public bool Disk { get; init; } = true;
@@ -117,11 +123,13 @@ sealed class FakeSuperCardPro : ISerialPort
         {
             case Command.SelectA:
                 _selected = 0;
+                _off      = false;
                 Answer(command, Response.Ok);
 
                 break;
             case Command.SelectB:
                 _selected = 1;
+                _off      = false;
                 Answer(command, Response.Ok);
 
                 break;
@@ -208,6 +216,20 @@ sealed class FakeSuperCardPro : ISerialPort
     /// <summary>Reads revolutions of a track whose transitions are all <see cref="CELL" /> ticks apart</summary>
     void ReadFlux(byte revolutions)
     {
+        if(AutoOff)
+        {
+            AutoOff   = false;
+            _off      = true;
+            _selected = -1;
+        }
+
+        if(_off)
+        {
+            Answer(Command.ReadFlux, Response.NoDriveSelected);
+
+            return;
+        }
+
         if(!Disk)
         {
             Answer(Command.ReadFlux, Response.NoIndex);
@@ -505,6 +527,40 @@ public class SuperCardProTests
             .Select(static p => (int)p[2])
             .Should()
             .Equal(5, 4, 3, 2, 2, 1);
+    }
+
+    [Test]
+    public void A_drive_the_board_turned_off_is_turned_on_again()
+    {
+        FakeSuperCardPro fake = new()
+        {
+            AutoOff = true
+        };
+
+        using Connection connection = new(fake);
+
+        connection.Select(0, out _);
+        connection.Motor(0, true, out _);
+        connection.Head(1, out _);
+        connection.SetPin(Pins.DENSITY, true, out _);
+
+        connection.ReadFlux(0, 2, out _, out List<ulong> pulses, out Ack status).Should().Be(ErrorNumber.NoError);
+
+        status.Should().Be(Ack.Okay);
+        pulses.Should().HaveCount(2);
+
+        // Selected, motor on, side 1 and high density again before the read is repeated
+        fake.Received.SkipWhile(static p => p[0] != (byte)Command.ReadFlux)
+            .Skip(1)
+            .TakeWhile(static p => p[0] != (byte)Command.ReadFlux)
+            .Select(static p => p.AsSpan(0, p.Length - 1).ToArray())
+            .Should()
+            .BeEquivalentTo(new[]
+                            {
+                                new byte[] { 0x83, 0x00 }, new byte[] { 0x80, 0x00 }, new byte[] { 0x84, 0x00 },
+                                new byte[] { 0x8D, 0x01, 0x01 }, new byte[] { 0x8C, 0x01, 0x01 }
+                            },
+                            static o => o.WithStrictOrdering());
     }
 
     [Test]

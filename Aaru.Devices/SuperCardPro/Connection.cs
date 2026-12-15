@@ -74,6 +74,18 @@ public sealed partial class Connection : IFloppyBoard
     /// <summary>Most revolutions a read is asked for: fewer once a read did not fit the board's memory</summary>
     int _perRead = Protocol.MAX_REVOLUTIONS;
 
+    /// <summary>
+    ///     The drive selected, its motors, side and density, as last set: the board turns every motor off and
+    ///     deselects every drive by itself after 20 seconds without commands, and they are set again when it did
+    /// </summary>
+    int _selected = -1;
+
+    readonly bool[] _motors = new bool[2];
+
+    byte _side;
+
+    bool _density;
+
     /// <summary>A connection through a port already open, for tests</summary>
     internal Connection(ISerialPort port) => _port = port;
 
@@ -363,12 +375,16 @@ public sealed partial class Connection : IFloppyBoard
         errno = Send(unit == 0 ? Command.SelectA : Command.SelectB, [], TIMEOUT, out Response response);
         ack   = ToAck(response);
 
+        if(errno == ErrorNumber.NoError && response == Response.Ok) _selected = unit;
+
         return errno;
     }
 
     /// <inheritdoc />
     public ErrorNumber Deselect()
     {
+        _selected = -1;
+
         ErrorNumber errno = Send(Command.DeselectA, [], TIMEOUT, out _);
 
         return errno != ErrorNumber.NoError ? errno : Send(Command.DeselectB, [], TIMEOUT, out _);
@@ -392,21 +408,31 @@ public sealed partial class Connection : IFloppyBoard
         ErrorNumber errno = Send(command, [], SEEK_TIMEOUT, out Response response);
         ack = ToAck(response);
 
+        if(errno == ErrorNumber.NoError && response == Response.Ok) _motors[unit] = on;
+
         return errno;
     }
 
     /// <inheritdoc />
     public ErrorNumber Seek(byte cylinder, out Ack ack)
     {
-        Response response;
+        ErrorNumber errno = SendSeek(cylinder, out Response response);
 
-        ErrorNumber errno = cylinder == 0
-                                ? Send(Command.Seek0,  [],         SEEK_TIMEOUT, out response)
-                                : Send(Command.StepTo, [cylinder], SEEK_TIMEOUT, out response);
+        // The board deselected the drive by itself after a while without commands
+        if(errno == ErrorNumber.NoError && response == Response.NoDriveSelected && Restore())
+            errno = SendSeek(cylinder, out response);
 
         ack = ToAck(response);
 
         return errno;
+    }
+
+    /// <summary>Recalibrates for cylinder 0, steps to any other</summary>
+    ErrorNumber SendSeek(byte cylinder, out Response response)
+    {
+        return cylinder == 0
+                   ? Send(Command.Seek0,  [],         SEEK_TIMEOUT, out response)
+                   : Send(Command.StepTo, [cylinder], SEEK_TIMEOUT, out response);
     }
 
     /// <inheritdoc />
@@ -415,7 +441,28 @@ public sealed partial class Connection : IFloppyBoard
         ErrorNumber errno = Send(Command.Side, [head], TIMEOUT, out Response response);
         ack = ToAck(response);
 
+        if(errno == ErrorNumber.NoError && response == Response.Ok) _side = head;
+
         return errno;
+    }
+
+    /// <summary>
+    ///     Selects the drive again, turns its motor on and sets its side and density as they were, after the board
+    ///     turned them off by itself
+    /// </summary>
+    /// <returns><c>true</c> if a drive was selected to restore</returns>
+    bool Restore()
+    {
+        if(_selected < 0) return false;
+
+        byte unit = (byte)_selected;
+
+        if(Select(unit, out Ack ack) != ErrorNumber.NoError || ack != Ack.Okay) return false;
+
+        if(_motors[unit] && (Motor(unit, true, out ack) != ErrorNumber.NoError || ack != Ack.Okay)) return false;
+
+        return Head(_side, out ack) == ErrorNumber.NoError && ack == Ack.Okay &&
+               SetPin(Pins.DENSITY, _density, out ack) == ErrorNumber.NoError && ack == Ack.Okay;
     }
 
     /// <inheritdoc />
@@ -428,6 +475,8 @@ public sealed partial class Connection : IFloppyBoard
 
         ErrorNumber errno = Send(Command.SelectDensity, [high ? (byte)1 : (byte)0], TIMEOUT, out Response response);
         ack = ToAck(response);
+
+        if(errno == ErrorNumber.NoError && response == Response.Ok) _density = high;
 
         return errno;
     }
@@ -505,7 +554,8 @@ public sealed partial class Connection : IFloppyBoard
         if(indexes == 0) return ErrorNumber.NoError;
 
         // One index pulse more than revolutions: the first starts the first revolution
-        int wanted = Math.Max(1, indexes - 1);
+        int  wanted   = Math.Max(1, indexes - 1);
+        bool restored = false;
 
         while(capture.Revolutions < wanted)
         {
@@ -514,6 +564,14 @@ public sealed partial class Connection : IFloppyBoard
             ErrorNumber errno = ReadFluxToRam(asked, out RevolutionInfo[] read, out Response response);
 
             if(errno != ErrorNumber.NoError) return errno;
+
+            // The board deselected the drive, or stopped its motor, by itself after a while without commands
+            if(response is Response.NoDriveSelected or Response.NoMotor && !restored)
+            {
+                restored = true;
+
+                if(Restore()) continue;
+            }
 
             if(response == Response.ReadTooLong && asked > 1)
             {
