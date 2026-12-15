@@ -153,7 +153,7 @@ public partial class Dump
     readonly        bool                       _debug;
     readonly        Device                     _dev;
     /// <summary>Board a floppy is dumped through, <c>null</c> for every other device</summary>
-    readonly        Connection                 _board;
+    readonly        IFloppyBoard               _board;
     /// <summary>What a floppy dump reads</summary>
     readonly        FloppyDumpOptions          _floppy;
     /// <summary>The floppy drive behind a board, as the user described it: it can not describe itself</summary>
@@ -328,11 +328,11 @@ public partial class Dump
         if(options.SkipSafedisc) _noRetrySectors.Add((800, 10000));
     }
 
-    /// <summary>Initializes a dumper of a floppy disk, through a board that speaks the Greaseweazle protocol</summary>
+    /// <summary>Initializes a dumper of a floppy disk, through a board that reads flux</summary>
     /// <param name="board">Connection to the board</param>
     /// <param name="outputPlugin">Output image, which must hold flux</param>
     /// <param name="options">What the dump does: <see cref="DumpOptions.Floppy" /> says what is read</param>
-    public Dump(Connection board, IBaseWritableImage outputPlugin, DumpOptions options)
+    public Dump(IFloppyBoard board, IBaseWritableImage outputPlugin, DumpOptions options)
     {
         _board               = board;
         _devicePath          = options.DevicePath;

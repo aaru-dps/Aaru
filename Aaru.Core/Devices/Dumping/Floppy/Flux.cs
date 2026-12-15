@@ -117,7 +117,7 @@ partial class Dump
             return;
         }
 
-        if(_board.GetFirmwareInfo(out FirmwareInfo firmware) != ErrorNumber.NoError)
+        if(_board.GetSampleFrequency(out uint sampleFrequency) != ErrorNumber.NoError)
         {
             StoppingErrorMessage?.Invoke(string.Format(Localization.Core.Error_0_reading_track_1_of_head_2_WithMarkup,
                                                        ErrorNumber.InOutError, _floppy.FirstTrack, 0));
@@ -125,7 +125,7 @@ partial class Dump
             return;
         }
 
-        _packable = _board.GetMaatExtensions(out MaatExtensions extensions) && (extensions.Features & 1) != 0;
+        _packable = _board.HasPackedEncoding();
 
         if(_floppy.Packing == FloppyFluxPacking.On && !_packable)
         {
@@ -135,8 +135,8 @@ partial class Dump
         }
 
         // Picoseconds per sample tick, as images keep it
-        ulong resolution = (ulong)Math.Round(1e12 / firmware.SampleFrequency);
-        _sampleClock = firmware.SampleFrequency;
+        ulong resolution = (ulong)Math.Round(1e12 / sampleFrequency);
+        _sampleClock = sampleFrequency;
 
         _board.SetBusType(BusType.IbmPc, out _);
         _board.Select(_floppy.Unit, out _);

@@ -59,11 +59,11 @@ public static class FloppyDrives
     /// <param name="connection">Connection to the board</param>
     /// <param name="user">Whoever is told why there is none, and asked which of two</param>
     /// <returns>The drive, -1 if there is none to dump</returns>
-    public static int Choose(Connection connection, IFloppyBoardUser user)
+    public static int Choose(IFloppyBoard connection, IFloppyBoardUser user)
     {
-        if(connection.GetFirmwareInfo(out FirmwareInfo firmware) != ErrorNumber.NoError) return -1;
+        if(connection.GetSampleFrequency(out uint sampleFrequency) != ErrorNumber.NoError) return -1;
 
-        DriveProbe[] drives = Drives.Probe(connection, firmware.SampleFrequency);
+        DriveProbe[] drives = Drives.Probe(connection, sampleFrequency);
 
         byte[] withDisk = drives.Where(static d => d is { Answers: true, Rpm: not null })
                                 .Select(static d => d.Unit)

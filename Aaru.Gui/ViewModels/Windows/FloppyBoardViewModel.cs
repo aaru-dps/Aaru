@@ -280,7 +280,7 @@ public sealed partial class FloppyBoardViewModel : ViewModelBase
     });
 
     /// <summary>Shows the drives a board has on each select line of a PC cable, and what they hold</summary>
-    void ShowDrives(Connection connection, uint sampleFrequency)
+    void ShowDrives(IFloppyBoard connection, uint sampleFrequency)
     {
         SetBusy(Plain(UI.Looking_for_drives_on_board_WithMarkup));
 

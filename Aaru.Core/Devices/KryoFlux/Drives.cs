@@ -63,7 +63,7 @@ public static class Drives
     /// <param name="connection">Connection to the board</param>
     /// <param name="sampleFrequency">Frequency the board samples flux at, in hertz</param>
     /// <returns>What each line answers</returns>
-    public static DriveProbe[] Probe(Connection connection, uint sampleFrequency)
+    public static DriveProbe[] Probe(IFloppyBoard connection, uint sampleFrequency)
     {
         List<DriveProbe> drives = [];
 

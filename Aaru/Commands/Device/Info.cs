@@ -1418,7 +1418,7 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
     ///     Shows the drives a board has on each select line of a PC cable, and what they hold: nothing is written, and
     ///     every drive is left stopped
     /// </summary>
-    static void ShowDrives(Connection connection, uint sampleFrequency)
+    static void ShowDrives(IFloppyBoard connection, uint sampleFrequency)
     {
         DriveProbe[] drives = [];
 

@@ -42,7 +42,7 @@ namespace Aaru.Devices.Greaseweazle;
 ///     A device that speaks the Greaseweazle protocol over a USB serial port: Ma'at on a KryoFlux board, or a
 ///     Greaseweazle. Commands are not pipelined: each waits for its answer.
 /// </summary>
-public sealed class Connection : IDisposable
+public sealed class Connection : IFloppyBoard
 {
     /// <summary>Baud rate that tells the device to abandon what it is doing and wait for a command</summary>
     const uint BAUD_CLEAR_COMMS = 10000;
@@ -166,6 +166,19 @@ public sealed class Connection : IDisposable
 
         return ErrorNumber.NoError;
     }
+
+    /// <inheritdoc />
+    public ErrorNumber GetSampleFrequency(out uint frequency)
+    {
+        ErrorNumber errno = GetFirmwareInfo(out FirmwareInfo info);
+        frequency = info.SampleFrequency;
+
+        return errno;
+    }
+
+    /// <inheritdoc />
+    public bool HasPackedEncoding() =>
+        GetMaatExtensions(out MaatExtensions extensions) && (extensions.Features & 1) != 0;
 
     /// <summary>
     ///     How many capture overruns ended the last flux read: transitions closer than the board can tell apart, as
