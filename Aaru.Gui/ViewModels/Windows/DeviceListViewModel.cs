@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
@@ -62,7 +63,9 @@ namespace Aaru.Gui.ViewModels.Windows;
 
 public partial class DeviceListViewModel : ViewModelBase
 {
-    readonly DeviceList _window;
+    /// <summary>Paths of the floppy boards the remote listed, which lead to the floppy side</summary>
+    readonly HashSet<string> _remoteFloppyBoards = [];
+    readonly DeviceList      _window;
     [ObservableProperty]
     ObservableCollection<DeviceModel> _devices;
     [ObservableProperty]
@@ -93,11 +96,15 @@ public partial class DeviceListViewModel : ViewModelBase
     {
         if(_selectedDevice == null) return;
 
-        // A floppy board is a serial port, not a storage device: it leads to the floppy side
-        if(_remotePath == null                                                                       &&
-           (Boards.Find(_selectedDevice.Path) is not null ||
-            GreaseweazleBoards.Find(_selectedDevice.Path) is not null ||
-            SuperCardProBoards.Find(_selectedDevice.Path) is not null))
+        // A floppy board is a serial port, not a storage device: it leads to the floppy side, be it here or on the
+        // remote
+        bool floppyBoard = _remotePath == null
+                               ? Boards.Find(_selectedDevice.Path) is not null             ||
+                                 GreaseweazleBoards.Find(_selectedDevice.Path) is not null ||
+                                 SuperCardProBoards.Find(_selectedDevice.Path) is not null
+                               : _remoteFloppyBoards.Contains(_selectedDevice.Path);
+
+        if(floppyBoard)
         {
             FloppyBoardView boardView = new()
             {
@@ -196,11 +203,17 @@ public partial class DeviceListViewModel : ViewModelBase
 
             using var remote = new Remote(aaruUri);
 
-            DeviceInfo[] devices = remote.ListDevices();
+            // Floppy boards are listed apart, and only by servers that speak their protocol
+            DeviceInfo[] floppyBoards = RemoteFloppyBoards.Rows(remote, aaruUri.Authority);
+            DeviceInfo[] devices      = [..remote.ListDevices(), ..floppyBoards];
 
             Dispatcher.UIThread.Invoke(() =>
             {
                 Devices = [];
+
+                _remoteFloppyBoards.Clear();
+
+                foreach(DeviceInfo board in floppyBoards) _remoteFloppyBoards.Add(board.Path);
 
                 foreach(DeviceInfo device in devices)
                 {

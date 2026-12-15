@@ -42,6 +42,7 @@ using Aaru.Core.Devices.FloppyBoards;
 using Aaru.Core.Devices.KryoFlux;
 using Aaru.Devices.Greaseweazle;
 using Aaru.Devices.KryoFlux;
+using Aaru.Devices.Remote;
 using Aaru.Gui.Helpers;
 using Aaru.Gui.Localization;
 using Aaru.Gui.Models;
@@ -147,7 +148,15 @@ public sealed partial class FloppyBoardViewModel : ViewModelBase
         {
             AvaloniaBoardUser user = new(_view, AppendLog, AppendLog, SetBusy);
 
-            if(Boards.Find(_devicePath) is { } kryoFlux)
+            // A board on a remote is looked for there, and only there
+            if(RemoteFloppyBoards.TryParseUri(_devicePath, out _, out _))
+            {
+                if(RemoteFloppyBoards.Find(_devicePath) is { } remote)
+                    LoadRemote(remote, user);
+                else
+                    user.Error(GUIFloppyDump.Message_Board_not_found);
+            }
+            else if(Boards.Find(_devicePath) is { } kryoFlux)
                 LoadKryoFlux(kryoFlux, user);
             else if(GreaseweazleBoards.Find(_devicePath) is { } greaseweazle)
                 LoadGreaseweazle(greaseweazle, user);
@@ -305,6 +314,39 @@ public sealed partial class FloppyBoardViewModel : ViewModelBase
 
             Publish(UI.Title_SuperCard_Pro_board, rows);
             ShowDrives(connection, SuperCardProProtocol.SAMPLE_FREQUENCY);
+        }
+
+        Dispatcher.UIThread.Post(() => CanDump = true);
+    }
+
+    /// <summary>
+    ///     A board on a remote, shown as <c>device info</c> shows it: one table from what the server tells of it,
+    ///     whatever the board. A KryoFlux board gets Ma'at loaded and is given back to its boot ROM afterwards.
+    /// </summary>
+    void LoadRemote(RemoteFloppyBoardDescriptor found, AvaloniaBoardUser user)
+    {
+        SetBusy(GUIFloppyDump.Message_Opening_board);
+
+        ErrorNumber errno = RemoteFloppyBoardOpener.Open(found, user, out RemoteFloppyBoard board);
+
+        if(errno != ErrorNumber.NoError) return;
+
+        using(board)
+        {
+            List<FloppyBoardInfoRow> rows = [];
+
+            foreach((string label, string value) in RemoteFloppyBoardInformation.Rows(board))
+                rows.Add(new FloppyBoardInfoRow(Plain(label), value));
+
+            Publish(RemoteFloppyBoardInformation.Title(board), rows);
+
+            if(!RemoteFloppyBoardOpener.IsUsable(board, user)) return;
+
+            board.GetSampleFrequency(out uint sampleFrequency);
+            ShowDrives(board, sampleFrequency);
+
+            // The board is left as it is found when plugged in, for other software and the next session
+            if(board.Entry.Fixed.board_type == AaruFloppyBoardType.KryoFlux) Maat.Release(board);
         }
 
         Dispatcher.UIThread.Post(() => CanDump = true);
