@@ -1,4 +1,6 @@
 using System;
+using System.Linq;
+using System.Reflection;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs;
@@ -204,5 +206,26 @@ public class FloppyMediaTypeTests
             Be(MediaType.ARBURG_SYSTEM);
 
         MediaType.ARBURG_SYSTEM.Platform().Should().Be(FloppyPlatform.Arburg);
+    }
+
+    [Test]
+    public void Names_of_one_media_type_share_its_description()
+    {
+        // .NET may name a value by any of its names, and which one changes as members are added: every name of a
+        // value must describe it the same, or the description shown changes with unrelated additions
+        string[] differing = typeof(MediaType).GetFields(BindingFlags.Public | BindingFlags.Static)
+                                              .GroupBy(static f => f.GetValue(null))
+                                              .Where(static g => g.Count() > 1)
+                                              .Where(static g => g.Select(static f => f.GetCustomAttribute<
+                                                                                    System.ComponentModel.
+                                                                                    DescriptionAttribute>()
+                                                                                ?.Description)
+                                                                  .Distinct()
+                                                                  .Count() >
+                                                                 1)
+                                              .Select(static g => string.Join(", ", g.Select(static f => f.Name)))
+                                              .ToArray();
+
+        differing.Should().BeEmpty();
     }
 }

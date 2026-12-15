@@ -696,11 +696,13 @@ public enum MediaType : uint
     [Description("NEC 3.5\" triple density floppy")]
     NEC_35_TD = 267,
     /// <summary>5,25", DS, HD, 77 tracks, 8 spt, 1024 bytes/sector, MFM</summary>
+    [Description("NEC 5.25\" high density floppy")]
     SHARP_525 = NEC_525_HD,
     /// <summary>3,5", DS, HD, 80 tracks, 9 spt, 1024 bytes/sector, MFM</summary>
     [Description("Sharp 5.25\" floppy")]
     SHARP_525_9 = 268,
     /// <summary>3,5", DS, HD, 77 tracks, 8 spt, 1024 bytes/sector, MFM</summary>
+    [Description("NEC 3.5\" floppy")]
     SHARP_35 = NEC_35_HD_8,
     /// <summary>3,5", DS, HD, 80 tracks, 9 spt, 1024 bytes/sector, MFM</summary>
     [Description("Sharp 3.5\" floppy")]
@@ -726,10 +728,13 @@ public enum MediaType : uint
     /// </summary>
     ECMA_99_26 = 272,
     /// <summary>3,5", DS, DD, 80 tracks, 9 spt, 512 bytes/sector, MFM</summary>
+    [Description("IBM PC 3.5\" double-sided floppy (9 sectors)")]
     ECMA_100 = DOS_35_DS_DD_9,
     /// <summary>3,5", DS, HD, 80 tracks, 18 spt, 512 bytes/sector, MFM</summary>
+    [Description("IBM PC 3.5\" high density floppy")]
     ECMA_125 = DOS_35_HD,
     /// <summary>3,5", DS, ED, 80 tracks, 36 spt, 512 bytes/sector, MFM</summary>
+    [Description("IBM PC 3.5\" extended density floppy")]
     ECMA_147 = DOS_35_ED,
     /// <summary>8", SS, SD, 77 tracks, 26 spt, 128 bytes/sector, FM</summary>
     ECMA_54 = 273,
