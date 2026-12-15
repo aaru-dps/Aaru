@@ -32,10 +32,10 @@ images in multiple supported formats.
 
 #### Floppy Disks at the Flux Level
 
-With a **KryoFlux** or **Greaseweazle** board, Aaru reads floppy disks as the magnetic flux on the medium, and keeps it.
-KryoFlux boards run **Ma'at**, Aaru's own open-source firmware, loaded by Aaru; no proprietary software is needed. From
-the flux, Aaru's recovery engine decodes the tracks into bitstreams and sectors, voting across revolutions and repairing
-by the checksums, and stores all three in one image.
+With a **KryoFlux**, **Greaseweazle** or **SuperCard Pro** board, Aaru reads floppy disks as the magnetic flux on the
+medium, and keeps it. KryoFlux boards run **Ma'at**, Aaru's own open-source firmware, loaded by Aaru; no proprietary
+software is needed. From the flux, Aaru's recovery engine decodes the tracks into bitstreams and sectors, voting across
+revolutions and repairing by the checksums, and stores all three in one image.
 
 - **Encodings:** IBM FM and MFM, Amiga, Apple II, Macintosh and Lisa GCR, Commodore, Victor and Brother GCR, Atari
   8-bit, DEC RX02, Intel and HP M2FM, Famicom Disk System, hard-sectored North Star, Micropolis, Vector Graphic,
