@@ -91,6 +91,32 @@ public static class FloppyMappingInference
             return stepped;
         }
 
+        // A disk whose IDs give the logical track number, 2 × cylinder + head, as an E-mu Emulator II's: its mappings are
+        // those of its IDs read as cylinders, with the flag. Sectors whose ID cylinder is anything else are left out
+        if(LogicalTracks(tracks))
+        {
+            List<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> cylinders = [];
+
+            foreach((FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data) in tracks)
+            {
+                cylinders.Add((track, sectors.Select(s => (s.Flags & FloppySectorFlags.NoIdField) != 0
+                                                              ? s
+                                                              : s with
+                                                              {
+                                                                  IdCylinder = s.IdCylinder == track.Track * 2 + track.Head
+                                                                                   ? track.Track
+                                                                                   : ushort.MaxValue
+                                                              }).
+                                              ToArray(), data));
+            }
+
+            FloppyMapping[] logical = Infer(cylinders, out skewTables, out pieceTables);
+
+            for(int i = 0; i < logical.Length; i++) logical[i].Flags |= FloppyMappingFlags.IdCylinderIsTrack;
+
+            return logical;
+        }
+
         var tables = new Dictionary<byte, ushort[]>();
         skewTables = tables;
 
@@ -306,6 +332,36 @@ public static class FloppyMappingInference
 
         // Numbered from 1, a few tracks of a disk imaged a track or two off fit by chance: most even tracks must
         return halves >= 2 && halves > sames || fromOne >= 2 && fromOne > sames && fromOne * 2 > evens;
+    }
+
+    /// <summary>
+    ///     Whether the IDs of the disk give the logical track number, 2 × cylinder + head, as an E-mu Emulator II's or
+    ///     SP-1200's: most tracks, past track 0 of head 0, whose sectors mostly say so, and at least two of them. An
+    ///     Emulator I disk, whose IDs give the cylinder, is not
+    /// </summary>
+    static bool LogicalTracks(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
+    {
+        var logical = 0;
+        var counted = 0;
+
+        foreach((FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] _) in tracks)
+        {
+            if(track.SubTrack != 0 || track.Track == 0 && track.Head == 0) continue;
+
+            int? cylinder = sectors.Where(static s => (s.Flags & FloppySectorFlags.NoIdField) == 0).
+                                    GroupBy(static s => (int)s.IdCylinder).
+                                    OrderByDescending(static g => g.Count()).
+                                    Select(static g => (int?)g.Key).
+                                    FirstOrDefault();
+
+            if(cylinder is null) continue;
+
+            counted++;
+
+            if(cylinder == track.Track * 2 + track.Head) logical++;
+        }
+
+        return logical >= 2 && logical * 2 > counted;
     }
 
     /// <summary>How the mappings check the ID cylinder, from the cylinder offset of the tracks</summary>

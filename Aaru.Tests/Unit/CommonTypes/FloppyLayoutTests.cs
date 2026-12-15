@@ -398,6 +398,66 @@ public class FloppyLayoutTests
     }
 
     [Test]
+    public void InfersLogicalTrackNumbers()
+    {
+        // An E-mu Emulator II disk: 80 cylinders of two heads, one 3584-byte sector a track, whose ID cylinder is the
+        // logical track number 2 × cylinder + head
+        var layout = new FloppyLayout();
+
+        for(ushort track = 0; track < 80; track++)
+        {
+            for(byte head = 0; head < 2; head++)
+            {
+                var logical = (ushort)(track * 2 + head);
+
+                layout.AddSector(head, track, 0, Sector(logical, head, 1, 5, FloppySectorFlags.NoSizeCode),
+                                 Pattern(3584, (byte)logical));
+            }
+        }
+
+        layout.Complete();
+
+        layout.FloppyMappings.Should().HaveCount(1);
+        layout.FloppyMappings[0].Flags.Should().Be(FloppyMappingFlags.IdCylinderIsTrack);
+        layout.FloppyMappings[0].LastCylinder.Should().Be(79);
+        layout.FloppyMappings[0].LastHead.Should().Be(1);
+        layout.FloppyMappings[0].SectorSize.Should().Be(3584);
+        layout.UserSectors.Should().Be(160);
+        layout.OverflowSectors.Should().Be(0);
+
+        layout.ReadSector(81, false, out byte[] data, out _);
+        data.Should().Equal(Pattern(3584, 81));
+    }
+
+    [Test]
+    public void InfersPhysicalTrackNumbersOfEmulatorI()
+    {
+        // An E-mu Emulator I disk: 35 tracks of one head, one 3584-byte sector a track, whose ID cylinder is the track;
+        // its second side, recorded the same, keeps the same numbers
+        List<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks = [];
+
+        for(ushort track = 0; track < 35; track++)
+        {
+            for(byte head = 0; head < 2; head++)
+            {
+                tracks.Add((new FloppyTrackInfo
+                {
+                    Head  = head,
+                    Track = track
+                }, [Sector(track, head, 1, 5, FloppySectorFlags.NoSizeCode)], [Pattern(3584, (byte)track)]));
+            }
+        }
+
+        FloppyMapping[] mappings = FloppyMappingInference.Infer(tracks, out _, out _);
+
+        mappings.Should().HaveCount(1);
+        mappings[0].Flags.Should().Be(FloppyMappingFlags.None);
+        mappings[0].LastCylinder.Should().Be(34);
+        mappings[0].SectorsPerTrack.Should().Be(1);
+        mappings[0].SectorSize.Should().Be(3584);
+    }
+
+    [Test]
     public void InfersZonesThroughTracksWithSectorsMissing()
     {
         // Rule 4: a CPC system disk (40 tracks of 9 sectors from 65) whose last track lacks its last sector
