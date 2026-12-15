@@ -42,7 +42,7 @@ public static class Consts
     /// <summary>Default packet version</summary>
     public const int PACKET_VERSION = 1;
     /// <summary>Maximum supported protocol version</summary>
-    public const int MAX_PROTOCOL = 2;
+    public const int MAX_PROTOCOL = 3;
     /// <summary>Protocol version that brings floppy boards</summary>
     public const int FLOPPY_PROTOCOL = 3;
     /// <summary>Largest firmware image a floppy board takes: the SRAM above 0x00202000 of a KryoFlux board</summary>
