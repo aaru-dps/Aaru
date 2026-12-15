@@ -40,5 +40,11 @@ public class D86F : BitstreamDecodeTest
     public override string DataFolder => Path.Combine(Consts.TestFilesRoot, "Media image formats", "86Box");
 
     /// <inheritdoc />
+    /// <remarks>
+    ///     The IMD of the IBM Family Geometry disk lacks the three sectors of its copy protection the flux holds
+    /// </remarks>
+    public override IEnumerable<string> InexactReferences => ["md2dd_pc_ibm_family_geometry_a.86f.lz"];
+
+    /// <inheritdoc />
     public override IEnumerable<string> Images() => Find("*.86f.lz");
 }
