@@ -331,6 +331,7 @@ Fully supported file-systems (identify and extraction)
 * High Sierra Format
 * High Performance Optical File System (HPOFS)
 * HP Logical Interchange Format
+* HP-UX file system of the HP Integral PC
 * IBM Journaling File System (JFS)
 * ISO9660, including Apple, Amiga, Rock Ridge, Joliet and Romeo extensions
 * JXFileSystem (AmigaOS 4)
