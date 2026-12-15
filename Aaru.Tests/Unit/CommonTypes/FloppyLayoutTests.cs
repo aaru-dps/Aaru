@@ -571,6 +571,19 @@ public class FloppyLayoutTests
             }
         }
 
+        // Read in an 80-track drive: the tracks past the disk's are unformatted, with no encoding
+        for(ushort track = 35; track < 80; track++)
+        {
+            for(byte head = 0; head < 2; head++)
+            {
+                layout.AddTrack(new FloppyTrackInfo
+                {
+                    Head  = head,
+                    Track = track
+                });
+            }
+        }
+
         layout.Complete();
 
         layout.FloppyMappings.Should().HaveCount(1);

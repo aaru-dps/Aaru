@@ -471,14 +471,17 @@ public static class FloppyMappingInference
 
     /// <summary>
     ///     Whether the disk is an E-mu Emulator I's whose second side repeats its first, as a single-sided disk read on
-    ///     both sides gives: every track in E-mu's FM, and every track of head 1 with sectors has those of the same
+    ///     both sides gives: every track with sectors in E-mu's FM, and every track of head 1 with sectors has those of the same
     ///     cylinder of head 0, with the same ID cylinders and, where both are known, the same data. The Emulator II
     ///     numbers its sides apart, so its tracks never repeat
     /// </summary>
     static bool EmulatorISecondSide(
         IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
     {
-        if(tracks.Count == 0 || tracks.Any(static t => t.track.Encoding != FloppyEncoding.EmuFm || t.track.Head > 1))
+        // Tracks with no sectors, as the unformatted ones past the disk's, have no encoding
+        if(!tracks.Any(static t => t.sectors.Length > 0) ||
+           tracks.Any(static t => (t.sectors.Length > 0 && t.track.Encoding != FloppyEncoding.EmuFm) ||
+                                  t.track.Head > 1))
             return false;
 
         var firstSide = tracks.Where(static t => t.track.Head == 0 && t.track.SubTrack == 0).
