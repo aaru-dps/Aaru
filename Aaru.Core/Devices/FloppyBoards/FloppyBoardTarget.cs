@@ -33,6 +33,7 @@
 using Aaru.CommonTypes.Enums;
 using Aaru.Devices.Greaseweazle;
 using Aaru.Devices.KryoFlux;
+using Aaru.Devices.Remote;
 using Aaru.Devices.SuperCardPro;
 using Aaru.Localization;
 using Connection = Aaru.Devices.Greaseweazle.Connection;
@@ -43,8 +44,8 @@ namespace Aaru.Core.Devices.FloppyBoards;
 
 /// <summary>
 ///     The board a floppy is dumped through, as the user named it: a KryoFlux board, a Greaseweazle or a SuperCard
-///     Pro. It knows how each is opened, and what is told of it, so that the command line and the windows dump through
-///     any board alike.
+///     Pro, plugged in here or into an aaruremote server. It knows how each is opened, and what is told of it, so that
+///     the command line and the windows dump through any board alike.
 /// </summary>
 public readonly record struct FloppyBoardTarget
 {
@@ -57,21 +58,45 @@ public readonly record struct FloppyBoardTarget
     /// <summary>The SuperCard Pro, <c>null</c> for another board</summary>
     public SuperCardProBoard? SuperCardPro { get; init; }
 
+    /// <summary>The board on an aaruremote server, <c>null</c> for a board plugged in here</summary>
+    public RemoteFloppyBoardDescriptor? Remote { get; init; }
+
+    /// <summary>Kind of board, wherever it is plugged in</summary>
+    AaruFloppyBoardType Type => Remote is { } remote
+                                    ? remote.Entry.Fixed.board_type
+                                    : KryoFlux is not null
+                                        ? AaruFloppyBoardType.KryoFlux
+                                        : Greaseweazle is not null
+                                            ? AaruFloppyBoardType.Greaseweazle
+                                            : AaruFloppyBoardType.SuperCardPro;
+
     /// <summary>Whether the board runs Ma'at, loaded by Aaru, and is given back to its boot ROM at the end</summary>
-    public bool RunsMaat => KryoFlux is not null;
+    public bool RunsMaat => Type == AaruFloppyBoardType.KryoFlux;
 
     /// <summary>What the user is told the dump goes through</summary>
-    public string UsingMarkup => KryoFlux is not null
-                                     ? UI.Using_KryoFlux_device_WithMarkup
-                                     : Greaseweazle is not null
-                                         ? UI.Using_Greaseweazle_device_WithMarkup
-                                         : UI.Using_SuperCard_Pro_device_WithMarkup;
+    public string UsingMarkup => Type switch
+    {
+        AaruFloppyBoardType.KryoFlux     => UI.Using_KryoFlux_device_WithMarkup,
+        AaruFloppyBoardType.SuperCardPro => UI.Using_SuperCard_Pro_device_WithMarkup,
+        _                                => UI.Using_Greaseweazle_device_WithMarkup
+    };
 
     /// <summary>The floppy board a path names</summary>
-    /// <param name="path">Path given by the user</param>
+    /// <param name="path">Path given by the user, or the <c>aaru://host/path</c> URI of a board on a server</param>
     /// <returns>The board, <c>null</c> if the path names none</returns>
     public static FloppyBoardTarget? Find(string path)
     {
+        // Only a remote URI is looked for on a server: a local path never reaches the network
+        if(RemoteFloppyBoards.TryParseUri(path, out _, out _))
+        {
+            return RemoteFloppyBoards.Find(path) is { } remote
+                       ? new FloppyBoardTarget
+                       {
+                           Remote = remote
+                       }
+                       : null;
+        }
+
         if(Boards.Find(path) is { } kryoFlux)
         {
             return new FloppyBoardTarget
@@ -111,6 +136,8 @@ public readonly record struct FloppyBoardTarget
     {
         path  = null;
         board = null;
+
+        if(Remote is { } found) return OpenRemote(found, user, out path, out board);
 
         if(KryoFlux is { } kryoFlux)
         {
@@ -168,6 +195,21 @@ public readonly record struct FloppyBoardTarget
     /// <param name="user">Whoever is told</param>
     public void TellFirmware(IFloppyBoard board, IFloppyBoardUser user)
     {
+        // A board on a server is told by its entry; a SuperCard Pro was told when opened
+        if(board is RemoteFloppyBoard remote)
+        {
+            if(remote.Entry.Fixed.board_type == AaruFloppyBoardType.SuperCardPro ||
+               remote.Entry.Get(RemoteFloppyBoardEntry.KEY_FIRMWARE_VERSION) is not { } version)
+                return;
+
+            user.Status(string.Format(remote.Entry.Fixed.board_type == AaruFloppyBoardType.KryoFlux
+                                          ? UI.Using_Maat_firmware_version_0_WithMarkup
+                                          : UI.Using_Greaseweazle_firmware_version_0_WithMarkup,
+                                      version));
+
+            return;
+        }
+
         if(board is not Connection greaseweazleProtocol ||
            greaseweazleProtocol.GetFirmwareInfo(out FirmwareInfo firmware) != ErrorNumber.NoError)
             return;
@@ -176,5 +218,39 @@ public readonly record struct FloppyBoardTarget
                                       ? UI.Using_Maat_firmware_version_0_WithMarkup
                                       : UI.Using_Greaseweazle_firmware_version_0_WithMarkup,
                                   $"{firmware.Major}.{firmware.Minor}"));
+    }
+
+    /// <summary>
+    ///     Opens a board on a server, as the local boards are opened: a KryoFlux board gets Ma'at, a Greaseweazle must
+    ///     run firmware the server can drive, a SuperCard Pro is opened as it is, and its versions told
+    /// </summary>
+    static ErrorNumber OpenRemote(RemoteFloppyBoardDescriptor found, IFloppyBoardUser user, out string path,
+                                  out IFloppyBoard board)
+    {
+        path  = null;
+        board = null;
+
+        ErrorNumber errno = RemoteFloppyBoardOpener.Open(found, user, out RemoteFloppyBoard remote);
+
+        if(errno != ErrorNumber.NoError) return errno;
+
+        if(!RemoteFloppyBoardOpener.IsUsable(remote, user))
+        {
+            remote.Dispose();
+
+            return ErrorNumber.NotSupported;
+        }
+
+        if(remote.Entry.Fixed.board_type == AaruFloppyBoardType.SuperCardPro)
+        {
+            user.Status(string.Format(UI.Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup,
+                                      remote.Entry.Get(RemoteFloppyBoardEntry.KEY_HARDWARE_VERSION) ?? "?",
+                                      remote.Entry.Get(RemoteFloppyBoardEntry.KEY_FIRMWARE_VERSION) ?? "?"));
+        }
+
+        path  = remote.Path;
+        board = remote;
+
+        return ErrorNumber.NoError;
     }
 }
