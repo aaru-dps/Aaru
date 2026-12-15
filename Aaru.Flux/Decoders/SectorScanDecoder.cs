@@ -161,9 +161,60 @@ public abstract class SectorScanDecoder : IRecoverableDecoder
         return fields.ToArray();
     }
 
+    /// <summary>
+    ///     Whether a bitstream that stores every cell twice, as HFE does with FM, is read too: from every other cell,
+    ///     in either phase, when the cells as stored give nothing
+    /// </summary>
+    protected virtual bool ReadsDoubledCells => false;
+
     /// <inheritdoc />
     public ErrorNumber Decode(BitstreamInfo info, byte[] bits, uint[] indexOffsets, byte[] weakMask,
                               out FloppyTrackInfo track, out FloppySectorInfo[] sectors, out byte[] data)
+    {
+        ErrorNumber errno = DecodeCells(info, bits, indexOffsets, out track, out sectors, out data);
+
+        if(errno != ErrorNumber.NoData || !ReadsDoubledCells || info.BitLength < 2) return errno;
+
+        int best = -1;
+
+        for(uint phase = 0; phase < 2; phase++)
+        {
+            uint   length = (info.BitLength - phase) / 2;
+            byte[] halved = IbmDecoder.Halve(bits, length, phase);
+
+            BitstreamInfo half = info;
+            half.BitLength       = length;
+            half.NominalCellTime = info.NominalCellTime * 2;
+
+            if(DecodeCells(half, halved, indexOffsets?.Select(static o => o / 2).ToArray(),
+                           out FloppyTrackInfo halfTrack, out FloppySectorInfo[] halfSectors, out byte[] halfData) !=
+               ErrorNumber.NoError)
+                continue;
+
+            int good = halfSectors.Count(static s => s.Status == SectorStatus.Dumped);
+
+            if(good <= best) continue;
+
+            // Placed on the cells as stored
+            for(int s = 0; s < halfSectors.Length; s++)
+            {
+                halfSectors[s].BitOffset     = halfSectors[s].BitOffset     * 2 + phase;
+                halfSectors[s].DataBitOffset = halfSectors[s].DataBitOffset * 2 + phase;
+            }
+
+            best    = good;
+            track   = halfTrack;
+            sectors = halfSectors;
+            data    = halfData;
+            errno   = ErrorNumber.NoError;
+        }
+
+        return errno;
+    }
+
+    /// <summary>Decodes the track from its cells as they are given</summary>
+    ErrorNumber DecodeCells(BitstreamInfo info, byte[] bits, uint[] indexOffsets, out FloppyTrackInfo track,
+                            out FloppySectorInfo[] sectors, out byte[] data)
     {
         track   = default(FloppyTrackInfo);
         sectors = [];
