@@ -60,7 +60,7 @@ public class FloppyLayoutTests
     /// <summary>The protected track of the design: sectors 1 to 9 with a repeated 5, a sector 0xF7, a deleted sector, an ID with no data and data with no ID</summary>
     static FloppyLayout ProtectedTrack(out List<byte[]> contents)
     {
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
         layout.SetMappings(Dos360);
         layout.AddTrack(new FloppyTrackInfo
         {
@@ -197,7 +197,7 @@ public class FloppyLayoutTests
     [Test]
     public void ZonedMappingsAndGeneratedOrder()
     {
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
 
         layout.SetMappings([
             Mapping(0, FloppyMappingRegion.User, 0, 15, 0, 0, 12, 0),
@@ -247,7 +247,8 @@ public class FloppyLayoutTests
         FloppyMapping[] mappings = FloppyLayout.InferMappings(tracks, out _, out _);
 
         mappings.Should().HaveCount(2);
-        // Rule 5.4: 84 cylinders of 18 sectors, no known layout, are a 1.494 MB disk (83 cylinders) formatted past its end
+        // Rule 5.4: 84 cylinders of 18 sectors, no known layout, are a 1.494 MB disk (83 cylinders) formatted past its
+        // end
         mappings[0].Should().Be(Mapping(0, FloppyMappingRegion.User, 0, 82, 0, 1, 18, 1));
         mappings[1].Should().Be(Mapping(0, FloppyMappingRegion.Overflow, 83, 83, 0, 1, 18, 1));
     }
@@ -397,7 +398,7 @@ public class FloppyLayoutTests
         FloppyMapping mapping = Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 1, 1, 1, 3584, 5);
         mapping.Flags = FloppyMappingFlags.IdCylinderIsTrack;
 
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
         layout.SetMappings([mapping]);
         layout.AddSector(1, 40, 0, Sector(81, 1, 1, 5), Pattern(3584, 81));
         layout.AddSector(1, 40, 0, Sector(40, 1, 1, 5), Pattern(3584, 40));
@@ -418,7 +419,7 @@ public class FloppyLayoutTests
         FloppyMapping mapping = Mapping(0, FloppyMappingRegion.User, 0, 79, 0, 0, 1, 1, 2560, 5);
         mapping.Flags = FloppyMappingFlags.NoIdFields;
 
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
         layout.SetMappings([mapping]);
         layout.AddSector(0, 9, 0, Sector(9, 0, 1, 5), Pattern(2560, 1));
         layout.AddSector(0, 9, 0, Sector(9, 0, 1, 5, FloppySectorFlags.NoIdField), Pattern(2560, 2));
@@ -446,12 +447,12 @@ public class FloppyLayoutTests
     }
 
     /// <summary>
-    ///     An Arburg disk: 80 cylinders of two heads, one block a track with no ID field; a system disk has 2560-byte data
-    ///     blocks on head 0 of cylinders 0 to 9 and 3840-byte system blocks everywhere else
+    ///     An Arburg disk: 80 cylinders of two heads, one block a track with no ID field; a system disk has 2560-byte
+    ///     data blocks on head 0 of cylinders 0 to 9 and 3840-byte system blocks everywhere else
     /// </summary>
     static FloppyLayout ArburgDisk(bool system)
     {
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
 
         for(ushort track = 0; track < 80; track++)
         {
@@ -521,13 +522,13 @@ public class FloppyLayoutTests
     {
         // An E-mu Emulator II disk: 80 cylinders of two heads, one 3584-byte sector a track, whose ID cylinder is the
         // logical track number 2 × cylinder + head
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
 
         for(ushort track = 0; track < 80; track++)
         {
             for(byte head = 0; head < 2; head++)
             {
-                var logical = (ushort)(track * 2 + head);
+                ushort logical = (ushort)(track * 2 + head);
 
                 layout.AddSector(head, track, 0, Sector(logical, head, 1, 5, FloppySectorFlags.NoSizeCode),
                                  Pattern(3584, (byte)logical));
@@ -553,7 +554,7 @@ public class FloppyLayoutTests
     {
         // An E-mu Emulator I disk: 35 tracks of one head, one 3584-byte sector a track, whose ID cylinder is the track;
         // read on both sides, its second side repeats the first, and only the first is mapped
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
 
         for(ushort track = 0; track < 35; track++)
         {
@@ -785,8 +786,8 @@ public class FloppyLayoutTests
     [Test]
     public void InfersADiskImagedOneTrackOff()
     {
-        // Rule 1: an 8" disk of 77 cylinders of 26 sectors of 128 bytes imaged one track off: track 0 is cylinder 0 read
-        // again, tracks 1 to 77 are cylinders 0 to 76, and tracks 78 and 79 are cylinder 76 read again
+        // Rule 1: an 8" disk of 77 cylinders of 26 sectors of 128 bytes imaged one track off: track 0 is cylinder 0
+        // read again, tracks 1 to 77 are cylinders 0 to 76, and tracks 78 and 79 are cylinder 76 read again
         var tracks = new List<(FloppyTrackInfo track, FloppySectorInfo[] sectors)>();
 
         for(ushort track = 0; track < 80; track++)
@@ -886,7 +887,7 @@ public class FloppyLayoutTests
     public void InfersMappingsNotCheckingTheIdHead()
     {
         // Side 1 records head 0 in its IDs, as some systems do
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
 
         for(ushort cylinder = 0; cylinder < 40; cylinder++)
         for(byte head = 0; head < 2; head++)
@@ -908,7 +909,7 @@ public class FloppyLayoutTests
     public void InfersDoubleSteppedMappings()
     {
         // A 40-track disk read in an 80-track drive: physical track 2k holds cylinder k, the tracks between are blank
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
 
         for(ushort track = 0; track < 80; track++)
         {
@@ -948,7 +949,7 @@ public class FloppyLayoutTests
     {
         // A Commodore disk read in an 80-track drive: physical track 2k holds track k + 1 of the disk, 17 sectors
         // from 0
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
 
         for(ushort track = 0; track < 70; track++)
         {
@@ -1082,7 +1083,7 @@ public class FloppyLayoutTests
     [Test]
     public void InvalidMappingsAreRefused()
     {
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
 
         Action overlap = () => layout.SetMappings([
             Mapping(0, FloppyMappingRegion.User, 0, 39, 0, 1, 9, 1),
@@ -1107,7 +1108,7 @@ public class FloppyLayoutTests
     [Test]
     public void LinearImageKeepsItsAddresses()
     {
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
 
         // DOS 720K, with sector 20 not stored
         layout.AddLinearImage(80, 2, 9, 1, 512, FloppyEncoding.Mfm, 250, a => a == 20 ? null : Pattern(512, (byte)a));
@@ -1139,7 +1140,7 @@ public class FloppyLayoutTests
         FloppyLayout.PhysicalOrder(9, 2, 0).Should().Equal(0, 5, 1, 6, 2, 7, 3, 8, 4);
         FloppyLayout.PhysicalOrder(9, 1, 2).Should().Equal(7, 8, 0, 1, 2, 3, 4, 5, 6);
 
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
         layout.AddLinearImage(2, 1, 9, 1, 512, FloppyEncoding.Mfm, 250, a => Pattern(512, (byte)a), 2);
         layout.Complete();
 
@@ -1156,7 +1157,7 @@ public class FloppyLayoutTests
     [Test]
     public void AppleSonyZonesAndTags()
     {
-        var layout = new FloppyLayout();
+        FloppyLayout layout = new();
 
         layout.AddAppleSonyImage(2,
                                  a => Pattern(512, (byte)a),

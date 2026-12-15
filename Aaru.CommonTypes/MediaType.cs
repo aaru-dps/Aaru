@@ -711,18 +711,18 @@ public enum MediaType : uint
 #region ECMA floppy standards, types 270 to 289
 
     /// <summary>
-    ///     5,25", DS, DD, 80 tracks, 8 spt, 1024 bytes/sector, MFM, track 0 side 0 = 26 sectors, 128 bytes/sector, track
-    ///     0 side 1 = 26 sectors, 256 bytes/sector
+    ///     5,25", DS, DD, 80 tracks, 8 spt, 1024 bytes/sector, MFM, track 0 side 0 = 26 sectors, 128 bytes/sector,
+    ///     track 0 side 1 = 26 sectors, 256 bytes/sector
     /// </summary>
     ECMA_99_8 = 270,
     /// <summary>
-    ///     5,25", DS, DD, 77 tracks, 15 spt, 512 bytes/sector, MFM, track 0 side 0 = 26 sectors, 128 bytes/sector, track
-    ///     0 side 1 = 26 sectors, 256 bytes/sector
+    ///     5,25", DS, DD, 77 tracks, 15 spt, 512 bytes/sector, MFM, track 0 side 0 = 26 sectors, 128 bytes/sector,
+    ///     track 0 side 1 = 26 sectors, 256 bytes/sector
     /// </summary>
     ECMA_99_15 = 271,
     /// <summary>
-    ///     5,25", DS, DD, 77 tracks, 26 spt, 256 bytes/sector, MFM, track 0 side 0 = 26 sectors, 128 bytes/sector, track
-    ///     0 side 1 = 26 sectors, 256 bytes/sector
+    ///     5,25", DS, DD, 77 tracks, 26 spt, 256 bytes/sector, MFM, track 0 side 0 = 26 sectors, 128 bytes/sector,
+    ///     track 0 side 1 = 26 sectors, 256 bytes/sector
     /// </summary>
     ECMA_99_26 = 272,
     /// <summary>3,5", DS, DD, 80 tracks, 9 spt, 512 bytes/sector, MFM</summary>
@@ -753,13 +753,13 @@ public enum MediaType : uint
     /// </summary>
     ECMA_69_26 = 278,
     /// <summary>
-    ///     5,25", DS, DD, 40 tracks, 16 spt, 256 bytes/sector, FM, track 0 side 0 = 16 sectors, 128 bytes/sector, track 0
-    ///     side 1 = 16 sectors, 256 bytes/sector
+    ///     5,25", DS, DD, 40 tracks, 16 spt, 256 bytes/sector, FM, track 0 side 0 = 16 sectors, 128 bytes/sector, track
+    ///     0 side 1 = 16 sectors, 256 bytes/sector
     /// </summary>
     ECMA_70 = 279,
     /// <summary>
-    ///     5,25", DS, DD, 80 tracks, 16 spt, 256 bytes/sector, FM, track 0 side 0 = 16 sectors, 128 bytes/sector, track 0
-    ///     side 1 = 16 sectors, 256 bytes/sector
+    ///     5,25", DS, DD, 80 tracks, 16 spt, 256 bytes/sector, FM, track 0 side 0 = 16 sectors, 128 bytes/sector, track
+    ///     0 side 1 = 16 sectors, 256 bytes/sector
     /// </summary>
     ECMA_78 = 280,
     /// <summary>5,25", DS, DD, 80 tracks, 9 spt, 512 bytes/sector, FM</summary>
@@ -1390,28 +1390,28 @@ public enum MediaType : uint
     /// </summary>
     RA81 = 702,
     /// <summary>
-    ///     302 cylinders, 4 tracks/cylinder, 42 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 25976832
-    ///     bytes
+    ///     302 cylinders, 4 tracks/cylinder, 42 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     25976832 bytes
     /// </summary>
     RC25 = 703,
     /// <summary>
-    ///     615 cylinders, 4 tracks/cylinder, 17 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 21411840
-    ///     bytes
+    ///     615 cylinders, 4 tracks/cylinder, 17 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     21411840 bytes
     /// </summary>
     RD31 = 704,
     /// <summary>
-    ///     820 cylinders, 6 tracks/cylinder, 17 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 42823680
-    ///     bytes
+    ///     820 cylinders, 6 tracks/cylinder, 17 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     42823680 bytes
     /// </summary>
     RD32 = 705,
     /// <summary>
-    ///     306 cylinders, 4 tracks/cylinder, 17 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 10653696
-    ///     bytes
+    ///     306 cylinders, 4 tracks/cylinder, 17 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     10653696 bytes
     /// </summary>
     RD51 = 706,
     /// <summary>
-    ///     480 cylinders, 7 tracks/cylinder, 18 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 30965760
-    ///     bytes
+    ///     480 cylinders, 7 tracks/cylinder, 18 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     30965760 bytes
     /// </summary>
     RD52 = 707,
     /// <summary>
@@ -1425,33 +1425,33 @@ public enum MediaType : uint
     /// </summary>
     RD54 = 709,
     /// <summary>
-    ///     411 cylinders, 3 tracks/cylinder, 22 sectors/track, 256 words/sector, 16 bits/word, 512 bytes/sector, 13888512
-    ///     bytes
+    ///     411 cylinders, 3 tracks/cylinder, 22 sectors/track, 256 words/sector, 16 bits/word, 512 bytes/sector,
+    ///     13888512 bytes
     /// </summary>
     RK06 = 710,
     /// <summary>
-    ///     411 cylinders, 3 tracks/cylinder, 20 sectors/track, 256 words/sector, 18 bits/word, 576 bytes/sector, 14204160
-    ///     bytes
+    ///     411 cylinders, 3 tracks/cylinder, 20 sectors/track, 256 words/sector, 18 bits/word, 576 bytes/sector,
+    ///     14204160 bytes
     /// </summary>
     RK06_18 = 711,
     /// <summary>
-    ///     815 cylinders, 3 tracks/cylinder, 22 sectors/track, 256 words/sector, 16 bits/word, 512 bytes/sector, 27540480
-    ///     bytes
+    ///     815 cylinders, 3 tracks/cylinder, 22 sectors/track, 256 words/sector, 16 bits/word, 512 bytes/sector,
+    ///     27540480 bytes
     /// </summary>
     RK07 = 712,
     /// <summary>
-    ///     815 cylinders, 3 tracks/cylinder, 20 sectors/track, 256 words/sector, 18 bits/word, 576 bytes/sector, 28166400
-    ///     bytes
+    ///     815 cylinders, 3 tracks/cylinder, 20 sectors/track, 256 words/sector, 18 bits/word, 576 bytes/sector,
+    ///     28166400 bytes
     /// </summary>
     RK07_18 = 713,
     /// <summary>
-    ///     823 cylinders, 5 tracks/cylinder, 32 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 67420160
-    ///     bytes
+    ///     823 cylinders, 5 tracks/cylinder, 32 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     67420160 bytes
     /// </summary>
     RM02 = 714,
     /// <summary>
-    ///     823 cylinders, 5 tracks/cylinder, 32 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 67420160
-    ///     bytes
+    ///     823 cylinders, 5 tracks/cylinder, 32 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     67420160 bytes
     /// </summary>
     RM03 = 715,
     /// <summary>
@@ -1696,7 +1696,9 @@ public enum MediaType : uint
     /// <summary>Coleco Adam 5.25", DS, DD, 40 tracks, 8 spt, 512 bytes/sector, MFM, sectors from 1</summary>
     [Description("Coleco Adam 5.25\" double-sided floppy")]
     ADAM_525_DS_DD = 841,
-    /// <summary>E-mu Emulator 5.25", SS, SD, 35 tracks, 1 spt, 3584 bytes/sector, E-mu FM, ID holding the track</summary>
+    /// <summary>
+    ///     E-mu Emulator 5.25", SS, SD, 35 tracks, 1 spt, 3584 bytes/sector, E-mu FM, ID holding the track
+    /// </summary>
     [Description("E-mu Emulator 5.25\" floppy")]
     EMU_525_SS_SD = 842,
     /// <summary>

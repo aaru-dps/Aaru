@@ -75,7 +75,8 @@ public static class FloppyMappingInference
     /// <param name="skewTables">The skew tables the mappings name</param>
     /// <param name="pieceTables">The piece tables the mappings name</param>
     /// <returns>The mappings</returns>
-    static FloppyMapping[] Infer(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks,
+    static FloppyMapping[] Infer(
+        IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks,
                                  bool asRecorded, out IReadOnlyDictionary<byte, ushort[]> skewTables,
                                  out IReadOnlyDictionary<byte, FloppyPiece[]> pieceTables)
     {
@@ -105,12 +106,14 @@ public static class FloppyMappingInference
             return stepped;
         }
 
-        // An E-mu Emulator I disk read on both sides: its second side repeats the first, and only the first is the disk's
+        // An E-mu Emulator I disk read on both sides: its second side repeats the first, and only the first is the
+        // disk's
         if(asRecorded && EmulatorISecondSide(tracks))
             return Infer(tracks.Where(static t => t.track.Head == 0).ToList(), false, out skewTables, out pieceTables);
 
-        // A disk whose IDs give the logical track number, 2 × cylinder + head, as an E-mu Emulator II's: its mappings are
-        // those of its IDs read as cylinders, with the flag. Sectors whose ID cylinder is anything else are left out
+        // A disk whose IDs give the logical track number, 2 × cylinder + head, as an E-mu Emulator II's: its mappings
+        // are those of its IDs read as cylinders, with the flag. Sectors whose ID cylinder is anything else are left
+        // out
         if(LogicalTracks(tracks))
         {
             List<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> cylinders = [];
@@ -121,9 +124,10 @@ public static class FloppyMappingInference
                                                               ? s
                                                               : s with
                                                               {
-                                                                  IdCylinder = s.IdCylinder == track.Track * 2 + track.Head
-                                                                                   ? track.Track
-                                                                                   : ushort.MaxValue
+                                                                  IdCylinder =
+                                                                      s.IdCylinder == track.Track * 2 + track.Head
+                                                                          ? track.Track
+                                                                          : ushort.MaxValue
                                                               }).
                                               ToArray(), data));
             }
@@ -208,7 +212,7 @@ public static class FloppyMappingInference
         }
 
         // Rule 6: the mappings
-        var  mappings  = new List<FloppyMapping>();
+        List<FloppyMapping> mappings = [];
         var  tableKeys = new Dictionary<string, byte>();
         var  tooMany   = false;
         var  userLba   = 0UL;
@@ -236,7 +240,7 @@ public static class FloppyMappingInference
 
         void Add(FloppyMappingRegion region, ushort first, ushort last, Zone zone)
         {
-            var mapping = new FloppyMapping
+            FloppyMapping mapping = new()
             {
                 FirstLba        = region == FloppyMappingRegion.User ? userLba : overLba,
                 Region          = region,
@@ -291,10 +295,10 @@ public static class FloppyMappingInference
     }
 
     /// <summary>
-    ///     Mappings of a disk whose sectors have no ID fields, as Arburg's, one block a track: each track's sectors with no
-    ///     ID field and a data field, numbered in physical order, their cylinder and head the physical ones. Each head is
-    ///     mapped after the other, as runs of cylinders whose tracks have as many such sectors of the same size (a
-    ///     track without any does not break a run); heads with one run each, the same, share one mapping
+    ///     Mappings of a disk whose sectors have no ID fields, as Arburg's, one block a track: each track's sectors
+    ///     with no ID field and a data field, numbered in physical order, their cylinder and head the physical ones.
+    ///     Each head is mapped after the other, as runs of cylinders whose tracks have as many such sectors of the same
+    ///     size (a track without any does not break a run); heads with one run each, the same, share one mapping
     /// </summary>
     /// <param name="tracks">Every track, its sectors in physical order and their data (<c>null</c> if unknown)</param>
     /// <returns>The mappings; none if no track has sectors with no ID field, or more than 255 mappings</returns>
@@ -302,7 +306,7 @@ public static class FloppyMappingInference
         IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
     {
         // Sectors, size and size code of the sectors with no ID field of each track
-        var signatures = new Dictionary<(ushort cylinder, byte head), (ushort count, uint size, byte sizeCode)>();
+        Dictionary<(ushort cylinder, byte head), (ushort count, uint size, byte sizeCode)> signatures = new();
 
         foreach((FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data) in tracks)
         {
@@ -363,13 +367,13 @@ public static class FloppyMappingInference
         }
 
         byte[] headNumbers = signatures.Keys.Select(static k => k.head).Distinct().Order().ToArray();
-        var    mappings    = new List<FloppyMapping>();
-        var    lba         = 0UL;
+        List<FloppyMapping> mappings = [];
+        ulong lba = 0UL;
 
         void Add(ushort first, ushort last, byte firstHead, byte lastHead,
                  (ushort count, uint size, byte sizeCode) signature)
         {
-            var mapping = new FloppyMapping
+            FloppyMapping mapping = new()
             {
                 FirstLba        = lba,
                 Region          = FloppyMappingRegion.User,
@@ -381,7 +385,9 @@ public static class FloppyMappingInference
                 FirstSectorId   = 1,
                 SectorSize      = signature.size,
                 SizeCode        = signature.sizeCode,
-                Order           = firstHead == lastHead ? FloppyTrackOrder.Interleaved : FloppyTrackOrder.SidesSequential,
+                Order = firstHead == lastHead
+                            ? FloppyTrackOrder.Interleaved
+                            : FloppyTrackOrder.SidesSequential,
                 Flags           = FloppyMappingFlags.NoIdFields
             };
 
@@ -471,9 +477,9 @@ public static class FloppyMappingInference
 
     /// <summary>
     ///     Whether the disk is an E-mu Emulator I's whose second side repeats its first, as a single-sided disk read on
-    ///     both sides gives: every track with sectors in E-mu's FM, and every track of head 1 with sectors has those of the same
-    ///     cylinder of head 0, with the same ID cylinders and, where both are known, the same data. The Emulator II
-    ///     numbers its sides apart, so its tracks never repeat
+    ///     both sides gives: every track with sectors in E-mu's FM, and every track of head 1 with sectors has those of
+    ///     the same cylinder of head 0, with the same ID cylinders and, where both are known, the same data. The
+    ///     Emulator II numbers its sides apart, so its tracks never repeat
     /// </summary>
     static bool EmulatorISecondSide(
         IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
@@ -484,19 +490,20 @@ public static class FloppyMappingInference
                                   t.track.Head > 1))
             return false;
 
-        var firstSide = tracks.Where(static t => t.track.Head == 0 && t.track.SubTrack == 0).
-                               GroupBy(static t => t.track.Track).
-                               ToDictionary(static g => g.Key, static g => g.First());
+        Dictionary<ushort, (FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> firstSide =
+            tracks.Where(static t => t.track.Head == 0 && t.track.SubTrack == 0).
+                   GroupBy(static t => t.track.Track).
+                   ToDictionary(static g => g.Key, static g => g.First());
 
-        var repeats = 0;
+        int repeats = 0;
 
         foreach((FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data) in tracks)
         {
             if(track.Head != 1 || sectors.Length == 0) continue;
 
             if(track.SubTrack != 0 ||
-               !firstSide.TryGetValue(track.Track, out (FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)
-                                                       first) ||
+               !firstSide.TryGetValue(track.Track,
+                                      out (FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data) first) ||
                first.sectors.Length != sectors.Length)
                 return false;
 
@@ -523,8 +530,8 @@ public static class FloppyMappingInference
     /// </summary>
     static bool LogicalTracks(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
     {
-        var logical = 0;
-        var counted = 0;
+        int logical = 0;
+        int counted = 0;
 
         foreach((FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] _) in tracks)
         {
@@ -627,8 +634,8 @@ public static class FloppyMappingInference
     }
 
     /// <summary>
-    ///     Rule 2: the other-head tracks that count, the ones of a side that is not another head read again. The ones of
-    ///     a side read again lose their candidates.
+    ///     Rule 2: the other-head tracks that count, the ones of a side that is not another head read again. The ones
+    ///     of a side read again lose their candidates.
     /// </summary>
     static HashSet<(ushort cylinder, byte head)> HeadNumbering(
         Dictionary<(ushort cylinder, byte head), TrackCandidates> candidates)
@@ -715,14 +722,15 @@ public static class FloppyMappingInference
     }
 
     /// <summary>
-    ///     Rule 4: runs of cylinders whose heads have the same signature; a track without one does not break a run, and a
-    ///     cylinder whose heads disagree gives one zone per head
+    ///     Rule 4: runs of cylinders whose heads have the same signature; a track without one does not break a run, and
+    ///     a cylinder whose heads disagree gives one zone per head
     /// </summary>
     /// <summary>
     ///     Whether the two sides of the disk number their sectors apart, the second's after the first's, as a Kaypro 4
     ///     does (0 to 9, then 10 to 19): every track of a side is its side's geometry or one with sectors missing, the
     ///     sides have as many sectors of the same size, without skew, and their IDs do not overlap. Its mapping has a
-    ///     piece table putting each side's sectors in turn, so a cylinder lacking a side keeps the addresses of the other
+    ///     piece table putting each side's sectors in turn, so a cylinder lacking a side keeps the addresses of the
+    ///     other
     /// </summary>
     /// <param name="signatures">Geometry of each track</param>
     /// <param name="offset">Cylinders the tracks are past their IDs</param>
@@ -806,8 +814,8 @@ public static class FloppyMappingInference
 
             Signature[] next = Present(cylinder + 1);
 
-            // The geometry of the cylinder: the one its tracks share, or the fullest one, of which the others are tracks
-            // with sectors missing
+            // The geometry of the cylinder: the one its tracks share, or the fullest one, of which the others are
+            // tracks with sectors missing
             Signature whole = present.FirstOrDefault(s => present.All(s.Covers));
 
             if(open != null)
@@ -823,9 +831,9 @@ public static class FloppyMappingInference
                 }
 
                 // An odd cylinder, whose tracks lack sectors of the zone or have others besides them, does not break
-                // the zone: sectors missing, unreadable or not formatted, or an extra one. A run of such cylinders does,
-                // as the speed zones of a Macintosh disk, unless they only lack sectors and keep the zone's last ID, as
-                // the tracks whose first sector a controller missed.
+                // the zone: sectors missing, unreadable or not formatted, or an extra one. A run of such cylinders
+                // does, as the speed zones of a Macintosh disk, unless they only lack sectors and keep the zone's last
+                // ID, as the tracks whose first sector a controller missed.
                 bool odd       = present.All(s => open.Signature.Covers(s) || s.Covers(open.Signature));
                 bool keepsLast = present.All(s => open.Signature.Covers(s) && s.LastId == open.Signature.LastId);
                 bool run       = next.Length > 0 && next.All(n => !n.Equals(open.Signature) && present.Contains(n));

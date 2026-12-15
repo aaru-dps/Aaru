@@ -665,7 +665,7 @@ public sealed class FloppyLayout
         for(int t = 0; t < _sorted.Length; t++)
         {
             TrackEntry track     = _sorted[t];
-            var        seen      = new Dictionary<ulong, uint>();
+            Dictionary<ulong, uint> seen = new();
             int[]      positions = NoIdPositions(track);
 
             for(int slot = 0; slot < track.Sectors.Count; slot++)
@@ -768,7 +768,7 @@ public sealed class FloppyLayout
     static int[] NoIdPositions(TrackEntry track)
     {
         int[] positions = new int[track.Sectors.Count];
-        var   next      = 0;
+        int   next      = 0;
 
         for(int slot = 0; slot < positions.Length; slot++)
         {

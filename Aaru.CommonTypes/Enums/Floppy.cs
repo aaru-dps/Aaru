@@ -128,8 +128,9 @@ public enum FloppyTrackFlags : ushort
     /// <summary>Sectors are located by sector holes, not by address marks</summary>
     HardSectored = 0x0020,
     /// <summary>
-    ///     The sector data is recorded inverted on the medium (Atari 8-bit): the image stores it as the system reads it,
-    ///     the checks were computed on the bytes as recorded, and a writer inverts the data again before recording it
+    ///     The sector data is recorded inverted on the medium (Atari 8-bit): the image stores it as the system reads
+    ///     it, the checks were computed on the bytes as recorded, and a writer inverts the data again before recording
+    ///     it
     /// </summary>
     Inverted = 0x0040
 }
@@ -182,8 +183,8 @@ public enum FloppyTrackOrder : byte
 
 /// <summary>
 ///     How a floppy mapping matches the ID fields of the sectors it covers: their ID cylinder and head must be their
-///     physical track and head, unless a flag says otherwise, as some systems record the same head on both sides or swap
-///     them
+///     physical track and head, unless a flag says otherwise, as some systems record the same head on both sides or
+///     swap them
 /// </summary>
 [Flags]
 public enum FloppyMappingFlags : ushort
@@ -217,15 +218,15 @@ public enum FloppyMappingFlags : ushort
     /// </summary>
     IdCylinderFromOne = 0x20,
     /// <summary>
-    ///     The ID cylinder is the logical track number, 2 × cylinder + head, the cylinder being the physical track or half
-    ///     of it when double stepped (E-mu Emulator II and SP-1200 number their tracks so); one more with
+    ///     The ID cylinder is the logical track number, 2 × cylinder + head, the cylinder being the physical track or
+    ///     half of it when double stepped (E-mu Emulator II and SP-1200 number their tracks so); one more with
     ///     <see cref="IdCylinderFromOne" />
     /// </summary>
     IdCylinderIsTrack = 0x40,
     /// <summary>
-    ///     The mapping covers the sectors with no ID field of its tracks, and only them, numbered from its first sector ID
-    ///     by their order among the track's sectors with no ID field and a data field; their cylinder and head are the
-    ///     physical ones (Arburg disks have one block a track and no ID field). It can only be combined with
+    ///     The mapping covers the sectors with no ID field of its tracks, and only them, numbered from its first sector
+    ///     ID by their order among the track's sectors with no ID field and a data field; their cylinder and head are
+    ///     the physical ones (Arburg disks have one block a track and no ID field). It can only be combined with
     ///     <see cref="DoubleStep" />
     /// </summary>
     NoIdFields = 0x80
