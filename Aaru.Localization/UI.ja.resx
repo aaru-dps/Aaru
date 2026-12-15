@@ -7282,4 +7282,13 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <data name="Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup" xml:space="preserve">
         <value>[red]リモート サーバーはフロッピー ボードには古すぎます (プロトコル {0}、3 が必要です)。[/]</value>
     </data>
+    <data name="Title_USB_revision" xml:space="preserve">
+        <value>USB リビジョン</value>
+    </data>
+    <data name="Title_Remote" xml:space="preserve">
+        <value>リモート</value>
+    </data>
+    <data name="Remote_0_1_on_2_3_4_protocol_5" xml:space="preserve">
+        <value>{2} {3} ({4}) 上の {0} {1}、プロトコル {5}</value>
+    </data>
 </root>

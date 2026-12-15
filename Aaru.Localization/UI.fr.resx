@@ -7292,4 +7292,13 @@ Voulez-vous continuer ?</value>
     <data name="Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup" xml:space="preserve">
         <value>[red]Le serveur distant est trop ancien pour les cartes de disquette (protocole {0}, il faut 3).[/]</value>
     </data>
+    <data name="Title_USB_revision" xml:space="preserve">
+        <value>Révision USB</value>
+    </data>
+    <data name="Title_Remote" xml:space="preserve">
+        <value>Distant</value>
+    </data>
+    <data name="Remote_0_1_on_2_3_4_protocol_5" xml:space="preserve">
+        <value>{0} {1} sur {2} {3} ({4}), protocole {5}</value>
+    </data>
 </root>

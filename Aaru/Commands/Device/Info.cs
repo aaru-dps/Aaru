@@ -42,6 +42,7 @@ using Aaru.CommonTypes.Structs.Devices.ATA;
 using Aaru.CommonTypes.Structs.Devices.SCSI;
 using Aaru.Core;
 using Aaru.Core.Devices.FloppyBoards;
+using Aaru.Devices.Remote;
 using Aaru.Core.Devices.KryoFlux;
 using Aaru.Core.Logging;
 using Aaru.Database;
@@ -90,6 +91,11 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
 
         if(devicePath.Length == 2 && devicePath[1] == ':' && devicePath[0] != '/' && char.IsLetter(devicePath[0]))
             devicePath = "\\\\.\\" + char.ToUpper(devicePath[0]) + ':';
+
+        // A floppy board on an aaruremote server is not a storage device either; only remote URIs are looked for
+        if(RemoteFloppyBoards.TryParseUri(devicePath, out _, out _) &&
+           RemoteFloppyBoards.Find(devicePath) is { } remoteBoard)
+            return RemoteFloppyBoardInfo(remoteBoard);
 
         // A KryoFlux board is a serial port, not a storage device
         if(Boards.Find(devicePath) is { } board) return KryoFluxInfo(board);
@@ -1579,6 +1585,54 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
             AnsiConsole.Write(table);
 
             ShowDrives(connection, SuperCardProProtocol.SAMPLE_FREQUENCY);
+        }
+
+        return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Information of a floppy board on an aaruremote server, and the drives it has: one table from what the server
+    ///     tells of it, whatever the board. A KryoFlux board gets Ma'at loaded and is given back to its boot ROM at the
+    ///     end; a Greaseweazle the server can not drive is only described.
+    /// </summary>
+    static int RemoteFloppyBoardInfo(RemoteFloppyBoardDescriptor found)
+    {
+        ErrorNumber errno = RemoteFloppyBoardOpener.Open(found, ConsoleBoardUser.Instance, out RemoteFloppyBoard board);
+
+        if(errno != ErrorNumber.NoError) return (int)errno;
+
+        using(board)
+        {
+            Statistics.AddRemote(board.Remote.ServerApplication,
+                                 board.Remote.ServerVersion,
+                                 board.Remote.ServerOperatingSystem,
+                                 board.Remote.ServerOperatingSystemVersion,
+                                 board.Remote.ServerArchitecture);
+
+            Table table = new()
+            {
+                Title = new TableTitle(RemoteFloppyBoardInformation.Title(board))
+            };
+
+            table.HideHeaders();
+            table.AddColumn("");
+            table.AddColumn("");
+            table.Columns[0].RightAligned();
+            table.Border(TableBorder.Rounded);
+
+            foreach((string label, string value) in RemoteFloppyBoardInformation.Rows(board))
+                table.AddRow(label, Markup.Escape(value));
+
+            AnsiConsole.Write(table);
+
+            if(!RemoteFloppyBoardOpener.IsUsable(board, ConsoleBoardUser.Instance))
+                return (int)ErrorNumber.NotSupported;
+
+            board.GetSampleFrequency(out uint sampleFrequency);
+            ShowDrives(board, sampleFrequency);
+
+            // A KryoFlux board is left as it is found when plugged in, for other software and the next session
+            if(board.Entry.Fixed.board_type == AaruFloppyBoardType.KryoFlux) Maat.Release(board);
         }
 
         return (int)ErrorNumber.NoError;

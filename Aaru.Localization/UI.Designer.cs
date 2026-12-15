@@ -14417,5 +14417,23 @@ namespace Aaru.Localization {
                 return ResourceManager.GetString("Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup", resourceCulture);
             }
         }
+        
+        public static string Title_USB_revision {
+            get {
+                return ResourceManager.GetString("Title_USB_revision", resourceCulture);
+            }
+        }
+        
+        public static string Title_Remote {
+            get {
+                return ResourceManager.GetString("Title_Remote", resourceCulture);
+            }
+        }
+        
+        public static string Remote_0_1_on_2_3_4_protocol_5 {
+            get {
+                return ResourceManager.GetString("Remote_0_1_on_2_3_4_protocol_5", resourceCulture);
+            }
+        }
     }
 }
