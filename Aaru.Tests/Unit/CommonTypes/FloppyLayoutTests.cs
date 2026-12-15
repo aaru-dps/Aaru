@@ -538,7 +538,44 @@ public class FloppyLayoutTests
     public void InfersPhysicalTrackNumbersOfEmulatorI()
     {
         // An E-mu Emulator I disk: 35 tracks of one head, one 3584-byte sector a track, whose ID cylinder is the track;
-        // its second side, recorded the same, keeps the same numbers
+        // read on both sides, its second side repeats the first, and only the first is mapped
+        var layout = new FloppyLayout();
+
+        for(ushort track = 0; track < 35; track++)
+        {
+            for(byte head = 0; head < 2; head++)
+            {
+                layout.AddTrack(new FloppyTrackInfo
+                {
+                    Head     = head,
+                    Track    = track,
+                    Encoding = FloppyEncoding.EmuFm
+                });
+
+                layout.AddSector(head, track, 0, Sector(track, head, 1, 5, FloppySectorFlags.NoSizeCode),
+                                 Pattern(3584, (byte)track));
+            }
+        }
+
+        layout.Complete();
+
+        layout.FloppyMappings.Should().HaveCount(1);
+        layout.FloppyMappings[0].Flags.Should().Be(FloppyMappingFlags.None);
+        layout.FloppyMappings[0].LastCylinder.Should().Be(34);
+        layout.FloppyMappings[0].LastHead.Should().Be(0);
+        layout.FloppyMappings[0].SectorSize.Should().Be(3584);
+        layout.UserSectors.Should().Be(35);
+        layout.OverflowSectors.Should().Be(35);
+        layout.GuessMediaType().Should().Be(MediaType.EMU_525_SS_SD);
+
+        layout.GetFloppyTrackLayout(1, 7, 0, out _, out FloppySectorInfo[] sectors);
+        sectors[0].AddressKind.Should().Be(FloppyAddressKind.Overflow);
+    }
+
+    [Test]
+    public void KeepsRepeatedSidesOfOtherDisks()
+    {
+        // The same disk in another encoding keeps both sides: dropping a repeated side is E-mu Emulator I's alone
         List<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks = [];
 
         for(ushort track = 0; track < 35; track++)
@@ -547,8 +584,9 @@ public class FloppyLayoutTests
             {
                 tracks.Add((new FloppyTrackInfo
                 {
-                    Head  = head,
-                    Track = track
+                    Head     = head,
+                    Track    = track,
+                    Encoding = FloppyEncoding.Fm
                 }, [Sector(track, head, 1, 5, FloppySectorFlags.NoSizeCode)], [Pattern(3584, (byte)track)]));
             }
         }
@@ -556,10 +594,7 @@ public class FloppyLayoutTests
         FloppyMapping[] mappings = FloppyMappingInference.Infer(tracks, out _, out _);
 
         mappings.Should().HaveCount(1);
-        mappings[0].Flags.Should().Be(FloppyMappingFlags.None);
-        mappings[0].LastCylinder.Should().Be(34);
-        mappings[0].SectorsPerTrack.Should().Be(1);
-        mappings[0].SectorSize.Should().Be(3584);
+        mappings[0].LastHead.Should().Be(1);
     }
 
     [Test]

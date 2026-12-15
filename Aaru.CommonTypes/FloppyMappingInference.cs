@@ -63,7 +63,21 @@ public static class FloppyMappingInference
     /// <returns>The mappings; none if the tracks give none, or more than 255 mappings or skew tables</returns>
     public static FloppyMapping[] Infer(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)>
                                             tracks, out IReadOnlyDictionary<byte, ushort[]> skewTables,
-                                        out IReadOnlyDictionary<byte, FloppyPiece[]> pieceTables)
+                                        out IReadOnlyDictionary<byte, FloppyPiece[]> pieceTables) =>
+        Infer(tracks, true, out skewTables, out pieceTables);
+
+    /// <summary>Infers the mappings of a floppy</summary>
+    /// <param name="tracks">Every track, its sectors in physical order and their data (<c>null</c> if unknown)</param>
+    /// <param name="asRecorded">
+    ///     <c>false</c> when the IDs were rewritten from logical track numbers, so the sides of an Emulator II disk do
+    ///     not look like an Emulator I's repeated side
+    /// </param>
+    /// <param name="skewTables">The skew tables the mappings name</param>
+    /// <param name="pieceTables">The piece tables the mappings name</param>
+    /// <returns>The mappings</returns>
+    static FloppyMapping[] Infer(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks,
+                                 bool asRecorded, out IReadOnlyDictionary<byte, ushort[]> skewTables,
+                                 out IReadOnlyDictionary<byte, FloppyPiece[]> pieceTables)
     {
         // A disk recorded on every other track: its mappings are those of its own cylinders, double stepped
         if(DoubleStepped(tracks))
@@ -79,7 +93,7 @@ public static class FloppyMappingInference
                 cylinders.Add((cylinder, sectors, data));
             }
 
-            FloppyMapping[] stepped = Infer(cylinders, out skewTables, out pieceTables);
+            FloppyMapping[] stepped = Infer(cylinders, asRecorded, out skewTables, out pieceTables);
 
             for(int i = 0; i < stepped.Length; i++)
             {
@@ -90,6 +104,10 @@ public static class FloppyMappingInference
 
             return stepped;
         }
+
+        // An E-mu Emulator I disk read on both sides: its second side repeats the first, and only the first is the disk's
+        if(asRecorded && EmulatorISecondSide(tracks))
+            return Infer(tracks.Where(static t => t.track.Head == 0).ToList(), false, out skewTables, out pieceTables);
 
         // A disk whose IDs give the logical track number, 2 × cylinder + head, as an E-mu Emulator II's: its mappings are
         // those of its IDs read as cylinders, with the flag. Sectors whose ID cylinder is anything else are left out
@@ -110,7 +128,7 @@ public static class FloppyMappingInference
                                               ToArray(), data));
             }
 
-            FloppyMapping[] logical = Infer(cylinders, out skewTables, out pieceTables);
+            FloppyMapping[] logical = Infer(cylinders, false, out skewTables, out pieceTables);
 
             for(int i = 0; i < logical.Length; i++) logical[i].Flags |= FloppyMappingFlags.IdCylinderIsTrack;
 
@@ -449,6 +467,50 @@ public static class FloppyMappingInference
 
         // Numbered from 1, a few tracks of a disk imaged a track or two off fit by chance: most even tracks must
         return halves >= 2 && halves > sames || fromOne >= 2 && fromOne > sames && fromOne * 2 > evens;
+    }
+
+    /// <summary>
+    ///     Whether the disk is an E-mu Emulator I's whose second side repeats its first, as a single-sided disk read on
+    ///     both sides gives: every track in E-mu's FM, and every track of head 1 with sectors has those of the same
+    ///     cylinder of head 0, with the same ID cylinders and, where both are known, the same data. The Emulator II
+    ///     numbers its sides apart, so its tracks never repeat
+    /// </summary>
+    static bool EmulatorISecondSide(
+        IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
+    {
+        if(tracks.Count == 0 || tracks.Any(static t => t.track.Encoding != FloppyEncoding.EmuFm || t.track.Head > 1))
+            return false;
+
+        var firstSide = tracks.Where(static t => t.track.Head == 0 && t.track.SubTrack == 0).
+                               GroupBy(static t => t.track.Track).
+                               ToDictionary(static g => g.Key, static g => g.First());
+
+        var repeats = 0;
+
+        foreach((FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data) in tracks)
+        {
+            if(track.Head != 1 || sectors.Length == 0) continue;
+
+            if(track.SubTrack != 0 ||
+               !firstSide.TryGetValue(track.Track, out (FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)
+                                                       first) ||
+               first.sectors.Length != sectors.Length)
+                return false;
+
+            for(int i = 0; i < sectors.Length; i++)
+            {
+                if(sectors[i].IdCylinder != first.sectors[i].IdCylinder) return false;
+
+                byte[] mine  = data  != null && i < data.Length ? data[i] : null;
+                byte[] other = first.data != null && i < first.data.Length ? first.data[i] : null;
+
+                if(mine != null && other != null && !mine.AsSpan().SequenceEqual(other)) return false;
+            }
+
+            repeats++;
+        }
+
+        return repeats > 0;
     }
 
     /// <summary>
