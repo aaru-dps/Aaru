@@ -181,6 +181,19 @@ public class FloppyMediaTypeTests
             Should().
             Be(MediaType.ARBURG_DATA);
 
+        // They are 3.5" disks
+        OneSectorDisk(80, 2, static (_, _) => FloppyEncoding.ArburgData, static (_, _) => 2560, static (t, _) => t,
+                      FloppySectorFlags.NoIdField).
+            GuessMediaType(FloppyDriveType.ThreeAndHalfInch).
+            Should().
+            Be(MediaType.ARBURG_DATA);
+
+        OneSectorDisk(80, 2, static (_, _) => FloppyEncoding.ArburgData, static (_, _) => 2560, static (t, _) => t,
+                      FloppySectorFlags.NoIdField).
+            GuessMediaType(FloppyDriveType.FiveAndQuarterInch).
+            Should().
+            Be(MediaType.Unknown);
+
         // Side 0 of cylinders 0 to 9 of a system disk holds data blocks
         OneSectorDisk(80, 2,
                       static (t, h) => t < 10 && h == 0 ? FloppyEncoding.ArburgData : FloppyEncoding.ArburgSys,

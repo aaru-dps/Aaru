@@ -153,6 +153,8 @@ public class Dimensions
             case MediaType.HP_35_DS_DD:
             case MediaType.DOS_35_DS_DD_9:
             case MediaType.EMU_35_DS_SD:
+            case MediaType.ARBURG_DATA:
+            case MediaType.ARBURG_SYSTEM:
             case MediaType.DOS_35_HD:
             case MediaType.DOS_35_ED:
             case MediaType.DMF:

@@ -2652,12 +2652,12 @@ public static class MediaType
 
                 break;
             case CommonTypes.MediaType.ARBURG_DATA:
-                discType    = "Floppy";
+                discType    = "3.5\" floppy";
                 discSubType = "Arburg data";
 
                 break;
             case CommonTypes.MediaType.ARBURG_SYSTEM:
-                discType    = "Floppy";
+                discType    = "3.5\" floppy";
                 discSubType = "Arburg system";
 
                 break;

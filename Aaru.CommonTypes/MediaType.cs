@@ -1707,14 +1707,14 @@ public enum MediaType : uint
     /// <summary>E-mu SP-1200 3.5", DS, SD, 80 tracks, 1 spt, 3584 bytes/sector, E-mu FM, as the Emulator II's</summary>
     [Description("E-mu SP-1200 3.5\" floppy")]
     EMU_35_DS_SD = 844,
-    /// <summary>Arburg data disk, DS, 80 tracks, one 2560-byte block a track with no ID field, Arburg FM</summary>
-    [Description("Arburg data floppy")]
+    /// <summary>Arburg data 3.5" disk, DS, 80 tracks, one 2560-byte block a track with no ID field, Arburg FM</summary>
+    [Description("Arburg data 3.5\" floppy")]
     ARBURG_DATA = 845,
     /// <summary>
-    ///     Arburg system disk, DS, 80 tracks, one 3840-byte block a track with no ID field in Arburg's system encoding,
-    ///     but for 2560-byte data blocks on side 0 of cylinders 0 to 9
+    ///     Arburg system 3.5" disk, DS, 80 tracks, one 3840-byte block a track with no ID field in Arburg's system
+    ///     encoding, but for 2560-byte data blocks on side 0 of cylinders 0 to 9
     /// </summary>
-    [Description("Arburg system floppy")]
+    [Description("Arburg system 3.5\" floppy")]
     ARBURG_SYSTEM = 846,
 
 #endregion
