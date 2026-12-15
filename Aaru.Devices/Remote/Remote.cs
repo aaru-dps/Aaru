@@ -51,7 +51,7 @@ namespace Aaru.Devices.Remote;
 
 /// <inheritdoc />
 /// <summary>Handles communication with a remote device that's connected using the AaruRemote protocol</summary>
-public class Remote : IDisposable
+public partial class Remote : IDisposable
 {
     readonly string _host;
     readonly Socket _socket;

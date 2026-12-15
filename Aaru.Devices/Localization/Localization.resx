@@ -556,4 +556,13 @@
     <data name="Remote_did_not_answer_in_0_seconds" xml:space="preserve">
         <value>The remote did not answer in {0} seconds</value>
     </data>
+    <data name="Remote_expected_floppy_answer_0_got_packet_type_1" xml:space="preserve">
+        <value>Expected the floppy board answer {0}, got packet type {1}</value>
+    </data>
+    <data name="Remote_sent_an_invalid_floppy_board_answer_0" xml:space="preserve">
+        <value>The remote sent an invalid floppy board answer: {0}</value>
+    </data>
+    <data name="Remote_floppy_board_answer_0" xml:space="preserve">
+        <value>Floppy board answer from the remote: {0}</value>
+    </data>
 </root>

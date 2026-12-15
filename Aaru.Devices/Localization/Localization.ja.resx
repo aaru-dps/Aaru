@@ -556,4 +556,13 @@
     <data name="Remote_did_not_answer_in_0_seconds" xml:space="preserve">
         <value>リモートが {0} 秒以内に応答しませんでした</value>
     </data>
+    <data name="Remote_expected_floppy_answer_0_got_packet_type_1" xml:space="preserve">
+        <value>フロッピーボードの応答 {0} を期待しましたが、パケットタイプ {1} を受信しました</value>
+    </data>
+    <data name="Remote_sent_an_invalid_floppy_board_answer_0" xml:space="preserve">
+        <value>リモートが無効なフロッピーボードの応答を送信しました: {0}</value>
+    </data>
+    <data name="Remote_floppy_board_answer_0" xml:space="preserve">
+        <value>リモートからのフロッピーボードの応答: {0}</value>
+    </data>
 </root>

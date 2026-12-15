@@ -556,4 +556,13 @@
     <data name="Remote_did_not_answer_in_0_seconds" xml:space="preserve">
         <value>Das Remote hat nicht innerhalb von {0} Sekunden geantwortet</value>
     </data>
+    <data name="Remote_expected_floppy_answer_0_got_packet_type_1" xml:space="preserve">
+        <value>Diskettenplatinen-Antwort {0} erwartet, Pakettyp {1} erhalten</value>
+    </data>
+    <data name="Remote_sent_an_invalid_floppy_board_answer_0" xml:space="preserve">
+        <value>Das Remote hat eine ungültige Diskettenplatinen-Antwort gesendet: {0}</value>
+    </data>
+    <data name="Remote_floppy_board_answer_0" xml:space="preserve">
+        <value>Diskettenplatinen-Antwort vom Remote: {0}</value>
+    </data>
 </root>

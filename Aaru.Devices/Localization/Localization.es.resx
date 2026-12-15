@@ -549,4 +549,13 @@
     <data name="Remote_did_not_answer_in_0_seconds" xml:space="preserve">
         <value>El remoto no respondió en {0} segundos</value>
     </data>
+    <data name="Remote_expected_floppy_answer_0_got_packet_type_1" xml:space="preserve">
+        <value>Se esperaba la respuesta de placa de disquete {0}, se recibió el tipo de paquete {1}</value>
+    </data>
+    <data name="Remote_sent_an_invalid_floppy_board_answer_0" xml:space="preserve">
+        <value>El remoto envió una respuesta de placa de disquete no válida: {0}</value>
+    </data>
+    <data name="Remote_floppy_board_answer_0" xml:space="preserve">
+        <value>Respuesta de placa de disquete del remoto: {0}</value>
+    </data>
 </root>

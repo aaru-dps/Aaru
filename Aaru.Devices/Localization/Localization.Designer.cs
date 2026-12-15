@@ -1099,5 +1099,23 @@ namespace Aaru.Devices {
                 return ResourceManager.GetString("Remote_did_not_answer_in_0_seconds", resourceCulture);
             }
         }
+        
+        internal static string Remote_expected_floppy_answer_0_got_packet_type_1 {
+            get {
+                return ResourceManager.GetString("Remote_expected_floppy_answer_0_got_packet_type_1", resourceCulture);
+            }
+        }
+        
+        internal static string Remote_sent_an_invalid_floppy_board_answer_0 {
+            get {
+                return ResourceManager.GetString("Remote_sent_an_invalid_floppy_board_answer_0", resourceCulture);
+            }
+        }
+        
+        internal static string Remote_floppy_board_answer_0 {
+            get {
+                return ResourceManager.GetString("Remote_floppy_board_answer_0", resourceCulture);
+            }
+        }
     }
 }

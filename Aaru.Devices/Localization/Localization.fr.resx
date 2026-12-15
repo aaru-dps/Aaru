@@ -556,4 +556,13 @@
     <data name="Remote_did_not_answer_in_0_seconds" xml:space="preserve">
         <value>Le distant n'a pas répondu en {0} secondes</value>
     </data>
+    <data name="Remote_expected_floppy_answer_0_got_packet_type_1" xml:space="preserve">
+        <value>Réponse de carte de disquette {0} attendue, type de paquet {1} reçu</value>
+    </data>
+    <data name="Remote_sent_an_invalid_floppy_board_answer_0" xml:space="preserve">
+        <value>Le distant a envoyé une réponse de carte de disquette non valide : {0}</value>
+    </data>
+    <data name="Remote_floppy_board_answer_0" xml:space="preserve">
+        <value>Réponse de carte de disquette du distant : {0}</value>
+    </data>
 </root>
