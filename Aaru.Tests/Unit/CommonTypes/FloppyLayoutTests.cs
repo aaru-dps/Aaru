@@ -695,6 +695,46 @@ public class FloppyLayoutTests
     }
 
     [Test]
+    public void InfersDoubleSteppedTracksNumberedFromOne()
+    {
+        // A Commodore disk read in an 80-track drive: physical track 2k holds track k + 1 of the disk, 17 sectors
+        // from 0
+        var layout = new FloppyLayout();
+
+        for(ushort track = 0; track < 70; track++)
+        {
+            layout.AddTrack(new FloppyTrackInfo
+            {
+                Track = track
+            });
+
+            if(track % 2 != 0) continue;
+
+            for(ushort id = 0; id < 17; id++)
+            {
+                layout.AddSector(0, track, 0, Sector((ushort)(track / 2 + 1), 0, id, 1),
+                                 Pattern(256, (byte)(track / 2 + id)));
+            }
+        }
+
+        layout.Complete();
+
+        layout.FloppyMappings.Should().HaveCount(1);
+
+        layout.FloppyMappings[0].
+               Flags.Should().
+               Be(FloppyMappingFlags.DoubleStep | FloppyMappingFlags.IdCylinderFromOne);
+
+        layout.FloppyMappings[0].FirstCylinder.Should().Be(0);
+        layout.FloppyMappings[0].LastCylinder.Should().Be(68);
+        layout.UserSectors.Should().Be(35 * 17);
+        FloppyLayout.MappingIdCylinder(layout.FloppyMappings[0], 8).Should().Be(5);
+
+        layout.ReadSector(4 * 17 + 3, false, out byte[] data, out _);
+        data.Should().Equal(Pattern(256, 4 + 3));
+    }
+
+    [Test]
     public void DoubleSteppedMappingsCoverEveryOtherTrack()
     {
         FloppyMapping stepped = Mapping(0, FloppyMappingRegion.User, 0, 78, 0, 0, 8, 1) with

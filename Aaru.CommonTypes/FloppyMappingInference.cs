@@ -272,13 +272,16 @@ public static class FloppyMappingInference
 
     /// <summary>
     ///     Whether the disk was recorded on every other track, as a 40-track disk read in an 80-track drive: more even
-    ///     tracks past track 0 whose sectors mostly say half the track as their cylinder than tracks of any parity
-    ///     whose sectors say the track itself, and at least two of them
+    ///     tracks past track 0 whose sectors mostly say half the track as their cylinder (or one more, on systems
+    ///     that number their tracks from 1, as Commodore's) than tracks of any parity whose sectors say the track
+    ///     itself, and at least two of them
     /// </summary>
     static bool DoubleStepped(IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
     {
-        var halves = 0;
-        var sames  = 0;
+        var halves  = 0;
+        var fromOne = 0;
+        var evens   = 0;
+        var sames   = 0;
 
         foreach((FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] _) in tracks)
         {
@@ -292,12 +295,17 @@ public static class FloppyMappingInference
 
             if(cylinder is null) continue;
 
+            if(track.Track % 2 == 0) evens++;
+
             if(cylinder == track.Track)
                 sames++;
-            else if(track.Track % 2 == 0 && cylinder == track.Track / 2) halves++;
+            else if(track.Track % 2 == 0 && cylinder == track.Track / 2)
+                halves++;
+            else if(track.Track % 2 == 0 && cylinder == track.Track / 2 + 1) fromOne++;
         }
 
-        return halves >= 2 && halves > sames;
+        // Numbered from 1, a few tracks of a disk imaged a track or two off fit by chance: most even tracks must
+        return halves >= 2 && halves > sames || fromOne >= 2 && fromOne > sames && fromOne * 2 > evens;
     }
 
     /// <summary>How the mappings check the ID cylinder, from the cylinder offset of the tracks</summary>
