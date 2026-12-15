@@ -111,6 +111,7 @@ Media image formats we can read
 * Dreamcast GDI
 * Easy CD Creator images (.CIF)
 * Expert Witness Format (EWF)
+* EZ-DisKlone Plus floppy disk files (.FDF)
 * MagicISO (.UIF)
 * MAME Compressed Hunks of Data (CHD)
 * Nero Burning ROM (both image formats)
