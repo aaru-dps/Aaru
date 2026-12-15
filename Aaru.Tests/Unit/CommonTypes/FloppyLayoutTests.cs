@@ -431,6 +431,77 @@ public class FloppyLayoutTests
         FloppyLayout.ValidateMappings([mapping], out _, out _, out _).Should().BeFalse();
     }
 
+    /// <summary>
+    ///     An Arburg disk: 80 cylinders of two heads, one block a track with no ID field; a system disk has 2560-byte data
+    ///     blocks on head 0 of cylinders 0 to 9 and 3840-byte system blocks everywhere else
+    /// </summary>
+    static FloppyLayout ArburgDisk(bool system)
+    {
+        var layout = new FloppyLayout();
+
+        for(ushort track = 0; track < 80; track++)
+        {
+            for(byte head = 0; head < 2; head++)
+            {
+                int size = system && (track >= 10 || head == 1) ? 3840 : 2560;
+
+                layout.AddSector(head, track, 0,
+                                 Sector(track, head, 1, 5,
+                                        FloppySectorFlags.NoIdField | FloppySectorFlags.NoSizeCode),
+                                 Pattern(size, (byte)(track * 2 + head)));
+            }
+        }
+
+        layout.Complete();
+
+        return layout;
+    }
+
+    [Test]
+    public void InfersSectorsWithNoIdField()
+    {
+        // An Arburg data disk: one mapping, side 0 then side 1, as HxC's raw images
+        FloppyLayout layout = ArburgDisk(false);
+
+        layout.FloppyMappings.Should().HaveCount(1);
+        layout.FloppyMappings[0].Flags.Should().Be(FloppyMappingFlags.NoIdFields);
+        layout.FloppyMappings[0].Order.Should().Be(FloppyTrackOrder.SidesSequential);
+        layout.FloppyMappings[0].LastCylinder.Should().Be(79);
+        layout.FloppyMappings[0].LastHead.Should().Be(1);
+        layout.FloppyMappings[0].SectorSize.Should().Be(2560);
+        layout.UserSectors.Should().Be(160);
+        layout.OverflowSectors.Should().Be(0);
+
+        layout.ReadSector(81, false, out byte[] data, out _);
+        data.Should().Equal(Pattern(2560, 1 * 2 + 1));
+    }
+
+    [Test]
+    public void InfersSidesWithNoIdFieldOfDifferentSizes()
+    {
+        // An Arburg system disk: head 0 in two runs, then head 1, three mappings
+        FloppyLayout layout = ArburgDisk(true);
+
+        layout.FloppyMappings.Should().HaveCount(3);
+
+        layout.FloppyMappings.Select(static m => (m.FirstLba, m.FirstCylinder, m.LastCylinder, m.FirstHead, m.LastHead,
+                                                  m.SectorSize)).
+               Should().
+               Equal((0UL, (ushort)0, (ushort)9, (byte)0, (byte)0, 2560u),
+                     (10UL, (ushort)10, (ushort)79, (byte)0, (byte)0, 3840u),
+                     (80UL, (ushort)0, (ushort)79, (byte)1, (byte)1, 3840u));
+
+        layout.UserSectors.Should().Be(160);
+        layout.OverflowSectors.Should().Be(0);
+
+        layout.ReadSector(9, false, out byte[] data, out _);
+        data.Should().Equal(Pattern(2560, 9 * 2));
+        layout.ReadSector(80, false, out data, out _);
+        data.Should().Equal(Pattern(3840, 1));
+        layout.ReadSector(159, false, out data, out _);
+        data.Should().Equal(Pattern(3840, unchecked((byte)(79 * 2 + 1))));
+    }
+
     [Test]
     public void InfersLogicalTrackNumbers()
     {

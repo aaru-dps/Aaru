@@ -146,7 +146,8 @@ public static class FloppyMappingInference
             if(signature != null) signatures[track.Key] = signature;
         }
 
-        if(signatures.Count == 0) return [];
+        // Disks with no ID fields, as Arburg's, are mapped by their physical tracks
+        if(signatures.Count == 0) return NoIdMappings(tracks);
 
         byte heads = (byte)(signatures.Keys.Max(static k => k.head) + 1);
 
@@ -269,6 +270,122 @@ public static class FloppyMappingInference
         tables.Clear();
 
         return [];
+    }
+
+    /// <summary>
+    ///     Mappings of a disk whose sectors have no ID fields, as Arburg's, one block a track: each track's sectors with no
+    ///     ID field and a data field, numbered in physical order, their cylinder and head the physical ones. Each head is
+    ///     mapped after the other, as runs of cylinders whose tracks have as many such sectors of the same size (a
+    ///     track without any does not break a run); heads with one run each, the same, share one mapping
+    /// </summary>
+    /// <param name="tracks">Every track, its sectors in physical order and their data (<c>null</c> if unknown)</param>
+    /// <returns>The mappings; none if no track has sectors with no ID field, or more than 255 mappings</returns>
+    static FloppyMapping[] NoIdMappings(
+        IReadOnlyList<(FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data)> tracks)
+    {
+        // Sectors, size and size code of the sectors with no ID field of each track
+        var signatures = new Dictionary<(ushort cylinder, byte head), (ushort count, uint size, byte sizeCode)>();
+
+        foreach((FloppyTrackInfo track, FloppySectorInfo[] sectors, byte[][] data) in tracks)
+        {
+            if(track.SubTrack != 0 || track.Head > byte.MaxValue) continue;
+
+            (FloppySectorInfo info, uint length)[] noId = sectors.
+                                                          Select((info, i) => (info,
+                                                                     length: data != null &&
+                                                                             i < data.Length &&
+                                                                             data[i] != null
+                                                                                 ? (uint)data[i].Length
+                                                                                 : info.Length)).
+                                                          Where(static s =>
+                                                                    (s.info.Flags & (FloppySectorFlags.NoIdField |
+                                                                         FloppySectorFlags.NoDataField)) ==
+                                                                    FloppySectorFlags.NoIdField).
+                                                          ToArray();
+
+            if(noId.Length == 0 || noId.Length > ushort.MaxValue) continue;
+
+            uint size = noId.Select(static s => s.length).
+                             Where(static l => l > 0).
+                             GroupBy(static l => l).
+                             OrderByDescending(static g => g.Count()).
+                             Select(static g => g.Key).
+                             FirstOrDefault();
+
+            if(size == 0) continue;
+
+            byte sizeCode = noId.GroupBy(static s => s.info.IdSizeCode).
+                                 OrderByDescending(static g => g.Count()).
+                                 First().
+                                 Key;
+
+            signatures[(track.Track, (byte)track.Head)] = ((ushort)noId.Length, size, Math.Min(sizeCode, (byte)7));
+        }
+
+        if(signatures.Count == 0) return [];
+
+        // Runs of cylinders of each head with the same signature
+        List<List<(ushort first, ushort last, (ushort count, uint size, byte sizeCode) signature)>> heads = [];
+
+        foreach(IGrouping<byte, KeyValuePair<(ushort cylinder, byte head), (ushort count, uint size, byte sizeCode)>>
+                    head in signatures.GroupBy(static s => s.Key.head).OrderBy(static g => g.Key))
+        {
+            List<(ushort first, ushort last, (ushort count, uint size, byte sizeCode) signature)> runs = [];
+
+            foreach(KeyValuePair<(ushort cylinder, byte head), (ushort count, uint size, byte sizeCode)> track in head.
+                        OrderBy(static t => t.Key.cylinder))
+            {
+                if(runs.Count > 0 && runs[^1].signature == track.Value)
+                    runs[^1] = (runs[^1].first, track.Key.cylinder, track.Value);
+                else
+                    runs.Add((track.Key.cylinder, track.Key.cylinder, track.Value));
+            }
+
+            heads.Add(runs);
+        }
+
+        byte[] headNumbers = signatures.Keys.Select(static k => k.head).Distinct().Order().ToArray();
+        var    mappings    = new List<FloppyMapping>();
+        var    lba         = 0UL;
+
+        void Add(ushort first, ushort last, byte firstHead, byte lastHead,
+                 (ushort count, uint size, byte sizeCode) signature)
+        {
+            var mapping = new FloppyMapping
+            {
+                FirstLba        = lba,
+                Region          = FloppyMappingRegion.User,
+                FirstCylinder   = first,
+                LastCylinder    = last,
+                FirstHead       = firstHead,
+                LastHead        = lastHead,
+                SectorsPerTrack = signature.count,
+                FirstSectorId   = 1,
+                SectorSize      = signature.size,
+                SizeCode        = signature.sizeCode,
+                Order           = firstHead == lastHead ? FloppyTrackOrder.Interleaved : FloppyTrackOrder.SidesSequential,
+                Flags           = FloppyMappingFlags.NoIdFields
+            };
+
+            mappings.Add(mapping);
+            lba += FloppyLayout.MappingSectors(mapping);
+        }
+
+        // Consecutive heads with the same single run share a mapping, each head after the other
+        if(heads.All(static h => h.Count == 1)                           &&
+           heads.All(h => h[0] == heads[0][0])                          &&
+           headNumbers[^1] - headNumbers[0] == headNumbers.Length - 1)
+            Add(heads[0][0].first, heads[0][0].last, headNumbers[0], headNumbers[^1], heads[0][0].signature);
+        else
+        {
+            for(int h = 0; h < heads.Count; h++)
+            {
+                foreach((ushort first, ushort last, (ushort count, uint size, byte sizeCode) signature) in heads[h])
+                    Add(first, last, headNumbers[h], headNumbers[h], signature);
+            }
+        }
+
+        return mappings.Count <= 255 ? mappings.ToArray() : [];
     }
 
     /// <summary>
