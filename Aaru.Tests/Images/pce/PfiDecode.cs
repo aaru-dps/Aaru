@@ -43,5 +43,17 @@ public class PfiDecode : FluxDecodeTest
     public override string ReferenceFolder => Path.Combine(Consts.TestFilesRoot, "Media image formats", "pce", "raw");
 
     /// <inheritdoc />
+    /// <remarks>
+    ///     The flux of these disks was captured at another time than the sector images in <c>raw</c>, which match the
+    ///     PRI, PSI and DiskCopy images made with them: on mf1dd_gcr the flux holds text where they hold zeros, and the
+    ///     others differ in a few bytes of their boot sectors and FATs
+    /// </remarks>
+    public override IEnumerable<string> InexactReferences =>
+    [
+        "mf1dd_gcr.pfi.lz", "mf2dd_gcr.pfi.lz", "mf2hd_xdf.pfi.lz", "mf2hd_2m.pfi.lz", "mf2hd_2m_max.pfi.lz",
+        "mf2dd_fdformat_820.pfi.lz"
+    ];
+
+    /// <inheritdoc />
     public override IEnumerable<string> Images() => Find("*.pfi.lz");
 }
