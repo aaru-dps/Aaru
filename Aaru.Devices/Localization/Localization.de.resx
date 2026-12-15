@@ -550,4 +550,7 @@
     <data name="SuperCard_Pro_not_answering" xml:space="preserve">
         <value>Konnte nicht geöffnet werden oder antwortet nicht</value>
     </data>
+    <data name="SuperCard_Pro_has_no_COM_port_enable_Load_VCP" xml:space="preserve">
+        <value>Kein COM-Port: im Geräte-Manager in den Eigenschaften des zugehörigen „USB Serial Converter“ auf der Registerkarte „Erweitert“ „Load VCP“ aktivieren und das Gerät neu anschließen</value>
+    </data>
 </root>

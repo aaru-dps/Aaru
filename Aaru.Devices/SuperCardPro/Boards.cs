@@ -32,6 +32,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Aaru.CommonTypes.Enums;
 using Aaru.Devices.Serial;
 using KryoFluxBoards = Aaru.Devices.KryoFlux.Boards;
@@ -83,6 +84,30 @@ public static class SuperCardProBoards
 
         return boards.ToArray();
     }
+
+    /// <summary>
+    ///     The SuperCard Pro boards among USB devices that have no serial port, so Aaru can not reach them: on Windows,
+    ///     when the FTDI driver has its virtual COM port turned off, as the board's own software may leave it
+    /// </summary>
+    /// <param name="devices">USB devices</param>
+    /// <returns>The boards, their path being the USB port they are plugged into</returns>
+    public static SuperCardProBoard[] WithoutPort(IEnumerable<UsbDevice> devices) =>
+        devices.Where(static d => d.SerialPort is null &&
+                                  IsSuperCardPro(d.Vendor, d.Product, d.ProductString, d.Serial))
+               .Select(static d => new SuperCardProBoard(d.UsbPort, d.Serial ?? "", d.UsbPort))
+               .ToArray();
+
+    /// <summary>A SuperCard Pro with no serial port as a row of the list, telling how to give it one</summary>
+    /// <param name="board">The board, its path being the USB port it is plugged into</param>
+    /// <returns>The row</returns>
+    internal static DeviceInfo NoPortRow(SuperCardProBoard board) => new()
+    {
+        Path   = board.Path,
+        Vendor = "SuperCard Pro",
+        Model  = Localization.SuperCard_Pro_has_no_COM_port_enable_Load_VCP,
+        Serial = board.Serial,
+        Bus    = "USB"
+    };
 
     /// <summary>
     ///     Whether a USB device is a SuperCard Pro: an FTDI FT-X chip with the board's own product string or serial

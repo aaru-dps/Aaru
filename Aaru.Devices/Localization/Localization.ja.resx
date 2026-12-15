@@ -550,4 +550,7 @@
     <data name="SuperCard_Pro_not_answering" xml:space="preserve">
         <value>開けないか、応答しません</value>
     </data>
+    <data name="SuperCard_Pro_has_no_COM_port_enable_Load_VCP" xml:space="preserve">
+        <value>COM ポートがありません。デバイス マネージャーでその「USB Serial Converter」のプロパティの［詳細設定］タブにある「Load VCP」をオンにし、接続し直してください</value>
+    </data>
 </root>

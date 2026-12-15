@@ -109,6 +109,23 @@ public class SuperCardProBoardsTests
     }
 
     [Test]
+    public void A_supercard_pro_with_no_serial_port_is_told_apart()
+    {
+        // Windows' FTDI driver with its virtual COM port turned off: the board is on the bus with no COM port
+        UsbDevice[] devices =
+        [
+            new UsbDevice(0x0403, 0x6015, 0x1000, null, "SCP-JIM", null, "usb:PCIROOT(0)#USB(2)", "PCIROOT(0)#USB(2)"),
+            new UsbDevice(0x0403, 0x6015, 0x1000, null, "OTHER", null, "usb:PCIROOT(0)#USB(3)", "PCIROOT(0)#USB(3)")
+        ];
+
+        SuperCardProBoards.From(devices).Should().BeEmpty();
+
+        SuperCardProBoards.WithoutPort(devices)
+                          .Should()
+                          .Equal(new SuperCardProBoard("PCIROOT(0)#USB(2)", "SCP-JIM", "PCIROOT(0)#USB(2)"));
+    }
+
+    [Test]
     public void Versions_are_described()
     {
         SuperCardProBoards.Describe(0x10, 0x13).Should().Contain("1.0").And.Contain("1.3");

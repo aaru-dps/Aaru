@@ -543,4 +543,7 @@
     <data name="SuperCard_Pro_not_answering" xml:space="preserve">
         <value>No se pudo abrir o no responde</value>
     </data>
+    <data name="SuperCard_Pro_has_no_COM_port_enable_Load_VCP" xml:space="preserve">
+        <value>Sin puerto COM: marque «Load VCP» en la pestaña Opciones avanzadas de las propiedades de su «USB Serial Converter», en el Administrador de dispositivos, y vuelva a conectarla</value>
+    </data>
 </root>

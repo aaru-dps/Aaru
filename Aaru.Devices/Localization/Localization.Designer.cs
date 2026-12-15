@@ -1082,6 +1082,12 @@ namespace Aaru.Devices {
             }
         }
         
+        internal static string SuperCard_Pro_has_no_COM_port_enable_Load_VCP {
+            get {
+                return ResourceManager.GetString("SuperCard_Pro_has_no_COM_port_enable_Load_VCP", resourceCulture);
+            }
+        }
+        
         internal static string SuperCard_Pro_not_answering {
             get {
                 return ResourceManager.GetString("SuperCard_Pro_not_answering", resourceCulture);
