@@ -402,6 +402,9 @@ class MainClass
                                                        .WithDescription(UI.Image_Create_Sidecar_Command_Description);
 
                                                   image.AddCommand<DecodeCommand>("decode")
+                                                       .WithDescription(UI.Image_Decode_Flux_Command_Description);
+
+                                                  image.AddCommand<DecodeTagCommand>("decode-tag")
                                                        .WithDescription(UI.Image_Decode_Command_Description);
 
                                                   image.AddCommand<DpmGraphCommand>("dpm-graph")

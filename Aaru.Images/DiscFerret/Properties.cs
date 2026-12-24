@@ -65,4 +65,13 @@ public sealed partial class DiscFerret
     public Metadata AaruMetadata => null;
 
 #endregion
+
+    /// <summary>
+    ///     Sample clock to read the image at, in hertz, set before opening it: DiscFerret images do not say which clock
+    ///     (25, 50 or 100 MHz) they were captured at. 0, the default, infers it from the rotation period.
+    /// </summary>
+    public ulong ForcedSampleClock { get; set; }
+
+    /// <summary>Sample clock the image is read at, in hertz, once opened: the forced one or the inferred one</summary>
+    public ulong SampleClock { get; private set; }
 }

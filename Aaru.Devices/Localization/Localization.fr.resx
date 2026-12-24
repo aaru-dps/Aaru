@@ -517,4 +517,52 @@
     <data name="Connection_to_remote_lost_0" xml:space="preserve">
         <value>Connexion au distant perdue : {0}</value>
     </data>
+    <data name="KryoFlux_running_Maat" xml:space="preserve">
+        <value>Ma'at</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_firmware_not_loaded" xml:space="preserve">
+        <value>ROM de démarrage, micrologiciel non chargé</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver" xml:space="preserve">
+        <value>ROM de démarrage, tenue par un autre pilote</value>
+    </data>
+    <data name="KryoFlux_official_firmware_press_RESET" xml:space="preserve">
+        <value>Micrologiciel officiel : appuyez sur RESET</value>
+    </data>
+    <data name="Greaseweazle_0_firmware_1" xml:space="preserve">
+        <value>{0} (firmware {1})</value>
+    </data>
+    <data name="Greaseweazle_0_bootloader_1" xml:space="preserve">
+        <value>{0} (chargeur d'amorçage {1} : mode mise à jour)</value>
+    </data>
+    <data name="Greaseweazle_0_firmware_1_too_old" xml:space="preserve">
+        <value>{0} (firmware {1}, trop ancien)</value>
+    </data>
+    <data name="Greaseweazle_unknown_model_0" xml:space="preserve">
+        <value>modèle inconnu {0}</value>
+    </data>
+    <data name="Greaseweazle_not_answering" xml:space="preserve">
+        <value>Impossible d'ouvrir ou ne répond pas</value>
+    </data>
+    <data name="SuperCard_Pro_hardware_0_firmware_1" xml:space="preserve">
+        <value>Matériel {0}, firmware {1}</value>
+    </data>
+    <data name="SuperCard_Pro_not_answering" xml:space="preserve">
+        <value>Impossible d'ouvrir ou ne répond pas</value>
+    </data>
+    <data name="SuperCard_Pro_has_no_COM_port_enable_Load_VCP" xml:space="preserve">
+        <value>Pas de port COM : cochez « Load VCP » dans l’onglet Avancé des propriétés de son « USB Serial Converter », dans le Gestionnaire de périphériques, puis rebranchez-la</value>
+    </data>
+    <data name="Remote_did_not_answer_in_0_seconds" xml:space="preserve">
+        <value>Le distant n'a pas répondu en {0} secondes</value>
+    </data>
+    <data name="Remote_expected_floppy_answer_0_got_packet_type_1" xml:space="preserve">
+        <value>Réponse de carte de disquette {0} attendue, type de paquet {1} reçu</value>
+    </data>
+    <data name="Remote_sent_an_invalid_floppy_board_answer_0" xml:space="preserve">
+        <value>Le distant a envoyé une réponse de carte de disquette non valide : {0}</value>
+    </data>
+    <data name="Remote_floppy_board_answer_0" xml:space="preserve">
+        <value>Réponse de carte de disquette du distant : {0}</value>
+    </data>
 </root>

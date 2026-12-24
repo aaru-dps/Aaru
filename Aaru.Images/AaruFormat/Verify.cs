@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -14,6 +15,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool? VerifyMediaImage()
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_verify_image(_context);
 
         ErrorMessage = StatusToErrorMessage(res);
@@ -33,6 +35,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool? VerifySector(ulong sectorAddress)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         if(_imageInfo.MetadataMediaType != MetadataMediaType.OpticalDisc) return null;
 
         ErrorNumber errno = ReadSectorLong(sectorAddress, false, out byte[] buffer, out _);
@@ -44,6 +47,7 @@ public sealed partial class AaruFormat
     public bool? VerifySectors(ulong           sectorAddress, uint length, out List<ulong> failingLbas,
                                out List<ulong> unknownLbas)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         failingLbas = [];
         unknownLbas = [];
 
@@ -91,6 +95,7 @@ public sealed partial class AaruFormat
     public bool? VerifySectors(ulong           sectorAddress, uint length, uint track, out List<ulong> failingLbas,
                                out List<ulong> unknownLbas)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         // Right now only CompactDisc sectors are verifiable
         if(_imageInfo.MetadataMediaType != MetadataMediaType.OpticalDisc || Tracks == null)
         {

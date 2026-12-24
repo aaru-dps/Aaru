@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aaru.CommonTypes.Enums;
@@ -26,6 +27,7 @@ public sealed partial class AaruFormat
     /// <returns>AARUF_STATUS_OK on success, error code otherwise.</returns>
     public ErrorNumber SetErasureCoding(byte algorithm, ushort k, ushort m)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_set_erasure_coding(_context, algorithm, k, m);
 
         return StatusToErrorNumber(res);
@@ -53,6 +55,7 @@ public sealed partial class AaruFormat
     /// <returns>AARUF_STATUS_OK on success, error code otherwise.</returns>
     public ErrorNumber SetErasureCodingAuto(byte recoveryPercent)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_set_erasure_coding_auto(_context, recoveryPercent);
 
         return StatusToErrorNumber(res);

@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -99,25 +99,28 @@ sealed class FormatsCommand : Command<FormatsCommand.Settings>
 
         AaruLogging.WriteLine();
 
+        // Images that know the physical layout of floppies have their own tables
+        List<IMediaImage> readOnlyMediaImages = plugins.MediaImages
+                                                       .Where(t => !plugins.WritableImages.ContainsKey(t.Key) &&
+                                                                   t.Value is not IFloppyImage)
+                                                       .Select(static t => t.Value)
+                                                       .ToList();
+
         table = new Table
         {
-            Title = new TableTitle(string.Format(UI.Read_only_media_image_formats_0,
-                                                 plugins.MediaImages.Count(t => !plugins.WritableImages
-                                                                              .ContainsKey(t.Key))))
+            Title = new TableTitle(string.Format(UI.Read_only_media_image_formats_0, readOnlyMediaImages.Count))
         };
 
         table.Border(TableBorder.Rounded);
         table.BorderColor(Color.Yellow);
 
-        AaruLogging.Information(UI.Read_only_media_image_formats_0,
-                                plugins.MediaImages.Count(t => !plugins.WritableImages.ContainsKey(t.Key)));
+        AaruLogging.Information(UI.Read_only_media_image_formats_0, readOnlyMediaImages.Count);
 
         if(settings.Verbose) table.AddColumn(new TableColumn(new Markup(UI.Title_GUID).Centered()));
 
         table.AddColumn(new TableColumn(new Markup(UI.Title_Media_image_format).Centered()));
 
-        foreach(IMediaImage imagePlugin in plugins.MediaImages.Where(t => !plugins.WritableImages.ContainsKey(t.Key))
-                                                  .Select(static t => t.Value))
+        foreach(IMediaImage imagePlugin in readOnlyMediaImages)
         {
             if(settings.Verbose)
             {
@@ -137,11 +140,12 @@ sealed class FormatsCommand : Command<FormatsCommand.Settings>
 
         AaruLogging.WriteLine();
 
-        // Writable plugins that only write flux go to their own table
+        // Writable plugins that only write flux, or that write the physical layout of floppies, go to their own tables
         List<IBaseWritableImage> writableMediaImages = plugins.WritableImages.Values
-                                                              .Where(static t => t is not null &&
-                                                                                     (t is not IWritableFluxImage ||
-                                                                                      t is IWritableImage))
+                                                              .Where(static t => t is not null                &&
+                                                                                 t is not IWritableFloppyImage &&
+                                                                                 (t is not IWritableFluxImage ||
+                                                                                  t is IWritableImage))
                                                               .ToList();
 
         table = new Table
@@ -178,6 +182,32 @@ sealed class FormatsCommand : Command<FormatsCommand.Settings>
         AnsiConsole.Write(table);
 
         AaruLogging.WriteLine();
+
+        // Images that know the physical layout of floppies
+        List<IFloppyImage> readOnlyFloppyImages = plugins.FloppyImages.Values
+                                                         .Where(static t => t is not null and not IWritableFloppyImage)
+                                                         .ToList();
+
+        WriteImageTable(UI.Read_only_floppy_image_formats_0, readOnlyFloppyImages, settings.Verbose);
+
+        List<IWritableFloppyImage> writableFloppyImages = plugins.WritableFloppyImages.Values
+                                                                 .Where(static t => t is not null)
+                                                                 .ToList();
+
+        WriteImageTable(UI.Read_write_floppy_image_formats_0, writableFloppyImages, settings.Verbose);
+
+        List<IBitstreamImage> readOnlyBitstreamImages = plugins.BitstreamImages.Values
+                                                               .Where(static t => t is not null and
+                                                                                      not IWritableBitstreamImage)
+                                                               .ToList();
+
+        WriteImageTable(UI.Read_only_bitstream_image_formats_0, readOnlyBitstreamImages, settings.Verbose);
+
+        List<IWritableBitstreamImage> writableBitstreamImages = plugins.WritableBitstreamImages.Values
+                                                                       .Where(static t => t is not null)
+                                                                       .ToList();
+
+        WriteImageTable(UI.Read_write_bitstream_image_formats_0, writableBitstreamImages, settings.Verbose);
 
         SortedDictionary<string, IWritableFluxImage> writableFluxImages = plugins.WritableFluxImages;
 
@@ -408,6 +438,47 @@ sealed class FormatsCommand : Command<FormatsCommand.Settings>
         AnsiConsole.Write(table);
 
         return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>Writes a table of image formats, with their GUIDs when verbose</summary>
+    /// <param name="title">Title, with the count as {0}</param>
+    /// <param name="plugins">Image formats</param>
+    /// <param name="verbose">If the GUIDs are shown</param>
+    static void WriteImageTable(string title, IReadOnlyCollection<IBaseImage> plugins, bool verbose)
+    {
+        Table table = new()
+        {
+            Title = new TableTitle(string.Format(title, plugins.Count))
+        };
+
+        table.Border(TableBorder.Rounded);
+        table.BorderColor(Color.Yellow);
+
+        AaruLogging.Information(title, plugins.Count);
+
+        if(verbose) table.AddColumn(new TableColumn(new Markup(UI.Title_GUID).Centered()));
+
+        table.AddColumn(new TableColumn(new Markup(UI.Title_Floppy_image_format).Centered()));
+
+        foreach(IBaseImage plugin in plugins)
+        {
+            if(verbose)
+            {
+                table.AddRow($"[italic][slateblue1]{plugin.Id.ToString()}[/][/]",
+                             $"[italic][slateblue1]{Markup.Escape(plugin.Name)}[/][/]");
+
+                AaruLogging.Information("({Id}) {Name}", plugin.Id, plugin.Name);
+            }
+            else
+            {
+                table.AddRow($"[italic][slateblue1]{Markup.Escape(plugin.Name)}[/][/]");
+                AaruLogging.Information("{Name}", plugin.Name);
+            }
+        }
+
+        AnsiConsole.Write(table);
+
+        AaruLogging.WriteLine();
     }
 
     /// <summary>Lists the formats an image can be converted to, and what each of them would lose</summary>

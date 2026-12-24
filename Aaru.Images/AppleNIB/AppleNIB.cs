@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System.Collections.Generic;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -38,14 +39,12 @@ namespace Aaru.Images;
 
 /// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IMediaImage" />
 /// <summary>Implements reading nibbelized Apple II disk images</summary>
-public sealed partial class AppleNib : IMediaImage, IVerifiableSectorsImage
+public sealed partial class AppleNib : IFloppyImage, ITwinSectorsImage, IVerifiableSectorsImage
 {
     const string              MODULE_NAME = "Apple NIB Plugin";
-    Dictionary<ulong, byte[]> _addressFields;
-    Dictionary<ulong, byte[]> _cookedSectors;
-    ImageInfo                 _imageInfo;
-    Dictionary<ulong, byte[]> _longSectors;
-    Dictionary<ulong, bool?>  _sectorChecksums;
+    ImageInfo                _imageInfo;
+    FloppyLayout             _layout;
+    Dictionary<ulong, bool?> _sectorChecksums;
 
     public AppleNib() => _imageInfo = new ImageInfo
     {

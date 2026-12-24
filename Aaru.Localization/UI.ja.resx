@@ -1162,6 +1162,18 @@
     <data name="Output_image_format_0" xml:space="preserve">
         <value>[slateblue1]出力イメージ形式: [green]{0}[/]。[/]</value>
     </data>
+    <data name="Using_KryoFlux_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]KryoFlux デバイスを使用します。[/]</value>
+    </data>
+    <data name="Using_Greaseweazle_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Greaseweazle デバイスを使用します。[/]</value>
+    </data>
+    <data name="Using_Maat_firmware_version_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ma'at ファームウェア バージョン [pink1]{0}[/] を使用します。[/]</value>
+    </data>
+    <data name="Using_Greaseweazle_firmware_version_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Greaseweazle ファームウェア バージョン [pink1]{0}[/] を使用します。[/]</value>
+    </data>
     <data name="Output_format_does_not_support_media_type" xml:space="preserve">
         <value>[red]出力形式はメディアタイプをサポートしていません、続行できません...[/]</value>
     </data>
@@ -2010,7 +2022,10 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <value>{0} 回 Create-Sidecar コマンドを呼び出しました</value>
   </data>
     <data name="You_have_called_the_Decode_command_0_times" xml:space="preserve">
-    <value>{0} 回 Decode コマンドを呼び出しました</value>
+        <value>デコードコマンドを {0} 回呼び出しました</value>
+    </data>
+    <data name="You_have_called_the_Decode_tag_command_0_times" xml:space="preserve">
+    <value>{0} 回 Decode tag コマンドを呼び出しました</value>
   </data>
     <data name="You_have_called_the_Device_Info_command_0_times" xml:space="preserve">
     <value>{0} 回 Device-Info コマンドを呼び出しました</value>
@@ -3140,7 +3155,7 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     <value>ダンプされたメディアのグラフを作成します。現在は CD/DVD/BD/GD/UMD のみサポートされています。</value>
   </data>
     <data name="Dump_graph_dimensions_argument_help" xml:space="preserve">
-    <value>ダンプされたメディアのグラフを含む正方形のピクセル単位のサイズです。</value>
+    <value>ダンプされたメディアのグラフを含む正方形のピクセル単位のサイズです。 フロッピーのディスクビューでは画像の高さです。1080 なら両面で 1920x1080、片面で 960x1080 になります。</value>
   </data>
     <data name="Generating_decryption_keys" xml:space="preserve">
         <value>[yellow]復号キーが見つかりません。キーを生成しています。[/]</value>
@@ -3595,6 +3610,27 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     </data>
     <data name="No_sectors_differ_WithMarkup" xml:space="preserve">
         <value>[green]セクタはすべて一致します。[/]</value>
+    </data>
+    <data name="_0_overflow_sectors_compared_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] 個のオーバーフローセクタを比較しました。</value>
+    </data>
+    <data name="_0_overflow_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[red]{0} 個のオーバーフローセクタが異なります。[/]</value>
+    </data>
+    <data name="No_overflow_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[green]オーバーフローセクタはすべて一致します。[/]</value>
+    </data>
+    <data name="_0_overflow_sectors_only_in_first_image_1_only_in_second_WithMarkup" xml:space="preserve">
+        <value>[olive]最初のイメージにのみあるオーバーフローセクタは [teal]{0}[/] 個、2 番目のイメージにのみあるものは [teal]{1}[/] 個です。[/]</value>
+    </data>
+    <data name="Title_Overflow_sectors_compared" xml:space="preserve">
+        <value>比較したオーバーフローセクタ</value>
+    </data>
+    <data name="Title_Different_overflow_sectors" xml:space="preserve">
+        <value>異なるオーバーフローセクタ</value>
+    </data>
+    <data name="Title_Overflow_sectors_only_in_this_image" xml:space="preserve">
+        <value>このイメージにのみあるオーバーフローセクタ</value>
     </data>
     <data name="_0_sectors_could_not_be_read_from_first_image" xml:space="preserve">
         <value>{0} セクタを最初のイメージから読み取れませんでした。</value>
@@ -6524,7 +6560,7 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
         <value>{0} フラックスキャプチャ (入力イメージの全内容)</value>
     </data>
     <data name="Conversion_loss_all_contents" xml:space="preserve">
-        <value>イメージの全内容 (出力フォーマットはセクターもフラックスキャプチャも保存できません)</value>
+        <value>イメージの全内容 (出力フォーマットはセクターもフラックスキャプチャもビットストリームも保存できません)</value>
     </data>
     <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
         <value>[olive]出力フォーマットはセクターを保存できません。フラックスキャプチャのみ変換します。[/]</value>
@@ -6539,7 +6575,7 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
         <value>[red]入力イメージにはフラックスキャプチャしかなく、出力フォーマットはそれを保存できないため、結合できません。[/]</value>
     </data>
     <data name="Output_format_can_store_nothing_from_images_cannot_merge" xml:space="preserve">
-        <value>[red]出力フォーマットはイメージのセクターもフラックスキャプチャも保存できないため、結合できません。[/]</value>
+        <value>[red]出力フォーマットはイメージのセクターもフラックスキャプチャもビットストリームも保存できないため、マージできません。[/]</value>
     </data>
     <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing" xml:space="preserve">
         <value>[red]出力フォーマットはフラックスキャプチャを保存できません。{0} 個のキャプチャが失われます。続行しません。[/]</value>
@@ -6606,5 +6642,668 @@ XML 形式の人間可読コピーは、常に Aaru を実行しているディ�
     </data>
     <data name="Unable_to_mount_filesystem_with_encoding_0_error_1" xml:space="preserve">
         <value>エンコーディング {0} でファイルシステムをマウントできませんでした: {1}</value>
+    </data>
+    <data name="FloppyEncoding_Unknown" xml:space="preserve">
+        <value>不明</value>
+    </data>
+    <data name="FloppyStepping_Auto" xml:space="preserve">
+        <value>自動</value>
+    </data>
+    <data name="FloppyStepping_Single" xml:space="preserve">
+        <value>全トラック</value>
+    </data>
+    <data name="FloppyStepping_Double" xml:space="preserve">
+        <value>1 トラックおき</value>
+    </data>
+    <data name="FloppyDensityLine_Auto" xml:space="preserve">
+        <value>自動</value>
+    </data>
+    <data name="FloppyDensityLine_Low" xml:space="preserve">
+        <value>低</value>
+    </data>
+    <data name="FloppyDensityLine_High" xml:space="preserve">
+        <value>高</value>
+    </data>
+    <data name="FloppyFluxPacking_Auto" xml:space="preserve">
+        <value>自動</value>
+    </data>
+    <data name="FloppyFluxPacking_On" xml:space="preserve">
+        <value>常に</value>
+    </data>
+    <data name="FloppyFluxPacking_Off" xml:space="preserve">
+        <value>使用しない</value>
+    </data>
+    <data name="FloppyEncoding_Fm" xml:space="preserve">
+        <value>FM</value>
+    </data>
+    <data name="FloppyEncoding_Mfm" xml:space="preserve">
+        <value>MFM</value>
+    </data>
+    <data name="FloppyEncoding_AmigaMfm" xml:space="preserve">
+        <value>Amiga MFM</value>
+    </data>
+    <data name="FloppyEncoding_M2fmIntel" xml:space="preserve">
+        <value>Intel M²FM</value>
+    </data>
+    <data name="FloppyEncoding_M2fmDec" xml:space="preserve">
+        <value>DEC M²FM</value>
+    </data>
+    <data name="FloppyEncoding_AppleGcr53" xml:space="preserve">
+        <value>Apple II GCR 5-and-3</value>
+    </data>
+    <data name="FloppyEncoding_AppleGcr62" xml:space="preserve">
+        <value>Apple II GCR 6-and-2</value>
+    </data>
+    <data name="FloppyEncoding_SonyGcr" xml:space="preserve">
+        <value>Apple Sony GCR</value>
+    </data>
+    <data name="FloppyEncoding_CommodoreGcr" xml:space="preserve">
+        <value>Commodore GCR</value>
+    </data>
+    <data name="FloppyEncoding_VictorGcr" xml:space="preserve">
+        <value>Victor 9000 GCR</value>
+    </data>
+    <data name="FloppyEncoding_BrotherGcr" xml:space="preserve">
+        <value>Brother GCR</value>
+    </data>
+    <data name="FloppyEncoding_EmuFm" xml:space="preserve">
+        <value>E-mu FM</value>
+    </data>
+    <data name="FloppyEncoding_ArburgSys" xml:space="preserve">
+        <value>Arburg システム</value>
+    </data>
+    <data name="FloppyEncoding_ArburgData" xml:space="preserve">
+        <value>Arburg データ</value>
+    </data>
+    <data name="FloppyEncoding_Mixed" xml:space="preserve">
+        <value>混在</value>
+    </data>
+    <data name="FloppyEncoding_Aed6200P" xml:space="preserve">
+        <value>AED 6200P MFM</value>
+    </data>
+    <data name="FloppyEncoding_M2fmHp" xml:space="preserve">
+        <value>Hewlett-Packard M²FM</value>
+    </data>
+    <data name="FloppyEncoding_AtariFm" xml:space="preserve">
+        <value>Atari 8ビット FM</value>
+    </data>
+    <data name="FloppyEncoding_AtariMfm" xml:space="preserve">
+        <value>Atari 8ビット MFM</value>
+    </data>
+    <data name="Read_only_floppy_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]読み取り専用フロッピーイメージ形式 ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Read_write_floppy_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]読み書き可能フロッピーイメージ形式 ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Title_Floppy_image_format" xml:space="preserve">
+        <value>[slateblue1]フロッピーイメージ形式[/]</value>
+    </data>
+    <data name="Setting_floppy_address_mappings" xml:space="preserve">
+        <value>フロッピーのアドレス割り当てを設定中</value>
+    </data>
+    <data name="Error_0_setting_floppy_address_mappings_not_continuing" xml:space="preserve">
+        <value>フロッピーのアドレス割り当ての設定中にエラー {0}、続行しません...</value>
+    </data>
+    <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
+        <value>フロッピーのスキューテーブル {1} の設定中にエラー {0}、続行しません...</value>
+    </data>
+    <data name="Error_0_setting_floppy_piece_table_1_not_continuing" xml:space="preserve">
+        <value>フロッピーのピーステーブル {1} の設定中にエラー {0}、続行しません...</value>
+    </data>
+    <data name="Decode_choose_bitstreams_sectors_or_both" xml:space="preserve">
+        <value>ビットストリーム、セクタ、またはその両方へのデコードを選択してください。</value>
+    </data>
+    <data name="Decode_input_has_no_flux_nor_bitstreams" xml:space="preserve">
+        <value>入力イメージにはフラックスキャプチャもビットストリームも含まれていません。</value>
+    </data>
+    <data name="Decode_input_is_bitstreams_keep_them_instead" xml:space="preserve">
+        <value>入力イメージはフラックスではなくビットストリームを含んでいます。再デコードせずに保持してください。</value>
+    </data>
+    <data name="Decode_bitstreams_made_or_kept_not_both" xml:space="preserve">
+        <value>ビットストリームはデコードするか保持するかのどちらかです。両方はできません。</value>
+    </data>
+    <data name="Decode_output_cannot_hold_bitstreams" xml:space="preserve">
+        <value>出力フォーマットはビットストリームを保持できません。</value>
+    </data>
+    <data name="Decode_input_has_no_bitstreams_to_keep" xml:space="preserve">
+        <value>入力イメージには保持するビットストリームがありません。</value>
+    </data>
+    <data name="Decode_sectors_need_AaruFormat" xml:space="preserve">
+        <value>セクタは AaruFormat にのみデコードできます。デコードで見つかるすべてを保存できる唯一のフォーマットです。</value>
+    </data>
+    <data name="Decode_input_has_no_flux_to_keep" xml:space="preserve">
+        <value>入力イメージには保持するフラックスキャプチャがありません。</value>
+    </data>
+    <data name="Decode_no_sectors_decoded" xml:space="preserve">
+        <value>セクタを1つもデコードできませんでした。このバージョンがデコードできるフォーマットのトラックがありません。出力イメージは作成されていません。</value>
+    </data>
+    <data name="Decode_output_cannot_hold_flux" xml:space="preserve">
+        <value>出力フォーマットはフラックスキャプチャを保持できません。</value>
+    </data>
+    <data name="Decoding_track_0_of_head_1" xml:space="preserve">
+        <value>ヘッド {1} のトラック {0} をデコードしています</value>
+    </data>
+    <data name="Decode_writing_sectors_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]セクタを書き込んでいます...[/]</value>
+    </data>
+    <data name="Decode_image_cannot_hold_sectors_0_WithMarkup" xml:space="preserve">
+        <value>[red]イメージにデコードしたセクタを格納できません: {0}[/]</value>
+    </data>
+    <data name="Decode_image_holds_sectors_laid_out_otherwise_WithMarkup" xml:space="preserve">
+        <value>[red]イメージには以前のダンプによって異なる配置のセクタが含まれています。移動できないため、デコードしたセクタは書き込まれません。[/]</value>
+    </data>
+    <data name="Decode_writing_bitstreams_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ビットストリームを書き込んでいます...[/]</value>
+    </data>
+    <data name="Decode_writing_flux_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]フラックスキャプチャを書き込んでいます...[/]</value>
+    </data>
+    <data name="Image_Decode_Flux_Command_Description" xml:space="preserve">
+        <value>イメージのフラックスキャプチャまたはビットストリームを、ビットストリーム、セクタ、またはその両方にデコードします。</value>
+    </data>
+    <data name="Decode_bitstreams_help" xml:space="preserve">
+        <value>フラックスをビットストリームにデコードします。</value>
+    </data>
+    <data name="Decode_sectors_help" xml:space="preserve">
+        <value>セクタにデコードします (AaruFormat のみ)。</value>
+    </data>
+    <data name="Decode_keep_flux_help" xml:space="preserve">
+        <value>入力のフラックスキャプチャも書き込みます。</value>
+    </data>
+    <data name="Decode_keep_bitstream_help" xml:space="preserve">
+        <value>入力のビットストリームも書き込みます。</value>
+    </data>
+    <data name="Decode_reconstruct_help" xml:space="preserve">
+        <value>どの読み取りでも正しく得られないセクタを、多数決、継ぎ合わせ、修復によって再構成します。指定しない限り無効です。再構成されたセクタはチェックに合格しますが、誤っている可能性があります。</value>
+    </data>
+    <data name="Decode_voting_help" xml:space="preserve">
+        <value>回転間でセクタの多数決を行います。測定では、多数決によるセクタの約 40,000 個に 1 個が誤っています。</value>
+    </data>
+    <data name="Decode_splice_help" xml:space="preserve">
+        <value>複数の回転の部分からセクタを継ぎ合わせます。テストされた数が少なすぎて、誤りの割合は測定できていません。</value>
+    </data>
+    <data name="Decode_repair_help" xml:space="preserve">
+        <value>チェック値によってセクタを修復します。測定では、修復されたセクタの約 13,000 個に 1 個が誤っています。</value>
+    </data>
+    <data name="Decode_repair_weak_checks_help" xml:space="preserve">
+        <value>チェックが弱いセクタ (CRC ではなくチェックサム) も修復します。修復も有効になります。</value>
+    </data>
+    <data name="Decode_no_sequence_detection_help" xml:space="preserve">
+        <value>系列検出を使用しません。破損したディスクで高速になります。</value>
+    </data>
+    <data name="Decode_risk_threshold_help" xml:space="preserve">
+        <value>再構成されたセクタが誤っている確率のうち、データとして受け入れる上限です。測定では、0.0001 を超えると再構成されたセクタの誤りが推定の 4〜30 倍になります。</value>
+    </data>
+    <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
+        <value>リスクのしきい値は 0 より大きく 1 より小さくなければなりません。</value>
+    </data>
+    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often_WithMarkup" xml:space="preserve">
+        <value>[olive]リスクのしきい値 [aqua]{0}[/] は [aqua]{1}[/] を超えています。測定では、これを超えると再構成されたセクタの誤りがリスクの示す値の 4〜30 倍になります。[/]</value>
+    </data>
+    <data name="Decode_done" xml:space="preserve">
+        <value>デコードが完了しました。</value>
+    </data>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_5_written_over_6_weak_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]物理セクタ: 読み取り [lime]{0}[/]、多数決 [darkorange]{1}[/]、継ぎ合わせ [darkorange]{2}[/]、修復 [darkorange]{3}[/]、未読 [red]{4}[/]、上書き [olive]{5}[/]、弱い [olive]{6}[/]。[/]</value>
+    </data>
+    <data name="Decode_sectors_0_of_1_read_2_not_read_3_not_found_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]セクタ: [teal]{1}[/] 中 [lime]{0}[/] 読み取り、未読 [red]{2}[/]、未検出 [olive]{3}[/]。[/]</value>
+    </data>
+    <data name="Decode_0_sectors_not_read_reconstruction_off_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] 個のセクタを読み取れませんでした。多数決、継ぎ合わせ、修復は指定しない限り無効です。これらで一部を回復できる可能性がありますが、誤ったデータを保持する危険があります。測定では、多数決によるセクタの約 40,000 個に 1 個、修復されたセクタの約 13,000 個に 1 個が誤っています。継ぎ合わせたセクタはテスト数が少なすぎて判断できません。[/]</value>
+    </data>
+    <data name="Decode_0_sectors_reconstructed_may_be_wrong_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] 個のセクタが多数決、継ぎ合わせ、または修復によって再構成されました。チェックには合格していますが、一部は誤っている可能性があります。測定では、多数決によるセクタの約 40,000 個に 1 個、修復されたセクタの約 13,000 個に 1 個です。[/]</value>
+    </data>
+    <data name="Error_0_setting_metadata" xml:space="preserve">
+        <value>イメージ情報の設定中にエラー {0} が発生しました。</value>
+    </data>
+    <data name="Error_0_setting_dump_hardware" xml:space="preserve">
+        <value>ダンプハードウェアの設定中にエラー {0} が発生しました。</value>
+    </data>
+    <data name="Converting_track_0_of_head_1" xml:space="preserve">
+        <value>ヘッド {1} のトラック {0} を変換中</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_continuing" xml:space="preserve">
+        <value>ヘッド {2} のトラック {1} の読み取り中にエラー {0}、続行します...</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>ヘッド {2} のトラック {1} の読み取り中にエラー {0}、続行しません...</value>
+    </data>
+    <data name="Error_0_writing_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>ヘッド {2} のトラック {1} の書き込み中にエラー {0}、続行しません...</value>
+    </data>
+    <data name="Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing" xml:space="preserve">
+        <value>ヘッド {4} のトラック {3} のセクター {2} のタグ {1} の書き込み中にエラー {0}、続行します...</value>
+    </data>
+    <data name="Conversion_loss_0_floppy_tracks" xml:space="preserve">
+        <value>{0} 個のフロッピートラックの物理レイアウト：セクターの順序、記録されたID、ジオメトリ外のセクター</value>
+    </data>
+    <data name="Title_Floppy_layout_comparison" xml:space="preserve">
+        <value>フロッピーのトラックレイアウトの比較</value>
+    </data>
+    <data name="Floppy_address_mappings_differ" xml:space="preserve">
+        <value>フロッピーのアドレス割り当てが異なります。</value>
+    </data>
+    <data name="Floppy_skew_tables_differ" xml:space="preserve">
+        <value>フロッピーのスキューテーブルが異なります。</value>
+    </data>
+    <data name="Floppy_piece_tables_differ" xml:space="preserve">
+        <value>フロッピーのピーステーブルが異なります。</value>
+    </data>
+    <data name="Title_Floppy_tracks_compared" xml:space="preserve">
+        <value>比較したトラック</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_first_image" xml:space="preserve">
+        <value>最初のイメージにのみあるトラック</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_second_image" xml:space="preserve">
+        <value>2番目のイメージにのみあるトラック</value>
+    </data>
+    <data name="Title_Floppy_unformatted_tracks_only_in_first_image" xml:space="preserve">
+        <value>1番目のイメージにのみあるフォーマットされていないトラック</value>
+    </data>
+    <data name="Title_Floppy_unformatted_tracks_only_in_second_image" xml:space="preserve">
+        <value>2番目のイメージにのみあるフォーマットされていないトラック</value>
+    </data>
+    <data name="Title_Floppy_tracks_that_differ" xml:space="preserve">
+        <value>異なるトラック</value>
+    </data>
+    <data name="Floppy_layouts_match_WithMarkup" xml:space="preserve">
+        <value>[green]フロッピーのトラックレイアウトは一致します。[/]</value>
+    </data>
+    <data name="Floppy_layouts_differ_WithMarkup" xml:space="preserve">
+        <value>[red]フロッピーのトラックレイアウトが異なります。[/]</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_differs_2_slots_3" xml:space="preserve">
+        <value>ヘッド {1} のトラック {0} が異なります（{2}）、スロット {3}</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_first_image" xml:space="preserve">
+        <value>ヘッド {1} のトラック {0} は最初のイメージにのみあります</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_second_image" xml:space="preserve">
+        <value>ヘッド {1} のトラック {0} は2番目のイメージにのみあります</value>
+    </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>出力フォーマットはフロッピーの物理レイアウトを保存できません、続行しません...</value>
+    </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_continuing" xml:space="preserve">
+        <value>出力フォーマットはフロッピーの物理レイアウトを保存できません、失われます、続行します...</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_cannot_merge" xml:space="preserve">
+        <value>イメージのフロッピーのアドレス割り当てが異なるため、結合できません。</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_using_primary" xml:space="preserve">
+        <value>イメージのフロッピーのアドレス割り当てが異なるため、プライマリイメージのものを使用します。</value>
+    </data>
+    <data name="Merging_track_0_of_head_1" xml:space="preserve">
+        <value>ヘッド {1} のトラック {0} を結合中</value>
+    </data>
+    <data name="Only_one_image_has_a_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>物理レイアウトを持つイメージは一方だけです。他方とマージできず失われるため、続行しません...</value>
+    </data>
+    <data name="Only_one_image_has_a_floppy_track_layout_continuing" xml:space="preserve">
+        <value>物理レイアウトを持つイメージは一方だけです。失われますが、続行します...</value>
+    </data>
+    <data name="BitstreamConstruction_Unknown" xml:space="preserve">
+        <value>不明</value>
+    </data>
+    <data name="BitstreamConstruction_SingleRevolution" xml:space="preserve">
+        <value>単一回転</value>
+    </data>
+    <data name="BitstreamConstruction_Composite" xml:space="preserve">
+        <value>複数回転の合成</value>
+    </data>
+    <data name="BitstreamConstruction_Consensus" xml:space="preserve">
+        <value>複数回転の多数決</value>
+    </data>
+    <data name="BitstreamConstruction_Imported" xml:space="preserve">
+        <value>ビットストリームイメージから取り込み</value>
+    </data>
+    <data name="BitstreamConstruction_Joint" xml:space="preserve">
+        <value>複数回転から同時に復号</value>
+    </data>
+    <data name="Read_only_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]読み取り専用ビットストリームイメージ形式 ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Read_write_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]読み書き可能ビットストリームイメージ形式 ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_only_contents" xml:space="preserve">
+        <value>{0} ビットストリーム (入力イメージの全内容)</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams" xml:space="preserve">
+        <value>{0} ビットストリーム</value>
+    </data>
+    <data name="Conversion_loss_weak_masks_of_0_bitstreams" xml:space="preserve">
+        <value>{0} 個のビットストリームの弱ビットマスク</value>
+    </data>
+    <data name="Conversion_loss_cell_times_of_0_bitstreams" xml:space="preserve">
+        <value>{0} 個のビットストリームの可変セル時間</value>
+    </data>
+    <data name="Conversion_loss_sources_of_0_bitstreams" xml:space="preserve">
+        <value>{0} 個のビットストリームの元となったフラックスキャプチャ</value>
+    </data>
+    <data name="Conversion_loss_provenance_of_0_bitstreams" xml:space="preserve">
+        <value>{0} 個のビットストリームの作成方法</value>
+    </data>
+    <data name="Conversion_loss_write_splices_of_0_bitstreams" xml:space="preserve">
+        <value>{0} 個のビットストリームの書き込み継ぎ目</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_of_half_or_quarter_tracks" xml:space="preserve">
+        <value>半トラックまたは 1/4 トラックの {0} 個のビットストリーム</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_with_sector_holes" xml:space="preserve">
+        <value>ハードセクタトラックの {0} 個のビットストリーム</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_without_index" xml:space="preserve">
+        <value>インデックスのないトラックの {0} 個のビットストリーム</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_converted" xml:space="preserve">
+        <value>[olive]出力フォーマットはセクターを保存できません。フラックスキャプチャとビットストリームのみ変換します。[/]</value>
+    </data>
+    <data name="Converting_bitstream_of_track_0_head_1" xml:space="preserve">
+        <value>トラック {0} ヘッド {1} のビットストリームを変換しています</value>
+    </data>
+    <data name="Could_not_convert_bitstream_of_track_0_head_1_2" xml:space="preserve">
+        <value>トラック {0} ヘッド {1} のビットストリームを変換できませんでした: {2}</value>
+    </data>
+    <data name="Image_has_no_sectors_output_format_cannot_store_its_flux_or_bitstreams_cannot_merge" xml:space="preserve">
+        <value>[red]入力イメージにセクターがなく、出力フォーマットはそのフラックスキャプチャもビットストリームも保存できないため、マージできません。[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_not_continuing" xml:space="preserve">
+        <value>[red]出力フォーマットはビットストリームを保存できません。{0} 個のビットストリームが失われるため、続行しません。[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_continuing" xml:space="preserve">
+        <value>[olive]出力フォーマットはビットストリームを保存できません。{0} 個のビットストリームが失われますが、強制オプションのため続行します。[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_not_continuing" xml:space="preserve">
+        <value>[red]イメージをマージするとビットストリームの次の情報が失われるため、続行しません:[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_continuing" xml:space="preserve">
+        <value>[olive]イメージをマージするとビットストリームの次の情報が失われますが、強制オプションのため続行します:[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]出力フォーマットはセクターを保存できません。フラックスキャプチャとビットストリームのみマージします。[/]</value>
+    </data>
+    <data name="Only_one_image_has_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]セクターがあるのは一方のイメージだけなので、セクターはマージできません。フラックスキャプチャとビットストリームのみマージします。[/]</value>
+    </data>
+    <data name="Bitstream_merge_primary_first_secondary_fills_missing_tracks" xml:space="preserve">
+        <value>[slateblue1]ビットストリームをマージしています: プライマリイメージのもの、およびプライマリにないトラックはセカンダリイメージのもの...[/]</value>
+    </data>
+    <data name="Merging_bitstream_of_track_0_head_1" xml:space="preserve">
+        <value>トラック {0} ヘッド {1} のビットストリームをマージしています</value>
+    </data>
+    <data name="Could_not_merge_bitstream_of_track_0_head_1_2" xml:space="preserve">
+        <value>トラック {0} ヘッド {1} のビットストリームをマージできませんでした: {2}</value>
+    </data>
+    <data name="Title_KryoFlux_board" xml:space="preserve">
+        <value>KryoFlux ボード</value>
+    </data>
+    <data name="KryoFlux_runs_official_firmware_press_RESET_WithMarkup" xml:space="preserve">
+        <value>[olive]この KryoFlux ボードでは、別のプログラムが読み込んだソフトウェアが動作しています。ボードの RESET ボタンを押すか、抜いて差し直してください。Aaru は自動的に続行します。[/]</value>
+    </data>
+    <data name="KryoFlux_board_was_not_reset_WithMarkup" xml:space="preserve">
+        <value>[red]KryoFlux ボードはリセットされませんでした。[/]</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup" xml:space="preserve">
+        <value>[red]KryoFlux ボードのブート ROM にシリアル ポートがありません。DTC がインストールする KryoFlux ドライバーのように、別のドライバーが使用しています。デバイス マネージャーでボードを選び、[aqua]ドライバーの更新[/]、[aqua]コンピューターを参照してドライバーを検索[/]、[aqua]コンピューター上の利用可能なドライバーの一覧から選択します[/] の順に進み、[aqua]USB シリアル デバイス[/] を選んでください。DTC を再び使うには、同じ手順で KryoFlux ドライバーを選んでください。[/]</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_WithMarkup" xml:space="preserve">
+        <value>[red]KryoFlux ボードのブート ROM にシリアル ポートがありません。別のドライバーが使用しています。[/]</value>
+    </data>
+    <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]KryoFlux ボードに Ma'at を読み込んでいます...[/]</value>
+    </data>
+    <data name="Waiting_for_KryoFlux_board_reset_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ボードのリセットを待っています...[/]</value>
+    </data>
+    <data name="Maat_copy_in_Aaru_is_damaged_WithMarkup" xml:space="preserve">
+        <value>[red]Aaru に含まれる Ma'at のコピーが破損しています。Aaru を再インストールしてください。[/]</value>
+    </data>
+    <data name="Could_not_load_Maat_0_press_RESET_WithMarkup" xml:space="preserve">
+        <value>[red]KryoFlux ボードに Ma'at を読み込めませんでした ([orange3]{0}[/])。ボードの RESET ボタンを押して、もう一度お試しください。[/]</value>
+    </data>
+    <data name="Cannot_open_0_permission_denied_udev_WithMarkup" xml:space="preserve">
+        <value>[red][blue]{0}[/] を開けません: アクセスが拒否されました。Aaru の udev ルール (ソースの pkg/udev) をインストールするか、ポートを所有するグループに参加してください。[/]</value>
+    </data>
+    <data name="Title_Sample_clock" xml:space="preserve">
+        <value>サンプリングクロック</value>
+    </data>
+    <data name="Title_Flux_buffer" xml:space="preserve">
+        <value>フラックスバッファ</value>
+    </data>
+    <data name="Title_Packed_flux_encoding" xml:space="preserve">
+        <value>パック形式のフラックスエンコーディング</value>
+    </data>
+    <data name="Title_USB_port" xml:space="preserve">
+        <value>USB ポート</value>
+    </data>
+    <data name="Title_Greaseweazle_model" xml:space="preserve">
+        <value>Greaseweazle モデル</value>
+    </data>
+    <data name="Code_widths_0" xml:space="preserve">
+        <value>コード幅 {0}</value>
+    </data>
+    <data name="Not_supported" xml:space="preserve">
+        <value>非対応</value>
+    </data>
+    <data name="Not_a_KryoFlux_chip_ID_0_WithMarkup" xml:space="preserve">
+        <value>[red]このボードは KryoFlux ではありません。チップ ID は [teal]{0}[/] で、AT91SAM7S256 のものではありません。[/]</value>
+    </data>
+    <data name="Possible_KryoFlux_on_port_0_warning_WithMarkup" xml:space="preserve">
+        <value>[olive]USB ポート [blue]{0}[/] のボードは KryoFlux と同じチップ (ブート ROM 状態の AT91SAM7S256) を搭載していますが、他のボードも同じチップを搭載しており、Aaru では区別できません。Ma'at はボードのピンを KryoFlux として駆動するため、別のボードでは接続されている機器を損傷する可能性があります。[/]</value>
+    </data>
+    <data name="Is_this_a_KryoFlux_load_Maat_Q" xml:space="preserve">
+        <value>これは KryoFlux ボードですか? Ma'at を読み込みますか?</value>
+    </data>
+    <data name="Maat_was_not_loaded_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ma'at は読み込まれませんでした。[/]</value>
+    </data>
+    <data name="Title_Drives" xml:space="preserve">
+        <value>ドライブ</value>
+    </data>
+    <data name="Title_Rotation" xml:space="preserve">
+        <value>回転数</value>
+    </data>
+    <data name="Title_Disk" xml:space="preserve">
+        <value>ディスク</value>
+    </data>
+    <data name="Drive_found" xml:space="preserve">
+        <value>検出</value>
+    </data>
+    <data name="No_drive" xml:space="preserve">
+        <value>なし</value>
+    </data>
+    <data name="Rpm_0" xml:space="preserve">
+        <value>{0:F1} rpm</value>
+    </data>
+    <data name="No_index_pulses_no_disk" xml:space="preserve">
+        <value>インデックスパルスなし: ディスクなし?</value>
+    </data>
+    <data name="Write_protected" xml:space="preserve">
+        <value>書き込み禁止</value>
+    </data>
+    <data name="Writable" xml:space="preserve">
+        <value>書き込み可能</value>
+    </data>
+    <data name="Looking_for_drives_on_board_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ボード上のドライブを探しています...[/]</value>
+    </data>
+    <data name="Flux_overflowed_try_another_USB_port_WithMarkup" xml:space="preserve">
+        <value>[red]コンピューターがドライブからのフラックスを十分な速さで受け取れず、ボードのバッファがあふれました。USB ポートによってはこれに対して遅すぎることがあります。ボードを別の USB ポートに接続して、もう一度お試しください。[/]</value>
+    </data>
+    <data name="Dump_drive_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: ダンプするボードのドライブ (PC ケーブルの番号で 0 または 1)。既定ではディスクが入っているドライブ。</value>
+    </data>
+    <data name="Floppy_dumping_disk_in_drive_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]ドライブ [teal]{0}[/] のディスクをダンプしています。[/]</value>
+    </data>
+    <data name="Floppy_no_drive_answers_WithMarkup" xml:space="preserve">
+        <value>[red]ボードに応答するドライブがありません。ケーブルとドライブの電源を確認してください。[/]</value>
+    </data>
+    <data name="Floppy_no_disk_in_drives_WithMarkup" xml:space="preserve">
+        <value>[red]ドライブにディスクがありません。ディスクを挿入してください。[/]</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_Q" xml:space="preserve">
+        <value>両方のドライブにディスクがあります。どちらをダンプしますか?</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_WithMarkup" xml:space="preserve">
+        <value>[red]両方のドライブにディスクがあります。[aqua]--drive[/] でダンプするドライブを指定してください。[/]</value>
+    </data>
+    <data name="Floppy_drive_0" xml:space="preserve">
+        <value>ドライブ {0}</value>
+    </data>
+    <data name="Dump_first_track_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: 読み取る最初の物理トラック。</value>
+    </data>
+    <data name="Dump_last_track_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: 読み取る最後の物理トラック。既定は 79 で、それ以降もトラックに固有のセクタがある限り読み取ります。</value>
+    </data>
+    <data name="Dump_heads_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: 読み取るヘッド数 (1 または 2)。既定では、ディスクに記録されている面の数だけ読み取ります。</value>
+    </data>
+    <data name="Dump_revolutions_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: 各トラックで取り込む回転数 (1 以上)。3 以上で弱いセクタを検出できます。</value>
+    </data>
+    <data name="Dump_step_help" xml:space="preserve">
+        <value>フロッピーのダンプのみ: ヘッドの移動方法。auto (全トラック、1 トラックおきに記録されたディスクを検出)、single (全トラック)、double (1 トラックおき。80 トラックドライブでの 40 トラックディスク)。</value>
+    </data>
+    <data name="Dump_density_help" xml:space="preserve">
+        <value>フロッピーのダンプのみ: 密度線のレベル。auto (両方で読み取って選択)、low (低)、high (高)。</value>
+    </data>
+    <data name="Dump_packed_help" xml:space="preserve">
+        <value>フロッピーのダンプのみ: ボードが Ma'at のパック形式でフラックスを送るタイミング。auto (標準形式で送りきれなくなったとき)、on (最初の読み取りから)、off (使用しない)。</value>
+    </data>
+    <data name="Dump_tries_help" xml:space="preserve">
+        <value>フロッピーのダンプのみ: フラックスがコンピューターの受信より速く届くトラックの読み取り試行回数 (1〜20)。</value>
+    </data>
+    <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
+        <value>[red]フロッピーのダンプ: ドライブは [teal]0[/] または [teal]1[/]、ヘッドは [teal]1[/] または [teal]2[/] (または自動)、回転数は [teal]1[/] から [teal]50[/]、試行回数は [teal]1[/] から [teal]20[/]、最初のトラックは最後のトラック以下 (最大 [teal]255[/]) でなければなりません。[/]</value>
+    </data>
+    <data name="Dump_drive_manufacturer_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: 報告できないフロッピードライブのメーカー。ダンプに記録されます。</value>
+    </data>
+    <data name="Dump_drive_model_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: フロッピードライブのモデル。ダンプに記録されます。</value>
+    </data>
+    <data name="Dump_drive_serial_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: フロッピードライブのシリアル番号。ダンプに記録されます。</value>
+    </data>
+    <data name="Drive_type_help" xml:space="preserve">
+        <value>フロッピードライブのサイズ (報告できないため指定、インチ): 2、2.5、3、3.25、3.5、4、5.25、8。</value>
+    </data>
+    <data name="Drive_type_must_be_an_inch_size_WithMarkup" xml:space="preserve">
+        <value>[red]ドライブの種類は [teal]2[/]、[teal]2.5[/]、[teal]3[/]、[teal]3.25[/]、[teal]3.5[/]、[teal]4[/]、[teal]5.25[/]、[teal]8[/] (インチ) のいずれかでなければなりません。[/]</value>
+    </data>
+    <data name="Dump_decode_needs_AaruFormat_WithMarkup" xml:space="preserve">
+        <value>[red]ダンプ後のデコードには [teal]AaruFormat[/] イメージが必要です: フラックス、ビットストリーム、セクターを同時に保持できる形式は他にありません。別の形式にダンプし、後で [aqua]image decode[/] を使用してください。[/]</value>
+    </data>
+    <data name="Dump_decode_bitstreams_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: ダンプ後、フラックスを同じイメージ内でビットストリームにデコードします (AaruFormat のみ)。 既定でデコードします。しない場合は false を指定してください。</value>
+    </data>
+    <data name="Dump_decode_sectors_help" xml:space="preserve">
+        <value>フロッピーのダンプ専用: ダンプ後、フラックスを同じイメージ内でセクターにデコードします (AaruFormat のみ)。 既定でデコードします。しない場合は false を指定してください。</value>
+    </data>
+    <data name="Floppy_resume_file_not_of_a_floppy_dump_WithMarkup" xml:space="preserve">
+        <value>[red]再開ファイルはフロッピーのダンプのものではありません: 続行しません。[/]</value>
+    </data>
+    <data name="Floppy_resume_image_0_missing_WithMarkup" xml:space="preserve">
+        <value>[red]再開ファイルは [green]{0}[/] のものですが、存在しません: 続行しません。最初からやり直すには再開ファイルを移動してください。[/]</value>
+    </data>
+    <data name="Floppy_resume_image_unreadable_start_over_Q" xml:space="preserve">
+        <value>部分イメージを読み取れません (イメージを閉じずにダンプが停止した場合に起こります)。置き換えてダンプを最初からやり直しますか?</value>
+    </data>
+    <data name="Floppy_resume_options_differ_WithMarkup" xml:space="preserve">
+        <value>[olive]次のオプションはダンプ開始時のものと異なります:[/]</value>
+    </data>
+    <data name="Floppy_resume_option_0_was_1_now_2_WithMarkup" xml:space="preserve">
+        <value>  [aqua]{0}[/]: 以前 [teal]{1}[/]、現在 [teal]{2}[/]</value>
+    </data>
+    <data name="Floppy_resume_continue_with_new_options_Q" xml:space="preserve">
+        <value>新しいオプションでダンプを続行しますか? ダンプ済みのトラックは保持されます。</value>
+    </data>
+    <data name="Title_Greaseweazle_board" xml:space="preserve">
+        <value>Greaseweazle ボード</value>
+    </data>
+    <data name="Title_USB_speed" xml:space="preserve">
+        <value>USB 速度</value>
+    </data>
+    <data name="Title_Microcontroller" xml:space="preserve">
+        <value>マイクロコントローラー</value>
+    </data>
+    <data name="Title_Floppy_bus" xml:space="preserve">
+        <value>フロッピーバス</value>
+    </data>
+    <data name="Usb_full_speed" xml:space="preserve">
+        <value>フルスピード (12 Mbit/s)</value>
+    </data>
+    <data name="Usb_high_speed" xml:space="preserve">
+        <value>ハイスピード (480 Mbit/s)</value>
+    </data>
+    <data name="Unknown_number_0" xml:space="preserve">
+        <value>不明 ({0})</value>
+    </data>
+    <data name="Microcontroller_0_at_1_MHz_2_KiB_of_SRAM" xml:space="preserve">
+        <value>{0}、{1} MHz、SRAM {2} KiB</value>
+    </data>
+    <data name="Floppy_bus_IBM_PC_drives_0_and_1" xml:space="preserve">
+        <value>IBM PC: ドライブ 0 と 1、それぞれ専用のモーター線</value>
+    </data>
+    <data name="Firmware_0_bootloader" xml:space="preserve">
+        <value>{0} (ブートローダー)</value>
+    </data>
+    <data name="Greaseweazle_in_bootloader_WithMarkup" xml:space="preserve">
+        <value>[red]Greaseweazle はブートローダー状態で、ファームウェアの更新しかできません。更新用ジャンパーを外すか、公式ツール ([aqua]gw update[/]) でファームウェアを更新してから、もう一度お試しください。[/]</value>
+    </data>
+    <data name="Greaseweazle_firmware_0_too_old_WithMarkup" xml:space="preserve">
+        <value>[red]Greaseweazle のファームウェア [teal]{0}[/] は Aaru が必要とするものより古いです。公式ツール ([aqua]gw update[/]) で更新してから、もう一度お試しください。[/]</value>
+    </data>
+    <data name="Title_SuperCard_Pro_board" xml:space="preserve">
+        <value>SuperCard Pro ボード</value>
+    </data>
+    <data name="Title_Hardware_version" xml:space="preserve">
+        <value>ハードウェア バージョン</value>
+    </data>
+    <data name="Using_SuperCard_Pro_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]SuperCard Pro デバイスを使用します。[/]</value>
+    </data>
+    <data name="Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]SuperCard Pro ハードウェア [pink1]{0}[/]、ファームウェア バージョン [pink1]{1}[/] を使用します。[/]</value>
+    </data>
+    <data name="KryoFlux_runs_official_firmware_remote_WithMarkup" xml:space="preserve">
+        <value>[olive]リモート マシン上のこの KryoFlux ボードでは、別のプログラムが読み込んだソフトウェアが動作しています。リモート マシンで、ボードの RESET ボタンを押すか、抜いて差し直してください。Aaru は自動的に続行します。[/]</value>
+    </data>
+    <data name="Cannot_open_0_permission_denied_remote_WithMarkup" xml:space="preserve">
+        <value>[red][blue]{0}[/] を開けません: リモート マシンでアクセスが拒否されました。そこに Aaru の udev ルール (ソースの pkg/udev) をインストールするか、ポートを所有するグループで aaruremote を実行してください。[/]</value>
+    </data>
+    <data name="Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup" xml:space="preserve">
+        <value>[red]リモート サーバーはフロッピー ボードには古すぎます (プロトコル {0}、3 が必要です)。[/]</value>
+    </data>
+    <data name="Title_USB_revision" xml:space="preserve">
+        <value>USB リビジョン</value>
+    </data>
+    <data name="Title_Remote" xml:space="preserve">
+        <value>リモート</value>
+    </data>
+    <data name="Remote_0_1_on_2_3_4_protocol_5" xml:space="preserve">
+        <value>{2} {3} ({4}) 上の {0} {1}、プロトコル {5}</value>
+    </data>
+    <data name="Server_floppy_boards" xml:space="preserve">
+        <value>[slateblue1]フロッピー ボード[/]</value>
+    </data>
+    <data name="Floppy_boards_supported" xml:space="preserve">
+        <value>対応</value>
+    </data>
+    <data name="Floppy_boards_not_supported_needs_protocol_3" xml:space="preserve">
+        <value>非対応 (プロトコル 3 が必要)</value>
+    </data>
+    <data name="Revolution_too_long_for_board" xml:space="preserve">
+        <value>回転していますが、1 回転がこのボードで計測できる時間より長いです</value>
+    </data>
+    <data name="Floppy_revolution_too_long_for_board_WithMarkup" xml:space="preserve">
+        <value>[red]ディスクは回転していますが、1 回転が SuperCard Pro がインデックス パルスを待つ時間（約 400 ms）より長く、150 rpm のドライブのようです。このボードではダンプできません。KryoFlux ボードか Greaseweazle を使ってください。[/]</value>
     </data>
 </root>

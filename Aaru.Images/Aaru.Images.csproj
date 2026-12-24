@@ -52,6 +52,7 @@
     <ProjectReference Include="..\Aaru.Decoders\Aaru.Decoders.csproj"/>
     <ProjectReference Include="..\Aaru.Decryption\Aaru.Decryption.csproj"/>
     <ProjectReference Include="..\Aaru.Filters\Aaru.Filters.csproj"/>
+    <ProjectReference Include="..\Aaru.Flux\Aaru.Flux.csproj"/>
     <ProjectReference Include="..\Aaru.Settings\Aaru.Settings.csproj"/>
   </ItemGroup>
   <ItemGroup>

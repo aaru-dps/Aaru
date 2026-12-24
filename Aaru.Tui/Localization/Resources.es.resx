@@ -102,6 +102,12 @@
     <data name="Loading_filesystems" xml:space="preserve">
         <value>Cargando sistemas de ficheros...</value>
     </data>
+    <data name="Drawing_disc_view" xml:space="preserve">
+        <value>Dibujando la vista del disco...</value>
+    </data>
+    <data name="DiscView.Text" xml:space="preserve">
+        <value>Vista del disco</value>
+    </data>
     <data name="Loading_file_information" xml:space="preserve">
         <value>Cargando información del fichero...</value>
     </data>

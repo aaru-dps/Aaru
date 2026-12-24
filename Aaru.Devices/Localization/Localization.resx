@@ -517,4 +517,52 @@
     <data name="Connection_to_remote_lost_0" xml:space="preserve">
         <value>Connection to the remote was lost: {0}</value>
     </data>
+    <data name="KryoFlux_running_Maat" xml:space="preserve">
+        <value>Ma'at</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_firmware_not_loaded" xml:space="preserve">
+        <value>Boot ROM, firmware not loaded</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver" xml:space="preserve">
+        <value>Boot ROM, held by another driver</value>
+    </data>
+    <data name="KryoFlux_official_firmware_press_RESET" xml:space="preserve">
+        <value>Official firmware: press RESET</value>
+    </data>
+    <data name="Greaseweazle_0_firmware_1" xml:space="preserve">
+        <value>{0} (firmware {1})</value>
+    </data>
+    <data name="Greaseweazle_0_bootloader_1" xml:space="preserve">
+        <value>{0} (bootloader {1}: update mode)</value>
+    </data>
+    <data name="Greaseweazle_0_firmware_1_too_old" xml:space="preserve">
+        <value>{0} (firmware {1}, too old)</value>
+    </data>
+    <data name="Greaseweazle_unknown_model_0" xml:space="preserve">
+        <value>unknown model {0}</value>
+    </data>
+    <data name="Greaseweazle_not_answering" xml:space="preserve">
+        <value>Could not be opened or does not answer</value>
+    </data>
+    <data name="SuperCard_Pro_hardware_0_firmware_1" xml:space="preserve">
+        <value>Hardware {0}, firmware {1}</value>
+    </data>
+    <data name="SuperCard_Pro_not_answering" xml:space="preserve">
+        <value>Could not be opened or does not answer</value>
+    </data>
+    <data name="SuperCard_Pro_has_no_COM_port_enable_Load_VCP" xml:space="preserve">
+        <value>No COM port: tick «Load VCP» in the Advanced tab of its «USB Serial Converter» properties, in Device Manager, then plug it again</value>
+    </data>
+    <data name="Remote_did_not_answer_in_0_seconds" xml:space="preserve">
+        <value>The remote did not answer in {0} seconds</value>
+    </data>
+    <data name="Remote_expected_floppy_answer_0_got_packet_type_1" xml:space="preserve">
+        <value>Expected the floppy board answer {0}, got packet type {1}</value>
+    </data>
+    <data name="Remote_sent_an_invalid_floppy_board_answer_0" xml:space="preserve">
+        <value>The remote sent an invalid floppy board answer: {0}</value>
+    </data>
+    <data name="Remote_floppy_board_answer_0" xml:space="preserve">
+        <value>Floppy board answer from the remote: {0}</value>
+    </data>
 </root>

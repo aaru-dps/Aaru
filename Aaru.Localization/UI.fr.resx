@@ -1162,6 +1162,18 @@ En cas de doute, appuyez sur N pour ne pas continuer.</value>
     <data name="Output_image_format_0" xml:space="preserve">
         <value>[slateblue1]Format d'image de sortie : [green]{0}[/].[/]</value>
     </data>
+    <data name="Using_KryoFlux_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Utilisation d'un périphérique KryoFlux.[/]</value>
+    </data>
+    <data name="Using_Greaseweazle_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Utilisation d'un périphérique Greaseweazle.[/]</value>
+    </data>
+    <data name="Using_Maat_firmware_version_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Utilisation du micrologiciel Ma'at version [pink1]{0}[/].[/]</value>
+    </data>
+    <data name="Using_Greaseweazle_firmware_version_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Utilisation du micrologiciel Greaseweazle version [pink1]{0}[/].[/]</value>
+    </data>
     <data name="Output_format_does_not_support_media_type" xml:space="preserve">
         <value>[red]Le format de sortie ne prend pas en charge le type de support, impossible de continuer...[/]</value>
     </data>
@@ -2020,7 +2032,10 @@ Testers:
     <value>Vous avez appelé la commande Create-Sidecar {0} fois</value>
   </data>
     <data name="You_have_called_the_Decode_command_0_times" xml:space="preserve">
-    <value>Vous avez appelé la commande Decode {0} fois</value>
+        <value>Vous avez appelé la commande Décoder {0} fois</value>
+    </data>
+    <data name="You_have_called_the_Decode_tag_command_0_times" xml:space="preserve">
+    <value>Vous avez appelé la commande Decode tag {0} fois</value>
   </data>
     <data name="You_have_called_the_Device_Info_command_0_times" xml:space="preserve">
     <value>Vous avez appelé la commande Device-Info {0} fois</value>
@@ -3150,7 +3165,7 @@ Voulez-vous continuer ?</value>
     <value>Créer un graphique du support copié. Actuellement uniquement pris en charge pour CD/DVD/BD/GD/UMD.</value>
   </data>
     <data name="Dump_graph_dimensions_argument_help" xml:space="preserve">
-    <value>Dimensions en pixels du carré qui contiendra le graphique du support copié.</value>
+    <value>Dimensions en pixels du carré qui contiendra le graphique du support copié. Pour la vue du disque des disquettes, la hauteur de l'image : 1080 donne 1920x1080 pour deux faces, 960x1080 pour une.</value>
   </data>
     <data name="Generating_decryption_keys" xml:space="preserve">
         <value>[yellow]Clés de déchiffrement non trouvées. Tentative de génération des clés.[/]</value>
@@ -3605,6 +3620,27 @@ Voulez-vous continuer ?</value>
     </data>
     <data name="No_sectors_differ_WithMarkup" xml:space="preserve">
         <value>[green]Aucun secteur ne diffère.[/]</value>
+    </data>
+    <data name="_0_overflow_sectors_compared_WithMarkup" xml:space="preserve">
+        <value>[teal]{0}[/] secteurs de débordement comparés.</value>
+    </data>
+    <data name="_0_overflow_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[red]{0} secteurs de débordement diffèrent.[/]</value>
+    </data>
+    <data name="No_overflow_sectors_differ_WithMarkup" xml:space="preserve">
+        <value>[green]Aucun secteur de débordement ne diffère.[/]</value>
+    </data>
+    <data name="_0_overflow_sectors_only_in_first_image_1_only_in_second_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] secteurs de débordement ne sont que dans la première image et [teal]{1}[/] que dans la seconde.[/]</value>
+    </data>
+    <data name="Title_Overflow_sectors_compared" xml:space="preserve">
+        <value>Secteurs de débordement comparés</value>
+    </data>
+    <data name="Title_Different_overflow_sectors" xml:space="preserve">
+        <value>Secteurs de débordement différents</value>
+    </data>
+    <data name="Title_Overflow_sectors_only_in_this_image" xml:space="preserve">
+        <value>Secteurs de débordement seulement dans cette image</value>
     </data>
     <data name="_0_sectors_could_not_be_read_from_first_image" xml:space="preserve">
         <value>{0} secteurs n'ont pas pu être lus depuis la première image.</value>
@@ -6534,7 +6570,7 @@ Voulez-vous continuer ?</value>
         <value>{0} captures de flux, tout ce que contient l'image d'entrée</value>
     </data>
     <data name="Conversion_loss_all_contents" xml:space="preserve">
-        <value>Tout le contenu de l'image, le format de sortie ne peut stocker ni ses secteurs ni ses captures de flux</value>
+        <value>Tout le contenu de l'image, le format de sortie ne peut stocker ni ses secteurs, ni ses captures de flux, ni ses flux de bits</value>
     </data>
     <data name="Output_format_cannot_store_sectors_only_flux_captures_will_be_converted" xml:space="preserve">
         <value>[olive]Le format de sortie ne peut pas stocker de secteurs, seules les captures de flux seront converties.[/]</value>
@@ -6549,7 +6585,7 @@ Voulez-vous continuer ?</value>
         <value>[red]Une image d'entrée ne contient que des captures de flux et le format de sortie ne peut pas les stocker, impossible de fusionner.[/]</value>
     </data>
     <data name="Output_format_can_store_nothing_from_images_cannot_merge" xml:space="preserve">
-        <value>[red]Le format de sortie ne peut stocker ni les secteurs ni les captures de flux des images, impossible de fusionner.[/]</value>
+        <value>[red]Le format de sortie ne peut stocker ni les secteurs, ni les captures de flux, ni les flux de bits des images, impossible de fusionner.[/]</value>
     </data>
     <data name="Output_format_cannot_store_flux_0_captures_will_be_lost_not_continuing" xml:space="preserve">
         <value>[red]Le format de sortie ne peut pas stocker de captures de flux, {0} captures seraient perdues, aucune continuation.[/]</value>
@@ -6616,5 +6652,668 @@ Voulez-vous continuer ?</value>
     </data>
     <data name="Unable_to_mount_filesystem_with_encoding_0_error_1" xml:space="preserve">
         <value>Impossible de monter le système de fichiers avec l'encodage {0} : {1}</value>
+    </data>
+    <data name="FloppyEncoding_Unknown" xml:space="preserve">
+        <value>Inconnu</value>
+    </data>
+    <data name="FloppyStepping_Auto" xml:space="preserve">
+        <value>Automatique</value>
+    </data>
+    <data name="FloppyStepping_Single" xml:space="preserve">
+        <value>Chaque piste</value>
+    </data>
+    <data name="FloppyStepping_Double" xml:space="preserve">
+        <value>Une piste sur deux</value>
+    </data>
+    <data name="FloppyDensityLine_Auto" xml:space="preserve">
+        <value>Automatique</value>
+    </data>
+    <data name="FloppyDensityLine_Low" xml:space="preserve">
+        <value>Basse</value>
+    </data>
+    <data name="FloppyDensityLine_High" xml:space="preserve">
+        <value>Haute</value>
+    </data>
+    <data name="FloppyFluxPacking_Auto" xml:space="preserve">
+        <value>Automatique</value>
+    </data>
+    <data name="FloppyFluxPacking_On" xml:space="preserve">
+        <value>Toujours</value>
+    </data>
+    <data name="FloppyFluxPacking_Off" xml:space="preserve">
+        <value>Jamais</value>
+    </data>
+    <data name="FloppyEncoding_Fm" xml:space="preserve">
+        <value>FM</value>
+    </data>
+    <data name="FloppyEncoding_Mfm" xml:space="preserve">
+        <value>MFM</value>
+    </data>
+    <data name="FloppyEncoding_AmigaMfm" xml:space="preserve">
+        <value>MFM Amiga</value>
+    </data>
+    <data name="FloppyEncoding_M2fmIntel" xml:space="preserve">
+        <value>M²FM Intel</value>
+    </data>
+    <data name="FloppyEncoding_M2fmDec" xml:space="preserve">
+        <value>M²FM DEC</value>
+    </data>
+    <data name="FloppyEncoding_AppleGcr53" xml:space="preserve">
+        <value>GCR 5 et 3 Apple II</value>
+    </data>
+    <data name="FloppyEncoding_AppleGcr62" xml:space="preserve">
+        <value>GCR 6 et 2 Apple II</value>
+    </data>
+    <data name="FloppyEncoding_SonyGcr" xml:space="preserve">
+        <value>GCR Sony Apple</value>
+    </data>
+    <data name="FloppyEncoding_CommodoreGcr" xml:space="preserve">
+        <value>GCR Commodore</value>
+    </data>
+    <data name="FloppyEncoding_VictorGcr" xml:space="preserve">
+        <value>GCR Victor 9000</value>
+    </data>
+    <data name="FloppyEncoding_BrotherGcr" xml:space="preserve">
+        <value>GCR Brother</value>
+    </data>
+    <data name="FloppyEncoding_EmuFm" xml:space="preserve">
+        <value>FM E-mu</value>
+    </data>
+    <data name="FloppyEncoding_ArburgSys" xml:space="preserve">
+        <value>Système Arburg</value>
+    </data>
+    <data name="FloppyEncoding_ArburgData" xml:space="preserve">
+        <value>Données Arburg</value>
+    </data>
+    <data name="FloppyEncoding_Mixed" xml:space="preserve">
+        <value>Mixte</value>
+    </data>
+    <data name="FloppyEncoding_Aed6200P" xml:space="preserve">
+        <value>MFM AED 6200P</value>
+    </data>
+    <data name="FloppyEncoding_M2fmHp" xml:space="preserve">
+        <value>M²FM Hewlett-Packard</value>
+    </data>
+    <data name="FloppyEncoding_AtariFm" xml:space="preserve">
+        <value>FM Atari 8 bits</value>
+    </data>
+    <data name="FloppyEncoding_AtariMfm" xml:space="preserve">
+        <value>MFM Atari 8 bits</value>
+    </data>
+    <data name="Read_only_floppy_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Formats d'image de disquette en lecture seule ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Read_write_floppy_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Formats d'image de disquette en lecture/écriture ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Title_Floppy_image_format" xml:space="preserve">
+        <value>[slateblue1]Format d'image de disquette[/]</value>
+    </data>
+    <data name="Setting_floppy_address_mappings" xml:space="preserve">
+        <value>Définition des correspondances d'adresses de la disquette</value>
+    </data>
+    <data name="Error_0_setting_floppy_address_mappings_not_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de la définition des correspondances d'adresses de la disquette, abandon...</value>
+    </data>
+    <data name="Error_0_setting_floppy_skew_table_1_not_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de la définition de la table de décalage {1} de la disquette, abandon...</value>
+    </data>
+    <data name="Error_0_setting_floppy_piece_table_1_not_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de la définition de la table de pièces {1} de la disquette, abandon...</value>
+    </data>
+    <data name="Decode_choose_bitstreams_sectors_or_both" xml:space="preserve">
+        <value>Choisissez de décoder en trains de bits, en secteurs ou les deux.</value>
+    </data>
+    <data name="Decode_input_has_no_flux_nor_bitstreams" xml:space="preserve">
+        <value>L'image d'entrée ne contient ni captures de flux ni trains de bits.</value>
+    </data>
+    <data name="Decode_input_is_bitstreams_keep_them_instead" xml:space="preserve">
+        <value>L'image d'entrée contient des trains de bits, pas de flux : conservez-les au lieu de les décoder à nouveau.</value>
+    </data>
+    <data name="Decode_bitstreams_made_or_kept_not_both" xml:space="preserve">
+        <value>Les trains de bits peuvent être décodés ou conservés, pas les deux.</value>
+    </data>
+    <data name="Decode_output_cannot_hold_bitstreams" xml:space="preserve">
+        <value>Le format de sortie ne peut pas contenir de trains de bits.</value>
+    </data>
+    <data name="Decode_input_has_no_bitstreams_to_keep" xml:space="preserve">
+        <value>L'image d'entrée n'a pas de trains de bits à conserver.</value>
+    </data>
+    <data name="Decode_sectors_need_AaruFormat" xml:space="preserve">
+        <value>Les secteurs ne peuvent être décodés qu'en AaruFormat, le seul format qui stocke tout ce que le décodage peut trouver.</value>
+    </data>
+    <data name="Decode_input_has_no_flux_to_keep" xml:space="preserve">
+        <value>L'image d'entrée n'a pas de captures de flux à conserver.</value>
+    </data>
+    <data name="Decode_no_sectors_decoded" xml:space="preserve">
+        <value>Aucun secteur n'a pu être décodé : aucune piste n'est dans un format que cette version sait décoder. L'image de sortie n'a pas été créée.</value>
+    </data>
+    <data name="Decode_output_cannot_hold_flux" xml:space="preserve">
+        <value>Le format de sortie ne peut pas contenir de captures de flux.</value>
+    </data>
+    <data name="Decoding_track_0_of_head_1" xml:space="preserve">
+        <value>Décodage de la piste {0} de la tête {1}</value>
+    </data>
+    <data name="Decode_writing_sectors_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Écriture des secteurs...[/]</value>
+    </data>
+    <data name="Decode_image_cannot_hold_sectors_0_WithMarkup" xml:space="preserve">
+        <value>[red]L'image ne peut pas contenir les secteurs décodés : {0}[/]</value>
+    </data>
+    <data name="Decode_image_holds_sectors_laid_out_otherwise_WithMarkup" xml:space="preserve">
+        <value>[red]L'image contient des secteurs disposés autrement, par un dump précédent : ils ne peuvent pas être déplacés, donc les secteurs décodés ne sont pas écrits.[/]</value>
+    </data>
+    <data name="Decode_writing_bitstreams_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Écriture des trains de bits...[/]</value>
+    </data>
+    <data name="Decode_writing_flux_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Écriture des captures de flux...[/]</value>
+    </data>
+    <data name="Image_Decode_Flux_Command_Description" xml:space="preserve">
+        <value>Décode les captures de flux ou les trains de bits d'une image en trains de bits, en secteurs ou les deux.</value>
+    </data>
+    <data name="Decode_bitstreams_help" xml:space="preserve">
+        <value>Décoder le flux en trains de bits.</value>
+    </data>
+    <data name="Decode_sectors_help" xml:space="preserve">
+        <value>Décoder en secteurs (AaruFormat uniquement).</value>
+    </data>
+    <data name="Decode_keep_flux_help" xml:space="preserve">
+        <value>Écrire aussi les captures de flux de l'entrée.</value>
+    </data>
+    <data name="Decode_keep_bitstream_help" xml:space="preserve">
+        <value>Écrire aussi les trains de bits de l'entrée.</value>
+    </data>
+    <data name="Decode_reconstruct_help" xml:space="preserve">
+        <value>Reconstruire les secteurs qu'aucune lecture ne donne juste, par vote, raccord et réparation. Désactivé sauf demande : un secteur reconstruit passe son contrôle mais peut encore être faux.</value>
+    </data>
+    <data name="Decode_voting_help" xml:space="preserve">
+        <value>Voter les secteurs entre les révolutions. Mesuré, environ 1 secteur voté sur 40 000 est faux.</value>
+    </data>
+    <data name="Decode_splice_help" xml:space="preserve">
+        <value>Raccorder des secteurs à partir de parties de plusieurs révolutions. Trop peu ont été testés pour mesurer combien sont faux.</value>
+    </data>
+    <data name="Decode_repair_help" xml:space="preserve">
+        <value>Réparer les secteurs à l'aide de leur contrôle. Mesuré, environ 1 secteur réparé sur 13 000 est faux.</value>
+    </data>
+    <data name="Decode_repair_weak_checks_help" xml:space="preserve">
+        <value>Réparer aussi les secteurs dont le contrôle est faible (sommes plutôt que CRC). Implique la réparation.</value>
+    </data>
+    <data name="Decode_no_sequence_detection_help" xml:space="preserve">
+        <value>Ne pas utiliser la détection de séquence, plus rapide sur les disques endommagés.</value>
+    </data>
+    <data name="Decode_risk_threshold_help" xml:space="preserve">
+        <value>Probabilité maximale qu'un secteur reconstruit soit faux acceptée comme donnée. Mesuré, au-delà de 0,0001 les secteurs reconstruits sont faux 4 à 30 fois plus souvent qu'estimé.</value>
+    </data>
+    <data name="Risk_threshold_must_be_between_0_and_1" xml:space="preserve">
+        <value>Le seuil de risque doit être supérieur à 0 et inférieur à 1.</value>
+    </data>
+    <data name="Decode_risk_threshold_0_above_1_measured_wrong_more_often_WithMarkup" xml:space="preserve">
+        <value>[olive]Le seuil de risque [aqua]{0}[/] est supérieur à [aqua]{1}[/] : mesuré, au-delà les secteurs reconstruits sont faux 4 à 30 fois plus souvent que ne l'indique leur risque.[/]</value>
+    </data>
+    <data name="Decode_done" xml:space="preserve">
+        <value>Décodage terminé.</value>
+    </data>
+    <data name="Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_5_written_over_6_weak_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Secteurs physiques : [lime]{0}[/] lus, [darkorange]{1}[/] votés, [darkorange]{2}[/] raccordés, [darkorange]{3}[/] réparés, [red]{4}[/] non lus, [olive]{5}[/] écrasés, [olive]{6}[/] faibles.[/]</value>
+    </data>
+    <data name="Decode_sectors_0_of_1_read_2_not_read_3_not_found_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Secteurs : [lime]{0}[/] sur [teal]{1}[/] lus, [red]{2}[/] non lus, [olive]{3}[/] introuvables.[/]</value>
+    </data>
+    <data name="Decode_0_sectors_not_read_reconstruction_off_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] secteurs n'ont pas pu être lus. Le vote, le raccord et la réparation sont désactivés sauf demande : ils peuvent en récupérer certains, au risque de garder des données fausses. Mesuré, environ 1 secteur voté sur 40 000 et 1 réparé sur 13 000 est faux ; trop peu de secteurs raccordés ont été testés pour le savoir.[/]</value>
+    </data>
+    <data name="Decode_0_sectors_reconstructed_may_be_wrong_WithMarkup" xml:space="preserve">
+        <value>[olive][teal]{0}[/] secteurs ont été reconstruits par vote, raccord ou réparation. Ils passent leur contrôle, mais certains peuvent être faux : mesuré, environ 1 secteur voté sur 40 000 et 1 réparé sur 13 000.[/]</value>
+    </data>
+    <data name="Error_0_setting_metadata" xml:space="preserve">
+        <value>Erreur {0} lors de la définition des informations de l'image.</value>
+    </data>
+    <data name="Error_0_setting_dump_hardware" xml:space="preserve">
+        <value>Erreur {0} lors de la définition du matériel de copie.</value>
+    </data>
+    <data name="Converting_track_0_of_head_1" xml:space="preserve">
+        <value>Conversion de la piste {0} de la tête {1}</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de la lecture de la piste {1} de la tête {2}, poursuite...</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de la lecture de la piste {1} de la tête {2}, abandon...</value>
+    </data>
+    <data name="Error_0_writing_track_1_of_head_2_not_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de l'écriture de la piste {1} de la tête {2}, abandon...</value>
+    </data>
+    <data name="Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing" xml:space="preserve">
+        <value>Erreur {0} lors de l'écriture de l'étiquette {1} du secteur {2} de la piste {3} de la tête {4}, poursuite...</value>
+    </data>
+    <data name="Conversion_loss_0_floppy_tracks" xml:space="preserve">
+        <value>La disposition physique de {0} pistes de disquette : l'ordre de leurs secteurs, leurs ID tels qu'enregistrés et les secteurs hors de la géométrie</value>
+    </data>
+    <data name="Title_Floppy_layout_comparison" xml:space="preserve">
+        <value>Comparaison de la disposition des pistes de la disquette</value>
+    </data>
+    <data name="Floppy_address_mappings_differ" xml:space="preserve">
+        <value>Les correspondances d'adresses de la disquette diffèrent.</value>
+    </data>
+    <data name="Floppy_skew_tables_differ" xml:space="preserve">
+        <value>Les tables de décalage de la disquette diffèrent.</value>
+    </data>
+    <data name="Floppy_piece_tables_differ" xml:space="preserve">
+        <value>Les tables de pièces de la disquette diffèrent.</value>
+    </data>
+    <data name="Title_Floppy_tracks_compared" xml:space="preserve">
+        <value>Pistes comparées</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_first_image" xml:space="preserve">
+        <value>Pistes uniquement dans la première image</value>
+    </data>
+    <data name="Title_Floppy_tracks_only_in_second_image" xml:space="preserve">
+        <value>Pistes uniquement dans la seconde image</value>
+    </data>
+    <data name="Title_Floppy_unformatted_tracks_only_in_first_image" xml:space="preserve">
+        <value>Pistes non formatées uniquement dans la première image</value>
+    </data>
+    <data name="Title_Floppy_unformatted_tracks_only_in_second_image" xml:space="preserve">
+        <value>Pistes non formatées uniquement dans la seconde image</value>
+    </data>
+    <data name="Title_Floppy_tracks_that_differ" xml:space="preserve">
+        <value>Pistes qui diffèrent</value>
+    </data>
+    <data name="Floppy_layouts_match_WithMarkup" xml:space="preserve">
+        <value>[green]Les dispositions des pistes de la disquette correspondent.[/]</value>
+    </data>
+    <data name="Floppy_layouts_differ_WithMarkup" xml:space="preserve">
+        <value>[red]Les dispositions des pistes de la disquette diffèrent.[/]</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_differs_2_slots_3" xml:space="preserve">
+        <value>La piste {0} de la tête {1} diffère ({2}), emplacements {3}</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_first_image" xml:space="preserve">
+        <value>La piste {0} de la tête {1} est uniquement dans la première image</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_only_in_second_image" xml:space="preserve">
+        <value>La piste {0} de la tête {1} est uniquement dans la seconde image</value>
+    </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>Le format de sortie ne peut pas stocker la disposition physique des disquettes, abandon...</value>
+    </data>
+    <data name="Output_format_cannot_store_the_floppy_track_layout_continuing" xml:space="preserve">
+        <value>Le format de sortie ne peut pas stocker la disposition physique des disquettes, elle sera perdue, poursuite...</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_cannot_merge" xml:space="preserve">
+        <value>Les images ont des correspondances d'adresses de disquette différentes, fusion impossible.</value>
+    </data>
+    <data name="Images_have_different_floppy_address_mappings_using_primary" xml:space="preserve">
+        <value>Les images ont des correspondances d'adresses de disquette différentes, celles de l'image principale seront utilisées.</value>
+    </data>
+    <data name="Merging_track_0_of_head_1" xml:space="preserve">
+        <value>Fusion de la piste {0} de la tête {1}</value>
+    </data>
+    <data name="Only_one_image_has_a_floppy_track_layout_not_continuing" xml:space="preserve">
+        <value>Une seule des images contient la disposition physique de la disquette, elle ne peut pas être fusionnée avec l'autre et serait perdue, abandon...</value>
+    </data>
+    <data name="Only_one_image_has_a_floppy_track_layout_continuing" xml:space="preserve">
+        <value>Une seule des images contient la disposition physique de la disquette, elle sera perdue, poursuite...</value>
+    </data>
+    <data name="BitstreamConstruction_Unknown" xml:space="preserve">
+        <value>Inconnue</value>
+    </data>
+    <data name="BitstreamConstruction_SingleRevolution" xml:space="preserve">
+        <value>Un seul tour</value>
+    </data>
+    <data name="BitstreamConstruction_Composite" xml:space="preserve">
+        <value>Composée de plusieurs tours</value>
+    </data>
+    <data name="BitstreamConstruction_Consensus" xml:space="preserve">
+        <value>Majorité de plusieurs tours</value>
+    </data>
+    <data name="BitstreamConstruction_Imported" xml:space="preserve">
+        <value>Importée d'une image de flux de bits</value>
+    </data>
+    <data name="BitstreamConstruction_Joint" xml:space="preserve">
+        <value>Décodée de plusieurs tours à la fois</value>
+    </data>
+    <data name="Read_only_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Formats d'image de flux de bits en lecture seule ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Read_write_bitstream_image_formats_0" xml:space="preserve">
+        <value>[bold][blue]Formats d'image de flux de bits en lecture/écriture ([teal]{0}[/]):[/][/]</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_only_contents" xml:space="preserve">
+        <value>{0} flux de bits, tout ce que contient l'image d'entrée</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams" xml:space="preserve">
+        <value>{0} flux de bits</value>
+    </data>
+    <data name="Conversion_loss_weak_masks_of_0_bitstreams" xml:space="preserve">
+        <value>Les masques de bits faibles de {0} flux de bits</value>
+    </data>
+    <data name="Conversion_loss_cell_times_of_0_bitstreams" xml:space="preserve">
+        <value>Les durées de cellule variables de {0} flux de bits</value>
+    </data>
+    <data name="Conversion_loss_sources_of_0_bitstreams" xml:space="preserve">
+        <value>Les captures de flux dont proviennent {0} flux de bits</value>
+    </data>
+    <data name="Conversion_loss_provenance_of_0_bitstreams" xml:space="preserve">
+        <value>La façon dont {0} flux de bits ont été créés</value>
+    </data>
+    <data name="Conversion_loss_write_splices_of_0_bitstreams" xml:space="preserve">
+        <value>Les points de raccord d'écriture de {0} flux de bits</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_of_half_or_quarter_tracks" xml:space="preserve">
+        <value>{0} flux de bits de demi-pistes ou de quarts de piste</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_with_sector_holes" xml:space="preserve">
+        <value>{0} flux de bits de pistes à sectorisation physique</value>
+    </data>
+    <data name="Conversion_loss_0_bitstreams_without_index" xml:space="preserve">
+        <value>{0} flux de bits de pistes sans index</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_converted" xml:space="preserve">
+        <value>[olive]Le format de sortie ne peut pas stocker de secteurs, seuls les captures de flux et les flux de bits seront convertis.[/]</value>
+    </data>
+    <data name="Converting_bitstream_of_track_0_head_1" xml:space="preserve">
+        <value>Conversion du flux de bits de la piste {0} tête {1}</value>
+    </data>
+    <data name="Could_not_convert_bitstream_of_track_0_head_1_2" xml:space="preserve">
+        <value>Impossible de convertir le flux de bits de la piste {0} tête {1} : {2}</value>
+    </data>
+    <data name="Image_has_no_sectors_output_format_cannot_store_its_flux_or_bitstreams_cannot_merge" xml:space="preserve">
+        <value>[red]Une image d'entrée n'a pas de secteurs, et le format de sortie ne peut stocker ni ses captures de flux ni ses flux de bits, impossible de fusionner.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_not_continuing" xml:space="preserve">
+        <value>[red]Le format de sortie ne peut pas stocker de flux de bits, {0} flux de bits seraient perdus, arrêt.[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_bitstreams_0_will_be_lost_continuing" xml:space="preserve">
+        <value>[olive]Le format de sortie ne peut pas stocker de flux de bits, {0} flux de bits seront perdus, poursuite à cause de l'option de forçage.[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_not_continuing" xml:space="preserve">
+        <value>[red]La fusion des images perdra ce qui suit de leurs flux de bits, arrêt :[/]</value>
+    </data>
+    <data name="Merging_will_lose_the_following_of_the_bitstreams_continuing" xml:space="preserve">
+        <value>[olive]La fusion des images perdra ce qui suit de leurs flux de bits, poursuite à cause de l'option de forçage :[/]</value>
+    </data>
+    <data name="Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]Le format de sortie ne peut pas stocker de secteurs, seuls les captures de flux et les flux de bits seront fusionnés.[/]</value>
+    </data>
+    <data name="Only_one_image_has_sectors_only_flux_and_bitstreams_will_be_merged" xml:space="preserve">
+        <value>[olive]Une seule des images a des secteurs, ils ne peuvent donc pas être fusionnés ; seuls les captures de flux et les flux de bits seront fusionnés.[/]</value>
+    </data>
+    <data name="Bitstream_merge_primary_first_secondary_fills_missing_tracks" xml:space="preserve">
+        <value>[slateblue1]Fusion des flux de bits : ceux de l'image primaire, et ceux de la secondaire pour les pistes que la primaire n'a pas...[/]</value>
+    </data>
+    <data name="Merging_bitstream_of_track_0_head_1" xml:space="preserve">
+        <value>Fusion du flux de bits de la piste {0} tête {1}</value>
+    </data>
+    <data name="Could_not_merge_bitstream_of_track_0_head_1_2" xml:space="preserve">
+        <value>Impossible de fusionner le flux de bits de la piste {0} tête {1} : {2}</value>
+    </data>
+    <data name="Title_KryoFlux_board" xml:space="preserve">
+        <value>Carte KryoFlux</value>
+    </data>
+    <data name="KryoFlux_runs_official_firmware_press_RESET_WithMarkup" xml:space="preserve">
+        <value>[olive]Cette carte KryoFlux exécute un logiciel chargé par un autre programme. Appuyez sur le bouton RESET de la carte, ou débranchez-la puis rebranchez-la : Aaru continue de lui-même.[/]</value>
+    </data>
+    <data name="KryoFlux_board_was_not_reset_WithMarkup" xml:space="preserve">
+        <value>[red]La carte KryoFlux n'a pas été réinitialisée.[/]</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup" xml:space="preserve">
+        <value>[red]La ROM de démarrage de la carte KryoFlux n'a pas de port série : un autre pilote la tient, comme le pilote KryoFlux qu'installe DTC. Dans le Gestionnaire de périphériques, choisissez la carte, [aqua]Mettre à jour le pilote[/], [aqua]Parcourir mon poste de travail pour rechercher des pilotes[/], [aqua]Choisir parmi une liste de pilotes disponibles sur mon ordinateur[/], et prenez [aqua]Périphérique série USB[/]. Pour utiliser de nouveau DTC, choisissez son pilote KryoFlux de la même façon.[/]</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver_WithMarkup" xml:space="preserve">
+        <value>[red]La ROM de démarrage de la carte KryoFlux n'a pas de port série : un autre pilote la tient.[/]</value>
+    </data>
+    <data name="Loading_Maat_into_KryoFlux_board_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Chargement de Ma'at dans la carte KryoFlux...[/]</value>
+    </data>
+    <data name="Waiting_for_KryoFlux_board_reset_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]En attente de la réinitialisation de la carte...[/]</value>
+    </data>
+    <data name="Maat_copy_in_Aaru_is_damaged_WithMarkup" xml:space="preserve">
+        <value>[red]La copie de Ma'at incluse dans Aaru est endommagée : réinstallez Aaru.[/]</value>
+    </data>
+    <data name="Could_not_load_Maat_0_press_RESET_WithMarkup" xml:space="preserve">
+        <value>[red]Impossible de charger Ma'at dans la carte KryoFlux ([orange3]{0}[/]). Appuyez sur le bouton RESET de la carte et réessayez.[/]</value>
+    </data>
+    <data name="Cannot_open_0_permission_denied_udev_WithMarkup" xml:space="preserve">
+        <value>[red]Impossible d'ouvrir [blue]{0}[/] : permission refusée. Installez les règles udev d'Aaru (pkg/udev dans ses sources) ou rejoignez le groupe propriétaire du port.[/]</value>
+    </data>
+    <data name="Title_Sample_clock" xml:space="preserve">
+        <value>Horloge d'échantillonnage</value>
+    </data>
+    <data name="Title_Flux_buffer" xml:space="preserve">
+        <value>Tampon de flux</value>
+    </data>
+    <data name="Title_Packed_flux_encoding" xml:space="preserve">
+        <value>Codage de flux compacté</value>
+    </data>
+    <data name="Title_USB_port" xml:space="preserve">
+        <value>Port USB</value>
+    </data>
+    <data name="Title_Greaseweazle_model" xml:space="preserve">
+        <value>Modèle Greaseweazle</value>
+    </data>
+    <data name="Code_widths_0" xml:space="preserve">
+        <value>largeurs de code {0}</value>
+    </data>
+    <data name="Not_supported" xml:space="preserve">
+        <value>non prise en charge</value>
+    </data>
+    <data name="Not_a_KryoFlux_chip_ID_0_WithMarkup" xml:space="preserve">
+        <value>[red]Cette carte n'est pas une KryoFlux : son identifiant de puce est [teal]{0}[/], pas celui d'un AT91SAM7S256.[/]</value>
+    </data>
+    <data name="Possible_KryoFlux_on_port_0_warning_WithMarkup" xml:space="preserve">
+        <value>[olive]La carte sur le port USB [blue]{0}[/] a la puce sur laquelle une KryoFlux est construite (un AT91SAM7S256, dans sa ROM de démarrage), mais d'autres cartes l'ont aussi, et Aaru ne peut pas les distinguer. Ma'at pilote les broches de la carte comme celles d'une KryoFlux : sur une autre carte, cela pourrait endommager ce qui y est branché.[/]</value>
+    </data>
+    <data name="Is_this_a_KryoFlux_load_Maat_Q" xml:space="preserve">
+        <value>Est-ce une carte KryoFlux ? Y charger Ma'at ?</value>
+    </data>
+    <data name="Maat_was_not_loaded_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ma'at n'a pas été chargé.[/]</value>
+    </data>
+    <data name="Title_Drives" xml:space="preserve">
+        <value>Lecteurs</value>
+    </data>
+    <data name="Title_Rotation" xml:space="preserve">
+        <value>Rotation</value>
+    </data>
+    <data name="Title_Disk" xml:space="preserve">
+        <value>Disque</value>
+    </data>
+    <data name="Drive_found" xml:space="preserve">
+        <value>trouvé</value>
+    </data>
+    <data name="No_drive" xml:space="preserve">
+        <value>aucun</value>
+    </data>
+    <data name="Rpm_0" xml:space="preserve">
+        <value>{0:F1} tr/min</value>
+    </data>
+    <data name="No_index_pulses_no_disk" xml:space="preserve">
+        <value>pas d'impulsions d'index : pas de disque ?</value>
+    </data>
+    <data name="Write_protected" xml:space="preserve">
+        <value>protégé en écriture</value>
+    </data>
+    <data name="Writable" xml:space="preserve">
+        <value>inscriptible</value>
+    </data>
+    <data name="Looking_for_drives_on_board_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Recherche de lecteurs sur la carte...[/]</value>
+    </data>
+    <data name="Flux_overflowed_try_another_USB_port_WithMarkup" xml:space="preserve">
+        <value>[red]L'ordinateur n'a pas pu recevoir le flux aussi vite que le lecteur le fournissait, et le tampon de la carte a débordé. Certains ports USB sont trop lents pour cela : branchez la carte sur un autre port USB et réessayez.[/]</value>
+    </data>
+    <data name="Dump_drive_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : lecteur de la carte à copier, tel qu'un câble PC les numérote (0 ou 1). Par défaut, celui qui contient un disque.</value>
+    </data>
+    <data name="Floppy_dumping_disk_in_drive_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Copie du disque du lecteur [teal]{0}[/].[/]</value>
+    </data>
+    <data name="Floppy_no_drive_answers_WithMarkup" xml:space="preserve">
+        <value>[red]Aucun lecteur ne répond sur la carte : vérifiez le câble et l'alimentation du lecteur.[/]</value>
+    </data>
+    <data name="Floppy_no_disk_in_drives_WithMarkup" xml:space="preserve">
+        <value>[red]Il n'y a pas de disque dans le lecteur : insérez-en un.[/]</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_Q" xml:space="preserve">
+        <value>Les deux lecteurs contiennent un disque. Lequel copier ?</value>
+    </data>
+    <data name="Floppy_both_drives_hold_a_disk_WithMarkup" xml:space="preserve">
+        <value>[red]Les deux lecteurs contiennent un disque : indiquez lequel copier avec [aqua]--drive[/].[/]</value>
+    </data>
+    <data name="Floppy_drive_0" xml:space="preserve">
+        <value>Lecteur {0}</value>
+    </data>
+    <data name="Dump_first_track_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : première piste physique à lire.</value>
+    </data>
+    <data name="Dump_last_track_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : dernière piste physique à lire. Par défaut 79, et au-delà tant que les pistes contiennent leurs propres secteurs.</value>
+    </data>
+    <data name="Dump_heads_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : têtes à lire, 1 ou 2. Par défaut, autant que de faces enregistrées sur le disque.</value>
+    </data>
+    <data name="Dump_revolutions_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : révolutions à capturer de chaque piste, au moins 1 ; 3 ou plus trouvent les secteurs faibles.</value>
+    </data>
+    <data name="Dump_step_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : comment la tête avance : auto (chaque piste, en détectant un disque enregistré une piste sur deux), single (chaque piste) ou double (une piste sur deux, comme un disque de 40 pistes dans un lecteur de 80).</value>
+    </data>
+    <data name="Dump_density_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : niveau de la ligne de densité : auto (choisi en lisant avec les deux), low (basse) ou high (haute).</value>
+    </data>
+    <data name="Dump_packed_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : quand la carte envoie le flux dans le codage compacté de Ma'at : auto (dès qu'il arrive plus vite que le codage standard ne peut l'envoyer), on (dès la première lecture) ou off (jamais).</value>
+    </data>
+    <data name="Dump_tries_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : lectures tentées d'une piste dont le flux arrive plus vite que l'ordinateur ne le reçoit, de 1 à 20.</value>
+    </data>
+    <data name="Floppy_dump_options_out_of_range_WithMarkup" xml:space="preserve">
+        <value>[red]Copie de disquettes : le lecteur doit être [teal]0[/] ou [teal]1[/], les têtes [teal]1[/] ou [teal]2[/] (ou laisser décider), les révolutions de [teal]1[/] à [teal]50[/], les tentatives de [teal]1[/] à [teal]20[/], et la première piste au plus tard la dernière, au plus [teal]255[/].[/]</value>
+    </data>
+    <data name="Dump_drive_manufacturer_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : fabricant du lecteur de disquettes, qui ne peut pas l'indiquer, à enregistrer avec la copie.</value>
+    </data>
+    <data name="Dump_drive_model_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : modèle du lecteur de disquettes, à enregistrer avec la copie.</value>
+    </data>
+    <data name="Dump_drive_serial_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : numéro de série du lecteur de disquettes, à enregistrer avec la copie.</value>
+    </data>
+    <data name="Drive_type_help" xml:space="preserve">
+        <value>Taille du lecteur de disquettes, qu'il ne peut pas indiquer, en pouces : 2, 2.5, 3, 3.25, 3.5, 4, 5.25 ou 8.</value>
+    </data>
+    <data name="Drive_type_must_be_an_inch_size_WithMarkup" xml:space="preserve">
+        <value>[red]Le type de lecteur doit être [teal]2[/], [teal]2.5[/], [teal]3[/], [teal]3.25[/], [teal]3.5[/], [teal]4[/], [teal]5.25[/] ou [teal]8[/] (pouces).[/]</value>
+    </data>
+    <data name="Dump_decode_needs_AaruFormat_WithMarkup" xml:space="preserve">
+        <value>[red]Décoder après la copie nécessite une image [teal]AaruFormat[/] : aucune autre ne contient flux, bitstreams et secteurs à la fois. Copiez dans un autre format et utilisez [aqua]image decode[/] ensuite.[/]</value>
+    </data>
+    <data name="Dump_decode_bitstreams_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : après la copie, décoder le flux en bitstreams dans la même image (AaruFormat uniquement). Décodé par défaut ; donnez false pour ne pas le faire.</value>
+    </data>
+    <data name="Dump_decode_sectors_help" xml:space="preserve">
+        <value>Copie de disquettes uniquement : après la copie, décoder le flux en secteurs dans la même image (AaruFormat uniquement). Décodé par défaut ; donnez false pour ne pas le faire.</value>
+    </data>
+    <data name="Floppy_resume_file_not_of_a_floppy_dump_WithMarkup" xml:space="preserve">
+        <value>[red]Le fichier de reprise n'est pas celui d'une copie de disquette : pas de poursuite.[/]</value>
+    </data>
+    <data name="Floppy_resume_image_0_missing_WithMarkup" xml:space="preserve">
+        <value>[red]Le fichier de reprise est celui de [green]{0}[/], qui n'existe pas : pas de poursuite. Déplacez le fichier de reprise pour recommencer.[/]</value>
+    </data>
+    <data name="Floppy_resume_image_unreadable_start_over_Q" xml:space="preserve">
+        <value>L'image partielle ne peut pas être lue, comme lorsqu'une copie s'arrête sans la fermer. Recommencer la copie en la remplaçant ?</value>
+    </data>
+    <data name="Floppy_resume_options_differ_WithMarkup" xml:space="preserve">
+        <value>[olive]Ces options diffèrent de celles avec lesquelles la copie a commencé :[/]</value>
+    </data>
+    <data name="Floppy_resume_option_0_was_1_now_2_WithMarkup" xml:space="preserve">
+        <value>  [aqua]{0}[/] : était [teal]{1}[/], maintenant [teal]{2}[/]</value>
+    </data>
+    <data name="Floppy_resume_continue_with_new_options_Q" xml:space="preserve">
+        <value>Poursuivre la copie avec les nouvelles options ? Les pistes déjà copiées sont conservées.</value>
+    </data>
+    <data name="Title_Greaseweazle_board" xml:space="preserve">
+        <value>Carte Greaseweazle</value>
+    </data>
+    <data name="Title_USB_speed" xml:space="preserve">
+        <value>Vitesse USB</value>
+    </data>
+    <data name="Title_Microcontroller" xml:space="preserve">
+        <value>Microcontrôleur</value>
+    </data>
+    <data name="Title_Floppy_bus" xml:space="preserve">
+        <value>Bus de lecteur de disquettes</value>
+    </data>
+    <data name="Usb_full_speed" xml:space="preserve">
+        <value>Full speed (12 Mbit/s)</value>
+    </data>
+    <data name="Usb_high_speed" xml:space="preserve">
+        <value>High speed (480 Mbit/s)</value>
+    </data>
+    <data name="Unknown_number_0" xml:space="preserve">
+        <value>inconnu ({0})</value>
+    </data>
+    <data name="Microcontroller_0_at_1_MHz_2_KiB_of_SRAM" xml:space="preserve">
+        <value>{0}, {1} MHz, {2} Kio de SRAM</value>
+    </data>
+    <data name="Floppy_bus_IBM_PC_drives_0_and_1" xml:space="preserve">
+        <value>IBM PC : lecteurs 0 et 1, chacun avec sa propre ligne de moteur</value>
+    </data>
+    <data name="Firmware_0_bootloader" xml:space="preserve">
+        <value>{0} (chargeur d'amorçage)</value>
+    </data>
+    <data name="Greaseweazle_in_bootloader_WithMarkup" xml:space="preserve">
+        <value>[red]La Greaseweazle est dans son chargeur d'amorçage, qui ne fait que mettre à jour son firmware. Retirez son cavalier de mise à jour, ou mettez à jour son firmware avec les outils officiels ([aqua]gw update[/]), puis réessayez.[/]</value>
+    </data>
+    <data name="Greaseweazle_firmware_0_too_old_WithMarkup" xml:space="preserve">
+        <value>[red]Le firmware [teal]{0}[/] de la Greaseweazle est plus ancien que ce dont Aaru a besoin. Mettez-le à jour avec les outils officiels ([aqua]gw update[/]) puis réessayez.[/]</value>
+    </data>
+    <data name="Title_SuperCard_Pro_board" xml:space="preserve">
+        <value>Carte SuperCard Pro</value>
+    </data>
+    <data name="Title_Hardware_version" xml:space="preserve">
+        <value>Version du matériel</value>
+    </data>
+    <data name="Using_SuperCard_Pro_device_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Utilisation d'un périphérique SuperCard Pro.[/]</value>
+    </data>
+    <data name="Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Utilisation du matériel SuperCard Pro [pink1]{0}[/], micrologiciel version [pink1]{1}[/].[/]</value>
+    </data>
+    <data name="KryoFlux_runs_official_firmware_remote_WithMarkup" xml:space="preserve">
+        <value>[olive]Cette carte KryoFlux, sur la machine distante, exécute un logiciel chargé par un autre programme. Appuyez sur le bouton RESET de la carte, ou débranchez-la puis rebranchez-la, sur la machine distante : Aaru continue de lui-même.[/]</value>
+    </data>
+    <data name="Cannot_open_0_permission_denied_remote_WithMarkup" xml:space="preserve">
+        <value>[red]Impossible d'ouvrir [blue]{0}[/] : permission refusée sur la machine distante. Installez-y les règles udev d'Aaru (pkg/udev dans ses sources) ou exécutez aaruremote dans le groupe propriétaire du port.[/]</value>
+    </data>
+    <data name="Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup" xml:space="preserve">
+        <value>[red]Le serveur distant est trop ancien pour les cartes de disquette (protocole {0}, il faut 3).[/]</value>
+    </data>
+    <data name="Title_USB_revision" xml:space="preserve">
+        <value>Révision USB</value>
+    </data>
+    <data name="Title_Remote" xml:space="preserve">
+        <value>Distant</value>
+    </data>
+    <data name="Remote_0_1_on_2_3_4_protocol_5" xml:space="preserve">
+        <value>{0} {1} sur {2} {3} ({4}), protocole {5}</value>
+    </data>
+    <data name="Server_floppy_boards" xml:space="preserve">
+        <value>[slateblue1]Cartes de disquette[/]</value>
+    </data>
+    <data name="Floppy_boards_supported" xml:space="preserve">
+        <value>prises en charge</value>
+    </data>
+    <data name="Floppy_boards_not_supported_needs_protocol_3" xml:space="preserve">
+        <value>non prises en charge, il faut le protocole 3</value>
+    </data>
+    <data name="Revolution_too_long_for_board" xml:space="preserve">
+        <value>tourne, mais sa révolution est plus longue que ce que cette carte peut mesurer</value>
+    </data>
+    <data name="Floppy_revolution_too_long_for_board_WithMarkup" xml:space="preserve">
+        <value>[red]Le disque tourne, mais une révolution dure plus longtemps que la SuperCard Pro n’attend une impulsion d’index (environ 400 ms), comme sur un lecteur à 150 tr/min : il ne peut pas être copié avec cette carte. Utilisez une carte KryoFlux ou une Greaseweazle.[/]</value>
     </data>
 </root>

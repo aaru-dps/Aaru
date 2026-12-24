@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Flux_viewer" xml:space="preserve">
+        <value>フラックスビューア、ヘッド {0}、トラック {1}</value>
+    </data>
+    <data name="Label_Head" xml:space="preserve">
+        <value>ヘッド</value>
+    </data>
+    <data name="Label_Track" xml:space="preserve">
+        <value>トラック</value>
+    </data>
+    <data name="Label_Sub_track" xml:space="preserve">
+        <value>サブトラック</value>
+    </data>
+    <data name="Label_Capture" xml:space="preserve">
+        <value>キャプチャ</value>
+    </data>
+    <data name="Label_Revolution" xml:space="preserve">
+        <value>回転</value>
+    </data>
+    <data name="Label_Measure" xml:space="preserve">
+        <value>半径</value>
+    </data>
+    <data name="Item_All_revolutions" xml:space="preserve">
+        <value>すべての回転</value>
+    </data>
+    <data name="Item_Revolution_0" xml:space="preserve">
+        <value>回転 {0}</value>
+    </data>
+    <data name="Item_Interval_length" xml:space="preserve">
+        <value>間隔の長さ</value>
+    </data>
+    <data name="Item_Density" xml:space="preserve">
+        <value>密度</value>
+    </data>
+    <data name="CheckBox_Overlay_revolutions" xml:space="preserve">
+        <value>回転を重ねる</value>
+    </data>
+    <data name="CheckBox_Logarithmic_scale" xml:space="preserve">
+        <value>対数スケール</value>
+    </data>
+    <data name="Tab_Histogram" xml:space="preserve">
+        <value>間隔ヒストグラム</value>
+    </data>
+    <data name="Tab_Intervals_against_time" xml:space="preserve">
+        <value>時間に対する間隔</value>
+    </data>
+    <data name="Tab_Polar_view" xml:space="preserve">
+        <value>ディスク極座標表示</value>
+    </data>
+    <data name="Message_No_flux" xml:space="preserve">
+        <value>このトラックにはフラックスデータがありません。</value>
+    </data>
+    <data name="Message_Not_flux_image" xml:space="preserve">
+        <value>このイメージにはフラックスキャプチャがありません。</value>
+    </data>
+    <data name="Message_Loading_flux" xml:space="preserve">
+        <value>フラックスを読み込み中...</value>
+    </data>
+    <data name="Message_Error_reading_flux_0" xml:space="preserve">
+        <value>フラックスを読み取れませんでした: {0}</value>
+    </data>
+    <data name="Header_Track_0_1" xml:space="preserve">
+        <value>ヘッド {0}、トラック {1}</value>
+    </data>
+    <data name="Header_Captures_0" xml:space="preserve">
+        <value>キャプチャ: {0}</value>
+    </data>
+    <data name="Header_Revolutions_0" xml:space="preserve">
+        <value>回転数: {0}</value>
+    </data>
+    <data name="Header_Rotation_0" xml:space="preserve">
+        <value>{0:F2} rpm</value>
+    </data>
+    <data name="Header_Transitions_0" xml:space="preserve">
+        <value>1回転あたりのフラックス遷移数: {0}</value>
+    </data>
+    <data name="Header_Resolution_0" xml:space="preserve">
+        <value>分解能: {0} ps</value>
+    </data>
+    <data name="Header_Family_0_1_2" xml:space="preserve">
+        <value>ファミリ: {0}、セル {1:F0} ns、バンド適合 {2:P0}</value>
+    </data>
+    <data name="Family_None" xml:space="preserve">
+        <value>なし(構造なし)</value>
+    </data>
+    <data name="Family_Fm" xml:space="preserve">
+        <value>FM</value>
+    </data>
+    <data name="Family_Mfm" xml:space="preserve">
+        <value>MFM</value>
+    </data>
+    <data name="Family_Gcr" xml:space="preserve">
+        <value>GCR</value>
+    </data>
+    <data name="Family_Unknown" xml:space="preserve">
+        <value>不明</value>
+    </data>
+    <data name="Axis_Interval_ns" xml:space="preserve">
+        <value>間隔 (ns)</value>
+    </data>
+    <data name="Axis_Count" xml:space="preserve">
+        <value>間隔数</value>
+    </data>
+    <data name="Axis_Time_us" xml:space="preserve">
+        <value>インデックスからの時間 (µs)</value>
+    </data>
+    <data name="Label_Index" xml:space="preserve">
+        <value>インデックス</value>
+    </data>
+    <data name="Label_Sector_hole" xml:space="preserve">
+        <value>セクタホール</value>
+    </data>
+    <data name="Label_Peak_0" xml:space="preserve">
+        <value>ピーク {0:F0} ns</value>
+    </data>
+    <data name="Label_Run_0" xml:space="preserve">
+        <value>{0} セル</value>
+    </data>
+    <data name="Hover_Histogram_0_1_2" xml:space="preserve">
+        <value>{0:F0} から {1:F0} ns: {2} 間隔</value>
+    </data>
+    <data name="Hover_Interval_0_1_2" xml:space="preserve">
+        <value>回転 {0}、インデックスから {1:F2} µs: 間隔 {2:F0} ns</value>
+    </data>
+    <data name="Hover_Polar_interval_0_1_2" xml:space="preserve">
+        <value>回転 {0}、{1:F1} 度: 平均間隔 {2:F0} ns</value>
+    </data>
+    <data name="Hover_Polar_density_0_1_2" xml:space="preserve">
+        <value>回転 {0}、{1:F1} 度: {2:F3} 遷移/µs</value>
+    </data>
+    <data name="Hint_Time_plot" xml:space="preserve">
+        <value>ホイール: 時間を拡大。Ctrl+ホイール: 間隔を拡大。ドラッグ: 移動。ダブルクリック: リセット。</value>
+    </data>
+</root>

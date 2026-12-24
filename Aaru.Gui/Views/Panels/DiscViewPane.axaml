@@ -1,0 +1,145 @@
+<!--
+// /***************************************************************************
+// Aaru Data Preservation Suite
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+// Filename       : DiscViewPane.axaml
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : GUI panel.
+//
+// ‐‐[ Description ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     Disc view pane: the view of a floppy disk as rings, its layers, caption and legend.
+//
+// ‐‐[ License ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     This program is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU General public License as
+//     published by the Free Software Foundation, either version 3 of the
+//     License, or (at your option) any later version.
+//
+//     This program is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU General public License for more details.
+//
+//     You should have received a copy of the GNU General public License
+//     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:panels="clr-namespace:Aaru.Gui.ViewModels.Panels"
+             xmlns:controls="clr-namespace:Aaru.Gui.Controls"
+             xmlns:loc="clr-namespace:Aaru.Gui.Localization"
+             mc:Ignorable="d"
+             d:DesignWidth="900"
+             d:DesignHeight="600"
+             x:Class="Aaru.Gui.Views.Panels.DiscViewPane"
+             x:DataType="panels:DiscViewPaneViewModel">
+    <Grid RowDefinitions="Auto,*,Auto,Auto"
+          RowSpacing="6">
+        <WrapPanel Grid.Row="0"
+                   Orientation="Horizontal">
+            <TextBlock Text="{x:Static loc:GUIDiscView.Title_Layers}"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       Margin="0,0,12,0" />
+            <CheckBox Content="{x:Static loc:GUIDiscView.Layer_Sector_status}"
+                      IsChecked="{Binding ShowSectorStatus, Mode=TwoWay}" />
+            <CheckBox Content="{x:Static loc:GUIDiscView.Layer_Field_structure}"
+                      IsChecked="{Binding ShowFieldStructure, Mode=TwoWay}" />
+            <CheckBox Content="{x:Static loc:GUIDiscView.Layer_Flux_density}"
+                      IsEnabled="{Binding HasDensity, Mode=OneWay}"
+                      IsChecked="{Binding ShowFluxDensity, Mode=TwoWay}" />
+            <CheckBox Content="{x:Static loc:GUIDiscView.Layer_Weak_areas}"
+                      IsChecked="{Binding ShowWeakAreas, Mode=TwoWay}" />
+            <CheckBox Content="{x:Static loc:GUIDiscView.Layer_Index_mark}"
+                      IsChecked="{Binding ShowIndexMark, Mode=TwoWay}" />
+            <Button Content="{x:Static loc:GUIDiscView.ButtonLabel_Reset_view}"
+                    Click="OnResetClick"
+                    Margin="12,0,0,0" />
+            <Button Content="{x:Static loc:GUIDiscView.ButtonLabel_Export_PNG}"
+                    Command="{Binding ExportPngCommand, Mode=OneWay}"
+                    Margin="6,0,0,0" />
+            <Button Content="{x:Static loc:GUIDiscView.ButtonLabel_Export_SVG}"
+                    Command="{Binding ExportSvgCommand, Mode=OneWay}"
+                    Margin="6,0,0,0" />
+        </WrapPanel>
+        <Grid Grid.Row="1"
+              MinHeight="200">
+            <controls:DiscViewControl x:Name="Disc"
+                                      View="{Binding View, Mode=OneWay}"
+                                      DensityView="{Binding DensityView, Mode=OneWay}"
+                                      TrackData="{Binding TrackData, Mode=OneWay}"
+                                      ShowSectorStatus="{Binding ShowSectorStatus, Mode=OneWay}"
+                                      ShowFieldStructure="{Binding ShowFieldStructure, Mode=OneWay}"
+                                      ShowFluxDensity="{Binding ShowFluxDensity, Mode=OneWay}"
+                                      ShowWeakAreas="{Binding ShowWeakAreas, Mode=OneWay}"
+                                      ShowIndexMark="{Binding ShowIndexMark, Mode=OneWay}" />
+            <StackPanel IsVisible="{Binding IsBuilding, Mode=OneWay}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="8">
+                <TextBlock Text="{x:Static loc:GUIDiscView.Status_Building}"
+                           HorizontalAlignment="Center" />
+                <ProgressBar IsIndeterminate="True"
+                             Width="240" />
+            </StackPanel>
+        </Grid>
+        <ItemsControl Grid.Row="2"
+                      ItemsSource="{Binding Captions, Mode=OneWay}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="1" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <TextBlock Text="{Binding}"
+                               TextAlignment="Center"
+                               HorizontalAlignment="Center" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <StackPanel Grid.Row="3"
+                    Spacing="4">
+            <ItemsControl ItemsSource="{Binding Legend, Mode=OneWay}"
+                          HorizontalAlignment="Center">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="panels:DiscViewLegendEntry">
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="4"
+                                    Margin="6,0">
+                            <Border Background="{Binding Brush, Mode=OneWay}"
+                                    Width="{Binding Wide, Mode=OneWay, Converter={x:Static controls:DiscViewLegendWidth.Instance}}"
+                                    Height="12"
+                                    CornerRadius="2" />
+                            <TextBlock Text="{Binding Name, Mode=OneWay}"
+                                       FontSize="12" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{x:Static loc:GUIDiscView.Hover_Hint}"
+                       Foreground="Gray"
+                       FontSize="11"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding ErrorText, Mode=OneWay}"
+                       IsVisible="{Binding !!ErrorText.Length, Mode=OneWay}"
+                       Foreground="OrangeRed"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</UserControl>

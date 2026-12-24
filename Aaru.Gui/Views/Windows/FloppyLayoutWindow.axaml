@@ -1,0 +1,127 @@
+<!--
+// /***************************************************************************
+// Aaru Data Preservation Suite
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+// Filename       : FloppyLayoutWindow.axaml
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : GUI window.
+//
+// ‐‐[ Description ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     Floppy layout window: the address mappings, skew tables and piece tables of a floppy image.
+//
+// ‐‐[ License ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     This program is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU General public License as
+//     published by the Free Software Foundation, either version 3 of the
+//     License, or (at your option) any later version.
+//
+//     This program is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU General public License for more details.
+//
+//     You should have received a copy of the GNU General public License
+//     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:loc="clr-namespace:Aaru.Gui.Localization"
+        xmlns:core="clr-namespace:Aaru.Localization;assembly=Aaru.Localization"
+        xmlns:image="clr-namespace:Aaru.Core.Image;assembly=Aaru.Core"
+        mc:Ignorable="d"
+        d:DesignWidth="900"
+        d:DesignHeight="600"
+        Width="900"
+        Height="600"
+        WindowStartupLocation="CenterOwner"
+        Title="{x:Static loc:GUIDiscView.Menu_Floppy_layout}"
+        x:DataType="image:FloppyLayoutTables"
+        x:Class="Aaru.Gui.Views.Windows.FloppyLayoutWindow">
+    <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="12"
+                    Spacing="8">
+            <TextBlock Text="{x:Static loc:GUIDiscView.Message_No_layout_tables}"
+                       IsVisible="{Binding IsEmpty, Mode=OneWay}" />
+            <TextBlock Text="{x:Static core:Core.Title_Floppy_address_mappings}"
+                       FontWeight="Bold"
+                       IsVisible="{Binding !!Mappings.Count, Mode=OneWay}" />
+            <DataGrid ItemsSource="{Binding Mappings, Mode=OneWay}"
+                      IsReadOnly="True"
+                      AutoGenerateColumns="False"
+                      IsVisible="{Binding !!Mappings.Count, Mode=OneWay}">
+                <DataGrid.Columns>
+                <DataGridTextColumn Header="{x:Static core:Core.Title_Region}"
+                                    Binding="{Binding Region, Mode=OneWay}" />
+                <DataGridTextColumn Header="{x:Static core:Core.Title_Cylinders}"
+                                    Binding="{Binding Cylinders, Mode=OneWay}" />
+                <DataGridTextColumn Header="{x:Static core:Core.Title_Heads}"
+                                    Binding="{Binding Heads, Mode=OneWay}" />
+                <DataGridTextColumn Header="{x:Static core:Core.Title_Sectors_per_track}"
+                                    Binding="{Binding SectorsPerTrack, Mode=OneWay}" />
+                <DataGridTextColumn Header="{x:Static core:Core.Title_First_sector_ID}"
+                                    Binding="{Binding FirstSectorId, Mode=OneWay}" />
+                <DataGridTextColumn Header="{x:Static core:Core.Title_Sector_size}"
+                                    Binding="{Binding SectorSize, Mode=OneWay}" />
+                <DataGridTextColumn Header="{x:Static core:Core.Title_First_address}"
+                                    Binding="{Binding FirstAddress, Mode=OneWay}" />
+                <DataGridTextColumn Header="{x:Static core:Core.Title_Skew_table}"
+                                    Binding="{Binding SkewTable, Mode=OneWay}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock Text="{x:Static core:Core.Title_Skew_table}"
+                       FontWeight="Bold"
+                       IsVisible="{Binding !!SkewTables.Count, Mode=OneWay}" />
+            <ItemsControl ItemsSource="{Binding SkewTables, Mode=OneWay}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <TextBlock Text="{Binding .}"
+                                   FontFamily="monospace"
+                                   TextWrapping="Wrap" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ItemsControl ItemsSource="{Binding PieceTables, Mode=OneWay}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="image:FloppyPieceTableRows">
+                        <StackPanel Spacing="4"
+                                    Margin="0,0,0,8">
+                            <TextBlock Text="{Binding Title, Mode=OneWay}"
+                                       FontWeight="Bold" />
+                            <DataGrid ItemsSource="{Binding Rows, Mode=OneWay}"
+                                      IsReadOnly="True"
+                                      AutoGenerateColumns="False">
+                                <DataGrid.Columns>
+                    <DataGridTextColumn Header="{x:Static core:Core.Title_Piece_kind}"
+                                            Binding="{Binding Kind, Mode=OneWay}" />
+                    <DataGridTextColumn Header="{x:Static core:Core.Title_Head}"
+                                            Binding="{Binding Head, Mode=OneWay}" />
+                    <DataGridTextColumn Header="{x:Static core:Core.Title_Sector_ID}"
+                                            Binding="{Binding SectorId, Mode=OneWay}" />
+                    <DataGridTextColumn Header="{x:Static core:Core.Title_Size_code}"
+                                            Binding="{Binding SizeCode, Mode=OneWay}" />
+                    <DataGridTextColumn Header="{x:Static core:Core.Title_Skip}"
+                                            Binding="{Binding Skip, Mode=OneWay}" />
+                    <DataGridTextColumn Header="{x:Static core:Core.Title_Positions}"
+                                            Binding="{Binding Positions, Mode=OneWay}" />
+                    <DataGridTextColumn Header="{x:Static core:Core.Title_Source}"
+                                            Binding="{Binding Source, Mode=OneWay}" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -51,6 +51,7 @@
  * An ASCII signature uniquely identifies this format.
  */
 
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -58,7 +59,7 @@ namespace Aaru.Images;
 
 /// <inheritdoc />
 /// <summary>Implements reading The Duplicator disk images</summary>
-public sealed partial class TheDuplicator : IMediaImage
+public sealed partial class TheDuplicator : IFloppyImage
 {
     const string MODULE_NAME = "TheDuplicator plugin";
     /// <summary>The cylinder map, after the image has been opened.</summary>
@@ -70,6 +71,8 @@ public sealed partial class TheDuplicator : IMediaImage
     IFilter _imageFilter;
     /// <summary>The image information.</summary>
     ImageInfo _imageInfo;
+    /// <summary>Physical layout of the floppy, after the image has been opened.</summary>
+    FloppyLayout _layout;
 
     public TheDuplicator() => _imageInfo = new ImageInfo
     {

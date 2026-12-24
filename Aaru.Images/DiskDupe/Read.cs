@@ -83,69 +83,50 @@ public sealed partial class DiskDupe
         _trackMap       = trackMap;
         _trackOffsets   = trackOffsets;
 
+        // Tracks the image omits were not imaged
+        _layout = new FloppyLayout();
+
+        _layout.AddLinearImage((ushort)_imageInfo.Cylinders,
+                               (byte)_imageInfo.Heads,
+                               (ushort)_imageInfo.SectorsPerTrack,
+                               1,
+                               _imageInfo.SectorSize,
+                               FloppyEncoding.Mfm,
+                               0,
+                               ReadLinearSector);
+
+        _layout.Complete();
+
         return ErrorNumber.NoError;
     }
 
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
+    /// <summary>Reads a sector as the image stores it</summary>
+    /// <param name="sectorAddress">Sector address</param>
+    /// <returns>The sector, <c>null</c> if its track was not imaged</returns>
+    byte[] ReadLinearSector(ulong sectorAddress)
     {
-        buffer       = null;
-        sectorStatus = SectorStatus.NotDumped;
-
-        if(negative) return ErrorNumber.NotSupported;
         var trackNum     = (int)(sectorAddress / _imageInfo.SectorsPerTrack);
         var sectorOffset = (int)(sectorAddress % _imageInfo.SectorsPerTrack);
 
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
+        if(trackNum >= _trackMap.Length || _trackMap[trackNum].present != 1) return null;
 
-        if(trackNum >= _trackMap.Length) return ErrorNumber.SectorNotFound;
+        var    buffer = new byte[_imageInfo.SectorSize];
+        Stream strm   = _ddiImageFilter.GetDataForkStream();
 
-        buffer = new byte[_imageInfo.SectorSize];
+        strm.Seek(_trackOffsets[trackNum] + sectorOffset * _imageInfo.SectorSize, SeekOrigin.Begin);
+        strm.EnsureRead(buffer, 0, (int)_imageInfo.SectorSize);
 
-        if(_trackMap[trackNum].present != 1)
-            Array.Clear(buffer, 0, (int)_imageInfo.SectorSize);
-        else
-        {
-            Stream strm = _ddiImageFilter.GetDataForkStream();
-
-            strm.Seek(_trackOffsets[trackNum] + sectorOffset * _imageInfo.SectorSize, SeekOrigin.Begin);
-
-            strm.EnsureRead(buffer, 0, (int)_imageInfo.SectorSize);
-        }
-
-        sectorStatus = SectorStatus.Dumped;
-
-        return ErrorNumber.NoError;
+        return buffer;
     }
 
+    /// <inheritdoc />
+    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
+        _layout.ReadSector(sectorAddress, negative, out buffer, out sectorStatus);
+
+    /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        var ms = new MemoryStream();
-        sectorStatus = new SectorStatus[length];
-
-        for(uint i = 0; i < length; i++)
-        {
-            ErrorNumber errno = ReadSector(sectorAddress + i, false, out byte[] sector, out SectorStatus status);
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            ms.Write(sector, 0, sector.Length);
-            sectorStatus[i] = status;
-        }
-
-        buffer = ms.ToArray();
-
-        return ErrorNumber.NoError;
-    }
+                                   out SectorStatus[] sectorStatus) =>
+        _layout.ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
 
 #endregion
 }

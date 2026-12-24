@@ -33,6 +33,8 @@ public sealed partial class AaruFormat
         ParentBlock                  = 0x544E5250,
         /// <summary>Block containing an array of hardware used to create the image</summary>
         DumpHardwareBlock            = 0x2A504D44,
+        /// <summary>Block containing the physical tracks each dump hardware entry read</summary>
+        DumpHardwareTracksBlock      = 0x54504D44,
         /// <summary>Block containing list of files for a tape image</summary>
         TapeFileBlock                = 0x454C4654,
         /// <summary>Block containing list of partitions for a tape image</summary>
@@ -253,6 +255,26 @@ public sealed partial class AaruFormat
         ///     &lt;remarks&gt;AARUF_ERROR_TWIN_INDEX_OUT_OF_RANGE&lt;/remarks&gt;
         /// </summary>
         TwinIndexOutOfRange    = -38,
+        /// <summary>
+        ///     The sector does not exist on a floppy track whose sectors are all listed.
+        ///     &lt;remarks&gt;AARUF_ERROR_SECTOR_NOT_FOUND&lt;/remarks&gt;
+        /// </summary>
+        SectorNotFound         = -39,
+        /// <summary>
+        ///     Floppy address mappings are invalid or can no longer be changed.
+        ///     &lt;remarks&gt;AARUF_ERROR_INVALID_FLOPPY_MAPPING&lt;/remarks&gt;
+        /// </summary>
+        InvalidFloppyMapping   = -40,
+        /// <summary>
+        ///     The image has no bitstreams, or none for the requested track.
+        ///     &lt;remarks&gt;AARUF_ERROR_BITSTREAM_NOT_FOUND&lt;/remarks&gt;
+        /// </summary>
+        BitstreamNotFound = -41,
+        /// <summary>
+        ///     A bitstream to write is inconsistent (lengths, offsets or order).
+        ///     &lt;remarks&gt;AARUF_ERROR_INVALID_BITSTREAM&lt;/remarks&gt;
+        /// </summary>
+        InvalidBitstream = -42,
     }
 
 #endregion

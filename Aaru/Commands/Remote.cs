@@ -92,9 +92,16 @@ sealed class RemoteCommand : Command<RemoteCommand.Settings>
 
             table.AddRow(UI.Server_maximum_protocol, $"[teal]{remote.ServerProtocolVersion}[/]");
 
+            string floppyBoards = remote.SupportsFloppyBoards
+                                      ? UI.Floppy_boards_supported
+                                      : UI.Floppy_boards_not_supported_needs_protocol_3;
+
+            table.AddRow(UI.Server_floppy_boards, Markup.Escape(floppyBoards));
+
             AaruLogging.Information($"{UI.Server_application}: {remote.ServerApplication} {remote.ServerVersion}");
             AaruLogging.Information($"{UI.Server_operating_system}: {remote.ServerOperatingSystem} {remote.ServerOperatingSystemVersion} ({remote.ServerArchitecture})");
             AaruLogging.Information($"{UI.Server_maximum_protocol}: {remote.ServerProtocolVersion}");
+            AaruLogging.Information($"{UI.Server_floppy_boards}: {floppyBoards}");
 
             AnsiConsole.Write(table);
             remote.Disconnect();

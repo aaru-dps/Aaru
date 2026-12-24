@@ -33,12 +33,14 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.Helpers;
+using Aaru.Images;
 using Aaru.Logging;
 
 namespace Aaru.Core;
@@ -56,6 +58,8 @@ public sealed partial class Sidecar
     readonly PluginRegister                          _plugins;
     volatile bool                                    _aborted;
     FileStream                                       _fs;
+    string                                           _imageName;
+    long                                             _imageSize;
     Metadata                                         _sidecar;
 
     /// <summary>Initializes a new instance of this class</summary>
@@ -98,41 +102,50 @@ public sealed partial class Sidecar
         // For fast debugging, skip checksum
         //goto skipImageChecksum;
 
+        // The files of the image: the one opened, or every stream file of a set of them, in order
+        IReadOnlyList<string> files = _image is KryoFlux { StreamFiles.Count: > 0 } kryoFlux
+                                          ? kryoFlux.StreamFiles
+                                          : [_imagePath];
+
+        _imageName = files.Count > 1 && _image is KryoFlux set ? set.SetName : Path.GetFileName(_imagePath);
+        _imageSize = files.Sum(static f => new FileInfo(f).Length);
+        _fs.Close();
+
         var  data     = new byte[1048576];
         long position = 0;
         UpdateStatus(Localization.Core.Hashing_image_file);
         InitProgress();
 
-        while(position < _fi.Length - 1048576)
+        foreach(string file in files)
         {
-            if(_aborted)
+            using FileStream fs   = new(file, FileMode.Open, FileAccess.Read);
+            long             left = fs.Length;
+
+            while(left > 0)
             {
-                UpdateStatus(Localization.Core.Operation_aborted_by_user);
+                if(_aborted)
+                {
+                    UpdateStatus(Localization.Core.Operation_aborted_by_user);
 
-                return _sidecar;
+                    return _sidecar;
+                }
+
+                int chunk = (int)Math.Min(left, data.Length);
+                fs.EnsureRead(data, 0, chunk);
+
+                UpdateProgress(Localization.Core.Hashing_image_file_byte_0_of_1, position, _imageSize);
+
+                _imgChkWorker.Update(chunk == data.Length ? data : data[..chunk]);
+
+                position += chunk;
+                left     -= chunk;
             }
-
-            _fs.EnsureRead(data, 0, 1048576);
-
-            UpdateProgress(Localization.Core.Hashing_image_file_byte_0_of_1, position, _fi.Length);
-
-            _imgChkWorker.Update(data);
-
-            position += 1048576;
         }
-
-        data = new byte[_fi.Length - position];
-        _fs.EnsureRead(data, 0, (int)(_fi.Length - position));
-
-        UpdateProgress(Localization.Core.Hashing_image_file_byte_0_of_1, position, _fi.Length);
-
-        _imgChkWorker.Update(data);
 
         // For fast debugging, skip checksum
         //skipImageChecksum:
 
         EndProgress();
-        _fs.Close();
 
         List<CommonTypes.AaruMetadata.Checksum> imgChecksums = _imgChkWorker.End();
 
@@ -169,12 +182,22 @@ public sealed partial class Sidecar
             case MetadataMediaType.BlockMedia:
                 if(_image is IMediaImage blockImage)
                     BlockMedia(blockImage, _filterId, _imagePath, _fi, _plugins, imgChecksums, _sidecar, _encoding);
+                else if(_image is IFluxImage or IBitstreamImage)
+                    SectorlessBlockMedia(_image, _imageName, (ulong)_imageSize, imgChecksums, _sidecar);
                 else
                 {
                     AaruLogging.Error(Localization.Core
                                                   .The_specified_image_says_it_contains_a_block_addressable_media_but_at_the_same_time_says_it_does_not_support_them);
 
                     AaruLogging.Error(Localization.Core.Please_open_an_issue_at_Github);
+                }
+
+                // The flux captures and bitstreams the image holds, whether or not it has sectors
+                if(_sidecar.BlockMedias is { Count: > 0 })
+                {
+                    if(_image is IFluxImage fluxImage) Fluxes(fluxImage, _sidecar.BlockMedias[0]);
+
+                    if(_image is IBitstreamImage bitstreamImage) Bitstreams(bitstreamImage, _sidecar.BlockMedias[0]);
                 }
 
                 break;

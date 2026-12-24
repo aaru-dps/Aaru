@@ -89,7 +89,8 @@ public sealed class PluginsViewModel : ViewModelBase
 
         foreach(IMediaImage mediaImage in PluginRegister.Singleton.MediaImages.Values)
         {
-            if(mediaImage is null or IBaseWritableImage) continue;
+            // Images that know the physical layout of floppies are listed apart
+            if(mediaImage is null or IBaseWritableImage or IFloppyImage) continue;
 
             Images.Add(new PluginModel
             {
@@ -155,7 +156,10 @@ public sealed class PluginsViewModel : ViewModelBase
         foreach(IBaseWritableImage writableImage in PluginRegister.Singleton.WritableImages.Values)
         {
             // Writable plugins that only write flux have their own section
-            if(writableImage is null || writableImage is IWritableFluxImage and not IWritableImage) continue;
+            if(writableImage is null                                    ||
+               writableImage is IWritableFluxImage and not IWritableImage ||
+               writableImage is IWritableFloppyImage)
+                continue;
 
             WritableImages.Add(new PluginModel
             {

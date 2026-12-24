@@ -910,6 +910,75 @@
     <data name="Disc_offset_is_0_bytes_1_samples" xml:space="preserve">
         <value>[slateblue1]L'offset du disque est de [lime]{0}[/] octets ([teal]{1}[/] échantillons)[/]</value>
     </data>
+    <data name="Disc_view_gap" xml:space="preserve">
+        <value>Intervalle</value>
+    </data>
+    <data name="Disc_view_address_field" xml:space="preserve">
+        <value>Champ d'adresse</value>
+    </data>
+    <data name="Disc_view_good" xml:space="preserve">
+        <value>Bon</value>
+    </data>
+    <data name="Disc_view_recovered" xml:space="preserve">
+        <value>Récupéré</value>
+    </data>
+    <data name="Disc_view_weak" xml:space="preserve">
+        <value>Faible</value>
+    </data>
+    <data name="Disc_view_bad" xml:space="preserve">
+        <value>Erroné</value>
+    </data>
+    <data name="Disc_view_not_found" xml:space="preserve">
+        <value>Introuvable</value>
+    </data>
+    <data name="Disc_view_unformatted" xml:space="preserve">
+        <value>Non formatée</value>
+    </data>
+    <data name="Disc_view_not_dumped" xml:space="preserve">
+        <value>Non extraite</value>
+    </data>
+    <data name="Disc_view_side_0" xml:space="preserve">
+        <value>Face {0}</value>
+    </data>
+    <data name="Disc_view_0_tracks_1_unformatted" xml:space="preserve">
+        <value>{0} pistes, {1} non formatées</value>
+    </data>
+    <data name="Disc_view_0_sectors_1_read_2_bad" xml:space="preserve">
+        <value>{0} secteurs : {1} lus, {2} erronés</value>
+    </data>
+    <data name="Disc_view_0_bytes" xml:space="preserve">
+        <value>{0} octets lus</value>
+    </data>
+    <data name="Disc_view_encoding_0" xml:space="preserve">
+        <value>Codage : {0}</value>
+    </data>
+    <data name="Disc_view_0_tracks_positions_not_known" xml:space="preserve">
+        <value>Positions des secteurs inconnues sur {0} pistes : répartis uniformément</value>
+    </data>
+    <data name="Disc_view_0_tracks_captured_1_unformatted" xml:space="preserve">
+        <value>{0} pistes capturées, {1} non formatées</value>
+    </data>
+    <data name="Disc_view_0_rpm" xml:space="preserve">
+        <value>{0} tr/min</value>
+    </data>
+    <data name="Disc_view_0_flux_transitions_per_revolution" xml:space="preserve">
+        <value>{0} transitions de flux par tour</value>
+    </data>
+    <data name="Disc_view_flux_density" xml:space="preserve">
+        <value>Densité de flux</value>
+    </data>
+    <data name="Disc_view_density_low" xml:space="preserve">
+        <value>faible</value>
+    </data>
+    <data name="Disc_view_density_high" xml:space="preserve">
+        <value>élevée</value>
+    </data>
+    <data name="Drawing_disc_view_into_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Dessin de la vue du disque dans [green]{0}[/]...[/]</value>
+    </data>
+    <data name="Disc_view_WithMarkup" xml:space="preserve">
+        <value>[bold][blue]Vue du disque :[/][/]</value>
+    </data>
     <data name="Dumping_CD_i_Ready_requires_the_output_image_format_to_support_long_sectors" xml:space="preserve">
         <value>[red]Le dump de [green]CD-i Ready[/] nécessite que le format d'image de sortie prenne en charge les secteurs longs.[/]</value>
     </data>
@@ -3099,35 +3168,23 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     <data name="Mounting_0" xml:space="preserve">
         <value>[slateblue1]Montage de [fuchsia]{0}[/][/]</value>
     </data>
+    <data name="Hashing_flux_captures" xml:space="preserve">
+        <value>[slateblue1]Calcul du hachage des captures de flux...[/]</value>
+    </data>
+    <data name="Hashing_flux_capture_0_of_1" xml:space="preserve">
+        <value>[slateblue1]Calcul du hachage de la capture de flux [lime]{0}[/] de [green]{1}[/][/]</value>
+    </data>
+    <data name="Hashing_bitstreams" xml:space="preserve">
+        <value>[slateblue1]Calcul du hachage des trains de bits...[/]</value>
+    </data>
+    <data name="Hashing_bitstream_0_of_1" xml:space="preserve">
+        <value>[slateblue1]Calcul du hachage du train de bits [lime]{0}[/] de [green]{1}[/][/]</value>
+    </data>
     <data name="Saving_metadata" xml:space="preserve">
         <value>[slateblue1]Enregistrement des métadonnées...[/]</value>
     </data>
-    <data name="Hashing_SuperCardPro_image" xml:space="preserve">
-    <value>Calcul du hachage de l'image SuperCardPro...</value>
-  </data>
-    <data name="SCP_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>L'image SuperCardPro ne contient pas le même nombre de pistes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
-  </data>
-    <data name="SCP_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>L'image SuperCardPro ne contient pas le même nombre de têtes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
-  </data>
-    <data name="Hashing_KryoFlux_images" xml:space="preserve">
-    <value>Calcul du hachage des images KryoFlux...</value>
-  </data>
     <data name="KryoFlux_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
     <value>L'image KryoFlux ne contient pas le même nombre de pistes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
-  </data>
-    <data name="KryoFlux_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>L'image KryoFlux ne contient pas le même nombre de têtes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
-  </data>
-    <data name="Hashing_DiscFerret_image" xml:space="preserve">
-    <value>Calcul du hachage de l'image DiscFerret...</value>
-  </data>
-    <data name="DiscFerret_image_do_not_same_number_tracks_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>L'image DiscFerret ne contient pas le même nombre de pistes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
-  </data>
-    <data name="DiscFerret_image_do_not_same_number_heads_0_disk_image_1_ignoring" xml:space="preserve">
-    <value>L'image DiscFerret ne contient pas le même nombre de têtes ({0}) que l'image disque ({1}), elle sera ignorée...</value>
   </data>
     <data name="Cannot_stat_0" xml:space="preserve">
     <value>Impossible d'obtenir les informations sur {0}</value>
@@ -3946,5 +4003,419 @@ Il n'a aucun sens de le faire, et cela exercerait trop de contrainte sur la band
     </data>
     <data name="Not_enough_free_space_0_needed_1_available_continuing" xml:space="preserve">
         <value>[olive]Espace disque libre insuffisant pour copier ce support : jusqu'à [italic]{0}[/] peuvent être nécessaires mais seulement [italic]{1}[/] sont disponibles, continuation...[/]</value>
+    </data>
+    <data name="Title_Floppy_address_mappings" xml:space="preserve">
+        <value>Correspondances d'adresses de la disquette</value>
+    </data>
+    <data name="Title_Region" xml:space="preserve">
+        <value>Région</value>
+    </data>
+    <data name="Title_Cylinders" xml:space="preserve">
+        <value>Cylindres</value>
+    </data>
+    <data name="Title_Heads" xml:space="preserve">
+        <value>Têtes</value>
+    </data>
+    <data name="Title_Sectors_per_track" xml:space="preserve">
+        <value>Secteurs par piste</value>
+    </data>
+    <data name="Title_First_sector_ID" xml:space="preserve">
+        <value>ID du premier secteur</value>
+    </data>
+    <data name="Title_Sector_size" xml:space="preserve">
+        <value>Taille de secteur</value>
+    </data>
+    <data name="Title_First_address" xml:space="preserve">
+        <value>Première adresse</value>
+    </data>
+    <data name="Floppy_region_User" xml:space="preserve">
+        <value>Utilisateur</value>
+    </data>
+    <data name="Floppy_region_Overflow" xml:space="preserve">
+        <value>Débordement</value>
+    </data>
+    <data name="Floppy_image_has_0_tracks_1_unformatted" xml:space="preserve">
+        <value>[bold][blue]L'image a [teal]{0}[/] pistes physiques, dont [teal]{1}[/] non formatées.[/][/]</value>
+    </data>
+    <data name="Floppy_track_encodings_0" xml:space="preserve">
+        <value>[bold][blue]Codages des pistes :[/][/] {0}</value>
+    </data>
+    <data name="Floppy_image_has_0_overflow_sectors" xml:space="preserve">
+        <value>[bold][blue]L'image a [teal]{0}[/] secteurs dans la zone de débordement.[/][/]</value>
+    </data>
+    <data name="Title_Skew_table" xml:space="preserve">
+        <value>Décalage</value>
+    </data>
+    <data name="Floppy_skew_table_0_1" xml:space="preserve">
+        <value>[bold][blue]Table de décalage {0} :[/][/] {1}</value>
+    </data>
+    <data name="Floppy_mapping_pieces_0" xml:space="preserve">
+        <value>pièces {0}</value>
+    </data>
+    <data name="Floppy_mapping_stream_0_1" xml:space="preserve">
+        <value>flux {0}, {1} octets/piste</value>
+    </data>
+    <data name="Title_Floppy_piece_table_0" xml:space="preserve">
+        <value>Table de pièces {0}</value>
+    </data>
+    <data name="Title_Piece_kind" xml:space="preserve">
+        <value>Type</value>
+    </data>
+    <data name="Title_Head" xml:space="preserve">
+        <value>Tête</value>
+    </data>
+    <data name="Title_Sector_ID" xml:space="preserve">
+        <value>ID de secteur</value>
+    </data>
+    <data name="Title_Size_code" xml:space="preserve">
+        <value>Code de taille</value>
+    </data>
+    <data name="Title_Skip" xml:space="preserve">
+        <value>Ignorés</value>
+    </data>
+    <data name="Title_Positions" xml:space="preserve">
+        <value>Positions</value>
+    </data>
+    <data name="Title_Source" xml:space="preserve">
+        <value>Source</value>
+    </data>
+    <data name="Floppy_piece_kind_Sector" xml:space="preserve">
+        <value>Secteur</value>
+    </data>
+    <data name="Floppy_piece_kind_Alias" xml:space="preserve">
+        <value>Alias</value>
+    </data>
+    <data name="Floppy_mapping_any_id_cylinder" xml:space="preserve">
+        <value>tout cylindre d'ID</value>
+    </data>
+    <data name="Floppy_mapping_any_id_head" xml:space="preserve">
+        <value>toute tête d'ID</value>
+    </data>
+    <data name="Floppy_mapping_double_step" xml:space="preserve">
+        <value>double pas</value>
+    </data>
+    <data name="Floppy_mapping_id_cylinder_from_one" xml:space="preserve">
+        <value>cylindre d'ID à partir de 1</value>
+    </data>
+    <data name="Floppy_mapping_id_cylinder_is_track" xml:space="preserve">
+        <value>le cylindre d'ID est le numéro de piste</value>
+    </data>
+    <data name="Floppy_mapping_no_id_fields" xml:space="preserve">
+        <value>sans champs d'ID</value>
+    </data>
+    <data name="Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads" xml:space="preserve">
+        <value>[bold][blue]L'image a [teal]{0}[/] flux de bits, des pistes [teal]{1}[/] à [teal]{2}[/] sur [teal]{3}[/] têtes.[/][/]</value>
+    </data>
+    <data name="Bitstream_encodings_0" xml:space="preserve">
+        <value>[bold][blue]Codages des flux de bits :[/][/] {0}</value>
+    </data>
+    <data name="Bitstream_cell_times_0" xml:space="preserve">
+        <value>[bold][blue]Durées de cellule :[/][/] {0}</value>
+    </data>
+    <data name="Bitstream_cell_time_unknown" xml:space="preserve">
+        <value>inconnue</value>
+    </data>
+    <data name="_0_microseconds" xml:space="preserve">
+        <value>{0:0.###} µs</value>
+    </data>
+    <data name="Bitstreams_built_as_0" xml:space="preserve">
+        <value>[bold][blue]Construits comme :[/][/] {0}</value>
+    </data>
+    <data name="Bitstream_lengths_0_to_1_cells" xml:space="preserve">
+        <value>[bold][blue]Longueurs :[/][/] de [teal]{0}[/] à [teal]{1}[/] cellules</value>
+    </data>
+    <data name="Bitstreams_with_0" xml:space="preserve">
+        <value>[bold][blue]Flux de bits avec :[/][/] {0}</value>
+    </data>
+    <data name="Bitstream_feature_weak_masks" xml:space="preserve">
+        <value>bits faibles</value>
+    </data>
+    <data name="Bitstream_feature_cell_times" xml:space="preserve">
+        <value>durées de cellule variables</value>
+    </data>
+    <data name="Bitstream_feature_sources" xml:space="preserve">
+        <value>sources de flux</value>
+    </data>
+    <data name="Bitstream_feature_sub_tracks" xml:space="preserve">
+        <value>demi-pistes ou quarts de piste</value>
+    </data>
+    <data name="Bitstream_feature_sector_holes" xml:space="preserve">
+        <value>trous de secteur</value>
+    </data>
+    <data name="Bitstream_feature_no_index" xml:space="preserve">
+        <value>sans index</value>
+    </data>
+    <data name="Reading_track_0_of_head_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Lecture de la piste [teal]{0}[/] de la tête [teal]{1}[/][/]</value>
+    </data>
+    <data name="Floppy_revolution_0_of_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Tour [teal]{0}[/] sur [teal]{1}[/][/]</value>
+    </data>
+    <data name="Floppy_retry_0_of_1_revolution_2_of_3_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Nouvel essai [teal]{0}[/] sur [teal]{1}[/] au plus, tour [teal]{2}[/] sur [teal]{3}[/][/]</value>
+    </data>
+    <data name="No_drive_answers_as_drive_0_WithMarkup" xml:space="preserve">
+        <value>[red]Aucun lecteur ne répond comme lecteur [teal]{0}[/] : aucun n'a trouvé la piste 0.[/]</value>
+    </data>
+    <data name="No_index_on_track_0_of_head_1_no_disk_WithMarkup" xml:space="preserve">
+        <value>[red]Aucune impulsion d'index sur la piste [teal]{0}[/] de la tête [teal]{1}[/] : y a-t-il un disque dans le lecteur ?[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_overflowed_2_tries_WithMarkup" xml:space="preserve">
+        <value>[red]La piste [teal]{0}[/] de la tête [teal]{1}[/] n'a pas pu être lue en [teal]{2}[/] essais : l'ordinateur n'a pas reçu le flux aussi vite qu'il arrivait. Branchez la carte sur un autre port USB.[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_overflowed_2_tries_packing_off_WithMarkup" xml:space="preserve">
+        <value>[red]La piste [teal]{0}[/] de la tête [teal]{1}[/] n'a pas pu être lue en [teal]{2}[/] essais : le flux arrive plus vite que la carte ne peut l'envoyer non compacté, et le codage compacté a été désactivé. Copiez-la avec [aqua]--packed auto[/].[/]</value>
+    </data>
+    <data name="Error_0_writing_flux_of_track_1_of_head_2_WithMarkup" xml:space="preserve">
+        <value>[red]Erreur [orange3]{0}[/] lors de l'écriture du flux de la piste [teal]{1}[/] de la tête [teal]{2}[/].[/]</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_WithMarkup" xml:space="preserve">
+        <value>[red]Erreur [orange3]{0}[/] lors de la lecture de la piste [teal]{1}[/] de la tête [teal]{2}[/].[/]</value>
+    </data>
+    <data name="Error_0_reading_track_1_of_head_2_reading_again_WithMarkup" xml:space="preserve">
+        <value>[olive]Erreur [orange3]{0}[/] lors de la lecture de la piste [teal]{1}[/] de la tête [teal]{2}[/] : la carte a été rétablie et la piste est relue.[/]</value>
+    </data>
+    <data name="Floppy_retrying_0_tracks_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Nouvelle lecture de [teal]{0}[/] pistes qui n'ont pas pu être lues...[/]</value>
+    </data>
+    <data name="Disk_is_write_protected_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Le disque est protégé en écriture.[/]</value>
+    </data>
+    <data name="Disk_not_write_protected_consider_protecting_it_WithMarkup" xml:space="preserve">
+        <value>[olive]Le disque n'est pas protégé en écriture : pensez à le protéger. Aaru n'y écrit jamais, mais d'autres logiciels et le lecteur le pourraient.[/]</value>
+    </data>
+    <data name="Disk_rotates_at_0_rpm_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Le disque tourne à [aqua]{0:F1}[/] tr/min.[/]</value>
+    </data>
+    <data name="Disk_is_hard_sectored_0_sectors_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Disquette à secteurs matériels, [aqua]{0}[/] secteurs par piste.[/]</value>
+    </data>
+    <data name="Drive_speed_0_rpm_1_slower_than_2_WithMarkup" xml:space="preserve">
+        <value>[olive]Vitesse du lecteur : [teal]{0:F1}[/] tr/min, [teal]{1:F1}[/] % plus lent que la norme de [teal]{2}[/] tr/min. Les copies resteront utilisables, car le flux est horodaté, mais un lecteur lent peut échouer sur des disques limites. Vérifiez la courroie du lecteur ou son réglage de vitesse.[/]</value>
+    </data>
+    <data name="Drive_speed_0_rpm_1_faster_than_2_WithMarkup" xml:space="preserve">
+        <value>[olive]Vitesse du lecteur : [teal]{0:F1}[/] tr/min, [teal]{1:F1}[/] % plus rapide que la norme de [teal]{2}[/] tr/min. Les copies resteront utilisables, car le flux est horodaté, mais un lecteur rapide peut échouer sur des disques limites. Vérifiez son réglage de vitesse.[/]</value>
+    </data>
+    <data name="Density_low" xml:space="preserve">
+        <value>bas</value>
+    </data>
+    <data name="Density_high" xml:space="preserve">
+        <value>haut</value>
+    </data>
+    <data name="Density_line_kept_low_drive_ignores_it_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : laissée basse, le lecteur lit de la même façon dans les deux cas.[/]</value>
+    </data>
+    <data name="Density_line_0_disk_decodes_better_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : [green]{0}[/], où le disque se lit mieux.[/]</value>
+    </data>
+    <data name="Density_line_0_as_asked_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : [green]{0}[/], comme demandé.[/]</value>
+    </data>
+    <data name="Density_line_0_as_when_dump_started_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : [green]{0}[/], comme au début de la copie.[/]</value>
+    </data>
+    <data name="Dumping_one_side_as_when_dump_started_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Copie d'une seule face, comme au début de la copie.[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_reads_worse_density_probed_again_WithMarkup" xml:space="preserve">
+        <value>[olive]La piste [teal]{0}[/] de la tête [teal]{1}[/] se lit moins bien que les précédentes : la ligne de densité y est sondée à nouveau.[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_missed_index_pulses_2_revolutions_estimated_WithMarkup" xml:space="preserve">
+        <value>[olive]Piste [teal]{0}[/] de la tête [teal]{1}[/] : la capture a manqué des impulsions d'index ; [teal]{2}[/] révolutions ont été placées par estimation.[/]</value>
+    </data>
+    <data name="Density_line_now_0_track_read_again_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : désormais [green]{0}[/], où la piste se lit mieux ; elle est relue.[/]</value>
+    </data>
+    <data name="Density_line_stays_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : reste [green]{0}[/] ; l'autre niveau ne lit pas mieux.[/]</value>
+    </data>
+    <data name="Floppy_head_may_be_clogging_WithMarkup" xml:space="preserve">
+        <value>[red]Des pistes qui se lisaient bien recommencent à échouer, à la piste [teal]{0}[/] de la tête [teal]{1}[/]. La tête du lecteur s'encrasse peut-être avec l'oxyde perdu par le disque, et une tête encrassée peut endommager le disque de façon irréparable.[/]</value>
+    </data>
+    <data name="Floppy_stop_to_clean_head_Q" xml:space="preserve">
+        <value>Arrêter la copie pour nettoyer la tête ? Elle peut être reprise ensuite.</value>
+    </data>
+    <data name="Floppy_dump_stopped_to_clean_head_WithMarkup" xml:space="preserve">
+        <value>[olive]Copie arrêtée : nettoyez la tête du lecteur, puis reprenez la copie.[/]</value>
+    </data>
+    <data name="Floppy_head_clogging_nobody_to_ask_WithMarkup" xml:space="preserve">
+        <value>[olive]Personne ne peut être interrogé ici : la copie s'arrête, à reprendre une fois la tête nettoyée. Une copie forcée continue.[/]</value>
+    </data>
+    <data name="Disk_read_on_every_other_track_as_asked_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Une piste sur deux est lue, comme demandé, comme pour un disque de [teal]40[/] pistes dans un lecteur de [teal]80[/] : celles du milieu ne sont pas copiées.[/]</value>
+    </data>
+    <data name="Flux_sent_packed_as_asked_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Le flux est envoyé compacté, comme demandé, [teal]{0}[/] bits par transition à partir de [teal]{1}[/] ticks.[/]</value>
+    </data>
+    <data name="Packed_flux_not_set_WithMarkup" xml:space="preserve">
+        <value>[red]La carte n'a pas accepté le codage compacté demandé.[/]</value>
+    </data>
+    <data name="Density_line_0_drive_turns_media_at_1_rpm_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : [green]{0}[/], où le lecteur fait tourner ce disque à sa propre vitesse, [aqua]{1:F0}[/] tr/min.[/]</value>
+    </data>
+    <data name="Density_line_0_signal_cleaner_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Ligne de densité : [green]{0}[/], où le signal est plus propre.[/]</value>
+    </data>
+    <data name="Recorded_in_0_at_1_kbps_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Enregistré en [green]{0}[/] à [lime]{1:F0}[/] kbit/s.[/]</value>
+    </data>
+    <data name="Recorded_on_both_sides_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Enregistré sur les deux faces.[/]</value>
+    </data>
+    <data name="Second_side_holds_nothing_dumping_one_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]La seconde face ne contient rien d'enregistré : copie d'une seule face.[/]</value>
+    </data>
+    <data name="Disk_recorded_on_every_other_track_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Le disque a été enregistré une piste sur deux, comme un disque de [teal]40[/] pistes dans un lecteur de [teal]80[/] : seules ces pistes sont copiées, car rien n'a pu être écrit entre elles.[/]</value>
+    </data>
+    <data name="Floppy_head_stops_at_track_0_WithMarkup" xml:space="preserve">
+        <value>[olive]La tête du lecteur ne va pas au-delà de la piste [teal]{0}[/] : les pistes suivantes se lisent pareil, comme après la dernière piste d'un lecteur de [teal]40[/] pistes. La copie s'arrête là.[/]</value>
+    </data>
+    <data name="Floppy_80_track_disk_in_40_track_drive_WithMarkup" xml:space="preserve">
+        <value>[red]Chaque piste du lecteur lit une piste sur deux du disque : un disque de [teal]80[/] pistes dans un lecteur de [teal]40[/], qui ne peut pas lire les pistes du milieu. Copiez-le dans un lecteur de [teal]80[/] pistes.[/]</value>
+    </data>
+    <data name="Tracks_past_0_hold_sectors_dumped_up_to_1_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Les pistes au-delà de la [teal]{0}[/] contiennent des secteurs : copiées jusqu'à la piste [teal]{1}[/].[/]</value>
+    </data>
+    <data name="Flux_too_dense_sent_packed_0_bits_from_1_ticks_WithMarkup" xml:space="preserve">
+        <value>[olive]Le flux arrive plus vite que la carte ne peut l'envoyer : il est désormais envoyé compacté, [teal]{0}[/] bits par transition à partir de [teal]{1}[/] ticks.[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_transitions_too_close_WithMarkup" xml:space="preserve">
+        <value>[olive]La piste [teal]{0}[/] de la tête [teal]{1}[/] n'est pas formatée : ses transitions sont plus rapprochées que la carte ne peut les distinguer, comme dans du bruit. Rien n'en est conservé.[/]</value>
+    </data>
+    <data name="Floppy_track_0_of_head_1_WithMarkup" xml:space="preserve">
+        <value>Piste [teal]{0}[/] de la tête [teal]{1}[/]</value>
+    </data>
+    <data name="Floppy_encoding_0_density_1_WithMarkup" xml:space="preserve">
+        <value>[fuchsia]{0}[/] {1}</value>
+    </data>
+    <data name="Floppy_encoding_0_WithMarkup" xml:space="preserve">
+        <value>[fuchsia]{0}[/]</value>
+    </data>
+    <data name="Floppy_density_single" xml:space="preserve">
+        <value>simple densité</value>
+    </data>
+    <data name="Floppy_density_double" xml:space="preserve">
+        <value>double densité</value>
+    </data>
+    <data name="Floppy_density_high" xml:space="preserve">
+        <value>haute densité</value>
+    </data>
+    <data name="Floppy_density_extra" xml:space="preserve">
+        <value>densité extra</value>
+    </data>
+    <data name="Floppy_0_of_1_sectors_OK_WithMarkup" xml:space="preserve">
+        <value>[lime]{0}[/] secteurs sur [lime]{1}[/] [green]corrects[/]</value>
+    </data>
+    <data name="Floppy_0_of_1_sectors_OK_not_all_WithMarkup" xml:space="preserve">
+        <value>[lime]{0}[/] secteurs sur [lime]{1}[/] [red]corrects[/]</value>
+    </data>
+    <data name="Floppy_0_weak_WithMarkup" xml:space="preserve">
+        <value>[olive][lime]{0}[/] faibles[/]</value>
+    </data>
+    <data name="Floppy_0_longer_than_track_WithMarkup" xml:space="preserve">
+        <value>[lime]{0}[/] plus longs que la piste</value>
+    </data>
+    <data name="Floppy_0_unreadable_after_1_reads_sectors_2_WithMarkup" xml:space="preserve">
+        <value>[red]{0} illisibles après {1} lectures (secteurs {2}), flux conservé[/]</value>
+    </data>
+    <data name="Floppy_no_data_unformatted_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Aucune donnée (non formatée)[/]</value>
+    </data>
+    <data name="Floppy_unknown_encoding_WithMarkup" xml:space="preserve">
+        <value>[olive]Enregistrée dans un codage qu'Aaru ne sait pas encore décoder, flux conservé[/]</value>
+    </data>
+    <data name="Floppy_nonstandard_rate_0_expected_1_WithMarkup" xml:space="preserve">
+        <value>[olive]débit non standard (≈{0} kbit/s, {1} attendu), protection contre la copie possible[/]</value>
+    </data>
+    <data name="Floppy_0_rpm_WithMarkup" xml:space="preserve">
+        <value>[aqua]{0}[/] tr/min</value>
+    </data>
+    <data name="Floppy_0_flux_transitions_rev_WithMarkup" xml:space="preserve">
+        <value>[violet]{0}[/] transitions de flux/tour</value>
+    </data>
+    <data name="Floppy_0_1_flux_transitions_rev_unstable_WithMarkup" xml:space="preserve">
+        <value>[olive][violet]{0}[/]–[violet]{1}[/] transitions de flux/tour (instable d'un tour à l'autre)[/]</value>
+    </data>
+    <data name="Floppy_0_tracks_dumped_1_unformatted_2_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1][teal]{0}[/] pistes copiées, dont [teal]{1}[/] non formatées ; [teal]{2}[/] n'ont pas pu être lues.[/]</value>
+    </data>
+    <data name="Floppy_sectors_0_of_1_read_2_weak_3_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Secteurs : [lime]{0}[/] sur [lime]{1}[/] lus correctement, [lime]{2}[/] faibles, [lime]{3}[/] non lus.[/]</value>
+    </data>
+    <data name="Decoded_in_0_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Décodé en [aqua]{0}[/].[/]</value>
+    </data>
+    <data name="Took_0_1_probing_2_dumping_3_closing_4_decoding_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Durée totale de [aqua]{0}[/] ([aqua]{1}[/] d'analyse, [aqua]{2}[/] de copie, [aqua]{3}[/] de fermeture, [aqua]{4}[/] de décodage, en grande partie pendant la copie).[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_2_sectors_not_read_reading_again_3_WithMarkup" xml:space="preserve">
+        <value>[olive]Piste [teal]{0}[/] de la tête [teal]{1}[/] : [teal]{2}[/] secteurs non lus, nouvelle lecture (essai [teal]{3}[/]).[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_read_after_2_more_reads_WithMarkup" xml:space="preserve">
+        <value>[green]Piste [teal]{0}[/] de la tête [teal]{1}[/] : tous les secteurs lus après [teal]{2}[/] lectures de plus.[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_2_sectors_still_not_read_after_3_more_reads_WithMarkup" xml:space="preserve">
+        <value>[olive]Piste [teal]{0}[/] de la tête [teal]{1}[/] : [teal]{2}[/] secteurs toujours non lus après [teal]{3}[/] lectures de plus ; toutes les lectures sont conservées.[/]</value>
+    </data>
+    <data name="Second_side_not_read_cleanly_dumping_both_WithMarkup" xml:space="preserve">
+        <value>[olive]La seconde face n'a pas pu être lue proprement, comme une face vierge ou endommagée : les deux faces sont copiées.[/]</value>
+    </data>
+    <data name="Drive_not_described_consider_describing_it_WithMarkup" xml:space="preserve">
+        <value>[olive]Le lecteur de disquettes ne peut pas dire ce qu'il est : pensez à indiquer son fabricant, son modèle, son numéro de série et son type, pour que la copie enregistre quel lecteur l'a lue.[/]</value>
+    </data>
+    <data name="Title_Dump_hardware_tracks" xml:space="preserve">
+        <value>Pistes lues par le matériel de copie</value>
+    </data>
+    <data name="Title_Drive_type" xml:space="preserve">
+        <value>Type de lecteur</value>
+    </data>
+    <data name="Title_Subtracks" xml:space="preserve">
+        <value>Sous-pistes</value>
+    </data>
+    <data name="Floppy_decoding_flux_dumped_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Décodage du flux copié, dans la même image...[/]</value>
+    </data>
+    <data name="Floppy_decoded_into_image_WithMarkup" xml:space="preserve">
+        <value>[green]Le flux a été décodé : l'image le contient avec ce qui a été décodé.[/]</value>
+    </data>
+    <data name="Floppy_not_decoded_flux_kept_WithMarkup" xml:space="preserve">
+        <value>[red]Le flux n'a pas pu être décodé. L'image conserve le flux copié, et [aqua]image decode[/] peut réessayer.[/]</value>
+    </data>
+    <data name="Floppy_resume_packing_not_set_WithMarkup" xml:space="preserve">
+        <value>[red]La carte n'a pas accepté l'encodage de flux compacté avec lequel la copie a été lue : pas de reprise.[/]</value>
+    </data>
+    <data name="Floppy_resuming_at_track_0_of_head_1_2_dumped_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Reprise à la piste [teal]{0}[/] de la tête [teal]{1}[/] : [teal]{2}[/] pistes sont déjà copiées, lues comme avant.[/]</value>
+    </data>
+    <data name="Floppy_resume_rotates_at_0_was_1_WithMarkup" xml:space="preserve">
+        <value>[olive]Le disque tourne à [teal]{0:F1}[/] tr/min, et tournait à [teal]{1:F1}[/] tr/min au début de la copie : est-ce le même disque, dans le même lecteur ?[/]</value>
+    </data>
+    <data name="Floppy_resume_copying_flux_forward_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Copie à nouveau dans l'image du flux déjà copié...[/]</value>
+    </data>
+    <data name="Floppy_resume_cannot_read_0_WithMarkup" xml:space="preserve">
+        <value>[red]L'image partielle [green]{0}[/] n'a pas pu être lue : elle est conservée, et la copie ne continue pas.[/]</value>
+    </data>
+    <data name="Floppy_resume_partial_image_kept_at_0_WithMarkup" xml:space="preserve">
+        <value>[red]L'image n'a pas été fermée proprement : la copie précédente est conservée dans [green]{0}[/].[/]</value>
+    </data>
+    <data name="Floppy_retrying_0_tracks_not_read_before_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Nouvel essai de [teal]{0}[/] pistes qui n'avaient pas pu être lues...[/]</value>
+    </data>
+    <data name="Floppy_resume_0_in_the_way_WithMarkup" xml:space="preserve">
+        <value>[red]Pas de reprise : [green]{0}[/] gêne.[/]</value>
+    </data>
+    <data name="Device_has_no_packed_flux_encoding_WithMarkup" xml:space="preserve">
+        <value>[red]L'encodage compacté a été demandé ([aqua]--packed on[/]), mais ce périphérique ne prend pas en charge l'encodage compacté. Faites le dump avec [aqua]--packed auto[/] ou [aqua]--packed off[/].[/]</value>
+    </data>
+    <data name="Floppy_resume_packed_no_packed_encoding_WithMarkup" xml:space="preserve">
+        <value>[red]Le dump a été lu avec l'encodage compacté, mais ce périphérique ne prend pas en charge l'encodage compacté : pas de reprise. Reprenez-le avec la carte avec laquelle il a été commencé.[/]</value>
+    </data>
+    <data name="Track_0_of_head_1_overflowed_2_tries_no_packing_WithMarkup" xml:space="preserve">
+        <value>[red]La piste [teal]{0}[/] de la tête [teal]{1}[/] n'a pas pu être lue en [teal]{2}[/] essais : la carte ne peut pas envoyer le flux à l'ordinateur aussi vite qu'il arrive, et ce périphérique n'a pas d'encodage compacté pour l'envoyer en moins d'octets. Branchez la carte sur un autre port USB, sans concentrateur, puis réessayez.[/]</value>
+    </data>
+    <data name="Floppy_sectors_0_of_1_read_2_longer_3_weak_4_not_read_WithMarkup" xml:space="preserve">
+        <value>[slateblue1]Secteurs : [lime]{0}[/] sur [lime]{1}[/] lus correctement, [lime]{2}[/] plus longs que leur piste, [lime]{3}[/] faibles, [lime]{4}[/] non lus.[/]</value>
     </data>
 </root>

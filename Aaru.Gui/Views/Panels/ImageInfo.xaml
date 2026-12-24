@@ -38,6 +38,7 @@
              xmlns:panels="clr-namespace:Aaru.Gui.ViewModels.Panels"
              xmlns:localization="clr-namespace:Aaru.Localization;assembly=Aaru.Localization"
              xmlns:controls="clr-namespace:Aaru.Gui.Controls"
+             xmlns:guilocalization="clr-namespace:Aaru.Gui.Localization"
              xmlns:ic="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
              mc:Ignorable="d"
              d:DesignWidth="800"
@@ -826,6 +827,16 @@
                             Spacing="4">
                     <ic:FluentIcon Icon="CalculatorArrowClockwise" />
                     <TextBlock Text="{x:Static localization:UI.ButtonLabel_Calculate_entropy}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button Command="{Binding DiscViewCommand, Mode=OneWay}"
+                    IsVisible="{Binding HasDiscView, Mode=OneWay}"
+                    Margin="4">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="4">
+                    <ic:FluentIcon Icon="Circle" />
+                    <TextBlock Text="{x:Static guilocalization:GUIDiscView.Title_Disc_view}"
                                VerticalAlignment="Center" />
                 </StackPanel>
             </Button>

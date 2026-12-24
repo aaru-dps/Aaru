@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -41,6 +41,7 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 using Aaru.CommonTypes.Structs.Devices.SCSI;
+using Aaru.Core.Graphics;
 using Aaru.Decoders.ATA;
 using Aaru.Decoders.Bluray;
 using Aaru.Decoders.CD;
@@ -100,10 +101,12 @@ public static class ImageInfo
 
         AaruLogging.WriteLine(Localization.Core.Image_without_headers_is_0_bytes_long, imageFormat.Info.ImageSize);
 
-        AaruLogging.WriteLine(Localization.Core.Contains_a_media_of_0_sectors_with_a_maximum_sector_size_of_1_bytes_etc,
-                              imageFormat.Info.Sectors,
-                              imageFormat.Info.SectorSize,
-                              ByteSize.FromBytes(imageFormat.Info.Sectors * imageFormat.Info.SectorSize).Humanize());
+        // Images of flux captures or bitstreams only have no sectors to tell about
+        if(imageFormat.Info.Sectors > 0 || imageFormat is not (IFluxImage or IBitstreamImage))
+            AaruLogging.WriteLine(Localization.Core.Contains_a_media_of_0_sectors_with_a_maximum_sector_size_of_1_bytes_etc,
+                                  imageFormat.Info.Sectors,
+                                  imageFormat.Info.SectorSize,
+                                  ByteSize.FromBytes(imageFormat.Info.Sectors * imageFormat.Info.SectorSize).Humanize());
 
         if(imageFormat.Info.NegativeSectors > 0 || imageFormat.Info.OverflowSectors > 0)
             AaruLogging.WriteLine(Localization.Core.Image_has_0_leadin_and_1_leadout_sectors_WithMarkup,
@@ -250,6 +253,14 @@ public static class ImageInfo
             case IFluxImage fluxImage:
                 PrintFluxImageInfo(fluxImage);
 
+                if(fluxImage is IBitstreamImage fluxBitstreams) PrintBitstreamImageInfo(fluxBitstreams);
+
+                break;
+
+            // Images that only contain bitstreams
+            case IBitstreamImage bitstreamImage:
+                PrintBitstreamImageInfo(bitstreamImage);
+
                 break;
         }
 
@@ -326,6 +337,60 @@ public static class ImageInfo
 
         AnsiConsole.Write(table);
         AaruLogging.WriteLine();
+
+        PrintDumpHardwareTracks(imageFormat.DumpHardware);
+    }
+
+    /// <summary>
+    ///     The physical tracks each dump hardware entry read, and the size of the floppy drive it is, for media read as
+    ///     flux or bitstreams
+    /// </summary>
+    static void PrintDumpHardwareTracks(List<DumpHardware> dumpHardware)
+    {
+        if(dumpHardware.All(static d => d.Tracks is not { Count: > 0 } && d.DriveType is null)) return;
+
+        Table table = new()
+        {
+            Title = new TableTitle(Localization.Core.Title_Dump_hardware_tracks)
+        };
+
+        AaruLogging.Information(Localization.Core.Title_Dump_hardware_tracks);
+
+        table.AddColumn(Localization.Core.Title_Manufacturer);
+        table.AddColumn(Localization.Core.Title_Model);
+        table.AddColumn(Localization.Core.Title_Serial);
+        table.AddColumn(Localization.Core.Title_Drive_type);
+        table.AddColumn(Localization.Core.Title_Heads);
+        table.AddColumn(Localization.Core.Title_Cylinders);
+        table.AddColumn(Localization.Core.Title_Subtracks);
+        table.Border(TableBorder.Rounded);
+        table.BorderColor(Color.Yellow);
+
+        foreach(DumpHardware dump in dumpHardware)
+        {
+            string type = dump.DriveType is { } size and not FloppyDriveType.Unknown ? $"{size.Inches()}\"" : "";
+
+            List<TrackExtent> tracks = dump.Tracks is { Count: > 0 } ? dump.Tracks : [null];
+
+            foreach(TrackExtent track in tracks)
+            {
+                table.AddRow($"[navy]{Markup.Escape(dump.Manufacturer ?? "")}[/]",
+                             $"[navy]{Markup.Escape(dump.Model        ?? "")}[/]",
+                             $"[fuchsia]{Markup.Escape(dump.Serial    ?? "")}[/]",
+                             $"[teal]{Markup.Escape(type)}[/]",
+                             track is null ? "" : $"[lime]{track.StartHead}[/]-[lime]{track.EndHead}[/]",
+                             track is null ? "" : $"[lime]{track.StartCylinder}[/]-[lime]{track.EndCylinder}[/]",
+                             track is null ? "" : $"[lime]{track.StartSubTrack}[/]-[lime]{track.EndSubTrack}[/]");
+
+                AaruLogging.Information($"Manufacturer {dump.Manufacturer ?? ""}, model {dump.Model ?? ""}, serial " +
+                                        $"{dump.Serial ?? ""}, drive type {type}, heads {track?.StartHead}-" +
+                                        $"{track?.EndHead}, cylinders {track?.StartCylinder}-{track?.EndCylinder}, " +
+                                        $"subtracks {track?.StartSubTrack}-{track?.EndSubTrack}");
+            }
+        }
+
+        AnsiConsole.Write(table);
+        AaruLogging.WriteLine();
     }
 
     static void PrintByteAddressableImageInfo(IByteAddressableImage imageFormat)
@@ -345,6 +410,24 @@ public static class ImageInfo
                                                              .BorderColor(Color.Yellow));
     }
 
+    /// <summary>
+    ///     Prints the disc view of an image, its floppy tracks as rings, a disc per side: with their sectors' statuses
+    ///     if it holds bitstreams, with the density of their flux if it holds flux and no bitstreams; nothing for an
+    ///     image of sectors alone
+    /// </summary>
+    /// <param name="imageFormat">Image</param>
+    public static void PrintDiscView(IBaseImage imageFormat)
+    {
+        DiscView view = DiscViewBuilder.FromImage(imageFormat);
+
+        if(view is null) return;
+
+        AaruLogging.WriteLine();
+        AaruLogging.WriteLine(Localization.Core.Disc_view_WithMarkup);
+        AnsiConsole.Write(DiscViewText.Render(view, AnsiConsole.Profile.Width));
+        AaruLogging.WriteLine();
+    }
+
     /// <summary>Prints the information about the flux captures of an image</summary>
     /// <param name="fluxImage">Flux image</param>
     static void PrintFluxImageInfo(IFluxImage fluxImage)
@@ -352,6 +435,260 @@ public static class ImageInfo
         if(fluxImage.GetAllFluxCaptures(out List<FluxCapture> captures) == ErrorNumber.NoError &&
            captures is { Count: > 0 })
             AaruLogging.WriteLine(Localization.Core.Image_flux_captures);
+    }
+
+    /// <summary>Prints a summary of the bitstreams of an image: tracks, encodings, cell times and what they have</summary>
+    /// <param name="bitstreamImage">Bitstream image</param>
+    static void PrintBitstreamImageInfo(IBitstreamImage bitstreamImage)
+    {
+        if(bitstreamImage.GetAllBitstreams(out List<BitstreamInfo> bitstreams) != ErrorNumber.NoError ||
+           bitstreams is not { Count: > 0 })
+            return;
+
+        AaruLogging.WriteLine(Localization.Core.Image_has_0_bitstreams_of_tracks_1_to_2_on_3_heads,
+                              bitstreams.Count,
+                              bitstreams.Min(static b => b.Track),
+                              bitstreams.Max(static b => b.Track),
+                              bitstreams.Select(static b => b.Head).Distinct().Count());
+
+        string Counted<T>(Func<BitstreamInfo, T> key, Func<T, string> name) =>
+            string.Join(", ",
+                        bitstreams.GroupBy(key)
+                                  .OrderBy(static g => g.Key)
+                                  .Select(g => $"{Markup.Escape(name(g.Key))} ({g.Count()})"));
+
+        AaruLogging.WriteLine(Localization.Core.Bitstream_encodings_0,
+                              Counted(static b => b.Encoding, static e => e.Humanize()));
+
+        AaruLogging.WriteLine(Localization.Core.Bitstream_cell_times_0,
+                              Counted(static b => b.NominalCellTime,
+                                      static t => t == 0
+                                                      ? Localization.Core.Bitstream_cell_time_unknown
+                                                      : string.Format(Localization.Core._0_microseconds,
+                                                                      t / 1_000_000.0)));
+
+        AaruLogging.WriteLine(Localization.Core.Bitstreams_built_as_0,
+                              Counted(static b => b.Construction, static c => c.Humanize()));
+
+        AaruLogging.WriteLine(Localization.Core.Bitstream_lengths_0_to_1_cells,
+                              bitstreams.Min(static b => b.BitLength),
+                              bitstreams.Max(static b => b.BitLength));
+
+        List<string> features = [];
+
+        void Feature(int count, string name)
+        {
+            if(count > 0) features.Add($"{Markup.Escape(name)} ({count})");
+        }
+
+        Feature(bitstreams.Count(static b => b.Flags.HasFlag(BitstreamFlags.HasWeakMask)),
+                Localization.Core.Bitstream_feature_weak_masks);
+
+        Feature(bitstreams.Count(static b => b.CellRunCount > 1), Localization.Core.Bitstream_feature_cell_times);
+        Feature(bitstreams.Count(static b => b.SourceCount  > 0), Localization.Core.Bitstream_feature_sources);
+        Feature(bitstreams.Count(static b => b.SubTrack     != 0), Localization.Core.Bitstream_feature_sub_tracks);
+        Feature(bitstreams.Count(static b => b.IndexCount   > 1), Localization.Core.Bitstream_feature_sector_holes);
+        Feature(bitstreams.Count(static b => b.IndexCount   == 0), Localization.Core.Bitstream_feature_no_index);
+
+        if(features.Count > 0) AaruLogging.WriteLine(Localization.Core.Bitstreams_with_0, string.Join(", ", features));
+    }
+
+    /// <summary>Prints the physical layout of a floppy image: its address mappings and a summary of its tracks</summary>
+    /// <param name="floppyImage">Floppy image</param>
+    static void PrintFloppyImageInfo(IFloppyImage floppyImage)
+    {
+        IReadOnlyList<FloppyTrackInfo> tracks = floppyImage.FloppyTracks;
+
+        if(tracks is { Count: > 0 })
+        {
+            AaruLogging.WriteLine(Localization.Core.Floppy_image_has_0_tracks_1_unformatted,
+                                  tracks.Count,
+                                  tracks.Count(static t => (t.Flags & FloppyTrackFlags.Unformatted) != 0));
+
+            string encodings = string.Join(", ",
+                                           tracks.GroupBy(static t => t.Encoding)
+                                                 .OrderBy(static g => g.Key)
+                                                 .Select(static g => $"{Markup.Escape(g.Key.Humanize())} ({g.Count()})"));
+
+            AaruLogging.WriteLine(Localization.Core.Floppy_track_encodings_0, encodings);
+        }
+
+        if(floppyImage.Info.OverflowSectors > 0)
+            AaruLogging.WriteLine(Localization.Core.Floppy_image_has_0_overflow_sectors, floppyImage.Info.OverflowSectors);
+
+        IReadOnlyList<FloppyMapping> mappings = floppyImage.FloppyMappings;
+
+        if(mappings is not { Count: > 0 }) return;
+
+        var table = new Table
+        {
+            Title = new TableTitle(Localization.Core.Title_Floppy_address_mappings)
+        };
+
+        AaruLogging.Information(Localization.Core.Title_Floppy_address_mappings);
+
+        table.AddColumn(Localization.Core.Title_Region);
+        table.AddColumn(Localization.Core.Title_Cylinders);
+        table.AddColumn(Localization.Core.Title_Heads);
+        table.AddColumn(Localization.Core.Title_Sectors_per_track);
+        table.AddColumn(Localization.Core.Title_First_sector_ID);
+        table.AddColumn(Localization.Core.Title_Sector_size);
+        table.AddColumn(Localization.Core.Title_First_address);
+        table.AddColumn(Localization.Core.Title_Skew_table);
+        table.Border(TableBorder.Rounded);
+        table.BorderColor(Color.Yellow);
+        table.Columns[6].RightAligned();
+
+        foreach(FloppyMapping mapping in mappings)
+        {
+            string region = mapping.Region == FloppyMappingRegion.Overflow
+                                ? Localization.Core.Floppy_region_Overflow
+                                : Localization.Core.Floppy_region_User;
+
+            // ID fields the mapping does not check, and whether it covers every other track
+            List<string> notChecked = [];
+
+            if(mapping.Flags.HasFlag(FloppyMappingFlags.AnyIdCylinder))
+                notChecked.Add(Localization.Core.Floppy_mapping_any_id_cylinder);
+
+            if(mapping.Flags.HasFlag(FloppyMappingFlags.AnyIdHead))
+                notChecked.Add(Localization.Core.Floppy_mapping_any_id_head);
+
+            if(mapping.Flags.HasFlag(FloppyMappingFlags.DoubleStep))
+                notChecked.Add(Localization.Core.Floppy_mapping_double_step);
+
+            if(mapping.Flags.HasFlag(FloppyMappingFlags.IdCylinderFromOne))
+                notChecked.Add(Localization.Core.Floppy_mapping_id_cylinder_from_one);
+
+            if(mapping.Flags.HasFlag(FloppyMappingFlags.IdCylinderIsTrack))
+                notChecked.Add(Localization.Core.Floppy_mapping_id_cylinder_is_track);
+
+            if(mapping.Flags.HasFlag(FloppyMappingFlags.NoIdFields))
+                notChecked.Add(Localization.Core.Floppy_mapping_no_id_fields);
+
+            if(notChecked.Count > 0) region = $"{region} ({string.Join(", ", notChecked)})";
+
+            // Overflow addresses come after the user sectors
+            ulong firstAddress = mapping.Region == FloppyMappingRegion.Overflow
+                                     ? floppyImage.Info.Sectors + mapping.FirstLba
+                                     : mapping.FirstLba;
+
+            // A mapping with pieces names a piece table instead of a skew table, and a stream mapping its stream
+            string skewTable = (mapping.Flags & FloppyMappingFlags.Pieces) != 0
+                                   ? string.Format(Localization.Core.Floppy_mapping_pieces_0, mapping.SkewTable)
+                                   : (mapping.Flags & FloppyMappingFlags.Stream) != 0
+                                       ? string.Format(Localization.Core.Floppy_mapping_stream_0_1,
+                                                       mapping.SkewTable,
+                                                       mapping.StreamBytes)
+                                       : mapping.SkewTable == 0
+                                           ? "-"
+                                           : mapping.SkewTable.ToString();
+
+            table.AddRow($"[navy]{Markup.Escape(region)}[/]",
+                         $"[teal]{mapping.FirstCylinder}-{mapping.LastCylinder}[/]",
+                         $"[teal]{mapping.FirstHead}-{mapping.LastHead}[/]",
+                         $"[teal]{mapping.SectorsPerTrack}[/]",
+                         $"[teal]{mapping.FirstSectorId}[/]",
+                         $"[teal]{mapping.SectorSize}[/]",
+                         $"[lime]{firstAddress}[/]",
+                         skewTable == "-" ? "-" : $"[teal]{Markup.Escape(skewTable)}[/]");
+
+            AaruLogging.Information("{Region} {FirstCylinder}-{LastCylinder} {FirstHead}-{LastHead} {SectorsPerTrack} {FirstSectorId} {SectorSize} {FirstAddress} {SkewTable}",
+                                    region,
+                                    mapping.FirstCylinder,
+                                    mapping.LastCylinder,
+                                    mapping.FirstHead,
+                                    mapping.LastHead,
+                                    mapping.SectorsPerTrack,
+                                    mapping.FirstSectorId,
+                                    mapping.SectorSize,
+                                    firstAddress,
+                                    skewTable);
+        }
+
+        AnsiConsole.Write(table);
+
+        // Position in the track of each sector ID, from the first sector ID of the mappings that name the table
+        IReadOnlyDictionary<byte, ushort[]> skewTables = floppyImage.FloppySkewTables ??
+                                                         new Dictionary<byte, ushort[]>();
+
+        foreach(KeyValuePair<byte, ushort[]> skewTable in skewTables.OrderBy(static t => t.Key))
+            AaruLogging.WriteLine(Localization.Core.Floppy_skew_table_0_1,
+                                  skewTable.Key,
+                                  string.Join(" ",
+                                              skewTable.Value.Select(static e => e == CommonTypes.FloppyLayout.SKEW_NO_SECTOR
+                                                                                     ? "-"
+                                                                                     : e.ToString())));
+
+        PrintFloppyPieceTables(floppyImage.FloppyPieceTables);
+
+        AaruLogging.WriteLine();
+    }
+
+    /// <summary>
+    ///     Prints the piece tables of a floppy image: for each piece, its kind, the physical sector it is, and the
+    ///     positions of the cylinder it covers or reads
+    /// </summary>
+    /// <param name="pieceTables">The piece tables</param>
+    static void PrintFloppyPieceTables(IReadOnlyDictionary<byte, FloppyPiece[]> pieceTables)
+    {
+        if(pieceTables is not { Count: > 0 }) return;
+
+        foreach(KeyValuePair<byte, FloppyPiece[]> pieceTable in pieceTables.OrderBy(static t => t.Key))
+        {
+            string title = string.Format(Localization.Core.Title_Floppy_piece_table_0, pieceTable.Key);
+
+            var table = new Table
+            {
+                Title = new TableTitle(Markup.Escape(title))
+            };
+
+            AaruLogging.Information(title);
+
+            table.AddColumn(Localization.Core.Title_Piece_kind);
+            table.AddColumn(Localization.Core.Title_Head);
+            table.AddColumn(Localization.Core.Title_Sector_ID);
+            table.AddColumn(Localization.Core.Title_Size_code);
+            table.AddColumn(Localization.Core.Title_Skip);
+            table.AddColumn(Localization.Core.Title_Positions);
+            table.AddColumn(Localization.Core.Title_Source);
+            table.Border(TableBorder.Rounded);
+            table.BorderColor(Color.Yellow);
+
+            foreach(FloppyPiece piece in pieceTable.Value)
+            {
+                bool   sector    = piece.Kind == FloppyPieceKind.Sector;
+                string positions = $"{piece.FirstPosition}-{piece.FirstPosition + piece.Count - 1}";
+
+                string source = sector ? "-" : $"{piece.Source}-{piece.Source + piece.Count - 1}";
+
+                string kind = piece.Kind switch
+                              {
+                                  FloppyPieceKind.Sector => Localization.Core.Floppy_piece_kind_Sector,
+                                  FloppyPieceKind.Alias  => Localization.Core.Floppy_piece_kind_Alias,
+                                  _                      => ((byte)piece.Kind).ToString()
+                              };
+
+                table.AddRow($"[navy]{Markup.Escape(kind)}[/]",
+                             sector ? $"[teal]{piece.Head}[/]" : "-",
+                             sector ? $"[teal]0x{piece.SectorId:X2}[/]" : "-",
+                             sector ? $"[teal]{piece.SizeCode}[/]" : "-",
+                             sector ? $"[teal]{piece.Skip}[/]" : "-",
+                             $"[lime]{positions}[/]",
+                             sector ? "-" : $"[lime]{source}[/]");
+
+                AaruLogging.Information("{Kind} {Head} {SectorId} {SizeCode} {Skip} {Positions} {Source}",
+                                        kind,
+                                        piece.Head,
+                                        piece.SectorId,
+                                        piece.SizeCode,
+                                        piece.Skip,
+                                        positions,
+                                        source);
+            }
+
+            AnsiConsole.Write(table);
+        }
     }
 
     static void PrintBlockImageInfo(IMediaImage imageFormat)
@@ -877,6 +1214,10 @@ public static class ImageInfo
         }
 
         if(imageFormat is IFluxImage fluxImage) PrintFluxImageInfo(fluxImage);
+
+        if(imageFormat is IBitstreamImage bitstreamImage) PrintBitstreamImageInfo(bitstreamImage);
+
+        if(imageFormat is IFloppyImage floppyImage) PrintFloppyImageInfo(floppyImage);
 
         if(imageFormat is not IOpticalMediaImage opticalImage) return;
 

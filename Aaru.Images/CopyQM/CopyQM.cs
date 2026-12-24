@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System.IO;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -38,7 +39,7 @@ namespace Aaru.Images;
 
 /// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IMediaImage" />
 /// <summary>Implements reading CopyQM disk images</summary>
-public sealed partial class CopyQm : IMediaImage, IVerifiableImage
+public sealed partial class CopyQm : IFloppyImage, IVerifiableImage
 {
     const string MODULE_NAME = "CopyQM plugin";
     uint         _calculatedDataCrc;
@@ -47,6 +48,8 @@ public sealed partial class CopyQm : IMediaImage, IVerifiableImage
     Header       _header;
     bool         _headerChecksumOk;
     ImageInfo    _imageInfo;
+    /// <summary>Physical layout of the floppy, after the image has been opened</summary>
+    FloppyLayout _layout;
 
     public CopyQm() => _imageInfo = new ImageInfo
     {

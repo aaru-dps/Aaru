@@ -91,9 +91,10 @@ public sealed partial class TeleDisk
 
         if(_header.Sequence != 0x00) return false;
 
-        if(_header.DataRate != DATA_RATE_250_KBPS &&
-           _header.DataRate != DATA_RATE_300_KBPS &&
-           _header.DataRate != DATA_RATE_500_KBPS)
+        // Bit 7 of the data rate marks a single density (FM) disk
+        if((_header.DataRate & 0x7F) != DATA_RATE_250_KBPS &&
+           (_header.DataRate & 0x7F) != DATA_RATE_300_KBPS &&
+           (_header.DataRate & 0x7F) != DATA_RATE_500_KBPS)
             return false;
 
         return _header.DriveType is DRIVE_TYPE_35_DD

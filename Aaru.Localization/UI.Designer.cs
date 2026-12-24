@@ -2301,6 +2301,30 @@ namespace Aaru.Localization {
             }
         }
         
+        public static string Using_KryoFlux_device_WithMarkup {
+            get {
+                return ResourceManager.GetString("Using_KryoFlux_device_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Using_Greaseweazle_device_WithMarkup {
+            get {
+                return ResourceManager.GetString("Using_Greaseweazle_device_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Using_Maat_firmware_version_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Using_Maat_firmware_version_0_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Using_Greaseweazle_firmware_version_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Using_Greaseweazle_firmware_version_0_WithMarkup", resourceCulture);
+            }
+        }
+        
         public static string Output_format_does_not_support_media_type {
             get {
                 return ResourceManager.GetString("Output_format_does_not_support_media_type", resourceCulture);
@@ -3924,6 +3948,12 @@ namespace Aaru.Localization {
         public static string You_have_called_the_Decode_command_0_times {
             get {
                 return ResourceManager.GetString("You_have_called_the_Decode_command_0_times", resourceCulture);
+            }
+        }
+        
+        public static string You_have_called_the_Decode_tag_command_0_times {
+            get {
+                return ResourceManager.GetString("You_have_called_the_Decode_tag_command_0_times", resourceCulture);
             }
         }
         
@@ -7050,6 +7080,48 @@ namespace Aaru.Localization {
         public static string No_sectors_differ_WithMarkup {
             get {
                 return ResourceManager.GetString("No_sectors_differ_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string _0_overflow_sectors_compared_WithMarkup {
+            get {
+                return ResourceManager.GetString("_0_overflow_sectors_compared_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string _0_overflow_sectors_differ_WithMarkup {
+            get {
+                return ResourceManager.GetString("_0_overflow_sectors_differ_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string No_overflow_sectors_differ_WithMarkup {
+            get {
+                return ResourceManager.GetString("No_overflow_sectors_differ_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string _0_overflow_sectors_only_in_first_image_1_only_in_second_WithMarkup {
+            get {
+                return ResourceManager.GetString("_0_overflow_sectors_only_in_first_image_1_only_in_second_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Title_Overflow_sectors_compared {
+            get {
+                return ResourceManager.GetString("Title_Overflow_sectors_compared", resourceCulture);
+            }
+        }
+        
+        public static string Title_Different_overflow_sectors {
+            get {
+                return ResourceManager.GetString("Title_Different_overflow_sectors", resourceCulture);
+            }
+        }
+        
+        public static string Title_Overflow_sectors_only_in_this_image {
+            get {
+                return ResourceManager.GetString("Title_Overflow_sectors_only_in_this_image", resourceCulture);
             }
         }
         
@@ -13065,6 +13137,1332 @@ namespace Aaru.Localization {
         public static string Unable_to_mount_filesystem_with_encoding_0_error_1 {
             get {
                 return ResourceManager.GetString("Unable_to_mount_filesystem_with_encoding_0_error_1", resourceCulture);
+            }
+        }
+
+        public static string BitstreamConstruction_Unknown {
+            get {
+                return ResourceManager.GetString("BitstreamConstruction_Unknown", resourceCulture);
+            }
+        }
+
+        public static string BitstreamConstruction_SingleRevolution {
+            get {
+                return ResourceManager.GetString("BitstreamConstruction_SingleRevolution", resourceCulture);
+            }
+        }
+
+        public static string BitstreamConstruction_Composite {
+            get {
+                return ResourceManager.GetString("BitstreamConstruction_Composite", resourceCulture);
+            }
+        }
+
+        public static string BitstreamConstruction_Consensus {
+            get {
+                return ResourceManager.GetString("BitstreamConstruction_Consensus", resourceCulture);
+            }
+        }
+
+        public static string BitstreamConstruction_Imported {
+            get {
+                return ResourceManager.GetString("BitstreamConstruction_Imported", resourceCulture);
+            }
+        }
+
+        public static string BitstreamConstruction_Joint {
+            get {
+                return ResourceManager.GetString("BitstreamConstruction_Joint", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_Unknown {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_Unknown", resourceCulture);
+            }
+        }
+        
+        public static string FloppyStepping_Auto {
+            get {
+                return ResourceManager.GetString("FloppyStepping_Auto", resourceCulture);
+            }
+        }
+        
+        public static string FloppyStepping_Single {
+            get {
+                return ResourceManager.GetString("FloppyStepping_Single", resourceCulture);
+            }
+        }
+        
+        public static string FloppyStepping_Double {
+            get {
+                return ResourceManager.GetString("FloppyStepping_Double", resourceCulture);
+            }
+        }
+        
+        public static string FloppyDensityLine_Auto {
+            get {
+                return ResourceManager.GetString("FloppyDensityLine_Auto", resourceCulture);
+            }
+        }
+        
+        public static string FloppyDensityLine_Low {
+            get {
+                return ResourceManager.GetString("FloppyDensityLine_Low", resourceCulture);
+            }
+        }
+        
+        public static string FloppyDensityLine_High {
+            get {
+                return ResourceManager.GetString("FloppyDensityLine_High", resourceCulture);
+            }
+        }
+        
+        public static string FloppyFluxPacking_Auto {
+            get {
+                return ResourceManager.GetString("FloppyFluxPacking_Auto", resourceCulture);
+            }
+        }
+        
+        public static string FloppyFluxPacking_On {
+            get {
+                return ResourceManager.GetString("FloppyFluxPacking_On", resourceCulture);
+            }
+        }
+        
+        public static string FloppyFluxPacking_Off {
+            get {
+                return ResourceManager.GetString("FloppyFluxPacking_Off", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_Fm {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_Fm", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_Mfm {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_Mfm", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_AmigaMfm {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_AmigaMfm", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_M2fmIntel {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_M2fmIntel", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_M2fmDec {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_M2fmDec", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_AppleGcr53 {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_AppleGcr53", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_AppleGcr62 {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_AppleGcr62", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_SonyGcr {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_SonyGcr", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_CommodoreGcr {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_CommodoreGcr", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_VictorGcr {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_VictorGcr", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_BrotherGcr {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_BrotherGcr", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_EmuFm {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_EmuFm", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_ArburgSys {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_ArburgSys", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_ArburgData {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_ArburgData", resourceCulture);
+            }
+        }
+
+        public static string FloppyEncoding_Mixed {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_Mixed", resourceCulture);
+            }
+        }
+        
+        public static string FloppyEncoding_Aed6200P {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_Aed6200P", resourceCulture);
+            }
+        }
+        
+        public static string FloppyEncoding_M2fmHp {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_M2fmHp", resourceCulture);
+            }
+        }
+        
+        public static string FloppyEncoding_AtariFm {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_AtariFm", resourceCulture);
+            }
+        }
+        
+        public static string FloppyEncoding_AtariMfm {
+            get {
+                return ResourceManager.GetString("FloppyEncoding_AtariMfm", resourceCulture);
+            }
+        }
+
+        public static string Read_only_floppy_image_formats_0 {
+            get {
+                return ResourceManager.GetString("Read_only_floppy_image_formats_0", resourceCulture);
+            }
+        }
+
+        public static string Read_only_bitstream_image_formats_0 {
+            get {
+                return ResourceManager.GetString("Read_only_bitstream_image_formats_0", resourceCulture);
+            }
+        }
+
+        public static string Read_write_bitstream_image_formats_0 {
+            get {
+                return ResourceManager.GetString("Read_write_bitstream_image_formats_0", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_0_bitstreams_only_contents {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_bitstreams_only_contents", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_0_bitstreams {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_bitstreams", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_weak_masks_of_0_bitstreams {
+            get {
+                return ResourceManager.GetString("Conversion_loss_weak_masks_of_0_bitstreams", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_cell_times_of_0_bitstreams {
+            get {
+                return ResourceManager.GetString("Conversion_loss_cell_times_of_0_bitstreams", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_sources_of_0_bitstreams {
+            get {
+                return ResourceManager.GetString("Conversion_loss_sources_of_0_bitstreams", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_provenance_of_0_bitstreams {
+            get {
+                return ResourceManager.GetString("Conversion_loss_provenance_of_0_bitstreams", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_write_splices_of_0_bitstreams {
+            get {
+                return ResourceManager.GetString("Conversion_loss_write_splices_of_0_bitstreams", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_0_bitstreams_of_half_or_quarter_tracks {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_bitstreams_of_half_or_quarter_tracks", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_0_bitstreams_with_sector_holes {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_bitstreams_with_sector_holes", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_0_bitstreams_without_index {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_bitstreams_without_index", resourceCulture);
+            }
+        }
+
+        public static string Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_converted {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_converted", resourceCulture);
+            }
+        }
+
+        public static string Converting_bitstream_of_track_0_head_1 {
+            get {
+                return ResourceManager.GetString("Converting_bitstream_of_track_0_head_1", resourceCulture);
+            }
+        }
+
+        public static string Could_not_convert_bitstream_of_track_0_head_1_2 {
+            get {
+                return ResourceManager.GetString("Could_not_convert_bitstream_of_track_0_head_1_2", resourceCulture);
+            }
+        }
+
+        public static string Image_has_no_sectors_output_format_cannot_store_its_flux_or_bitstreams_cannot_merge {
+            get {
+                return ResourceManager.GetString("Image_has_no_sectors_output_format_cannot_store_its_flux_or_bitstreams_cannot_merge", resourceCulture);
+            }
+        }
+
+        public static string Output_format_cannot_store_bitstreams_0_will_be_lost_not_continuing {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_bitstreams_0_will_be_lost_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Output_format_cannot_store_bitstreams_0_will_be_lost_continuing {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_bitstreams_0_will_be_lost_continuing", resourceCulture);
+            }
+        }
+
+        public static string Merging_will_lose_the_following_of_the_bitstreams_not_continuing {
+            get {
+                return ResourceManager.GetString("Merging_will_lose_the_following_of_the_bitstreams_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Merging_will_lose_the_following_of_the_bitstreams_continuing {
+            get {
+                return ResourceManager.GetString("Merging_will_lose_the_following_of_the_bitstreams_continuing", resourceCulture);
+            }
+        }
+
+        public static string Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_merged {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_merged", resourceCulture);
+            }
+        }
+
+        public static string Only_one_image_has_sectors_only_flux_and_bitstreams_will_be_merged {
+            get {
+                return ResourceManager.GetString("Only_one_image_has_sectors_only_flux_and_bitstreams_will_be_merged", resourceCulture);
+            }
+        }
+
+        public static string Bitstream_merge_primary_first_secondary_fills_missing_tracks {
+            get {
+                return ResourceManager.GetString("Bitstream_merge_primary_first_secondary_fills_missing_tracks", resourceCulture);
+            }
+        }
+
+        public static string Merging_bitstream_of_track_0_head_1 {
+            get {
+                return ResourceManager.GetString("Merging_bitstream_of_track_0_head_1", resourceCulture);
+            }
+        }
+
+        public static string Could_not_merge_bitstream_of_track_0_head_1_2 {
+            get {
+                return ResourceManager.GetString("Could_not_merge_bitstream_of_track_0_head_1_2", resourceCulture);
+            }
+        }
+
+        public static string Read_write_floppy_image_formats_0 {
+            get {
+                return ResourceManager.GetString("Read_write_floppy_image_formats_0", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_image_format {
+            get {
+                return ResourceManager.GetString("Title_Floppy_image_format", resourceCulture);
+            }
+        }
+
+        public static string Setting_floppy_address_mappings {
+            get {
+                return ResourceManager.GetString("Setting_floppy_address_mappings", resourceCulture);
+            }
+        }
+
+        public static string Error_0_setting_floppy_address_mappings_not_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_setting_floppy_address_mappings_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Error_0_setting_floppy_skew_table_1_not_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_setting_floppy_skew_table_1_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Error_0_setting_floppy_piece_table_1_not_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_setting_floppy_piece_table_1_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Decode_choose_bitstreams_sectors_or_both {
+            get {
+                return ResourceManager.GetString("Decode_choose_bitstreams_sectors_or_both", resourceCulture);
+            }
+        }
+        
+        public static string Decode_input_has_no_flux_nor_bitstreams {
+            get {
+                return ResourceManager.GetString("Decode_input_has_no_flux_nor_bitstreams", resourceCulture);
+            }
+        }
+        
+        public static string Decode_input_is_bitstreams_keep_them_instead {
+            get {
+                return ResourceManager.GetString("Decode_input_is_bitstreams_keep_them_instead", resourceCulture);
+            }
+        }
+        
+        public static string Decode_bitstreams_made_or_kept_not_both {
+            get {
+                return ResourceManager.GetString("Decode_bitstreams_made_or_kept_not_both", resourceCulture);
+            }
+        }
+        
+        public static string Decode_output_cannot_hold_bitstreams {
+            get {
+                return ResourceManager.GetString("Decode_output_cannot_hold_bitstreams", resourceCulture);
+            }
+        }
+        
+        public static string Decode_input_has_no_bitstreams_to_keep {
+            get {
+                return ResourceManager.GetString("Decode_input_has_no_bitstreams_to_keep", resourceCulture);
+            }
+        }
+        
+        public static string Decode_sectors_need_AaruFormat {
+            get {
+                return ResourceManager.GetString("Decode_sectors_need_AaruFormat", resourceCulture);
+            }
+        }
+        
+        public static string Decode_input_has_no_flux_to_keep {
+            get {
+                return ResourceManager.GetString("Decode_input_has_no_flux_to_keep", resourceCulture);
+            }
+        }
+        
+        public static string Decode_no_sectors_decoded {
+            get {
+                return ResourceManager.GetString("Decode_no_sectors_decoded", resourceCulture);
+            }
+        }
+        
+        public static string Decode_output_cannot_hold_flux {
+            get {
+                return ResourceManager.GetString("Decode_output_cannot_hold_flux", resourceCulture);
+            }
+        }
+        
+        public static string Decoding_track_0_of_head_1 {
+            get {
+                return ResourceManager.GetString("Decoding_track_0_of_head_1", resourceCulture);
+            }
+        }
+        
+        public static string Decode_writing_sectors_WithMarkup {
+            get {
+                return ResourceManager.GetString("Decode_writing_sectors_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Decode_image_cannot_hold_sectors_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Decode_image_cannot_hold_sectors_0_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Decode_image_holds_sectors_laid_out_otherwise_WithMarkup {
+            get {
+                return ResourceManager.GetString("Decode_image_holds_sectors_laid_out_otherwise_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Decode_writing_bitstreams_WithMarkup {
+            get {
+                return ResourceManager.GetString("Decode_writing_bitstreams_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Decode_writing_flux_WithMarkup {
+            get {
+                return ResourceManager.GetString("Decode_writing_flux_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Image_Decode_Flux_Command_Description {
+            get {
+                return ResourceManager.GetString("Image_Decode_Flux_Command_Description", resourceCulture);
+            }
+        }
+        
+        public static string Decode_bitstreams_help {
+            get {
+                return ResourceManager.GetString("Decode_bitstreams_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_sectors_help {
+            get {
+                return ResourceManager.GetString("Decode_sectors_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_keep_flux_help {
+            get {
+                return ResourceManager.GetString("Decode_keep_flux_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_keep_bitstream_help {
+            get {
+                return ResourceManager.GetString("Decode_keep_bitstream_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_reconstruct_help {
+            get {
+                return ResourceManager.GetString("Decode_reconstruct_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_voting_help {
+            get {
+                return ResourceManager.GetString("Decode_voting_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_splice_help {
+            get {
+                return ResourceManager.GetString("Decode_splice_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_repair_help {
+            get {
+                return ResourceManager.GetString("Decode_repair_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_repair_weak_checks_help {
+            get {
+                return ResourceManager.GetString("Decode_repair_weak_checks_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_no_sequence_detection_help {
+            get {
+                return ResourceManager.GetString("Decode_no_sequence_detection_help", resourceCulture);
+            }
+        }
+        
+        public static string Decode_risk_threshold_help {
+            get {
+                return ResourceManager.GetString("Decode_risk_threshold_help", resourceCulture);
+            }
+        }
+        
+        public static string Risk_threshold_must_be_between_0_and_1 {
+            get {
+                return ResourceManager.GetString("Risk_threshold_must_be_between_0_and_1", resourceCulture);
+            }
+        }
+        
+        public static string Decode_risk_threshold_0_above_1_measured_wrong_more_often_WithMarkup {
+            get {
+                return ResourceManager.GetString("Decode_risk_threshold_0_above_1_measured_wrong_more_often_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Decode_done {
+            get {
+                return ResourceManager.GetString("Decode_done", resourceCulture);
+            }
+        }
+        
+        public static string Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_5_written_over_6_weak_WithMarkup {
+            get {
+                return ResourceManager.GetString("Decode_sectors_0_read_1_voted_2_spliced_3_repaired_4_not_read_5_written_over_6_weak_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Decode_sectors_0_of_1_read_2_not_read_3_not_found_WithMarkup {
+            get {
+                return ResourceManager.GetString("Decode_sectors_0_of_1_read_2_not_read_3_not_found_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Decode_0_sectors_not_read_reconstruction_off_WithMarkup {
+            get {
+                return ResourceManager.GetString("Decode_0_sectors_not_read_reconstruction_off_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Decode_0_sectors_reconstructed_may_be_wrong_WithMarkup {
+            get {
+                return ResourceManager.GetString("Decode_0_sectors_reconstructed_may_be_wrong_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Error_0_setting_metadata {
+            get {
+                return ResourceManager.GetString("Error_0_setting_metadata", resourceCulture);
+            }
+        }
+        
+        public static string Error_0_setting_dump_hardware {
+            get {
+                return ResourceManager.GetString("Error_0_setting_dump_hardware", resourceCulture);
+            }
+        }
+        
+        public static string Converting_track_0_of_head_1 {
+            get {
+                return ResourceManager.GetString("Converting_track_0_of_head_1", resourceCulture);
+            }
+        }
+
+        public static string Error_0_reading_track_1_of_head_2_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_reading_track_1_of_head_2_continuing", resourceCulture);
+            }
+        }
+
+        public static string Error_0_reading_track_1_of_head_2_not_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_reading_track_1_of_head_2_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Error_0_writing_track_1_of_head_2_not_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_writing_track_1_of_head_2_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing {
+            get {
+                return ResourceManager.GetString("Error_0_writing_tag_1_of_sector_2_of_track_3_of_head_4_continuing", resourceCulture);
+            }
+        }
+
+        public static string Conversion_loss_0_floppy_tracks {
+            get {
+                return ResourceManager.GetString("Conversion_loss_0_floppy_tracks", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_layout_comparison {
+            get {
+                return ResourceManager.GetString("Title_Floppy_layout_comparison", resourceCulture);
+            }
+        }
+
+        public static string Floppy_address_mappings_differ {
+            get {
+                return ResourceManager.GetString("Floppy_address_mappings_differ", resourceCulture);
+            }
+        }
+
+        public static string Floppy_skew_tables_differ {
+            get {
+                return ResourceManager.GetString("Floppy_skew_tables_differ", resourceCulture);
+            }
+        }
+
+        public static string Floppy_piece_tables_differ {
+            get {
+                return ResourceManager.GetString("Floppy_piece_tables_differ", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_tracks_compared {
+            get {
+                return ResourceManager.GetString("Title_Floppy_tracks_compared", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_tracks_only_in_first_image {
+            get {
+                return ResourceManager.GetString("Title_Floppy_tracks_only_in_first_image", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_tracks_only_in_second_image {
+            get {
+                return ResourceManager.GetString("Title_Floppy_tracks_only_in_second_image", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_unformatted_tracks_only_in_first_image {
+            get {
+                return ResourceManager.GetString("Title_Floppy_unformatted_tracks_only_in_first_image", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_unformatted_tracks_only_in_second_image {
+            get {
+                return ResourceManager.GetString("Title_Floppy_unformatted_tracks_only_in_second_image", resourceCulture);
+            }
+        }
+
+        public static string Title_Floppy_tracks_that_differ {
+            get {
+                return ResourceManager.GetString("Title_Floppy_tracks_that_differ", resourceCulture);
+            }
+        }
+
+        public static string Floppy_layouts_match_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_layouts_match_WithMarkup", resourceCulture);
+            }
+        }
+
+        public static string Floppy_layouts_differ_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_layouts_differ_WithMarkup", resourceCulture);
+            }
+        }
+
+        public static string Floppy_track_0_of_head_1_differs_2_slots_3 {
+            get {
+                return ResourceManager.GetString("Floppy_track_0_of_head_1_differs_2_slots_3", resourceCulture);
+            }
+        }
+
+        public static string Floppy_track_0_of_head_1_only_in_first_image {
+            get {
+                return ResourceManager.GetString("Floppy_track_0_of_head_1_only_in_first_image", resourceCulture);
+            }
+        }
+
+        public static string Floppy_track_0_of_head_1_only_in_second_image {
+            get {
+                return ResourceManager.GetString("Floppy_track_0_of_head_1_only_in_second_image", resourceCulture);
+            }
+        }
+
+        public static string Output_format_cannot_store_the_floppy_track_layout_not_continuing {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_the_floppy_track_layout_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Output_format_cannot_store_the_floppy_track_layout_continuing {
+            get {
+                return ResourceManager.GetString("Output_format_cannot_store_the_floppy_track_layout_continuing", resourceCulture);
+            }
+        }
+
+        public static string Images_have_different_floppy_address_mappings_cannot_merge {
+            get {
+                return ResourceManager.GetString("Images_have_different_floppy_address_mappings_cannot_merge", resourceCulture);
+            }
+        }
+
+        public static string Images_have_different_floppy_address_mappings_using_primary {
+            get {
+                return ResourceManager.GetString("Images_have_different_floppy_address_mappings_using_primary", resourceCulture);
+            }
+        }
+
+        public static string Merging_track_0_of_head_1 {
+            get {
+                return ResourceManager.GetString("Merging_track_0_of_head_1", resourceCulture);
+            }
+        }
+
+        public static string Only_one_image_has_a_floppy_track_layout_not_continuing {
+            get {
+                return ResourceManager.GetString("Only_one_image_has_a_floppy_track_layout_not_continuing", resourceCulture);
+            }
+        }
+
+        public static string Only_one_image_has_a_floppy_track_layout_continuing {
+            get {
+                return ResourceManager.GetString("Only_one_image_has_a_floppy_track_layout_continuing", resourceCulture);
+            }
+        }
+        
+        public static string Title_KryoFlux_board {
+            get {
+                return ResourceManager.GetString("Title_KryoFlux_board", resourceCulture);
+            }
+        }
+        
+        public static string KryoFlux_runs_official_firmware_press_RESET_WithMarkup {
+            get {
+                return ResourceManager.GetString("KryoFlux_runs_official_firmware_press_RESET_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string KryoFlux_board_was_not_reset_WithMarkup {
+            get {
+                return ResourceManager.GetString("KryoFlux_board_was_not_reset_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup {
+            get {
+                return ResourceManager.GetString("KryoFlux_boot_ROM_held_by_another_driver_Windows_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string KryoFlux_boot_ROM_held_by_another_driver_WithMarkup {
+            get {
+                return ResourceManager.GetString("KryoFlux_boot_ROM_held_by_another_driver_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Loading_Maat_into_KryoFlux_board_WithMarkup {
+            get {
+                return ResourceManager.GetString("Loading_Maat_into_KryoFlux_board_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Waiting_for_KryoFlux_board_reset_WithMarkup {
+            get {
+                return ResourceManager.GetString("Waiting_for_KryoFlux_board_reset_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Maat_copy_in_Aaru_is_damaged_WithMarkup {
+            get {
+                return ResourceManager.GetString("Maat_copy_in_Aaru_is_damaged_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Could_not_load_Maat_0_press_RESET_WithMarkup {
+            get {
+                return ResourceManager.GetString("Could_not_load_Maat_0_press_RESET_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Cannot_open_0_permission_denied_udev_WithMarkup {
+            get {
+                return ResourceManager.GetString("Cannot_open_0_permission_denied_udev_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Title_Sample_clock {
+            get {
+                return ResourceManager.GetString("Title_Sample_clock", resourceCulture);
+            }
+        }
+        
+        public static string Title_Flux_buffer {
+            get {
+                return ResourceManager.GetString("Title_Flux_buffer", resourceCulture);
+            }
+        }
+        
+        public static string Title_Packed_flux_encoding {
+            get {
+                return ResourceManager.GetString("Title_Packed_flux_encoding", resourceCulture);
+            }
+        }
+        
+        public static string Title_USB_port {
+            get {
+                return ResourceManager.GetString("Title_USB_port", resourceCulture);
+            }
+        }
+        
+        public static string Title_Greaseweazle_model {
+            get {
+                return ResourceManager.GetString("Title_Greaseweazle_model", resourceCulture);
+            }
+        }
+        
+        public static string Code_widths_0 {
+            get {
+                return ResourceManager.GetString("Code_widths_0", resourceCulture);
+            }
+        }
+        
+        public static string Not_supported {
+            get {
+                return ResourceManager.GetString("Not_supported", resourceCulture);
+            }
+        }
+        
+        public static string Not_a_KryoFlux_chip_ID_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Not_a_KryoFlux_chip_ID_0_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Possible_KryoFlux_on_port_0_warning_WithMarkup {
+            get {
+                return ResourceManager.GetString("Possible_KryoFlux_on_port_0_warning_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Is_this_a_KryoFlux_load_Maat_Q {
+            get {
+                return ResourceManager.GetString("Is_this_a_KryoFlux_load_Maat_Q", resourceCulture);
+            }
+        }
+        
+        public static string Maat_was_not_loaded_WithMarkup {
+            get {
+                return ResourceManager.GetString("Maat_was_not_loaded_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Title_Drives {
+            get {
+                return ResourceManager.GetString("Title_Drives", resourceCulture);
+            }
+        }
+        
+        public static string Title_Rotation {
+            get {
+                return ResourceManager.GetString("Title_Rotation", resourceCulture);
+            }
+        }
+        
+        public static string Title_Disk {
+            get {
+                return ResourceManager.GetString("Title_Disk", resourceCulture);
+            }
+        }
+        
+        public static string Drive_found {
+            get {
+                return ResourceManager.GetString("Drive_found", resourceCulture);
+            }
+        }
+        
+        public static string No_drive {
+            get {
+                return ResourceManager.GetString("No_drive", resourceCulture);
+            }
+        }
+        
+        public static string Rpm_0 {
+            get {
+                return ResourceManager.GetString("Rpm_0", resourceCulture);
+            }
+        }
+        
+        public static string No_index_pulses_no_disk {
+            get {
+                return ResourceManager.GetString("No_index_pulses_no_disk", resourceCulture);
+            }
+        }
+        
+        public static string Write_protected {
+            get {
+                return ResourceManager.GetString("Write_protected", resourceCulture);
+            }
+        }
+        
+        public static string Writable {
+            get {
+                return ResourceManager.GetString("Writable", resourceCulture);
+            }
+        }
+        
+        public static string Looking_for_drives_on_board_WithMarkup {
+            get {
+                return ResourceManager.GetString("Looking_for_drives_on_board_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Flux_overflowed_try_another_USB_port_WithMarkup {
+            get {
+                return ResourceManager.GetString("Flux_overflowed_try_another_USB_port_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Dump_drive_help {
+            get {
+                return ResourceManager.GetString("Dump_drive_help", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_dumping_disk_in_drive_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_dumping_disk_in_drive_0_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_no_drive_answers_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_no_drive_answers_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_no_disk_in_drives_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_no_disk_in_drives_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_both_drives_hold_a_disk_Q {
+            get {
+                return ResourceManager.GetString("Floppy_both_drives_hold_a_disk_Q", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_both_drives_hold_a_disk_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_both_drives_hold_a_disk_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_drive_0 {
+            get {
+                return ResourceManager.GetString("Floppy_drive_0", resourceCulture);
+            }
+        }
+        
+        public static string Dump_first_track_help {
+            get {
+                return ResourceManager.GetString("Dump_first_track_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_last_track_help {
+            get {
+                return ResourceManager.GetString("Dump_last_track_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_heads_help {
+            get {
+                return ResourceManager.GetString("Dump_heads_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_revolutions_help {
+            get {
+                return ResourceManager.GetString("Dump_revolutions_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_step_help {
+            get {
+                return ResourceManager.GetString("Dump_step_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_density_help {
+            get {
+                return ResourceManager.GetString("Dump_density_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_packed_help {
+            get {
+                return ResourceManager.GetString("Dump_packed_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_tries_help {
+            get {
+                return ResourceManager.GetString("Dump_tries_help", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_dump_options_out_of_range_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_dump_options_out_of_range_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Dump_drive_manufacturer_help {
+            get {
+                return ResourceManager.GetString("Dump_drive_manufacturer_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_drive_model_help {
+            get {
+                return ResourceManager.GetString("Dump_drive_model_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_drive_serial_help {
+            get {
+                return ResourceManager.GetString("Dump_drive_serial_help", resourceCulture);
+            }
+        }
+        
+        public static string Drive_type_help {
+            get {
+                return ResourceManager.GetString("Drive_type_help", resourceCulture);
+            }
+        }
+        
+        public static string Drive_type_must_be_an_inch_size_WithMarkup {
+            get {
+                return ResourceManager.GetString("Drive_type_must_be_an_inch_size_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Dump_decode_needs_AaruFormat_WithMarkup {
+            get {
+                return ResourceManager.GetString("Dump_decode_needs_AaruFormat_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Dump_decode_bitstreams_help {
+            get {
+                return ResourceManager.GetString("Dump_decode_bitstreams_help", resourceCulture);
+            }
+        }
+        
+        public static string Dump_decode_sectors_help {
+            get {
+                return ResourceManager.GetString("Dump_decode_sectors_help", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_file_not_of_a_floppy_dump_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_file_not_of_a_floppy_dump_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_image_0_missing_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_image_0_missing_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_image_unreadable_start_over_Q {
+            get {
+                return ResourceManager.GetString("Floppy_resume_image_unreadable_start_over_Q", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_options_differ_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_options_differ_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_option_0_was_1_now_2_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_resume_option_0_was_1_now_2_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_resume_continue_with_new_options_Q {
+            get {
+                return ResourceManager.GetString("Floppy_resume_continue_with_new_options_Q", resourceCulture);
+            }
+        }
+        
+        public static string Title_Greaseweazle_board {
+            get {
+                return ResourceManager.GetString("Title_Greaseweazle_board", resourceCulture);
+            }
+        }
+        
+        public static string Title_USB_speed {
+            get {
+                return ResourceManager.GetString("Title_USB_speed", resourceCulture);
+            }
+        }
+        
+        public static string Title_Microcontroller {
+            get {
+                return ResourceManager.GetString("Title_Microcontroller", resourceCulture);
+            }
+        }
+        
+        public static string Title_Floppy_bus {
+            get {
+                return ResourceManager.GetString("Title_Floppy_bus", resourceCulture);
+            }
+        }
+        
+        public static string Usb_full_speed {
+            get {
+                return ResourceManager.GetString("Usb_full_speed", resourceCulture);
+            }
+        }
+        
+        public static string Usb_high_speed {
+            get {
+                return ResourceManager.GetString("Usb_high_speed", resourceCulture);
+            }
+        }
+        
+        public static string Unknown_number_0 {
+            get {
+                return ResourceManager.GetString("Unknown_number_0", resourceCulture);
+            }
+        }
+        
+        public static string Microcontroller_0_at_1_MHz_2_KiB_of_SRAM {
+            get {
+                return ResourceManager.GetString("Microcontroller_0_at_1_MHz_2_KiB_of_SRAM", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_bus_IBM_PC_drives_0_and_1 {
+            get {
+                return ResourceManager.GetString("Floppy_bus_IBM_PC_drives_0_and_1", resourceCulture);
+            }
+        }
+        
+        public static string Firmware_0_bootloader {
+            get {
+                return ResourceManager.GetString("Firmware_0_bootloader", resourceCulture);
+            }
+        }
+        
+        public static string Greaseweazle_in_bootloader_WithMarkup {
+            get {
+                return ResourceManager.GetString("Greaseweazle_in_bootloader_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Greaseweazle_firmware_0_too_old_WithMarkup {
+            get {
+                return ResourceManager.GetString("Greaseweazle_firmware_0_too_old_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Title_SuperCard_Pro_board {
+            get {
+                return ResourceManager.GetString("Title_SuperCard_Pro_board", resourceCulture);
+            }
+        }
+        
+        public static string Title_Hardware_version {
+            get {
+                return ResourceManager.GetString("Title_Hardware_version", resourceCulture);
+            }
+        }
+        
+        public static string Using_SuperCard_Pro_device_WithMarkup {
+            get {
+                return ResourceManager.GetString("Using_SuperCard_Pro_device_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup {
+            get {
+                return ResourceManager.GetString("Using_SuperCard_Pro_hardware_0_firmware_1_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string KryoFlux_runs_official_firmware_remote_WithMarkup {
+            get {
+                return ResourceManager.GetString("KryoFlux_runs_official_firmware_remote_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Cannot_open_0_permission_denied_remote_WithMarkup {
+            get {
+                return ResourceManager.GetString("Cannot_open_0_permission_denied_remote_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup {
+            get {
+                return ResourceManager.GetString("Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup", resourceCulture);
+            }
+        }
+        
+        public static string Title_USB_revision {
+            get {
+                return ResourceManager.GetString("Title_USB_revision", resourceCulture);
+            }
+        }
+        
+        public static string Title_Remote {
+            get {
+                return ResourceManager.GetString("Title_Remote", resourceCulture);
+            }
+        }
+        
+        public static string Remote_0_1_on_2_3_4_protocol_5 {
+            get {
+                return ResourceManager.GetString("Remote_0_1_on_2_3_4_protocol_5", resourceCulture);
+            }
+        }
+        
+        public static string Server_floppy_boards {
+            get {
+                return ResourceManager.GetString("Server_floppy_boards", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_boards_supported {
+            get {
+                return ResourceManager.GetString("Floppy_boards_supported", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_boards_not_supported_needs_protocol_3 {
+            get {
+                return ResourceManager.GetString("Floppy_boards_not_supported_needs_protocol_3", resourceCulture);
+            }
+        }
+        
+        public static string Revolution_too_long_for_board {
+            get {
+                return ResourceManager.GetString("Revolution_too_long_for_board", resourceCulture);
+            }
+        }
+        
+        public static string Floppy_revolution_too_long_for_board_WithMarkup {
+            get {
+                return ResourceManager.GetString("Floppy_revolution_too_long_for_board_WithMarkup", resourceCulture);
             }
         }
     }

@@ -316,7 +316,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "md1dd_fdformat_f200.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 400,
             SectorSize = 512,
             Md5        = "e1ad4a022778d7a0b24a93d8e68a59dc",
@@ -332,7 +332,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "md1dd_fdformat_f205.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 410,
             SectorSize = 512,
             Md5        = "353f3c2125ab6f74e3a271b60ad34840",
@@ -364,7 +364,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_2m_max.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1804,
             SectorSize = 512,
             Md5        = "306a61469b4c3c83f3e5f9ae409d83cd",
@@ -404,7 +404,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_fdformat_f400.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "0aef12c906b744101b932d799ca88a78",
@@ -420,7 +420,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_fdformat_f410.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 820,
             SectorSize = 512,
             Md5        = "348d12add1ed226cd712a4a6a10d1a34",
@@ -484,7 +484,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_freedos_800s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "29054ef703394ee3b35e849468a412ba",
@@ -516,7 +516,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_maxiform_840s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "efb6cfe53a6770f0ae388cb2c7f46264",
@@ -532,7 +532,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_qcopy_1476s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1476,
             SectorSize = 512,
             Md5        = "6116f7c1397cadd55ba8d79c2aadc9dd",
@@ -580,7 +580,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "md2hd_2m_fast.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "215198cf2a336e718208fc207bb62c6d",
@@ -644,7 +644,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "md2hd_fdformat_f148.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "d9890897130d0fc1eee3dbf4d9b0440f",
@@ -900,7 +900,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2dd_qcopy_1494s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1494,
             SectorSize = 512,
             Md5        = "fd7fb1ba11cdfe11db54af0322abf59d",
@@ -932,7 +932,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2dd_qcopy_1660s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1660,
             SectorSize = 512,
             Md5        = "5949d0be57ce8bffcda7c4be4d1348ee",
@@ -1148,7 +1148,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_fdformat_f16.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "8eb8cb310feaf03c69fffd4f6e729847",
@@ -1196,7 +1196,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_freedos_3486s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "a79ec33c623697b4562dacaed31523b8",
@@ -1212,7 +1212,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_maxiform_3200s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "3c4becd695ed25866d39966a9a93c2d9",
@@ -1260,7 +1260,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2460s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2460,
             SectorSize = 512,
             Md5        = "72282e11f7d91bf9c090b550fabfe80d",
@@ -1276,7 +1276,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2720s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2720,
             SectorSize = 512,
             Md5        = "457c1126dc7f36bbbabe9e17e90372e3",
@@ -1324,7 +1324,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2952s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "c1c58d74fffb3656dd7f60f74ae8a629",
@@ -1340,7 +1340,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2988s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2988,
             SectorSize = 512,
             Md5        = "097bb2fd34cee5ebde7b5641975ffd60",
@@ -1356,7 +1356,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_3200s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "e45d41a61fbe48f328c995fcc10a5548",
@@ -1372,7 +1372,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_3320s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3320,
             SectorSize = 512,
             Md5        = "c25f2a57c71db1cd4fea2263598f544a",
@@ -1404,7 +1404,7 @@ public class SaveDskF : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_3486s.dsk",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "d88c8d818e238c9e52b8588b5fd52efe",

@@ -124,7 +124,7 @@ public class MaxiDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "3HF16.HDK.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "8eb8cb310feaf03c69fffd4f6e729847",

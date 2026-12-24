@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System.Collections.Generic;
+using Aaru.CommonTypes.Enums;
 
 namespace Aaru.Images;
 
@@ -46,7 +47,9 @@ public sealed partial class TeleDisk
 #region IVerifiableSectorsImage Members
 
     /// <inheritdoc />
-    public bool? VerifySector(ulong sectorAddress) => !_sectorsWhereCrcHasFailed.Contains(sectorAddress);
+    public bool? VerifySector(ulong sectorAddress) =>
+        _layout.FloppyAddressToSlot(sectorAddress, false, 0, out uint head, out ushort track, out _, out uint slot) !=
+        ErrorNumber.NoError || !_corruptSlots.Contains((head, track, slot));
 
     /// <inheritdoc />
     public bool? VerifySectors(ulong           sectorAddress, uint length, out List<ulong> failingLbas,
@@ -56,8 +59,8 @@ public sealed partial class TeleDisk
         unknownLbas = [];
 
         for(ulong i = sectorAddress; i < sectorAddress + length; i++)
-            if(_sectorsWhereCrcHasFailed.Contains(sectorAddress))
-                failingLbas.Add(sectorAddress);
+            if(VerifySector(i) == false)
+                failingLbas.Add(i);
 
         return failingLbas.Count <= 0;
     }

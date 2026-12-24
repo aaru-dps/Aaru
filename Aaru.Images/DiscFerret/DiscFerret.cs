@@ -31,6 +31,8 @@
 // ****************************************************************************/
 
 using System.Collections.Generic;
+using System.IO;
+using System.Threading;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -41,11 +43,18 @@ namespace Aaru.Images;
 public sealed partial class DiscFerret : IFluxImage
 {
     const string MODULE_NAME = "DiscFerret plugin";
-    ImageInfo    _imageInfo;
 
-    // TODO: These variables have been made public so create-sidecar can access to this information until I define an API >4.0
-    public SortedDictionary<int, long> TrackLengths;
-    public SortedDictionary<int, long> TrackOffsets;
+    /// <summary>The blocks of the image, one capture each</summary>
+    List<Capture> _captures;
+    ImageInfo     _imageInfo;
+    /// <summary>Stream of the image, to read the samples of a capture from</summary>
+    Stream _imageStream;
+    /// <summary>The image is a DFE2 one, whose samples also tell the index pulses</summary>
+    bool _newStyle;
+    /// <summary>Duration of a tick, in picoseconds</summary>
+    ulong _resolution;
+    /// <summary>Serializes reads of the image stream</summary>
+    readonly Lock _streamLock = new();
 
     public DiscFerret() => _imageInfo = new ImageInfo
     {

@@ -114,6 +114,34 @@ public static class ImageFormat
                 return imageFormat;
             }
 
+            // Check bitstream plugins, those that also contain sectors or flux have already been checked
+            foreach(IBitstreamImage imagePlugin in plugins.BitstreamImages.Values)
+            {
+                if(imagePlugin is null or IMediaImage or IFluxImage) continue;
+
+                try
+                {
+                    AaruLogging.Debug(MODULE_NAME, Localization.Core.Trying_plugin_0, imagePlugin.Name);
+
+                    if(!imagePlugin.Identify(imageFilter)) continue;
+
+                    imageFormat = imagePlugin;
+
+                    break;
+                }
+                catch(Exception ex)
+                {
+                    SentrySdk.CaptureException(ex);
+                }
+            }
+
+            if(imageFormat != null)
+            {
+                transaction.Finish();
+
+                return imageFormat;
+            }
+
             // Check all but RAW plugin
             foreach(IByteAddressableImage imagePlugin in plugins.ByteAddressableImages.Values)
             {

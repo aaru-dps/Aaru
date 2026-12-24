@@ -30,6 +30,7 @@ using System.Text;
 using System.Windows.Input;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.Core.Graphics;
 using Aaru.Tui.Models;
 using Aaru.Tui.ViewModels.Dialogs;
 using Aaru.Tui.Views.Dialogs;
@@ -37,6 +38,8 @@ using Aaru.Tui.Views.Windows;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Media;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Humanizer;
@@ -47,6 +50,9 @@ namespace Aaru.Tui.ViewModels.Windows;
 
 public sealed partial class ImageWindowViewModel : ViewModelBase
 {
+    /// <summary>Squares of the density scale of a disc view of flux</summary>
+    const int DISC_SCALE_SQUARES = 8;
+
     readonly IRegionManager _regionManager;
     [ObservableProperty]
     public string _filePath = string.Empty;
@@ -81,6 +87,29 @@ public sealed partial class ImageWindowViewModel : ViewModelBase
     string _partitionType = string.Empty;
     [ObservableProperty]
     string? _status;
+    [ObservableProperty]
+    ObservableCollection<DiscSideModel> _discSides = [];
+    [ObservableProperty]
+    ObservableCollection<DiscLegendModel> _discLegend = [];
+    [ObservableProperty]
+    bool _hasDiscView;
+    [ObservableProperty]
+    ObservableCollection<IBrush> _discScale = [];
+    [ObservableProperty]
+    bool _hasDiscScale;
+
+    /// <summary>What the density scale of a disc view of flux says before its colours</summary>
+    public string DiscScaleLow =>
+        $"{Aaru.Localization.Core.Disc_view_flux_density}: {Aaru.Localization.Core.Disc_view_density_low}";
+
+    /// <summary>What the density scale of a disc view of flux says after its colours</summary>
+    public string DiscScaleHigh => Aaru.Localization.Core.Disc_view_density_high;
+
+    /// <summary>
+    ///     Whether the floppy disc view is shown: when the image has one, in place of the information of a partition or
+    ///     filesystem, while none is selected
+    /// </summary>
+    public bool IsDiscViewVisible => HasDiscView && !IsPartitionInformationVisible && !IsFilesystemInformationVisible;
 
     public ImageWindowViewModel(IRegionManager regionManager)
     {
@@ -140,6 +169,7 @@ public sealed partial class ImageWindowViewModel : ViewModelBase
 
             OnPropertyChanged(nameof(IsPartitionInformationVisible));
             OnPropertyChanged(nameof(IsFilesystemInformationVisible));
+            OnPropertyChanged(nameof(IsDiscViewVisible));
         }
     }
 
@@ -259,7 +289,80 @@ public sealed partial class ImageWindowViewModel : ViewModelBase
             sequence++;
         }
 
+        LoadDiscView();
+
         Status          = Localization.Resources.Done;
         IsStatusVisible = false;
+    }
+
+    /// <summary>
+    ///     Builds the disc view of an image and shows it: of its sectors if it holds bitstreams, of the density of its
+    ///     flux if it holds flux and no bitstreams; an image of sectors alone has none
+    /// </summary>
+    void LoadDiscView()
+    {
+        Status = Localization.Resources.Drawing_disc_view;
+
+        DiscView? view;
+
+        try
+        {
+            view = DiscViewBuilder.FromImage(_imageFormat);
+        }
+        catch(Exception ex)
+        {
+            SentrySdk.CaptureException(ex);
+
+            return;
+        }
+
+        if(view is null) return;
+
+        List<DiscSideModel> sides = view.Sides.Select(side => new DiscSideModel
+                                         {
+                                             Side    = side,
+                                             View    = view,
+                                             Caption = string.Join('\n', DiscViewCaption.Lines(side, view.Kind))
+                                         })
+                                        .ToList();
+
+        // Brushes belong to the thread that makes them: the interface's
+        Dispatcher.UIThread.Post(() =>
+        {
+            // A view of flux shows densities, and only the tracks with none in these colours
+            DiscViewArea[] areas = view.Kind == DiscViewKind.Flux
+                                       ? [DiscViewArea.Unformatted, DiscViewArea.NotDumped]
+                                       : Enum.GetValues<DiscViewArea>();
+
+            List<DiscLegendModel> legend = areas.Select(static area =>
+                                                {
+                                                    Spectre.Console.Color colour = DiscViewText.Colour(area);
+
+                                                    return new DiscLegendModel
+                                                    {
+                                                        Brush = new SolidColorBrush(Color.FromRgb(colour.R,
+                                                            colour.G, colour.B)),
+                                                        Name = DiscViewCaption.AreaName(area)
+                                                    };
+                                                })
+                                               .ToList();
+
+            DiscScale = new ObservableCollection<IBrush>(Enumerable.Range(0, DISC_SCALE_SQUARES)
+                                                                  .Select(static i => DensityBrush(i)));
+
+            DiscSides    = new ObservableCollection<DiscSideModel>(sides);
+            DiscLegend   = new ObservableCollection<DiscLegendModel>(legend);
+            HasDiscScale = view.Kind == DiscViewKind.Flux;
+            HasDiscView  = true;
+            OnPropertyChanged(nameof(IsDiscViewVisible));
+        });
+    }
+
+    /// <summary>The brush of a square of the density scale of a disc view of flux, low to high</summary>
+    static IBrush DensityBrush(int square)
+    {
+        SkiaSharp.SKColor colour = DiscViewPainter.DensityColor(square / (DISC_SCALE_SQUARES - 1.0));
+
+        return new SolidColorBrush(Color.FromRgb(colour.Red, colour.Green, colour.Blue));
     }
 }

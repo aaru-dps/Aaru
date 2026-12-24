@@ -451,6 +451,15 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
 
         if(input1MediaImage is not null && input2MediaImage is null) imagesDiffer = true;
 
+        // Sectors only part of whose data is on the medium are compared on that part only
+        Dictionary<ulong, int> onMedium1 = input1Format is IFloppyImage floppy1
+                                               ? FloppyLayoutComparison.DataOnMedium(floppy1)
+                                               : [];
+
+        Dictionary<ulong, int> onMedium2 = input2Format is IFloppyImage floppy2
+                                               ? FloppyLayoutComparison.DataOnMedium(floppy2)
+                                               : [];
+
         var   differentContents = false;
         ulong differentSectors  = 0;
         ulong readErrors1       = 0;
@@ -478,8 +487,9 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
                                                 ? input1MediaImage.ReadSectorLong(sector,
                                                     false,
                                                     out byte[] image1Sector,
-                                                    out _)
-                                                : input1MediaImage.ReadSector(sector, false, out image1Sector, out _);
+                                                    out SectorStatus status1)
+                                                : input1MediaImage.ReadSector(sector, false, out image1Sector,
+                                                                              out status1);
 
                                     bool read1 = errno == ErrorNumber.NoError && image1Sector is not null;
 
@@ -496,8 +506,9 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
                                                 ? input2MediaImage.ReadSectorLong(sector,
                                                     false,
                                                     out byte[] image2Sector,
-                                                    out _)
-                                                : input2MediaImage.ReadSector(sector, false, out image2Sector, out _);
+                                                    out SectorStatus status2)
+                                                : input2MediaImage.ReadSector(sector, false, out image2Sector,
+                                                                              out status2);
 
                                     bool read2 = errno == ErrorNumber.NoError && image2Sector is not null;
 
@@ -524,6 +535,34 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
                                                           sector);
 
                                         continue;
+                                    }
+
+                                    // A sector not dumped is not one of zeros, whatever its buffer holds
+                                    bool dumped1 = status1 != SectorStatus.NotDumped;
+                                    bool dumped2 = status2 != SectorStatus.NotDumped;
+
+                                    if(!dumped1 && !dumped2) continue;
+
+                                    if(dumped1 != dumped2)
+                                    {
+                                        imagesDiffer      = true;
+                                        differentContents = true;
+                                        differentSectors++;
+
+                                        AaruLogging.Debug(MODULE_NAME,
+                                                          "Sector {0} is only dumped in one image",
+                                                          sector);
+
+                                        continue;
+                                    }
+
+                                    if(!settings.LongSectors &&
+                                       OnMedium(onMedium1, onMedium2, sector) is { } part &&
+                                       part <= image1Sector.Length                       &&
+                                       part <= image2Sector.Length)
+                                    {
+                                        image1Sector = image1Sector[..part];
+                                        image2Sector = image2Sector[..part];
                                     }
 
                                     ArrayHelpers.CompareBytes(out bool different,
@@ -603,6 +642,23 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
 
         AaruLogging.WriteLine();
 
+        // Floppy sectors no mapping covers, matched by where they are and their ID
+        FloppyOverflowComparisonResult? overflow = null;
+
+        if(input1Format is IFloppyImage overflowFloppy1 && input2Format is IFloppyImage overflowFloppy2)
+        {
+            FloppyOverflowComparisonResult result =
+                FloppyLayoutComparison.CompareOverflow(overflowFloppy1, overflowFloppy2);
+
+            if(result.Compared + result.OnlyInFirst + result.OnlyInSecond > 0) overflow = result;
+
+            if(result.Differ > 0 || result.OnlyInFirst > 0 || result.OnlyInSecond > 0)
+            {
+                imagesDiffer      = true;
+                differentContents = true;
+            }
+        }
+
         sb.AppendLine(imagesDiffer ? UI.Images_differ : UI.Images_do_not_differ);
 
         sb.AppendLine(differentContents ? UI.Images_have_different_contents : UI.Images_have_identical_contents);
@@ -622,6 +678,20 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
                 table.AddRow(UI.Title_Unreadable_sectors,
                              readErrors1 > 0 ? $"[red]{readErrors1}[/]" : $"[green]{readErrors1}[/]",
                              readErrors2 > 0 ? $"[red]{readErrors2}[/]" : $"[green]{readErrors2}[/]");
+
+                if(overflow is { } o)
+                {
+                    table.AddRow(UI.Title_Overflow_sectors_compared, $"[lime]{o.Compared}[/]",
+                                 $"[lime]{o.Compared}[/]");
+
+                    table.AddRow(UI.Title_Different_overflow_sectors,
+                                 o.Differ > 0 ? $"[red]{o.Differ}[/]" : $"[green]{o.Differ}[/]",
+                                 o.Differ > 0 ? $"[red]{o.Differ}[/]" : $"[green]{o.Differ}[/]");
+
+                    table.AddRow(UI.Title_Overflow_sectors_only_in_this_image,
+                                 o.OnlyInFirst  > 0 ? $"[red]{o.OnlyInFirst}[/]" : $"[green]{o.OnlyInFirst}[/]",
+                                 o.OnlyInSecond > 0 ? $"[red]{o.OnlyInSecond}[/]" : $"[green]{o.OnlyInSecond}[/]");
+                }
             }
             else
             {
@@ -639,6 +709,22 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
 
                 if(notCompared > 0)
                     sb.AppendLine(string.Format(UI._0_sectors_beyond_smaller_image_not_compared, notCompared));
+
+                if(overflow is { } o)
+                {
+                    sb.AppendLine(string.Format(UI._0_overflow_sectors_compared_WithMarkup, o.Compared));
+
+                    sb.AppendLine(o.Differ > 0
+                                      ? string.Format(UI._0_overflow_sectors_differ_WithMarkup, o.Differ)
+                                      : UI.No_overflow_sectors_differ_WithMarkup);
+
+                    if(o.OnlyInFirst > 0 || o.OnlyInSecond > 0)
+                    {
+                        string only = UI._0_overflow_sectors_only_in_first_image_1_only_in_second_WithMarkup;
+
+                        sb.AppendLine(string.Format(only, o.OnlyInFirst, o.OnlyInSecond));
+                    }
+                }
             }
         }
 
@@ -650,7 +736,87 @@ sealed class CompareCommand : Command<CompareCommand.Settings>
         if(input1Format is IOpticalMediaImage input1Optical && input2Format is IOpticalMediaImage input2Optical)
             CompareDpm(input1Optical, input2Optical, settings);
 
+        if(input1Format is IFloppyImage input1Floppy                           &&
+           input2Format is IFloppyImage input2Floppy                           &&
+           (input1Floppy.FloppyTracks.Count > 0 || input2Floppy.FloppyTracks.Count > 0))
+            CompareFloppyLayout(input1Floppy, input2Floppy);
+
         return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>Bytes of a sector's data on the medium, the fewer either image says; <c>null</c> if all are</summary>
+    static int? OnMedium(Dictionary<ulong, int> image1, Dictionary<ulong, int> image2, ulong sector)
+    {
+        bool in1 = image1.TryGetValue(sector, out int bytes1);
+        bool in2 = image2.TryGetValue(sector, out int bytes2);
+
+        if(in1 && in2) return Math.Min(bytes1, bytes2);
+
+        if(in1) return bytes1;
+
+        return in2 ? bytes2 : null;
+    }
+
+    /// <summary>Compares the physical layouts of two floppy images, track by track and slot by slot</summary>
+    static void CompareFloppyLayout(IFloppyImage image1, IFloppyImage image2)
+    {
+        FloppyLayoutComparisonResult result = FloppyLayoutComparison.Compare(image1, image2);
+
+        AaruLogging.WriteLine();
+        AaruLogging.WriteLine($"[bold]{UI.Title_Floppy_layout_comparison}[/]");
+
+        if(result.MappingsDiffer) AaruLogging.WriteLine(UI.Floppy_address_mappings_differ);
+
+        if(result.SkewTablesDiffer) AaruLogging.WriteLine(UI.Floppy_skew_tables_differ);
+
+        if(result.PieceTablesDiffer) AaruLogging.WriteLine(UI.Floppy_piece_tables_differ);
+
+        Table table = new();
+        table.AddColumn("");
+        table.AddColumn("");
+        table.HideHeaders();
+        table.Columns[0].RightAligned();
+        table.Border(TableBorder.Rounded);
+        table.BorderColor(Color.Yellow);
+
+        table.AddRow(UI.Title_Floppy_tracks_compared, $"[lime]{result.TracksCompared}[/]");
+
+        table.AddRow(UI.Title_Floppy_tracks_only_in_first_image,
+                     result.OnlyInFirst.Length > 0 ? $"[red]{result.OnlyInFirst.Length}[/]" : "[green]0[/]");
+
+        table.AddRow(UI.Title_Floppy_tracks_only_in_second_image,
+                     result.OnlyInSecond.Length > 0 ? $"[red]{result.OnlyInSecond.Length}[/]" : "[green]0[/]");
+
+        if(result.UnformattedOnlyInFirst.Length > 0)
+            table.AddRow(UI.Title_Floppy_unformatted_tracks_only_in_first_image,
+                         $"[teal]{result.UnformattedOnlyInFirst.Length}[/]");
+
+        if(result.UnformattedOnlyInSecond.Length > 0)
+            table.AddRow(UI.Title_Floppy_unformatted_tracks_only_in_second_image,
+                         $"[teal]{result.UnformattedOnlyInSecond.Length}[/]");
+
+        table.AddRow(UI.Title_Floppy_tracks_that_differ,
+                     result.Differences.Length > 0 ? $"[red]{result.Differences.Length}[/]" : "[green]0[/]");
+
+        AnsiConsole.Write(table);
+
+        AaruLogging.WriteLine(result.Match ? UI.Floppy_layouts_match_WithMarkup : UI.Floppy_layouts_differ_WithMarkup);
+
+        foreach((uint head, ushort track, byte _) in result.OnlyInFirst)
+            AaruLogging.Debug(MODULE_NAME, UI.Floppy_track_0_of_head_1_only_in_first_image, track, head);
+
+        foreach((uint head, ushort track, byte _) in result.OnlyInSecond)
+            AaruLogging.Debug(MODULE_NAME, UI.Floppy_track_0_of_head_1_only_in_second_image, track, head);
+
+        foreach(FloppyTrackDifference difference in result.Differences)
+        {
+            AaruLogging.Debug(MODULE_NAME,
+                              UI.Floppy_track_0_of_head_1_differs_2_slots_3,
+                              difference.Track,
+                              difference.Head,
+                              difference.Kind,
+                              string.Join(", ", difference.Slots));
+        }
     }
 
     /// <summary>Compares, only to report it, the Data Position Measurements of two images</summary>

@@ -1,9 +1,11 @@
 using System;
+using System.Threading;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.AaruMetadata;
 using Aaru.CommonTypes.Structs;
 using Aaru.Logging;
@@ -109,6 +111,26 @@ public sealed partial class AaruFormat
     [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_media_sequence", SetLastError = true)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
     private static partial Status aaruf_set_media_sequence(IntPtr context, int sequence, int lastSequence);
+
+    // AARU_EXPORT int32_t AARU_CALL aaruf_set_media_type(void *context, const uint32_t media_type)
+    [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_media_type", SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
+    private static partial Status aaruf_set_media_type(IntPtr context, uint mediaType);
+
+    // AARU_EXPORT int32_t AARU_CALL aaruf_set_user_sectors(void *context, uint64_t sectors)
+    [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_user_sectors", SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
+    private static partial Status aaruf_set_user_sectors(IntPtr context, ulong sectors);
+
+    // AARU_EXPORT int32_t AARU_CALL aaruf_set_overflow_sectors(void *context, uint32_t sectors)
+    [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_overflow_sectors", SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
+    private static partial Status aaruf_set_overflow_sectors(IntPtr context, uint sectors);
+
+    // AARU_EXPORT int32_t AARU_CALL aaruf_set_sector_size(void *context, uint32_t sector_size)
+    [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_sector_size", SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
+    private static partial Status aaruf_set_sector_size(IntPtr context, uint sectorSize);
 
     // AARU_EXPORT int32_t AARU_CALL aaruf_set_creator(void *context, const uint8_t *data, const int32_t length)
     [LibraryImport("libaaruformat", EntryPoint = "aaruf_set_creator", SetLastError = true)]
@@ -266,6 +288,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetMetadata(Metadata metadata)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         var jsonMs = new MemoryStream();
 
         JsonSerializer.Serialize(jsonMs,
@@ -281,9 +304,103 @@ public sealed partial class AaruFormat
         return aaruf_set_aaru_json_metadata(_context, buffer, (nuint)buffer.Length) == Status.Ok;
     }
 
+    /// <summary>
+    ///     Changes the media type of the image being written, given when it was created: some media are only known
+    ///     after they are dumped, as a floppy disk dumped as flux is by the sectors decoded from it
+    /// </summary>
+    /// <param name="mediaType">Media type</param>
+    /// <returns><c>true</c> if it was changed</returns>
+    public bool SetMediaType(MediaType mediaType)
+    {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
+        Status res = aaruf_set_media_type(_context, (uint)mediaType);
+
+        if(res != Status.Ok)
+        {
+            ErrorMessage = StatusToErrorMessage(res);
+
+            return false;
+        }
+
+        _imageInfo.MediaType = mediaType;
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Changes the number of user sectors of the image being written, given when it was created: a floppy disk dumped
+    ///     as flux is created with none, and its sectors are known once its tracks are decoded. Once sectors are written
+    ///     the same number is accepted, a bigger one only while the overflow area holds nothing, and a smaller one never.
+    /// </summary>
+    /// <param name="userSectors">Number of user sectors</param>
+    /// <returns><c>true</c> if it was changed, or already was that</returns>
+    public bool SetUserSectors(ulong userSectors)
+    {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
+        Status res = aaruf_set_user_sectors(_context, userSectors);
+
+        if(res != Status.Ok)
+        {
+            ErrorMessage = StatusToErrorMessage(res);
+
+            return false;
+        }
+
+        _imageInfo.Sectors = userSectors;
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Changes the number of overflow sectors of the image being written, given when it was created. Once sectors
+    ///     are written the same number or a bigger one is accepted, a smaller one never.
+    /// </summary>
+    /// <param name="overflowSectors">Number of overflow sectors</param>
+    /// <returns><c>true</c> if it was changed, or already was that</returns>
+    public bool SetOverflowSectors(uint overflowSectors)
+    {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
+        Status res = aaruf_set_overflow_sectors(_context, overflowSectors);
+
+        if(res != Status.Ok)
+        {
+            ErrorMessage = StatusToErrorMessage(res);
+
+            return false;
+        }
+
+        _imageInfo.OverflowSectors = overflowSectors;
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Changes the sector size of the image being written, given when it was created; once sectors are written it
+    ///     can not change
+    /// </summary>
+    /// <param name="sectorSize">Size of the sectors, in bytes</param>
+    /// <returns><c>true</c> if it was changed, or already was that</returns>
+    public bool SetSectorSize(uint sectorSize)
+    {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
+        Status res = aaruf_set_sector_size(_context, sectorSize);
+
+        if(res != Status.Ok)
+        {
+            ErrorMessage = StatusToErrorMessage(res);
+
+            return false;
+        }
+
+        _imageInfo.SectorSize = sectorSize;
+
+        return true;
+    }
+
     /// <inheritdoc />
     public bool SetGeometry(uint cylinders, uint heads, uint sectorsPerTrack)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         _imageInfo.Cylinders       = cylinders;
         _imageInfo.Heads           = heads;
         _imageInfo.SectorsPerTrack = sectorsPerTrack;
@@ -294,6 +411,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetImageInfo(ImageInfo imageInfo)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         _imageInfo.MediaSequence         = imageInfo.MediaSequence;
         _imageInfo.LastMediaSequence     = imageInfo.LastMediaSequence;
         _imageInfo.Creator               = imageInfo.Creator;
@@ -418,6 +536,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             nuint  length = 0;
             Status res    = aaruf_get_aaru_json_metadata(_context, null, ref length);
 

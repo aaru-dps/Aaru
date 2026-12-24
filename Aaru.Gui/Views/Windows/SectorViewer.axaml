@@ -1,0 +1,272 @@
+<!--
+// /***************************************************************************
+// Aaru Data Preservation Suite
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+// Filename       : SectorViewer.axaml
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : GUI windows.
+//
+// ‐‐[ Description ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     Sector viewer window.
+//
+// ‐‐[ License ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     This program is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU General public License as
+//     published by the Free Software Foundation, either version 3 of the
+//     License, or (at your option) any later version.
+//
+//     This program is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU General public License for more details.
+//
+//     You should have received a copy of the GNU General public License
+//     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:windows="clr-namespace:Aaru.Gui.ViewModels.Windows"
+        xmlns:controls="clr-namespace:Aaru.Gui.Controls"
+        xmlns:models="clr-namespace:Aaru.Gui.Models"
+        xmlns:gui="clr-namespace:Aaru.Gui.Localization"
+        mc:Ignorable="d"
+        Width="1280"
+        Height="800"
+        d:DesignWidth="1280"
+        d:DesignHeight="800"
+        x:Class="Aaru.Gui.Views.Windows.SectorViewer"
+        Icon="/Assets/aaru.png"
+        x:DataType="windows:SectorViewerViewModel"
+        Title="{Binding Title, Mode=OneWay}">
+    <Grid RowDefinitions="Auto,Auto,*,Auto"
+          Margin="8"
+          RowSpacing="6">
+        <WrapPanel Grid.Row="0"
+                   Orientation="Horizontal">
+            <TextBlock Text="{x:Static gui:GUISectorViewer.Label_Encoding}"
+                       FontWeight="SemiBold"
+                       Margin="0,0,4,0" />
+            <TextBlock Text="{Binding EncodingText, Mode=OneWay}"
+                       Margin="0,0,16,0" />
+            <TextBlock Text="{x:Static gui:GUISectorViewer.Label_Data_rate}"
+                       FontWeight="SemiBold"
+                       Margin="0,0,4,0" />
+            <TextBlock Text="{Binding DataRateText, Mode=OneWay}"
+                       Margin="0,0,16,0" />
+            <TextBlock Text="{x:Static gui:GUISectorViewer.Label_Rotation}"
+                       FontWeight="SemiBold"
+                       Margin="0,0,4,0" />
+            <TextBlock Text="{Binding RotationText, Mode=OneWay}"
+                       Margin="0,0,16,0" />
+            <TextBlock Text="{x:Static gui:GUISectorViewer.Label_Sectors}"
+                       FontWeight="SemiBold"
+                       Margin="0,0,4,0" />
+            <TextBlock Text="{Binding SectorsText, Mode=OneWay}"
+                       Margin="0,0,16,0" />
+            <TextBlock Text="{Binding SummaryText, Mode=OneWay}" />
+        </WrapPanel>
+        <WrapPanel Grid.Row="1"
+                   Orientation="Horizontal">
+            <CheckBox IsChecked="{Binding ShowTwins, Mode=TwoWay}"
+                      Content="{x:Static gui:GUISectorViewer.Checkbox_Show_twins}"
+                      Margin="0,0,16,0" />
+            <TextBlock Text="{x:Static gui:GUISectorViewer.Label_Reconstruction}"
+                       VerticalAlignment="Center"
+                       IsVisible="{Binding FluxAvailable, Mode=OneWay}"
+                       Margin="0,0,8,0" />
+            <CheckBox IsChecked="{Binding Voting, Mode=TwoWay}"
+                      IsVisible="{Binding FluxAvailable, Mode=OneWay}"
+                      Content="{x:Static gui:GUISectorViewer.Checkbox_Voting}"
+                      Margin="0,0,8,0" />
+            <CheckBox IsChecked="{Binding Splice, Mode=TwoWay}"
+                      IsVisible="{Binding FluxAvailable, Mode=OneWay}"
+                      Content="{x:Static gui:GUISectorViewer.Checkbox_Splice}"
+                      Margin="0,0,8,0" />
+            <CheckBox IsChecked="{Binding Repair, Mode=TwoWay}"
+                      IsVisible="{Binding FluxAvailable, Mode=OneWay}"
+                      Content="{x:Static gui:GUISectorViewer.Checkbox_Repair}"
+                      Margin="0,0,16,0" />
+            <Button Command="{Binding DecodeFluxCommand}"
+                    IsVisible="{Binding FluxAvailable, Mode=OneWay}"
+                    Content="{x:Static gui:GUISectorViewer.Button_Decode_flux_again}" />
+        </WrapPanel>
+        <Grid Grid.Row="2"
+              RowDefinitions="*,6,*"
+              RowSpacing="0">
+            <DataGrid Grid.Row="0"
+                      ItemsSource="{Binding Sectors, Mode=OneWay}"
+                      SelectedItem="{Binding SelectedRow, Mode=TwoWay}"
+                      SelectionMode="Single"
+                      IsReadOnly="True"
+                      CanUserSortColumns="False"
+                      AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding Slot, Mode=OneWay}"
+                                    Width="Auto"
+                                    IsReadOnly="True">
+                    <DataGridTextColumn.Header>
+                        <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Slot}" />
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Id, Mode=OneWay}"
+                                    Width="Auto"
+                                    IsReadOnly="True">
+                    <DataGridTextColumn.Header>
+                        <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Id}" />
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                    <DataGridTemplateColumn Width="Auto"
+                                            IsReadOnly="True">
+                        <DataGridTemplateColumn.Header>
+                            <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Status}" />
+                        </DataGridTemplateColumn.Header>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="models:SectorViewerRowModel">
+                                <TextBlock Text="{Binding Status, Mode=OneWay}"
+                                           Foreground="{Binding StatusBrush, Mode=OneWay}"
+                                           FontWeight="SemiBold"
+                                           VerticalAlignment="Center"
+                                           Margin="4,0" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                <DataGridTextColumn Binding="{Binding Flags, Mode=OneWay}"
+                                    Width="Auto"
+                                    IsReadOnly="True">
+                    <DataGridTextColumn.Header>
+                        <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Flags}" />
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Address, Mode=OneWay}"
+                                    Width="Auto"
+                                    IsReadOnly="True">
+                    <DataGridTextColumn.Header>
+                        <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Address}" />
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Crc, Mode=OneWay}"
+                                    Width="Auto"
+                                    IsReadOnly="True">
+                    <DataGridTextColumn.Header>
+                        <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Crc}" />
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding BitOffset, Mode=OneWay}"
+                                    Width="Auto"
+                                    IsReadOnly="True">
+                    <DataGridTextColumn.Header>
+                        <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Bit_offset}" />
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Length, Mode=OneWay}"
+                                    Width="Auto"
+                                    IsReadOnly="True">
+                    <DataGridTextColumn.Header>
+                        <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Length}" />
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Source, Mode=OneWay}"
+                                    Width="*"
+                                    IsReadOnly="True">
+                    <DataGridTextColumn.Header>
+                        <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Source}" />
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+            <GridSplitter Grid.Row="1"
+                          ResizeDirection="Rows"
+                          HorizontalAlignment="Stretch" />
+            <Grid Grid.Row="2"
+                  ColumnDefinitions="*,6,560">
+                <Grid Grid.Column="0"
+                      RowDefinitions="Auto,*,Auto">
+                    <TextBlock Grid.Row="0"
+                               Text="{Binding HexHeader, Mode=OneWay}"
+                               FontWeight="SemiBold" />
+                    <controls:HexViewPanel Grid.Row="1"
+                                           ColorRanges="{Binding HexHighlights, Mode=OneWay}"
+                                           Data="{Binding HexData, Mode=OneWay}" />
+                    <TextBlock Grid.Row="2"
+                               Text="{Binding HexNote, Mode=OneWay}"
+                               IsVisible="{Binding HexNote, Mode=OneWay, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </Grid>
+                <GridSplitter Grid.Column="1"
+                              ResizeDirection="Columns"
+                              VerticalAlignment="Stretch" />
+                <Grid Grid.Column="2"
+                      RowDefinitions="Auto,Auto,*">
+                    <TextBlock Grid.Row="0"
+                               Text="{x:Static gui:GUISectorViewer.Header_Revolutions}"
+                               FontWeight="SemiBold" />
+                    <TextBlock Grid.Row="1"
+                               Text="{Binding ReadsNote, Mode=OneWay}"
+                               TextWrapping="Wrap"
+                               IsVisible="{Binding ReadsNote, Mode=OneWay, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <DataGrid Grid.Row="2"
+                              ItemsSource="{Binding Reads, Mode=OneWay}"
+                              SelectionMode="Single"
+                              IsReadOnly="True"
+                              CanUserSortColumns="False"
+                              AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Revolution, Mode=OneWay}"
+                                                Width="Auto"
+                                                IsReadOnly="True">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Revolution}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Capture, Mode=OneWay}"
+                                                Width="Auto"
+                                                IsReadOnly="True">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Capture}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Read, Mode=OneWay}"
+                                                Width="Auto"
+                                                IsReadOnly="True">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Read}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Decoder, Mode=OneWay}"
+                                                Width="Auto"
+                                                IsReadOnly="True">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Decoder}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Kept, Mode=OneWay}"
+                                                Width="Auto"
+                                                IsReadOnly="True">
+                                <DataGridTextColumn.Header>
+                                    <TextBlock Text="{x:Static gui:GUISectorViewer.Column_Kept}" />
+                                </DataGridTextColumn.Header>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Grid>
+        </Grid>
+        <StackPanel Grid.Row="3"
+                    Spacing="2">
+            <TextBlock Text="{Binding ProvenanceText, Mode=OneWay}"
+                       TextWrapping="Wrap" />
+            <TextBlock Text="{x:Static gui:GUISectorViewer.Note_Reconstructed_may_be_wrong}"
+                       IsVisible="{Binding ReconstructedWarningVisible, Mode=OneWay}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</Window>

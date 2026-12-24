@@ -47,6 +47,7 @@ using Aaru.CommonTypes.Metadata;
 using Aaru.Core.Logging;
 using Aaru.Database;
 using Aaru.Devices;
+using Aaru.Devices.Greaseweazle;
 using Aaru.Logging;
 using Humanizer;
 using File = System.IO.File;
@@ -67,6 +68,14 @@ public enum DumpSubchannel
     /// <summary>None</summary>
     None
 }
+
+/// <summary>Handler of the event raised after a floppy track is dumped</summary>
+/// <param name="head">Physical head</param>
+/// <param name="track">Physical track</param>
+/// <param name="resolution">Picoseconds per tick of the index pulses and the flux</param>
+/// <param name="captures">Every capture of the track: its index pulses and its flux, as stored</param>
+public delegate void TrackDumpedHandler(uint head, ushort track, ulong resolution,
+                                        IReadOnlyList<(byte[] index, byte[] data)> captures);
 
 public partial class Dump
 {
@@ -143,6 +152,18 @@ public partial class Dump
     readonly        bool                       _cureParanoia;
     readonly        bool                       _debug;
     readonly        Device                     _dev;
+    /// <summary>Board a floppy is dumped through, <c>null</c> for every other device</summary>
+    readonly        IFloppyBoard               _board;
+    /// <summary>What a floppy dump reads</summary>
+    readonly        FloppyDumpOptions          _floppy;
+    /// <summary>The floppy drive behind a board, as the user described it: it can not describe itself</summary>
+    readonly (string Manufacturer, string Model, string Serial, FloppyDriveType Type) _drive;
+    /// <summary>Whether the density line is driven high for a floppy dump, as the probe chose</summary>
+    bool                                       _densityHigh;
+    /// <summary>Heads a floppy dump reads, as asked or as the probe found the disk recorded</summary>
+    byte                                       _heads;
+    /// <summary>Whether the floppy was recorded on every other track, as the probe found</summary>
+    bool                                       _doubleStepped;
     readonly        string                     _devicePath;
     readonly        uint                       _dimensions;
     readonly        bool                       _doResume;
@@ -234,137 +255,68 @@ public partial class Dump
     bool ScrambledReads => _omnidrive || _plextorRaw || _readCdRaw;
 
     /// <summary>Initializes dumpers</summary>
-    /// <param name="doResume">Should resume?</param>
     /// <param name="dev">Device</param>
-    /// <param name="devicePath">Path to the device</param>
     /// <param name="outputPlugin">Plugin for output file</param>
-    /// <param name="retryPasses">How many times to retry, <c>null</c> to decide automatically</param>
-    /// <param name="maxRetryPasses">Maximum retry passes when deciding automatically</param>
-    /// <param name="retryMinutesPerSector">
-    ///     Most minutes of drive time worth spending to recover a sector when deciding the retry passes automatically,
-    ///     0 to not consider drive time
-    /// </param>
-    /// <param name="force">Force to continue dump whenever possible</param>
-    /// <param name="dumpRaw">Dump long sectors</param>
-    /// <param name="persistent">Store whatever data the drive returned on error</param>
-    /// <param name="stopOnError">Stop dump on first error</param>
-    /// <param name="resume">Information for dump resuming</param>
-    /// <param name="encoding">Encoding to use when analyzing dump</param>
-    /// <param name="outputPrefix">Prefix for output log files</param>
-    /// <param name="outputPath">Path to output file</param>
-    /// <param name="formatOptions">Formats to pass to output file plugin</param>
-    /// <param name="preSidecar">Sidecar to store in dumped image</param>
-    /// <param name="skip">How many sectors to skip reading on error</param>
-    /// <param name="metadata">Create metadata sidecar after dump?</param>
-    /// <param name="trim">Trim errors from skipped sectors</param>
-    /// <param name="dumpFirstTrackPregap">Try to read and dump as much first track pregap as possible</param>
-    /// <param name="fixOffset">Fix audio offset</param>
-    /// <param name="debug">Debug mode</param>
-    /// <param name="subchannel">Desired subchannel to save to image</param>
-    /// <param name="speed">Desired drive speed</param>
-    /// <param name="private">Disable saving paths or serial numbers in images and logs</param>
-    /// <param name="fixSubchannelPosition">Fix subchannel position (save where it says it belongs)</param>
-    /// <param name="retrySubchannel">Retry reading incorrect or missing subchannels</param>
-    /// <param name="fixSubchannel">Try to fix subchannel errors (but not Q CRC)</param>
-    /// <param name="fixSubchannelCrc">Try to fix subchannel Q CRC errors</param>
-    /// <param name="skipCdireadyHole">Skip gap between CD-i Ready hidden track and track 1 audio</param>
-    /// <param name="errorLog">Error log</param>
-    /// <param name="generateSubchannels">Generate missing subchannels</param>
-    /// <param name="maximumReadable">Number of maximum blocks to be read at once (can be overriden by database)</param>
-    /// <param name="useBufferedReads">
-    ///     If MMC/SD does not support CMD23, use OS buffered reads instead of multiple single block
-    ///     commands
-    /// </param>
-    /// <param name="storeEncrypted">Store encrypted data as is</param>
-    /// <param name="titleKeys">Dump DVD CSS title keys</param>
-    /// <param name="ignoreCdrRunOuts">How many CD-R(W) run end sectors to ignore and regenerate</param>
-    /// <param name="createGraph">If set to <c>true</c> creates a graph of the dump.</param>
-    /// <param name="dimensions">Dimensions of graph in pixels for a square</param>
-    /// <param name="paranoia">Check sectors integrity before writing to image</param>
-    /// <param name="cureParanoia">Try to fix sectors integrity</param>
-    /// <param name="bypassWiiDecryption">When dumping Wii (WOD), skip partition AES decryption and store encrypted data</param>
-    /// <param name="startReverse">Start error retrying in reverse</param>
-    /// <param name="errorRecovery">Error recovery level</param>
-    /// <param name="hyperSpeed">Use hyper speed</param>
-    /// <param name="ludicrousSpeed">Use ludicrous speed</param>
-    /// <param name="leadout">Dump the lead-out</param>
-    /// <param name="skipSafedisc">Do not trim nor retry sectors 800 to 10000, typically used by SafeDisc</param>
-    /// <param name="noRetrySectors">Sector ranges, both ends included, that must not be trimmed nor retried</param>
-    /// <param name="c2Repair">Repair audio sectors the drive concealed using C2 pointers</param>
-    /// <param name="dpm">Measure Data Position Measurement of optical discs after dumping them</param>
-    /// <param name="cdText">Read the CD-TEXT from the lead-in of CDs</param>
-    /// <param name="rereadVerify">Re-read the source after dumping and compare it with the image</param>
-    public Dump(bool doResume, Device dev, string devicePath, IBaseWritableImage outputPlugin, ushort? retryPasses,
-                ushort maxRetryPasses, ushort retryMinutesPerSector, bool force, bool dumpRaw, bool persistent,
-                bool stopOnError, Resume resume, Encoding encoding, string outputPrefix, string outputPath,
-                Dictionary<string, string> formatOptions,
-                Metadata preSidecar, uint skip, bool metadata, bool trim, bool dumpFirstTrackPregap, bool fixOffset,
-                bool debug,
-                DumpSubchannel subchannel, int speed, bool @private, bool fixSubchannelPosition, bool retrySubchannel,
-                bool fixSubchannel, bool fixSubchannelCrc, bool skipCdireadyHole, ErrorLog errorLog,
-                bool generateSubchannels, uint maximumReadable, bool useBufferedReads, bool storeEncrypted,
-                bool titleKeys, uint ignoreCdrRunOuts, bool createGraph, uint dimensions, bool paranoia,
-                bool cureParanoia, bool bypassWiiDecryption, bool startReverse, int errorRecovery, bool hyperSpeed,
-                bool ludicrousSpeed, bool leadout, bool skipSafedisc, List<(ulong Start, ulong End)> noRetrySectors,
-                bool c2Repair = true, bool dpm = true, bool cdText = true, bool rereadVerify = false)
+    /// <param name="options">What the dump does</param>
+    public Dump(Device dev, IBaseWritableImage outputPlugin, DumpOptions options)
     {
-        _doResume              = doResume;
+        _doResume              = options.DoResume;
         _dev                   = dev;
-        _devicePath            = devicePath;
+        _devicePath            = options.DevicePath;
         _outputPlugin          = outputPlugin;
-        _retryPasses           = retryPasses;
-        _maxRetryPasses        = maxRetryPasses;
-        _retryMinutesPerSector = retryMinutesPerSector;
-        _force                 = force;
-        _dumpRaw               = dumpRaw;
-        _persistent            = persistent;
-        _stopOnError           = stopOnError;
-        _resume                = resume;
-        _encoding              = encoding;
-        _outputPrefix          = outputPrefix;
-        _outputPath            = outputPath;
-        _formatOptions         = formatOptions;
-        _preSidecar            = preSidecar;
-        _skip                  = skip;
-        _metadata              = metadata;
-        _trim                  = trim;
-        _dumpFirstTrackPregap  = dumpFirstTrackPregap;
+        _retryPasses           = options.RetryPasses;
+        _maxRetryPasses        = options.MaxRetryPasses;
+        _retryMinutesPerSector = options.RetryMinutesPerSector;
+        _force                 = options.Force;
+        _dumpRaw               = options.DumpRaw;
+        _persistent            = options.Persistent;
+        _stopOnError           = options.StopOnError;
+        _resume                = options.Resume;
+        _encoding              = options.Encoding;
+        _outputPrefix          = options.OutputPrefix;
+        _outputPath            = options.OutputPath;
+        _formatOptions         = options.FormatOptions;
+        _preSidecar            = options.PreSidecar;
+        _skip                  = options.Skip;
+        _metadata              = options.Metadata;
+        _trim                  = options.Trim;
+        _dumpFirstTrackPregap  = options.DumpFirstTrackPregap;
         _aborted               = false;
         _abortReason           = AbortReason.None;
-        _fixOffset             = fixOffset;
-        _debug                 = debug;
-        _maximumReadable       = maximumReadable;
-        _subchannel            = subchannel;
+        _fixOffset             = options.FixOffset;
+        _debug                 = options.Debug;
+        _maximumReadable       = options.MaximumReadable;
+        _subchannel            = options.Subchannel;
         _speedMultiplier       = -1;
-        _speed                 = speed;
+        _speed                 = options.Speed;
         _speedCapKbps          = 0xFFFF;
-        _private               = @private;
-        _fixSubchannelPosition = fixSubchannelPosition;
-        _retrySubchannel       = retrySubchannel;
-        _fixSubchannel         = fixSubchannel;
-        _fixSubchannelCrc      = fixSubchannelCrc;
-        _skipCdireadyHole      = skipCdireadyHole;
-        _errorLog              = errorLog;
-        _generateSubchannels   = generateSubchannels;
-        _useBufferedReads      = useBufferedReads;
-        _storeEncrypted        = storeEncrypted;
-        _titleKeys             = titleKeys;
-        _ignoreCdrRunOuts      = ignoreCdrRunOuts;
-        _createGraph           = createGraph;
-        _dimensions            = dimensions;
-        _paranoia              = paranoia;
-        _cureParanoia          = cureParanoia;
-        _bypassWiiDecryption   = bypassWiiDecryption;
-        _startReverse          = startReverse;
-        _errorRecovery         = errorRecovery;
-        _hyperSpeed            = hyperSpeed;
-        _ludicrousSpeed        = ludicrousSpeed;
-        _leadout               = leadout;
-        _noRetrySectors        = noRetrySectors ?? [];
-        _c2Repair              = c2Repair;
-        _dpm                   = dpm;
-        _cdText                = cdText;
-        _rereadVerify          = rereadVerify;
+        _private               = options.Private;
+        _fixSubchannelPosition = options.FixSubchannelPosition;
+        _retrySubchannel       = options.RetrySubchannel;
+        _fixSubchannel         = options.FixSubchannel;
+        _fixSubchannelCrc      = options.FixSubchannelCrc;
+        _skipCdireadyHole      = options.SkipCdireadyHole;
+        _errorLog              = options.ErrorLog;
+        _generateSubchannels   = options.GenerateSubchannels;
+        _useBufferedReads      = options.UseBufferedReads;
+        _storeEncrypted        = options.StoreEncrypted;
+        _titleKeys             = options.TitleKeys;
+        _ignoreCdrRunOuts      = options.IgnoreCdrRunOuts;
+        _createGraph           = options.CreateGraph;
+        _dimensions            = options.Dimensions;
+        _paranoia              = options.Paranoia;
+        _cureParanoia          = options.CureParanoia;
+        _bypassWiiDecryption   = options.BypassWiiDecryption;
+        _startReverse          = options.StartReverse;
+        _errorRecovery         = options.ErrorRecovery;
+        _hyperSpeed            = options.HyperSpeed;
+        _ludicrousSpeed        = options.LudicrousSpeed;
+        _leadout               = options.Leadout;
+        _noRetrySectors        = options.NoRetrySectors ?? [];
+        _c2Repair              = options.C2Repair;
+        _dpm                   = options.Dpm;
+        _cdText                = options.CdText;
+        _rereadVerify          = options.RereadVerify;
         _dumpStopwatch         = new Stopwatch();
         _sidecarStopwatch      = new Stopwatch();
         _speedStopwatch        = new Stopwatch();
@@ -373,7 +325,39 @@ public partial class Dump
         _imageCloseStopwatch   = new Stopwatch();
         _totalStopwatch        = new Stopwatch();
 
-        if(skipSafedisc) _noRetrySectors.Add((800, 10000));
+        if(options.SkipSafedisc) _noRetrySectors.Add((800, 10000));
+    }
+
+    /// <summary>Initializes a dumper of a floppy disk, through a board that reads flux</summary>
+    /// <param name="board">Connection to the board</param>
+    /// <param name="outputPlugin">Output image, which must hold flux</param>
+    /// <param name="options">What the dump does: <see cref="DumpOptions.Floppy" /> says what is read</param>
+    public Dump(IFloppyBoard board, IBaseWritableImage outputPlugin, DumpOptions options)
+    {
+        _board               = board;
+        _devicePath          = options.DevicePath;
+        _outputPlugin        = outputPlugin;
+        _force               = options.Force;
+        _outputPrefix        = options.OutputPrefix;
+        _outputPath          = options.OutputPath;
+        _formatOptions       = options.FormatOptions ?? [];
+        _preSidecar          = options.PreSidecar;
+        _errorLog            = options.ErrorLog;
+        _floppy              = options.Floppy;
+        _doResume            = options.DoResume;
+        _resume              = options.Resume;
+        _drive               = (options.DriveManufacturer, options.DriveModel, options.DriveSerial, options.DriveType);
+        _createGraph         = options.CreateGraph;
+        _dimensions          = options.Dimensions;
+        _noRetrySectors      = [];
+        _abortReason         = AbortReason.None;
+        _dumpStopwatch       = new Stopwatch();
+        _sidecarStopwatch    = new Stopwatch();
+        _speedStopwatch      = new Stopwatch();
+        _trimStopwatch       = new Stopwatch();
+        _writeStopwatch      = new Stopwatch();
+        _imageCloseStopwatch = new Stopwatch();
+        _totalStopwatch      = new Stopwatch();
     }
 
     /// <summary>Computes the KiB/s cap from the user mandated speed and the media speed multiplier</summary>
@@ -500,6 +484,15 @@ public partial class Dump
     {
         _totalStopwatch.Restart();
 
+        // A floppy disk through a board: no storage device behind it
+        if(_board is not null)
+        {
+            Floppy();
+            Finish();
+
+            return;
+        }
+
         // Open main database
         _ctx = AaruContext.Create(Settings.Settings.MainDbPath);
 
@@ -580,6 +573,12 @@ public partial class Dump
             _dev.ConnectionLost -= AbortForConnectionLost;
         }
 
+        Finish();
+    }
+
+    /// <summary>Reports how the dump ended, closes the error log and writes the resume file</summary>
+    void Finish()
+    {
         // A lost connection has already been reported when it happened
         if(_aborted)
         {
@@ -611,21 +610,7 @@ public partial class Dump
             _mediaGraph?.WriteTo($"{_outputPrefix}.graph.png");
         }
 
-        if(File.Exists(_outputPrefix + ".resume.xml")) File.Delete(_outputPrefix + ".resume.xml");
-
-        if(File.Exists(_outputPrefix + ".resume.json")) File.Delete(_outputPrefix + ".resume.json");
-
-        var fs = new FileStream(_outputPrefix + ".resume.json", FileMode.Create, FileAccess.ReadWrite);
-
-        JsonSerializer.Serialize(fs,
-                                 new ResumeJson
-                                 {
-                                     Resume = _resume
-                                 },
-                                 typeof(ResumeJson),
-                                 ResumeJsonContext.Default);
-
-        fs.Close();
+        WriteResumeFile();
     }
 
     /// <summary>Aborts the dump because the connection to the remote device has been lost</summary>
@@ -648,6 +633,7 @@ public partial class Dump
         _aborted = true;
         _sidecarClass?.Abort();
         _dpmMeasurement?.Abort();
+        _floppyDecode?.Abort();
     }
 
     /// <summary>Updates the speed, and the bytes this run has read, after a read</summary>
@@ -722,6 +708,9 @@ public partial class Dump
     /// <summary>Event raised when a progress bar is needed</summary>
     public event InitProgressHandler InitProgress;
 
+    /// <summary>Event raised to ask the user a question, which the dump waits on</summary>
+    public event QuestionHandler Question;
+
     /// <summary>Event raised to report status updates</summary>
     public event UpdateStatusHandler UpdateStatus;
 
@@ -745,4 +734,16 @@ public partial class Dump
 
     /// <summary>Event raised to update the values of a determinate progress bar</summary>
     public event UpdateProgressHandler2 UpdateProgress2;
+
+    /// <summary>
+    ///     Event raised by the floppy dumper, from the dumping thread, after each track is dumped, with every capture
+    ///     of it. Nothing is written by it: it tells a view what the track holds as it arrives.
+    /// </summary>
+    public event TrackDumpedHandler TrackDumped;
+
+    /// <summary>
+    ///     Event raised by the floppy dumper, from any thread, as each track dumped is decoded in the background, when
+    ///     decoding is asked for: tracks may be decoded many at a time, in any order, and again at the end
+    /// </summary>
+    public event Action<Image.DecodedTrack> TrackDecoded;
 }

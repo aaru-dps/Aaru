@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Aaru.CommonTypes;
@@ -78,7 +79,13 @@ public enum ConversionLossKind
     /// <summary>Aaru Metadata</summary>
     AaruMetadata,
     /// <summary>List of hardware used to dump the media</summary>
-    DumpHardware
+    DumpHardware,
+    /// <summary>The physical layout of a floppy: its tracks, their sectors in physical order and their ID fields</summary>
+    TrackLayout,
+    /// <summary>Bitstreams, the cells recorded on each track</summary>
+    Bitstreams,
+    /// <summary>What a bitstream has besides its cells: weak masks, cell times, sources, provenance…</summary>
+    BitstreamDetails
 }
 
 /// <summary>Information that would be lost converting an image</summary>
@@ -116,6 +123,35 @@ public static class ConversionLoss
         if(flux.GetAllFluxCaptures(out List<FluxCapture> captures) != ErrorNumber.NoError) return 0;
 
         return captures?.Count ?? 0;
+    }
+
+    /// <summary>Gets how many bitstreams an image contains</summary>
+    /// <param name="image">Opened image</param>
+    /// <returns>Number of bitstreams, 0 if the image is not a bitstream image or has none</returns>
+    public static int CountBitstreams(IBaseImage image)
+    {
+        if(image is not IBitstreamImage bitstreams) return 0;
+
+        if(bitstreams.GetAllBitstreams(out List<BitstreamInfo> list) != ErrorNumber.NoError) return 0;
+
+        return list?.Count ?? 0;
+    }
+
+    /// <summary>Whether an image has no sectors, only flux captures, bitstreams or both</summary>
+    /// <param name="image">Image</param>
+    /// <returns><c>true</c> if the image is a flux or bitstream image and not a sector image</returns>
+    public static bool IsSectorless(IBaseImage image)
+    {
+        return image is (IFluxImage or IBitstreamImage) and not IMediaImage;
+    }
+
+    /// <summary>Whether bitstreams are converted, as the input has them and the output can store them</summary>
+    /// <param name="bitstreams">Number of bitstreams in the input image</param>
+    /// <param name="output">Output format</param>
+    /// <returns><c>true</c> if bitstreams are converted</returns>
+    public static bool ConvertsBitstreams(int bitstreams, IBaseWritableImage output)
+    {
+        return bitstreams > 0 && output is IWritableBitstreamImage;
     }
 
     /// <summary>Whether an image only contains flux captures, without any sectors</summary>
@@ -160,21 +196,33 @@ public static class ConversionLoss
         List<ConversionLossItem> losses = [];
 
         int fluxCaptures = CountFluxCaptures(input);
+        int bitstreams   = CountBitstreams(input);
 
-        // An image with nothing but flux captures cannot become anything else
-        if(IsFluxOnly(input) && output is not IWritableFluxImage)
+        bool convertsFlux       = ConvertsFlux(fluxCaptures, output);
+        bool convertsBitstreams = ConvertsBitstreams(bitstreams, output);
+
+        // An image with nothing but flux captures or bitstreams cannot become anything else
+        if(IsSectorless(input) && !convertsFlux && !convertsBitstreams)
         {
-            losses.Add(new ConversionLossItem(ConversionLossKind.Flux,
-                                              string.Format(UI.Conversion_loss_0_flux_captures_only_contents,
-                                                            fluxCaptures),
-                                              true));
+            if(bitstreams == 0)
+                losses.Add(new ConversionLossItem(ConversionLossKind.Flux,
+                                                  string.Format(UI.Conversion_loss_0_flux_captures_only_contents,
+                                                                fluxCaptures),
+                                                  true));
+            else if(fluxCaptures == 0)
+                losses.Add(new ConversionLossItem(ConversionLossKind.Bitstreams,
+                                                  string.Format(UI.Conversion_loss_0_bitstreams_only_contents,
+                                                                bitstreams),
+                                                  true));
+            else
+                losses.Add(new ConversionLossItem(ConversionLossKind.Contents, UI.Conversion_loss_all_contents, true));
 
             return losses;
         }
 
         bool convertsSectors = ConvertsSectors(input, output);
 
-        if(!convertsSectors && !ConvertsFlux(fluxCaptures, output))
+        if(!convertsSectors && !convertsFlux && !convertsBitstreams)
         {
             losses.Add(new ConversionLossItem(ConversionLossKind.Contents, UI.Conversion_loss_all_contents, true));
 
@@ -195,6 +243,14 @@ public static class ConversionLoss
                                               string.Format(UI.Conversion_loss_0_flux_captures, fluxCaptures),
                                               false));
 
+        if(bitstreams > 0 && output is not IWritableBitstreamImage)
+            losses.Add(new ConversionLossItem(ConversionLossKind.Bitstreams,
+                                              string.Format(UI.Conversion_loss_0_bitstreams, bitstreams),
+                                              false));
+
+        if(convertsBitstreams)
+            AnalyzeBitstreams((IBitstreamImage)input, (IWritableBitstreamImage)output, losses);
+
         if(hasMetadata && !output.Capabilities.HasFlag(WritableImageCapabilities.CanStoreAaruMetadata))
             losses.Add(new ConversionLossItem(ConversionLossKind.AaruMetadata, UI.Conversion_loss_metadata, false));
 
@@ -204,6 +260,62 @@ public static class ConversionLoss
                                               false));
 
         return losses;
+    }
+
+    /// <summary>Gets what would be lost from the bitstreams of an image, when they are converted</summary>
+    internal static void AnalyzeBitstreams(IBitstreamImage input, IWritableBitstreamImage output,
+                                           List<ConversionLossItem> losses)
+    {
+        if(input.GetAllBitstreams(out List<BitstreamInfo> bitstreams) != ErrorNumber.NoError || bitstreams is null)
+            return;
+
+        BitstreamImageCapabilities can = output.BitstreamCapabilities;
+
+        void Count(BitstreamImageCapabilities capability, Func<BitstreamInfo, bool> has, string format)
+        {
+            if(can.HasFlag(capability)) return;
+
+            int count = bitstreams.Count(has);
+
+            if(count > 0)
+                losses.Add(new ConversionLossItem(ConversionLossKind.BitstreamDetails,
+                                                  string.Format(format, count),
+                                                  false));
+        }
+
+        Count(BitstreamImageCapabilities.CanStoreSubTracks,
+              static b => b.SubTrack != 0,
+              UI.Conversion_loss_0_bitstreams_of_half_or_quarter_tracks);
+
+        Count(BitstreamImageCapabilities.CanStoreSectorHoles,
+              static b => b.IndexCount > 1,
+              UI.Conversion_loss_0_bitstreams_with_sector_holes);
+
+        Count(BitstreamImageCapabilities.CanStoreTracksWithoutIndex,
+              static b => b.IndexCount == 0,
+              UI.Conversion_loss_0_bitstreams_without_index);
+
+        Count(BitstreamImageCapabilities.CanStoreWeakMasks,
+              static b => b.Flags.HasFlag(BitstreamFlags.HasWeakMask),
+              UI.Conversion_loss_weak_masks_of_0_bitstreams);
+
+        Count(BitstreamImageCapabilities.CanStoreCellTimes,
+              static b => b.CellRunCount > 1,
+              UI.Conversion_loss_cell_times_of_0_bitstreams);
+
+        Count(BitstreamImageCapabilities.CanStoreSources,
+              static b => b.SourceCount > 0,
+              UI.Conversion_loss_sources_of_0_bitstreams);
+
+        Count(BitstreamImageCapabilities.CanStoreWriteSplice,
+              static b => b.Flags.HasFlag(BitstreamFlags.HasWriteSplice),
+              UI.Conversion_loss_write_splices_of_0_bitstreams);
+
+        // Imported bitstreams only say which image they came from, and how it was: losing it loses nothing of theirs
+        Count(BitstreamImageCapabilities.CanStoreProvenance,
+              b => b.Construction != BitstreamConstruction.Imported &&
+                   input.ReadBitstreamProvenance(b.Head, b.Track, b.SubTrack, out _) == ErrorNumber.NoError,
+              UI.Conversion_loss_provenance_of_0_bitstreams);
     }
 
     /// <summary>Gets what would be lost from the sectors of an image, when they are converted</summary>
@@ -249,6 +361,12 @@ public static class ConversionLoss
            !opticalCapabilities.HasFlag(OpticalImageCapabilities.CanStoreDpm)                  &&
            inputOptical.ReadDpm(out DataPositionMeasurement _) == ErrorNumber.NoError)
             losses.Add(new ConversionLossItem(ConversionLossKind.Dpm, UI.Conversion_loss_dpm, false));
+
+        if(input is IFloppyImage { FloppyTracks.Count: > 0 } floppy && output is not IWritableFloppyImage)
+            losses.Add(new ConversionLossItem(ConversionLossKind.TrackLayout,
+                                              string.Format(UI.Conversion_loss_0_floppy_tracks,
+                                                            floppy.FloppyTracks.Count),
+                                              false));
 
         if(input is ITwinSectorsImage inputTwins                                         &&
            output is not ITwinSectorsImage                                               &&

@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System.IO;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -39,10 +40,11 @@ namespace Aaru.Images;
 // TODO: Check writing
 /// <inheritdoc />
 /// <summary>Implements reading and writing Apridisk disk images</summary>
-public sealed partial class Apridisk : IWritableImage
+public sealed partial class Apridisk : IWritableImage, IFloppyImage, ITwinSectorsImage
 {
     const string MODULE_NAME = "Apridisk plugin";
     ImageInfo    _imageInfo;
+    FloppyLayout _layout;
 
     // Cylinder by head, sector data matrix
     byte[][][][] _sectorsData;

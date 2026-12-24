@@ -38,4 +38,43 @@ public sealed partial class DiscFerret
     const uint DFI_MAGIC = 0x52454644;
     /// <summary>"DFE2"</summary>
     const uint DFI_MAGIC2 = 0x32454644;
+
+    /// <summary>Size of a block header</summary>
+    const int BLOCK_HEADER_SIZE = 10;
+
+    /// <summary>Highest cylinder a block may have for the file to be taken as a DiscFerret image</summary>
+    const ushort MAX_CYLINDER = 255;
+
+    /// <summary>Highest head a block may have for the file to be taken as a DiscFerret image</summary>
+    const ushort MAX_HEAD = 15;
+
+    /// <summary>Value of the lower 7 bits of a byte that only carries 127 ticks over, in a DFE2 image</summary>
+    const byte DFE2_CARRY = 0x7F;
+
+    /// <summary>Bit of a byte telling an index pulse, in a DFE2 image</summary>
+    const byte DFE2_INDEX = 0x80;
+
+    /// <summary>Ticks a byte whose lower 7 bits are zero carries over, in a DFER image</summary>
+    const uint DFER_CARRY = 127;
+
+    /// <summary>
+    ///     Sample clocks a DiscFerret acquires at, in hertz. The image does not say which one it was captured at, so it
+    ///     is inferred from the rotation period
+    /// </summary>
+    static readonly ulong[] _sampleClocks = [25000000, 50000000, 100000000];
+
+    /// <summary>Rotation speeds floppy drives spin at, in revolutions per minute</summary>
+    static readonly double[] _driveSpeeds = [300, 360];
+
+    /// <summary>Clock taken when no rotation period can be measured, in hertz: the DiscFerret's highest</summary>
+    const ulong DEFAULT_SAMPLE_CLOCK = 100000000;
+
+    /// <summary>Picoseconds in a second</summary>
+    const ulong PICOSECONDS_PER_SECOND = 1000000000000;
+
+    /// <summary>
+    ///     Most a distance between index pulses, or between the capture's ends and an index pulse, may be from a whole
+    ///     number of revolutions, as a fraction of one, to be taken as such
+    /// </summary>
+    const double REVOLUTION_TOLERANCE = 0.03;
 }

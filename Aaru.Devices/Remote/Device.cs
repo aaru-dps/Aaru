@@ -36,6 +36,8 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interop;
 using Aaru.CommonTypes.Structs.Devices.SCSI;
 using Aaru.Decoders.SecureDigital;
+using Aaru.Localization;
+using Aaru.Logging;
 using Sentry;
 
 namespace Aaru.Devices.Remote;
@@ -147,6 +149,8 @@ public sealed partial class Device : Devices.Device
             // The remote server reports a raw UNIX errno
             errno = ErrnoToErrorNumber(remoteErrno);
 
+            HintFloppyBoards(dev._remote);
+
             dev._remote.Disconnect();
 
             return null;
@@ -165,6 +169,8 @@ public sealed partial class Device : Devices.Device
         }
 
         dev.Type = dev._remote.GetDeviceType();
+
+        if(dev.Type == DeviceType.Unknown) HintFloppyBoards(dev._remote);
 
         switch(dev.Type)
         {
@@ -253,6 +259,19 @@ public sealed partial class Device : Devices.Device
 
 
         return dev;
+    }
+
+    /// <summary>
+    ///     Tells the user, when a remote path is no storage device the server can open, that a server below protocol 3
+    ///     does not know floppy boards, which the path may name
+    /// </summary>
+    /// <param name="remote">Connection to the server</param>
+    static void HintFloppyBoards(Remote remote)
+    {
+        if(remote.SupportsFloppyBoards) return;
+
+        AaruLogging.Error(UI.Remote_server_too_old_for_floppy_boards_protocol_0_WithMarkup,
+                          remote.ServerProtocolVersion);
     }
 
     /// <inheritdoc />

@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -30,26 +30,31 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
+using System.Collections.Generic;
 using System.ComponentModel;
-using System.Globalization;
+using System.IO;
 using System.Threading;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.Core;
-using Aaru.Decoders.ATA;
-using Aaru.Decoders.CD;
-using Aaru.Decoders.SCSI;
+using Aaru.Core.Devices.FloppyBoards;
+using Aaru.Flux.Recovery;
 using Aaru.Localization;
 using Aaru.Logging;
 using Spectre.Console;
 using Spectre.Console.Cli;
+using File = System.IO.File;
 
 namespace Aaru.Commands.Image;
 
+/// <summary>Decodes the flux captures or bitstreams of an image into bitstreams, sectors or both</summary>
 sealed class DecodeCommand : Command<DecodeCommand.Settings>
 {
-    const string MODULE_NAME = "Decode command";
+    const  string       MODULE_NAME = "Decode command";
+    static readonly object _gate = new();
+    static ProgressTask    _progressTask;
 
     protected override int Execute(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
@@ -57,20 +62,55 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
 
         Statistics.AddCommand("decode");
 
-        AaruLogging.Debug(MODULE_NAME, "--debug={0}",       settings.Debug);
-        AaruLogging.Debug(MODULE_NAME, "--disk-tags={0}",   settings.DiskTags);
-        AaruLogging.Debug(MODULE_NAME, "--input={0}",       Markup.Escape(settings.ImagePath ?? ""));
-        AaruLogging.Debug(MODULE_NAME, "--length={0}",      Markup.Escape(settings.Length    ?? ""));
-        AaruLogging.Debug(MODULE_NAME, "--sector-tags={0}", settings.SectorTags);
-        AaruLogging.Debug(MODULE_NAME, "--start={0}",       settings.StartSector);
-        AaruLogging.Debug(MODULE_NAME, "--verbose={0}",     settings.Verbose);
+        AaruLogging.Debug(MODULE_NAME, "--bitstreams={0}",         settings.Bitstreams);
+        AaruLogging.Debug(MODULE_NAME, "--sectors={0}",            settings.Sectors);
+        AaruLogging.Debug(MODULE_NAME, "--keep-flux={0}",          settings.KeepFlux);
+        AaruLogging.Debug(MODULE_NAME, "--keep-bitstream={0}",     settings.KeepBitstream);
+        AaruLogging.Debug(MODULE_NAME, "--format={0}",             Markup.Escape(settings.Format            ?? ""));
+        AaruLogging.Debug(MODULE_NAME, "--options={0}",            Markup.Escape(settings.Options           ?? ""));
+        AaruLogging.Debug(MODULE_NAME, "--drive-manufacturer={0}", Markup.Escape(settings.DriveManufacturer ?? ""));
+        AaruLogging.Debug(MODULE_NAME, "--drive-model={0}",        Markup.Escape(settings.DriveModel        ?? ""));
+        AaruLogging.Debug(MODULE_NAME, "--drive-serial={0}",       Markup.Escape(settings.DriveSerialNumber ?? ""));
+        AaruLogging.Debug(MODULE_NAME, "--drive-type={0}",         Markup.Escape(settings.DriveType         ?? ""));
+        AaruLogging.Debug(MODULE_NAME, "--reconstruct={0}",        settings.Reconstruct);
+        AaruLogging.Debug(MODULE_NAME, "--voting={0}",             settings.Voting);
+        AaruLogging.Debug(MODULE_NAME, "--splice={0}",             settings.Splice);
+        AaruLogging.Debug(MODULE_NAME, "--repair={0}",             settings.Repair);
+        AaruLogging.Debug(MODULE_NAME, "--repair-weak-checks={0}", settings.RepairWeakChecks);
+        AaruLogging.Debug(MODULE_NAME, "--risk-threshold={0}",     settings.RiskThreshold);
+        AaruLogging.Debug(MODULE_NAME, "--input={0}",              Markup.Escape(settings.InputPath  ?? ""));
+        AaruLogging.Debug(MODULE_NAME, "--output={0}",             Markup.Escape(settings.OutputPath ?? ""));
+
+        // One layer at least, before anything is opened
+        if(!settings.Bitstreams && !settings.Sectors)
+        {
+            AaruLogging.Error(UI.Decode_choose_bitstreams_sectors_or_both);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        if(settings.RiskThreshold is <= 0 or >= 1)
+        {
+            AaruLogging.Error(UI.Risk_threshold_must_be_between_0_and_1);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        if(!FloppyDriveTypes.TryParse(settings.DriveType, out FloppyDriveType driveType))
+        {
+            AaruLogging.Error(UI.Drive_type_must_be_an_inch_size_WithMarkup);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        Dictionary<string, string> parsedOptions = Options.Parse(settings.Options);
 
         IFilter inputFilter = null;
 
         Core.Spectre.ProgressSingleSpinner(ctx =>
         {
             ctx.AddTask(UI.Identifying_file_filter).IsIndeterminate();
-            inputFilter = PluginRegister.Singleton.GetFilter(settings.ImagePath);
+            inputFilter = PluginRegister.Singleton.GetFilter(settings.InputPath);
         });
 
         if(inputFilter == null)
@@ -80,44 +120,47 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
             return (int)ErrorNumber.CannotOpenFile;
         }
 
-        IMediaImage inputFormat = null;
-        IBaseImage  baseImage   = null;
+        if(File.Exists(settings.OutputPath))
+        {
+            AaruLogging.Error(UI.Output_file_already_exists);
+
+            return (int)ErrorNumber.FileExists;
+        }
+
+        IBaseImage inputFormat = null;
 
         Core.Spectre.ProgressSingleSpinner(ctx =>
         {
             ctx.AddTask(UI.Identifying_image_format).IsIndeterminate();
-            baseImage   = ImageFormat.Detect(inputFilter);
-            inputFormat = baseImage as IMediaImage;
+            inputFormat = ImageFormat.Detect(inputFilter);
         });
 
-        if(baseImage == null)
+        if(inputFormat == null)
         {
-            AaruLogging.Error(UI.Unable_to_recognize_image_format_not_decoding);
+            AaruLogging.WriteLine(UI.Input_image_format_not_identified);
 
             return (int)ErrorNumber.UnrecognizedFormat;
         }
 
-        if(baseImage is IFluxImage and not IMediaImage)
-        {
-            AaruLogging.Error(UI.Command_does_not_support_flux_images);
-
-            return (int)ErrorNumber.NotSupported;
-        }
-
-        if(inputFormat == null)
-        {
-            AaruLogging.WriteLine(UI.Command_not_supported_for_this_image_type);
-
-            return (int)ErrorNumber.InvalidArgument;
-        }
+        AaruLogging.WriteLine(UI.Input_image_format_identified_by_0, inputFormat.Name);
 
         ErrorNumber opened = ErrorNumber.NoData;
 
-        Core.Spectre.ProgressSingleSpinner(ctx =>
+        try
         {
-            ctx.AddTask(UI.Invoke_Opening_image_file).IsIndeterminate();
-            opened = inputFormat.Open(inputFilter);
-        });
+            Core.Spectre.ProgressSingleSpinner(ctx =>
+            {
+                ctx.AddTask(UI.Invoke_Opening_image_file).IsIndeterminate();
+                opened = inputFormat.Open(inputFilter);
+            });
+        }
+        catch(Exception ex)
+        {
+            AaruLogging.Error(UI.Unable_to_open_image_format);
+            AaruLogging.Exception(ex, Localization.Core.Error_0, ex.Message);
+
+            return (int)ErrorNumber.CannotOpenFormat;
+        }
 
         if(opened != ErrorNumber.NoError)
         {
@@ -128,286 +171,161 @@ sealed class DecodeCommand : Command<DecodeCommand.Settings>
         }
 
         Statistics.AddMediaFormat(inputFormat.Format);
-        Statistics.AddMedia(inputFormat.Info.MediaType, false);
         Statistics.AddFilter(inputFilter.Name);
 
-        if(settings.DiskTags)
-        {
-            if(inputFormat.Info.ReadableMediaTags.Count == 0)
-                AaruLogging.WriteLine(UI.There_are_no_media_tags_in_chosen_disc_image);
-            else
-            {
-                foreach(MediaTagType tag in inputFormat.Info.ReadableMediaTags)
-                {
-                    ErrorNumber errno;
+        IBaseWritableImage outputFormat =
+            ConvertImageCommand.FindOutputFormat(PluginRegister.Singleton, settings.Format, settings.OutputPath);
 
-                    switch(tag)
+        if(outputFormat == null) return (int)ErrorNumber.FormatNotFound;
+
+        AaruLogging.WriteLine(UI.Output_image_format_0, outputFormat.Name);
+
+        // Techniques that can keep a wrong sector are off unless asked for
+        RecoveryOptions recovery = new()
+        {
+            Voting            = settings.Reconstruct || settings.Voting,
+            Splice            = settings.Reconstruct || settings.Splice,
+            Repair            = settings.Reconstruct || settings.Repair || settings.RepairWeakChecks,
+            RepairWeakChecks  = settings.RepairWeakChecks,
+            SequenceDetection = !settings.NoSequenceDetection,
+            RiskThreshold     = settings.RiskThreshold
+        };
+
+        Core.Image.Decode decoder = new(inputFormat, outputFormat, settings.OutputPath, parsedOptions,
+                                        settings.Bitstreams, settings.Sectors, settings.KeepFlux,
+                                        settings.KeepBitstream, recovery, settings.DriveManufacturer,
+                                        settings.DriveModel, settings.DriveSerialNumber, driveType);
+
+        // What cannot be done fails before any decoding
+        string problem = decoder.Check();
+
+        if(problem != null)
+        {
+            AaruLogging.Error(problem);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        using CancellationTokenRegistration cancel = cancellationToken.Register(decoder.Abort);
+
+        ErrorNumber errno = ErrorNumber.NoError;
+
+        AnsiConsole.Progress()
+                   .AutoClear(true)
+                   .HideCompleted(true)
+                   .Columns(new ProgressBarColumn(), new PercentageColumn(), new TaskDescriptionColumn())
+                   .Start(ctx =>
                     {
-                        case MediaTagType.SCSI_INQUIRY:
+                        decoder.UpdateStatus         += static text => AaruLogging.WriteLine(text);
+                        decoder.ErrorMessage         += static text => AaruLogging.Error(text);
+                        decoder.StoppingErrorMessage += static text => AaruLogging.Error(text);
+
+                        decoder.InitProgress += () => _progressTask = ctx.AddTask("Progress");
+
+                        decoder.UpdateProgress += (text, current, maximum) =>
                         {
-                            errno = inputFormat.ReadMediaTag(MediaTagType.SCSI_INQUIRY, out byte[] inquiry);
-
-                            if(inquiry == null)
-                                AaruLogging.WriteLine(UI.Error_0_reading_SCSI_INQUIRY_response_from_disc_image, errno);
-                            else
+                            // Tracks are decoded many at a time
+                            lock(_gate)
                             {
-                                AaruLogging.WriteLine($"[bold]{UI.SCSI_INQUIRY_command_response}[/]");
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-
-                                AaruLogging.WriteLine(Inquiry.Prettify(inquiry));
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
+                                _progressTask             ??= ctx.AddTask("Progress");
+                                _progressTask.Description = Markup.Escape(text);
+                                _progressTask.MaxValue    = maximum;
+                                _progressTask.Value       = Math.Max(_progressTask.Value, current);
                             }
+                        };
 
-                            break;
-                        }
-                        case MediaTagType.ATA_IDENTIFY:
+                        decoder.EndProgress += static () =>
                         {
-                            errno = inputFormat.ReadMediaTag(MediaTagType.ATA_IDENTIFY, out byte[] identify);
+                            _progressTask?.StopTask();
+                            _progressTask = null;
+                        };
 
-                            if(errno != ErrorNumber.NoError)
-                            {
-                                AaruLogging.WriteLine(UI.Error_0_reading_ATA_IDENTIFY_DEVICE_response_from_disc_image,
-                                                      errno);
-                            }
-                            else
-                            {
-                                AaruLogging.WriteLine($"[bold]{UI.ATA_IDENTIFY_DEVICE_command_response}[/]");
+                        errno = decoder.Start();
+                    });
 
-                                AaruLogging
-                                   .WriteLine("================================================================================");
+        if(errno == ErrorNumber.NoError) AaruLogging.WriteLine(UI.Decode_done);
 
-                                AaruLogging.WriteLine(Identify.Prettify(identify));
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-                            }
-
-                            break;
-                        }
-                        case MediaTagType.ATAPI_IDENTIFY:
-                        {
-                            errno = inputFormat.ReadMediaTag(MediaTagType.ATAPI_IDENTIFY, out byte[] identify);
-
-                            if(identify == null)
-                            {
-                                AaruLogging
-                                   .WriteLine(UI.Error_0_reading_ATA_IDENTIFY_PACKET_DEVICE_response_from_disc_image,
-                                              errno);
-                            }
-                            else
-                            {
-                                AaruLogging.WriteLine($"[bold]{UI.ATA_IDENTIFY_PACKET_DEVICE_command_response}[/]");
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-
-                                AaruLogging.WriteLine(Identify.Prettify(identify));
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-                            }
-
-                            break;
-                        }
-                        case MediaTagType.CD_ATIP:
-                        {
-                            errno = inputFormat.ReadMediaTag(MediaTagType.CD_ATIP, out byte[] atip);
-
-                            if(errno != ErrorNumber.NoError)
-                                AaruLogging.WriteLine(UI.Error_0_reading_CD_ATIP_from_disc_image, errno);
-                            else
-                            {
-                                AaruLogging.WriteLine($"[bold]{UI.CD_ATIP}[/]");
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-
-                                AaruLogging.WriteLine(ATIP.Prettify(atip));
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-                            }
-
-                            break;
-                        }
-                        case MediaTagType.CD_FullTOC:
-                        {
-                            errno = inputFormat.ReadMediaTag(MediaTagType.CD_FullTOC, out byte[] fullToc);
-
-                            if(errno != ErrorNumber.NoError)
-                                AaruLogging.WriteLine(UI.Error_0_reading_CD_full_TOC_from_disc_image, errno);
-                            else
-                            {
-                                AaruLogging.WriteLine($"[bold]{UI.CD_full_TOC}[/]");
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-
-                                AaruLogging.WriteLine(FullTOC.Prettify(fullToc));
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-                            }
-
-                            break;
-                        }
-                        case MediaTagType.CD_PMA:
-                        {
-                            errno = inputFormat.ReadMediaTag(MediaTagType.CD_PMA, out byte[] pma);
-
-                            if(errno != ErrorNumber.NoError)
-                                AaruLogging.WriteLine(UI.Error_0_reading_CD_PMA_from_disc_image, errno);
-                            else
-                            {
-                                AaruLogging.WriteLine($"[bold]{UI.CD_PMA}[/]");
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-
-                                AaruLogging.WriteLine(PMA.Prettify(pma));
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-                            }
-
-                            break;
-                        }
-                        case MediaTagType.CD_SessionInfo:
-                        {
-                            errno = inputFormat.ReadMediaTag(MediaTagType.CD_SessionInfo, out byte[] sessionInfo);
-
-                            if(errno != ErrorNumber.NoError)
-                                AaruLogging.WriteLine(UI.Error_0_reading_CD_session_information_from_disc_image, errno);
-                            else
-                            {
-                                AaruLogging.WriteLine($"[bold]{UI.CD_session_information}[/]");
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-
-                                AaruLogging.WriteLine(Session.Prettify(sessionInfo));
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-                            }
-
-                            break;
-                        }
-                        case MediaTagType.CD_TEXT:
-                        {
-                            errno = inputFormat.ReadMediaTag(MediaTagType.CD_TEXT, out byte[] cdText);
-
-                            if(errno != ErrorNumber.NoError)
-                                AaruLogging.WriteLine(UI.Error_reading_CD_TEXT_from_disc_image);
-                            else
-                            {
-                                AaruLogging.WriteLine($"[bold]{UI.CD_TEXT}[/]");
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-
-                                AaruLogging.WriteLine(CDTextOnLeadIn.Prettify(cdText) ?? "");
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-                            }
-
-                            break;
-                        }
-                        case MediaTagType.CD_TOC:
-                        {
-                            errno = inputFormat.ReadMediaTag(MediaTagType.CD_TOC, out byte[] toc);
-
-                            if(toc == null || errno != ErrorNumber.NoError)
-                                AaruLogging.WriteLine(UI.Error_reading_CD_TOC_from_disc_image);
-                            else
-                            {
-                                AaruLogging.WriteLine($"[bold]{UI.CD_TOC}[/]");
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-
-                                AaruLogging.WriteLine(TOC.Prettify(toc));
-
-                                AaruLogging
-                                   .WriteLine("================================================================================");
-                            }
-
-                            break;
-                        }
-                        default:
-                            AaruLogging.WriteLine(UI.Decoder_for_media_tag_type_0_not_yet_implemented_sorry, tag);
-
-                            break;
-                    }
-                }
-            }
-        }
-
-        if(!settings.SectorTags) return (int)ErrorNumber.NoError;
-
-        if(settings.Length.ToLower(CultureInfo.CurrentUICulture) == UI.Parameter_response_all_sectors) {}
-        else
-        {
-            if(!ulong.TryParse(settings.Length, out ulong _))
-            {
-                AaruLogging.WriteLine(UI.Value_0_is_not_a_valid_number_for_length, settings.Length);
-                AaruLogging.WriteLine(UI.Not_decoding_sectors_tags);
-
-                return 3;
-            }
-        }
-
-        if(inputFormat.Info.ReadableSectorTags.Count == 0)
-            AaruLogging.WriteLine(UI.There_are_no_sector_tags_in_chosen_disc_image);
-        else
-        {
-            foreach(SectorTagType tag in inputFormat.Info.ReadableSectorTags)
-            {
-                switch(tag)
-                {
-#pragma warning disable PH2077 // TODO: Implement some!
-                    default:
-                        AaruLogging.WriteLine(UI.Decoder_for_sector_tag_type_0_not_yet_implemented_sorry, tag);
-
-                        break;
-#pragma warning restore PH2077
-                }
-            }
-        }
-
-        // TODO: Not implemented
-
-        return (int)ErrorNumber.NoError;
+        return (int)errno;
     }
 
 #region Nested type: Settings
 
     public class Settings : ImageFamily
     {
-        [LocalizedDescription(nameof(UI.Decode_media_tags))]
-        [DefaultValue(true)]
-        [CommandOption("-f|--disk-tags")]
-        public bool DiskTags { get; init; }
-        [LocalizedDescription(nameof(UI.How_many_sectors_to_decode_or_all))]
-        [DefaultValue("all")]
-        [CommandOption("-l|--length")]
-        public string Length { get; init; }
-        [LocalizedDescription(nameof(UI.Decode_sector_tags))]
-        [DefaultValue(true)]
-        [CommandOption("-p|--sector-tags")]
-        public bool SectorTags { get; init; }
-        [LocalizedDescription(nameof(UI.Sector_to_start_decoding_from))]
-        [DefaultValue(0)]
-        [CommandOption("-s|--start")]
-        public ulong StartSector { get; init; }
-        [LocalizedDescription(nameof(UI.Media_image_path))]
-        [CommandArgument(0, "<image-path>")]
-        public string ImagePath { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_bitstreams_help))]
+        [DefaultValue(false)]
+        [CommandOption("-b|--bitstreams")]
+        public bool Bitstreams { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_sectors_help))]
+        [DefaultValue(false)]
+        [CommandOption("-s|--sectors")]
+        public bool Sectors { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_keep_flux_help))]
+        [DefaultValue(false)]
+        [CommandOption("--keep-flux")]
+        public bool KeepFlux { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_keep_bitstream_help))]
+        [DefaultValue(false)]
+        [CommandOption("--keep-bitstream")]
+        public bool KeepBitstream { get; init; }
+        [LocalizedDescription(nameof(UI.Manufacturer_of_drive_read_the_media_by_image))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-manufacturer")]
+        public string DriveManufacturer { get; init; }
+        [LocalizedDescription(nameof(UI.Model_of_drive_used_by_media))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-model")]
+        public string DriveModel { get; init; }
+        [LocalizedDescription(nameof(UI.Serial_number_of_drive_read_the_media_by_image))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-serial")]
+        public string DriveSerialNumber { get; init; }
+        [LocalizedDescription(nameof(UI.Drive_type_help))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-type")]
+        public string DriveType { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_reconstruct_help))]
+        [DefaultValue(false)]
+        [CommandOption("--reconstruct")]
+        public bool Reconstruct { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_voting_help))]
+        [DefaultValue(false)]
+        [CommandOption("--voting")]
+        public bool Voting { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_splice_help))]
+        [DefaultValue(false)]
+        [CommandOption("--splice")]
+        public bool Splice { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_repair_help))]
+        [DefaultValue(false)]
+        [CommandOption("--repair")]
+        public bool Repair { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_repair_weak_checks_help))]
+        [DefaultValue(false)]
+        [CommandOption("--repair-weak-checks")]
+        public bool RepairWeakChecks { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_no_sequence_detection_help))]
+        [DefaultValue(false)]
+        [CommandOption("--no-sequence-detection")]
+        public bool NoSequenceDetection { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_risk_threshold_help))]
+        [DefaultValue(1e-4)]
+        [CommandOption("--risk-threshold")]
+        public double RiskThreshold { get; init; }
+        [LocalizedDescription(nameof(UI.Format_of_the_output_image_as_plugin_name_or_plugin_id))]
+        [DefaultValue(null)]
+        [CommandOption("-p|--format")]
+        public string Format { get; init; }
+        [LocalizedDescription(nameof(UI.Comma_separated_name_value_pairs_of_image_options))]
+        [DefaultValue(null)]
+        [CommandOption("-O|--options")]
+        public string Options { get; init; }
+        [LocalizedDescription(nameof(UI.Input_image_path))]
+        [CommandArgument(0, "<input-image>")]
+        public string InputPath { get; init; }
+        [LocalizedDescription(nameof(UI.Output_image_path))]
+        [CommandArgument(1, "<output-image>")]
+        public string OutputPath { get; init; }
     }
 
 #endregion

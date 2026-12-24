@@ -32,15 +32,21 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
+using Aaru.CommonTypes.AaruMetadata;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 using Aaru.Compression;
+using Aaru.Flux;
 using Aaru.Helpers;
 using Aaru.Logging;
+using Directory = System.IO.Directory;
+using File = System.IO.File;
 
 namespace Aaru.Images;
 
@@ -54,333 +60,259 @@ public sealed partial class HxCStream
         _trackCaptures       = [];
         _trackFilePaths      = [];
         _mediaTags           = [];
+        _dumpHardware        = null;
         _imageInfo.Heads     = 0;
         _imageInfo.Cylinders = 0;
 
-        string filename     = imageFilter.Filename;
-        string parentFolder = imageFilter.ParentFolder;
+        // Every file of a set is named by its prefix, then the track and the side, as Pauline names them
+        // (trackNN.S.hxcstream); further captures of a track, as Aaru writes reads of a dump read again, have their
+        // number after the side, which HxC's software does not look for
+        Match own = Regex.Match(imageFilter.Filename, "^(?<prefix>.*?)" + TRACK_FILE_PATTERN, RegexOptions.IgnoreCase);
 
-        // We always open a single file - extract basename to find related track files
-        if(!filename.EndsWith(".hxcstream", StringComparison.OrdinalIgnoreCase)) return ErrorNumber.InvalidArgument;
+        if(!own.Success) return ErrorNumber.InvalidArgument;
 
-        // Extract basename - remove the track number pattern (e.g., "track00.0.hxcstream" -> "track")
-        // The pattern is {basename}{cylinder:D2}.{head:D1}.hxcstream
-        string basename     = filename[..^14]; // Remove ".XX.X.hxcstream" (14 chars)
-        string fullBasename = Path.Combine(parentFolder, basename);
+        string prefix = own.Groups["prefix"].Value;
+        Regex  name   = new("^" + Regex.Escape(prefix) + TRACK_FILE_PATTERN, RegexOptions.IgnoreCase);
 
-        AaruLogging.Debug(MODULE_NAME, "Opening HxCStream image from file: {0}", filename);
-        AaruLogging.Debug(MODULE_NAME, "Basename: {0}",                          basename);
-        AaruLogging.Debug(MODULE_NAME, "Full basename path: {0}",                fullBasename);
+        AaruLogging.Debug(MODULE_NAME, "Opening HxCStream image from file: {0}", imageFilter.Filename);
+        AaruLogging.Debug(MODULE_NAME, "Prefix of the set: {0}",                 prefix);
 
-        // Discover track files by trying different cylinder/head combinations
-        var trackFiles  = new Dictionary<(int cylinder, int head), string>();
-        int minCylinder = int.MaxValue;
-        int maxCylinder = int.MinValue;
-        int minHead     = int.MaxValue;
-        int maxHead     = int.MinValue;
+        List<(int track, int head, int capture, string path)> files = [];
 
-        // Search for related track files
-        for(var cylinder = 0; cylinder < 166; cylinder++)
+        foreach(string file in Directory.EnumerateFiles(imageFilter.ParentFolder))
         {
-            for(var head = 0; head < 2; head++)
-            {
-                var trackfile = $"{fullBasename}{cylinder:D2}.{head:D1}.hxcstream";
+            Match match = name.Match(Path.GetFileName(file));
 
-                if(File.Exists(trackfile))
-                {
-                    trackFiles[(cylinder, head)] = trackfile;
-                    minCylinder                  = Math.Min(minCylinder, cylinder);
-                    maxCylinder                  = Math.Max(maxCylinder, cylinder);
-                    minHead                      = Math.Min(minHead, head);
-                    maxHead                      = Math.Max(maxHead, head);
-                }
-            }
+            if(!match.Success) continue;
+
+            int track   = int.Parse(match.Groups["track"].Value, CultureInfo.InvariantCulture);
+            int head    = int.Parse(match.Groups["head"].Value,  CultureInfo.InvariantCulture);
+            int capture = match.Groups["capture"].Success
+                              ? int.Parse(match.Groups["capture"].Value, CultureInfo.InvariantCulture)
+                              : 0;
+
+            // The same file name in another case
+            if(files.Any(f => f.track == track && f.head == head && f.capture == capture)) continue;
+
+            files.Add((track, head, capture, file));
         }
 
-        if(trackFiles.Count == 0) return ErrorNumber.NoData;
+        // Further captures are read only with the first one of their track
+        files.RemoveAll(f => f.capture > 0 &&
+                             !files.Any(g => g.track == f.track && g.head == f.head && g.capture == 0));
 
-        _imageInfo.Cylinders = (uint)(maxCylinder - minCylinder + 1);
-        _imageInfo.Heads     = (uint)(maxHead     - minHead     + 1);
+        if(files.Count == 0) return ErrorNumber.NoData;
 
-        AaruLogging.Debug(MODULE_NAME, "Found {0} track files", trackFiles.Count);
+        files.Sort(static (x, y) => x.track != y.track ? x.track.CompareTo(y.track) :
+                                    x.head  != y.head  ? x.head.CompareTo(y.head) : x.capture.CompareTo(y.capture));
 
-        AaruLogging.Debug(MODULE_NAME,
-                          "Cylinder range: {0} to {1} ({2} cylinders)",
-                          minCylinder,
-                          maxCylinder,
-                          _imageInfo.Cylinders);
+        AaruLogging.Debug(MODULE_NAME, "Found {0} track files", files.Count);
 
-        AaruLogging.Debug(MODULE_NAME, "Head range: {0} to {1} ({2} heads)", minHead, maxHead, _imageInfo.Heads);
-
-        // Process each track file
-        var trackIndex  = 0;
-        int totalTracks = trackFiles.Count;
-
-        AaruLogging.Debug(MODULE_NAME, "Processing {0} track files...", totalTracks);
-
-        foreach((int cylinder, int head) key in trackFiles.Keys.OrderBy(k => k.cylinder).ThenBy(k => k.head).ToList())
+        foreach((int track, int head, int capture, string path) in files)
         {
-            trackIndex++;
-            string trackfile = trackFiles[key];
-            _trackFilePaths.Add(trackfile);
+            byte[] fileData;
+
+            try
+            {
+                fileData = File.ReadAllBytes(path);
+            }
+            catch(Exception ex) when(ex is IOException or UnauthorizedAccessException)
+            {
+                AaruLogging.Exception(ex, "Could not read {0}", path);
+
+                return ErrorNumber.InOutError;
+            }
 
             AaruLogging.Debug(MODULE_NAME,
-                              "Processing track {0}/{1}: cylinder {2}, head {3}",
-                              trackIndex,
-                              totalTracks,
-                              key.cylinder,
-                              key.head);
+                              "Processing track file: {0} (track {1}, head {2}, capture {3}, {4} bytes)",
+                              path,
+                              track,
+                              head,
+                              capture,
+                              fileData.Length);
 
-            ErrorNumber error = ProcessTrackFile(trackfile, (uint)key.head, (ushort)key.cylinder);
+            ErrorNumber error = ReadTrackFile(fileData, out TrackCapture trackCapture);
 
             if(error != ErrorNumber.NoError) return error;
+
+            // A set dumped stepping twice, a 40-track disk in an 80-track drive, is named by the tracks of the disk;
+            // the head was on every other one
+            int step = trackCapture.metadata.TryGetValue("double_step", out string doubleStep) && doubleStep != "0"
+                           ? 2
+                           : 1;
+
+            trackCapture.head    = (uint)head;
+            trackCapture.track   = (ushort)(track * step);
+            trackCapture.capture = (uint)capture;
+            trackCapture.path    = path;
+
+            _trackCaptures.Add(trackCapture);
+            _trackFilePaths.Add(path);
         }
 
-        AaruLogging.Debug(MODULE_NAME, "Successfully processed all {0} track files", totalTracks);
+        // The captures of each track are numbered from 0 in the order of their files
+        foreach(IGrouping<(uint head, ushort track), TrackCapture> group in
+                _trackCaptures.GroupBy(static c => (c.head, c.track)))
+        {
+            uint number = 0;
 
+            foreach(TrackCapture capture in group.OrderBy(static c => c.capture)) capture.capture = number++;
+        }
+
+        _imageInfo.Cylinders         = (uint)files.Max(static f => f.track) + 1;
+        _imageInfo.Heads             = (uint)files.Max(static f => f.head)  + 1;
         _imageInfo.MetadataMediaType = MetadataMediaType.BlockMedia;
+
+        _mediaTags[MediaTagType.Floppy_WriteProtection] =
+            _trackCaptures.Any(static c => c.writeProtected) ? [1] : [0];
+
+        SetMetadata();
+
+        AaruLogging.Debug(MODULE_NAME, "Successfully processed all {0} track files", files.Count);
 
         return ErrorNumber.NoError;
     }
 
-    ErrorNumber ProcessTrackFile(string trackfile, uint head, ushort track)
+    /// <summary>
+    ///     Reads a track file: its chunks, each holding metadata, flux and I/O samples, and checked by its CRC32. The
+    ///     flux and the I/O samples of the chunks follow each other; the index pulses are where the index signal goes
+    ///     active.
+    /// </summary>
+    /// <param name="fileData">The file</param>
+    /// <param name="capture">The capture it holds, but for its track, head and number</param>
+    /// <returns>Error number</returns>
+    ErrorNumber ReadTrackFile(byte[] fileData, out TrackCapture capture)
     {
-        if(!File.Exists(trackfile)) return ErrorNumber.NoSuchFile;
+        capture = null;
 
-        AaruLogging.Debug(MODULE_NAME, "Processing track file: {0} (head {1}, track {2})", trackfile, head, track);
-
-        using FileStream fileStream = File.OpenRead(trackfile);
-        var              fileData   = new byte[fileStream.Length];
-        fileStream.EnsureRead(fileData, 0, (int)fileStream.Length);
-
-        AaruLogging.Debug(MODULE_NAME, "Track file size: {0} bytes", fileData.Length);
-
-        uint   samplePeriod = DEFAULT_RESOLUTION; // Default 40,000 ns (25 MHz)
-        var    fluxPulses   = new List<uint>();
-        var    ioStream     = new List<ushort>();
-        string metadata     = null;
-
-        long fileOffset = 0;
+        uint                       samplePeriod = DEFAULT_RESOLUTION;
+        List<uint>                 fluxPulses   = [];
+        List<ushort>               ioStream     = [];
+        Dictionary<string, string> metadata     = null;
+        long                       fileOffset   = 0;
 
         while(fileOffset < fileData.Length)
         {
-            if(fileOffset + Marshal.SizeOf<HxCStreamChunkHeader>() > fileData.Length)
-                return ErrorNumber.InvalidArgument;
+            if(fileData.Length - fileOffset < CHUNK_HEADER_SIZE + 4) return ErrorNumber.InvalidArgument;
 
             HxCStreamChunkHeader chunkHeader =
                 Marshal.ByteArrayToStructureLittleEndian<HxCStreamChunkHeader>(fileData,
                                                                                (int)fileOffset,
-                                                                               Marshal.SizeOf<HxCStreamChunkHeader>());
+                                                                               CHUNK_HEADER_SIZE);
 
             AaruLogging.Debug(MODULE_NAME,
-                              "Chunk at offset {0}: signature = \"{1}\", size = {2}, packetNumber = {3}",
+                              "Chunk at offset {0}: size = {1}, packetNumber = {2}",
                               fileOffset,
-                              StringHandlers.CToString(chunkHeader.signature),
                               chunkHeader.size,
                               chunkHeader.packetNumber);
 
             if(!_hxcStreamSignature.SequenceEqual(chunkHeader.signature)) return ErrorNumber.InvalidArgument;
 
-            if(chunkHeader.size > fileData.Length - fileOffset) return ErrorNumber.InvalidArgument;
+            // A chunk holds at least its header and its CRC, and fits in the file
+            if(chunkHeader.size < CHUNK_HEADER_SIZE + 4 || chunkHeader.size > fileData.Length - fileOffset)
+                return ErrorNumber.InvalidArgument;
 
-            // A chunk must at least hold its own header and CRC, and size 0 would loop forever
-            if(chunkHeader.size < Marshal.SizeOf<HxCStreamChunkHeader>() + 4) return ErrorNumber.InvalidArgument;
+            uint storedCrc = BitConverter.ToUInt32(fileData, (int)(fileOffset + chunkHeader.size - 4));
 
-            // Verify CRC32 - calculate CRC of chunk data (excluding the CRC itself)
-            var chunkData = new byte[chunkHeader.size - 4];
-            Array.Copy(fileData, (int)fileOffset, chunkData, 0, (int)(chunkHeader.size - 4));
-
-            var storedCrc = BitConverter.ToUInt32(fileData, (int)(fileOffset + chunkHeader.size - 4));
-
-            if(!VerifyChunkCrc32(chunkData, storedCrc))
+            if(ChunkCrc32(fileData, (int)fileOffset, (int)chunkHeader.size - 4) != storedCrc)
             {
                 AaruLogging.Error(MODULE_NAME, "CRC32 mismatch in chunk at offset {0}", fileOffset);
 
                 return ErrorNumber.InvalidArgument;
             }
 
-            AaruLogging.Debug(MODULE_NAME, "Chunk CRC32 verified successfully");
-
-            long packetOffset = fileOffset                    + Marshal.SizeOf<HxCStreamChunkHeader>();
+            long packetOffset = fileOffset + CHUNK_HEADER_SIZE;
             long chunkEnd     = fileOffset + chunkHeader.size - 4;
 
             while(packetOffset < chunkEnd)
             {
-                if(packetOffset + 4 > fileData.Length) break;
+                if(chunkEnd - packetOffset < PACKET_HEADER_SIZE) return ErrorNumber.InvalidArgument;
 
-                var type = BitConverter.ToUInt32(fileData, (int)packetOffset);
-
-                AaruLogging.Debug(MODULE_NAME, "Packet at offset {0}: type = 0x{1:X8}", packetOffset, type);
+                uint type        = BitConverter.ToUInt32(fileData, (int)packetOffset);
+                uint payloadSize = BitConverter.ToUInt32(fileData, (int)packetOffset + 4);
 
                 switch(type)
                 {
-                    case 0x0: // Metadata
+                    case METADATA_ID:
                     {
-                        if(packetOffset + Marshal.SizeOf<HxCStreamMetadataHeader>() > fileData.Length)
+                        if(payloadSize > chunkEnd - packetOffset - PACKET_HEADER_SIZE)
                             return ErrorNumber.InvalidArgument;
 
-                        HxCStreamMetadataHeader metadataHeader =
-                            Marshal.ByteArrayToStructureLittleEndian<HxCStreamMetadataHeader>(fileData,
-                                (int)packetOffset,
-                                Marshal.SizeOf<HxCStreamMetadataHeader>());
+                        // A text, ended by a NUL and padded with them
+                        string text = Encoding.UTF8.GetString(fileData,
+                                                              (int)packetOffset + PACKET_HEADER_SIZE,
+                                                              (int)payloadSize);
 
-                        AaruLogging.Debug(MODULE_NAME,
-                                          "Metadata packet: type = 0x{0:X8}, payloadSize = {1}",
-                                          metadataHeader.type,
-                                          metadataHeader.payloadSize);
+                        int end = text.IndexOf('\0');
 
-                        if(packetOffset + Marshal.SizeOf<HxCStreamMetadataHeader>() + metadataHeader.payloadSize >
-                           fileData.Length)
-                            return ErrorNumber.InvalidArgument;
+                        if(end >= 0) text = text[..end];
 
-                        var metadataBytes = new byte[metadataHeader.payloadSize];
+                        Dictionary<string, string> fields = ParseMetadataText(text);
 
-                        Array.Copy(fileData,
-                                   (int)packetOffset + Marshal.SizeOf<HxCStreamMetadataHeader>(),
-                                   metadataBytes,
-                                   0,
-                                   (int)metadataHeader.payloadSize);
+                        // As HxC's software, the last sample rate given counts; the rest is the first chunk's
+                        if(fields.TryGetValue("sample_rate_hz", out string rate)                          &&
+                           ulong.TryParse(rate, NumberStyles.None, CultureInfo.InvariantCulture, out ulong hz) &&
+                           hz is > 0 and <= 1_000_000_000_000)
+                            samplePeriod = (uint)((1_000_000_000_000 + hz / 2) / hz);
 
-                        metadata = Encoding.UTF8.GetString(metadataBytes);
+                        metadata ??= fields;
 
-                        AaruLogging.Debug(MODULE_NAME, "Metadata content: {0}", metadata);
-
-                        // Parse metadata and populate ImageInfo (only parse once, from first chunk)
-                        if(string.IsNullOrEmpty(_imageInfo.Application)) ParseMetadata(metadata, _imageInfo);
-
-                        // Check for sample rate in metadata
-                        if(metadata.Contains("sample_rate_hz 25000000"))
-                        {
-                            samplePeriod = 40000;
-                            AaruLogging.Debug(MODULE_NAME, "Sample rate detected: 25 MHz (40000 ns period)");
-                        }
-                        else if(metadata.Contains("sample_rate_hz 50000000"))
-                        {
-                            samplePeriod = 20000;
-                            AaruLogging.Debug(MODULE_NAME, "Sample rate detected: 50 MHz (20000 ns period)");
-                        }
-                        else
-                            AaruLogging.Debug(MODULE_NAME, "Using default sample rate: 25 MHz (40000 ns period)");
-
-                        packetOffset += Marshal.SizeOf<HxCStreamMetadataHeader>() + metadataHeader.payloadSize;
-
-                        // Align to 4 bytes
-                        if(packetOffset % 4 != 0) packetOffset += 4 - packetOffset % 4;
+                        packetOffset += PACKET_HEADER_SIZE + payloadSize;
 
                         break;
                     }
-                    case 0x1: // Packed IO stream
+                    case IO_STREAM_ID:
                     {
-                        if(packetOffset + Marshal.SizeOf<HxCStreamPackedIoHeader>() > fileData.Length)
-                            return ErrorNumber.InvalidArgument;
+                        if(chunkEnd - packetOffset < IO_HEADER_SIZE) return ErrorNumber.InvalidArgument;
 
                         HxCStreamPackedIoHeader ioHeader =
                             Marshal.ByteArrayToStructureLittleEndian<HxCStreamPackedIoHeader>(fileData,
                                 (int)packetOffset,
-                                Marshal.SizeOf<HxCStreamPackedIoHeader>());
+                                IO_HEADER_SIZE);
 
-                        AaruLogging.Debug(MODULE_NAME,
-                                          "Packed IO stream packet: type = 0x{0:X8}, payloadSize = {1}, packedSize = {2}, unpackedSize = {3}",
-                                          ioHeader.type,
-                                          ioHeader.payloadSize,
-                                          ioHeader.packedSize,
-                                          ioHeader.unpackedSize);
-
-                        if(packetOffset + Marshal.SizeOf<HxCStreamPackedIoHeader>() + ioHeader.packedSize >
-                           fileData.Length)
+                        if(ioHeader.packedSize > chunkEnd - packetOffset - IO_HEADER_SIZE ||
+                           ioHeader.payloadSize < ioHeader.packedSize + 8                    ||
+                           ioHeader.payloadSize > chunkEnd - packetOffset - PACKET_HEADER_SIZE)
                             return ErrorNumber.InvalidArgument;
 
-                        var packedData = new byte[ioHeader.packedSize];
+                        byte[] unpackedData = Unpack(fileData,
+                                                     (int)packetOffset + IO_HEADER_SIZE,
+                                                     ioHeader.packedSize,
+                                                     ioHeader.unpackedSize);
 
-                        Array.Copy(fileData,
-                                   (int)packetOffset + Marshal.SizeOf<HxCStreamPackedIoHeader>(),
-                                   packedData,
-                                   0,
-                                   (int)ioHeader.packedSize);
+                        if(unpackedData is null) return ErrorNumber.InvalidArgument;
 
-                        var unpackedData = new byte[ioHeader.unpackedSize];
-                        int decoded      = LZ4.DecodeBuffer(packedData, unpackedData);
+                        for(int i = 0; i + 1 < unpackedData.Length; i += 2)
+                            ioStream.Add(BitConverter.ToUInt16(unpackedData, i));
 
-                        if(decoded != ioHeader.unpackedSize) return ErrorNumber.InvalidArgument;
-
-                        AaruLogging.Debug(MODULE_NAME,
-                                          "Decompressed IO stream: {0} bytes -> {1} bytes ({2} 16-bit values)",
-                                          ioHeader.packedSize,
-                                          decoded,
-                                          decoded / 2);
-
-                        // Convert to ushort array
-                        for(var i = 0; i < unpackedData.Length; i += 2)
-                            if(i + 1 < unpackedData.Length)
-                                ioStream.Add(BitConverter.ToUInt16(unpackedData, i));
-
-                        packetOffset += Marshal.SizeOf<HxCStreamPackedIoHeader>() + ioHeader.packedSize;
-
-                        // Align to 4 bytes
-                        if(packetOffset % 4 != 0) packetOffset += 4 - packetOffset % 4;
+                        // HxC's software skips an I/O packet by its payload size
+                        packetOffset += PACKET_HEADER_SIZE + ioHeader.payloadSize;
 
                         break;
                     }
-                    case 0x2: // Packed flux stream
+                    case STREAM_ID:
                     {
-                        if(packetOffset + Marshal.SizeOf<HxCStreamPackedStreamHeader>() > fileData.Length)
-                            return ErrorNumber.InvalidArgument;
+                        if(chunkEnd - packetOffset < STREAM_HEADER_SIZE) return ErrorNumber.InvalidArgument;
 
                         HxCStreamPackedStreamHeader streamHeader =
                             Marshal.ByteArrayToStructureLittleEndian<HxCStreamPackedStreamHeader>(fileData,
                                 (int)packetOffset,
-                                Marshal.SizeOf<HxCStreamPackedStreamHeader>());
+                                STREAM_HEADER_SIZE);
 
-                        AaruLogging.Debug(MODULE_NAME,
-                                          "Packed flux stream packet: type = 0x{0:X8}, payloadSize = {1}, packedSize = {2}, unpackedSize = {3}, numberOfPulses = {4}",
-                                          streamHeader.type,
-                                          streamHeader.payloadSize,
-                                          streamHeader.packedSize,
-                                          streamHeader.unpackedSize,
-                                          streamHeader.numberOfPulses);
-
-                        if(packetOffset + Marshal.SizeOf<HxCStreamPackedStreamHeader>() + streamHeader.packedSize >
-                           fileData.Length)
+                        if(streamHeader.packedSize > chunkEnd - packetOffset - STREAM_HEADER_SIZE)
                             return ErrorNumber.InvalidArgument;
 
-                        var packedData = new byte[streamHeader.packedSize];
+                        byte[] unpackedData = Unpack(fileData,
+                                                     (int)packetOffset + STREAM_HEADER_SIZE,
+                                                     streamHeader.packedSize,
+                                                     streamHeader.unpackedSize);
 
-                        Array.Copy(fileData,
-                                   (int)packetOffset + Marshal.SizeOf<HxCStreamPackedStreamHeader>(),
-                                   packedData,
-                                   0,
-                                   (int)streamHeader.packedSize);
+                        if(unpackedData is null) return ErrorNumber.InvalidArgument;
 
-                        var unpackedData = new byte[streamHeader.unpackedSize];
-                        int decoded      = LZ4.DecodeBuffer(packedData, unpackedData);
+                        fluxPulses.AddRange(DecodeVariableLengthPulses(unpackedData, streamHeader.numberOfPulses));
 
-                        if(decoded != streamHeader.unpackedSize) return ErrorNumber.InvalidArgument;
-
-                        AaruLogging.Debug(MODULE_NAME,
-                                          "Decompressed flux stream: {0} bytes -> {1} bytes",
-                                          streamHeader.packedSize,
-                                          decoded);
-
-                        // Decode variable-length pulses
-                        uint numberOfPulses = streamHeader.numberOfPulses;
-
-                        uint[] pulses = DecodeVariableLengthPulses(unpackedData,
-                                                                   streamHeader.unpackedSize,
-                                                                   ref numberOfPulses);
-
-                        AaruLogging.Debug(MODULE_NAME,
-                                          "Decoded {0} flux pulses (expected {1})",
-                                          pulses.Length,
-                                          numberOfPulses);
-
-                        if(pulses.Length != numberOfPulses) return ErrorNumber.InvalidArgument;
-
-                        fluxPulses.AddRange(pulses);
-
-                        packetOffset += Marshal.SizeOf<HxCStreamPackedStreamHeader>() + streamHeader.packedSize;
-
-                        // Align to 4 bytes
-                        if(packetOffset % 4 != 0) packetOffset += 4 - packetOffset % 4;
+                        // and a flux packet by its packed size
+                        packetOffset += STREAM_HEADER_SIZE + streamHeader.packedSize;
 
                         break;
                     }
@@ -389,6 +321,9 @@ public sealed partial class HxCStream
 
                         return ErrorNumber.InvalidArgument;
                 }
+
+                // Packets start at multiples of 4 bytes
+                if(packetOffset % 4 != 0) packetOffset += 4 - packetOffset % 4;
             }
 
             fileOffset += chunkHeader.size;
@@ -399,85 +334,60 @@ public sealed partial class HxCStream
                           fluxPulses.Count,
                           ioStream.Count);
 
-        // Extract write protect status from IO stream
-        // The write protect flag should be constant for a capture, so we only need to check the first value
-        if(ioStream.Count > 0 && !_mediaTags.ContainsKey(MediaTagType.Floppy_WriteProtection))
+        // The index pulses, when the index signal goes active (from the start too): Pauline samples its inputs with
+        // every 16 flux samples. One after the last transition still ends the revolution before it.
+        List<ulong> indexTicks     = [];
+        bool        writeProtected = ioStream.Count > 0 && (ioStream[0] & WRITE_PROTECT_SIGNAL) != 0;
+        bool        oldIndex       = false;
+
+        for(int i = 0; i < ioStream.Count; i++)
         {
-            IoStreamState firstState     = DecodeIoStreamValue(ioStream[0]);
-            bool          writeProtected = firstState.WriteProtect;
+            bool index = (ioStream[i] & INDEX_SIGNAL) != 0;
 
-            // Store as boolean: 1 byte where 0 = false (not write protected), 1 = true (write protected)
-            _mediaTags[MediaTagType.Floppy_WriteProtection] = writeProtected ? [1] : [0];
-
-            AaruLogging.Debug(MODULE_NAME,
-                              "Write protect status from IO stream: {0}",
-                              writeProtected ? "write protected" : "not write protected");
-        }
-
-        // Extract index signals from IO stream
-        var indexPositions = new List<uint>();
-
-        if(ioStream.Count > 0)
-        {
-            IoStreamState previousState = DecodeIoStreamValue(ioStream[0]);
-            bool          oldIndex      = previousState.IndexSignal;
-            bool          startsAtIndex = previousState.IndexSignal;
-            if(startsAtIndex) indexPositions.Add(0);
-
-            uint totalTicks = 0;
-            var  pulseIndex = 0;
-
-            for(var i = 0; i < ioStream.Count; i++)
+            if(index && !oldIndex)
             {
-                IoStreamState currentState = DecodeIoStreamValue(ioStream[i]);
-                bool          currentIndex = currentState.IndexSignal;
+                indexTicks.Add((ulong)i * TICKS_PER_IO_SAMPLE);
 
-                if(currentIndex != oldIndex && currentIndex)
-                {
-                    // Index signal transition to high
-                    // Map to flux stream position
-                    var targetTicks = (uint)(i * 16);
-
-                    while(pulseIndex < fluxPulses.Count && totalTicks < targetTicks)
-                    {
-                        totalTicks += fluxPulses[pulseIndex];
-                        pulseIndex++;
-                    }
-
-                    if(pulseIndex < fluxPulses.Count) indexPositions.Add((uint)pulseIndex);
-                }
-
-                oldIndex = currentIndex;
+                // HxC's software takes the disk as write protected when the signal is active at an index pulse
+                if((ioStream[i] & WRITE_PROTECT_SIGNAL) != 0) writeProtected = true;
             }
 
-            AaruLogging.Debug(MODULE_NAME, "Extracted {0} index positions from IO stream", indexPositions.Count);
+            oldIndex = index;
         }
-        else
-            AaruLogging.Debug(MODULE_NAME, "No IO stream data available, no index positions extracted");
 
-        // Create track capture
-        // Note: HxCStream doesn't support subtracks, so subTrack is always 0
-        var capture = new TrackCapture
+        AaruLogging.Debug(MODULE_NAME, "Extracted {0} index pulses from IO stream", indexTicks.Count);
+
+        capture = new TrackCapture
         {
-            head           = head,
-            track          = track,
             resolution     = samplePeriod,
             fluxPulses     = fluxPulses.ToArray(),
-            indexPositions = indexPositions.ToArray()
+            indexTicks     = indexTicks.ToArray(),
+            metadata       = metadata ?? [],
+            writeProtected = writeProtected
         };
-
-        AaruLogging.Debug(MODULE_NAME,
-                          "Created track capture: head = {0}, track = {1}, resolution = {2} ns, fluxPulses = {3}, indexPositions = {4}",
-                          capture.head,
-                          capture.track,
-                          capture.resolution,
-                          capture.fluxPulses.Length,
-                          capture.indexPositions.Length);
-
-        _trackCaptures.Add(capture);
 
         return ErrorNumber.NoError;
     }
+
+    /// <summary>Decompresses an LZ4 block of a packet</summary>
+    /// <returns>The data, or <c>null</c> if it does not decompress to its size</returns>
+    static byte[] Unpack(byte[] fileData, int offset, uint packedSize, uint unpackedSize)
+    {
+        if(unpackedSize > int.MaxValue) return null;
+
+        byte[] packedData = new byte[packedSize];
+        Array.Copy(fileData, offset, packedData, 0, packedSize);
+
+        byte[] unpackedData = new byte[unpackedSize];
+
+        return LZ4.DecodeBuffer(packedData, unpackedData) == unpackedSize ? unpackedData : null;
+    }
+
+    /// <summary>Finds the capture of a track</summary>
+    TrackCapture FindCapture(uint head, ushort track, byte subTrack, uint captureIndex) =>
+        subTrack != 0
+            ? null
+            : _trackCaptures?.Find(c => c.head == head && c.track == track && c.capture == captureIndex);
 
     /// <inheritdoc />
     public ErrorNumber CapturesLength(uint head, ushort track, byte subTrack, out uint length)
@@ -486,14 +396,10 @@ public sealed partial class HxCStream
 
         if(_trackCaptures == null) return ErrorNumber.NotOpened;
 
-        // HxCStream doesn't support subtracks - only subTrack 0 is valid
+        // File names hold no sub-tracks
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // HxCStream has one file per track/head, which results in exactly one capture
-        // Check if a capture exists for this track
-        bool hasCapture = _trackCaptures.Any(c => c.head == head && c.track == track);
-
-        length = hasCapture ? 1u : 0u;
+        length = (uint)_trackCaptures.Count(c => c.head == head && c.track == track);
 
         return ErrorNumber.NoError;
     }
@@ -504,13 +410,7 @@ public sealed partial class HxCStream
     {
         resolution = 0;
 
-        // HxCStream doesn't support subtracks - only subTrack 0 is valid
-        if(subTrack != 0) return ErrorNumber.OutOfRange;
-
-        // HxCStream has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, subTrack, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
@@ -521,44 +421,17 @@ public sealed partial class HxCStream
 
     /// <inheritdoc />
     public ErrorNumber ReadFluxDataResolution(uint      head, ushort track, byte subTrack, uint captureIndex,
-                                              out ulong resolution)
-    {
-        resolution = 0;
-
-        // HxCStream doesn't support subtracks - only subTrack 0 is valid
-        if(subTrack != 0) return ErrorNumber.OutOfRange;
-
-        // HxCStream has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
-
-        if(capture == null) return ErrorNumber.OutOfRange;
-
-        resolution = capture.resolution;
-
-        return ErrorNumber.NoError;
-    }
+                                              out ulong resolution) =>
+        ReadFluxIndexResolution(head, track, subTrack, captureIndex, out resolution);
 
     /// <inheritdoc />
     public ErrorNumber ReadFluxResolution(uint      head,            ushort    track, byte subTrack, uint captureIndex,
                                           out ulong indexResolution, out ulong dataResolution)
     {
-        indexResolution = dataResolution = 0;
+        ErrorNumber error = ReadFluxIndexResolution(head, track, subTrack, captureIndex, out indexResolution);
+        dataResolution = indexResolution;
 
-        // HxCStream doesn't support subtracks - only subTrack 0 is valid
-        if(subTrack != 0) return ErrorNumber.OutOfRange;
-
-        // HxCStream has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
-
-        if(capture == null) return ErrorNumber.OutOfRange;
-
-        indexResolution = dataResolution = capture.resolution;
-
-        return ErrorNumber.NoError;
+        return error;
     }
 
     /// <inheritdoc />
@@ -569,12 +442,6 @@ public sealed partial class HxCStream
         indexBuffer     = dataBuffer     = null;
         indexResolution = dataResolution = 0;
 
-        // HxCStream doesn't support subtracks - only subTrack 0 is valid
-        if(subTrack != 0) return ErrorNumber.OutOfRange;
-
-        // HxCStream has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
         ErrorNumber error =
             ReadFluxResolution(head, track, subTrack, captureIndex, out indexResolution, out dataResolution);
 
@@ -584,9 +451,7 @@ public sealed partial class HxCStream
 
         if(error != ErrorNumber.NoError) return error;
 
-        error = ReadFluxIndexCapture(head, track, subTrack, captureIndex, out indexBuffer);
-
-        return error;
+        return ReadFluxIndexCapture(head, track, subTrack, captureIndex, out indexBuffer);
     }
 
     /// <inheritdoc />
@@ -595,31 +460,21 @@ public sealed partial class HxCStream
     {
         buffer = null;
 
-        // HxCStream doesn't support subtracks - only subTrack 0 is valid
-        if(subTrack != 0) return ErrorNumber.OutOfRange;
-
-        // HxCStream has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, subTrack, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
-        var  tmpBuffer     = new List<byte>();
-        uint previousTicks = 0;
+        // Each index pulse counted from the one before
+        List<uint> deltas        = [];
+        ulong      previousTicks = 0;
 
-        foreach(uint indexPos in capture.indexPositions)
+        foreach(ulong ticks in capture.indexTicks)
         {
-            // Convert index position to ticks
-            uint ticks                                                                = 0;
-            for(uint i = 0; i < indexPos && i < capture.fluxPulses.Length; i++) ticks += capture.fluxPulses[i];
-
-            uint deltaTicks = ticks - previousTicks;
-            tmpBuffer.AddRange(UInt32ToFluxRepresentation(deltaTicks));
+            deltas.Add((uint)(ticks - previousTicks));
             previousTicks = ticks;
         }
 
-        buffer = tmpBuffer.ToArray();
+        buffer = FluxCodec.Encode(deltas);
 
         return ErrorNumber.NoError;
     }
@@ -629,21 +484,11 @@ public sealed partial class HxCStream
     {
         buffer = null;
 
-        // HxCStream doesn't support subtracks - only subTrack 0 is valid
-        if(subTrack != 0) return ErrorNumber.OutOfRange;
-
-        // HxCStream has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, subTrack, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
-        var tmpBuffer = new List<byte>();
-
-        foreach(uint pulse in capture.fluxPulses) tmpBuffer.AddRange(UInt32ToFluxRepresentation(pulse));
-
-        buffer = tmpBuffer.ToArray();
+        buffer = FluxCodec.Encode(capture.fluxPulses);
 
         return ErrorNumber.NoError;
     }
@@ -655,13 +500,9 @@ public sealed partial class HxCStream
 
         if(_trackCaptures == null) return ErrorNumber.NotOpened;
 
-        // HxCStream doesn't support subtracks - filenames only contain cylinder and head
-        // Check if any captures exist for this track
-        List<TrackCapture> captures = _trackCaptures.FindAll(c => c.head == head && c.track == track);
+        // File names hold no sub-tracks
+        if(!_trackCaptures.Any(c => c.head == head && c.track == track)) return ErrorNumber.OutOfRange;
 
-        if(captures.Count <= 0) return ErrorNumber.OutOfRange;
-
-        // Always return 1 since HxCStream doesn't support subtracks
         length = 1;
 
         return ErrorNumber.NoError;
@@ -672,38 +513,77 @@ public sealed partial class HxCStream
     {
         captures = [];
 
-        if(_trackCaptures is { Count: > 0 })
+        if(_trackCaptures is null) return ErrorNumber.NoError;
+
+        foreach(TrackCapture trackCapture in _trackCaptures.OrderBy(static c => c.track)
+                                                           .ThenBy(static c => c.head)
+                                                           .ThenBy(static c => c.capture))
         {
-            // Group captures by head/track to assign capture indices
-            // Note: HxCStream doesn't support subtracks, so subTrack is always 0
-            var grouped = _trackCaptures.GroupBy(c => new
-                                         {
-                                             c.head,
-                                             c.track
-                                         })
-                                        .ToList();
-
-            foreach(var group in grouped)
+            captures.Add(new FluxCapture
             {
-                uint captureIndex = 0;
-
-                foreach(TrackCapture trackCapture in group)
-                {
-                    captures.Add(new FluxCapture
-                    {
-                        Head            = trackCapture.head,
-                        Track           = trackCapture.track,
-                        SubTrack        = 0, // HxCStream doesn't support subtracks
-                        CaptureIndex    = captureIndex++,
-                        IndexResolution = trackCapture.resolution,
-                        DataResolution  = trackCapture.resolution
-                    });
-                }
-            }
+                Head            = trackCapture.head,
+                Track           = trackCapture.track,
+                SubTrack        = 0,
+                CaptureIndex    = trackCapture.capture,
+                IndexResolution = trackCapture.resolution,
+                DataResolution  = trackCapture.resolution
+            });
         }
 
         return ErrorNumber.NoError;
     }
 
 #endregion
+
+    /// <summary>
+    ///     What the metadata of the set says: the dump's name, comments, operator and drive from the first file, when
+    ///     the tracks were dumped from all of them, and the device that dumped them: Pauline, unless the metadata
+    ///     names other software
+    /// </summary>
+    void SetMetadata()
+    {
+        Dictionary<string, string> first = _trackCaptures[0].metadata;
+
+        ApplyMetadata(first, ref _imageInfo);
+
+        _imageInfo.CreationTime         = DateTime.MinValue;
+        _imageInfo.LastModificationTime = DateTime.MinValue;
+
+        foreach(TrackCapture capture in _trackCaptures)
+        {
+            if(!capture.metadata.TryGetValue("current_time", out string time) ||
+               !DateTime.TryParseExact(time,
+                                       "yyyy-MM-dd HH:mm:ss",
+                                       CultureInfo.InvariantCulture,
+                                       DateTimeStyles.AssumeLocal,
+                                       out DateTime dumped))
+                continue;
+
+            if(_imageInfo.CreationTime == DateTime.MinValue || dumped < _imageInfo.CreationTime)
+                _imageInfo.CreationTime = dumped;
+
+            if(dumped > _imageInfo.LastModificationTime) _imageInfo.LastModificationTime = dumped;
+        }
+
+        if(first.ContainsKey("software_name")) return;
+
+        first.TryGetValue("sample_rate_hz", out string rate);
+
+        _dumpHardware =
+        [
+            new DumpHardware
+            {
+                Model = "Pauline",
+                Software = new Software
+                {
+                    Name    = "Pauline",
+                    Version = _imageInfo.ApplicationVersion
+                },
+                SampleClock = ulong.TryParse(rate, NumberStyles.None, CultureInfo.InvariantCulture, out ulong hz)
+                                  ? (ulong?)hz
+                                  : null,
+                Tracks = TrackExtent.FromTracks(_trackCaptures.Select(static c => (c.head, c.track, (byte)0)))
+            }
+        ];
+    }
 }

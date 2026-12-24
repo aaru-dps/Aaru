@@ -91,6 +91,21 @@ public class Dimensions
             case MediaType.DOS_525_DS_DD_9:
             case MediaType.DOS_525_HD:
             case MediaType.XDF_525:
+            case MediaType.THOMSON_525_SS_DD:
+            case MediaType.THOMSON_525_SS_SD:
+            case MediaType.TRDOS_525_DS_DD:
+            case MediaType.TRS80_525_SS_SD_35:
+            case MediaType.TRS80_525_SS_SD_40:
+            case MediaType.TRS80_525_SS_DD:
+            case MediaType.TRS80_525_DS_DD:
+            case MediaType.KAYPRO_525_SS_DD:
+            case MediaType.KAYPRO_525_DS_DD:
+            case MediaType.ADAM_525_SS_DD:
+            case MediaType.ADAM_525_DS_DD:
+            case MediaType.EMU_525_SS_SD:
+            case MediaType.EMU_525_DS_SD:
+            case MediaType.OSBORNE_525_SS_SD:
+            case MediaType.OSBORNE_525_SS_DD:
             case MediaType.ACORN_525_SS_SD_40:
             case MediaType.ACORN_525_SS_SD_80:
             case MediaType.ACORN_525_SS_DD_40:
@@ -132,7 +147,14 @@ public class Dimensions
             case MediaType.DOS_35_SS_DD_8:
             case MediaType.DOS_35_SS_DD_9:
             case MediaType.DOS_35_DS_DD_8:
+            case MediaType.THOMSON_35_SS_DD:
+            case MediaType.TRDOS_35_DS_DD:
+            case MediaType.HP_35_SS_DD:
+            case MediaType.HP_35_DS_DD:
             case MediaType.DOS_35_DS_DD_9:
+            case MediaType.EMU_35_DS_SD:
+            case MediaType.ARBURG_DATA:
+            case MediaType.ARBURG_SYSTEM:
             case MediaType.DOS_35_HD:
             case MediaType.DOS_35_ED:
             case MediaType.DMF:

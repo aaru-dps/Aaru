@@ -33,6 +33,7 @@
 
 using System;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -76,6 +77,16 @@ public class DicSettings
     public bool ShareReports;
     /// <summary>Statistics</summary>
     public StatsSettings Stats;
+    /// <summary>
+    ///     Serial number Aaru gives the KryoFlux boards it uploads Ma'at to, which have none of their own: made at
+    ///     random the first time one is needed, then kept, so dumps name the board the same way every time
+    /// </summary>
+    public string MaatSerial;
+    /// <summary>
+    ///     USB ports where the user said the board in the SAM-BA boot ROM is a KryoFlux, which Aaru can not tell from
+    ///     other boards with the same chip: Ma'at is loaded there without asking again
+    /// </summary>
+    public string[] KryoFluxPorts;
 }
 
 /// <summary>Statistics settings</summary>
@@ -299,6 +310,15 @@ public static class Settings
                         Current.EnableDecryption = parsedPreferences.TryGetValue("EnableDecryption", out obj) &&
                                                    ((NSNumber)obj).ToBool();
 
+                        Current.MaatSerial = parsedPreferences.TryGetValue("MaatSerial", out obj)
+                                                 ? ((NSString)obj).Content
+                                                 : null;
+
+                        Current.KryoFluxPorts = parsedPreferences.TryGetValue("KryoFluxPorts", out obj)
+                                                    ? ((NSArray)obj).Select(static o => ((NSString)o).Content)
+                                                                    .ToArray()
+                                                    : null;
+
                         if(parsedPreferences.TryGetValue("Stats", out obj))
                         {
                             var stats = (NSDictionary)obj;
@@ -379,6 +399,8 @@ public static class Settings
                         Current.HasConsentBeenAsked = Convert.ToBoolean(dicKey.GetValue("HasConsentBeenAsked"));
                         Current.GdprCompliance      = Convert.ToUInt64(dicKey.GetValue("GdprCompliance"));
                         Current.EnableDecryption    = Convert.ToBoolean(dicKey.GetValue("EnableDecryption"));
+                        Current.MaatSerial          = dicKey.GetValue("MaatSerial") as string;
+                        Current.KryoFluxPorts       = dicKey.GetValue("KryoFluxPorts") as string[];
 
                         stats = Convert.ToBoolean(dicKey.GetValue("Statistics"));
 
@@ -420,6 +442,8 @@ public static class Settings
                     Current.HasConsentBeenAsked = Convert.ToBoolean(key.GetValue("HasConsentBeenAsked"));
                     Current.GdprCompliance      = Convert.ToUInt64(key.GetValue("GdprCompliance"));
                     Current.EnableDecryption    = Convert.ToBoolean(key.GetValue("EnableDecryption"));
+                    Current.MaatSerial          = key.GetValue("MaatSerial") as string;
+                    Current.KryoFluxPorts       = key.GetValue("KryoFluxPorts") as string[];
 
                     stats = Convert.ToBoolean(key.GetValue("Statistics"));
 
@@ -645,6 +669,15 @@ public static class Settings
                         }
                     };
 
+                    if(!string.IsNullOrEmpty(Current.MaatSerial)) root.Add("MaatSerial", Current.MaatSerial);
+
+                    if(Current.KryoFluxPorts is { Length: > 0 })
+                    {
+                        root.Add("KryoFluxPorts",
+                                 new NSArray(Current.KryoFluxPorts.Select(static p => (NSObject)new NSString(p))
+                                                    .ToArray()));
+                    }
+
                     if(Current.Stats != null)
                     {
                         var stats = new NSDictionary
@@ -719,6 +752,11 @@ public static class Settings
                         key.SetValue("HasConsentBeenAsked", Current.HasConsentBeenAsked);
                         key.SetValue("GdprCompliance",      Current.GdprCompliance);
                         key.SetValue("EnableDecryption",    Current.EnableDecryption);
+
+                        if(!string.IsNullOrEmpty(Current.MaatSerial)) key.SetValue("MaatSerial", Current.MaatSerial);
+
+                        if(Current.KryoFluxPorts is { Length: > 0 })
+                            key.SetValue("KryoFluxPorts", Current.KryoFluxPorts, RegistryValueKind.MultiString);
 
                         if(Current.Stats != null)
                         {

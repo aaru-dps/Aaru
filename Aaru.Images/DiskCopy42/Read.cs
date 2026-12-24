@@ -454,7 +454,58 @@ public sealed partial class DiskCopy42
                 break;
         }
 
+        BuildLayout();
+
         return ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Builds the physical layout of the floppy from the sectors the image stores linearly. Twiggy diskettes and hard
+    ///     disks get none.
+    /// </summary>
+    void BuildLayout()
+    {
+        _layout = new FloppyLayout();
+
+        Func<ulong, byte[]> read = a => ReadSector(a, false, out byte[] data, out _) == ErrorNumber.NoError ? data : null;
+
+        switch(imageInfo.MediaType)
+        {
+            case MediaType.AppleSonySS when imageInfo.Sectors == 800:
+            case MediaType.AppleSonyDS when imageInfo.Sectors == 1600:
+                _layout.AddAppleSonyImage((byte)imageInfo.Heads,
+                                          read,
+                                          bptag > 0
+                                              ? a => ReadSectorLong(a, false, out byte[] data, out _) ==
+                                                     ErrorNumber.NoError
+                                                         ? data
+                                                         : null
+                                              : null,
+                                          bptag > 0
+                                              ? a => ReadSectorTag(a, false, tagType, out byte[] tag) ==
+                                                     ErrorNumber.NoError
+                                                         ? tag
+                                                         : null
+                                              : null,
+                                          tagType);
+
+                break;
+            case MediaType.DOS_35_DS_DD_9:
+            case MediaType.DOS_35_HD:
+            case MediaType.DMF:
+                _layout.AddLinearImage((ushort)imageInfo.Cylinders,
+                                       (byte)imageInfo.Heads,
+                                       (ushort)imageInfo.SectorsPerTrack,
+                                       1,
+                                       imageInfo.SectorSize,
+                                       FloppyEncoding.Mfm,
+                                       (ushort)(imageInfo.MediaType == MediaType.DOS_35_DS_DD_9 ? 250 : 500),
+                                       read);
+
+                break;
+        }
+
+        _layout.Complete();
     }
 
     /// <inheritdoc />

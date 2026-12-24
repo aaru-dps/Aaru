@@ -55,4 +55,37 @@ public sealed partial class KryoFlux
     const double MCK = (18432000.0 * 73.0 / 14.0) / 2.0;
     const double SCK = MCK / 2.0;
     const double ICK = MCK / 16.0;
+
+    /// <summary>Stream end result: the stream was read whole</summary>
+    const uint STREAM_END_OK = 0;
+    /// <summary>Stream end result: the device could not send the flux fast enough, some was lost</summary>
+    const uint STREAM_END_BUFFERING = 1;
+    /// <summary>Stream end result: the device found no index pulse</summary>
+    const uint STREAM_END_NO_INDEX = 2;
+
+    /// <summary>Share by which a revolution's length may differ between the sample and the index clocks</summary>
+    const double INDEX_CLOCK_TOLERANCE = 0.001;
+
+    /// <summary>Tracks past the last one with sectors a dump may hold, looked through from the end</summary>
+    const int MAX_BLANK_TRACKS = 8;
+
+    /// <summary>Sample clock as DTC writes it in the KryoFlux information</summary>
+    const string SCK_TEXT = "24027428.5714285";
+    /// <summary>Index clock as DTC writes it in the KryoFlux information</summary>
+    const string ICK_TEXT = "3003428.5714285625";
+
+    /// <summary>
+    ///     Bytes of stream the device sends in each transfer: the out-of-band blocks of index pulses and the stream
+    ///     information follow each one
+    /// </summary>
+    const int TRANSFER_SIZE = 32756;
+
+    /// <summary>
+    ///     Bytes of a transfer flux blocks may start in: a block that starts in its last three bytes goes into the next
+    ///     transfer, and a NOP fills the transfer after the last block, so none crosses into the out-of-band blocks
+    /// </summary>
+    const int TRANSFER_FLUX_SIZE = TRANSFER_SIZE - 3;
+
+    /// <summary>Highest track number the two digits of a stream file name hold</summary>
+    const int MAX_WRITABLE_TRACK = 99;
 }

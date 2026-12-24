@@ -1,0 +1,175 @@
+<!--
+// /***************************************************************************
+// Aaru Data Preservation Suite
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+// Filename       : FluxViewer.axaml
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : GUI windows.
+//
+// ‐‐[ Description ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     Flux visualiser window.
+//
+// ‐‐[ License ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     This program is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU General public License as
+//     published by the Free Software Foundation, either version 3 of the
+//     License, or (at your option) any later version.
+//
+//     This program is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU General public License for more details.
+//
+//     You should have received a copy of the GNU General public License
+//     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:windows="clr-namespace:Aaru.Gui.ViewModels.Windows"
+        xmlns:controls="clr-namespace:Aaru.Gui.Controls"
+        xmlns:flux="clr-namespace:Aaru.Gui.Localization"
+        mc:Ignorable="d"
+        Width="1200"
+        Height="760"
+        d:DesignWidth="1200"
+        d:DesignHeight="760"
+        x:Class="Aaru.Gui.Views.Windows.FluxViewer"
+        x:DataType="windows:FluxViewerViewModel"
+        Title="{Binding Title, Mode=OneWay}">
+    <Design.DataContext>
+        <windows:FluxViewerViewModel />
+    </Design.DataContext>
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto"
+          RowSpacing="4"
+          Margin="8">
+        <WrapPanel Grid.Row="0"
+                   Orientation="Horizontal">
+            <TextBlock Margin="4,2,12,2"
+                       FontWeight="Bold"
+                       Text="{Binding HeaderTrack, Mode=OneWay}" />
+            <TextBlock Margin="4,2,12,2"
+                       Text="{Binding HeaderCaptures, Mode=OneWay}" />
+            <TextBlock Margin="4,2,12,2"
+                       Text="{Binding HeaderRevolutions, Mode=OneWay}" />
+            <TextBlock Margin="4,2,12,2"
+                       Text="{Binding HeaderRotation, Mode=OneWay}" />
+            <TextBlock Margin="4,2,12,2"
+                       Text="{Binding HeaderTransitions, Mode=OneWay}" />
+            <TextBlock Margin="4,2,12,2"
+                       Text="{Binding HeaderResolution, Mode=OneWay}" />
+        </WrapPanel>
+        <TextBlock Grid.Row="1"
+                   Margin="4,0,4,2"
+                   IsVisible="{Binding HasFlux, Mode=OneWay}"
+                   Text="{Binding HeaderFamily, Mode=OneWay}" />
+        <WrapPanel Grid.Row="2"
+                   IsVisible="{Binding HasImage, Mode=OneWay}"
+                   Orientation="Horizontal">
+            <TextBlock Margin="4,0,4,0"
+                       VerticalAlignment="Center"
+                       Text="{x:Static flux:GUIFluxViewer.Label_Head}" />
+            <ComboBox Margin="2"
+                      MinWidth="70"
+                      ItemsSource="{Binding Heads, Mode=OneWay}"
+                      SelectedItem="{Binding SelectedHead, Mode=TwoWay}" />
+            <TextBlock Margin="8,0,4,0"
+                       VerticalAlignment="Center"
+                       Text="{x:Static flux:GUIFluxViewer.Label_Track}" />
+            <ComboBox Margin="2"
+                      MinWidth="80"
+                      ItemsSource="{Binding Tracks, Mode=OneWay}"
+                      SelectedItem="{Binding SelectedTrack, Mode=TwoWay}" />
+            <TextBlock Margin="8,0,4,0"
+                       VerticalAlignment="Center"
+                       Text="{x:Static flux:GUIFluxViewer.Label_Sub_track}" />
+            <ComboBox Margin="2"
+                      MinWidth="70"
+                      ItemsSource="{Binding SubTracks, Mode=OneWay}"
+                      SelectedItem="{Binding SelectedSubTrack, Mode=TwoWay}" />
+            <TextBlock Margin="8,0,4,0"
+                       VerticalAlignment="Center"
+                       Text="{x:Static flux:GUIFluxViewer.Label_Capture}" />
+            <ComboBox Margin="2"
+                      MinWidth="70"
+                      ItemsSource="{Binding CaptureIndexes, Mode=OneWay}"
+                      SelectedItem="{Binding SelectedCapture, Mode=TwoWay}" />
+            <TextBlock Margin="8,0,4,0"
+                       VerticalAlignment="Center"
+                       Text="{x:Static flux:GUIFluxViewer.Label_Revolution}" />
+            <ComboBox Margin="2"
+                      MinWidth="160"
+                      ItemsSource="{Binding RevolutionChoices, Mode=OneWay}"
+                      SelectedIndex="{Binding SelectedRevolution, Mode=TwoWay}" />
+            <CheckBox Margin="8,2,2,2"
+                      IsChecked="{Binding Overlay, Mode=TwoWay}"
+                      Content="{x:Static flux:GUIFluxViewer.CheckBox_Overlay_revolutions}" />
+        </WrapPanel>
+        <Grid Grid.Row="3">
+            <TextBlock HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       IsVisible="{Binding !HasFlux, Mode=OneWay}"
+                       Text="{Binding Message, Mode=OneWay}" />
+            <TabControl IsVisible="{Binding HasFlux, Mode=OneWay}">
+                <TabItem Header="{x:Static flux:GUIFluxViewer.Tab_Histogram}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top"
+                                    Orientation="Horizontal">
+                            <CheckBox Margin="4,2"
+                                      IsChecked="{Binding Logarithmic, Mode=TwoWay}"
+                                      Content="{x:Static flux:GUIFluxViewer.CheckBox_Logarithmic_scale}" />
+                        </StackPanel>
+                        <controls:FluxHistogramPlot x:Name="Histogram"
+                                                    Selection="{Binding Selection, Mode=OneWay}"
+                                                    Logarithmic="{Binding Logarithmic, Mode=OneWay}" />
+                    </DockPanel>
+                </TabItem>
+                <TabItem Header="{x:Static flux:GUIFluxViewer.Tab_Intervals_against_time}">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top"
+                                   Margin="4,2"
+                                   Opacity="0.7"
+                                   Text="{x:Static flux:GUIFluxViewer.Hint_Time_plot}" />
+                        <controls:FluxTimePlot x:Name="TimePlot"
+                                               Revolutions="{Binding Revolutions, Mode=OneWay}"
+                                               Overlay="{Binding Overlay, Mode=OneWay}"
+                                               LongestInterval="{Binding LongestInterval, Mode=OneWay}" />
+                    </DockPanel>
+                </TabItem>
+                <TabItem Header="{x:Static flux:GUIFluxViewer.Tab_Polar_view}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top"
+                                    Orientation="Horizontal">
+                            <TextBlock Margin="4,0"
+                                       VerticalAlignment="Center"
+                                       Text="{x:Static flux:GUIFluxViewer.Label_Measure}" />
+                            <ComboBox Margin="2"
+                                      MinWidth="160"
+                                      SelectedIndex="{Binding MeasureIndex, Mode=TwoWay}">
+                                <ComboBoxItem Content="{x:Static flux:GUIFluxViewer.Item_Interval_length}" />
+                                <ComboBoxItem Content="{x:Static flux:GUIFluxViewer.Item_Density}" />
+                            </ComboBox>
+                        </StackPanel>
+                        <controls:FluxPolarPlot x:Name="Polar"
+                                                Revolutions="{Binding Revolutions, Mode=OneWay}"
+                                                Overlay="{Binding Overlay, Mode=OneWay}"
+                                                Measure="{Binding Measure, Mode=OneWay}" />
+                    </DockPanel>
+                </TabItem>
+            </TabControl>
+        </Grid>
+        <TextBlock Grid.Row="4"
+                   Margin="4,2"
+                   MinHeight="18"
+                   Text="{Binding HoverText, Mode=OneWay}" />
+    </Grid>
+</Window>

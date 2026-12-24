@@ -1021,5 +1021,101 @@ namespace Aaru.Devices {
                 return ResourceManager.GetString("Connection_to_remote_lost_0", resourceCulture);
             }
         }
+        
+        internal static string KryoFlux_running_Maat {
+            get {
+                return ResourceManager.GetString("KryoFlux_running_Maat", resourceCulture);
+            }
+        }
+        
+        internal static string KryoFlux_boot_ROM_firmware_not_loaded {
+            get {
+                return ResourceManager.GetString("KryoFlux_boot_ROM_firmware_not_loaded", resourceCulture);
+            }
+        }
+        
+        internal static string KryoFlux_boot_ROM_held_by_another_driver {
+            get {
+                return ResourceManager.GetString("KryoFlux_boot_ROM_held_by_another_driver", resourceCulture);
+            }
+        }
+        
+        internal static string KryoFlux_official_firmware_press_RESET {
+            get {
+                return ResourceManager.GetString("KryoFlux_official_firmware_press_RESET", resourceCulture);
+            }
+        }
+        
+        internal static string Greaseweazle_0_firmware_1 {
+            get {
+                return ResourceManager.GetString("Greaseweazle_0_firmware_1", resourceCulture);
+            }
+        }
+        
+        internal static string Greaseweazle_0_bootloader_1 {
+            get {
+                return ResourceManager.GetString("Greaseweazle_0_bootloader_1", resourceCulture);
+            }
+        }
+        
+        internal static string Greaseweazle_0_firmware_1_too_old {
+            get {
+                return ResourceManager.GetString("Greaseweazle_0_firmware_1_too_old", resourceCulture);
+            }
+        }
+        
+        internal static string Greaseweazle_unknown_model_0 {
+            get {
+                return ResourceManager.GetString("Greaseweazle_unknown_model_0", resourceCulture);
+            }
+        }
+        
+        internal static string Greaseweazle_not_answering {
+            get {
+                return ResourceManager.GetString("Greaseweazle_not_answering", resourceCulture);
+            }
+        }
+        
+        internal static string SuperCard_Pro_hardware_0_firmware_1 {
+            get {
+                return ResourceManager.GetString("SuperCard_Pro_hardware_0_firmware_1", resourceCulture);
+            }
+        }
+        
+        internal static string SuperCard_Pro_has_no_COM_port_enable_Load_VCP {
+            get {
+                return ResourceManager.GetString("SuperCard_Pro_has_no_COM_port_enable_Load_VCP", resourceCulture);
+            }
+        }
+        
+        internal static string SuperCard_Pro_not_answering {
+            get {
+                return ResourceManager.GetString("SuperCard_Pro_not_answering", resourceCulture);
+            }
+        }
+        
+        internal static string Remote_did_not_answer_in_0_seconds {
+            get {
+                return ResourceManager.GetString("Remote_did_not_answer_in_0_seconds", resourceCulture);
+            }
+        }
+        
+        internal static string Remote_expected_floppy_answer_0_got_packet_type_1 {
+            get {
+                return ResourceManager.GetString("Remote_expected_floppy_answer_0_got_packet_type_1", resourceCulture);
+            }
+        }
+        
+        internal static string Remote_sent_an_invalid_floppy_board_answer_0 {
+            get {
+                return ResourceManager.GetString("Remote_sent_an_invalid_floppy_board_answer_0", resourceCulture);
+            }
+        }
+        
+        internal static string Remote_floppy_board_answer_0 {
+            get {
+                return ResourceManager.GetString("Remote_floppy_board_answer_0", resourceCulture);
+            }
+        }
     }
 }

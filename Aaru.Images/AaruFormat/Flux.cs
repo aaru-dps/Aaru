@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -20,6 +21,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             if(_fluxCaptures is not null) return _fluxCaptures;
 
             nuint length = 0;
@@ -92,6 +94,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber CapturesLength(uint head, ushort track, byte subTrack, out uint length)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         length = (uint)FluxCaptures
                       .FindAll(capture => capture.Head     == head  &&
                                           capture.Track    == track &&
@@ -105,6 +108,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadFluxIndexResolution(uint      head, ushort track, byte subTrack, uint captureIndex,
                                                out ulong resolution)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         FluxCapture capture = FluxCaptures.Find(capture => capture.Head         == head     &&
                                                            capture.Track        == track    &&
                                                            capture.SubTrack     == subTrack &&
@@ -123,6 +127,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadFluxDataResolution(uint      head, ushort track, byte subTrack, uint captureIndex,
                                               out ulong resolution)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         FluxCapture capture = FluxCaptures.Find(capture => capture.Head         == head     &&
                                                            capture.Track        == track    &&
                                                            capture.SubTrack     == subTrack &&
@@ -141,6 +146,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadFluxResolution(uint      head,            ushort    track, byte subTrack, uint captureIndex,
                                           out ulong indexResolution, out ulong dataResolution)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         FluxCapture capture = FluxCaptures.Find(capture => capture.Head         == head     &&
                                                            capture.Track        == track    &&
                                                            capture.SubTrack     == subTrack &&
@@ -162,6 +168,7 @@ public sealed partial class AaruFormat
                                        out ulong  indexResolution, out ulong dataResolution, out byte[] indexBuffer,
                                        out byte[] dataBuffer)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         FluxCapture capture = FluxCaptures.Find(capture => capture.Head         == head     &&
                                                            capture.Track        == track    &&
                                                            capture.SubTrack     == subTrack &&
@@ -233,18 +240,21 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadFluxIndexCapture(uint       head, ushort track, byte subTrack, uint captureIndex,
                                             out byte[] buffer)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return ReadFluxCapture(head, track, subTrack, captureIndex, out _, out _, out buffer, out _);
     }
 
     /// <inheritdoc />
     public ErrorNumber ReadFluxDataCapture(uint head, ushort track, byte subTrack, uint captureIndex, out byte[] buffer)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return ReadFluxCapture(head, track, subTrack, captureIndex, out _, out _, out _, out buffer);
     }
 
     /// <inheritdoc />
     public ErrorNumber SubTrackLength(uint head, ushort track, out byte length)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         List<FluxCapture> found = FluxCaptures.FindAll(capture => capture.Head == head && capture.Track == track);
 
         length = 0;
@@ -259,6 +269,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber GetAllFluxCaptures(out List<FluxCapture> captures)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         captures = FluxCaptures;
 
         return ErrorNumber.NoError;
@@ -268,6 +279,7 @@ public sealed partial class AaruFormat
     public ErrorNumber WriteFluxCapture(ulong  indexResolution, ulong dataResolution, byte[] indexBuffer,
                                         byte[] dataBuffer, uint head, ushort track, byte subTrack, uint captureIndex)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_write_flux_capture(_context,
                                               head,
                                               track,
@@ -289,6 +301,7 @@ public sealed partial class AaruFormat
     public ErrorNumber WriteFluxIndexCapture(ulong resolution, byte[] index, uint head, ushort track, byte subTrack,
                                              uint  captureIndex)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return ErrorNumber.NotImplemented;
     }
 
@@ -296,6 +309,7 @@ public sealed partial class AaruFormat
     public ErrorNumber WriteFluxDataCapture(ulong resolution, byte[] data, uint head, ushort track, byte subTrack,
                                             uint  captureIndex)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return ErrorNumber.NotImplemented;
     }
 

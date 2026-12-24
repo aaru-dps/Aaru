@@ -164,16 +164,16 @@ public class TeleDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2dd_freedos.td0.lz",
-            MediaType  = MediaType.Unknown,
-            Sectors    = 1640,
+            MediaType  = MediaType.CBM_35_DD,
+            Sectors    = 1600,
             SectorSize = 512,
-            Md5        = "456390a9c6ab05cb458a03c47296de08",
+            Md5        = "1ff7649b679ba22ff20d39ff717dbec8",
             Partitions =
             [
                 new BlockPartitionVolumes
                 {
                     Start  = 0,
-                    Length = 1640
+                    Length = 1600
                 }
             ]
         },
@@ -205,38 +205,38 @@ public class TeleDisk : BlockMediaImageTest
         {
             TestFile   = "mf2hd_2m_max.td0.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 1148,
-            SectorSize = 512,
-            Md5        = "4b88a3e43b57778422e8b1e851a9c902"
+            Sectors    = 1160,
+            SectorSize = 2048,
+            Md5        = "0393fbfee10e47c71e0fb7b39237be49"
         },
         new()
         {
             TestFile   = "mf2hd_2m.td0.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 1804,
-            SectorSize = 512,
-            Md5        = "d032d928c43b66419b7404b016ec07ff"
+            Sectors    = 1812,
+            SectorSize = 1024,
+            Md5        = "c741c78eecd673f8fc49e77459871940"
         },
         new()
         {
             TestFile   = "mf2hd_fdformat_168.td0.lz",
-            MediaType  = MediaType.Unknown,
-            Sectors    = 332,
+            MediaType  = MediaType.DMF,
+            Sectors    = 3360,
             SectorSize = 512,
-            Md5        = "323ea79c83432663669b9bc29f13785c",
+            Md5        = "03c2af6a8ebf4bd6f530335de34ae5dd",
             Partitions =
             [
                 new BlockPartitionVolumes
                 {
                     Start  = 0,
-                    Length = 332
+                    Length = 3360
                 }
             ]
         },
         new()
         {
             TestFile   = "mf2hd_fdformat_172.td0.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DMF_82,
             Sectors    = 3444,
             SectorSize = 512,
             Md5        = "9dea1e119a73a21a38d134f36b2e5564"
@@ -260,7 +260,7 @@ public class TeleDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd.td0.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2880,
             SectorSize = 512,
             Md5        = "b4a602f67903c46eef62addb0780aa56"
@@ -279,28 +279,27 @@ public class TeleDisk : BlockMediaImageTest
         {
             TestFile   = "mf2hd_xdf.td0.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 640,
+            Sectors    = 670,
             SectorSize = 512,
-            Md5        = "95164877cb156ff596f5e948a0a5b83f"
+            Md5        = "9ec60d3956c2d1a47f3f817d6160643d"
         },
         new()
         {
             TestFile   = "mf2hd_xdf_teledisk.td0.lz",
             MediaType  = MediaType.XDF_35,
-            Sectors    = 640,
+            Sectors    = 672,
             SectorSize = 512,
-            Md5        = "a8142f403d972f96787eb76655f5d42c"
+            Md5        = "2b4eff2b001e10958d0744ed65694abc"
         },
-        /* TODO: Not opening
-        new BlockImageTestExpected
+        new()
         {
             TestFile   = "rx01.td0.lz",
             MediaType  = MediaType.Unknown,
             Sectors    = 2002,
-            SectorSize = 0,
-            MD5        = "UNKNOWN"
+            SectorSize = 128,
+            Md5        = "5b4e36d92b180c3845387391cb5a1c64"
         },
-        */ new()
+        new()
         {
             TestFile   = "rx50.td0.lz",
             MediaType  = MediaType.Unknown,

@@ -30,6 +30,19 @@ Aaru can dump media from virtually any drive you have:
 It works with drives connected via **ATA, ATAPI, SCSI, USB, FireWire, and SDHCI** interfaces, producing archival-grade
 images in multiple supported formats.
 
+#### Floppy Disks at the Flux Level
+
+With a **KryoFlux**, **Greaseweazle** or **SuperCard Pro** board, Aaru reads floppy disks as the magnetic flux on the
+medium, and keeps it. KryoFlux boards run **Ma'at**, Aaru's own open-source firmware, loaded by Aaru; no proprietary
+software is needed. From the flux, Aaru's recovery engine decodes the tracks into bitstreams and sectors, voting across
+revolutions and repairing by the checksums, and stores all three in one image.
+
+- **Encodings:** IBM FM and MFM, Amiga, Apple II, Macintosh and Lisa GCR, Commodore, Victor and Brother GCR, Atari
+  8-bit, DEC RX02, Intel and HP M2FM, Famicom Disk System, hard-sectored North Star, Micropolis, Vector Graphic,
+  Compucorp and more
+- **Flux and bitstream images:** read and written in the formats of KryoFlux, SuperCard Pro, Applesauce, HxC and
+  Pauline, FluxEngine, MAME, 86Box and PCE, and read from DiscFerret, Catweasel, FluxCopy and SPS
+
 #### Hardware Flexibility
 
 You don't need specialized hardware. Aaru will always try to extract the most accurate, archival-quality image from your
@@ -87,39 +100,26 @@ Or read the [documentation](https://www.aaru.app).
 Media image formats we can read
 ===============================
 
-* A2R Disk Image 2.x and 3.x
 * Advanced Forensic Format (AFF), including split directories (.AFD) and metadata for raw images (.AFM)
 * Advanced Forensic Format 4 (AFF4), both standard and pre-standard containers
-* Apple Disk Archival/Retrieval Tool (DART)
-* Apple II nibble images (NIB)
 * BlindWrite 4 TOC files (.BWT/.BWI/.BWS)
 * BlindWrite 5/6 TOC files (.B5T/.B5I and .B6T/.B6I)
-* CopyQM
-* CPCEMU Disk file and Extended Disk File
 * Crunchdisk
 * CSO/ZSO Compressed ISO9660 (.CSO/.ZSO)
-* Dave Dunfield IMD
 * DiscJuggler images
 * Disk eXPress (DXP)
 * Dreamcast GDI
 * Easy CD Creator images (.CIF)
 * Expert Witness Format (EWF)
-* HD-Copy disk images
-* HxCStream
+* EZ-DisKlone Plus floppy disk files (.FDF)
 * MagicISO (.UIF)
 * MAME Compressed Hunks of Data (CHD)
 * Nero Burning ROM (both image formats)
 * Partclone disk images
 * Partimage disk images
 * PowerISO (.DAA/.GBI)
-* Quasi88 disk images (.D77/.D88)
 * Quick Release Sector Transfer (QRST)
 * Software Pirates SNATCH-IT / Central Point COPY II-PC (.CP2)
-* Spectrum floppy disk image (.FDI)
-* SuperCardPro
-* Sydex CopyQM+ Self-eXtracting Disk (.SXD)
-* TeleDisk
-* The Duplicator
 * UltraISO (.ISZ)
 * WinOnCD (.C2D)
 * WUX
@@ -127,27 +127,62 @@ Media image formats we can read
 * XPACK compressed diskette images (.XDI)
 * X68k DIM disk image files (.DIM)
 
+Flux formats we can read
+========================
+
+* A2R Disk Image 2.x
+* bbc-fdc Raw Flux Image (RFI)
+* Catweasel flux file (CWF)
+* Catweasel raw captures (cw2dmk dumps)
+* DiscFerret (DFI)
+* FDSStick raw and raw03 flux dumps of Famicom Disk System disks (.raw)
+* FluxCopy / FLUXTEEN (FLX)
+* SPS CT Raw
+
+Bitstream formats we can read
+=============================
+
+* SPS Interchangeable Preservation Format (IPF)
+
+Floppy image formats we can read with their physical layout
+============================================================
+
+These also give the tracks of the floppy, each one's sectors in physical order with their ID fields as recorded, and
+the sectors that do not fit the standard geometry.
+
+* Apple Disk Archival/Retrieval Tool (DART)
+* Apple DiskCopy 4.2
+* Apple II nibble images (NIB)
+* Apridisk disk image formats (for ACT Apricot disks)
+* CisCopy disk image (aka DC-File, .DCF)
+* CopyQM
+* CPCEMU Disk file and Extended Disk File
+* Dave Dunfield IMD
+* DiskDupe (DDI)
+* FDSStick binary dumps of Famicom Disk System disks (.bin)
+* HD-Copy disk images
+* Quasi88 disk images (.D77/.D88)
+* Spectrum floppy disk image (.FDI)
+* Sydex CopyQM+ Self-eXtracting Disk (.SXD)
+* TeleDisk
+* The Duplicator
+
 Media image formats we can write to
 ===================================
 
-* A2R Disk Image 3.x
 * Alcohol 120% Media Descriptor Structure (.MDS/.MDF)
 * Anex86 disk images (.FDI for floppies, .HDI for hard disks)
 * Any 512 bytes/sector disk image format (sector by sector copy, aka raw)
 * Apple 2IMG (used with Apple // emulators)
-* Apple DiskCopy 4.2
 * Apple ][ Interleaved Disk Image
 * Apple Universal Disk Image Format (UDIF), including obsolete (previous than DiskCopy 6) versions
-* Apridisk disk image formats (for ACT Apricot disks)
 * Basic Lisa Utility
 * CDRDAO TOC sheets
 * CDRWin cue/bin cuesheets, including ones with ISOBuster extensions
-* CisCopy disk image (aka DC-File, .DCF)
 * CloneCD
 * CopyTape
 * DataPackRat's d2f/f2d disk image format ("WC DISK IMAGE")
 * Digital Research DiskCopy
-* DiskDupe (DDI)
 * Aaru Format
 * IBM SaveDskF
 * MAXI Disk disk images (HDK)
@@ -167,6 +202,42 @@ Media image formats we can write to
 * Virtual PC fixed size, dynamic size and differencing (undo) disk images
 * VMware VMDK and COWD images
 * XDF disk images (as created by IBM's XDFCOPY)
+
+Flux formats we can write to
+============================
+
+* A2R Disk Image 3.x
+* Aaru Format
+* Applesauce MOOF (flux tracks)
+* Applesauce WOZ 2.1 (flux tracks)
+* FluxEngine flux file (reads every version, FL2 and the older SQLite ones; writes FL2)
+* HxCStream (Pauline)
+* KryoFlux STREAM
+* MAME floppy image (MFI)
+* PCE flux image (PFI)
+* SuperCardPro
+
+Floppy image formats we can write to with their physical layout
+===============================================================
+
+These also give the tracks of the floppy, each one's sectors in physical order with their ID fields as recorded, and
+the sectors that do not fit the standard geometry.
+
+* Famicom Disk System disk images (.fds), with or without the fwNES header
+* PCE floppy disk container (PFDC)
+* PCE sector image (PSI)
+* TRS-80 DMK (David Keil's emulator, cw2dmk)
+
+Bitstream formats we can write to
+=================================
+
+* 86Box floppy image (86F)
+* Aaru Format
+* Applesauce MOOF
+* Applesauce WOZ 1.0, 2.0 and 2.1
+* HxC Floppy Emulator (HFE) versions 1, 2 and 3
+* PCE bit image (PBIT)
+* PCE raw image (PRI)
 
 Supported archives
 ==================
@@ -250,6 +321,7 @@ Fully supported file-systems (identify and extraction)
 * Commodore 1540/1541/1571/1581 filesystems
 * CP/M file system
 * Coherent UNIX file system
+* Coleco Adam Elementary Operating System (EOS) file system
 * Cram file system
 * DEC Files-11 (aka ODS)
 * DEC RT-11 file system
@@ -260,6 +332,7 @@ Fully supported file-systems (identify and extraction)
 * High Sierra Format
 * High Performance Optical File System (HPOFS)
 * HP Logical Interchange Format
+* HP-UX file system of the HP Integral PC
 * IBM Journaling File System (JFS)
 * ISO9660, including Apple, Amiga, Rock Ridge, Joliet and Romeo extensions
 * JXFileSystem (AmigaOS 4)
@@ -347,14 +420,7 @@ Supported filters
 * XZ
 * ZStandard
 
-Partially supported disk image formats
-======================================
-These disk image formats cannot be read, but their contents can be checksummed on sidecar creation
-
-* DiscFerret
-* KryoFlux STREAM
-
 License
 =======
-Aaru is licensed under the GNU General Public License v2 license. Some components may be licensed under different
+Aaru is licensed under the GNU General Public License v3 license. Some components may be licensed under different
 licenses; see their respective documentation for details.

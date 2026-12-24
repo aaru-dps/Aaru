@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Linq;
 using System.Runtime.InteropServices;
 using Aaru.CommonTypes.Interop;
 using Aaru.Logging;
@@ -107,6 +108,17 @@ public partial class Device
 
             if(OperatingSystem.IsLinux()) return Linux.ListDevices.GetList();
 
+            // Aaru reaches no other device on macOS yet
+            if(OperatingSystem.IsMacOS())
+            {
+                return
+                [
+                    .. KryoFlux.Boards.GetList().Select(KryoFlux.Boards.Row),
+                    .. Greaseweazle.GreaseweazleBoards.GetList().Select(Greaseweazle.GreaseweazleBoards.Row),
+                    .. SuperCardPro.SuperCardProBoards.GetList().Select(SuperCardPro.SuperCardProBoards.Row)
+                ];
+            }
+
             throw new InvalidOperationException(string.Format(Localization.Platform_0_not_yet_supported,
                                                               DetectOS.GetRealPlatformID()));
         }
@@ -131,7 +143,8 @@ public partial class Device
             serverOperatingSystemVersion = remote.ServerOperatingSystemVersion;
             serverArchitecture           = remote.ServerArchitecture;
 
-            return remote.ListDevices();
+            // Floppy boards are listed apart, and only by servers that speak their protocol
+            return [..remote.ListDevices(), ..Remote.RemoteFloppyBoards.Rows(remote, aaruUri.Authority)];
         }
         catch(Exception ex)
         {

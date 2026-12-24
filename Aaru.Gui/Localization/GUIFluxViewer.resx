@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Flux_viewer" xml:space="preserve">
+        <value>Flux viewer, head {0}, track {1}</value>
+    </data>
+    <data name="Label_Head" xml:space="preserve">
+        <value>Head</value>
+    </data>
+    <data name="Label_Track" xml:space="preserve">
+        <value>Track</value>
+    </data>
+    <data name="Label_Sub_track" xml:space="preserve">
+        <value>Sub-track</value>
+    </data>
+    <data name="Label_Capture" xml:space="preserve">
+        <value>Capture</value>
+    </data>
+    <data name="Label_Revolution" xml:space="preserve">
+        <value>Revolution</value>
+    </data>
+    <data name="Label_Measure" xml:space="preserve">
+        <value>Radius</value>
+    </data>
+    <data name="Item_All_revolutions" xml:space="preserve">
+        <value>All revolutions</value>
+    </data>
+    <data name="Item_Revolution_0" xml:space="preserve">
+        <value>Revolution {0}</value>
+    </data>
+    <data name="Item_Interval_length" xml:space="preserve">
+        <value>Interval length</value>
+    </data>
+    <data name="Item_Density" xml:space="preserve">
+        <value>Density</value>
+    </data>
+    <data name="CheckBox_Overlay_revolutions" xml:space="preserve">
+        <value>Overlay revolutions</value>
+    </data>
+    <data name="CheckBox_Logarithmic_scale" xml:space="preserve">
+        <value>Logarithmic scale</value>
+    </data>
+    <data name="Tab_Histogram" xml:space="preserve">
+        <value>Interval histogram</value>
+    </data>
+    <data name="Tab_Intervals_against_time" xml:space="preserve">
+        <value>Intervals against time</value>
+    </data>
+    <data name="Tab_Polar_view" xml:space="preserve">
+        <value>Polar disc view</value>
+    </data>
+    <data name="Message_No_flux" xml:space="preserve">
+        <value>This track has no flux data.</value>
+    </data>
+    <data name="Message_Not_flux_image" xml:space="preserve">
+        <value>This image does not hold flux captures.</value>
+    </data>
+    <data name="Message_Loading_flux" xml:space="preserve">
+        <value>Loading flux...</value>
+    </data>
+    <data name="Message_Error_reading_flux_0" xml:space="preserve">
+        <value>Could not read the flux: {0}</value>
+    </data>
+    <data name="Header_Track_0_1" xml:space="preserve">
+        <value>Head {0}, track {1}</value>
+    </data>
+    <data name="Header_Captures_0" xml:space="preserve">
+        <value>Captures: {0}</value>
+    </data>
+    <data name="Header_Revolutions_0" xml:space="preserve">
+        <value>Revolutions: {0}</value>
+    </data>
+    <data name="Header_Rotation_0" xml:space="preserve">
+        <value>{0:F2} rpm</value>
+    </data>
+    <data name="Header_Transitions_0" xml:space="preserve">
+        <value>Flux transitions per revolution: {0}</value>
+    </data>
+    <data name="Header_Resolution_0" xml:space="preserve">
+        <value>Resolution: {0} ps</value>
+    </data>
+    <data name="Header_Family_0_1_2" xml:space="preserve">
+        <value>Family: {0}, cell {1:F0} ns, band fit {2:P0}</value>
+    </data>
+    <data name="Family_None" xml:space="preserve">
+        <value>none (no structure)</value>
+    </data>
+    <data name="Family_Fm" xml:space="preserve">
+        <value>FM</value>
+    </data>
+    <data name="Family_Mfm" xml:space="preserve">
+        <value>MFM</value>
+    </data>
+    <data name="Family_Gcr" xml:space="preserve">
+        <value>GCR</value>
+    </data>
+    <data name="Family_Unknown" xml:space="preserve">
+        <value>unknown</value>
+    </data>
+    <data name="Axis_Interval_ns" xml:space="preserve">
+        <value>Interval (ns)</value>
+    </data>
+    <data name="Axis_Count" xml:space="preserve">
+        <value>Intervals</value>
+    </data>
+    <data name="Axis_Time_us" xml:space="preserve">
+        <value>Time from the index (µs)</value>
+    </data>
+    <data name="Label_Index" xml:space="preserve">
+        <value>Index</value>
+    </data>
+    <data name="Label_Sector_hole" xml:space="preserve">
+        <value>Sector hole</value>
+    </data>
+    <data name="Label_Peak_0" xml:space="preserve">
+        <value>Peak {0:F0} ns</value>
+    </data>
+    <data name="Label_Run_0" xml:space="preserve">
+        <value>{0} cells</value>
+    </data>
+    <data name="Hover_Histogram_0_1_2" xml:space="preserve">
+        <value>{0:F0} to {1:F0} ns: {2} intervals</value>
+    </data>
+    <data name="Hover_Interval_0_1_2" xml:space="preserve">
+        <value>Revolution {0}, {1:F2} µs from the index: interval of {2:F0} ns</value>
+    </data>
+    <data name="Hover_Polar_interval_0_1_2" xml:space="preserve">
+        <value>Revolution {0}, {1:F1} degrees: mean interval {2:F0} ns</value>
+    </data>
+    <data name="Hover_Polar_density_0_1_2" xml:space="preserve">
+        <value>Revolution {0}, {1:F1} degrees: {2:F3} transitions per µs</value>
+    </data>
+    <data name="Hint_Time_plot" xml:space="preserve">
+        <value>Wheel: zoom time. Ctrl+wheel: zoom intervals. Drag: pan. Double click: reset.</value>
+    </data>
+</root>

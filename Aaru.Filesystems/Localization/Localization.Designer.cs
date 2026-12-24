@@ -63,6 +63,18 @@ namespace Aaru.Filesystems {
             }
         }
 
+        internal static string HPUXIntegral_Name {
+            get {
+                return ResourceManager.GetString("HPUXIntegral_Name", resourceCulture);
+            }
+        }
+
+        internal static string HPUXIntegral_Free_block_interleave_0 {
+            get {
+                return ResourceManager.GetString("HPUXIntegral_Free_block_interleave_0", resourceCulture);
+            }
+        }
+
         internal static string HTFS_Name {
             get {
                 return ResourceManager.GetString("HTFS_Name", resourceCulture);
@@ -8395,6 +8407,42 @@ namespace Aaru.Filesystems {
         internal static string NSS_Pool_has_64_bit_block_numbers {
             get {
                 return ResourceManager.GetString("NSS_Pool_has_64_bit_block_numbers", resourceCulture);
+            }
+        }
+        
+        internal static string EOS_Name {
+            get {
+                return ResourceManager.GetString("EOS_Name", resourceCulture);
+            }
+        }
+        
+        internal static string Coleco_Adam_EOS_filesystem {
+            get {
+                return ResourceManager.GetString("Coleco_Adam_EOS_filesystem", resourceCulture);
+            }
+        }
+        
+        internal static string Directory_takes_0_blocks {
+            get {
+                return ResourceManager.GetString("Directory_takes_0_blocks", resourceCulture);
+            }
+        }
+        
+        internal static string Volume_is_delete_protected {
+            get {
+                return ResourceManager.GetString("Volume_is_delete_protected", resourceCulture);
+            }
+        }
+        
+        internal static string Free_space_starts_at_block_0 {
+            get {
+                return ResourceManager.GetString("Free_space_starts_at_block_0", resourceCulture);
+            }
+        }
+        
+        internal static string Directory_has_no_BLOCKS_LEFT_entry {
+            get {
+                return ResourceManager.GetString("Directory_has_no_BLOCKS_LEFT_entry", resourceCulture);
             }
         }
         

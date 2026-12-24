@@ -50,10 +50,14 @@ using Aaru.CommonTypes.Metadata;
 using Aaru.CommonTypes.Structs.Devices.SCSI;
 using Aaru.Core;
 using Aaru.Core.Devices.Dumping;
+using Aaru.Core.Devices.FloppyBoards;
 using Aaru.Core.Logging;
+using Aaru.Flux.Recovery;
 using Aaru.Images;
 using Aaru.Localization;
 using Aaru.Logging;
+using Aaru.Devices.Greaseweazle;
+using Aaru.Core.Devices.KryoFlux;
 using Schemas;
 using Sentry;
 using Spectre.Console;
@@ -178,6 +182,10 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
         foreach(KeyValuePair<string, string> parsedOption in parsedOptions)
             AaruLogging.Debug(MODULE_NAME, "{0} = {1}", parsedOption.Key, parsedOption.Value);
+
+        // A floppy disk through a KryoFlux board, a Greaseweazle or a SuperCard Pro has its own dumper
+        if(FloppyBoardTarget.Find(settings.DevicePath) is { } floppyBoard)
+            return DumpFloppy(floppyBoard, settings, parsedOptions);
 
         Encoding encodingClass = null;
 
@@ -564,60 +572,63 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
 
             var errorLog = new ErrorLog(outputPrefix + ".error.log");
 
-            var dumper = new Dump(settings.Resume,
-                                  dev,
-                                  devicePath,
+            var dumper = new Dump(dev,
                                   outputFormat,
-                                  (ushort?)settings.RetryPasses,
-                                  (ushort)settings.MaxRetryPasses,
-                                  (ushort)settings.RetryMinutesPerSector,
-                                  settings.Force,
-                                  settings.Raw,
-                                  settings.Persistent,
-                                  settings.StopOnError,
-                                  resumeClass,
-                                  encodingClass,
-                                  outputPrefix,
-                                  outputPrefix + extension,
-                                  parsedOptions,
-                                  sidecar,
-                                  (uint)settings.Skip,
-                                  settings.Metadata,
-                                  settings.Trim,
-                                  settings.FirstPregap,
-                                  settings.FixOffset,
-                                  settings.Debug,
-                                  wantedSubchannel,
-                                  settings.Speed,
-                                  settings.Private,
-                                  fixSubchannelPosition,
-                                  settings.RetrySubchannel,
-                                  fixSubchannel,
-                                  fixSubchannelCrc,
-                                  settings.SkipCdiReadyHole,
-                                  errorLog,
-                                  settings.GenerateSubchannels,
-                                  maxBlocks,
-                                  settings.UseBufferedReads,
-                                  settings.StoreEncrypted,
-                                  settings.TitleKeys,
-                                  (uint)settings.IgnoreCdrRunOuts,
-                                  settings.CreateGraph,
-                                  (uint)settings.Dimensions,
-                                  settings.Paranoia,
-                                  settings.CureParanoia,
-                                  settings.BypassWiiDecryption,
-                                  settings.StartReverse,
-                                  settings.ErrorRecovery,
-                                  settings.HyperSpeed,
-                                  settings.LudicrousSpeed,
-                                  settings.LeadOut,
-                                  settings.SkipSafeDisc,
-                                  noRetrySectors,
-                                  settings.C2Repair,
-                                  settings.Dpm,
-                                  settings.CdText,
-                                  settings.RereadVerify);
+                                  new DumpOptions
+                                  {
+                                      DoResume              = settings.Resume,
+                                      DevicePath            = devicePath,
+                                      RetryPasses           = (ushort?)settings.RetryPasses,
+                                      MaxRetryPasses        = (ushort)settings.MaxRetryPasses,
+                                      RetryMinutesPerSector = (ushort)settings.RetryMinutesPerSector,
+                                      Force                 = settings.Force,
+                                      DumpRaw               = settings.Raw,
+                                      Persistent            = settings.Persistent,
+                                      StopOnError           = settings.StopOnError,
+                                      Resume                = resumeClass,
+                                      Encoding              = encodingClass,
+                                      OutputPrefix          = outputPrefix,
+                                      OutputPath            = outputPrefix + extension,
+                                      FormatOptions         = parsedOptions,
+                                      PreSidecar            = sidecar,
+                                      Skip                  = (uint)settings.Skip,
+                                      Metadata              = settings.Metadata,
+                                      Trim                  = settings.Trim,
+                                      DumpFirstTrackPregap  = settings.FirstPregap,
+                                      FixOffset             = settings.FixOffset,
+                                      Debug                 = settings.Debug,
+                                      Subchannel            = wantedSubchannel,
+                                      Speed                 = settings.Speed,
+                                      Private               = settings.Private,
+                                      FixSubchannelPosition = fixSubchannelPosition,
+                                      RetrySubchannel       = settings.RetrySubchannel,
+                                      FixSubchannel         = fixSubchannel,
+                                      FixSubchannelCrc      = fixSubchannelCrc,
+                                      SkipCdireadyHole      = settings.SkipCdiReadyHole,
+                                      ErrorLog              = errorLog,
+                                      GenerateSubchannels   = settings.GenerateSubchannels,
+                                      MaximumReadable       = maxBlocks,
+                                      UseBufferedReads      = settings.UseBufferedReads,
+                                      StoreEncrypted        = settings.StoreEncrypted,
+                                      TitleKeys             = settings.TitleKeys,
+                                      IgnoreCdrRunOuts      = (uint)settings.IgnoreCdrRunOuts,
+                                      CreateGraph           = settings.CreateGraph,
+                                      Dimensions            = (uint)settings.Dimensions,
+                                      Paranoia              = settings.Paranoia,
+                                      CureParanoia          = settings.CureParanoia,
+                                      BypassWiiDecryption   = settings.BypassWiiDecryption,
+                                      StartReverse          = settings.StartReverse,
+                                      ErrorRecovery         = settings.ErrorRecovery,
+                                      HyperSpeed            = settings.HyperSpeed,
+                                      LudicrousSpeed        = settings.LudicrousSpeed,
+                                      Leadout               = settings.LeadOut,
+                                      SkipSafedisc          = settings.SkipSafeDisc,
+                                      NoRetrySectors        = noRetrySectors,
+                                      C2Repair              = settings.C2Repair,
+                                      Dpm                   = settings.Dpm,
+                                      CdText                = settings.CdText,
+                                      RereadVerify          = settings.RereadVerify
+                                  });
 
             AnsiConsole.Progress()
                        .AutoClear(true)
@@ -736,6 +747,260 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
             if(settings.Sound) Sound.PlayTaDa();
 
             if(dev.IsConnectionLost) return (int)ErrorNumber.InOutError;
+        }
+
+        return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Asks a question while a dump shows its progress, where no prompt can be shown: the answer is a key, y or n.
+    ///     Nobody can be asked when the input is not a terminal.
+    /// </summary>
+    /// <returns><c>true</c> for yes; <c>null</c> if nobody can be asked</returns>
+    static bool? AskYesOrNo(string question)
+    {
+        if(Console.IsInputRedirected) return null;
+
+        AaruLogging.WriteLine($"[italic]{Markup.Escape(question)}[/] [aqua][[y/n]][/]");
+
+        while(true)
+        {
+            char key = char.ToLowerInvariant(Console.ReadKey(true).KeyChar);
+
+            if(key is not ('y' or 'n')) continue;
+
+            AaruLogging.WriteLine($"[aqua]{key}[/]");
+
+            return key == 'y';
+        }
+    }
+
+    /// <summary>
+    ///     Dumps a floppy disk as flux through a KryoFlux board, which is given back to its boot ROM at the end, or
+    ///     through a Greaseweazle, which is left running its firmware, or a SuperCard Pro; to an image that holds flux
+    /// </summary>
+    /// <param name="target">The board</param>
+    /// <param name="settings">What the user asked for</param>
+    /// <param name="options">Options of the output image</param>
+    static int DumpFloppy(FloppyBoardTarget target, Settings settings, Dictionary<string, string> options)
+    {
+        AaruLogging.WriteLine(target.UsingMarkup);
+
+        if(settings.Drive is < -1 or > 1                ||
+           settings.Heads is < 0 or > 2                 ||
+           settings.Revolutions is < 1 or > FloppyDrives.MAX_REVOLUTIONS ||
+           settings.Tries is < 1 or > FloppyDrives.MAX_FLOPPY_TRIES      ||
+           settings.FirstTrack < 0                      ||
+           settings.LastTrack < -1                      ||
+           settings.LastTrack >= 0 && settings.FirstTrack > settings.LastTrack ||
+           settings.LastTrack > byte.MaxValue)
+        {
+            AaruLogging.Error(UI.Floppy_dump_options_out_of_range_WithMarkup);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        if(!FloppyDriveTypes.TryParse(settings.DriveType, out FloppyDriveType driveType))
+        {
+            AaruLogging.Error(UI.Drive_type_must_be_an_inch_size_WithMarkup);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        IBaseWritableImage outputFormat =
+            Image.ConvertImageCommand.FindOutputFormat(PluginRegister.Singleton, settings.Format, settings.OutputPath);
+
+        if(outputFormat is null) return (int)ErrorNumber.FormatNotFound;
+
+        // The flux is always kept: a floppy dump is to an image that holds it
+        if(outputFormat is not IWritableFluxImage)
+        {
+            AaruLogging.Error(UI.Decode_output_cannot_hold_flux);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        // Decoding goes into the same image, and only AaruFormat holds flux, bitstreams and sectors at once: to it,
+        // both are decoded unless the user turns them off; other formats keep the flux only
+        bool aaruFormat = outputFormat is AaruFormat;
+        bool bitstreams = aaruFormat && settings.DecodeBitstreams;
+        bool sectors    = aaruFormat && settings.DecodeSectors;
+        bool decode     = bitstreams || sectors;
+
+        if(decode && settings.RiskThreshold is <= 0 or >= 1)
+        {
+            AaruLogging.Error(UI.Risk_threshold_must_be_between_0_and_1);
+
+            return (int)ErrorNumber.InvalidArgument;
+        }
+
+        // Techniques that can keep a wrong sector are off unless asked for
+        RecoveryOptions recovery = new()
+        {
+            Voting            = settings.Reconstruct || settings.Voting,
+            Splice            = settings.Reconstruct || settings.Splice,
+            Repair            = settings.Reconstruct || settings.Repair || settings.RepairWeakChecks,
+            RepairWeakChecks  = settings.RepairWeakChecks,
+            SequenceDetection = !settings.NoSequenceDetection,
+            RiskThreshold     = settings.RiskThreshold
+        };
+
+        string outputPrefix = Path.Combine(Path.GetDirectoryName(settings.OutputPath) ?? "",
+                                           Path.GetFileNameWithoutExtension(settings.OutputPath));
+
+        ushort lastTrack = (ushort)(settings.LastTrack < 0
+                                        ? Math.Max(FloppyDrives.STANDARD_LAST_TRACK, settings.FirstTrack)
+                                        : settings.LastTrack);
+
+        ErrorNumber resumed = FloppyResumeLoader.Load(new FloppyResumeRequest(settings.OutputPath,
+                                                                              outputPrefix,
+                                                                              settings.Resume,
+                                                                              settings.Force,
+                                                                              outputFormat is AaruFormat,
+                                                                              settings.Drive,
+                                                                              settings.FirstTrack,
+                                                                              settings.LastTrack,
+                                                                              lastTrack,
+                                                                              settings.Heads,
+                                                                              settings.Revolutions,
+                                                                              settings.Step,
+                                                                              settings.Density,
+                                                                              settings.Packed,
+                                                                              settings.Tries),
+                                                      ConsoleBoardUser.Instance,
+                                                      out Resume resume);
+
+        if(resumed != ErrorNumber.NoError) return (int)resumed;
+
+        ErrorNumber opened = target.Open(ConsoleBoardUser.Instance, out string boardPath, out IFloppyBoard connection);
+
+        if(opened != ErrorNumber.NoError) return (int)opened;
+
+        target.TellFirmware(connection, ConsoleBoardUser.Instance);
+
+        AaruLogging.WriteLine(UI.Output_image_format_0, outputFormat.Name);
+
+        // Only a KryoFlux board runs Ma'at, loaded by Aaru, and is given back to its boot ROM; a Greaseweazle sent
+        // there would be left in its bootloader
+        bool maat = target.RunsMaat;
+
+        using(connection)
+        {
+            // The drive asked for; when resuming, the one the dump was started on; else the one holding a disk
+            int drive = settings.Drive;
+
+            if(drive < 0 && resume?.Floppy is { Dumped.Count: > 0 } started) drive = started.Parameters.Unit;
+
+            if(drive < 0) drive = FloppyDrives.Choose(connection, ConsoleBoardUser.Instance);
+
+            if(drive < 0)
+            {
+                if(maat) Maat.Release(connection);
+
+                return (int)ErrorNumber.NoSuchDeviceOrAddress;
+            }
+
+            // Whether asked for, resumed or chosen, the user is told which drive is dumped
+            AaruLogging.WriteLine(UI.Floppy_dumping_disk_in_drive_0_WithMarkup, drive);
+
+            var unit = (byte)drive;
+
+            var dumper = new Dump(connection,
+                                  outputFormat,
+                                  new DumpOptions
+                                  {
+                                      DevicePath    = boardPath,
+                                      Force         = settings.Force,
+                                      CreateGraph   = settings.CreateGraph,
+                                      Dimensions    = (uint)settings.Dimensions,
+                                      OutputPrefix  = outputPrefix,
+                                      OutputPath    = settings.OutputPath,
+                                      FormatOptions     = options,
+                                      DriveManufacturer = settings.DriveManufacturer,
+                                      DriveModel        = settings.DriveModel,
+                                      DriveSerial       = settings.DriveSerial,
+                                      DriveType         = driveType,
+                                      ErrorLog      = new ErrorLog(outputPrefix + ".error.log"),
+                                      DoResume      = settings.Resume,
+                                      Resume        = resume,
+                                      Floppy = new FloppyDumpOptions(unit,
+                                                                     (ushort)settings.FirstTrack,
+                                                                     lastTrack,
+                                                                     (byte)settings.Heads,
+                                                                     (ushort)settings.Revolutions,
+                                                                     (ushort)settings.Tries,
+                                                                     settings.LastTrack < 0,
+                                                                     bitstreams,
+                                                                     sectors,
+                                                                     recovery,
+                                                                     settings.Step,
+                                                                     settings.Density,
+                                                                     settings.Packed,
+                                                                     (ushort?)settings.RetryPasses,
+                                                                     (ushort)settings.MaxRetryPasses)
+                                  });
+
+            AnsiConsole.Progress()
+                       .AutoClear(true)
+                       .HideCompleted(true)
+                       .Columns(new ProgressBarColumn(),
+                                new RemainingTimeColumn(),
+                                new PercentageColumn(),
+                                new TaskDescriptionColumn())
+                       .Start(ctx =>
+                        {
+                            dumper.UpdateStatus         += static text => AaruLogging.WriteLine(text);
+                            dumper.ErrorMessage         += static text => AaruLogging.Error(text);
+                            dumper.StoppingErrorMessage += static text => AaruLogging.Error(text);
+                            dumper.Question             += AskYesOrNo;
+
+                            dumper.UpdateProgress += (text, current, maximum) =>
+                            {
+                                _progressTask1                 ??= ctx.AddTask("Progress");
+                                _progressTask1.Description     =   text;
+                                _progressTask1.IsIndeterminate =   false;
+                                _progressTask1.Value           =   current;
+                                _progressTask1.MaxValue        =   maximum;
+                            };
+
+                            dumper.InitProgress += () => { _progressTask1 = ctx.AddTask("Progress"); };
+
+                            dumper.EndProgress += static () =>
+                            {
+                                _progressTask1?.StopTask();
+                                _progressTask1 = null;
+                            };
+
+                            // The reads of the track being dumped
+                            dumper.InitProgress2 += () => { _progressTask2 = ctx.AddTask("Progress"); };
+
+                            dumper.EndProgress2 += static () =>
+                            {
+                                _progressTask2?.StopTask();
+                                _progressTask2 = null;
+                            };
+
+                            dumper.UpdateProgress2 += (text, current, maximum) =>
+                            {
+                                _progressTask2             ??= ctx.AddTask("Progress");
+                                _progressTask2.Description =   text;
+                                _progressTask2.Value       =   current;
+                                _progressTask2.MaxValue    =   maximum;
+                            };
+
+                            Console.CancelKeyPress += (_, e) =>
+                            {
+                                e.Cancel = true;
+                                dumper.Abort();
+                            };
+
+                            dumper.Start();
+                        });
+
+            // A KryoFlux board is left as it is found when plugged in, for other software and the next session
+            if(maat) Maat.Release(connection);
+
+            if(settings.Sound) Sound.PlayTaDa();
         }
 
         return (int)ErrorNumber.NoError;
@@ -986,6 +1251,94 @@ sealed class DumpMediaCommand : Command<DumpMediaCommand.Settings>
         [CommandOption("--raw")]
         [DefaultValue(false)]
         public bool Raw { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_drive_help))]
+        [DefaultValue(-1)]
+        [CommandOption("--drive")]
+        public int Drive { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_first_track_help))]
+        [DefaultValue(0)]
+        [CommandOption("--first-track")]
+        public int FirstTrack { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_last_track_help))]
+        [DefaultValue(-1)]
+        [CommandOption("--last-track")]
+        public int LastTrack { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_heads_help))]
+        [DefaultValue(0)]
+        [CommandOption("--heads")]
+        public int Heads { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_drive_manufacturer_help))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-manufacturer")]
+        public string DriveManufacturer { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_drive_model_help))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-model")]
+        public string DriveModel { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_drive_serial_help))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-serial")]
+        public string DriveSerial { get; init; }
+        [LocalizedDescription(nameof(UI.Drive_type_help))]
+        [DefaultValue(null)]
+        [CommandOption("--drive-type")]
+        public string DriveType { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_decode_bitstreams_help))]
+        [DefaultValue(true)]
+        [CommandOption("--decode-bitstreams")]
+        public bool DecodeBitstreams { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_decode_sectors_help))]
+        [DefaultValue(true)]
+        [CommandOption("--decode-sectors")]
+        public bool DecodeSectors { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_reconstruct_help))]
+        [DefaultValue(false)]
+        [CommandOption("--reconstruct")]
+        public bool Reconstruct { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_voting_help))]
+        [DefaultValue(false)]
+        [CommandOption("--voting")]
+        public bool Voting { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_splice_help))]
+        [DefaultValue(false)]
+        [CommandOption("--splice")]
+        public bool Splice { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_repair_help))]
+        [DefaultValue(false)]
+        [CommandOption("--repair")]
+        public bool Repair { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_repair_weak_checks_help))]
+        [DefaultValue(false)]
+        [CommandOption("--repair-weak-checks")]
+        public bool RepairWeakChecks { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_no_sequence_detection_help))]
+        [DefaultValue(false)]
+        [CommandOption("--no-sequence-detection")]
+        public bool NoSequenceDetection { get; init; }
+        [LocalizedDescription(nameof(UI.Decode_risk_threshold_help))]
+        [DefaultValue(1e-4)]
+        [CommandOption("--risk-threshold")]
+        public double RiskThreshold { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_revolutions_help))]
+        [DefaultValue(5)]
+        [CommandOption("--revolutions")]
+        public int Revolutions { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_step_help))]
+        [DefaultValue(FloppyStepping.Auto)]
+        [CommandOption("--step")]
+        public FloppyStepping Step { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_density_help))]
+        [DefaultValue(FloppyDensityLine.Auto)]
+        [CommandOption("--density")]
+        public FloppyDensityLine Density { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_packed_help))]
+        [DefaultValue(FloppyFluxPacking.Auto)]
+        [CommandOption("--packed")]
+        public FloppyFluxPacking Packed { get; init; }
+        [LocalizedDescription(nameof(UI.Dump_tries_help))]
+        [DefaultValue(3)]
+        [CommandOption("--tries")]
+        public int Tries { get; init; }
         [LocalizedDescription(nameof(UI.Device_path))]
         [CommandArgument(0, "<device-path>")]
         public string DevicePath { get; init; }

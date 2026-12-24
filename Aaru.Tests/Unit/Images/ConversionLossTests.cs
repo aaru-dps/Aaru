@@ -140,6 +140,60 @@ public class ConversionLossTests
                                hasMetadata,
                                hasDumpHardware);
 
+    /// <summary>Stands in for an opened floppy image with one track</summary>
+    public class FakeFloppyImage : DispatchProxy
+    {
+        public ImageInfo ImageInfo;
+
+        /// <inheritdoc />
+        protected override object Invoke(MethodInfo targetMethod, object[] args)
+        {
+            switch(targetMethod?.Name)
+            {
+                case "get_Info":
+                    return ImageInfo;
+                case "get_FloppyTracks":
+                    return new List<FloppyTrackInfo>
+                    {
+                        new()
+                        {
+                            Head  = 0,
+                            Track = 0
+                        }
+                    };
+                case "get_FloppyMappings":
+                    return new List<FloppyMapping>();
+            }
+
+            return targetMethod?.ReturnType.IsValueType == true
+                       ? System.Activator.CreateInstance(targetMethod.ReturnType)
+                       : null;
+        }
+    }
+
+    [Test]
+    public void Floppy_track_layout_is_kept_only_by_floppy_images()
+    {
+        IFloppyImage image = DispatchProxy.Create<IFloppyImage, FakeFloppyImage>();
+
+        ((FakeFloppyImage)(object)image).ImageInfo = new ImageInfo
+        {
+            MediaType          = MediaType.DOS_35_HD,
+            Sectors            = 2880,
+            SectorSize         = 512,
+            ReadableMediaTags  = [],
+            ReadableSectorTags = []
+        };
+
+        ConversionLoss.Analyze(image, new AaruFormat(), MediaType.DOS_35_HD, 0, 0, false, false)
+                      .Should()
+                      .NotContain(static l => l.Kind == ConversionLossKind.TrackLayout);
+
+        ConversionLoss.Analyze(image, new ZZZRawImage(), MediaType.DOS_35_HD, 0, 0, false, false)
+                      .Should()
+                      .ContainSingle(static l => l.Kind == ConversionLossKind.TrackLayout && !l.Blocking);
+    }
+
     [Test]
     public void Clean_conversion_reports_nothing()
     {

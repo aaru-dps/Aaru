@@ -43,6 +43,12 @@ build() {
 }
 
 package() {
+    # Install udev rules for KryoFlux boards, in their boot ROM and running Ma'at, and SuperCard Pro boards
+    cd "${srcdir}"/"${_aarubase}"/pkg/udev
+    install -d -m0755 -g 0 "${pkgdir}"/usr/lib/udev/rules.d
+    install -m0644 -g 0 -t "${pkgdir}"/usr/lib/udev/rules.d 70-aaru-maat.rules 70-aaru-kryoflux-bootrom.rules \
+        70-aaru-supercardpro.rules
+
     # Install MIME database file
     cd "${srcdir}"/"${_aarubase}"/Aaru
     install -d -m0755 -g 0 "${pkgdir}"/usr/share/mime/packages

@@ -4205,4 +4205,28 @@
   <data name="NSS_Pool_has_64_bit_block_numbers" xml:space="preserve">
     <value>Der Pool hat 64-Bit-Blocknummern</value>
   </data>
+  <data name="EOS_Name" xml:space="preserve">
+    <value>Coleco-Adam-EOS-Dateisystem</value>
+  </data>
+  <data name="Coleco_Adam_EOS_filesystem" xml:space="preserve">
+    <value>Dateisystem des Elementary Operating System (EOS) des Coleco Adam</value>
+  </data>
+  <data name="Directory_takes_0_blocks" xml:space="preserve">
+    <value>Das Verzeichnis belegt {0} Blöcke</value>
+  </data>
+  <data name="Volume_is_delete_protected" xml:space="preserve">
+    <value>Der Datenträger ist gegen Löschen geschützt.</value>
+  </data>
+  <data name="Free_space_starts_at_block_0" xml:space="preserve">
+    <value>Der freie Speicher beginnt bei Block {0}</value>
+  </data>
+  <data name="Directory_has_no_BLOCKS_LEFT_entry" xml:space="preserve">
+    <value>Das Verzeichnis hat keinen BLOCKS-LEFT-Eintrag.</value>
+  </data>
+  <data name="HPUXIntegral_Name" xml:space="preserve">
+    <value>HP-UX-Dateisystem des Integral PC</value>
+  </data>
+  <data name="HPUXIntegral_Free_block_interleave_0" xml:space="preserve">
+    <value>Interleave der Liste freier Blöcke: {0}</value>
+  </data>
 </root>

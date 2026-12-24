@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -158,6 +159,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber GetSectorTwinCount(ulong sectorAddress, bool negative, out uint count)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_get_sector_twin_count(_context, sectorAddress, negative, out count);
 
         return StatusToErrorNumber(res);
@@ -167,6 +169,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadSectorTwin(ulong            sectorAddress, bool negative, uint index, out byte[] buffer,
                                       out SectorStatus sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return ReadSectorTwin(sectorAddress, negative, index, false, out buffer, out sectorStatus);
     }
 
@@ -174,6 +177,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadSectorTwinLong(ulong            sectorAddress, bool negative, uint index, out byte[] buffer,
                                           out SectorStatus sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         return ReadSectorTwin(sectorAddress, negative, index, true, out buffer, out sectorStatus);
     }
 
@@ -181,6 +185,7 @@ public sealed partial class AaruFormat
     public ErrorNumber ReadSectorTwinTag(ulong      sectorAddress, bool negative, uint index, SectorTagType tag,
                                          out byte[] buffer)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         // Track level tags are shared by all instances, and we cache them ourselves
         if(tag is SectorTagType.CdTrackIsrc or SectorTagType.CdTrackFlags)
             return ReadSectorTag(sectorAddress, negative, tag, out buffer);
@@ -206,6 +211,7 @@ public sealed partial class AaruFormat
     public ErrorNumber WriteSectorTwin(ulong        sectorAddress, bool negative, uint index, byte[] buffer,
                                        SectorStatus sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_write_sector_twin(_context,
                                              sectorAddress,
                                              negative,
@@ -223,6 +229,7 @@ public sealed partial class AaruFormat
     public ErrorNumber WriteSectorTwinLong(ulong        sectorAddress, bool negative, uint index, byte[] buffer,
                                            SectorStatus sectorStatus)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_write_sector_twin_long(_context,
                                                   sectorAddress,
                                                   negative,
@@ -240,6 +247,7 @@ public sealed partial class AaruFormat
     public ErrorNumber WriteSectorTwinTag(ulong         sectorAddress, bool negative, uint index, byte[] buffer,
                                           SectorTagType tag)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         // Track level tags are shared by all instances, and we cache them ourselves
         if(tag is SectorTagType.CdTrackIsrc or SectorTagType.CdTrackFlags)
         {
@@ -264,6 +272,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber ClearSectorTwins(ulong sectorAddress, bool negative)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         Status res = aaruf_clear_sector_twins(_context, sectorAddress, negative);
 
         if(res != Status.Ok) ErrorMessage = StatusToErrorMessage(res);
@@ -274,6 +283,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public ErrorNumber GetTwinSectors(out List<TwinSectorInfo> twinSectors)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         twinSectors = null;
 
         nuint  length = 0;

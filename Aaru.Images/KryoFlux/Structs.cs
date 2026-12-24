@@ -30,6 +30,7 @@
 // Copyright © 2011-2026 Natalia Portillo
 // ****************************************************************************/
 
+using System;
 using System.Runtime.InteropServices;
 
 namespace Aaru.Images;
@@ -105,6 +106,8 @@ public sealed partial class KryoFlux
     {
         public uint   head;
         public ushort track;
+        /// <summary>Capture of the track, counted from 0 in the order of its files</summary>
+        public uint capture;
         /// <summary>
         ///     Resolution (sample rate) of the flux capture in picoseconds.
         ///     Calculated from KryoFlux clock frequencies (sck).
@@ -116,10 +119,25 @@ public sealed partial class KryoFlux
         /// </summary>
         public uint[] fluxPulses;
         /// <summary>
-        ///     Array of index positions. Each value is an index into the fluxPulses array
-        ///     indicating where an index signal occurs.
+        ///     Time of each index pulse from the start of the capture, in the same clock cycles as the flux: the time
+        ///     of the flux transition before it plus the samples the device counted since that transition
         /// </summary>
-        public uint[] indexPositions;
+        public ulong[] indexTicks;
+    }
+
+#endregion
+
+#region Nested type: StreamToWrite
+
+    /// <summary>A capture laid out as the flux part of a stream file, waiting for the image to be closed</summary>
+    struct StreamToWrite
+    {
+        /// <summary>
+        ///     The blocks after the information blocks: flux, NOP, stream information, index and stream end blocks
+        /// </summary>
+        public byte[] Blocks;
+        /// <summary>When the capture was given to write, for the host date and time of its file</summary>
+        public DateTime Written;
     }
 
 #endregion

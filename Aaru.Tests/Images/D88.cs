@@ -101,9 +101,9 @@ public class D88 : BlockMediaImageTest
         {
             TestFile   = "Might & Magic (198x)(Star Craft)(Disk 1 of 3)(Disk A).d88.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 4033,
+            Sectors    = 4056,
             SectorSize = 128,
-            Md5        = "003cd0292879733b6eab7ca79ab9cfeb"
+            Md5        = "a51093160f12b9e979780c93ce737b94"
         },
         new()
         {
@@ -125,15 +125,15 @@ public class D88 : BlockMediaImageTest
         {
             TestFile   = "msdos50_epson_md2dd.d88.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 1440,
+            Sectors    = 1280,
             SectorSize = 512,
-            Md5        = "be916f25847b9cfc9776d88cc150ae7e",
+            Md5        = "d58a3974a50be9207cbb34c108dba549",
             Partitions =
             [
                 new BlockPartitionVolumes
                 {
                     Start  = 0,
-                    Length = 1440
+                    Length = 1280
                 }
             ]
         },
@@ -205,9 +205,9 @@ public class D88 : BlockMediaImageTest
         {
             TestFile   = "R-Type (1988)(Irem)(Disk 1 of 2).d88.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 1284,
+            Sectors    = 1232,
             SectorSize = 1024,
-            Md5        = "9d675e5147b55cee0b2bc05476eef825"
+            Md5        = "87a432496cb23b5c2299545500df3553"
         },
         new()
         {

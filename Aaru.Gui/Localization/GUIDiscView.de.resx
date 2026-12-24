@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Disc_view" xml:space="preserve">
+        <value>Plattenansicht</value>
+    </data>
+    <data name="Menu_Floppy" xml:space="preserve">
+        <value>Diskette</value>
+    </data>
+    <data name="Menu_Flux_viewer" xml:space="preserve">
+        <value>Flux-Betrachter</value>
+    </data>
+    <data name="Menu_Bitstream_viewer" xml:space="preserve">
+        <value>Bitstream-Betrachter</value>
+    </data>
+    <data name="Menu_Sector_viewer" xml:space="preserve">
+        <value>Sektor-Betrachter</value>
+    </data>
+    <data name="Menu_Floppy_layout" xml:space="preserve">
+        <value>Layout-Zuordnungen</value>
+    </data>
+    <data name="Message_No_layout_tables" xml:space="preserve">
+        <value>Das Abbild hat keine Adresszuordnungen, Versatztabellen oder Stücktabellen.</value>
+    </data>
+    <data name="Title_Layers" xml:space="preserve">
+        <value>Ebenen</value>
+    </data>
+    <data name="Layer_Sector_status" xml:space="preserve">
+        <value>Sektorstatus</value>
+    </data>
+    <data name="Layer_Field_structure" xml:space="preserve">
+        <value>Feldstruktur</value>
+    </data>
+    <data name="Layer_Flux_density" xml:space="preserve">
+        <value>Flussdichte</value>
+    </data>
+    <data name="Layer_Weak_areas" xml:space="preserve">
+        <value>Schwache Bereiche</value>
+    </data>
+    <data name="Layer_Index_mark" xml:space="preserve">
+        <value>Indexmarke</value>
+    </data>
+    <data name="ButtonLabel_Export_PNG" xml:space="preserve">
+        <value>Als PNG exportieren...</value>
+    </data>
+    <data name="ButtonLabel_Export_SVG" xml:space="preserve">
+        <value>Als SVG exportieren...</value>
+    </data>
+    <data name="ButtonLabel_Reset_view" xml:space="preserve">
+        <value>Ansicht zurücksetzen</value>
+    </data>
+    <data name="Title_Export_PNG" xml:space="preserve">
+        <value>Plattenansicht als PNG exportieren</value>
+    </data>
+    <data name="Title_Export_SVG" xml:space="preserve">
+        <value>Plattenansicht als SVG exportieren</value>
+    </data>
+    <data name="FilePicker_PNG_image" xml:space="preserve">
+        <value>PNG-Bild</value>
+    </data>
+    <data name="FilePicker_SVG_image" xml:space="preserve">
+        <value>SVG-Bild</value>
+    </data>
+    <data name="Menu_Track_0_head_1" xml:space="preserve">
+        <value>Spur {0}, Kopf {1}</value>
+    </data>
+    <data name="Menu_Open_flux" xml:space="preserve">
+        <value>Fluss</value>
+    </data>
+    <data name="Menu_Open_bitstream" xml:space="preserve">
+        <value>Bitstrom</value>
+    </data>
+    <data name="Menu_Open_sectors" xml:space="preserve">
+        <value>Sektoren</value>
+    </data>
+    <data name="Tooltip_No_flux" xml:space="preserve">
+        <value>Das Abbild enthält keinen Fluss für diese Spur</value>
+    </data>
+    <data name="Tooltip_No_bitstream" xml:space="preserve">
+        <value>Das Abbild enthält keinen Bitstrom für diese Spur</value>
+    </data>
+    <data name="Tooltip_No_sectors" xml:space="preserve">
+        <value>Das Abbild enthält keine Sektoren für diese Spur</value>
+    </data>
+    <data name="Hover_Side_0_track_1" xml:space="preserve">
+        <value>Seite {0}, Spur {1}</value>
+    </data>
+    <data name="Hover_Sector_0" xml:space="preserve">
+        <value>Sektor {0}</value>
+    </data>
+    <data name="Hover_Sector_missing" xml:space="preserve">
+        <value>Sektor des Formats, nicht gefunden</value>
+    </data>
+    <data name="Hover_Bytes_0" xml:space="preserve">
+        <value>{0} Bytes</value>
+    </data>
+    <data name="Hover_Position_0" xml:space="preserve">
+        <value>{0:0.0}% der Umdrehung ab dem Index</value>
+    </data>
+    <data name="Hover_Flux_density_0" xml:space="preserve">
+        <value>Flussdichte {0:0}% der Skala</value>
+    </data>
+    <data name="Hover_Hint" xml:space="preserve">
+        <value>Mausrad zoomt, Ziehen verschiebt, Doppelklick setzt zurück, Klick öffnet die Spur</value>
+    </data>
+    <data name="Status_Building" xml:space="preserve">
+        <value>Plattenansicht wird erstellt...</value>
+    </data>
+    <data name="Status_Zoom_0" xml:space="preserve">
+        <value>Zoom {0}x</value>
+    </data>
+    <data name="Message_Export_failed_0" xml:space="preserve">
+        <value>Die Plattenansicht konnte nicht exportiert werden: {0}</value>
+    </data>
+</root>

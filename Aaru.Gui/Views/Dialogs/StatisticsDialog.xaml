@@ -92,6 +92,8 @@
                                    IsVisible="{Binding ConvertImageVisible, Mode=OneWay}" />
                         <TextBlock Text="{Binding CreateSidecarText, Mode=OneWay}"
                                    IsVisible="{Binding CreateSidecarVisible, Mode=OneWay}" />
+                        <TextBlock Text="{Binding DecodeImageText, Mode=OneWay}"
+                                   IsVisible="{Binding DecodeImageVisible, Mode=OneWay}" />
                         <TextBlock Text="{Binding DecodeText, Mode=OneWay}"
                                    IsVisible="{Binding DecodeVisible, Mode=OneWay}" />
                         <TextBlock Text="{Binding DeviceInfoText, Mode=OneWay}"

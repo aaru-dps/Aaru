@@ -84,6 +84,9 @@ public class PluginRegisterGenerator : ISourceGenerator
         List<string> byteAddressableImagePlugins = ((PluginFinder)context.SyntaxReceiver)?.ByteAddressableImagePlugins;
         List<string> fluxImagePlugins            = ((PluginFinder)context.SyntaxReceiver)?.FluxImagePlugins;
         List<string> writableFluxImagePlugins    = ((PluginFinder)context.SyntaxReceiver)?.WritableFluxImagePlugins;
+        List<string> bitstreamImagePlugins       = ((PluginFinder)context.SyntaxReceiver)?.BitstreamImagePlugins;
+        List<string> writableBitstreamImagePlugins =
+            ((PluginFinder)context.SyntaxReceiver)?.WritableBitstreamImagePlugins;
 
         StringBuilder sb = new();
 
@@ -329,6 +332,36 @@ public class PluginRegisterGenerator : ISourceGenerator
         else
             sb.AppendLine("    public void RegisterWritableFluxImagePlugins(IServiceCollection services) {}");
 
+        sb.AppendLine();
+
+        if(bitstreamImagePlugins?.Count > 0)
+        {
+            sb.AppendLine("    public void RegisterBitstreamImagePlugins(IServiceCollection services)");
+            sb.AppendLine("    {");
+
+            foreach(string plugin in bitstreamImagePlugins.Distinct())
+                sb.AppendLine($"        services.AddTransient<IBitstreamImage, {plugin}>();");
+
+            sb.AppendLine("    }");
+        }
+        else
+            sb.AppendLine("    public void RegisterBitstreamImagePlugins(IServiceCollection services) {}");
+
+        sb.AppendLine();
+
+        if(writableBitstreamImagePlugins?.Count > 0)
+        {
+            sb.AppendLine("    public void RegisterWritableBitstreamImagePlugins(IServiceCollection services)");
+            sb.AppendLine("    {");
+
+            foreach(string plugin in writableBitstreamImagePlugins.Distinct())
+                sb.AppendLine($"        services.AddTransient<IWritableBitstreamImage, {plugin}>();");
+
+            sb.AppendLine("    }");
+        }
+        else
+            sb.AppendLine("    public void RegisterWritableBitstreamImagePlugins(IServiceCollection services) {}");
+
         sb.AppendLine("}");
 
         context.AddSource("Register.g.cs", sb.ToString());
@@ -354,6 +387,8 @@ public class PluginRegisterGenerator : ISourceGenerator
         public List<string>           ByteAddressableImagePlugins { get; } = [];
         public List<string>           FluxImagePlugins            { get; } = [];
         public List<string>           WritableFluxImagePlugins    { get; } = [];
+        public List<string>           BitstreamImagePlugins       { get; } = [];
+        public List<string>           WritableBitstreamImagePlugins { get; } = [];
         public ClassDeclarationSyntax Register                    { get; private set; }
 
 #region ISyntaxReceiver Members
@@ -459,13 +494,33 @@ public class PluginRegisterGenerator : ISourceGenerator
                 if(!FluxImagePlugins.Contains(plugin.Identifier.Text)) FluxImagePlugins.Add(plugin.Identifier.Text);
             }
 
+            if(plugin.BaseList?.Types.Any(static t => ((t as SimpleBaseTypeSyntax)?.Type as IdentifierNameSyntax)
+                                                    ?.Identifier.ValueText ==
+                                                      "IBitstreamImage") ==
+               true)
+                if(!BitstreamImagePlugins.Contains(plugin.Identifier.Text))
+                    BitstreamImagePlugins.Add(plugin.Identifier.Text);
+
+            if(plugin.BaseList?.Types.Any(static t => ((t as SimpleBaseTypeSyntax)?.Type as IdentifierNameSyntax)
+                                                    ?.Identifier.ValueText ==
+                                                      "IWritableBitstreamImage") ==
+               true)
+            {
+                if(!WritableBitstreamImagePlugins.Contains(plugin.Identifier.Text))
+                    WritableBitstreamImagePlugins.Add(plugin.Identifier.Text);
+
+                if(!BitstreamImagePlugins.Contains(plugin.Identifier.Text))
+                    BitstreamImagePlugins.Add(plugin.Identifier.Text);
+            }
+
             if(plugin.BaseList?.Types.Any(static t =>
                                               ((t as SimpleBaseTypeSyntax)?.Type as IdentifierNameSyntax)?.Identifier
                                              .ValueText is "IWritableImage"
                                                         or "IWritableOpticalImage"
                                                         or "IWritableTapeImage"
                                                         or "IByteAddressableImage"
-                                                        or "IWritableFluxImage") ==
+                                                        or "IWritableFluxImage"
+                                                        or "IWritableBitstreamImage") ==
                true)
             {
                 if(!WritableImagePlugins.Contains(plugin.Identifier.Text))

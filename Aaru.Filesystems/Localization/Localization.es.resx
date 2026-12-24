@@ -4169,4 +4169,55 @@
   <data name="NSS_Pool_has_64_bit_block_numbers" xml:space="preserve">
     <value>El pool tiene números de bloque de 64 bits</value>
   </data>
+  <data name="GDFX_Name" xml:space="preserve">
+    <value>Sistema de archivos de DVD de Xbox</value>
+  </data>
+  <data name="Xbox_DVD_File_System" xml:space="preserve">
+    <value>Sistema de archivos de DVD de Xbox</value>
+  </data>
+  <data name="Disc_type_0" xml:space="preserve">
+    <value>Tipo de disco: {0}</value>
+  </data>
+  <data name="Root_directory_sector_0" xml:space="preserve">
+    <value>Sector del directorio raíz: {0}</value>
+  </data>
+  <data name="Rebuilt_XISO" xml:space="preserve">
+    <value>XISO reconstruida</value>
+  </data>
+  <data name="XGD1" xml:space="preserve">
+    <value>XGD1</value>
+  </data>
+  <data name="XGD2" xml:space="preserve">
+    <value>XGD2</value>
+  </data>
+  <data name="XGD3" xml:space="preserve">
+    <value>XGD3</value>
+  </data>
+  <data name="Standard_Xbox_image" xml:space="preserve">
+    <value>Imagen estándar de Xbox</value>
+  </data>
+  <data name="EOS_Name" xml:space="preserve">
+    <value>Sistema de archivos EOS de Coleco Adam</value>
+  </data>
+  <data name="Coleco_Adam_EOS_filesystem" xml:space="preserve">
+    <value>Sistema de archivos del Elementary Operating System (EOS) de Coleco Adam</value>
+  </data>
+  <data name="Directory_takes_0_blocks" xml:space="preserve">
+    <value>El directorio ocupa {0} bloques</value>
+  </data>
+  <data name="Volume_is_delete_protected" xml:space="preserve">
+    <value>El volumen está protegido contra borrado.</value>
+  </data>
+  <data name="Free_space_starts_at_block_0" xml:space="preserve">
+    <value>El espacio libre comienza en el bloque {0}</value>
+  </data>
+  <data name="Directory_has_no_BLOCKS_LEFT_entry" xml:space="preserve">
+    <value>El directorio no tiene entrada BLOCKS LEFT.</value>
+  </data>
+  <data name="HPUXIntegral_Name" xml:space="preserve">
+    <value>Sistema de archivos HP-UX del Integral PC</value>
+  </data>
+  <data name="HPUXIntegral_Free_block_interleave_0" xml:space="preserve">
+    <value>Entrelazado de la lista de bloques libres: {0}</value>
+  </data>
 </root>

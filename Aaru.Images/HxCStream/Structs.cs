@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 
@@ -183,6 +184,14 @@ public sealed partial class HxCStream
     {
         public uint   head;
         public ushort track;
+        /// <summary>Which capture of its track this is, numbered from 0 in the order of their files</summary>
+        public uint capture;
+        /// <summary>Path of the file the capture was read from</summary>
+        public string path;
+        /// <summary>The metadata of the file's first chunk, by key</summary>
+        public Dictionary<string, string> metadata;
+        /// <summary>Whether the write protect signal was active</summary>
+        public bool writeProtected;
         /// <summary>
         ///     Resolution (sample rate) of the flux capture in picoseconds.
         ///     Default is 40,000 picoseconds (40 nanoseconds = 25 MHz sample rate).
@@ -195,11 +204,61 @@ public sealed partial class HxCStream
         /// </summary>
         public uint[] fluxPulses;
         /// <summary>
-        ///     Array of index positions. Each value is an index into the fluxPulses array
-        ///     indicating where an index signal occurs. These positions are extracted from
-        ///     the IO stream (bit 0 transitions) and mapped to flux stream positions.
+        ///     When each index pulse happens, in sample clocks since the capture start: when the index signal goes
+        ///     active in the I/O stream
         /// </summary>
-        public uint[] indexPositions;
+        public ulong[] indexTicks;
+    }
+
+#endregion
+
+#region Nested type: CaptureToWrite
+
+    /// <summary>A capture given to write, laid out in chunks as Pauline cuts them</summary>
+    struct CaptureToWrite
+    {
+        /// <summary>Sample period, in picoseconds</summary>
+        public uint Resolution;
+        /// <summary>When it was given to write, as Pauline dates each chunk</summary>
+        public DateTime Written;
+        /// <summary>The flux of each chunk</summary>
+        public List<FluxChunk> Chunks;
+        /// <summary>I/O samples of the capture</summary>
+        public ulong IoSamples;
+        /// <summary>The I/O sample each index pulse starts in</summary>
+        public List<ulong> IndexSamples;
+    }
+
+#endregion
+
+#region Nested type: FluxChunk
+
+    /// <summary>The flux of a chunk to write</summary>
+    struct FluxChunk
+    {
+        /// <summary>The flux values, compressed</summary>
+        public byte[] Packed;
+        /// <summary>Size of the flux values before compressing them</summary>
+        public uint UnpackedSize;
+        /// <summary>How many flux values</summary>
+        public uint Pulses;
+        /// <summary>Samples from the last transition of the chunk before to the last one of this</summary>
+        public ulong DataSamples;
+    }
+
+#endregion
+
+#region Nested type: SetInfo
+
+    /// <summary>What every file of a set being written says of the set</summary>
+    struct SetInfo
+    {
+        /// <summary>Tracks the head moves from a file to the next: 2 when dumped stepping twice</summary>
+        public int Step;
+        /// <summary>First and last tracks, as the files are named</summary>
+        public int FirstTrack, LastTrack;
+        /// <summary>First and last sides</summary>
+        public uint FirstSide, LastSide;
     }
 
 #endregion

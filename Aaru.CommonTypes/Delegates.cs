@@ -77,6 +77,11 @@ public delegate void UpdateStatusHandler(string text);
 /// <summary>Shows an error message</summary>
 public delegate void ErrorMessageHandler(string text);
 
+/// <summary>Asks the user a question to answer yes or no</summary>
+/// <param name="question">The question</param>
+/// <returns>The answer: <c>true</c> for yes; <c>null</c> if there is nobody to ask</returns>
+public delegate bool? QuestionHandler(string question);
+
 /// <summary>Initializes a block map that's going to be filled with a media scan</summary>
 public delegate void InitBlockMapHandler(ulong blocks, ulong blockSize, ulong blocksToRead, ushort currentProfile);
 

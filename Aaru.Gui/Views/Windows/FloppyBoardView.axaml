@@ -1,0 +1,137 @@
+<!--
+// /***************************************************************************
+// Aaru Data Preservation Suite
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+// Filename       : FloppyBoardView.axaml
+// Author(s)      : Natalia Portillo <claunia@claunia.com>
+//
+// Component      : GUI windows.
+//
+// ‐‐[ Description ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     Floppy board window.
+//
+// ‐‐[ License ] ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+//
+//     This program is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU General public License as
+//     published by the Free Software Foundation, either version 3 of the
+//     License, or (at your option) any later version.
+//
+//     This program is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU General public License for more details.
+//
+//     You should have received a copy of the GNU General public License
+//     along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+// ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐
+// Copyright © 2011-2026 Natalia Portillo
+// ****************************************************************************/
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:windows="clr-namespace:Aaru.Gui.ViewModels.Windows"
+        xmlns:models="clr-namespace:Aaru.Gui.Models"
+        xmlns:localization="clr-namespace:Aaru.Localization;assembly=Aaru.Localization"
+        xmlns:gui="clr-namespace:Aaru.Gui.Localization"
+        xmlns:controls="clr-namespace:Aaru.Gui.Controls"
+        mc:Ignorable="d"
+        d:DesignWidth="600"
+        d:DesignHeight="500"
+        Width="600"
+        Height="520"
+        x:Class="Aaru.Gui.Views.Windows.FloppyBoardView"
+        Icon="/Assets/aaru.png"
+        x:DataType="windows:FloppyBoardViewModel"
+        Title="{Binding BoardTitle, Mode=OneWay}">
+    <Grid Margin="12"
+          RowSpacing="8"
+          RowDefinitions="Auto, Auto, Auto, *, Auto">
+        <StackPanel Grid.Row="0"
+                    Spacing="4"
+                    IsVisible="{Binding IsBusy, Mode=OneWay}">
+            <TextBlock Text="{Binding BusyText, Mode=OneWay}" />
+            <ProgressBar IsIndeterminate="True" />
+        </StackPanel>
+        <ItemsControl Grid.Row="1"
+                      ItemsSource="{Binding Info, Mode=OneWay}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:FloppyBoardInfoRow">
+                    <Grid ColumnDefinitions="180,*"
+                          ColumnSpacing="8"
+                          Margin="0,2">
+                        <TextBlock Grid.Column="0"
+                                   FontWeight="Bold"
+                                   Text="{Binding Label, Mode=OneWay}" />
+                        <TextBlock Grid.Column="1"
+                                   TextWrapping="Wrap"
+                                   Text="{Binding Value, Mode=OneWay}" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <StackPanel Grid.Row="2"
+                    Spacing="4"
+                    IsVisible="{Binding HasDrives, Mode=OneWay}">
+            <TextBlock FontWeight="Bold"
+                       Text="{x:Static localization:UI.Title_Drives}" />
+            <Grid ColumnDefinitions="80,100,140,*"
+                  ColumnSpacing="8">
+                <TextBlock Grid.Column="0"
+                           Text="{x:Static gui:GUIFloppyDump.Label_Drive}" />
+                <TextBlock Grid.Column="2"
+                           Text="{x:Static localization:UI.Title_Rotation}" />
+                <TextBlock Grid.Column="3"
+                           Text="{x:Static localization:UI.Title_Disk}" />
+            </Grid>
+            <ItemsControl ItemsSource="{Binding Drives, Mode=OneWay}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:FloppyDriveRow">
+                        <Grid ColumnDefinitions="80,100,140,*"
+                              ColumnSpacing="8">
+                            <TextBlock Grid.Column="0"
+                                       Text="{Binding Unit, Mode=OneWay}" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding Found, Mode=OneWay}" />
+                            <TextBlock Grid.Column="2"
+                                       Text="{Binding Rotation, Mode=OneWay}" />
+                            <TextBlock Grid.Column="3"
+                                       Text="{Binding Disk, Mode=OneWay}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+        <Border Grid.Row="3"
+                BorderThickness="1"
+                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                CornerRadius="8"
+                IsVisible="{Binding Log, Converter={x:Static StringConverters.IsNotNullOrEmpty}, Mode=OneWay}">
+            <ScrollViewer Padding="8">
+                <controls:SpectreTextBlock TextWrapping="Wrap"
+                                           Text="{Binding Log, Mode=OneWay}" />
+            </ScrollViewer>
+        </Border>
+        <StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="8">
+            <Button Command="{Binding RefreshCommand, Mode=OneWay}"
+                    IsEnabled="{Binding !IsBusy, Mode=OneWay}">
+                <TextBlock Text="{x:Static gui:GUIFloppyDump.Button_Refresh}" />
+            </Button>
+            <Button Command="{Binding DumpCommand, Mode=OneWay}"
+                    IsEnabled="{Binding CanDump, Mode=OneWay}">
+                <TextBlock Text="{x:Static gui:GUIFloppyDump.Button_Dump}" />
+            </Button>
+            <Button Command="{Binding CloseCommand, Mode=OneWay}">
+                <TextBlock Text="{x:Static localization:UI.ButtonLabel_Close}" />
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

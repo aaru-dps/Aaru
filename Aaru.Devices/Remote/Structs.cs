@@ -618,3 +618,283 @@ public struct AaruPacketResOsRead
     /// <summary>Time in milliseconds it took for the device to execute the command</summary>
     public uint duration;
 }
+
+/// <summary>Requests the floppy boards attached to the remote (protocol 3), 20 bytes</summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketCmdListFloppyBoards
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>0 to send only what the USB descriptors tell, 1 to open and ask each board</summary>
+    public byte query;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public byte spare1;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public ushort spare2;
+}
+
+/// <summary>
+///     The floppy boards attached to the remote (protocol 3), followed by as many
+///     <see cref="AaruFloppyBoardFixed" /> entries, each followed by its key=value block
+/// </summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketResListFloppyBoards
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>How many boards follow</summary>
+    public ushort boards;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public ushort spare;
+}
+
+/// <summary>
+///     The fixed part of a remote floppy board's entry, 1304 bytes: what Aaru operates the board with. Its key=value
+///     block of <see cref="kv_len" /> bytes follows it.
+/// </summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruFloppyBoardFixed
+{
+    /// <summary>Path the board is opened by on the remote</summary>
+    [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 1024)]
+    public string path;
+    /// <summary>USB port the board is plugged into, which stays through uploads and resets</summary>
+    [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]
+    public string usb_port;
+    /// <summary>Kind of board</summary>
+    public AaruFloppyBoardType board_type;
+    /// <summary>What the board is doing</summary>
+    public AaruFloppyBoardState state;
+    /// <summary>1 if the fields from <see cref="capabilities" /> on came from the board</summary>
+    public byte queried;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public byte spare1;
+    /// <summary>What the board can do</summary>
+    public AaruFloppyCapabilities capabilities;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public ushort spare2;
+    /// <summary>Frequency the board samples flux at, in hertz</summary>
+    public uint sample_frequency;
+    /// <summary>Bit n set: code width n of the packed encoding is accepted</summary>
+    public byte packed_widths;
+    /// <summary>Encoding between board and server now: 0 standard, 1 packed</summary>
+    public byte packed_encoding;
+    /// <summary>Code width in use, 0 when standard</summary>
+    public byte packed_width;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public byte spare3;
+    /// <summary>Largest base of the packed encoding the board accepts</summary>
+    public ushort packed_max_base;
+    /// <summary>Base in use, 0 when standard</summary>
+    public ushort packed_base;
+    /// <summary>Bytes of the key=value block that follows</summary>
+    public uint kv_len;
+}
+
+/// <summary>Opens a floppy board on the remote (protocol 3), 1044 bytes</summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketCmdFloppyOpen
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>Path of the board, as listed</summary>
+    [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 1024)]
+    public string path;
+    /// <summary>Kind of board expected, <see cref="AaruFloppyBoardType.Any" /> for any</summary>
+    public AaruFloppyBoardType board_type;
+    /// <summary>Reserved, 0</summary>
+    public byte flags;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public ushort spare;
+}
+
+/// <summary>
+///     Answers an open with the board (protocol 3), followed by its <see cref="AaruFloppyBoardFixed" /> entry and
+///     its key=value block
+/// </summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketResFloppyInfo
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>Error number, 0 if the board was opened</summary>
+    public int error_no;
+}
+
+/// <summary>A simple operation on the open floppy board (protocol 3), 28 bytes</summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketCmdFloppy
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>Operation</summary>
+    public AaruFloppyOperation operation;
+    /// <summary>Drive, for the operations that take one</summary>
+    public byte unit;
+    /// <summary>First argument</summary>
+    public byte arg0;
+    /// <summary>Second argument</summary>
+    public byte arg1;
+    /// <summary>Third argument, signed</summary>
+    public int arg2;
+    /// <summary>Longest wait for the board, in milliseconds; 0 for the server's default</summary>
+    public uint timeout;
+}
+
+/// <summary>Answers a simple operation (protocol 3), 36 bytes</summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketResFloppy
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>Operation, echoed</summary>
+    public AaruFloppyOperation operation;
+    /// <summary>The board's answer, in the Greaseweazle protocol's numbers</summary>
+    public byte ack;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public ushort spare;
+    /// <summary>Error number of the transfer, as Linux numbers it; 0 if the board answered</summary>
+    public int error_no;
+    /// <summary>First result</summary>
+    public uint value0;
+    /// <summary>Second result</summary>
+    public uint value1;
+    /// <summary>Milliseconds the server took</summary>
+    public uint duration;
+}
+
+/// <summary>Reads flux from the open floppy board (protocol 3), 28 bytes</summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketCmdFloppyReadFlux
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>Ticks to read, 0 for no limit</summary>
+    public uint ticks;
+    /// <summary>Index pulses to read up to, 0 for no limit</summary>
+    public ushort indexes;
+    /// <summary>Encoding of the intervals on the wire</summary>
+    public AaruFloppyFluxEncoding encoding;
+    /// <summary>Bit 0: send progress packets</summary>
+    public byte flags;
+    /// <summary>Milliseconds of silence from the board that end the read, 0 for the server's default</summary>
+    public uint timeout;
+}
+
+/// <summary>How far a flux read has come (protocol 3), 32 bytes</summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketResFloppyReadFluxProgress
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>Index pulses so far</summary>
+    public uint indexes;
+    /// <summary>Intervals so far</summary>
+    public uint intervals;
+    /// <summary>Ticks so far</summary>
+    public ulong ticks;
+}
+
+/// <summary>
+///     Final answer of a flux read (protocol 3), 48 bytes, followed by the index times, 64 bits each, and the
+///     intervals
+/// </summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketResFloppyReadFlux
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>How the read ended, in the Greaseweazle protocol's numbers</summary>
+    public byte ack;
+    /// <summary>Encoding of the intervals</summary>
+    public AaruFloppyFluxEncoding encoding;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public ushort spare;
+    /// <summary>Error number of the transfer, as Linux numbers it</summary>
+    public int error_no;
+    /// <summary>Intervals that follow</summary>
+    public uint interval_count;
+    /// <summary>Index pulses that follow</summary>
+    public uint index_count;
+    /// <summary>Bytes of the intervals</summary>
+    public uint data_len;
+    /// <summary>Milliseconds the read took</summary>
+    public uint duration;
+    /// <summary>Frequency the ticks are in, in hertz</summary>
+    public uint sample_frequency;
+    /// <summary>Reserved, 0</summary>
+    public uint reserved;
+}
+
+/// <summary>Identifies the chip of a KryoFlux board in its boot ROM (protocol 3), 20 bytes</summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketCmdFloppyIdentifyBootRom
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>Longest wait for the boot ROM, in milliseconds; 0 for the server's default</summary>
+    public uint timeout;
+}
+
+/// <summary>The chip of a KryoFlux board in its boot ROM (protocol 3), 92 bytes</summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketResFloppyIdentifyBootRom
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>Error number, as Linux numbers it</summary>
+    public int error_no;
+    /// <summary>Chip ID (DBGU_CIDR)</summary>
+    public uint chip_id;
+    /// <summary>1 if the chip is a KryoFlux's, the AT91SAM7S256</summary>
+    public byte is_kryoflux_chip;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public byte spare1;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public ushort spare2;
+    /// <summary>Version the boot ROM tells</summary>
+    [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 64)]
+    public string boot_rom_version;
+}
+
+/// <summary>Uploads firmware into a KryoFlux board in its boot ROM (protocol 3), 32 bytes, then the image</summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketCmdFloppyUploadFirmware
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>Firmware the image is</summary>
+    public AaruFloppyFirmware firmware;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public byte spare1;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public ushort spare2;
+    /// <summary>Bytes of the image</summary>
+    public uint image_len;
+    /// <summary>CRC-32 of the image, as zlib computes it</summary>
+    public uint crc32;
+    /// <summary>Longest wait for the firmware to come up, in milliseconds; 0 for the server's default</summary>
+    public uint timeout;
+}
+
+/// <summary>
+///     Answers a firmware upload (protocol 3), 88 bytes, followed by the board's <see cref="AaruFloppyBoardFixed" />
+///     entry and its key=value block
+/// </summary>
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+public struct AaruPacketResFloppyUploadFirmware
+{
+    /// <summary>Packet header</summary>
+    public AaruPacketHeader hdr;
+    /// <summary>Error number, as Linux numbers it</summary>
+    public int error_no;
+    /// <summary>Where it failed</summary>
+    public AaruFloppyUploadStage stage;
+    /// <summary>Upload tries used</summary>
+    public byte attempts;
+    /// <summary>Spare for expansion (or alignment)</summary>
+    public ushort spare;
+    /// <summary>Version the boot ROM tells</summary>
+    [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 64)]
+    public string boot_rom_version;
+}

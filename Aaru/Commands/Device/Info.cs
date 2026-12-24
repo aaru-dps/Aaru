@@ -41,6 +41,9 @@ using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Structs.Devices.ATA;
 using Aaru.CommonTypes.Structs.Devices.SCSI;
 using Aaru.Core;
+using Aaru.Core.Devices.FloppyBoards;
+using Aaru.Devices.Remote;
+using Aaru.Core.Devices.KryoFlux;
 using Aaru.Core.Logging;
 using Aaru.Database;
 using Aaru.Database.Models;
@@ -50,6 +53,8 @@ using Aaru.Decoders.SCSI;
 using Aaru.Decoders.SCSI.MMC;
 using Aaru.Decoders.SCSI.SSC;
 using Aaru.Devices;
+using Aaru.Devices.Greaseweazle;
+using Aaru.Devices.KryoFlux;
 using Aaru.Helpers;
 using Aaru.Localization;
 using Aaru.Logging;
@@ -58,6 +63,10 @@ using Spectre.Console;
 using Spectre.Console.Cli;
 using DeviceInfo = Aaru.Core.Devices.Info.DeviceInfo;
 using Inquiry = Aaru.Decoders.SCSI.Inquiry;
+using SuperCardProBoard = Aaru.Devices.SuperCardPro.SuperCardProBoard;
+using SuperCardProBoards = Aaru.Devices.SuperCardPro.SuperCardProBoards;
+using SuperCardProConnection = Aaru.Devices.SuperCardPro.Connection;
+using SuperCardProProtocol = Aaru.Devices.SuperCardPro.Protocol;
 using Tuple = Aaru.Decoders.PCMCIA.Tuple;
 
 namespace Aaru.Commands.Device;
@@ -82,6 +91,20 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
 
         if(devicePath.Length == 2 && devicePath[1] == ':' && devicePath[0] != '/' && char.IsLetter(devicePath[0]))
             devicePath = "\\\\.\\" + char.ToUpper(devicePath[0]) + ':';
+
+        // A floppy board on an aaruremote server is not a storage device either; only remote URIs are looked for
+        if(RemoteFloppyBoards.TryParseUri(devicePath, out _, out _) &&
+           RemoteFloppyBoards.Find(devicePath) is { } remoteBoard)
+            return RemoteFloppyBoardInfo(remoteBoard);
+
+        // A KryoFlux board is a serial port, not a storage device
+        if(Boards.Find(devicePath) is { } board) return KryoFluxInfo(board);
+
+        // So is a Greaseweazle
+        if(GreaseweazleBoards.Find(devicePath) is { } greaseweazle) return GreaseweazleInfo(greaseweazle);
+
+        // And a SuperCard Pro
+        if(SuperCardProBoards.Find(devicePath) is { } superCardPro) return SuperCardProInfo(superCardPro);
 
         var dev = Devices.Device.Create(devicePath, out ErrorNumber devErrno);
 
@@ -1336,6 +1359,283 @@ sealed class DeviceInfoCommand : Command<DeviceInfoCommand.Settings>
                                   : string.Format(UI.CD_reading_offset_is_0_samples_1_bytes,
                                                   cdOffset.Offset,
                                                   cdOffset.Offset * 4));
+
+        return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Information of a KryoFlux board: Ma'at is loaded first if the board is in its boot ROM, and the board is given
+    ///     back to its boot ROM at the end
+    /// </summary>
+    static int KryoFluxInfo(Board board)
+    {
+        ErrorNumber errno = KryoFluxBoardOpener.Open(board, ConsoleBoardUser.Instance, out board, out Connection connection);
+
+        if(errno != ErrorNumber.NoError) return (int)errno;
+
+        using(connection)
+        {
+            errno = connection.GetFirmwareInfo(out FirmwareInfo firmware);
+
+            if(errno != ErrorNumber.NoError)
+            {
+                AaruLogging.Error(string.Format(UI.Could_not_open_device_error_0, Error.Print(errno)));
+
+                return (int)ErrorNumber.CannotOpenDevice;
+            }
+
+            bool maat = connection.GetMaatExtensions(out MaatExtensions extensions);
+
+            Table table = new()
+            {
+                Title = new TableTitle(UI.Title_KryoFlux_board)
+            };
+
+            table.HideHeaders();
+            table.AddColumn("");
+            table.AddColumn("");
+            table.Columns[0].RightAligned();
+            table.Border(TableBorder.Rounded);
+
+            table.AddRow(UI.Title_Path, Markup.Escape(board.Path));
+            table.AddRow(UI.Title_USB_port, Markup.Escape(board.UsbPort));
+            table.AddRow(UI.Title_Serial_number, Markup.Escape(board.Serial));
+            table.AddRow(UI.Title_Firmware, Markup.Escape($"{(maat ? "Ma'at" : "Greaseweazle")} {firmware.Major}.{firmware.Minor}"));
+            table.AddRow(UI.Title_Greaseweazle_model, $"{firmware.HardwareModel}.{firmware.HardwareSubmodel}");
+            table.AddRow(UI.Title_Sample_clock, $"{firmware.SampleFrequency / 1e6:F6} MHz");
+            table.AddRow(UI.Title_Flux_buffer, $"{firmware.UsbBufferKb} KiB");
+
+            if(maat)
+            {
+                string widths = string.Join(", ",
+                                            Enumerable.Range(0, 8).Where(w => (extensions.PackedWidths >> w & 1) != 0));
+
+                table.AddRow(UI.Title_Packed_flux_encoding,
+                             (extensions.Features & 1) != 0
+                                 ? string.Format(UI.Code_widths_0, widths)
+                                 : UI.Not_supported);
+            }
+
+            AnsiConsole.Write(table);
+
+            ShowDrives(connection, firmware.SampleFrequency);
+
+            // The board is left as it is found when plugged in, for other software and the next session
+            if(maat) Maat.Release(connection);
+        }
+
+        return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Shows the drives a board has on each select line of a PC cable, and what they hold: nothing is written, and
+    ///     every drive is left stopped
+    /// </summary>
+    static void ShowDrives(IFloppyBoard connection, uint sampleFrequency)
+    {
+        DriveProbe[] drives = [];
+
+        Core.Spectre.ProgressSingleSpinner(ctx =>
+        {
+            ctx.AddTask(UI.Looking_for_drives_on_board_WithMarkup).IsIndeterminate();
+            drives = Drives.Probe(connection, sampleFrequency);
+        });
+
+        Table drivesTable = new()
+        {
+            Title = new TableTitle(UI.Title_Drives)
+        };
+
+        drivesTable.AddColumn(UI.Title_Drive);
+        drivesTable.AddColumn("");
+        drivesTable.AddColumn(UI.Title_Rotation);
+        drivesTable.AddColumn(UI.Title_Disk);
+        drivesTable.Border(TableBorder.Rounded);
+
+        foreach(DriveProbe drive in drives)
+        {
+            drivesTable.AddRow(drive.Unit.ToString(),
+                               drive.Answers ? UI.Drive_found : UI.No_drive,
+                               !drive.Answers
+                                   ? ""
+                                   : drive.Rpm is {} rpm
+                                       ? string.Format(UI.Rpm_0, rpm)
+                                       : drive.RevolutionTooLong
+                                           ? UI.Revolution_too_long_for_board
+                                           : UI.No_index_pulses_no_disk,
+                               drive.WriteProtected switch
+                               {
+                                   true  => UI.Write_protected,
+                                   false => UI.Writable,
+                                   _     => ""
+                               });
+        }
+
+        AnsiConsole.Write(drivesTable);
+
+        if(drives.Any(static d => d.Overflowed))
+            AaruLogging.Error(UI.Flux_overflowed_try_another_USB_port_WithMarkup);
+    }
+
+    /// <summary>
+    ///     Information of a Greaseweazle board, and the drives it has. A board in its bootloader, or with firmware too
+    ///     old, is only described; it is left as it is found.
+    /// </summary>
+    static int GreaseweazleInfo(GreaseweazleBoard board)
+    {
+        ErrorNumber errno = GreaseweazleBoardOpener.Open(board, ConsoleBoardUser.Instance, out Connection connection,
+                                                     out FirmwareInfo firmware);
+
+        if(errno != ErrorNumber.NoError) return (int)errno;
+
+        using(connection)
+        {
+            Table table = new()
+            {
+                Title = new TableTitle(UI.Title_Greaseweazle_board)
+            };
+
+            table.HideHeaders();
+            table.AddColumn("");
+            table.AddColumn("");
+            table.Columns[0].RightAligned();
+            table.Border(TableBorder.Rounded);
+
+            string model = Models.Name(firmware.HardwareModel, firmware.HardwareSubmodel) ??
+                           string.Format(UI.Unknown_number_0, $"{firmware.HardwareModel}.{firmware.HardwareSubmodel}");
+
+            string version = $"{firmware.Major}.{firmware.Minor}";
+
+            string mcu = Models.Microcontroller(firmware) ?? string.Format(UI.Unknown_number_0, firmware.McuId);
+
+            table.AddRow(UI.Title_Path,               Markup.Escape(board.Path));
+            table.AddRow(UI.Title_USB_port,           Markup.Escape(board.UsbPort));
+            table.AddRow(UI.Title_Serial_number,      Markup.Escape(board.Serial));
+            table.AddRow(UI.Title_Greaseweazle_model, Markup.Escape(model));
+
+            table.AddRow(UI.Title_Firmware,
+                         Markup.Escape(firmware.IsMainFirmware != 0
+                                           ? version
+                                           : string.Format(UI.Firmware_0_bootloader, version)));
+
+            table.AddRow(UI.Title_USB_speed,
+                         Markup.Escape(firmware.UsbSpeed switch
+                                       {
+                                           0 => UI.Usb_full_speed,
+                                           1 => UI.Usb_high_speed,
+                                           _ => string.Format(UI.Unknown_number_0, firmware.UsbSpeed)
+                                       }));
+
+            table.AddRow(UI.Title_Microcontroller,
+                         Markup.Escape(string.Format(UI.Microcontroller_0_at_1_MHz_2_KiB_of_SRAM, mcu,
+                                                     firmware.McuMhz, firmware.McuSramKb)));
+
+            // The bootloader sends no sample clock: its place holds whether the update jumper is fitted
+            if(firmware.IsMainFirmware != 0)
+                table.AddRow(UI.Title_Sample_clock, $"{firmware.SampleFrequency / 1e6:F6} MHz");
+
+            table.AddRow(UI.Title_Flux_buffer, $"{firmware.UsbBufferKb} KiB");
+            table.AddRow(UI.Title_Floppy_bus,  Markup.Escape(UI.Floppy_bus_IBM_PC_drives_0_and_1));
+            table.AddRow(UI.Title_Packed_flux_encoding, UI.Not_supported);
+
+            AnsiConsole.Write(table);
+
+            if(!GreaseweazleBoardOpener.IsUsable(firmware, ConsoleBoardUser.Instance)) return (int)ErrorNumber.NotSupported;
+
+            ShowDrives(connection, firmware.SampleFrequency);
+        }
+
+        // The board is left in its main firmware: sending it to its bootloader would leave it updating, not idle
+        return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Information of a SuperCard Pro, and the drives it has. Nothing is written, and the board is left as it is
+    ///     found.
+    /// </summary>
+    static int SuperCardProInfo(SuperCardProBoard board)
+    {
+        ErrorNumber errno = SuperCardProBoardOpener.Open(board, ConsoleBoardUser.Instance,
+                                                         out SuperCardProConnection connection, out byte hardware,
+                                                         out byte firmware);
+
+        if(errno != ErrorNumber.NoError) return (int)errno;
+
+        using(connection)
+        {
+            Table table = new()
+            {
+                Title = new TableTitle(UI.Title_SuperCard_Pro_board)
+            };
+
+            table.HideHeaders();
+            table.AddColumn("");
+            table.AddColumn("");
+            table.Columns[0].RightAligned();
+            table.Border(TableBorder.Rounded);
+
+            table.AddRow(UI.Title_Path,             Markup.Escape(board.Path));
+            table.AddRow(UI.Title_USB_port,         Markup.Escape(board.UsbPort));
+            table.AddRow(UI.Title_Serial_number,    Markup.Escape(board.Serial));
+            table.AddRow(UI.Title_Hardware_version, SuperCardProProtocol.Version(hardware));
+            table.AddRow(UI.Title_Firmware,         SuperCardProProtocol.Version(firmware));
+            table.AddRow(UI.Title_Sample_clock,     $"{SuperCardProProtocol.SAMPLE_FREQUENCY / 1e6:F6} MHz");
+            table.AddRow(UI.Title_Flux_buffer,      $"{SuperCardProProtocol.RAM_SIZE / 1024} KiB");
+            table.AddRow(UI.Title_Floppy_bus,       Markup.Escape(UI.Floppy_bus_IBM_PC_drives_0_and_1));
+            table.AddRow(UI.Title_Packed_flux_encoding, UI.Not_supported);
+
+            AnsiConsole.Write(table);
+
+            ShowDrives(connection, SuperCardProProtocol.SAMPLE_FREQUENCY);
+        }
+
+        return (int)ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Information of a floppy board on an aaruremote server, and the drives it has: one table from what the server
+    ///     tells of it, whatever the board. A KryoFlux board gets Ma'at loaded and is given back to its boot ROM at the
+    ///     end; a Greaseweazle the server can not drive is only described.
+    /// </summary>
+    static int RemoteFloppyBoardInfo(RemoteFloppyBoardDescriptor found)
+    {
+        ErrorNumber errno = RemoteFloppyBoardOpener.Open(found, ConsoleBoardUser.Instance, out RemoteFloppyBoard board);
+
+        if(errno != ErrorNumber.NoError) return (int)errno;
+
+        using(board)
+        {
+            Statistics.AddRemote(board.Remote.ServerApplication,
+                                 board.Remote.ServerVersion,
+                                 board.Remote.ServerOperatingSystem,
+                                 board.Remote.ServerOperatingSystemVersion,
+                                 board.Remote.ServerArchitecture);
+
+            Table table = new()
+            {
+                Title = new TableTitle(RemoteFloppyBoardInformation.Title(board))
+            };
+
+            table.HideHeaders();
+            table.AddColumn("");
+            table.AddColumn("");
+            table.Columns[0].RightAligned();
+            table.Border(TableBorder.Rounded);
+
+            foreach((string label, string value) in RemoteFloppyBoardInformation.Rows(board))
+                table.AddRow(label, Markup.Escape(value));
+
+            AnsiConsole.Write(table);
+
+            if(!RemoteFloppyBoardOpener.IsUsable(board, ConsoleBoardUser.Instance))
+                return (int)ErrorNumber.NotSupported;
+
+            board.GetSampleFrequency(out uint sampleFrequency);
+            ShowDrives(board, sampleFrequency);
+
+            // A KryoFlux board is left as it is found when plugged in, for other software and the next session
+            if(board.Entry.Fixed.board_type == AaruFloppyBoardType.KryoFlux) Maat.Release(board);
+        }
 
         return (int)ErrorNumber.NoError;
     }

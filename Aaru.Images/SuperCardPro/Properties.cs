@@ -41,18 +41,6 @@ namespace Aaru.Images;
 
 public sealed partial class SuperCardPro
 {
-    /// <summary>
-    ///     SCP can only have one resolution. This is to help avoid changing the resolution and therefore create broken
-    ///     SCP files.
-    /// </summary>
-    bool IsResolutionSet { get; set; }
-
-    /// <summary>
-    ///     SCP can only have the same amount of revolutions for all tracks. This is to help avoid changing the number of
-    ///     revolutions and therefore create broken SCP files.
-    /// </summary>
-    bool IsRevolutionsSet { get; set; }
-
 #region IFluxImage Members
 
     /// <inheritdoc />
@@ -73,7 +61,7 @@ public sealed partial class SuperCardPro
     public string Format => "SuperCardPro";
 
     /// <inheritdoc />
-    public List<DumpHardware> DumpHardware => null;
+    public List<DumpHardware> DumpHardware { get; private set; }
 
     /// <inheritdoc />
     public Metadata AaruMetadata => null;

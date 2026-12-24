@@ -253,7 +253,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0046.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2460,
             SectorSize = 512,
             Md5        = "2437c5f089f1cba3866b36360b016f16",
@@ -301,7 +301,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0049.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1476,
             SectorSize = 512,
             Md5        = "7a2abef5d4701e2e49abb05af8d4da50",
@@ -365,7 +365,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0053.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "936b20bb0966fe693b4d5e2353e24846",
@@ -381,7 +381,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0054.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "803b01a0b440c2837d37c21308f30cd5"
@@ -389,7 +389,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0055.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "aa0d31f914760cc4cde75479779ebed6",
@@ -437,7 +437,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0058.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "4fc28b0128543b2eb70f6432c4c8a980",
@@ -453,7 +453,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0059.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3528,
             SectorSize = 512,
             Md5        = "24a7459d080cea3a60d131b8fd7dc5d1",
@@ -469,7 +469,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0060.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3570,
             SectorSize = 512,
             Md5        = "2031b1e16ee2defc0d15f732f633df33",
@@ -597,7 +597,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0077.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "0726ecbc38965d30a6222c3e74cd1aa3",
@@ -709,7 +709,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0092.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1804,
             SectorSize = 512,
             Md5        = "cd84fa2d62ac7c36783224c3ba0be664",
@@ -725,7 +725,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0093.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "63d29a9d867d924421c10793a0f22965",
@@ -789,7 +789,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0105.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 400,
             SectorSize = 512,
             Md5        = "db1e630bf1df715285ddfbd6269f459e"
@@ -797,7 +797,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0106.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 410,
             SectorSize = 512,
             Md5        = "045adaaba0d492dce50499e17f1615e3",
@@ -813,7 +813,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0107.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "c8cda7a9bab8a47abbee7bda6c2bf486",
@@ -829,7 +829,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0108.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 820,
             SectorSize = 512,
             Md5        = "bc132bc8a418e16979f2afc4e788678a",
@@ -893,7 +893,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0112.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "72fa28ba254d657f742ca45d5560f2c3",
@@ -941,7 +941,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0115.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "72fa28ba254d657f742ca45d5560f2c3",
@@ -957,7 +957,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0116.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "cd61de3a96319c0080283dd2f49f52f8",
@@ -973,7 +973,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0117.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "be7803347db34585ce23848553fa4954",
@@ -1117,7 +1117,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0164.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 820,
             SectorSize = 512,
             Md5        = "defd89a1b58fa5963578cb4c0cbe1199",
@@ -1269,7 +1269,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0265.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1660,
             SectorSize = 512,
             Md5        = "4b07d760d65f3f0f8ffa5f2b81cee907",
@@ -1317,7 +1317,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0268.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "aece7cd34bbba3e75307fa70404d9d30",
@@ -1333,7 +1333,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0269.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "5289afb16a6e4a33213e3bcca56c6230",
@@ -1349,7 +1349,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0270.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3320,
             SectorSize = 512,
             Md5        = "1aef0a0ba233476db6567878c3c2b266",
@@ -1397,7 +1397,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0273.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "0db03bb4c950428741b130ce813b4435",
@@ -1429,7 +1429,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0281.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 400,
             SectorSize = 512,
             Md5        = "3c77ca681df78e4cd7baa162aa9b0859",
@@ -1477,7 +1477,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0284.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "f76f92dd326c99c5efad5ee58daf72e1",
@@ -1493,7 +1493,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0285.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "b6f2c10e42908e334025bc4ffd81e771",
@@ -1525,7 +1525,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0288.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1494,
             SectorSize = 512,
             Md5        = "3e441d69cec5c3169274e1379de4af4b",
@@ -1573,7 +1573,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0291.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1660,
             SectorSize = 512,
             Md5        = "4af4904d2b3c815da7bef7049209f5eb",
@@ -1701,7 +1701,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0307.XDI.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "cef2f4fe9b1a32d5c0544f814e634264",
@@ -1893,7 +1893,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "md1dd_fdformat_f200.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 400,
             SectorSize = 512,
             Md5        = "0d0375bcdbb834696ec615448c8a9bbe",
@@ -1909,7 +1909,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "md1dd_fdformat_f205.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 410,
             SectorSize = 512,
             Md5        = "b7ef01935a07498d0145ab732a479dab",
@@ -1965,7 +1965,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_2m_max.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1804,
             SectorSize = 512,
             Md5        = "306a61469b4c3c83f3e5f9ae409d83cd",
@@ -1981,7 +1981,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_fdformat_f400.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "ebc5ec17d47709bde3d79e8657b7dff5",
@@ -1997,7 +1997,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_fdformat_f410.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 820,
             SectorSize = 512,
             Md5        = "0d0fb4e722a5e7cf80b4d7b534309bb2",
@@ -2061,7 +2061,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_freedos_800s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "29054ef703394ee3b35e849468a412ba"
@@ -2085,7 +2085,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_maxiform_840s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "a37cb1a5b942de6cd040474fc41c356b",
@@ -2101,7 +2101,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "md2dd_qcopy_1476s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1476,
             SectorSize = 512,
             Md5        = "6116f7c1397cadd55ba8d79c2aadc9dd",
@@ -2165,7 +2165,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "md2hd_2m_fast.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "215198cf2a336e718208fc207bb62c6d",
@@ -2213,7 +2213,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "md2hd_fdformat_f148.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "add8fe2014a37448dfa5f3928bff9984",
@@ -2429,7 +2429,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2dd_qcopy_1494s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1494,
             SectorSize = 512,
             Md5        = "fd7fb1ba11cdfe11db54af0322abf59d",
@@ -2461,7 +2461,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2dd_qcopy_1660s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1660,
             SectorSize = 512,
             Md5        = "5949d0be57ce8bffcda7c4be4d1348ee",
@@ -2581,7 +2581,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_fdformat_f16.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "beb90f34f841ce2952f12cefc926ecc9",
@@ -2629,7 +2629,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_freedos.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "c1f85ec15c9d2e609e759d1d576d88dd",
@@ -2661,7 +2661,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_freedos_3486s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "a79ec33c623697b4562dacaed31523b8",
@@ -2677,7 +2677,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_maxiform_3200s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "e64b805e5df841baa6f3a028e84c3b84",
@@ -2693,7 +2693,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2460s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2460,
             SectorSize = 512,
             Md5        = "72282e11f7d91bf9c090b550fabfe80d",
@@ -2709,7 +2709,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2720s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_HD,
             Sectors    = 2720,
             SectorSize = 512,
             Md5        = "457c1126dc7f36bbbabe9e17e90372e3",
@@ -2757,7 +2757,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2952s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "c1c58d74fffb3656dd7f60f74ae8a629",
@@ -2773,7 +2773,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_2988s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2988,
             SectorSize = 512,
             Md5        = "097bb2fd34cee5ebde7b5641975ffd60",
@@ -2789,7 +2789,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_3200s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "e45d41a61fbe48f328c995fcc10a5548",
@@ -2805,7 +2805,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_3320s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3320,
             SectorSize = 512,
             Md5        = "c25f2a57c71db1cd4fea2263598f544a",
@@ -2837,7 +2837,7 @@ public class Xpack : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_qcopy_3486s.xdi.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "d88c8d818e238c9e52b8588b5fd52efe",

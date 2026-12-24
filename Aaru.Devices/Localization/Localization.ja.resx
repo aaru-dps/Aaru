@@ -517,4 +517,52 @@
     <data name="Connection_to_remote_lost_0" xml:space="preserve">
         <value>リモートへの接続が失われました: {0}</value>
     </data>
+    <data name="KryoFlux_running_Maat" xml:space="preserve">
+        <value>Ma'at</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_firmware_not_loaded" xml:space="preserve">
+        <value>ブート ROM、ファームウェア未ロード</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver" xml:space="preserve">
+        <value>ブート ROM、別のドライバーが使用中</value>
+    </data>
+    <data name="KryoFlux_official_firmware_press_RESET" xml:space="preserve">
+        <value>公式ファームウェア: RESET を押してください</value>
+    </data>
+    <data name="Greaseweazle_0_firmware_1" xml:space="preserve">
+        <value>{0} (ファームウェア {1})</value>
+    </data>
+    <data name="Greaseweazle_0_bootloader_1" xml:space="preserve">
+        <value>{0} (ブートローダー {1}: 更新モード)</value>
+    </data>
+    <data name="Greaseweazle_0_firmware_1_too_old" xml:space="preserve">
+        <value>{0} (ファームウェア {1}、古すぎます)</value>
+    </data>
+    <data name="Greaseweazle_unknown_model_0" xml:space="preserve">
+        <value>不明なモデル {0}</value>
+    </data>
+    <data name="Greaseweazle_not_answering" xml:space="preserve">
+        <value>開けないか、応答しません</value>
+    </data>
+    <data name="SuperCard_Pro_hardware_0_firmware_1" xml:space="preserve">
+        <value>ハードウェア {0}、ファームウェア {1}</value>
+    </data>
+    <data name="SuperCard_Pro_not_answering" xml:space="preserve">
+        <value>開けないか、応答しません</value>
+    </data>
+    <data name="SuperCard_Pro_has_no_COM_port_enable_Load_VCP" xml:space="preserve">
+        <value>COM ポートがありません。デバイス マネージャーでその「USB Serial Converter」のプロパティの［詳細設定］タブにある「Load VCP」をオンにし、接続し直してください</value>
+    </data>
+    <data name="Remote_did_not_answer_in_0_seconds" xml:space="preserve">
+        <value>リモートが {0} 秒以内に応答しませんでした</value>
+    </data>
+    <data name="Remote_expected_floppy_answer_0_got_packet_type_1" xml:space="preserve">
+        <value>フロッピーボードの応答 {0} を期待しましたが、パケットタイプ {1} を受信しました</value>
+    </data>
+    <data name="Remote_sent_an_invalid_floppy_board_answer_0" xml:space="preserve">
+        <value>リモートが無効なフロッピーボードの応答を送信しました: {0}</value>
+    </data>
+    <data name="Remote_floppy_board_answer_0" xml:space="preserve">
+        <value>リモートからのフロッピーボードの応答: {0}</value>
+    </data>
 </root>

@@ -62,6 +62,18 @@ public class GeometryTests
         Geometry.GetMediaType((81, 3, 7, 512, MediaEncoding.MFM, false)).Should().Be(MediaType.Unknown);
 
     [Test]
+    public void OtherSizesOfAGeometryAreListedButNotGiven()
+    {
+        Geometry.GetMediaType((77, 2, 8, 1024, MediaEncoding.MFM, false)).Should().Be(MediaType.NEC_525_HD);
+
+        Geometry.GetMediaTypes((77, 2, 8, 1024, MediaEncoding.MFM, false))
+                .Should()
+                .StartWith([MediaType.NEC_525_HD, MediaType.NEC_35_HD_8]);
+
+        Geometry.GetGeometry(MediaType.NEC_35_HD_15).sectorsPerTrack.Should().Be(15);
+    }
+
+    [Test]
     public void GetGeometryRoundTripsThroughGetMediaType()
     {
         foreach(var geom in Geometry.KnownGeometries)

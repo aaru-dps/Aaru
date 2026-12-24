@@ -529,7 +529,9 @@ public sealed partial class A2R
     {
         buffer = null;
 
-        List<byte> tmpBuffer = [0];
+        // The index signals already hold one at 0 where the capture starts at the index: starting the buffer with
+        // another made an empty first revolution, and an index where there is none on captures that do not
+        List<byte> tmpBuffer = [];
 
         StreamCapture capture = StreamCaptureAtIndex(head, track, subTrack, captureIndex);
 

@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -33,6 +34,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             if(_tracks is not null) return _tracks;
 
             nuint length = 0;
@@ -195,6 +197,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             if(Tracks is null) return null;
 
             List<Session> sessions = [];
@@ -224,6 +227,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetTracks(List<Track> tracks)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         _tracks = tracks;
         List<TrackEntry> trackEntries = [];
 

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Decode_image" xml:space="preserve">
+        <value>フラックスとビットストリームをデコード</value>
+    </data>
+    <data name="ButtonLabel_Decode_flux" xml:space="preserve">
+        <value>フラックスとビットストリームをデコード...</value>
+    </data>
+    <data name="GroupHeader_Output" xml:space="preserve">
+        <value>出力</value>
+    </data>
+    <data name="GroupHeader_Write" xml:space="preserve">
+        <value>書き込む内容</value>
+    </data>
+    <data name="GroupHeader_Drive" xml:space="preserve">
+        <value>フラックスを取得したドライブ</value>
+    </data>
+    <data name="GroupHeader_Recovery" xml:space="preserve">
+        <value>リカバリー</value>
+    </data>
+    <data name="Label_Input_image" xml:space="preserve">
+        <value>入力イメージ:</value>
+    </data>
+    <data name="Label_Output_image" xml:space="preserve">
+        <value>出力イメージ:</value>
+    </data>
+    <data name="Label_Format" xml:space="preserve">
+        <value>フォーマット:</value>
+    </data>
+    <data name="Label_Output_options" xml:space="preserve">
+        <value>フォーマットのオプション (名前=値、カンマ区切り):</value>
+    </data>
+    <data name="Label_Supported_options_0" xml:space="preserve">
+        <value>対応オプション: {0}</value>
+    </data>
+    <data name="Label_Drive_manufacturer" xml:space="preserve">
+        <value>メーカー:</value>
+    </data>
+    <data name="Label_Drive_model" xml:space="preserve">
+        <value>モデル:</value>
+    </data>
+    <data name="Label_Drive_serial_number" xml:space="preserve">
+        <value>シリアル番号:</value>
+    </data>
+    <data name="Label_Drive_type" xml:space="preserve">
+        <value>サイズ:</value>
+    </data>
+    <data name="Label_Drive_type_not_given" xml:space="preserve">
+        <value>指定なし</value>
+    </data>
+    <data name="Label_Drive_type_inches_0" xml:space="preserve">
+        <value>{0} インチ</value>
+    </data>
+    <data name="Label_Reconstruct_all" xml:space="preserve">
+        <value>投票、スプライス、修復をすべて有効にする</value>
+    </data>
+    <data name="Label_Risk_threshold" xml:space="preserve">
+        <value>リスクしきい値 (0 より大きく 1 未満):</value>
+    </data>
+    <data name="Label_Sequence_detection" xml:space="preserve">
+        <value>シーケンス検出</value>
+    </data>
+    <data name="Label_Sequence_detection_help" xml:space="preserve">
+        <value>まだ読み取れていないセクターのある回転で使用します。損傷したディスクでは無効にすると高速になります。</value>
+    </data>
+    <data name="Message_Choose_output_file" xml:space="preserve">
+        <value>書き込むファイルを選択してください。</value>
+    </data>
+    <data name="Message_Output_file_exists" xml:space="preserve">
+        <value>出力ファイルはすでに存在します。</value>
+    </data>
+    <data name="Message_Risk_threshold_must_be_a_number" xml:space="preserve">
+        <value>リスクしきい値は 0 より大きく 1 未満の数値でなければなりません。</value>
+    </data>
+    <data name="Message_Decode_failed_0" xml:space="preserve">
+        <value>デコードはエラー {0} で失敗しました。</value>
+    </data>
+    <data name="Message_Decode_aborted" xml:space="preserve">
+        <value>デコードを中止しました。</value>
+    </data>
+    <data name="Message_Decode_exception_0" xml:space="preserve">
+        <value>デコードが停止しました: {0}</value>
+    </data>
+    <data name="Message_Unable_to_create_output_format" xml:space="preserve">
+        <value>出力フォーマットが見つかりません。</value>
+    </data>
+</root>

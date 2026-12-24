@@ -45,9 +45,11 @@ using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Interop;
 using Aaru.CommonTypes.Structs;
 using Aaru.Core;
+using Aaru.Core.Image;
 using Aaru.Database;
 using Aaru.Gui.Models;
 using Aaru.Gui.ViewModels.Dialogs;
+using Aaru.Gui.Controls;
 using Aaru.Gui.ViewModels.Panels;
 using Aaru.Gui.Views.Dialogs;
 using Aaru.Gui.Views.Panels;
@@ -120,6 +122,16 @@ public partial class MainWindowViewModel : ViewModelBase
         VerifyImageCommand          = new RelayCommand(VerifyImage,          () => ImageLoaded && CanVerify);
         ChecksumImageCommand        = new RelayCommand(ChecksumImage,        () => ImageLoaded && !IsFluxOnly);
         ConvertImageCommand         = new RelayCommand(ConvertImage,         () => ImageLoaded);
+        DecodeImageCommand          = new RelayCommand(DecodeImage,          () => ImageLoaded && CanDecodeImage);
+        FloppyDiscViewCommand       = new RelayCommand(FloppyDiscView,       () => ImageLoaded && HasFloppyDiscView);
+        FloppyLayoutCommand = new RelayCommand(() => FloppyLayoutWindow.Open(_view, _image?.Image),
+                                               () => ImageLoaded && FloppyLayoutTables.HasLayout(_image?.Image));
+        FloppyFluxCommand           = new RelayCommand(() => OpenFloppyViewer(DiscViewTarget.Flux),
+                                                       () => ImageLoaded && HasFloppyTracks(DiscViewTarget.Flux));
+        FloppyBitstreamCommand = new RelayCommand(() => OpenFloppyViewer(DiscViewTarget.Bitstream),
+                                                  () => ImageLoaded && HasFloppyTracks(DiscViewTarget.Bitstream));
+        FloppySectorsCommand = new RelayCommand(() => OpenFloppyViewer(DiscViewTarget.Sectors),
+                                                () => ImageLoaded && HasFloppyTracks(DiscViewTarget.Sectors));
         CreateSidecarCommand        = new RelayCommand(CreateSidecar,        () => ImageLoaded && !IsFluxOnly);
         ViewImageSectorsCommand     = new RelayCommand(ViewImageSectors,     () => ImageLoaded && !IsFluxOnly);
         DecodeImageMediaTagsCommand = new RelayCommand(DecodeImageMediaTags, () => ImageLoaded && !IsFluxOnly);
@@ -182,6 +194,12 @@ public partial class MainWindowViewModel : ViewModelBase
     public ICommand VerifyImageCommand          { get; }
     public ICommand ChecksumImageCommand        { get; }
     public ICommand ConvertImageCommand         { get; }
+    public ICommand DecodeImageCommand          { get; }
+    public ICommand FloppyDiscViewCommand       { get; }
+    public ICommand FloppyLayoutCommand         { get; }
+    public ICommand FloppyFluxCommand           { get; }
+    public ICommand FloppyBitstreamCommand      { get; }
+    public ICommand FloppySectorsCommand        { get; }
     public ICommand CreateSidecarCommand        { get; }
     public ICommand ViewImageSectorsCommand     { get; }
     public ICommand DecodeImageMediaTagsCommand { get; }
@@ -1295,6 +1313,21 @@ public partial class MainWindowViewModel : ViewModelBase
         (VerifyImageCommand as IRelayCommand)?.NotifyCanExecuteChanged();
         (ChecksumImageCommand as IRelayCommand)?.NotifyCanExecuteChanged();
         (ConvertImageCommand as IRelayCommand)?.NotifyCanExecuteChanged();
+        (DecodeImageCommand as IRelayCommand)?.NotifyCanExecuteChanged();
+        (FloppyDiscViewCommand as IRelayCommand)?.NotifyCanExecuteChanged();
+        (FloppyLayoutCommand as IRelayCommand)?.NotifyCanExecuteChanged();
+        (FloppyFluxCommand as IRelayCommand)?.NotifyCanExecuteChanged();
+        (FloppyBitstreamCommand as IRelayCommand)?.NotifyCanExecuteChanged();
+        (FloppySectorsCommand as IRelayCommand)?.NotifyCanExecuteChanged();
+
+        HasFloppyViews = ImageLoaded                                     &&
+                         (HasFloppyDiscView                              ||
+                          FloppyLayoutTables.HasLayout(_image?.Image)    ||
+                          HasFloppyTracks(DiscViewTarget.Flux)           ||
+                          HasFloppyTracks(DiscViewTarget.Bitstream)      ||
+                          HasFloppyTracks(DiscViewTarget.Sectors));
+
+        OnPropertyChanged(nameof(HasFloppyViews));
         (CreateSidecarCommand as IRelayCommand)?.NotifyCanExecuteChanged();
         (ViewImageSectorsCommand as IRelayCommand)?.NotifyCanExecuteChanged();
         (DecodeImageMediaTagsCommand as IRelayCommand)?.NotifyCanExecuteChanged();
@@ -1352,6 +1385,66 @@ public partial class MainWindowViewModel : ViewModelBase
             new ImageConvertViewModel(imageModel.Image, imageModel.Path, imageConvertWindow);
 
         imageConvertWindow.Show();
+    }
+
+    /// <summary>Whether the opened image holds flux captures or bitstreams, so it can be decoded</summary>
+    bool CanDecodeImage => _image?.Image is {} image && Models.DecodeOptions.CanDecode(image);
+
+    /// <summary>Whether the opened image can show a disc view</summary>
+    bool HasFloppyDiscView => DiscViewPaneViewModel.CanHaveView(_image?.Image);
+
+    /// <summary>Whether a visualiser has something to show for the opened image</summary>
+    /// <param name="target">The visualiser</param>
+    bool HasFloppyTracks(DiscViewTarget target) =>
+        _image?.Image is {} image && new DiscViewTrackData(image).First(target) is not null;
+
+    /// <summary>Whether any of the disc view and the flux, bitstream and sector visualisers is available</summary>
+    public bool HasFloppyViews { get; private set; }
+
+    void FloppyDiscView()
+    {
+        if(_image is not {} imageModel) return;
+
+        DiscViewPaneViewModel discView = new(_view);
+
+        DiscViewWindow.Open(_view, discView);
+        _ = discView.Load(imageModel.Image);
+    }
+
+    /// <summary>Opens a visualiser on the first track of the opened image it has something to show for</summary>
+    /// <param name="target">The visualiser</param>
+    void OpenFloppyViewer(DiscViewTarget target)
+    {
+        if(_image is not {} imageModel                                    ||
+           new DiscViewTrackData(imageModel.Image).First(target) is not { } first)
+            return;
+
+        switch(target)
+        {
+            case DiscViewTarget.Flux:
+                FluxViewer.Open(_view, imageModel.Image, first.head, first.track, first.subTrack);
+
+                break;
+            case DiscViewTarget.Bitstream:
+                BitstreamViewer.Open(_view, imageModel.Image, first.head, first.track, first.subTrack);
+
+                break;
+            default:
+                SectorViewer.Open(_view, imageModel.Image, first.head, first.track, first.subTrack);
+
+                break;
+        }
+    }
+
+    void DecodeImage()
+    {
+        if(_image is not {} imageModel) return;
+
+        ImageDecode imageDecodeWindow = new();
+
+        imageDecodeWindow.DataContext = new ImageDecodeViewModel(imageModel.Image, imageModel.Path, imageDecodeWindow);
+
+        imageDecodeWindow.Show();
     }
 
     void CreateSidecar()

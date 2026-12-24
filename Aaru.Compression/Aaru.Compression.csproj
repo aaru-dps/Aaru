@@ -100,6 +100,7 @@
     <Compile Include="StuffIt\MWStream.cs"/>
     <Compile Include="StuffIt\Rle90Stream.cs"/>
     <Compile Include="TeleDiskLzh.cs"/>
+    <Compile Include="TeleDiskLzw.cs"/>
     <Compile Include="cuetools.net/CUETools.Codecs/*.cs"/>
     <Compile Include="cuetools.net/CUETools.Codecs/CommandLine/*.cs"/>
     <Compile Include="cuetools.net/CUETools.Codecs/CRC/*.cs"/>

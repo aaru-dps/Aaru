@@ -2148,11 +2148,65 @@
     <data name="Invalid_track_block_found_at_0" xml:space="preserve">
     <value>無効なトラックブロックが {0} に見つかりました</value>
   </data>
-    <data name="Flux_decoding_is_not_yet_implemented" xml:space="preserve">
-    <value>フラックスのデコードはまだ実装されていません。</value>
-  </data>
+    <data name="KryoFlux_stream_says_byte_0_but_1_were_read" xml:space="preserve">
+        <value>ストリームはバイト {0} にあると示していますが、{1} バイトが読み取られました</value>
+    </data>
+    <data name="KryoFlux_device_could_not_send_flux_fast_enough" xml:space="preserve">
+        <value>デバイスがフラックスを十分な速さで送信できず、一部が失われました</value>
+    </data>
+    <data name="KryoFlux_device_found_no_index" xml:space="preserve">
+        <value>デバイスがインデックスパルスを検出しませんでした</value>
+    </data>
+    <data name="KryoFlux_stream_ended_with_error_0" xml:space="preserve">
+        <value>ストリームはエラー {0} で終了しました</value>
+    </data>
+    <data name="KryoFlux_revolution_0_is_1_ms_by_samples_and_2_ms_by_index_clock" xml:space="preserve">
+        <value>回転 {0} はサンプルクロックで {1:F3} ms、インデックスクロックで {2:F3} ms です</value>
+    </data>
+    <data name="KryoFlux_track_0_head_1_2" xml:space="preserve">
+        <value>KryoFlux トラック {0} ヘッド {1}: {2}</value>
+    </data>
     <data name="DiscJuggler_Name" xml:space="preserve">
     <value>DiscJuggler</value>
+  </data>
+    <data name="FluxEngine_Name" xml:space="preserve">
+    <value>FluxEngine</value>
+  </data>
+    <data name="FluxEngine_file_is_damaged" xml:space="preserve">
+    <value>FluxEngine フラックスファイルが破損しています</value>
+  </data>
+    <data name="FluxEngine_file_has_no_flux" xml:space="preserve">
+    <value>FluxEngine フラックスファイルにフラックスがありません</value>
+  </data>
+    <data name="FluxEngine_unsupported_version_0" xml:space="preserve">
+    <value>サポートされていない FluxEngine フラックスファイルのバージョン {0}</value>
+  </data>
+    <data name="FluxEngine_unsupported_compression_0" xml:space="preserve">
+    <value>FluxEngine フラックスファイルでサポートされていない圧縮 {0}</value>
+  </data>
+    <data name="FluxEngine_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>フラックスの分解能を 0 にすることはできません</value>
+  </data>
+    <data name="FluxEngine_cannot_store_sub_track_0_of_track_1_head_2" xml:space="preserve">
+    <value>FluxEngine フラックスファイルにはトラック {1}、ヘッド {2} のサブトラック {0} を保存できません</value>
+  </data>
+    <data name="Catweasel_Name" xml:space="preserve">
+    <value>Catweasel</value>
+  </data>
+    <data name="Catweasel_file_is_truncated" xml:space="preserve">
+    <value>Catweasel フラックスファイルが途中で切れています</value>
+  </data>
+    <data name="CatweaselRaw_Name" xml:space="preserve">
+    <value>Catweasel 生キャプチャ</value>
+  </data>
+    <data name="RFI_Name" xml:space="preserve">
+    <value>bbc-fdc 生フラックスイメージ (RFI)</value>
+  </data>
+    <data name="FluxCopy_Name" xml:space="preserve">
+    <value>FluxCopy</value>
+  </data>
+    <data name="FluxCopy_unknown_opcode_in_0" xml:space="preserve">
+    <value>FluxCopy ストリーム {0} に不明なオペコードがあります</value>
   </data>
     <data name="Track_title_0" xml:space="preserve">
     <value>トラックタイトル = {0}</value>
@@ -3429,5 +3483,305 @@
   </data>
     <data name="Xpack_image_contains_a_disk_of_type_0" xml:space="preserve">
     <value>XPACK イメージには種類 {0} のディスクが含まれています</value>
+  </data>
+    <data name="HFE_Name" xml:space="preserve">
+    <value>HxC Floppy Emulator (HFE)</value>
+  </data>
+    <data name="Bitstream_has_fewer_bytes_than_its_length_needs" xml:space="preserve">
+    <value>ビットストリームのバイト数が長さに対して不足しています</value>
+  </data>
+    <data name="HFE_stores_heads_0_and_1_only" xml:space="preserve">
+    <value>HFE はヘッド 0 と 1 のみを保存します</value>
+  </data>
+    <data name="HFE_stores_whole_tracks_only" xml:space="preserve">
+    <value>HFE は整数トラックのみを保存し、半トラックや 1/4 トラックは保存しません</value>
+  </data>
+    <data name="HFE_stores_at_most_256_tracks" xml:space="preserve">
+    <value>HFE が保存できるのは最大 256 トラックです</value>
+  </data>
+    <data name="HFE_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>HFE はハードセクタトラックのセクタ穴を保存できません</value>
+  </data>
+    <data name="HFE_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>HFE はトラック内でセル時間が変化するトラックを保存できません</value>
+  </data>
+    <data name="HFE_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>HFE はビットレートを決めるためにトラックのセル時間を必要とします</value>
+  </data>
+    <data name="HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3" xml:space="preserve">
+    <value>トラック {0} ヘッド {1} は {2} バイト必要ですが、HFE はどのバージョンでも片面最大 {3} バイトしか保存できません。拡張密度トラックは収まりません</value>
+  </data>
+    <data name="HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps" xml:space="preserve">
+    <value>HFE はディスク全体で 1 つのビットレートしか保存できません。{0} kbit/s は {1} kbit/s と異なります</value>
+  </data>
+    <data name="There_are_no_tracks_to_write" xml:space="preserve">
+    <value>書き込むトラックがありません</value>
+  </data>
+    <data name="Image_is_too_large_for_HFE" xml:space="preserve">
+    <value>イメージが HFE には大きすぎます</value>
+  </data>
+    <data name="SuperCardPro_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>フラックスの分解能を 0 にすることはできません</value>
+  </data>
+    <data name="SuperCardPro_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>SuperCard Pro イメージにはトラック {0}、ヘッド {1}、サブトラック {2} を保存できません</value>
+  </data>
+    <data name="SuperCardPro_only_one_capture_per_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>SuperCard Pro イメージはトラックごとに 1 つのキャプチャしか保持できません。トラック {0}、ヘッド {1}、サブトラック {2} にはすでにあります</value>
+  </data>
+    <data name="Woz_Name" xml:space="preserve">
+    <value>Applesauce WOZ</value>
+  </data>
+    <data name="Moof_Name" xml:space="preserve">
+    <value>Applesauce MOOF</value>
+  </data>
+    <data name="Applesauce_stores_one_side_of_525_and_two_of_35_disks" xml:space="preserve">
+    <value>WOZ と MOOF は 5.25 インチディスクの片面と 3.5 インチディスクの両面を保存します</value>
+  </data>
+    <data name="Applesauce_stores_quarter_tracks_of_525_disks_only" xml:space="preserve">
+    <value>WOZ と MOOF は 5.25 インチディスクのクォータートラックのみを保存します</value>
+  </data>
+    <data name="Applesauce_cannot_store_track_0" xml:space="preserve">
+    <value>WOZ と MOOF はトラック {0} を保存できません</value>
+  </data>
+    <data name="Applesauce_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>WOZ と MOOF はハードセクタトラックのセクタ穴を保存できません</value>
+  </data>
+    <data name="Applesauce_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>WOZ と MOOF はセル時間が変化するトラックを保存できません</value>
+  </data>
+    <data name="Applesauce_cannot_store_0_tracks" xml:space="preserve">
+    <value>WOZ と MOOF は {0} トラックを保存できません</value>
+  </data>
+    <data name="Applesauce_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>WOZ と MOOF にはトラックのセル時間が必要です</value>
+  </data>
+    <data name="Applesauce_stores_one_bit_timing_0_ns_differs_from_1_ns" xml:space="preserve">
+    <value>WOZ と MOOF はディスク全体で 1 つのビットタイミングを保存します: {0} ns は {1} ns と異なります</value>
+  </data>
+    <data name="Applesauce_keeps_one_flux_capture_per_track" xml:space="preserve">
+    <value>WOZ と MOOF はトラックごとに 1 つのフラックスキャプチャを保持します</value>
+  </data>
+    <data name="Applesauce_needs_a_whole_revolution_between_index_pulses" xml:space="preserve">
+    <value>WOZ と MOOF はフラックスを保存するためにインデックスパルス間の完全な 1 回転が必要です</value>
+  </data>
+    <data name="Applesauce_stores_at_most_160_tracks" xml:space="preserve">
+    <value>WOZ と MOOF は最大 160 の異なるトラックを保存します</value>
+  </data>
+    <data name="Image_is_too_large_for_Applesauce" xml:space="preserve">
+    <value>イメージは WOZ または MOOF には大きすぎます</value>
+  </data>
+    <data name="Flux_decoding_is_not_yet_implemented" xml:space="preserve">
+    <value>フラックスのデコードはまだ実装されていません。</value>
+  </data>
+    <data name="Dmk_Name" xml:space="preserve">
+    <value>TRS-80 DMK</value>
+  </data>
+    <data name="Dmk_0_tracks_1_sides_2_bytes_per_track_options_3" xml:space="preserve">
+    <value>{0} トラック、{1} 面、トラックあたり {2} バイト、オプション 0x{3:X2}</value>
+  </data>
+    <data name="Dmk_RX02_data_is_not_decoded" xml:space="preserve">
+    <value>イメージは DEC RX02 ディスクのものです。倍密度のデータフィールドはデコードされません</value>
+  </data>
+    <data name="Dmk_track_0_head_1_has_an_invalid_table" xml:space="preserve">
+    <value>ヘッド {1} のトラック {0} の ID アドレスマークの表が無効です</value>
+  </data>
+    <data name="Dmk_is_written_from_a_floppy_layout_only" xml:space="preserve">
+    <value>DMK イメージはセクタ単位ではなく、フロッピーの物理レイアウトからトラック単位で書き込まれます</value>
+  </data>
+    <data name="Dmk_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>DMK イメージはトラック {0}、ヘッド {1}、サブトラック {2} を保存できません</value>
+  </data>
+    <data name="Dmk_sector_tag_before_its_sector" xml:space="preserve">
+    <value>セクタタグがそのセクタより前に書き込まれました</value>
+  </data>
+    <data name="Dmk_track_too_long" xml:space="preserve">
+    <value>トラックが DMK イメージには長すぎます</value>
+  </data>
+    <data name="Dmk_track_0_head_1_has_more_than_64_sectors" xml:space="preserve">
+    <value>ヘッド {1} のトラック {0} には DMK トラックが指せる 64 セクタを超えるセクタがあります</value>
+  </data>
+    <data name="Dmk_cannot_store_0_sectors" xml:space="preserve">
+    <value>DMK イメージは FM と MFM のセクタのみを保存します。{0} は保存できません</value>
+  </data>
+    <data name="FdsStick_Name" xml:space="preserve">
+    <value>FDSStick raw</value>
+  </data>
+    <data name="FdsStick_side_0_holds_no_block_that_checks" xml:space="preserve">
+    <value>面 {0} には正しいブロックがありません</value>
+  </data>
+    <data name="FdsStick_side_0_1_intervals_2_ps_per_tick" xml:space="preserve">
+    <value>面 {0}: {1} 個の間隔、ティックあたり {2} ps</value>
+  </data>
+    <data name="FdsStickBin_Name" xml:space="preserve">
+    <value>FDSStick バイナリ</value>
+  </data>
+    <data name="FdsStickBin_side_0_1_blocks_2_check" xml:space="preserve">
+    <value>面 {0}: {1} ブロック、うち {2} が正しい</value>
+  </data>
+    <data name="Fds_Name" xml:space="preserve">
+    <value>ファミリーコンピュータ ディスクシステム</value>
+  </data>
+    <data name="Fds_option_header" xml:space="preserve">
+    <value>面の前に 16 バイトの fwNES ヘッダーを書き込む</value>
+  </data>
+    <data name="Fds_side_0_has_1_blocks" xml:space="preserve">
+    <value>面 {0} には {1} ブロックがあります</value>
+  </data>
+    <data name="Fds_invalid_value_for_header_option" xml:space="preserve">
+    <value>header オプションの値が無効です。true または false でなければなりません</value>
+  </data>
+    <data name="Fds_is_written_from_a_floppy_layout_only" xml:space="preserve">
+    <value>ディスクシステムのイメージはセクタ単位ではなく、物理レイアウトのブロックから面単位で書き込まれます</value>
+  </data>
+    <data name="Fds_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>ディスクシステムのイメージはトラック {0}、ヘッド {1}、サブトラック {2} を保存できません</value>
+  </data>
+    <data name="Fds_side_0_does_not_fit" xml:space="preserve">
+    <value>面 {0} のブロックが 1 面の 65500 バイトに収まりません</value>
+  </data>
+    <data name="PSI_Name" xml:space="preserve">
+    <value>PCE セクタイメージ (PSI)</value>
+  </data>
+    <data name="PFDC_Name" xml:space="preserve">
+    <value>PCE フロッピーディスクコンテナ (PFDC)</value>
+  </data>
+    <data name="PRI_Name" xml:space="preserve">
+    <value>PCE 生イメージ (PRI)</value>
+  </data>
+    <data name="PBIT_Name" xml:space="preserve">
+    <value>PCE ビットイメージ (PBIT)</value>
+  </data>
+    <data name="PFI_Name" xml:space="preserve">
+    <value>PCE フラックスイメージ (PFI)</value>
+  </data>
+    <data name="PCE_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>PCE イメージはハードセクタのトラックのセクタ穴を保存できません</value>
+  </data>
+    <data name="PCE_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>PCE イメージにはトラックのセル時間が必要です</value>
+  </data>
+    <data name="PBIT_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>PBIT イメージはセル時間が変化するトラックを保存できません</value>
+  </data>
+    <data name="PFI_holds_one_capture_per_track_0_head_1" xml:space="preserve">
+    <value>PFI イメージはトラックごとに 1 つのキャプチャしか保持できません。トラック {0}、ヘッド {1} にはすでにあります</value>
+  </data>
+    <data name="PFI_capture_of_track_0_head_1_is_too_long" xml:space="preserve">
+    <value>トラック {0}、ヘッド {1} のキャプチャは PFI イメージには長すぎます</value>
+  </data>
+    <data name="Sector_data_is_outside_the_track_data" xml:space="preserve">
+    <value>セクタのデータがトラックのデータの範囲外です</value>
+  </data>
+    <data name="Sector_slot_is_past_the_end_of_the_track" xml:space="preserve">
+    <value>セクタの位置がトラックの終わりを超えています</value>
+  </data>
+    <data name="PCE_cannot_store_0_sectors" xml:space="preserve">
+    <value>PCE イメージは {0} セクタを保存できません</value>
+  </data>
+    <data name="PCE_needs_the_geometry_to_lay_out_the_sectors" xml:space="preserve">
+    <value>PCE イメージはセクタを配置するためにディスクのジオメトリが必要です</value>
+  </data>
+    <data name="PCE_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>PCE イメージはトラック {0}、ヘッド {1}、サブトラック {2} を保存できません</value>
+  </data>
+    <data name="KryoFlux_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>フラックスの分解能をゼロにすることはできません</value>
+  </data>
+    <data name="KryoFlux_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>KryoFlux ストリームはヘッド 0 と 1 のトラック 0〜99 のみを保持し、サブトラックは保持できません: トラック {0}、ヘッド {1}、サブトラック {2} は保存できません</value>
+  </data>
+    <data name="KryoFlux_could_not_write_0_1" xml:space="preserve">
+    <value>{0} を書き込めませんでした: {1}</value>
+  </data>
+    <data name="HFE_version_option" xml:space="preserve">
+    <value>書き込む HFE のバージョン: 1、2 または 3。0 はトラックがバージョン 3 を必要としない限りバージョン 1 を書き込みます (ウィークビット、セクター穴、変化するセル時間、他のビットレートのトラック)</value>
+  </data>
+    <data name="HFE_version_must_be_0_1_2_or_3" xml:space="preserve">
+    <value>HFE のバージョンは 0、1、2 または 3 でなければなりません</value>
+  </data>
+    <data name="HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3" xml:space="preserve">
+    <value>トラック {0} ヘッド {1} は HFE バージョン 3 で {2} バイトを必要としますが、バージョン 1 と 2 と同様に片面あたり最大 {3} バイトしか保存できません</value>
+  </data>
+    <data name="HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it" xml:space="preserve">
+    <value>トラック {0} ヘッド {1} は HFE バージョン 3 を必要としますが、以前に書き込まれたトラックが収まりません</value>
+  </data>
+  <data name="IPF_Name" xml:space="preserve">
+    <value>SPS Interchangeable Preservation Format (IPF)</value>
+  </data>
+  <data name="IPF_release_0_revision_1" xml:space="preserve">
+    <value>SPS リリース {0}、リビジョン {1}</value>
+  </data>
+  <data name="CTRaw_Name" xml:space="preserve">
+    <value>SPS CT Raw</value>
+  </data>
+  <data name="MFI_Name" xml:space="preserve">
+    <value>MAME フロッピーイメージ (MFI)</value>
+  </data>
+  <data name="MFI_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI はトラック {0} ヘッド {1} サブトラック {2} を保存できません: 最大 84 トラック、2 ヘッド、1/4 トラックまでです</value>
+  </data>
+  <data name="MFI_stores_one_turn_per_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI はトラックごとに 1 回転を保存します。トラック {0} ヘッド {1} サブトラック {2} の別のキャプチャは保持されません</value>
+  </data>
+  <data name="MFI_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>フラックスの分解能は 0 にできません</value>
+  </data>
+  <data name="MFI_needs_a_whole_turn_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI にはインデックスパルス間の 1 回転全体が必要ですが、トラック {0} ヘッド {1} サブトラック {2} のキャプチャにはありません</value>
+  </data>
+  <data name="D86F_Name" xml:space="preserve">
+    <value>86Box フロッピーイメージ (86F)</value>
+  </data>
+  <data name="D86F_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>86F はトラック {0} ヘッド {1} サブトラック {2} を保存できません: 2 ヘッドのフルトラックのみ、96 tpi ドライブで最大 256 トラックです</value>
+  </data>
+  <data name="D86F_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>86F はハードセクタートラックのセクター穴を保存できません</value>
+  </data>
+  <data name="D86F_track_0_head_1_has_2_cells_but_stores_at_most_3" xml:space="preserve">
+    <value>トラック {0} ヘッド {1} には {2} セルありますが、86F は最大 {3} セルまでしか保存できません</value>
+  </data>
+  <data name="D86F_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>86F にはトラックのセル時間が必要です</value>
+  </data>
+    <data name="HxCStream_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>フラックスの分解能をゼロにすることはできません</value>
+  </data>
+    <data name="HxCStream_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>HxCストリームはヘッド0と1のトラック0から999までをサブトラックなしで保持します: トラック {0}、ヘッド {1}、サブトラック {2} は保存できません</value>
+  </data>
+    <data name="HxCStream_could_not_compress_the_flux" xml:space="preserve">
+    <value>フラックスをLZ4で圧縮できませんでした</value>
+  </data>
+    <data name="HxCStream_could_not_write_0_1" xml:space="preserve">
+    <value>{0} を書き込めませんでした: {1}</value>
+  </data>
+    <data name="EzDisKlonePlus_Name" xml:space="preserve">
+    <value>EZ-DisKlone Plus フロッピーディスクファイル</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_goes_beyond_end_of_file" xml:space="preserve">
+    <value>EZ-DisKlone Plus のトラック {0} がファイルの終端を越えています。</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_storage_1_length_2_crc_3" xml:space="preserve">
+    <value>トラック {0}: 格納方式 {1}、{2} バイト、CRC 0x{3:X4}</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_fails_its_CRC" xml:space="preserve">
+    <value>EZ-DisKlone Plus のトラック {0} の CRC が一致しません。</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_is_not_a_whole_track" xml:space="preserve">
+    <value>EZ-DisKlone Plus のトラック {0} は完全なトラックではありません。</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_decompresses_to_1_bytes" xml:space="preserve">
+    <value>EZ-DisKlone Plus のトラック {0} は {1} バイトに展開されます。トラックを構成する先頭のバイトのみを保持します。</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_has_unknown_storage_1" xml:space="preserve">
+    <value>EZ-DisKlone Plus のトラック {0} は不明な方式 ({1}) で格納されています。</value>
+  </data>
+    <data name="EzDisKlonePlus_0_bytes_after_last_track" xml:space="preserve">
+    <value>EZ-DisKlone Plus イメージの最後のトラックの後の {0} バイトは無視されます。</value>
+  </data>
+    <data name="EzDisKlonePlus_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>EZ-DisKlone Plus イメージには種類 {0} のディスクが含まれています</value>
   </data>
 </root>

@@ -135,6 +135,34 @@ public class PluginRegister
         }
     }
 
+    /// <summary>List of bitstream image plugins</summary>
+    public SortedDictionary<string, IBitstreamImage> BitstreamImages
+    {
+        get
+        {
+            SortedDictionary<string, IBitstreamImage> bitstreamImages = new(StringComparer.Ordinal);
+
+            foreach(IBitstreamImage plugin in _serviceProvider.GetServices<IBitstreamImage>())
+                bitstreamImages[plugin.Name.ToLower()] = plugin;
+
+            return bitstreamImages;
+        }
+    }
+
+    /// <summary>List of writable bitstream image plugins</summary>
+    public SortedDictionary<string, IWritableBitstreamImage> WritableBitstreamImages
+    {
+        get
+        {
+            SortedDictionary<string, IWritableBitstreamImage> bitstreamImages = new(StringComparer.Ordinal);
+
+            foreach(IWritableBitstreamImage plugin in _serviceProvider.GetServices<IWritableBitstreamImage>())
+                bitstreamImages[plugin.Name.ToLower()] = plugin;
+
+            return bitstreamImages;
+        }
+    }
+
     /// <summary>List of all media image plugins</summary>
     public SortedDictionary<string, IMediaImage> MediaImages
     {
@@ -281,6 +309,8 @@ public class PluginRegister
         pluginRegister.RegisterByteAddressablePlugins(_services);
         pluginRegister.RegisterFluxImagePlugins(_services);
         pluginRegister.RegisterWritableFluxImagePlugins(_services);
+        pluginRegister.RegisterBitstreamImagePlugins(_services);
+        pluginRegister.RegisterWritableBitstreamImagePlugins(_services);
     }
 
     /// <summary>Gets the filter that allows to read the specified path</summary>

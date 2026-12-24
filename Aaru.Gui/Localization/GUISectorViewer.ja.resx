@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Track_0_head_1" xml:space="preserve">
+        <value>セクタビューア: トラック {0}、ヘッド {1}</value>
+    </data>
+    <data name="Title_Track_0_head_1_step_2" xml:space="preserve">
+        <value>セクタビューア: トラック {0}、ヘッド {1}、ステップ {2}</value>
+    </data>
+    <data name="Label_Encoding" xml:space="preserve">
+        <value>エンコーディング:</value>
+    </data>
+    <data name="Label_Data_rate" xml:space="preserve">
+        <value>データレート:</value>
+    </data>
+    <data name="Label_Rotation" xml:space="preserve">
+        <value>回転数:</value>
+    </data>
+    <data name="Label_Sectors" xml:space="preserve">
+        <value>セクタ:</value>
+    </data>
+    <data name="Value_Unknown" xml:space="preserve">
+        <value>不明</value>
+    </data>
+    <data name="Value_Data_rate_0" xml:space="preserve">
+        <value>{0} kbit/s</value>
+    </data>
+    <data name="Value_Rotation_0" xml:space="preserve">
+        <value>{0} rpm</value>
+    </data>
+    <data name="Value_Unformatted" xml:space="preserve">
+        <value>未フォーマットのトラック</value>
+    </data>
+    <data name="Summary_Counts_0_1_2_3_4_5" xml:space="preserve">
+        <value>良好 {0}、復元 {1}、弱 {2}、不良 {3}、未検出 {4}、上書き {5}</value>
+    </data>
+    <data name="Status_Good" xml:space="preserve">
+        <value>良好</value>
+    </data>
+    <data name="Status_Voted" xml:space="preserve">
+        <value>復元 (多数決)</value>
+    </data>
+    <data name="Status_Spliced" xml:space="preserve">
+        <value>復元 (結合)</value>
+    </data>
+    <data name="Status_Repaired" xml:space="preserve">
+        <value>復元 (修復)</value>
+    </data>
+    <data name="Status_Weak" xml:space="preserve">
+        <value>弱</value>
+    </data>
+    <data name="Status_Bad" xml:space="preserve">
+        <value>不良</value>
+    </data>
+    <data name="Status_Not_found" xml:space="preserve">
+        <value>未検出</value>
+    </data>
+    <data name="Status_Written_over" xml:space="preserve">
+        <value>上書き</value>
+    </data>
+    <data name="Status_0_risk_1" xml:space="preserve">
+        <value>{0}、リスク {1}</value>
+    </data>
+    <data name="Column_Slot" xml:space="preserve">
+        <value>#</value>
+    </data>
+    <data name="Column_Id" xml:space="preserve">
+        <value>ID (C/H/S/N)</value>
+    </data>
+    <data name="Column_Status" xml:space="preserve">
+        <value>状態</value>
+    </data>
+    <data name="Column_Flags" xml:space="preserve">
+        <value>フラグ</value>
+    </data>
+    <data name="Column_Address" xml:space="preserve">
+        <value>アドレス</value>
+    </data>
+    <data name="Column_Crc" xml:space="preserve">
+        <value>CRC</value>
+    </data>
+    <data name="Column_Bit_offset" xml:space="preserve">
+        <value>ビットオフセット</value>
+    </data>
+    <data name="Column_Length" xml:space="preserve">
+        <value>長さ</value>
+    </data>
+    <data name="Column_Source" xml:space="preserve">
+        <value>取得元</value>
+    </data>
+    <data name="Flag_Deleted_mark" xml:space="preserve">
+        <value>削除マーク</value>
+    </data>
+    <data name="Flag_No_data_field" xml:space="preserve">
+        <value>データフィールドなし</value>
+    </data>
+    <data name="Flag_No_ID_field" xml:space="preserve">
+        <value>IDフィールドなし</value>
+    </data>
+    <data name="Flag_Weak" xml:space="preserve">
+        <value>弱</value>
+    </data>
+    <data name="Flag_ID_mismatch" xml:space="preserve">
+        <value>ID不一致</value>
+    </data>
+    <data name="Flag_No_size_code" xml:space="preserve">
+        <value>サイズコードなし</value>
+    </data>
+    <data name="Flag_Data_wraps_index" xml:space="preserve">
+        <value>データがインデックスを跨ぐ</value>
+    </data>
+    <data name="Flag_Twin_0" xml:space="preserve">
+        <value>ツイン #{0}</value>
+    </data>
+    <data name="Address_None" xml:space="preserve">
+        <value>なし</value>
+    </data>
+    <data name="Address_User" xml:space="preserve">
+        <value>ユーザー</value>
+    </data>
+    <data name="Address_Overflow" xml:space="preserve">
+        <value>オーバーフロー</value>
+    </data>
+    <data name="Address_Negative" xml:space="preserve">
+        <value>負</value>
+    </data>
+    <data name="Crc_OK" xml:space="preserve">
+        <value>正常</value>
+    </data>
+    <data name="Crc_ID_error" xml:space="preserve">
+        <value>IDエラー</value>
+    </data>
+    <data name="Crc_Data_error" xml:space="preserve">
+        <value>データエラー</value>
+    </data>
+    <data name="Crc_ID_and_data_error" xml:space="preserve">
+        <value>IDとデータのエラー</value>
+    </data>
+    <data name="Source_Unknown" xml:space="preserve">
+        <value>不明</value>
+    </data>
+    <data name="Source_Several_revolutions" xml:space="preserve">
+        <value>複数の回転</value>
+    </data>
+    <data name="Source_Revolution_0" xml:space="preserve">
+        <value>回転 {0}</value>
+    </data>
+    <data name="Source_Revolution_0_decoder_1" xml:space="preserve">
+        <value>回転 {0}、{1}</value>
+    </data>
+    <data name="Source_Several_revolutions_decoder_0" xml:space="preserve">
+        <value>複数の回転、{0}</value>
+    </data>
+    <data name="Decoder_A" xml:space="preserve">
+        <value>位相同期ループ</value>
+    </data>
+    <data name="Decoder_B" xml:space="preserve">
+        <value>イコライザ</value>
+    </data>
+    <data name="Decoder_E" xml:space="preserve">
+        <value>シーケンス検出</value>
+    </data>
+    <data name="Checkbox_Show_twins" xml:space="preserve">
+        <value>ツインを表示</value>
+    </data>
+    <data name="Label_Reconstruction" xml:space="preserve">
+        <value>フラックスのデコード時:</value>
+    </data>
+    <data name="Checkbox_Voting" xml:space="preserve">
+        <value>多数決</value>
+    </data>
+    <data name="Checkbox_Splice" xml:space="preserve">
+        <value>結合</value>
+    </data>
+    <data name="Checkbox_Repair" xml:space="preserve">
+        <value>修復</value>
+    </data>
+    <data name="Button_Decode_flux_again" xml:space="preserve">
+        <value>フラックスを再デコード</value>
+    </data>
+    <data name="Header_Revolutions" xml:space="preserve">
+        <value>各回転がこのセクタをどう読んだか</value>
+    </data>
+    <data name="Column_Revolution" xml:space="preserve">
+        <value>回転</value>
+    </data>
+    <data name="Column_Capture" xml:space="preserve">
+        <value>キャプチャ</value>
+    </data>
+    <data name="Column_Read" xml:space="preserve">
+        <value>読み取り</value>
+    </data>
+    <data name="Column_Decoder" xml:space="preserve">
+        <value>デコーダ</value>
+    </data>
+    <data name="Column_Kept" xml:space="preserve">
+        <value>採用</value>
+    </data>
+    <data name="Read_OK" xml:space="preserve">
+        <value>読み取り、CRC正常</value>
+    </data>
+    <data name="Read_CRC_error" xml:space="preserve">
+        <value>読み取り、CRCエラー</value>
+    </data>
+    <data name="Read_Not_seen" xml:space="preserve">
+        <value>未検出</value>
+    </data>
+    <data name="Read_Unknown" xml:space="preserve">
+        <value>不明</value>
+    </data>
+    <data name="Value_Yes" xml:space="preserve">
+        <value>はい</value>
+    </data>
+    <data name="Note_Stored_sectors_only" xml:space="preserve">
+        <value>保存されたセクタのみ利用可能です。取得方法は不明です。</value>
+    </data>
+    <data name="Note_Decoding_flux" xml:space="preserve">
+        <value>フラックスをデコード中...</value>
+    </data>
+    <data name="Note_Flux_decoded_0_revolutions" xml:space="preserve">
+        <value>フラックスをデコードしました: {0} 回転。</value>
+    </data>
+    <data name="Note_Flux_not_decoded" xml:space="preserve">
+        <value>このトラックのフラックスをデコードできませんでした。セクタの取得方法は不明です。</value>
+    </data>
+    <data name="Note_Sector_not_in_flux" xml:space="preserve">
+        <value>フラックスのデコードでこのセクタは見つかりませんでした。取得方法は不明です。</value>
+    </data>
+    <data name="Note_Reconstructed_may_be_wrong" xml:space="preserve">
+        <value>再構築されたセクタは誤っている可能性があります。リスクはその確率です。</value>
+    </data>
+    <data name="Note_Track_has_no_layout" xml:space="preserve">
+        <value>イメージにこのトラックのレイアウトはありません。</value>
+    </data>
+    <data name="Header_Data_of_sector_0" xml:space="preserve">
+        <value>セクタ {0} のデータ</value>
+    </data>
+    <data name="Note_Sector_has_no_data" xml:space="preserve">
+        <value>このセクタにはデータがありません。</value>
+    </data>
+    <data name="Note_Weak_bytes_highlighted" xml:space="preserve">
+        <value>弱いバイトは強調表示されています。</value>
+    </data>
+</root>

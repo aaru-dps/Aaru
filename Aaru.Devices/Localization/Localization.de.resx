@@ -517,4 +517,52 @@
     <data name="Connection_to_remote_lost_0" xml:space="preserve">
         <value>Verbindung zum Remote verloren: {0}</value>
     </data>
+    <data name="KryoFlux_running_Maat" xml:space="preserve">
+        <value>Ma'at</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_firmware_not_loaded" xml:space="preserve">
+        <value>Boot-ROM, Firmware nicht geladen</value>
+    </data>
+    <data name="KryoFlux_boot_ROM_held_by_another_driver" xml:space="preserve">
+        <value>Boot-ROM, von einem anderen Treiber belegt</value>
+    </data>
+    <data name="KryoFlux_official_firmware_press_RESET" xml:space="preserve">
+        <value>Offizielle Firmware: RESET drücken</value>
+    </data>
+    <data name="Greaseweazle_0_firmware_1" xml:space="preserve">
+        <value>{0} (Firmware {1})</value>
+    </data>
+    <data name="Greaseweazle_0_bootloader_1" xml:space="preserve">
+        <value>{0} (Bootloader {1}: Aktualisierungsmodus)</value>
+    </data>
+    <data name="Greaseweazle_0_firmware_1_too_old" xml:space="preserve">
+        <value>{0} (Firmware {1}, zu alt)</value>
+    </data>
+    <data name="Greaseweazle_unknown_model_0" xml:space="preserve">
+        <value>unbekanntes Modell {0}</value>
+    </data>
+    <data name="Greaseweazle_not_answering" xml:space="preserve">
+        <value>Konnte nicht geöffnet werden oder antwortet nicht</value>
+    </data>
+    <data name="SuperCard_Pro_hardware_0_firmware_1" xml:space="preserve">
+        <value>Hardware {0}, Firmware {1}</value>
+    </data>
+    <data name="SuperCard_Pro_not_answering" xml:space="preserve">
+        <value>Konnte nicht geöffnet werden oder antwortet nicht</value>
+    </data>
+    <data name="SuperCard_Pro_has_no_COM_port_enable_Load_VCP" xml:space="preserve">
+        <value>Kein COM-Port: im Geräte-Manager in den Eigenschaften des zugehörigen „USB Serial Converter“ auf der Registerkarte „Erweitert“ „Load VCP“ aktivieren und das Gerät neu anschließen</value>
+    </data>
+    <data name="Remote_did_not_answer_in_0_seconds" xml:space="preserve">
+        <value>Das Remote hat nicht innerhalb von {0} Sekunden geantwortet</value>
+    </data>
+    <data name="Remote_expected_floppy_answer_0_got_packet_type_1" xml:space="preserve">
+        <value>Diskettenplatinen-Antwort {0} erwartet, Pakettyp {1} erhalten</value>
+    </data>
+    <data name="Remote_sent_an_invalid_floppy_board_answer_0" xml:space="preserve">
+        <value>Das Remote hat eine ungültige Diskettenplatinen-Antwort gesendet: {0}</value>
+    </data>
+    <data name="Remote_floppy_board_answer_0" xml:space="preserve">
+        <value>Diskettenplatinen-Antwort vom Remote: {0}</value>
+    </data>
 </root>

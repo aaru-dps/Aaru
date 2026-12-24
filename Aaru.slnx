@@ -72,6 +72,7 @@
   <Project Path="Aaru.Core/Aaru.Core.csproj" />
   <Project Path="Aaru.Database/Aaru.Database.csproj" />
   <Project Path="Aaru.Decoders/Aaru.Decoders.csproj" />
+  <Project Path="Aaru.Flux/Aaru.Flux.csproj" />
   <Project Path="Aaru.Decryption/Aaru.Decryption.csproj" />
   <Project Path="Aaru.Devices/Aaru.Devices.csproj" />
   <Project Path="Aaru.Dto/Aaru.Dto.csproj" />

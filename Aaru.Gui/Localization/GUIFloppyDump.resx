@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Floppy_board" xml:space="preserve">
+        <value>Floppy board</value>
+    </data>
+    <data name="Title_Floppy_dump" xml:space="preserve">
+        <value>Dump floppy disk</value>
+    </data>
+    <data name="Message_Opening_board" xml:space="preserve">
+        <value>Opening the board...</value>
+    </data>
+    <data name="Message_Board_not_found" xml:space="preserve">
+        <value>The board is no longer plugged in.</value>
+    </data>
+    <data name="Button_Dump" xml:space="preserve">
+        <value>Dump...</value>
+    </data>
+    <data name="Button_Refresh" xml:space="preserve">
+        <value>Refresh</value>
+    </data>
+    <data name="Title_Question" xml:space="preserve">
+        <value>Question</value>
+    </data>
+    <data name="Tab_Image" xml:space="preserve">
+        <value>Image</value>
+    </data>
+    <data name="Tab_Drive" xml:space="preserve">
+        <value>Drive</value>
+    </data>
+    <data name="Tab_Tracks" xml:space="preserve">
+        <value>Tracks</value>
+    </data>
+    <data name="Tab_Decoding" xml:space="preserve">
+        <value>Decoding</value>
+    </data>
+    <data name="Tab_Recovery" xml:space="preserve">
+        <value>Recovery</value>
+    </data>
+    <data name="Label_Image_options" xml:space="preserve">
+        <value>Image options</value>
+    </data>
+    <data name="Label_Drive" xml:space="preserve">
+        <value>Drive</value>
+    </data>
+    <data name="Option_Drive_automatic" xml:space="preserve">
+        <value>Automatic (the one holding a disk)</value>
+    </data>
+    <data name="Label_First_track" xml:space="preserve">
+        <value>First track</value>
+    </data>
+    <data name="Label_Last_track" xml:space="preserve">
+        <value>Last track</value>
+    </data>
+    <data name="Check_Find_last_track" xml:space="preserve">
+        <value>Find the last track</value>
+    </data>
+    <data name="Label_Heads" xml:space="preserve">
+        <value>Heads</value>
+    </data>
+    <data name="Option_Heads_automatic" xml:space="preserve">
+        <value>Automatic</value>
+    </data>
+    <data name="Label_Revolutions" xml:space="preserve">
+        <value>Revolutions per track</value>
+    </data>
+    <data name="Label_Tries" xml:space="preserve">
+        <value>Tries</value>
+    </data>
+    <data name="Label_Retry_passes" xml:space="preserve">
+        <value>Retry passes</value>
+    </data>
+    <data name="Check_Retry_automatic" xml:space="preserve">
+        <value>Decide automatically</value>
+    </data>
+    <data name="Label_Max_retry_passes" xml:space="preserve">
+        <value>Most retry passes when automatic</value>
+    </data>
+    <data name="Label_Step" xml:space="preserve">
+        <value>Head stepping</value>
+    </data>
+    <data name="Label_Density" xml:space="preserve">
+        <value>Density line</value>
+    </data>
+    <data name="Label_Packed" xml:space="preserve">
+        <value>Packed flux encoding</value>
+    </data>
+    <data name="Label_Drive_manufacturer" xml:space="preserve">
+        <value>Drive manufacturer</value>
+    </data>
+    <data name="Label_Drive_model" xml:space="preserve">
+        <value>Drive model</value>
+    </data>
+    <data name="Label_Drive_serial" xml:space="preserve">
+        <value>Drive serial number</value>
+    </data>
+    <data name="Label_Drive_type" xml:space="preserve">
+        <value>Drive size</value>
+    </data>
+    <data name="Option_Drive_type_unknown" xml:space="preserve">
+        <value>Unknown</value>
+    </data>
+    <data name="Check_Decode_bitstreams" xml:space="preserve">
+        <value>Decode bitstreams</value>
+    </data>
+    <data name="Check_Decode_sectors" xml:space="preserve">
+        <value>Decode sectors</value>
+    </data>
+    <data name="Note_Decode_needs_AaruFormat" xml:space="preserve">
+        <value>Only AaruFormat holds bitstreams and sectors together with the flux: other formats keep the flux only.</value>
+    </data>
+    <data name="Check_Reconstruct" xml:space="preserve">
+        <value>Reconstruct sectors</value>
+    </data>
+    <data name="Check_Voting" xml:space="preserve">
+        <value>Vote across revolutions</value>
+    </data>
+    <data name="Check_Splice" xml:space="preserve">
+        <value>Splice revolutions</value>
+    </data>
+    <data name="Check_Repair" xml:space="preserve">
+        <value>Repair with checks</value>
+    </data>
+    <data name="Check_Repair_weak_checks" xml:space="preserve">
+        <value>Repair weak checks too</value>
+    </data>
+    <data name="Check_No_sequence_detection" xml:space="preserve">
+        <value>No sequence detection</value>
+    </data>
+    <data name="Label_Risk_threshold" xml:space="preserve">
+        <value>Risk threshold</value>
+    </data>
+    <data name="Check_Resume" xml:space="preserve">
+        <value>Resume a previous dump</value>
+    </data>
+    <data name="Check_Force" xml:space="preserve">
+        <value>Continue whenever possible</value>
+    </data>
+    <data name="Check_Create_graph" xml:space="preserve">
+        <value>Create the disc view</value>
+    </data>
+    <data name="Label_Dimensions" xml:space="preserve">
+        <value>Disc view height (pixels)</value>
+    </data>
+    <data name="Message_Choose_destination" xml:space="preserve">
+        <value>Choose where to write the image first.</value>
+    </data>
+    <data name="Message_Resume_found" xml:space="preserve">
+        <value>A resume file of an earlier dump of this image was found: the dump continues from it.</value>
+    </data>
+    <data name="Message_Resume_not_floppy" xml:space="preserve">
+        <value>The resume file next to this image is not of a floppy dump.</value>
+    </data>
+    <data name="Message_Resume_invalid" xml:space="preserve">
+        <value>The resume file next to this image cannot be read.</value>
+    </data>
+    <data name="Message_Stopping" xml:space="preserve">
+        <value>Stopping...</value>
+    </data>
+</root>

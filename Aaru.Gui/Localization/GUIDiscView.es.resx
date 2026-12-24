@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                id="root"
+                xmlns="">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="Title_Disc_view" xml:space="preserve">
+        <value>Vista del disco</value>
+    </data>
+    <data name="Menu_Floppy" xml:space="preserve">
+        <value>Disquete</value>
+    </data>
+    <data name="Menu_Flux_viewer" xml:space="preserve">
+        <value>Visor de flujo</value>
+    </data>
+    <data name="Menu_Bitstream_viewer" xml:space="preserve">
+        <value>Visor de bitstream</value>
+    </data>
+    <data name="Menu_Sector_viewer" xml:space="preserve">
+        <value>Visor de sectores</value>
+    </data>
+    <data name="Menu_Floppy_layout" xml:space="preserve">
+        <value>Asignaciones del formato</value>
+    </data>
+    <data name="Message_No_layout_tables" xml:space="preserve">
+        <value>La imagen no tiene asignaciones de direcciones, tablas de sesgo ni tablas de piezas.</value>
+    </data>
+    <data name="Title_Layers" xml:space="preserve">
+        <value>Capas</value>
+    </data>
+    <data name="Layer_Sector_status" xml:space="preserve">
+        <value>Estado de sectores</value>
+    </data>
+    <data name="Layer_Field_structure" xml:space="preserve">
+        <value>Estructura de campos</value>
+    </data>
+    <data name="Layer_Flux_density" xml:space="preserve">
+        <value>Densidad de flujo</value>
+    </data>
+    <data name="Layer_Weak_areas" xml:space="preserve">
+        <value>Áreas débiles</value>
+    </data>
+    <data name="Layer_Index_mark" xml:space="preserve">
+        <value>Marca de índice</value>
+    </data>
+    <data name="ButtonLabel_Export_PNG" xml:space="preserve">
+        <value>Exportar PNG...</value>
+    </data>
+    <data name="ButtonLabel_Export_SVG" xml:space="preserve">
+        <value>Exportar SVG...</value>
+    </data>
+    <data name="ButtonLabel_Reset_view" xml:space="preserve">
+        <value>Restablecer vista</value>
+    </data>
+    <data name="Title_Export_PNG" xml:space="preserve">
+        <value>Exportar la vista del disco como PNG</value>
+    </data>
+    <data name="Title_Export_SVG" xml:space="preserve">
+        <value>Exportar la vista del disco como SVG</value>
+    </data>
+    <data name="FilePicker_PNG_image" xml:space="preserve">
+        <value>Imagen PNG</value>
+    </data>
+    <data name="FilePicker_SVG_image" xml:space="preserve">
+        <value>Imagen SVG</value>
+    </data>
+    <data name="Menu_Track_0_head_1" xml:space="preserve">
+        <value>Pista {0}, cabeza {1}</value>
+    </data>
+    <data name="Menu_Open_flux" xml:space="preserve">
+        <value>Flujo</value>
+    </data>
+    <data name="Menu_Open_bitstream" xml:space="preserve">
+        <value>Flujo de bits</value>
+    </data>
+    <data name="Menu_Open_sectors" xml:space="preserve">
+        <value>Sectores</value>
+    </data>
+    <data name="Tooltip_No_flux" xml:space="preserve">
+        <value>La imagen no contiene flujo de esta pista</value>
+    </data>
+    <data name="Tooltip_No_bitstream" xml:space="preserve">
+        <value>La imagen no contiene flujo de bits de esta pista</value>
+    </data>
+    <data name="Tooltip_No_sectors" xml:space="preserve">
+        <value>La imagen no contiene sectores de esta pista</value>
+    </data>
+    <data name="Hover_Side_0_track_1" xml:space="preserve">
+        <value>Cara {0}, pista {1}</value>
+    </data>
+    <data name="Hover_Sector_0" xml:space="preserve">
+        <value>Sector {0}</value>
+    </data>
+    <data name="Hover_Sector_missing" xml:space="preserve">
+        <value>Sector que tiene el formato, no encontrado</value>
+    </data>
+    <data name="Hover_Bytes_0" xml:space="preserve">
+        <value>{0} bytes</value>
+    </data>
+    <data name="Hover_Position_0" xml:space="preserve">
+        <value>{0:0.0}% de la vuelta desde el índice</value>
+    </data>
+    <data name="Hover_Flux_density_0" xml:space="preserve">
+        <value>Densidad de flujo {0:0}% de la escala</value>
+    </data>
+    <data name="Hover_Hint" xml:space="preserve">
+        <value>La rueda hace zoom, arrastrar desplaza, doble clic restablece, clic abre la pista</value>
+    </data>
+    <data name="Status_Building" xml:space="preserve">
+        <value>Construyendo la vista del disco...</value>
+    </data>
+    <data name="Status_Zoom_0" xml:space="preserve">
+        <value>Zoom {0}x</value>
+    </data>
+    <data name="Message_Export_failed_0" xml:space="preserve">
+        <value>No se pudo exportar la vista del disco: {0}</value>
+    </data>
+</root>

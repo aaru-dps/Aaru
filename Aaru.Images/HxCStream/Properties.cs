@@ -62,7 +62,7 @@ public sealed partial class HxCStream
     public string Format => "HxCStream";
 
     /// <inheritdoc />
-    public List<DumpHardware> DumpHardware => null;
+    public List<DumpHardware> DumpHardware => _dumpHardware;
 
     /// <inheritdoc />
     public Metadata AaruMetadata => null;
@@ -78,10 +78,7 @@ public sealed partial class HxCStream
     };
 
     /// <inheritdoc />
-    public IEnumerable<MediaTagType> SupportedMediaTags => new[]
-    {
-        MediaTagType.Floppy_WriteProtection
-    };
+    public IEnumerable<MediaTagType> SupportedMediaTags => [];
 
     /// <inheritdoc />
     public IEnumerable<MediaType> SupportedMediaTypes => new[]

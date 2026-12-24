@@ -112,6 +112,31 @@ public class AaruFormatMetadataTests
     }
 
     [Test]
+    public void MediaTypeChangedAfterCreateIsKept()
+    {
+        string     path  = Path.Combine(_directory, "mediatype.aif");
+        AaruFormat image = new();
+
+        image.Create(path, MediaType.Unknown, new Dictionary<string, string>(), 2880, 0, 0, 512)
+             .Should()
+             .BeTrue(image.ErrorMessage);
+
+        for(ulong s = 0; s < 2880; s++) image.WriteSector(new byte[512], s, false, SectorStatus.Dumped);
+
+        image.SetMediaType(MediaType.DOS_35_HD).Should().BeTrue(image.ErrorMessage);
+        image.Info.MediaType.Should().Be(MediaType.DOS_35_HD);
+        image.Close().Should().BeTrue(image.ErrorMessage);
+
+        AaruFormat read = new();
+        read.Open(PluginRegister.Singleton.GetFilter(path)).Should().Be(ErrorNumber.NoError);
+        read.Info.MediaType.Should().Be(MediaType.DOS_35_HD);
+
+        // Only while writing
+        read.SetMediaType(MediaType.DOS_35_ED).Should().BeFalse();
+        read.Close();
+    }
+
+    [Test]
     public void OpticalDiscMetadataRoundTrips()
     {
         var written = new Metadata

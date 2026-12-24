@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
@@ -11,6 +12,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public void Dispose()
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         ReleaseUnmanagedResources();
         GC.SuppressFinalize(this);
     }
@@ -22,6 +24,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool Close()
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         if(_context == IntPtr.Zero) return false;
 
         int res = aaruf_close(_context);

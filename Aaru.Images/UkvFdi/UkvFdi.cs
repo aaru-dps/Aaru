@@ -31,6 +31,7 @@
 // ****************************************************************************/
 
 using System.Diagnostics.CodeAnalysis;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -39,13 +40,11 @@ namespace Aaru.Images;
 /// <inheritdoc />
 /// <summary>Implements reading UKV FDI disk images</summary>
 [SuppressMessage("ReSharper", "UnusedType.Global")]
-public sealed partial class UkvFdi : IMediaImage
+public sealed partial class UkvFdi : IFloppyImage, ITwinSectorsImage
 {
     const string MODULE_NAME = "UkvFdi plugin";
     ImageInfo    _imageInfo;
-
-    // Cylinder by head, sector data matrix
-    byte[][][][] _sectorsData;
+    FloppyLayout _layout;
 
     public UkvFdi() => _imageInfo = new ImageInfo
     {

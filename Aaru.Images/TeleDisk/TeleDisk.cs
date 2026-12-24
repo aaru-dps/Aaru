@@ -32,6 +32,7 @@
 
 using System.Collections.Generic;
 using System.IO;
+using Aaru.CommonTypes;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
 
@@ -41,20 +42,19 @@ namespace Aaru.Images;
 // http://www.classiccmp.org/dunfield/img54306/td0notes.txt
 /// <inheritdoc cref="Aaru.CommonTypes.Interfaces.IMediaImage" />
 /// <summary>Implements reading of Sydex TeleDisk disk images</summary>
-public sealed partial class TeleDisk : IMediaImage, IVerifiableImage, IVerifiableSectorsImage
+public sealed partial class TeleDisk : IFloppyImage, ITwinSectorsImage, IVerifiableImage, IVerifiableSectorsImage
 {
-    const    string      MODULE_NAME = "TeleDisk plugin";
-    readonly List<ulong> _sectorsWhereCrcHasFailed;
-    bool                 _aDiskCrcHasFailed;
+    const string MODULE_NAME = "TeleDisk plugin";
+    bool         _aDiskCrcHasFailed;
     byte[]               _commentBlock;
     CommentBlockHeader   _commentHeader;
     Header               _header;
     ImageInfo            _imageInfo;
     Stream               _inStream;
-    byte[]               _leadOut;
 
-    // Cylinder by head, sector data matrix
-    byte[][][][] _sectorsData;
+    // Slots (head, track, position) whose stored data does not match its CRC: a damaged image
+    HashSet<(uint head, ushort track, uint slot)> _corruptSlots;
+    FloppyLayout                                  _layout;
 
     // LBA, data
     uint _totalDiskSize;
@@ -83,7 +83,6 @@ public sealed partial class TeleDisk : IMediaImage, IVerifiableImage, IVerifiabl
             DriveFirmwareRevision = null
         };
 
-        _aDiskCrcHasFailed        = false;
-        _sectorsWhereCrcHasFailed = [];
+        _aDiskCrcHasFailed = false;
     }
 }

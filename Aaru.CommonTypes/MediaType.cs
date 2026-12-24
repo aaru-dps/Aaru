@@ -56,7 +56,9 @@ public enum MediaEncoding
     MFM,
     M2FM,
     AppleGCR,
-    CommodoreGCR
+    CommodoreGCR,
+    /// <summary>Arburg's data and system track encodings</summary>
+    Arburg
 }
 
 /// <summary>Contains an enumeration of all known types of media.</summary>
@@ -694,11 +696,13 @@ public enum MediaType : uint
     [Description("NEC 3.5\" triple density floppy")]
     NEC_35_TD = 267,
     /// <summary>5,25", DS, HD, 77 tracks, 8 spt, 1024 bytes/sector, MFM</summary>
+    [Description("NEC 5.25\" high density floppy")]
     SHARP_525 = NEC_525_HD,
     /// <summary>3,5", DS, HD, 80 tracks, 9 spt, 1024 bytes/sector, MFM</summary>
     [Description("Sharp 5.25\" floppy")]
     SHARP_525_9 = 268,
     /// <summary>3,5", DS, HD, 77 tracks, 8 spt, 1024 bytes/sector, MFM</summary>
+    [Description("NEC 3.5\" floppy")]
     SHARP_35 = NEC_35_HD_8,
     /// <summary>3,5", DS, HD, 80 tracks, 9 spt, 1024 bytes/sector, MFM</summary>
     [Description("Sharp 3.5\" floppy")]
@@ -709,25 +713,28 @@ public enum MediaType : uint
 #region ECMA floppy standards, types 270 to 289
 
     /// <summary>
-    ///     5,25", DS, DD, 80 tracks, 8 spt, 1024 bytes/sector, MFM, track 0 side 0 = 26 sectors, 128 bytes/sector, track
-    ///     0 side 1 = 26 sectors, 256 bytes/sector
+    ///     5,25", DS, DD, 80 tracks, 8 spt, 1024 bytes/sector, MFM, track 0 side 0 = 26 sectors, 128 bytes/sector,
+    ///     track 0 side 1 = 26 sectors, 256 bytes/sector
     /// </summary>
     ECMA_99_8 = 270,
     /// <summary>
-    ///     5,25", DS, DD, 77 tracks, 15 spt, 512 bytes/sector, MFM, track 0 side 0 = 26 sectors, 128 bytes/sector, track
-    ///     0 side 1 = 26 sectors, 256 bytes/sector
+    ///     5,25", DS, DD, 77 tracks, 15 spt, 512 bytes/sector, MFM, track 0 side 0 = 26 sectors, 128 bytes/sector,
+    ///     track 0 side 1 = 26 sectors, 256 bytes/sector
     /// </summary>
     ECMA_99_15 = 271,
     /// <summary>
-    ///     5,25", DS, DD, 77 tracks, 26 spt, 256 bytes/sector, MFM, track 0 side 0 = 26 sectors, 128 bytes/sector, track
-    ///     0 side 1 = 26 sectors, 256 bytes/sector
+    ///     5,25", DS, DD, 77 tracks, 26 spt, 256 bytes/sector, MFM, track 0 side 0 = 26 sectors, 128 bytes/sector,
+    ///     track 0 side 1 = 26 sectors, 256 bytes/sector
     /// </summary>
     ECMA_99_26 = 272,
     /// <summary>3,5", DS, DD, 80 tracks, 9 spt, 512 bytes/sector, MFM</summary>
+    [Description("IBM PC 3.5\" double-sided floppy (9 sectors)")]
     ECMA_100 = DOS_35_DS_DD_9,
     /// <summary>3,5", DS, HD, 80 tracks, 18 spt, 512 bytes/sector, MFM</summary>
+    [Description("IBM PC 3.5\" high density floppy")]
     ECMA_125 = DOS_35_HD,
     /// <summary>3,5", DS, ED, 80 tracks, 36 spt, 512 bytes/sector, MFM</summary>
+    [Description("IBM PC 3.5\" extended density floppy")]
     ECMA_147 = DOS_35_ED,
     /// <summary>8", SS, SD, 77 tracks, 26 spt, 128 bytes/sector, FM</summary>
     ECMA_54 = 273,
@@ -751,13 +758,13 @@ public enum MediaType : uint
     /// </summary>
     ECMA_69_26 = 278,
     /// <summary>
-    ///     5,25", DS, DD, 40 tracks, 16 spt, 256 bytes/sector, FM, track 0 side 0 = 16 sectors, 128 bytes/sector, track 0
-    ///     side 1 = 16 sectors, 256 bytes/sector
+    ///     5,25", DS, DD, 40 tracks, 16 spt, 256 bytes/sector, FM, track 0 side 0 = 16 sectors, 128 bytes/sector, track
+    ///     0 side 1 = 16 sectors, 256 bytes/sector
     /// </summary>
     ECMA_70 = 279,
     /// <summary>
-    ///     5,25", DS, DD, 80 tracks, 16 spt, 256 bytes/sector, FM, track 0 side 0 = 16 sectors, 128 bytes/sector, track 0
-    ///     side 1 = 16 sectors, 256 bytes/sector
+    ///     5,25", DS, DD, 80 tracks, 16 spt, 256 bytes/sector, FM, track 0 side 0 = 16 sectors, 128 bytes/sector, track
+    ///     0 side 1 = 16 sectors, 256 bytes/sector
     /// </summary>
     ECMA_78 = 280,
     /// <summary>5,25", DS, DD, 80 tracks, 9 spt, 512 bytes/sector, FM</summary>
@@ -1314,6 +1321,8 @@ public enum MediaType : uint
 
 #region Other floppy standards, types 660 to 689
 
+    /// <summary>3" Compact Floppy (CF2), as Amstrad CPC, PCW and ZX Spectrum +3 use</summary>
+    [Description("3\" Compact Floppy")]
     CompactFloppy = 660,
     DemiDiskette  = 661,
     /// <summary>3.5", 652 tracks, 2 sides, 512 bytes/sector, Floptical, ECMA-207, ISO 14169</summary>
@@ -1386,28 +1395,28 @@ public enum MediaType : uint
     /// </summary>
     RA81 = 702,
     /// <summary>
-    ///     302 cylinders, 4 tracks/cylinder, 42 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 25976832
-    ///     bytes
+    ///     302 cylinders, 4 tracks/cylinder, 42 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     25976832 bytes
     /// </summary>
     RC25 = 703,
     /// <summary>
-    ///     615 cylinders, 4 tracks/cylinder, 17 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 21411840
-    ///     bytes
+    ///     615 cylinders, 4 tracks/cylinder, 17 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     21411840 bytes
     /// </summary>
     RD31 = 704,
     /// <summary>
-    ///     820 cylinders, 6 tracks/cylinder, 17 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 42823680
-    ///     bytes
+    ///     820 cylinders, 6 tracks/cylinder, 17 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     42823680 bytes
     /// </summary>
     RD32 = 705,
     /// <summary>
-    ///     306 cylinders, 4 tracks/cylinder, 17 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 10653696
-    ///     bytes
+    ///     306 cylinders, 4 tracks/cylinder, 17 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     10653696 bytes
     /// </summary>
     RD51 = 706,
     /// <summary>
-    ///     480 cylinders, 7 tracks/cylinder, 18 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 30965760
-    ///     bytes
+    ///     480 cylinders, 7 tracks/cylinder, 18 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     30965760 bytes
     /// </summary>
     RD52 = 707,
     /// <summary>
@@ -1421,33 +1430,33 @@ public enum MediaType : uint
     /// </summary>
     RD54 = 709,
     /// <summary>
-    ///     411 cylinders, 3 tracks/cylinder, 22 sectors/track, 256 words/sector, 16 bits/word, 512 bytes/sector, 13888512
-    ///     bytes
+    ///     411 cylinders, 3 tracks/cylinder, 22 sectors/track, 256 words/sector, 16 bits/word, 512 bytes/sector,
+    ///     13888512 bytes
     /// </summary>
     RK06 = 710,
     /// <summary>
-    ///     411 cylinders, 3 tracks/cylinder, 20 sectors/track, 256 words/sector, 18 bits/word, 576 bytes/sector, 14204160
-    ///     bytes
+    ///     411 cylinders, 3 tracks/cylinder, 20 sectors/track, 256 words/sector, 18 bits/word, 576 bytes/sector,
+    ///     14204160 bytes
     /// </summary>
     RK06_18 = 711,
     /// <summary>
-    ///     815 cylinders, 3 tracks/cylinder, 22 sectors/track, 256 words/sector, 16 bits/word, 512 bytes/sector, 27540480
-    ///     bytes
+    ///     815 cylinders, 3 tracks/cylinder, 22 sectors/track, 256 words/sector, 16 bits/word, 512 bytes/sector,
+    ///     27540480 bytes
     /// </summary>
     RK07 = 712,
     /// <summary>
-    ///     815 cylinders, 3 tracks/cylinder, 20 sectors/track, 256 words/sector, 18 bits/word, 576 bytes/sector, 28166400
-    ///     bytes
+    ///     815 cylinders, 3 tracks/cylinder, 20 sectors/track, 256 words/sector, 18 bits/word, 576 bytes/sector,
+    ///     28166400 bytes
     /// </summary>
     RK07_18 = 713,
     /// <summary>
-    ///     823 cylinders, 5 tracks/cylinder, 32 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 67420160
-    ///     bytes
+    ///     823 cylinders, 5 tracks/cylinder, 32 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     67420160 bytes
     /// </summary>
     RM02 = 714,
     /// <summary>
-    ///     823 cylinders, 5 tracks/cylinder, 32 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector, 67420160
-    ///     bytes
+    ///     823 cylinders, 5 tracks/cylinder, 32 sectors/track, 128 words/sector, 32 bits/word, 512 bytes/sector,
+    ///     67420160 bytes
     /// </summary>
     RM03 = 715,
     /// <summary>
@@ -1641,6 +1650,79 @@ public enum MediaType : uint
     /// <summary>HyperFlex (24Mb), 5.25", DS, 506 tracks, 78 spt, 256 bytes/sector, MFM, 666 tpi, 720rpm</summary>
     [Description("HyperFlex (24Mb)")]
     HF24 = 824,
+    /// <summary>Thomson TO/MO 3.5", SS, DD, 80 tracks, 16 spt, 256 bytes/sector, MFM, sectors from 1</summary>
+    [Description("Thomson 3.5\" double density floppy")]
+    THOMSON_35_SS_DD = 825,
+    /// <summary>Thomson TO/MO 5.25", SS, DD, 40 tracks, 16 spt, 256 bytes/sector, MFM, sectors from 1</summary>
+    [Description("Thomson 5.25\" double density floppy")]
+    THOMSON_525_SS_DD = 826,
+    /// <summary>Thomson TO/MO 5.25", SS, SD, 40 tracks, 16 spt, 128 bytes/sector, FM, sectors from 1</summary>
+    [Description("Thomson 5.25\" single density floppy")]
+    THOMSON_525_SS_SD = 827,
+    /// <summary>ZX Spectrum TR-DOS 5.25", DS, DD, 80 tracks, 16 spt, 256 bytes/sector, MFM, sectors from 1</summary>
+    [Description("ZX Spectrum TR-DOS 5.25\" floppy")]
+    TRDOS_525_DS_DD = 828,
+    /// <summary>ZX Spectrum TR-DOS 3.5", DS, DD, 80 tracks, 16 spt, 256 bytes/sector, MFM, sectors from 1</summary>
+    [Description("ZX Spectrum TR-DOS 3.5\" floppy")]
+    TRDOS_35_DS_DD = 829,
+    /// <summary>TRS-80 Model I 5.25", SS, SD, 35 tracks, 10 spt, 256 bytes/sector, FM, sectors from 0</summary>
+    [Description("TRS-80 5.25\" single density (35 tracks) floppy")]
+    TRS80_525_SS_SD_35 = 830,
+    /// <summary>TRS-80 Model I 5.25", SS, SD, 40 tracks, 10 spt, 256 bytes/sector, FM, sectors from 0</summary>
+    [Description("TRS-80 5.25\" single density (40 tracks) floppy")]
+    TRS80_525_SS_SD_40 = 831,
+    /// <summary>TRS-80 Model III and 4 5.25", SS, DD, 40 tracks, 18 spt, 256 bytes/sector, MFM, from 0</summary>
+    [Description("TRS-80 5.25\" double density floppy")]
+    TRS80_525_SS_DD = 832,
+    /// <summary>TRS-80 Model 4 5.25", DS, DD, 40 tracks, 18 spt, 256 bytes/sector, MFM, sectors from 0</summary>
+    [Description("TRS-80 5.25\" double-sided double density floppy")]
+    TRS80_525_DS_DD = 833,
+    /// <summary>HP 9121 3.5", SS, DD, 66 tracks, 16 spt, 256 bytes/sector, MFM, sectors from 0</summary>
+    [Description("HP 9121 3.5\" single-sided floppy")]
+    HP_35_SS_DD = 834,
+    /// <summary>HP 9122 3.5", DS, DD, 77 tracks, 16 spt, 256 bytes/sector, MFM, sectors from 0</summary>
+    [Description("HP 9122 3.5\" double-sided floppy")]
+    HP_35_DS_DD = 835,
+    /// <summary>Kaypro II 5.25", SS, DD, 40 tracks, 10 spt, 512 bytes/sector, MFM, sectors from 0</summary>
+    [Description("Kaypro II 5.25\" floppy")]
+    KAYPRO_525_SS_DD = 836,
+    /// <summary>Osborne 1 5.25", SS, SD, 40 tracks, 10 spt, 256 bytes/sector, FM, sectors from 1</summary>
+    [Description("Osborne 1 5.25\" single density floppy")]
+    OSBORNE_525_SS_SD = 837,
+    /// <summary>Osborne 5.25", SS, DD, 40 tracks, 5 spt, 1024 bytes/sector, MFM, sectors from 1</summary>
+    [Description("Osborne 5.25\" double density floppy")]
+    OSBORNE_525_SS_DD = 838,
+    /// <summary>Kaypro 4 5.25", DS, DD, 40 tracks, 10 spt, 512 bytes/sector, MFM, side 0 from 0, side 1 from 10</summary>
+    [Description("Kaypro 4 5.25\" floppy")]
+    KAYPRO_525_DS_DD = 839,
+    /// <summary>Coleco Adam 5.25", SS, DD, 40 tracks, 8 spt, 512 bytes/sector, MFM, sectors from 1</summary>
+    [Description("Coleco Adam 5.25\" single-sided floppy")]
+    ADAM_525_SS_DD = 840,
+    /// <summary>Coleco Adam 5.25", DS, DD, 40 tracks, 8 spt, 512 bytes/sector, MFM, sectors from 1</summary>
+    [Description("Coleco Adam 5.25\" double-sided floppy")]
+    ADAM_525_DS_DD = 841,
+    /// <summary>
+    ///     E-mu Emulator 5.25", SS, SD, 35 tracks, 1 spt, 3584 bytes/sector, E-mu FM, ID holding the track
+    /// </summary>
+    [Description("E-mu Emulator 5.25\" floppy")]
+    EMU_525_SS_SD = 842,
+    /// <summary>
+    ///     E-mu Emulator II 5.25", DS, SD, 80 tracks, 1 spt, 3584 bytes/sector, E-mu FM, ID holding 2 × cylinder + head
+    /// </summary>
+    [Description("E-mu Emulator II 5.25\" floppy")]
+    EMU_525_DS_SD = 843,
+    /// <summary>E-mu SP-1200 3.5", DS, SD, 80 tracks, 1 spt, 3584 bytes/sector, E-mu FM, as the Emulator II's</summary>
+    [Description("E-mu SP-1200 3.5\" floppy")]
+    EMU_35_DS_SD = 844,
+    /// <summary>Arburg data 3.5" disk, DS, 80 tracks, one 2560-byte block a track with no ID field, Arburg FM</summary>
+    [Description("Arburg data 3.5\" floppy")]
+    ARBURG_DATA = 845,
+    /// <summary>
+    ///     Arburg system 3.5" disk, DS, 80 tracks, one 3840-byte block a track with no ID field in Arburg's system
+    ///     encoding, but for 2560-byte data blocks on side 0 of cylinders 0 to 9
+    /// </summary>
+    [Description("Arburg system 3.5\" floppy")]
+    ARBURG_SYSTEM = 846,
 
 #endregion
 

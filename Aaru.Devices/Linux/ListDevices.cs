@@ -33,8 +33,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.Versioning;
 using System.Text;
+using Aaru.Devices.Greaseweazle;
+using Aaru.Devices.KryoFlux;
 using Sentry;
 
 namespace Aaru.Devices.Linux;
@@ -230,6 +233,11 @@ public static class ListDevices
             devices = [.. sgList];
         }
 
-        return devices;
+        return
+        [
+            .. devices, .. Boards.GetList().Select(Boards.Row),
+            .. GreaseweazleBoards.GetList().Select(GreaseweazleBoards.Row),
+            .. SuperCardPro.SuperCardProBoards.GetList().Select(SuperCardPro.SuperCardProBoards.Row)
+        ];
     }
 }

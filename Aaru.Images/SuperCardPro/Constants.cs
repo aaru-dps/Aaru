@@ -34,8 +34,16 @@ namespace Aaru.Images;
 
 public sealed partial class SuperCardPro
 {
+    /// <summary>Per SCP spec: extension footer revision, 1.6, the image format version that added it</summary>
+    const byte FOOTER_REVISION = 0x16;
     /// <summary>SuperCardPro footer signature: "FPCS"</summary>
     const uint FOOTER_SIGNATURE = 0x53435046;
+
+    /// <summary>
+    ///     Sub-track of a half-track. Sub-tracks are quarter steps, as A2R gives them for Apple II disks, so
+    ///     half-tracks convert between both formats.
+    /// </summary>
+    const byte HALF_TRACK_SUB_TRACK = 2;
 
     /// <summary>SuperCardPro device default capture resolution: 25 nanoseconds.</summary>
     const ushort DEFAULT_RESOLUTION = 25000;

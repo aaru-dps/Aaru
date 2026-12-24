@@ -4281,15 +4281,123 @@ namespace Aaru.Images {
             }
         }
 
-        internal static string Flux_decoding_is_not_yet_implemented {
+        internal static string KryoFlux_stream_says_byte_0_but_1_were_read {
             get {
-                return ResourceManager.GetString("Flux_decoding_is_not_yet_implemented", resourceCulture);
+                return ResourceManager.GetString("KryoFlux_stream_says_byte_0_but_1_were_read", resourceCulture);
+            }
+        }
+
+        internal static string KryoFlux_device_could_not_send_flux_fast_enough {
+            get {
+                return ResourceManager.GetString("KryoFlux_device_could_not_send_flux_fast_enough", resourceCulture);
+            }
+        }
+
+        internal static string KryoFlux_device_found_no_index {
+            get {
+                return ResourceManager.GetString("KryoFlux_device_found_no_index", resourceCulture);
+            }
+        }
+
+        internal static string KryoFlux_stream_ended_with_error_0 {
+            get {
+                return ResourceManager.GetString("KryoFlux_stream_ended_with_error_0", resourceCulture);
+            }
+        }
+
+        internal static string KryoFlux_revolution_0_is_1_ms_by_samples_and_2_ms_by_index_clock {
+            get {
+                return ResourceManager.GetString("KryoFlux_revolution_0_is_1_ms_by_samples_and_2_ms_by_index_clock", resourceCulture);
+            }
+        }
+
+        internal static string KryoFlux_track_0_head_1_2 {
+            get {
+                return ResourceManager.GetString("KryoFlux_track_0_head_1_2", resourceCulture);
             }
         }
 
         internal static string DiscJuggler_Name {
             get {
                 return ResourceManager.GetString("DiscJuggler_Name", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_Name {
+            get {
+                return ResourceManager.GetString("FluxEngine_Name", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_file_is_damaged {
+            get {
+                return ResourceManager.GetString("FluxEngine_file_is_damaged", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_file_has_no_flux {
+            get {
+                return ResourceManager.GetString("FluxEngine_file_has_no_flux", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_unsupported_version_0 {
+            get {
+                return ResourceManager.GetString("FluxEngine_unsupported_version_0", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_unsupported_compression_0 {
+            get {
+                return ResourceManager.GetString("FluxEngine_unsupported_compression_0", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_flux_resolution_cannot_be_zero {
+            get {
+                return ResourceManager.GetString("FluxEngine_flux_resolution_cannot_be_zero", resourceCulture);
+            }
+        }
+
+        internal static string FluxEngine_cannot_store_sub_track_0_of_track_1_head_2 {
+            get {
+                return ResourceManager.GetString("FluxEngine_cannot_store_sub_track_0_of_track_1_head_2", resourceCulture);
+            }
+        }
+
+        internal static string Catweasel_Name {
+            get {
+                return ResourceManager.GetString("Catweasel_Name", resourceCulture);
+            }
+        }
+
+        internal static string Catweasel_file_is_truncated {
+            get {
+                return ResourceManager.GetString("Catweasel_file_is_truncated", resourceCulture);
+            }
+        }
+
+        internal static string CatweaselRaw_Name {
+            get {
+                return ResourceManager.GetString("CatweaselRaw_Name", resourceCulture);
+            }
+        }
+
+        internal static string RFI_Name {
+            get {
+                return ResourceManager.GetString("RFI_Name", resourceCulture);
+            }
+        }
+
+        internal static string FluxCopy_Name {
+            get {
+                return ResourceManager.GetString("FluxCopy_Name", resourceCulture);
+            }
+        }
+
+        internal static string FluxCopy_unknown_opcode_in_0 {
+            get {
+                return ResourceManager.GetString("FluxCopy_unknown_opcode_in_0", resourceCulture);
             }
         }
 
@@ -6370,6 +6478,78 @@ namespace Aaru.Images {
             }
         }
 
+        internal static string HFE_Name {
+            get {
+                return ResourceManager.GetString("HFE_Name", resourceCulture);
+            }
+        }
+
+        internal static string Bitstream_has_fewer_bytes_than_its_length_needs {
+            get {
+                return ResourceManager.GetString("Bitstream_has_fewer_bytes_than_its_length_needs", resourceCulture);
+            }
+        }
+
+        internal static string HFE_stores_heads_0_and_1_only {
+            get {
+                return ResourceManager.GetString("HFE_stores_heads_0_and_1_only", resourceCulture);
+            }
+        }
+
+        internal static string HFE_stores_whole_tracks_only {
+            get {
+                return ResourceManager.GetString("HFE_stores_whole_tracks_only", resourceCulture);
+            }
+        }
+
+        internal static string HFE_stores_at_most_256_tracks {
+            get {
+                return ResourceManager.GetString("HFE_stores_at_most_256_tracks", resourceCulture);
+            }
+        }
+
+        internal static string HFE_cannot_store_the_sector_holes_of_hard_sectored_tracks {
+            get {
+                return ResourceManager.GetString("HFE_cannot_store_the_sector_holes_of_hard_sectored_tracks", resourceCulture);
+            }
+        }
+
+        internal static string HFE_cannot_store_tracks_whose_cell_time_changes {
+            get {
+                return ResourceManager.GetString("HFE_cannot_store_tracks_whose_cell_time_changes", resourceCulture);
+            }
+        }
+
+        internal static string HFE_needs_the_cell_time_of_the_track {
+            get {
+                return ResourceManager.GetString("HFE_needs_the_cell_time_of_the_track", resourceCulture);
+            }
+        }
+
+        internal static string HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3 {
+            get {
+                return ResourceManager.GetString("HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3", resourceCulture);
+            }
+        }
+
+        internal static string HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps {
+            get {
+                return ResourceManager.GetString("HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps", resourceCulture);
+            }
+        }
+
+        internal static string There_are_no_tracks_to_write {
+            get {
+                return ResourceManager.GetString("There_are_no_tracks_to_write", resourceCulture);
+            }
+        }
+
+        internal static string Image_is_too_large_for_HFE {
+            get {
+                return ResourceManager.GetString("Image_is_too_large_for_HFE", resourceCulture);
+            }
+        }
+
         internal static string A2R_Name {
             get {
                 return ResourceManager.GetString("A2R_Name", resourceCulture);
@@ -6835,6 +7015,568 @@ namespace Aaru.Images {
         internal static string Xpack_image_contains_a_disk_of_type_0 {
             get {
                 return ResourceManager.GetString("Xpack_image_contains_a_disk_of_type_0", resourceCulture);
+            }
+        }
+
+        internal static string SuperCardPro_flux_resolution_cannot_be_zero {
+            get {
+                return ResourceManager.GetString("SuperCardPro_flux_resolution_cannot_be_zero", resourceCulture);
+            }
+        }
+
+        internal static string SuperCardPro_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("SuperCardPro_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+
+        internal static string SuperCardPro_only_one_capture_per_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("SuperCardPro_only_one_capture_per_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Applesauce WOZ.
+        /// </summary>
+        internal static string Woz_Name {
+            get {
+                return ResourceManager.GetString("Woz_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Applesauce MOOF.
+        /// </summary>
+        internal static string Moof_Name {
+            get {
+                return ResourceManager.GetString("Moof_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF store one side of 5.25" disks and two of 3.5" d....
+        /// </summary>
+        internal static string Applesauce_stores_one_side_of_525_and_two_of_35_disks {
+            get {
+                return ResourceManager.GetString("Applesauce_stores_one_side_of_525_and_two_of_35_disks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF store quarter tracks of 5.25" disks only.
+        /// </summary>
+        internal static string Applesauce_stores_quarter_tracks_of_525_disks_only {
+            get {
+                return ResourceManager.GetString("Applesauce_stores_quarter_tracks_of_525_disks_only", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF cannot store track {0}.
+        /// </summary>
+        internal static string Applesauce_cannot_store_track_0 {
+            get {
+                return ResourceManager.GetString("Applesauce_cannot_store_track_0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF cannot store the sector holes of hard-sectored ....
+        /// </summary>
+        internal static string Applesauce_cannot_store_the_sector_holes_of_hard_sectored_tracks {
+            get {
+                return ResourceManager.GetString("Applesauce_cannot_store_the_sector_holes_of_hard_sectored_tracks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF cannot store tracks whose cell time changes.
+        /// </summary>
+        internal static string Applesauce_cannot_store_tracks_whose_cell_time_changes {
+            get {
+                return ResourceManager.GetString("Applesauce_cannot_store_tracks_whose_cell_time_changes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF cannot store {0} tracks.
+        /// </summary>
+        internal static string Applesauce_cannot_store_0_tracks {
+            get {
+                return ResourceManager.GetString("Applesauce_cannot_store_0_tracks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF need the cell time of the track.
+        /// </summary>
+        internal static string Applesauce_needs_the_cell_time_of_the_track {
+            get {
+                return ResourceManager.GetString("Applesauce_needs_the_cell_time_of_the_track", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF store one bit timing for the whole disk: {0} ns....
+        /// </summary>
+        internal static string Applesauce_stores_one_bit_timing_0_ns_differs_from_1_ns {
+            get {
+                return ResourceManager.GetString("Applesauce_stores_one_bit_timing_0_ns_differs_from_1_ns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF keep one flux capture per track.
+        /// </summary>
+        internal static string Applesauce_keeps_one_flux_capture_per_track {
+            get {
+                return ResourceManager.GetString("Applesauce_keeps_one_flux_capture_per_track", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF need a whole revolution between index pulses to....
+        /// </summary>
+        internal static string Applesauce_needs_a_whole_revolution_between_index_pulses {
+            get {
+                return ResourceManager.GetString("Applesauce_needs_a_whole_revolution_between_index_pulses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WOZ and MOOF store at most 160 different tracks.
+        /// </summary>
+        internal static string Applesauce_stores_at_most_160_tracks {
+            get {
+                return ResourceManager.GetString("Applesauce_stores_at_most_160_tracks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image is too large for WOZ or MOOF.
+        /// </summary>
+        internal static string Image_is_too_large_for_Applesauce {
+            get {
+                return ResourceManager.GetString("Image_is_too_large_for_Applesauce", resourceCulture);
+            }
+        }
+        internal static string Flux_decoding_is_not_yet_implemented {
+            get {
+                return ResourceManager.GetString("Flux_decoding_is_not_yet_implemented", resourceCulture);
+            }
+        }
+        internal static string Dmk_Name {
+            get {
+                return ResourceManager.GetString("Dmk_Name", resourceCulture);
+            }
+        }
+        internal static string Dmk_0_tracks_1_sides_2_bytes_per_track_options_3 {
+            get {
+                return ResourceManager.GetString("Dmk_0_tracks_1_sides_2_bytes_per_track_options_3", resourceCulture);
+            }
+        }
+        internal static string Dmk_RX02_data_is_not_decoded {
+            get {
+                return ResourceManager.GetString("Dmk_RX02_data_is_not_decoded", resourceCulture);
+            }
+        }
+        internal static string Dmk_track_0_head_1_has_an_invalid_table {
+            get {
+                return ResourceManager.GetString("Dmk_track_0_head_1_has_an_invalid_table", resourceCulture);
+            }
+        }
+
+        internal static string Dmk_is_written_from_a_floppy_layout_only {
+            get {
+                return ResourceManager.GetString("Dmk_is_written_from_a_floppy_layout_only", resourceCulture);
+            }
+        }
+
+        internal static string Dmk_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("Dmk_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+
+        internal static string Dmk_sector_tag_before_its_sector {
+            get {
+                return ResourceManager.GetString("Dmk_sector_tag_before_its_sector", resourceCulture);
+            }
+        }
+
+        internal static string Dmk_track_too_long {
+            get {
+                return ResourceManager.GetString("Dmk_track_too_long", resourceCulture);
+            }
+        }
+
+        internal static string Dmk_track_0_head_1_has_more_than_64_sectors {
+            get {
+                return ResourceManager.GetString("Dmk_track_0_head_1_has_more_than_64_sectors", resourceCulture);
+            }
+        }
+
+        internal static string Dmk_cannot_store_0_sectors {
+            get {
+                return ResourceManager.GetString("Dmk_cannot_store_0_sectors", resourceCulture);
+            }
+        }
+
+        internal static string FdsStick_Name {
+            get {
+                return ResourceManager.GetString("FdsStick_Name", resourceCulture);
+            }
+        }
+
+        internal static string FdsStick_side_0_holds_no_block_that_checks {
+            get {
+                return ResourceManager.GetString("FdsStick_side_0_holds_no_block_that_checks", resourceCulture);
+            }
+        }
+
+        internal static string FdsStick_side_0_1_intervals_2_ps_per_tick {
+            get {
+                return ResourceManager.GetString("FdsStick_side_0_1_intervals_2_ps_per_tick", resourceCulture);
+            }
+        }
+
+        internal static string FdsStickBin_Name {
+            get {
+                return ResourceManager.GetString("FdsStickBin_Name", resourceCulture);
+            }
+        }
+
+        internal static string FdsStickBin_side_0_1_blocks_2_check {
+            get {
+                return ResourceManager.GetString("FdsStickBin_side_0_1_blocks_2_check", resourceCulture);
+            }
+        }
+
+        internal static string Fds_Name {
+            get {
+                return ResourceManager.GetString("Fds_Name", resourceCulture);
+            }
+        }
+
+        internal static string Fds_option_header {
+            get {
+                return ResourceManager.GetString("Fds_option_header", resourceCulture);
+            }
+        }
+
+        internal static string Fds_side_0_has_1_blocks {
+            get {
+                return ResourceManager.GetString("Fds_side_0_has_1_blocks", resourceCulture);
+            }
+        }
+
+        internal static string Fds_invalid_value_for_header_option {
+            get {
+                return ResourceManager.GetString("Fds_invalid_value_for_header_option", resourceCulture);
+            }
+        }
+
+        internal static string Fds_is_written_from_a_floppy_layout_only {
+            get {
+                return ResourceManager.GetString("Fds_is_written_from_a_floppy_layout_only", resourceCulture);
+            }
+        }
+
+        internal static string Fds_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("Fds_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+
+        internal static string Fds_side_0_does_not_fit {
+            get {
+                return ResourceManager.GetString("Fds_side_0_does_not_fit", resourceCulture);
+            }
+        }
+        internal static string PSI_Name {
+            get {
+                return ResourceManager.GetString("PSI_Name", resourceCulture);
+            }
+        }
+
+        internal static string PFDC_Name {
+            get {
+                return ResourceManager.GetString("PFDC_Name", resourceCulture);
+            }
+        }
+
+        internal static string PRI_Name {
+            get {
+                return ResourceManager.GetString("PRI_Name", resourceCulture);
+            }
+        }
+
+        internal static string PBIT_Name {
+            get {
+                return ResourceManager.GetString("PBIT_Name", resourceCulture);
+            }
+        }
+
+        internal static string PFI_Name {
+            get {
+                return ResourceManager.GetString("PFI_Name", resourceCulture);
+            }
+        }
+
+        internal static string PCE_cannot_store_the_sector_holes_of_hard_sectored_tracks {
+            get {
+                return ResourceManager.GetString("PCE_cannot_store_the_sector_holes_of_hard_sectored_tracks", resourceCulture);
+            }
+        }
+
+        internal static string PCE_needs_the_cell_time_of_the_track {
+            get {
+                return ResourceManager.GetString("PCE_needs_the_cell_time_of_the_track", resourceCulture);
+            }
+        }
+
+        internal static string PBIT_cannot_store_tracks_whose_cell_time_changes {
+            get {
+                return ResourceManager.GetString("PBIT_cannot_store_tracks_whose_cell_time_changes", resourceCulture);
+            }
+        }
+
+        internal static string PFI_holds_one_capture_per_track_0_head_1 {
+            get {
+                return ResourceManager.GetString("PFI_holds_one_capture_per_track_0_head_1", resourceCulture);
+            }
+        }
+
+        internal static string PFI_capture_of_track_0_head_1_is_too_long {
+            get {
+                return ResourceManager.GetString("PFI_capture_of_track_0_head_1_is_too_long", resourceCulture);
+            }
+        }
+
+        internal static string Sector_data_is_outside_the_track_data {
+            get {
+                return ResourceManager.GetString("Sector_data_is_outside_the_track_data", resourceCulture);
+            }
+        }
+
+        internal static string Sector_slot_is_past_the_end_of_the_track {
+            get {
+                return ResourceManager.GetString("Sector_slot_is_past_the_end_of_the_track", resourceCulture);
+            }
+        }
+
+        internal static string PCE_cannot_store_0_sectors {
+            get {
+                return ResourceManager.GetString("PCE_cannot_store_0_sectors", resourceCulture);
+            }
+        }
+
+        internal static string PCE_needs_the_geometry_to_lay_out_the_sectors {
+            get {
+                return ResourceManager.GetString("PCE_needs_the_geometry_to_lay_out_the_sectors", resourceCulture);
+            }
+        }
+
+        internal static string PCE_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("PCE_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+        internal static string KryoFlux_flux_resolution_cannot_be_zero {
+            get {
+                return ResourceManager.GetString("KryoFlux_flux_resolution_cannot_be_zero", resourceCulture);
+            }
+        }
+        internal static string KryoFlux_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("KryoFlux_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+        internal static string KryoFlux_could_not_write_0_1 {
+            get {
+                return ResourceManager.GetString("KryoFlux_could_not_write_0_1", resourceCulture);
+            }
+        }
+
+        internal static string HxCStream_flux_resolution_cannot_be_zero {
+            get {
+                return ResourceManager.GetString("HxCStream_flux_resolution_cannot_be_zero", resourceCulture);
+            }
+        }
+
+        internal static string HxCStream_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("HxCStream_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+
+        internal static string HxCStream_could_not_compress_the_flux {
+            get {
+                return ResourceManager.GetString("HxCStream_could_not_compress_the_flux", resourceCulture);
+            }
+        }
+
+        internal static string HxCStream_could_not_write_0_1 {
+            get {
+                return ResourceManager.GetString("HxCStream_could_not_write_0_1", resourceCulture);
+            }
+        }
+
+        internal static string HFE_version_option {
+            get {
+                return ResourceManager.GetString("HFE_version_option", resourceCulture);
+            }
+        }
+
+        internal static string HFE_version_must_be_0_1_2_or_3 {
+            get {
+                return ResourceManager.GetString("HFE_version_must_be_0_1_2_or_3", resourceCulture);
+            }
+        }
+
+        internal static string HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3 {
+            get {
+                return ResourceManager.GetString("HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3", resourceCulture);
+            }
+        }
+
+        internal static string HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it {
+            get {
+                return ResourceManager.GetString("HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to SPS Interchangeable Preservation Format (IPF).
+        /// </summary>
+        internal static string IPF_Name {
+            get {
+                return ResourceManager.GetString("IPF_Name", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to SPS release {0}, revision {1}.
+        /// </summary>
+        internal static string IPF_release_0_revision_1 {
+            get {
+                return ResourceManager.GetString("IPF_release_0_revision_1", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to SPS CT Raw.
+        /// </summary>
+        internal static string CTRaw_Name {
+            get {
+                return ResourceManager.GetString("CTRaw_Name", resourceCulture);
+            }
+        }
+        internal static string MFI_Name {
+            get {
+                return ResourceManager.GetString("MFI_Name", resourceCulture);
+            }
+        }
+        internal static string MFI_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("MFI_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+        internal static string MFI_stores_one_turn_per_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("MFI_stores_one_turn_per_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+        internal static string MFI_flux_resolution_cannot_be_zero {
+            get {
+                return ResourceManager.GetString("MFI_flux_resolution_cannot_be_zero", resourceCulture);
+            }
+        }
+        internal static string MFI_needs_a_whole_turn_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("MFI_needs_a_whole_turn_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+
+        internal static string D86F_Name {
+            get {
+                return ResourceManager.GetString("D86F_Name", resourceCulture);
+            }
+        }
+
+        internal static string D86F_cannot_store_track_0_head_1_sub_track_2 {
+            get {
+                return ResourceManager.GetString("D86F_cannot_store_track_0_head_1_sub_track_2", resourceCulture);
+            }
+        }
+
+        internal static string D86F_cannot_store_the_sector_holes_of_hard_sectored_tracks {
+            get {
+                return ResourceManager.GetString("D86F_cannot_store_the_sector_holes_of_hard_sectored_tracks", resourceCulture);
+            }
+        }
+
+        internal static string D86F_track_0_head_1_has_2_cells_but_stores_at_most_3 {
+            get {
+                return ResourceManager.GetString("D86F_track_0_head_1_has_2_cells_but_stores_at_most_3", resourceCulture);
+            }
+        }
+
+        internal static string D86F_needs_the_cell_time_of_the_track {
+            get {
+                return ResourceManager.GetString("D86F_needs_the_cell_time_of_the_track", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_Name {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_Name", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_track_0_goes_beyond_end_of_file {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_track_0_goes_beyond_end_of_file", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_track_0_storage_1_length_2_crc_3 {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_track_0_storage_1_length_2_crc_3", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_track_0_fails_its_CRC {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_track_0_fails_its_CRC", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_track_0_is_not_a_whole_track {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_track_0_is_not_a_whole_track", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_track_0_decompresses_to_1_bytes {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_track_0_decompresses_to_1_bytes", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_track_0_has_unknown_storage_1 {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_track_0_has_unknown_storage_1", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_0_bytes_after_last_track {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_0_bytes_after_last_track", resourceCulture);
+            }
+        }
+        
+        internal static string EzDisKlonePlus_image_contains_a_disk_of_type_0 {
+            get {
+                return ResourceManager.GetString("EzDisKlonePlus_image_contains_a_disk_of_type_0", resourceCulture);
             }
         }
     }

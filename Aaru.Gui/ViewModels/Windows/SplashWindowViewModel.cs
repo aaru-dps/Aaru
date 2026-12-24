@@ -255,6 +255,9 @@ public sealed partial class SplashWindowViewModel(SplashWindow view) : ViewModel
             }
         }
 
+        // Only now is it known if the user allows crash reports
+        Main.StartCrashReporting();
+
         LoadStatistics();
     }
 

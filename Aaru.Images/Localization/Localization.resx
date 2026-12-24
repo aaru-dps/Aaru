@@ -2148,11 +2148,65 @@
     <data name="Invalid_track_block_found_at_0" xml:space="preserve">
     <value>Invalid track block found at {0}</value>
   </data>
-    <data name="Flux_decoding_is_not_yet_implemented" xml:space="preserve">
-    <value>Flux decoding is not yet implemented.</value>
-  </data>
+    <data name="KryoFlux_stream_says_byte_0_but_1_were_read" xml:space="preserve">
+        <value>the stream says it is at byte {0}, but {1} bytes were read</value>
+    </data>
+    <data name="KryoFlux_device_could_not_send_flux_fast_enough" xml:space="preserve">
+        <value>the device could not send the flux fast enough, some of it was lost</value>
+    </data>
+    <data name="KryoFlux_device_found_no_index" xml:space="preserve">
+        <value>the device found no index pulse</value>
+    </data>
+    <data name="KryoFlux_stream_ended_with_error_0" xml:space="preserve">
+        <value>the stream ended with error {0}</value>
+    </data>
+    <data name="KryoFlux_revolution_0_is_1_ms_by_samples_and_2_ms_by_index_clock" xml:space="preserve">
+        <value>revolution {0} lasts {1:F3} ms by the sample clock and {2:F3} ms by the index clock</value>
+    </data>
+    <data name="KryoFlux_track_0_head_1_2" xml:space="preserve">
+        <value>KryoFlux track {0} head {1}: {2}</value>
+    </data>
     <data name="DiscJuggler_Name" xml:space="preserve">
     <value>DiscJuggler</value>
+  </data>
+    <data name="FluxEngine_Name" xml:space="preserve">
+    <value>FluxEngine</value>
+  </data>
+    <data name="FluxEngine_file_is_damaged" xml:space="preserve">
+    <value>The FluxEngine flux file is damaged</value>
+  </data>
+    <data name="FluxEngine_file_has_no_flux" xml:space="preserve">
+    <value>The FluxEngine flux file holds no flux</value>
+  </data>
+    <data name="FluxEngine_unsupported_version_0" xml:space="preserve">
+    <value>Unsupported FluxEngine flux file version {0}</value>
+  </data>
+    <data name="FluxEngine_unsupported_compression_0" xml:space="preserve">
+    <value>Unsupported compression {0} in FluxEngine flux file</value>
+  </data>
+    <data name="FluxEngine_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>Flux resolution cannot be zero</value>
+  </data>
+    <data name="FluxEngine_cannot_store_sub_track_0_of_track_1_head_2" xml:space="preserve">
+    <value>FluxEngine flux files cannot store sub-track {0} of track {1}, head {2}</value>
+  </data>
+    <data name="Catweasel_Name" xml:space="preserve">
+    <value>Catweasel</value>
+  </data>
+    <data name="Catweasel_file_is_truncated" xml:space="preserve">
+    <value>The Catweasel flux file is truncated</value>
+  </data>
+    <data name="CatweaselRaw_Name" xml:space="preserve">
+    <value>Catweasel raw captures</value>
+  </data>
+    <data name="RFI_Name" xml:space="preserve">
+    <value>bbc-fdc Raw Flux Image (RFI)</value>
+  </data>
+    <data name="FluxCopy_Name" xml:space="preserve">
+    <value>FluxCopy</value>
+  </data>
+    <data name="FluxCopy_unknown_opcode_in_0" xml:space="preserve">
+    <value>Unknown opcode in FluxCopy stream {0}</value>
   </data>
     <data name="Track_title_0" xml:space="preserve">
     <value>Track title = {0}</value>
@@ -3429,5 +3483,305 @@
   </data>
     <data name="Xpack_image_contains_a_disk_of_type_0" xml:space="preserve">
     <value>XPACK image contains a disk of type {0}</value>
+  </data>
+    <data name="HFE_Name" xml:space="preserve">
+    <value>HxC Floppy Emulator (HFE)</value>
+  </data>
+    <data name="Bitstream_has_fewer_bytes_than_its_length_needs" xml:space="preserve">
+    <value>The bitstream has fewer bytes than its length needs</value>
+  </data>
+    <data name="HFE_stores_heads_0_and_1_only" xml:space="preserve">
+    <value>HFE stores heads 0 and 1 only</value>
+  </data>
+    <data name="HFE_stores_whole_tracks_only" xml:space="preserve">
+    <value>HFE stores whole tracks only, not half or quarter tracks</value>
+  </data>
+    <data name="HFE_stores_at_most_256_tracks" xml:space="preserve">
+    <value>HFE stores at most 256 tracks</value>
+  </data>
+    <data name="HFE_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>HFE cannot store the sector holes of hard-sectored tracks</value>
+  </data>
+    <data name="HFE_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>HFE cannot store tracks whose cell time changes along the track</value>
+  </data>
+    <data name="HFE_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>HFE needs the cell time of the track to set its bit rate</value>
+  </data>
+    <data name="HFE_track_0_head_1_needs_2_bytes_but_stores_at_most_3" xml:space="preserve">
+    <value>Track {0} head {1} needs {2} bytes, but HFE stores at most {3} bytes per side in every version: extra-density tracks do not fit</value>
+  </data>
+    <data name="HFE_stores_one_bit_rate_0_kbps_differs_from_1_kbps" xml:space="preserve">
+    <value>HFE stores one bit rate for the whole disk: {0} kbit/s differs from {1} kbit/s</value>
+  </data>
+    <data name="There_are_no_tracks_to_write" xml:space="preserve">
+    <value>There are no tracks to write</value>
+  </data>
+    <data name="Image_is_too_large_for_HFE" xml:space="preserve">
+    <value>The image is too large for HFE</value>
+  </data>
+    <data name="SuperCardPro_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>Flux resolution cannot be zero</value>
+  </data>
+    <data name="SuperCardPro_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>SuperCard Pro images cannot store track {0}, head {1}, sub-track {2}</value>
+  </data>
+    <data name="SuperCardPro_only_one_capture_per_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>SuperCard Pro images hold only one capture per track, track {0}, head {1}, sub-track {2} already has one</value>
+  </data>
+    <data name="Woz_Name" xml:space="preserve">
+    <value>Applesauce WOZ</value>
+  </data>
+    <data name="Moof_Name" xml:space="preserve">
+    <value>Applesauce MOOF</value>
+  </data>
+    <data name="Applesauce_stores_one_side_of_525_and_two_of_35_disks" xml:space="preserve">
+    <value>WOZ and MOOF store one side of 5.25" disks and two of 3.5" disks</value>
+  </data>
+    <data name="Applesauce_stores_quarter_tracks_of_525_disks_only" xml:space="preserve">
+    <value>WOZ and MOOF store quarter tracks of 5.25" disks only</value>
+  </data>
+    <data name="Applesauce_cannot_store_track_0" xml:space="preserve">
+    <value>WOZ and MOOF cannot store track {0}</value>
+  </data>
+    <data name="Applesauce_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>WOZ and MOOF cannot store the sector holes of hard-sectored tracks</value>
+  </data>
+    <data name="Applesauce_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>WOZ and MOOF cannot store tracks whose cell time changes</value>
+  </data>
+    <data name="Applesauce_cannot_store_0_tracks" xml:space="preserve">
+    <value>WOZ and MOOF cannot store {0} tracks</value>
+  </data>
+    <data name="Applesauce_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>WOZ and MOOF need the cell time of the track</value>
+  </data>
+    <data name="Applesauce_stores_one_bit_timing_0_ns_differs_from_1_ns" xml:space="preserve">
+    <value>WOZ and MOOF store one bit timing for the whole disk: {0} ns differs from {1} ns</value>
+  </data>
+    <data name="Applesauce_keeps_one_flux_capture_per_track" xml:space="preserve">
+    <value>WOZ and MOOF keep one flux capture per track</value>
+  </data>
+    <data name="Applesauce_needs_a_whole_revolution_between_index_pulses" xml:space="preserve">
+    <value>WOZ and MOOF need a whole revolution between index pulses to store flux</value>
+  </data>
+    <data name="Applesauce_stores_at_most_160_tracks" xml:space="preserve">
+    <value>WOZ and MOOF store at most 160 different tracks</value>
+  </data>
+    <data name="Image_is_too_large_for_Applesauce" xml:space="preserve">
+    <value>Image is too large for WOZ or MOOF</value>
+  </data>
+    <data name="Flux_decoding_is_not_yet_implemented" xml:space="preserve">
+    <value>Flux decoding is not yet implemented.</value>
+  </data>
+    <data name="Dmk_Name" xml:space="preserve">
+    <value>TRS-80 DMK</value>
+  </data>
+    <data name="Dmk_0_tracks_1_sides_2_bytes_per_track_options_3" xml:space="preserve">
+    <value>{0} tracks, {1} sides, {2} bytes per track, options 0x{3:X2}</value>
+  </data>
+    <data name="Dmk_RX02_data_is_not_decoded" xml:space="preserve">
+    <value>The image is of a DEC RX02 disk: its double density data fields are not decoded</value>
+  </data>
+    <data name="Dmk_track_0_head_1_has_an_invalid_table" xml:space="preserve">
+    <value>Track {0} of head {1} has an invalid table of ID address marks</value>
+  </data>
+    <data name="Dmk_is_written_from_a_floppy_layout_only" xml:space="preserve">
+    <value>DMK images are written track by track from the physical layout of a floppy, not sector by sector</value>
+  </data>
+    <data name="Dmk_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>DMK images cannot store track {0}, head {1}, sub-track {2}</value>
+  </data>
+    <data name="Dmk_sector_tag_before_its_sector" xml:space="preserve">
+    <value>A sector tag was written before its sector</value>
+  </data>
+    <data name="Dmk_track_too_long" xml:space="preserve">
+    <value>A track is too long for a DMK image</value>
+  </data>
+    <data name="Dmk_track_0_head_1_has_more_than_64_sectors" xml:space="preserve">
+    <value>Track {0} of head {1} has more than the 64 sectors a DMK track can point to</value>
+  </data>
+    <data name="Dmk_cannot_store_0_sectors" xml:space="preserve">
+    <value>DMK images store FM and MFM sectors only, not {0}</value>
+  </data>
+    <data name="FdsStick_Name" xml:space="preserve">
+    <value>FDSStick raw</value>
+  </data>
+    <data name="FdsStick_side_0_holds_no_block_that_checks" xml:space="preserve">
+    <value>Side {0} holds no block that checks</value>
+  </data>
+    <data name="FdsStick_side_0_1_intervals_2_ps_per_tick" xml:space="preserve">
+    <value>Side {0}: {1} intervals, {2} ps per tick</value>
+  </data>
+    <data name="FdsStickBin_Name" xml:space="preserve">
+    <value>FDSStick binary</value>
+  </data>
+    <data name="FdsStickBin_side_0_1_blocks_2_check" xml:space="preserve">
+    <value>Side {0}: {1} blocks, {2} of them check</value>
+  </data>
+    <data name="Fds_Name" xml:space="preserve">
+    <value>Famicom Disk System</value>
+  </data>
+    <data name="Fds_option_header" xml:space="preserve">
+    <value>Write the 16-byte fwNES header before the sides</value>
+  </data>
+    <data name="Fds_side_0_has_1_blocks" xml:space="preserve">
+    <value>Side {0} has {1} blocks</value>
+  </data>
+    <data name="Fds_invalid_value_for_header_option" xml:space="preserve">
+    <value>Invalid value for the header option, it must be true or false</value>
+  </data>
+    <data name="Fds_is_written_from_a_floppy_layout_only" xml:space="preserve">
+    <value>Famicom Disk System images are written side by side from the blocks of a floppy layout, not sector by sector</value>
+  </data>
+    <data name="Fds_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>Famicom Disk System images cannot store track {0}, head {1}, sub-track {2}</value>
+  </data>
+    <data name="Fds_side_0_does_not_fit" xml:space="preserve">
+    <value>The blocks of side {0} do not fit in the 65500 bytes of a side</value>
+  </data>
+    <data name="PSI_Name" xml:space="preserve">
+    <value>PCE Sector Image (PSI)</value>
+  </data>
+    <data name="PFDC_Name" xml:space="preserve">
+    <value>PCE Floppy Disk Container (PFDC)</value>
+  </data>
+    <data name="PRI_Name" xml:space="preserve">
+    <value>PCE Raw Image (PRI)</value>
+  </data>
+    <data name="PBIT_Name" xml:space="preserve">
+    <value>PCE Bit Image (PBIT)</value>
+  </data>
+    <data name="PFI_Name" xml:space="preserve">
+    <value>PCE Flux Image (PFI)</value>
+  </data>
+    <data name="PCE_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>PCE images cannot store the sector holes of hard-sectored tracks</value>
+  </data>
+    <data name="PCE_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>PCE images need the cell time of the track</value>
+  </data>
+    <data name="PBIT_cannot_store_tracks_whose_cell_time_changes" xml:space="preserve">
+    <value>PBIT images cannot store tracks whose cell time changes</value>
+  </data>
+    <data name="PFI_holds_one_capture_per_track_0_head_1" xml:space="preserve">
+    <value>PFI images hold only one capture per track, track {0}, head {1} already has one</value>
+  </data>
+    <data name="PFI_capture_of_track_0_head_1_is_too_long" xml:space="preserve">
+    <value>The capture of track {0}, head {1} is too long for a PFI image</value>
+  </data>
+    <data name="Sector_data_is_outside_the_track_data" xml:space="preserve">
+    <value>Sector data is outside the track's data</value>
+  </data>
+    <data name="Sector_slot_is_past_the_end_of_the_track" xml:space="preserve">
+    <value>The sector's position is past the end of the track</value>
+  </data>
+    <data name="PCE_cannot_store_0_sectors" xml:space="preserve">
+    <value>PCE images cannot store {0} sectors</value>
+  </data>
+    <data name="PCE_needs_the_geometry_to_lay_out_the_sectors" xml:space="preserve">
+    <value>PCE images need the disk's geometry to lay out its sectors</value>
+  </data>
+    <data name="PCE_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>PCE images cannot store track {0}, head {1}, sub-track {2}</value>
+  </data>
+    <data name="KryoFlux_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>The resolution of the flux cannot be zero</value>
+  </data>
+    <data name="KryoFlux_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>KryoFlux streams hold tracks 0 to 99 of heads 0 and 1, without sub-tracks: track {0}, head {1}, sub-track {2} cannot be stored</value>
+  </data>
+    <data name="KryoFlux_could_not_write_0_1" xml:space="preserve">
+    <value>Could not write {0}: {1}</value>
+  </data>
+    <data name="HFE_version_option" xml:space="preserve">
+    <value>HFE version to write: 1, 2 or 3; 0 writes version 1 unless the tracks need version 3 (weak bits, sector holes, cell times that change, tracks of other bit rates)</value>
+  </data>
+    <data name="HFE_version_must_be_0_1_2_or_3" xml:space="preserve">
+    <value>The HFE version must be 0, 1, 2 or 3</value>
+  </data>
+    <data name="HFE_track_0_head_1_needs_2_bytes_in_version_3_but_stores_at_most_3" xml:space="preserve">
+    <value>Track {0} head {1} needs {2} bytes in HFE version 3, which stores at most {3} bytes per side, as versions 1 and 2 do</value>
+  </data>
+    <data name="HFE_needs_version_3_for_track_0_head_1_but_others_do_not_fit_it" xml:space="preserve">
+    <value>Track {0} head {1} needs HFE version 3, but tracks written before do not fit in it</value>
+  </data>
+  <data name="IPF_Name" xml:space="preserve">
+    <value>SPS Interchangeable Preservation Format (IPF)</value>
+  </data>
+  <data name="IPF_release_0_revision_1" xml:space="preserve">
+    <value>SPS release {0}, revision {1}</value>
+  </data>
+  <data name="CTRaw_Name" xml:space="preserve">
+    <value>SPS CT Raw</value>
+  </data>
+  <data name="MFI_Name" xml:space="preserve">
+    <value>MAME floppy image (MFI)</value>
+  </data>
+  <data name="MFI_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI cannot store track {0} head {1} sub-track {2}: it has at most 84 tracks, two heads and quarter tracks</value>
+  </data>
+  <data name="MFI_stores_one_turn_per_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI stores one turn per track; another capture of track {0} head {1} sub-track {2} is not kept</value>
+  </data>
+  <data name="MFI_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>The resolution of the flux cannot be zero</value>
+  </data>
+  <data name="MFI_needs_a_whole_turn_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>MFI needs a whole turn between index pulses; the capture of track {0} head {1} sub-track {2} has none</value>
+  </data>
+  <data name="D86F_Name" xml:space="preserve">
+    <value>86Box floppy image (86F)</value>
+  </data>
+  <data name="D86F_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>86F cannot store track {0} head {1} sub-track {2}: it has whole tracks of two heads only, at most 256 of a 96 tpi drive</value>
+  </data>
+  <data name="D86F_cannot_store_the_sector_holes_of_hard_sectored_tracks" xml:space="preserve">
+    <value>86F cannot store the sector holes of hard-sectored tracks</value>
+  </data>
+  <data name="D86F_track_0_head_1_has_2_cells_but_stores_at_most_3" xml:space="preserve">
+    <value>Track {0} head {1} has {2} cells, but 86F stores at most {3}</value>
+  </data>
+  <data name="D86F_needs_the_cell_time_of_the_track" xml:space="preserve">
+    <value>86F needs the cell time of the track</value>
+  </data>
+    <data name="HxCStream_flux_resolution_cannot_be_zero" xml:space="preserve">
+    <value>The resolution of the flux cannot be zero</value>
+  </data>
+    <data name="HxCStream_cannot_store_track_0_head_1_sub_track_2" xml:space="preserve">
+    <value>HxC streams hold tracks 0 to 999 of heads 0 and 1, without sub-tracks: track {0}, head {1}, sub-track {2} cannot be stored</value>
+  </data>
+    <data name="HxCStream_could_not_compress_the_flux" xml:space="preserve">
+    <value>Could not compress the flux with LZ4</value>
+  </data>
+    <data name="HxCStream_could_not_write_0_1" xml:space="preserve">
+    <value>Could not write {0}: {1}</value>
+  </data>
+    <data name="EzDisKlonePlus_Name" xml:space="preserve">
+    <value>EZ-DisKlone Plus floppy disk file</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_goes_beyond_end_of_file" xml:space="preserve">
+    <value>EZ-DisKlone Plus track {0} goes beyond the end of the file.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_storage_1_length_2_crc_3" xml:space="preserve">
+    <value>Track {0}: storage {1}, {2} bytes, CRC 0x{3:X4}</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_fails_its_CRC" xml:space="preserve">
+    <value>EZ-DisKlone Plus track {0} fails its CRC.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_is_not_a_whole_track" xml:space="preserve">
+    <value>EZ-DisKlone Plus track {0} is not a whole track.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_decompresses_to_1_bytes" xml:space="preserve">
+    <value>EZ-DisKlone Plus track {0} decompresses to {1} bytes, only the first ones that make the track are kept.</value>
+  </data>
+    <data name="EzDisKlonePlus_track_0_has_unknown_storage_1" xml:space="preserve">
+    <value>EZ-DisKlone Plus track {0} is stored in an unknown way ({1}).</value>
+  </data>
+    <data name="EzDisKlonePlus_0_bytes_after_last_track" xml:space="preserve">
+    <value>{0} bytes after the last track of the EZ-DisKlone Plus image are ignored.</value>
+  </data>
+    <data name="EzDisKlonePlus_image_contains_a_disk_of_type_0" xml:space="preserve">
+    <value>EZ-DisKlone Plus image contains a disk of type {0}</value>
   </data>
 </root>

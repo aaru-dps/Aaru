@@ -3,6 +3,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:windows="clr-namespace:Aaru.Tui.ViewModels.Windows"
+             xmlns:controls="clr-namespace:Aaru.Tui.Controls"
+             xmlns:models="clr-namespace:Aaru.Tui.Models"
              xmlns:brushes="https://github.com/jinek/consolonia"
              xmlns:localization="clr-namespace:Aaru.Tui.Localization"
              xmlns:mvvm="http://prismlibrary.com/"
@@ -63,6 +65,84 @@
                                 </TreeDataTemplate>
                             </TreeView.ItemTemplate>
                         </TreeView>
+                    </Border>
+                    <Border BorderThickness="1"
+                            Grid.Column="1"
+                            IsVisible="{Binding IsDiscViewVisible, Mode=OneWay}"
+                            Background="{DynamicResource CyberBackgroundPrimaryBrush}">
+                        <Border.BorderBrush>
+                            <brushes:LineBrush LineStyle="DoubleLine"
+                                               Brush="Magenta" />
+                        </Border.BorderBrush>
+                        <ScrollViewer>
+                            <StackPanel HorizontalAlignment="Stretch">
+                                <TextBlock Text="{x:Static localization:Resources.DiscView_Text}"
+                                           Foreground="{DynamicResource CyberNeonMagentaBrush}"
+                                           HorizontalAlignment="Center"
+                                           FontWeight="Bold" />
+                                <ItemsControl ItemsSource="{Binding DiscSides, Mode=OneWay}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Rows="1" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="models:DiscSideModel">
+                                            <StackPanel Margin="1,0">
+                                                <controls:DiscViewControl Side="{Binding Side, Mode=OneWay}"
+                                                                          View="{Binding View, Mode=OneWay}"
+                                                                          HorizontalAlignment="Center" />
+                                                <TextBlock Text="{Binding Caption, Mode=OneWay}"
+                                                           Foreground="{DynamicResource CyberNeonCyanBrush}"
+                                                           TextAlignment="Center"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            IsVisible="{Binding HasDiscScale, Mode=OneWay}">
+                                    <TextBlock Text="{Binding DiscScaleLow, Mode=OneWay}"
+                                               Foreground="{DynamicResource CyberNeonCyanBrush}" />
+                                    <ItemsControl ItemsSource="{Binding DiscScale, Mode=OneWay}"
+                                                  Margin="1,0">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="IBrush">
+                                                <TextBlock Text="█"
+                                                           Foreground="{Binding Mode=OneWay}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="{Binding DiscScaleHigh, Mode=OneWay}"
+                                               Foreground="{DynamicResource CyberNeonCyanBrush}" />
+                                </StackPanel>
+                                <ItemsControl ItemsSource="{Binding DiscLegend, Mode=OneWay}"
+                                              HorizontalAlignment="Center">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="models:DiscLegendModel">
+                                            <StackPanel Orientation="Horizontal"
+                                                        Margin="0,0,2,0">
+                                                <TextBlock Text="██ "
+                                                           Foreground="{Binding Brush, Mode=OneWay}" />
+                                                <TextBlock Text="{Binding Name, Mode=OneWay}"
+                                                           Foreground="{DynamicResource CyberNeonCyanBrush}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </ScrollViewer>
                     </Border>
                     <Border BorderThickness="1"
                             Grid.Column="1"

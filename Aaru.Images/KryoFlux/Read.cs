@@ -1,4 +1,4 @@
-// /***************************************************************************
+﻿// /***************************************************************************
 // Aaru Data Preservation Suite
 // ----------------------------------------------------------------------------
 //
@@ -35,10 +35,12 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
+using Aaru.CommonTypes.AaruMetadata;
+using Directory = System.IO.Directory;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
 using Aaru.CommonTypes.Structs;
-using Aaru.Filters;
 using Aaru.Helpers;
 using Aaru.Logging;
 using Aaru.CommonTypes;
@@ -67,92 +69,117 @@ public sealed partial class KryoFlux
 
         OobBlock footer = Marshal.ByteArrayToStructureLittleEndian<OobBlock>(hdr);
 
-        if(header.blockId   != BlockIds.Oob    ||
-           header.blockType != OobTypes.KFInfo ||
-           footer.blockId   != BlockIds.Oob    ||
-           footer.blockType != OobTypes.EOF    ||
-           footer.length    != 0x0D0D)
-            return ErrorNumber.InvalidArgument;
+        if(!IsStream(header, footer)) return ErrorNumber.InvalidArgument;
 
-        // TODO: This is supposing NoFilter, shouldn't
-        tracks         = new SortedDictionary<byte, IFilter>();
+        _tracks        = new SortedDictionary<byte, IFilter>();
         _trackCaptures = [];
-        byte step    = 1;
-        byte heads   = 2;
-        var  topHead = false;
+        _kfInfo        = [];
+        _damaged       = [];
 
-        string basename = Path.Combine(imageFilter.ParentFolder, imageFilter.Filename[..^8]);
+        // Every track file of the set: the name ends in two digits of the track the head was on and one of the head.
+        // Which tracks were dumped (every one, or every other one of a 40-track disk in an 80-track drive) is what the
+        // files say, not a guess. A set may be compressed file by file: each goes through the filter it needs. Further
+        // captures of a track, as Aaru writes the reads of a dump read again, have their number after the head.
+        string prefix = imageFilter.Filename[..^8];
+        string folder = Directory.Exists(Path.Combine(imageFilter.ParentFolder, prefix))
+                            ? Path.Combine(imageFilter.ParentFolder, prefix)
+                            : imageFilter.ParentFolder;
 
-        for(byte t = 0; t < 166; t += step)
+        Regex name = new($"^{(folder == imageFilter.ParentFolder ? Regex.Escape(prefix) : "")}" +
+                         "(?<track>\\d{2})\\.(?<head>[01])(\\.(?<capture>[1-9]\\d{0,5}))?\\.raw" +
+                         "(\\.(gz|lz|xz|bz2|zst|zstd))?$",
+                         RegexOptions.IgnoreCase);
+
+        List<(int track, int head, int capture, string path)> files = [];
+
+        foreach(string file in Directory.EnumerateFiles(folder))
         {
-            int cylinder = t / heads;
-            int head     = topHead ? 1 : t % heads;
+            Match match = name.Match(Path.GetFileName(file));
 
-            string trackfile = Directory.Exists(basename)
-                                   ? Path.Combine(basename, $"{cylinder:D2}.{head:D1}.raw")
-                                   : $"{basename}{cylinder:D2}.{head:D1}.raw";
+            if(!match.Success) continue;
 
-            if(!File.Exists(trackfile))
-            {
-                switch(cylinder)
-                {
-                    case 0 when head == 0:
-                        AaruLogging.Debug(MODULE_NAME,
-                                          Localization.Cannot_find_cyl_0_hd_0_supposing_only_top_head_was_dumped);
+            int track   = int.Parse(match.Groups["track"].Value);
+            int head    = int.Parse(match.Groups["head"].Value);
+            int capture = match.Groups["capture"].Success ? int.Parse(match.Groups["capture"].Value) : 0;
 
-                        topHead = true;
-                        heads   = 1;
+            // The same track, compressed and not: the first found is taken
+            if(files.Any(f => f.track == track && f.head == head && f.capture == capture)) continue;
 
-                        continue;
-                    case 0:
-                        AaruLogging.Debug(MODULE_NAME,
-                                          Localization.Cannot_find_cyl_0_hd_1_supposing_only_bottom_head_was_dumped);
+            files.Add((track, head, capture, file));
+        }
 
-                        heads = 1;
+        files.Sort(static (x, y) => x.track != y.track ? x.track.CompareTo(y.track) :
+                                    x.head  != y.head  ? x.head.CompareTo(y.head) : x.capture.CompareTo(y.capture));
 
-                        continue;
-                    case 1:
-                        AaruLogging.Debug(MODULE_NAME, Localization.Cannot_find_cyl_1_supposing_double_stepping);
+        // Further captures are read only with the first one of their track
+        files.RemoveAll(f => f.capture > 0 &&
+                             !files.Any(g => g.track == f.track && g.head == f.head && g.capture == 0));
 
-                        step = 2;
+        _imageInfo.CreationTime         = DateTime.MaxValue;
+        _imageInfo.LastModificationTime = DateTime.MinValue;
 
-                        continue;
-                }
+        foreach((int track, int head, int capture, string path) in files)
+        {
+            // Through the filter its compression needs
+            IFilter trackFilter = PluginRegister.Singleton.GetFilter(path);
 
-                AaruLogging.Debug(MODULE_NAME, Localization.Arrived_end_of_disk_at_cylinder_0, cylinder);
+            if(trackFilter is null) return ErrorNumber.InvalidArgument;
 
-                break;
-            }
-
-            var         trackFilter = new ZZZNoFilter();
-            ErrorNumber errno       = trackFilter.Open(trackfile);
-
-            if(errno != ErrorNumber.NoError) return errno;
-
-            _imageInfo.CreationTime         = DateTime.MaxValue;
-            _imageInfo.LastModificationTime = DateTime.MinValue;
-
-            ErrorNumber processError = ProcessTrackFile(trackfile, (uint)head, (ushort)cylinder, trackFilter);
+            ErrorNumber processError = ProcessTrackFile(path, (uint)head, (ushort)track, (uint)capture, trackFilter);
 
             if(processError != ErrorNumber.NoError) return processError;
 
-            tracks.Add(t, trackFilter);
+            if(capture == 0) _tracks[(byte)(track * 2 + head)] = trackFilter;
         }
 
-        _imageInfo.Heads     = heads;
-        _imageInfo.Cylinders = (uint)(tracks.Count / heads);
+        if(files.Count == 0) return ErrorNumber.InvalidArgument;
 
-        // TODO: Find a way to determine the media type from the track data.
-        _imageInfo.MediaType = MediaType.DOS_35_HD;
+        // The captures of each track are numbered from 0 in the order of their files
+        foreach(IGrouping<(uint head, ushort track), TrackCapture> group in
+                _trackCaptures.GroupBy(static c => (c.head, c.track)))
+        {
+            uint number = 0;
+
+            foreach(TrackCapture capture in group.OrderBy(static c => c.capture)) capture.capture = number++;
+        }
+
+        StreamFiles = files.Select(static f => f.path).ToList();
+
+        SetName = folder == imageFilter.ParentFolder
+                      ? prefix + "*.raw"
+                      : Path.Combine(Path.GetFileName(folder), "*.raw");
+
+        // The tracks of the medium: every position dumped, but for a 40-track disk read in an 80-track drive, where
+        // only every other one is
+        int[] positions = files.Select(static f => f.track).Distinct().Order().ToArray();
+        bool  doubled   = positions.Length > 1 && positions.All(static t => t % 2 == 0);
+
+        _imageInfo.Heads             = (uint)files.Max(static f => f.head) + 1;
+        _imageInfo.MetadataMediaType = MetadataMediaType.BlockMedia;
+
+        SetGeometry(positions, doubled);
+
+        SetMetadata();
+
+        // The device read every track it captured
+        if(DumpHardware is { Count: > 0 } && GetAllFluxCaptures(out List<FluxCapture> captures) == ErrorNumber.NoError)
+        {
+            List<TrackExtent> read = TrackExtent.FromTracks(captures.Select(static c => (c.Head, c.Track, c.SubTrack)));
+
+            foreach(DumpHardware hardware in DumpHardware) hardware.Tracks = read;
+        }
 
         return ErrorNumber.NoError;
     }
 
-    ErrorNumber ProcessTrackFile(string trackfile, uint head, ushort track, IFilter trackFilter)
+    ErrorNumber ProcessTrackFile(string trackfile, uint head, ushort track, uint capture, IFilter trackFilter)
     {
-        if(!File.Exists(trackfile)) return ErrorNumber.NoSuchFile;
-
-        AaruLogging.Debug(MODULE_NAME, "Processing track file: {0} (head {1}, track {2})", trackfile, head, track);
+        AaruLogging.Debug(MODULE_NAME,
+                          "Processing track file: {0} (head {1}, track {2}, capture {3})",
+                          trackfile,
+                          head,
+                          track,
+                          capture);
 
         Stream trackStream = trackFilter.GetDataForkStream();
         trackStream.Seek(0, SeekOrigin.Begin);
@@ -162,18 +189,20 @@ public sealed partial class KryoFlux
 
         int fileSize = fileData.Length;
 
-        uint[] cellValues          = new uint[fileSize];
-        uint[] cellStreamPositions = new uint[fileSize];
+        List<uint> fluxPulses = [];
+
+        // Stream position of the byte after each flux transition, to place the index pulses among them
+        List<uint> fluxEnds = [];
 
         uint cellAccumulator = 0;
         int  streamOfs       = 0;
         uint streamPos       = 0;
-        int  cellPos         = 0;
 
-        // Sample Frequency
         double sck = SCK;
+        double ick = ICK;
 
-        List<(uint streamPosition, uint timer, uint sysTime)> indexEvents = [];
+        List<(uint streamPosition, uint sampleCounter, uint indexCounter)> indexEvents = [];
+        List<string>                                                       problems    = [];
 
         int oobHeaderSize = Marshal.SizeOf<OobBlock>();
 
@@ -205,140 +234,108 @@ public sealed partial class KryoFlux
                         byte[] kfinfo = new byte[oobBlk.length];
                         Array.Copy(fileData, oobDataStart, kfinfo, 0, oobBlk.length);
 
-                        string   kfinfoStr = StringHandlers.CToString(kfinfo);
-                        string[] lines     = kfinfoStr.Split([','], StringSplitOptions.RemoveEmptyEntries);
-
-                        DateTime blockDate = DateTime.Now;
-                        DateTime blockTime = DateTime.Now;
-                        bool     foundDate = false;
-
-                        foreach(string[] kvp in lines.Select(static line => line.Split('='))
-                                                     .Where(static kvp => kvp.Length == 2))
+                        foreach(string[] kvp in StringHandlers.CToString(kfinfo)
+                                                              .Split([','], StringSplitOptions.RemoveEmptyEntries)
+                                                              .Select(static line => line.Split('='))
+                                                              .Where(static kvp => kvp.Length == 2))
                         {
-                            kvp[0] = kvp[0].Trim();
-                            kvp[1] = kvp[1].Trim();
-                            AaruLogging.Debug(MODULE_NAME, "\"{0}\" = \"{1}\"", kvp[0], kvp[1]);
+                            string key   = kvp[0].Trim();
+                            string value = kvp[1].Trim();
 
-                            switch(kvp[0])
+                            AaruLogging.Debug(MODULE_NAME, "\"{0}\" = \"{1}\"", key, value);
+
+                            // The first file's are the set's; a time changes from file to file
+                            if(key is HOST_DATE or HOST_TIME)
+                                _kfInfo[$"{key}#{track}.{head}"] = value;
+                            else
+                                _kfInfo.TryAdd(key, value);
+
+                            switch(key)
                             {
-                                case HOST_DATE:
-                                    if(DateTime.TryParseExact(kvp[1],
-                                                              "yyyy.MM.dd",
-                                                              CultureInfo.InvariantCulture,
-                                                              DateTimeStyles.AssumeLocal,
-                                                              out blockDate))
-                                        foundDate = true;
-
-                                    break;
-                                case HOST_TIME:
-                                    DateTime.TryParseExact(kvp[1],
-                                                           "HH:mm:ss",
-                                                           CultureInfo.InvariantCulture,
-                                                           DateTimeStyles.AssumeLocal,
-                                                           out blockTime);
-
-                                    break;
-                                case KF_NAME:
-                                    _imageInfo.Application = kvp[1];
-
-                                    break;
-                                case KF_VERSION:
-                                    _imageInfo.ApplicationVersion = kvp[1];
-
-                                    break;
                                 case KF_SCK:
-                                    if(double.TryParse(kvp[1],
-                                                       NumberStyles.Float,
-                                                       CultureInfo.InvariantCulture,
+                                    if(double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture,
                                                        out double parsedSck))
                                         sck = parsedSck;
 
                                     break;
                                 case KF_ICK:
-                                    // Parse KF_ICK for validation purposes; parsed value is not currently used.
-                                    // We use sample frequency space instead.
-                                    _ = double.TryParse(kvp[1],
-                                                        NumberStyles.Float,
-                                                        CultureInfo.InvariantCulture,
-                                                        out _);
+                                    if(double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture,
+                                                       out double parsedIck))
+                                        ick = parsedIck;
 
                                     break;
                             }
-                        }
-
-                        if(foundDate)
-                        {
-                            DateTime blockTimestamp = new DateTime(blockDate.Year,
-                                                                   blockDate.Month,
-                                                                   blockDate.Day,
-                                                                   blockTime.Hour,
-                                                                   blockTime.Minute,
-                                                                   blockTime.Second);
-
-                            AaruLogging.Debug(MODULE_NAME, Localization.Found_timestamp_0, blockTimestamp);
-
-                            if(blockTimestamp < Info.CreationTime) _imageInfo.CreationTime = blockTimestamp;
-
-                            if(blockTimestamp > Info.LastModificationTime)
-                                _imageInfo.LastModificationTime = blockTimestamp;
                         }
 
                         break;
                     }
                     case OobTypes.StreamInfo:
                     {
-                        if(oobDataStart + Marshal.SizeOf<OobStreamRead>() <= fileSize)
+                        if(oobDataStart + Marshal.SizeOf<OobStreamRead>() > fileSize) break;
+
+                        byte[] streamReadBytes = new byte[Marshal.SizeOf<OobStreamRead>()];
+                        Array.Copy(fileData, oobDataStart, streamReadBytes, 0, Marshal.SizeOf<OobStreamRead>());
+
+                        OobStreamRead oobStreamRead =
+                            Marshal.ByteArrayToStructureLittleEndian<OobStreamRead>(streamReadBytes);
+
+                        // Where the device says the stream is, against the stream bytes actually read
+                        if(oobStreamRead.streamPosition != streamPos)
                         {
-                            byte[] streamReadBytes = new byte[Marshal.SizeOf<OobStreamRead>()];
-
-                            Array.Copy(fileData, oobDataStart, streamReadBytes, 0, Marshal.SizeOf<OobStreamRead>());
-
-                            OobStreamRead oobStreamRead =
-                                Marshal.ByteArrayToStructureLittleEndian<OobStreamRead>(streamReadBytes);
-
-                            AaruLogging.Debug(MODULE_NAME,
-                                              "Stream Read at position {0}, elapsed time {1} ms",
-                                              oobStreamRead.streamPosition,
-                                              oobStreamRead.trTime);
+                            problems.Add(string.Format(Localization.KryoFlux_stream_says_byte_0_but_1_were_read,
+                                                       oobStreamRead.streamPosition,
+                                                       streamPos));
                         }
 
                         break;
                     }
                     case OobTypes.Index:
                     {
-                        if(oobDataStart + Marshal.SizeOf<OobIndex>() <= fileSize)
-                        {
-                            byte[] indexBytes = new byte[Marshal.SizeOf<OobIndex>()];
-                            Array.Copy(fileData, oobDataStart, indexBytes, 0, Marshal.SizeOf<OobIndex>());
+                        if(oobDataStart + Marshal.SizeOf<OobIndex>() > fileSize) break;
 
-                            OobIndex oobIndex = Marshal.ByteArrayToStructureLittleEndian<OobIndex>(indexBytes);
+                        byte[] indexBytes = new byte[Marshal.SizeOf<OobIndex>()];
+                        Array.Copy(fileData, oobDataStart, indexBytes, 0, Marshal.SizeOf<OobIndex>());
 
-                            AaruLogging.Debug(MODULE_NAME,
-                                              "Index signal at stream position {0}, timer {1}, sysTime {2}",
-                                              oobIndex.streamPosition,
-                                              oobIndex.timer,
-                                              oobIndex.sysTime);
+                        OobIndex oobIndex = Marshal.ByteArrayToStructureLittleEndian<OobIndex>(indexBytes);
 
-                            indexEvents.Add((oobIndex.streamPosition, oobIndex.timer, oobIndex.sysTime));
-                        }
+                        indexEvents.Add((oobIndex.streamPosition, oobIndex.timer, oobIndex.sysTime));
 
                         break;
                     }
                     case OobTypes.StreamEnd:
                     {
-                        if(oobDataStart + Marshal.SizeOf<OobStreamEnd>() <= fileSize)
+                        if(oobDataStart + Marshal.SizeOf<OobStreamEnd>() > fileSize) break;
+
+                        byte[] streamEndBytes = new byte[Marshal.SizeOf<OobStreamEnd>()];
+                        Array.Copy(fileData, oobDataStart, streamEndBytes, 0, Marshal.SizeOf<OobStreamEnd>());
+
+                        OobStreamEnd oobStreamEnd =
+                            Marshal.ByteArrayToStructureLittleEndian<OobStreamEnd>(streamEndBytes);
+
+                        if(oobStreamEnd.streamPosition != streamPos)
                         {
-                            byte[] streamEndBytes = new byte[Marshal.SizeOf<OobStreamEnd>()];
+                            problems.Add(string.Format(Localization.KryoFlux_stream_says_byte_0_but_1_were_read,
+                                                       oobStreamEnd.streamPosition,
+                                                       streamPos));
+                        }
 
-                            Array.Copy(fileData, oobDataStart, streamEndBytes, 0, Marshal.SizeOf<OobStreamEnd>());
+                        switch(oobStreamEnd.result)
+                        {
+                            case STREAM_END_OK:
+                                break;
+                            case STREAM_END_BUFFERING:
+                                problems.Add(Localization.KryoFlux_device_could_not_send_flux_fast_enough);
 
-                            OobStreamEnd oobStreamEnd =
-                                Marshal.ByteArrayToStructureLittleEndian<OobStreamEnd>(streamEndBytes);
+                                break;
+                            case STREAM_END_NO_INDEX:
+                                problems.Add(Localization.KryoFlux_device_found_no_index);
 
-                            AaruLogging.Debug(MODULE_NAME,
-                                              "Stream End at position {0}, result {1}",
-                                              oobStreamEnd.streamPosition,
-                                              oobStreamEnd.result);
+                                break;
+                            default:
+                                problems.Add(string.Format(Localization.KryoFlux_stream_ended_with_error_0,
+                                                           oobStreamEnd.result));
+
+                                break;
                         }
 
                         break;
@@ -376,7 +373,7 @@ public sealed partial class KryoFlux
                     if(streamOfs + 2 >= fileSize) return ErrorNumber.InvalidArgument;
 
                     curOpLen        =  3;
-                    cellAccumulator += (uint)((fileData[streamOfs + 1] << 8) | fileData[streamOfs + 2]);
+                    cellAccumulator += (uint)(fileData[streamOfs + 1] << 8 | fileData[streamOfs + 2]);
                     newCell         =  true;
 
                     break;
@@ -392,7 +389,7 @@ public sealed partial class KryoFlux
                         if(streamOfs + 1 >= fileSize) return ErrorNumber.InvalidArgument;
 
                         curOpLen        =  2;
-                        cellAccumulator += ((uint)curOp << 8) | fileData[streamOfs + 1];
+                        cellAccumulator += (uint)curOp << 8 | fileData[streamOfs + 1];
                         newCell         =  true;
                     }
                     else
@@ -403,81 +400,76 @@ public sealed partial class KryoFlux
 
             if(fileSize - streamOfs < curOpLen) return ErrorNumber.InvalidArgument;
 
-            if(newCell)
-            {
-                cellValues[cellPos]          = cellAccumulator;
-                cellStreamPositions[cellPos] = streamPos;
-                cellPos++;
-                cellAccumulator = 0;
-            }
-
             streamPos += (uint)curOpLen;
             streamOfs += curOpLen;
+
+            if(!newCell) continue;
+
+            fluxPulses.Add(cellAccumulator);
+            fluxEnds.Add(streamPos);
+            cellAccumulator = 0;
         }
 
-        // Store final partial cell for index resolution boundary
-        if(cellPos < cellValues.Length)
+        // Each index pulse falls during the first flux transition whose bytes end past its stream position: it is the
+        // time of the transition before that one, plus the samples the device counted since it
+        ulong[] indexTicks = new ulong[indexEvents.Count];
+        ulong   elapsed    = 0;
+        int     flux       = 0;
+
+        for(int k = 0; k < indexEvents.Count; k++)
         {
-            cellValues[cellPos]          = cellAccumulator;
-            cellStreamPositions[cellPos] = streamPos;
+            while(flux < fluxPulses.Count && fluxEnds[flux] <= indexEvents[k].streamPosition)
+                elapsed += fluxPulses[flux++];
+
+            indexTicks[k] = elapsed + indexEvents[k].sampleCounter;
         }
 
-        int totalCells = cellPos;
-
-        // Resolve index stream positions to cell positions
-        List<uint> indexPositions = [];
-
-        if(indexEvents.Count > 0)
+        // The index clock counts the same revolutions: both must agree
+        for(int k = 1; k < indexEvents.Count; k++)
         {
-            int  nextIndex          = 0;
-            uint nextIndexStreamPos = indexEvents[nextIndex].streamPosition;
+            double bySamples = (indexTicks[k] - indexTicks[k - 1]) / sck;
+            double byIndex   = (uint)(indexEvents[k].indexCounter - indexEvents[k - 1].indexCounter) / ick;
 
-            for(int i = 0; i < totalCells; i++)
-            {
-                if(nextIndex >= indexEvents.Count) break;
+            if(bySamples <= 0 || Math.Abs(bySamples - byIndex) / bySamples <= INDEX_CLOCK_TOLERANCE) continue;
 
-                int nextCellPos = i + 1;
-
-                if(nextIndexStreamPos <= cellStreamPositions[nextCellPos])
-                {
-                    if(i == 0 && cellStreamPositions[0] >= nextIndexStreamPos) nextCellPos = 0;
-
-                    indexPositions.Add((uint)nextCellPos);
-
-                    AaruLogging.Debug(MODULE_NAME, "Index {0} resolved to cell position {1}", nextIndex, nextCellPos);
-
-                    nextIndex++;
-
-                    if(nextIndex < indexEvents.Count) nextIndexStreamPos = indexEvents[nextIndex].streamPosition;
-                }
-            }
+            problems.Add(string.Format(Localization.KryoFlux_revolution_0_is_1_ms_by_samples_and_2_ms_by_index_clock,
+                                       k,
+                                       bySamples * 1000,
+                                       byIndex   * 1000));
         }
-
-        // Build flux pulses array
-        uint[] fluxPulses = new uint[totalCells];
-        Array.Copy(cellValues, fluxPulses, totalCells);
 
         ulong resolution = CalculateResolution(sck);
 
         AaruLogging.Debug(MODULE_NAME,
                           "Decoded {0} flux pulses, {1} index signals, resolution {2} ps",
-                          fluxPulses.Length,
-                          indexPositions.Count,
+                          fluxPulses.Count,
+                          indexTicks.Length,
                           resolution);
 
-        TrackCapture capture = new TrackCapture
+        if(problems.Count > 0)
         {
-            head           = head,
-            track          = track,
-            resolution     = resolution,
-            fluxPulses     = fluxPulses,
-            indexPositions = indexPositions.ToArray()
-        };
+            _damaged.Add((head, track, problems));
 
-        _trackCaptures.Add(capture);
+            foreach(string problem in problems)
+                AaruLogging.Error(Localization.KryoFlux_track_0_head_1_2, track, head, problem);
+        }
+
+        _trackCaptures.Add(new TrackCapture
+        {
+            head       = head,
+            track      = track,
+            capture    = capture,
+            resolution = resolution,
+            fluxPulses = fluxPulses.ToArray(),
+            indexTicks = indexTicks
+        });
 
         return ErrorNumber.NoError;
     }
+
+    /// <summary>A capture of a track, <c>null</c> if the set has none</summary>
+    TrackCapture FindCapture(uint head, ushort track, uint captureIndex) =>
+        _trackCaptures?.Find(c => c.head == head && c.track == track && c.capture == captureIndex);
 
 #region IFluxImage Members
 
@@ -491,10 +483,8 @@ public sealed partial class KryoFlux
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // KryoFlux has one file per track/head, which results in exactly one capture
-        bool hasCapture = _trackCaptures.Any(c => c.head == head && c.track == track);
-
-        length = hasCapture ? 1u : 0u;
+        // One file per capture: the first one of each track and head, and those of the track read again
+        length = (uint)_trackCaptures.Count(c => c.head == head && c.track == track);
 
         return ErrorNumber.NoError;
     }
@@ -508,10 +498,7 @@ public sealed partial class KryoFlux
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // KryoFlux has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
@@ -529,10 +516,7 @@ public sealed partial class KryoFlux
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // KryoFlux has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
@@ -550,10 +534,7 @@ public sealed partial class KryoFlux
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // KryoFlux has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
@@ -572,9 +553,6 @@ public sealed partial class KryoFlux
 
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
-
-        // KryoFlux has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
 
         ErrorNumber error =
             ReadFluxResolution(head, track, subTrack, captureIndex, out indexResolution, out dataResolution);
@@ -599,27 +577,18 @@ public sealed partial class KryoFlux
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // KryoFlux has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
-        var  tmpBuffer        = new List<byte>();
-        uint previousPosition = 0;
+        var   tmpBuffer = new List<byte>();
+        ulong previous  = 0;
 
-        foreach(uint indexPos in capture.indexPositions)
+        // From the start of the capture to the first index pulse, then from each to the next
+        foreach(ulong ticks in capture.indexTicks)
         {
-            // Calculate ticks from start to this index position
-            uint ticks = 0;
-
-            for(uint i = previousPosition; i < indexPos && i < capture.fluxPulses.Length; i++)
-                ticks += capture.fluxPulses[i];
-
-            uint deltaTicks = ticks;
-            tmpBuffer.AddRange(UInt32ToFluxRepresentation(deltaTicks));
-            previousPosition = indexPos;
+            tmpBuffer.AddRange(UInt32ToFluxRepresentation((uint)(ticks - previous)));
+            previous = ticks;
         }
 
         buffer = tmpBuffer.ToArray();
@@ -635,18 +604,33 @@ public sealed partial class KryoFlux
         // KryoFlux doesn't support subtracks - only subTrack 0 is valid
         if(subTrack != 0) return ErrorNumber.OutOfRange;
 
-        // KryoFlux has one file per track/head, which results in exactly one capture (captureIndex 0)
-        if(captureIndex != 0) return ErrorNumber.OutOfRange;
-
-        TrackCapture capture = _trackCaptures.Find(c => c.head == head && c.track == track);
+        TrackCapture capture = FindCapture(head, track, captureIndex);
 
         if(capture == null) return ErrorNumber.OutOfRange;
 
-        var tmpBuffer = new List<byte>();
+        // Each pulse is written as a byte of 255 per whole 255 ticks it holds, then a byte with the rest. Sized first
+        // and filled in place: a capture of dozens of revolutions holds millions of pulses, and an array for each is
+        // slow.
+        long length = 0;
 
-        foreach(uint pulse in capture.fluxPulses) tmpBuffer.AddRange(UInt32ToFluxRepresentation(pulse));
+        foreach(uint pulse in capture.fluxPulses) length += pulse / 255 + 1;
 
-        buffer = tmpBuffer.ToArray();
+        buffer = new byte[length];
+
+        long at = 0;
+
+        foreach(uint pulse in capture.fluxPulses)
+        {
+            uint over = pulse / 255;
+
+            if(over > 0)
+            {
+                Array.Fill(buffer, (byte)255, (int)at, (int)over);
+                at += over;
+            }
+
+            buffer[at++] = (byte)(pulse % 255);
+        }
 
         return ErrorNumber.NoError;
     }
@@ -677,31 +661,18 @@ public sealed partial class KryoFlux
 
         if(_trackCaptures is { Count: > 0 })
         {
-            // Group captures by head/track to assign capture indices
-            // Note: KryoFlux doesn't support subtracks, so subTrack is always 0
-            var grouped = _trackCaptures.GroupBy(c => new
-                                         {
-                                             c.head,
-                                             c.track
-                                         })
-                                        .ToList();
-
-            foreach(var group in grouped)
+            // KryoFlux streams have no sub-tracks
+            foreach(TrackCapture trackCapture in _trackCaptures)
             {
-                uint captureIndex = 0;
-
-                foreach(TrackCapture trackCapture in group)
+                captures.Add(new FluxCapture
                 {
-                    captures.Add(new FluxCapture
-                    {
-                        Head            = trackCapture.head,
-                        Track           = trackCapture.track,
-                        SubTrack        = 0, // KryoFlux doesn't support subtracks
-                        CaptureIndex    = captureIndex++,
-                        IndexResolution = trackCapture.resolution,
-                        DataResolution  = trackCapture.resolution
-                    });
-                }
+                    Head            = trackCapture.head,
+                    Track           = trackCapture.track,
+                    SubTrack        = 0,
+                    CaptureIndex    = trackCapture.capture,
+                    IndexResolution = trackCapture.resolution,
+                    DataResolution  = trackCapture.resolution
+                });
             }
         }
 

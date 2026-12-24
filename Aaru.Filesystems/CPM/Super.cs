@@ -84,7 +84,7 @@ public sealed partial class CPM
             // Images missing the last track
             if(physicalSector >= partition.Length) break;
 
-            ErrorNumber errno = _device.ReadSector(partition.Start + physicalSector, false, out byte[] readSector, out _);
+            ErrorNumber errno = ReadLogicalSector(_device, partition, _workingDefinition, p, out byte[] readSector);
 
             if(errno != ErrorNumber.NoError) return errno;
 

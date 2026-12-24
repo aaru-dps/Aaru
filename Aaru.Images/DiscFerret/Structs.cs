@@ -50,4 +50,34 @@ public sealed partial class DiscFerret
     }
 
 #endregion
+
+#region Nested type: Capture
+
+    /// <summary>A block of the image: one capture of a track</summary>
+    sealed class Capture
+    {
+        /// <summary>Which capture of its track it is, in the order they are in the image</summary>
+        public uint CaptureIndex;
+        /// <summary>Cylinder the block says</summary>
+        public ushort Cylinder;
+        /// <summary>Offset of the block's samples in the image</summary>
+        public long DataOffset;
+        /// <summary>Length of the block's samples, in bytes</summary>
+        public uint DataLength;
+        /// <summary>Head the block says</summary>
+        public ushort Head;
+        /// <summary>
+        ///     Times of the index pulses from the start of the capture, in ticks: those stored and those the capture
+        ///     starts and ends at
+        /// </summary>
+        public ulong[] IndexPositions;
+        /// <summary>Times of the index pulses stored in the block, in ticks from the start of the capture</summary>
+        public ulong[] StoredIndexPositions;
+        /// <summary>Sector the block says, only meaningful for hard-sectored disks</summary>
+        public ushort Sector;
+        /// <summary>Length of the capture, in ticks</summary>
+        public ulong Ticks;
+    }
+
+#endregion
 }

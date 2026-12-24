@@ -212,38 +212,48 @@ public sealed partial class CopyQm
         _imageInfo.Cylinders       = _header.totalCylinders;
         _imageInfo.SectorsPerTrack = _header.sectorsPerTrack;
 
+        // The image stores the sectors in ID order; the header says the interleave and skew of the disk
+        _layout = new FloppyLayout();
+
+        _layout.AddLinearImage((ushort)_imageInfo.Cylinders,
+                               (byte)_imageInfo.Heads,
+                               (ushort)_imageInfo.SectorsPerTrack,
+                               1,
+                               _imageInfo.SectorSize,
+                               FloppyEncoding.Mfm,
+                               0,
+                               ReadLinearSector,
+                               _header.interleave,
+                               _header.skew);
+
+        _layout.Complete();
+
         return ErrorNumber.NoError;
     }
 
-    /// <inheritdoc />
-    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus)
+    /// <summary>Reads a sector as the image stores it</summary>
+    /// <param name="sectorAddress">Sector address</param>
+    /// <returns>The sector, <c>null</c> if it is past the data of the image</returns>
+    byte[] ReadLinearSector(ulong sectorAddress)
     {
-        sectorStatus = SectorStatus.Dumped;
+        long offset = (long)sectorAddress * _imageInfo.SectorSize;
 
-        return ReadSectors(sectorAddress, negative, 1, out buffer, out _);
+        if(offset + _imageInfo.SectorSize > _decodedDisk.Length) return null;
+
+        var buffer = new byte[_imageInfo.SectorSize];
+        Array.Copy(_decodedDisk, offset, buffer, 0, _imageInfo.SectorSize);
+
+        return buffer;
     }
+
+    /// <inheritdoc />
+    public ErrorNumber ReadSector(ulong sectorAddress, bool negative, out byte[] buffer, out SectorStatus sectorStatus) =>
+        _layout.ReadSector(sectorAddress, negative, out buffer, out sectorStatus);
 
     /// <inheritdoc />
     public ErrorNumber ReadSectors(ulong              sectorAddress, bool negative, uint length, out byte[] buffer,
-                                   out SectorStatus[] sectorStatus)
-    {
-        buffer       = null;
-        sectorStatus = null;
-
-        if(negative) return ErrorNumber.NotSupported;
-
-        if(sectorAddress > _imageInfo.Sectors - 1) return ErrorNumber.OutOfRange;
-
-        if(sectorAddress + length > _imageInfo.Sectors) return ErrorNumber.OutOfRange;
-
-        buffer       = new byte[length * _imageInfo.SectorSize];
-        sectorStatus = new SectorStatus[length];
-        for(uint i = 0; i < length; i++) sectorStatus[i] = SectorStatus.Dumped;
-
-        Array.Copy(_decodedDisk, (int)sectorAddress * _imageInfo.SectorSize, buffer, 0, length * _imageInfo.SectorSize);
-
-        return ErrorNumber.NoError;
-    }
+                                   out SectorStatus[] sectorStatus) =>
+        _layout.ReadSectors(sectorAddress, negative, length, out buffer, out sectorStatus);
 
 #endregion
 }

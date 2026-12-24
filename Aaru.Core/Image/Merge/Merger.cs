@@ -218,19 +218,28 @@ public sealed partial class Merger
         int fluxCaptures = ConversionLoss.CountFluxCaptures(primaryBase) +
                            ConversionLoss.CountFluxCaptures(secondaryBase);
 
-        bool mergeSectors = primaryImage != null && secondaryImage != null && outputFormat != null;
-        bool mergeFlux    = ConversionLoss.ConvertsFlux(fluxCaptures, outputBase);
+        int bitstreams = ConversionLoss.CountBitstreams(primaryBase) + ConversionLoss.CountBitstreams(secondaryBase);
 
-        // An image with nothing but flux captures cannot become anything else
-        if((ConversionLoss.IsFluxOnly(primaryBase) || ConversionLoss.IsFluxOnly(secondaryBase)) &&
-           outputBase is not IWritableFluxImage)
+        bool mergeSectors    = primaryImage != null && secondaryImage != null && outputFormat != null;
+        bool mergeFlux       = ConversionLoss.ConvertsFlux(fluxCaptures, outputBase);
+        bool mergeBitstreams = ConversionLoss.ConvertsBitstreams(bitstreams, outputBase);
+
+        // An image with nothing but flux captures or bitstreams cannot become anything else
+        foreach(IBaseImage input in new[] { primaryBase, secondaryBase })
         {
-            StoppingErrorMessage?.Invoke(UI.Image_only_has_flux_captures_output_format_cannot_store_them_cannot_merge);
+            if(!ConversionLoss.IsSectorless(input)                                                        ||
+               ConversionLoss.CountFluxCaptures(input) > 0 && outputBase is IWritableFluxImage           ||
+               ConversionLoss.CountBitstreams(input)   > 0 && outputBase is IWritableBitstreamImage)
+                continue;
+
+            StoppingErrorMessage?.Invoke(ConversionLoss.CountBitstreams(input) > 0
+                                             ? UI.Image_has_no_sectors_output_format_cannot_store_its_flux_or_bitstreams_cannot_merge
+                                             : UI.Image_only_has_flux_captures_output_format_cannot_store_them_cannot_merge);
 
             return ErrorNumber.UnsupportedMedia;
         }
 
-        if(!mergeSectors && !mergeFlux)
+        if(!mergeSectors && !mergeFlux && !mergeBitstreams)
         {
             StoppingErrorMessage?.Invoke(UI.Output_format_can_store_nothing_from_images_cannot_merge);
 
@@ -254,11 +263,60 @@ public sealed partial class Merger
                                                fluxCaptures));
         }
 
+        if(bitstreams > 0 && !mergeBitstreams)
+        {
+            if(!force)
+            {
+                StoppingErrorMessage?.Invoke(string.Format(UI.Output_format_cannot_store_bitstreams_0_will_be_lost_not_continuing,
+                                                           bitstreams) +
+                                             Environment.NewLine +
+                                             UI.If_you_dont_care_use_force_option);
+
+                return ErrorNumber.DataWillBeLost;
+            }
+
+            ErrorMessage?.Invoke(string.Format(UI.Output_format_cannot_store_bitstreams_0_will_be_lost_continuing,
+                                               bitstreams));
+        }
+
+        // What the output format cannot store of the bitstreams it keeps
+        if(mergeBitstreams)
+        {
+            List<ConversionLossItem> bitstreamLosses = [];
+
+            foreach(IBaseImage input in new[] { primaryBase, secondaryBase })
+                if(input is IBitstreamImage inputBitstreams)
+                    ConversionLoss.AnalyzeBitstreams(inputBitstreams,
+                                                     (IWritableBitstreamImage)outputBase,
+                                                     bitstreamLosses);
+
+            if(bitstreamLosses.Count > 0)
+            {
+                string lost = string.Join(Environment.NewLine,
+                                          bitstreamLosses.Select(static l => "  - " + l.Description));
+
+                if(!force)
+                {
+                    StoppingErrorMessage?.Invoke(UI.Merging_will_lose_the_following_of_the_bitstreams_not_continuing +
+                                                 Environment.NewLine +
+                                                 lost +
+                                                 Environment.NewLine +
+                                                 UI.If_you_dont_care_use_force_option);
+
+                    return ErrorNumber.DataWillBeLost;
+                }
+
+                ErrorMessage?.Invoke(UI.Merging_will_lose_the_following_of_the_bitstreams_continuing +
+                                     Environment.NewLine +
+                                     lost);
+            }
+        }
+
         if(!mergeSectors && (primaryImage != null || secondaryImage != null))
         {
             ErrorMessage?.Invoke(outputFormat == null
-                                     ? UI.Output_format_cannot_store_sectors_only_flux_captures_will_be_merged
-                                     : UI.Only_one_image_has_sectors_only_flux_captures_will_be_merged);
+                                     ? UI.Output_format_cannot_store_sectors_only_flux_and_bitstreams_will_be_merged
+                                     : UI.Only_one_image_has_sectors_only_flux_and_bitstreams_will_be_merged);
         }
 
         bool                 useLong                      = false;
@@ -271,6 +329,7 @@ public sealed partial class Merger
         uint                 nominalNegativeSectors       = 0;
         uint                 nominalOverflowSectors       = 0;
         List<ulong>          sectorsToCopyFromSecondImage = [];
+        bool                 mergeFloppy                  = false;
 
         if(mergeSectors)
         {
@@ -314,6 +373,13 @@ public sealed partial class Merger
             errno = ValidateTapeImage(primaryTape, secondaryTape, outputTape);
 
             if(errno != ErrorNumber.NoError) return errno;
+
+            // Floppy images are merged track by track when the output can store their physical layout
+            errno = ValidateFloppyLayouts(primaryImage, secondaryImage, outputFormat);
+
+            if(errno != ErrorNumber.NoError) return errno;
+
+            mergeFloppy = MergesFloppyLayout(primaryImage, secondaryImage, outputFormat);
 
             InitProgress?.Invoke();
             PulseProgress?.Invoke(UI.Parsing_sectors_file);
@@ -376,8 +442,9 @@ public sealed partial class Merger
 
             EndProgress?.Invoke();
 
-            // Nothing to merge from the sectors is fine as long as flux captures are merged
-            if(sectorsToCopyFromSecondImage.Count == 0 && !mergeFlux)
+            // Nothing to merge from the sectors is fine as long as flux captures are merged, or floppy tracks, whose
+            // sectors outside the geometry the sector selection does not see
+            if(sectorsToCopyFromSecondImage.Count == 0 && !mergeFlux && !mergeFloppy)
             {
                 StoppingErrorMessage
                   ?.Invoke(UI.No_sectors_to_merge__output_image_will_be_identical_to_primary_image_not_continuing);
@@ -468,8 +535,45 @@ public sealed partial class Merger
 
             UpdateStatus?.Invoke(string.Format(UI.Copying_0_sectors_from_primary_image, primaryImage.Info.Sectors));
 
+            // Tapes have no geometry
+            void SetOutputGeometry()
+            {
+                if(primaryTape != null && outputTape != null && primaryTape.IsTape) return;
+
+                (uint cylinders, uint heads, uint sectors) chs =
+                    geometryValues != null
+                        ? (geometryValues.Value.cylinders, geometryValues.Value.heads, geometryValues.Value.sectors)
+                        : (primaryImage.Info.Cylinders, primaryImage.Info.Heads, primaryImage.Info.SectorsPerTrack);
+
+                UpdateStatus?.Invoke(string.Format(UI.Setting_geometry_to_0_cylinders_1_heads_and_2_sectors_per_track,
+                                                   chs.cylinders,
+                                                   chs.heads,
+                                                   chs.sectors));
+
+                if(!outputFormat.SetGeometry(chs.cylinders, chs.heads, chs.sectors))
+                {
+                    ErrorMessage?.Invoke(string.Format(UI.Error_0_setting_geometry_image_may_be_incorrect_continuing,
+                                                       outputFormat.ErrorMessage));
+                }
+            }
+
             // Perform the actual data conversion from input to output image
-            if(primaryImage is IOpticalMediaImage primaryOptical     &&
+            if(mergeFloppy)
+            {
+                // The geometry is not in the tracks
+                SetOutputGeometry();
+
+                errno = MergeFloppy((IFloppyImage)primaryImage,
+                                    (IFloppyImage)secondaryImage,
+                                    (IWritableFloppyImage)outputFormat,
+                                    useLong,
+                                    sectorsToCopyFromSecondImage.Concat(overrideSectorsList.Where(sector =>
+                                                                            sector >= primaryImage.Info.Sectors))
+                                                                .ToHashSet());
+
+                if(errno != ErrorNumber.NoError) return errno;
+            }
+            else if(primaryImage is IOpticalMediaImage primaryOptical     &&
                secondaryImage is IOpticalMediaImage secondaryOptical &&
                outputFormat is IWritableOpticalImage outputOptical   &&
                primaryOptical.Tracks != null)
@@ -484,26 +588,7 @@ public sealed partial class Merger
             }
             else
             {
-                if(primaryTape == null || outputTape == null || !primaryTape.IsTape)
-                {
-                    (uint cylinders, uint heads, uint sectors) chs =
-                        geometryValues != null
-                            ? (geometryValues.Value.cylinders, geometryValues.Value.heads, geometryValues.Value.sectors)
-                            : (primaryImage.Info.Cylinders, primaryImage.Info.Heads, primaryImage.Info.SectorsPerTrack);
-
-                    UpdateStatus?.Invoke(string.Format(UI
-                                                          .Setting_geometry_to_0_cylinders_1_heads_and_2_sectors_per_track,
-                                                       chs.cylinders,
-                                                       chs.heads,
-                                                       chs.sectors));
-
-                    if(!outputFormat.SetGeometry(chs.cylinders, chs.heads, chs.sectors))
-                    {
-                        ErrorMessage?.Invoke(string.Format(UI
-                                                              .Error_0_setting_geometry_image_may_be_incorrect_continuing,
-                                                           outputFormat.ErrorMessage));
-                    }
-                }
+                SetOutputGeometry();
 
                 errno = CopySectorsPrimary(useLong, primaryTape?.IsTape == true, primaryImage, outputFormat);
 
@@ -568,7 +653,8 @@ public sealed partial class Merger
                 }
             }
 
-            if(nominalNegativeSectors > 0)
+            // Merged floppy tracks hold their sectors outside the geometry and their twins
+            if(nominalNegativeSectors > 0 && !mergeFloppy)
             {
                 errno = CopyNegativeSectorsPrimary(useLong,
                                                    primaryImage,
@@ -582,7 +668,7 @@ public sealed partial class Merger
                     CopyNegativeSectorsSecondary(useLong, secondaryImage, outputFormat, overrideNegativeSectorsList);
             }
 
-            if(nominalOverflowSectors > 0)
+            if(nominalOverflowSectors > 0 && !mergeFloppy)
             {
                 var overrideOverflowSectorsList = overrideSectorsList
                                                  .Where(sector => sector >= primaryImage.Info.Sectors)
@@ -600,7 +686,7 @@ public sealed partial class Merger
                     CopyOverflowSectorsSecondary(useLong, secondaryImage, outputFormat, overrideOverflowSectorsList);
             }
 
-            if(outputFormat is ITwinSectorsImage)
+            if(outputFormat is ITwinSectorsImage && !mergeFloppy)
             {
                 HashSet<ulong> secondarySectors = sectorsToCopyFromSecondImage
                                                  .Where(s => !_skippedSecondarySectors.Contains(s))
@@ -652,6 +738,17 @@ public sealed partial class Merger
             }
 
             errno = MergeFlux(primaryFlux, secondaryFlux, (IWritableFluxImage)outputBase);
+
+            if(errno != ErrorNumber.NoError) return errno;
+        }
+
+        if(mergeBitstreams && !_aborted)
+        {
+            UpdateStatus?.Invoke(UI.Bitstream_merge_primary_first_secondary_fills_missing_tracks);
+
+            errno = MergeBitstreams(primaryBase as IBitstreamImage,
+                                    secondaryBase as IBitstreamImage,
+                                    (IWritableBitstreamImage)outputBase);
 
             if(errno != ErrorNumber.NoError) return errno;
         }

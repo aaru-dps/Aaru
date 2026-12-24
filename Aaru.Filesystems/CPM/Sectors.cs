@@ -37,6 +37,7 @@ using System.Linq;
 using Aaru.CommonTypes;
 using Aaru.CommonTypes.Enums;
 using Aaru.CommonTypes.Interfaces;
+using Aaru.CommonTypes.Structs;
 using Aaru.Decoders.Floppy;
 using Aaru.Logging;
 
@@ -44,6 +45,12 @@ namespace Aaru.Filesystems;
 
 public sealed partial class CPM
 {
+    /// <summary>
+    ///     Most cylinders a floppy can have more or fewer than its definition: imaged without its last ones, or formatted
+    ///     past them
+    /// </summary>
+    const int MAX_CYLINDER_DIFFERENCE = 4;
+
     /// <summary>Gets how many allocation blocks fit after the reserved area of a volume</summary>
     /// <param name="sectors">Sectors in the volume</param>
     /// <param name="reservedSectors">Sectors reserved for the system at the start of the volume</param>
@@ -92,42 +99,186 @@ public sealed partial class CPM
     {
         physicalSector = 0;
 
+        if(!TryGetPhysicalLocation(def, logicalSector, out ushort cylinder, out byte head, out int sectorId))
+            return false;
+
+        Side side  = head == 0 ? def.side1 : def.side2;
+        int  index = sectorId - side.sectorIds.Min();
+
+        if(index < 0 || index >= def.sectorsPerTrack) return false;
+
+        physicalSector = (cylinder * (ulong)Math.Max(def.sides, 1) + head) * (ulong)def.sectorsPerTrack + (ulong)index;
+
+        return true;
+    }
+
+    /// <summary>Converts a CP/M logical sector into the physical track, head and sector ID that hold it</summary>
+    /// <param name="def">Disk definition</param>
+    /// <param name="logicalSector">CP/M logical sector</param>
+    /// <param name="cylinder">Physical cylinder</param>
+    /// <param name="head">Physical head</param>
+    /// <param name="sectorId">Sector ID</param>
+    /// <returns><c>false</c> if the definition uses a side ordering that is not supported</returns>
+    static bool TryGetPhysicalLocation(CpmDefinition def, ulong logicalSector, out ushort cylinder, out byte head,
+                                       out int sectorId)
+    {
+        cylinder = 0;
+        head     = 0;
+        sectorId = 0;
+
         if(def.sectorsPerTrack <= 0 || def.cylinders <= 0) return false;
 
         var   sectorsPerTrack = (ulong)def.sectorsPerTrack;
         ulong track           = logicalSector / sectorsPerTrack;
         var   sector          = (int)(logicalSector % sectorsPerTrack);
-        ulong cylinder;
-        ulong head;
+        ulong physicalCylinder;
+        ulong physicalHead;
 
         if(def.sides <= 1)
         {
-            cylinder = track;
-            head     = 0;
+            physicalCylinder = track;
+            physicalHead     = 0;
         }
         else if(string.Equals(def.order, "SIDES", StringComparison.InvariantCultureIgnoreCase))
         {
-            cylinder = track / 2;
-            head     = track % 2;
+            physicalCylinder = track / 2;
+            physicalHead     = track % 2;
         }
         else if(string.Equals(def.order, "CYLINDERS", StringComparison.InvariantCultureIgnoreCase) ||
                 string.Equals(def.order, "EAGLE",     StringComparison.InvariantCultureIgnoreCase))
         {
-            head     = track / (ulong)def.cylinders;
-            cylinder = track % (ulong)def.cylinders;
+            physicalHead     = track / (ulong)def.cylinders;
+            physicalCylinder = track % (ulong)def.cylinders;
         }
         else
             return false;
 
-        Side side = head == 0 ? def.side1 : def.side2;
+        Side side = physicalHead == 0 ? def.side1 : def.side2;
 
-        if(side?.sectorIds is null || sector >= side.sectorIds.Length) return false;
+        if(side?.sectorIds is null || sector >= side.sectorIds.Length || physicalCylinder > ushort.MaxValue) return false;
 
-        int index = side.sectorIds[sector] - side.sectorIds.Min();
+        cylinder = (ushort)physicalCylinder;
+        head     = (byte)physicalHead;
+        sectorId = side.sectorIds[sector];
 
-        if(index < 0 || index >= def.sectorsPerTrack) return false;
+        return true;
+    }
 
-        physicalSector = (cylinder * (ulong)Math.Max(def.sides, 1) + head) * sectorsPerTrack + (ulong)index;
+    /// <summary>
+    ///     If an image gives the physical tracks and sector IDs of a floppy, as CP/M disks are best read. Images that
+    ///     store their sectors by address have sector IDs made up from their geometry, on tracks in logical order that
+    ///     their mappings cover whole: they say nothing a sector address does not. Apple II disks are read by address
+    ///     too, as their definitions number the sectors the image plugin has already put in order.
+    /// </summary>
+    /// <param name="imagePlugin">Image</param>
+    /// <param name="partition">Partition, the whole disk for floppies</param>
+    /// <returns>The floppy image, or <c>null</c> to read by sector address</returns>
+    static IFloppyImage FloppyLayoutOf(IMediaImage imagePlugin, Partition partition)
+    {
+        if(imagePlugin is not IFloppyImage { FloppyTracks.Count: > 0 } floppy || partition.Start != 0) return null;
+
+        const FloppyTrackFlags generated = FloppyTrackFlags.LogicalOrder | FloppyTrackFlags.Mapped;
+
+        bool physical = floppy.FloppyTracks.Any(static t => t.SectorCount > 0 && (t.Flags & generated) != generated);
+
+        bool apple = floppy.FloppyTracks.Any(static t => t.Encoding is FloppyEncoding.AppleGcr53
+                                                                    or FloppyEncoding.AppleGcr62);
+
+        return physical && !apple ? floppy : null;
+    }
+
+    /// <summary>
+    ///     Reads a CP/M logical sector: from the physical track and sector ID the definition gives it when the image has
+    ///     the floppy's layout, or from the sector address the definition gives it otherwise
+    /// </summary>
+    /// <param name="imagePlugin">Image</param>
+    /// <param name="partition">Partition</param>
+    /// <param name="def">Disk definition</param>
+    /// <param name="logicalSector">CP/M logical sector</param>
+    /// <param name="data">Sector contents</param>
+    /// <returns>Error status</returns>
+    static ErrorNumber ReadLogicalSector(IMediaImage imagePlugin, Partition partition, CpmDefinition def,
+                                         ulong       logicalSector, out byte[] data)
+    {
+        data = null;
+
+        IFloppyImage floppy = FloppyLayoutOf(imagePlugin, partition);
+
+        if(floppy is null)
+        {
+            if(!TryGetPhysicalSector(def, logicalSector, out ulong physicalSector)) return ErrorNumber.NotSupported;
+
+            return imagePlugin.ReadSector(partition.Start + physicalSector, false, out data, out _);
+        }
+
+        if(!TryGetPhysicalLocation(def, logicalSector, out ushort cylinder, out byte head, out int sectorId))
+            return ErrorNumber.NotSupported;
+
+        ErrorNumber errno = floppy.FindFloppySector(head, cylinder, 0, (ushort)sectorId, 0, out uint slot);
+
+        if(errno == ErrorNumber.NoError) errno = floppy.ReadFloppySector(head, cylinder, 0, slot, out data, out _);
+
+        // A sector the floppy does not have, or whose data was not imaged, reads as empty, as it does by address
+        if(errno is not (ErrorNumber.SectorNotFound or ErrorNumber.NoData)) return errno;
+
+        data = new byte[def.bytesPerSector];
+
+        return ErrorNumber.NoError;
+    }
+
+    /// <summary>
+    ///     Checks a definition against the physical layout of a floppy: its sides, its cylinders, and on a data track of
+    ///     each side, the sector IDs, the side ID recorded in them and the sector size
+    /// </summary>
+    /// <param name="floppy">Floppy image</param>
+    /// <param name="def">Disk definition</param>
+    /// <returns><c>true</c> if the floppy can have been formatted with the definition</returns>
+    static bool LayoutMatches(IFloppyImage floppy, CpmDefinition def)
+    {
+        FloppyTrackInfo[] formatted = floppy.FloppyTracks.Where(static t => t.SubTrack == 0 && t.SectorCount > 0)
+                                            .ToArray();
+
+        if(formatted.Length == 0) return false;
+
+        int heads     = formatted.Max(static t => (int)t.Head) + 1;
+        int cylinders = formatted.Max(static t => (int)t.Track) + 1;
+
+        // Disks imaged without their last tracks, or formatted a few past them
+        if(heads != Math.Max(def.sides, 1) || Math.Abs(cylinders - def.cylinders) > MAX_CYLINDER_DIFFERENCE)
+            return false;
+
+        for(byte head = 0; head < heads; head++)
+        {
+            Side side = head == 0 ? def.side1 : def.side2;
+
+            if(side?.sectorIds is not { Length: > 0 }) return false;
+
+            var  expected = new HashSet<int>(side.sectorIds);
+            bool complete = false;
+
+            // The data tracks of the side, as the system tracks may be formatted otherwise: none may have an ID, side
+            // ID or size the definition does not give, and one at least must have all its sector IDs
+            for(int cylinder = def.ofs; cylinder < Math.Min(def.cylinders, cylinders); cylinder++)
+            {
+                if(floppy.GetFloppyTrackLayout(head, (ushort)cylinder, 0, out _, out FloppySectorInfo[] track) !=
+                   ErrorNumber.NoError)
+                    continue;
+
+                FloppySectorInfo[] sectors = track.Where(static s => (s.Flags & (FloppySectorFlags.NoIdField |
+                                                                                 FloppySectorFlags.NoDataField)) ==
+                                                                     0)
+                                                  .ToArray();
+
+                if(sectors.Any(s => !expected.Contains(s.IdSector)                  ||
+                                    s.IdHead                              != side.sideId ||
+                                    128 << Math.Min((int)s.IdSizeCode, 7) != def.bytesPerSector))
+                    return false;
+
+                complete |= expected.SetEquals(sectors.Select(static s => (int)s.IdSector));
+            }
+
+            if(!complete) return false;
+        }
 
         return true;
     }
@@ -159,6 +310,10 @@ public sealed partial class CPM
     /// <returns><c>false</c> if the image has address marks and their sector IDs are not the definition's ones</returns>
     static bool SectorIdsMatch(IMediaImage imagePlugin, Partition partition, CpmDefinition def)
     {
+        IFloppyImage floppy = FloppyLayoutOf(imagePlugin, partition);
+
+        if(floppy is not null) return LayoutMatches(floppy, def);
+
         if(imagePlugin.Info.ReadableSectorTags?.Contains(SectorTagType.FloppyAddressMark) != true) return true;
 
         for(var head = 0; head < Math.Max(def.sides, 1); head++)

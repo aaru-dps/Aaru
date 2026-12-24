@@ -34,6 +34,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using Aaru.CommonTypes;
 using Aaru.Helpers;
 
 namespace Aaru.Images;
@@ -57,30 +58,89 @@ public sealed partial class SuperCardPro
         return Encoding.UTF8.GetString(str);
     }
 
-    /// <summary>
-    ///     Takes a Head, Track and Sub-Track representation and converts it to the Track representation used by SCP.
-    ///     For single-sided disks: side 0 uses even entries (0,2,4...), side 1 uses odd entries (1,3,5...).
-    ///     For double-sided disks: standard head + track * 2.
-    /// </summary>
-    /// <param name="head">The head number</param>
-    /// <param name="track">The track number</param>
-    /// <param name="subTrack">The sub-track number</param>
-    /// <param name="heads">Per SCP spec: 0=both heads, 1=side 0 only, 2=side 1 only</param>
-    /// <returns>SCP format track number</returns>
-    static long HeadTrackSubToScpTrack(uint head, ushort track, byte subTrack, byte heads)
+    /// <summary>Gets the SCP disk type for a media type</summary>
+    /// <remarks>
+    ///     Per SCP spec: programs rely on the disk type, media types without their own are written as the generic
+    ///     ("other") type of the same size and density
+    /// </remarks>
+    static ScpDiskType MediaTypeToScpDiskType(MediaType mediaType)
     {
-        // Per SCP spec: For single-sided disks, entries are skipped
-        // Side 0 only: uses even entries (0,2,4,6...)
-        // Side 1 only: uses odd entries (1,3,5,7...)
-        if(heads == 1) // Side 0 only
-            return track * 2;
-
-        if(heads == 2) // Side 1 only
-            return track * 2 + 1;
-
-        // Double-sided: standard head + track * 2
-        return head + track * 2;
+        switch(mediaType)
+        {
+            case MediaType.CBM_1540:
+            case MediaType.CBM_1540_Ext:
+                return ScpDiskType.Commodore64;
+            case MediaType.CBM_AMIGA_35_DD:
+                return ScpDiskType.CommodoreAmiga;
+            case MediaType.CBM_AMIGA_35_HD:
+                return ScpDiskType.CommodoreAmigaHD;
+            case MediaType.ATARI_525_SD:
+                return ScpDiskType.AtariFMSS;
+            case MediaType.ATARI_35_SS_DD:
+            case MediaType.ATARI_35_SS_DD_11:
+                return ScpDiskType.AtariSTSS;
+            case MediaType.ATARI_35_DS_DD:
+            case MediaType.ATARI_35_DS_DD_11:
+                return ScpDiskType.AtariSTDS;
+            case MediaType.Apple32SS:
+            case MediaType.Apple32DS:
+            case MediaType.Apple33SS:
+            case MediaType.Apple33DS:
+                return ScpDiskType.AppleII;
+            case MediaType.AppleSonySS:
+                return ScpDiskType.Apple400K;
+            case MediaType.AppleSonyDS:
+                return ScpDiskType.Apple800K;
+            case MediaType.DOS_525_SS_DD_8:
+            case MediaType.DOS_525_SS_DD_9:
+            case MediaType.DOS_525_DS_DD_8:
+            case MediaType.DOS_525_DS_DD_9:
+                return ScpDiskType.PC360K;
+            case MediaType.DOS_35_SS_DD_8:
+            case MediaType.DOS_35_SS_DD_9:
+            case MediaType.DOS_35_DS_DD_8:
+            case MediaType.DOS_35_DS_DD_9:
+                return ScpDiskType.PC720K;
+            case MediaType.DOS_525_HD:
+                return ScpDiskType.PC12M;
+            case MediaType.DOS_35_HD:
+            case MediaType.DMF:
+            case MediaType.DMF_82:
+                return ScpDiskType.PC144M;
+            default:
+                return ScpDiskType.Generic720K;
+        }
     }
+
+    /// <summary>
+    ///     Per SCP spec: single sided 40 track disk types (Commodore GCR, Apple II) double the track numbers, an entry
+    ///     for each full track and half-track
+    /// </summary>
+    /// <param name="type">Disk type</param>
+    /// <returns><c>true</c> if odd entries of a single sided image are half-tracks</returns>
+    static bool IsHalfTrackType(ScpDiskType type) =>
+        type is ScpDiskType.Commodore64 or ScpDiskType.AppleII or ScpDiskType.AppleIIPro;
+
+    /// <summary>Gets the head, track and sub-track a track data header entry of the image being read holds</summary>
+    /// <param name="entry">Track data header entry</param>
+    /// <param name="legacySingleSided">The only side's tracks are numbered 0,1,2... instead of skipping entries</param>
+    /// <returns>Head, track and sub-track (<see cref="HALF_TRACK_SUB_TRACK" /> for a half-track)</returns>
+    (uint head, ushort track, byte subTrack) ScpTrackToHeadTrackSub(byte entry, bool legacySingleSided)
+    {
+        uint side = Header.heads == 2 ? 1u : 0;
+
+        if(Header.heads != 0 && IsHalfTrackType(Header.type))
+            return (side, (ushort)(entry / 2), (byte)(entry % 2 * HALF_TRACK_SUB_TRACK));
+
+        if(legacySingleSided) return (side, entry, 0);
+
+        return Header.heads == 0
+                   ? ((uint)(entry % 2), (ushort)(entry / 2), (byte)0)
+                   : (side, (ushort)(entry / 2), (byte)0);
+    }
+
+    /// <summary>Gets a version stored as (Version&lt;&lt;4|Revision), <c>null</c> if it is 0 (not given)</summary>
+    static string NibbleVersion(byte version) => version == 0 ? null : $"{version >> 4}.{version & 0xF}";
 
     static byte[] UInt32ToFluxRepresentation(uint ticks)
     {
@@ -97,71 +157,6 @@ public sealed partial class SuperCardPro
     }
 
     static byte[] UInt16ToFluxRepresentation(ushort ticks) => UInt32ToFluxRepresentation(ticks);
-
-    static List<uint> FluxRepresentationsToUInt32List(IEnumerable<byte> flux)
-    {
-        List<uint> scpData = [];
-        uint       tick    = 0;
-
-        foreach(byte b in flux)
-        {
-            if(b == 255)
-                tick += 255;
-            else
-            {
-                tick += b;
-                scpData.Add(tick);
-                tick = 0;
-            }
-        }
-
-        return scpData;
-    }
-
-    static List<byte> FluxRepresentationsToUInt16List(IEnumerable<byte> flux, IReadOnlyList<uint> indices,
-                                                      out uint[]        trackLengths)
-    {
-        List<byte> scpData = [];
-        ushort     tick    = 0;
-
-        List<uint> revolutionLength = [];
-        uint       revolutionTicks  = 0;
-        uint       revolutionCells  = 0;
-        ushort     index            = 0;
-
-        foreach(byte b in flux)
-        {
-            if(b == 255)
-            {
-                tick            += 255;
-                revolutionTicks += 255;
-            }
-            else
-            {
-                tick += b;
-                scpData.AddRange(BigEndianBitConverter.GetBytes(tick));
-                tick = 0;
-
-                revolutionTicks += b;
-
-                if(revolutionTicks > indices[index] - 1)
-                {
-                    revolutionLength.Add(revolutionCells);
-                    revolutionTicks = 0;
-                    revolutionCells = 0;
-                    index++;
-                }
-
-                revolutionCells++;
-            }
-        }
-
-        revolutionLength.Add(revolutionCells);
-
-        trackLengths = revolutionLength.ToArray();
-
-        return scpData;
-    }
 
     static uint CalculateChecksum(Stream stream)
     {
@@ -278,9 +273,8 @@ public sealed partial class SuperCardPro
 
         if(firstByte < 0) return null;
 
-        // Per SCP spec: Valid ASCII timestamp characters are 0x30-0x5F
-        // But we should allow wider range for actual timestamp strings (printable ASCII)
-        if(firstByte is < 0x20 or > 0x7E)
+        // Timestamps start with a digit (day or month), anything else is the start of the footer or its strings
+        if(firstByte is < 0x30 or > 0x39)
         {
             stream.Position = savedPosition;
 

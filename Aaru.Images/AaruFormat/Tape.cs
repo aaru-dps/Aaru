@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -37,6 +38,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool AddFile(TapeFile file)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         if(!IsTape)
         {
             ErrorMessage = "Image is not a tape";
@@ -54,6 +56,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool AddPartition(TapePartition partition)
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         if(!IsTape)
         {
             ErrorMessage = "Image is not a tape";
@@ -74,6 +77,7 @@ public sealed partial class AaruFormat
     /// <inheritdoc />
     public bool SetTape()
     {
+        using Lock.Scope nativeGuard = _nativeLock.EnterScope();
         IsTape = true;
 
         return true;
@@ -84,6 +88,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             if(!IsTape)
             {
                 ErrorMessage = "Image is not a tape";
@@ -147,6 +152,7 @@ public sealed partial class AaruFormat
     {
         get
         {
+            using Lock.Scope nativeGuard = _nativeLock.EnterScope();
             if(!IsTape)
             {
                 ErrorMessage = "Image is not a tape";

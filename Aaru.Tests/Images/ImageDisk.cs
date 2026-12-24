@@ -133,7 +133,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0011.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 1280,
             SectorSize = 1024,
             Md5        = "dbbf55398d930e14c2b0a035dd1277b9"
@@ -157,7 +157,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0017.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "a817a56036f591a5cff11857b7d466be"
@@ -174,9 +174,9 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "DSKA0019.IMD.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 90,
+            Sectors    = 96,
             SectorSize = 512,
-            Md5        = "3c21d11e2b4ca108de3ec8ffface814d"
+            Md5        = "378faf882673a0ca64493903bf0227ad"
         },
         new()
         {
@@ -189,7 +189,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0021.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "6fc7f2233f094af7ae0d454668976858"
@@ -198,9 +198,9 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "DSKA0022.IMD.lz",
             MediaType  = MediaType.ACORN_525_DS_DD,
-            Sectors    = 2560,
+            Sectors    = 1120,
             SectorSize = 256,
-            Md5        = "ad6c3e6910457a53572695401efda4ab"
+            Md5        = "b161e6e1743e8a6c5cc95cc8a224b816"
         },
         new()
         {
@@ -493,7 +493,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0046.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.NEC_35_HD_15,
             Sectors    = 2460,
             SectorSize = 512,
             Md5        = "2437c5f089f1cba3866b36360b016f16",
@@ -541,7 +541,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0049.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1476,
             SectorSize = 512,
             Md5        = "7a2abef5d4701e2e49abb05af8d4da50",
@@ -605,7 +605,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0053.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "936b20bb0966fe693b4d5e2353e24846",
@@ -621,7 +621,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0054.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "803b01a0b440c2837d37c21308f30cd5",
@@ -637,7 +637,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0055.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "aa0d31f914760cc4cde75479779ebed6",
@@ -669,7 +669,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0058.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "4fc28b0128543b2eb70f6432c4c8a980",
@@ -685,7 +685,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0059.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3528,
             SectorSize = 512,
             Md5        = "24a7459d080cea3a60d131b8fd7dc5d1",
@@ -701,7 +701,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0060.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3570,
             SectorSize = 512,
             Md5        = "2031b1e16ee2defc0d15f732f633df33",
@@ -814,15 +814,15 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "DSKA0068.IMD.lz",
             MediaType  = MediaType.DOS_35_DS_DD_9,
-            Sectors    = 1440,
+            Sectors    = 720,
             SectorSize = 512,
-            Md5        = "3152c8e3544bbfaceff14b7522faf5af",
+            Md5        = "8f91482c56161ecbf5d86f42b03b9636",
             Partitions =
             [
                 new BlockPartitionVolumes
                 {
                     Start  = 0,
-                    Length = 1440
+                    Length = 720
                 }
             ]
         },
@@ -917,7 +917,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0077.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "0726ecbc38965d30a6222c3e74cd1aa3",
@@ -989,7 +989,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0083.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2988,
             SectorSize = 512,
             Md5        = "5f1d98806309aee7f81de72e51e6d386",
@@ -1021,7 +1021,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0085.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "c97a3081fd25474b6b7945b8572d5ab8",
@@ -1054,9 +1054,9 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "DSKA0089.IMD.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 664,
+            Sectors    = 32,
             SectorSize = 512,
-            Md5        = "8b31e5865611dbe01cc25b5ba2fbdf25"
+            Md5        = "659928d7d823c96e3b9b1c7e31832163"
         },
         new()
         {
@@ -1064,7 +1064,7 @@ public class ImageDisk : BlockMediaImageTest
             MediaType  = MediaType.Unknown,
             Sectors    = 670,
             SectorSize = 2048,
-            Md5        = "be278c00c3ec906756e7c8d544d8833d"
+            Md5        = "daad46ceb6020d34c671da1b421998fd"
         },
         new()
         {
@@ -1141,7 +1141,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0105.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 400,
             SectorSize = 512,
             Md5        = "d40a99cb549fcfb26fcf9ef01b5dfca7",
@@ -1157,7 +1157,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0106.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 410,
             SectorSize = 512,
             Md5        = "7b41dd9ca7eb32828960eb1417a6092a",
@@ -1173,7 +1173,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0107.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "126dfd25363c076727dfaab03955c931",
@@ -1189,7 +1189,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0108.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 820,
             SectorSize = 512,
             Md5        = "e6492aac144f5f6f593b84c64680cf64",
@@ -1253,7 +1253,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0112.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "ba6ec1652ff41bcc687aaf9c4e32dc18",
@@ -1301,7 +1301,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0115.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "ba6ec1652ff41bcc687aaf9c4e32dc18",
@@ -1317,7 +1317,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0116.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "6631b66fdfd89319323771c41334c7ba",
@@ -1334,9 +1334,9 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "DSKA0117.IMD.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 3240,
+            Sectors    = 3280,
             SectorSize = 512,
-            Md5        = "4b5e2c9599bb7861b3b52bec00d81278"
+            Md5        = "56471a253f4d6803b634e2bbff6c0931"
         },
         new()
         {
@@ -1477,7 +1477,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0151.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 400,
             SectorSize = 512,
             Md5        = "cf42d08469548a31caf2649a1d08a85f"
@@ -1496,7 +1496,7 @@ public class ImageDisk : BlockMediaImageTest
             MediaType  = MediaType.RX50,
             Sectors    = 800,
             SectorSize = 512,
-            Md5        = "387373301cf6c15d61eec9bab18d9b6a"
+            Md5        = "5349837f5012d6034bcdf6aef317ef41"
         },
         new()
         {
@@ -1512,7 +1512,7 @@ public class ImageDisk : BlockMediaImageTest
             MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1440,
             SectorSize = 512,
-            Md5        = "20e047061b6ca4059288deed8c9dd247"
+            Md5        = "20f21dfdce42890b998a35f323b0f47e"
         },
         new()
         {
@@ -1536,7 +1536,7 @@ public class ImageDisk : BlockMediaImageTest
             MediaType  = MediaType.Unknown,
             Sectors    = 1280,
             SectorSize = 256,
-            Md5        = "8b5acfd14818ff9556d3d81361ce4862"
+            Md5        = "5b8d239ec8f6cc1e2491d429df46c3a9"
         },
         new()
         {
@@ -1565,7 +1565,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0164.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 820,
             SectorSize = 512,
             Md5        = "32823b9009c99b6711e89336ad03ec7f",
@@ -1637,7 +1637,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0170.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2952,
             SectorSize = 512,
             Md5        = "589ae671a19e78ffcba5032092c4c0d5",
@@ -1653,7 +1653,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0171.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 2988,
             SectorSize = 512,
             Md5        = "cf0c71b65b56cb6b617d29525bd719dd",
@@ -1733,7 +1733,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0177.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1660,
             SectorSize = 512,
             Md5        = "83213865ca6a40c289b22324a32a2608",
@@ -1749,7 +1749,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0180.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "f206c0caa4e0eda37233ab6e89ab5493",
@@ -1782,17 +1782,17 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "DSKA0182.IMD.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 3402,
+            Sectors    = 3444,
             SectorSize = 512,
-            Md5        = "865ad9072cb6c7458f7d86d7e9368622"
+            Md5        = "36dd03967a2a3369538cad29b8b74b71"
         },
         new()
         {
             TestFile   = "DSKA0183.IMD.lz",
             MediaType  = MediaType.FDFORMAT_35_HD,
-            Sectors    = 3444,
+            Sectors    = 3486,
             SectorSize = 512,
-            Md5        = "2461e458438f0033bc5811fd6958ad02"
+            Md5        = "4f5c02448e75bbc086e051c728414513"
         },
         new()
         {
@@ -1822,9 +1822,9 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "DSKA0191.IMD.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 626,
+            Sectors    = 496,
             SectorSize = 1024,
-            Md5        = "fb144f79239f6f5f113b417700c2d278"
+            Md5        = "4aa5855372a4e9210edff75eaacc3e4d"
         },
         new()
         {
@@ -1832,7 +1832,7 @@ public class ImageDisk : BlockMediaImageTest
             MediaType  = MediaType.Unknown,
             Sectors    = 670,
             SectorSize = 2048,
-            Md5        = "6a936d2ecb771e37b856bdad16822c32"
+            Md5        = "2bb276e16fc4c7614ae30dcfac18292f"
         },
         new()
         {
@@ -1840,7 +1840,7 @@ public class ImageDisk : BlockMediaImageTest
             MediaType  = MediaType.Unknown,
             Sectors    = 356,
             SectorSize = 4096,
-            Md5        = "e283af9d280efaf059c816b6a2c9206b"
+            Md5        = "74b61f5eaa4c7c13b72bfceb8566a932"
         },
         new()
         {
@@ -1901,7 +1901,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0203.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 1280,
             SectorSize = 1024,
             Md5        = "8a16a3008739516fc3ba4c878868d056"
@@ -1917,7 +1917,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0205.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1476,
             SectorSize = 512,
             Md5        = "ee73a5d5c8dfac236baf7b99811696f9"
@@ -1933,7 +1933,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0207.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "02942b9dc9d3b1bc9335b73c99e6da2e"
@@ -2014,25 +2014,25 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "DSKA0218.IMD.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 5100,
+            Sectors    = 5080,
             SectorSize = 512,
-            Md5        = "8fa0ffd7481a94b9e7c4006599329250"
+            Md5        = "fabacd63bd25f4c3db71523c21242bfb"
         },
         new()
         {
             TestFile   = "DSKA0219.IMD.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 9180,
+            Sectors    = 9144,
             SectorSize = 512,
-            Md5        = "3fa51592c5a65b7e4915a8e22d523ced"
+            Md5        = "0d1a1dfa4482422ff11fea76f8cef3a9"
         },
         new()
         {
             TestFile   = "DSKA0220.IMD.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 13770,
+            Sectors    = 13716,
             SectorSize = 512,
-            Md5        = "2153339750c119627bab75bd0bf7a193"
+            Md5        = "a6a67106457a20b46d05f2d9b27244f1"
         },
         new()
         {
@@ -2062,9 +2062,9 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "DSKA0224.IMD.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 1152,
+            Sectors    = 1120,
             SectorSize = 256,
-            Md5        = "8335b175c352352e19f9008ad67d1375"
+            Md5        = "f7f3775e74b8dee3a81130c6e3f3f92f"
         },
         new()
         {
@@ -2080,7 +2080,7 @@ public class ImageDisk : BlockMediaImageTest
             MediaType  = MediaType.ACORN_525_DS_DD,
             Sectors    = 2560,
             SectorSize = 256,
-            Md5        = "b7669fa76ecf5634313675b001bb7fa2"
+            Md5        = "ccb63be06d7bd351becbebee51985f9a"
         },
         new()
         {
@@ -2102,9 +2102,9 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "DSKA0232.IMD.lz",
             MediaType  = MediaType.Unknown,
-            Sectors    = 621,
+            Sectors    = 630,
             SectorSize = 512,
-            Md5        = "b76bd117ce24d933cdefe09b1de2164a"
+            Md5        = "53a50481d90228f527b72f058de257da"
         },
         new()
         {
@@ -2278,9 +2278,9 @@ public class ImageDisk : BlockMediaImageTest
         {
             TestFile   = "DSKA0255.IMD.lz",
             MediaType  = MediaType.ACORN_525_DS_DD,
-            Sectors    = 2544,
+            Sectors    = 2560,
             SectorSize = 256,
-            Md5        = "1718d8acd18fce3c5c1a7a074ed8ac29"
+            Md5        = "1ffb9d35fc8cd47fca44995f8f3ba6f0"
         },
         new()
         {
@@ -2341,7 +2341,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0265.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1660,
             SectorSize = 512,
             Md5        = "4b07d760d65f3f0f8ffa5f2b81cee907",
@@ -2389,7 +2389,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0268.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3200,
             SectorSize = 512,
             Md5        = "aece7cd34bbba3e75307fa70404d9d30",
@@ -2405,7 +2405,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0269.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3280,
             SectorSize = 512,
             Md5        = "5289afb16a6e4a33213e3bcca56c6230",
@@ -2421,7 +2421,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0270.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3320,
             SectorSize = 512,
             Md5        = "1aef0a0ba233476db6567878c3c2b266"
@@ -2453,7 +2453,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0273.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "8f7f7099d4475f6631fcf0a79b031d61",
@@ -2485,7 +2485,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0281.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_SS_DD_9,
             Sectors    = 400,
             SectorSize = 512,
             Md5        = "3c77ca681df78e4cd7baa162aa9b0859",
@@ -2535,7 +2535,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0284.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 800,
             SectorSize = 512,
             Md5        = "f76f92dd326c99c5efad5ee58daf72e1",
@@ -2551,7 +2551,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0285.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "b6f2c10e42908e334025bc4ffd81e771",
@@ -2583,7 +2583,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0288.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1494,
             SectorSize = 512,
             Md5        = "3e441d69cec5c3169274e1379de4af4b",
@@ -2631,7 +2631,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0291.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_DS_DD_9,
             Sectors    = 1660,
             SectorSize = 512,
             Md5        = "4af4904d2b3c815da7bef7049209f5eb",
@@ -2751,7 +2751,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "DSKA0307.IMD.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_525_DS_DD_9,
             Sectors    = 840,
             SectorSize = 512,
             Md5        = "cef2f4fe9b1a32d5c0544f814e634264",
@@ -3047,7 +3047,7 @@ public class ImageDisk : BlockMediaImageTest
         new()
         {
             TestFile   = "mf2hd_freedos.imd.lz",
-            MediaType  = MediaType.Unknown,
+            MediaType  = MediaType.DOS_35_HD,
             Sectors    = 3486,
             SectorSize = 512,
             Md5        = "dbd52e9e684f97d9e2292811242bb24e",
@@ -3082,7 +3082,7 @@ public class ImageDisk : BlockMediaImageTest
             MediaType  = MediaType.Unknown,
             Sectors    = 670,
             SectorSize = 2048,
-            Md5        = "71194f8dba31d29780bd0a6ecee5ab2b"
+            Md5        = "4c3dcc7d2d325f55f35643d929cfba91"
         }
     ];
 }
